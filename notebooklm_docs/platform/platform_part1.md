@@ -1,18 +1,18 @@
 # Zscaler Help — Unified Platform / Admin / Logs (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-10-05 09:38 UTC
-Articles in this file: 258
+Generated: 2026-12-28 10:19 UTC
+Articles in this file: 255
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-access-tokens","lastmod":"2026-09-28T08:19Z","nid":"1503966"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-access-tokens","lastmod":"2026-10-06T23:08Z","nid":"1503966"} -->
 ## About Access Tokens
 
 - Source: https://help.zscaler.com/authentication-service/about-access-tokens
 - Product: Authentication Service
-- Path: Authentication Service Help > Integration > OneAPI Authentication > About Access Tokens
-- Last modified: 2026-09-28T08:19Z
+- Path: Authentication Service Help > OneAPI Authentication > About Access Tokens
+- Last modified: 2026-10-06T23:08Z
 - Summary: Information on the access tokens that an API client can use to access the API resources.
 
 Access tokens are [JSON web tokens (JWT)](https://auth0.com/docs/secure/tokens/json-web-tokens) required by API clients for authorization. After the [API client](https://help.zscaler.com/zidentity/about-api-clients) completes the authentication with Authentication Service, an access token is generated in the Zscaler Admin Console and the API client must use this token for authorization. OneAPI verifies the access token and allows the API client to access the required Zscaler service's API resource. The access tokens have limited validity. This ensures the API client can access the API resources only for a specific duration, and they are protected from any security breaches.
@@ -29,40 +29,39 @@ Access tokens include the following benefits:
 
 On the Authentication Service Issued Tokens page (Administration > API > Tokens), you can do the following:
 
-1. View the list of client IDs and the assigned tokens. For each API client, you can see:
-  - **Client ID**: The unique identifier for the API client.
-  - **JTI**: The JSON identifier.
-  - **Issued At**: The date and time when the token was issued.
-  - **Expires At**: The date and time when the token expires.
-  - **JWT**: Click to view the JSON web token details. You can view the details only for active tokens.
-  - **Status**: View the status (Active, Revoked, Expired) of the token.
-2. Apply the filters to view specific data.
+1. Apply the filters to view specific data.
   - **Issued At**: View the tokens that were issued in the selected time frame.
-  - **Expired At**: View the tokens that have expired in the selected time frame.
+  - **Expires At**: View the tokens that have expired in the selected time frame.
   - **Status**: View the tokens with the following status:
     - **Active**: The token is active and can be used by the API client for authorization.
     - **Expired**: The token is invalid, and a new token must be generated for the API client to access the API resources.
-    - **Revoked**: The token is marked as invalid by Authentication Service. The revoked state is applicable in the following scenarios: If the token is revoked but the API client's status is enabled in the Zscaler Admin Console, you can generate a new token and access the API resources.
+    - **Revoked**: The token is marked as invalid by Authentication Service. The revoked state is applicable in the following scenarios: If the token is revoked but the API client's status is enabled in the Zscaler Admin Console, you can generate a new token and access the API resources. To learn more, see [Revoking Access Tokens](https://help.zscaler.com/authentication-service/revoking-access-tokens).
       - Token is revoked because the API client to which the token was assigned is deleted. You need to create a new API client and authenticate to get a new token.
       - Token is revoked because the status of the API client to which the token was assigned is disabled. You can change the status to Enabled and generate a new token for this API client.
       - An administrator manually revoked a token on the **Tokens** page.
-3. Reset the filters.
-4. Search for a specific API client.
-5. [Revoke the access token](https://help.zscaler.com/zidentity/revoking-access-tokens).
-6. View the JSON web token details.
+  - **Search By**: Select **Client ID** or **JTI**to search for a token. By default, the **Client ID** is selected.
+2. Search for a specific API client.
+3. View the list of client IDs and the assigned tokens. For each API client, you can see:
+  1. **Client ID**: The unique identifier for the API client.
+  2. **JTI**: The JSON identifier.
+  3. **Issued At**: The date and time when the token was issued.
+  4. **Expires At**: The date and time when the token expires.
+  5. **Status**: View the status (Active, Revoked, Expired) of the token.
+4. Reset the filters.
+5. Select the columns to display in the table and click **Apply**.
 
-[Image: List of issued tokens]
+[Image: Authentication Service Issued Tokens]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-administrative-entitlements","lastmod":"2026-09-22T05:51Z","nid":"1499221"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-administrative-entitlements","lastmod":"2026-12-01T20:06Z","nid":"1499221"} -->
 ## About Administrative Entitlements
 
 - Source: https://help.zscaler.com/authentication-service/about-administrative-entitlements
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Entitlements > About Administrative Entitlements
-- Last modified: 2026-09-22T05:51Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information about the Administrative Entitlements page in the variable:zscaler-admin-console]].
 
 The Administrative Entitlements page shows the list of Zscaler services that your organization is subscribed to. You can assign Authentication Service users as service admins to these Zscaler services and with a role that is created in the Zscaler Admin Console. Admins can view only the assigned services in the Zscaler Admin Console. To learn more, see [Managing Entitlements](https://help.zscaler.com/zidentity/managing-entitlements).
@@ -82,99 +81,113 @@ On the Administrative Entitlements page (Administration > Role Management > Admi
   - **Name**: The name of the Zscaler service.
   - **Cloud Name**: The Zscaler cloud name.
   - **Organization Name**: The name of your organization.
-2. Select a Zscaler service to view or [assign individual users or user groups](https://help.zscaler.com/zidentity/assigning-entitlements-users-and-user-groups#admin-entitlements) as service admins for that service. You can also edit or delete the administrative entitlements for a service, if required. See image.
+2. Select a Zscaler service to view or [assign individual users or user groups](https://help.zscaler.com/zidentity/assigning-entitlements-users-and-user-groups#admin-entitlements) as service admins for that service. You can also edit or delete the administrative entitlements for a service, if required.
+3. Modify the columns displayed in the table.
 
-[Image: Viewing the Administrative Entitlements]
-
-[Image: Viewing the Administrative Entitlements]
+[Image: Administrative Entitlements page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-api-client-access-policy","lastmod":"2026-09-28T08:24Z","nid":"1499386"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-api-client-access-policy","lastmod":"2026-12-11T06:06Z","nid":"1499386"} -->
 ## About the API Client Access Policy
 
 - Source: https://help.zscaler.com/authentication-service/about-api-client-access-policy
 - Product: Authentication Service
-- Path: Authentication Service Help > Integration > OneAPI Authentication > About the API Client Access Policy
-- Last modified: 2026-09-28T08:24Z
+- Path: Authentication Service Help > OneAPI Authentication > About the API Client Access Policy
+- Last modified: 2026-12-11T06:06Z
 - Summary: Information about the API client access policies in the Zscaler Admin Console.
 
 The API client access policies determine the API client's access to specific [API resources](https://help.zscaler.com/zidentity/viewing-api-resources) within set time frames. Administrators can define the policy rules and assign them to the required [API clients](https://help.zscaler.com/zidentity/about-api-clients) to prevent unauthorized activity and control access to API resources.
 
-The API client access policy includes the following benefits:
+Administrators can also apply source IP address constraints as policy criteria while configuring the API client access policy rule to accept only those API requests that originate from approved source IP addresses or CIDR ranges. OneAPI enforces the policy when an assigned API client invokes a Zscaler API.
 
-- Ensures API usage is limited to approved resources.
-- Provides API resources availability within specific time frames.
+- To use this criteria, administrators must select only the pre-configured [trusted IP locations](https://help.zscaler.com/authentication-service/adding-ip-locations) and [trusted IP location groups](https://help.zscaler.com/authentication-service/adding-ip-location-groups). Individual IP addresses or CIDR ranges cannot be entered directly into the policy rule.
+- API client access policies currently support IPv4 addresses and IPv4 CIDR ranges only.
+
+The API client access policy includes the following benefits and enables you to:
+
+- Ensure API usage is limited to approved resources.
+- Provide access to Zscaler API resources within specific time frames.
+- Assign policy rules to API clients.
 
 ## About the API Client Access Policy Page
 
 On the API Client Access Policy page (Administration > API > API Client Access Policy), you can do the following:
 
-1. View the list of API client access policy rules. For each policy rule, you can see:
-  - **Rule Name**: The name of the API client access policy rule.
+1. Search for an API client access policy rule by name.
+2. [Add an API client access policy rule.](https://help.zscaler.com/authentication-service/adding-api-client-access-policy-rule)
+3. Refresh the Policy Rule page.
+4. Select the columns to display in the table and click Apply.
+5. View the list of API client access policy rules. For each policy rule, you can see:
+  - **Name**: The name of the API client access policy rule. Click name to view details of an API client access policy rule.
   - **API Clients**: The list of API clients to which the policy rule is assigned. Only one policy rule can be assigned to an API client at a time.
   - **Criteria**: The API resources and time parameters defined in the policy rule.
   - **Rule Action**: The action (**Allow**or **Block**) that is defined for the policy rule.
   - **Rule Status**: The status (**Active** or **Expired**) of the policy rule.
-2. Search for an API client access policy rule by name.
-3. Add an API client access policy rule.
-4. Edit an API client access policy rule. If you update the policy rule that is associated with the API client, then the [access token](https://help.zscaler.com/zidentity/about-access-tokens) is also updated. Ensure to use a valid access token.
-5. Delete an API client access policy rule. You cannot delete the policy rule if any API client is associated with it.
-6. View details of an API client access policy rule.
+6. Edit an API client access policy rule. If you update the policy rule that is associated with the API client, then the [access token](https://help.zscaler.com/zidentity/about-access-tokens) is also updated. Ensure to use a valid access token.
+7. Delete an API client access policy rule. You cannot delete the policy rule if any API client is associated with it.
 
 [Image: View the API Client Access Policy page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-api-clients","lastmod":"2026-09-28T08:21Z","nid":"1499371"} -->
-## About API Clients
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-api-clients-and-ai-agents","lastmod":"2026-12-10T06:06Z","nid":"1499371"} -->
+## About API Clients and AI Agents
 
-- Source: https://help.zscaler.com/authentication-service/about-api-clients
+- Source: https://help.zscaler.com/authentication-service/about-api-clients-and-ai-agents
 - Product: Authentication Service
-- Path: Authentication Service Help > Integration > OneAPI Authentication > About API Clients
-- Last modified: 2026-09-28T08:21Z
-- Summary: Information about the Zscaler OneAPI client authentication feature available in the Zscaler Admin Console.
+- Path: Authentication Service Help > OneAPI Authentication > About API Clients and AI Agents
+- Last modified: 2026-12-10T06:06Z
+- Summary: Information about API clients and AI agents supported in the Zscaler Admin Console.
 
-An API client refers to any application or service that wants to access the [Zscaler API resources](https://help.zscaler.com/zidentity/viewing-api-resources) and retrieve data. You can [configure and manage the API clients](https://help.zscaler.com/zidentity/adding-api-client) in the Zscaler Admin Console, along with their authentication information and necessary scope to access the API resources. Authentication Service is the authorization server that validates the API client's request and issues an [access token](https://help.zscaler.com/zidentity/about-access-tokens) that must be used to access the API resources via the [OneAPI server](https://help.zscaler.com/oneapi/understanding-oneapi).
+You can access [Zscaler API resources](https://help.zscaler.com/zidentity/viewing-api-resources) using API clients or AI agents. You can [configure and manage API clients and AI agents](https://help.zscaler.com/zidentity/adding-api-client) in the Zscaler Admin Console, along with their authentication information and necessary scope to access the API resources. Authentication Service includes an OAuth 2.1 authorization server that validates authorization requests by API clients and AI Agents. It issues [access tokens](https://help.zscaler.com/authentication-service/about-access-tokens) that authorize clients accessing the API resources via the [OneAPI server](https://help.zscaler.com/oneapi/understanding-oneapi).
 
-API clients include the following key features and benefits:
+Authentication Service supports the Client Credentials and Authorization Code grant types. The Client Credentials grant type enables machine-to-machine API access without user interaction, while the Authorization Code grant type is an interactive flow where users consent to authorize API clients and AI agents to act on their behalf, limiting client entitlements based on user administrative permissions.
 
-- Consistent API experience across all Zscaler services.
-- Consistent authorization through Authentication Service.
-- Access resources across all Zscaler services with entitlements via role-based access control.
+API clients and AI agents provide the following benefits and enable you to:
+
+- Access API resources across Zscaler services through a consistent API experience.
+- Securely access API resources through Authentication Service and role-based access control (RBAC).
+- Use the Client Credentials or Authorization Code grant type with Proof Key for Code Exchange (PKCE) to support machine-to-machine and user-delegated API access.
+- Configure AI agents, including Claude Code and ChatGPT, using Client Identity Metadata Documents (CIMD) for automated client registration.
+- Authorize API access through user consent and manage or revoke authorization grants.
 
 If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service and some Zscaler services are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
 
-## About the API Clients Page
+## About the API Clients and AI Agents Page
 
-On the API Clients page (Administration > API > API Clients), you can do the following:
+On the API Clients and AI Agents page (Administration > API > API Clients), you can do the following:
 
-1. [Add an API client](https://help.zscaler.com/zidentity/adding-api-client).
-2. Reset the page to the default view.
-3. Search for an API client.
-4. Download the list of API clients as a CSV file.
-5. View the list of API clients you've configured. For each API client, you can see:
-  - **Name**: The name of the API client.
-  - **Client ID**: The unique identifier for the API client.
-  - **Status**: The status (Active or Inactive) of the API client.
-6. [Edit an API client](https://help.zscaler.com/zidentity/editing-or-deleting-api-client).
-7. [Delete an API client](https://help.zscaler.com/zidentity/editing-or-deleting-api-client).
-8. Enable or disable an API client.
+1. [Add an API client or AI agent](https://help.zscaler.com/zidentity/adding-api-client).
+2. Search for a client.
+3. Export the list of clients as a CSV file.
+4. Refresh the table data.
+5. Add or remove columns from the table.
+6. View the list of API clients and AI agents you've configured. For each API client or AI agent, you can see:
+  - **Name**: The name of the client.
+  - **Status**: The status (Active or Inactive) of the client.
+  - **Client ID**: The unique identifier for the client.
+  - **Client Owner**: The user assigned as owner for the client.
+  - **Client** **Team**: The team to which the client owner belongs.
+7. [Edit or delete an API client or AI agent](https://help.zscaler.com/zidentity/editing-or-deleting-api-client).
+8. Disable the API client or AI agent, and view tokens.
+9. Limit the number of records displayed per page. You can choose to display 10, 25, 50, or 100 entries per page.
+10. Go to a specific page or move to the next or previous page.
 
-[Image: The API Clients page]
+[Image: The API Clients and AI Agents page shows a list of API clients and AI agents and the different actions you can take]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-attributes","lastmod":"2026-09-20T21:05Z","nid":"1499296"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-attributes","lastmod":"2026-12-16T04:38Z","nid":"1499296"} -->
 ## About Attributes
 
 - Source: https://help.zscaler.com/authentication-service/about-attributes
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Attributes > About Attributes
-- Last modified: 2026-09-20T21:05Z
+- Last modified: 2026-12-16T04:38Z
 - Summary: Information about the user and session attributes available in Authentication Service.
 
 Authentication Service (formerly ZIdentity) supports user attributes and session attributes that are necessary to configure SAML-based single sign-on (SSO) access for users. For both these attributes, Authentication Service allows you to define custom attributes in addition to the default system-defined attributes.
@@ -200,33 +213,34 @@ The following table lists the system-defined attributes in each category:
 
 On the Attributes page (Administration > Authentication > Attributes), you can do the following:
 
-1. [Add a user attribute](https://help.zscaler.com/zidentity/adding-user-attributes).
-2. Import a CSV file that contains a list of user attributes.
-3. Delete multiple user attributes. This option is visible only when you select more than one user attribute.
-4. Search for an attribute.
-5. View a list of system-defined and user-defined user and session attributes. By default, the **User Attribute** tab is selected. For each user attribute, you can see:
+1. Search for an attribute.
+2. View a list of system-defined and user-defined user and session attributes. By default, the **User Attribute** tab is selected. For each user attribute, you can see:
   - **Display Name**: The name that is visible throughout Authentication Service.
   - **Attribute Name**: The name of the attribute with proper syntax.
   - **Data Type**: The data type (**String**, **Integer**, **Boolean**, etc.) of the attribute.
   - **Required**: Whether the user attribute is a mandatory requirement.
   - **Origin**: Whether the attribute is system-defined or user-defined. You cannot edit or delete a system-defined attribute.
-6. Select attributes to perform bulk deletion. Select more than one user attribute to view the **Delete**option.
-7. Edit a user-defined attribute.
-8. Delete a user-defined attribute.
-9. Click the **Session Attribute** tab to view session attribute details and [add a session attribute](https://help.zscaler.com/zidentity/adding-session-attributes). Session attribute can only be used when the user is authenticated by an IdP.; Select the required session attribute in the IdP configuration to make sure that they are passed to Zscaler services (e.g., Internet & SaaS, Private Access) during authentication.
+3. Delete multiple user attributes. This option is visible only when you select more than one user attribute.
+4. [View and add the session attributes](https://help.zscaler.com/authentication-service/adding-session-attributes). Session attribute can only be used when the user is [authenticated by an IdP](https://help.zscaler.com/authentication-service/about-external-identity-providers).; Select the required session attribute in the IdP configuration to make sure that they are passed to Zscaler services (e.g., Internet & SaaS, Private Access) during authentication.
+5. Reset the page to the default view.
+6. Import a CSV file that contains a list of user attributes.
+7. [Add a user attribute](https://help.zscaler.com/zidentity/adding-user-attributes).
+8. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
+9. Edit a user-defined attribute.
+10. Delete a user-defined attribute.
 
-[Image: Attributes page with User Attribute and Session Attribute tabs.]
+[Image: View the user attributes and session attributes]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-audit-logs","lastmod":"2026-09-17T21:16Z","nid":"1499166"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-audit-logs","lastmod":"2026-11-18T22:31Z","nid":"1499166"} -->
 ## About Audit Logs
 
 - Source: https://help.zscaler.com/authentication-service/about-audit-logs
 - Product: Authentication Service
 - Path: Authentication Service Help > Audit Logs > About Audit Logs
-- Last modified: 2026-09-17T21:16Z
+- Last modified: 2026-11-18T22:31Z
 - Summary: Information regarding audit logs, including policy and configuration change logs, within the Authentication Service.
 
 Audit logs are records of activities performed by users in Authentication Service. These logs enable administrators to track configuration changes, user management (e.g., creating, updating, and deleting users), tenant management, authentication settings changes, service assignments, and authentication events.
@@ -250,10 +264,11 @@ Audit logs provide the following benefits and enable you to:
 On the Audit Logs page (Data Explorer > Audit Logs > Authentication Service), you can do the following:
 
 1. Filter the data by time range, action, category, subcategory, interface, or result.
-2. Refresh audit logs to sync new data.
-3. Search for the logs by resource, admin ID, or client IP.
-4. Download a CSV file. The times in the CSV file are in PDT.
-5. View logs. For each user, you can see:
+2. Download a CSV file. The times in the CSV file are in PDT.
+3. Refresh audit logs to sync new data.
+4. Modify the columns displayed in the table.
+5. Search for the logs by resource, admin ID, or client IP.
+6. View logs. For each user, you can see:
   - **Timestamp**: The date and time when the user performed the activity.
   - **Action**:The action performed by the user in Authentication Service. List of actions
   - **Category**: A UI page in the Zscaler Admin Console where the action is performed. List of categories
@@ -263,8 +278,7 @@ On the Audit Logs page (Data Explorer > Audit Logs > Authentication Service), yo
   - **Client IP**: The IP address for the user.
   - **Interface**: The means by which the user performs their actions. The interface is either UI, Zscaler Client Connector, or API-based.
   - **Result**: The outcome of an action (Success, Failure, or Partially Failed)
-6. See configuration changes.
-7. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
+7. See configuration changes.
 
 [Image: Audit Logs page]
 
@@ -292,22 +306,22 @@ There are two types of changes you can view:
 [Image: Audit Logs Icons]
 
 - View updates. The following is an example of the modification: See image.
-- View additions or deletions. The following is an example of an addition: See image.
-
-[Image: Viewing addition changes in audit logs page]
+- View additions or deletions. The following is an example of a deletion: See image.
 
 [Image: Viewing update changes in audit logs page]
+
+[Image: Viewing addition changes in audit logs page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-authentication-service-admin-roles","lastmod":"2026-09-23T06:40Z","nid":"1499256"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-authentication-service-admin-roles","lastmod":"2026-10-13T11:37Z","nid":"1499256"} -->
 ## About Authentication Service Admin Roles
 
 - Source: https://help.zscaler.com/authentication-service/about-authentication-service-admin-roles
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Admins and Roles > About Authentication Service Admin Roles
-- Last modified: 2026-09-23T06:40Z
+- Last modified: 2026-10-13T11:37Z
 - Summary: Information about admin roles in the Zscaler Admin Console.
 
 Zscaler's role-based administration enables you to assign Authentication Service users or user groups with [admin roles and permissions](https://help.zscaler.com/zidentity/admin-roles-and-permissions) and control their level of access to the Zscaler Admin Console.
@@ -334,28 +348,115 @@ Role management provides the following benefits and enables you to:
 
 On the Roles page (Administration > Role Management > Authentication Service), you can do the following:
 
-1. [Add an admin role](https://help.zscaler.com/zidentity/adding-zidentity-admin-roles).
-2. Search for a role.
-3. View a list of roles configured for your organization. For each role, you can view:
+1. Search for a role.
+2. [Add an admin role](https://help.zscaler.com/zidentity/adding-zidentity-admin-roles).
+3. Refresh the Roles page.
+4. Select the columns to display in the table and click **Apply**.
+5. View a list of roles configured for your organization. For each role, you can view:
   - **Name**: The name of the role.
   - **Description**: The description of the role, if available.
-4. View the predefined role's permissions. See image.
-5. Edit or delete role. You cannot delete predefined roles, and you cannot edit the custom role that is assigned to you individually. To learn more, see [Assigning Entitlements to Users and User Groups](https://help.zscaler.com/zidentity/assigning-entitlements-users-and-user-groups).
+6. View the predefined role's permissions. See image.
+7. Edit or delete role. You cannot delete predefined roles, and you cannot edit the custom role that is assigned to you individually. To learn more, see [Assigning Entitlements to Users and User Groups](https://help.zscaler.com/zidentity/assigning-entitlements-users-and-user-groups).
 
-[Image: Authentication Service Roles page highlighted with various options]
+[Image: Authentication Service Roles page]
 
-[Image: The ZIdentity Role details drawer shows the different permissions]
+[Image: View Role Details Drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-departments","lastmod":"2026-10-01T14:58Z","nid":"1499456"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-authentication-service-user-dashboard","lastmod":"2026-10-12T04:29Z","nid":"1546722"} -->
+## About the Authentication Service User Dashboard
+
+- Source: https://help.zscaler.com/authentication-service/about-authentication-service-user-dashboard
+- Product: Authentication Service
+- Path: Authentication Service Help > Administration > About the Authentication Service User Dashboard
+- Last modified: 2026-10-12T04:29Z
+- Summary: Information about the Authentication Service user dashboard in the Zscaler Admin Console.
+
+The Authentication Service user dashboard provides a comprehensive view of all users managed from Authentication Service, their authentication status, and user management activities in the Zscaler Admin Console.
+
+The dashboard provides the following benefits and enables you to:
+
+- View the total number of users managed from Authentication Service.
+- Obtain visibility into the user authentication status.
+- Track user management activities.
+- View the service entitlements assigned to users.
+
+## About the Dashboard Page
+
+On the Dashboard page (Administration > Authentication > Overview), you can do the following:
+
+1. View the overview of users. You can see:
+  - **Total Users**: The total number of users that are managed from Authentication Service.
+  - **IdP Users**: The number of registered and guest users accessing Zscaler service through Authentication Service.
+  - **Hosted Users**: The number of registered and guest users hosted on Authentication Service. To view the list of registered and guest domains, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Authentication**> **Domains**. See image.
+    - **Registered domain users**: Users whose login IDs is created using the registered organization's domain (e.g., acme.zslogin.net).
+    - **Guest domain users**: Users whose login IDs is created using [guest domains](https://help.zscaler.com/authentication-service/adding-guest-domains).
+  - **Service Entitlements**: The number of users assigned to different Zscaler services. To learn more, see [About Service Entitlements](https://help.zscaler.com/zidentity/about-service-entitlements). The **Service Entitlements** widget is visible only when the service entitlement is enabled for your tenant.
+2. Select the duration between 1 and 90 days for which you want to view the data.
+3. View the authentication status (**Success**or **Failure**) of hosted users and external IdP users. The graph depicts the total number of users that logged in to Zscaler Admin Console using a specific [authentication method](https://help.zscaler.com/authentication-service/configuring-multi-factor-authentication) along with the date and time of authentication attempt. External IdP is applicable only to Zscaler services that are not migrated to Experience Center.
+4. View the statistics for successful user management activities (**Created**, **Updated**, and **Deleted**) on a specific date and time.
+5. View the statistics for failed user management activities (**Created**, **Updated**, and **Deleted**) on a specific date and time.
+
+[Image: The Dashboard displays details about all Authentication Service users]
+
+[Image: Domains page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-authorization-grants","lastmod":"2026-12-16T06:06Z","nid":"1547215"} -->
+## About Authorization Grants
+
+- Source: https://help.zscaler.com/authentication-service/about-authorization-grants
+- Product: Authentication Service
+- Path: Authentication Service Help > OneAPI Authentication > About Authorization Grants
+- Last modified: 2026-12-16T06:06Z
+- Summary: Information about authorization grants in the Zscaler Admin Console.
+
+An authorization grant represents a user's authorization for an API client or AI agent to access [Zscaler API resources](https://automate.zscaler.com/docs/api-reference-and-guides/guides/UnderstandingOneAPI) on their behalf. Using the Authorization Code grant type, the client obtains an access token based on the user's authorization and selected administrative roles.
+
+You can view and manage authorization grants in the Zscaler Admin Console to monitor and control access to API resources.
+
+Authorization grants provide the following benefits and enable you to:
+
+- View and monitor authorization grants issued to API clients and AI agents across your organization.
+- Track the users, administrative roles, and expiration dates associated with authorization grants.
+- Administratively revoke authorization grants and stop access to Zscaler API resources.
+
+## About the Authorization Grants Page
+
+On the Authorization Grants page (Administration > API > Authorization Grants), you can do the following:
+
+1. Search for authorization grants by grant ID or user who authorized the grant.
+2. Refresh the table data.
+3. Add or remove columns from the table.
+4. View the list of authorization grants. For each grant, you can view:
+  - **API Client**: The API client or AI agent associated with the authorization grant.
+  - **Grant ID**: The unique identifier of the authorization grant.
+  - **Authorized By**: The user who authorized the API client or AI agent.
+  - **Scopes**: The administrative roles and permissions delegated to the API client or AI agent.
+  - **Authorized At**: The date and time when the authorization grant was created.
+  - **Expires At**: The date and time when the authorization grant expires.
+5. Revoke the authorization grant. To revoke the authorization grant, click **Revoke**, and in the **Revoke Grant**window, click **Revoke**. See image.
+6. Limit the number of records displayed per page. You can choose to display 10, 25, 50, or 100 entries per page.
+7. Go to a specific page or move to the next or previous page.
+
+[Image: The Authorization Grants page shows a list of authorization grants and the different actions you can take]
+
+[Image: Revoking grant]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-departments","lastmod":"2026-12-01T20:06Z","nid":"1499456"} -->
 ## About Departments
 
 - Source: https://help.zscaler.com/authentication-service/about-departments
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Departments > About Departments
-- Last modified: 2026-10-01T14:58Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information about managing departments in the Zscaler Admin Console.
 
 This article describes how to add and manage departments. When you add administrators, you can define their scope by department. Administrators can have control over a set of users in a department. An administrator can belong to only one department.
@@ -368,28 +469,75 @@ Departments provide the following benefits and enable you to:
 
 On the Departments page (Administration > Authentication > Departments), you can do the following:
 
-1. [Add a department](https://help.zscaler.com/zidentity/adding-departments).
+1. Search for a specific department.
 2. [Import departments using a CSV file](https://help.zscaler.com/zidentity/adding-departments).
-3. Refresh the page.
-4. Search for a specific department.
-5. View the list of configured departments. For each department, you can see:
+3. [Add a department](https://help.zscaler.com/zidentity/adding-departments).
+4. Refresh the page.
+5. Modify the columns displayed in the table.
+6. Delete multiple departments. This option is visible only when you select more than one department.
+7. View the list of configured departments. For each department, you can see:
   - **Name**: The name of the department.
   - **Description**: A short description about the department.
-6. Edit a department.
-7. Delete a department.
+8. Select departments to perform bulk deletion. Select more than one department to view the **Delete**option.
+9. Edit a department.
+10. Delete a department.
 
-[Image: View the list of departments]
+[Image: Departments page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-external-identity-providers","lastmod":"2026-09-30T19:47Z","nid":"1499361"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-domains","lastmod":"2026-11-25T08:23Z","nid":"1546724"} -->
+## About Domains
+
+- Source: https://help.zscaler.com/authentication-service/about-domains
+- Product: Authentication Service
+- Path: Authentication Service Help > Administration > About Domains
+- Last modified: 2026-11-25T08:23Z
+- Summary: Information on the Domains page in Authentication Service.
+
+You can view registered domains with Zscaler Authentication Service and [add guest domains](https://help.zscaler.com/authentication-service/adding-guest-domains) to allow third-party users (guest users) to access the Zscaler service.
+
+For example, if `@vibelift.com` is a registered domain and `@partnerfirm.com` is a guest domain, the user login flow is as follows:
+
+- **Registered Domain**: If a user with the `@vibelift.com` domain in their email address logs in, the Authentication Service recognizes the domain and redirects them to the identity provider (IdP) associated with that domain for authentication.
+- **Guest Domain**: If a user with the `@partnerfirm.com` domain in their email address logs in, the Authentication Service redirects them to their own company's sign-in page for authentication. On successful authentication, guest domain users can access Zscaler services shared with registered domains without requiring a VibeLift account.
+- **Arbitrary Guest Domain**: If a user with any other domain (e.g., `@dbhelper.net`) in their email address tries to log in:
+  - If the Arbitrary Guest Domain toggle is enabled, the Authentication Service allows them to authenticate through a one-time passcode (OTP) sent to their email without requiring an administrator to manually pre-register their domain first.
+  - If the Arbitrary Guest Domain toggle is disabled, the login request is immediately denied.
+
+- Registered domain users must have the Zscaler Client Connector app installed on their devices to log in.
+- Guest domains can be assigned to users who do not have Zscaler Client Connector. They log in via web browser.
+- Arbitrary Guest Domains are supported only with [Privileged Remote Access (PRA)](https://help.zscaler.com/zpa/understanding-privileged-remote-access). The Zscaler Client Connector app is not supported for these domains.
+
+The domains provide the following benefits and enable you to:
+
+- View registered domains and their associated IdPs.
+- Redirect users to the IdP or tenant based on the domain used in their login email.
+
+## About the Domains Page
+
+On the Domains page (Administration > Authentication > Domains), you can do the following:
+
+1. Click **Edit**to [add guest domains](https://help.zscaler.com/authentication-service/adding-guest-domains).
+2. Refresh the **Domains List**table to sync new data.
+3. Modify the columns displayed in the table.
+4. View registered domain list and associated IdP.
+5. View the list of guest domains.
+6. View the status of Arbitrary Guest Domains (**Enabled**or **Disabled**).
+
+[Image: Domains page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-external-identity-providers","lastmod":"2026-11-27T20:06Z","nid":"1499361"} -->
 ## About External Identity Providers
 
 - Source: https://help.zscaler.com/authentication-service/about-external-identity-providers
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > About External Identity Providers
-- Last modified: 2026-09-30T19:47Z
+- Last modified: 2026-11-27T20:06Z
 - Summary: Information about adding primary and secondary external identity providers in the Zscaler Admin Console.
 
 You can configure primary and secondary external identity providers (IdPs) in the Zscaler Admin Console based on your organization's requirements. Authentication Service redirects users to different IdPs based on the configured IdP criteria for authenticating users. Authentication Service supports both [OpenID Connect (OIDC)](https://help.zscaler.com/authentication-service/adding-openid-providers) and [Security Assertion Markup Language (SAML)](https://help.zscaler.com/authentication-service/adding-saml-identity-providers) configurations.
@@ -437,42 +585,41 @@ When an admin group from the external IdP is removed, Authentication Service han
 On the External Identities page (Administration > Authentication > External Identities), you can do the following:
 
 1. View the certificate expiration banner: If any of the SAML certificates (IdP certificate, SAML Request Signing and Decryption Certificate) are about to expire within 90 days or have already expired, then the Zscaler Admin Console displays a banner. Click the **Click here** link to manage your external IdP certificates.
-2. View the configured primary IdP. For the primary IdP, you can see: If you haven't configured a primary IdP, click **Add Primary IdP** to proceed with the IdP configuration. See image.
+2. Configure an external IdP as default.
+3. View the configured primary IdP. For the primary IdP, you can see:
   - **Name**: The IdP's name.
-  - **Type**: The type of authentication method used by the IdP.
-  - **Zscaler Admin MFA**: Whether multi-factor authentication (MFA) in Authentication Service is enabled or disabled for admins.
+  - **Protocol**: The authentication protocol used by the IdP.
+  - **Enforce Zscaler Admin MFA**: Whether multi-factor authentication (MFA) in Authentication Service is enabled or disabled for admins.
   - **Status**: Displays the following information:
     - Whether the IdP is enabled or disabled.
     - Whether the enabled IdP certificates are about to expire or have already expired. The alert icons only appear for enabled SAML certificates.
       - **Caution**icon: Appears when the certificate is about to expire. This icon first appears when the certificate is about to expire within 90 days.
       - **Red Exclamation Mark**icon: Appears when the certificate is expired.
-3. Add a secondary IdP. You must configure a primary IdP before you configure secondary IdPs.
-4. View the configured secondary IdPs. For each secondary IdP, you can see:
+4. Add a secondary IdP. You must configure a primary IdP before you configure secondary IdPs.
+5. View the configured secondary IdPs. For each secondary IdP, you can see:
   - **Name**: The IdP's name.
-  - **Type**: The type of authentication method used by the IdP.
+  - **Protocol**: The authentication protocol used by the IdP.
   - **Domain**: The domains assigned to the IdP.
-  - **Zscaler Admin MFA**: Whether MFA in Authentication Service is enabled or disabled for admins.
+  - **Enforce Zscaler Admin MFA**: Whether MFA in Authentication Service is enabled or disabled for admins.
   - **Status**: Displays the following information:
     - Whether the IdP is enabled or disabled.
     - Whether the enabled IdP certificates are about to expire or have already expired. The alert icons only appear for enabled SAML certificates.
       - **Caution**icon: Appears when the certificate is about to expire. This icon first appears when the certificate is about to expire within 90 days.
       - **Red Exclamation Mark**icon: Appears when the certificate is expired.
-5. [Edit or delete an IdP](https://help.zscaler.com/authentication-service/editing-or-deleting-items).
+6. [Edit or delete an IdP](https://help.zscaler.com/authentication-service/editing-or-deleting-items).
 
 [Image: External Identities page with configured Primary and Secondary Identity Providers]
-
-[Image: Primary Identity Provider page when it is not added]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-ip-location-groups","lastmod":"2026-09-23T07:00Z","nid":"1499141"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-ip-location-groups","lastmod":"2026-10-13T08:54Z","nid":"1499141"} -->
 ## About IP Location Groups
 
 - Source: https://help.zscaler.com/authentication-service/about-ip-location-groups
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Trusted IP Location Groups > About IP Location Groups
-- Last modified: 2026-09-23T07:00Z
+- Last modified: 2026-10-13T08:54Z
 - Summary: Information about location groups and how they are used in Authentication Service.
 
 IP location groups are multiple IP locations that are grouped together to organize source IP address ranges. If you have many locations within your organization, consider using IP location groups. These location groups can be used to configure various [sign-on policies](https://help.zscaler.com/zidentity/about-sign-on-policies) for the users.
@@ -482,35 +629,36 @@ IP Location Groups provide the following benefits and enable you to:
 - Compile multiple IP locations into one group.
 - Quickly configure and apply [sign-on policies](https://help.zscaler.com/zidentity/about-sign-on-policies) for multiple locations in one attempt.
 
-## About the IP Location Groups Page
+## About the Location Groups Page
 
-On the IP Location Groups page (Administration > Authentication > Trusted IP Location Groups), you can do the following:
+On the Location Groups page (Administration > Authentication > Trusted IP Location Groups), you can do the following:
 
-1. View a list of all IP location groups that were configured for your organization. For each location group, you can see:
+1. Search for an IP location group.
+2. [Import new IP location groups, or modify existing IP location groups, using a CSV file](https://help.zscaler.com/zidentity/importing-ip-location-groups-csv-file).
+3. [Add an IP Location Group](https://help.zscaler.com/zidentity/adding-ip-location-groups).
+4. Refresh the page.
+5. Select the columns to display in the table and click **Apply**.
+6. Bulk delete IP location groups. The **Delete**option is visible only when you select more than one location group.
+7. View a list of all IP location groups that were configured for your organization. For each location group, you can see:
   - **Name**: The name of the group.
   - **Locations**: The locations associated with the group.
   - **Description**: The description or notes for the group, if available.
-2. [Add an IP Location Group](https://help.zscaler.com/zidentity/adding-ip-location-groups).
-3. [Import new IP location groups, or modify existing IP location groups, using a CSV file](https://help.zscaler.com/zidentity/importing-ip-location-groups-csv-file).
-4. Bulk delete IP location groups. This **Actions** option is visible only when you select more than one location group.
-5. Refresh the page.
-6. Search for an IP location group.
-7. Edit a configured IP location group.
-8. Delete a configured IP location group.
-9. Select multiple IP location groups to delete them in bulk. You must select more than one IP location group to view the **Actions**option.
+8. Select multiple IP location groups to delete them in bulk. You must select more than one IP location group to view the **Delete**option.
+9. Edit a configured IP location group.
+10. Delete a configured IP location group.
 
-[Image: IP Location Groups page]
+[Image: Location Groups]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-ip-locations","lastmod":"2026-09-23T06:59Z","nid":"1499126"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-ip-locations","lastmod":"2026-10-13T08:54Z","nid":"1499126"} -->
 ## About IP Locations
 
 - Source: https://help.zscaler.com/authentication-service/about-ip-locations
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Trusted IP Locations > About IP Locations
-- Last modified: 2026-09-23T06:59Z
+- Last modified: 2026-10-13T08:54Z
 - Summary: Information about locations and how they are used in Authentication Service.
 
 An IP location refers to the geographical location associated with an IP address. These IP locations can be used to define and apply various sign-on policies.
@@ -520,50 +668,91 @@ IP locations provide the following benefits and enable you to:
 - Categorize multiple traffic egress points within your organization that access the Authentication Service.
 - Manage [sign-on policies](https://help.zscaler.com/zidentity/about-sign-on-policies) for users based on their locations.
 
-## About the IP Location Page
+## About the Locations Page
 
-On the IP Locations page (Administration > Authentication > Trusted IP Locations), you can do the following:
+On the Locations page (Administration > Authentication > Trusted IP Locations), you can do the following:
 
-1. View a list of configured IP locations. For each IP location, you can see:
+1. Search for an IP location.
+2. [Import new IP locations, or modify existing IP locations, using a CSV file](https://help.zscaler.com/zidentity/importing-ip-locations-csv-file).
+3. [Add an IP Location](https://help.zscaler.com/zidentity/adding-ip-locations).
+4. Reset your search results.
+5. Select the columns to display in the table and click **Apply**.
+6. Bulk delete IP locations. This **Delete**option is visible only when you select more than one location.
+7. View a list of configured IP locations. For each IP location, you can see:
   - **Name**: The IP location name.
   - **Country**: The country in which this IP location exists.
   - **IP Address**: The IP address of the location.
   - **Source**: The source from where the IP location is added.
-2. [Add an IP Location](https://help.zscaler.com/zidentity/adding-ip-locations).
-3. [Import new IP locations, or modify existing IP locations, using a CSV file](https://help.zscaler.com/zidentity/importing-ip-locations-csv-file).
-4. Bulk delete IP locations. This **Actions** option is visible only when you select more than one location.
-5. Reset your search results.
-6. Search for an IP location.
-7. Select IP locations to perform bulk operations on them. You must select more than one IP location to view the **Actions** option.
-8. Edit a configured IP location.
-9. Delete a configured IP location.
+8. Select IP locations to perform bulk operations on them. You must select more than one IP location to view the **Delete**option.
+9. Edit a configured IP location.
+10. Delete a configured IP location.
 
-[Image: View the IP locations]
+[Image: Locations page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-log-streaming","lastmod":"2026-09-24T01:38Z","nid":"1539480"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-linked-services","lastmod":"2026-10-21T09:19Z","nid":"1499091"} -->
+## About Linked Services
+
+- Source: https://help.zscaler.com/authentication-service/about-linked-services
+- Product: Authentication Service
+- Path: Authentication Service Help > Administration > About Linked Services
+- Last modified: 2026-10-21T09:19Z
+- Summary: How to link or unlink tenants from Authentication Service in the Zscaler Admin Console.
+
+The linked services page shows your subscribed Zscaler service tenants. If a tenant is unlinked, the users under that tenant can't access the Zscaler service via Authentication Service.
+
+Service linking provides the following benefits and enables you to:
+
+- Individually view your organization level access to the Zscaler services via the Authentication Service.
+- Get a clear idea of Authentication Service enablement status for your organizations.
+
+## About the Linked Services Page
+
+On the Linked Services page (Administration > Subscription > Linked Services), you can do the following:
+
+1. View a list of tenants. For each tenant, you can see:
+  - **Product**: The name of the Zscaler service.
+  - **Tenant ID:**The tenant ID of the Zscaler service.
+  - **Cloud Name**: The name of the Zscaler cloud on which the Zscaler service is used.
+  - **Organization Name**: The name of the tenant organization.
+  - **Authentication Service Migration Status**: The migration status of the tenant to Authentication Service.
+  - **Status**: Whether the tenant is linked or unlinked from Authentication Service.
+2. Refresh the page to sync any new data.
+3. Select the columns to display in the table and click **Apply**.
+
+[Image: Linked Services page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-log-streaming","lastmod":"2026-12-01T20:06Z","nid":"1539480"} -->
 ## About Log Streaming
 
 - Source: https://help.zscaler.com/authentication-service/about-log-streaming
 - Product: Authentication Service
 - Path: Authentication Service Help > Audit Logs > About Log Streaming
-- Last modified: 2026-09-24T01:38Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information regarding the Log Streaming page within Authentication Service.
 
 The integration of Nanolog Streaming Service (NSS) and Cloud NSS with Authentication Service enables administrators to stream authentication, admin audit, and [System for Cross-domain Identity Management (SCIM)](https://help.zscaler.com/zidentity/understanding-scim) logs to external security information and event management (SIEM) systems that are linked with Zscaler services (e.g., Internet & SaaS (ZIA)) for centralized monitoring and analysis. By enabling log streaming, you can securely export Authentication Service logs in real time, which helps to investigate security incidents, such as unauthorized access attempts, brute force attacks, or unusual login patterns.
 
-Authentication Service administrators assigned with Full permission to access the Log Streaming module can enable the log streaming option. To learn more, see [Admin Roles and Permissions](https://help.zscaler.com/zidentity/admin-roles-and-permissions). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service and some Zscaler services are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+- Authentication Service administrators assigned with Full permission to access the Log Streaming module can enable the log streaming option. To learn more, see [Admin Roles and Permissions](https://help.zscaler.com/zidentity/admin-roles-and-permissions).
+- If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service and some Zscaler services are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
 
 Log Streaming provides the following benefits and enables you to:
 
 - Monitor logs in real time.
 - Analyze large volumes of log data more efficiently with SIEM systems.
 
+## Prerequisites
+
+For log streaming, ensure that you allowlist the required IP ranges for Authentication Service. You can view the firewall requirements for your Zscaler cloud in [Zscaler Cloud Configuration Requirements](https://config.zscaler.com/zslogin.net/zidentity). You can find the name of your Zscaler cloud in the URL you use to log in to the Zscaler service. For example, if you use acme.zslogin.net to log in, view the IP ranges to allowlist for the zslogin.net cloud.
+
 ## About the Log Streaming Page
 
-On the Log Streaming (Data Explorer > Log Streaming > Authentication Service Log Streaming) page, you can do the following:
+On the Log Streaming page (Data Explorer > Log Streaming > Authentication Service Log Streaming), you can do the following:
 
 1. **Zscaler Cloud** and **Internet Access Tenant ID**: View the Internet & SaaS tenants that are linked with your organization with its unique identifier.
 2. **Authentication Service Log Streaming**: Enable to stream authentication, admin audit, and SCIM logs to the Internet & SaaS tenant. To learn more, see:
@@ -571,24 +760,23 @@ On the Log Streaming (Data Explorer > Log Streaming > Authentication Service Log
   - [Adding Cloud NSS Feeds for Authentication Logs](https://help.zscaler.com/zia/adding-cloud-nss-feeds-zidentity-logs)
   - [Adding NSS Feeds for SCIM Logs](https://help.zscaler.com/zia/adding-nss-feeds-zidentity-scim-logs)
   - [Adding Cloud NSS Feeds for SCIM Logs](https://help.zscaler.com/zia/adding-cloud-nss-feeds-zidentity-scim-logs)
+3. Modify the columns displayed in the table.
 
-[Image: The Log Streaming page shows tenant information and the option to enable Authentication Service Log Streaming]
+[Image: Log Streaming page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-service-entitlements","lastmod":"2026-09-24T04:06Z","nid":"1499241"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-service-entitlements","lastmod":"2026-12-16T21:05Z","nid":"1499241"} -->
 ## About Service Entitlements
 
 - Source: https://help.zscaler.com/authentication-service/about-service-entitlements
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Entitlements > About Service Entitlements
-- Last modified: 2026-09-24T04:06Z
+- Last modified: 2026-12-16T21:05Z
 - Summary: Information about the subscribed Zscaler services, users and user groups in the Zscaler Admin Console.
 
-The Service Entitlements page shows the list of Zscaler services that your organization is subscribed to. You can assign end users to these Zscaler services.
-
-This page is available only if your organization is provisioned with Authentication Service for end users.
+The Service Entitlements page shows the list of Zscaler services like Internet & SaaS, Private Access, Digital Experience (ZDX), Deception that your organization is subscribed to. You can assign end users to these Zscaler services.
 
 Service Entitlements provide the following benefits and enable you to:
 
@@ -600,25 +788,25 @@ Service Entitlements provide the following benefits and enable you to:
 
 On the Service Entitlements page (Administration > Subscription > End User Entitlements), you can do the following:
 
-1. View a list of subscribed Zscaler services. For each service, you can view:
+1. View a list of subscribed Zscaler services. For each service, you can view: These services no longer appear under Administration > Client Connector Entitlement, but the option to [configure a machine tunnel](https://help.zscaler.com/zscaler-client-connector/configuring-private-access-machine-tunnel-all) is under Client Connector Entitlement.
   - **Name**: The name of the Zscaler service.
   - **Cloud Name**: The Zscaler cloud name.
   - **Organization Name**: The name of your organization.
-2. [Manage table columns](https://help.zscaler.com/unified/managing-table-columns).
-3. Select a service to view or [assign users and user groups](https://help.zscaler.com/zidentity/assigning-entitlements-users-and-user-groups#service-entitlements) to that service.
+2. Select a service to view or [assign users and user groups](https://help.zscaler.com/zidentity/assigning-entitlements-users-and-user-groups#service-entitlements) to that service.
+3. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
 
 [Image: Service Entitlements page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-sign-on-policies","lastmod":"2026-09-17T20:46Z","nid":"1499066"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-sign-on-policies","lastmod":"2026-12-01T20:06Z","nid":"1499066"} -->
 ## About Sign-On Policies
 
 - Source: https://help.zscaler.com/authentication-service/about-sign-on-policies
 - Product: Authentication Service
 - Path: Authentication Service Help > Policies > About Sign-On Policies
-- Last modified: 2026-09-17T20:46Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information about the Sign-On Policy page in the Zscaler Admin Console.
 
 The Admin Sign-On Policy page displays all the sign-on rules configured for the users. The sign-on rules determine whether to allow or deny a user from accessing the Zscaler service. You can use different attributes to configure rules and apply them to the users.
@@ -637,17 +825,20 @@ Sign-on policies provide the following benefits and enable you to:
 
 On the Admin Sign-On Policy page (Administration > Authentication > Admin Sign-On Policy), you can do the following:
 
-1. [Add a sign-on rule](https://help.zscaler.com/zidentity/configuring-sign-on-policy).
-2. View a list of all configured sign-on rules. For each rule, you can see:
-  - **Rule Order**: The policy rule's order number. Sign-on rules are evaluated in ascending numerical order.
+1. Search for a specific rule.
+2. [Add a sign-on rule](https://help.zscaler.com/zidentity/configuring-sign-on-policy).
+3. Refresh the page.
+4. Modify the columns displayed in the table.
+5. View a list of all configured sign-on rules. For each rule, you can see:
   - **Rule Name**: The name of the rule.
+  - **Rule Order**: The policy rule's order number. Sign-on rules are evaluated in ascending numerical order.
   - **Criteria**: The criteria that triggers the rule.
   - **Rule Action**: The action (Allow or Deny) taken when a rule is triggered. Authentication Service follows the Allow rule by default, so unless a Deny rule is created, it implicitly allows everything.
   - **Rule Status**: The status (Enabled or Disabled) of the rule.
   - **Description**: The description of the rule, if available.
-3. Edit a sign-on rule.
-4. Delete a sign-on rule.
-5. Enable or disable a sign-on rule.
+6. Edit a sign-on rule.
+7. Enable or disable a sign-on rule.
+8. Delete a sign-on rule.
 
 [Image: Admin Sign-On Policy page]
 <!-- /ZS-ARTICLE -->
@@ -659,7 +850,7 @@ On the Admin Sign-On Policy page (Administration > Authentication > Admin Sign-O
 
 - Source: https://help.zscaler.com/authentication-service/about-token-validators
 - Product: Authentication Service
-- Path: Authentication Service Help > Integration > Token Validators > About Token Validators
+- Path: Authentication Service Help > Token Validators > About Token Validators
 - Last modified: 2026-09-30T19:08Z
 - Summary: Information about token validators for OneAPI in the Zscaler Admin Console.
 
@@ -697,13 +888,13 @@ On the Token Validators page (Administration > Authentication > Token Validators
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-user-groups","lastmod":"2026-09-23T01:27Z","nid":"1499111"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-user-groups","lastmod":"2026-12-16T19:36Z","nid":"1499111"} -->
 ## About User Groups
 
 - Source: https://help.zscaler.com/authentication-service/about-user-groups
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > User Groups > About User Groups
-- Last modified: 2026-09-23T01:27Z
+- Last modified: 2026-12-16T19:36Z
 - Summary: Information on the User Groups page and its features in Authentication Service.
 
 Group is a logical entity that includes several users. Creating user groups helps in assigning multiple users to the Zscaler services quickly. You can create user groups to categorize users for various services and assign these user groups to administrative entitlements, service entitlements, admin roles, etc. You can create custom groups and use the predefined groups for a set of users.
@@ -729,34 +920,34 @@ A user can be part of up to 1,000 groups. You must have similar limits on the re
 
 On the User Groups page (Administration > Authentication > User Groups), you can do the following:
 
-1. Click the **Filter**icon to display the search options. You can search for a group by group name or username.
-2. Reset the page to the default view.
-3. [Import new user group, or modify existing user group, using a CSV file](https://help.zscaler.com/zidentity/importing-group-details-csv-file).
-4. [Add a user group](https://help.zscaler.com/zidentity/adding-user-groups).
-5. Modify the columns displayed in the table.
-6. Bulk delete user groups. This option is visible only when you select more than one user group.
-7. View a list of configured user groups. For each user group, you can see:
-  - **Name**: The name of the user group.
+1. Search for users or groups.
+2. [Import new user group, or modify existing user group, using a CSV file](https://help.zscaler.com/zidentity/importing-group-details-csv-file).
+3. [Add a user group](https://help.zscaler.com/zidentity/adding-user-groups).
+4. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
+5. View a list of configured user groups. For each user group, you can see:
+  - **Name**: The name of the user group. Click to view the group details, update the group information, assing users, or delete a group. See image.
   - **Users**: The number of users in a group.
   - **Description**: A short description about the user group.
-8. Select groups to perform bulk deletions. Select more than one user group to view the **Delete**option.
-9. Edit or delete a group. You cannot edit or delete predefined groups.
-10. View the predefined group details. Click the **Users**tab to view a list of users in a group. See image.
+6. Select multiple groups to delete them simultaneously. See image.
+7. Edit the group details.
+8. Delete a group. You cannot edit or delete predefined groups.
 
-[Image: User Groups page with annotations on the different buttons and fields used to add, edit, and search for user groups]
+[Image: View the list of user groups]
 
-[Image: Viewing Predefined Group Details]
+[Image: View the group information]
+
+[Image: Select multiple groups to delete them]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/about-users","lastmod":"2026-09-23T01:26Z","nid":"1499096"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/about-users","lastmod":"2026-12-16T20:18Z","nid":"1499096"} -->
 ## About Users
 
 - Source: https://help.zscaler.com/authentication-service/about-users
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Users > About Users
-- Last modified: 2026-09-23T01:26Z
+- Last modified: 2026-12-16T20:18Z
 - Summary: Information on the Users page and its features in Authentication Service.
 
 You can add users to Authentication Service by creating them [locally within Authentication Service](https://help.zscaler.com/zidentity/adding-users) or via an [external identity provider (IdP) provider](https://help.zscaler.com/zidentity/about-external-identity-providers). In addition, you can assign them [admin entitlements](https://help.zscaler.com/zidentity/about-administrative-entitlements) to make them administrators for a Zscaler service (e.g., Internet & SaaS (ZIA), Private Access (ZPA)) or you can assign them [service entitlements](https://help.zscaler.com/zidentity/about-service-entitlements) so they are able to authenticate to a Zscaler service as an end user.
@@ -774,84 +965,34 @@ Managing users provides the following benefits and enables you to:
 
 On the Users page (Administration > Authentication > Users), you can do the following:
 
-1. Click the **Filter**icon to display the search options. You can search for a user by username or group name.
-2. Reset the page to the default view.
-3. [Import new users, or modify existing users, using a CSV file](https://help.zscaler.com/zidentity/importing-user-details-csv-file).
-4. [Add a user](https://help.zscaler.com/zidentity/adding-users).
-5. Modify the columns displayed in the table.
-6. Reset the password for multiple users. This option is visible only when you select more than one user.
-7. Perform a bulk action on the users, like activate, deactivate, or delete them. This option is visible only when you select more than one user.
-8. View a list of configured users. For each user, you can see:
+1. Search for users and groups.
+2. [Import new users, or modify existing users, using a CSV file](https://help.zscaler.com/zidentity/importing-user-details-csv-file).
+3. [Add a user](https://help.zscaler.com/zidentity/adding-users).
+4. [Modify the columns displayed in the table](https://help.zscaler.com/unified/using-tables).
+5. View a list of configured users. For each user, you can see:
   - **Name**: The user's display name, which is visible throughout the Zscaler Admin Console.
   - **Login ID**: The user's login ID.
   - **Groups**: The number of groups that a user is assigned to.
   - **Status**: The status of the user (**Active**or **Inactive**).
-9. Select users to perform bulk operations on them. You must select more than one user to view the bulk actions.
-10. Edit or delete the user details.
-11. Click the icon and activate or deactivate the user.
+6. Select multiple users to either reset their password, activate, deactivate, or delete users. See image.
+7. Edit the user details.
+8. Delete a user.
+9. Activate or deactivate a user.
 
-[Image: Users page annotated with various options]
+[Image: View the list of users]
+
+[Image: Select multiple users to perform bulk action]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/adding-api-client","lastmod":"2026-09-28T08:21Z","nid":"1503771"} -->
-## Adding an API Client
-
-- Source: https://help.zscaler.com/authentication-service/adding-api-client
-- Product: Authentication Service
-- Path: Authentication Service Help > Integration > OneAPI Authentication > Adding an API Client
-- Last modified: 2026-09-28T08:21Z
-- Summary: How to add Zscaler OneAPI clients to Zscaler Admin Console.
-
-Any application or service that wants to access the [Zscaler API resources](https://automate.zscaler.com/docs/api-reference-and-guides/guides/UnderstandingOneAPI) must have an [API client](https://help.zscaler.com/zidentity/about-api-clients) created and provisioned in the Zscaler Admin Console. When an API client sends an authentication request, Authentication Service verifies the client secret or assertion depending on the authentication mechanism and issues an access token. The API client uses this access token to request access to the required API resources. Authentication Service supports the [OAuth 2.0 Client Credentials Grant type](https://oauth.net/2/grant-types/) to authorize the API clients.
-
-Authentication Service administrators assigned with Full permission to access the API Clients and API Resources modules can configure API clients in the Zscaler Admin Console. To learn more, see [Admin Roles and Permissions](https://help.zscaler.com/zidentity/admin-roles-and-permissions). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service and some Zscaler services are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
-
-To add an API client:
-
-1. Go to **Administration > API > API Clients**.
-2. Click **Add API Client**.
-3. In the **Add API Client** drawer, the **Client**tab is selected by default. Enter the following details:
-  - **Client Information**:
-    - **Name**: Enter a name to identify the API client.
-    - **Description**: Enter a brief description that indicates the purpose of the API client (e.g., a software application or a script that is using this name to interact with OneAPI).
-    - **Status**: Enable the status. This allows the API client to authenticate and use the API resources. When the status is disabled, the API client cannot get the access tokens issued by Authentication Service.
-    - **Access Token Validity**: The validity of the access token that is used to access the API resource. Enter the time in minutes. The minimum and maximum validity periods are 1 minute and 24 hours, respectively.
-  - **Client Authentication**: Configure any of the following supported authentication methods: JSON Web Key (JWK) specification, certificates and public keys, or Secret. You also need to set up the same authentication method in your application. For example, if you configure JWK in the Zscaler Admin Console, your application should sign and verify the JSON Web Token (JWT) with the same key when sent for authentication. To learn more, see [Getting Started](https://automate.zscaler.com/docs/getting-started/getting-started). See image.
-    - **Client JWKs URL**: Enter the **Client JWK**URL where the key must be obtained for verification. JWT is a URL-safe token used to securely transmit data between applications. A JWK URL hosts a set of public keys in JSON format, which is used by the API server to verify the signatures of JWT issued by the API client. See image.
-    - **Certificates/Public Keys**: Upload a .pem file that contains the public key. Authentication Service reads the public key and verifies the authentication. See image.
-    - **Secret**: Click **Add**. A key is auto-generated and displayed along with the validity period. This key is generated once, and it cannot be updated. The minimum duration is 30 days and the maximum duration is 365 days. Ensure to copy the secret key and save it in your local folder as it is not going to be displayed again. You can add a maximum of two client secrets. If you add a third one, the new value replaces the most recent client secret. So, at any point in time, there are only two client secrets. See image.
-4. Click the **Resources** tab. You can see the APIs for Zscaler services that are linked to your tenant along with the role (scope). Scope refers to the permission that limits the access to specific API resources. See image. Before creating an API client, you must add an API role in the respective Zscaler service (e.g. Internet & SaaS, Private Access). These API roles are synced to Authentication Service and are displayed on the **Add API Client**page. If you do not configure the API roles, an error message is displayed when you try to assign the resources to the API client. To learn more, see [Understanding OneAPI](https://automate.zscaler.com/docs/api-reference-and-guides/guides/UnderstandingOneAPI).
-5. Select the required API resources that the API client can access. You can select only one API resource for each Zscaler service and depending on the scope that is assigned.
-6. Click **Save**. When you save the API client details, Authentication Service auto-generates a client ID and it is displayed on the **API Clients** page.
-7. Copy the Client ID and save it, as you need to provide the Client ID along with the token or secret to make the API call.
-  - You can also copy the client ID from the **Edit API Client** drawer.
-    1. On the **API Clients** page, click the **Edit** icon for the newly configured API client.
-    2. In the **Edit API Client** drawer, copy the Client ID and save it in your local folder. See image.
-
-[Image: Configure the API client]
-
-[Image: Upload a certificate or public key]
-
-[Image: Add the client JWK URL]
-
-[Image: Set up the client secret and validity period]
-
-[Image: Scopes mapped to the roles in individual services]
-
-[Image: Edit the API client configuration]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/authentication-service/adding-api-client-access-policy-rule","lastmod":"2026-09-28T08:25Z","nid":"1531919"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/adding-api-client-access-policy-rule","lastmod":"2026-12-11T06:06Z","nid":"1531919"} -->
 ## Adding API Client Access Policy Rule
 
 - Source: https://help.zscaler.com/authentication-service/adding-api-client-access-policy-rule
 - Product: Authentication Service
-- Path: Authentication Service Help > Integration > OneAPI Authentication > Adding API Client Access Policy Rule
-- Last modified: 2026-09-28T08:25Z
+- Path: Authentication Service Help > OneAPI Authentication > Adding API Client Access Policy Rule
+- Last modified: 2026-12-11T06:06Z
 - Summary: How to add API client access policy rules in the Zscaler Admin Console.
 
 You can add an API client access policy rule by defining the API resources that API clients can access within a set time frame. An API client can be assigned to only one policy rule at a time.
@@ -861,8 +1002,9 @@ Authentication Service administrators assigned with Full permission to access th
 To add an API client access policy rule:
 
 1. Go to **Administration** > **API** > **API Client Access Policy.**
-2. On the **API Client Access Policy** page, click **+Policy Rule.**
-3. On the **Add Policy Rule**page**,** use the query builder to define the policy rule: See image.
+2. On the **API Client Access Policy** page, click **Add Policy Rule.** The **Add Policy Rule**page appears.
+3. In the **Basic Information**section, add a **Rule Name** and click **Next**. See image.
+4. In the**Define Criteria**section**,** use the query builder to define the policy rule: See image.
   - **Criteria (if)**: Define the criteria:
     - Select **Any**from the drop-down menu to apply either **Time**or **Resources**criteria or select **All**to apply both (**Time**and **Resources**) criteria. This option appears only if both the repeating behavior in the **Time**criteria and the resources scope in the **Resources**criteria are selected.
     - **Time**:
@@ -873,31 +1015,123 @@ To add an API client access policy rule:
     - **Resources**: Click the **Delete**icon to reset the expression, if required.
       - Select the API resources that determine the permissions (scope) the API client has to access the API resources of each Zscaler service. To learn more, see [Viewing API Resources](https://help.zscaler.com/zidentity/viewing-api-resources).
     - **Expression**: The expression appears as you build the query.
+    - **Source IP**: Select the operator (Is In or Is Not In) and then select the trusted IP locations and IP location groups from the drop-down menu, as required. The drop-down menu displays only the IP addresses, Classless Inter-Domain Routing (CIDR) ranges, and location groups that are already configured under [trusted IP locations](https://help.zscaler.com/authentication-service/adding-ip-locations) and [trusted IP location groups](https://help.zscaler.com/authentication-service/adding-ip-location-groups) in the Zscaler Admin Console. You cannot enter new IP addresses or CIDRs directly within the policy rule. Configure this criteria to accept requests that originate from approved IP addresses or CIDR ranges and restrict specific IP addresses. An IP address is considered a match when the source IP address in the API client request exactly matches a configured IP address or is within a configured CIDR range.
   - **Rule Action (then)**: Apply the required action (**Allow**or **Block**) to the policy rule you defined in the previous step.
-4. Click **Next**.
-5. On the **Assign API Clients** page, select the list of API clients to which this policy rule must be applied. See image.
-6. Click **Next**.
-7. On the **Summary**tab: See image.
+5. Click **Next**.
+6. In the **Assign API Clients** section, select the list of API clients to which this policy rule must be applied. See image.
+7. Click **Next**.
+8. In the **Summary**section: See image.
   - Review the information.
   - Enter the name of the rule.
-8. Click **Save**to create the API client access policy rule.
+9. Click **Save**to create the API client access policy rule.
 
-[Image: Define criteria for the policy using the query builder.]
+[Image: Basic Information section]
 
-[Image: Select the API clients to assign to the policy rule on Assign API Clients page.]
+[Image: Define criteria for the policy using the query builder]
 
-[Image: Review the API Client Access Policy rule information on the Summary page.]
+[Image: Select the API clients to assign to the policy rule in the Assign API Clients section]
+
+[Image: Review the API Client Access Policy rule information in the Summary section]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/adding-authentication-service-admin-roles","lastmod":"2026-09-29T03:35Z","nid":"1499261"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/adding-api-client-or-ai-agent","lastmod":"2026-12-10T06:06Z","nid":"1503771"} -->
+## Adding an API Client or AI Agent
+
+- Source: https://help.zscaler.com/authentication-service/adding-api-client-or-ai-agent
+- Product: Authentication Service
+- Path: Authentication Service Help > OneAPI Authentication > Adding an API Client or AI Agent
+- Last modified: 2026-12-10T06:06Z
+- Summary: How to add Zscaler OneAPI clients to Zscaler Admin Console.
+
+Applications, services, and AI agents that need to access [Zscaler API resources](https://automate.zscaler.com/docs/api-reference-and-guides/guides/UnderstandingOneAPI) must be provisioned in the Zscaler Admin Console. When a client requests authorization, Authentication Service validates the request and issues an access token. The API client or AI agent uses this access token to request access to the required API resources.
+
+Authentication Service supports the OAuth Client Credentials and Authorization Code [grant types](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/). The Client Credentials grant type enables applications and services to access API resources without user interaction, while the Authorization Code grant type to enable applications and AI agents to access API resources on behalf of authenticated users.
+
+You can manually configure an API client or select a predefined AI client, such as ChatGPT or Claude.
+
+Authentication Service admins assigned with Full permission to access the API Clients and API Resources modules can configure API clients in the Zscaler Admin Console. To learn more, see [Admin Roles and Permissions](https://help.zscaler.com/authentication-service/admin-roles-and-permissions). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service and some Zscaler services are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+
+To add an API client or a predefined AI client:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration > API > API Clients**. See image.
+2. Click **Add API Client**and select an option (**New Client**,**Claude**,or **ChatGPT**), and configure the API client or AI agent:
+  - New API Client
+  - Predefined AI Agents: Claude or ChatGPT
+
+1. On the **Add API Client** page, the **Client**tab is selected by default. Enter the following details:
+  - In the **Client Information**section:
+    - **Name**: Enter a name to identify the API client.
+    - **Description**: Enter a brief description that indicates the purpose of the API client (e.g., a software application or a script that is using this name to interact with OneAPI).
+    - **Status**: Enable the status. This allows the API client to authenticate and use the API resources. When the status is disabled, the API client cannot get the access tokens issued by Authentication Service.
+    - **Access Token Validity (in minutes)**: The validity of the access token that is used to access the API resource. Enter the time in minutes. The minimum and maximum validity periods are 1 minute and 24 hours, respectively.
+  - In the **Grant Types**section, select one of the following grant types:
+    - **Client Credentials**: Enables applications and services to access Zscaler APIs without user interaction.
+    - **Authorization Code**: Enables applications and AI agents to access Zscaler APIs on behalf of authenticated users using the Authorization Code flow with PKCE. If you select **Authorization Code**, configure the following additional settings:
+      - **Redirect URIs**: Enter one or more redirect URIs, separated by commas, and click **Add**. These URIs specify where users are redirected after authorization.
+      - **Grant Lifetime (in days)**: Enter the number of days for which the authorization grant remains valid. The default and maximum duration is 365 days.
+  - In the **Client Authentication**section, configure any of the following supported authentication methods: JSON Web Key (JWK) specification, certificates and public keys, Secret, or None. You also need to set up the same authentication method in your application. For example, if you configure JWK in the Zscaler Admin Console, your application should sign and verify the JSON Web Token (JWT) with the same key when sent for authentication. To learn more, see [Getting Started](https://automate.zscaler.com/docs/getting-started/getting-started). See image.
+    - **Client JWKs URL**: Enter the **Client JWK**URL where the key must be obtained for verification. JWT is a URL-safe token used to securely transmit data between applications. A JWK URL hosts a set of public keys in JSON format, which is used by the API server to verify the signatures of JWT issued by the API client. See image.
+    - **Certificates/Public Keys**: Upload a PEM file that contains the public key. Authentication Service reads the public key and verifies the authentication. See image.
+    - **Secret**: Click **Add**. A key is auto-generated and displayed along with the validity period. This key is generated once, and it cannot be updated. The minimum duration is 30 days and the maximum duration is 365 days. Ensure to copy the secret key and save it in your local folder as it is not going to be displayed again. You can add a maximum of two client secrets. If you add a third one, the new value replaces the most recent client secret. So, at any point in time, there are only two client secrets. See image.
+    - **None**: Select this option for public clients that do not use client credentials for authentication. This option is available when you select the **Authorization Code**grant type.
+2. On the **Resources** tab: You can see the APIs for Zscaler services that are linked to your tenant along with the role (scope). Scope refers to the permission that limits the access to specific API resources. See image. Before creating an API client, you must add an API role in the respective Zscaler service (e.g. Internet & SaaS, Private Access). These API roles are synced to Authentication Service and are displayed on the **Add API Client**page. If you do not configure the API roles, an error message is displayed when you try to assign the resources to the API client. To learn more, see [Understanding OneAPI](https://automate.zscaler.com/docs/api-reference-and-guides/guides/UnderstandingOneAPI). Select the required API resources that the API client can access. You can select only one API resource for each Zscaler service and depending on the scope that is assigned.
+3. On the **Ownership**tab: See image.
+  1. **Client Owner**: Enter the name of the person responsible for the API client.
+  2. **Client Team**: Enter the name of the team responsible for managing the API client.
+4. Click **Save**. If you did not specify a client ID, Authentication Service automatically generates one. The client ID is displayed on the **API Clients and AI Agents** page.
+5. Copy the client ID and save it, as you need to provide the client ID along with the token or secret to make the API call. You can also copy the client ID from the **Edit API Client** drawer:
+  1. On the **API Clients** page, click the **Edit** icon for the newly configured API client.
+  2. In the **Edit API Client** drawer, copy the client ID and save it in your local folder. See image.
+
+1. On the **Add API Client** page, the **Client**tab is selected by default. Enter the following details: See image.
+  - In the **Client Information**section:
+    - **Name**: Displays the name of the selected AI agent (Claude or ChatGPT). You can modify it as required.
+    - **Description**: Enter a brief description of the AI agent.
+    - **Client ID**: Displays the predefined client ID corresponding to the selected AI agent's metadata URL.
+    - **Status**: Enable this option to allow the AI agent to access API resources.
+    - **Access Token Validity (in minutes)**: Enter the validity of the access token in minutes.
+    - **Client Identity Metadata**: Enabled by default to retrieve client configuration dynamically from the metadata document.
+    - **Grant Types**: Displays the grant type retrieved from the client's metadata document. By default, the Authorization Code grant type is selected and it is not editable. If you want to use the Client Credentials grant type, you must disable the **Client Identity Metadata**option.
+    - **Redirect URIs**: Displays the redirect URIs retrieved from the metadata document.
+    - **Grant Lifetime (in days)**: Enter the duration for which the authorization grant remains valid. The supported range is 1–365 days, with a default of 365 days.
+  - For predefined AI agents using the Authorization Code grant type, users grant a subset of their assigned administrative permissions during authorization. You do not need to configure API resources or scopes manually.
+2. On the **Ownership** tab: See image.
+  - **Client Owner**: Enter the name of the person responsible for the API client.
+  - **Client Team**: Enter the name of the team responsible for managing the API client.
+3. Click **Save**. The predefined AI agent is added to the **API Clients and AI Agents**page.
+
+[Image: API Clients and AI Agents page]
+
+[Image: Configure the API client]
+
+[Image: Upload a certificate or public key]
+
+[Image: Add the client JWK URL]
+
+[Image: Adding a client secret]
+
+[Image: Scopes mapped to the roles in individual services]
+
+[Image: Adding ownership details]
+
+[Image: Edit the API client configuration]
+
+[Image: Adding a predefined AI agent for API access]
+
+[Image: Adding ownership details]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/authentication-service/adding-authentication-service-admin-roles","lastmod":"2026-10-14T11:31Z","nid":"1499261"} -->
 ## Adding Authentication Service Admin Roles
 
 - Source: https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Admins and Roles > Adding Authentication Service Admin Roles
-- Last modified: 2026-09-29T03:35Z
+- Last modified: 2026-10-14T11:31Z
 - Summary: How to assign users with admin roles and permissions to manage tasks in the Zscaler Admin Console.
 
 This article describes how to assign roles and permissions to admins who manage the Zscaler Admin Console. These admins can manage users and entitlements on the assigned Zscaler services.
@@ -917,6 +1151,7 @@ To assign admin roles:
 3. In the **Add Role**drawer: See image.
   - **Name**: Enter a namefor the admin role.
   - **Description (optional)**: Enter a description for the role.
+  - **Comment (optional)**: Enter a comment for the role.
   - Select one of the following access levels for each of the modules in the Zscaler Admin Console:
     - **Full**: Allows admins full access to the module.
     - **View Only**: Allows admins to only view the details.
@@ -936,14 +1171,14 @@ To assign admin roles:
     - Audit Logs
     - Roles
     - Guest Domains
-    - Remote Assistance
     - Branding
     - API Clients & Resources
     - Executive Insights
     - Token Validator
+    - Log Streaming
 4. Click **Save**. The role is successfully added and displayed on the Roles page.
 
-[Image: Add Role page with the list of roles and permissions in ZIdentity.]
+[Image: Add Role page with the list of roles and permissions]
 
 Set the access level to **Administration**> **Authentication**> **Admin Sign-On Policy**.
 
@@ -1026,8 +1261,6 @@ When configuring an Authentication Service role, an admin can only set the permi
 
 Set the access level to **Full**, **View Only**, or **None**.
 
-Set the access level to **Full** or **None**.
-
 Set the access level to **Administration**> **Administration**> **Branding**.
 
 Set the access level to **Administration**> **API**> **API Clients**and **Administration**> **API**> **API Resources**.
@@ -1035,17 +1268,19 @@ Set the access level to **Administration**> **API**> **API Clients**and **Admini
 The Executive Insights role is assigned to the leadership team (chief executive officer (CEO), chief operating officer (COO), chief financial officer (CFO), etc.) in your organization, allowing them to access the [Executive Insights app](https://help.zscaler.com/zia/accessing-and-using-executive-insights-app).
 
 Set the access level to **Administration**> **Authentication**> **Token Validators**.
+
+Set the access level to **Data Explorer**> **Log Streaming**> **Authentication Service Log Streaming**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/adding-departments","lastmod":"2026-10-01T15:17Z","nid":"1499356"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/adding-departments","lastmod":"2026-12-01T20:06Z","nid":"1499356"} -->
 ## Adding Departments
 
 - Source: https://help.zscaler.com/authentication-service/adding-departments
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Departments > Adding Departments
-- Last modified: 2026-10-01T15:17Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to add departments to Authentication Service.
 
 You can add [departments](https://help.zscaler.com/zidentity/about-departments) in the Zscaler Admin Console and assign the specific department to users. A user can belong to only one department.You can manually add each department or upload a CSV file that contains a list of departments.
@@ -1070,36 +1305,34 @@ You can import up to 1,000 departments using a CSV file. If you want to add mult
 To import new departments or modify existing departments, using a CSV file:
 
 1. Go to **Administration** > **Authentication**> **Departments**.
-2. Click **Import CSV**. See image. The **Import Department** window appears.
-3. In the **Import Department** window, click **Download Sample** to download a sample CSV template. See image.
+2. Click **Import CSV**. See image. The **Import Department** drawer appears.
+3. In the **Import Department** drawer, click **Download Sample** to download a sample CSV template. See image.
 4. Enter the department details in the CSV file.
-5. When you have the CSV file in the correct format, in the **Import Department** window, click **Browse File**.
+5. When you have the CSV file in the correct format, in the **Import Department** drawer, click the **Upload icon**.
 6. Locate the CSV file in your local folder, then click **Open**.
 7. Click **Override Existing Entries** if you want to replace the existing list of departments with those specified in the CSV file.
 8. Click **Import**.
-9. After the CSV file is successfully imported, the **Import Department**window appears, showing the total number of records that are added. See image.
+9. After the CSV file is successfully imported, the **Import Department**window appears, showing the total number of records that are added.
 10. Check the details, then click **Close**. The newly added departments are displayed on the **Departments** page.
 
-[Image: Add the department details]
+[Image: Add Department drawer]
 
-[Image: Clicking Add Department button]
+[Image: Add Department button]
 
-[Image: Clicking Import CSV button]
+[Image: Import CSV button]
 
-[Image: The Import Department window]
-
-[Image: Imported Department details]
+[Image: Import Department drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/adding-guest-domains","lastmod":"2026-09-30T19:10Z","nid":"1499281"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/adding-guest-domains","lastmod":"2026-11-18T08:36Z","nid":"1499281"} -->
 ## Adding Guest Domains
 
 - Source: https://help.zscaler.com/authentication-service/adding-guest-domains
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Adding Guest Domains
-- Last modified: 2026-09-30T19:10Z
+- Last modified: 2026-11-18T08:36Z
 - Summary: How to add additional guest domains in the Zscaler Admin Console.
 
 You can add a list of guest domains to allow third-party users (guest users) to access the Zscaler service. Arbitrary guest domains allow you to enable guest users to access the Zscaler service from any domain. You can add users as guests and assign them with specific permissions to access these guest domains.
@@ -1109,26 +1342,31 @@ You can assign guest domains to only those guest users who do not have Zscaler C
 To add a guest domain:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** >**Authentication**> **Domains.**
-2. On the **Domains**page: See image.
-  - **Guest Domain**: Enter the domain name and then click **Add**.
-  - **Arbitrary Guest Domains**: (optional) Enable to allow third-party users to authenticate using any domain even if it is not added to the list of guest domains. Arbitrary Guest Domains are supported only with [Privileged Remote Access (PRA)](https://help.zscaler.com/zpa/understanding-privileged-remote-access).
-3. Click **Save**.
+2. On the **Domains**page, click **Edit**. See image.
+3. In the **Guest Domains Settings**section: See image.
+  1. **Arbitrary Guest Domains**: Enable to allow third-party users to authenticate using any domain even if it is not added to the list of guest domains. Arbitrary Guest Domains are supported only with [Privileged Remote Access (PRA)](https://help.zscaler.com/zpa/understanding-privileged-remote-access).
+  2. **Guest Domains**: Enter the domain name and click **Add**. The domain is added to the table.
+  3. Repeat the process as necessary.
+  4. (Optional) Click the **Delete**icon to remove the domain.
+  5. Click **Save**.
 4. After you add the guest domains:
   - Add the third-party users to the Zscaler Admin Console. To learn more, see [Adding Users](https://help.zscaler.com/zidentity/adding-users).
   - [Add these guest domains to the required identity provider (IdP)](https://help.zscaler.com/zidentity/adding-saml-identity-providers), so the third-party users can authenticate using single sign-on (SSO) and access the guest domains.
 
-[Image: Domains page displaying the list of available domains]
+[Image: Domains page]
+
+[Image: Edit Domain page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/adding-ip-location-groups","lastmod":"2026-09-23T07:00Z","nid":"1499146"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/adding-ip-location-groups","lastmod":"2026-10-13T09:03Z","nid":"1499146"} -->
 ## Adding IP Location Groups
 
 - Source: https://help.zscaler.com/authentication-service/adding-ip-location-groups
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Trusted IP Location Groups > Adding IP Location Groups
-- Last modified: 2026-09-23T07:00Z
+- Last modified: 2026-10-13T09:03Z
 - Summary: How to add IP location groups in the Zscaler Admin Console.
 
 This article describes how to add IP location groups. You can add up to 4,096 IP location groups. You can also use a [CSV file to import multiple location groups](https://help.zscaler.com/zidentity/importing-ip-location-groups-csv-file).
@@ -1136,27 +1374,27 @@ This article describes how to add IP location groups. You can add up to 4,096 IP
 To add a location group:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration > Authentication > Trusted IP Location Groups**.
-2. On the **IP Location Groups** page, click **Add Location Group**. See image. The **Add Location Group** drawer appears.
+2. On the **Location Groups** page, click **Add Location Group**. See image. The **Add Location Group** drawer appears.
 3. In the **Add Location Group** drawer: See image.
   - **Name**: Enter a name for the location group.
-  - **Locations**: Select the locations that you want to assign to this group. Click the checkbox against the location to add them to the group. Click the **X**icon to remove a location or **Clear All** at any time. You can add up to 2,048 locations.
   - **Description**: Enter a description or notes for the location group.
+  - **Locations**: Select the locations that you want to assign to this group. Click the checkbox against the location to add them to the group. Click the **X**icon to remove a location or **Clear All** at any time. You can add up to 2,048 locations.
 4. Click **Save**.
 
-[Image: Add a location group]
+[Image: Add Location Group page]
 
-[Image: Click the Add Location Group button to add a location group]
+[Image: Add Location Group button on the Location Groups page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/adding-ip-locations","lastmod":"2026-09-23T07:00Z","nid":"1499131"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/adding-ip-locations","lastmod":"2026-10-13T08:29Z","nid":"1499131"} -->
 ## Adding IP Locations
 
 - Source: https://help.zscaler.com/authentication-service/adding-ip-locations
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Trusted IP Locations > Adding IP Locations
-- Last modified: 2026-09-23T07:00Z
+- Last modified: 2026-10-13T08:29Z
 - Summary: How to add locations in the Authentication Service.
 
 This article describes how to add a single IP location. You can add up to 65,536 IP locations. You can also use a [CSV file to import multiple locations](https://help.zscaler.com/zidentity/importing-ip-locations-csv-file).
@@ -1164,28 +1402,30 @@ This article describes how to add a single IP location. You can add up to 65,536
 To add a location:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration > Authentication > Trusted IP Locations**.
-2. On the **IP Locations** page, click **Add Location**. See image. The **Add Location** drawer appears.
+2. On the **Locations** page, click **Add Location**. See image. The **Add Location** drawer appears.
 3. In the **Add Location** drawer: See image.
   - **Name**: Enter a name for the location.
   - **Country**: Select the country of the IP location.
   - **IP Address**: Enter the IP address. You can add up to 2,048 IP addresses in this field.
 4. Click **Save**.
 
-[Image: Add an IP location]
+[Image: Add Locations page]
 
-[Image: Add Location button on IP Locations page]
+[Image: Add Locations button on the Locations page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/adding-openid-providers","lastmod":"2026-09-30T19:47Z","nid":"1499216"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/adding-openid-providers","lastmod":"2026-11-13T20:06Z","nid":"1499216"} -->
 ## Adding OpenID Providers
 
 - Source: https://help.zscaler.com/authentication-service/adding-openid-providers
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > Adding OpenID Providers
-- Last modified: 2026-09-30T19:47Z
+- Last modified: 2026-11-13T20:06Z
 - Summary: Information about how to add an OpenID provider in the Zscaler Admin Console.
+
+[Watch a video about Adding OpenID Providers.](https://fast.wistia.net/embed/iframe/yt3iry6yvi)
 
 OpenID Connect (OIDC) is a single sign-on protocol much like SAML, which is used to authenticate users at an OpenID Provider (OP) and to assert their authenticated identities to Relying Parties (RP).
 
@@ -1194,32 +1434,32 @@ This article describes how to add an OpenID Provider. You can add a primary OP o
 To add an OP (primary or secondary):
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click **Add Primary IdP** if you want to configure an external IdP as your primary IdP or **Add Secondary IdP** if you want to configure an external IdP as a secondary IdP. The **Add Primary Identity Provider** or **Add Secondary Identity Provider** drawer appears. You can add a secondary IdP only if a primary IdP is already configured.
-3. In the **Add Primary Identity Provider** or **Add Secondary Identity Provider** drawer, on the **Basic**tab, add the following details: See image.
+2. Click **Add**in the **Primary Identity Provider**or **Secondary Identity Providers**section. The **Add External Identity**page appears. You can add a secondary IdP only if a primary IdP is already configured.
+3. On the **Add External Identity**page, go to the **Basic Configurations**tab, and add the following details: See image.
   - **Name**: Enter a name for the OP.
   - **Status**: Enable or disable the OP.
   - **Identity Vendor**: Select the OP.
-  - **Protocol**: Select **OIDC**.
+  - **Domains**: Select the domain for which the OP is responsible for authenticating the users. This allows the Zscaler service to display the correct OP to authenticate an incoming user.
+  - **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler MFA for Admins**option is disabled.
+  - **Authentication Protocol**: Select **OIDC**.
   - **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC** option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.; To learn more about supported attributes and their expected value formats (such as email address), refer to the product documentation of the respective IdPs.
-  - **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler Admin MFA**option is disabled.
-  - **Domain**: Select the domain for which the OP is responsible for authenticating the users. This allows the Zscaler service to display the correct OP to authenticate an incoming user.
   - **Input Method**: Select one of the following input methods to procure the information required for the OIDC configuration. You can get the required information from the OP: Metadata URL; Enter Manually
   - **Redirect URI**: Copy the URI. You need this URI when configuring Authentication Service as the RP in the OP's portal.
   - **Token Endpoint Authentication Method**: Select the token authentication method to be used when Authentication Service authenticates itself to the OP to exchange the authorization code for tokens (i.e., **Client Secret Basic** or **Client Secret Post**).
   - **Client ID**: Enter the client ID. The unique identifier used by the OP for Authentication Service. You can get this information from the OP.
   - **Client Secret**: Enter the client secret. This is a confidential code used to authenticate Authentication Service to the OP. You can get this information from the OP.
   - **Requested Scopes**: Enter the scopes you want Authentication Service to include in the authentication request to the OP. Depending on configuration at the OP, it's possible to use scopes to retrieve additional user attributes.
-  - **Default Requested Authentication Context (Optional)**: Enter the authentication context class reference values to be passed in the authentication request to the OP. The value defines the authentication method or levels required from the user (e.g., password only, multi-factor authentication, etc.). You can get these values from your OP.
-4. On the **Advanced** tab: See image. If you are configuring Zscaler Identity Proxy for Cloud Apps, you must map the `Is Device Managed` session attribute with the appropriate IdP attribute, and then configure the managed devices settings in the Zscaler Admin Console. To learn more, see [Configuring the Zscaler Identity Proxy for Cloud Apps](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps).
+4. On the **Advanced Configurations** tab: See image. If you are configuring Zscaler Identity Proxy for Cloud Apps, you must map the `Is Device Managed` session attribute with the appropriate IdP attribute, and then configure the managed devices settings in the Zscaler Admin Console. To learn more, see [Configuring the Zscaler Identity Proxy for Cloud Apps](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps).
   - **Login Hint:**Enable the option to automatically populate the **Login ID** field during the login process. The login ID is included in the OIDC authentication request that Authentication Service sends to the external IdP.
-  - **IdP Attribute**: Enter the IdP attribute that must be mapped to the session attribute. You can get all the attributes from the OIDC JSON for your IdP.
-  - **Session Attribute**: Select the required attribute from the drop-down menu.
-5. On the **Provisioning**tab: See image.
-  - Enable **Just-in-time (JIT) Provisioning**: Enabling this option allows automated user provisioning to Authentication Service when the user tries to access Authentication Service for the first time and is not provisoned to Authentication Service yet. Authentication Service uses the response sent by the OP containing user information to create a [user database](https://help.zscaler.com/authentication-service/about-users) with Authentication Service in real time. If you disable this option, unprovisioned users are denied access to Authentication Service until the [users are configured](https://help.zscaler.com/authentication-service/adding-users) in the Zscaler Admin Console. For JIT provisioning, add the following details: JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
-    - **Just-in-time User Group Attributes**: Enter the JIT user group attribute.
-    - **Just-in-time Attribute**: Enter the JIT attribute that you want to map from the OP.
-    - **User Attribute**:Select the user attributethat you want to map to the JIT attribute. Click**Add More** to map additional attributes. To remove an attribute mapping, click the **Delete** icon next to the user attribute.
-  - Enable **SCIM Provisioning**: Enable to activate SCIM-based provisioning for users. The following fields appear:
+  - **Levels to Authentication Context Mapping**: Map the required authentication contexts from IdP for [step-up authentication](https://help.zscaler.com/authentication-service/understanding-step-up-authentication).
+  - **Default Requested Authentication Context (Optional)**: Enter the authentication context class reference values to be passed in the authentication request to the OP. The value defines the authentication method or levels required from the user (e.g., password only, multi-factor authentication, etc.). You can get these values from your OP.
+  - **Session Attribute Mapping:**Map the IdP attributes to the session attributes as required. To map attributes, enter the Idp attribute in the**IdP Attribute**field and select the session attribute from the **Session Attribute**drop-down menu. Click **Add Mapping**to add another mapping. You can get all the attributes from the OIDC JSON for your IdP.
+5. On the **Provisioning Details**tab: See image.
+  - **Just-in-time (JIT) Provisioning**: Enable **JIT Provisioning**to allow automated user provisioning to Authentication Service when the user tries to access Authentication Service for the first time and is not provisoned to Authentication Service yet. Authentication Service uses the response sent by the OP containing user information to create a [user database](https://help.zscaler.com/authentication-service/about-users) with Authentication Service in real time. If you disable this option, unprovisioned users are denied access to Authentication Service until the [users are configured](https://help.zscaler.com/authentication-service/adding-users) in the Zscaler Admin Console. For JIT provisioning, add the following details: JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
+    - **JIT User Group Attribute from IdP**: Enter the JIT user group attribute.
+    - **JIT Attribute from IdP**: Enter the JIT attribute that you want to map from the OP.
+    - **User Attribute in Authentication Service**:Select the user attributethat you want to map to the JIT attribute. Click**Add Mapping**to map additional attributes. To remove an attribute mapping, click the **Delete** icon next to the user attribute.
+  - **SCIM Provisioning**: Enable **SCIM Provisioning**to activate SCIM-based provisioning for users. The following fields appear:
     - **SCIM Endpoint URL**: Copy the SCIM Endpoint URL. This is the base URL for the SCIM server and it's needed when configuring SCIM-based provisioning with your external IdP. The **SCIM Endpoint URL** field appears only if the configurations for the IdP in the **Basic**tab are completed and saved. See image.
     - **Authentication Method**: Select an authentication method:
       - Bearer Token
@@ -1234,18 +1474,18 @@ To add an OP (primary or secondary):
 - **Authorization Endpoint**: Enter the OP's URL where the user is redirected for authentication. Upon successful authentication at this endpoint, an authorization code is sent to Authentication Service.
 - **Token Endpoint**: Enter the OP's URL where Authentication Service presents the authorization code in exchange for an ID token and access token.
 - **JWKS Endpoint**: Enter the JSON Web Key Set (JWKS) URL where the JWKS is obtained containing public keys that are used to validate digital signatures on ID tokens and access tokens issued by the OP.
-- **UserInfo Endpoint**: Enter the OP's URL from where the user information is received when an access token is provided.
+- **User Information Endpoint**: Enter the OP's URL from where the user information is received when an access token is provided.
 
 The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
 
-- Click **Generate Token**to generate a token. The token is a unique alphanumeric string that is used by the SCIM client to make authenticated API calls to the Zscaler SCIM server. You need this token when configuring your IdP for SCIM provisioning.
-- Copy the **Bearer Token**value. See image. You can generate a new bearer token for security reasons. If you're generating a new bearer token for an existing SCIM configuration, ensure you update the token for your IdP.
+1. Click **Generate Token**to generate a token. The token is a unique alphanumeric string that is used by the SCIM client to make authenticated API calls to the Zscaler SCIM server. You need this token when configuring your IdP for SCIM provisioning.
+2. Copy the **Bearer Token**value. See image. You can generate a new bearer token for security reasons. If you're generating a new bearer token for an existing SCIM configuration, ensure you update the token for your IdP.
 
-- **Token Endpoint**: Copy the token endpoint URL.
+- **Token Endpoint**: Copy the token endpoint URL. This option appears only when the external identity configuration is saved.
 - **Client ID**: Copy the client ID value.
 - **Client Secret**: Click **Add**and copy the secret value. See image. You can customize the client secret expiration date using the **Expires On** drop-down menu.
 
-[Image: Basic tab in the Add Identity Provider drawer]
+[Image: Configuring basic configurations for an external IdP]
 
 [Image: Adding the provisioning details]
 
@@ -1255,57 +1495,61 @@ The bearer token is visible only to admins with Full permission enabled for exte
 
 [Image: SCIM provisioning options with SCIM Endpoint URL]
 
-[Image: Add Secondary Identity Provider drawer with login hint option enabled]
+[Image: Add External Identity page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/adding-saml-identity-providers","lastmod":"2026-09-30T19:46Z","nid":"1499086"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/adding-saml-identity-providers","lastmod":"2026-11-13T20:06Z","nid":"1499086"} -->
 ## Adding SAML Identity Providers
 
 - Source: https://help.zscaler.com/authentication-service/adding-saml-identity-providers
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > Adding SAML Identity Providers
-- Last modified: 2026-09-30T19:46Z
+- Last modified: 2026-11-13T20:06Z
 - Summary: Information about adding identity providers (IdPs) in the Zscaler Admin Console.
+
+[Watch a video about adding SAML identity providers.](https://fast.wistia.net/embed/iframe/6n7unhzc3y)
 
 This article describes how to add an identity provider (IdP). You can add a primary IdP or multiple secondary IdPs and assign a subset of user domains to a specific IdP. You can add up to 64 secondary IdPs.
 
 To add an IdP (primary or secondary):
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click **Add Primary IdP**if you want to configure an external IdP as your primary IdPor **Add Secondary IdP**if you want to configure an external IdP as a secondary IdP. The **Add Primary Identity Provider** or **Add Secondary Identity Provider** drawer appears. You can add a secondary IdP only if a primary IdP is already configured.
-3. In the **Add Primary Identity Provider** or**Add Secondary Identity Provider** drawer, on the **Basic**tab: See image.
+2. Click **Add**in the **Primary Identity Provider**or **Secondary Identity Providers**section. The **Add External Identity**page appears. You can add a secondary IdP only if a primary IdP is already configured.
+3. On the **Add External Identity**page, go to the **Basic Configurations**tab, and add the following details: See image.
   - **Name**: Enter a name for the IdP.
-  - **Status**: Enable or disable the IdP.
-  - **Identity Vendor**: Select the IdP.
-  - **Protocol**: Select **SAML** or**OIDC**.
+  - **Status**: Enable the toggle.
+  - **Identity Vendor**: Select an IdP.
+  - **Domains**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
+  - **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler MFA for Admins**option is disabled.
+  - **Authentication Protocol**: Select **SAML**.
   - **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the token received from the IdP. By default, the `NameID` attribute is populated in this field when the **SAML**option is selected in the **Protocol** field. You can use any attribute that is present in the SAML assertion, provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the SAML assertion matches with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the SAML assertion.; To learn more about supported attributes and their expected value formats (such as email address), refer to the product documentation of the respective IdPs.
-  - **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler Admin MFA**option is disabled.
-  - **Domain**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
   - **Input Method**: Select one of the following input methods to procure the information required for SAML configuration: Metadata URL; Upload Metadata; Enter Manually
-4. On the **Advanced**tab: See image. Ensure to select Sign SAML response and assertion as the signing option on the IdP because Authentication Service does not process any SAML response that is not signed.; If you are configuring Zscaler Identity Proxy for Cloud Apps, you must map the `Is Device Managed` session attribute with the appropriate IdP attribute, and then configure the managed devices settings in the Zscaler Admin Console. To learn more, see [Configuring the Zscaler Identity Proxy for Cloud Apps](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps). See image.
+4. On the **Advanced Configurations**tab: See image. Ensure to select Sign SAML response and assertion as the signing option on the IdP because Authentication Service does not process any SAML response that is not signed.; If you are configuring Zscaler Identity Proxy for Cloud Apps, you must map the `Is Device Managed` session attribute with the appropriate IdP attribute, and then configure the managed devices settings in the Zscaler Admin Console. To learn more, see [Configuring the Zscaler Identity Proxy for Cloud Apps](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps). See image.
   - **SAML Request Signing**:Enable the option to configure SAML request signing for authentication. Select the signing algorithm from the drop-down menu that appears.
+  - **Signing Algorithm**: Select an algorithm that must be used to sign the SAML requests. This option is shown only when the **SAML Request Signing**option is enabled.
   - **Login Hint:**Enable the option to automatically populate the **Login ID** field during the login process. The login ID is included in the SAML authentication request that Authentication Service sends to the external IdP.
   - **Encrypted SAML Assertion**:Enable the option to configure encrypted SAML response for authentication.
+  - **Request signing and Decryption Certificate**: You can generate up to 2 request signing and decryption certificates.
   - **Session Attribute Mapping:**
     - **IdP Attribute**: Enter the IdP attribute that must be mapped to the session attribute. To find all the available attribute names, refer to the SAML JSON file for your IdP.
     - **Session Attribute**: Select the session attribute from the drop-down menu.
 
 After configuring information on the **Advanced**tab, you can add a Request Signing and Decryption Certificate from the **Edit Primary or Secondary IdP** page. To learn more, see [Editing or Deleting a SAML Identity Provider](https://help.zscaler.com/authentication-service/editing-or-deleting-saml-identity-provider).
 
-1. On the **Provisioning**tab: See image.
-  - Enable **Just-in-Time (JIT) Provisioning**: Enable this option to allow automated user provisioning to Authentication Service when the user tries to access Authentication Service for the first time. The IdP sends a SAML Assertion (XML file) containing user information, which Authentication Service uses to create a [user database](https://help.zscaler.com/authentication-service/about-users) with Authentication Service in real time. If you disable this option, unprovisioned users are denied access to Authentication Service until the [users are configured](https://help.zscaler.com/authentication-service/adding-users) in the Zscaler Admin Console. The following fields appear: JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
-    - **Just-in-Time User Group Attribute**: Enter a name for the user group attribute.
-    - **Just-in-Time Attribute**: Enter a name for the JIT attribute.
-    - **User Attribute**: Select the user attribute that you want to map. Click**Add More** to map additional attributes. To remove an attribute mapping, click the **Delete** icon. Authentication Service supports the following default attributes:
+1. On the **Provisioning Details**tab: See image.
+  - **Just-in-Time (JIT) Provisioning**: Enable **JIT Provisioning** option to allow automated user provisioning to Authentication Service when the user tries to access Authentication Service for the first time. The IdP sends a SAML Assertion (XML file) containing user information, which Authentication Service uses to create a [user database](https://help.zscaler.com/authentication-service/about-users) with Authentication Service in real time. If you disable this option, unprovisioned users are denied access to Authentication Service until the [users are configured](https://help.zscaler.com/authentication-service/adding-users) in the Zscaler Admin Console. The following fields appear: JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
+    - **JIT User Group Attribute from IdP**: Enter a name for the user group attribute.
+    - **JIT Attribute from IdP**: Enter a name for the JIT attribute.
+    - **User Attribute in Authentication Service**: Select the user attribute that you want to map. Click**Add Mapping**to map additional attributes. To remove an attribute mapping, click the **Delete** icon. Authentication Service supports the following default attributes:
       - First Name
       - Last Name
       - Name
       - Primary Email
       - Login Name
       - Display Name
-  - Enable **SCIM Provisioning**: Enable to activate SCIM-based provisioning for users. The following fields appear:
+  - **SCIM Provisioning**: Enable **SCIM** **Provisioning**to activate SCIM-based provisioning for users. The following fields appear:
     - **SCIM Endpoint URL**: Copy the SCIM Endpoint URL. This is the base URL for the SCIM server and it's needed when configuring SCIM-based provisioning with your external IdP. The **SCIM Endpoint URL**field appears only if the configurations for the IdP in the **Basic**tab are completed and saved. See image.
     - **Authentication Method**: Select an authentication method:
       - Bearer Token
@@ -1332,7 +1576,7 @@ and select the file.
 
 - **IdP Issuer URI**: Enter the issuer URI of the IdP. This value is the entity ID in the IdP's metadata.
 - **IdP Single Sign-On URL**: Enter the IdP's URL where the user is redirected for authentication.
-- **IdP Certificate**: Upload the SAML certificate that is used to verify the digital signature of the IdP. This is the certificate you downloaded from your IdP. The certificate must be in base-64 encoded PEM format. The file extension must be .pem and have no other periods (.) in the file name. You can upload more than one IdP certificate, if required.
+- **IdP Certificates**: Upload the SAML certificate that is used to verify the digital signature of the IdP. This is the certificate you downloaded from your IdP. The certificate must be in base-64 encoded PEM format. The file extension must be .pem and have no other periods (.) in the file name. You can upload more than one IdP certificate, if required.
 - **SP Entity ID**: Copy the service provider (SP) entity ID. You need this ID when configuring Authentication Service as your SP.
 - **SP URL**: Copy the SP entity ID. You need this URL when configuring Authentication Service as your SP on the IdP portal.
 
@@ -1341,7 +1585,7 @@ The bearer token is visible only to admins with Full permission enabled for exte
 - Click **Generate Token**to generate a token. The token is a unique alphanumeric string that is used by the SCIM client to make authenticated API calls to the Zscaler SCIM server. You need this token when configuring your IdP for SCIM provisioning.
 - Copy the **Bearer Token**value. See image. You can generate a new bearer token for security reasons. If you're generating a new bearer token for an existing SCIM configuration, ensure you update the token for your IdP.
 
-- **Token Endpoint**: Copy the token endpoint URL.
+- **Token Endpoint**: Copy the token endpoint URL. This option appears only if the external identity configuration is saved.
 - **Client ID**: Copy the client ID value.
 - **Client Secret**: Click **Add**and copy the secret value. See image. You can customize the client secret expiration date using the **Expires On** drop-down menu.
 
@@ -1362,13 +1606,13 @@ The bearer token is visible only to admins with Full permission enabled for exte
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/adding-session-attributes","lastmod":"2026-09-20T21:05Z","nid":"1499291"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/adding-session-attributes","lastmod":"2026-11-18T08:42Z","nid":"1499291"} -->
 ## Adding Session Attributes
 
 - Source: https://help.zscaler.com/authentication-service/adding-session-attributes
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Attributes > Adding Session Attributes
-- Last modified: 2026-09-20T21:05Z
+- Last modified: 2026-11-18T08:42Z
 - Summary: How to add session attributes in Authentication Service.
 
 You can add session attributes related to the user's session in Authentication Service, so they can be made available to the linked Zscaler services. Session attributes (system-defined or custom) that are mapped with identity provider (IdP) attributes are sent to Zscaler services (e.g., Internet & SaaS (ZIA), Private Access (ZPA)) with the values received from the external IdP as part of SAML assertions or OIDC tokens.
@@ -1394,8 +1638,6 @@ For system-defined device attributes, Authentication Service accepts the followi
 
 If you are configuring an identity proxy for cloud apps, you must map the `is_device_managed` attribute to an IdP attribute, and then configure the managed devices settings in Internet & SaaS. To learn more, see [Configuring the Zscaler Identity Proxy for Cloud Apps](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps).
 
-See image.
-
 ## Adding a Session Attribute
 
 To add a session attribute:
@@ -1418,24 +1660,21 @@ To import a CSV file that contains a list of session attributes:
 
 1. Go to **Administration**>**Authentication**>**Attributes**.
 2. On the **Attributes** page, click the **Session Attribute** tab.
-3. Click **Import CSV**. See image. The **Import Attributes**window appears.
-4. In the **Import Attributes** window, click the **Download Sample** link to download a sample CSV file. See image.
+3. Click **Import CSV**. See image. The **Import Attributes**drawer appears.
+4. In the **Import Attributes** drawer, click the **Download Sample** link to download a sample CSV file. See image.
 5. Add the attributes to the CSV file and save it in your local folder.
-6. Click **Browse** to locate the saved CSV file, then click **Open**. The file is uploaded.
-7. Click **Import**. The records are displayed in the **Import Attributes** window. See image.
-8. Review the list, then click **Close**. The attributes are added to the existing list and displayed on the **Attributes** page.
+6. Click **Upload**icon to locate the saved CSV file, then click **Open**. The file is uploaded.
+7. If you want to replace the existing list of session attributes, select the **Override Existing Entries** checkbox.
+8. Click **Import**. The records are displayed in the **Import Attributes** window.
+9. Review the list, then click **Close**. The attributes are added to the existing list and displayed on the **Attributes** page.
 
-[Image: Click the Add Attribute button on the Session Attribute tab]
+[Image: Add Attribute button]
 
-[Image: Add the session attribute details]
+[Image: Add Attribute drawer]
 
-[Image: The Session Attribute page showing a list of attributes and annotation around Import CSV button.]
+[Image: Import CSV button]
 
-[Image: The Import Attributes window showing a CSV file and the Download Sample link next to it.]
-
-[Image: The Import Attributes window showing the results of an imported CSV file.]
-
-[Image: View the session attribute mapping]
+[Image: Import Attributes drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1445,7 +1684,7 @@ To import a CSV file that contains a list of session attributes:
 
 - Source: https://help.zscaler.com/authentication-service/adding-token-validator
 - Product: Authentication Service
-- Path: Authentication Service Help > Integration > Token Validators > Adding a Token Validator
+- Path: Authentication Service Help > Token Validators > Adding a Token Validator
 - Last modified: 2026-09-30T19:21Z
 - Summary: How to add a token validator for OneAPI in the Zscaler Admin Console.
 
@@ -1476,13 +1715,13 @@ To add a token validator:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/adding-user-attributes","lastmod":"2026-09-20T21:05Z","nid":"1499451"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/adding-user-attributes","lastmod":"2026-11-18T08:38Z","nid":"1499451"} -->
 ## Adding User Attributes
 
 - Source: https://help.zscaler.com/authentication-service/adding-user-attributes
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Attributes > Adding User Attributes
-- Last modified: 2026-09-20T21:05Z
+- Last modified: 2026-11-18T08:38Z
 - Summary: How to add user attributes in Authentication Service.
 
 You can add user attributes or import them using a CSV file. You can add up to 128 attributes.
@@ -1498,7 +1737,7 @@ To add a user attribute:
   - **Display Name**: Enter the display name for the attribute.
   - **Description**: Enter a description for the attribute.
   - **Data Type**: Select the type of data (**String**, **Integer**, **Boolean**, **Date**, or **Decimal**) the user needs to enter for this attribute.
-  - **Attribute Required**: Select to mandate the attribute information when [adding a user](https://help.zscaler.com/zidentity/adding-users).
+  - **Attribute Required**: Enable to mandate the attribute information when [adding a user](https://help.zscaler.com/zidentity/adding-users).
 4. Click **Save**.
 
 ## Importing a CSV File
@@ -1508,21 +1747,21 @@ You can add multiple user attributes to Authentication Service by importing a CS
 To import a CSV file that contains a list of user attributes:
 
 1. Go to **Administration**>**Authentication**>**Attributes**.
-2. On the **User Attribute**tab, click **Import CSV**. See image. The **Import Attributes** window appears.
-3. In the **Import Attributes** window, click the **Download Sample** link to download a sample CSV file. See image.
+2. On the **User Attribute**tab, click **Import CSV**. See image. The **Import Attributes** drawer appears.
+3. In the **Import Attributes** drawer, click the **Download Sample** link to download a sample CSV file. See image.
 4. Add the user attributes to the CSV file and save it in your local folder.
-5. In the **Import Attributes** window, click **Browse File** to locate and upload the saved CSV file.
+5. Click **Upload**icon to upload the saved CSV file. The file is uploaded.
 6. If you want to replace the existing list of user attributes, select the **Override Existing Entries** checkbox.
 7. Click **Import**. The records are displayed in the **Import Attributes** window.
 8. Review the list, then click **Close**. The attributes are displayed on the **User** **Attributes** tab.
 
-[Image: Add the user attribute details]
+[Image: Add Attribute drawer]
 
-[Image: Click the Add Attribute button to add the attribute details]
+[Image: Add Attribute button]
 
-[Image: The Import Attributes window showing a CSV file and the Download Sample link next to it.]
+[Image: Import Attributes drawer]
 
-[Image: The User Attribute page showing a list of attributes and annotation around Import CSV button.]
+[Image: Import CSV button]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1560,13 +1799,13 @@ To add a new group:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/adding-users","lastmod":"2026-09-30T07:46Z","nid":"1499101"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/adding-users","lastmod":"2026-11-18T19:52Z","nid":"1499101"} -->
 ## Adding Users
 
 - Source: https://help.zscaler.com/authentication-service/adding-users
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Users > Adding Users
-- Last modified: 2026-09-30T07:46Z
+- Last modified: 2026-11-18T19:52Z
 - Summary: How to add user accounts for Authentication Service.
 
 You can add individual user accounts in Authentication Service. A user account can belong to up to 1,024 groups. You can use a [CSV file to add multiple users](https://help.zscaler.com/zidentity/importing-user-details-csv-file) at once.
@@ -1578,7 +1817,7 @@ To add a user:
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Authentication**> **Users**.
 2. Click **Add User**. The **Add User** page appears.
 3. On the **Add User** page, in the **General Information**section: See image.
-  - **Login ID**:Enter a user ID.The user ID consists of a username and domain name in email format (e.g., `username@domain.com`). The username must be unique, and its domain must belong to the organization.
+  - **Login ID**:Enter a user ID.The user ID consists of a username and domain name in email format (e.g., `username@domain.com`). The username must be unique, and its domain must belong to the organization. If you add the login ID with a guest domain, authentication for that user is not managed by Zscaler, and the password option remains disabled on the **Security Settings** tab. To view the list of domains that belong to an organization, go to **Administration**> **Authentication**> **Domains**.
   - **Status**: Enable or disable the user.
   - **Primary Email**: Enter the primary email address of the user.
   - **Same As Login ID**: Enable to include the primary email address.
@@ -1590,7 +1829,15 @@ To add a user:
   - **Additional Attributes**: Select the user [attributes](https://help.zscaler.com/zidentity/adding-user-attributes) that are already created in Authentication Service by admins.
 4. Click **Next**.
 5. In the **Security Settings** section: See image.
-  - Enable to modify the password configurations. This option remains disabled until the user is added to Authentication Service. To learn more, see [Configuring Security Settings for Users](https://help.zscaler.com/zidentity/configuring-security-settings-users).
+  - **Password Option**:Select the required option for the user's initial login: To learn more, see [Configuring Security Settings for Users](https://help.zscaler.com/zidentity/configuring-security-settings-users).
+    - **Set By User**: Select this option if the user must set their own password to access the Zscaler Admin Console. The user receives a password reset email. The user can choose and configure the required [authentication method](https://help.zscaler.com/zidentity/configuring-authentication-methods).
+    - **Set by Administrator**: Select this option to set a password for the user:
+      - **Password**: Enter a password for the user.
+      - **Confirm Password**:Reenter the user's password.
+      - **Prompt for Password Change After the Initial Login**: This option is selected by default. The user needs to change the password by following the guidelines defined in the [password policy](https://help.zscaler.com/zidentity/configuring-password-policy).
+    - **Auto-generated**: Select this option to auto-generate a password for the user:
+      - **Password**: Use the **Copy** and **View**icons to copy or view the password.
+      - **Prompt for Password Change After the Initial Login**:This option is selected by default. The user needs to change the password by following the guidelines defined in the [password policy](https://help.zscaler.com/zidentity/configuring-password-policy).
   - **Skip Second Factor Authentication:** Select this option if you want the user to skip second-factor authentication. When you enable this option, the following field appears:
     - **Skip Until**: Select the date and time up to when the user can skip second-factor authentication. Post this duration, the user must configure second-factor authentication.
 6. Click **Next**.
@@ -1680,13 +1927,13 @@ You can assign a single or multiple roles to users. When a user is assigned mult
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/assigning-cxo-insight-user-role","lastmod":"2026-09-29T14:31Z","nid":"1509541"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/assigning-cxo-insight-user-role","lastmod":"2026-12-09T19:23Z","nid":"1509541"} -->
 ## Assigning CXO Insight User Role
 
 - Source: https://help.zscaler.com/authentication-service/assigning-cxo-insight-user-role
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Admins and Roles > Assigning CXO Insight User Role
-- Last modified: 2026-09-29T14:31Z
+- Last modified: 2026-12-09T19:23Z
 - Summary: How to assign the CXO Insight User role to executive users in Internet & SaaS.
 
 The CXO Insight User role enables executive users to access the [Executive Insights mobile application](https://help.zscaler.com/zia/accessing-and-using-executive-insights-app). The executive users are also assigned to a specific Zscaler service in Authentication Service, which allows them to access the Zscaler service (i.e., Internet & SaaS (ZIA)) in the mobile app.
@@ -1780,13 +2027,13 @@ To assign the Executive Insights App role to executive users:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/assigning-entitlements-users-and-user-groups","lastmod":"2026-09-29T03:48Z","nid":"1517711"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/assigning-entitlements-users-and-user-groups","lastmod":"2026-10-14T11:07Z","nid":"1517711"} -->
 ## Assigning Entitlements to Users and User Groups
 
 - Source: https://help.zscaler.com/authentication-service/assigning-entitlements-users-and-user-groups
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Entitlements > Assigning Entitlements to Users and User Groups
-- Last modified: 2026-09-29T03:48Z
+- Last modified: 2026-10-14T11:07Z
 - Summary: Information about how to assign users to Zscaler services in the Zscaler Admin Console.
 
 You can assign an individual user or user group to a Zscaler service. You can assign users to perform administrative tasks via [administrative entitlements](https://help.zscaler.com/zidentity/about-administrative-entitlements) or assign them as end users via [service entitlements](https://help.zscaler.com/zidentity/about-service-entitlements). To view the list of entitlements for a specific user, see [Viewing Entitlements Assigned to Users](https://help.zscaler.com/zidentity/viewing-entitlements-assigned-users).
@@ -1887,13 +2134,13 @@ If a user is assigned to a service's admin role individually, but they are also 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/automatic-upgrade-to-zscaler-admin-console","lastmod":"2026-09-15T05:45Z","nid":"1539868"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/automatic-upgrade-to-zscaler-admin-console","lastmod":"2026-12-01T20:06Z","nid":"1539868"} -->
 ## Automatic Upgrade to Zscaler Admin Console
 
 - Source: https://help.zscaler.com/authentication-service/automatic-upgrade-to-zscaler-admin-console
 - Product: Authentication Service
 - Path: Authentication Service Help > Automatic Upgrade to Zscaler Admin Console
-- Last modified: 2026-09-15T05:45Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information on upgrading Authentication Service tenants to Zscaler Admin Console.
 
 Zscaler is upgrading organizations to Zscaler Admin Console, a centralized unified platform that provides a more secure and streamlined user experience. Administrators can now access and manage all the Zscaler products, unified policies and security analytics in one place.
@@ -1929,13 +2176,13 @@ After the automatic upgrade is completed, the following changes to the login and
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-admin-sign-on-policy","lastmod":"2026-09-17T20:46Z","nid":"1499071"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-admin-sign-on-policy","lastmod":"2026-11-18T08:51Z","nid":"1499071"} -->
 ## Configuring an Admin Sign-On Policy
 
 - Source: https://help.zscaler.com/authentication-service/configuring-admin-sign-on-policy
 - Product: Authentication Service
 - Path: Authentication Service Help > Policies > Configuring an Admin Sign-On Policy
-- Last modified: 2026-09-17T20:46Z
+- Last modified: 2026-11-18T08:51Z
 - Summary: How to configure Admin Sign-On policies for service admins in the Zscaler Admin Console.
 
 The article describes how to add a sign-on policy from the [Sign-On Policy](https://help.zscaler.com/zidentity/about-sign-on-policies) page. You can add up to 256 policies.
@@ -1952,27 +2199,27 @@ The **Add Admin** **Sign-On Policy**drawer appears.
 1. In the **Add** **Admin Sign-On Policy**drawer:
   - **Rule Order**: Select the rule order. The sign-on policy automatically assigns the **Rule Order** number. Policy rules are evaluated in ascending numerical order (Rule 1 before Rule 2, and so on), and the rule order reflects this rule's place in the order.
   - **Name**: Enter a name for the rule. The maximum length is 31 characters.
-  - **Rule Status**: Enabled or disabled the sign-on rule.
+  - **Rule Status**: Enable or disable the sign-on rule.
   - **Description**: Enter additional notes or information. The description cannot exceed 10,240 characters.
-  - Under the **Criteria**section, configure the criteria to either deny or allow the sign-on request. To add multiple criteria to the rule, click **Add More**. You can add up to 256 criteria.
-  - **Action**: Select whether you want to **Allow** or **Deny** the access request for the matching rule.
+  - **Criteria**: Configure the criteria to either deny or allow the sign-on request. To add multiple criteria to the rule, click **Add More**. You can add up to 256 criteria.
+  - **Action**: Select whether to **Allow** or **Deny** the access request for the matching rule.
 
 See image.
 
 1. Click **Save**.
 
-[Image: Adding Admin Sign-On Policy]
+[Image: Add Admin Sign-on Policy drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-auth0-external-idp","lastmod":"2026-09-30T19:43Z","nid":"1499341"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-auth0-external-idp","lastmod":"2026-11-10T23:10Z","nid":"1499341"} -->
 ## Configuring Auth0 as an External IdP
 
 - Source: https://help.zscaler.com/authentication-service/configuring-auth0-external-idp
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > Configuring Auth0 as an External IdP
-- Last modified: 2026-09-30T19:43Z
+- Last modified: 2026-11-10T23:10Z
 - Summary: This guide provides information on how to configure Auth0 as your OpenID Provider (OP) for Authentication Service.
 
 This guide provides information on how to configure Auth0 as the OpenID Provider (OP) for Authentication Service to facilitate single sign-on (SSO) to various Zscaler services for admin access management.
@@ -1981,28 +2228,15 @@ This guide provides information on how to configure Auth0 as the OpenID Provider
 
 Ensure that you have:
 
+- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
 - A subscription to Auth0
 - An existing user directory in Auth0
-- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+
+Depending on whether your organization uses Authentication Service for Admins or Authentication Service for Admins and Users, Authentication Service handles the removal of an admin group from the external IdP differently. To learn more, see [About External Identity Providers](https://help.zscaler.com/authentication-service/about-external-identity-providers#admin-management-scenarios).
 
 ## IdP-Initiated SSO for Authentication Service Tenants Enabled with Experience Center
 
-During the IdP-initiated SSO for Authentication Service, tenants using OIDC or SAML protocols are redirected as follows:
-
-- OIDC Protocol
-- SAML Protocol
-
-To change the default redirection, contact [Zscaler Support](https://help.zscaler.com/contact-support).
-
 All admins authenticating using the SAML protocol for Authentication Service and IdP integrations are redirected to Experience Center. However, if the `zidServiceId` attribute is configured in the IdP within the Authentication Service tenant, then the admins are redirected to the Authentication Service Admin Portal instead of Experience Center.
-
-Authentication Service tenants that are enabled with Experience Center at the time of tenant creation and admins using OIDC protocol for Authentication Service and IdP integrations are redirected to Experience Center.
-
-Authentication Service tenants that are not enabled with Experience Center at the time of tenant creation and admins using OIDC protocol for Authentication Service and IdP integrations are redirected to the Authentication Service Admin Portal. They can click the Experience Center link and go to the Experience Center from the Authentication Service Portal.
-
-See image.
-
-If you want to change this default behavior and have users redirected to Experience Center, raise a Support ticket with the ticket type set to **Provisioning**.
 
 ## Configuring Auth0 as OP for Authentication Service
 
@@ -2025,33 +2259,31 @@ Complete the following steps to set up Auth0 as an OP for Authentication Service
   2. Expand the **Advanced Settings**section, select the **Endpoints**tab, and copy the **OpenID Configuration**value. See image.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click **Add Primary IdP** (or **Add Secondary IdP**). The **Add Primary Identity Provider** (or **Add Secondary Identity Provider**) drawer appears.
-3. In the **Add Primary Identity Provider** (or **Add Secondary Identity Provider**) drawer, on the **Basic**tab:
-  1. In the **General**section: See image.
-    1. **Name**: Enter a name for the IdP.
-    2. **Status**: Select **Enabled**.
-    3. **Identity Vendor**: Select **Others** from the drop-down menu.
-    4. **Protocol**: Select **OIDC**.
-    5. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC** option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
-    6. **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler Admin MFA**option is disabled.
-    7. **Domain**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
-  2. In the **OIDC Configuration**section: See image.
-    1. Paste the **Client ID**and **Client Secret**values copied from the Auth0 Dashboard in step 1e to the respective fields.
-    2. Paste the **OpenID Configuration**value copied from the Auth0 Dashboard in step 1e to the **Metadata URL**field and click **Fetch**.
-    3. Copy the **Redirect URI**value.
-    4. Add required scopes to the **Requested Scopes** field. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added.
-4. Click **Save**.
-5. On the Auth0 dashboard, go to **Applications** > **Applications**, and click the application created for Auth0 in step 1.
+2. Click **Add** in the **Primary Identity Provider**or **Secondary Identity Providers**section. The **Add External Identity**page appears.
+3. On the **Add External Identity**page, go to the **Basic Configurations**tab, and configure the following: See image.
+  1. **Name**: Enter a name for the IdP.
+  2. **Status**: Enable the toggle.
+  3. **Identity Vendor**: Select **Others** from the drop-down menu.
+  4. **Domains**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
+  5. **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP.
+  6. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler MFA for Admins**option is disabled.
+  7. **Authentication Protocol**: Select **OIDC**.
+  8. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC** option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
+  9. **Input Method**: Select **Metadata URL**and Paste the **OpenID Configuration**value copied from the Auth0 Dashboard in a previous step to the **Metadata URL**field and click **Fetch**.
+  10. **Redirect URI**: Copy the value. This value will be used in subsequent steps.
+  11. **Token Endpoint Authentication Method**: Select **Client Secret Basic**and paste the **Client ID**and **Client Secret**values copied from the Auth0 Dashboard in a previous step to the respective fields.
+  12. **Requested Scopes**: Add required scopes to the **Requested Scopes** field. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added.
+4. Navigate to the **Provisioning Details**tab and click **Save**.
+5. On the Auth0 dashboard, go to **Applications** > **Applications**, and click the application created for Auth0.
 6. On the application page, go to **Settings > Application URIs**, and do the following: See image.
   1. Paste the **Redirect URI** value copied from the Zscaler Admin Console to the **Application Login URI**and **Allowed Callback URLs**fields.
   2. Click **Save Changes**.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Locate the IdP entry created for Auth0 in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Select the **Provisioning**tab.
-  2. Select **Enable Just-in-time (JIT) Provisioning**. JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
-  3. Map the Authentication Service user attributes with the appropriate Auth0 attributes as necessary. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication. By default, the following attributes in ID tokens are mapped with the corresponding user attributes in Authentication Service: If the extenral IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the ID token from the external IdP includes `Surname` instead of `family_name`, then you must map it with the `Last Name` user attribute in Authentication Service. See image.; While mapping attributes, ensure that the attributes you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the ID tokens.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
+2. Locate the IdP created for Auth0 in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
+3. On the **Edit External Identity**page: See image.
+  1. Select the **Provisioning**tab, and enable **JIT Provisioning**. JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
+  2. Map the Authentication Service user attributes with the appropriate Auth0 attributes as necessary. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication. By default, the following attributes in ID tokens are mapped with the corresponding user attributes in Authentication Service: If the extenral IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the ID token from the external IdP includes `Surname` instead of `family_name`, then you must map it with the `Last Name` user attribute in Authentication Service. See image.; While mapping attributes, ensure that the attributes you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the ID tokens.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
     | Default Authentication Service User Attributes | OIDC Attribute in ID Tokens | Description |
     | --- | --- | --- |
     | First Name | `given_name` | First name of the user (e.g., John). This attribute is mapped by default. |
@@ -2070,7 +2302,7 @@ Complete the following steps to set up Auth0 as an OP for Authentication Service
     | User Type | Needs a custom claim | The type of user in the organization (e.g., Regular) |
     | Formatted Name | Needs a custom claim | The name of the user in a specific format (e.g., Mr. John Doe) |
     | Manager | Needs a custom claim | The manager's login name (manager@company.com). This must be in the email address format. |
-4. Click **Update**.
+4. Click **Save**.
 
 You can configure step-up authentication to extend the existing authentication process by requiring multi-factor authentication (MFA) when needed, ensuring that access to high-risk or sensitive data is protected.
 
@@ -2093,10 +2325,10 @@ In the [external IdP integrated with Authentication Service](https://help.zscale
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Select the **Advanced** tab.
-  2. In the **Levels to Authentication context mapping** section, enter the **ACR Claim** value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR value for the strongest context.
-4. Click **Update**.
+3. On the **Edit External Identity**page: See image.
+  1. Select the **Advanced** **Configurations**tab.
+  2. In the **Levels to Authentication Context Mapping** section, enter the ACR claim value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR claim value for the strongest context.
+4. Click **Save**.
 
 You can configure the necessary policies in the following Zscaler services as required:
 
@@ -2117,24 +2349,20 @@ You can configure the necessary policies in the following Zscaler services as re
 
 [Image: Configuring basic information for an IdP in Authentication Service]
 
-[Image: Configuring scopes for an OIDC-based IdP in Authentication Service Admin Portal]
-
 [Image: A sample ID token with blurred sensitive information.]
 
-[Image: Configuring JIT provisioning for an IdP in the Authentication Service Admin Portal]
-
-[Image: Authentication Service Portal with highlighted banner at the top]
+[Image: Configuring JIT provisioning for an IdP]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-authentication-levels","lastmod":"2026-09-29T02:12Z","nid":"1507491"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-authentication-levels","lastmod":"2026-12-08T19:12Z","nid":"1507491"} -->
 ## Configuring Authentication Levels
 
 - Source: https://help.zscaler.com/authentication-service/configuring-authentication-levels
 - Product: Authentication Service
 - Path: Authentication Service Help > Authentication > Configuring Authentication Levels
-- Last modified: 2026-09-29T02:12Z
+- Last modified: 2026-12-08T19:12Z
 - Summary: How to configure Authentication Levels in Zscaler Admin Console.
 
 An authentication level represents a specific strength of authentication with hierarchical levels where higher levels represent stronger authentication methods. When users are authenticated at a higher level, their authentication level satisfies policies that require a sub-level of authentication. These authentication levels are mapped with access policies in supported Zscaler services to enable step-up authentication for resources.
@@ -2143,7 +2371,7 @@ To configure an authentication level:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Authentication**> **Authentication Levels**. The **Authentication Levels** page appears.
 2. On the **Authentication Levels** page: See image.
-  1. Click **New Authentication Level**.
+  1. Click **Add Authentication Level**.
   2. **Level Name**: Enter a name for the level.
   3. **Validity**: Enter a validity period for this level of authentication. You can specify the validity period in minutes, hours, or days.
   4. **Description**: Enter a description for the level.
@@ -2168,13 +2396,13 @@ If you have configured an external IdP for authentication via OIDC, you need to 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-authentication-session","lastmod":"2026-09-29T02:12Z","nid":"1499401"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-authentication-session","lastmod":"2026-12-09T22:13Z","nid":"1499401"} -->
 ## Configuring the Authentication Session
 
 - Source: https://help.zscaler.com/authentication-service/configuring-authentication-session
 - Product: Authentication Service
 - Path: Authentication Service Help > Authentication > Configuring the Authentication Session
-- Last modified: 2026-09-29T02:12Z
+- Last modified: 2026-12-09T22:13Z
 - Summary: How to set up the authentication session for service enrollment in the Zscaler Admin Console.
 
 Authentication Service uses session-based authentication to keep track of the authenticated users or enrolled services.
@@ -2184,25 +2412,25 @@ To configure the authentication session:
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Authentication**> **Authentication Session**.
 2. On the **Authentication Session**page, click **Edit**and configure the following: See image.
   - **Administrator Inactivity Timeout Duration (in Minutes)**: Enter the timeout period after which the user is logged out of the Authentication Service session. You can set the timeout period from 5 to 600 minutes (10 hours).
-  - **Authentication Session for Service Entitlement**: Enable to apply the authenticated session of Authentication Service to Zscaler services during user enrollment. This option is disabled by default, as Authentication Service sends users to the organization's identity provider (IdP) for authentication. If enabled, Authentication Service can locally verify active sessions based on the **Service Enrollment Session Timeout** value, instead of always redirecting users to the IdP. For example:
+  - **Authentication Session for Service Entitlement**: Enable to apply the authenticated session of Authentication Service to Zscaler services during user enrollment. This option is disabled by default, as Authentication Service sends users to the organization's identity provider (IdP) for authentication. If enabled, Authentication Service can locally verify active sessions based on the **Service Enrollment Session Timeout (in Minutes)** value, instead of always redirecting users to the IdP. For example:
     - **Private Access (ZPA) reauthentication through Zscaler Client Connector**: During reauthentication, if the existing session is still valid, Authentication Service authenticates the user locally. If the session is expired, the user is redirected to the external IdP.
     - **Browser-based access through Internet & SaaS (ZIA) or Private Access**: During user's access to Zscaler service through a browser, if the existing session is still valid, Authentication Service authenticates the user locally. If the session is expired, the user is redirected to the external IdP.
-  - **Service Enrollment Session Timeout (in Minutes)**: Enter the timeout period after which the user's service session expires, and the user is required to reauthenticate. You can set the timeout period from 5 to 600 minutes (10 hours).
+  - **Service Enrollment Session Timeout (in Minutes)**: Enter the timeout period after which the user's service session expires, and the user is required to reauthenticate. You can set the timeout period from 5 to 600 minutes (10 hours). This field only appears when you enable **Authentication Session for Service Entitlement.**
   - **Force Authentication for Private Access Reauthentication**: This option determines whether to prompt the users to reauthenticate when Private Access requests reauthentication. When this option is disabled, the IdP decides if reauthentication is required for a user. When enabled, Authentication Service instructs the IdP to ignore existing user sessions and force reauthentication each time Private Access requests it by sending a parameter (for SAML protocol: `forceauth=true` and for OIDC protocol: `prompt=login`). This option is shown only when User Single Sign-On (SSO) is enabled for your tenant. By default, only the **Hosted**option is shown for all tenants. The options for third-party IdPs are also listed, depending on the [external IdPs configured](https://help.zscaler.com/zidentity/about-external-identity-providers) for the tenant.
 3. Click **Save**.
 
-[Image: Authentication Session page displaying the configured values for session]
+[Image: Authentication Session page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-microsoft-ad-fs-external-idp","lastmod":"2026-09-30T19:44Z","nid":"1499366"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-microsoft-ad-fs-external-idp","lastmod":"2026-11-10T23:30Z","nid":"1499366"} -->
 ## Configuring Microsoft AD FS as an External IdP
 
 - Source: https://help.zscaler.com/authentication-service/configuring-microsoft-ad-fs-external-idp
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > Configuring Microsoft AD FS as an External IdP
-- Last modified: 2026-09-30T19:44Z
+- Last modified: 2026-11-10T23:30Z
 - Summary: This guide provides information on how to configure Microsoft AD FS as your SAML Identity Provider (IdP) for Authentication Service.
 
 This guide provides information on how to configure Microsoft Active Directory Federated Services (AD FS) as the Identity Provider (IdP) for Authentication Service to facilitate single sign-on (SSO) to various Zscaler services for admin access management.
@@ -2217,11 +2445,13 @@ If you want to leverage [step-up authentication](https://help.zscaler.com/authen
 
 Before you configure AD FS as an external IdP, ensure that you have:
 
+- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+- An administrator account for the Windows Server
 - A Microsoft Windows Server with the following components installed and connected:
   - Active Directory
   - AD FS
-- An administrator account for the Windows Server
-- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+
+Depending on whether your organization uses Authentication Service for Admins or Authentication Service for Admins and Users, Authentication Service handles the removal of an admin group from the external IdP differently. To learn more, see [About External Identity Providers](https://help.zscaler.com/authentication-service/about-external-identity-providers#admin-management-scenarios).
 
 ## Configuring Microsoft AD FS as OP for Authentication Service
 
@@ -2233,24 +2463,22 @@ To set up AD FS as an OP for Authentication Service:
 - 4. (Optional) Enable step-up authentication.
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click **Add Primary IdP**(or **Add Secondary IdP**). The **Add Primary Identity Provider**(or **Add Secondary Identity Provider**)drawer appears.
-3. In the **Add Primary Identity Provider** (or**Add Secondary Identity Provider**) drawer, on the **Basic**tab:
-  1. In the **General**section: See image.
-    1. **Name**: Enter a name for the IdP.
-    2. **Status**: Select **Enabled**.
-    3. **Identity Vendor**: Select **Active Directory Federation Service**from the drop-down menu.
-    4. **Protocol**: Select **OIDC (Recommended)**.
-    5. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the OIDC option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
-    6. **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the Enforce Zscaler Admin MFA option is disabled.
-    7. **Domain**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
-  2. In the **OIDC Configuration**section: See image.
-    1. **Input Method**: Select **Metadata URL**.
-    2. **Metadata URL**: Enter the AD FS server's OIDC well-known URL and click **Fetch**. The format for the OIDC well-known URL is `https://<host>/adfs/.well-known/openid-configuration`. An example URL is `https://myadfs.example.com/adfs/.well-known/openid-configuration`.; Obtain the metadata path from the AD FS Management Console: In the **Server Manager**, go to **AD FS**> **Tools**> **AD FS Management**, then **Service**> **Endpoints**, and locate the OpenID Connect metadata URL path. See image.
-    3. **Redirect URI**: Copy this value because it is used in a subsequent step. If you are configuring AD FS as your secondary IDP, the final segment in the **Redirect URI** is required for configuring **Initiate Login URI** in the AD FS Management Console.
-    4. **Client ID**: Enter a random value. The actual client ID is generated while configuring an application for Authentication Service in the AD FS Management Console in a subsequent step. This random value entered in the field is replaced later with the actual client ID.
-    5. **Client Secret**: Enter a random value. This value is manually overridden in a subsequent step. The actual client secret is generated while configuring a client for Authentication Service in the AD FS Management Console in a subsequent step. This random value entered in the field is replaced later with the actual client secret.
-    6. **Requested Scopes**: Add the required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile`scopes are added.
-  3. Click **Save**.
+2. Click **Add**in the **Primary Identity Provider**or **Secondary Identity Providers**section. The **Add External Identity**page appears.
+3. On the **External Identity**page, go to the **Basic Configurations**tab, and configure the following: See image.
+  1. **Name**: Enter a name for the IdP.
+  2. **Status**: Enable the toggle.
+  3. **Identity Vendor**: Select **Active Directory Federation Service**from the drop-down menu.
+  4. **Domains**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
+  5. **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler MFA for Admins**option is disabled.
+  6. **Authentication Protocol**: Select **OIDC**.
+  7. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the OIDC option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
+  8. **Input Method**: Select **Metadata URL**and enter the AD FS server's OIDC well-known URL and click **Fetch**. The format for the OIDC well-known URL is `https://<host>/adfs/.well-known/openid-configuration`. An example URL is `https://myadfs.example.com/adfs/.well-known/openid-configuration`.; Obtain the metadata path from the AD FS Management Console: In the **Server Manager**, go to **AD FS**> **Tools**> **AD FS Management**, then **Service**> **Endpoints**, and locate the OpenID Connect metadata URL path. See image.
+  9. **Redirect URI**: Copy this value because it is used in a subsequent step. If you are configuring AD FS as your secondary IDP, the final segment in the **Redirect URI** is required for configuring **Initiate Login URI** in the AD FS Management Console.
+  10. **Token Endpoint Authentication Method**: Select **Client Secret Basic**and configure the following:
+    - **Client ID**: Enter a random value. The actual client ID is generated while configuring an application for Authentication Service in the AD FS Management Console in a subsequent step. This random value entered in the field is replaced later with the actual client ID.
+    - **Client Secret**: Enter a random value. This value is manually overridden in a subsequent step. The actual client secret is generated while configuring a client for Authentication Service in the AD FS Management Console in a subsequent step. This random value entered in the field is replaced later with the actual client secret.
+  11. **Requested Scopes**: Add the required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile`scopes are added.
+4. Go to the **Provisioning Details**tab and click **Save**.
 
 1. Log in to the Windows Server as an administrator.
 2. Open **Server Manager**and go to **AD** **FS**> **Tools**> **AD FS Management**.
@@ -2309,17 +2537,17 @@ To set up AD FS as an OP for Authentication Service:
     2. Click **Next**.
   6. Complete the subsequent steps.
 14. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-15. Locate the IdP created for Authentication Service on the **Primary Identity Provider** (or **Secondary Identity Providers**) table, and click the **Edit**icon.
-16. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer:
-  1. On the **Basic**tab, in the**OIDC Configuration** section: See image.
+15. Locate the IdP created for Authentication Service on the **Primary Identity Provider** (or **Secondary Identity Providers**) section, and click the **Edit**icon.
+16. On the **Edit External Identity**page:
+  1. On the **Basic Configurations**tab: See image.
     1. **Client ID**: Override the previously configured random value with the actual client ID of the application created in the AD FS Management Console.
     2. **Client Secret**: Override the previously configured random value with the actual client secret of the application created in the AD FS Management Console.
-  2. Click **Update**.
+  2. Click **Save**.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Locate the IdP entry created for AD FS in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Go to the **Provisioning**tab and select **Enable Just-in-time (JIT) Provisioning**. JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
+2. Locate the IdP created for AD FS in the **Primary Identity Provider**(or **Secondary Identity Providers**) section, and click the **Edit**icon.
+3. On the **Edit External Identity**page: See image.
+  1. Go to the **Provisioning Details**tab and enable **JIT Provisioning**. JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
   2. **Just-in-time User Group Attribute**: Enter the claim name created for group information retrieval (i.e., Groups). This retrieves the group membership information of the users from AD FS.
   3. Map the `Primary Email`User Attribute with the `email` Just-in-time User Attribute. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication.
   4. Map other Authentication Service user attributes with the appropriate AD FS attributes as necessary. By default, the following attributes in ID tokens are mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Nam`e, then you must map those attributes. For example, if the ID token from the external IdP includes `Surname` instead of `family_name`, then you must map it with the `Last Name` user attribute in Authentication Service. See image.; While mapping attributes, ensure that the attributes that you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the ID tokens.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
@@ -2341,7 +2569,7 @@ To set up AD FS as an OP for Authentication Service:
     | User Type | Needs a custom claim | The type of user in the organization (e.g., Regular) |
     | Formatted Name | Needs a custom claim | The name of the user in a specific format (e.g., Mr. John Doe) |
     | Manager | Needs a custom claim | The manager's login name (manager@company.com). This must be in the email address format. |
-4. Click **Update**.
+4. Click **Save**.
 
 You can configure step-up authentication to extend the existing authentication process by requiring multi-factor authentication (MFA) when needed, ensuring that access to high-risk or sensitive data is protected.
 
@@ -2364,10 +2592,10 @@ In the [external IdP integrated with Authentication Service](https://help.zscale
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Select the **Advanced** tab.
-  2. In the **Levels to Authentication context mapping** section, enter the **ACR Claim** value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR value for the strongest context.
-4. Click **Update**.
+3. On the **Edit External Identity**page: See image.
+  1. Select the **Advanced** **Configurations**tab.
+  2. In the **Levels to Authentication Context Mapping** section, enter the ACR claim value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR claim value for the strongest context.
+4. Click **Save**.
 
 You can configure the necessary policies in the following Zscaler services as required:
 
@@ -2379,8 +2607,6 @@ You can configure the necessary policies in the following Zscaler services as re
 [Image: Configuring the basic details for AD FS integration in Authentication Service]
 
 [Image: Endpoints section in AD FS Management Console showing the OIDC discovery path]
-
-[Image: Configuring OIDC details in Authentication Service]
 
 [Image: Application Groups in AD FS Management Console showing the option to add group]
 
@@ -2438,11 +2664,13 @@ You can configure the necessary policies in the following Zscaler services as re
 
 ## Prerequisites
 
+- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
 - A Microsoft Windows Server with the following components installed and connected:
   - Active Directory
   - AD FS
 - An administrator account for the Windows Server
-- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+
+Depending on whether your organization uses Authentication Service for Admins or Authentication Service for Admins and Users, Authentication Service handles the removal of an admin group from the external IdP differently. To learn more, see [About External Identity Providers](https://help.zscaler.com/authentication-service/about-external-identity-providers#admin-management-scenarios).
 
 ## Configuring Microsoft AD FS as IdP for Authentication Service
 
@@ -2459,25 +2687,21 @@ You can configure the necessary policies in the following Zscaler services as re
 4. To download the metadata, enter the following URL in the browser: `https://<computer-name.domain><metadata_URL_path>` For example, if the computer name is `zsad` and the domain name is `zsidentity`, the URL to download the metadata is `https://zsad.zsidentity.com/FederationMetadata/2007-06/FederationMetadata.xml`. The federation metadata is downloaded as an XML file.
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click **Add Primary IdP**(or **Add Secondary IdP**). The **Add Primary Identity Provider**(or **Add Secondary Identity Provider**)drawer appears.
-3. In the **Add Primary Identity Provider**(or **Add Secondary Identity Provider**)drawer, on the **Basic**tab: The AD FS IdP configuration is saved.
-  1. In the **General**section: See image.
-    1. **Name**: Enter a name for the IdP.
-    2. **Status**: Select **Enabled**.
-    3. **Identity Vendor**: Select **Active Directory Federated Service**from the drop-down menu.
-    4. **Protocol**: Select **SAML (Limited Features)**.
-    5. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the token received from the IdP. By default, the `NameID` attribute is populated in this field when the **SAML** option is selected in the **Protocol** field. You can use any attribute that is present in the SAML assertion, provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the SAML assertion matches with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the SAML assertion.
-    6. **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler Admin MFA**option is disabled.
-    7. **Domain**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
-  2. In the **SAML Configuration**section: See image.
-    1. Select **Upload Metadata**as the **Input Method**.
-    2. Click **Upload IdP Metadata**.
-    3. Select the AD FS federation metadata file downloaded in the previous step.
-    4. Click **Save**.
+2. Click **Add**in the **Primary Identity Provider**or **Secondary Identity Providers**section. The **Add External Identity** page appears.
+3. On the **Add External Identity**page, go to the **Basic Configurations**tab, and configure the following: See image.
+  1. **Name**: Enter a name for the IdP.
+  2. **Status**: Enable the toggle.
+  3. **Identity Vendor**: Select **Active Directory Federated Service**from the drop-down menu.
+  4. **Domains**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
+  5. **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler MFA for Admins**option is disabled.
+  6. **Protocol**: Select **SAML**.
+  7. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the token received from the IdP. By default, the `NameID` attribute is populated in this field when the **SAML** option is selected in the **Protocol** field. You can use any attribute that is present in the SAML assertion, provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the SAML assertion matches with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the SAML assertion.
+  8. **Input Method**: Select **Upload Metadata**and click the **IdP Metadata**drop zone to upload the AD FS federation metadata file downloaded in the previous step. See image.
+  9. Go to the **Provisioning Details**tab and click **Save**.
 4. Locate the IdP configuration created for AD FS and click the **Edit**icon.
-5. In the **SAML Configuration**section, locate **SP Metadata**, and click **Download SP Metadata**. See image. The SP Metadata file is downloaded as an XML file.
-6. Go to the **Advanced**tab and enable **SAML Request Signing**. See image.
-7. Click **Update**.
+5. On the **Basic Configurations**tab, click **Download SP Metadata**. See image. The SP Metadata file is downloaded as an XML file.
+6. Go to the **Advanced Configurations**tab and enable **SAML Request Signing**. See image.
+7. Click **Save**.
 
 1. On the Windows Server, open the **Server Manager**.
 2. Go to **AD FS**> **Tools**> **AD FS Management**.
@@ -2491,12 +2715,11 @@ You can configure the necessary policies in the following Zscaler services as re
   6. Go to the **Finish**step and click **Close**. See image.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Locate the IdP entry created for AD FS in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Go to the **Provisioning**tab.
-  2. Select **Enable Just-in-time (JIT) Provisioning**. JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
-  3. **Just-in-time User Group Attribute**: Enter the claim name created for group information retrieval (i.e., Groups). This retrieves the group membership information of the users from AD FS.
-  4. Map the Authentication Service user attributes including the custom attributes with the appropriate AD FS attributes as necessary. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication. By default, the following attributes in SAML assertions are mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the SAML assertion from the external IdP includes `Surname` instead of `lastName`, then you must map it with the `Last Name` user attribute in Authentication Service.; If you want to map custom user attributes (e.g., Department), make sure they are already configured in the Zscaler Admin Console. To learn more about configuring custom user attributes, see [Adding User Attributes](https://help.zscaler.com/zidentity/adding-user-attributes).; While mapping attributes, ensure that the attributes that you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the SAML assertions. See image.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
+2. Locate the IdP created for AD FS in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
+3. On the **Edit External Identity**page: See image.
+  1. Select the **Provisioning Details**tab, and enable**JIT Provisioning**. JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
+  2. **Just-in-time User Group Attribute**: Enter the claim name created for group information retrieval (i.e., Groups). This retrieves the group membership information of the users from AD FS.
+  3. Map the Authentication Service user attributes including the custom attributes with the appropriate AD FS attributes as necessary. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication. By default, the following attributes in SAML assertions are mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the SAML assertion from the external IdP includes `Surname` instead of `lastName`, then you must map it with the `Last Name` user attribute in Authentication Service.; If you want to map custom user attributes (e.g., Department), make sure they are already configured in the Zscaler Admin Console. To learn more about configuring custom user attributes, see [Adding User Attributes](https://help.zscaler.com/zidentity/adding-user-attributes).; While mapping attributes, ensure that the attributes that you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the SAML assertions. See image.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
     | Default Authentication Service User Attributes | Attribute in SAML Assertions | Description |
     | --- | --- | --- |
     | First Name | `firstName` | First name of the user (e.g., John). This attribute is mapped by default. |
@@ -2515,11 +2738,12 @@ You can configure the necessary policies in the following Zscaler services as re
     | User Type | `userType` or `employeeType` | The type of user in the organization (e.g., Regular) |
     | Formatted Name | `formattedName` | The name of the user in a specific format (e.g., Mr. John Doe) |
     | Manager | `manager` | The manager's login name (manager@company.com). This must be in the email address format. |
-4. On the Windows Server, open **Server Manager**.
-5. Go to **AD FS**> **Tools**> **AD FS Management**.
-6. Under **AD FS**, click**Relying Party Trusts**and locate the relying party trust created for Authentication Service.
-7. Right-click the Authentication Service relying party trust and select **Edit Claim Issuance Policy**. The **Edit Claim Issuance Policy**window appears.
-8. In the **Edit Claim Issuance Policy**window: The AD FS users are provisioned for Authentication Service.
+4. Click **Save**.
+5. On the Windows Server, open **Server Manager**.
+6. Go to **AD FS**> **Tools**> **AD FS Management**.
+7. Under **AD FS**, click**Relying Party Trusts**and locate the relying party trust created for Authentication Service.
+8. Right-click the Authentication Service relying party trust and select **Edit Claim Issuance Policy**. The **Edit Claim Issuance Policy**window appears.
+9. In the **Edit Claim Issuance Policy**window: The AD FS users are provisioned for Authentication Service.
   1. Click **Add Rule...**. See image. The **Add Transform Claim Rule Wizard**window appears.
   2. In the **Add Transform Claim Rule Wizard**window:
     1. In the **Choose Rule Type**step, select the **Send LDAP Attributes as Claims**option from the **Claim rule template**drop-down menu. See image.
@@ -2530,22 +2754,7 @@ You can configure the necessary policies in the following Zscaler services as re
       3. Click **OK**.
   3. Click **OK**.
 
-During the IdP-initiated SSO for Authentication Service, tenants using OIDC or SAML protocols are redirected as follows:
-
-- OIDC Protocol
-- SAML Protocol
-
-To change the default redirection, contact [Zscaler Support](https://help.zscaler.com/contact-support).
-
 All admins authenticating using the SAML protocol for Authentication Service and IdP integrations are redirected to Experience Center. However, if the `zidServiceId` attribute is configured in the IdP within the Authentication Service tenant, then the admins are redirected to the Authentication Service Admin Portal instead of Experience Center.
-
-Authentication Service tenants that are enabled with Experience Center at the time of tenant creation and admins using OIDC protocol for Authentication Service and IdP integrations are redirected to Experience Center.
-
-Authentication Service tenants that are not enabled with Experience Center at the time of tenant creation and admins using OIDC protocol for Authentication Service and IdP integrations are redirected to the Authentication Service Admin Portal. They can click the Experience Center link and go to Experience Center from the [Authentication Service Portal](https://help.zscaler.com/zidentity/accessing-and-navigating-zidentity-landing-page).
-
-See image.
-
-If you want to change this default behavior and have users redirected to Experience Center, raise a Support ticket with the ticket type set to **Provisioning**.
 
 [Image: Server Manager with the Metadata URL information selected]
 
@@ -2575,20 +2784,18 @@ If you want to change this default behavior and have users redirected to Experie
 
 [Image: A SAML assertion sample with blurred sensitive information.]
 
-[Image: Mapping JIT attributes in Authentication Service]
-
-[Image: Authentication Service Portal with highlighted banner at the top.]
+[Image: Mapping JIT attributes]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-microsoft-entra-id-external-idp","lastmod":"2026-09-30T19:44Z","nid":"1499421"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-microsoft-entra-id-external-idp","lastmod":"2026-12-04T07:17Z","nid":"1499421"} -->
 ## Configuring Microsoft Entra ID as an External IdP
 
 - Source: https://help.zscaler.com/authentication-service/configuring-microsoft-entra-id-external-idp
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > Configuring Microsoft Entra ID as an External IdP
-- Last modified: 2026-09-30T19:44Z
+- Last modified: 2026-12-04T07:17Z
 - Summary: How to configure Microsoft Entra ID as an external IdP in the Zscaler Admin Console.
 
 This guide provides information on how to configure Microsoft Entra ID as an external identity provider (IdP) for Authentication Service to facilitate single sign-on (SSO) to various Zscaler services for admin access management. You can configure Entra ID as an external IdP to enable SSO to Authentication Service using OpenID Connect (OIDC) or Security Assertion Markup Language (SAML) authentication protocols.
@@ -2604,8 +2811,6 @@ If you want to leverage [step-up authentication](https://help.zscaler.com/authen
 - IdP-Initiated SSO for Authentication Service Tenants Enabled with Experience Center
 
 All admins authenticating using the SAML protocol for Authentication Service and IdP integrations are redirected to Experience Center. However, if the `zidServiceId` attribute is configured in the IdP within the Authentication Service tenant, then the admins are redirected to the Authentication Service Admin Portal instead of Experience Center.
-
-If you want to change this default behavior and have users redirected to Experience Center, raise a Support ticket with the ticket type set to **Provisioning**.
 
 To configure IdP-initiated SSO, the **Require verification certificates** option must be disabled while configuring the Verification Certifications for the Authentication Service application in Entra ID. If the **Require verification certificates** option is enabled, the SAML Request Signature Verification works only for SP-initiated authentication requests. The IdP-initiated authentication requests are not validated as the IdP would not possess the same private keys as the registered application. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/howto-enforce-signed-saml-authentication).
 
@@ -2636,10 +2841,11 @@ This section explains how to configure Microsoft Entra ID as the OpenID Provider
 
 Ensure that you have:
 
+- An Authentication Service account with an admin role that allows you to add an IdP configuration. If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
 - A subscription to Entra ID.
 - An existing user directory in Entra ID.
-- An Authentication Service account with an admin role that allows you to add an IdP configuration. If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
-- A preferred choice of provisioning mode (JIT or SCIM) as this determines the number of apps you need to configure in Entra ID — one app for JIT and two apps for SCIM. Implementation Differences Between JIT and SCIM Provisioning Modes
+
+Depending on whether your organization uses Authentication Service for Admins or Authentication Service for Admins and Users, Authentication Service handles the removal of an admin group from the external IdP differently. To learn more, see [About External Identity Providers](https://help.zscaler.com/authentication-service/about-external-identity-providers#admin-management-scenarios).
 
 ## Configuring Microsoft Entra ID as OP for Authentication Service
 
@@ -2658,13 +2864,6 @@ To log in to Authentication Service from the Entra ID's My Apps portal:
 
 1. Log in to the Entra ID's [My Apps portal](https://myapps.microsoft.com/).
 2. Locate and click the Zscaler app. See image. The Authentication Service Portal URL is opened in a new tab or window, and you are logged in. See image.
-
-Entra ID only supports JIT provisioning for OIDC apps via the Microsoft Entra App Gallery. If you prefer SCIM provisioning with OIDC, you need to create a custom Entra ID app for SCIM, in addition to using the Gallery App for authentication. The following table summarizes the implementation differences for JIT and SCIM:
-
-| Provisioning Mode | Authentication via Gallery App | Provisioning Support | Additional Requirements |
-| --- | --- | --- | --- |
-| JIT Provisioning | Yes | Supported by default | None |
-| SCIM Provisioning | Yes | Not supported in the Gallery Application | Create a custom Entra ID app for SCIM provisioning in addition to using the Gallery App for authentication. |
 
 1. Log in to the [Entra Admin Center](https://entra.microsoft.com/).
 2. In the left-side navigation, go to **Identity**> **Applications**> **Enterprise applications**.
@@ -2700,12 +2899,15 @@ Entra ID only supports JIT provisioning for OIDC apps via the Microsoft Entra Ap
     1. In the **Select group types** **to include** **in Access, ID, and SAML tokens**section, select the **Groups assigned to the application** option.
     2. In the **Customize token properties by type** section, click **ID**to expand the **ID**subsection, and select the **Group ID**option. The Group ID must be selected as Entra ID does not support sending group names with OIDC protocol when groups are created in the Entra cloud. See image. If the group names are received via the Entra ID sync, select the **sAMAccountName** option instead of the **Group ID** option to pass on the group names. See image.
     3. Click **Add**. The group claims are added. See image.
-15. In the left-side navigation, click **Overview**and click the link in the **Managed application in local directory** field. See image.
-16. In the left-side navigation, click **Users and groups**. The **Users and groups**window appears.
-17. In the **Users and groups**window, select the users and groups that you want to have access to the application. See image. If you want to pass group memberships as claims, make sure that the groups are assigned instead of individual users in the **Users and groups** window.
-18. In the left-side navigation, click **Single sign-on**. The **Single sign-on** window appears.
-19. In the **Single sign-on** window, locate **Attributes & Claims**, and click the **Edit**icon. See image. The **Attributes & Claims**window appears.
-20. In the **Attributes & Claims**window:
+15. In the left-side navigation, go to **Manage**> **Manifest**. The **Manifest**window appears.
+16. In the **Manifest**window, update the required attributes in the graph manifest: These changes are required if you are adding any optional claims in a future step.
+  - Updating Microsoft Graph App Manifest
+17. In the left-side navigation, click **Overview**and click the link in the **Managed application in local directory** field. See image.
+18. In the left-side navigation, click **Users and groups**. The **Users and groups**window appears.
+19. In the **Users and groups**window, select the users and groups that you want to have access to the application. See image. If you want to pass group memberships as claims, make sure that the groups are assigned instead of individual users in the **Users and groups** window.
+20. In the left-side navigation, click **Single sign-on**. The **Single sign-on** window appears.
+21. In the **Single sign-on** window, locate **Attributes & Claims**, and click the **Edit**icon. See image. The **Attributes & Claims**window appears.
+22. In the **Attributes & Claims**window:
   1. In the **Attributes & Claims**window, click**Add new claim**. See image. The **Manage claim** window appears.
   2. In the **Manage claim**window: The Department claim is added. Repeat the preceding steps to add other claims if needed.
     1. **Name**: Enter `Department`.
@@ -2717,22 +2919,20 @@ Entra ID only supports JIT provisioning for OIDC apps via the Microsoft Entra Ap
 - Configuring the Platform Settings in the Entra Admin Center
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click **Add Primary IdP** (or **Add Secondary IdP**). The **Add Primary Identity Provider** (or **Add Secondary Identity Provider**) drawer appears.
-3. In the **Add Primary Identity Provider** (or **Add Secondary Identity Provider**) drawer, on the **Basic**tab:
-  1. In the **General**section: See image.
-    1. **Name**: Enter a name for the IdP.
-    2. **Status**: Select **Enabled**.
-    3. **Identity Vendor**: Select **Microsoft Entra ID** from the drop-down menu.
-    4. **Protocol**: Select **OIDC (Recommended)**.
-    5. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC** option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
-    6. **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler Admin MFA**option is disabled.
-    7. **Domain**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
-  2. In the **OIDC Configuration**section: See image.
-    1. Paste the **OpenID Connect metadata document**value copied from the Entra Admin Center to the **Metadata URL**field and click **Fetch**.
-    2. Copy the **Redirect URI** value. This value is used in the client application in the Entra Admin Center in the subsequent steps. If you are configuring Entra ID as the secondary IdP in the Zscaler Admin Console, the final segment of the **Redirect URI** is required for configuring IdP-initiated SSO. Use this value as `idp_id` as part of the **Home page URL** in the Entra Admin Center.
-    3. Paste the **Client ID**and **Client Secret**values copied from the Entra Admin Center to the respective fields. In the Entra Admin Center, the value copied from the**Application (Client) ID** field must be used for the **Client ID** field, and the value copied from the **Value**column on the **Client secrets** tab must be used for the **Client Secret** field. See image.
-    4. **Requested Scopes**: Add required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added.
-4. Click **Save**.
+2. Click **Add** in the**Primary Identity Provider**or **Secondary Identity Providers**section. The **Add External Identity**page appears.
+3. In the **Add External Identity**page, go the **Basic Configurations**tab, and configure the following: See image.
+  1. **Name**: Enter a name for the IdP.
+  2. **Status**: Enable the toggle.
+  3. **Identity Vendor**: Select **Microsoft Entra ID** from the drop-down menu.
+  4. **Domains**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
+  5. **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler MFA for Admins**option is disabled.
+  6. **Authentication Protocol**: Select **OIDC**.
+  7. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC** option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
+  8. **Input Method**: Select **Metadata URL**and paste the **OpenID Connect metadata document**value copied from the Entra Admin Center and click **Fetch**.
+  9. **Redirect URI**: Copy the value. This value is used in the client application in the Entra Admin Center in the subsequent steps. If you are configuring Entra ID as the secondary IdP in the Zscaler Admin Console, the final segment of the **Redirect URI** is required for configuring IdP-initiated SSO. Use this value as `idp_id` as part of the **Home page URL** in the Entra Admin Center.
+  10. **Token Endpoint** **Authentication Method**: Select **Client Secret Basic**and paste the **Client ID**and **Client Secret**values copied from the Entra Admin Center to the respective fields. In the Entra Admin Center, the value copied from the**Application (Client) ID** field must be used for the **Client ID** field, and the value copied from the **Value**column on the **Client secrets** tab must be used for the **Client Secret** field. See image.
+  11. **Requested Scopes**: Add required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added.
+4. Go to the **Provisioning Details**tab and click **Save**.
 
 1. Go to the [Entra Admin Center](https://entra.microsoft.com/) and go to the client application created for Authentication Service.
 2. Go to **Manage**> **Authentication**. In the **Authentication**section, you can choose to configure platform settings in the legacy UI or the current UI.
@@ -2750,22 +2950,16 @@ Entra ID only supports JIT provisioning for OIDC apps via the Microsoft Entra Ap
   1. Click **Select**on the **Web**tile. See image.
   2. In the**Add Redirect URI** drawer, paste the **Redirect URI**youcopied earlier, and click **Configure**. See image.
 
-This section explains how to provision Entra ID users in the Zscaler Admin Console. Currently, Entra ID does not support SCIM provisioning for OIDC apps added via Microsoft Entra App Gallery. Currently, provisioning is supported via Just-in-Time (JIT) provisioning with the gallery application. However if you prefer using SCIM provisioning with OIDC, you need to create a custom app in the Entra ID specifically to support SCIM-based provisioning, in addition to configuring the Microsoft Entra Gallery App for authentication.
-
 - Provisioning via JIT
-- Provisioning via SCIM using a Custom App
+- Provisioning via SCIM
 
 - Users created in Authentication Service via SCIM cannot be updated via JIT provisioning. These records must be updated via SCIM provisioning only.
 - JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
 
-1. In the Entra Admin Center, go to**App registrations**, and locate the app created for Authentication Service.
-2. In the left-side navigation, go to **Manage**> **Manifest**. The **Manifest**window appears.
-3. In the **Manifest**window, update the required attributes in the graph manifest: These changes are required if you are adding any optional claims in a future step.
-  - Updating Microsoft Graph App Manifest
-4. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-5. Locate the IdP entry created for Entra ID in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
-6. In the**Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. On the **Provisioning**tab, select **Enable Just-in-time (JIT) Provisioning**.
+1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
+2. Locate the IdP entry created for Entra ID in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
+3. On the Edit External Identity page: See image.
+  1. Go to the **Provisioning Details**tab, enable **JIT Provisioning**.
   2. Enter `groups` as the **Just-in-time User Group Attribute** and map the `Primary Email` User Attribute with the `email` JIT User Attribute. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication.
   3. Map the required Authentication Service user attributes with the appropriate Entra ID attributes as necessary. If the external IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the ID token from the external IdP includes `Surname` instead of `family_name`, then you must map it with the `Last Name` user attribute in Authentication Service.; While mapping attributes, ensure that the attributes that you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the ID Tokens. See image.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
     | Default Authentication Service User Attributes | OIDC Attribute in ID Tokens | Description |
@@ -2786,82 +2980,75 @@ This section explains how to provision Entra ID users in the Zscaler Admin Conso
     | User Type | Needs a custom claim | The type of user in the organization (e.g., Regular) |
     | Formatted Name | Needs a custom claim | The name of the user in a specific format (e.g., Mr. John Doe) |
     | Manager | Needs a custom claim | The manager's login name (manager@company.com). This must be in the email address format. |
-7. Click **Update**.
+4. Click **Save**.
 
 1. Locate the `groups` entry in `optionalClaims,idToken`, and modify the `additionalProperties` array to include `cloud_displayname`. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-fed-group-claims#configure-the-azure-ad-application-registration-for-group-attributes). See image. `{ "additionalProperties": ["cloud_displayname"], "essential": false, "name": "groups", "source": null }`This configuration is required to send group names instead of group IDs. Authentication Service uses this to display group memberships, map users to roles, and evalute policies in JIT mode.
 2. Change the value of the `acceptMappedClaims` attribute to `true`. This is required to enable Entra ID to accept custom claims (e.g., department, title) for issuing tokens.
 3. Change the value of the `requestedAccessTokenVersion` attribute to `2`. See image.
 
-1. Log in to the [Entra Admin Center](https://entra.microsoft.com/) and go to **Identity**> **Applications** > **Enterprise applications**.
-2. Click **New application**. See image.
-3. In the **Browse Microsoft Entra Gallery** window that appears, click **Create your own application**. See image. The **Create your own application window** appears.
-4. In the **Create your own application** window:
-  1. Enter an application name for Authentication Service in the **What's the name of your app?** field. For example, enter `Authentication Service-OIDC-SCIM`.
-  2. Select the **Integrate any other application you don't find in the gallery (Non-gallery)** option.
-  3. Click **Create**. See image.
-5. In the Entra Admin Center, go to**App registrations**, and open the app created for SCIM provisioning.
-6. In the left-side navigation, go to **Manage**> **Manifest**. The **Manifest**window appears.
-7. In the **Manifest**window, update the required attributes in the graph manifest: These changes are required if you are adding any optional claims in a future step.
-  - Updating Microsoft Graph App Manifest
-8. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-9. Locate the IdP entry created for Entra ID in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon. The **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**)drawer appears.
-10. In the**Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer:
-  1. On the **Provisioning**tab and in the **SCIM Configuration** section: See image.
-    1. Select **Enable SCIM Provisioning**.
-    2. Copy the **SCIM Endpoint URL**. This value is used in a subsequent step. The **SCIM Endpoint URL** field appears only if the configurations for the IdP in the **Basic** tab are completed and saved. See image.
-    3. Click **Generate Token**and **Bearer Token**value. This value is used in a subsequent step. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
-    4. (Optional) Map the SCIM attributes (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service. To learn more about the SCIM attributes that require custom attribute mapping, see [Understanding SCIM](https://help.zscaler.com/authentication-service/understanding-scim). The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication.
-  2. Click **Update**.
-11. In the Entra Admin Center, go to **Identity > Applications > Enterprise applications**. See image.
-12. Locate and click the custom application that you created for SCIM provisioning. The application overview page appears.
-13. In the left-side navigation, click **Users and groups**. The **Users and groups**window appears.
-14. In the **Users and groups**window, select the users and groups that you want to have access to the application. See image. If you want to pass group memberships as claims, make sure that the groups are assigned instead of individual users in the **Users and groups** window.
-15. In the left-side navigation, click **Provisioning**. The **Provisioning**window appears.
-16. In the **Provisioning**window:
-  1. **Provisioning Mode**: Select **Automatic** from the **Provisioning Mode** drop-down menu.
-  2. In the **Admin Credentials**section:
-    1. **Tenant URL**: Enter the endpoint displayed in the **SCIM Endpoint URL** field while adding the primary or secondary IdP in the Zscaler Admin Console. The **SCIM Endpoint URL** field appears only if the configurations for the IdP in the **Basic** tab are completed and saved. See image.
-    2. **Secret Token**: Enter the bearer token that you generated and copied from the **Bearer Token** field while configuring the primary or secondary IdP in the Zscaler Admin Console.
-  3. Click **Test Connection**. The Microsoft Entra ID attempts to connect to the SCIM endpoint. When the connection is successful, a verification message appears. If the attempt fails, error information is displayed, and you must resolve those errors before moving forward.
-  4. Click **Save** after a successful connection. See image. The provisioning configuration is saved and the **Mappings** section appears within the **Provisioning**window.
-  5. In the **Mappings**section:
-    1. Click the groups attributes mapping. The **Attribute Mapping** window appears.
-    2. In the **Attributes Mapping**window:
-      1. Review the attributes that are synchronized from Microsoft Entra ID to your application.
-      2. Verify the group attribute mappings as listed in the following table and change as needed by clicking Edit on an existing attribute or by clicking **Add New Mapping**. See image.
-        | Zscaler Attribute (Target Attribute) | Microsoft Entra Attribute (Source Attribute) | Match Objects Using this Attribute |
-        | --- | --- | --- |
-        | displayName | displayName | Yes |
-        | externalId | objectId |  |
-        | members | members |  |
-      3. Click **Save** to save the attribute mapping changes.
-      4. Return to the **Provisioning** screen.
-    3. Click the users attribute mapping. The **Attribute Mapping** window appears.
-    4. In the **Attributes Mapping**window:
-      1. Review the attributes that are synchronized from Microsoft Entra ID to your application.
-      2. Verify the users attribute mappings as listed in the following table and change as needed by clicking Edit on an existing attribute or by clicking **Add New Mapping**. See image.
-        | Zscaler Attribute (Target Attribute) | Microsoft Entra Attribute (Source Attribute) | Match Objects Using this Attribute |
-        | --- | --- | --- |
-        | userName | userPrincipalName | Yes |
-        | active | Switch([IsSoftDeleted], , "False", "True", "True", "False") |  |
-        | displayName | displayName |  |
-        | emails[type eq "work"].value | mail |  |
-        | name.givenName | givenName |  |
-        | name.familyName | surname |  |
-        | externalid | objectId |  |
-        | urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:department | department |  |
-      3. Click **Save** to save the attribute mapping changes.
-      4. Return to the **Provisioning** screen.
-17. In the **Settings** section: See image.
-  1. **Send an email notification when a failure occurs**: (Optional) Select this and provide an email to receive a notification when there is a provisioning failure.
-  2. **Prevent accidental deletion**: (Optional) Selecting this option allows you to set an accidental deletion threshold. When the option is enabled, deleting a number of groups and users over the threshold requires approval from an admin.
-  3. **Scope**: (Optional) Choose **Sync only assigned users and groups**. Zscaler recommends using this setting.
-18. Set the **Provisioning Status** to **On**. See image.
-19. Click **Save** to start the Microsoft Entra ID provisioning service.
+1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Authentication**> **External Identities**.
+2. Locate the IdP entry created for Entra ID in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon. The **Edit External Identity**page appears.
+3. On the**Edit External Identity**page: On the **Provisioning Details**tab, and in the **SCIM Provisioning** section: See image.
+  - Migrating from an existing custom app-based SCIM configuration
+  - New SCIM configuration
+4. Click **Save**.
+5. Locate the IdP entry created for Entra ID in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon. The **Edit External Identity**page.
+6. On the**Edit External Identity**page: See image.
+  1. On the **Provisioning Details**tab and in the **SCIM Provisioning**section:
+    1. **Token Endpoint**: Copy the token endpoint URL. This value is used in a subsequent step. The Token Endpoint field is visible only after saving the configuration after generating the client secret.
+    2. (Optional) Map the SCIM attributes (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/zidentity/adding-user-attributes) in Authentication Service. To learn more about the SCIM attributes that require custom attribute mapping, see [Understanding SCIM](https://help.zscaler.com/zidentity/understanding-scim). The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication.
+7. Click **Save**.
+8. In the Entra Admin Center, go to **Identity > Applications > Enterprise applications**. See image.
+9. Locate and click the application that you created for Authentication Service. The application overview page appears.
+10. In the left-side navigation, click **Users and groups**. The **Users and groups**window appears.
+11. In the **Users and groups**window, select the users and groups that you want to have access to the application. See image. If you want to pass group memberships as claims, make sure that the groups are assigned instead of individual users in the **Users and groups** window.
+12. In the left-side navigation, click **Provisioning**. The **Provisioning**window appears.
+13. In the **Provisioning**window: Zscaler recommends scheduling provisioning during a maintenance window. Depending on the tenant size and user count, the initial synchronization might take several hours and could cause service disruption.; Do not make any changes to users in Entra ID as these would result in duplication of users in Authentication Service.; If you are migrating from an existing custom app-based SCIM configuration:Ensure the users and groups are assigned app-based roles. You can either manually assign roles or use a script to assign roles to all users and groups assigned to this application. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/).; Any customizations (e.g. SCIM transformations) performed in the existing custom application must be replicated in the new application.
+  1. Click **New Configuration**. See image.
+  2. On the **New provisioning configuration** page: See image.
+    1. **Tenant URL**: Paste the SCIM endpoint URL copied from the Zscaler Admin Console.
+    2. **Token endpoint**: Paste the token endpoint URL copied from the Zscaler Admin Console.
+    3. **Client identifier**: Paste the client ID copied from the Zscaler Admin Console.
+    4. **Client secret**: Paste the client secret copied from the Zscaler Admin Console.
+    5. Click **Test connection**. When the connection is successful, a verification message appears. If the attempt fails, error information is displayed, and you must resolve those errors before moving forward.
+  3. Click **Create**. The provisioning overview page appears.
+  4. On the provisioning overview page, click **Start Provisioning**. See image.
+14. In the left-side navigation, **Manage**> **Attribute Mapping**.
+15. In the **Users**tab:
+  1. Review the attributes that are synchronized from Microsoft Entra ID to your application.
+  2. Verify the users attribute mappings as listed in the following table and change as needed by clicking Edit on an existing attribute or by clicking **Add New Mapping**. See image.
+    | Zscaler Attribute (Target Attribute) | Microsoft Entra Attribute (Source Attribute) | Match Objects Using this Attribute |
+    | --- | --- | --- |
+    | userName | userPrincipalName | Yes |
+    | active | Switch([IsSoftDeleted], , "False", "True", "True", "False") |  |
+    | displayName | displayName |  |
+    | emails[type eq "work"].value | mail |  |
+    | name.givenName | givenName |  |
+    | name.familyName | surname |  |
+    | externalid | objectId |  |
+    | urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:department | department |  |
+16. Click **Save** to save the attribute mapping changes.
+17. In the Groups tab:
+  1. Review the attributes that are synchronized from Microsoft Entra ID to your application.
+  2. Verify the group attribute mappings as listed in the following table and change as needed by clicking Edit on an existing attribute or by clicking **Add New Mapping**. See image.
+    | Zscaler Attribute (Target Attribute) | Microsoft Entra Attribute (Source Attribute) | Match Objects Using this Attribute |
+    | --- | --- | --- |
+    | displayName | displayName | Yes |
+    | externalId | objectId |  |
+    | members | members |  |
+18. Click **Save** to save the attribute mapping changes.
 
-1. Locate the `groups` entry in `optionalClaims,idToken`, and modify the `additionalProperties` array to include `cloud_displayname`. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-fed-group-claims#configure-the-azure-ad-application-registration-for-group-attributes). See image. `{ "additionalProperties": ["cloud_displayname"], "essential": false, "name": "groups", "source": null }`This configuration is required to send group names instead of group IDs. Authentication Service uses this to display group memberships, map users to roles, and evalute policies in JIT mode.
-2. Change the value of the `acceptMappedClaims` attribute to `true`. This is required to enable Entra ID to accept custom claims (e.g., department, title) for issuing tokens.
-3. Change the value of the `requestedAccessTokenVersion` attribute to `2`. See image.
+1. **Authentication Method**: Select **OAuth2 Client Credentials**. This triggers a warning indicating that the configuring would be overwritten. See image.
+2. Click **Confirm**. The existing SCIM configurations are discarded, including the current bearer token. This interrupts synchronization with Entra ID temporarily.
+3. Copy the **SCIM Endpoint URL**. This value is used in a subsequent step. The **SCIM Endpoint URL** field appears only if the configurations for the IdP in the **Basic** tab are completed and saved. See image.
+4. Copy **Client ID**. This value is used in a subsequent step.
+5. **Client Secret**: Click **Add**to generate a client secret, select a time period for expiration from the **Expires**On drop-down menu, and copy the value. This value is used in a subsequent step.
+
+1. Enable**SCIM Provisioning**.
+2. Copy the **SCIM Endpoint URL**. This value is used in a subsequent step. The **SCIM Endpoint URL** field appears only if the configurations for the IdP in the **Basic** tab are completed and saved. See image.
+3. **Authentication Method**: Select **OAuth2 Client Credentials**.
+4. Copy **Client ID**. This value is used in a subsequent step.
+5. **Client Secret**: Click **Add**to generate a client secret, select a time period for expiration from the **Expires**On drop-down menu, and copy the value. This value is used in a subsequent step.
 
 You can configure step-up authentication to extend the existing authentication process by requiring multi-factor authentication (MFA) when needed, ensuring that access to high-risk or sensitive data is protected.
 
@@ -2902,9 +3089,9 @@ To enable step-up authentication:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP entry created for Entra ID in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. On the **Advanced** tab, in the **Levels to Authentication context mapping** section, enter the **Authentication Context ID**for each authentication level. To learn more about the supported authentication contexts in Entra ID, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-cloud-apps#authentication-context). Ensure that you map the proper **Authentication context ID**for each level depending on the hierarchy. The highest level of authentication must be mapped to the **Authentication Context ID** for the strongest context.
-4. Click **Update**.
+3. On the **Edit External Identity**page: See image.
+  1. On the **Advanced Configurations** tab, in the **Levels to Authentication context mapping** section, enter the **Authentication Context ID**for each authentication level. To learn more about the supported authentication contexts in Entra ID, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-cloud-apps#authentication-context). Ensure that you map the proper **Authentication context ID**for each level depending on the hierarchy. The highest level of authentication must be mapped to the **Authentication Context ID** for the strongest context.
+4. Click **Save**.
 
 After configuring step-up authentication in Authentication Service and Entra ID, you can configure the necessary policies in the following Zscaler services as required:
 
@@ -2955,10 +3142,6 @@ After configuring step-up authentication in Authentication Service and Entra ID,
 
 [Image: Configuring manifest using Microsoft Graph App with an ID token property highlighted]
 
-[Image: Configuring manifest using Microsoft Graph App with an API properties highlighted]
-
-[Image: Configuring manifest using Microsoft Graph App with an ID token property highlighted]
-
 [Image: Option to go to the OIDC SSO configuration highlighted in Entra Admin Center]
 
 [Image: List of users and groups assigned to the enterprise application in Entra Admin Center]
@@ -2970,8 +3153,6 @@ After configuring step-up authentication in Authentication Service and Entra ID,
 [Image: Configuring claims in Entra Admin Center]
 
 [Image: Configuring basic information for a primary IdpP in Authentication Service]
-
-[Image: Configuring OIDC options in the Zscaler Admin Console]
 
 [Image: Configuring platforms in Entra Admin Center with the option to add a platform highlighted]
 
@@ -2985,7 +3166,7 @@ After configuring step-up authentication in Authentication Service and Entra ID,
 
 [Image: A sample ID token with blurred sensitive information.]
 
-[Image: Mapping JIT attributes in Authentication Service Admin Portal]
+[Image: Mapping JIT attributes in Authentication Service]
 
 [Image: Configuring home page URL in Entra Admin Center]
 
@@ -2997,15 +3178,13 @@ After configuring step-up authentication in Authentication Service and Entra ID,
 
 [Image: Authentication Service Portal]
 
-[Image: List of enterprise applications in Entra Admin Center with the option to create a new application highlighted]
-
-[Image: Entra Gallery with the option to create custom application highlighted]
-
-[Image: Creating a custom application in Entra Admin Center]
+[Image: Confirm Swtiching Authentication Method window]
 
 [Image: Configuring SCIM provisioning with the SCIM endpoint URL highlighted]
 
-[Image: Configuring SCIM provisioning in Authentication Service]
+[Image: SCIM Provisioning]
+
+[Image: Configuring SCIM provisioning]
 
 [Image: Left-side navigation in Entra Admin Center with the option to configure enterprise applications highlighted]
 
@@ -3013,15 +3192,15 @@ After configuring step-up authentication in Authentication Service and Entra ID,
 
 [Image: Configuring SCIM provisioning in Entra Admin Center with the SCIM endpoint URL highlighted]
 
+[Image: Provisioning page shoing option to add a new configuration]
+
 [Image: Configuring provisioning in Entra Admin Center]
 
-[Image: Mapping group attributes in Entra Admin Center]
+[Image: Provisioning page showing option to initate provisioning]
 
-[Image: Mapping SCIM attributes for users in Entra ID]
+[Image: SCIM group attribute mapping]
 
-[Image: Configuring provisioning settings in Entra Admin Center]
-
-[Image: Enabling provisioning in Entra Admin Center]
+[Image: SCIM user attribute mapping]
 
 [Image: Locating Client ID and Client secret in Entra Admin Center]
 
@@ -3049,9 +3228,11 @@ This section provides information on how to configure Microsoft Entra ID as the 
 
 Ensure that you have:
 
+- An Authentication Service account with an admin role that allows you to add an IdP configuration. If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
 - A subscription to Microsoft Entra ID.
 - An existing directory in Microsoft Entra ID.
-- An Authentication Service account with an admin role that allows you to add an IdP configuration. If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+
+Depending on whether your organization uses Authentication Service for Admins or Authentication Service for Admins and Users, Authentication Service handles the removal of an admin group from the external IdP differently. To learn more, see [About External Identity Providers](https://help.zscaler.com/authentication-service/about-external-identity-providers#admin-management-scenarios).
 
 ## Configuring Microsoft Entra ID as IdP for Authentication Service
 
@@ -3062,17 +3243,16 @@ To set up Microsoft Entra ID as an IdP for Authentication Service:
 - 3. Provision users for Authentication Service.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click **Add Primary IdP** (or **Add Secondary IdP**). The **Add Primary Identity Provider**(or **Add Secondary Identity Provider**) drawer appears.
-3. In the **Add Primary Identity Provider**(or **Add Secondary Identity Provider**) drawer, on the **Basic**tab: See image. Do not close the drawer as the SP Entity ID is going to be refreshed.
-  1. In the **General**section:
-    1. **Name**: Enter a name for the IdP.
-    2. **Status**: Select **Enabled**.
-    3. **Identity Vendor**: Select **Microsoft Entra ID**from the drop-down menu.
-    4. **Protocol**: Select **SAML**.
-    5. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the token received from the IdP. By default, the NameID attribute is populated in this field when the **SAML**option is selected in the **Protocol**field. You can use any attribute that is present in the SAML assertion, provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the SAML assertion matches with one of the domains configured in Authentication Service. Ensure that the attribute you enter matches exactly with the attribute received in the SAML assertion.
-    6. **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the Enforce Zscaler Admin MFA option is disabled.
-    7. **Domain**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
-  2. In the **SAML Configuration** section, copy the **SP Entity ID**and **SP URL** values.
+2. Click **Add** in the **Primary Identity Provider**or **Secondary Identity Providers**section. The **Add External Identity** page appears.
+3. On the **Add External Identity**page, go to the **Basic Configurations**tab, and cofigure the following: See image. Do not close the drawer as the SP Entity ID is going to be refreshed.
+  1. **Name**: Enter a name for the IdP.
+  2. **Status**: Enable the toggle.
+  3. **Identity Vendor**: Select **Microsoft Entra ID**from the drop-down menu.
+  4. **Domains**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
+  5. **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler MFA for Admins** option is disabled.
+  6. **Authentication Protocol**: Select **SAML**.
+  7. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the token received from the IdP. By default, the NameID attribute is populated in this field when the **SAML**option is selected in the **Protocol**field. You can use any attribute that is present in the SAML assertion, provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the SAML assertion matches with one of the domains configured in Authentication Service. Ensure that the attribute you enter matches exactly with the attribute received in the SAML assertion.
+  8. Copy the **SP Entity ID**and **SP URL** values.
 
 1. Log in to the [Entra Admin Center](https://entra.microsoft.com/).
 2. In the left-side navigation, go to **Identity**> **Applications**> **Enterprise applications**.
@@ -3107,21 +3287,20 @@ To set up Microsoft Entra ID as an IdP for Authentication Service:
         3. Configure the **Advanced options** if you need to filter groups based on conditions. For example, select **Customize the name of the group claim**, enter `Groups` in the **Name**field.
   3. In the **SAML Certificates**section, click **Download** for **Certificate (Base64)**. The certificate is downloaded to your system. Rename the file with the `.pem` extension. See image.
   4. In the **Set up <app-name>** section, copy the **Login URL**and **Microsoft Entra Identifier**values. See image.
-8. In the Zscaler Admin Console where the **Add Primary Identity Provider**(or **Add Secondary Identity Provider**) drawer is still open: The IdP is added to the Zscaler Admin Console.
-  1. In the **SAML Configuration**section: See image.
-    1. **Input Method**: Select **Enter manually**.
-    2. **IdP Entity URI**: Enter the Microsoft Entra Identitifier copied from the Entra Admin Center.
-    3. **IdP Single Sign-On URL**: Enter the Login URL copied from the Entra Admin Center.
-    4. **IdP Certificate**: Click **Upload Certificate**and upload the certificate downloaded from the Entra Admin Center.
-  2. Click **Save**.
+8. In the Zscaler Admin Console where the **Add External Identity**page is still open: The IdP is added to the Zscaler Admin Console.
+  1. **Input Method**: Select **Enter manually**.
+  2. **IdP Entity URI**: Enter the Microsoft Entra Identitifier copied from the Entra Admin Center.
+  3. **IdP Single Sign-On URL**: Enter the Login URL copied from the Entra Admin Center.
+  4. **IdP Certificates**: Click **Upload Certificate**and upload the certificate downloaded from the Entra Admin Center. See image.
+  5. Go to the **Provisioning Details**tab and click **Save**.
 9. Locate the IdP created for Entra ID and click the **Edit**icon.
-10. (Optional) In the **Edit Primary Identity Provider**(or **Edit Secondary identity Provider**) drawer, go to the **Advanced**tab and configure the following: See image.
+10. (Optional) In the **Edit External Identity**page, go to the **Advanced Configurations**tab and configure the following: See image.
   1. Enable **SAML Request Signing**.
   2. **Login Hint**: (Optional) Enable to pass login hint in SAML requests.
   3. **Signing Algorithm**: Select SHA-256.
-  4. Select **Encrypted SAML Assertion**.
+  4. Enable **Encrypted SAML Assertion**.
   5. Download the **Request Signing and Decryption Certificate**. The SP certificate is downloaded to your system. Rename the file with the `.cer` extension.
-11. Click **Update**.
+11. Click **Save**.
 12. (Optional) In the Entra Admin Center where the **Set up Single Sign-On with SAML** page is still open:
   1. In the **Verification certificates (optional)** section, click **Edit**. See image.
   2. In the **Verification certificates**drawer: See image.
@@ -3152,9 +3331,9 @@ You can provision Entra ID users for Authentication Service using Just-in-time (
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP entry created for Entra ID in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Go to the **Provisioning**tab.
-  2. Select**Enable Just-in-time (JIT) Provisioning**.
+3. On the **Edit External Identity**page: See image.
+  1. Go to the **Provisioning Details**tab.
+  2. Enable **JIT Provisioning**.
   3. Map the Authentication Service user and group attributes with the appropriate Entra ID attributes as necessary. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication. By default, the following attributes in SAML assertions are mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for First Name, Last Name, or Display Name, then you must map those attributes. For example, if the SAML assertion from the external IdP includes `Surname` instead of `lastName`, then you must map it with the `Last Name` user attribute in Authentication Service.; While mapping attributes, ensure that the attributes you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the SAML assertions. See image.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
     | Default Authentication Service User Attributes | Attribute in SAML Assertions | Description |
     | --- | --- | --- |
@@ -3178,12 +3357,13 @@ You can provision Entra ID users for Authentication Service using Just-in-time (
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP entry created for Entra ID in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Go to the **Provisioning**tab.
-  2. Select **Enable SCIM Provisioning**.
+3. On the **Edit External Identity**page: See image.
+  1. Go to the **Provisioning Details**tab.
+  2. Enable **SCIM Provisioning**.
   3. Copy the **SCIM Endpoint URL**. This value is used in a subsequent step. The **SCIM Endpoint URL** field appears only if the configurations for the IdP in the **Basic** tab are completed and saved. See image.
-  4. Click **Generate Token**and copy the **Bearer Token**. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities).
-  5. (Optional) Map the SCIM attributes (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service. To learn more about the SCIM attributes that require custom attribute mapping, see [Understanding SCIM](https://help.zscaler.com/authentication-service/understanding-scim). The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication.
+  4. **Authentication Method**: Select **Bearer Token**.
+  5. Click **Generate Token**and copy the **Bearer Token**. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities).
+  6. (Optional) Map the SCIM attributes (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service. To learn more about the SCIM attributes that require custom attribute mapping, see [Understanding SCIM](https://help.zscaler.com/authentication-service/understanding-scim). The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication.
 4. Log in to the [Entra Admin Center](https://entra.microsoft.com/) and go to **Identity > Applications > Enterprise applications**. See image.
 5. Locate and click the application created for Authentication Service. The application overview page appears.
 6. In the left-side navigation, click **Provisioning**. The **Provisioning** window appears.
@@ -3281,7 +3461,7 @@ You can provision Entra ID users for Authentication Service using Just-in-time (
 
 [Image: Copying Login URL from Entra Admin Center]
 
-[Image: Configuring SAML settings in Authentication Service]
+[Image: Adding IdP certificates]
 
 [Image: Configuring SAML request signing]
 
@@ -3304,13 +3484,13 @@ You can provision Entra ID users for Authentication Service using Just-in-time (
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-multi-factor-authentication","lastmod":"2026-09-30T19:15Z","nid":"1499196"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-multi-factor-authentication","lastmod":"2026-12-01T20:06Z","nid":"1499196"} -->
 ## Configuring Multi-Factor Authentication
 
 - Source: https://help.zscaler.com/authentication-service/configuring-multi-factor-authentication
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Configuring Multi-Factor Authentication
-- Last modified: 2026-09-30T19:15Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: Information on configuring the authentication method in the Zscaler Admin Console.
 
 Authentication Service (formerly ZIdentity) supports multi-factor authentication (MFA) for enhanced security, and it is required by default for all admins. Zscaler strongly recommends keeping MFA enabled. You can authenticate users with a password and a second factor (i.e., time-based OTP (TOTP), and Fast IDentity Online (FIDO) authentication). In addition, you can configure passwordless authentication by setting up FIDO2 as the primary authenticator.
@@ -3320,7 +3500,7 @@ Authentication Service (formerly ZIdentity) supports multi-factor authentication
 To set up MFA or FIDO2:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Authentication**> **Authentication Methods**.
-2. On the **Authentication Methods** page: See image.
+2. On the **Authentication Methods** page, click **Edit**to modify the following settings: See image.
   - **Enable Multi-Factor Authentication (MFA) for Service Enrollment**: This option is shown only when the user single sign-on (SSO) feature is enabled for your tenant. You can choose to disable this option for your [users](https://help.zscaler.com/zidentity/about-users) when required.
   - **Allow FIDO2 as Primary Authenticator**: Enable this option to allow users to configure a passwordless authentication method for their Authentication Service account. When you enable this option, users can skip the password and configure any of the Fast IDentity Online 2 (FIDO2) methods available on their device in the subsequent log-in attempt. The following scenarios occur when you disable FIDO2 authentication method as your primary authenticator:
     - If MFA is enabled, users are required to log in using their MFA credentials. If not already configured, users can request the password reset option and set up MFA.
@@ -3419,9 +3599,9 @@ To verify:
 2. After the verification is successful, you are redirected to authenticate via the external IdP.
 3. After the IdP authentication is successful, you can configure MFA in Authentication Service.
 
-[Image: The authentication methods MFA and FIDO2 in a list with their respective toggles]
+[Image: Authentication Methods page]
 
-[Image: A message describing what happens when you disable FIDO2]
+[Image: Disable FIDO2 window]
 
 [Image: Multi-factor Authentication page displaying authentication methods in Authentication Service for external IdP admins]
 
@@ -3442,13 +3622,13 @@ To verify:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-okta-external-idp","lastmod":"2026-09-30T19:45Z","nid":"1499411"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-okta-external-idp","lastmod":"2026-12-04T07:44Z","nid":"1499411"} -->
 ## Configuring Okta as an External IdP
 
 - Source: https://help.zscaler.com/authentication-service/configuring-okta-external-idp
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > Configuring Okta as an External IdP
-- Last modified: 2026-09-30T19:45Z
+- Last modified: 2026-12-04T07:44Z
 - Summary: How to configure Okta as an external IdP in the Zscaler Admin Console.
 
 This guide provides information on how to configure Okta as an external Identity Provider (IdP) for Authentication Service to facilitate single sign-on (SSO) to various Zscaler services for admin access management. You can configure Okta as an external IdP to enable SSO to Authentication Service using OpenID Connect (OIDC) or Security Assertion Markup Language (SAML) authentication protocols.
@@ -3482,10 +3662,12 @@ An OIN-based integration uses SCIM-based provisioning and Zscaler recommends the
 
 Ensure that you have:
 
+- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
 - An Okta account with admin privileges
 - A SCIM provisioning subscription for Okta
 - An existing user directory in Okta
-- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+
+Depending on whether your organization uses Authentication Service for Admins or Authentication Service for Admins and Users, Authentication Service handles the removal of an admin group from the external IdP differently. To learn more, see [About External Identity Providers](https://help.zscaler.com/authentication-service/about-external-identity-providers#admin-management-scenarios).
 
 ## Supported Features
 
@@ -3525,23 +3707,20 @@ To set up Okta as an OP for Authentication Service:
 10. To obtain the metadata URL, right-click the**OpenID Provider Metadata** text, and copy the URL. This value is used in a subsequent step when configuring Okta as an OP for Authentication Service. The metadata URL has the following format: If you are using Org Authorization Server: https://`<your_subdomain>`.okta.com/.well-known/openid-configurationIf you are using Custom Authorization Server: `https://`<your_subdomain>`.okta.com/oauth2/default/.well-known/openid-configuration`See image.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click **Add Primary IdP** (or **Add Secondary IdP**). The **Add Primary Identity Provider** (or **Add Secondary Identity Provider**) drawer appears.
-3. In the **Add Primary Identity Provider** (or **Add Secondary Identity Provider**) drawer, on the **Basic**tab:
-  1. In the **General**section: See image.
-    1. **Name**: Enter a name for the IdP.
-    2. **Status**: Select **Enabled**.
-    3. **Identity Vendor**: Select **Okta** from the drop-down menu.
-    4. **Protocol**: Select **OIDC (Recommended)**.
-    5. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC** option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
-    6. **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler Admin MFA**option is disabled.
-    7. **Domain**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
-  2. In the **OIDC Configuration**section: See image.
-    1. Enter the following value for the **Metadata URL**field copied from the Okta Admin Console.
-    2. Click **Fetch**.
-    3. Copy the **Redirect URI** value. This value is used in a subsequent step. If you are configuring Okta as your secondary IDP, the final segment in the **Redirect URI** is required for configuring **Initiate Login URI**in the Okta Admin Console.
-    4. Paste the **Client ID**and **Client Secret**values copied from the Okta Admin Console to the respective fields.
-    5. In the **Requested Scopes** section, add the required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added.
-4. Click **Save**.
+2. Click **Add**in the **Primary Identity Provider**or **Secondary Identity Providers**section. The **Add External Identity**page appears.
+3. On the **Add External Identity** page, go to the **Basic Configurations**tab, and configure the following: See image.
+  1. **Name**: Enter a name for the IdP.
+  2. **Status**: Enable the toggle.
+  3. **Identity Vendor**: Select **Okta** from the drop-down menu.
+  4. **Domains**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
+  5. **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler MFA for Admins**option is disabled.
+  6. **Authentication Protocol**: Select **OIDC**.
+  7. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC** option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
+  8. **Input Method**: Select **Metadata URL**and paste the value copied from the Okta Admin Console and click **Fetch**.
+  9. **Redirect URI**: Copy the value. This value is used in a subsequent step. If you are configuring Okta as your secondary IDP, the final segment in the **Redirect URI** is required for configuring **Initiate Login URI**in the Okta Admin Console.
+  10. **Token Endpoint Authentication Method**: Select Client Secret Basic and paste the **Client ID**and **Client Secret**values copied from the Okta Admin Console to the respective fields.
+  11. **Requested Scopes**: Add the required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added.
+4. Go to the **Provisioning Details**tab and click **Save**.
 5. Go to the Okta Admin Console, and go to the OIN app added for Authentication Service.
 6. On the **Sign On**tab:
   1. Click **Edit**.
@@ -3559,8 +3738,9 @@ To set up Okta as an OP for Authentication Service:
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP entry created for Okta in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: On the **Provisioning**tab, select **Enable Just-in-time (JIT) Provisioning**and complete these steps: See image.
-  1. Map the required attributes. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication. By default, the following attributes in ID tokens are mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the ID token from the external IdP includes `Surname` instead of `family_name`, then you must map it with the `Last Name` user attribute in Authentication Service. See image.; While mapping attributes, ensure that the attributes you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the ID tokens.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
+3. On the **Edit External Identity**page:
+  1. Select the **Provisioning Details**tab, and enable **JIT Provisioning**:
+  2. Map the required attributes. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication. By default, the following attributes in ID tokens are mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the ID token from the external IdP includes `Surname` instead of `family_name`, then you must map it with the `Last Name` user attribute in Authentication Service. See image.; While mapping attributes, ensure that the attributes you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the ID tokens.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning. See image.
     | Default Authentication Service User Attributes | OIDC Attribute in ID Tokens | Description |
     | --- | --- | --- |
     | First Name | `given_name` | First name of the user (e.g., John). This attribute is mapped by default. |
@@ -3579,20 +3759,21 @@ To set up Okta as an OP for Authentication Service:
     | User Type | Needs a custom claim | The type of user in the organization (e.g., Regular) |
     | Formatted Name | Needs a custom claim | The name of the user in a specific format (e.g., Mr. John Doe) |
     | Manager | Needs a custom claim | The manager's login name (manager@company.com). This must be in the email address format. |
-  1. Click **Update**.
-  2. In the Okta Admin Console, go to **Applications**> **Applications**.
-  3. Open the OIN app created for Authentication Service and go to the **Assignments**tab.
-  4. Add users and groups to the application using the **Assign**drop-down menu. See image. The JIT provisioning with Okta users is configured for Authentication Service.
+  3. Click **Save**.
+  4. In the Okta Admin Console, go to **Applications**> **Applications**.
+  5. Open the OIN app created for Authentication Service and go to the **Assignments**tab.
+  6. Add users and groups to the application using the **Assign**drop-down menu. See image. The JIT provisioning with Okta users is configured for Authentication Service.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP entry created for Okta in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer:
-  1. On the **Provisioning**tab, select **Enable SCIM Provisioning**.
+3. On the **Edit External identity page**:
+  1. Select the **Provisioning Details**tab, and enable**SCIM Provisioning**.
   2. Copy the **SCIM Endpoint URL**. This value is used in a subsequent step. The **SCIM Endpoint URL** field appears only if the configurations for the IdP in the **Basic** tab are completed and saved. See image.
-  3. Click **Generate Token**and copy the **Bearer Token** value. This value is used in a subsequent step. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
-  4. (Optional) Map the SCIM attribute (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service. To learn more about the SCIM attributes that require custom attribute mapping, see [Understanding SCIM](https://help.zscaler.com/authentication-service/understanding-scim). See image.
-4. Click **Update**.
-5. Go the Okta Admin Console, and go to the OIN app added for Authentication Service.
+  3. **Authentication Method**: Select **Bearer Token**.
+  4. Click **Generate Token**and copy the **Bearer Token** value. This value is used in a subsequent step. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+  5. (Optional) Map the SCIM attribute (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service. To learn more about the SCIM attributes that require custom attribute mapping, see [Understanding SCIM](https://help.zscaler.com/authentication-service/understanding-scim). See image.
+4. Click **Save**.
+5. Go to the Okta Admin Console, and go to the OIN app added for Authentication Service.
 6. On the **Provisioning**tab:
   1. Click **Configure API Integration**. See image.
   2. Select **Enable API integration**.
@@ -3661,10 +3842,10 @@ In the [external IdP integrated with Authentication Service](https://help.zscale
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Select the **Advanced** tab.
-  2. In the **Levels to Authentication context mapping** section, enter the **ACR Claim** value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR value for the strongest context.
-4. Click **Update**.
+3. On the **Edit External Identity**page: See image.
+  1. Select the **Advanced** **Configurations**tab.
+  2. In the **Levels to Authentication Context Mapping** section, enter the ACR claim value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR claim value for the strongest context.
+4. Click **Save**.
 
 You can configure the necessary policies in the following Zscaler services as required:
 
@@ -3687,8 +3868,6 @@ You can configure the necessary policies in the following Zscaler services as re
 
 [Image: Configuring basic information for IdP in Authentication Service]
 
-[Image: Configuring OIDC options in Authentication Service with some fields highlighted]
-
 [Image: Locating IdP ID parameter for primary IdP]
 
 [Image: Locating IdP ID parameter for secondary IdP]
@@ -3701,7 +3880,7 @@ You can configure the necessary policies in the following Zscaler services as re
 
 [Image: Assigning the Authentication Service app in Okta to people with the appropriate option highlighted]
 
-[Image: Configuring SCIM provisioning in Authentication Service with the ScIM endpoint URL highlighted]
+[Image: Configuring SCIM provisioning in Authentication Service with the SCIM endpoint URL highlighted]
 
 [Image: Configuring provisioning in Okta with the option to configure API integration highlighted]
 
@@ -3737,9 +3916,11 @@ This section provides information on how to configure Okta as your OpenID Provid
 
 Ensure that you have:
 
+- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
 - An Okta account with admin privileges
 - An existing user directory in Okta
-- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+
+Depending on whether your organization uses Authentication Service for Admins or Authentication Service for Admins and Users, Authentication Service handles the removal of an admin group from the external IdP differently. To learn more, see [About External Identity Providers](https://help.zscaler.com/authentication-service/about-external-identity-providers#admin-management-scenarios).
 
 ## Configuring Okta as OP for Authentication Service
 
@@ -3766,25 +3947,34 @@ To set up Okta as an OP for Authentication Service:
     2. Disable the **Enable immediate access with Federation Broker Mode**option.
 6. Click **Save.**
 7. In the application page, on the **General**tab, copy the **Client ID** and **Client Secret**values. See image.
+8. (Optional) Configure a custom authorization server. You can use either the default authorization server or configure a custom authorization server in the Okta Admin Console.
+  - Steps to create custom authorization server.
+
+1. In the Okta Admin Console, go to **Security**> **API**> **Authorization Server**.
+2. Click **Add Authorization Server**. See image.
+3. In the **Add Authorization Server**window: See image
+  1. **Name**: Enter a name for the authorization server.
+  2. **Audience**: Enter `api://zscaler`.
+  3. **Description**: Enter a description.
+4. Click **Save**. The custom authorization server is saved and the custom authorization server page is opened.
+5. On the custom authorization server page, copy the **Metadata URI**. See image.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click **Add Primary IdP** (or **Add Secondary IdP**). The **Add Primary Identity Provider** (or **Add Secondary Identity Provider**) drawer appears.
-3. In the **Add Primary Identity Provider** (or **Add Secondary Identity Provider**) drawer, on the **Basic**tab:
-  1. In the **General**section: See image.
-    1. **Name**: Enter a name for the IdP.
-    2. **Status**: Select **Enabled**.
-    3. **Identity Vendor**: Select **Okta** from the drop-down menu.
-    4. **Protocol**: Select **OIDC (Recommended)**.
-    5. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC** option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
-    6. **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler Admin MFA**option is disabled.
-    7. **Domain**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
-  2. In the **OIDC Configuration**section: See image.
-    1. Enter the following value for the **Metadata URL**field: If you are using Org Authorization Server: https://`<your_subdomain>`.okta.com/.well-known/openid-configurationIf you are using Custom Authorization Server: `https://`<your_subdomain>`.okta.com/oauth2/default/.well-known/openid-configuration`
-    2. Click **Fetch**.
-    3. Copy the **Redirect URI** value.
-    4. Paste the **Client ID**and **Client Secret**values copied from the Okta Admin Console to the respective fields.
-    5. Add required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added.
-4. Click **Save**.
+2. Click **Add**in the **Primary Identity Provider**or **Secondary Identity Providers**section. The **Add External Identity** page appears.
+3. On the **Add External Identity**page, go to the **Basic Configurations**tab, and configure the following:
+  1. **Name**: Enter a name for the IdP.
+  2. **Status**: Enable the toggle.
+  3. **Identity Vendor**: Select **Okta** from the drop-down menu.
+  4. **Domains**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
+  5. **Authentication Protocol**: Select **OIDC**.
+  6. **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler MFA for Admins**option is disabled.
+  7. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC** option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
+  8. **Input Method**: Select **Metadata URL**and enter the following value: If you are using Org Authorization Server: https://`<your_subdomain>`.okta.com/.well-known/openid-configurationIf you are using Custom Authorization Server: `https://`<your_subdomain>`.okta.com/oauth2/default/.well-known/openid-configuration`If you are using the Custom Authorization Server, enter the Metadata URI copied from the Okta Admin Console.
+  9. Click **Fetch**.
+  10. **Redirect URI**: Copy the value. This value is used in a subsequent step.
+  11. **Token Endpoint Authentication Method**: Client **Secret Basic**and paste the **Client ID**and **Client Secret**values copied from the Okta Admin Console to the respective fields.
+  12. **Requested Scopes**: Add the required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added. See image.
+4. Go to the **Provisioning Details**tab and click **Save**.
 5. Go to the Okta Admin Console, and go to the application integration created for Authentication Service.
 6. On the **General**tab:
   1. In the **General Settings**section, click **Edit**. See image.
@@ -3817,11 +4007,12 @@ Okta does not support SCIM provisioning for custom OIDC applications. However, i
 8. Click **Done**. An OIN app for provisioning users to Authentication Service is added.
 9. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 10. Locate the IdP entry created for Okta in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-11. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: On the **Provisioning**tab: See image.
-  1. Select **Enable SCIM Provisioning**.
+11. On the **Edit External Identity**page: See image.
+  1. Select the **Provisioning Details**tab and enable**SCIM Provisioning**.
   2. Copy the **SCIM Endpoint URL**. This value is used in a subsequent step. The **SCIM Endpoint URL** field appears only if the configurations for the IdP in the **Basic** tab are completed and saved. See image.
-  3. Click **Generate Token**and copy the **Bearer Token**. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
-  4. (Optional) Map the SCIM attributes (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service.
+  3. **Authentication Method**: Select **Bearer Token**.
+  4. Click **Generate Token**and copy the **Bearer Token**. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+  5. (Optional) Map the SCIM attributes (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service.
 12. In the Okta Admin Console, go to **Applications**> **Applications**.
 13. Open the OIN application created for Authentication Service and do the following: On the **Provisioning**tab:
   1. Click **Edit**for **SCIM Connection**.
@@ -3853,12 +4044,12 @@ Okta does not support SCIM provisioning for custom OIDC applications. However, i
   8. In the profile mappings window, map the attributes created for the user with the attribute created for the application.
 3. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 4. Locate the IdP entry created for Okta in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-5. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer:
-  1. In the **Advanced**tab:
-    1. In the **Session Attribute Mapping** section: See image.
-      1. **IdP Attribute**: Enter the custom profile app attribute created in the Okta Admin console.
-      2. **Session Attribute**: Select the session attribute from the drop-down menu.
-      3. Click **Add More**and repeat these steps to map all the necessary attributes.
+5. On the **Edit External Identity**page, select the **Advanced Configurations**tab, and configure the following:
+  1. In the **Session Attribute Mapping** section: See image.
+    1. **IdP Attribute**: Enter the custom profile app attribute created in the Okta Admin console.
+    2. **Session Attribute**: Select the session attribute from the drop-down menu.
+    3. Click **Add Mapping**and repeat these steps to map all the necessary attributes.
+  2. Click **Save**.
 
 1. Select **Assign to People**. See image.
 2. Search and locate users you want to assign, and click **Assign**. See image.
@@ -3883,7 +4074,7 @@ Okta does not support SCIM provisioning for custom OIDC applications. However, i
   5. On the **Push Groups**tab, select the rule name created in the previous step under the **By rule**optionon the left-side navigation, and verify that all of your groups have been added. See image.
 
 1. In the Okta Admin Console, go to **Security**> **API**.
-2. Click the **Edit**icon for the authorization server. See image.
+2. Click the **Edit**icon for the authorization server. You can either use the default authorization server or a custom authorization server. See image.
 3. On the **Scopes**tab:
   1. Click **Add Scope**. See image.
   2. Enter a name for the scope. For example, enter `Groups-Scope`. See image.
@@ -3908,26 +4099,34 @@ Okta does not support SCIM provisioning for custom OIDC applications. However, i
   7. Click **Mappings**.
   8. In the profile mappings window, map the attributes created for the user with the attribute created for the application.
 3. Go to **Security**> **API**.
-4. Click the **Edit**icon for the default authorization server. See image.
-5. On the authorization server details page, go to the **Access Policies**tab, and click **Add Policy**. See image.
-6. In the **Add Policy**window: See image.
+4. Click the **Edit**icon for the default or custom authorization server to configure it. See image.
+5. On the authorization server details page, go to the **Claims**tab, and click **Add Claim**. See image.
+6. In the **Add Claim**window: See image.
+  1. **Name**: Enter a name for the claim.
+  2. **Include in the Token Type**: Select **ID Token** and select **Always**from the respective drop-down menus.
+  3. **Value type**: Select **Expression**from the drop-down menu.
+  4. **Value**: Enter the value.
+  5. **Include**: Select **Any scope**or select **The following scope**and specify a preferred scope (e.g. `profile`).
+7. Click **Create**. You can map multiple claims as required. See the list of claims.
+8. On the authorization server details page, go to the **Access Policies**tab, and click **Add Policy**. See image.
+9. In the **Add Policy**window: See image.
   1. **Name**: Enter a name for the policy.
   2. **Description**: Enter a description for the policy.
   3. **Assign To**: Select **All Clients**or **The Following Clients**, and choose the custom OIDC app created for Authentication Service.
-7. Click **Create Policy**. The access policy is created.
-8. On the access policy details page, click **Add Rule**. See image.
-9. In the **Add Rule**window, configure the details based on the following image: See image.
-10. Click **Create rule**.
-11. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-12. Locate the IdP entry created for Okta in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-13. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer:
-  1. (Optional) On the **Advanced**tab: If you have configured custom session attributes, then you must map those attributes with the custom profile app attributes configured in the Okta Admin Console.
+10. Click **Create Policy**. The access policy is created.
+11. On the access policy details page, click **Add Rule**. See image.
+12. In the **Add Rule**window, configure the details based on the following image: See image.
+13. Click **Create rule**.
+14. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
+15. Locate the IdP entry created for Okta in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
+16. On the **Edit External Identity**page:
+  1. (Optional) On the **Advanced Configurations**tab: If you have configured custom session attributes, then you must map those attributes with the custom profile app attributes configured in the Okta Admin Console.
     1. In the **Session Attribute Mapping** section: See image. If you do not use custom session attributes in Private Access (ZPA) policies, you can skip this session attribute mapping.
       1. **IdP Attribute**: Enter the custom profile app attribute created in the Okta Admin console.
       2. **Session Attribute**: Select the session attribute from the drop-down menu.
-      3. Click **Add More**and repeat these steps to map all the necessary attributes.
-  2. On the **Provisioning**tab:
-    1. Select **Enable Just-in-time (JIT) Provisioning**.
+      3. Click **Add Mapping**and repeat these steps to map all the necessary attributes.
+  2. On the **Provisioning Details**tab:
+    1. Enable **JIT Provisioning**.
     2. **Just-in-time User Group Attribute**: Enter the claim name created for group information retrieval (i.e., `Groups`). This retrieves the group membership information of the users from Okta.
     3. Map Authentication Service user attributes with the appropriate Okta attributes as necessary. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication. By default, the following attributes in ID tokens are mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for First Name, Last Name, or Display Name, then you must map those attributes. For example, if the ID token from the external IdP includes `Surname` instead of `family_name`, then you must map it with the `Last Name` user attribute in Authentication Service. See image.; While mapping attributes, ensure that the attributes you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the ID tokens.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning. See image.
       | Default Authentication Service User Attributes | OIDC Attribute in ID Tokens | Description |
@@ -3948,7 +4147,24 @@ Okta does not support SCIM provisioning for custom OIDC applications. However, i
       | User Type | Needs a custom claim | The type of user in the organization (e.g., Regular) |
       | Formatted Name | Needs a custom claim | The name of the user in a specific format (e.g., Mr. John Doe) |
       | Manager | Needs a custom claim | The manager's login name (manager@company.com). This must be in the email address format. |
-14. Click **Update**. The JIT provisioning with Okta users is configured for Authentication Service.
+17. Click **Save**. The JIT provisioning with Okta users is configured for Authentication Service.
+
+The following table provides a sample list of claims mapped in the Okta authorization server:
+
+| Claim Name | Value |
+| --- | --- |
+| first_name | `user.firstName` |
+| Department | `user.department` |
+| Last_Name | `user.lastName` |
+| Groups | `groups: matches .*` |
+| costcenter | `user.costCenter` |
+| Title | `user.title` |
+| Organization | `user.organization` |
+| Division | `user.division` |
+| Manager | `user.managerId` |
+| PrimaryPhone | `user.primaryphone` |
+
+Authentication Service requires the `Manager` attribute to be in the email address format. In Okta, the `Manager` attribute represents the display name and the `ManagerId` attribute represents the username of the manager. When configuring users in Okta, ensure that the manager's email address is mapped to the `ManagerId` profile attribute. To learn more, refer to the [Okta documentation](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-edit-user-attributes.htm).
 
 You can configure step-up authentication to extend the existing authentication process by requiring multi-factor authentication (MFA) when needed, ensuring that access to high-risk or sensitive data is protected.
 
@@ -3971,10 +4187,10 @@ In the [external IdP integrated with Authentication Service](https://help.zscale
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Select the **Advanced** tab.
-  2. In the **Levels to Authentication context mapping** section, enter the **ACR Claim** value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR value for the strongest context.
-4. Click **Update**.
+3. On the **Edit External Identity**page: See image.
+  1. Select the **Advanced Configurations** tab.
+  2. In the **Levels to Authentication Context Mapping** section, enter the ACR claim value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR claim value for the strongest context.
+4. Click **Save**.
 
 You can configure the necessary policies in the following Zscaler services as required:
 
@@ -3993,9 +4209,13 @@ You can configure the necessary policies in the following Zscaler services as re
 
 [Image: Configuring general settings in Okta with the Client ID field highlighted]
 
-[Image: Adding basic information for an IdP in Authentication Service]
+[Image: Option to a custom authorization server]
 
-[Image: OIDC Configuration options with some fields highlighted]
+[Image: Configuring a custom authorization server]
+
+[Image: Metadata URI from Custom Authorization Server]
+
+[Image: Adding basic information for an IdP in Authentication Service]
 
 [Image: configuring general settings for the Authentication Service app in Okta with the option to edit the setttings highlighted]
 
@@ -4013,6 +4233,10 @@ You can configure the necessary policies in the following Zscaler services as re
 
 [Image: Editing the default authorization server in Okta]
 
+[Image: Option to add claim in authorization server]
+
+[Image: Adding a claim in authorization server]
+
 [Image: Adding an access policy to an authorization server in Okta]
 
 [Image: Adding an access policy]
@@ -4023,7 +4247,7 @@ You can configure the necessary policies in the following Zscaler services as re
 
 [Image: A sample ID token with blurred sensitive information.]
 
-[Image: Mapping JIT attributes in Authentication Service]
+[Image: Mapping JIT attributes]
 
 [Image: List of applications in Okta with the option to browse app catalog highlighted]
 
@@ -4037,9 +4261,11 @@ This section provides information on how to configure Okta as the SAML Identity 
 
 ## Prerequisites
 
+- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
 - A subscription to Okta
 - An existing user directory in Okta
-- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+
+Depending on whether your organization uses Authentication Service for Admins or Authentication Service for Admins and Users, Authentication Service handles the removal of an admin group from the external IdP differently. To learn more, see [About External Identity Providers](https://help.zscaler.com/authentication-service/about-external-identity-providers#admin-management-scenarios).
 
 ## Configuring Okta as IdP for Authentication Service
 
@@ -4069,17 +4295,16 @@ To configure the `zidServiceId` attribute in Okta for SAML protocol:
 10. On the **Feedback**tab, click **Finish**.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click **Add Primary IdP**(or **Add Secondary IdP**). The **Add Primary Identity Provider**(or **Add Secondary Identity Provider**)drawer appears.
-3. In the **Add Primary Identity Provider**(or **Add Secondary Identity Provider**)drawer, on the **Basic**tab: See image.
-  1. In the **General**section:
-    1. **Name**: Enter a name for the IdP.
-    2. **Status**: Select **Enabled**.
-    3. **Identity Vendor**: Select **Okta**from the drop-down menu.
-    4. **Protocol**: Select **SAML (Limited Featues)**.
-    5. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the token received from the IdP. By default, the `NameID` attribute is populated in this field when the **SAML** option is selected in the **Protocol** field. You can use any attribute that is present in the SAML assertion, provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the SAML assertion matches with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the SAML assertion.
-    6. **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler Admin MFA**option is disabled.
-    7. **Domain**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
-  2. In the **SAML Configuration**section, copy the **SP Entity ID**.
+2. Click **Add**in the **Primary Identity Provider**or **Secondary Identity Providers**section. The **Add External Identity**page appears.
+3. On the **Add External Identity**page, go to the **Basic Configurations**tab, and configure the following: See image.
+  1. **Name**: Enter a name for the IdP.
+  2. **Status**: Enable the toggle.
+  3. **Identity Vendor**: Select **Okta**from the drop-down menu.
+  4. **Domains**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
+  5. **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler MFA for Admins**option is disabled.
+  6. **Authentication Protocol**: Select **SAML**.
+  7. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the token received from the IdP. By default, the `NameID` attribute is populated in this field when the **SAML** option is selected in the **Protocol** field. You can use any attribute that is present in the SAML assertion, provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the SAML assertion matches with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the SAML assertion.
+  8. **SP Entity ID**: Copy the value.
 
 Do not close the window as the **SP Entity ID** is going to be refreshed.
 
@@ -4105,11 +4330,10 @@ Do not close the window as the **SP Entity ID** is going to be refreshed.
     1. **Profile attribute statements**: Enter a SAML attribute and an appropriate filter. This is used to pass any user attributes. For example, enter `Email` for the **Name**field and enter the appropriate variable name (e.g., `user.email`) from the Okta profile.
     2. **Group attribute statements**: Enter a group name and an appropriate filter. This is used to pass group information. For example, enter `Groups` for the **Name** field and set **Filter**to **Matches regex** for `.*` to retrieve group membership information of users.
   3. Click **Save**.
-7. Go to the Zscaler Admin Console where the **Add Primary Identity Provider**(or **Add Secondary Identity Provider)**drawer is already open.
-8. In the **SAML Configuration**section: See image. The SAML integration between Okta and Authentication Service is completed.
-  1. Enter the **Metadata URL** copied from the Okta Admin Console in the previous step for the **IdP Metadata URL** field.
+7. Go to the Zscaler Admin Console where the **Add External Identity**page is already open, and configure the following: See image.
+  1. **Metadata URL**: Enter the value copied from the Okta Admin Console in the previous step for the **IdP Metadata URL** field.
   2. Click **Fetch**.
-  3. Click **Save**.
+8. Go to the **Provisioning Details**tab and click **Save**. The SAML integration between Okta and Authentication Service is completed.
 
 You can provision Okta users for Authentication Service using Just-in-time (JIT) provisioning or System for Cross-domain Identity Management (SCIM) provisioning.
 
@@ -4135,17 +4359,17 @@ You can provision Okta users for Authentication Service using Just-in-time (JIT)
   8. In the profile mappings window, map the attributes created for the user with the attribute created for the application.
 3. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 4. Locate the IdP entry created for Okta in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-5. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer:
-  1. (Optional) In the **Advanced**tab: If you have configured custom session attributes, then you must map those attributes with the custom profile app attributes configured in the Okta Admin Console.
+5. On the **Edit External Identity** page:
+  1. (Optional) On the **Advanced Configurations**tab: If you have configured custom session attributes, then you must map those attributes with the custom profile app attributes configured in the Okta Admin Console.
     1. In the **Session Attribute Mapping** section: See image. If you do not use custom session attributes in Private Access (ZPA) policies, you can skip this session attribute mapping.
       1. **IdP Attribute**: Enter the custom profile app attribute created in the Okta Admin console.
       2. **Session Attribute**: Select the session attribute from the drop-down menu.
-      3. Click **Add More**and repeat these steps to map all the necessary attributes.
+      3. Click **Add Mapping**and repeat these steps to map all the necessary attributes.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP entry created for Okta in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: On the **Provisioning**tab:
-  1. Select**Enable Just-in-time (JIT) Provisioning**.
+3. On the **Edit External Identity**page: On the **Provisioning Details**tab:
+  1. Enable **JIT Provisioning**.
   2. Map the Authentication Service user and group attributes with the appropriate Okta attributes as necessary. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication. By default, the following attributes in SAML assertions are mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for First Name, Last Name, or Display Name, then you must map those attributes. For example, if the SAML assertion from the external IdP includes `Surname` instead of `lastName`, then you must map it with the `Last Name` user attribute in Authentication Service.; While mapping attributes, ensure that the attributes you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the SAML assertions. See image.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
     | Default Authentication Service User Attributes | Attribute in SAML Assertions | Description |
     | --- | --- | --- |
@@ -4165,20 +4389,20 @@ You can provision Okta users for Authentication Service using Just-in-time (JIT)
     | User Type | `userType` or `employeeType` | The type of user in the organization (e.g., Regular) |
     | Formatted Name | `formattedName` | The name of the user in a specific format (e.g., Mr. John Doe) |
     | Manager | `manager` | The manager's login name (manager@company.com). This must be in the email address format. |
-4. Click **Update**.
-5. See image.
-6. In the Okta Admin Console, go to **Applications**> **Applications**.
-7. Open the SAML application created for Authentication Service and go to the **Assignments**tab.
-8. Add users and groups to the application using the **Assign**drop-down menu. See image. The JIT provisioning with Okta users is configured for Authentication Service.
+4. Click **Save**. See image.
+5. In the Okta Admin Console, go to **Applications**> **Applications**.
+6. Open the SAML application created for Authentication Service and go to the **Assignments**tab.
+7. Add users and groups to the application using the **Assign**drop-down menu. See image. The JIT provisioning with Okta users is configured for Authentication Service.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**..
 2. Locate the IdP entry created for Okta in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Go to the **Provisioning**tab.
-  2. Select **Enable SCIM Provisioning**.
+3. On the **Edit External Identity** page. See image.
+  1. Go to the **Provisioning Details**tab.
+  2. Enable **SCIM Provisioning**.
   3. Copy the **SCIM Endpoint URL**. This value is used in a subsequent step. The **SCIM Endpoint URL** field appears only if the configurations for the IdP in the **Basic** tab are completed and saved. See image.
-  4. Click **Generate Token**and copy the **Bearer Token**. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
-  5. (Optional) Map the SCIM attributes (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service. To learn more about the SCIM attributes that require custom attribute mapping, see [Understanding SCIM](https://help.zscaler.com/authentication-service/understanding-scim).
+  4. **Authentication Method**: Select **Bearer Token**.
+  5. Click **Generate Token**and copy the **Bearer Token**. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+  6. (Optional) Map the SCIM attributes (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service. To learn more about the SCIM attributes that require custom attribute mapping, see [Understanding SCIM](https://help.zscaler.com/authentication-service/understanding-scim).
 4. In the Okta Admin Console, go to **Applications**> **Applications**.
 5. Open the SAML application created for Authentication Service and do the following:
   1. On the **General**tab: See image.
@@ -4241,11 +4465,12 @@ Okta does not support SCIM provisioning for custom OIDC applications. However, i
 8. Click **Done**. An OIN app for provisioning users to Authentication Service is added.
 9. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 10. Locate the IdP entry created for Okta in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-11. In the **Edit Primary IdP**(or **Edit Secondary IdP**) window: On the **Provisioning**tab: See image.
+11. On the **Edit External Identity**page: On the **Provisioning Details**tab: See image.
   1. Enable **SCIM Provisioning**.
   2. Copy the **SCIM Endpoint URL**. This value is used in a subsequent step. The **SCIM Endpoint URL** field appears only if the configurations for the IdP in the **Basic** tab are completed and saved. See image.
-  3. Click **Generate Token**and copy the **Bearer Token**. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
-  4. (Optional) Map the SCIM attributes (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service.
+  3. **Authentication Method**: Select **Bearer Token**.
+  4. Click **Generate Token**and copy the **Bearer Token**. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+  5. (Optional) Map the SCIM attributes (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service.
 12. In the Okta Admin Console, go to **Applications**> **Applications**.
 13. Open the SAML application created for Authentication Service and do the following:
   1. On the **General**tab: See image.
@@ -4282,12 +4507,12 @@ Okta does not support SCIM provisioning for custom OIDC applications. However, i
   8. In the profile mappings window, map the attributes created for the user with the attribute created for the application.
 3. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 4. Locate the IdP entry created for Okta in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-5. In the **Edit Primary IdP**(or **Edit Secondary IdP**) window:
-  1. In the **Advanced**tab:
+5. On the **Edit External Identity**page:
+  1. On the **Advanced**tab:
     1. In the **Session Attribute Mapping** section: See image.
       1. **IdP Attribute**: Enter the custom profile app attribute created in the Okta Admin console.
       2. **Session Attribute**: Select the session attribute from the drop-down menu.
-      3. Click **Add More**and repeat these steps to map all the necessary attributes.
+      3. Click **Add Mapping**and repeat these steps to map all the necessary attributes.
 
 1. Select **Assign to People**. See image.
 2. Search and locate users you want to assign, and click **Assign**. See image.
@@ -4310,21 +4535,6 @@ Okta does not support SCIM provisioning for custom OIDC applications. However, i
   3. **Group description**: Select a match condition from the drop-down menu and enter a string that should be used to find a group with the description matching the condition. For example, you can select **Contains** as the match condition and enter `For Admins` as the string to match all groups that has the string "For Admins" in the description and push them to Authentication Service. By default, the **Immediately push groups found by this rule**option is selected to push groups immediately to Authentication Service. However, you can disable it if you do not want to push groups immediately. See image.
   4. Click **Create Rule**.
   5. On the **Push Groups**tab, select the rule name created in the previous step under the **By rule**optionon the left-side navigation, and verify that all of your groups have been added. See image.
-
-1. In the Okta Admin Console, go to **Security**> **API**.
-2. Click the **Edit**icon for the authorization server. See image.
-3. On the **Scopes**tab:
-  1. Click **Add Scope**. See image.
-  2. Enter a name for the scope. For example, enter `Groups-Scope`. See image.
-  3. Click **Create**. The custom scope is added to the authorization server.
-4. On the **Claims**tab:
-  1. Click **Add Claim**. See image.
-  2. Enter a name for the claim. For example, enter `Groups`.
-  3. **Include in the Token Type**: Select **ID Token** and select **Always**from the respective drop-down menus.
-  4. **Value type**: Select **Groups**from the drop-down menu.
-  5. **Filter**: Select **Match regex**from the drop-down menu and enter `.*` to return all of the user's groups.
-  6. **Include in**: Select **The following scopes** and add the scope created in step iii (i.e., `Groups-Scope`). See image.
-  7. Click **Create**. The custom claim is added to the authorization server.
 
 [Image: Configuring basic information for an IdP]
 
@@ -4433,13 +4643,13 @@ Okta does not support SCIM provisioning for custom OIDC applications. However, i
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-onelogin-external-idp","lastmod":"2026-09-30T19:41Z","nid":"1499336"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-onelogin-external-idp","lastmod":"2026-12-04T07:59Z","nid":"1499336"} -->
 ## Configuring OneLogin as an External IdP
 
 - Source: https://help.zscaler.com/authentication-service/configuring-onelogin-external-idp
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > Configuring OneLogin as an External IdP
-- Last modified: 2026-09-30T19:41Z
+- Last modified: 2026-12-04T07:59Z
 - Summary: This guide provides information on how to configure OneLogin as your OpenID Provider (OP) for Authentication Service.
 
 This guide provides information on how to configure OneLogin as the OpenID Provider (OP) for Authentication Service to facilitate single sign-on (SSO) to various Zscaler services for admin access management.
@@ -4448,36 +4658,15 @@ This guide provides information on how to configure OneLogin as the OpenID Provi
 
 Ensure that you have:
 
+- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
 - A subscription to OneLogin
 - An existing user directory in OneLogin
-- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+
+Depending on whether your organization uses Authentication Service for Admins or Authentication Service for Admins and Users, Authentication Service handles the removal of an admin group from the external IdP differently. To learn more, see [About External Identity Providers](https://help.zscaler.com/authentication-service/about-external-identity-providers#admin-management-scenarios).
 
 ## IdP-Initiated SSO for Authentication Service Tenants Enabled with Experience Center
 
-During the IdP-initiated SSO for Authentication Service, tenants using OIDC or SAML protocols are redirected as follows:
-
-- OIDC Protocol
-- SAML Protocol
-
-To change the default redirection, contact [Zscaler Support](https://help.zscaler.com/contact-support).
-
 All admins authenticating using the SAML protocol for Authentication Service and IdP integrations are redirected to Experience Center. However, if the `zidServiceId` attribute is configured in the IdP within the Authentication Service tenant, then the admins are redirected to the [[authentication-service]] Admin Portal instead of Experience Center.
-
-If you want to change this default behavior and have users redirected to Experience Center, raise a Support ticket with the ticket type set to **Provisioning**.
-
-Authentication Service tenants that are enabled with Experience Center at the time of tenant creation and admins using OIDC protocol for Authentication Service and IdP integrations are redirected to Experience Center.
-
-To configure Login URL:
-
-1. In the OneLogin Portal, go to **Applications**, and click the application created for Authentication Service.
-2. On the **Configuration**tab, enter the following for the Login URL field: `https://console.zscaler.com/?idp_id=<idp_id>&iss=<authentication-service-vanity-tenant-URL>`By default, `idp_id=default`. Replace the default value with the required IdP ID. Replace `<authentication-service-vanity-tenant-URL>` with your tenant's vanity URL. For example, `https://safemarch.zslogin.net`. When replacing `<authentication-service-vanity-tenant-URL>` with your tenant URL, ensure that the protocol string `https://` is included to prevent login failures.
-3. Click **Save**.
-
-Authentication Service tenants that are not enabled with Experience Center at the time of tenant creation and admins using OIDC protocol for Authentication Service and IdP integrations are redirected to the Authentication Service Admin Portal. They can click the Experience Center link and go to the Experience Center from the [Authentication Service Portal](https://help.zscaler.com/authentication-service/accessing-and-navigating-authentication-service-landing-page).
-
-See image.
-
-If you want to change this default behavior and have users redirected to Experience Center, raise a Support ticket with the ticket type set to **Provisioning**.
 
 ## Configuring OneLogin as OP for Authentication Service
 
@@ -4501,22 +4690,21 @@ Complete the following steps to set up OneLogin as an OP for Authentication Serv
 7. Assign users to the application either manually or roles and mapping in OneLogin. To learn more, refer to the [OneLogin documentation](https://onelogin.service-now.com/support?id=kb_article&sys_id=e5e35e0047ccbd509d8dfd1f536d43c2&kb_category=e9866930db185340d5505eea4b9619b7).
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click **Add Primary IdP** (or **Add Secondary IdP**). The **Add Primary Identity Provider** (or **Add Secondary Identity Provider)** drawer appears.
-3. In the **Add Primary Identity Provider** (or **Add Secondary Identity Provider)** drawer, on the **Basic**tab:
-  1. In the **General**section: See image.
-    1. **Name**: Enter a name for the IdP.
-    2. **Status**: Select **Enabled**.
-    3. **Identity Vendor**: Select **OneLogin** from the drop-down menu.
-    4. **Protocol**: Select **OIDC**.
-    5. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC** option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
-    6. **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler Admin MFA**option is disabled.
-    7. **Domain**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
-  2. In the **OIDC Configuration**section: See image.
-    1. Paste the **Issuer URL**value copied from the OneLogin Portal in step 1f to the **Metadata URL**field and click **Fetch**.
-    2. Copy the **Redirect URI** value. This value will be used in the OIDC application in the OneLogin Portal in the subsequent steps. If you are configuring OneLogin as a secondary IdP in the Zscaler Admin Console, the final segment in the **Redirect URI** is required for configuring **Login URL** in the OneLogin Portal.
-    3. Paste the **Client ID**and **Client Secret**values copied from the OneLogin Portal step 1f to the respective fields.
-    4. In the **Requested Scopes** section, add the required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added.
-4. In the OneLogin Portal, go to **Applications**, click the newly created OIDC application in step 1, and do the following:
+2. Click **Add**in the **Primary Identity Provider** or **Secondary Identity Providers** section. The **Add External Identity**page appears.
+3. On the **Add External Identity**page, go to the **Basic Configurations**tab, and configure the following: See image.
+  1. **Name**: Enter a name for the IdP.
+  2. **Status**: Enable the toggle.
+  3. **Identity Vendor**: Select **OneLogin** from the drop-down menu.
+  4. **Domains**: Select the domains for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
+  5. **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the**Enforce Zscaler MFA for Admins**option is disabled.
+  6. **Authentication Protocol**: Select **OIDC**.
+  7. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC** option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
+  8. **Input Method**: Select **Metadata URL** and paste the**Issuer URL**value copied from the OneLogin Portal in a previous step to the **Metadata URL**field and click **Fetch**.
+  9. **Redirect URI**: Copy the value. This value will be used in the OIDC application in the OneLogin Portal in the subsequent steps. If you are configuring OneLogin as a secondary IdP in the Zscaler Admin Console, the final segment in the **Redirect URI** is required for configuring **Login URL** in the OneLogin Portal.
+  10. **Token Endpoint Authentication Method**: Select **Client Secret Basic** and paste the **Client ID**and **Client Secret**values copied from the OneLogin Portal in a previous step to the respective fields.
+  11. **Requested Scopes**: Add the required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added.
+4. Navigate to the **Provisioning Details**tab and click **Save**.
+5. In the OneLogin Portal, go to **Applications**, click the newly created OIDC application, and do the following:
   1. On the **Configuration**tab: See image.
     1. Enter the following value for the **Login URL** field:
       1. If you are configuring OneLogin as your primary IdP in the Zscaler Admin Console: `https://<your_domain>.zslogin.net/?idp_id=default`See image.
@@ -4525,9 +4713,9 @@ Complete the following steps to set up OneLogin as an OP for Authentication Serv
   2. Click **Save**.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Locate the IdP entry created for OneLogin in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Select the **Provisioning**tab, and select **Enable Just-in-time (JIT) Provisioning**. JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
+2. Locate the IdP created for OneLogin in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
+3. On the **Edit External Identity**page: See image.
+  1. Select the **Provisioning Details**tab, and enable **JIT Provisioning**. JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
   2. Map the Authentication Service user attributes with the appropriate OneLogin attributes as necessary. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication. By default, the following attributes in ID tokens are mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the ID token from the external IdP includes `Surname` token instead of `family_name`, then you must map it with the `Last Name` user attribute in Authentication Service. See image.; While mapping attributes, ensure that the attributes you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the ID tokens.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
     | Default Authentication Service User Attributes | OIDC Attribute in ID Tokens | Description |
     | --- | --- | --- |
@@ -4547,7 +4735,7 @@ Complete the following steps to set up OneLogin as an OP for Authentication Serv
     | User Type | Needs a custom claim | The type of user in the organization (e.g., Regular) |
     | Formatted Name | Needs a custom claim | The name of the user in a specific format (e.g., Mr. John Doe) |
     | Manager | Needs a custom claim | The manager's login name (manager@company.com). This must be in the email address format. |
-4. Click **Update**.
+4. Click **Save**.
 
 You can configure step-up authentication to extend the existing authentication process by requiring multi-factor authentication (MFA) when needed, ensuring that access to high-risk or sensitive data is protected.
 
@@ -4570,10 +4758,10 @@ In the [external IdP integrated with Authentication Service](https://help.zscale
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Select the **Advanced** tab.
-  2. In the **Levels to Authentication context mapping** section, enter the **ACR Claim** value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR value for the strongest context.
-4. Click **Update**.
+3. On the **Edit External Identity**page: See image.
+  1. Select the **Advanced** **Configurations**tab.
+  2. In the **Levels to Authentication Context Mapping** section, enter the ACR claim value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR claim value for the strongest context.
+4. Click **Save**.
 
 You can configure the necessary policies in the following Zscaler services as required:
 
@@ -4600,24 +4788,20 @@ You can configure the necessary policies in the following Zscaler services as re
 
 [Image: Configuring basic information for an IdP in Authentication Service]
 
-[Image: Configuring OIDC for an IdP with some options highlighted]
-
 [Image: A sample ID token with blurred sensitive information.]
 
-[Image: Configuring JIT Provisioning for an IdP in Authentication Service Admin Portal]
-
-[Image: Authentication Service Portal with highlighted banner at the top.]
+[Image: Configuring JIT Provisioning for an IdP]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-password-policy","lastmod":"2026-09-17T20:45Z","nid":"1499076"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-password-policy","lastmod":"2026-11-18T08:49Z","nid":"1499076"} -->
 ## Configuring the Password Policy
 
 - Source: https://help.zscaler.com/authentication-service/configuring-password-policy
 - Product: Authentication Service
 - Path: Authentication Service Help > Policies > Configuring the Password Policy
-- Last modified: 2026-09-17T20:45Z
+- Last modified: 2026-11-18T08:49Z
 - Summary: How to configure password policy for administrators logging in to the Zscaler Admin Console.
 
 The password policy is a set of rules that you can use to create or reset passwords for users accessing the Zscaler Admin Console.
@@ -4625,18 +4809,19 @@ The password policy is a set of rules that you can use to create or reset passwo
 To configure the password policy:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Authentication**> **Password Policy**.
-2. Under the **Configuration**section, set the **Configuration Type** to **Default**or **Custom**. Zscaler recommends enabling **Default**.If you select **Custom,** you need to configure the following fields:
-  - **Password Length**: Set the minimum length of the password.
-  - **Minimum No. of Lowercase Letters**: Set the minimum number of lowercase letters required in the password.
-  - **Minimum No. of Uppercase Letters**: Set the minimum number of uppercase letters required in the password.
-  - **Minimum No. of Numeric Characters**: Set the minimum number of numeric characters required in the password.
-  - **Minimum No. of Special Characters**: Set the minimum number of special characters required in the password.
-  - **Password must not include company name, username, first name, or last name**: Turn on to restrict the user from including their company name, username, first name, or last name in the password.
-  - **Reject reuse of last 5 passwords**: Turn on and set the number to restrict users from reusing their previous passwords. By default, the value is set to 5, but you can set the number between 3 and 10. If this option is turned off, users can reuse their old passwords. Passwords that are changed after a 24-hour gap fall under this criterion. Any password changed within 24 hours is ignored by Authentication Service. For example, if you reset your password 3 times (the second reset being after 24 hours of the first reset, and the third reset being within 24 hours of the second reset), the second password change is ignored and it can be reused.
-  - **Deactivate user after 10 unsuccessful attempts**: Turn on and set the number to deactivate the user account after unsuccessful login attempts. By default, the value is set to 10, but you can set the number between 3 and 10.
-  - **Allow administrator to create or change user's password**: &amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;gt; Turn on to allow the administrator to create or change the user's password.
-  - **Enforce password change after the initial login**: &amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;gt; Turn on to prompt users to change their password after the initial login.
-  - **Password expiration period (in days)**: &amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;gt; Set the password expiration period after which users can reset their passwords. You can set the expiration period from 15 to 365 days.
+2. On the **Password Policy**page, click **Edit**and configure the following:
+  - Under the **Configuration**section, set the **Configuration Type** to **Default**or **Custom**. Zscaler recommends enabling **Default**.If you select **Custom,** you need to configure the following fields:
+    - **Password Length**: Set the minimum length of the password.
+    - **Minimum No. of Lowercase Letters**: Set the minimum number of lowercase letters required in the password.
+    - **Minimum No. of Uppercase Letters**: Set the minimum number of uppercase letters required in the password.
+    - **Minimum No. of Numeric Characters**: Set the minimum number of numeric characters required in the password.
+    - **Minimum No. of Special Characters**: Set the minimum number of special characters required in the password.
+    - **Password must not include company name, username, first name, or last name**: Turn on to restrict the user from including their company name, username, first name, or last name in the password.
+    - **Reject reuse of last 5 passwords**: Turn on and set the number to restrict users from reusing their previous passwords. By default, the value is set to 5, but you can set the number between 3 and 10. If this option is turned off, users can reuse their old passwords. Passwords that are changed after a 24-hour gap fall under this criterion. Any password changed within 24 hours is ignored by Authentication Service. For example, if you reset your password 3 times (the second reset being after 24 hours of the first reset, and the third reset being within 24 hours of the second reset), the second password change is ignored and it can be reused.
+    - **Deactivate user after 10 unsuccessful attempts**: Enable and set the number to deactivate the user account after unsuccessful login attempts. By default, the value is set to 10, but you can set the number between 3 and 10.
+    - **Allow administrator to create or change user's password**: &amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;gt; Enable to allow the administrator to create or change the user's password.
+    - **Enforce password change after the initial login**: &amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;gt; Enable to prompt users to change their password after the initial login.
+    - **Password expiration period (in days)**: &amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;gt; Set the password expiration period after which users can reset their passwords. You can set the expiration period from 15 to 365 days.
 
 See image.
 
@@ -4647,13 +4832,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-pingfederate-external-idp","lastmod":"2026-09-30T19:40Z","nid":"1499471"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-pingfederate-external-idp","lastmod":"2026-11-10T23:06Z","nid":"1499471"} -->
 ## Configuring PingFederate as an External IdP
 
 - Source: https://help.zscaler.com/authentication-service/configuring-pingfederate-external-idp
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > Configuring PingFederate as an External IdP
-- Last modified: 2026-09-30T19:40Z
+- Last modified: 2026-11-10T23:06Z
 - Summary: How to configure PingFederate as an external IdP for Authentication Service.
 
 This guide provides information on how to configure PingFederate as an external identity provider (IdP) for Authentication Service to facilitate single sign-on (SSO) to various Zscaler services for admin access management. You can configure PingFederate as an external IdP to enable SSO to Authentication Service using the Security Assertion Markup Language (SAML) authentication protocol. You can provision users to Authentication Service from PingFederate using System for Cross-domain Identity Management (SCIM) provisioning.
@@ -4680,6 +4865,8 @@ Ensure that you have configured:
 
 To learn more, refer to the [PingFederate documentation](https://docs.pingidentity.com/pingfederate/latest/administrators_reference_guide/pf_administrators_reference_guide.html).
 
+Depending on whether your organization uses Authentication Service for Admins or Authentication Service for Admins and Users, Authentication Service handles the removal of an admin group from the external IdP differently. To learn more, see [About External Identity Providers](https://help.zscaler.com/authentication-service/about-external-identity-providers#admin-management-scenarios).
+
 ## Configuring PingFederate as OP for Authentication Service
 
 To set up PingFederate as an IdP for Authentication Service:
@@ -4690,24 +4877,22 @@ To set up PingFederate as an IdP for Authentication Service:
 - 4. (Optional) Enabling step-up authentication.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click**Add Primary IdP** (or **Add Secondary IdP**). The **Add** **Primary Identity Provider**(or **Add Secondary** **Identity Provider**) drawer appears.
-3. In the **Add Primary Identity Provider**(or **Add Secondary Identity Provider**) drawer, on the **Basic**tab:
-  1. In the **General**section: See image.
-    1. **Name**: Enter a name for the IdP.
-    2. **Status**: Select **Enabled**.
-    3. **Identity Vendor**: Select **PingFederate**from the drop-down menu.
-    4. **Protocol**: Select **OIDC (Recommended)**.
-    5. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC**option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
-    6. **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler Admin MFA**option is disabled.
-    7. **Domain**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
-  2. In the **OIDC Configuration** section: See image.
-    1. **Input Method**: Select **Metadata URL**.
-    2. **Metadata URL**: Enter the PingFederate server's OIDC well-known URL and click **Fetch**. The format for the OIDC well-known URL is `https://<host>/.well-known/openid-configuration`.; An example URL is `https://pingfederate.example.com/.well-known/openid-configuration`.; You can obtain the metadata path from the PingFederate Admin Console. To do this, log in to the PingFederate Admin Console, click the **Help**icon in the top-right corner, select **OAuth Endpoints**, and locate the **OpenID Connect Metadata Endpoint** field. See image.
-    3. **Redirect URI:**Copy this value because it is used in a subsequent step.
-    4. **Client ID**: Enter a random value. The actual client ID is generated while configuring a client for Authentication Service in the PingFederate Admin Console in a subsequent step. This random value entered in the field is replaced later with the actual client ID.
-    5. **Client Secret**: Enter a random value. This value is manually overridden in a subsequent step. The actual client secret is generated while configuring a client for Authentication Service in the PingFederate Admin Console in a subsequent step. This random value entered in the field is replaced later with the actual client secret.
-    6. In the **Requested Scopes** section, add the required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added.
-  3. Click **Save**.
+2. Click **Add**in the **Primary Identity Provider**or **Secondary Identity Providers**section. The **Add** **External Identity**page appears.
+3. On the **Add External Identity**page, go to the **Basic Configurations**tab, and configure the following: See image
+  1. **Name**: Enter a name for the IdP.
+  2. **Status**: Enable the toggle.
+  3. **Identity Vendor**: Select **PingFederate**from the drop-down menu.
+  4. **Domains**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
+  5. **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler MFA for Admins**option is disabled.
+  6. **Authentication Protocol**: Select **OIDC**.
+  7. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC**option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
+  8. **Input Method**: Select **Metadata URL**.
+  9. **Metadata URL**: Enter the PingFederate server's OIDC well-known URL and click **Fetch**. The format for the OIDC well-known URL is `https://<host>/.well-known/openid-configuration`.; An example URL is `https://pingfederate.example.com/.well-known/openid-configuration`.; You can obtain the metadata path from the PingFederate Admin Console. To do this, log in to the PingFederate Admin Console, click the **Help**icon in the top-right corner, select **OAuth Endpoints**, and locate the **OpenID Connect Metadata Endpoint** field. See image.
+  10. **Redirect URI:**Copy this value because it is used in a subsequent step.
+  11. **Client ID**: Enter a random value. The actual client ID is generated while configuring a client for Authentication Service in the PingFederate Admin Console in a subsequent step. This random value entered in the field is replaced later with the actual client ID.
+  12. **Client Secret**: Enter a random value. This value is manually overridden in a subsequent step. The actual client secret is generated while configuring a client for Authentication Service in the PingFederate Admin Console in a subsequent step. This random value entered in the field is replaced later with the actual client secret.
+  13. **Requested Scopes**: Add the required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added.
+4. Go to the **Provisioning Details**tab and click **Save**.
 
 1. Log in to the PingFederate Admin Console.
 2. Go to **Applications**> **OAuth**> **Client**.
@@ -4723,12 +4908,12 @@ To set up PingFederate as an IdP for Authentication Service:
   8. **Default Access Token Manager**: Select the access token manager that must be configured for the client from the drop-down menu. You must have configured an access token manager as mentioned in the prerequisites. See image.
 5. Click **Save**.
 6. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-7. Locate the IdP created for PingFederate on the **Primary Identity Provider** (or **Secondary Identity** **Provider**) section, and click the **Edit**icon. The **Edit Primary Identity Provider** (or **Edit** **Secondary Identity Provider**) drawer appears.
-8. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer:
-  1. On the **Basic**tab, in the **OIDC Configuration** section: See image.
+7. Locate the IdP created for PingFederate in the **Primary Identity Provider** (or **Secondary Identity** **Providers**) section, and click the **Edit**icon. The **Edit External Identity**page appears.
+8. On the **Edit External Identity**page:
+  1. On the **Basic Configurations**tab: See image.
     1. **Client ID**: Override the previously configured random value with the actual client ID of the application created in the PingFederate Admin Console.
     2. **Client Secret**: Override the previously configured random value with the actual client secret of the application created in the PingFederate Admin Console.
-  2. Click **Update**.
+  2. Click **Save**.
 9. In the PingFederate Admin Console, go to **System**> **OAuth Settings**> **Scope Management**. The **Scope Management**page appears.
 10. On the **Scope Management**page, go to the **Common Scopes**tab, and click **Add Common Scope.** See image. The **Add Common Scope** page appears.
 11. On the **Add Common Scope**page, enter `email` in the **Name**field, add a description, and click **Save**. Repeat the steps for adding a common scope to add `profile` and `openid` as common scopes. See image. The required scopes are added. See image.
@@ -4748,10 +4933,11 @@ To set up PingFederate as an IdP for Authentication Service:
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP entry created for PingFederate in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the**Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Select the **Provisioning**tab, and select **Enable Just-in-time (JIT) Provisioning**.
-  2. Enter `groups` as the **Just-in-time User Group Attribute** and map the `Primary Email` User Attribute with the `email` Just-in-time User Attribute. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication.
-  3. Map other Authentication Service user attributes with the appropriate PingFederate attributes as necessary. By default, the following attributes in ID tokens are mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the ID token from the external IdP includes `Surname` instead of `family_name`, then you must map it with the `Last Name` user attribute in Authentication Service. See image.; While mapping attributes, ensure that the attributes that you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the ID tokens.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
+3. On the**Edit External Identity**page: See image.
+  1. On the **Provisioning Details**tab:
+  2. Enable **JIT Provisioning**.
+  3. Enter `groups` as the **JIT User Group Attribute from IdP** and map the `Primary Email` User Attribute with the `email` Just-in-time User Attribute. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication.
+  4. Map other Authentication Service user attributes with the appropriate PingFederate attributes as necessary. By default, the following attributes in ID tokens are mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the ID token from the external IdP includes `Surname` instead of `family_name`, then you must map it with the `Last Name` user attribute in Authentication Service. See image.; While mapping attributes, ensure that the attributes that you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the ID tokens.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
     | Default Authentication Service User Attributes | OIDC Attribute in ID Tokens | Description |
     | --- | --- | --- |
     | First Name | `given_name` | First name of the user (e.g., John). This attribute is mapped by default. |
@@ -4770,18 +4956,17 @@ To set up PingFederate as an IdP for Authentication Service:
     | User Type | Needs a custom claim | The type of user in the organization (e.g., Regular) |
     | Formatted Name | Needs a custom claim | The name of the user in a specific format (e.g., Mr. John Doe) |
     | Manager | Needs a custom claim | The manager's login name (manager@company.com). This must be in the email address format. |
-4. Click **Update**.
+4. Click **Save**.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP entry created for PingFederate in the **Primary Identity Provider**(or **Secondary Identity Providers**) section, and click the **Edit**icon.
-3. In the**Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer:
-  1. Select the **Provisioning**tab.
-  2. In the **SCIM Configuration** section:
-    1. Select **Enable SCIM Provisioning**.
+3. On the**Edit External Identity**page:
+  1. On the **Provisioning Details**tab.
+    1. Enable **SCIM Provisioning**.
     2. Copy the **SCIM Endpoint URL**. This value is used in a subsequent step. The **SCIM Endpoint URL** field appears only if the configurations for the IdP in the **Basic** tab are completed and saved. See image.
     3. Click **Generate Token**and **Bearer Token**value. This value is used in a subsequent step. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
     4. (Optional) Map the SCIM attributes (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom user attribute in Authentication Service. To learn more about the SCIM attributes that require custom attribute mapping, see [Understanding SCIM](https://help.zscaler.com/authentication-service/understanding-scim). See image.
-    5. Click **Update**.
+    5. Click **Save**.
 4. In the PingFederate Admin Console, go to **Applications**> **Integration**> **SP Connections**.
 5. On the **SP Connections**page, click **Create Connection**. See image. The **SP Connection** wizard opens.
 6. In the **SP Connection**wizard: The SP Connection is configured. See image.
@@ -4859,10 +5044,10 @@ In the [external IdP integrated with Authentication Service](https://help.zscale
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
 2. Locate the IdP in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Select the **Advanced** tab.
-  2. In the **Levels to Authentication context mapping** section, enter the **ACR Claim** value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR value for the strongest context.
-4. Click **Update**.
+3. On the **Edit External Identity**page: See image.
+  1. Select the **Advanced** **Configurations**tab.
+  2. In the **Levels to Authentication Context Mapping** section, enter the ACR claim value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR claim value for the strongest context.
+4. Click **Save**.
 
 You can configure the necessary policies in the following Zscaler services as required:
 
@@ -4874,8 +5059,6 @@ You can configure the necessary policies in the following Zscaler services as re
 [Image: Configuring basic information for an IdP in Authentication Service]
 
 [Image: Obtaining the path for well-known URL in PingFederate Admin Console]
-
-[Image: Configuring OIDC options in the Zscaler Admin Console with a specific options highlighted]
 
 [Image: Clients page in PingFederate Admin Console with the option to add a client highlighted]
 
@@ -4950,6 +5133,8 @@ Ensure that you have a way to integrate an authenticated identity with PingFeder
 
 To learn more, refer to the [PingFederate documentation](https://docs.pingidentity.com/pingfederate/latest/administrators_reference_guide/pf_administrators_reference_guide.html).
 
+Depending on whether your organization uses Authentication Service for Admins or Authentication Service for Admins and Users, Authentication Service handles the removal of an admin group from the external IdP differently. To learn more, see [About External Identity Providers](https://help.zscaler.com/authentication-service/about-external-identity-providers#admin-management-scenarios).
+
 ## Configuring PingFederate as IdP for Authentication Service
 
 To set up PingFederate as an IdP for Authentication Service:
@@ -4959,30 +5144,28 @@ To set up PingFederate as an IdP for Authentication Service:
 - 3. Provision users for Authentication Service.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click **Add Primary IdP**(or **Add Secondary IdP**). See image. The **Add Primary Identity Provider**(or **Add Secondary Identity Provider**) drawer appears.
-3. In the **Add Primary Identity Provider**(or **Add Secondary Identity Provider**) drawer, on the **Basic**tab: The IdP is added to the Zscaler Admin Console.
-  1. In the **General**section: See image.
-    1. **Name**: Enter a name for the IdP.
-    2. **Status**: Select **Enabled**.
-    3. **Identity Vendor**: Select **PingFederate**from the drop-down menu.
-    4. **Protocol**: Select **SAML (Limited Features)**.
-    5. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the token received from the IdP. By default, the `NameID` attribute is populated in this field when the **SAML** option is selected in the **Protocol** field. You can use any attribute that is present in the SAML assertion, provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the SAML assertion matches with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the SAML assertion.
-    6. **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler Admin MFA**option is disabled.
-    7. **Domain**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
-  2. In the **SAML Configuration**section: See image.
-    1. **Input Method**: Select **Metadata URL**.
-    2. **IdP Metadata URL**: Enter a random URL, and click **Fetch**. The random URL is added for generating SP Metadata in the Zscaler Admin Console. This value is manually overridden in a subsequent step.
-  3. Click **Save**.
-4. Locate the IdP in the **Primary Identity Provider**(or **Secondary Identity Provider**) section, and click the **Edit**icon. See image. The **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer appears.
-5. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer:
-  1. On the **Basic**tab, in the **SAML Configuration**section, locate **SP Metadata**,and click **Download SP Metadata**. See image. The SP Metadata is downloaded as an XML file.
-  2. On the **Advanced**tab: See image.
+2. Click **Add**in the **Primary Identity Provider**or **Secondary Identity Providers**section. The **Add External Identity**page ppears.
+3. On the **Add External Identity**page, go to the **Basic Configurations**tab, and configure the following:
+  1. **Name**: Enter a name for the IdP.
+  2. **Status**: Enable the toggle.
+  3. **Identity Vendor**: Select **PingFederate**from the drop-down menu.
+  4. **Domains**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
+  5. **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler MFA for Admins**option is disabled.
+  6. **Authentication Protocol**: Select **SAML**.
+  7. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the token received from the IdP. By default, the `NameID` attribute is populated in this field when the **SAML** option is selected in the **Protocol** field. You can use any attribute that is present in the SAML assertion, provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the SAML assertion matches with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the SAML assertion.
+  8. **Input Method**: Select **Metadata URL**.
+  9. **IdP Metadata URL**: Enter a random URL, and click **Fetch**. The random URL is added for generating SP Metadata in the Zscaler Admin Console. This value is manually overridden in a subsequent step. See image.
+4. Click **Save**. The IdP is added to the Zscaler Admin Console.
+5. Locate the IdP in the **Primary Identity Provider**(or **Secondary Identity Providers**) section, and click the **Edit**icon. The **Edit External Identity**page appears.
+6. On the **Edit External Identity**page:
+  1. On the **Basic Configurations**tab, locate **SP Metadata**,and click **Download SP Metadata**. See image. The SP Metadata is downloaded as an XML file.
+  2. On the **Advanced Confogurations**tab: See image.
     1. Enable **SAML Signing Request**.
     2. **Signing Algorithm**: Select the signing algorithm.
     3. **SP SAML Certificate**: Click **Download Certificate**. The **SP SAML Certificate** is downloaded.
     4. Enable**Encrypted SAML Assertion**.
     5. **SAML Encryption Certificate**: Click **Download Certificate**. The **SAML Encryption Certificate**is downloaded.
-  3. Click **Update**.
+  3. Click **Save**.
 
 1. Log in to the PingFederate server.
 2. Go to **Applications**> **Integration**> **SP Connections**.
@@ -5074,12 +5257,12 @@ To set up PingFederate as an IdP for Authentication Service:
 6. Click **Select Action**for the configured SP Connection, and click **Export Metadata**. See image. The **Metadata Export**wizard appears.
 7. In the **Metadata Export**wizard, on the **Export & Summary**tab, click **Export**. See image. The **Metadata**file is downloaded.
 8. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-9. Locate the IdP on the **Primary Identity Provider**(or **Secondary Identity Provider**) table, and click the **Edit**icon. See image. The **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer appears.
-10. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer:
-  1. On the **Basic**tab, in the **SAML Configuration**section: See image.
+9. Locate the IdP on the **Primary Identity Provider**(or **Secondary Identity Providers**) section, and click the **Edit**icon. The **Edit External Identity** page appears.
+10. On the **Edit External Identity** page:
+  1. On the **Basic Configurations**tab: See image.
     1. **Input Method**: Click **Upload Metadata**.
     2. **IdP Metadata**: Click **Upload IdP Metadata**.
-  2. Click **Update**. This replaces the random URL entered for the**IdP Metadata URL** field in a previous step.
+  2. Click **Save**. This replaces the random URL entered for the**IdP Metadata URL** field in a previous step.
 
 You can provision PingFederate users for Authentication Service using just-in-time (JIT) provisioning or System for Cross-domain Identity Management (SCIM) provisioning.
 
@@ -5090,11 +5273,11 @@ You can provision PingFederate users for Authentication Service using just-in-ti
 - JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Locate the IdP in the **Primary Identity Provider**(or **Secondary Identity Provider**) section, and click the **Edit**icon. See image. The **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer appears.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Go to the **Provisioning**tab.
-  2. Select **Enable Just-in-time (JIT)** Provisioning.
-  3. Map the Authentication Service user and group attributes with the appropriate PingFederate attributes as necessary. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication. By default, the following attributes in SAML assertions mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the SAML assertion from the external IdP includes `Surname` instead of `lastName`, then you must map it with the `Last Name` user attribute in Authentication Service.; While mapping attributes, ensure that the attributes you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the SAML assertions. See image.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
+2. Locate the IdP in the **Primary Identity Provider**(or **Secondary Identity Providers**) section, and click the **Edit**icon. The **Edit External Identity**page appears.
+3. On the **Edit External Identity**page: See image.
+  1. Go to the **Provisioning Details**tab.
+  2. Enable **JIT** **Provisioning**.
+  3. Map the Authentication Service user and group attributes with the appropriate PingFederate attributes as necessary. The mapping of the `Primary Email` attribute is mandatory as it is required for functionalities, such as password resetting and multi-factor authentication. By default, the following attributes in SAML assertions mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the SAML assertion from the external IdP includes `Surname` instead of `lastName`, then you must map it with the `Last Name` user attribute in Authentication Service.; While mapping attributes, ensure that the attributes you enter in the **JIT Attribute from IdP** field match exactly with the attributes that are received in the SAML assertions. See image.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
     | Default Authentication Service User Attributes | Attribute in SAML Assertions | Description |
     | --- | --- | --- |
     | First Name | `firstName` | First name of the user (e.g., John). This attribute is mapped by default. |
@@ -5113,16 +5296,16 @@ You can provision PingFederate users for Authentication Service using just-in-ti
     | User Type | `userType` or `employeeType` | The type of user in the organization (e.g., Regular) |
     | Formatted Name | `formattedName` | The name of the user in a specific format (e.g., Mr. John Doe) |
     | Manager | `manager` | The manager's login name (manager@company.com). This must be in the email address format. |
-4. Click **Update**.
+4. Click **Save**.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Locate the IdP in the **Primary Identity Provider**(or **Secondary Identity Provider**) section, and click the **Edit**icon. See image. The **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer appears.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Go to the **Provisioning**tab.
-  2. Select **Enable SCIM Provisioning**.
+2. Locate the IdP in the **Primary Identity Provider**(or **Secondary Identity Providers**) section, and click the **Edit**icon. The **Edit External Identity**page appears.
+3. On the **Edit External Identity**page: See image.
+  1. Go to the **Provisioning Details**tab.
+  2. Enable **SCIM Provisioning**.
   3. Copy the **SCIM Endpoint URL**and **Bearer Token**value. This value is used in a subsequent step. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
   4. (Optional) Map the SCIM attributes (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service. To learn more about the SCIM attributes that require custom attribute mapping, see [Understanding SCIM](https://help.zscaler.com/authentication-service/understanding-scim).
-4. Click **Update**.
+4. Click **Save**.
 5. In the PingFederate server, go to **Applications**> **Integration**> **SP Connections**.
 6. Locate the SP connection created for Authentication Service, and click the connection name to edit the configuration. See image. The **SP Connection**wizard appears.
 7. In the **SP** **Connection**wizard:
@@ -5167,13 +5350,7 @@ You can provision PingFederate users for Authentication Service using just-in-ti
   4. Click **Next**.
   5. On the **Activation & Summary**tab, review the configuration, and click **Save**. See image.
 
-[Image: Option to add secondary IdP in [[variable:authentication-serviceauthentication-service]]]
-
-[Image: Configuring basic IdP details in Authentication Service]
-
-[Image: Configuring SAML details in Authentication Service]
-
-[Image: Option to edit an existing secondary identity provider]
+[Image: Configuring SAML IdP]
 
 [Image: Option to download SP metadata in Authentication Service]
 
@@ -5245,17 +5422,11 @@ You can provision PingFederate users for Authentication Service using just-in-ti
 
 [Image: Exporting metadata in PingFederate]
 
-[Image: Editing an existing IdP in Authentication Service]
-
 [Image: Uploading IdP Metadata in Authentication Service]
-
-[Image: Editing an existing IdP in Authentication Service]
 
 [Image: A SAML assertion sample with blurred sensitive information.]
 
 [Image: JIT attribute mapping in Authentication Service]
-
-[Image: Editing an IdP in Zscaler Admin Console]
 
 [Image: Configuring SCIM provisioning in Authentication Service]
 
@@ -5288,19 +5459,17 @@ You can provision PingFederate users for Authentication Service using just-in-ti
 [Image: Reviewing the Activation & Summary tab in PingFederate]
 
 All admins authenticating using the SAML protocol for Authentication Service and IdP integrations are redirected to Experience Center. However, if the `zidServiceId` attribute is configured in the IdP within the Authentication Service tenant, then the admins are redirected to the Authentication Service Admin Portal instead of Experience Center.
-
-To change the default redirection, contact [Zscaler Support](https://help.zscaler.com/contact-support).
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-pingone-external-idp","lastmod":"2026-09-30T19:43Z","nid":"1499331"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-pingone-external-idp","lastmod":"2026-11-10T23:26Z","nid":"1499331"} -->
 ## Configuring PingOne as an External IdP
 
 - Source: https://help.zscaler.com/authentication-service/configuring-pingone-external-idp
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > Configuring PingOne as an External IdP
-- Last modified: 2026-09-30T19:43Z
+- Last modified: 2026-11-10T23:26Z
 - Summary: This guide provides information on how to configure PingOne as your OpenID Provider (OP) for Authentication Service.
 
 This guide provides information on how to configure PingOne as the OpenID Provider (OP) for Authentication Service to facilitate single sign-on (SSO) to various Zscaler services for admin access management.
@@ -5309,15 +5478,15 @@ This guide provides information on how to configure PingOne as the OpenID Provid
 
 Ensure that you have:
 
+- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
 - A subscription to PingOne
 - An existing user directory in PingOne
-- An Authentication Service account with an admin role that allows you to add an IdP configuration If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+
+Depending on whether your organization uses Authentication Service for Admins or Authentication Service for Admins and Users, Authentication Service handles the removal of an admin group from the external IdP differently. To learn more, see [About External Identity Providers](https://help.zscaler.com/authentication-service/about-external-identity-providers#admin-management-scenarios).
 
 ## IdP-Initiated SSO for Authentication Service Tenants Enabled with Experience Center
 
 All admins authenticating using the SAML protocol for Authentication Service and IdP integrations are redirected to Experience Center. However, if the `zidServiceId` attribute is configured in the IdP within the Authentication Service tenant, then the admins are redirected to the Authentication Service Admin Portal instead of Experience Center.
-
-To change the default redirection, contact [Zscaler Support](https://help.zscaler.com/contact-support).
 
 ## Configuring PingOne as OP for Authentication Service
 
@@ -5347,22 +5516,20 @@ Complete the following steps to set up PingOne as an OP for Authentication Servi
 8. Click the toggle on the top right to enable the application. See image.
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Click **Add Primary IdP** (or **Add Secondary IdP**). The **Add Primary Identity Provider** (or **Add Secondary Identity Provider**) drawer appears.
-3. In the **Add Primary Identity Provider** (or **Add Secondary Identity Provider**) drawer, on the **Basic**tab:
-  1. In the **General**section: See image.
-    1. **Name**: Enter a name for the IdP.
-    2. **Status**: Select **Enabled**.
-    3. **Identity Vendor**: Select **PingOne**from the drop-down menu.
-    4. **Protocol**: Select **OIDC (Recommended)**.
-    5. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC**option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
-    6. **Enforce Zscaler Admin MFA**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler Admin MFA**option is disabled.
-    7. **Domain**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
-  2. In the **OIDC Configuration**section: See image.
-    1. Paste the **Client ID**and **Client Secret**values copied from the PingOne admin console to the respective fields.
-    2. Paste the **OIDC Discovery Endpoint**value copied from the PingOne admin console into the **Metadata URL**field and click **Fetch**.
-    3. Copy the **Redirect URI**value. The value copied in this step is used in the subsequent steps for configurations in the PingOne admin console.
-    4. In the **Requested Scopes** section, add required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added.
-4. Click **Save**.
+2. Click **Add**in the **Primary Identity Provider**or **Secondary Identity Providers**section. The **Add External Identity**page appears.
+3. On the **Add External Identity**page, go to the **Basic Configurations**tab, and configure the following: See image.
+  1. **Name**: Enter a name for the IdP.
+  2. **Status**: Enable the toggle.
+  3. **Identity Vendor**: Select **PingOne**from the drop-down menu.
+  4. **Domains**: Select the domain for which the IdP is responsible for authenticating the users. This allows the Zscaler service to display the correct IdP to authenticate an incoming user.
+  5. **Enforce Zscaler MFA for Admins**: Enable this option to ensure that admins using an external IdP authenticate with the multi-factor authentication (MFA) process in Authentication Service, irrespective of whether MFA is configured on the external IdP. An email is sent to all super admins in Authentication Service when the **Enforce Zscaler MFA for Admins**option is disabled.
+  6. **Authentication Protocol**: Select **OIDC**.
+  7. **Login ID Attribute**: Enter an attribute whose value must be used as the login ID. This attribute must exist in the tokens received from the IdP. By default, the `preferred_username` attribute is populated in this field when the **OIDC**option is selected in the **Protocol** field. You can use any attribute that is present in the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) or the response of the [UserInfo endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo), provided its value is in the email address format (e.g., <user_name>@domain.com>). Ensure that the domain part of the email addresses received in the ID tokens match with one of the domains configured in Authentication Service.; Ensure that the attribute you enter matches exactly with the attribute received in the ID token or the UserInfo endpoint.
+  8. **Input Method**: Select **Metadata URL**and paste the **OIDC Discovery Endpoint**value copied from the PingOne admin console into the **Metadata URL**field and click **Fetch**.
+  9. **Redirect URI**: Copy the value. The value copied in this step is used in the subsequent steps for configurations in the PingOne admin console.
+  10. **Token Endpoint Authentication Method**: Select **Client Secret Basic**and paste the **Client ID**and **Client Secret**values copied from the PingOne admin console to the respective fields.
+  11. **Requested Scopes**: Add the required scopes. By default, when the OIDC protocol is selected, the `openid`, `email`, and `profile` scopes are added.
+4. Go to the **Provisioning Details**tab and click **Save**.
 5. In the PingOne admin console, go to **Applications** > **Applications**and click the OIDC web application created in the previous step.
 6. Select the **Configuration** tab, andclick the **Edit**icon. See image. The **Edit Configuration** page appears within the application drawer.
 7. On the **Edit Configuration** page: See image.
@@ -5376,11 +5543,10 @@ Complete the following steps to set up PingOne as an OP for Authentication Servi
 - JIT provisioning for primary IdPs does not support provisioning or updating system-defined groups (e.g., Zscaler Global Administrators).
 
 1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Locate the IdP entry created for PingOne on the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the**Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Select the **Provisioning**tab.
-  2. Select **Enable Just-in-time (JIT) Provisioning**.
-  3. Map Authentication Service user attributes with the appropriate PingOne attributes as necessary. The mapping of the `Primay Email` attribute is mandatory as it is required for password resetting and multi-factor authentication. By default, the following attributes in ID tokens are mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the ID token from the external IdP includes `Surname` instead of `family_name`, then you must map it with the `Last Name` user attribute in Authentication Service.; While mapping attributes, ensure that the attributes you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the ID tokens. See image.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
+2. Locate the IdP created for PingOne in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
+3. On the**Edit External Identity**page: See image.
+  1. Select the **Provisioning Details**tab, and enable **JIT Provisioning**.
+  2. Map Authentication Service user attributes with the appropriate PingOne attributes as necessary. The mapping of the `Primay Email` attribute is mandatory as it is required for password resetting and multi-factor authentication. By default, the following attributes in ID tokens are mapped with the corresponding user attributes in Authentication Service: If the external IdP is configured to send different attributes for `First Name`, `Last Name`, or `Display Name`, then you must map those attributes. For example, if the ID token from the external IdP includes `Surname` instead of `family_name`, then you must map it with the `Last Name` user attribute in Authentication Service.; While mapping attributes, ensure that the attributes you enter in the **Just-in-time Attribute** field match exactly with the attributes that are received in the ID tokens. See image.; The `Addresses` attribute in Authentication Service is supported only with SCIM provisioning.
     | Default Authentication Service User Attributes | OIDC Attribute in ID Tokens | Description |
     | --- | --- | --- |
     | First Name | `given_name` | First name of the user (e.g., John). This attribute is mapped by default. |
@@ -5399,22 +5565,21 @@ Complete the following steps to set up PingOne as an OP for Authentication Servi
     | User Type | Needs a custom claim | The type of user in the organization (e.g., Regular) |
     | Formatted Name | Needs a custom claim | The name of the user in a specific format (e.g., Mr. John Doe) |
     | Manager | Needs a custom claim | The manager's login name (manager@company.com). This must be in the email address format. |
-4. Click **Update**.
+4. Click **Save**.
 
 - In the Zscaler Admin Console
 - In the PingOne Admin Console
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Locate the IdP entry created for PingOne on the **Primary Identity Provider**(or **Secondary Identity Providers**) tab and click the **Edit**icon.
-3. In the**Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer:
-  1. Select the **Provisioning**tab.
-  2. Select **Enable SCIM Provisioning**.
-  3. Copy the **SCIM Endpoint URL**. This value is used in a subsequent step. The SCIM Endpoint URL field appears only if the configurations for the IdP on the **Basic** tab are completed and saved. See image.
-  4. **Authentication Method**: Select an option from the drop-down menu and complete one of the following steps corresponding to the selected method:
+2. Locate the IdP created for PingOne in the **Primary Identity Provider**(or **Secondary Identity Providers**) section and click the **Edit**icon.
+3. On the**Edit External Identity**page,
+  1. Select the **Provisioning Details**tab and enable **SCIM Provisioning**.
+  2. Copy the **SCIM Endpoint URL**. This value is used in a subsequent step. The SCIM Endpoint URL field appears only if the configurations for the IdP on the **Basic Configurations** tab are completed and saved. See image.
+  3. **Authentication Method**: Select an option and complete one of the following steps corresponding to the selected method:
     - **Bearer Token Method**: Click **Generate Token** and copy the **Bearer Token**value. This value is used in a subsequent step. See image. The bearer token is visible only to admins with Full permission enabled for external identities. To learn more, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles#external-identities). If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
     - **Oauth2 Client Credentials Method**: Copy the **Client ID**value and **Token Endpoint**value. Click **Add**for the **Client Secret**field, and copy the generated secret. These values are used in a subsequent step. See image.
-  5. (Optional) Map the SCIM attribute (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service. To learn more about the SCIM attributes that require custom attribute mapping, see [Understanding SCIM](https://help.zscaler.com/authentication-service/understanding-scim).
-  6. Click **Update**.
+  4. (Optional) Map the SCIM attribute (e.g., `addresses`) with the corresponding Authentication Service user attribute. This mapping is required only for attributes that need to be mapped to a custom [user attribute](https://help.zscaler.com/authentication-service/adding-user-attributes) in Authentication Service. To learn more about the SCIM attributes that require custom attribute mapping, see [Understanding SCIM](https://help.zscaler.com/authentication-service/understanding-scim).
+  5. Click **Save**.
 
 1. Go to **Applications**> **Applications**.
 2. Locate and click the application created for Authentication Service.
@@ -5501,11 +5666,11 @@ To enable step-up authentication:
 14. Click **Save**.
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. Locate the IdP entry created for PingOne in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
-3. In the **Edit Primary Identity Provider**(or **Edit Secondary Identity Provider**) drawer: See image.
-  1. Select the **Advanced** tab.
+2. Locate the IdP created for PingOne in the **Primary Identity Provider** (or **Secondary Identity Providers**) section and click the **Edit**icon.
+3. On the **Edit External Identity**page: See image.
+  1. Select the **Advanced Configurations** tab.
   2. In the **Levels to Authentication context mapping** section, enter the **ACR Claim** value for each authentication level. To learn more about the supported ACR Claims in PingOne, refer to the [PingOne documentation](https://docs.pingidentity.com/pingone/applications/p1_edit_application_oidc.html). Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR value for the strongest context.
-4. Click **Update**.
+4. Click **Save**.
 
 After configuring step-up authentication in Authentication Service and PingOne, you can configure the necessary policies in the following Zscaler services:
 
@@ -5530,19 +5695,15 @@ After configuring step-up authentication in Authentication Service and PingOne, 
 
 [Image: Option to activate an app in PingOne]
 
-[Image: Configuring basic information for an IdP in Authentication Service]
+[Image: Configuring basic information for an IdP]
 
-[Image: Configuring OIDC settings for an IdP in ZIdentity with some options highlighted]
-
-[Image: JIT provisioning]
+[Image: Configuring JIT provisioning]
 
 [Image: SCIM provisioning using bearer token method]
 
 [Image: SCIM provisioning Client Credentials method]
 
 [Image: A sample ID token with blurred sensitive information.]
-
-[Image: Enabling SCIM provisioning in Authentication Service with the SCIM endpoint URL highlighted]
 
 [Image: Mapping attributes in PingOne with the option to add custom attribute mapping highlighted]
 
@@ -5607,13 +5768,13 @@ After configuring step-up authentication in Authentication Service and PingOne, 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-security-settings-users","lastmod":"2026-09-30T08:00Z","nid":"1503381"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-security-settings-users","lastmod":"2026-10-06T10:57Z","nid":"1503381"} -->
 ## Configuring Security Settings for Users
 
 - Source: https://help.zscaler.com/authentication-service/configuring-security-settings-users
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Users > Configuring Security Settings for Users
-- Last modified: 2026-09-30T08:00Z
+- Last modified: 2026-10-06T10:57Z
 - Summary: How to configure security settings for users in Authentication Service.
 
 This article describes how to configure Security Settings for users.
@@ -5622,7 +5783,7 @@ A user must be added before configuring the security settings. To learn more, se
 
 To configure the security settings:
 
-1. Go to **Administration**> **Authentication**> **Users**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Authentication**> **Users**.
 2. Click the **Edit**icon for the user you want to configure the security settings. The **Edit User** page appears.
 3. On the **Edit User** page, in the **Security Settings** section, configure the following fields:
   - **Change Password Settings**: Enable to modify the password configurations.
@@ -5647,13 +5808,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-step-authentication","lastmod":"2026-09-29T02:12Z","nid":"1531175"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/configuring-step-authentication","lastmod":"2026-11-12T20:06Z","nid":"1531175"} -->
 ## Configuring Step-Up Authentication
 
 - Source: https://help.zscaler.com/authentication-service/configuring-step-authentication
 - Product: Authentication Service
 - Path: Authentication Service Help > Authentication > Configuring Step-Up Authentication
-- Last modified: 2026-09-29T02:12Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to configure step-up authentication in the Zscaler Admin Console.
 
 The following article provides information on how to configure step-up authentication in the Zscaler Admin Console to allow dynamic requests for stronger authentication when users attempt to access sensitive resources or when risk signals indicate a potential threat.
@@ -5688,10 +5849,10 @@ The following list provides detailed steps for configuring ACR values and authen
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Authentication**> **External Identities**.
 2. Locate the IdP under the **Primary Identity Provider** (or **Secondary Identity Providers**) tab and click the **Edit**icon.
-3. In the **Edit Primary IdP** (or **Edit Secondary IdP**) tab: See image.
+3. On the **Edit External Identity**page**:** See image.
   1. Select the **Advanced Configurations** tab.
-  2. Under the **Levels to Authentication context mapping** section, enter the **ACR Claim** value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR value for the strongest context.
-4. Click **Update**.
+  2. Under the **Levels to Authentication Context Mapping** section, enter the ACR claim value for each authentication level. To learn more about the supported ACR claims in external IdP, refer to the respective product documentation. Ensure that you map proper ACR claims for each level depending on the hierarchy. The highest level of authentication must be mapped to the ACR claim value for the strongest context.
+4. Click **Save**.
 
 You can configure the necessary policies in the following Zscaler services as required:
 
@@ -5703,13 +5864,13 @@ You can configure the necessary policies in the following Zscaler services as re
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/editing-or-deleting-api-client","lastmod":"2026-09-28T08:21Z","nid":"1499446"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/editing-or-deleting-api-client","lastmod":"2026-10-14T09:02Z","nid":"1499446"} -->
 ## Editing or Deleting an API Client
 
 - Source: https://help.zscaler.com/authentication-service/editing-or-deleting-api-client
 - Product: Authentication Service
-- Path: Authentication Service Help > Integration > OneAPI Authentication > Editing or Deleting an API Client
-- Last modified: 2026-09-28T08:21Z
+- Path: Authentication Service Help > OneAPI Authentication > Editing or Deleting an API Client
+- Last modified: 2026-10-14T09:02Z
 - Summary: How to edit or delete the OneAPI client in the Zscaler Admin Console.
 
 You can edit or delete the API client as necessary.
@@ -5718,9 +5879,9 @@ You can edit or delete the API client as necessary.
 
 To edit an API client:
 
-1. Go to **Administration > API > API Clients**.
-2. On the **API Clients** page, click the **Edit** icon for the required API client. See image.
-3. Edit the information in the **Client Information** and **Client Authentication** sections, or select the **Resources** tab to select a different role as necessary. After you assign a different role, the access token issued by Authentication Service is applicable to the new scope for that Zscaler service. If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service and some Zscaler services are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration > API > API Clients**.
+2. On the **API Clients and AI Agents**page, click the **Edit** icon for the required API client. See image. The **Edit API Client** drawer appears.
+3. In the **Edit API Client** drawer, edit the information in the **Client Information** and **Client Authentication** sections, or select the **Resources** tab to select a different role as necessary. After you assign a different role, the access token issued by Authentication Service is applicable to the new scope for that Zscaler service. If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service and some Zscaler services are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team. See image.
 4. After you've changed the values, click **Update**.
 
 A message is displayed indicating the API client is updated successfully.
@@ -5730,8 +5891,8 @@ A message is displayed indicating the API client is updated successfully.
 To delete an API client:
 
 1. Go to **Administration > API > API Clients**.
-2. Click the **Delete** icon for the required API client. See image.
-3. Read the confirmation message, enter `YES`, then click **Delete**. See image.
+2. Click the **Delete** icon for the required API client. See image. The **Delete API Client** window appears.
+3. In the **Delete API Client** window, read the confirmation message, enter `CONFIRM`, then click **Delete**. See image.
 
 [Image: Click the Edit icon to edit the API client details]
 
@@ -5739,18 +5900,18 @@ To delete an API client:
 
 [Image: Click the Delete icon to delete an API client]
 
-[Image: Type Yes to confirm the deletion]
+[Image: Delete API Client]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/editing-or-deleting-saml-identity-provider","lastmod":"2026-09-30T19:46Z","nid":"1532551"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/editing-or-deleting-saml-identity-provider","lastmod":"2026-10-30T10:58Z","nid":"1532551"} -->
 ## Editing or Deleting a SAML Identity Provider
 
 - Source: https://help.zscaler.com/authentication-service/editing-or-deleting-saml-identity-provider
 - Product: Authentication Service
 - Path: Authentication Service Help > Integration > External IdP Configuration > Editing or Deleting a SAML Identity Provider
-- Last modified: 2026-09-30T19:46Z
+- Last modified: 2026-10-30T10:58Z
 - Summary: How to edit or delete SAML identity providers and add a new request signing and decryption certificate in the Zscaler Admin Console.
 
 You can edit or delete a SAML identity provider (IdP) as necessary. You can also add a Request Signing and Decryption Certificate for SAML protocol.
@@ -5760,10 +5921,10 @@ You can edit or delete a SAML identity provider (IdP) as necessary. You can also
 To edit a SAML IdP:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication** > **External Identities**.
-2. On the **External Identities** page, click the **Edit** icon for the required primary or secondary SAML IdP. See image. The **Edit Primary Identity Provider** or**Edit Secondary Identity Provider** drawer appears.
-3. In the **Edit Primary Identity Provider** or**Edit Secondary Identity Provider** drawer, select the **Advanced**tab.
+2. On the **External Identities** page, click the **Edit** icon for the required primary or secondary SAML IdP. See image. The **Edit External Identity**page appears.
+3. On the **Edit External Identity**page, go to the **Advanced Configurations**tab.
 4. Edit the information in the **Authentication Request**, **Encrypted SAML Assertion**, **Request Signing and Decryption Certificate**, and **Session Attribute Mapping** sections. See image.
-5. Click **Update**.
+5. Click **Save**.
 
 A message is displayed indicating the IdP is updated successfully.
 
@@ -5772,16 +5933,17 @@ A message is displayed indicating the IdP is updated successfully.
 To add a new Request Signing and Decryption Certificate:
 
 1. Go to **Administration**>**Authentication** > **External Identities**.
-2. On the **External Identities** page, click the **Edit** icon for the required primary or secondary SAML IdP. See image. The **Edit Primary Identity Provider** or**Edit Secondary Identity Provider** drawer appears.
-3. In the **Edit Primary Identity Provider** or**Edit Secondary Identity Provider** drawer, select the **Advanced**tab.
+2. On the **External Identities** page, click the **Edit** icon for the required primary or secondary SAML IdP. See image. The **External Identity**page appears.
+3. On the **External Identity**page, go to the **Advanced Configurations**tab.
 4. In the **Request Signing and Decryption Certificate**section, click **Add**. A new Request Signing and Decryption Certificate is added with two years of validity. The following items appear for each certificate: You can have a maximum of two Request Signing and Decryption Certificates at a time, out of which only one can be active. See image.
+  - **Serial Number:**The serial number of the certificate.
   - **Name**: The name of the certificate.
-  - **Expiry**: The date when the certificate expires. The following icons appear when the certificate is expiring within 90 days.
+  - **Expiration Date**: The date when the certificate expires. The following icons appear when the certificate is expiring within 90 days.
     - **Caution**icon: Appears when the certificate is about to expire.
     - **Red Exclamation Mark**icon: Appears when the certificate is expired.
   - **Download**: Click the **Download** icon to download the certificate. You might need to upload this certificate to the IdP.
   - **Delete**: Click the **Delete**icon to delete the certificate. An active certificate cannot be deleted.
-5. Click **Update**.
+5. Click **Save**.
 
 ## Deleting a SAML Identity Provider
 
@@ -5789,11 +5951,11 @@ To delete a SAML IdP:
 
 1. Go to **Administration**>**Authentication** > **External Identities**.
 2. On the **External Identities** page, click the **Delete**icon for the required primary or secondary SAML IdP. See image.
-3. Read the confirmation message, enter `YES`, then click **Delete**. See image.
+3. Read the confirmation message, enter `CONFIRM`, then click **Delete**. See image.
 
 [Image: External Identities page highlighted with edit icon]
 
-[Image: Advanced tab on Edit Secondary Identity Provider drawer]
+[Image: Advanced Configurations tab in Edit External Identity page]
 
 [Image: External Identities page highlighted with delete icon]
 
@@ -5801,7 +5963,7 @@ To delete a SAML IdP:
 
 [Image: External Identities page highlighted with edit icon]
 
-[Image: Advanced tab on Edit Secondary Identity Provider drawer with highlighted Add button to add a new request signing and decryption certificate]
+[Image: Advanced Configurations tab in Edit External Identity page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -5841,13 +6003,13 @@ To import a CSV file:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/importing-ip-location-groups-csv-file","lastmod":"2026-09-23T06:59Z","nid":"1499151"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/importing-ip-location-groups-csv-file","lastmod":"2026-10-13T09:10Z","nid":"1499151"} -->
 ## Importing IP Location Groups from a CSV File
 
 - Source: https://help.zscaler.com/authentication-service/importing-ip-location-groups-csv-file
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Trusted IP Location Groups > Importing IP Location Groups from a CSV File
-- Last modified: 2026-09-23T06:59Z
+- Last modified: 2026-10-13T09:10Z
 - Summary: How to import multiple IP location groups using a CSV file.
 
 The article describes how to import IP location groups using a CSV file.
@@ -5855,8 +6017,8 @@ The article describes how to import IP location groups using a CSV file.
 To import a CSV file:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration > Authentication > Trusted IP Location Groups**.
-2. On the **IP Location Groups** page, click **Import CSV**. See image. The **Import Location Group** window appears.
-3. In the **Import Location Group** window, click **Download** **Sample** to download the template. See image.
+2. On the **Location Groups** page, click **Import CSV**. See image. The **Import Location Group** drawer appears.
+3. In the **Import Location Group** drawer, click **Download** **Sample** to download the template. See image.
 4. Enter your location group information in the CSV file template in the following format so that Authentication Service successfully imports the CSV file:
   - The file name must have a `.csv` extension.
   - The first line of the file is the header row.
@@ -5865,24 +6027,24 @@ To import a CSV file:
     - **-** (minus sign) to delete an IP location group.
   - Each IP Location group must be on a separate line.
 5. (Optional) If you want to update an existing location group, including deleting IP locations, as well as add new locations, select **Override Existing Entries**. Do not select this option if you only want to add new location groups. If you attempt to add an IP location group that already exists and this option is not selected, Authentication Service displays an error message stating that identical IP location groups cannot be imported. If this occurs, review your CSV file and ensure that there is no duplication.
-6. When your CSV file is ready to import, click **Browse File**.
+6. When your CSV file is ready to import, click the **Upload**icon.
 7. Browse and select the CSV file, then click **Open**.
 8. Click **Import.** The CSV file is successfully imported.
 
-[Image: Importing Location Groups]
+[Image: Importing Location Groups drawer]
 
-[Image: Click the Import CSV button to import multiple location groups]
+[Image: Import CSV button on the Location Groups page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/importing-ip-locations-csv-file","lastmod":"2026-09-23T07:00Z","nid":"1499136"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/importing-ip-locations-csv-file","lastmod":"2026-10-13T08:36Z","nid":"1499136"} -->
 ## Importing IP Locations from a CSV File
 
 - Source: https://help.zscaler.com/authentication-service/importing-ip-locations-csv-file
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Trusted IP Locations > Importing IP Locations from a CSV File
-- Last modified: 2026-09-23T07:00Z
+- Last modified: 2026-10-13T08:36Z
 - Summary: How to add new IP locations, and modify existing locations, using a CSV file.
 
 You can use a CSV file to import multiple IP locations at the same time.
@@ -5890,8 +6052,8 @@ You can use a CSV file to import multiple IP locations at the same time.
 To import a CSV file:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration > Authentication > Trusted IP Locations**.
-2. On the**IP Locations** page, click **Import CSV**. See image. The**Import Location** window appears.
-3. In the **Import Location** window, click **Download** **Sample** to download the template. See image.
+2. On the **Locations** page, click **Import CSV**. See image. The**Import Locations** drawer appears.
+3. In the **Import Locations** drawer, click **Download** **Sample** to download the template. See image.
 4. Enter the IP location details in the CSV file template in the following format so that Authentication Service successfully imports the CSV file: Each IP location must be in a separate row.
   - The file name must have a `.csv` extension.
   - The first row in the file is the header row.
@@ -5905,24 +6067,24 @@ To import a CSV file:
     - E: Enter the IP address.
     - F: Enter the IP subnet for the location.
 5. (Optional) If you want to update your existing location information (e.g., country), including deleting IP locations, as well as add new locations, select **Override Existing Entries**. Do not select this option if you only want to add new locations. If you attempt to add an IP location that already exists and this option is not selected, Authentication Service displays an error message stating that identical IP locations cannot be imported. If this occurs, review your CSV file and ensure that there is no duplication.
-6. When your CSV file is ready to import, click **Browse File**.
+6. When your CSV file is ready to import, click the **Upload**icon.
 7. Browse and select the CSV file, then click **Open**.
 8. Click **Import.** The CSV file is successfully imported.
 
-[Image: Importing Locations]
+[Image: Import Locations Drawer]
 
-[Image: Click the Import CSV button to import a file that contains location details]
+[Image: Import CSV button on the Locations page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/importing-user-details-csv-file","lastmod":"2026-10-01T11:56Z","nid":"1499106"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/importing-user-details-csv-file","lastmod":"2026-11-18T19:53Z","nid":"1499106"} -->
 ## Importing User Details from a CSV File
 
 - Source: https://help.zscaler.com/authentication-service/importing-user-details-csv-file
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Users > Importing User Details from a CSV File
-- Last modified: 2026-10-01T11:56Z
+- Last modified: 2026-11-18T19:53Z
 - Summary: How to add new users, edit existing user details, and delete users with a CSV file.
 
 You can import up to 1,000 users into Authentication Service at one time by using CSV files.
@@ -5953,13 +6115,13 @@ To import a CSV file that includes user details:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/managing-device-groups","lastmod":"2026-09-29T03:42Z","nid":"1499301"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/managing-device-groups","lastmod":"2026-10-29T05:59Z","nid":"1499301"} -->
 ## Managing Device Groups
 
 - Source: https://help.zscaler.com/authentication-service/managing-device-groups
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Entitlements > Managing Device Groups
-- Last modified: 2026-09-29T03:42Z
+- Last modified: 2026-10-29T05:59Z
 - Summary: How to manage device group restrictions in the Zscaler Admin Console.
 
 Users can access the Zscaler services through various devices. For example, one user can have two devices, one personal and one employer-provided. The personal device can be enrolled in Internet & SaaS (ZIA), and the employer-provided device can be enrolled in Internet & SaaS and Private Access (ZPA). The Authentication Service admin can control or restrict the devices that are used to access the Zscaler services (Private Access, Internet & SaaS, etc.) and ensure that only users on authorized devices can enroll in Zscaler services.
@@ -5967,30 +6129,28 @@ Users can access the Zscaler services through various devices. For example, one 
 To manage device group restrictions:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Subscription** > **End User Entitlements**.
-2. On the **Service Entitlements** page, click the required Zscaler service (e.g., Internet & SaaS). See image. The **Internet & SaaS - Service** page appears.
-3. In the top-right corner, click**Manage** > **Device Group Restrictions**. See image. The **Manage Device Group Restriction** window appears.
-4. In the **Manage Device Group Restrictions** window, select the toggle for **Enable** **Device Group Restrictions**. See image. The list of registered device IDs is displayed. See image. An administrator who can access the service entitlements in Authentication Service but does not have permissions to view the device groups can only see whether the **Enable Device Group Restrictions** option is enabled or not, but cannot change the setting.
+2. On the **Service Entitlements** page, click the required Zscaler service (e.g., Zscaler Internet Access). See image. The **Zscaler Internet Access - Service** page appears.
+3. In the top-right corner, click**Manage** **Device Group Restrictions**. See image. The **Manage Device Group Restrictions** window appears.
+4. In the **Manage Device Group Restrictions** window, enable the toggle for **Enable** **Device Group Restrictions**. The list of registered device IDs is displayed. See image. An administrator who can access the service entitlements in Authentication Service but does not have permissions to view the device groups can only see whether the **Enable Device Group Restrictions** option is enabled or not, but cannot change the setting.
 5. Select the devices that must be allowed to access the Zscaler service.
 6. Click **Save**. Users can access the Zscaler service from their registered device.
 
-[Image: The list of service entitlements]
+[Image: Service Entitlements page]
 
-[Image: Selecting the device group restrictions]
-
-[Image: Enabling device group restrictions]
+[Image: Manage Device Group Restrictions button]
 
 [Image: Selecting the devices]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/managing-device-token-authentication","lastmod":"2026-09-30T19:12Z","nid":"1499316"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/managing-device-token-authentication","lastmod":"2026-12-08T19:13Z","nid":"1499316"} -->
 ## Managing Device Token Authentication
 
 - Source: https://help.zscaler.com/authentication-service/managing-device-token-authentication
 - Product: Authentication Service
 - Path: Authentication Service Help > Authentication > Managing Device Token Authentication
-- Last modified: 2026-09-30T19:12Z
+- Last modified: 2026-12-08T19:13Z
 - Summary: How to create and use a device token in the Zscaler Admin Console
 
 Authentication Service manages the device token authentication for Zscaler Client Connector. The device tokens created in Zscaler Client Connector are passed to Authentication Service to be authenticated for registered domains.
@@ -5999,32 +6159,32 @@ You need to first [create the device token](https://help.zscaler.com/client-conn
 
 To enable device token authentication:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Authentication**>**Device Token.** The **Client Connector Device Token**page appears.
-2. On the **Client Connector Device Token** page: See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Authentication**>**Device Token.** The **Client Connector Device Token**page appears.
+2. On the **Client Connector Device Token** page, click **Edit** to modify the following: See image.
   - **Enable to allow all the domains**: Enable to authenticate all registered domains with the device token.
   - **Domains**: Select the required domains that must be authenticated with the device token. This option appears only if the **Enable to allow all the domains** option is disabled.
   - **Enable for JIT Provisioning**: Enable to automatically enroll users to Authentication Service.
 3. Click **Save**. Users can access the domains with their registered devices.
 
-[Image: Client Connector Device Token page with Just-in-time (JIT) Provisioning option enabled]
+[Image: Zscaler Client Connector Device Token Authentication]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/managing-entitlements","lastmod":"2026-09-29T03:47Z","nid":"1499226"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/managing-entitlements","lastmod":"2026-12-06T22:07Z","nid":"1499226"} -->
 ## Managing Entitlements
 
 - Source: https://help.zscaler.com/authentication-service/managing-entitlements
 - Product: Authentication Service
 - Path: Authentication Service Help > Administration > Entitlements > Managing Entitlements
-- Last modified: 2026-09-29T03:47Z
+- Last modified: 2026-12-06T22:07Z
 - Summary: Information about Entitlements in the Zscaler Admin Console.
 
-Entitlements refer to the type of access privileges and permissions that are assigned to Authentication Service users and user groups. Authentication Service supports [Administrative](https://help.zscaler.com/zidentity/about-administrative-entitlements) and [Service](https://help.zscaler.com/zidentity/about-service-entitlements) entitlements.
+Entitlements refer to the type of access privileges and permissions that are assigned to Authentication Service users and user groups. Authentication Service supports [Administrative](https://help.zscaler.com/authentication-service/about-administrative-entitlements) and [Service](https://help.zscaler.com/authentication-service/about-service-entitlements) entitlements.
 
 ## Administrative
 
-The Administrative entitlements are used to assign and manage Authentication Service [users](https://help.zscaler.com/zidentity/about-users) and [user group's](https://help.zscaler.com/zidentity/about-user-groups) administrative access to a Zscaler service (e.g., Internet & SaaS (ZIA), Private Access (ZPA)) with the specific role that is created in the respective Zscaler service.
+The Administrative entitlements are used to assign and manage Authentication Service [users](https://help.zscaler.com/authentication-service/about-users) and [user group's](https://help.zscaler.com/authentication-service/about-user-groups) administrative access to a Zscaler service (e.g., Internet & SaaS [ZIA], Private Access [ZPA]) with the specific role that is created in the respective Zscaler service.
 
 To provide users or user groups administrative access and assign a role:
 
@@ -6032,7 +6192,7 @@ To provide users or user groups administrative access and assign a role:
   - Authentication Service, see [Adding Authentication Service Admin Roles](https://help.zscaler.com/authentication-service/adding-authentication-service-admin-roles).
   - Internet & SaaS, see [Adding Admin Roles](https://help.zscaler.com/zia/adding-admin-roles).
   - Private Access, see [Configuring Administrator Roles](https://help.zscaler.com/zpa/configuring-administrator-roles).
-  - Digital Experience Monitoring (ZDX), see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
+  - Digital Experience (ZDX), see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
   - Zscaler Client Connector, see [Adding Roles](https://help.zscaler.com/zscaler-client-connector/adding-roles).
   - Zscaler Cloud & Branch Connector, see [Adding Admin Roles](https://help.zscaler.com/cloud-branch-connector/adding-admin-roles).
   - Deception, see [About Users & Roles](https://help.zscaler.com/deception/about-users-roles#deception-add-new-user-admin-portal).
@@ -6043,38 +6203,40 @@ To provide users or user groups administrative access and assign a role:
   - Breach Predictor, see [Using Breach Predictor](https://help.zscaler.com/breach-predictor/using-zscaler-breach-predictor).
   - EASM, see [About Role Management](https://help.zscaler.com/easm/about-role-management).
   - Zero Trust Branch, see [Understanding Zero Trust Branch Access Roles](https://help.zscaler.com/zero-trust-branch/understanding-zero-trust-branch-access-roles).
-  - Management Portal for Partners, see [About Roles in the Management Portal for Partners](https://help.zscaler.com/multitenant-partner-portal/about-roles-management-portal-partners).
+  - Multi-Tenant Portal, see [About Roles in the Multi-Tenant Portall for Partners](https://help.zscaler.com/multitenant-partner-portal/about-roles-management-portal-partners).
+  - Zero Trust Browser, see [What Is Zero Trust Browser?](https://help.zscaler.com/zero-trust-browser/what-is-zero-trust-browser)
+  - Agentic SOC, see [Managing User Roles](https://help.zscaler.com/unified/managing-user-roles).
   - Zscaler Cellular, the [Cellular Edge service](https://help.zscaler.com/zscaler-cellular/what-zscaler-cellular) must be enabled for your organization. To enable Cellular Edge, your organization must have Internet & SaaS, Private Access, and Branch Connector services enabled. Cellular Edge is not supported if your organization has more than one of either Internet & SaaS or Private Access services. To learn more, contact your Zscaler Account team.
-2. Add [users](https://help.zscaler.com/zidentity/adding-users) and [user groups](https://help.zscaler.com/zidentity/adding-user-groups) in the Zscaler Admin Console.
+2. Add [users](https://help.zscaler.com/authentication-service/adding-users) and [user groups](https://help.zscaler.com/authentication-service/adding-user-groups) in the Zscaler Admin Console.
 3. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Role Management**> **Administrative Entitlements**.
 4. On the [Administrative Entitlements](https://help.zscaler.com/zidentity/about-administrative-entitlements) page, select the service for which you want to assign users or user groups with admin roles. See image.
 5. On the **Users**or **User Groups** tab, click **Assign Users** or **Assign Groups** to create a new administrative entitlement. You can also edit or delete the entitlements, if required. See image.
-6. [Assign users or user groups with admin roles to the service](https://help.zscaler.com/zidentity/assigning-entitlements-users-and-user-groups#admin-entitlements). See image.
-7. (Optional) [View the list of assigned users and user groups as service admins](https://help.zscaler.com/zidentity/about-administrative-entitlements).
-8. (Optional) [Manage the list of devices a user can use to access Zscaler services](https://help.zscaler.com/zidentity/managing-device-groups).
+6. [Assign users or user groups with admin roles to the service](https://help.zscaler.com/authentication-service/assigning-entitlements-users-and-user-groups#admin-entitlements). See image.
+7. (Optional) [View the list of assigned users and user groups as service admins](https://help.zscaler.com/authentication-service/about-administrative-entitlements).
+8. (Optional) [Manage the list of devices a user can use to access Zscaler services](https://help.zscaler.com/authentication-service/managing-device-groups).
 
 If a user is assigned to multiple user groups with different levels of access, then the group assigned first takes precedence, and the user can perform tasks according to the role assigned to that group. However, if a user is assigned to a service admin role individually, and they are also a part of a user group with a different admin role, then the role assigned to the individual user takes precedence over the user group role.
 
 ## Service
 
-The Service entitlements are used for assigning Authentication Service [users](https://help.zscaler.com/zidentity/about-users) and [user groups](https://help.zscaler.com/zidentity/about-user-groups) to a Zscaler service (e.g., Internet & SaaS, Private Access).
+The Service entitlements are used for assigning Authentication Service [users](https://help.zscaler.com/authentication-service/about-users) and [user groups](https://help.zscaler.com/authentication-service/about-user-groups) to a Zscaler service (e.g., Internet & SaaS, Private Access).
 
 To assign users or user groups to a Zscaler service:
 
-1. Add [users](https://help.zscaler.com/zidentity/adding-users) and [user groups](https://help.zscaler.com/zidentity/adding-user-groups) in the Zscaler Admin Console.
+1. Add [users](https://help.zscaler.com/authentication-service/adding-users) and [user groups](https://help.zscaler.com/authentication-service/adding-user-groups) in the Zscaler Admin Console.
 2. Go to **Administration** > **Subscription**> **End User Entitlements**. See image.
-3. On the [Service Entitlements](https://help.zscaler.com/zidentity/about-service-entitlements) page, select the service for which you want to assign users or user groups.
-4. [Assign users or user groups to the service](https://help.zscaler.com/zidentity/assigning-entitlements-users-and-user-groups#service-entitlements). See image.
-5. (Optional) [View the list of users and user groups assigned to the service](https://help.zscaler.com/zidentity/about-service-entitlements).
-6. (Optional) [Manage the list of devices a user can use to access Zscaler services](https://help.zscaler.com/zidentity/managing-device-groups).
+3. On the [Service Entitlements](https://help.zscaler.com/authentication-service/about-service-entitlements) page, select the service for which you want to assign users or user groups.
+4. [Assign users or user groups to the service](https://help.zscaler.com/authentication-service/assigning-entitlements-users-and-user-groups#service-entitlements). See image.
+5. (Optional) [View the list of users and user groups assigned to the service](https://help.zscaler.com/authentication-service/about-service-entitlements).
+6. (Optional) [Manage the list of devices a user can use to access Zscaler services](https://help.zscaler.com/authentication-service/managing-device-groups).
 
 [Image: The Administrative Entitlements page with an annotation around the Zscaler services]
 
-[Image: User Groups tab of Zscaler Client Connector service in Administrative entitlement with Assign Groups button highlighted.]
+[Image: User Groups tab]
 
-[Image: Assigning admin roles to user groups]
+[Image: Assigning roles to user groups]
 
-[Image: The Service Entitlements page with an annotation around the Zscaler services]
+[Image: Service Entitlements page]
 
 [Image: Assigning users to the service]
 
@@ -6083,13 +6245,13 @@ To assign users or user groups to a Zscaler service:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/migrating-end-users-authentication-service","lastmod":"2026-09-30T04:48Z","nid":"1528880"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/migrating-end-users-authentication-service","lastmod":"2026-12-08T19:07Z","nid":"1528880"} -->
 ## Migrating End Users to Authentication Service
 
 - Source: https://help.zscaler.com/authentication-service/migrating-end-users-authentication-service
 - Product: Authentication Service
 - Path: Authentication Service Help > Migrating End Users to Authentication Service
-- Last modified: 2026-09-30T04:48Z
+- Last modified: 2026-12-08T19:07Z
 - Summary: How to migrate end users to Authentication Service.
 
 Authentication Service (formerly ZIdentity) is the common identity and authentication service that provides a centralized and unified platform for all Zscaler services. End user migration is the process of migrating existing end user authentication workflows and service entitlements from various Zscaler services to Authentication Service to streamline user management and improve administrative efficiency, strengthen access control and security. You no longer need to configure the external identity provider (IdP) for each Zscaler service separately.
@@ -6100,11 +6262,11 @@ After the end user migration, users can authenticate with Authentication Service
 - [Privileged Remote Access (PRA)](https://help.zscaler.com/zpa/understanding-privileged-remote-access) or [emergency access](https://help.zscaler.com/zpa/about-emergency-access-users) users are not eligible for end user migration. These users are synced with Authentication Service after migration is completed, and they must reauthenticate as hosted users or guest users with the external IdP depending on the organization's configuration. To learn more, see [Migrating Private Access End Users to Authentication Service](https://help.zscaler.com/zpa/migrating-private-access-end-users-zidentity).
 - The allowlisted domains for Private Access emergency access is synchronized as Authentication Service guest domains.
 - End user migration does not disrupt users, and they are not required to log out and log in again to Zscaler Client Connector during or after the end user migration provided the following supported Zscaler Client Connector versions are used during migration:
-  - Windows 4.8 or later
-  - MacOS 4.8 or later
-  - Android 4.1 or later
-  - iOS 4.4.4 or later
-  - Linux 3.7.2 or later
+  - Windows 4.9
+  - macOS 4.8
+  - Android 5.0
+  - iOS 5.0.4
+  - Linux 4.2.2
 - Okta customers must use the Okta Integration Network (OIN) Zscaler App. Customers who have previously set up an Okta integration using any other service need to change to the OIN Zscaler App. If not, Okta's group membership provisioning over SCIM using a custom app results in incomplete group memberships.
 - Deception landmine client is not supported.
 
@@ -6133,10 +6295,10 @@ The above actions ensure that admins need not reconfigure Internet & SaaS and Pr
 
 The admin user with a Super Admin role must complete these steps:
 
-1. When you receive an email that your organization is set up for end user migration, click the link in the email and log in to the Authentication Service Admin Portal or Zscaler Admin Console if your tenant is enabled for Experience Center. The email is sent from `no-reply@zscaler.com` with the subject line "Authentication Service End User Migration."
+1. When you receive an email that your organization is set up for end user migration, click the link in the email and log in to the Zscaler Admin Console if your tenant is enabled for Experience Center. The email is sent from `no-reply@zscaler.com` with the subject line "Authentication Service End User Migration."
 2. The top banner shows a message and a link. Click the link to start the end user migration. See image.
 3. On the next page, read the prerequisites and conditions. See image.
-4. Click **Continue**and complete the following steps: The following first three audit activities must be completed successfully to be able to move to the next step and review the service entitlements. Also, ensure that the identity configuration and policy rule criteria in Authentication Service are equivalent to what was used in Internet & SaaS and Private Access.
+4. Click **Next**and complete the following steps: The following first three audit activities must be completed successfully to be able to move to the next step and review the service entitlements. Also, ensure that the identity configuration and policy rule criteria in Authentication Service are equivalent to what was used in Internet & SaaS and Private Access.
   - a. Audit the IdPs.
   - b. Audit the groups.
   - c. Audit the user attributes.
@@ -6144,132 +6306,109 @@ The admin user with a Super Admin role must complete these steps:
   - e. Migrate test users.
   - f. Migrate all users.
 
-1. On the**IdP Audit** page, the IdPs and domains of the individual Zscaler services that are correctly mapped to the corresponding IdPs and domains in Authentication Service are shown on the **Matched IdPs** tab. A message appears indicating that the IdPs are mapped correctly. See image. Make sure to map the default IdP in Internet & SaaS to the primary IdP in Authentication Service, so the groups can be mapped without any issues. Any mismatched IdPs are shown on the **Unmatched IdPs** tab. Evaluate and adjust the IdPs and domains in the specific Zscaler service and return to this page. For example, if Internet & SaaS has 2 domains mapped (e.g., safemarcha.com and safemarchb.com) and Authentication Service has only safemarcha.com mapped, the admin should either add safemarchb.com to the IdP in Authentication Service, remove safemarchb.com from the IdP in Internet & SaaS, or select the domains that must be excluded from the **Exclude Domains from Audit** drop-down menu. See image. In another scenario, there might be one IdP in Internet & SaaS and 2 IdPs in Private Access. You can proceed to the next step only after you match the IdPs.
+1. On the**IdP Policy Audit** page, the IdPs and domains of the individual Zscaler services that are correctly mapped to the corresponding IdPs and domains in Authentication Service are displayed. See image. Make sure to map the default IdP in Internet & SaaS to the primary IdP in Authentication Service, so the groups can be mapped without any issues. Any mismatched IdPs are shown, evaluate and adjust the IdPs and domains in the specific Zscaler service and return to this page. For example, if Internet & SaaS has 2 domains mapped (e.g., safemarcha.com and safemarchb.com) and Authentication Service has only safemarcha.com mapped, the admin should either add safemarchb.com to the IdP in Authentication Service, remove safemarchb.com from the IdP in Internet & SaaS, or select the domains that must be excluded from the **Skipped Domains** drop-down menu. See image. In another scenario, there might be one IdP in Internet & SaaS and 2 IdPs in Private Access. You can proceed to the next step only after you match the IdPs.
 2. To match the IdPs:
-  1. Do one of the following:
-    - In the Authentication Service Admin Portal, go to **Integrations** > **External Identities**.
-    - In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal%20), go to **Administration** > **Authentication** > **External Identities**.
-  2. On the **External Identities** page, click the **Edit** icon for the primary identity provider. The **Edit Identity Provider** window appears.
-  3. In the **Edit Identity Provider** window, on the**Basics** tab, select the required domains from the **Domain** drop-down menu. See image.
+  1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal%20), go to **Administration** > **Authentication** > **External Identities**.
+  2. On the **External Identities** page, click the **Edit** icon for the primary identity provider.
+  3. On the **Edit External Identity** page, under **Basics Configurations**, select the required domains from the **Domains** drop-down menu. See image.
   4. Click **Update**.
   5. Click the link in the top banner to go back to the **IdP Audit** page and proceed to the next step.
 
-1. On the **Group Audit** page, select the **Matched Groups** tab to view that the groups in the Zscaler service are mapped correctly to the corresponding group in Authentication Service. To learn more, see [Adding User Groups](https://help.zscaler.com/authentication-service/adding-user-groups). See image.
-2. Click **Next**. The mismatched groups are displayed on the **Unmatched Groups** tab. Evaluate and adjust the group configuration with Authentication Service and return to this page. You can proceed to the next step only after you match the groups.
+1. On the **Group Policy Audit** page, view the groups for the required Zscaler service that are mapped correctly to the corresponding group in Authentication Service. To learn more, see [Adding User Groups](https://help.zscaler.com/authentication-service/adding-user-groups). See image.
+2. Click **Next**. If any mismatched groups are displayed, evaluate and adjust the group configuration with Authentication Service and return to this page. You can proceed to the next step only after you match the groups.
 
 Review the user attributes to ensure that any policy in Internet & SaaS or Private Access that uses attributes in the criteria has a matching attribute in Authentication Service. To learn more, see [Adding User Attributes](https://help.zscaler.com/authentication-service/adding-user-attributes).
 
-1. On the **User Attribute Audit** page, select the **Matched Attributes** tab to view that the user attributes are mapped correctly to the corresponding user attributes in Authentication Service. See image.
-2. Click **Next**. The mismatched user attributes or session attributes (for Private Access) are displayed on the **Unmatched Attributes** tab. Evaluate and adjust the attributes with Authentication Service and return to this page. You can proceed to the next step only after you match the user attributes.
-  1. Do one of the following:
-    - In the Authentication Service Admin Portal, go to **Integrations** > **External Identities**.
-    - In the Zscaler Admin Console, go to **Administration** > **Authentication** > **External Identities**.
-  2. On the **External Identities** page, click the **Edit** icon for the primary identity provider. The **Edit Identity Provider** window appears.
-  3. In the **Edit Identity Provider** window, on the**Advanced** tab, define the attribute and select it. Remove the attribute from the policy rule in Internet & SaaS or Private Access if it's no longer being used.
-  4. Click **Update**.
-  5. Click the link in the top banner to go back to the **Session Attributes Audit** page and proceed to the next step.
+1. On the **User Attribute Policy Audit** page, view the user attributes that are mapped correctly to the corresponding user attributes in Authentication Service. See image. If any mismatched user attributes or session attributes (for Private Access) are displayed, evaluate and adjust the attributes with Authentication Service and return to this page. You can proceed to the next step only after you match the user attributes. To match the attributes:
+  1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal%20), go to **Administration** > **Authentication** > **External Identities**.
+  2. On the **External Identities** page, click the **Edit** icon for the primary identity provider.
+  3. On the **Edit External Identity** page, go to the **Advanced** section, define the attribute and select it.
+  4. Remove the attribute from the policy rule in Internet & SaaS or Private Access if it's no longer being used.
+  5. Click **Update**.
+  6. Click the link in the top banner to go back to the **Session Attributes Audit** page and proceed to the next step.
+2. Click **Next**.
 
-The End User Entitlement page is visible only when end user migration is enabled for your tenant. You need to manually assign the entitlements for the first time. Zscaler recommends assigning service entitlements to groups.
+The [End User Entitlement page](https://help.zscaler.com/authentication-service/assigning-entitlements-users-and-user-groups) is visible only when end user migration is enabled for your tenant. You need to manually assign the entitlements for the first time. Zscaler recommends assigning service entitlements to groups.
 
 Zscaler might not have the complete information of users that were historically assigned to specific Zscaler services because some users are assigned directly to Internet & SaaS or Private Access at the external IdP. You must review the [service entitlement assignments](https://help.zscaler.com/authentication-service/assigning-entitlements-users-and-user-groups) in Authentication Service to ensure that the right users are assigned to the right services.
 
 If users are using Zscaler Client Connector, then you need to sync the end user Zscaler Client Connector enrolled services to Authentication Service.
 
-1. Do one of the following:
-  - In the Authentication Service Admin Portal, go to **Directory** > **User Groups**.
-  - In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal%20), go to **Administration** > **Authentication** > **User Groups**
+1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal%20), go to **Administration** > **Authentication** > **User Groups**
 2. [Create a group](https://help.zscaler.com/authentication-service/adding-user-groups) for each Zscaler service using this format: "Migrated [service] Service Entitlements - [cloud-orgid]". For example, "Migrated Internet Access Service Entitlements - zscalertwo.com-123987456".
-3. Do one of the following:
-  - In the Authentication Service Admin Portal, go to **Administration**> **Entitlements** > **Service**.
-  - In the Zscaler Admin Console, go to **Administration** > **Subscription** > **End User Entitlements**.
-4. On the **Service Entitlements** page, click the required Zscaler service and assign user groups to that service. To learn more, see [Assigning Entitlements to Users and User Groups](https://help.zscaler.com/authentication-service/assigning-entitlements-users-and-user-groups). If users do not use Zscaler Client Connector, then you need to [first assign users to the corresponding Zscaler service](https://help.zscaler.com/authentication-service/assigning-entitlements-users-and-user-groups).
+3. Next, go to **Administration** > **Subscription** > **End User Entitlements**.
+4. On the **Service Entitlements** page, click the required Zscaler service and assign user groups to that service. To learn more, see [Assigning Entitlements to Users and User Groups](https://help.zscaler.com/authentication-service/assigning-entitlements-users-and-user-groups). See image. If users do not use Zscaler Client Connector, then you need to [first assign users to the corresponding Zscaler service](https://help.zscaler.com/authentication-service/assigning-entitlements-users-and-user-groups).
 5. Return to the end user migration wizard (click the link in the top banner), go to the **Service Entitlements** page and review the user groups and device groups assigned to service entitlements and make adjustments if necessary.
-  1. Click the required service. For example, **Zscaler Internet Access - Services**. See image.
-  2. On the **Zscaler Internet Access – Services** page, click **Assign Groups**. See image.
-  3. On the **Select Groups** page, select the checkbox for the required groups, and click **Next**. See image.
-  4. Review the group details and click **Assign**. See image.
-  5. To assign users, go back to the **Zscaler Internet Access – Services** page, select the **Users** tab, and click **Assign Users**. See image.
-  6. On the **Select Users** page, select the checkbox for the required users, and click **Next**. See image.
-  7. Review the user details, then click **Assign**. See image.
-  8. Repeat these steps for other Zscaler services, if required.
 6. Click **Next**.
 
 Before selecting the test users, you must provision the user details from your external IdP using SCIM to Authentication Service. To learn more, see [Adding Users](https://help.zscaler.com/zidentity/adding-users).
 
-You can select a subset of users as test users and migrate them to Authentication Service in controlled phases to validate the single sign-on (SSO) process and ensure the policies work properly for these users.
+- You can select a subset of users as test users and migrate them to Authentication Service in controlled phases to validate the single sign-on (SSO) process and ensure the policies work properly for these users.
+- Zscaler recommends that the test users verify as many Internet & SaaS and Private Access policies as applicable to ensure they and similar users experience consistent policy actions as they experienced prior to the migration.
+- Ensure the test users are assigned with the service entitlement to the correct Zscaler service. Though it is not mandatory, Zscaler recommends that the test users log out and log in to verify and confirm their Zscaler service enrollment.
+  - For Private Access test users:
+  - Only existing users from the external IdP can be selected as test users.
+  - At least one test user is required before initiating full migration.
+- Group mappings for pilot users must exactly match the existing groups in the external IdP. If there is a group mismatch, the pilot users cannot be migrated even if Authentication Service allows it.
+- Test users must verify and confirm if they are able to successfully reauthenticate to Private Access after the test migration.
+- A minimum of one user and a maximum of 1,000 users can be selected as test users. You can proceed to the next step in 24 hours after the test users are successfully migrated to Authentication Service. Until then, the**Next** button is disabled. Come back to this page after 24 hours.
+
+You can only migrate 1000 test users. After this, you must perform end user migration to migrate the remaining users.
+
+1. On the **Test Users** page, the **Users** tab shows the list of users that are not migrated. See image.
+2. Select the required users who are considered as test users, then click **Migrate Test Users**. See image.
+3. In the confirmation window, click **Migrate Test Users**. See image.
+4. The test users are migrated and a message appears indicating the migration is successful.
+5. Click **Next**. The test users are completely migrated and no further changes are applied to them when the admin migrates all the users (during complete migration).
 
 - After the test user migration has started, any new changes to device tokens, device groups, and service entitlements in Zscaler Client Connector are not synced with Authentication Service.
 - Private Access emergency access users cannot be selected as test users.
-
-1. On the **Test Users** page, the **Users** tab shows the list of users that are yet to assigned as test users. See image.
-2. Select the required users who are considered as test users to check the end user migration. These user details are displayed on the **Test Users** tab, and they are migrated to Authentication Service immediately.
-  - Zscaler recommends that the test users verify as many Internet & SaaS and Private Access policies as applicable to ensure they and similar users experience consistent policy actions as they experienced prior to the migration.
-  - Ensure the test users are assigned with the service entitlement to the correct Zscaler service. Though it is not mandatory, Zscaler recommends that the test users log out and log in to verify and confirm their Zscaler service enrollment. For Private Access test users:
-    - Only existing users from the external IdP can be selected as test users.
-    - At least one test user is required before initiating full migration.
-    - Group mappings for pilot users must exactly match the existing groups in the external IdP. If there is a group mismatch, the pilot users cannot be migrated even if Authentication Service allows it.
-    - Test users must verify and confirm if they are able to successfully reauthenticate to Private Access after the test migration.
-  - A minimum of one user and a maximum of 1,000 users can be selected as test users. You can proceed to the next step in 24 hours after the test users are successfully migrated to Authentication Service. Until then, the**Next** button is disabled. Come back to this page after 24 hours. You can only migrate 1000 test users. After this, you must perform end user migration to migrate the remaining users.
-  - The test users are completely migrated and no further changes are applied to them when the admin migrates all the users (during complete migration).
-3. Click **Next**.
 
 1. On the **Summary** page, review the audit details and edit the configuration, if required. See image. Make sure the policy audits do not have any errors before migration.
 2. Click **Complete Migration**.
 3. On the **Authentication Service End User Migration** page, you can see the status of the migration. The migration process can take several minutes or hours to complete. See image. You can come back to this page later by clicking the link in the top banner. See image. After the migration is completed, a message is displayed that the migration is completed successfully. Authentication Service is the new identity and authentication service for all the migrated end users.
 
-[Image: Click the link in the top banner to start the end user migration]
+[Image: Click the link in the banner to start end user migration]
 
-[Image: Select pilot users for testing the migration]
+[Image: Read the conditions and prerequisites before starting the migration]
 
-[Image: View the matched IdPs]
+[Image: Select test users to migrate]
 
-[Image: Select the domains that must be excluded from IdP audit]
+[Image: Review the mapped IdPs]
+
+[Image: Select the domains the must be excluded]
 
 [Image: Review the service entitlements]
 
-[Image: Assign user groups to the ZIA service]
+[Image: Review the assigned user attributes if any]
 
-[Image: Review the mapped user attributes]
+[Image: Review the audit steps and make changes if required]
 
-[Image: View the summary and edit if required]
+[Image: View the migration status]
 
-[Image: View the status of the migration]
+[Image: Review the user groups]
 
-[Image: View the status of the migration]
+[Image: Edit the IdP details]
 
-[Image: Read this note before proceeding with end user migration]
+[Image: Click the link to check the migration status]
 
-[Image: Review the groups and check if they are mapped correctly.]
+[Image: Click the Migrate Test Users button]
 
-[Image: Assign groups to the service entitlement]
-
-[Image: Select the groups that must be assigned to the Zscaler service]
-
-[Image: Assign users to the Zscaler service]
-
-[Image: Select the users that must be assigned to the Zscaler service]
-
-[Image: Click the Assign button to assign the users]
-
-[Image: Select the domains and map them to the ZIdentity IdP]
+[Image: Confirm the migration]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/migrating-zscaler-service-admins-authentication-service","lastmod":"2026-09-24T01:39Z","nid":"1499436"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/migrating-zscaler-service-admins-authentication-service","lastmod":"2026-12-01T20:06Z","nid":"1499436"} -->
 ## Migrating Zscaler Service Admins to Authentication Service
 
 - Source: https://help.zscaler.com/authentication-service/migrating-zscaler-service-admins-authentication-service
 - Product: Authentication Service
 - Path: Authentication Service Help > Migrating Zscaler Service Admins to Authentication Service
-- Last modified: 2026-09-24T01:39Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to migrate admins of various Zscaler services to Authentication Service.
 
-[Watch a video on Authentication Service admin migration](https://fast.wistia.net/embed/iframe/hmlnvqvvvo) (shows legacy UI).
-
 Authentication Service (formerly ZIdentity) migration includes customer-driven migration. Customers that authenticate their Zscaler administrators with an external IdP can request for Authentication Service migration.
-
-[Watch a video on customer-driven admin migration](https://fast.wistia.net/embed/iframe/dm0oz6o33t) (shows legacy UI).
 
 Migration Process
 
@@ -6361,7 +6500,7 @@ Authentication Service does not support users with both IdP mapping and password
 
 [Image: Options to change password for users and admins  in Authentication Service]
 
-[Image: The Edit User drawer showing the Security Settings tab where you can change passwords for users and admins]
+[Image: Edit User page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -6408,13 +6547,13 @@ This article provides a summary of all new features and enhancements for Authent
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/release-upgrade-summary-2026","lastmod":"2026-09-30T00:21Z","nid":"1534313"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/release-upgrade-summary-2026","lastmod":"2026-12-15T15:20Z","nid":"1534313"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/authentication-service/release-upgrade-summary-2026
 - Product: Authentication Service
 - Path: Authentication Service Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-09-30T00:21Z
+- Last modified: 2026-12-15T15:20Z
 - Summary: Authentication Service Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Authentication Service.
@@ -6422,13 +6561,13 @@ This article provides a summary of all new features and enhancements for Authent
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/revoking-access-tokens","lastmod":"2026-09-28T08:24Z","nid":"1506051"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/revoking-access-tokens","lastmod":"2026-10-16T01:25Z","nid":"1506051"} -->
 ## Revoking Access Tokens
 
 - Source: https://help.zscaler.com/authentication-service/revoking-access-tokens
 - Product: Authentication Service
-- Path: Authentication Service Help > Integration > OneAPI Authentication > Revoking Access Tokens
-- Last modified: 2026-09-28T08:24Z
+- Path: Authentication Service Help > OneAPI Authentication > Revoking Access Tokens
+- Last modified: 2026-10-16T01:25Z
 - Summary: How to revoke the access tokens in the Zscaler Admin Console.
 
 You can revoke the [access tokens](https://help.zscaler.com/zidentity/about-access-tokens) assigned to the API clients, when required. The revoked access token can no longer be used to access the Zscaler API resources.
@@ -6437,14 +6576,12 @@ You can only revoke active tokens.
 
 To revoke an access token:
 
-1. Go to **Administration** > **API**> **Tokens**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal%20), go to **Administration** > **API**> **Tokens**.
 2. On the**Authentication Service Issued Tokens** page, search or use the **Status** filter to view the list of active tokens.
 3. Click **Revoke** for the specific active token. See image.
-4. In the **Revoke Token** window, enter `YES` to confirm the action, then click **Revoke**. See image. The token is revoked, and it can no longer be used to access the Zscaler API resources. You need to generate a new token when required.
+4. In the **Revoke Token** window, enter `CONFIRM` to confirm the action, then click **Revoke**. The token is revoked, and it can no longer be used to access the Zscaler API resources. You need to generate a new token when required.
 
-[Image: List of active tokens]
-
-[Image: Confirm the revoke action]
+[Image: Authentication Service Issued Tokens page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -7152,13 +7289,13 @@ To allow users to skip 2FA:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/step-step-configuration-guide-authentication-service","lastmod":"2026-09-24T01:35Z","nid":"1499171"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/step-step-configuration-guide-authentication-service","lastmod":"2026-10-14T11:21Z","nid":"1499171"} -->
 ## Step-by-Step Configuration Guide for Authentication Service
 
 - Source: https://help.zscaler.com/authentication-service/step-step-configuration-guide-authentication-service
 - Product: Authentication Service
 - Path: Authentication Service Help > Step-by-Step Configuration Guide for Authentication Service
-- Last modified: 2026-09-24T01:35Z
+- Last modified: 2026-10-14T11:21Z
 - Summary: This is a recommended chronological process that organizations should follow to be able to use Authentication Service.
 
 This article provides the recommended configuration steps to begin using [Authentication Service](https://help.zscaler.com/zidentity/what-zidentity) for your organization.
@@ -7204,7 +7341,7 @@ To create custom roles in Authentication Service for role-based access control f
 
 If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Authentication Service and some Zscaler services are managed on a different Role Management page. To learn more, see [About Role Management](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
 
-Ensure that all the required domains are available on the **Domains**page (**Administration**> **Environment**> **Domains**).
+Ensure that all the required domains are available on the **Domains**page (**Administration**> **Authentication**> **Domains**).
 
 See image.
 
@@ -7217,18 +7354,18 @@ To provide resource-specific, risk-based access to users, you can configure step
 
 Authentication Service with User Single Sign-On (SSO) is required to enable step-up authentication for the tenant. For further assistance, contact Zscaler Support.
 
-[Image: Domains Page]
+[Image: Domains page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/testing-access-token","lastmod":"2026-09-30T19:19Z","nid":"1532126"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/testing-access-token","lastmod":"2026-11-12T10:38Z","nid":"1532126"} -->
 ## Testing an Access Token
 
 - Source: https://help.zscaler.com/authentication-service/testing-access-token
 - Product: Authentication Service
-- Path: Authentication Service Help > Integration > Token Validators > Testing an Access Token
-- Last modified: 2026-09-30T19:19Z
+- Path: Authentication Service Help > Token Validators > Testing an Access Token
+- Last modified: 2026-11-12T10:38Z
 - Summary: This article explains how to test JWT tokens in Zscaler Admin Console.
 
 You can test the [JSON Web Token (JWT)](https://auth0.com/docs/secure/tokens/json-web-tokens) before the actual authorization request is sent using that token. To learn more, see [About Access Tokens](https://help.zscaler.com/zidentity/about-access-tokens).
@@ -7247,7 +7384,7 @@ To test a token:
 
 [Image: Token Validators page with highlighted Test Token option and displaying the list of available token validators]
 
-[Image: Test Token page displaying the Encoded and Decoded fields]
+[Image: Test Token page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -7257,7 +7394,7 @@ To test a token:
 
 - Source: https://help.zscaler.com/authentication-service/understanding-oneapi-authentication
 - Product: Authentication Service
-- Path: Authentication Service Help > Integration > OneAPI Authentication > Understanding OneAPI Authentication
+- Path: Authentication Service Help > OneAPI Authentication > Understanding OneAPI Authentication
 - Last modified: 2026-09-24T01:42Z
 - Summary: Information about the OneAPI authentication feature available in the Authentication Service Admin Portal.
 
@@ -7452,14 +7589,16 @@ The following table lists the SCIM operations supported by Zscaler SCIM servers.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/understanding-step-up-authentication","lastmod":"2026-09-29T02:12Z","nid":"1507486"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/understanding-step-up-authentication","lastmod":"2026-11-02T08:19Z","nid":"1507486"} -->
 ## Understanding Step-Up Authentication
 
 - Source: https://help.zscaler.com/authentication-service/understanding-step-up-authentication
 - Product: Authentication Service
 - Path: Authentication Service Help > Authentication > Understanding Step-Up Authentication
-- Last modified: 2026-09-29T02:12Z
+- Last modified: 2026-11-02T08:19Z
 - Summary: Information about step-up authentication in Authentication Service.
+
+[Watch a video about Step-Up Authentication.](https://fast.wistia.net/embed/iframe/zal2ys4mb4)
 
 Step-up authentication allows dynamic requests for stronger authentication when users attempt to access sensitive resources or when risk signals indicate a potential threat. This feature enhances the existing authentication process by requiring multi-factor authentication (MFA) when needed, ensuring that access to high-risk or sensitive data is protected. Step-up authentication is a method that prompts users to reauthenticate with a higher assurance level (e.g., using MFA) when accessing specific resources. This process helps organizations verify user identity with greater certainty, ensuring that only authorized users can access sensitive applications or data. For example, if a user logs in with a username and password (a lower assurance level), they might still be asked to verify their identity via MFA (a higher assurance level) when accessing a sensitive resource, such as financial information or critical applications.
 
@@ -7491,13 +7630,13 @@ Step-up authentication is configured using authentication levels (e.g., AL1 to A
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/using-authentication-service-with-zscaler-client-connector-device-tokens","lastmod":"2026-09-30T19:12Z","nid":"1499311"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/using-authentication-service-with-zscaler-client-connector-device-tokens","lastmod":"2026-12-08T19:12Z","nid":"1499311"} -->
 ## Using Authentication Service with Zscaler Client Connector Device Tokens
 
 - Source: https://help.zscaler.com/authentication-service/using-authentication-service-with-zscaler-client-connector-device-tokens
 - Product: Authentication Service
 - Path: Authentication Service Help > Authentication > Using Authentication Service with Zscaler Client Connector Device Tokens
-- Last modified: 2026-09-30T19:12Z
+- Last modified: 2026-12-08T19:12Z
 - Summary: How to use Authentication Service with Zscaler Client Connector Device Tokens.
 
 Authentication Service can authenticate users on Zscaler Client Connector using device tokens. With this feature, users need not be tied to your organization’s standard IdP to authenticate to Zscaler Client Connector. Instead, if your organization uses SAML-based single sign-on (SSO), Authentication Service can use a device token to auto-provision and silently authenticate users and devices to Zscaler Client Connector.
@@ -7534,13 +7673,13 @@ To use Authentication Service as an IdP for your users, you must pass the device
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/authentication-service/viewing-api-resources","lastmod":"2026-09-28T08:19Z","nid":"1503371"} -->
+<!-- ZS-ARTICLE {"url":"/authentication-service/viewing-api-resources","lastmod":"2026-11-12T10:12Z","nid":"1503371"} -->
 ## Viewing API Resources
 
 - Source: https://help.zscaler.com/authentication-service/viewing-api-resources
 - Product: Authentication Service
-- Path: Authentication Service Help > Integration > OneAPI Authentication > Viewing API Resources
-- Last modified: 2026-09-28T08:19Z
+- Path: Authentication Service Help > OneAPI Authentication > Viewing API Resources
+- Last modified: 2026-11-12T10:12Z
 - Summary: Information about viewing the Zscaler API resources available in the Zscaler Admin Console.
 
 API resources refer to the Zscaler APIs available via the OneAPI gateway. The API resources are a collection of Zscaler API endpoints that represent various data entities, services, or functionalities that can be accessed by the [API clients](https://help.zscaler.com/zidentity/about-api-clients). To learn more, see [Understanding OneAPI](https://automate.zscaler.com/docs/api-reference-and-guides/guides/UnderstandingOneAPI) and [Adding API Roles](https://help.zscaler.com/zia/adding-api-roles).
@@ -7555,10 +7694,10 @@ While [configuring the API client](https://help.zscaler.com/zidentity/adding-api
 
 To view the API resources:
 
-1. Go to **Administration > API** >**API Resources**. The **API Resources** page appears. See image.
-2. Click the **View** icon () to see the API resources available for each Zscaler service. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal%20), go to **Administration > API** >**API Resources**. The **API Resources** page appears. See image.
+2. Click the **Zscaler service**to see the available API resources in the **View API Resource Details** drawer. See image.
 
-[Image: View the API resources]
+[Image: API Resources page]
 
 [Image: List of scopes assigned for the role]
 <!-- /ZS-ARTICLE -->
@@ -7635,13 +7774,13 @@ Authentication Service has the following key features and benefits:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-administrators-business-insights","lastmod":"2024-12-09T06:06Z","nid":"1473171"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-administrators-business-insights","lastmod":"2026-10-07T21:50Z","nid":"1543304"} -->
 ## About Administrators in Business Insights
 
 - Source: https://help.zscaler.com/business-insights/about-administrators-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > Administrator and Role Management > About Administrators in Business Insights
-- Last modified: 2024-12-09T06:06Z
+- Path: About Administrators in Business Insights
+- Last modified: 2026-10-07T21:50Z
 - Summary: Information on configuring role-based administrators in the Business Insights Admin Portal.
 
 The Administration page helps you add and manage admins for the Business Insights Admin Portal. Admins can view the business insights for apps and workplaces, among other privileges.
@@ -7681,16 +7820,16 @@ On the Administrators page (Administration > Administration Management > Adminis
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-all-applications","lastmod":"2025-10-03T00:37Z","nid":"1473246"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-all-applications","lastmod":"2026-10-26T21:06Z","nid":"1543310"} -->
 ## About All Applications
 
 - Source: https://help.zscaler.com/business-insights/about-all-applications
 - Product: Business Insights
 - Path: Business Insights Help > Application Insights > About All Applications
-- Last modified: 2025-10-03T00:37Z
-- Summary: Information about the All Applications page in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information about the All Applications page in Business Insights.
 
-The All Applications page shows the list of apps whose usage is discovered within your organization. The list includes discovery from all the data sources like identity providers (IdPs), Zscaler Internet Access (ZIA) traffic, connector integrations, and custom application signatures.
+The All Applications page shows the list of apps whose usage is discovered within your organization. The list includes discovery from all the data sources like identity providers (IdPs), Internet & SaaS traffic, connector integrations, and custom application signatures.
 
 The All Applications page provides the following benefits and enables you to:
 
@@ -7698,19 +7837,15 @@ The All Applications page provides the following benefits and enables you to:
 - Analyze application data for their engagement index, growth trends, and capability, among many other vital metrics.
 - [Onboard applications](https://help.zscaler.com/business-insights/onboarding-saas-apps-business-insights) to view richer business insights for them.
 
-## About the All Applications Page
-
-On the All Applications page (Applications > All Applications), you can do the following:
+On the All Applications page (Analytics > Business Insights > All Applications), you can do the following:
 
 1. Filter the data for specific parameters.
   - View available filters.
-2. Download the data on the page as a CSV file.
-3. Search the data for a specific application.
-4. View a list of discovered applications.
+2. Search the data for a specific application.
+3. Download the data on the page as a CSV file.
+4. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
+5. View a list of discovered applications.
   - View elements for each application.
-5. [Modify the table and its columns](https://help.zscaler.com/business-insights/using-tables-business-insights).
-6. [Edit the subscription information for the app](https://help.zscaler.com/business-insights/viewing-application-details#plan).
-7. [Onboard an app to Business Insights](https://help.zscaler.com/business-insights/onboarding-saas-apps-business-insights).
 
 Use the arrows at the bottom of the page to go to the next page. You can also select the number of entries you want to view on a page (15, 50, or 100 rows).
 
@@ -7723,78 +7858,37 @@ Use the arrows at the bottom of the page to go to the next page. You can also se
 - Growth Trend
 - ACV
 - Risk Index
-- Departments
+- Top Departments
 - Alternatives
 - Purchased Seats
 - Sanction Status
 - Contract Start Date
 - Contract End Date
-- Tags
 
 - **Application**: The name of the application. Click on the application to go to the [Viewing Applications Details](https://help.zscaler.com/business-insights/viewing-application-details) page, where you can view the application-specific metrics.
 - **Capability**: The various capabilities offered by the application. For example, Okta's capabilities include identity management, access control, two-factor authentication, etc.
-- **Data Source**: The source from where the application usage is discovered (i.e., identity provider (IdP), Zscaler Internet Access (ZIA), by connector integration, or custom application such as **IDP**, **ZIA**, **CONNECTOR**,**CUSTOM ZIA**).
+- **Data Source**: The source from where the application usage is discovered (i.e., identity provider (IdP), Zscaler Internet Access (ZIA), by connector integration, or custom application such as **IDP**, **ZIA**, **Connector**,**Custom ZIA**).
 - **Engagement Index**: The percentage of active users in the last 30 days over the last 90 days for an app. For example, if you have 50 active users in the last 30 days and 100 in the last 90 days for Box, the engagement index is calculated by dividing the number of active users in the last 30 days by the number of active users in the last 90 days, and multiplying it by 100 (i.e., [50÷100]×100 = 50%).
 - **Growth Trend**: The percentage increase or decrease in user activity for every 30 days. For example, if you have 50 active users in the last 30 days but 100 active users before the last 30 days, the growth trend is calculated by dividing the increase or decrease in the number of active users by the number of active users before the last 30 days, and multiplying it by 100 ([100−50]÷100×100 = decrease of 50%).
 - **Active Users**: The number of active users for the app.
-- **Tags**: The tags linked to the contract. Click the **Add**icon to link the contract to a manual tag, create a new tag category, or go to the [Application Tags](https://help.zscaler.com/business-insights/about-application-tags) page. See image.
 - **Purchased Seats**: The number of seats purchased in the app subscription.
 - **Assigned Seats**: The number of seats assigned to the users within your organization.
-- **Spend**: The total spent on the application by your organization.
-- **Contract Start Date**: The date when the application subscription commenced.
-- **Contract End Date**: The date when the application subscription ends.
-- **Risk Index**: The risk index assigned to the application. This setting for the app is configured in the ZIA Admin Portal. To learn more, see [About Cloud Applications](https://help.zscaler.com/zia/about-cloud-applications) and [About Shadow IT Report](https://help.zscaler.com/zia/about-shadow-it-report).
-- **Sanctioned**: Whether the application's use is sanctioned or not in your organization.
+- **ACV**: The annual contract value for the applications' subscription.
+- **Sanction Status**: Whether the application's use is sanctioned or not in your organization.
 - **Alternatives**: A list of alternative applications with similar capabilities.
 - **Top Departments**: The top departments by app usage. The departments are listed with the number of active users (in parentheses) in ascending order for the last 30 days of app usage.
-
-[Image: Tags Column in the All Applications Page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-application-configuration","lastmod":"2024-09-30T07:06Z","nid":"1479701"} -->
-## About Application Configuration
-
-- Source: https://help.zscaler.com/business-insights/about-application-configuration
-- Product: Business Insights
-- Path: Business Insights Help > Application Insights > Application Settings > About Application Configuration
-- Last modified: 2024-09-30T07:06Z
-- Summary: Information about the Configuration page in the Business Insights Admin Portal.
-
-Application configuration is a significant action that a Business Insights admin must perform to pull usage information for applications and view their insights. Zscaler recommends configuring a SaaS application connector (requires admin access to the app) for the supported apps, or creating custom application signatures to pull metrics from a specific URL of the application per your requirements.
-
-Application configuration provides the following benefits and enables you to:
-
-- Configure an application connector or customer application signature for which you want to view the insights.
-- View a list of custom application signatures configured to view application insights.
-
-## About the Configuration Page
-
-On the Configuration page (Application > Application Settings), you can do the following:
-
-1. [Configure a connector from the supported SaaS applications](https://help.zscaler.com/business-insights/onboarding-saas-apps-business-insights).
-2. [Create a custom application signature](https://help.zscaler.com/business-insights/creating-custom-application-signatures).
-3. View a list of custom application signatures. For each signature, you can view:
-  - **Application**: The name of the custom application signature.
-  - **Associated SaaS Application**: The name of the application for which the signature is created. This helps to display metadata if the application is known to the Business Insights service and impacts the experience in the [Discovered Apps](https://help.zscaler.com/business-insights/about-application-inventory#discovered-apps), [Overlapping Apps](https://help.zscaler.com/business-insights/about-application-inventory#overlapping-apps), and [Cost Savings](https://help.zscaler.com/business-insights/about-application-inventory#cost-savings) metrics.
-  - **Signature**: The signature details.
-  - **Description**: Shows any description added to the signature. For example, login events for Salesforce, creating a board in Miro, etc.
-4. [Modify the table columns](https://help.zscaler.com/business-insights/using-tables-business-insights).
-5. [Edit a custom application signature](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
-6. [Delete a custom application signature](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/about-application-insights","lastmod":"2025-08-06T23:32Z","nid":"1473191"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-application-insights","lastmod":"2026-10-26T21:06Z","nid":"1543307"} -->
 ## About Application Insights
 
 - Source: https://help.zscaler.com/business-insights/about-application-insights
 - Product: Business Insights
 - Path: Business Insights Help > Application Insights > About Application Insights
-- Last modified: 2025-08-06T23:32Z
-- Summary: Information about the Application Insights page in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information about the Application Insights page in Business Insights.
 
 Application Insights provides a holistic overview of the applications that are currently being used across your organization. The page can be interactively used to switch between the data and metrics for discovered applications, overlapping applications, and cost savings for each application.
 
@@ -7804,158 +7898,114 @@ Application Insights provides the following benefits and enables you to:
 - View applications with similar capabilities and the number of overlapping users for them to help you streamline apps for your users.
 - Analyze the applications' efficiency matrix to help you save costs by removing unwanted licenses and applications.
 
-## About the Applications Insights Page
-
-The Applications Insights page (Applications > Applications Insights) is divided into three tabs:
+The Applications Insights page (Analytics > Business Insights > Applications Insights) is divided into three tabs:
 
 - Discovered Apps
 - Overlapping Apps
 - Cost Savings
 
-The Discovered Apps page (Applications > Applications Insights> Discovered Apps) shows data about applications whose usage is discovered within your organization. On this page, you can do the following:
+The Discovered Apps page (Analytics > Business Insights > Applications Insights > Discovered Apps) shows data about applications whose usage is discovered within your organization. On this page, you can do the following:
 
 1. View the **Discovered Applications Trend** graph that shows the trend for the number of high- and low-usage applications, along with the number of newly discovered applications for the last 12 months. Hover over the graph to view the data for each month. High-usage apps have over 80% active users for the month compared to the total number of active users. Low-usage apps have less than 30% active users for the month compared to the total number of active users.
-2. Click **View All**to go to the All Applications page, where you can view the complete list of applications currently being used within your organization.
-3. Click **Connect App**to onboard applications with Business Insights that have connector integration support. To learn more, see [Onboarding SaaS Apps for Insights](https://help.zscaler.com/business-insights/onboarding-saas-apps-business-insights).
-4. View a list of the top 10 discovered applications. For each application, you can view:
+2. Click **View All Applications**to go to the All Applications page, where you can view the complete list of applications currently being used within your organization.
+3. Click **Add Application**to onboard applications with Business Insights that have connector integration support. To learn more, see [Onboarding SaaS Apps for Insights](https://help.zscaler.com/business-insights/onboarding-saas-apps-business-insights).
+4. [Modify the table and its columns](https://help.zscaler.com/unified/1.0/using-tables).
+5. View a list of the top 10 discovered applications. For each application, you can view:
   - **Application**: The name of the application. Click on the application to go to the [Viewing Applications Details](https://help.zscaler.com/business-insights/viewing-application-details) page, where you can view the application-specific metrics.
   - **Capability**: The various capabilities offered by the application. For example, Okta's capabilities include identity management, access control, two-factor authentication, etc.
   - **Active Users (last 30 days)**: The number of active users in the last 30 days.
   - **Engagement Index**: The percentage of active users in the last 30 days over the last 90 days for an app. For example, if you have 50 active users in the last 30 days and 100 in the last 90 days for Box, the engagement index is calculated by dividing the number of active users in the last 30 days by the number of active users in the last 90 days, and multiplying it by 100 (i.e., [50÷100]×100 = 50%).
   - **Growth Trend**: The percentage increase or decrease in user activity for every 30 days. For example, if you have 50 active users in the last 30 days but 100 active users before the last 30 days, the growth trend is calculated by dividing the increase or decrease in the number of active users by the number of active users before the last 30 days, and multiplying it by 100 ([100−50]÷100×100 = decrease of 50%).
-  - **Data Source**: The source from where the application usage is discovered (i.e., identity provider (IdP), Zscaler Internet Access (ZIA), by connector integration, or custom application signature such as **IDP**, **ZIA**, **CONNECTOR**,**CUSTOM ZIA**). Business Insights discovers app usage via your IdP, ZIA traffic, custom apps, and direct connector configurations. Hence, you might see multiple entries for the same application tenant with different **Data Source** values.
+  - **Data Source**: The source from where the application usage is discovered (i.e., identity provider (IdP), Internet & SaaS (ZIA), or connector integration such as **IDP**, **ZIA**, or **Connector**). Business Insights discovers app usage via your IdP, Internet & SaaS traffic, custom apps, and direct connector configurations. Hence, you might see multiple entries for the same application tenant with different **Data Source** values.
   - **Spend**: The total spent on the application by your organization.
   - **Sanctioned**: Whether the application's use is sanctioned or not in your organization.
   - **Contract Start Date**: The date when the application subscription commenced.
   - **Action**: The actions available for the application.
-5. [Modify the table and its columns](https://help.zscaler.com/business-insights/using-tables-business-insights).
-6. [Edit the subscription details for an application](https://help.zscaler.com/business-insights/viewing-application-details#plan).
-7. [Onboard the application to Business Insights](https://help.zscaler.com/business-insights/onboarding-saas-apps-business-insights). If you select an application that has connector integration support, the configuration page shows two options: either configure an application connector, or skip the connector configuration to set up the application subscription details and use the insights provided by other data sources (IdP or ZIA).
 
-The Overlapping Apps page (Applications > Applications Insights > Overlapping Apps) shows overlapping application usage based on the application capabilities. For example, Zoom and Webex have similar capabilities. However, users in your organization might be using either or both. On this page, you can do the following:
+The Overlapping Apps page (Analytics > Business Insights > Applications Insights > Overlapping Apps) shows overlapping application usage based on the application capabilities. For example, Zoom and Webex have similar capabilities. However, users in your organization might be using either or both. On this page, you can do the following:
 
-1. Switch the data view between capability cards or tabular format. See image.
-2. Search for a specific app or capability.
-3. View a list of all the application capabilities. For each category, you can view:
+1. Search for a specific app or capability.
+2. Switch the data view between capability cards or tabular format.
+3. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
+4. View a list of all the application capabilities. For each category, you can view:
   - **Capability**: The name of the capability.
   - **Overlapping Users**: The number of overlapping users who are using at least one of the applications listed for the capability.
   - **Applications**: The applications that are currently being used within your organization with similar capabilities.
-4. Click the arrow icon of a capability to go to the [Application Overlap Details](https://help.zscaler.com/business-insights/viewing-application-overlap-details) page, where you can view capability-specific metrics.
 
-[Image: Switching View in Overlapping Apps Page]
+The Cost Savings page (Analytics > Business Insights > Applications Insights > Cost Savings) shows the opportunity to save money from each app. By default, when you use the service initially, applications have an estimated cost populated for them until you enter or edit the costs for the apps. The Zscaler-estimated costs (**Spend**) are underlined. These estimates are conservative and take into account the premium solutions of the SaaS providers (i.e., enterprise) with over 50% discounts, and also take the deployment scale into consideration. The greater the deployment scale, the greater the discount. On this page, you can access the following insights:
 
-The Cost Savings page (Applications > Applications Insights > Cost Savings) shows the opportunity to save money from each app. By default, when you use the service initially, applications have an estimated cost populated for them until you enter or edit the costs for the apps. The Zscaler-estimated costs (**Spend**) are underlined. These estimates are conservative and take into account the premium solutions of the SaaS providers (i.e., enterprise) with over 50% discounts, and also take the deployment scale into consideration. The greater the deployment scale, the greater the discount. On this page, you can do the following:
+- Top 50 Cost Savings Applications
+- SaaS Efficiency Matrix
 
-1. View the **SaaS Efficiency Matrix**graph that shows the applications placement based on the license usage percentage and its expense to your organization, and indicates applications with greater savings opportunities in the bottom right of the graph. Hover over an application to view its cost and usage percentage.
-2. View a list **Top 50 Cost Savings Applications**. For each application, you can view:
-  - **Application**: The name of the application
-  - **Cost Savings**:The cost-saving opportunity for the application by removing inactive users from the application. Cost savings for Zscaler-estimated costs are indicated with an asterisk (*).
-  - **Spend**: The total amount spent on the application subscription in US dollars.
-  - **Data** **Source**: The source from where the application usage is discovered (i.e., IdP, ZIA traffic, or connector integration such as **IDP**, **ZIA**, or **CONNECTOR**).
-  - **Active Users**: The number of active users for the application.
-  - **Inactive Users**: The number of inactive users for the application.
-  - **Action**: The actions available for the application.
-3. [Edit the subscription details for an application](https://help.zscaler.com/business-insights/viewing-application-details#plan).
-4. [Onboard the application to Business Insights](https://help.zscaler.com/business-insights/onboarding-saas-apps-business-insights). If you select an application that has connector integration support, the configuration page shows two options: either configure an application connector, or skip the connector configuration to set up the application subscription details and use the insights provided by other data sources (IdP or ZIA).
-5. Click on an application to go to the [Applications Details](https://help.zscaler.com/business-insights/viewing-application-details) page.
+View a list of**Cost Savings Applications**. For each application, you can view:
+
+- **Application**: The name of the application
+- **Potential Savings**:The potential cost-saving opportunity for the application by removing inactive users from the application. Cost savings for Zscaler-estimated costs are indicated with an asterisk (*).
+- **Cost**: The total amount spent on the application subscription in US dollars.
+- **Data** **Source**: The source from where the application usage is discovered (i.e., IdP, Internet & SaaS traffic, or connector integration such as **IDP**, **ZIA**, or **Connector**).
+- **Active Users**: The number of active users for the application.
+- **Inactive Users**: The number of inactive users for the application.
+- **Action**: The actions available for the application.
+
+You can perform the following actions in the table:
+
+- [Edit the subscription details for an application](https://help.zscaler.com/business-insights/viewing-application-details#plan).
+- [Onboard the application to Business Insights](https://help.zscaler.com/business-insights/onboarding-saas-apps-business-insights). If you select an application that has connector integration support, the configuration page shows two options: either configure an application connector, or skip the connector configuration to set up the application subscription details and use the insights provided by other data sources (IdP or ZIA).
+- Click on an application to go to the [Applications Details](https://help.zscaler.com/business-insights/viewing-application-details) page.
 
 [Image: Cost Saving in the Inventory Page]
+
+View the **SaaS Efficiency Matrix**graph that shows the applications placement based on the license usage percentage and its expense to your organization, and indicates applications with greater savings opportunities in the bottom right of the graph. Hover over an application to view its cost and usage percentage.
+
+[Image: SaaS Efficientcy Matrix Tab]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-application-reports","lastmod":"2025-09-05T01:23Z","nid":"1497996"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-application-reports","lastmod":"2026-10-26T21:06Z","nid":"1543326"} -->
 ## About Application Reports
 
 - Source: https://help.zscaler.com/business-insights/about-application-reports
 - Product: Business Insights
 - Path: Business Insights Help > Analytics > About Application Reports
-- Last modified: 2025-09-05T01:23Z
-- Summary: Information on the Application Reports page in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information on the Application Reports page in Business Insights.
 
 You can schedule an application's activity or inactivity reports for regular distribution to specified recipients. For example, you can schedule the Slack activity report for weekly distribution to your IT department and CIO.
 
-Application reports are emailed as links to recipients. You can also integrate the reports with [Workflow Automation](https://help.zscaler.com/workflow-automation/what-workflow-automation) to create a workflow to take action on inactive users, etc.
-
 Application reports provide the following benefits and enable you to:
 
-- Schedule reports for various criteria and distribute them to your choice of email recipients, integrate with Workflow Automation, or both.
+- Schedule reports for various criteria and distribute them to your choice of email recipients.
 - Frequently track application usage and take action for unused user licenses.
-- Integrate with Workflow Automation with a defined workflow to manage and automate actions required from various teams or departments involved in acting on the report's outcome, including the users.
 
 ## About the Application Reports Page
 
-On the Application Reports page (Analytics > Reports > Application Reports), you can do the following:
+On the Application Reports page (Analytics > Reports > Business Insights Reports > Application Reports), you can do the following:
 
-1. [View the exclusion list](https://help.zscaler.com/business-insights/about-exclusion-list).
-2. [Add a scheduled report](https://help.zscaler.com/business-insights/scheduling-reports).
-3. View a list of all configured scheduled reports.
-  - View elements for each scheduled report
-4. [Modify the table and its columns](https://help.zscaler.com/business-insights/using-tables-business-insights).
-5. [Enable or disable the scheduled report](https://help.zscaler.com/business-insights/enabling-or-disabling-scheduled-reports).
-6. [Edit a scheduled report](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
-7. [Delete a scheduled report](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
+1. Search for an application report.
+2. [View the exclusion list](https://help.zscaler.com/business-insights/about-exclusion-list).
+3. [Add a new scheduled report](https://help.zscaler.com/business-insights/scheduling-reports).
+4. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
+5. View a list of all configured scheduled reports. For each report, you can view:
+  - **Name:** The name of the scheduled report.
+  - **Summary:** A brief summary of the report. This is autogenerated based on the scheduled report.
+  - **Next Run**: The date when the next report is scheduled to be generated.
+6. [Enable or disable the scheduled report](https://help.zscaler.com/business-insights/enabling-or-disabling-scheduled-reports).
+7. Edit a scheduled report.
+8. Download a scheduled report
+9. Delete a scheduled report.
 
-- **Report Name:** The name of the scheduled report.
-- **Report Type**: The report type.
-- **Summary:** A brief summary of the report. This is autogenerated based on the scheduled report.
-- **App/Workplaces**: The application or workplace that the report pertains to.
-- **Users**: The users included in the report.
-- **Activity**: The type of activity for which the report is scheduled (activity, inactivity, etc.).
-- **Time Period**: The time frame for which the Business Insights service generates the report.
-- **Modified On**: The date when the scheduled report was last modified.
-- **Modified By**: The name of the user that modified the report settings.
-- **Next Run**: The date when the next report is scheduled to be generated.
-- **Delivery Method**: The configured report delivery method (Workflow Automation, Email, or both).
-- **Delivery Schedule**: The frequency of the report generation and delivery (Weekly, Monthly, or Quarterly).
+[Image: Application Scheduled Reports Page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-application-tags","lastmod":"2025-07-27T07:06Z","nid":"1526146"} -->
-## About Application Tags
-
-- Source: https://help.zscaler.com/business-insights/about-application-tags
-- Product: Business Insights
-- Path: Business Insights Help > Application Insights > Application Settings > About Application Tags
-- Last modified: 2025-07-27T07:06Z
-- Summary: Information on application tags and to use them in the Business Insights Admin Portal.
-
-The Application Tags feature can be used for linking applications to user-defined tags. These tags can be leveraged in filtering application insights. Admins can create tag categories as necessary and add multiple tags to them. You can add a maximum of 8 tag categories, and each category can consist of 8 tags. For example, you can create a tag category called Significant Apps and add tags that indicate the levels of significance for the applications, like High, Low, Medium, etc. This helps to filter applications with specific significance in the Business Insights Admin Portal.
-
-You can tag applications using dynamic or manual tagging. With dynamic tagging, you can configure criteria based on which applications are automatically linked to a tag, or use manual tagging to individually select applications that you want to link to a tag.
-
-Application Tags provide the following benefits and allow you to:
-
-- Link various tags to applications as per your organization's requirements.
-- Filter and view application insights based on user-defined tags.
-- Provide the flexibility to tag multiple applications based on the configured criteria with dynamic tagging.
-
-## About the Application Tags Page
-
-On the Application Tags page (Applications> Application Settings > Tag Management > Application Tags) you can do the following:
-
-1. [Add a new tag category](https://help.zscaler.com/business-insights/adding-application-tags).
-2. View a list of configured tag categories. For each category, you can view:
-  - **Tag Category**: The name of the category.
-  - **Tags**: The tags added to the category.
-  - **Application**: The number of applications linked to the tag category. Click the number to be redirected to the [All Applications](https://help.zscaler.com/business-insights/about-all-applications) page to view applications linked to the tag category.
-  - **Type**: The type of tagging (i.e., **Dynamic** or **Manual**).
-3. [Modify the table columns](https://help.zscaler.com/business-insights/using-tables-business-insights).
-4. [Edit a tag category](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
-5. [Delete a tag category](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
-
-[Image: The Tag Management Page showing Tag Categories and CreateTag Category Option]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/about-audit-logs-business-insights","lastmod":"2024-11-13T05:33Z","nid":"1473131"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-audit-logs-business-insights","lastmod":"2024-11-13T05:33Z","nid":"1543296"} -->
 ## About Audit Logs in Business Insights
 
 - Source: https://help.zscaler.com/business-insights/about-audit-logs-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > Administrator and Role Management > About Audit Logs in Business Insights
+- Path: About Audit Logs in Business Insights
 - Last modified: 2024-11-13T05:33Z
 - Summary: Information regarding audit logs within the Business Insights service.
 
@@ -7992,117 +8042,14 @@ On the Audit Logs (Administration > Audit Logs) page, you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-contract-tags","lastmod":"2025-07-27T07:06Z","nid":"1526161"} -->
-## About Contract Tags
-
-- Source: https://help.zscaler.com/business-insights/about-contract-tags
-- Product: Business Insights
-- Path: Business Insights Help > Application Insights > Application Settings > About Contract Tags
-- Last modified: 2025-07-27T07:06Z
-- Summary: Information on contract tags and to use them in the Business Insights Admin Portal.
-
-The Contract Tags feature can be used for linking contracts to user-defined tags. These tags are then leveraged as a filtering option when viewing contracts. Admins can create tag categories as necessary and add multiple tags to them. You can add a maximum of 8 tag categories, and each category can consist of 8 tags. For example, you can create a tag category called Yearly Spend and add tags that indicate the money spent on application contracts, like Less than 1 Million, More than 1 Million, etc. This helps to filter contracts with specific yearly spend in the Business Insights Admin Portal.
-
-You can tag contracts using dynamic or manual tagging. With dynamic tagging, you can configure criteria based on which contracts are automatically linked to a tag, or use manual tagging to individually select contracts that you want to link to a tag.
-
-Contracts Tags provide the following benefits and allow you to:
-
-- Link various tags to contracts as per your organization's requirements.
-- Filter and view contract insights based on user-defined tags.
-- Provide the flexibility to tag multiple contracts based on the configured criteria with dynamic tagging.
-
-## About the Contract Tags Page
-
-On the Contract Tags page (Applications> Application Settings > Tag Management > Contract Tags), you can do the following:
-
-1. [Add a new tag category](https://help.zscaler.com/business-insights/adding-contract-tags).
-2. View a list of configured tag categories. For each category, you can view:
-  - **Tag Category**: The name of the category.
-  - **Tags**: The tags added to the category.
-  - **Contracts**: The number of contracts linked to the tag category. Click the number to be redirected to the [Contracts](https://help.zscaler.com/business-insights/about-contracts) page to view offices linked to the tag category.
-  - **Type**: The type of tagging (i.e., **Dynamic** or **Manual**).
-3. [Modify the table columns](https://help.zscaler.com/business-insights/using-tables-business-insights).
-4. [Edit a tag category](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
-5. [Delete a tag category](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
-
-[Image: The Contract Tags Page showing Tag Categories and CreateTag Category Option]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/about-contracts","lastmod":"2026-09-08T09:00Z","nid":"1506071"} -->
-## About All Contracts
-
-- Source: https://help.zscaler.com/business-insights/about-contracts
-- Product: Business Insights
-- Path: Business Insights Help > Application Insights > About All Contracts
-- Last modified: 2026-09-08T09:00Z
-- Summary: Information about contracts in the Business Insights Admin Portal.
-
-When an organization establishes a contract with vendors to subscribe to SaaS applications, you can upload that contract to the Business Insights Admin Portal. This assists in analyzing the contract for metadata such as the licensing models (i.e., per user, per GB of data, feature based, or an amalgamation of the preceding models), contract end, renewal date, etc. You can visualize each application's annual contract value (ACV) and total contract value (TCV) along with the overall ACV and TCV values from your entire SaaS application subscriptions. The All Contracts page gathers the contract insights in graphs and tables to provide a better SaaS spending overview. This equips you with the necessary insights to take informed actions for maintaining efficient SaaS spending.
-
-To facilitate accurate contract insights, the Business Insights service recommends uploading all your SaaS application contracts. To learn more, see [Uploading Application Contracts](https://help.zscaler.com/business-insights/uploading-application-contracts). You can upload the latest contracts when they are renewed or modified.
-
-Contracts provide the following benefits and enable you to:
-
-- Search and view a list of application contracts set up by application vendors.
-- Track various upcoming deadlines for the contracts.
-- View different licensing models for contracts in one table.
-- View the ACV and TCV graph trends accumulated for the application contracts.
-
-## About the All Contracts Page
-
-On the All Contracts page (Workplace > Applications > All Contracts), you can do the following:
-
-1. [Upload and process contracts](https://help.zscaler.com/business-insights/uploading-application-contracts).
-2. Filter the insights on the page by each column field available in the table at the bottom. Click the **Add** icon to show or hide the filter options. Use the filter-based range icons for precise data filtration (i.e., greater than, less than, between, ends with, equal to, not equal to).
-3. View the **Contract Value** graph showing the ACV and TCV for your overall SaaS application spending. Select the **Annual Contract Value (ACV)** or **Total Contract Value (TCV)**checkbox at the bottom of the graph to view the graph for one or both values.
-4. Export the data to a CSV file.
-5. Search for an application in the table.
-6. View a list of SaaS application contracts for your organization.
-  - View elements for each contract.
-7. [Modify the column menu](https://help.zscaler.com/business-insights/using-tables-business-insights).
-8. [View or edit contract details](https://help.zscaler.com/business-insights/viewing-contract-details).
-
-[Image: Contracts Page showing the contracts and upload option]
-
-- **Contract Name**: The name of the contract. This is auto-generated by the Business Insights service.
-- **Seller Name**: The name of the software value added reseller (SVAR) who sells the SaaS application service. This field can be the same as the **Vendor** field if the vendor is directly selling the subscription.
-- **Vendor**: The name of the vendor that built or created the SaaS application.
-- **Applications**: The name of the applications. One contract can consist of multiple application subscriptions.
-- **ACV**: The annual contract value for the applications' subscription.
-- **TCV**: The total contract value for the applications' subscription.
-- **Upcoming Deadline**: The upcoming contract related deadlines (i.e., contract end date, auto-renewal date).
-- **Engagement Indexes**: The [engagement indexes](https://help.zscaler.com/business-insights/understanding-business-insights-terminology) calculated from various data sources. For multiple applications, the engagement index is shown as a comma-separated list.
-- **End Date**: The contract end date.
-- **Tags**: The tags linked to the contract. Click the **Add**icon to link the contract to a manual tag, create a new tag category, or go to the [Contract Tags](https://help.zscaler.com/business-insights/about-contract-tags) page. See image.
-- **Auto-Renewal**: Whether auto-renewal is enabled for the contract. If enabled, the auto-renewal date is also displayed.
-- **Cancel By**: The deadline for canceling the contract.
-- **Renewal**: The renewal date for the contract.
-- **File**: The uploaded contract file. Click the **Download**icon to save the file to your system. The availability of the contract file depends on the Contract File Deletion settings on the [Contract Settings](https://help.zscaler.com/business-insights/contract-settings) page.
-- **Opt-Out Date**: The date when you can opt out of the contract before auto-renewal takes effect.
-- **Licenses**: The number of licenses available for the applications' subscription.
-- **Purchase Order**: The number of items for which the organization pays the subscription fees.
-- **Buyer Name**: The name of the person establishing the contract from your organization.
-- **Buyer Email**: The email address of the buyer.
-- **Seller Email**: The email address of the seller.
-- **Date Added**: The date when the contract was established.
-- **Uploaded By**: The name and email of the person that uploaded the contract file.
-- **Status**: The status of the contract (i.e., **Active**, **Expired**, or **Pending**). Pending status indicates that the subscription has not yet started, but the contract is already established.
-
-[Image: Tags Column in the All Contracts Page]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/about-data-explorer-reports","lastmod":"2025-10-25T07:06Z","nid":"1532022"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-data-explorer-reports","lastmod":"2026-10-26T21:06Z","nid":"1543364"} -->
 ## About Data Explorer Reports
 
 - Source: https://help.zscaler.com/business-insights/about-data-explorer-reports
 - Product: Business Insights
 - Path: Business Insights Help > Analytics > About Data Explorer Reports
-- Last modified: 2025-10-25T07:06Z
-- Summary: Information on Data Explorer reports in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information on Data Explorer reports in Business Insights.
 
 You can schedule Data Explorer reports for your customized views on the Data Explorer page. To schedule a Data Explorer report, see [Scheduling Data Explorer Reports](https://help.zscaler.com/business-insights/scheduling-data-explorer-reports).
 
@@ -8113,65 +8060,33 @@ Data Explorer reports provide the following benefits and enable you to:
 
 ## About the Data Explorer Reports Page
 
-On the Data Explorer Reports page (Analytics > Reports > Data Explorer Reports), you can do the following:
+On the Data Explorer Reports page (Analytics > Reports > Business Insights Reports > Data Explorer Reports), you can do the following:
 
 1. Search for a scheduled report by its name.
-2. View a list of all configured scheduled reports. For each report, you can view:
+2. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
+3. View a list of all configured scheduled reports. For each report, you can view:
   - **Name:** The name of the scheduled report.
   - **Summary:** A brief summary of the report. This is autogenerated based on the scheduled report.
-  - **Scheduled**: Indicates whether the report is active or not.
   - **Next Run**: The date when the next report is scheduled to be generated.
+  - **Scheduled**: Indicates whether the report is active or not.
   - **Last Updated**: The date when the scheduled report was last modified.
   - **Last Updated By**: The email address of the user who last modified the scheduled report.
-3. [Modify the table and its columns](https://help.zscaler.com/business-insights/using-tables-business-insights).
-4. [Edit a scheduled report](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
+4. Edit a scheduled report.
 5. Download a report.
-6. [Delete a scheduled report](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
+6. Delete a scheduled report.
 
 [Image: The Data Explorer Reports page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-department-mapping","lastmod":"2024-12-09T06:06Z","nid":"1507966"} -->
-## About Department Mapping
-
-- Source: https://help.zscaler.com/business-insights/about-department-mapping
-- Product: Business Insights
-- Path: Business Insights Help > Workplace Insights > Workplace Settings > About Department Mapping
-- Last modified: 2024-12-09T06:06Z
-- Summary: Information about Department Mapping in the Business Insights Admin Portal.
-
-Department Mapping is used to categorize multiple organizational departments under a division to view metrics for the division. For example, if you have three departments in your organization that belong or relate to a division called Marketing, you can map these departments and view metrics specifically for the Marketing division in Workplace Insights.
-
-Department Mapping provides the following benefits and enables you to:
-
-- Map departments to a division based on your requirements.
-- View workplace metrics based on divisions.
-
-## About Department Mapping
-
-On the Department Mapping page (Workplace > Workplace Settings > Department Mapping), you can do the following:
-
-1. [Map a department](https://help.zscaler.com/business-insights/mapping-departments). If you've added at least one mapping, the **Add Departments** option changes to **Edit Mapping**. Click **Edit Mapping** to map more departments.
-2. View a list of mapped departments. For each mapping, you can view:
-  - **Division**: The name of the division.
-  - **Departments**: The departments that are mapped to the division.
-  - **Number of Departments**: The number of departments mapped to the division.
-  - **Employees**: The number of employees mapped to the division.
-
-[Image: Mapping Departments Page]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/about-departments","lastmod":"2025-09-04T13:28Z","nid":"1508376"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-departments","lastmod":"2026-10-07T21:50Z","nid":"1543345"} -->
 ## About Departments
 
 - Source: https://help.zscaler.com/business-insights/about-departments
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > About Departments
-- Last modified: 2025-09-04T13:28Z
+- Path: About Departments
+- Last modified: 2026-10-07T21:50Z
 - Summary: About the user's department in the Business Insights Admin Portal.
 
 The Departments page shows the users' department data synced from your Zscaler Internet Access (ZIA) tenant. Any department configuration or changes that you make on the [User Management](https://help.zscaler.com/zia/authentication-administration/provisioning-authenticating-users/user-management) pages in the ZIA Admin Portal are synced to this page.
@@ -8197,20 +8112,20 @@ On the Departments page (Administration > ZIA Users > Departments), you can do t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-discovered-locations","lastmod":"2025-04-01T22:17Z","nid":"1486496"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-discovered-locations","lastmod":"2026-10-26T21:06Z","nid":"1543318"} -->
 ## About Discovered Locations
 
 - Source: https://help.zscaler.com/business-insights/about-discovered-locations
 - Product: Business Insights
 - Path: Business Insights Help > Workplace Insights > About Discovered Locations
-- Last modified: 2025-04-01T22:17Z
-- Summary: Information about the Discovered Locations page in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information about the Discovered Locations page for Business Insights.
 
-The Discovered Locations page provides data for ZIA locations and inferred IP addresses. [Zscaler Internet Access (ZIA) locations](https://help.zscaler.com/zia/about-locations) are configured in the ZIA Admin Portal (a ZIA location can also consist of sub-locations) and inferred IP addresses that the Business Insights service concludes as the organization's workplace based on the amount of traffic, the number of users behind the IP address, and more assuring metrics.
+The Discovered Locations page provides data for [Internet & SaaS (ZIA) locations](https://help.zscaler.com/zia/about-locations) locations and inferred IP addresses. Inferred IP addresses that the Business Insights service concludes as the organization's workplace based on the amount of traffic, the number of users behind the IP address, and more assuring metrics.
 
 The Discovered Locations page provides the following benefits and enables you to:
 
-- View metrics for all your ZIA locations and inferred IP addresses.
+- View metrics for all your Internet & SaaS locations and inferred IP addresses.
 - Manage your workplace more effectively by mapping the discovered locations to offices.
 - View the data from multiple perspectives, such as maps, charts, tables, etc. to effectively make business-critical decisions.
 
@@ -8218,21 +8133,18 @@ You can view the metrics on this page as a list, chart, or map. This article sho
 
 ## About the Discovered Locations Page
 
-On the Discovered Locations page (Workplace > Offices and Locations > Discovered Locations), you can do the following:
+On the Discovered Locations page (Analytics > Business Insights > Offices and Locations > Discovered Locations), you can do the following:
 
-1. View the metrics on this page as a **List**, **Map**, or **Chart**.
-2. Download the data on the page as a CSV file.
-3. Filter the data of the entire page for the last 7 days, a week, a month, or 3 months, then choose the week, month, or 3 months from the right pane. The data aggregation for the custom week, month, or quarter might take some time to process.
-4. Filter the insights by **Type**and **Geolocation**, **Days**, **Departments**or **Division**, or **User Types**. A workplace with an undefined city, state, or country is categorized as an Unknown City, State, or Country, respectively. Click **Reset Filters**to remove any applied filters. Selecting **User Types** doesn't filter the data unless you have defined user types for your organization in Business Insights. To enable and use this feature, contact Zscaler Support.
-5. Search for a workplace.
-6. [Configure an office](https://help.zscaler.com/business-insights/configuring-office).
-7. Select multiple offices for bulk operation (e.g., mapping to office).
-8. View a list of discovered locations for your organization.
+1. [Configure an office](https://help.zscaler.com/business-insights/configuring-office).
+2. Filter the data of the entire page for the last 7 days, a week, a month, or 3 months, then choose the week, month, or 3 months from the right pane. The data aggregation for the custom week, month, or quarter might take some time to process.
+3. Filter the insights by **Geolocation**, **Days**, or **User Types**. A workplace with an undefined city, state, or country is categorized as an Unknown City, State, or Country, respectively. Click **Clear**to remove any applied filters. Selecting **User Types** doesn't filter the data unless you have defined user types for your organization in Business Insights. To enable and use this feature, contact Zscaler Support.
+4. View the metrics on this page as a **List**, **Map**, or **Chart**. To understand the data in a map or chart, see [Viewing Offices and Locations in a Map](https://help.zscaler.com/business-insights/viewing-offices-and-locations-map) and [Viewing Offices and Locations in a Chart](https://help.zscaler.com/business-insights/viewing-offices-and-locations-chart).
+5. [Modify the column menu](https://help.zscaler.com/unified/using-tables).
+6. View a list of discovered locations for your organization.
   - View elements for each discovered location.
-9. [Modify the column menu](https://help.zscaler.com/business-insights/using-tables-business-insights).
-10. [Configure a new office for this location](https://help.zscaler.com/business-insights/configuring-office).
-11. Ignore the location from analytics.
-12. Go to the [Offices](https://help.zscaler.com/business-insights/about-offices) page to view and manage configured offices.
+7. [Configure a new office for this location](https://help.zscaler.com/business-insights/configuring-office).
+8. Delete the location.
+9. Go to the [Offices](https://help.zscaler.com/business-insights/about-offices) page to view and manage configured offices.
 
 [Image: The Offices and Locations Page]
 
@@ -8240,7 +8152,7 @@ To understand the terms used in Business Insights, see [Understanding Business I
 
 - **Name**: The name of the workplace. Click on the workplace name to view workplace-specific metrics. To learn more, see [Analyzing a Workplace](https://help.zscaler.com/business-insights/analyzing-workplace). If you don't see data for the workplace, hover over the **Error** icon () next to the workplace name to see the reason (e.g., the office is not configured correctly, metadata is not added, the office was configured less than 24 hours ago, etc.) for troubleshooting purposes.
 - **IP Addresses**: The IP addresses associated with the workplace.
-- **City**: The city where the workplace is located. The city is mapped from the ZIA location configuration from the ZIA Admin Portal for ZIA location-based workplaces. If the value is not specified, Zscaler relies on the MaxMind lookup to locate the city's IP address. For configured offices, this is mapped from the city value specified when configuring offices.
+- **City**: The city where the workplace is located. The city is mapped from the Internet & SaaS location configuration fInternet & SaaS location-based workplaces. If the value is not specified, Zscaler relies on the MaxMind lookup to locate the city's IP address. For configured offices, this is mapped from the city value specified when configuring offices.
 - **State**: The state in which the workplace is located.
 - **Country**: The country in which the workplace is located.
 - **Attendance**: The attendance percentage for the workplace for the filtered timeframe. This is calculated by dividing the total number of visits to the workplace by the total number of possible assigned headcount for the workplace, then multiplying it by 100. This value is estimated for inferred locations.
@@ -8252,14 +8164,14 @@ To understand the terms used in Business Insights, see [Understanding Business I
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-exclusion-list","lastmod":"2025-09-05T01:24Z","nid":"1487631"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-exclusion-list","lastmod":"2026-10-26T21:06Z","nid":"1543321"} -->
 ## About the Exclusion List
 
 - Source: https://help.zscaler.com/business-insights/about-exclusion-list
 - Product: Business Insights
 - Path: Business Insights Help > Analytics > About the Exclusion List
-- Last modified: 2025-09-05T01:24Z
-- Summary: Information about the Exclusion List and how it's used in scheduling reports in the Business Insights Admin Portal
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information about the Exclusion List and how it's used in scheduling reports in Business Insights.
 
 An exclusion is a set of criteria that can be used to exclude users and departments for applications' activity or inactivity data from a scheduled report. You can add multiple exclusions, however you can only enable up to 8 exclusions at any time. If you choose to apply the exclusion list when scheduling a report, the report excludes the users and departments using all the enabled exclusions. The enabled exclusions must also match the applications configured in the scheduled reports for the exclusion to be associated with the reports.
 
@@ -8272,7 +8184,7 @@ The Exclusion List provides the following benefits and enables you to:
 
 ## About the Exclusion List
 
-In the Exclusion List drawer (Analytics > Reports > Application Reports > Exclusion List), you can do the following:
+In the Exclusion List drawer (Analytics > Reports > Business Insights Reports > Application Reports > Exclusion List), you can do the following:
 
 1. [Add an exclusion](https://help.zscaler.com/business-insights/adding-exclusion).
 2. View the exclusion list. For each exclusion, you can view:
@@ -8280,21 +8192,20 @@ In the Exclusion List drawer (Analytics > Reports > Application Reports > Exclus
   - **Departments**: The departments selected for exclusion from reports.
   - **Applications**: The application selected for exclusion from reports. Enabled exclusions are associated with only those scheduled reports where the applications configured in both the scheduled report and the exclusion match.
   - **Reports**: The number of reports the exclusion is associated with.
-3. [Modify the table and its columns](https://help.zscaler.com/business-insights/using-tables-business-insights).
-4. [Enable or disable an exclusion](https://help.zscaler.com/business-insights/enabling-or-disabling-exclusions). This affects subsequent scheduled report generation where the exclusion list is applied.
-5. [Edit an exclusion](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
-6. [Delete an exclusion](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
+3. [Enable or disable an exclusion](https://help.zscaler.com/business-insights/enabling-or-disabling-exclusions). This affects subsequent scheduled report generation where the exclusion list is applied.
+4. Edit an exclusion.
+5. Delete an exclusion.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-locations-business-insights","lastmod":"2024-12-09T06:06Z","nid":"1506226"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-locations-business-insights","lastmod":"2026-10-07T21:50Z","nid":"1543337"} -->
 ## About Locations
 
 - Source: https://help.zscaler.com/business-insights/about-locations-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > About Locations
-- Last modified: 2024-12-09T06:06Z
+- Path: About Locations
+- Last modified: 2026-10-07T21:50Z
 - Summary: Information about locations synced from the ZIA Admin Portal in the Business Insights Admin Portal.
 
 You can view the locations synced from the ZIA Admin Portal on the ZIA Locations page in the Business Insights Admin Portal.
@@ -8321,45 +8232,42 @@ On the Locations page (Administration > ZIA Locations), you can do the following
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-offices","lastmod":"2025-04-01T00:35Z","nid":"1479216"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-offices","lastmod":"2026-10-26T21:06Z","nid":"1543313"} -->
 ## About Offices
 
 - Source: https://help.zscaler.com/business-insights/about-offices
 - Product: Business Insights
 - Path: Business Insights Help > Workplace Insights > Workplace Settings > About Offices
-- Last modified: 2025-04-01T00:35Z
+- Last modified: 2026-10-26T21:06Z
 - Summary: Information about the configured offices for business insights computation.
 
 The Offices page shows the list of offices that you've configured for your organization.
 
 The Offices page provides the following benefits and enables you to:
 
-- Consolidate various [Zscaler Internet Access (ZIA) locations](https://help.zscaler.com/zia/about-locations), inferred office IP addresses, and new IP addresses under their corresponding office locations to view accurate office-specific metrics.
+- Consolidate various [Internet & SaaS (ZIA) locations](https://help.zscaler.com/zia/about-locations), inferred office IP addresses, and new IP addresses under their corresponding office locations to view accurate office-specific metrics.
 - View all your configured offices for your organization.
 - View various workplace metrics for each configured office.
 - Manage and update office metadata to always generate accurate metrics.
 
 You can view the metrics on this page as a List, Chart, or Map. This article shows the data displayed in the listed form. To understand the data in a map or chart, see [Viewing Offices and Locations in a Map](https://help.zscaler.com/business-insights/viewing-offices-and-locations-map) and [Viewing Offices and Locations in a Chart](https://help.zscaler.com/business-insights/viewing-offices-and-locations-chart).
 
-An admin account with read-only access to the Business Insights Admin Portal can only view the offices and use the **View** icon to view office configuration details.
+An admin account with read-only access to Business Insights can only view the offices and use the **View** icon to view office configuration details.
 
 ## About the Offices Page
 
-On the Offices page (Workplace > Offices and Locations > Offices), you can do the following:
+On the Offices page (Analytics > Business Insights > Offices and Locations > Offices), you can do the following:
 
-1. View the metrics on this page as a **List**, **Map**, or **Chart**.
-2. Download the data on the page as a CSV file.
-3. Filter the data of the entire page for the last 7 days, a week, a month, or 3 months, then choose the week, month, or 3 months from the right pane. The data aggregation for the custom week, month, or quarter might take some time to process.
-4. Filter the insights by **Geolocation**, **Days**, **Departments**or **Division**, **User Types**, or **Tags**. A workplace with an undefined city, state, and country is categorized as Unknown City, State, or Country, respectively. Click **Reset Filters**to remove any applied filters. Selecting **User Types** doesn't filter the data unless you have defined user types for your organization in Business Insights. To enable and use this feature, contact Zscaler Support.
-5. Search the data in the table by the office name, site ID, or location.
-6. [Configure an office](https://help.zscaler.com/business-insights/configuring-office).
-7. Select multiple offices for bulk operation (e.g., tagging).
-8. View a list of configured offices in your organization.
+1. [Configure an office](https://help.zscaler.com/business-insights/configuring-office).
+2. Filter the data of the entire page for the last 7 days, a week, a month, or 3 months, then choose the week, month, or 3 months from the right pane. The data aggregation for the custom week, month, or quarter might take some time to process.
+3. Filter the insights by **Geolocation**, **Days**, or **User Types**. A workplace with an undefined city, state, and country is categorized as Unknown City, State, or Country, respectively. Click **Clear**to remove any applied filters. Selecting **User Types** doesn't filter the data unless you have defined user types for your organization in Business Insights. To enable and use this feature, contact Zscaler Support.
+4. View the metrics on this page as a **List**, **Map**, or **Chart**.
+5. [Modify the column menu](https://help.zscaler.com/unified/using-tables).
+6. View a list of configured offices in your organization.
   - View elements for each configured office.
-9. [Modify the column menu](https://help.zscaler.com/business-insights/using-tables-business-insights).
-10. Edit a configured office.
-11. Link the office to a manual tag, create a new tag category, or go to the [Tag Management](https://help.zscaler.com/business-insights/about-tags) page. See image.
-12. Go to the [Discovered Locations](https://help.zscaler.com/business-insights/about-discovered-locations) page to view discovered office network locations.
+7. Edit a configured office.
+8. Delete a configured office
+9. Go to the [Discovered Locations](https://help.zscaler.com/business-insights/about-discovered-locations) page to view discovered office network locations.
 
 [Image: Configured Offices Page]
 
@@ -8369,11 +8277,9 @@ On the Offices page (Workplace > Offices and Locations > Offices), you can do th
 - **Country**: The country where the office is located.
 - **Attendance**: The attendance at the workplace for the filtered timeframe.
 - **Occupancy**: The occupancy of the workplace for the filtered timeframe.
-- **Visits Per Day**: The average number of unique visits each day at the workplace.
-- **Tags**: The tags linked to the office. To learn more, see [About Tag Management](https://help.zscaler.com/business-insights/about-tag-management).
+- **Visits per Day**: The average number of unique visits each day at the workplace.
 - **Building ID**: The unique building ID assigned to the office building.
 - **Site ID**: The ID assigned to the office.
-- **Location**: The number of ZIA locations and sublocations assigned to the office. Click the arrow to view all the locations.
 - **IP Addresses**: The number of IP addresses linked to the office. Click the arrow to view all the IP addresses.
 - **Capacity**: The number of employees the office can accommodate.
 - **Assigned Headcount**: The number of users assigned to the office.
@@ -8386,19 +8292,19 @@ On the Offices page (Workplace > Offices and Locations > Offices), you can do th
 - **Notes**: Any notes for the office.
 - **Occupancy Goal**: The occupancy goal in percentage for the office. For example, if the occupancy goal is set to 60, the office is expected to be occupied by at least 60% of its assigned users.
 - **Attendance Goal**: The attendance goal in percentage for the office (i.e., 20, 40, 60, 80, or 100 for 1, 2, 3, 4, or 5 days per week, respectively). For example, if the attendance goal is set to 40, the users assigned to the office are expected to come into the office at least 2 days per week.
-
-[Image: Tag Drop-Down Menu in Configured Offices Page]
+- **BSSIDs**: The BSSIDs associated with the office.
+- **Office Mappings**: The offices mapped to this office.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-offices-0","lastmod":"2025-06-30T01:08Z","nid":"1530650"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-offices-0","lastmod":"2026-10-07T21:50Z","nid":"1543362"} -->
 ## About Offices
 
 - Source: https://help.zscaler.com/business-insights/about-offices-0
 - Product: Business Insights
 - Path: Tech Pubs Drafts > Business Insights Draft Articles > About Offices
-- Last modified: 2025-06-30T01:08Z
+- Last modified: 2026-10-07T21:50Z
 - Summary: Information about the configured offices for business insights computation.
 
 The Offices page shows the list of offices that you've configured for your organization.
@@ -8463,57 +8369,13 @@ On the Offices page (Workplace > Offices and Locations > Offices), you can do th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-processing-queue","lastmod":"2025-06-12T23:54Z","nid":"1506896"} -->
-## About the Processing Queue
-
-- Source: https://help.zscaler.com/business-insights/about-processing-queue
-- Product: Business Insights
-- Path: Business Insights Help > Application Insights > About the Processing Queue
-- Last modified: 2025-06-12T23:54Z
-- Summary: Information on the Processing Queue page in the Business Insights Admin Portal.
-
-The Processing Queue page provides status information for uploaded contract files that are processed for metadata. Successfully processed contracts are moved to the [All Contracts](https://help.zscaler.com/business-insights/about-contracts) page.
-
-The Processing Queue page provides the following benefits and enables you to:
-
-- Track the status of the uploaded contract files.
-- Stay informed about the action required to fix errors encountered during parsing the files.
-
-## About the Processing Queue Page
-
-On the Processing Queue page (Applications > All Contracts > Processing Queue), you can do the following:
-
-1. [Upload contracts](https://help.zscaler.com/business-insights/uploading-application-contracts).
-2. Filter contracts by **Status**, **Date Added**, **Uploaded By**, **Vendor**, or **Applications**. Click the **Add** icon to show or hide the filter options.
-3. Export the data to a CSV file.
-4. Search for a contract in the table.
-5. View a list of uploaded contracts.
-  - View elements for each uploaded file
-6. [Modify the column menu](https://help.zscaler.com/business-insights/using-tables-business-insights).
-7. [Edit a contract](https://help.zscaler.com/business-insights/managing-queued-contracts). Use this option to fix any errors or warnings encountered during the processing of a contract file.
-8. Download the contract file. Only AI processed contracts are available for download.
-9. Delete an uploaded contract file. [Image: The Processing Queue Page]
-
-- **File**: The name of the file.
-- **Date Added**: The date when the file was uploaded.
-- **Uploaded By**: The name and email address of the person that uploaded the contract file.
-- **Vendor**: The name of the contract vendor.
-- **Applications**: The name of the applications that are part of the contract.
-- **Processing Status**: The status of the uploaded contract file:
-  - **In** **Progress**: The data is currently being processed from the contract file.
-  - **Error**: The Business Insights service encountered an error while processing the data in the file. Click the **Edit** icon for the contract to view the error and fix it.
-  - **Warning**: The warning status indicates that the contract is not mapped to an application. Click the **Edit** icon for the contract to fix it.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/about-role-management-business-insights","lastmod":"2025-01-03T06:06Z","nid":"1473161"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-role-management-business-insights","lastmod":"2026-10-07T21:50Z","nid":"1543302"} -->
 ## About Role Management in Business Insights
 
 - Source: https://help.zscaler.com/business-insights/about-role-management-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > Administrator and Role Management > About Role Management in Business Insights
-- Last modified: 2025-01-03T06:06Z
+- Path: About Role Management in Business Insights
+- Last modified: 2026-10-07T21:50Z
 - Summary: Information on managing roles in the Business Insights Admin Portal, including permissions and functional scope.
 
 The roles that are assigned to admins dictate the level of access they have to the Business Insights Admin Portal. Zscaler provides a default super admin role that has full access to the Business Insights Admin Portal. This role is assigned to the default admin, but you can assign this role to other admins as necessary.
@@ -8545,16 +8407,16 @@ On the Role Management page (Administration > Role Management), you can do the f
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-saas-application-tenants","lastmod":"2024-11-13T05:33Z","nid":"1499936"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-saas-application-tenants","lastmod":"2026-12-02T05:43Z","nid":"1543330"} -->
 ## About SaaS Application Tenants
 
 - Source: https://help.zscaler.com/business-insights/about-saas-application-tenants
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > Workflow Automation Integration > About SaaS Application Tenants
-- Last modified: 2024-11-13T05:33Z
+- Path: About SaaS Application Tenants
+- Last modified: 2026-12-02T05:43Z
 - Summary: Information on SaaS application tenants for Workflow Automation integration.
 
-The integration of SaaS applications with Workflow Automation for the Business Insights service helps to align your organization's workflows. For example, you can integrate a ServiceNow tenant to create, manage, and track tickets for inactive users observed via [scheduled reports](https://help.zscaler.com/business-insights/about-scheduled-reports).. <ul style="list-style-type: disc;"> <li> Set up a <a href="/zia/configuring-microsoft-azure-virtual-wan-integration" target="_blank">Microsoft Azure Virtual WAN integration</a> to forward traffic to the Zscaler service </li> </ul> <p class="rteindent1"> Azure Virtual WAN (VWAN) is a networking service that provides optimized and automated branch connectivity to, and through, Azure. Azure regions serve as hubs that you can connect your branches to. To learn more, see the <a class="url-external" href="https://docs.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about" target="_blank">Microsoft Azure VWAN documentation</a>. </p> <p class="rteindent1"> Zscaler's integration leverages Microsoft's Azure VWAN APIs to discover and configure Azure hubs. The integration provides a one-click configuration to create outbound IPSec tunnels from Azure hubs to Zscaler data centers. This allows you to secure internet bound traffic from virtual networks (VNets) and branch offices without needing to set up any security appliances or use virtualized alternatives on Azure internet-as-a-service (IaaS) platforms. </p>
+The integration of SaaS applications with Workflow Automation for the Business Insights service helps to align your organization's workflows. For example, you can integrate a ServiceNow tenant to create, manage, and track tickets for inactive users observed via [scheduled reports](https://help.zscaler.com/business-insights/about-scheduled-reports).
 
 SaaS Application Tenants provides the following benefits and allows you to:
 
@@ -8596,14 +8458,14 @@ On the SaaS Application Tenants page (Administration > Workflow Integration), yo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-workplace-reports","lastmod":"2025-09-05T01:22Z","nid":"1517826"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-workplace-reports","lastmod":"2026-10-26T21:06Z","nid":"1543350"} -->
 ## About Workplace Reports
 
 - Source: https://help.zscaler.com/business-insights/about-workplace-reports
 - Product: Business Insights
 - Path: Business Insights Help > Analytics > About Workplace Reports
-- Last modified: 2025-09-05T01:22Z
-- Summary: Information on the Workplace Reports page in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information on the Workplace Reports page in Business Insights.
 
 You can schedule attendance reports for your users or workplaces for regular distribution to specified recipients. For example, you can schedule the monthly attendance report of your IT department in San Jose. The scheduled reports are emailed as links to the recipients.
 
@@ -8614,69 +8476,32 @@ Workplace reports provide the following benefits and enable you to:
 
 ## About the Workplace Reports Page
 
-On the Workplace Reports page (Analytics > Reports > Workplace Reports), you can do the following:
+On the Workplace Reports page (Analytics > Reports > Business Insights Reports > Workplace Reports), you can do the following:
 
-1. [Add a scheduled report](https://help.zscaler.com/business-insights/scheduling-workplace-reports).
-2. View a list of all configured scheduled reports. For each report, you can view:
-  - **Report Name:** The name of the scheduled report.
+1. Search for a report.
+2. [Add a scheduled report](https://help.zscaler.com/business-insights/scheduling-workplace-reports).
+3. [Modify the table and its columns](https://help.zscaler.com/unified/1.0/using-tables).
+4. View a list of all configured scheduled reports. For each report, you can view:
+  - **Name:** The name of the scheduled report.
   - **Summary:** A brief summary of the report. This is autogenerated based on the scheduled report.
   - **Next Run**: The date when the next report is scheduled to be generated.
-3. [Modify the table and its columns](https://help.zscaler.com/business-insights/using-tables-business-insights).
-4. [Enable or disable the scheduled report](https://help.zscaler.com/business-insights/enabling-or-disabling-scheduled-reports).
-5. [Edit a scheduled report](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
-6. Download the report.
-7. [Delete a scheduled report](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
+5. [Enable or disable the scheduled report](https://help.zscaler.com/business-insights/enabling-or-disabling-scheduled-reports).
+6. Edit a scheduled report.
+7. Download the report.
+8. Delete a scheduled report.
 
 [Image: The Workplace Reports page showing the list of scheduled reports]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/about-workplace-tags","lastmod":"2025-06-12T23:41Z","nid":"1510601"} -->
-## About Workplace Tags
-
-- Source: https://help.zscaler.com/business-insights/about-workplace-tags
-- Product: Business Insights
-- Path: Business Insights Help > Workplace Insights > Workplace Settings > About Workplace Tags
-- Last modified: 2025-06-12T23:41Z
-- Summary: Information on workplace tags and how to use them in the Business Insights Admin Portal.
-
-The Workplace Tags feature can be used for linking workplaces to user-defined tags. These tags are then leveraged as a filtering option in viewing workplace insights. Admins can create tag categories as necessary and add multiple tags to them. You can add a maximum of 8 tag categories, and each category can consist of 8 tags. For example, you can create a tag category called Region and add tags that indicate the region of the workplace, like Europe, America, Asia, etc. This helps to filter workplace insights for specific regions when required in the Business Insights Admin Portal.
-
-You can choose to tag workplaces using dynamic or manual tagging. With dynamic tagging, you can configure criteria based on which workplaces are automatically linked to a tag, or use manual tagging to individually select the workplaces that you want to link to a tag.
-
-Tags provide the following benefits and allow you to:
-
-- Link various tags to workplaces as per your organization's requirements.
-- Filter and view workplace insights based on user-defined tags.
-- Provide the flexibility to tag multiple workplaces based on the configured criteria with dynamic tagging.
-
-## About the Workplace Tags Page
-
-On the Tag Management page (Workplace > Workplace Settings > Tag Management), you can do the following:
-
-1. [Add a new tag category](https://help.zscaler.com/business-insights/adding-tag-category).
-2. View a list of configured tag categories. For each category, you can view:
-  - **Tag Category**: The name of the category.
-  - **Tags**: The tags added to the category.
-  - **Offices**: The number of workplaces linked to the tag category. Click the number to be redirected to the [Offices](https://help.zscaler.com/business-insights/about-configured-offices) page listing offices linked to the tag category.
-  - **Type**: The type of tagging (i.e., **Dynamic** or **Manual**).
-3. [Modify the table columns](https://help.zscaler.com/business-insights/using-tables-business-insights).
-4. [Edit a tag category](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
-5. [Delete a tag category](https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights).
-
-[Image: The Tag Management Page showing Tag Categories and CreateTag Category Option]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/about-zia-users","lastmod":"2024-12-09T06:06Z","nid":"1508371"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/about-zia-users","lastmod":"2026-10-07T21:50Z","nid":"1543344"} -->
 ## About ZIA Users
 
 - Source: https://help.zscaler.com/business-insights/about-zia-users
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > About ZIA Users
-- Last modified: 2024-12-09T06:06Z
+- Path: About ZIA Users
+- Last modified: 2026-10-07T21:50Z
 - Summary: About ZIA users in the Business Insights Admin Portal.
 
 The ZIA Users page show the user data synced from your Zscaler Internet Access (ZIA) tenant. Any user configuration or changes that you make on the [User Management](https://help.zscaler.com/zia/authentication-administration/provisioning-authenticating-users/user-management) pages in the ZIA Admin Portal are synced to this page.
@@ -8706,13 +8531,13 @@ On the ZIA Users page (Administration > ZIA Users > ZIA Users), you can do the f
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/accessing-and-navigating-business-insights-admin-portal","lastmod":"2025-02-07T06:36Z","nid":"1473091"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/accessing-and-navigating-business-insights-admin-portal","lastmod":"2026-10-07T21:50Z","nid":"1543288"} -->
 ## Accessing and Navigating the Business Insights Admin Portal
 
 - Source: https://help.zscaler.com/business-insights/accessing-and-navigating-business-insights-admin-portal
 - Product: Business Insights
-- Path: Business Insights Help > Getting Started > Admin Portal > Accessing and Navigating the Business Insights Admin Portal
-- Last modified: 2025-02-07T06:36Z
+- Path: Accessing and Navigating the Business Insights Admin Portal
+- Last modified: 2026-10-07T21:50Z
 - Summary: Information on the Business Insights Admin Portal, including how to sign in to and navigate the portal.
 
 This article covers the following topics:
@@ -8876,13 +8701,13 @@ If your account is configured with MFA, you can sign in using an email OTP:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/adding-admin-roles-business-insights","lastmod":"2025-02-13T22:58Z","nid":"1473166"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/adding-admin-roles-business-insights","lastmod":"2026-10-07T21:50Z","nid":"1543303"} -->
 ## Adding Admin Roles in Business Insights
 
 - Source: https://help.zscaler.com/business-insights/adding-admin-roles-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > Administrator and Role Management > Adding Admin Roles in Business Insights
-- Last modified: 2025-02-13T22:58Z
+- Path: Adding Admin Roles in Business Insights
+- Last modified: 2026-10-07T21:50Z
 - Summary: How to add administrator roles in the Business Insights Admin Portal.
 
 Roles dictate the level of access admins have to a feature or module in the Business Insights Admin Portal. Configuring the Business Insights admin role is one of the tasks you must complete when configuring role-based administration. To learn more, see [Configuring Role-Based Administration](https://help.zscaler.com/business-insights/configuring-role-based-administration-business-insights).
@@ -8941,13 +8766,13 @@ The **Data Visibility**permission allows you to view or obfuscate the usernames 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/adding-admins-business-insights","lastmod":"2025-01-10T05:17Z","nid":"1473176"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/adding-admins-business-insights","lastmod":"2026-10-07T21:50Z","nid":"1543305"} -->
 ## Adding Admins in Business Insights
 
 - Source: https://help.zscaler.com/business-insights/adding-admins-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > Administrator and Role Management > Adding Admins in Business Insights
-- Last modified: 2025-01-10T05:17Z
+- Path: Adding Admins in Business Insights
+- Last modified: 2026-10-07T21:50Z
 - Summary: Information on how to add administrators in the Business Insights Admin Portal.
 
 This article describes how to add admins for the Business Insights Admin Portal.
@@ -8983,118 +8808,20 @@ You can [edit or delete](https://help.zscaler.com/business-insights/editing-or-d
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/adding-application-tags","lastmod":"2025-07-27T07:06Z","nid":"1526436"} -->
-## Adding Application Tags
-
-- Source: https://help.zscaler.com/business-insights/adding-application-tags
-- Product: Business Insights
-- Path: Business Insights Help > Application Insights > Application Settings > Adding Application Tags
-- Last modified: 2025-07-27T07:06Z
-- Summary: How to add tag categories and tags in the Business Insights Admin Portal.
-
-To use tags for applications, you must add tag categories and tags for each category. You can add a maximum of 8 tag categories, and each category can consist of 8 tags.
-
-To add a tag category and tags:
-
-1. Go to **Applications**>**Application Settings**>**Tag Management**>**Application Tags**.
-2. Click **Create Tag Category**. The **Create New Tag Category** drawer appears.
-3. In the **Create New Tag Category**drawer:
-  - **Name**: Enter a name for the tag category.
-  - **Color**: Select a color to represent the tag category.
-  - **Type**: Select **Manual**or **Dynamic**. Manual tagging is individual linking of applications to a tag. Dynamic tagging allows you to configure criteria-based automatic tagging of applications.
-    - Manual
-    - Dynamic
-4. Click **Save**. The tag category is successfully added. You can view the tag category and its tags on the [Application Tags](https://help.zscaler.com/business-insights/about-application-tags) page.
-
-- **Name**: Enter the tag name.
-- **Applications**: Select the applications that you want to link to this tag.
-- Click **Add Tag**to add more tags to the category. Note that only one tag in a category can be linked to an application. See image.
-
-- **Criteria**: Select one of the following criteria based on which the applications are automatically linked to a tag:
-  - Engagement Index
-  - Active Users
-  - ACV
-  - Growth Trend
-  - Capability
-  - Sanction Status
-- **Name**: Enter the tag name.
-- **Operator**: Select an operator to set the threshold to satisfy the criteria as greater than (**>**), greater than or equal to (**>=**), less than (**<**), less than or equal to (**<=**), equal to (**=**), **Is**, **Is not**, **Contains**, or **Not Contains**.
-- **Value**: Enter the value for the selected criteria.
-
-For example, the following GIF shows how to configure a dynamic tag category (Active Users 500) for linking applications that have less than 500 active users to the Low Users tag, and more than or equal to 500 active users to the High Users tag.
-
-See image.
-
-[Image: Dynamic Tags GIF]
-
-[Image: Manual Tag fields in the Add NewTag Category drawer]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/adding-contract-tags","lastmod":"2025-07-27T07:06Z","nid":"1526441"} -->
-## Adding Contract Tags
-
-- Source: https://help.zscaler.com/business-insights/adding-contract-tags
-- Product: Business Insights
-- Path: Business Insights Help > Application Insights > Application Settings > Adding Contract Tags
-- Last modified: 2025-07-27T07:06Z
-- Summary: How to add tag categories and tags in the Business Insights Admin Portal.
-
-To use tags for contracts, you must add tag categories and tags for each category. You can add a maximum of 8 tag categories, and each category can consist of 8 tags.
-
-To add a tag category and tags:
-
-1. Go to **Applications**> **Application Settings**>**Tag Management**>**Contract Tags**.
-2. Click **Create Tag Category**. The **Create New Tag Category** drawer appears.
-3. In the **Create New Tag Category**drawer:
-  - **Name**: Enter a name for the tag category.
-  - **Color**: Select a color to represent the tag category.
-  - **Type**: Select **Manual**or **Dynamic**. Manual tagging is individual linking of contracts to a tag. Dynamic tagging allows you to configure criteria-based automatic tagging of contracts.
-    - Manual
-    - Dynamic
-4. Click **Save**. The tag category is successfully added. You can view the tag category and its tags on the [Contract Tags](https://help.zscaler.com/business-insights/about-contract-tags) page.
-
-- **Name**: Enter the tag name.
-- **Contracts**: Select the contracts that you want to link to this tag.
-- Click **Add Tag**to add more tags to the category. Note that only one tag in a category can be linked to a contract. See image.
-
-- **Criteria**: Select one of the following criteria based on which the contracts are dynamically linked to a tag:
-  - TCV
-  - ACV
-  - Seller Name
-  - Application
-  - Vendor
-  - License
-- **Name**: Enter the tag name.
-- **Operator**: Select an operator to set the threshold to satisfy the criteria as greater than (**>**), greater than or equal to (**>=**), less than (**<**), less than or equal to (**<=**), equal to (**=**), **Is**, **Is not**, **Contains**, or **Not Contains**.
-- **Value**: Enter the value for the selected criteria.
-
-For example, the following GIF shows how to configure a dynamic tag for linking contracts that have an annual contract value (ACV) of $10K or less to the Low ACV tag, and more than $10K to the High ACV tag.
-
-See image.
-
-[Image: Create New Dynamic Tag Category for Contracts]
-
-[Image: Create New Tag Category Drawer for Contract Tags]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/adding-exclusion","lastmod":"2025-09-05T01:25Z","nid":"1498276"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/adding-exclusion","lastmod":"2026-10-26T21:06Z","nid":"1543327"} -->
 ## Adding an Exclusion
 
 - Source: https://help.zscaler.com/business-insights/adding-exclusion
 - Product: Business Insights
 - Path: Business Insights Help > Analytics > Adding an Exclusion
-- Last modified: 2025-09-05T01:25Z
-- Summary: Information on how to add an exclusion in the Business Insights Admin Portal
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information on how to add an exclusion in Business Insights.
 
 Add exclusions to set criteria for excluding users and departments from a scheduled report. You can add multiple exclusions, however you can only enable up to 8 exclusions at any time. If you choose to apply the exclusion list when scheduling a report, the report excludes the users and departments using only the enabled exclusions.
 
 To add an exclusion:
 
-1. Go to **Analytics** > **Reports** > **Application Reports** > **Exclusion List**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics**> **Reports**> **Business Insights** **Reports**> **Application Reports** > **Exclusion List**.
 2. Click **Add Exclusion**. A new row is added at the bottom of the exclusion list.
 3. In the new columns: The exclusion is successfully added to the exclusion list.
   - **Users**: Select the users that you want to add to the exclusion.
@@ -9106,12 +8833,12 @@ To add an exclusion:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/adding-saas-application-tenant-workflow-automation","lastmod":"2024-11-13T05:33Z","nid":"1500016"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/adding-saas-application-tenant-workflow-automation","lastmod":"2024-11-13T05:33Z","nid":"1543331"} -->
 ## Adding a SaaS Application Tenant for Workflow Automation
 
 - Source: https://help.zscaler.com/business-insights/adding-saas-application-tenant-workflow-automation
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > Workflow Automation Integration > Adding a SaaS Application Tenant for Workflow Automation
+- Path: Adding a SaaS Application Tenant for Workflow Automation
 - Last modified: 2024-11-13T05:33Z
 - Summary: How to add a SaaS application tenant in Business Insights Admin Portal for Workflow Automation integration.
 
@@ -9226,75 +8953,24 @@ To add ServiceNow as a SaaS application tenant:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/adding-workplace-tags","lastmod":"2025-06-12T23:36Z","nid":"1510611"} -->
-## Adding Workplace Tags
-
-- Source: https://help.zscaler.com/business-insights/adding-workplace-tags
-- Product: Business Insights
-- Path: Business Insights Help > Workplace Insights > Workplace Settings > Adding Workplace Tags
-- Last modified: 2025-06-12T23:36Z
-- Summary: How to add workplace tags in the Business Insights Admin Portal.
-
-You can add tag categories and tags in each category, which can be used to link to workplaces. You can add a maximum of 8 tag categories, and each category can consist of 8 tags.
-
-To add a tag category and tags:
-
-1. Go to **Workplace**> **Workplace Settings**> **Tag Management**.
-2. Click **Create Tag Category**. The **Create New Tag Category** drawer appears.
-3. In the **Create New Tag Category**drawer:
-  - **Name**: Enter a name for the tag category.
-  - **Color**: Select a color to represent the tag category.
-  - **Type**: Select **Manual**or **Dynamic**. Manual tagging is individual linking of workplaces to a tag. Dynamic tagging allows you to configure criteria-based automatic tagging of workplaces.
-    - Manual
-    - Dynamic
-4. Click **Save**. The tag category is successfully added. You can view the tag category and its tags on the [Tag Management](https://help.zscaler.com/business-insights/about-tags) page.
-
-- **Name**: Enter the tag name.
-- **Offices**: Select the offices that you want to link to this tag.
-- Click **Add Tag**to add more tags to the category. Note that only one tag in a category can be linked to an office. See image.
-
-- **Criteria**: Select one of the following criteria based on which the offices are automatically linked to a tag:
-  - Assigned Headcounts
-  - Capacity
-  - Hotel Desks
-  - Lease End Date
-  - Lease Status
-  - Permanent Desks
-- **Name**: Enter the tag name.
-- **Operator**: Select an operator to set the threshold to satisfy the criteria as greater than (**>**), greater than or equal to (**>=**), less than (**<**), less than or equal to (**<=**), equal to (**=**), **Contains**, or **Not Contains**.
-- **Value**: Enter the value for the selected criteria.
-
-For example, the following GIF shows how to configure a dynamic tag for linking offices that have a capacity of 500 or less to the High Cap tag and more than 500 to the Low Cap tag.
-
-See image.
-
-[Image: Dynamic Tags GIF]
-
-[Image: Manual Tag fields in the Add NewTag Category drawer]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/analyzing-workplace","lastmod":"2025-06-18T09:07Z","nid":"1487641"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/analyzing-workplace","lastmod":"2026-10-26T21:06Z","nid":"1543322"} -->
 ## Analyzing a Workplace
 
 - Source: https://help.zscaler.com/business-insights/analyzing-workplace
 - Product: Business Insights
 - Path: Business Insights Help > Workplace Insights > Analyzing a Workplace
-- Last modified: 2025-06-18T09:07Z
-- Summary: Information about a workplace in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information about a workplace in Business Insights.
 
-The Workplace Details page shows various metrics such as occupancy, attendance, and footfall details for a workplace. To view the insights for a workplace, go to the Offices and Locations page (Workplace > Offices and Locations) and click on a workplace name, or go to the Workplace Insights page (Workplace > Workplace Insights) and click **View Details** for the workplace you want to view.
+The Workplace Details page shows various metrics such as occupancy, attendance, and footfall details for a workplace. To view the insights for a workplace, go to the Offices and Locations page (Analytics > Business Insights > Offices and Locations) and click on a workplace name, or go to the Workplace Insights page (Analytics > Business Insights > Workplace Insights) and click **View Details** for the workplace you want to view.
 
 To analyze the Workplace Details page:
 
 - **Export as PDF**: Download the data on the page as a PDF file.
-- **Time Range**: View workplace details for the last 7 days, a week, a month, or 3 months, then choose the week, month, or 3 months from the right pane. The data aggregation for the custom week, month, or quarter might take some time to process. See image.
+- **Time Range**: View workplace details for the last 7 days, a week, a month, or 3 months, then choose the week, month, or 3 months from the right pane. The data aggregation for the custom week, month, or quarter might take some time to process.
 - Filter the insights by:
-  - **Departments**or**Divisions**: The department filter is available unless you have at least one department mapping to a division on the [Department Mapping](https://help.zscaler.com/business-insights/about-department-mapping) page.
-    - **Departments**: The departments within your organization. This data is mapped from the ZIA Admin Portal SCIM. If the values are inaccurate, contact a ZIA admin.
-    - **Divisions**: The division that maps related departments.
-  - **Days**: Specific days from the filtered time frame. Enable **Custom Dates**to select custom dates to include or exclude from the insights. By default, Saturdays and Sundays are excluded from the metrics. See image.
+  - **Departments**: The departments within your organization. If the values are inaccurate, contact a Internet & SaaS (ZIA) admin.
+  - **Days**: Specific days from the filtered time frame. Enable **Custom Dates**to select custom dates to include or exclude from the insights. By default, Saturdays and Sundays are excluded from the metrics.
   - **User Types**: The type of users or employees visiting your organization. Selecting **User Types** doesn't filter the data unless you have defined user types for your organization in Business Insights. To enable this filter, contact Zscaler Support.
 
 The page contains the following information:
@@ -9344,7 +9020,7 @@ This section shows the hourly footfall information for the workplace for the fil
 In this section, you can:
 
 - Click the **Export**button to download the footfall data as a CSV file. This option is available when the **Time Range** filter at the top of the page is selected as **Last 7 days** or **Week**. See image.
-- Click an hour bar to view the total user footfall for each department. See image.
+- Click an hour bar to view the total user footfall for each department.
 - Select to view the footfall data for any 1 of the 3 months in this section if the **Time Range** filter at the top of the page is selected for 3 months. See image.
 
 See image.
@@ -9387,34 +9063,28 @@ See image.
 
 [Image: Export option in Footfall by the Time of the Day section]
 
-[Image: User count for each department]
-
 [Image: Footfall Section Filter for 3 Months]
 
 [Image: Occupancy Tab for Workplace]
 
 [Image: Attendance tab showing attendance data for the workplace]
-
-[Image: The Days filter for analyzing a workplace]
-
-[Image: Time Range Filter]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/analyzing-workplace-insights","lastmod":"2025-06-13T00:24Z","nid":"1487706"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/analyzing-workplace-insights","lastmod":"2026-10-26T21:06Z","nid":"1543323"} -->
 ## Analyzing Workplace Insights
 
 - Source: https://help.zscaler.com/business-insights/analyzing-workplace-insights
 - Product: Business Insights
 - Path: Business Insights Help > Workplace Insights > Analyzing Workplace Insights
-- Last modified: 2025-06-13T00:24Z
-- Summary: Information about the Workplace Insights page in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information about the Workplace Insights page in Business Insights.
 
-Workplace Insights provides metrics related to workplaces and their workforces across the globe for an organization. This information can be used to view actionable insights and efficiently manage your workplaces. There are two types of workplaces: inferred locations and configured offices.
+Workplace Insights provides metrics related to workplaces and their workforces across the globe for an organization. This information can be used to view actionable insights and efficiently manage your workplaces. There are two types of workplaces: Discovered Locations and Offices.
 
-- Inferred Locations are [Zscaler Internet Access (ZIA) locations](https://help.zscaler.com/zia/about-locations) configured in the ZIA Admin Portal (a ZIA location can also consist of sub-locations) and inferred IP addresses that the Business Insights service concludes as the organization's workplace based on the amount of traffic, the number of users behind the IP address, and more assuring metrics.
-- Configured Offices are the grouping of inferred locations into a configured office with metadata. To learn more, see [About Configured Offices](https://help.zscaler.com/business-insights/about-configured-offices).
+- Discovered Locations are [Internet & SaaS locations](https://help.zscaler.com/zia/about-locations) (a Internet & SaaS location can also consist of sub-locations) and inferred IP addresses that the Business Insights service concludes as the organization's workplace based on the amount of traffic, the number of users behind the IP address, and more assuring metrics.
+- Offices are the grouping of inferred locations into a configured office with metadata. To learn more, see [About Configured Offices](https://help.zscaler.com/business-insights/about-configured-offices).
 
 Workplace Insights provides the following benefits and enables you to:
 
@@ -9422,25 +9092,21 @@ Workplace Insights provides the following benefits and enables you to:
 - Manage your workplace more effectively.
 - Make business-critical decisions, like opening, shutting down, and optimizing offices.
 
-See image.
-
 Zscaler recommends configuring offices (providing metadata) for inferred location-based workplaces to get accurate insights. After you update office metadata, it is reflected in Workplace Insights after the daily service scan.
 
 ## Analyzing Workplace Insights
 
-To analyze the Workplace Insights page (Workplace > Workplace Insights), use the following operators to filter the data for your viewing requirements:
+To analyze the Workplace Insights page (Analytics > Business Insights > Workplace Insights), use the following operators to filter the data for your viewing requirements:
 
 - **Export as PDF**: Download the data on the page as a PDF file.
-- **Time Range**: View workplace insights for the last 7 days, a week, a month, or 3 months, then choose the week, month, or 3 months from the right pane. The data aggregation for the custom week, month, or quarter might take some time to process. See image.
+- **Time Range**: View workplace insights for the last 7 days, a week, a month, or 3 months, then choose the week, month, or 3 months from the right pane. The data aggregation for the custom week, month, or quarter might take some time to process.
 - Filter insights by:
-  - **Type**: The type of workplace (**Offices** or **Inferred Locations**). For **Geolocation**, select the workplaces based on the type selected. Business Insights automatically assigns names for inferred location workplaces that are based on IP addresses and retains the name assigned in the ZIA Admin Portal for [ZIA location](https://help.zscaler.com/zia/about-locations)-based workplaces. You can only select to view data for either the configured offices or inferred locations at one time.
-  - **Days**: Specific days from the filtered time frame. Enable **Custom Dates** to select custom dates to include or exclude from the insights. By default, Saturdays and Sundays are excluded from the metrics. See image.
-  - **Departments**or**Divisions**: The department filter is available unless you have at least one department mapping to a division on the [Department Mapping](https://help.zscaler.com/business-insights/about-department-mapping) page.
-    - **Departments**: The departments within your organization. This data is mapped from the ZIA Admin Portal SCIM. If the values are inaccurate, contact a ZIA admin.
+  - **Type**: The type of workplace (**Offices** or **Discovered Locations**). For **Geolocation**, select the workplaces based on the type selected. Business Insights automatically assigns names for inferred location workplaces that are based on IP addresses and retains the name assigned in Internet & SaaS for [Internet & SaaS location](https://help.zscaler.com/zia/about-locations)-based workplaces. You can only select to view data for either the configured offices or inferred locations at one time.
+  - **Days**: Specific days from the filtered time frame. Enable **Custom Dates** to select custom dates to include or exclude from the insights. By default, Saturdays and Sundays are excluded from the metrics.
+  - **Departments**or**Divisions**: The department filter is available unless you have at least one department mapping to a division on the Department Mapping page.
+    - **Departments**: The departments within your organization. If the values are inaccurate, contact a Internet & SaaS admin.
     - **Divisions**: The division that maps related departments.
   - **User Types**: The type of users visiting your organization. Selecting user types doesn't filter the data unless you have defined these user types for your organization in Business Insights. To enable this filter, contact Zscaler Support.
-
-See image.
 
 The page contains the following sections:
 
@@ -9451,9 +9117,7 @@ This section contains the following widgets:
 - **Average Occupancy**: The average occupancy in percentage and numbers for the filtered offices within the specified time frame. This is calculated by dividing the total number of visits to the workplaces by overall workplace capacities for the time period specified, then multiplying it by 100. You can view the total number of visits vs. the total possible capacity. The total possible capacity is determined by multiplying the capacity for all selected offices by the number of official working days within the time frame selected. For example, if your capacity is 100 and there are 5 official working days, the possible capacity is 500. You can also view the percentage increase or decrease in occupancy vs. the previous period of the same time (e.g., Month over Month (MoM), Week over Week (WoW), or Quarter over Quarter (QoQ)).
 - **Peak / Low Occupancy**: The peak and low occupancy percentage on a particular day and the number of office visits for the filtered workplaces within the specified time frame.
 - **Average Attendance**: The average attendance for the workplaces within the specified time frame. This is calculated by dividing the total number of visits to the workplaces by the total number of assigned headcount for the workplaces, then multiplying it by 100. You can view the total number of visits vs. the total possible assigned headcount. The total possible assigned headcount is determined by multiplying the capacity for all selected offices by the number of official working days within the time frame selected. For example, if your capacity is 100 and there are 5 official working days, the possible assigned headcount is 500. You can also view the percentage increase or decrease in attendance vs. the previous period of the same time (e.g., Month over Month (MoM), Week over Week (WoW), or Quarter over Quarter (QoQ)).
-- **Average Visit Span**: The average time spent in the offices.
-
-You can only view data for either the configured offices or inferred locations at one time. The metrics are calculated considering a 5-day work week.
+- **Average Span of Visit**: The average time spent in the offices.
 
 See image.
 
@@ -9461,17 +9125,13 @@ If you've filtered the data for inferred offices, the data in this section are e
 
 See image.
 
-### Attendance by Days per Week
+### Employees Average Days per Week in Office
 
 This graph shows the attendance percentage (and the actual numbers) for each day of the week. This is calculated by dividing the number of visits to the workplace on that day by the total number of headcount assigned to the workplace.
-
-See image.
 
 ### Top Cities
 
 This section shows the top cities by the number of employees and the frequency of their office visits (remote, less than or equal to 2 days a week, more than 2 days a week). Hover over a bar to view the number of employees at each frequency indicated by a unique color. You can also download the data to a CSV file by clicking the **Export**() icon.
-
-See image.
 
 ### Top Offices
 
@@ -9486,16 +9146,12 @@ Switch between **Least Used** and **Most Used** to view the workplaces with leas
 
 Click **View All** to see all the workplaces on the [Offices and Locations](https://help.zscaler.com/business-insights/about-offices-and-locations) Page.
 
-See image.
-
-### Map View
+### Workplaces
 
 Switch between **Geography** and **Remote User Density** to view the following insights:
 
 - Geography
 - Remote User Density
-
-See image.
 
 To understand the terms used in Business Insights, see [Understanding Business Insights Terminology](https://help.zscaler.com/business-insights/understanding-business-insights-terminology).
 
@@ -9525,24 +9181,20 @@ View locations across the globe for remote users. Zoom in and out using your mou
   - **Average Attendance**: The average attendance for the workplace for the filtered time frame.
   - **Average Occupancy**: The average occupancy for the workplace for the filtered time frame.
 
+See image.
+
 [Image: Workplace Insights Page]
-
-[Image: Fitlering Options for the Workplace Insights]
-
-[Image: Days Filter]
-
-[Image: Time Range Filter]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/business-insights-admins","lastmod":"2025-06-16T23:28Z","nid":"1514366"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/business-insights-admins","lastmod":"2026-10-07T21:50Z","nid":"1543348"} -->
 ## Business Insights for Admins
 
 - Source: https://help.zscaler.com/business-insights/business-insights-admins
 - Product: Business Insights
-- Path: Business Insights Help > Getting Started > Admin Portal > Business Insights for Admins
-- Last modified: 2025-06-16T23:28Z
+- Path: Business Insights for Admins
+- Last modified: 2026-10-07T21:50Z
 - Summary: Information on how to make the best use of all available features in the Business Insights Admin Portal.
 
 This article explains how to leverage various features available in the Business Insights Admin Portal to view accurate and rich applications and workplace insights. Business Insights is divided into two categories—applications and workplace—and also includes reports and administration management to manage your admins. To learn more, see [What Is Zscaler Business Insights?](https://help.zscaler.com/business-insights/what-zscaler-business-insights) and [Understanding Business Insights Architecture.](https://help.zscaler.com/business-insights/understanding-business-insights-architecture)
@@ -9605,12 +9257,12 @@ To learn more about the terminologies used in the Business Insights, see [Unders
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/configuring-advanced-configuration-admins","lastmod":"2024-11-13T05:29Z","nid":"1473151"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/configuring-advanced-configuration-admins","lastmod":"2024-11-13T05:29Z","nid":"1543300"} -->
 ## Configuring Advanced Configuration for Admins
 
 - Source: https://help.zscaler.com/business-insights/configuring-advanced-configuration-admins
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > Administrator and Role Management > Configuring Advanced Configuration for Admins
+- Path: Configuring Advanced Configuration for Admins
 - Last modified: 2024-11-13T05:29Z
 - Summary: How to configure advanced configuration for admins in the Business Insights Admin Portal.
 
@@ -9637,32 +9289,33 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/configuring-data-explorer-views","lastmod":"2025-10-25T07:06Z","nid":"1529732"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/configuring-data-explorer-views","lastmod":"2026-10-26T21:06Z","nid":"1543361"} -->
 ## Configuring Data Explorer Views
 
 - Source: https://help.zscaler.com/business-insights/configuring-data-explorer-views
 - Product: Business Insights
 - Path: Business Insights Help > Analytics > Configuring Data Explorer Views
-- Last modified: 2025-10-25T07:06Z
-- Summary: How to configure Data Explorer views in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: How to configure Data Explorer views in the Business Insights.
 
 Data Explorer provides the flexibility to build and organize your own customized views of metrics to analyze data.
 
 To configure a view:
 
-1. Go to **Analytics**> **Data Explorer**. The **Data Explorer** page appears. See image. You can select from existing templates and modify them as necessary, or you can create your own view.
+1. Go to **Analytics**> **Business Insights** > **Data Explorer**. The **Data Explorer** page appears. See image. You can select from existing templates and modify them as necessary, or you can create your own view.
 2. In the **Metrics** section, select the metrics for the view. You can select multiple metrics:
   - Bytes
   - Visits
+  - Transactions
   - Occupancy
   - Attendance
 3. In the **Operations** section, structure the view using the following operators:
   - a. Group By
   - b. Aggregation
   - c. Aggregation Type
-4. In the **Filters** section, click **Add** to narrow the results of your view for a specific **Division**, **Department**, and **Work Mode**.
+4. In the **Filters** section, click **Add** to narrow the results of your view for a specific **Geolocation** and **Work Mode**.
 5. In the **Chart Type** section, select a chart type icon to display data in a specific chart or tabular format.
-6. In the **Time Period** section, select an option to process the data for the **Last 7 days**, **Week**, **Month**, or **3 Months**.
+6. In the **Time Period** section, select an option to process the data for the **Last 7 days**, **Last Day**, **Last** **Week**, **Last Month**, **Week**, **Month**, or **3 Months**.
 7. Click **Run Query** to display your customized view in the right pane. See image. You can click **Reset** to configure another view.
 
 You can analyze the data using the following options:
@@ -9675,18 +9328,12 @@ You can analyze the data using the following options:
 
 Select an option to group data by:
 
-- Department
-- Division
 - Office
 - Work Mode
-- Geolocation
-- User
 
 Select the data aggregation:
 
 - Daily
-- Weekly
-- Monthly
 
 Select the data aggregation function:
 
@@ -9706,55 +9353,54 @@ This option is not available for daily aggregation.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/configuring-occupancy-attendance-goals-office","lastmod":"2024-10-14T07:06Z","nid":"1503821"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/configuring-occupancy-attendance-goals-office","lastmod":"2026-12-07T13:53Z","nid":"1543334"} -->
 ## Configuring Occupancy & Attendance Goals for an Office
 
 - Source: https://help.zscaler.com/business-insights/configuring-occupancy-attendance-goals-office
 - Product: Business Insights
 - Path: Business Insights Help > Workplace Insights > Workplace Settings > Configuring Occupancy & Attendance Goals for an Office
-- Last modified: 2024-10-14T07:06Z
-- Summary: Information on configuring occupancy and attendance goals for an office in the Business Insights Admin Portal.
+- Last modified: 2026-12-07T13:53Z
+- Summary: Information on configuring occupancy and attendance goals for an office for Business Insights.
 
 You can configure occupancy and attendance goals for an office to track metrics against the configured goals and take necessary actions to achieve them.
 
 To configure occupancy and attendance goals for an office:
 
-1. Go to **Workplace** > **Workplace Settings**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Business Insights** > **Offices and Locations** > **Offices**.
 2. Locate the office for which you want to configure goals, and click the **Edit** icon. The **Edit Office** drawer appears.
-3. In the **Edit** **Office** drawer: See image.
+3. In the **Edit** **Office** drawer:
   - **Occupancy Goal Percentage**: Enter the occupancy goal between 1 and 100. For example, if you set the occupancy to 30, the office is expected to be occupied by at least 30% of its assigned users.
   - **Attendance Goal Percentage**: Enter the attendance goal (i.e., 20, 40, 60, 80, or 100 for 1, 2, 3, 4, or 5 days per week, respectively). For example, if the attendance goal is set to 40, the users assigned to the office are expected to come into the office at least 2 days per week.
 4. Click **Save**.
-
-[Image: Edit Office drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/configuring-office","lastmod":"2025-04-01T00:37Z","nid":"1490951"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/configuring-office","lastmod":"2026-10-26T21:06Z","nid":"1543325"} -->
 ## Configuring an Office
 
 - Source: https://help.zscaler.com/business-insights/configuring-office
 - Product: Business Insights
 - Path: Business Insights Help > Workplace Insights > Workplace Settings > Configuring an Office
-- Last modified: 2025-04-01T00:37Z
-- Summary: Information on how to configure an office in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information on how to configure an office for Business Insights.
 
-Configuring offices for your organization helps you group various [Zscaler Internet Access (ZIA) locations](https://help.zscaler.com/zia/about-locations), inferred IP addresses, and new IP addresses to specific office locations. These configured offices are listed and managed on the [Offices](https://help.zscaler.com/business-insights/about-offices) page. This helps to generate more accurate workplace insights by consolidating office traffic to the respective offices.
+Configuring offices for your organization helps you group various [Internet & SaaS (ZIA) locations](https://help.zscaler.com/zia/about-locations), inferred IP addresses, and new IP addresses to specific office locations. These configured offices are listed and managed on the [Offices](https://help.zscaler.com/business-insights/about-offices) page. This helps to generate more accurate workplace insights by consolidating office traffic to the respective offices.
 
 To configure an office:
 
-1. Go to **Workplace** > **Offices and Locations**> **Discovered Locations** or **Offices**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Business Insights** > **Offices and Locations**> **Discovered Locations** or **Offices**.
 2. Click **Add Office**. The **Add Office** drawer appears.
 3. In the **Add Office** drawer:
   - **Office Name**: Enter a name for the office.
-  - **Add Locations or IP Addresses**: Select the ZIA locations and sublocations that you want to associate with this office. Any new location added to the ZIA Admin Portal is reflected in this field after one day. You can also enter the IP addresses associated with the office. You can enter multiple IP addresses using commas to separate each IP address.
+  - **Locations**: Select the Internet & SaaS locations and sublocations that you want to associate with this office. Any new location added for Internet & SaaS is reflected in this field after one day.
+  - **IP Addresses**: Enter the IP addresses associated with the office. You can enter multiple IP addresses using commas to separate each IP address.
   - **Building ID**: Enter a unique building ID for the office building.
   - **Address**: Enter the address of the office location. The address autopopulates in the drop-down menu.
   - **Capacity**: Enter the number of employees the office can accommodate. This value helps calculate the occupancy of the office.
   - **Assigned Headcount**: Enter the number of users that you want to assign to the office. This value helps calculate the attendance metrics for the office.
   - **Site ID**: Enter the site ID assigned to the office.
-  - **Size in Sq Ft**: Enter the size of the office in square feet.
+  - **Size**: Enter the size of the office in square feet.
   - **Permanent Desks**: Enter the number of permanent desks in the office.
   - **Hotel Desks**: Enter the number of hotel desks available in the office.
   - **Lease Status**: Specify the office building lease status (leased, owned, etc.).
@@ -9762,26 +9408,26 @@ To configure an office:
   - **Notes**: Add additional notes for the office.
   - **Occupancy Goal Percentage**: Enter the occupancy goal. For example, if you set the occupancy to 30, the office is expected to be occupied by at least 30% of its assigned users.
   - **Attendance Goal Percentage**: Enter the attendance goal (i.e., 20, 40, 60, 80, or 100 for 1, 2, 3, 4, or 5 days per week, respectively). For example, if the attendance goal is set to 40, the users assigned to the office are expected to come into the office at least 2 days per week.
-  - **Tags**: Select the tags that you want to link to this office. You can only manually link a maximum of 8 tags. To learn more, see [About Tag Management](https://help.zscaler.com/business-insights/about-tag-management). See image.
-4. Click **Save**to configure the office. You can also click **Save and Add Another** to configure another office. The office is successfully configured. The newly configured office is listed on the [Offices](https://help.zscaler.com/business-insights/about-offices) page. The Business Insights service starts aggregating data for the associated ZIA locations, sublocations, and IP addresses under this office. If you delete the office, the Business Insights service stops data aggregation for the office and initiates the display of metrics for each ZIA location, sublocation, and IP address individually in the Business Insights Admin Portal.
+  - **Tags**: Select the tags that you want to link to this office. You can only manually link a maximum of 8 tags.
+4. Click **Save**to configure the office. You can also click **Save and Add Another** to configure another office. The office is successfully configured. The newly configured office is listed on the [Offices](https://help.zscaler.com/business-insights/about-offices) page. The Business Insights service starts aggregating data for the associated Internet & SaaS locations, sublocations, and IP addresses under this office. If you delete the office, the Business Insights service stops data aggregation for the office and initiates the display of metrics for each Internet & SaaS location, sublocation, and IP address individually. See image.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/configuring-organization-level-occupancy-attendance-goals","lastmod":"2024-09-17T03:12Z","nid":"1500671"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/configuring-organization-level-occupancy-attendance-goals","lastmod":"2026-10-26T21:06Z","nid":"1543333"} -->
 ## Configuring Organization-Level Occupancy & Attendance Goals
 
 - Source: https://help.zscaler.com/business-insights/configuring-organization-level-occupancy-attendance-goals
 - Product: Business Insights
 - Path: Business Insights Help > Workplace Insights > Workplace Settings > Configuring Organization-Level Occupancy & Attendance Goals
-- Last modified: 2024-09-17T03:12Z
-- Summary: Information about configuring organization-level occupancy and attendance goals in Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information about configuring organization-level occupancy and attendance goals in Business Insights.
 
 You can set organization-level occupancy and attendance goals to track metrics against the configured goals and take necessary actions to achieve them. Individual office goals can be configured in the respective office's Edit Office drawers. To learn more, see [Configuring Occupancy & Attendance Goals for an Office](https://help.zscaler.com/business-insights/configuring-occupancy-attendance-goals-office).
 
 To configure organization-level goals:
 
-1. Go to **Workplace** > **Workplace Settings**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Business Insights** > **Workplace Settings**.
 2. Click the **Occupancy and Attendance Goals**tab.
 3. In the **Occupancy Goal Percentage**field, enter the occupancy goal between 1 and 100 (e.g., if the occupancy goal is set to 60, the offices are expected to be occupied by at least 60% of their assigned users).
 4. In the **Attendance** **Goal** **Percentage** field, enter the attendance goal (i.e., 20, 40, 60, 80, or 100 for 1, 2, 3, 4, or 5 days per week, respectively). For example, if the attendance goal is set to 40, the users are expected to come into the office at least 2 days per week. See image.
@@ -9792,13 +9438,13 @@ To configure organization-level goals:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/configuring-password-expiration-business-insights","lastmod":"2024-11-13T05:29Z","nid":"1473141"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/configuring-password-expiration-business-insights","lastmod":"2026-10-07T21:50Z","nid":"1543298"} -->
 ## Configuring Password Expiration in Business Insights
 
 - Source: https://help.zscaler.com/business-insights/configuring-password-expiration-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > Administrator and Role Management > Configuring Password Expiration in Business Insights
-- Last modified: 2024-11-13T05:29Z
+- Path: Configuring Password Expiration in Business Insights
+- Last modified: 2026-10-07T21:50Z
 - Summary: How to configure password expiration for admins logging in to the Business Insights Admin Portal.
 
 To provide additional security, you can enable password expiration for all admins logging in to the Business Insights Admin Portal.
@@ -9823,13 +9469,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/configuring-role-based-administration-business-insights","lastmod":"2024-12-09T06:06Z","nid":"1473156"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/configuring-role-based-administration-business-insights","lastmod":"2026-10-07T21:50Z","nid":"1543301"} -->
 ## Configuring Role-Based Administration in Business Insights
 
 - Source: https://help.zscaler.com/business-insights/configuring-role-based-administration-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > Administrator and Role Management > Configuring Role-Based Administration in Business Insights
-- Last modified: 2024-12-09T06:06Z
+- Path: Configuring Role-Based Administration in Business Insights
+- Last modified: 2026-10-07T21:50Z
 - Summary: How to configure role-based administration in the Business Insights Admin Portal.
 
 Role-based administration helps you delegate different types of admins to the Business Insights Admin Portal. You can set the scope and permission level for an admin to ensure that admins can only access their designated areas in the Business Insights Admin Portal with the appropriate permissions.
@@ -9842,13 +9488,13 @@ To configure role-based administration:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/configuring-saml-admins-business-insights","lastmod":"2025-03-25T21:59Z","nid":"1473146"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/configuring-saml-admins-business-insights","lastmod":"2026-10-07T21:50Z","nid":"1543299"} -->
 ## Configuring SAML for Admins in Business Insights
 
 - Source: https://help.zscaler.com/business-insights/configuring-saml-admins-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > SAML for Admins > Configuring SAML for Admins in Business Insights
-- Last modified: 2025-03-25T21:59Z
+- Path: Configuring SAML for Admins in Business Insights
+- Last modified: 2026-10-07T21:50Z
 - Summary: Information about how to configure SAML for admins in the Business Insights Admin Portal.
 
 The Zscaler service supports identity provider (IdP)-initiated SAML to authenticate admins. The admin can log in to the Business Insights Admin Portal directly from a single sign-on (SSO) provider's portal by clicking the Business Insights application icon. This feature also enables you to integrate admin authentication with your existing two-factor authentication solution.
@@ -9899,71 +9545,14 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/contract-settings","lastmod":"2025-03-29T07:06Z","nid":"1506971"} -->
-## Contract Settings
-
-- Source: https://help.zscaler.com/business-insights/contract-settings
-- Product: Business Insights
-- Path: Business Insights Help > Application Insights > Application Settings > Contract Settings
-- Last modified: 2025-03-29T07:06Z
-- Summary: How to use the Contract Settings page in the Business Insights Admin Portal.
-
-The Contract Settings page helps you manage contract-related settings.
-
-To manage contract settings:
-
-1. Go to **Applications** > **Application Settings** > **Contract Settings**.
-2. On the **Contract Settings** page:
-  - **Default Currency**: Use the **Currency** drop-down to select the default currency for calculating and displaying various contract-related prices, such as annual contract value (ACV), total contract value (TCV), etc.
-  - **Contract File Deletion**: Select the time frame after which the uploaded contracts must be deleted by the Business Insights service. See image.
-    - **Date**: Select **Upload Date** (the date when the contract is uploaded) or **Expiration Date**(the date when the contract expires). The selection is considered as a reference date from which the contract retention time is calculated.
-    - **Contract Retention**: Select the number of days from the upload or expiration date of contracts after which the Business Insights service permanently deletes the contract files (e.g., 7, 14, 30, 60, or 90 days).
-
-[Image: Contract Settings Page]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/creating-custom-application-signatures","lastmod":"2024-09-30T07:06Z","nid":"1480666"} -->
-## Creating Custom Application Signatures
-
-- Source: https://help.zscaler.com/business-insights/creating-custom-application-signatures
-- Product: Business Insights
-- Path: Business Insights Help > Application Insights > Application Settings > Creating Custom Application Signatures
-- Last modified: 2024-09-30T07:06Z
-- Summary: Information on how to create custom application signatures in the Business Insights Admin Portal.
-
-You can create customer application signatures for specific URLs of a domain to pull various insights for your analysis. This helps display insights such as active and inactive users, download and upload bytes, the number of transactions, etc. for a custom-defined URL of an application. This article explains how to create a custom application signature. You can configure 32 custom application signatures.
-
-SSL inspection of the requisite traffic must be enabled for viewing the metrics for the custom application signature. For example, if you are not inspecting the traffic for the Miro application, metrics won't be visible for anything beyond the host, www.miro.com. Go to the SSL Inspection Policy page (Policy > SSL Inspection) in the ZIA Admin Portal to check if SSL inspection for the application is configured or not. To learn more, see [About SSL Inspection Policy](https://help.zscaler.com/zia/about-ssl-inspection-policy).
-
-To create a customer application signature:
-
-1. Go to **Application** > **Application Settings**.
-2. Click **Create Customer Application Signature**. The **Create Customer Application Signature**drawer appears**.**
-3. In the **Create Customer Application Signature** drawer:
-  - **Host**: Enter the host of the application. For example, xyz.com, abc.ai, etc. Prefixes such as https://, http://, ftp://, sftp://, etc. are automatically removed if added. Select **Contains** or **Exact Match**for the **Match Level**. You can only add one host for a custom application signature.
-  - **URL**: Enter the URL from where you want to view the traffic data. It must be specific to what you are trying to determine (e.g., the URL immediately after logging into the app to view the login data). Select **Contains** or **Exact Match**for the **Match Level**. Click **Add URL Criteria** to add more URLs to the signature. You can add up to 10 URLs.
-  - **Application Name**: Enter a name for the application. Zscaler recommends entering a unique name for this field to distinguish it from other custom application signatures for the same application.
-  - **Associated SaaS Application**: Enter the name of the application for which the signature is created. This helps to display metadata if the application is known to the Business Insights service. This also impacts the experience of the [Discovered Apps](https://help.zscaler.com/business-insights/about-application-inventory#discovered-apps), [Overlapping Apps](https://help.zscaler.com/business-insights/about-application-inventory#overlapping-apps), and [Cost Savings](https://help.zscaler.com/business-insights/about-application-inventory#cost-savings) metrics.
-  - **Description**: Enter a description for the signature. See image.
-4. Click **Create**. The custom application signature is successfully created.
-
-[Image: Create Custom Application SIgnature]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/customizing-your-admin-account-settings","lastmod":"2024-02-16T06:28Z","nid":"1473111"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/customizing-your-admin-account-settings","lastmod":"2026-10-07T21:50Z","nid":"1543292"} -->
 ## Customizing Your Admin Account Settings
 
 - Source: https://help.zscaler.com/business-insights/customizing-your-admin-account-settings
 - Product: Business Insights
-- Path: Business Insights Help > Getting Started > Admin Portal > Customizing Your Admin Account Settings
-- Last modified: 2024-02-16T06:28Z
+- Path: Customizing Your Admin Account Settings
+- Last modified: 2026-10-07T21:50Z
 - Summary: How to customize your admin account settings in the Business Insights Admin Portal.
-
-html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"
 
 The Business Insights service automatically creates a profile for each admin account where you can change your password, portal color theme, etc.
 
@@ -10009,36 +9598,12 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/downloading-business-insights-reports","lastmod":"2025-09-05T01:22Z","nid":"1487971"} -->
-## Downloading Business Insights Reports
-
-- Source: https://help.zscaler.com/business-insights/downloading-business-insights-reports
-- Product: Business Insights
-- Path: Business Insights Help > Analytics > Downloading Business Insights Reports
-- Last modified: 2025-09-05T01:22Z
-- Summary: Information about how to download different reports from the Business Insights Admin Portal.
-
-You can download various Business Insights reports from the Reports page. The reports are generated on a monthly basis. The page contains the following reports:
-
-- **Applications Report**: Assessment of your application portfolio powered by AI, including but not limited to areas of cost savings, application overlap, and SaaS spending.
-- **Workplaces Report**: Assessment of your workplaces powered by AI, including but not limited to occupancy and attendance trends and least-used offices. See image.
-
-To download a system-generated report:
-
-1. Go to **Analytics**> **Reports**> **System Generated Reports**.
-2. Click the **Download** icon for the report you want to view. The report is downloaded to your system for viewing.
-
-[Image: Reports Page]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/editing-or-deleting-items-business-insights","lastmod":"2025-11-12T06:21Z","nid":"1473121"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/editing-or-deleting-items-business-insights","lastmod":"2025-11-12T06:21Z","nid":"1543294"} -->
 ## Editing or Deleting Items in Business Insights
 
 - Source: https://help.zscaler.com/business-insights/editing-or-deleting-items-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Getting Started > Admin Portal > Editing or Deleting Items in Business Insights
+- Path: Editing or Deleting Items in Business Insights
 - Last modified: 2025-11-12T06:21Z
 - Summary: How to edit or delete items in the Business Insights Admin Portal.
 
@@ -10065,14 +9630,14 @@ To delete items:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/enabling-or-disabling-exclusions","lastmod":"2025-09-05T01:25Z","nid":"1498391"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/enabling-or-disabling-exclusions","lastmod":"2026-10-26T21:06Z","nid":"1543329"} -->
 ## Enabling or Disabling Exclusions
 
 - Source: https://help.zscaler.com/business-insights/enabling-or-disabling-exclusions
 - Product: Business Insights
 - Path: Business Insights Help > Analytics > Enabling or Disabling Exclusions
-- Last modified: 2025-09-05T01:25Z
-- Summary: Information on how to enable or disable exclusions in Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information on how to enable or disable exclusions in Business Insights.
 
 You can enable or disable an exclusion based on your organization's requirements. Disabling an exclusion disassociates it from all the scheduled reports using the exclusion list. Only enabled exclusions are associated with scheduled reports at any time.
 
@@ -10080,32 +9645,28 @@ You can enable or disable an exclusion based on your organization's requirements
 
 To enable an exclusion:
 
-1. Go to **Analytics** > **Reports**> **Application Reports**>**Exclusion List**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics**> **Reports**> **Business Insights** **Reports**> **Application Reports** > **Exclusion List**.
 2. Locate the exclusion you want to enable.
-3. Select the **Enabled** option for the exclusion. See image. The exclusion is successfully enabled and is associated with the scheduled reports using the exclusion list.
+3. Select the **Enabled** option for the exclusion. The exclusion is successfully enabled and is associated with the scheduled reports using the exclusion list.
 
 ## Disabling an Exclusion
 
 To disable an exclusion:
 
-1. Go to **Reports**> **Scheduled Reports**>**Exclusion List**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics**> **Reports**> **Business Insights** **Reports**> **Application Reports** > **Exclusion List**.
 2. Locate the exclusion you want to disable.
-3. Deselect the **Enabled** option for the exclusion. See image. The exclusion is successfully disabled and is disassociated with the scheduled reports using the exclusion list.
-
-[Image: Enabling an Exclusion]
-
-[Image: Disabling an Exclusion]
+3. Deselect the **Enabled** option for the exclusion. The exclusion is successfully disabled and is disassociated with the scheduled reports using the exclusion list.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/enabling-or-disabling-scheduled-reports","lastmod":"2025-09-05T01:28Z","nid":"1498386"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/enabling-or-disabling-scheduled-reports","lastmod":"2026-10-26T21:06Z","nid":"1543328"} -->
 ## Enabling or Disabling Scheduled Reports
 
 - Source: https://help.zscaler.com/business-insights/enabling-or-disabling-scheduled-reports
 - Product: Business Insights
 - Path: Business Insights Help > Analytics > Enabling or Disabling Scheduled Reports
-- Last modified: 2025-09-05T01:28Z
+- Last modified: 2026-10-26T21:06Z
 - Summary: Information on how to enable or disable scheduled reports in the Business Insights Admin Portal.
 
 You can enable or disable scheduled reports based on your organization's requirements. Disabling a scheduled report stops report generation and distribution to the recipients and vice versa when you enable a report.
@@ -10114,7 +9675,7 @@ You can enable or disable scheduled reports based on your organization's require
 
 To enable a scheduled report:
 
-1. Go to **Analytics** > **Reports**> **Application Reports**or**Workplace Reports**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Reports** > **Business Insights** **Reports** > **Workplace Reports**or**Application Reports**.
 2. Locate the report you want to enable.
 3. Select the **Enabled** option for the report. See image. The scheduled report is successfully enabled and resumes report distribution per the configuration.
 
@@ -10122,7 +9683,7 @@ To enable a scheduled report:
 
 To disable a scheduled report:
 
-1. Go to **Analytics** > **Reports**> **Application Reports**or**Workplace Reports**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Reports** > **Business Insights** **Reports** > **Workplace Reports**or**Application Reports**.
 2. Locate the report you want to disable.
 3. Deselect the **Enabled** option for the report. See image. The scheduled report is successfully disabled and halts report distribution until enabled.
 
@@ -10133,16 +9694,14 @@ To disable a scheduled report:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/enabling-remote-assistance-business-insights","lastmod":"2024-02-16T06:28Z","nid":"1473116"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/enabling-remote-assistance-business-insights","lastmod":"2024-02-16T06:28Z","nid":"1543293"} -->
 ## Enabling Remote Assistance in Business Insights
 
 - Source: https://help.zscaler.com/business-insights/enabling-remote-assistance-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Getting Started > Admin Portal > Enabling Remote Assistance in Business Insights
+- Path: Enabling Remote Assistance in Business Insights
 - Last modified: 2024-02-16T06:28Z
 - Summary: Information on how to give Zscaler Support engineers view-only or full admin access to the Business Insights Admin Portal.
-
-html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"
 
 At times, Zscaler Support might need access to your Business Insights Admin Portal for a limited period to troubleshoot issues. With Remote Assistance, you can allow Zscaler Support to securely and remotely log in to the portal. This can be done with either view-only or full admin privileges. You do not need to create new admin accounts or share passwords to enable access for either option.
 
@@ -10178,12 +9737,12 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/integrating-saas-application-workflow-automation","lastmod":"2024-11-13T05:33Z","nid":"1500051"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/integrating-saas-application-workflow-automation","lastmod":"2024-11-13T05:33Z","nid":"1543332"} -->
 ## Integrating a SaaS Application for Workflow Automation
 
 - Source: https://help.zscaler.com/business-insights/integrating-saas-application-workflow-automation
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > Workflow Automation Integration > Integrating a SaaS Application for Workflow Automation
+- Path: Integrating a SaaS Application for Workflow Automation
 - Last modified: 2024-11-13T05:33Z
 - Summary: How to integrate a SaaS application with Workflow Automation in the Business Insights Admin Portal.
 
@@ -10208,38 +9767,12 @@ To enable Workflow Automation for an application:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/managing-queued-contracts","lastmod":"2026-08-12T22:26Z","nid":"1506986"} -->
-## Managing Queued Contracts
-
-- Source: https://help.zscaler.com/business-insights/managing-queued-contracts
-- Product: Business Insights
-- Path: Business Insights Help > Application Insights > Managing Queued Contracts
-- Last modified: 2026-08-12T22:26Z
-- Summary: How to edit the queued contracts in the Business Insights Admin Portal.
-
-Whenever the uploaded contract file is not processed successfully, the status field displays **Error** on the [Processing Queue](https://help.zscaler.com/business-insights/processing-queue-contracts) page.
-
-To understand and resolve the error with the uploaded file:
-
-1. Go to **Applications** > **All Contracts** > **Processing Queue**.
-2. Locate the contract, and click the **Edit** icon. The **Edit Upload** drawer appears.
-3. Depending on the error encountered by the Business Insights service while processing the file, perform the following troubleshooting steps:
-  - If the error encountered is because the items in the contracts don't have the application linked to it, the **Application** column in the Contract Information table shows missing application linkage. Use the drop-down menu to link to the application. If the application is not listed in the drop-down menu, click **Create New Application Request** to submit a request to add the application to the list. The Business Insights team will contact you after adding the requested application. See image.
-  - If the error encountered is because the Business Insights service is unable to parse any relevant metadata from the file, the Contract Information table shows no data. To resolve the error, reupload the contract file in the supported format. To learn more, see [Uploading Application Contracts](https://help.zscaler.com/business-insights/uploading-application-contracts). See image.
-
-[Image: Edit Application Details]
-
-[Image: Contact Table]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/managing-your-admin-account","lastmod":"2024-02-16T06:28Z","nid":"1473106"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/managing-your-admin-account","lastmod":"2024-02-16T06:28Z","nid":"1543291"} -->
 ## Managing Your Admin Account
 
 - Source: https://help.zscaler.com/business-insights/managing-your-admin-account
 - Product: Business Insights
-- Path: Business Insights Help > Getting Started > Admin Portal > Managing Your Admin Account
+- Path: Managing Your Admin Account
 - Last modified: 2024-02-16T06:28Z
 - Summary: Information on how to view your admin account details and change your password in the Business Insights Admin Portal.
 
@@ -10265,53 +9798,24 @@ After you change your password, the current Business Insights Admin Portal sessi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/mapping-departments","lastmod":"2024-12-09T06:06Z","nid":"1507971"} -->
-## Mapping Departments
-
-- Source: https://help.zscaler.com/business-insights/mapping-departments
-- Product: Business Insights
-- Path: Business Insights Help > Workplace Insights > Workplace Settings > Mapping Departments
-- Last modified: 2024-12-09T06:06Z
-- Summary: Information on how to map departments to a division in the Business Insights Admin Portal.
-
-You can map departments to various divisions based on your requirements. You can add up to 32 divisions.
-
-To map departments:
-
-1. Go to **Workplace**> **Workplace** **Settings**> **Department Mapping**.
-2. Click **Map Departments**. The **Map Departments** page appears.
-3. On the **Map Departments**page:
-  - Enter a name for the division in the first field.
-  - Select the departments that you want to map to the division in the next field. See image. Click **Add Division** to map more departments.
-4. Click **Save**. The departments are mapped to the division. You can start viewing workplace metrics based on the division.
-
-[Image: Map Departments Page]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/onboarding-saas-apps-business-insights","lastmod":"2025-08-06T23:32Z","nid":"1473186"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/onboarding-saas-apps-business-insights","lastmod":"2026-10-26T21:06Z","nid":"1543306"} -->
 ## Onboarding SaaS Apps for Business Insights
 
 - Source: https://help.zscaler.com/business-insights/onboarding-saas-apps-business-insights
 - Product: Business Insights
 - Path: Business Insights Help > Application Insights > Application Settings > Onboarding SaaS Apps for Business Insights
-- Last modified: 2025-08-06T23:32Z
-- Summary: Information about how to onboard applications in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information about how to onboard applications for Business Insights.
 
-Business Insights receives signals and data from 4 data sources: the Zscaler Internet Access (ZIA) service, identity providers (IdPs), direct SaaS application connector integrations, and custom application signatures. To pull usage information directly from the app and view accurate insights that overextend other data sources, Zscaler recommends configuring a direct SaaS application connector (requires admin access to the app) for the supported apps. However, you can view Business Insights metrics even when you're unable to configure a connector for a specific app with the help of ZIA and IdP-sourced data by simply specifying the plan information. This article explains how to configure discovered and connector-supported apps for Business Insights computation.
+Business Insights receives signals and data from 4 data sources: the Internet & SaaS (ZIA) service, identity providers (IdPs), direct SaaS application connector integrations, and custom application signatures. To pull usage information directly from the app and view accurate insights that overextend other data sources, Zscaler recommends configuring a direct SaaS application connector (requires admin access to the app) for the supported apps. However, you can view Business Insights metrics even when you're unable to configure a connector for a specific app with the help of Internet & SaaS and IdP-sourced data by simply specifying the plan information. This article explains how to configure discovered and connector-supported apps for Business Insights computation.
 
 To onboard a SaaS application:
 
-1. Add the application using one of the following options:
-  - Go to**Application**> **Application Insights**>**Add App**. See image. The **Configuration** page appears. The page shows the list of applications for which the Business Insights service supports connector integration. Hence, the Business Insights service assumes that you want to configure an application connector from one of the connector-supported apps and doesn't show the second choice in Step 3. If you want to skip the connector configuration for a connector-supported app and set up a ZIA or IdP gathered insights mechanism, click the **Add** icon for the application from the [All Applications](https://help.zscaler.com/business-insights/about-all-applications) page or the [Top 10 Discovered Applications](https://help.zscaler.com/business-insights/about-application-inventory#top-ten) table.
-  - Go to **Application**> **Application Insights**>**Discovered Apps**.Click the **Add** icon for an application from the [Top 10 Discovered Applications](https://help.zscaler.com/business-insights/about-application-inventory#top-ten) table. See image.
-  - Go to **Application**>**All Applications**.Click the **Add** icon for an application.
-  - Go to **Application**> **Application Insights**>**Cost Savings**.Click the **Add** icon for an application. See image. If you click the **Add** icon for an application that has connector integration support, the Business Insights service skips Step 2. If you click the **Add** icon for an application that doesn't have connector integration support, the Business Insights service skips the first choice in Step 3.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Business Insights** > **Application Settings**.
 2. Under **Choose SaaS Application**, select the SaaS applications you want to configure. See image.
 3. Configure a connector for the app and then provide the licensing information. You can also skip the connector configuration and just provide the licensing information if you don't have admin access to the app, or don't want to configure the connector.
   - Create a new configuration (requires admin access)
-  - Skip Connector configuration (use IdP/ZIA usage stats only)
+  - Skip Connector configuration (use IdP/Internet & SaaS usage stats only)
 
 Follow the steps for the application that you selected to set up a connector configuration:
 
@@ -10324,7 +9828,7 @@ Follow the steps for the application that you selected to set up a connector con
 - ServiceNow
 - Slack
 
-Follow the steps if you want to skip the connector configuration for a supported app and set up a ZIA or IdP gathered insights mechanism, or if you don't have the admin access to set up the connector:
+Follow the steps if you want to skip the connector configuration for a supported app and set up a Internet & SaaS or IdP gathered insights mechanism, or if you don't have the admin access to set up the connector:
 
 1. Under**Tenant Name**, enter a name for the SaaS application tenant.
 2. Click **Next**.
@@ -10354,7 +9858,7 @@ To configure Box:
   3. Review the permissions requested by the Business Insights service to access Box, then click **Authorize**and **Okay**. See image.
 10. In the Box Admin console, go to **Account & Billing**. See image.
 11. Under **Account Information**, copy the **Enterprise ID**. See image.
-12. In the Business Insights Admin Portal, under**Box Enterprise ID**, enter the enterprise ID you copied from the Box portal in the previous step. This ID is used to identify the tenant. See image.
+12. In the Zscaler Admin Console, under**Box Enterprise ID**, enter the enterprise ID you copied from the Box portal in the previous step. This ID is used to identify the tenant. See image.
 13. Click **Next**. The Business Insights service begins to retrieve your subscription details and establish an API connection. This might take a few minutes or hours. After the connector is configured successfully for the application, you can enter the subscription details. You can navigate away from the page while the Business Insights service establishes the connection; you're notified after the connector is configured successfully.
 14. Complete the following subscription fields:
   - **Purchased Seats**: The number of seats purchased as part of the subscription.
@@ -10392,7 +9896,7 @@ To configure GitHub:
 2. Click **Next**,then **Provide Admin Credentials**. See image. The GitHub portal appears.
 3. Log in to GitHub with an admin account.
 4. A confirmation page appears with the permissions that the connector requires. Click **Allow**.
-5. In the Business Insights Admin Portal, under**GitHub Admin Email ID**, enter your GitHub admin email ID. See image.
+5. In the Zscaler Admin Console, under**GitHub Admin Email ID**, enter your GitHub admin email ID. See image.
 6. Click **Next**. The Business Insights service begins to retrieve your subscription details and establish an API connection. This might take a few minutes or hours. After the connector is configured successfully for the application, you can enter the subscription details. You can navigate away from the page while the Business Insights service establishes the connection; you're notified after the connector is configured successfully.
 7. Complete the following subscription fields:
   - **Purchased Seats**: The number of seats purchased as part of the subscription.
@@ -10423,7 +9927,7 @@ To configure Google Workspace:
   - **Overwrite existing client ID**: Deselect this checkbox.
   - **OAuth scopes (comma-delimited)**: Enter the Google Workspace scope you copied in Step c. This OAuth scope grants read-only access to the usage reporting API. See image.
 10. Click **Authorize**. The Zscaler Connector App is added as an API client.
-11. In the Business Insights Admin Portal, under **Google Admin Email ID**, enter your admin email ID used to log in to the Google Admin console. See image.
+11. In theZscaler Admin Console, under **Google Admin Email ID**, enter your admin email ID used to log in to the Google Admin console. See image.
 12. Click **Next**. The Business Insights service begins to retrieve your subscription details and establish an API connection. This might take a few minutes or hours. After the connector is configured successfully for the application, you can enter the subscription details. You can navigate away from the page while the Business Insights service establishes the connection; you're notified after the connector is configured successfully.
 13. Click **Next**.
 14. Complete the following subscription fields:
@@ -10476,7 +9980,7 @@ To configure Okta:
 - a. Create app integration for Business Insights in Okta.
 - b. Assign your Okta Admin account to the Business Insights app.
 - c. Copy the necessary information from Okta.
-- d. Configure the connector for Okta in the Business Insights Admin Portal.
+- d. Configure the connector for Okta in the Zscaler Admin Console.
 
 Register Business Insights with Okta by creating an app integration in the Okta Admin console.
 
@@ -10521,7 +10025,7 @@ Copy the following information from the **General** tab of the Business Insights
 
 See image.
 
-In the Business Insights Admin Portal:
+In the Zscaler Admin Console:
 
 1. Under**Tenant Name**, enter a name for the application tenant.
 2. Click **Next**.
@@ -10661,7 +10165,7 @@ To configure the application connector:
 10. In the **Permission Sets**section, click **Manage Permission Sets**. See image. The **Application Permission Set Assignment** window appears.
 11. In the **Application Permission Set Assignment** window, select the permission set you configured in Step b. In this example, it's Zscaler SaaS Connector User. See image.
 12. Click **Save**.
-13. In the Business Insights Admin Portal, under**Tenant Name**, enter a name for the application tenant.
+13. In the Zscaler Admin Console, under**Tenant Name**, enter a name for the application tenant.
 14. Click **Next**.
 15. Under **Tenant Type**, select the appropriate tenant type based on your deployment: You can add both tenant types separately, but you can't change from a sandbox tenant type to production, or vice versa.
   - **Sandbox Account**: This option allows you to access Salesforce from the [test.salesforce.com](http://test.salesforce.com) URL, where you can test your changes without affecting your customers until you move it to your production environment.
@@ -10761,7 +10265,7 @@ To configure an OAuth client application:
 
 To configure ServiceNow:
 
-1. In the Business Insights Admin Portal, under**Tenant Name**, enter a name for the SaaS application tenant.
+1. In the Zscaler Admin Console, under**Tenant Name**, enter a name for the SaaS application tenant.
 2. Click **Next**.
 3. Complete the following fields:
   - **Client ID**: Enter the client ID you copied in c. Configure an OAuth Client Application.
@@ -10788,7 +10292,7 @@ To configure Slack:
 3. Log in to Slack. You are redirected to a permissions page.
 4. From the top right drop-down menu, select the workspace of your organization. Ensure you are not selecting the workspace under the **Your organizations** section, and instead select from the **Other workspaces** section. See image.
 5. Review the required permissions for the Business Insights service to access Slack, then click **Allow**. See image.
-6. In the Business Insights Admin Portal, under **Slack Admin Email ID**, enter the admin email ID used to log in to the Slack portal. See image.
+6. In the Zscaler Admin Console, under **Slack Admin Email ID**, enter the admin email ID used to log in to the Slack portal. See image.
 7. Click **Next**. The Business Insights service begins to retrieve your subscription details and establish an API connection. This might take a few minutes or hours. After the connector is configured successfully for the application, you can enter the subscription details. You can navigate away from the page while the Business Insights service establishes the connection; you're notified after the connector is configured successfully.
 8. Complete the following subscription fields:
   - **Purchased Seats**: The number of seats purchased as part of the subscription.
@@ -10808,18 +10312,12 @@ The application is successfully onboarded.
 
 [Image: The Provide Admin Email ID field]
 
-[Image: Connect App Button]
-
-[Image: Add App Icon]
-
-[Image: Add app icon]
-
 [Image: Choose SaaS Application page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/release-upgrade-summary-2024","lastmod":"2025-01-02T16:42Z","nid":"1472986"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/release-upgrade-summary-2024","lastmod":"2025-01-02T16:42Z","nid":"1543284"} -->
 ## Release Upgrade Summary (2024)
 
 - Source: https://help.zscaler.com/business-insights/release-upgrade-summary-2024
@@ -10833,7 +10331,7 @@ This article provides a summary of all new features and enhancements for Busines
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/release-upgrade-summary-2025","lastmod":"2025-01-20T04:42Z","nid":"1516026"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/release-upgrade-summary-2025","lastmod":"2025-01-20T04:42Z","nid":"1543349"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/business-insights/release-upgrade-summary-2025
@@ -10847,12 +10345,12 @@ This article provides a summary of all new features and enhancements for Busines
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/saml-configuration-guide-microsoft-entra-id","lastmod":"2025-06-12T22:44Z","nid":"1475156"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/saml-configuration-guide-microsoft-entra-id","lastmod":"2025-06-12T22:44Z","nid":"1543312"} -->
 ## SAML Configuration Guide for Microsoft Entra ID
 
 - Source: https://help.zscaler.com/business-insights/saml-configuration-guide-microsoft-entra-id
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > SAML for Admins > SAML Configuration Guide for Microsoft Entra ID
+- Path: SAML Configuration Guide for Microsoft Entra ID
 - Last modified: 2025-06-12T22:44Z
 - Summary: How to configure SAML SSO for Business Insights with Microsoft Entra ID.
 
@@ -10957,12 +10455,12 @@ The certificate is downloaded to your system. Upload the certificate as part of 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/saml-configuration-guide-okta","lastmod":"2024-11-13T05:23Z","nid":"1475106"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/saml-configuration-guide-okta","lastmod":"2024-11-13T05:23Z","nid":"1543311"} -->
 ## SAML Configuration Guide for Okta
 
 - Source: https://help.zscaler.com/business-insights/saml-configuration-guide-okta
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > SAML for Admins > SAML Configuration Guide for Okta
+- Path: SAML Configuration Guide for Okta
 - Last modified: 2024-11-13T05:23Z
 - Summary: How to configure SAML SSO for Business Insights with Okta.
 
@@ -11066,12 +10564,12 @@ The certificate is downloaded to your system. Upload the certificate as part of 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/saving-and-activating-changes-business-insights-admin-portal","lastmod":"2024-02-16T06:28Z","nid":"1473096"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/saving-and-activating-changes-business-insights-admin-portal","lastmod":"2024-02-16T06:28Z","nid":"1543289"} -->
 ## Saving and Activating Changes in the Business Insights Admin Portal
 
 - Source: https://help.zscaler.com/business-insights/saving-and-activating-changes-business-insights-admin-portal
 - Product: Business Insights
-- Path: Business Insights Help > Getting Started > Admin Portal > Saving and Activating Changes in the Business Insights Admin Portal
+- Path: Saving and Activating Changes in the Business Insights Admin Portal
 - Last modified: 2024-02-16T06:28Z
 - Summary: How to save and activate changes in the Business Insights Admin Portal.
 
@@ -11115,26 +10613,30 @@ The Zscaler service automatically activates an admin's saved changes if the admi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/scheduling-application-reports","lastmod":"2025-09-05T01:26Z","nid":"1483171"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/scheduling-application-reports","lastmod":"2026-10-26T21:06Z","nid":"1543317"} -->
 ## Scheduling Application Reports
 
 - Source: https://help.zscaler.com/business-insights/scheduling-application-reports
 - Product: Business Insights
 - Path: Business Insights Help > Analytics > Scheduling Application Reports
-- Last modified: 2025-09-05T01:26Z
-- Summary: How to schedule application reports in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: How to schedule application reports in Business Insights.
 
 You can schedule activity reports for applications and distribution to various email recipients and Workflow Automation.
 
 To schedule a report:
 
-1. Go to **Analytics** > **Reports** > **Application Reports.**
-2. Click **New Scheduled Report**. See image. The **Add Scheduled Report** page appears.
-3. On the **Add Scheduled Report** page:
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Reports** > **Business Insights Reports** > **Application Reports.**
+2. Click **New Scheduled Report**. See image. The **Create Application Report** page appears.
+3. On the **Create Application Report** page:
   - **Name**: Enter a name for the report (e.g., `Slack Inactivity Report`).
   - **Report Enabled**: Enable or disable the report.
-  - **Application**: Select the applications for which you want to schedule the report. The applications are listed with their data source inside the parentheses.
-  - **Who - Users Tracked**: Select the users you want included and excluded from the report.
+  - **What**: Select the report type you want to schedule:
+    - **Inactivity Period**: Select this option to generate the inactivity report for the application.
+    - **Activity** **Period**: Select this option to generate the activity report for the application.
+  - **Cadence**: Select the time frame for which you want to generate the report from **1 day**, **30 days**, **60 days**, or **90 days**.
+  - **Application**: Select the applications for which you want to schedule the report. The applications are listed with their data source inside the parentheses. Select **All Application** to include all applications in the report.
+  - **Who**: Select the users you want included and excluded from the report.
     - **Included Users**: Select the users for whom you want to view the activity or inactivity report.
       - **All**: Select this option to include all your organization's users in the report.
       - **Subset**: Select the users, departments, or both that you want included in the report. You can select up to 128 users and departments.
@@ -11143,17 +10645,10 @@ To schedule a report:
       - **Apply Exclusions**: Select one or both of the following options: Any modification to the exclusion list affects all the scheduled reports where **Exclusion List** is applied. To exclude report-specific users, Zscaler recommends enabling the **Custom** option and selecting users and departments.
         - **Exclusion List**: Select this option to exclude the users and departments configured in the [exclusion list](https://help.zscaler.com/business-insights/about-exclusion-list). Exclusions are associated with only those scheduled reports where the applications configured in both the scheduled report and the exclusion match.
         - **Custom**: Select this option to add custom users and departments to exclude from the report. Select the**Users** and **Departments** you want excluded from the report from the drop-down menus.
-  - **What - Action Cadence**: Select the report type you want to schedule:
-    - **Inactivity Period**: Select this option to generate the inactivity report for the application.
-    - **Activity** **Period**: Select this option to generate the activity report for the application.
-    - **Cadence**: Select the time frame for which you want to generate the report from **1 day**, **30 days**, **60 days**, or **90 days**.
   - **When - Delivery Schedule**: Select the report generation and delivery schedule from **Daily**, **Weekly**, **Monthly**, or **Quarterly**. You can view the date the next report is due to be generated for each schedule.
-  - **How - Delivery Method**: Select the delivery method of the report. You can select one or both of the following options: See image. The following GIF shows how to set the criteria to run scheduled reports every week on Adobe Creative Cloud's user inactivity for the last 90 days for all users in your organization. Apply the exclusion list with a custom exclusion of the Contractor department via email delivery. See image.
-    - **Workflow Automation**: Select this option to integrate the report with [Workflow Automation](https://help.zscaler.com/workflow-automation/what-workflow-automation). To test the Workflow Automation integration, enter the recipients' email addresses and click **Submit Test**. The recipients receive a test email confirming successful integration.
+  - **How - Delivery Method**: Select the delivery method of the report. See image.
     - **Email**: Select this option and enter the email addresses of the recipients that receive the report via email.
 4. Click **Save**. The report is successfully scheduled. You can view the scheduled report on the [Application Reports](https://help.zscaler.com/business-insights/about-application-reports) page.
-
-[Image: Scheduling a Report]
 
 [Image: Add Scheduled Report Page in Business Insights Admin Portal]
 
@@ -11162,22 +10657,23 @@ To schedule a report:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/scheduling-data-explorer-reports","lastmod":"2025-10-25T07:06Z","nid":"1532021"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/scheduling-data-explorer-reports","lastmod":"2026-10-26T21:06Z","nid":"1543363"} -->
 ## Scheduling Data Explorer Reports
 
 - Source: https://help.zscaler.com/business-insights/scheduling-data-explorer-reports
 - Product: Business Insights
 - Path: Business Insights Help > Analytics > Scheduling Data Explorer Reports
-- Last modified: 2025-10-25T07:06Z
+- Last modified: 2026-10-26T21:06Z
 - Summary: How to schedule Data Explorer reports in the Business Insights Admin Portal.
 
 You can schedule Data Explorer reports for your customized views.
 
 To schedule a report:
 
-1. Go to **Analytics**> **Data** **Explorer**.
-2. [Configure a Data Explorer view](https://help.zscaler.com/business-insights/configuring-data-explorer-views). You can schedule Data Explorer reports only when the time period selected is **Last Day**, **Last Week**, or **Last Month**. The **Save Report**window appears.
-3. In the **Save Report** window: See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Business Insights** > **Data** **Explorer**.
+2. [Configure a Data Explorer view](https://help.zscaler.com/business-insights/configuring-data-explorer-views).
+3. Click **Save and Schedule**. The **Save Report**drawer appears.
+4. In the **Save Report** window: See image.
   1. **Report Name**: Enter a name for the scheduled report.
   2. **Schedule Report**: Enable to activate the report.
   3. **Deliver**: Select the report generation frequency (i.e., **Daily** or **Weekly**).
@@ -11191,35 +10687,34 @@ The report is successfully scheduled. You can view and manage the scheduled repo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/scheduling-workplace-reports","lastmod":"2025-09-26T08:27Z","nid":"1517836"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/scheduling-workplace-reports","lastmod":"2026-10-26T21:06Z","nid":"1543351"} -->
 ## Scheduling Workplace Reports
 
 - Source: https://help.zscaler.com/business-insights/scheduling-workplace-reports
 - Product: Business Insights
 - Path: Business Insights Help > Analytics > Scheduling Workplace Reports
-- Last modified: 2025-09-26T08:27Z
-- Summary: Information on how to schedule workplace reports in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information on how to schedule workplace reports in Business Insights.
 
 You can schedule attendance reports for workplaces and distribute them to various email recipients.
 
 To schedule a report:
 
-1. Go to **Analytics** > **Reports** > **Workplace Reports**.
-2. Click **Workplace Report**. See image. The **New Workplace Report** drawer appears.
-3. In the **New Scheduled Report** drawer:
-  - **What - Name**: Enter a name for the report (e.g., `Weekly Report of IT Department in All Offices`).
-  - **Report Enabled**: Enable or disable the report.
-  - **When - Time Period**: Select **Daily**, **Weekly**, or **Monthly** as the time period for the workplace attendance report.
-  - **Who**: Select the users you want included in the report.
-    - **All Users**: Select this option to include all the users in your organization.
-    - **Users by Department**: Select this option and select the departments that you want to include in the report from the drop-down menu that appears.
-    - **Users by Division**: Select this option and select the divisions that you want to include in the report from the drop-down menu that appears.
-  - **Where**: Select the workplaces for which you want to generate the report.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Reports** > **Business Insights** **Reports** > **Workplace Reports**.
+2. Click **New** **Workplace Report**. See image. The **New Workplace Report** drawer appears.
+3. In the **New Workplace Report** drawer:
+  - **Name**: Enter a name for the report (e.g., `Weekly Report of IT Department in All Offices`).
+  - **Time Period**: Select **Daily**, **Weekly**, or **Monthly** as the time period for the workplace attendance report.
+  - **Office Selection**: Select the workplaces for which you want to generate the report.
     - **All Offices**: Select this option to include all the offices in the report except the remote users. Users with zero office visits are categorized under remote users.
     - **Select Offices**: Select this option to choose the offices for which you want to generate the report.
     - **All Offices and Remote Users**: Select this option to include all the offices and remote users in the report. Users with zero office visits are categorized under remote users.
     - **Remote Users**: Select this option to generate the report for all remote users.
-  - **How - Organize data by**: Select how you want to view the data in the report. You can select one of the following options:
+  - **User Selection**: Select the users you want included in the report.
+    - **All Users**: Select this option to include all the users in your organization.
+    - **Users by Department**: Select this option and select the departments that you want to include in the report from the drop-down menu that appears.
+    - **Users by Division**: Select this option and select the divisions that you want to include in the report from the drop-down menu that appears.
+  - **Organize By**: Select how you want to view the data in the report. You can select one of the following options:
     - **Office**: Select this option to organize the data in the report based on the office. The report displays information in the following format:
       - **Date**: The attendance date.
       - **Workplace**: The workplace name.
@@ -11229,10 +10724,8 @@ To schedule a report:
       - **Date**: The attendance date.
       - **Timespan**: The time spent in the office during the visit.
       - **Workplace**: The name of the workplace visited by the user.
-    - **Data Aggregated**: Select the data aggregation time period for the report from **Daily**, **Weekly**, or **Monthly**. You must select the time period less than or equal to the value selected in the **When - Time Period** field. For example, select the time period for a report as weekly, then set data aggregation to daily to view the attendance data for each day of the week, or set the data aggregation to weekly to view the data accumulated for the entire week in the report.
-  - **Delivery Method**: Choose how you want reports delivered.
-    - **Email Recipients**: Enter the email addresses of the recipients for receiving the report via email.
-    - **Schedule**: Select the day on which you want to schedule the report for email distribution from **Daily**, **Weekly on Mondays**, or **Monthly on First Monday**. See image.
+  - **Frequency**: Select the data aggregation time period for the report from **Daily**, **Weekly**, **Monthly**, or**Quarterly**. You must select the time period less than or equal to the value selected in the **Time Period** field. For example, select the time period for a report as weekly, then set data aggregation to daily to view the attendance data for each day of the week, or set the data aggregation to weekly to view the data accumulated for the entire week in the report.
+  - **Email Recipients**: Enter the email addresses of the recipients for receiving the report via email. See image.
 4. Click **Save**. The report is successfully scheduled. You can view the scheduled report on the [Workplace Reports](https://help.zscaler.com/business-insights/about-workplace-reports) Page.
 
 [Image: Add New Workplace Report Drawer]
@@ -11242,16 +10735,14 @@ To schedule a report:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/searching-business-insights-admin-portal","lastmod":"2024-02-16T06:28Z","nid":"1473101"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/searching-business-insights-admin-portal","lastmod":"2024-02-16T06:28Z","nid":"1543290"} -->
 ## Searching in the Business Insights Admin Portal
 
 - Source: https://help.zscaler.com/business-insights/searching-business-insights-admin-portal
 - Product: Business Insights
-- Path: Business Insights Help > Getting Started > Admin Portal > Searching in the Business Insights Admin Portal
+- Path: Searching in the Business Insights Admin Portal
 - Last modified: 2024-02-16T06:28Z
 - Summary: How to search in the Business Insights Admin Portal.
-
-html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"
 
 To help you navigate faster, you can search for menus in the Business Insights Admin Portal. Search results include menus in the left-hand navigation (except for items in the Help menu) and do not include:
 
@@ -11272,13 +10763,58 @@ The search provides auto-complete suggestions as you enter text.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/understanding-administrator-management-settings-business-insights","lastmod":"2024-11-13T05:28Z","nid":"1473136"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/step-step-configuration-guide-business-insights","lastmod":"2026-12-23T20:06Z","nid":"1548037"} -->
+## Step-by-Step Configuration Guide for Business Insights
+
+- Source: https://help.zscaler.com/business-insights/step-step-configuration-guide-business-insights
+- Product: Business Insights
+- Path: Business Insights Help > Step-by-Step Configuration Guide for Business Insights
+- Last modified: 2026-12-23T20:06Z
+- Summary: This is a recommended chronological process that organizations should follow to be able to use the Business Insights service.
+
+This guide outlines the end-to-end configuration tasks required to deploy Business Insights in your organization.
+
+## Prerequisites
+
+Before configuring Business Insights, ensure that the following prerequisites are met:
+
+- Your organization is subscribed to Business Insights and has access to the Experience Center.
+- Authentication Service is enabled for your organization to manage unified roles and entitlements.
+- You have administrator privileges in your identity provider (IdP) and target SaaS applications (e.g., Microsoft 365, Salesforce, Okta) to authorize API integrations.
+- Zscaler Client Connector is deployed across managed user endpoints for traffic visibility.
+- Your organization is subscribed to Internet & SaaS (ZIA) with designated subnets or static IP addresses. To learn more, see [Understanding Business Insights Architecture](https://help.zscaler.com/business-insights/understanding-business-insights-architecture).
+
+## Assigning Admin Roles and Administrative Entitlements
+
+Your organization is enabled with [Authentication Service](https://help.zscaler.com/authentication-service/what-authentication-service) and you must assign Authentication Service users as Business Insights service admins:
+
+1. Add users in the Authentication Service Admin Portal. To learn more, see [Adding Users](https://help.zscaler.com/authentication-service/adding-users). See image.
+2. Assign users a Business Insights admin role: To learn more, see [About Administrative Entitlements](https://help.zscaler.com/authentication-service/about-administrative-entitlements).
+  1. In the Experience Center, go to **Administration** > **Role Management** > **Administrative Entitlements**. See image.
+  2. Locate and select Business Insights under your organization's subscribed cloud and tenant. The **Administrative Entitlements > Business Insights** page appears. See image.
+  3. Assign the corresponding administrator role to the designated users or user groups. See image.
+  4. **Save**and activate your changes.
+
+You can manage custom roles and access to pages and features in Zscaler Admin Console. To learn more, see [About Administrative Entitlements](https://help.zscaler.com/authentication-service/about-administrative-entitlements).
+
+[Image: Adding users in the Authentication Service Admin Portal]
+
+[Image: Administrative Entitlement for Business Insights under Role Management for User Roles]
+
+[Image: Administrative Entitlement for Business Insights under Role Management for User and User Group Roles]
+
+[Image: Assign the corresponding administrator role to the designated users or user groups]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/business-insights/understanding-administrator-management-settings-business-insights","lastmod":"2026-10-07T21:50Z","nid":"1543297"} -->
 ## Understanding Administrator Management Settings in Business Insights
 
 - Source: https://help.zscaler.com/business-insights/understanding-administrator-management-settings-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Authentication & Administration > Administrator and Role Management > Understanding Administrator Management Settings in Business Insights
-- Last modified: 2024-11-13T05:28Z
+- Path: Understanding Administrator Management Settings in Business Insights
+- Last modified: 2026-10-07T21:50Z
 - Summary: Information on password and SAML authentication settings for admins in the Business Insights Admin Portal.
 
 On the Administrator Management page (Administration > Administrator Management > Administrator Management), you can configure password expiration, SAML authentication, and other settings for admins.
@@ -11303,30 +10839,30 @@ You can choose the action to be taken on admins when their linked user accounts 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/understanding-business-insights-architecture","lastmod":"2024-08-29T23:44Z","nid":"1473081"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/understanding-business-insights-architecture","lastmod":"2026-10-23T21:06Z","nid":"1543286"} -->
 ## Understanding Business Insights Architecture
 
 - Source: https://help.zscaler.com/business-insights/understanding-business-insights-architecture
 - Product: Business Insights
-- Path: Business Insights Help > Getting Started > Understanding Business Insights Architecture
-- Last modified: 2024-08-29T23:44Z
+- Path: Business Insights Help > Understanding Business Insights Architecture
+- Last modified: 2026-10-23T21:06Z
 - Summary: Information about Business Insights architecture.
 
-Business Insights provides intuitive visualization and reporting metrics for your SaaS app usage and workplace-related data in a centralized [Business Insights Admin Portal](https://admin.zscaleranalytics.net/) that helps with:
+Business Insights provides intuitive visualization and reporting metrics for your SaaS app usage and workplace-related data that helps with:
 
 - Cost reduction and savings across SaaS apps by downsizing underutilized licenses and overlapping apps.
 - Driving return to office strategy and analyzing office utilization metrics and their pattern of usage, whether hybrid or remote, for efficient workplace management.
 
 To set up and view Business Insights for your organization, you must consider the following prerequisites:
 
-- To gain SaaS app insights, you must be subscribed to the Zscaler Internet Access (ZIA) service.
-- To gain workplace insights, in addition to the ZIA service, you must have Zscaler Client Connector deployed on all relevant endpoints you want to track for office utilization.
+- To gain SaaS app insights, you must be subscribed to the Internet & SaaS (ZIA) service.
+- To gain workplace insights, in addition to the Internet & SaaS service, you must have Zscaler Client Connector deployed on all relevant endpoints you want to track for office utilization.
 
 ## Business Insights Architecture
 
-Business Insights receives signals and data from 4 data sources: the Zscaler Internet Access (ZIA) service that acts as one of the input feeders, identity providers (IdPs) like Okta and Entra ID, SaaS application connector integrations (supported for apps such as Okta, M365, Salesforce, ServiceNow, Slack, Box, Google, and GitHub), and [custom application signatures](https://help.zscaler.com/business-insights/about-application-configuration). Zscaler's direct connector integration to view business insights overextends other data source functionalities. However, Business Insights provides metrics even when integration into a specific app is not available with the help of other data sources.
+Business Insights receives signals and data from 4 data sources: the Internet & SaaS service that acts as one of the input feeders, identity providers (IdPs) like Okta and Entra ID, and SaaS application connector integrations (supported for apps such as Okta, M365, Salesforce, ServiceNow, Slack, Box, Google, and GitHub).
 
-Business Insights can differentiate between your subscribed apps vs. used apps by populating metadata fields that show subscription details, such as cost, license plans, contract start dates, end dates, etc. All of these fields can be filtered to present a report of representative apps. At the same time, Business Insights also presents the app usage and workplace data by analyzing your ZIA traffic, identity provider (login data), or API integrations (direct app connectors) to help you save business costs.
+Business Insights can differentiate between your subscribed apps vs. used apps by populating metadata fields that show subscription details, such as cost, license plans, contract start dates, end dates, etc. All of these fields can be filtered to present a report of representative apps. At the same time, Business Insights also presents the app usage and workplace data by analyzing your Internet & SaaS traffic, identity provider (login data), or API integrations (direct app connectors) to help you save business costs.
 
 Zscaler can discover the usage of over 30K apps. By default, only a subset of these apps are shown in the portal, depending on your business relevance, to help streamline your experience and avoid unnecessary information. To learn more, see [What Is Zscaler Business Insights?](https://help.zscaler.com/business-insights/what-zscaler-business-insights)
 
@@ -11335,13 +10871,13 @@ Zscaler can discover the usage of over 30K apps. By default, only a subset of th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/understanding-business-insights-terminology","lastmod":"2025-08-06T23:32Z","nid":"1473086"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/understanding-business-insights-terminology","lastmod":"2026-10-07T23:57Z","nid":"1543287"} -->
 ## Understanding Business Insights Terminology
 
 - Source: https://help.zscaler.com/business-insights/understanding-business-insights-terminology
 - Product: Business Insights
-- Path: Business Insights Help > Getting Started > Understanding Business Insights Terminology
-- Last modified: 2025-08-06T23:32Z
+- Path: Business Insights Help > Understanding Business Insights Terminology
+- Last modified: 2026-10-07T23:57Z
 - Summary: Information about the terms used in Business Insights.
 
 This article lists Business Insights terms and their definitions to help you understand and interpret the metrics with the intended context and perspective.
@@ -11352,10 +10888,10 @@ The following terms apply to Application Insights:
 
 - **Active Users**: The number of active users for an app in the last 30 days. Active users have accessed or used the app at least once in the last 30 days.
 - **Application Connector**: An application connector integrates with the SaaS provider to collect license and usage information for the app. Configuring a connector involves providing information to call the provider's APIs. To learn more, see [Onboarding SaaS Apps for Business Insights](https://help.zscaler.com/business-insights/onboarding-saas-apps-business-insights).
-- **Supported Apps**: Application connectors for supported apps can be configured in the Business Insights Admin Portal. With a connector configured, the insights for an app are more detailed. Currently, Business Insights supports connector integration for Okta, M365, Salesforce, ServiceNow, Slack, Box, Google, and GitHub.
+- **Supported Apps**: Application connectors for supported apps can be configured for Business Insights. With a connector configured, the insights for an app are more detailed. Currently, Business Insights supports connector integration for Okta, M365, Salesforce, ServiceNow, Slack, Box, Google, and GitHub.
 - **Purchased Seats**: The number of seats purchased within a subscription plan. One seat is assigned to one user.
 - **Assigned Seats**: The number of seats assigned to users from the purchased seats.
-- **Data Source**: The source from where the application usage is discovered. Business Insights receives signals and data from 4 data sources: the Zscaler Internet Access (ZIA) service that acts as one of the input feeders, identity providers (IdPs) like Okta and Entra ID, SaaS application connector integrations (supported for apps such as Okta, M365, Salesforce, ServiceNow, Slack, Box, Google, and GitHub), and [custom application signatures](https://help.zscaler.com/business-insights/about-application-configuration).
+- **Data Source**: The source from where the application usage is discovered. Business Insights receives signals and data from 4 data sources: the Internet & SaaS (ZIA) service that acts as one of the input feeders, identity providers (IdPs) like Okta and Entra ID, and SaaS application connector integrations (supported for apps such as Okta, M365, Salesforce, ServiceNow, Slack, Box, Google, and GitHub).
 - **Discovered Apps**: Apps whose usage is discovered within your organization's traffic. Zscaler can discover the usage of over 30K apps.
 - **Engagement Index**: This metric shows the application's engagement percentage. This calculation varies based on the following metadata availability:
   - Without [Plan Details](https://help.zscaler.com/business-insights/viewing-application-details#plan): The percentage of active users in the last 30 days over the last 90 days for an app. For example, suppose you have 50 active users in the last 30 days and 100 in the last 90 days for Box. In that case, the engagement index is calculated by dividing the number of active users in the last 30 days by the number of active users in the last 90 days, and multiplying it by 100 (i.e., [50÷100]×100 = 50%).
@@ -11371,7 +10907,7 @@ The following terms apply to Application Insights:
 The following terms apply to Workplace Insights:
 
 - **Workplaces**: An organization's traffic ingress and egress points. There are two types of workplaces:
-  - **Inferred Locations**: These are individual [ZIA locations](https://help.zscaler.com/zia/about-locations) configured in the ZIA Admin Portal (a ZIA location can also consist of sub-locations) and inferred IP addresses that the Business Insights service concludes as the organization's workplace based on the amount of traffic, the number of users behind the IP address, and more assuring metrics.
+  - **Inferred Locations**: These are individual [Internet & SaaS locations](https://help.zscaler.com/zia/about-locations) and inferred IP addresses that the Business Insights service concludes as the organization's workplace based on the amount of traffic, the number of users behind the IP address, and more assuring metrics.
   - **Configured Offices**: These are the grouping of inferred locations into a configured office with metadata. To learn more, see [About Configured Offices](https://help.zscaler.com/business-insights/about-configured-offices).
 - **Assigned Headcount**: The number of users assigned to an office.
 - **Capacity**: The number of employees the office can accommodate.
@@ -11381,39 +10917,14 @@ The following terms apply to Workplace Insights:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/uploading-application-contracts","lastmod":"2025-06-12T23:55Z","nid":"1505871"} -->
-## Uploading Application Contracts
-
-- Source: https://help.zscaler.com/business-insights/uploading-application-contracts
-- Product: Business Insights
-- Path: Business Insights Help > Application Insights > Uploading Application Contracts
-- Last modified: 2025-06-12T23:55Z
-- Summary: How to upload application contracts in the Business Insights Admin Portal.
-
-The article explains how to upload contracts in the Business Insights Admin Portal to view their insights.
-
-To upload a contract:
-
-1. Go to **Applications** > **All Contracts** > **Upload Contracts**. The **Upload Contracts** window appears.
-2. Click **Upload Files**. You can upload multiple files in one attempt. The Business Insights service supports PDF, DOC, and XLS files. See image.
-3. Locate the contract file in your system.
-4. Select the files and click **Open**. The file is uploaded successfully and moved to the [Processing Queue](https://help.zscaler.com/business-insights/about-processing-queue) page where the file is parsed for necessary metadata. You can go to the Processing Queue page to view its status. Depending on the size and number of files, the data is processed within minutes, hours, or days. After the file is successfully processed, the contract information is available in the All Contracts table on the [All Contracts](https://help.zscaler.com/business-insights/about-contracts) page.
-
-[Image: Upload Files]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/using-tables-business-insights","lastmod":"2024-02-16T06:28Z","nid":"1473126"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/using-tables-business-insights","lastmod":"2024-02-16T06:28Z","nid":"1543295"} -->
 ## Using Tables in Business Insights
 
 - Source: https://help.zscaler.com/business-insights/using-tables-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Getting Started > Admin Portal > Using Tables in Business Insights
+- Path: Using Tables in Business Insights
 - Last modified: 2024-02-16T06:28Z
 - Summary: How to use tables in the Business Insights Admin Portal.
-
-html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"
 
 Data in the Business Insights Admin Portal is organized and displayed in tables. You can modify the default settings for each table. Every time you make a change, the settings are stored in your browser's local storage so that your changes are preserved the next time you log in.
 
@@ -11471,12 +10982,12 @@ This doesn't reset your sort order.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/using-zscaler-help-browser","lastmod":"2025-08-06T23:32Z","nid":"1480196"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/using-zscaler-help-browser","lastmod":"2025-08-06T23:32Z","nid":"1543315"} -->
 ## Using the Zscaler Help Browser
 
 - Source: https://help.zscaler.com/business-insights/using-zscaler-help-browser
 - Product: Business Insights
-- Path: Business Insights Help > Getting Started > Admin Portal > Using the Zscaler Help Browser
+- Path: Using the Zscaler Help Browser
 - Last modified: 2025-08-06T23:32Z
 - Summary: Accessing and using the the Zscaler Help Browser within the Business Insights Admin Portal.
 
@@ -11538,50 +11049,44 @@ There are different font sizes for the Help Browser. You can click the **Font** 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/viewing-application-details","lastmod":"2025-06-12T23:30Z","nid":"1473196"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/viewing-application-details","lastmod":"2026-10-26T21:06Z","nid":"1543308"} -->
 ## Viewing Application Details
 
 - Source: https://help.zscaler.com/business-insights/viewing-application-details
 - Product: Business Insights
 - Path: Business Insights Help > Application Insights > Viewing Application Details
-- Last modified: 2025-06-12T23:30Z
-- Summary: Information about the application details page in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information about the Application Details page in Business Insights.
 
-The Application Details page (Application > Inventory > click on the application) provides a complete analysis and metrics for the application that is currently being used within your organization. You can view the engagement index, active and inactive user data, application plan details, licensing insights, and risk and compliance data, among other metrics.
+The Application Details page (Analytics > Business Insights > All Applications > [click on the application]) provides a complete analysis and metrics for the application that is currently being used within your organization. You can view the engagement index, active and inactive user data, application plan details, licensing insights, and risk and compliance data, among other metrics.
 
 See image.
 
 The page contains an overview section and the following tabs:
 
 - Overview Section
-- Engagement Index & Users Tab
-- Contracts Tab
-- Licensing Insights Tab
-- Risk & Compliance Tab
+- Engagement Index
+- Users
+- Licensing Insights
 
 In the **Overview**section, you can view:
 
 - **Summary**: A brief description of the application.
 - **Capability**: The various capabilities offered by the application. For example, Okta's capabilities include identity management, access control, two-factor authentication, etc.
-- **Alternatives**: A list of alternative applications with similar capabilities.
 - **Website**: The official website for the application.
+- **Data Source**: The source from where the application usage is discovered (i.e., identity provider (IdP), Internet Access, by connector integration, or custom application signature such as **IDP**, **ZIA**, **Connector**,or**Custom ZIA**).
+- **Vendor**: The name of the vendor.
+- **Alternatives**: A list of alternative applications with similar capabilities.
 - **Status**: The connection status between Business Insights and the application (i.e., whether the application is onboarded to Business Insights or not). For connector-integrated apps, the application connector's API connection is valid or expired.
-- **Data Source**: The source from where the application usage is discovered (i.e., identity provider (IdP), Zscaler Internet Access (ZIA), by connector integration, or custom application signature such as **IDP**, **ZIA**, **CONNECTOR**,or**CUSTOM ZIA**).
 - **Sanction Status**: Whether the application's use is sanctioned or not in your organization.
-- **Risk Index**: The risk index assigned to the application. This setting for the app is configured in the ZIA Admin Portal. To learn more, see [About Cloud Applications](https://help.zscaler.com/zia/about-cloud-applications) and [About Shadow IT Report](https://help.zscaler.com/zia/about-shadow-it-report).
-- **Tags**: The tags linked to the application. To learn more, see [About Application Tags](https://help.zscaler.com/business-insights/about-application-tags).
 
-The top-right of the page displays the **Delete**or **Connect**option based on whether the application is connected for Business Insights computation or not. To remove the app connection, click **Delete**. Click **Connect** to go to the [Add Applications](https://help.zscaler.com/business-insights/onboarding-saas-apps-business-insights) page, where you can configure a connector for the app. These options are available for connector-supported apps only.
+The top-right of the page displays the **Delete**or **Connect**option based on whether the application is connected for Business Insights computation or not. To remove the app connection, click **Delete**.
 
-See image.
+On the **Engagement Index**tab, you can view:
 
-On the **Engagement Index & Users**tab, you can view:
-
-## Active and Inactive Users Graph
+## Active vs. Inactive Users Graph
 
 This graph shows the active vs. inactive user trend for the number of purchased license seats. Hover over a date on the graph to view the engagement index, number of purchased seats, and the number of active and inactive users along with their percentage increase or decrease. You can filter this tab for information for the last 30 days or 12 months.
-
-See image.
 
 ## Users Table
 
@@ -11589,38 +11094,27 @@ The top of the **Users**table shows the number of purchased seats, assigned seat
 
 - Select the time frame for viewing the data from the last 30, 60, or 90 days (last month, 2 months, or 3 months for the ZIA table).
 - Switch to view data from the tabs between**Active Users** or **Inactive Users**. By default, **Active Users** is selected.
-- Search for a specific user in the table.
-- Click **Export** to download the data for the preceding filters into a CSV file.
+- Search for a specific user by their email address.
 
-The table shows the top 100 records by user activity.
+Depending on the application's data source—how the application usage is discovered within your organization (**IDP** or **ZIA**), if you have a connector configured with a [supported app](https://help.zscaler.com/business-insights/understanding-business-insights-terminology#supported-app) (**Connector**), or if you have a custom application signature configured (**Custom ZIA**) —one of the following Users tables appears:
 
-See image.
-
-Depending on the application's data source—how the application usage is discovered within your organization (**IDP** or **ZIA**), if you have a connector configured with a [supported app](https://help.zscaler.com/business-insights/understanding-business-insights-terminology#supported-app) (**CONNECTOR**), or if you have a custom application signature configured (**CUSTOM ZIA**) —one of the following Users tables appears:
-
-- For ZIA Discovered or CUSTOM ZIA Apps
+- For Internet Access Discovered or CUSTOM Internet Access Apps
 - For IDP Discovered Apps
 - For CONNECTOR Apps
 
-If you're viewing application details for Microsoft 365, the User field shows obfuscated data by default. To view usernames, enable the setting in the [Microsoft 365 admin center](https://admin.microsoft.com/). To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-US/microsoft-365/troubleshoot/miscellaneous/reports-show-anonymous-user-name).
+If you're viewing application details for Microsoft 365, the User field shows obfuscated data by default. To view usernames, enable the settings in the [Microsoft 365 admin center](https://admin.microsoft.com/). To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-US/microsoft-365/troubleshoot/miscellaneous/reports-show-anonymous-user-name).
 
 - **User**: The name of the user.
 - **Email**: The user's email ID.
 - **Department**: The department the user belongs to.
+- **Last Active**: The date when the user last used the application.
 - **Total Bytes**: The total upload and download bytes by the user for the app.
-- **Upload Bytes:** The total upload bytes by the user.
-- **Download Bytes**: The total download bytes by the user.
-- **No. of Transactions**: The number of transactions by the user for the application.
-- **Last Active**: The date when the user last used the application.
-
-See image.
+- **Transactions**: The number of transactions by the user for the application.
 
 - **User**: The name of the user.
 - **Email**: The user's email ID.
 - **Department**: The department the user belongs to.
 - **Last Active**: The date when the user last used the application.
-
-See image.
 
 - **User**: The name of the user.
 - **Email**: The user's email ID.
@@ -11628,171 +11122,36 @@ See image.
 - **License Type**: The license type of the application that is assigned to the user. For example, Microsoft 365 offers enterprise plans such as E1, E3, E5, etc. based on customer requirements.
 - **Last Active**: The date when the user last used the application.
 
-See image.
+The **Licensing Insights** tab shows the metrics for the license usage of the application. These metrics provide an understanding of the current license posture and help you manage them efficiently. You can view:
 
-## Contracts Table
+- **Unused Licenses**: The number of unused licenses.
+- **Potential Cost Savings**: The potential cost saving opportunity by managing your licensing posture.
+- **Assigned vs. Active Users**: The graph shows the comparison between assigned vs. active users.
+- A table shows the following information:
+  - **License Name**: The name of the license purchased.
+  - **Purchased Seats**: The number of purchased seats for the application. The graph is split between different SKUs that you purchased for the application. Hover over the bar to view the number of purchased seats for each SKU.
+  - **Assigned Seats**: The number of seats assigned to users from the purchased seats. Hover over the bar to view the number of assigned seats for each SKU. This information is only applicable for connector-based datasource.
+  - **Active Users**: The number of active users for the assigned seats. Hover over the bar to view the number of active users for each plan.
 
-The **Contracts**table shows the list of contracts your organization is subscribed to for the application. For each contract, you can view:
-
-- **Contract**: The name of the contract.
-- **Item Name**: The name of the service in the contract.
-- **End Date**: The end date of the application subscription.
-- **Licensing Model**: The licensing model for the subscription (e.g., Per User, Per GB).
-- **Quantity**: The number of users or GB of data opted in the subscription.
-- **List Price**: The total price of the license.
-- **Annual Price**: The annual price of the license.
-
-Use the filter option to filter the table data. Click the **Add** icon to show or hide the filter options. Use the filter-based range icons for precise data filtration (i.e., greater than, less than, between, ends with, equal to, not equal to). Click a contract to see more information about it in the [Contracts drawer](https://help.zscaler.com/business-insights/viewing-contract-details).
-
-See image.
-
-The **Licensing Insights** tab consists of a License Usage Funnel graph that shows the metrics for the license usage of the application. These metrics provide an understanding of the current license posture and help you manage them efficiently. You can view:
-
-- **Purchased Seats**: The number of purchased seats for the application. The graph is split between different SKUs that you purchased for the application. Hover over the bar to view the number of purchased seats for each SKU.
-- **Assigned Seats**: The number of seats assigned to users from the purchased seats. Hover over the bar to view the number of assigned seats for each SKU. This information is only applicable for connector-based datasource.
-- **Active Users (Last 90 days)**: The number of active users for the assigned seats. Hover over the bar to view the number of active users for each plan.
-
-You can filter this graph based on the data sources from the **Datasource** drop-down menu, or switch it between **Plans**and **Contract**views.
-
-You can also select or deselect the line items you want to compare in the chart.
-
-See image.
-
-The **Risk & Compliance** tab consists of the following sections:
-
-## **Basic**
-
-You can see the following information about the application:
-
-- **Headquarter**: The application company's headquarters location.
-- **Employees**: The number of people employed in the application vendor company.
-- **Year** **Incorporated**: The year when the application company was incorporated.
-- **Application Category**: The application category that the application is categorized under.
-- **Description**: A description of the application company.
-
-## **Hosting Information**
-
-You can see whether the application has (Yes) or does not have (No) the following characteristics. A green thumbs up next to that answer means that this is the desirable answer. A red thumbs down means that this is not the desirable answer.
-
-- Hosting Characteristics
-
-## **Security**
-
-You can see whether the application has (Yes) or does not have (No) the following characteristics. A green thumbs up next to that answer means that this is the desirable answer. A red thumbs down means that this is not the desirable answer.
-
-- Security Information
-
-See image.
-
-- Certifications
-  - Shows the applicable certifications for the application.
-- Poor Terms of Service
-  - Yes = thumbs down
-  - No = thumbs up
-- Data Breaches in the Last 3 Years
-  - Yes = thumbs down
-  - No = thumbs up
-- Source IP Restrictions
-  - Yes = thumbs up
-  - No = thumbs down
-- MFA Support
-  - Yes = thumbs up
-  - No = thumbs down
-- Admin Audit Logs
-  - Yes = thumbs up
-  - No = thumbs down
-- File Sharing
-  - Yes = thumbs down
-  - No = thumbs up
-- Password Strength
-  - Yes = thumbs up
-  - No = thumbs down
-
-- SSL Pinned
-  - Yes = thumbs down
-  - No = thumbs up
-- Data Encryption in Transit
-  - Yes = thumbs up
-  - No = thumbs down
-- Evasive
-  - Yes = thumbs down
-  - No = thumbs up
-- HTTP Security Header Support
-  - Yes = thumbs up
-  - No = thumbs down
-- DNS CAA Policy
-  - Yes = thumbs up
-  - No = thumbs down
-- Weak Cipher Support
-  - Yes = thumbs down
-  - No = thumbs up
-- Valid SSL Certificate
-  - Yes = thumbs up
-  - No = thumbs down
-- Published CVE Vulnerability
-  - Yes = thumbs down
-  - No = thumbs up
-- SSL Cert Key Size
-  - Less than 2048 bits = thumbs down
-  - More than 2048 bits = thumbs up
-- Vulnerable to Heartbleed
-  - Yes = thumbs down
-  - No = thumbs up
-- Vulnerable to Poodle
-  - Yes = thumbs down
-  - No = thumbs up
-- Vulnerable to Logjam
-  - Yes = thumbs down
-  - No = thumbs up
-- Support for WAF
-  - Yes = thumbs up
-  - No = thumbs down
-- Remote Access Screen Sharing
-  - Yes = thumbs down
-  - No = thumbs up
-- Vulnerability Disclosure Policy
-  - Yes = thumbs up
-  - No = thumbs down
-- Sender Policy Framework
-  - Yes = thumbs up
-  - No = thumbs down
-- DomainKeys Identified Mail
-  - Yes = thumbs up
-  - No = thumbs down
-- Domain-Based Message Authentication
-  - Yes = thumbs up
-  - No = thumbs down
-- Malware Scanning Content
-  - Yes = thumbs up
-  - No = thumbs down
-
-[Image: Engagement Index & Users Tab in the Application Details page]
-
-[Image: Licensing Insights Tab]
-
-[Image: Risk & Compliance Tab]
-
-[Image: Users Table Filter]
-
-[Image: Contracts Tab]
+You can filter the data for the last 30 days, month, or 2 months.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/viewing-application-overlap-details","lastmod":"2025-09-29T23:17Z","nid":"1473231"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/viewing-application-overlap-details","lastmod":"2026-10-26T21:06Z","nid":"1543309"} -->
 ## Viewing Application Overlap Details
 
 - Source: https://help.zscaler.com/business-insights/viewing-application-overlap-details
 - Product: Business Insights
 - Path: Business Insights Help > Application Insights > Viewing Application Overlap Details
-- Last modified: 2025-09-29T23:17Z
-- Summary: Information on application comparison based on their capability in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information on application comparison based on their capability.
 
-The Application Overlap Details page (Application > Overlapping Apps > click on the application) provides metrics for applications for a specific capability. You can view the user activity, overlap metrics, and app comparisons for a capability.
+The Application Overlap Details page (Analytics > Business Insights > Application Insights > Overlapping Apps > [click on the applications]) provides metrics for applications for a specific capability. You can view the user activity, overlap metrics, and app comparisons for a capability.
 
 See image.
 
-You can compare the overlap metrics for up to 4 apps at a time by using the drop-down menu in the upper-left of the page. After you select the apps for comparison, click **Apply**. The page is updated with the apps you selected.
+You can compare the overlap metrics for up to 4 apps at a time by using the drop-down menu in the upper-left of the page.
 
 The page contains the following sections:
 
@@ -11809,7 +11168,7 @@ This table compares the apps in terms of engagement index, growth trend, etc. Fo
 - **Application**: The name of the application along with its logo.
 - **Website**: The application's website.
 - **Description**: The description of the application.
-- **Data Source**: The source from where the application usage is discovered (i.e., identity provider (IdP), Zscaler Internet Access (ZIA), by connector integration, or custom application signature such as **IDP**, **ZIA**, **CONNECTOR**,or**CUSTOM ZIA**).
+- **Data Source**: The source from where the application usage is discovered (i.e., identity provider (IdP), Internet & SaaS, by connector integration, or custom application signature such as **IDP**, **ZIA**, **Connector**,or**Custom ZIA**).
 - **Active Users**: The number of active users for the app.
 - **Growth Trend**: The percentage increase or decrease in user activity for every 30 days. For example, if you have 50 active users in the last 30 days but 100 active users before the last 30 days, the growth trend is calculated by dividing the increase or decrease in the number of active users by the number of active users before the last 30 days, and multiplying it by 100 ([100−50]÷100×100 = decrease of 50%).
 - **Engagement Index**: The percentage of active users in the last 30 days over the last 90 days for an app. For example, if you have 50 active users in the last 30 days and 100 in the last 90 days for Box, the engagement index is calculated by dividing the number of active users in the last 30 days by the number of active users in the last 90 days, and multiplying it by 100 (i.e., [50÷100]×100 = 50%).
@@ -11828,74 +11187,16 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/viewing-contract-details","lastmod":"2025-07-07T22:19Z","nid":"1506921"} -->
-## Viewing Contract Details
-
-- Source: https://help.zscaler.com/business-insights/viewing-contract-details
-- Product: Business Insights
-- Path: Business Insights Help > Application Insights > Viewing Contract Details
-- Last modified: 2025-07-07T22:19Z
-- Summary: How to view application contract details in the Business Insights Admin Portal.
-
-The Contract Details drawer shows the licensing information, pricing, etc. for applications in the contracts. The top of the drawer shows the name of the contract, upcoming contract related deadlines, tags linked with the contract, and other important details (i.e., billing frequency, contacts, etc.).
-
-To access the contract drawer, go to either:
-
-- **Applications** > **All Contracts** > click on a contract
-- The [Application Details](https://help.zscaler.com/business-insights/viewing-application-details) page > **Contracts** > click on a contract
-
-## Overview
-
-The Overview section shows the following information:
-
-- **Start Date**: The contract start date.
-- **End Date**: The contract end date
-- **Annual Contract Value**: The annual contract value (ACV). The value is displayed as the default currency set on the [Contract Settings](https://help.zscaler.com/business-insights/contract-settings) page. Click the **Edit** icon to update the currency.
-- **Total Contract Value**: The total contract value (TCV). The value is displayed as the default currency set on the [Contract Settings](https://help.zscaler.com/business-insights/contract-settings) page.
-- **Payment Term**: The term of the payment agreed upon by both the parties (the vendor and your organization).
-- **Payment Frequency**: The payment frequency for the contract (e.g., annual, quarterly).
-- **Vendor**: The name of the vendor.
-- **Seller**: The name of the seller.
-- **Buyer**: The name of the contract buyer.
-- **File**: The contract file uploaded to the Business Insights service. Click the **Download** icon to save the contract to your system, if available.
-
-Click the **Column Menu**icon, then click the **Edit** icon to update any fields in the drawer and click **Save**. You can also click **Delete Contract** to remove the contract.
-
-## Application Table
-
-The application table shows the following information for each application in the contract:
-
-- **Application**: The name of the application.
-- **Item Name**: The name of the SKU subscribed to for the application.
-- **End Date**: The date when the application subscription ends.
-- **Licensing Model**: The licensing model for the application (i.e., **Per User**, **Per GB**, etc.).
-- **Quantity**: The number of users or the GB of data subscribed to in the license.
-- **List Price**: The price of the total licensing model.
-- **Annual Price**: The annual price for the application subscription.
-- **Start Date**: The subscription start date.
-- **Discount**: The discount provided on the subscription.
-- **Total**: The total price after discount.
-- **Status**: The status of the application subscription (i.e, **Active**, **Expired**, or **Pending**). A pending status indicates that the subscription has not yet started.
-
-Click the **Settings** icon to [modify the column data](https://help.zscaler.com/business-insights/using-tables-business-insights).
-
-[Image: Contract Details drawer]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/business-insights/viewing-offices-and-locations-chart","lastmod":"2025-08-06T23:32Z","nid":"1486606"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/viewing-offices-and-locations-chart","lastmod":"2026-10-26T21:06Z","nid":"1543320"} -->
 ## Viewing Offices and Locations in a Chart
 
 - Source: https://help.zscaler.com/business-insights/viewing-offices-and-locations-chart
 - Product: Business Insights
 - Path: Business Insights Help > Workplace Insights > Viewing Offices and Locations in a Chart
-- Last modified: 2025-08-06T23:32Z
-- Summary: Information on viewing the Offices and Locations page in a chart.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information on viewing the Offices and Locations page in a chart for Business Insights.
 
-This article explains the data displayed on the Offices and Locations page (Workplace > Offices and Locations > Charts) in the Chart view.
-
-See image.
+This article explains the data displayed on the Offices and Locations page (Analytics > Business Insights > Offices and Locations > Charts) in the Chart view.
 
 To understand the data in a list or chart, see [About Offices and Locations](https://help.zscaler.com/business-insights/about-offices-and-locations) or [Viewing Offices and Locations on a Map](https://help.zscaler.com/business-insights/viewing-offices-and-locations-map).
 
@@ -11904,13 +11205,11 @@ To understand the data in a list or chart, see [About Offices and Locations](htt
 To analyze the data for a specific metric or time frame:
 
 - **Export as PDF**: Download the data on the page as a PDF file.
-- **Time Range**: View workplace insights for the last 7 days, a week, a month, or 3 months, then choose the week, month, or 3 months from the right pane. The data aggregation for the custom week, month, or quarter might take some time to process. See image.
+- **Time Range**: View workplace insights for the last 7 days, a week, a month, or 3 months, then choose the week, month, or 3 months from the right pane. The data aggregation for the custom week, month, or quarter might take some time to process.
 - Filter the insights by:
   - **Name**: The name of the workplace. You can only select to view data for either the configured offices or inferred locations at one time.
-  - **Departments**or**Divisions**: The department filter is available unless you have at least one department mapping to a division on the [Department Mapping](https://help.zscaler.com/business-insights/about-department-mapping) page.
-    - **Departments**: The departments within your organization. This data is mapped from the ZIA Admin Portal SCIM. If the values are inaccurate, contact a ZIA admin.
-    - **Divisions**: The division that maps related departments.
-  - **Days**: Specific days from the filtered time frame. Enable **Custom Dates**to select custom dates to include or exclude from the insights. By default, Saturdays and Sundays are excluded from the metrics. See image.
+  - **Departments**: The departments within your organization. If the values are inaccurate, contact a Internet & SaaS admin.
+  - **Days**: Specific days from the filtered time frame. Enable **Custom Dates**to select custom dates to include or exclude from the insights. By default, Saturdays and Sundays are excluded from the metrics.
   - **User Types**: The type of users or employees visiting your organization. Selecting this filter doesn't filter the data unless you have defined user types for your organization in Business Insights. To enable this filter, contact Zscaler Support.
 
 The page contains the following information:
@@ -11987,44 +11286,38 @@ The bar chart shows the percentage of users coming into the workplace from the t
 
 See image.
 
-[Image: The Chart View of the Offices and Locations Page]
-
 [Image: Estimated Averages]
-
-[Image: Time Range Filter]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/viewing-offices-and-locations-map","lastmod":"2024-12-12T23:53Z","nid":"1486506"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/viewing-offices-and-locations-map","lastmod":"2026-10-26T21:06Z","nid":"1543319"} -->
 ## Viewing Offices and Locations on a Map
 
 - Source: https://help.zscaler.com/business-insights/viewing-offices-and-locations-map
 - Product: Business Insights
 - Path: Business Insights Help > Workplace Insights > Viewing Offices and Locations on a Map
-- Last modified: 2024-12-12T23:53Z
-- Summary: Information on viewing the Offices and Locations page in a map view in the Business Insights Admin Portal.
+- Last modified: 2026-10-26T21:06Z
+- Summary: Information on viewing the Offices and Locations page in a map view for viewing Business Insights.
 
-This article explains the data displayed on the Offices and Locations page (Workplace > Offices and Locations > Map) in the Map view. Additionally, you can view the metrics on this page as a list or chart. To learn more, see [About Offices and Locations](https://help.zscaler.com/business-insights/about-offices-and-locations) or [Viewing Offices and Locations in a Chart](https://help.zscaler.com/business-insights/viewing-offices-and-locations-chart).
+This article explains the data displayed on the Offices and Locations page (Analytics > Business Insights > Offices and Locations > Map) in the Map view. Additionally, you can view the metrics on this page as a list or chart. To learn more, see [About Offices and Locations](https://help.zscaler.com/business-insights/about-offices-and-locations) or [Viewing Offices and Locations in a Chart](https://help.zscaler.com/business-insights/viewing-offices-and-locations-chart).
 
 To analyze the data for a specific data type or time frame, use the following filters:
 
 - **Export as PDF**: Download the data on the page as a PDF file.
 - **Time Range**: View data for the last 7 days, a week, a month, or 3 months, then choose the week, month, or 3 months from the right pane. The data aggregation for the custom week, month, or quarter might take some time to process.
-- **Type**: The type of workplace (**Offices** or **Inferred Locations**). For **Geolocation**, select the workplaces based on the type selected. Business Insights automatically assigns names for inferred location workplaces that are based on IP addresses and retains the name assigned in the ZIA Admin Portal for [ZIA location](https://help.zscaler.com/zia/about-locations)-based workplaces. You can only select to view data for either the configured offices or inferred locations at one time.
-- **Days**: Specific days from the filtered time frame. Enable **Custom Dates**to select custom dates to include or exclude from the insights. By default, Saturdays and Sundays are excluded from the metrics. See image.
-- **Departments**or**Divisions**: The department filter is available unless you have at least one department mapping to a division on the [Department Mapping](https://help.zscaler.com/business-insights/about-department-mapping) page.
-  - **Departments**: The departments within your organization. This data is mapped from the ZIA Admin Portal SCIM. If the values are inaccurate, contact a ZIA admin.
-  - **Divisions**: The division that maps related departments.
+- **Type**: The type of workplace (**Offices** or **Inferred Locations**). For **Geolocation**, select the workplaces based on the type selected. Business Insights automatically assigns names for inferred location workplaces that are based on IP addresses and retains the name assigned for [Internet & SaaS (ZIA) location](https://help.zscaler.com/zia/about-locations)-based workplaces. You can only select to view data for either the configured offices or inferred locations at one time.
+- **Days**: Specific days from the filtered time frame. Enable **Custom Dates**to select custom dates to include or exclude from the insights. By default, Saturdays and Sundays are excluded from the metrics.
+- **Departments**: The departments within your organization. If the values are inaccurate, contact a Internet & SaaS admin.
 - **User Types**: The type of users visiting your organization. Selecting user types doesn't filter the data unless you have defined these user types for your organization in Business Insights. To enable this filter, contact Zscaler Support.
-- Enable the **Show ZIA Sub-locations** toggle to view ZIA sub-locations in the list. This option is available when you filter the data for inferred location-based workplaces.
+- Enable the **Show ZIA Sub-locations** toggle to view Internet & SaaS sub-locations in the list. This option is available when you filter the data for inferred location-based workplaces.
 
 ### Map View
 
-Switch between **Geography** and **Remote User Density** to view the following insights:
+Switch between **Offices**and **Discovered Locations** to view the following insights:
 
-- Geography
-- Remote User Density
+- Offices
+- Discovered Locations
 
 View the distribution of workplaces across the globe. You can zoom in and out using your mouse or the icons at the bottom-right corner. Click a workplace to view:
 
@@ -12033,20 +11326,17 @@ View the distribution of workplaces across the globe. You can zoom in and out us
 - The type of workplace, whether a configured office or inferred location.
 - **Average Attendance**: The average attendance for the workplace for the filtered time frame.
 - **Average Occupancy**: The average occupancy for the workplace for the filtered time frame.
-- **See Details**: Click to view additional details for the workplace. To learn more, see [Analyzing a Workplace](https://help.zscaler.com/business-insights/analyzing-workplace).
 
 If you don't see a configured office on the map, metadata for that office is missing. Make sure you specify the city, state or province, and country information when configuring offices to locate the configured office on the map.
 
-You can only select to view data for either the configured offices or inferred locations at one time.
-
 See image.
 
-View locations across the globe for remote users. Zoom in and out using your mouse or the icons at the bottom-right corner. You can view:
+View locations across the globe for a discovered location. Zoom in and out using your mouse or the icons at the bottom-right corner. You can view:
 
-- The total number of remote users across the globe.
-- **Potential Sites Opportunities**: A list of cities with the number and percentage of remote users where you can consider opening an office.
-- The total number of remote users working from the country by hovering over a country.
-- Countries with darker shade signify more remote users compared to lighter-shaded countries with fewer remote users.
+- The total number of users across the globe.
+- **Potential Sites Opportunities**: A list of cities with the number and percentage of users where you can consider opening an office.
+- The total number of users working from the country by hovering over a country.
+- Countries with darker shade signify more users compared to lighter-shaded countries with fewer users.
 - Workplaces that show the following information when you hover over them: Click on the workplace to view additional details. To learn more, see [Analyzing a Workplace](https://help.zscaler.com/business-insights/analyzing-workplace).
   - The name of the workplace.
   - The city, state or province, and country where the workplace is located.
@@ -12059,20 +11349,18 @@ See image.
 [Image: Geography Tab in Map View]
 
 [Image: Remote User DensityTab]
-
-[Image: Days Filter]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/business-insights/what-zscaler-business-insights","lastmod":"2024-02-16T06:25Z","nid":"1473076"} -->
+<!-- ZS-ARTICLE {"url":"/business-insights/what-zscaler-business-insights","lastmod":"2026-10-23T21:06Z","nid":"1543285"} -->
 ## What Is Zscaler Business Insights?
 
 - Source: https://help.zscaler.com/business-insights/what-zscaler-business-insights
 - Product: Business Insights
-- Path: Business Insights Help > Getting Started > What Is Zscaler Business Insights?
-- Last modified: 2024-02-16T06:25Z
-- Summary: Information about Zscaler Business Insights.
+- Path: Business Insights Help > What Is Zscaler Business Insights?
+- Last modified: 2026-10-23T21:06Z
+- Summary: Information about Business Insights.
 
 Zscaler Business Insights provides 360-degree visibility into your organization's SaaS application usage and spending insights, along with workplace metrics to help you save money and manage your workplace efficiently.
 
@@ -12116,6 +11404,34 @@ To learn more, see [Understanding Business Insights Architecture](https://help.z
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/ai-access-graph-logs","lastmod":"2026-11-20T20:15Z","nid":"1547852"} -->
+## AI Access Graph Logs
+
+- Source: https://help.zscaler.com/logs-fair-use/ai-access-graph-logs
+- Product: Logs & Fair Use
+- Path: Logs & Fair Use > Logs & Data > AI Access Graph Logs
+- Last modified: 2026-11-20T20:15Z
+- Summary: Information about AI Access Graph Logs.
+
+By accessing the AI Access Graph service, you provide Zscaler the right to process, use, reproduce, store, modify, and display the information from logs. For AI Access Graph, *logs* include:
+
+- Cloud configuration data
+- Cloud Service Provider (CSP) activity audit logs
+- Connector logs
+- Cloud user directory information
+
+In addition, subject to your configuration and enablement, the following logs are also processed:
+
+- Data residing in cloud data stores such as databases, storage services, and data volumes (disks) is scanned and classified. Raw data is not saved, only metadata is stored and reported.
+- Data systems are scanned for security vulnerabilities, and information about any discovered security vulnerabilities is stored.
+
+All logs that describe active cloud resources or issues are retained by Zscaler for the duration of the subscription. Once the resources are no longer present in the CSP, AI Access Graph maintains the logs for a rolling period of 180 days during the term of the subscription. When the subscription term ends or expires, Zscaler deletes the logs after the 180-day retention cycle or earlier upon request.
+
+AI Access Graph logs are stored in the United States.
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/logs-fair-use/authentication-service-logs","lastmod":"2026-08-11T12:05Z","nid":"1541005"} -->
 ## Authentication Service Logs
 
@@ -12134,59 +11450,67 @@ Zscaler Authentication Service provides centralized authentication and identity 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/dspm-licensing-and-fair-use","lastmod":"2025-06-14T15:20Z","nid":"1483321"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/dspm-licensing-and-fair-use","lastmod":"2026-11-20T20:15Z","nid":"1483321"} -->
 ## DSPM Licensing and Fair Use
 
 - Source: https://help.zscaler.com/logs-fair-use/dspm-licensing-and-fair-use
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Licensing & Fair Use > DSPM Licensing and Fair Use
-- Last modified: 2025-06-14T15:20Z
+- Last modified: 2026-11-20T20:15Z
 - Summary: Information about Zscaler Data Security Posture Management (DSPM) licensing and fair use.
 
-Zscaler Data Security Posture Management (DSPM) is a Software as a Service (SaaS) product that is licensed according to the number of data stores purchased for the subscription term in an order. A *data store* is a subscription for a single cloud service instance such as virtual machines (VMs), storage buckets, or databases that your organization utilizes in your public cloud environments.
+Zscaler Data Security Posture Management (DSPM) is licensed according to the number of instances purchased for the subscription term in an order. An *instance* is a subscription for a single cloud or on-premise environment that your organization utilizes that is in-scope for DSPM.
 
-The number of data stores required is determined by counting the total number of unique individual VMs (every instance is counted as one data store), storage buckets, databases, and any additional supported service that was configured as a scanned service by the customer over the subscription period.
+The number of instances required is determined by counting the total number of unique environments configured as a scanned environment by you over the subscription period. The size of the instance license required is determined by the average volume of stored data in an environment.
 
-An average volume cap for scanned data is considered as part of the fair use policy. If you exceed that average volume cap, additional volume add-on is required.
+An average volume cap per scanned environment is considered as part of the fair use policy. If you exceed that average volume cap, additional (or larger) instances may be required.
 
-Ensure that you order the correct number of data stores. If additional data stores are needed during a subscription term, contact Zscaler Sales or your Channel Partner. Zscaler periodically reviews the number of data stores that the service monitors to ensure license compliance.
-
-You should deploy DSPM for the number of licenses ordered using selective account onboarding. Zscaler periodically reviews the number of monitored data stores and can work with you to purchase additional licenses as needed, based on usage.
+Ensure that you order the correct number (and sizes) of instances. If additional instances are needed during a subscription term, contact Zscaler Sales or your Channel Partner. Zscaler periodically reviews the number of instances purchased against the environments that the service monitors to ensure license compliance.
 
 ## Fair Use Policy
 
-The usage of DSPM is expected to be in accordance with the [Acceptable Use Policy](https://help.zscaler.com/legal/acceptable-use-policy). The average volume of scanned data per data store is expected to be less than two times the observed average across Zscaler customers (currently 1TB per data store).
+The usage of DSPM is expected to be in accordance with the [Acceptable Use Policy](https://help.zscaler.com/legal/acceptable-use-policy). The average volume of stored data in the environment that an instance is servicing must not exceed:
 
-On average, across all subscribed data stores, the volume of scanned data should not exceed 1TB per data store. The volume of some data stores can exceed 1TB, provided that the average volume when calculated across all subscribed data stores remains below 1TB.
-
-If the usage exceeds the acceptable amount, contact Zscaler Sales or your Channel Partner to discuss available options.
+| Instance Size | Stored Data Volume Cap |
+| --- | --- |
+| Small | 100TB |
+| Medium | 1PB |
+| Large | 3PB |
+| X-Large | 8PB |
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/dspm-logs","lastmod":"2026-09-25T08:59Z","nid":"1483311"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/dspm-logs","lastmod":"2026-11-20T20:13Z","nid":"1483311"} -->
 ## DSPM Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/dspm-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > DSPM Logs
-- Last modified: 2026-09-25T08:59Z
+- Last modified: 2026-11-20T20:13Z
 - Summary: Information about Zscaler Data Security Posture Management (DSPM) logs.
 
-Cloud configuration data, Cloud Service Provider (CSP) activity audit logs, and cloud user directory information are processed by Zscaler in connection with your organization's use of Zscaler Data Security Posture Management (DSPM).
+By accessing the Data Security Posture Management (DSPM) service, you provide Zscaler the right to process, use, reproduce, store, modify, and display the information from logs. For Zscaler-hosted and Outpost (hybrid) deployments of DSPM, *logs* include:
 
-In addition, subject to customer configuration and enablement, the following logs are also processed:
+- Cloud configuration data
+- Cloud Service Provider (CSP) activity audit logs
+- Connector logs
+- Cloud user directory information
 
-- Data residing in cloud data stores such as databases, storage services and data volumes (disks) is scanned and classified. Raw data is not saved, only static metadata is stored and reported.
-- CSP-hosted virtual machines operating system drive is scanned for installed packages and vulnerabilities (CVEs).
+In addition, subject to your configuration and enablement, the following logs are also processed:
 
-All logs that describe active cloud resources or issues are retained by Zscaler for the duration of the subscription. Once the resources are no longer present in the CSP, DSPM maintains the logs for a rolling period of 180 days during the term of the subscription. When the subscription term ends or expires, Zscaler deletes the logs after the 180-day retention cycle or earlier upon request. By accessing the DSPM service, you provide Zscaler the right to process, use, reproduce, store, modify, and display the information from logs.
+- Data residing in cloud data stores such as databases, storage services, and data volumes (disks) is scanned and classified. Raw data is not saved, only metadata is stored and reported.
+- Data systems are scanned for security vulnerabilities, and information about any discovered security vulnerabilities is stored.
+
+All logs that describe active cloud resources or issues are retained by Zscaler for the duration of the subscription. Once the resources are no longer present in the CSP, DSPM maintains the logs for a rolling period of 180 days during the term of the subscription. When the subscription term ends or expires, Zscaler deletes the logs after the 180-day retention cycle or earlier upon request.
+
+For customer-hosted deployments of DSPM, Zscaler does not process or store any data.
 
 During the deployment process, you can choose to have the logs stored in either the United States or the European Union.
 
 ## Feature-Specific Information
 
-- **ZAgent:** Certain DSPM features operate through the ZAgent service, which may use one or more sub-agents. For information about supported services and logs, see [ZAgent Logs](https://help.zscaler.com/logs-fair-use/zagent-logs).
+If you choose to enable the storage of evidence samples, logs will also include raw data samples.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -12296,13 +11620,13 @@ The usage of ZDX is expected to be in accordance with the [Acceptable Use Policy
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zdx-logs","lastmod":"2026-09-25T09:01Z","nid":"1390936"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zdx-logs","lastmod":"2026-12-14T11:51Z","nid":"1390936"} -->
 ## ZDX Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zdx-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > ZDX Logs
-- Last modified: 2026-09-25T09:01Z
+- Last modified: 2026-12-14T11:51Z
 - Summary: Information about Digital Experience (ZDX) logs.
 
 In order to provide the Digital Experience (ZDX) service, Zscaler has the right to process, use, reproduce, store, modify, and display the information from logs as defined in this article.
@@ -12313,7 +11637,7 @@ In order to provide the Digital Experience (ZDX) service, Zscaler has the right 
 
 ###### ZDX Diagnostics Mode
 
-- **Description:** ZDX supports Diagnostics mode to enable remote live diagnostics and troubleshooting by an administrator.
+- **Description:** ZDX supports Diagnostics mode to enable remote live diagnostics and troubleshooting by an admin.
 - **Data Collected:** Diagnostics might result in the capture and storage of packet capture files, as well as additional telemetry about user devices, including software process level information of the devices (i.e., ZDX Deep Tracing data).
 - **Retention:** Zscaler retains the ZDX Diagnostics reports on a rolling period of at least two weeks or two days during your subscription term, depending on your subscription. When the subscription term ends or expires, the ZDX Diagnostics reports and Diagnostics data are deleted by Zscaler according to applicable retention cycles.
 
@@ -12322,19 +11646,20 @@ In order to provide the Digital Experience (ZDX) service, Zscaler has the right 
 - **ZAgent:**Certain ZDX features operate through the ZAgent service, which may use one or more sub-agents. For information about supported services and logs, see [ZAgent Logs](https://help.zscaler.com/logs-fair-use/zagent-logs).
 - **ZDX Managed Monitoring:** Logs are retained by Zscaler for a period of 30 days.
 - **ZDX Network Intelligence:** Aggregated logs are retained by Zscaler for a period of one year.
-- **ZDX Remediation:** ZDX Remediation allows for the execution of remote scripts on user devices. Enabling this feature allows the collection of script output and device telemetry data. All script results and telemetry collected through this feature are retained by Zscaler for 180 days. Authorized users can delete script results at any time via the ZDX Admin Portal.
+- **ZDX Remediation:** ZDX Remediation allows for the execution of remote scripts on user devices. Enabling this feature allows the collection of script output and device telemetry data. All script results and telemetry collected through this feature are retained by Zscaler for 180 days. Authorized users can delete script results at any time via the Zscaler Admin Console.
 - **ZDX Snapshot:** The ZDX Snapshot feature captures the current state of a UI page, and provides a URL that admins can share with ZDX users or other admins for view-only access. ZDX Snapshots are retained by Zscaler for 90 days.
+- **Zero Trust Exchange Agentic Operations:** Zero Trust Exchange Agentic Operations logs may include operational or audit data associated with supported ZDX and Analytics API MCP tool invocations.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zero-trust-branch-connector-licensing-and-fair-use","lastmod":"2025-06-10T10:59Z","nid":"1468116"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zero-trust-branch-connector-licensing-and-fair-use","lastmod":"2026-12-08T07:45Z","nid":"1468116"} -->
 ## Zero Trust Branch Connector Licensing and Fair Use
 
 - Source: https://help.zscaler.com/logs-fair-use/zero-trust-branch-connector-licensing-and-fair-use
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Licensing & Fair Use > Zero Trust Branch Connector Licensing and Fair Use
-- Last modified: 2025-06-10T10:59Z
+- Last modified: 2026-12-08T07:45Z
 - Summary: Information about Zero Trust Branch Connector licensing and fair use.
 
 Zero Trust Branch Connector is a Software as a Service (SaaS) that is licensed by the number of sites/locations being protected and the data usage of the protected devices/services for the subscription term. A device/server is defined as an endpoint such as a printer, camera, badge reader, RF scanners, IoT, IIoT, IoMT, server, virtual desktop instances, or other items that have a unique IP address, cannot be used with Zscaler Client Connector software, and are typically located in branch offices, campuses, and data center on-prem locations. If you have a Guest Wi-Fi subscription, all gigabyte (GB) usage and endpoints are excluded from the overall GB allowed from the site.
@@ -12374,20 +11699,20 @@ The usage of Zero Trust Browser is expected to be in accordance with the [Accept
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zia-china-premium-and-premium-plus-licensing-and-fair-use","lastmod":"2026-07-06T14:12Z","nid":"1538481"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zia-china-premium-and-premium-plus-licensing-and-fair-use","lastmod":"2026-12-08T07:44Z","nid":"1538481"} -->
 ## ZIA China Premium and Premium Plus Licensing and Fair Use
 
 - Source: https://help.zscaler.com/logs-fair-use/zia-china-premium-and-premium-plus-licensing-and-fair-use
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Licensing & Fair Use > ZIA China Premium and Premium Plus Licensing and Fair Use
-- Last modified: 2026-07-06T14:12Z
+- Last modified: 2026-12-08T07:44Z
 - Summary: Information about ZIA China Premium and Premium Plus Licensing and Fair Use.
 
 Zscaler Internet Access (ZIA) China Premium and ZIA China Premium Plus are Software as a Service (SaaS) products that are licensed according to the bandwidth purchased for the subscription term in an order. To learn more, see [Managing ZIA Use in China](https://help.zscaler.com/zia/managing-zia-use-china).
 
 ## ZIA China Premium
 
-For ZIA China Premium, *bandwidth* is defined as the amount of data that is transmitted over a network connection and processed by ZIA within a Premium data center operated by Zscaler in China. Bandwidth is calculated in Megabits per second (Mbps) using five-minute samples. Zscaler calculates bandwidth based on Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a data center in a calendar month are sorted, and the 95th percentile value is taken (P95 Accounting Method). This calculation is done separately for both the Tx and Rx values. The larger of the two is used as that data center's bandwidth usage. The P95 Accounting Method is calculated for each Premium data center accessed each month. The P95 Accounting Method bandwidth usage values from all Premium data centers are combined (summed) in order to compute the total bandwidth usage for that calendar month.
+For ZIA China Premium, *bandwidth* is defined as the amount of data that is transmitted over a network connection and processed by ZIA within a Premium Service Location operated by Zscaler in China. Bandwidth is calculated in Megabits per second (Mbps) using five-minute samples. Zscaler calculates bandwidth based on Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a service location in a calendar month are sorted, and the 95th percentile value is taken (P95 Accounting Method). This calculation is done separately for both the Tx and Rx values. The larger of the two is used as that service location's bandwidth usage. The P95 Accounting Method is calculated for each Premium Service Location accessed each month. The P95 Accounting Method bandwidth usage values from all Premium Service Locations are combined (summed) in order to compute the total bandwidth usage for that calendar month.
 
 You must remain within your purchased bandwidth for 95% of the time in any calendar month. By calculating monthly bandwidth usage at the 95th percentile, you can burst above your purchased bandwidth for up to 5% of the month without incurring additional charges. In a 30-day calendar month, this represents approximately 36 hours.
 
@@ -12413,7 +11738,7 @@ The usage of ZIA China Premium is expected to be in accordance with the [Accepta
 
 ## ZIA China Premium Plus
 
-For ZIA China Premium Plus, *bandwidth* is defined as the amount of data that is transmitted over a network connection and processed by ZIA within a Premium Plus data center operated by Zscaler in China. Bandwidth is calculated in Megabits per second (Mbps) using five-minute samples. Zscaler calculates bandwidth based on Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a data center in a calendar month are sorted, and the highest value is taken (Peak Accounting Method). This calculation is done separately for both the Tx and Rx values. The larger of the two is used as that data center's bandwidth usage. The Peak Accounting Method is calculated for each Premium Plus data center accessed each month. The Peak Accounting Method bandwidth usage values from all Premium Plus data centers are combined (summed) in order to compute the total bandwidth usage for that calendar month. The bursting limitations applicable to ZIA China Premium do not apply to ZIA China Premium Plus.
+For ZIA China Premium Plus, *bandwidth* is defined as the amount of data that is transmitted over a network connection and processed by ZIA within a Premium Plus Service Location operated by Zscaler in China. Bandwidth is calculated in Megabits per second (Mbps) using five-minute samples. Zscaler calculates bandwidth based on Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a service location in a calendar month are sorted, and the highest value is taken (Peak Accounting Method). This calculation is done separately for both the Tx and Rx values. The larger of the two is used as that service location's bandwidth usage. The Peak Accounting Method is calculated for each Premium Plus Service Location accessed each month. The Peak Accounting Method bandwidth usage values from all Premium Plus Service Locations are combined (summed) in order to compute the total bandwidth usage for that calendar month. The bursting limitations applicable to ZIA China Premium do not apply to ZIA China Premium Plus.
 
 Ensure that you order the correct amount of bandwidth. If you require additional bandwidth, contact Zscaler Sales or your Channel Partner. If you exceed your total purchased bandwidth, you shall promptly reduce your bandwidth usage until it is within the purchased bandwidth amount or place an order for additional bandwidth. Zscaler periodically reviews bandwidth usage to ensure license compliance.
 
@@ -12430,13 +11755,13 @@ The usage of ZIA China Premium Plus is expected to be in accordance with the [Ac
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zia-licensing-and-fair-use","lastmod":"2026-08-18T08:17Z","nid":"1390816"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zia-licensing-and-fair-use","lastmod":"2026-12-08T07:37Z","nid":"1390816"} -->
 ## ZIA Licensing and Fair Use
 
 - Source: https://help.zscaler.com/logs-fair-use/zia-licensing-and-fair-use
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Licensing & Fair Use > ZIA Licensing and Fair Use
-- Last modified: 2026-08-18T08:17Z
+- Last modified: 2026-12-08T07:37Z
 - Summary: Information about Zscaler Internet Access (ZIA) licensing and fair use.
 
 Zscaler Internet Access (ZIA) is a Software as a Service (SaaS) product that can be licensed in various ways. This article includes information on licensing types, license renewal process, and Zscaler’s Fair Use Policy.
@@ -12464,13 +11789,13 @@ The usage of ZIA is expected to be in accordance with the [Acceptable Use Policy
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zia-logs","lastmod":"2026-08-05T11:50Z","nid":"1391021"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zia-logs","lastmod":"2026-12-14T11:56Z","nid":"1391021"} -->
 ## ZIA Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zia-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > ZIA Logs
-- Last modified: 2026-08-05T11:50Z
+- Last modified: 2026-12-14T11:56Z
 - Summary: Information about Zscaler Internet Access (ZIA) logs.
 
 In order to provide the Zscaler Internet Access (ZIA) service, Zscaler has the right to process, use, reproduce, store, modify, and display the information from logs as defined in this article.
@@ -12483,25 +11808,26 @@ In order to provide the Zscaler Internet Access (ZIA) service, Zscaler has the r
 
 - **Data Loss Prevention (DLP):** The Data Loss Prevention (DLP) service (for any channel such as Inline, Endpoint, Email, API CASB, or Private Applications), logs also capture metadata for certain end user activities, such as copying to removable storage, copying to network shares, printing, sharing a file, and uploading a document. For the Email DLP service, logs include the senders, recipients, and subjects of emails.
 - **Nanolog Streaming Service (NSS):** Nanolog Streaming Service (NSS) allows you to stream the logs in real-time within your premises. Using NSS, these logs can also be sent to multiple systems, allowing the retention of the logs for any period.
-- **Gen AI Security:** Gen AI Security logs will also include classifications of end user prompts to generative AI applications. By default, end user prompts to supported generative AI applications are not captured in logs. They are captured in the logs only if your administrator enables this feature via the toggle in the Admin Portal.
+- **Gen AI Security:** Gen AI Security logs will also include classifications of end user prompts to generative AI applications. By default, end user prompts to supported generative AI applications are not captured in logs. They are captured in the logs only if your admin enables this feature via the toggle in the Zscaler Admin Console.
 - **IoT Advanced Security:** For the IoT Advanced Security service, unauthenticated, non-user-identifying web logs that are associated with the customer at the org level will be retained by Zscaler for a rolling period of three months during the term of subscription. When the subscription term ends or expires, these logs are deleted by Zscaler after the three month retention cycle. For the IoT Advanced Security service, the logs will be stored in the United States.
 - **Endpoint Context:** Endpoint Context service logs also capture telemetry about user devices. This telemetry may include software process level information of the device.
+- **Zero Trust Exchange Agentic Operations:** Zero Trust Exchange Agentic Operations logs may include operational or audit data associated with supported ZIA and Analytics API MCP tool invocations.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zpa-china-premium-service-licensing-and-fair-use","lastmod":"2026-07-06T14:13Z","nid":"1538465"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zpa-china-premium-service-licensing-and-fair-use","lastmod":"2026-12-02T07:58Z","nid":"1538465"} -->
 ## ZPA China Premium Service Licensing and Fair Use
 
 - Source: https://help.zscaler.com/logs-fair-use/zpa-china-premium-service-licensing-and-fair-use
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Licensing & Fair Use > ZPA China Premium Service Licensing and Fair Use
-- Last modified: 2026-07-06T14:13Z
+- Last modified: 2026-12-02T07:58Z
 - Summary: Information about ZPA China Premium Service Licensing and Fair Use.
 
 Zscaler Private Access (ZPA) China Premium is a Software as a Service (SaaS) product that is licensed according to the bandwidth purchased for the subscription term in an order. To learn more, see [Managing ZPA Use in China](https://help.zscaler.com/zpa/managing-zpa-use-china).
 
-For ZPA China Premium, *bandwidth* is defined as the amount of data that is transmitted over a network connection and processed by ZPA within a Premium Data Center operated by Zscaler in China. Bandwidth is calculated in Megabits per second (Mbps) using five-minute samples. Zscaler calculates bandwidth based on Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a data center in a calendar month are sorted, and the 95th percentile value is taken (P95 Accounting Method). This calculation is done separately for both the Tx and Rx values. The larger of the two is used as that data center's bandwidth usage. The P95 Accounting Method is calculated for each Premium Data Center accessed each month. The P95 Accounting Method bandwidth usage values from all Premium Data Centers are combined (summed) in order to compute the total bandwidth usage for that calendar month.
+For ZPA China Premium, *bandwidth* is defined as the amount of data that is transmitted over a network connection and processed by ZPA within a Premium Service Location operated by Zscaler in China. Bandwidth is calculated in Megabits per second (Mbps) using five-minute samples. Zscaler calculates bandwidth based on Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a service location in a calendar month are sorted, and the 95th percentile value is taken (P95 Accounting Method). This calculation is done separately for both the Tx and Rx values. The larger of the two is used as that service location's bandwidth usage. The P95 Accounting Method is calculated for each Premium Service Location accessed each month. The P95 Accounting Method bandwidth usage values from all Premium Service Locations are combined (summed) in order to compute the total bandwidth usage for that calendar month.
 
 You must remain within your purchased bandwidth for 95% of the time in any calendar month. By calculating monthly bandwidth usage at the 95th percentile, you can burst above your purchased bandwidth for up to 5% of the month without incurring additional charges. In a 30-day calendar month, this represents approximately 36 hours.
 
@@ -12528,13 +11854,13 @@ The usage of ZPA China Premium is expected to be in accordance with the [Accepta
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zpa-licensing-and-fair-use","lastmod":"2026-08-18T08:19Z","nid":"1390801"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zpa-licensing-and-fair-use","lastmod":"2026-12-08T07:39Z","nid":"1390801"} -->
 ## ZPA Licensing and Fair Use
 
 - Source: https://help.zscaler.com/logs-fair-use/zpa-licensing-and-fair-use
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Licensing & Fair Use > ZPA Licensing and Fair Use
-- Last modified: 2026-08-18T08:19Z
+- Last modified: 2026-12-08T07:39Z
 - Summary: Information about Zscaler Private Access (ZPA) licensing and fair use.
 
 Zscaler Private Access (ZPA) is a Software as a Service (SaaS) product that is licensed in various ways. This article includes information on licensing types, the license renewal process, and Zscaler’s Fair Use Policy.
@@ -12548,50 +11874,53 @@ Zscaler offers the following types of licenses:
 - ZPA Monthly Traffic: The total amount of traffic that is uploaded and downloaded via ZPA in a calendar month, measured in GB.
 - System: Each system is equivalent to an RDP, SSH, VNC or RealVNC target that enables Privileged Remote Access (PRA).
 - Workload: For subscriptions licensed per workload (instead of per GB of monthly traffic), including but not limited to Zscaler Workload Communications, a *workload* is defined as a unique domain name, an IP address, or a set of IP addresses. A workload can be virtual machines (VMs), virtual desktop infrastructure (VDI), serverless functions, and container-based resources deployed in your public cloud and data center environments.
+- Asset: A subscription license for an individual asset used with Autonomous App Shield. An *asset* is defined as a host, application, or domain in ZPA. Each asset includes an allocation of Shield Tokens (i.e., tokens) and scans. Additional tokens may be purchased separately.
 
-Browser Isolation (i.e., Zero Trust Browser, formerly Isolation) and Source IP Anchoring (SIPA) are subscribed per seat with a maximum aggregate amount of ZPA Monthly Traffic across all seats. ZPA B2B Federation is subscribed per seat.
+Zero Trust Browser (i.e., Browser Isolation, formerly Isolation) and Source IP Anchoring (SIPA) are subscribed per seat with a maximum aggregate amount of ZPA Monthly Traffic across all seats. ZPA B2B Federation is subscribed per seat.
 
 If you order ZPA China Premium Service, please see the additional disclosures at [ZPA China Premium Service Licensing and Fair Use](https://help.zscaler.com/logs-fair-use/zpa-china-premium-service-licensing-and-fair-use).
 
-Ensure that you order the correct number of seats, sites, workloads, or amount of monthly traffic. If you require additional seats, sites, workloads, or monthly traffic, contact Zscaler Sales or your Channel Partner. Zscaler periodically reviews the number of seats, sites, workloads, and amount of monthly traffic to ensure license compliance.
+Ensure that you order the correct number of seats, sites, workloads, assets, tokens, or amount of monthly traffic. If you require additional seats, sites, workloads, assets, tokens, or monthly traffic, contact Zscaler Sales or your Channel Partner. Zscaler periodically reviews the number of seats, sites, workloads, assets, tokens, and amount of monthly traffic to ensure license compliance.
 
 ## Fair Use Policy
 
-The usage of ZPA is expected to be in accordance with the [Acceptable Use Policy](https://help.zscaler.com/acceptable-use-policy). The Fair Use Policy for ZPA is the average monthly traffic across all seats purchased should be less than two times the cloud-wide average (currently 3 GB per seat per month) plus any additional bandwidth entitlement you have. Use of ZPA monthly traffic in excess of this Fair Use Policy requires a subscription for additional entitlements. Contact Zscaler Sales or your Channel Partner to discuss available options.
+The usage of ZPA is expected to be in accordance with the [Acceptable Use Policy](https://help.zscaler.com/acceptable-use-policy). The Fair Use Policy for ZPA is the average monthly traffic across all seats purchased should be less than two times the cloud-wide average (currently 3 GB per seat per month) plus any additional bandwidth entitlement you have. Use of ZPA monthly traffic in excess of this Fair Use Policy requires a subscription for additional entitlements. For Autonomous App Shield, usage of tokens and scans is metered in-product against your total entitlements across all licensed assets (4M tokens and 24 scans per year per asset). When these entitlements are exhausted, additional scans cannot be initiated until additional entitlements are purchased. Contact Zscaler Sales or your Channel Partner to discuss available options.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zpa-logs","lastmod":"2026-09-02T11:40Z","nid":"1390951"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zpa-logs","lastmod":"2026-12-15T09:35Z","nid":"1390951"} -->
 ## ZPA Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zpa-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > ZPA Logs
-- Last modified: 2026-09-02T11:40Z
+- Last modified: 2026-12-15T09:35Z
 - Summary: Information about Zscaler Private Access (ZPA) logs.
 
 In order to access the Zscaler Private Access (ZPA) service, Zscaler has the right to process, use, reproduce, store, modify, and display the information from logs. For ZPA, *logs* are defined as follows:
 
-- User Logs: Activity logs of authorized users who access your internal applications through ZPA. These logs capture end-user requests to Applications or information related to an end user's availability and connection to ZPA. To learn more, see [User Activity Log Fields](https://help.zscaler.com/zpa/user-activity-log-fields) and [User Status Log Fields](https://help.zscaler.com/zpa/user-status-log-fields).
-- App Connector Logs: Activity logs of the App Connector, which allow authorized users access to your internal applications through ZPA. These logs capture information on an App Connector's availability and connection to ZPA. To learn more, see [App Connector Status Log Fields](https://help.zscaler.com/zpa/connector-status-log-fields).
-- AppProtection Logs: Activity logs relating to the inspection of traffic destined to or from internal applications through ZPA.
-- API Discovery Logs: Activity logs (derived from AppProtection Logs) that capture information about discovered APIs within your environment and associated users of those APIs.
-- Audit Logs: Activity logs of configuration changes you made via the ZPA Admin Portal. To learn more, see [About Audit Logs](https://help.zscaler.com/zpa/about-audit-logs) and [Audit Log Fields](https://help.zscaler.com/zpa/about-audit-log-fields).
-- Privileged Session Recordings: Screen recordings of RDP, SSH, VNC systems by users accessed in Privileged Remote Access (PRA) configured with the Record Session Privileged Capability. To learn more, see [About Consoles Policy](https://help.zscaler.com/zpa/about-consoles-policy) and Viewing Recordings in [Accessing Privileged Sessions](https://help.zscaler.com/zpa/accessing-privileged-sessions).
-- Privileged Session Files: Files uploaded by users within PRA configured with a Portal Policy. To learn more, see [About Portals Policy](https://help.zscaler.com/zpa/about-portals-policy).
-- Zscaler Microsegmentation Agent Logs: Agent logs that include information such as hostname, operating system name, operating system version, network addresses, cloud environment details (i.e., Cloud Name, Cloud Account ID, Cloud Region, VPC/VNET details, Cloud Subnet details, user defined tags in cloud), traffic connection information and host resource telemetry (i.e., CPU, memory, file descriptor utilization).
+- **User Logs:** Activity logs of authorized users who access your internal applications through ZPA. These logs capture end-user requests to Applications or information related to an end user's availability and connection to ZPA. To learn more, see [User Activity Log Fields](https://help.zscaler.com/zpa/user-activity-log-fields) and [User Status Log Fields](https://help.zscaler.com/zpa/user-status-log-fields).
+- **App Connector and Private Service Edge Logs:** Activity logs of the App Connector and Private Service Edge, which allow authorized users access to your internal applications through ZPA. These logs capture information on an App Connector's or Private Service Edge's availability, operational health, and connection to ZPA. To learn more, see [App Connector Status Log Fields](https://help.zscaler.com/zpa/understanding-app-connector-status-log-fields) and [Private Service Edge Status Log Fields](https://help.zscaler.com/zpa/understanding-private-service-edge-status-log-fields).
+- **Appliance Status Logs:** Status logs of ZPA appliances that run App Connector and [variable:private-service-edge]] instances. These logs capture information on the appliance's availability, operational health, and connection to ZPA. These logs also capture the appliance’s network addresses and location (i.e., IP addresses, latitude and longitude, and country).
+- **AppProtection Logs:** Activity logs relating to the inspection of traffic destined to or from internal applications through ZPA.
+- **API Discovery Logs:** Activity logs (derived from AppProtection Logs) that capture information about discovered APIs within your environment and associated users of those APIs.
+- **Audit Logs:** Activity logs of configuration changes you made via the Zscaler Admin Console. To learn more, see [About Audit Logs](https://help.zscaler.com/zpa/about-audit-logs) and [Audit Log Fields](https://help.zscaler.com/zpa/about-audit-log-fields).
+- **Privileged Session Recordings:** Screen recordings of RDP, SSH, VNC systems by users accessed in Privileged Remote Access (PRA) configured with the Record Session Privileged Capability. To learn more, see [About Consoles Policy](https://help.zscaler.com/zpa/about-consoles-policy) and Viewing Recordings in [Accessing Privileged Sessions](https://help.zscaler.com/zpa/accessing-privileged-sessions).
+- **Privileged Session Files:** Files uploaded by users within PRA configured with a Portal Policy. To learn more, see [About Portals Policy](https://help.zscaler.com/zpa/about-portals-policy).
+- **Zscaler Microsegmentation Agent Logs:** Agent logs that include information such as hostname, operating system name, operating system version, network addresses, cloud environment details (i.e., Cloud Name, Cloud Account ID, Cloud Region, VPC/VNET details, Cloud Subnet details, user defined tags in cloud), traffic connection information and host resource telemetry (i.e., CPU, memory, file descriptor utilization).
+- **Zero Trust Exchange Agentic Operations:** Zero Trust Exchange Agentic Operations logs may include operational or audit data associated with supported ZPA and Analytics API MCP tool invocations.
 
 Logs do not include your internal system logs.
 
-Zscaler retains User Activity, User Status, AppProtection, and App Connector log information for a rolling period of at least 14 days during the subscription term. Zscaler retains audit log information for a rolling period of six months during the subscription term. If you subscribe to the Extended Retention feature, Zscaler retains User Activity, User Status, Inspection, and App Connector log information for a rolling period of six months during the subscription term. When the subscription term ends or expires, the logs are deleted by Zscaler according to the applicable retention cycles. You can also view your logs or stream logs in real-time using the [Log Streaming Service (LSS)](https://help.zscaler.com/zpa/about-log-streaming-service).
+Zscaler retains User Activity, User Status, AppProtection, App Connector, Private Service Edge, and Appliance Status log information for a rolling period of at least 14 days during the subscription term. Zscaler retains audit log information for a rolling period of six months during the subscription term. If you subscribe to the Extended Retention feature, Zscaler retains User Activity, User Status, Inspection, App Connector, Private Service Edge, and Appliance Status log information for a rolling period of six months during the subscription term. When the subscription term ends or expires, the logs are deleted by Zscaler according to the applicable retention cycles. You can also view your logs or stream logs in real-time using the [Log Streaming Service (LSS)](https://help.zscaler.com/zpa/about-log-streaming-service).
 
 During the deployment process, you can choose to have the logs stored in either the United States or the European Union.
 
 If you order the VPN Connectivity service, logs also include:
 
-- VPN Connector Logs: Activity logs of the VPN Connector, which allow authorized users access to your internal applications through ZPA VPN Connectivity. These logs capture information on a VPN Connector’s availability and connection to ZPA.
-- VPN Service Edge Logs: Activity logs of the VPN Service Edge which enables secure VPN tunnels from the user and from the VPN Connector and routes data from authorized users to internal destination applications.
+- **VPN Connector Logs:** Activity logs of the VPN Connector, which allow authorized users access to your internal applications through ZPA VPN Connectivity. These logs capture information on a VPN Connector’s availability and connection to ZPA.
+- **VPN Service Edge Logs:** Activity logs of the VPN Service Edge which enables secure VPN tunnels from the user and from the VPN Connector and routes data from authorized users to internal destination applications.
 
 If you configure the Session Recording for PRA, session recordings will be retained by Zscaler for a period of one year during the term of subscription. When the subscription term ends or expires, these logs are deleted by Zscaler. For the PRA Session Recording service, the session recordings will be encrypted and stored in the geographical region in which your tenant is located.
 
@@ -12668,14 +11997,14 @@ When the subscription term ends or expires, the logs are deleted by Zscaler acco
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-agentic-secops-licensing-and-fair-use","lastmod":"2026-10-02T10:38Z","nid":"1541024"} -->
-## Zscaler Agentic Security Operations Platform Licensing and Fair Use
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-agentic-soc-licensing-and-fair-use","lastmod":"2026-11-20T09:54Z","nid":"1547839"} -->
+## Zscaler Agentic SOC Licensing and Fair Use
 
-- Source: https://help.zscaler.com/logs-fair-use/zscaler-agentic-secops-licensing-and-fair-use
+- Source: https://help.zscaler.com/logs-fair-use/zscaler-agentic-soc-licensing-and-fair-use
 - Product: Logs & Fair Use
-- Path: Logs & Fair Use > Licensing & Fair Use > Zscaler Agentic Security Operations Platform Licensing and Fair Use
-- Last modified: 2026-10-02T10:38Z
-- Summary: Information about Zscaler Agentic Security Operations Platform Licensing and Fair Use.
+- Path: Logs & Fair Use > Licensing & Fair Use > Zscaler Agentic SOC Licensing and Fair Use
+- Last modified: 2026-11-20T09:54Z
+- Summary: Information about Zscaler Agentic SOC Licensing and Fair Use.
 
 Zscaler Agentic SOC is a Software as a Service (SaaS) product that is licensed according to the number of entities purchased for the subscription term in an order. An *entity* is defined as a unique identity, endpoint, or cloud resource. The number of entities required is determined by counting the total number of entities processed and stored in Agentic SOC.
 
@@ -12683,39 +12012,40 @@ Ensure that you order the correct number of entities. If you require additional 
 
 ## Fair Use Policy
 
-The usage of Agentic Security Operations Platform is expected to be in accordance with the [Acceptable Use Policy](https://help.zscaler.com/product-usage-terms/acceptable-use-policy). The Fair Use Policy for Agentic SOC is:
+The usage of Agentic Security Operations Platform (Agentic SecOps Platform) is expected to be in accordance with the [Acceptable Use Policy](https://help.zscaler.com/product-usage-terms/acceptable-use-policy). The Fair Use Policy for Agentic SOC is:
 
 - The average data processing (uncompressed) is expected to be no more than 10MB per entity on a daily basis.
 - The average number of daily queries per account is expected to be no more than 8,000 queries per day.
+- The average AI token consumption is expected to be no more than 50K tokens per entity on an annual basis.
 
 If your usage exceeds the acceptable amount, contact Zscaler Sales or your Channel Partner to discuss available options.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-agentic-secops-logs","lastmod":"2026-10-02T10:45Z","nid":"1541023"} -->
-## Zscaler Agentic Security Operations Platform Logs
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-agentic-soc-logs","lastmod":"2026-11-23T10:58Z","nid":"1547838"} -->
+## Zscaler Agentic SOC Logs
 
-- Source: https://help.zscaler.com/logs-fair-use/zscaler-agentic-secops-logs
+- Source: https://help.zscaler.com/logs-fair-use/zscaler-agentic-soc-logs
 - Product: Logs & Fair Use
-- Path: Logs & Fair Use > Logs & Data > Zscaler Agentic Security Operations Platform Logs
-- Last modified: 2026-10-02T10:45Z
-- Summary: Information about Zscaler Agentic Security Operations Platform Logs.
+- Path: Logs & Fair Use > Logs & Data > Zscaler Agentic SOC Logs
+- Last modified: 2026-11-23T10:58Z
+- Summary: Information about Zscaler Agentic SOC Logs.
 
-In order to provide the Zscaler Agentic Security Operations Platform and the Agentic SOC service, Zscaler has the right to process, use, reproduce, store, modify, and display the information from logs as defined in this article.
+In order to provide the Zscaler Agentic Security Operations Platform (Agentic SecOps Platform) and the Agentic SOC service, Zscaler has the right to process, use, reproduce, store, modify, and display the information from logs as defined in this article.
 
-- **Definition:** For the Agentic Security Operations Platform and its component products, including Agentic SOC, *logs* are defined as the configuration and transaction data collected for actions performed by users authorized by you who are using an Agentic Security Operations Platform product. For the Agentic SOC service, this includes duplicates of applicable Zscaler SaaS product logs, such as Zscaler Internet Access (ZIA) or Zscaler Private Access (ZPA), that Zscaler uses to identify suspicious and potentially malicious threat patterns for you. Some Agentic Security Operations Platform products define *logs*differently. These differences will be listed below.
-- **Retention:** Depending on your subscription, Zscaler retains Agentic Security Operations Platform and Agentic SOC logs for a rolling period of up to six months during your subscription term. When the subscription term ends or expires, the logs are deleted by Zscaler according to applicable retention cycles. Retention for individual products may differ and are listed below.
+- **Definition:** For the Agentic SecOps Platform and its component products, including Agentic SOC, *logs* are defined as the configuration and transaction data collected for actions performed by users authorized by you who are using an Agentic SecOps Platform product. For the Agentic SOC service, this includes duplicates of applicable Zscaler SaaS product logs, such as Zscaler Internet Access (ZIA) or Zscaler Private Access (ZPA), that Zscaler uses to identify suspicious and potentially malicious threat patterns for you. Some Agentic SecOps Platform products define *logs*differently. These differences will be listed below.
+- **Retention:** Depending on your subscription, Zscaler retains Agentic SecOps Platform and Agentic SOC logs for a rolling period of up to six months during your subscription term. When the subscription term ends or expires, the logs are deleted by Zscaler according to applicable retention cycles. Retention for individual products may differ and are listed below.
 - **Storage Location:** During the deployment process, you can choose to have the logs stored in either the United States or the European Union. Storage locations for individual products may differ and are listed below.
 
 ## Platform-Specific Information
 
 - **Mapping Copilot:** For the Mapping Copilot feature, prompts and responses are stored by Zscaler for 90 days as part of the session history. Mapping Copilot is not trained using any customer data.
-- **Configuration Audit Logs:** Configuration Audit Logs are available in the Agentic SecOps Platform Admin Portal and by subscribing to export to S3/GCP on an hourly basis. Audit logs are retained on the platform for 180 days with the preceding 90 days available in the Admin Portal.
+- **Configuration Audit Logs:** Configuration Audit Logs are available in the Agentic SecOps Platform Admin Portal and by subscribing to export to Amazon S3 or Google Cloud Platform (GCP) on an hourly basis. Audit logs are retained on the platform for 180 days with the preceding 90 days available in the Admin Portal.
+- **Entity Data:** Information related to entities is retained for the duration of your subscription. When the subscription term ends or expires, this data is deleted within 45 days.
+- **Agentic Historical Investigation Widgets:** User prompts and conversation metadata are stored by Zscaler for 90 days. The agent is not trained using any customer data.
 
 ## Feature-Specific information
-
-###### Agentic SOC:
 
 - **Incident:** For incidents identified by Agentic SOC, the information related to such incidents is stored by Zscaler for one year.
 - **Comments:** For the Comments feature, your comments are stored by Zscaler for up to one year, as long as the related incident remains on the platform.
@@ -12838,13 +12168,13 @@ The usage of Zscaler AI Guard is expected to be in accordance with the [Acceptab
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-ai-guard-logs","lastmod":"2026-01-27T09:43Z","nid":"1533919"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-ai-guard-logs","lastmod":"2026-12-10T08:26Z","nid":"1533919"} -->
 ## Zscaler AI Guard Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zscaler-ai-guard-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > Zscaler AI Guard Logs
-- Last modified: 2026-01-27T09:43Z
+- Last modified: 2026-12-10T08:26Z
 - Summary: Information about Zscaler AI Guard Logs policy.
 
 By using the Zscaler AI Guard Service, you grant Zscaler the right to process, use, reproduce, store, modify and display information from logs.
@@ -12855,7 +12185,7 @@ Zscaler collects and stores metadata such as application name, policy triggered,
 
 You have the option to encrypt the prompts and prompt responses using your organization’s encryption key.
 
-Logs are stored for a period of 90 days. When your subscription term ends or expires, the logs are deleted by Zscaler according to the applicable retention cycles.
+Logs are stored for a period of 30 days. When your subscription term ends or expires, the logs are deleted by Zscaler according to the applicable retention cycles.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -12994,6 +12324,32 @@ During the deployment process, you can choose to have the logs stored in either 
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-business-continuity-licensing-and-fair-use","lastmod":"2026-12-23T09:30Z","nid":"1547895"} -->
+## Zscaler Business Continuity Cloud Licensing and Fair Use
+
+- Source: https://help.zscaler.com/logs-fair-use/zscaler-business-continuity-licensing-and-fair-use
+- Product: Logs & Fair Use
+- Path: Logs & Fair Use > Licensing & Fair Use > Zscaler Business Continuity Cloud Licensing and Fair Use
+- Last modified: 2026-12-23T09:30Z
+- Summary: Information about Zscaler Business Continuity Cloud Licensing and Fair Use.
+
+The Zscaler Business Continuity Cloud is a service that provides dedicated Zscaler Internet Access (ZIA) and Zscaler Private Access (ZPA) service capacity per customer in specific service locations. Business Continuity is designed to be utilized during a critical event, i.e., a *Business Continuity Event*, wherein the public cloud experiences severe cloud-wide or regional disruptions.
+
+Business Continuity is licensed according to the number of users and the amount of bandwidth purchased for the subscription term in an order. For Business Continuity, *bandwidth* is defined as the amount of data that is transmitted over a network connection to or from a service location. Bandwidth is calculated in Megabits per second (Mbps) using five-minute average samples. Zscaler calculates bandwidth based on the aggregate of Received (Rx) and Transmitted (Tx) Mbps. All five-minute samples from a location in a calendar month are sorted, and the 95th percentile value is taken (P95 Accounting Method).
+
+Ensure that you order the correct amount of bandwidth. If you require additional bandwidth, contact Zscaler Sales or your Channel Partner. Zscaler monitors and periodically reviews bandwidth usage to ensure license compliance.
+
+When calculating bandwidth consumption, in addition to internal tools, Zscaler may use reports from 3rd-party network and internet service providers.
+
+## Fair Use Policy
+
+The usage of Business Continuity Cloud is expected to be in accordance with the [Acceptable Use Policy](https://help.zscaler.com/product-usage-terms/acceptable-use-policy). During a Business Continuity Event, the entire provisioned ZIA and ZPA capacity is available. Outside a Business Continuity Event, limited traffic is allowed to ensure system readiness. Peak traffic bandwidth, measured via the P95 Accounting Method, must remain below 10% of provisioned ZIA and ZPA Service Capacity per location.
+
+Use of Business Continuity in excess of this Fair Use Policy may result in degraded performance. Zscaler will employ commercially reasonable efforts to align its capacity planning with your projected requirements. If additional capacity is needed during a subscription term, contact Zscaler Sales or your Channel Partner. Capacity increases are subject to Zscaler’s standard deployment schedules.
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-business-insights-licensing-and-fair-use","lastmod":"2025-06-09T14:22Z","nid":"1456521"} -->
 ## Zscaler Business Insights Licensing and Fair Use
 
@@ -13099,13 +12455,13 @@ During the deployment process, you can choose to have the logs stored in either 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-client-connector-logs","lastmod":"2025-12-15T16:31Z","nid":"1391061"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-client-connector-logs","lastmod":"2026-12-02T07:56Z","nid":"1391061"} -->
 ## Zscaler Client Connector Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zscaler-client-connector-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > Zscaler Client Connector Logs
-- Last modified: 2025-12-15T16:31Z
+- Last modified: 2026-12-02T07:56Z
 - Summary: Information about Zscaler Client Connector logs.
 
 In order to provide the Zscaler Client Connector service, Zscaler has the right to process, use, reproduce, store, modify, and display the information from logs as defined in this article.
@@ -13114,7 +12470,7 @@ For Zscaler Client Connector, *logs* are defined as Packet Capture Logs, Client 
 
 - Packet Capture Logs: Packet capture logs of your transactions. You can globally enable or disable the packet capture. You have unlimited access to these logs and can delete them from a laptop, desktop, or personal mobile device.
 - Client Connector Logs: Client Connector logs capture information about the Zscaler Client Connector application and its usage on a given device. Log verbosity is configurable. Log information includes user interactions with the UI, for example, enabling and disabling services.
-- Tunnel Logs: Logs the status, operation, and errors related to tunneling. These logs include information about which data centers the client is connecting to, profile and policy downloads, and requests for specific domains or websites.
+- Tunnel Logs: Logs the status, operation, and errors related to tunneling. These logs include information about which service locations the client is connecting to, profile and policy downloads, and requests for specific domains or websites.
 
 To enhance support for you and improve system performance analysis, logs might also contain local performance and diagnostic metrics, including technical and operational metrics related to agents, devices, and authentication (referred to as *Zscaler Client Connector Telemetry*). If your log tenant is located in the European Union, you can enable Zscaler Client Connector Telemetry from the settings page within the Zscaler Client Connector Portal. Zscaler Client Connector Telemetry is enabled by default for all others with the option to opt-out within the same settings page described earlier. To learn more, see [Configuring Zscaler Client Connector App Profiles.](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles)
 
@@ -13185,49 +12541,49 @@ During the deployment process, you can choose to have your logs stored in the Un
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-endpoint-ai-licensing-and-fair-use","lastmod":"2026-09-22T11:08Z","nid":"1546007"} -->
-## Zscaler Endpoint AI Security Licensing and Fair Use
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-endpoint-ai-licensing-and-fair-use","lastmod":"2026-11-12T08:23Z","nid":"1546007"} -->
+## Zscaler Endpoint AI Security Security Licensing and Fair Use
 
 - Source: https://help.zscaler.com/logs-fair-use/zscaler-endpoint-ai-licensing-and-fair-use
 - Product: Logs & Fair Use
-- Path: Logs & Fair Use > Licensing & Fair Use > Zscaler Endpoint AI Security Licensing and Fair Use
-- Last modified: 2026-09-22T11:08Z
-- Summary: Information about Zscaler Endpoint AI Security Licensing and Fair Use.
+- Path: Logs & Fair Use > Licensing & Fair Use > Zscaler Endpoint AI Security Security Licensing and Fair Use
+- Last modified: 2026-11-12T08:23Z
+- Summary: Information about Zscaler Endpoint AI Security Security Licensing and Fair Use.
 
-Zscaler Endpoint AI Security is a Software as a Service (SaaS) product that is licensed according to the number of protected endpoints purchased for the subscription term in an order. A *protected endpoint* is a host machine on which the Endpoint AI Security module is installed and running, whether deployed through Zscaler Client Connector or as a standalone installation.
+Zscaler Endpoint AI Security Security is a Software as a Service (SaaS) product that is licensed according to the number of protected endpoints purchased for the subscription term in an order. A *protected endpoint* is a host machine on which the Endpoint AI Security Security module is installed and running, whether deployed through Zscaler Client Connector or as a standalone installation.
 
 Ensure that you order the correct number of protected endpoints for your environment. If you require additional protected endpoints, contact Zscaler Sales or your Channel Partner. Zscaler periodically reviews the number of protected endpoints in your environment to ensure license compliance.
 
-The usage of Endpoint AI Security is expected to be in accordance with the [Acceptable Use Policy](https://help.zscaler.com/legal/acceptable-use-policy).
+The usage of Endpoint AI Security Security is expected to be in accordance with the [Acceptable Use Policy](https://help.zscaler.com/legal/acceptable-use-policy).
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-endpoint-ai-logs","lastmod":"2026-09-22T11:10Z","nid":"1546006"} -->
-## Zscaler Endpoint AI Security Logs
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-endpoint-ai-logs","lastmod":"2026-11-12T08:23Z","nid":"1546006"} -->
+## Zscaler Endpoint AI Security Security Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zscaler-endpoint-ai-logs
 - Product: Logs & Fair Use
-- Path: Logs & Fair Use > Logs & Data > Zscaler Endpoint AI Security Logs
-- Last modified: 2026-09-22T11:10Z
-- Summary: Information about Zscaler Endpoint AI Security Logs.
+- Path: Logs & Fair Use > Logs & Data > Zscaler Endpoint AI Security Security Logs
+- Last modified: 2026-11-12T08:23Z
+- Summary: Information about Zscaler Endpoint AI Security Security Logs.
 
-In order to provide the Zscaler Endpoint AI Security service, you grant Zscaler the right to process, use, reproduce, store, modify and display information from logs as defined in this article.
+In order to provide the Zscaler Endpoint AI Security Security service, you grant Zscaler the right to process, use, reproduce, store, modify and display information from logs as defined in this article.
 
-- **Definition:** For Endpoint AI Security, *logs* are defined as metadata and telemetry generated by AI-driven activity on managed endpoints, policy decisions, asset inventory (applications, packages, AI agent assets) and content such as user prompts and tool inputs/outputs. You may opt out of prompt and tool input/output capture. If you opt out, Zscaler will still log which tools were called, but not the prompts sent to each tool or the responses returned. Opting out of prompt and response capture may reduce the effectiveness of threat detection and security investigations.
+- **Definition:** For Endpoint AI Security Security, *logs* are defined as metadata and telemetry generated by AI-driven activity on managed endpoints, policy decisions, asset inventory (applications, packages, AI agent assets) and content such as user prompts and tool inputs/outputs. You may opt out of prompt and tool input/output capture. If you opt out, Zscaler will still log which tools were called, but not the prompts sent to each tool or the responses returned. Opting out of prompt and response capture may reduce the effectiveness of threat detection and security investigations.
 - **Retention:** Zscaler retains the logs on a rolling period of at least 90 days during your subscription term. When your subscription term ends or expires, the logs are deleted by Zscaler according to applicable retention cycles. You may submit a request to Zscaler Support for manual deletion.
 - **Storage Location:** During the deployment process, you can choose to have the logs stored in the United States, the European Union, or Singapore.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-experience-center-logs","lastmod":"2026-07-30T13:11Z","nid":"1541815"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-experience-center-logs","lastmod":"2026-11-20T15:26Z","nid":"1541815"} -->
 ## Zscaler Experience Center Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zscaler-experience-center-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > Zscaler Experience Center Logs
-- Last modified: 2026-07-30T13:11Z
+- Last modified: 2026-11-20T15:26Z
 - Summary: Information about Zscaler Experience Center Logs.
 
 By accessing Zscaler Experience Center, you provide Zscaler the right to process, use, reproduce, store, modify, and display the information from logs. For Experience Center, *logs* are defined as follows:
@@ -13235,23 +12591,88 @@ By accessing Zscaler Experience Center, you provide Zscaler the right to process
 - **Definition:** Records of administrative access and usage within Experience Center.
 - **Retention:** Zscaler retains Logs information for a rolling period of 14 days. When the term ends or expires, the logs are deleted by Zscaler according to the applicable retention period.
 - **Storage:** Logs are stored in the European Union for EU customers or in the United States for other customers.
+
+## Feature-Specific Information
+
+For the Agentic Onboarding feature, logs also include the onboarding inputs you upload or enter and conversations with the onboarding agent. Zscaler retains onboarding inputs and conversations for a rolling period of 90 days. Agentic Onboarding logs are stored in the United States.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-health360-logs","lastmod":"2026-08-10T11:11Z","nid":"1538480"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-exposure-management-licensing-and-fair-use","lastmod":"2026-11-20T11:51Z","nid":"1547842"} -->
+## Zscaler Exposure Management Licensing and Fair Use
+
+- Source: https://help.zscaler.com/logs-fair-use/zscaler-exposure-management-licensing-and-fair-use
+- Product: Logs & Fair Use
+- Path: Logs & Fair Use > Licensing & Fair Use > Zscaler Exposure Management Licensing and Fair Use
+- Last modified: 2026-11-20T11:51Z
+- Summary: Information about Zscaler Exposure Management Licensing and Fair Use.
+
+Zscaler Exposure Management is a Software as a Service (SaaS) product that is licensed according to the number of entities purchased for the subscription term in an order. An *entity* is defined as a unique identity, endpoint, or cloud resource. The number of entities required is determined by counting the total number of entities processed and stored in Exposure Management.
+
+Ensure that you order the correct number of entities. If you require additional entities during a subscription term, contact Zscaler Sales or your Channel Partner. Zscaler periodically reviews the number of entities to ensure license compliance.
+
+## Fair Use Policy
+
+The usage of Exposure Management is expected to be in accordance with the [Acceptable Use Policy](https://help.zscaler.com/product-usage-terms/acceptable-use-policy). The Fair Use Policy for Exposure Management is:
+
+- The average data processing (uncompressed) is expected to be no more than 3MB per entity on a daily basis.
+- The average number of daily queries per account is expected to be no more than 4,000 queries per day.
+- The average AI token consumption is expected to be no more than 20K tokens per entity on an annual basis.
+
+If your usage exceeds the acceptable amount, contact Zscaler Sales or your Channel Partner to discuss available options.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-exposure-management-logs","lastmod":"2026-11-20T11:45Z","nid":"1547237"} -->
+## Zscaler Exposure Management Logs
+
+- Source: https://help.zscaler.com/logs-fair-use/zscaler-exposure-management-logs
+- Product: Logs & Fair Use
+- Path: Logs & Fair Use > Logs & Data > Zscaler Exposure Management Logs
+- Last modified: 2026-11-20T11:45Z
+- Summary: Information about Zscaler Exposure Management Logs.
+
+In order to provide the Zscaler Agentic Security Operations Platform and the Zscaler Exposure Management service, Zscaler has the right to process, use, reproduce, store, modify, and display the information from logs as defined in this article. Exposure Management includes Unified Vulnerability Management (UVM), Asset Exposure Management (AEM), External Attack Surface Management (EASM), and Identity Protection.
+
+- **Definition:** For Exposure Management, *logs* are defined as the configuration and transaction data collected for actions performed by users authorized by you who are acting within the applicable Exposure Management SaaS application.
+- **Retention:** Retention periods vary by feature and subscription, as set out in the Feature-specific information section below. Logs are retained for a rolling period of up to 180 days. When the subscription term ends or expires, the logs are deleted by Zscaler according to applicable retention cycles. Retention for individual products or features may differ and are listed below.
+- **Storage Location:** During the deployment process, you can choose to have Exposure Management logs stored in either the United States or the European Union.
+
+## Platform-Specific Information
+
+- **Mapping Copilot**: Prompts and responses are stored for 90 days as part of the session history. Mapping Copilot is not trained using any customer data.
+- **Configuration Audit Logs:** Configuration audit logs are available on the platform and by subscribing to export to S3/GCP on an hourly basis. Audit logs are retained on the platform for 180 days with the preceding 90 days available in the Admin Portal.
+- **Entity Data:** Information related to entities is retained for the duration of your subscription. When the subscription term ends or expires, the data is deleted within 45 days.
+- **Agentic Historical Investigation Widgets:** User prompts and conversation metadata are stored for 90 days. The agent is not trained using any customer data.
+
+## Feature-Specific Information
+
+- **Remediation ZAgent:** Prompts and responses are stored for 90 days as part of the session history. The Remediation ZAgent is not trained using any customer data.
+- **External Attack Surface Management (EASM):** For EASM, *logs* consist of public internet-facing assets that are discovered and scanned by Zscaler to identify and analyze potential external attack surfaces. These assets include: Logs are retained for a rolling period of 14 days during the term of the subscription. When the subscription term ends or expires, the logs are deleted by Zscaler after the 14-day retention cycle or earlier upon request. EASM logs are stored in the United States.
+  - Domains
+  - Hosts
+  - Web pages
+  - SSL/TLS certificates
+  - IP addresses
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-health360-logs","lastmod":"2026-10-31T09:46Z","nid":"1538480"} -->
 ## Zscaler Health360 Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zscaler-health360-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > Zscaler Health360 Logs
-- Last modified: 2026-08-10T11:11Z
+- Last modified: 2026-10-31T09:46Z
 - Summary: Information about Zscaler Health360 Logs.
 
 By accessing Zscaler Health360, you provide Zscaler the right to process, use, reproduce, store, modify, and display the information from logs. For Health360, *logs* are defined as follows:
 
 - **Definition:** Product usage data, policy and configuration data, and product health data that are processed to generate insights regarding your use of Zscaler products.
-- **Retention:** Zscaler retains general product insights data for a rolling period of 30 days and executive insights data for a rolling period of 12 months during the subscription term. When the subscription term ends or expires, the logs are deleted by Zscaler according to the applicable retention period.
+- **Retention:** Zscaler retains general product insights data for a rolling period of 30 days, aggregated trend data (such as historical license utilization and adoption trends) for a rolling period of up to 180 days, and executive insights data for a rolling period of 12 months during the subscription term. When the subscription term ends or expires, the logs are deleted by Zscaler according to the applicable retention period.
 - **Storage:** Health360 Logs are stored in the European Union.
 <!-- /ZS-ARTICLE -->
 
@@ -13295,7 +12716,7 @@ If your usage exceeds the acceptable amount, contact Zscaler Sales or your Chann
 
 In order to provide the Zscaler Identity Protection service, Zscaler has the right to process, use, reproduce, store, modify, and display the information from logs as defined in this article. For Identity Protection, *logs* are defined as the configuration and transaction data collected for actions performed by users authorized by you who are acting within the Identity Protection SaaS application.
 
-When Identity Protection is enabled, data is queried from your identity provider. The data and processed analytics are stored on the Security Operations Platform. This data is retained in the SecOps Platform for a rolling period of 12 months during the term of subscription. When the subscription term ends or expires, Zscaler deletes this data within 30 days.
+When Identity Protection is enabled, data is queried from your identity provider. The data and processed analytics are stored on the Agentic Security Operations Platform. This data is retained in the SecOps Platform for a rolling period of 12 months during the term of subscription. When the subscription term ends or expires, Zscaler deletes this data within 30 days.
 
 Zscaler retains the logs on a rolling period of up to 180 days during your subscription term. When the subscription term ends or expires, the logs are deleted by Zscaler according to applicable retention cycles.
 
@@ -13717,13 +13138,13 @@ During the deployment process, you can choose to have the logs stored in either 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-zero-trust-gateway-licensing-and-fair-use","lastmod":"2025-11-19T13:12Z","nid":"1529021"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-zero-trust-gateway-licensing-and-fair-use","lastmod":"2026-10-06T08:41Z","nid":"1529021"} -->
 ## Zscaler Zero Trust Gateway Licensing and Fair Use
 
 - Source: https://help.zscaler.com/logs-fair-use/zscaler-zero-trust-gateway-licensing-and-fair-use
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Licensing & Fair Use > Zscaler Zero Trust Gateway Licensing and Fair Use
-- Last modified: 2025-11-19T13:12Z
+- Last modified: 2026-10-06T08:41Z
 - Summary: Information about Zscaler Zero Trust Gateway Licensing and Fair Use.
 
 Zscaler Zero Trust Gateway is a Software as a Service (SaaS) product that is licensed in various ways. This article includes information on licensing types, the license renewal process, and Zscaler’s Fair Use Policy.
@@ -13742,13 +13163,13 @@ The usage of Zero Trust Gateway is expected to be in accordance with the [Accept
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-zero-trust-gateway-logs","lastmod":"2025-04-29T09:16Z","nid":"1529022"} -->
+<!-- ZS-ARTICLE {"url":"/logs-fair-use/zscaler-zero-trust-gateway-logs","lastmod":"2026-10-06T08:32Z","nid":"1529022"} -->
 ## Zscaler Zero Trust Gateway Logs
 
 - Source: https://help.zscaler.com/logs-fair-use/zscaler-zero-trust-gateway-logs
 - Product: Logs & Fair Use
 - Path: Logs & Fair Use > Logs & Data > Zscaler Zero Trust Gateway Logs
-- Last modified: 2025-04-29T09:16Z
+- Last modified: 2026-10-06T08:32Z
 - Summary: Information about Zscaler Zero Trust Gateway Logs.
 
 Zscaler Zero Trust Gateway logs are defined as Session Logs, Tunnel Logs, DNS Logs, and Audit Logs. To learn more, see [About Insights Logs](https://help.zscaler.com/cloud-branch-connector/about-insights-logs).
@@ -14670,20 +14091,20 @@ To update the background color:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/multi-tenant-portal/viewing-tenant-details","lastmod":"2026-07-29T09:10Z","nid":"1540742"} -->
+<!-- ZS-ARTICLE {"url":"/multi-tenant-portal/viewing-tenant-details","lastmod":"2026-12-23T23:49Z","nid":"1540742"} -->
 ## Viewing Tenant Details
 
 - Source: https://help.zscaler.com/multi-tenant-portal/viewing-tenant-details
 - Product: Multi-Tenant Portal
 - Path: Multi-Tenant Portal Help > Tenant Management > Viewing Tenant Details
-- Last modified: 2026-07-29T09:10Z
+- Last modified: 2026-12-23T23:49Z
 - Summary: Information on viewing the tenant account details of a customer in the Zscaler Multi-Tenant Portal for partners.
 
 The Tenant Details page shows the account and configuration details of a tenant. This information is view-only and cannot be modified within the Zscaler Multi-Tenant Portal for partners. If you want to make changes to your configurations, contact Zscaler Support.
 
 To view each tenant's account and configuration details:
 
-1. Go to **Tenants**.
+1. In the lleft-side naviagtion, go to **Tenants**.
 2. From the **Tenant Name** column, click the tenant name for which you want to open the **Tenant Details** page. See image.
 3. On the **Tenant Details** page, you can view the following information about your tenant's account: General Account Information; List of Subscriptions; Technical Information; Special Settings; Activation Details; Contact Information; Executive Insights
 
@@ -14692,7 +14113,7 @@ To view each tenant's account and configuration details:
 - The name of the tenant account.
 - **Organization ID:** The tenant organization ID.
 - The status of the tenant account.
-- **View On**: Hover over to access the ZIA Admin Portal of the tenant account. You can also access other admin portals (i.e., Zscaler Digital Experience (ZDX), Zscaler Cloud Connector, etc.) if the tenant is provisioned on them.
+- **View On**: Hover over to access the Zscaler Admin Console of the tenant account. You can also access other admin portals (i.e., Digital Experience (ZDX), Zscaler Cloud Connector, etc.) if the tenant is provisioned on them.
 - **Primary Account Owner**: The owner of the tenant account.
 - **Geographical Region**: The geographical region of the tenant.
 - **Number of Employees**: The number of employees in the tenant organization.
@@ -14737,17 +14158,17 @@ See image.
 - **Block outbound suspected spam messages**: Indicates whether blocking outbound suspected spam messages is enabled or disabled.
 - **Apply location mapping to Global Auth Bypass Traffic**: If enabled, indicates that the Zscaler service marks traffic destined to Global Auth Bypass destinations as the Location.
 - **Disable Default Sandbox Rule**: If enabled, indicates that the default Sandbox rules are disabled.
-- **Enable Internal IP Features (Sublocations and Surrogate IP)**: If enabled, allows for additional internal IP features in the admin portals.
+- **Enable Internal IP Features (Sublocations and Surrogate IP)**: If enabled, it allows for additional internal IP features in the admin portals.
 - **Sandbox Unique Files Analyzed Daily Limit**: The daily file limit for sandbox analysis.
 - **Sandbox API File Submission Daily Limit**: The daily API file limit for sandbox analysis.
-- **Self-service GRE and IP Provisioning**: If enabled, allows the tenant to provision GRE or IP addresses in the ZIA Admin Portal.
-- **Self-provisioned IP Limit**: Indicates the self-provisioning IP limit in the ZIA Admin Portal. The limit is 100, 1,000, 10K, or 100K.
-- **Custom URL Category Limit**: Indicates the number of URL categories that can be configured in the ZIA Admin Portal. It can be either 56 or 256.
+- **Self-service GRE and IP Provisioning**: If enabled, allows the tenant to provision GRE or IP addresses in the Zscaler Admin Console.
+- **Self-provisioned IP Limit**: Indicates the self-provisioning IP limit in the Zscaler Admin Console. The limit is 100, 1,000, 10K, or 100K.
+- **Custom URL Category Limit**: Indicates the number of URL categories that can be configured in the Zscaler Admin Console. It can be either 56 or 256.
 - **Mobile Admin Service**: Indicates the mobile admin URL for a specific cloud, if configured.
-- **DC Exclusion**: If enabled, restricts customer data forwarding to all data centers (DCs) within the country.
-- **DC Exclusion for Traffic Forwarding**: When enabled, it shows the Traffic Forwarding Method option for DC Exclusion in the ZIA Admin Portal (Administration > Resources > DC Exclusion > Traffic Forwarding Method).
-- **ZPA Tenant**: Indicates if the Zscaler Private Access (ZPA) tenant ID is mapped to the ZIA tenant ID.
-- **Custom File Type Limit**: Indicates the number of custom file types that can be created for file type policies in the ZIA Admin Portal. It can either be 512, 1,024, or 2,048. The default value is blank.
+- **Service Location Exclusion**: If enabled, restricts customer data forwarding to all service locations within the country.
+- **Service Location for Traffic Forwarding**: When enabled, it shows the **Traffic Forwarding Method** option for Service Location Exclusion in the Zscaler Admin Console. To learn more, see [Excluding a Service Location Based on Traffic Forwarding Method](https://help.zscaler.com/zia/excluding-data-center-based-traffic-forwarding-method).
+- **ZPA Tenant**: Indicates if the Private Access (ZPA) tenant ID is mapped to the ZIA tenant ID.
+- **Custom File Type Limit**: Indicates the number of custom file types that can be created for file type policies in the Zscaler Admin Console. It can either be 512, 1,024, or 2,048. The default value is blank.
 - **IPSec Certificate Common Name (CN)**: Click **View**to see all the IPSec certificate CNs and their descriptions.
 - **Static IP Addresses**: Click **View**to see the static IP addresses of the tenant.
 
@@ -14764,7 +14185,7 @@ See image.
 
 [Image: Tenant's technical information]
 
-- **Bypass Authentication for special user agent**: Indicates bypass of authentication for special users who have configured policies for unauthenticated traffic from the ZIA Admin Portal.
+- **Bypass Authentication for special user agent**: Indicates bypass of authentication for special users who have configured policies for unauthenticated traffic from the Zscaler Admin Console.
 - **Bypass Safe Browser Control**: Indicates bypass of Browser Control policies for the tenant.
 - **Nanolog cluster to forward logs from Virtual Service Edge**: This field shows where the tenant's Virtual Service Edge (Virtual ZEN (VZEN)) logs are directed and saved.
 - **NSS Subscriptions Multiplier**: This field shows the number of NSS for a tenant. For example, if set to 8, the customer can configure 8 different NSS of each type.
@@ -14782,35 +14203,35 @@ See image.
 - **EC API Key Status**: Indicates access to use the public EC API keys.
 - **EC API Key**: This field shows the EC API key used for accessing the public EC APIs, if generated.
 - **High Group Limit**: Indicates whether the user can belong to more than 100 groups. If enabled, the limit is up to 128.
-- **Scheduled Backup**: Indicates whether the user can automate configuration backups from the ZIA Admin Portal.
+- **Scheduled Backup**: Indicates whether the user can automate configuration backups from the Zscaler Admin Console.
 - **DLP Engine Expansion**: Indicates whether the DLP Engine Expansion is enabled or disabled.
 - **DLP Dictionary Expansion**: Indicates whether the DLP Dictionary Expansion is enabled or disabled.
-- **Evaluate all DLP Rules**: When enabled, it shows the **Evaluate All Rules** option in the ZIA Admin Portal (Administration > DLP Advanced Settings > Rule Evaluation).
-- **Custom EUN for DLP and Cloud App**: When enabled, it shows the End User Notification and Notification Template in the ZIA Admin Portal (Policy > Data Loss Prevention > Add DLP Rule > End User Notification > Notification Template), which allows the customer to link the Zscaler Client Connector notification template to the DLP rules.
+- **Evaluate all DLP Rules**: When enabled, it shows the **Evaluate All Rules** option in the Zscaler Admin Console (Administration > DLP Advanced Settings > Rule Evaluation).
+- **Custom EUN for DLP and Cloud App**: When enabled, it shows the End User Notification and Notification Template in the Zscaler Admin Console (Policy > Data Loss Prevention > Add DLP Rule > End User Notification > Notification Template), which allows the customer to link the Zscaler Client Connector notification template to the DLP rules.
 - **Enable Digest Authentication**: Indicates whether using a hash instead of a username or password for authenticating is enabled or disabled.
-- **Onboarding Public IaaS Apps (AWS, Azure & GCP)**: Indicates if the onboarding of public IaaS applications in the ZIA Admin Portal is enabled or disabled.
+- **Onboarding Public IaaS Apps (AWS, Azure & GCP)**: Indicates if the onboarding of public IaaS applications in the Zscaler Admin Console is enabled or disabled.
 - **Anomaly Report**: Indicates whether the tenant can generate the anomaly report.
 - **Custom IP Range**: Indicates if the support for IP ranges in custom URL categories is enabled or disabled.
 - **Cloud App Instances**: Indicates the number of cloud application instances a customer can create. A customer can create up to 512 cloud application instances.
 - **Keyword Type Identifier in Cloud App Instance Profile**: Indicates if the support for keyword type identifiers in the cloud application instance profile is enabled or disabled. A maximum of 1,024 keyword type identifiers per cloud application instance is allowed. The length of the identifier should not exceed 128 characters.
 - **IPv6**: If enabled, this allows seamless connectivity, efficient communication, and large address space to accommodate the increasing number of devices.
 - **Microsoft Information Protection (MIP) Labels**: When enabled, it retrieves Microsoft Information Protection (MIP) Labels from the MIP account.
-- **Custom Cloud App Support**: When enabled, it allows customers to configure their own applications in the ZIA Admin Portal. This cannot be disabled if any custom cloud applications have been added to a tenant.
-- **Custom Filehash**: When enabled, it allows customers to configure their own custom file blocklists based on MD5 hashes in the ZIA Admin Portal. Customers can block up to a maximum of 10K MD5 hashes.
-- **Zoom Tenancy Support:**When enabled, it shows the Zoom app option under **Tenant profile** in the ZIA Admin Portal.
-- **Adaptive access for User and Entity Behavior Analytics (UEBA)**: When enabled, this triggers Multi-Factor Authentication in the ZIA Admin Portal (Alerts > Alert Rules > Add Alert Rules).
-- **Real-Time Risk Score Updates:**When enabled, this shows the **Enable Real-Time Risk Score Updates** option in the ZIA Admin Portal (Administration > Advanced Settings).
-- **Remove HTTP Range Header:**When enabled, it provides support for custom categories for the Remove Range Headers feature under Administration > Cloud Configuration > Advanced Settings in the ZIA Admin Portal.
+- **Custom Cloud App Support**: When enabled, it allows customers to configure their own applications in the Zscaler Admin Console. This cannot be disabled if any custom cloud applications have been added to a tenant.
+- **Custom Filehash**: When enabled, it allows customers to configure their own custom file blocklists based on MD5 hashes in the Zscaler Admin Console. Customers can block up to a maximum of 10K MD5 hashes.
+- **Zoom Tenancy Support:**When enabled, it shows the Zoom app option under **Tenant profile** in the Zscaler Admin Console.
+- **Adaptive access for User and Entity Behavior Analytics (UEBA)**: When enabled, this triggers Multi-Factor Authentication in the Zscaler Admin Console (Alerts > Alert Rules > Add Alert Rules).
+- **Real-Time Risk Score Updates:**When enabled, this shows the **Enable Real-Time Risk Score Updates** option in the Zscaler Admin Console (Administration > Advanced Settings).
+- **Remove HTTP Range Header:**When enabled, it provides support for custom categories for the Remove Range Headers feature under Administration > Cloud Configuration > Advanced Settings in the Zscaler Admin Console.
 - **SaaS Security Collaborator Count**: When enabled, this knob specifies the number of users who can access certain files in a SaaS application.
-- **Authentication Service Admin:**When enabled, it allows admin access to the Authentication Service Admin Portal and the **Managed ZID** link becomes visible. By default, this option is disabled. Authentication Service is a unified identity service for Zscaler that centralizes and simplifies identity management, user authentication, and entitlement assignment for users to Zscaler services, such as Zscaler Internet Access (ZIA), Zscaler Private Access (ZPA), Multi-Tenant Portal for partners, etc. To learn more, see [Zscaler Authentication Service Help](https://help.zscaler.com/zslogin).
+- **Authentication Service Admin:**When enabled, it allows admin access to the Authentication Service Admin Portal and the **Managed ZID** link becomes visible. By default, this option is disabled. Authentication Service is a unified identity service for Zscaler that centralizes and simplifies identity management, user authentication, and entitlement assignment for users to Zscaler services, such as Internet & SaaS (ZIA), Private Access (ZPA), Multi-Tenant Portal for partners, etc. To learn more, see [Zscaler Authentication Service Help](https://help.zscaler.com/zslogin).
 - **Authentication Service User:**When enabled, it allows users to access the Authentication Service Admin Portal. By default, this option is disabled.
-- **Allow Admin Authentication Service:** When enabled, it allows admin access to the Authentication Service Admin Portal and the **Managed ZID** link becomes visible.. By default, this option is disabled. Authentication Service is a unified identity service for Zscaler that centralizes and simplifies identity management, user authentication, and entitlement assignment for users to Zscaler services, such as ZIA, ZPA, Multi-Tenant Portal for partners, etc. To learn more, see [Zscaler Authentication Service Help](https://help.zscaler.com/zslogin).
+- **Allow Admin Authentication Service:** When enabled, it allows admin access to the Authentication Service Admin Portal and the **Managed ZID** link becomes visible. By default, this option is disabled. Authentication Service is a unified identity service for Zscaler that centralizes and simplifies identity management, user authentication, and entitlement assignment for users to Zscaler services, such as ZIA, ZPA, Multi-Tenant Portal for partners, etc. To learn more, see [Zscaler Authentication Service Help](https://help.zscaler.com/zslogin).
 - **Allow User Authentication Service**: When enabled, it allows users to access to the Authentication Service Admin Portal. By default, this option is disabled.
-- **AND Functionality for URL Filtering Categories**: When enabled, it provides the support for the logical operation AND between the URL categories in a URL filtering rule in the ZIA Admin Portal. By default, this option is disabled. To learn more, see [Configuring the URL Filtering Policy](https://help.zscaler.com/legacy-zia/configuring-url-filtering-policy).
+- **AND Functionality for URL Filtering Categories**: When enabled, it provides the support for the logical operation AND between the URL categories in a URL filtering rule in the Zscaler Admin Console. By default, this option is disabled. To learn more, see [Configuring the URL Filtering Policy](https://help.zscaler.com/zia/configuring-url-filtering-policy).
 - **Schedule QBR**: This option generates the Quarterly Business Report (QBR) every quarter, if configured.
 - **Attack Surface Report**: Indicates whether the tenant can generate the attack surface report.
-- **ZIA Access Restrictions Feature**: Indicates whether the ZIA access restrictions feature is enabled or disabled for the tenant.
-- **JWT Auth for Workload**: When enabled, it provides support for JWT authentication for workload locations under Administration > Location Management in the ZIA Admin Portal. By default, this option is disabled.
+- **ZIA Access Restrictions Feature**: Indicates whether the Internet & SaaS access restrictions feature is enabled or disabled for the tenant.
+- **JWT Auth for Workload**: When enabled, it provides support for JWT authentication for workload locations under Administration > Location Management in the Zscaler Admin Console. By default, this option is disabled.
 
 See image.
 
@@ -14820,7 +14241,7 @@ The tenant account activation and password reset information:
 
 - **Send Activation Email**: Indicates whether sending the activation email is enabled or disabled.
 - **Send ZIA Password Reset Email**: Indicates whether sending the ZIA password reset email is enabled or disabled.
-- **Send ZDX Password Reset Email**: Indicates whether sending the Zscaler Digital Experience (ZDX) password reset email is enabled or disabled.
+- **Send ZDX Password Reset Email**: Indicates whether sending the Digital Experience (ZDX) password reset email is enabled or disabled.
 - **Send Zscaler Cloud Connector Password Reset Email**: Indicates whether sending the Zscaler Cloud Connector password reset email is enabled or disabled.
 - **Send ZCSPM Admin Password Reset Email**: Indicates whether sending the Zscaler Cloud Security Posture Management (ZCSPM) password reset email is enabled or disabled.
 - **Send BI Password Reset Email**: Indicates whether sending the password reset link email notification to the Zscaler Business Intelligence (BI) contact is enabled or disabled.
@@ -14832,7 +14253,7 @@ See image.
 
 [Image: Tenant's email activation details]
 
-The primary and secondary contact details for Billing, Technical, or Business divisions, and if provisioned, you can view the contact information for ZDX, Zscaler Cloud Connector, Zscaler Deception, Zscaler Risk Analytics, Zscaler Business Intelligence (BI), and Zscaler Cloud Security Posture Management (ZCSPM).
+The primary and secondary contact details for Billing, Technical, or Business divisions, and if provisioned, you can view the contact information for Digital Experience, Zscaler Cloud Connector, Zscaler Deception, Zscaler Risk Analytics, Zscaler Business Intelligence (BI), and Zscaler Cloud Security Posture Management (ZCSPM).
 
 For each contact, you can see:
 
@@ -14888,13 +14309,13 @@ Zscaler partners are given insights into all of their customer and tenant accoun
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-adaptive-access-profiles","lastmod":"2026-09-07T05:01Z","nid":"1544665"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-adaptive-access-profiles","lastmod":"2026-11-12T19:47Z","nid":"1544665"} -->
 ## About Adaptive Access Profiles
 
 - Source: https://help.zscaler.com/unified/about-adaptive-access-profiles
 - Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Policies > Adaptive Access Engine > About Adaptive Access Profiles
-- Last modified: 2026-09-07T05:01Z
+- Path: Getting Started with Zscaler > Getting Started with Experience Center > Adaptive Access Engine > About Adaptive Access Profiles
+- Last modified: 2026-11-12T19:47Z
 - Summary: Information about Adaptive Access profiles defined in the Experience Center.
 
 An [Adaptive Access profile](https://help.zscaler.com/unified/understanding-adaptive-access-engine) identifies user and device subjects with a set of conditions that combine context signals published by Zscaler and third-party sources using logical operators. These criteria include user and device context. The Adaptive Access profiles are made available to Internet & SaaS (Zscaler Internet Access (ZIA)) and Private Applications (Zscaler Private Access (ZPA)) that enforce policies to control user and device access to applications via Zscaler.
@@ -14925,151 +14346,16 @@ On the Profiles page (Policies > Common Configuration > Adaptive Access > Profil
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-alerts-risk360","lastmod":"2026-09-29T08:05Z","nid":"1545139"} -->
-## About Alerts in Risk360
-
-- Source: https://help.zscaler.com/unified/about-alerts-risk360
-- Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Unified Dashboards > Risk360 > Alerts > About Alerts in Risk360
-- Last modified: 2026-09-29T08:05Z
-- Summary: Information on Alerting for Risk360.
-
-Alerting helps you meet your security compliance requirements and reduce potential financial losses by getting timely notifications when the configured criteria in the alert rule are met. This also helps take swift action towards events impacting your organization's risk exposure.
-
-Alerts provide the following benefits and enable you to:
-
-- Configure alert rules that help trigger alerts when an alert rule is activated.
-- Configure rules for various criteria (i.e., change in risk score at the organization, factor group, and factor levels, and change in potential financial loss).
-- Receive triggered notifications sent via emails and webhooks.
-- Get actionable recommendations as part of alerts to tackle security events.
-
-## How Alerting Works
-
-1. When the alert rule's criteria is satisfied for the throttling period defined in the alert rule, the alert becomes an ongoing alert and starts to get displayed on the Ongoing Alerts tab.
-2. The users receive an alert notification in the form of an email and webhook, depending on the configured delivery method.
-3. The Started On field in the alert notification shows the date and time when the alert started and the Ended On field shows Ongoing because the alert is still persisting.
-4. Users receive a daily alert notification as long as the alert criteria are true and until the alert rule is not modified, disabled, deleted, or muted.
-  - Disabling an alert rule causes the alerting engine not to evaluate the alert criteria. However, the alert rule stays configured on the Alert Rules tab. You can enable the alert at a later time based on your alert requirement.
-  - Deleting an alert removes the alert rule from the Alert Rules page.
-  - Muting an ongoing alert stops sending alert notifications. However, it doesn't impact the evaluation of the alert, and you can still track the ongoing alert on the Ongoing Alerts tab.
-5. When the criteria of the alert are no longer satisfied, the alert stops and is listed under the Alert History tab. Subsequently, the users receive an alert notification with the Ended On field in the notification showing the date and time when the alert ended.
-
-## About the Alerts Page
-
-The Alerts page contains the following 4 tabs to manage various alerting stages:
-
-- Ongoing Alerts
-- Alerts History
-- Alert Rules
-- Webhooks
-
-The Ongoing Alerts tab (Analytics > Risk360 > Alerts > Ongoing Alerts) shows alerts that are currently being triggered and persisting. On this page, you can do the following:
-
-1. Filter the data on the page for the last 1 day, 2, 5, 7, or 14 days.
-2. Filter the ongoing alerts by Severity or Rule Name.
-3. View a list of ongoing alerts. For each alert, you can view:
-  - **Severity**: The severity of the alert rule (Critical, High, Medium, or Low).
-  - **Rule Name**: The name of the rule.
-  - **Alert ID**: The unique ID assigned to the alert.
-  - **Criteria**: The criteria added in the rule that triggers the rule.
-  - **Cause**: The reason the criteria in the rule were satisfied and the alert was triggered. Alert rules can be defined at the following 4 levels: The cause of an alert is due to risk score or financial loss changes at one level below the defined alert criteria. For example, if the criteria is defined at the organization level, then the cause is due to changes in the 4 attack stages. When the alert criteria is a composite rule with the criteria at different levels, the alerting engine breaks the rule into each element and derives the cause for each element separately. For example, if the rule criteria has an Org level and factor group elements, the causes would be due to changes at the 4 attack stages of the attack and the changes in the factors under the factor group.
-    - Organization
-    - Category
-    - Factor group
-    - Factor
-  - **Throttling**: The time frame during which the criteria in the rule persisted.
-  - **Delivery Method**: The method by which the alert was delivered to the recipients (i.e., Webhook or Email).
-  - **Muted?**: Whether the alert is currently on mute or not.
-  - **Started On**: The date and time when the alert started. Click an alert to view the following information in the drawer view.
-    - Drawer
-
-The Alert History tab (Analytics > Risk360 > Alerts > Alert History) shows all the historically configured alerts. On this page, you can do the following:
-
-1. Filter the data on the page for the last 1 day, 2, 5, 7, or 14 days.
-2. Filter completed alerts by Severity, Rule Name, or Status.
-3. View a list of completed alerts. For each alert, you can view:
-  - **Severity**: The severity of the alert rule (Critical, High, Medium, or Low).
-  - **Rule Name**: The name of the rule.
-  - **Criteria**: The criteria added in the rule that triggers the rule.
-  - **Alert ID**: The unique ID assigned to the alert.
-  - **Cause**: The reason the criteria in the rule were satisfied and the alert was triggered. Alert rules can be defined at the following 4 levels: The cause of an alert is due to risk score or financial loss changes at one level below the defined alert criteria. For example, if the criteria is defined at the organization level, then the cause is due to changes in the 4 attack stages. When the alert criteria is a composite rule with the criteria at different levels, the alerting engine breaks the rule into each element and derives the cause for each element separately. For example, if the rule criteria has an Org level and factor group elements, the causes would be due to changes at the 4 attack stages of the attack and the changes in the factors under the factor group.
-    - Organization
-    - Category
-    - Factor group
-    - Factor
-  - **Throttling**: The time frame during which the criteria in the rule persisted.
-  - **Delivery Method**: The method by which the alert was delivered to the recipients (i.e., Webhook or Email).
-  - **Started On**: The date and time when the alert started.
-  - **Ended On**: The date and time when the alert ended. Click an alert to view the following information in the drawer view.
-    - Drawer
-
-The Alert Rules tab (Analytics > Risk360 > Alerts > Alert Rules) shows all the configured alerts. On this page, you can do the following:
-
-1. Filter the alerts by Severity or Rule Name.
-2. [Add an alert rule](https://help.zscaler.com/unified/configuring-alert-rule-risk360).
-3. View a list of alerts. For each alert, you can view:
-  - **Rule Name**: The name of the rule.
-  - **Severity**: The severity of the alert rule (Critical, High, Medium, or Low).
-  - **Criteria**: The criteria added in the rule that triggers the rule alert.
-  - **Throttling**: The time frame during which the criteria in the rule were satisfied.
-  - **Delivery Method**: The method by which the alert was delivered to the recipients (i.e., Webhook or Email).
-  - **Status**: The status of the alert, whether enabled or disabled.
-4. Edit a rule.
-5. Mute or unmute notifications from an alert rule. This ensures the rule is enabled, but no notification is initiated when the alert is triggered.
-6. Delete an alert rule or clone the rule to configure a new alert rule.
-
-The Webhook tab (Analytics > Risk360 > Alerts > Webhook) shows all the configured webhook integrations. You can use integrations into an alert rule from the third-party provider to receive alerts. On this page, you can do the following:
-
-1. Filter the ongoing alerts by Name, Authentication Type, or Status.
-2. [Add webhook](https://help.zscaler.com/unified/configuring-alert-webhooks-risk360).
-3. View a list of configured integrations. For each integration, you can view:
-  - **Name**: The name of the integration.
-  - **URL**: The URL of the integration.
-  - **Authentication Type**: The authentication type configured for the integration (Basic or Token).
-  - **Authentication Status**: This shows the integration authentication status (Active, Error, or In Progress). Fix the configuration if the field displays an error.
-  - **Alert Status**: The status of the alert, whether enabled or disabled.
-4. Edit an integration.
-5. Delete an integration.
-
-The drawer consists of the following two tabs:
-
-### Details
-
-The Details tab shows the following information about the alert:
-
-- **Alert ID**: The unique ID assigned to the alert.
-- **Criteria**: The criteria added in the rule that triggers the alert.
-- **Throttling**: The time frame during which the criteria in the rule persisted.
-- **Alert Delivery Method**: The method by which the alert was delivered to the recipients (i.e., Webhook or Email).
-- **Cause**: The change in the risk score or potential loss at different levels (i.e., organization, category, factor group, and factor) in the last 24 hours. The red, green, and gray colors indicate an increase, decrease, and no change in the risk score or potential financial loss, respectively. See image.
-
-### Alert Cause History
-
-The Alert Cause History tab shows the history of whenever the alert is triggered for the change in the risk score or potential loss at different levels (i.e., organization, category, factor group, and factor). The red, green, and gray colors indicate an increase, decrease, and no change in the risk score or potential financial loss, respectively. Click the dropdowns to view the change cause for that date.
-
-See image.
-
-The drawer shows the following information about the alert:
-
-- **Alert ID**: The unique ID assigned to the alert.
-- **Criteria**: The criteria added in the rule that triggers the alert.
-- **Throttling**: The time frame during which the criteria in the rule persisted.
-- **Alert Delivery Method**: The method by which the alert was delivered to the recipients (i.e., Webhook or Email).
-- **Cause**: The change in the risk score or potential loss at different levels (i.e., organization, category, factor group, and factor) in the last 24 hours. The red, green, and gray colors indicate an increase, decrease, and no change in the risk score or potential financial loss, respectively. See image.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/unified/about-automation-rules","lastmod":"2026-09-16T17:31Z","nid":"1545374"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-automation-rules","lastmod":"2026-12-10T06:06Z","nid":"1545374"} -->
 ## About Automation Rules
 
 - Source: https://help.zscaler.com/unified/about-automation-rules
 - Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Security Operations Platform > Security Operations Platform Administration > Automations > Automation Rules > About Automation Rules
-- Last modified: 2026-09-16T17:31Z
-- Summary: Information on the Automation Rules page in the Security Operations Platform.
+- Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Administration > Automations > Automation Rules > About Automation Rules
+- Last modified: 2026-12-10T06:06Z
+- Summary: Information on the Automation Rules page in the Agentic Security Operations Platform.
 
-An automation rule automatically triggers one or more playbooks when specific conditions are met on a selected entity, such as an [alert](https://help.zscaler.com/agentic-soc/about-alerts), or an [incident](https://help.zscaler.com/agentic-soc/about-incidents).
+An automation rule automatically triggers one or more playbooks when specific conditions are met on a selected entity, such as an [alert](https://help.zscaler.com/agentic-soc/about-alerts), an [incident](https://help.zscaler.com/agentic-soc/about-incidents), a [user](https://help.zscaler.com/authentication-service/about-users), or an [identity finding.](https://help.zscaler.com/identity-protection/about-identity-findings)
 
 Automation rules provide the following benefits and enable you to:
 
@@ -15079,7 +14365,7 @@ Automation rules provide the following benefits and enable you to:
 
 ## About the Automation Rules Page
 
-On the Automation Rules page (Agentic SOC > Automations > Automation Rules), you can do the following:
+On the Automation Rules page (Agentic SOC or Identities > Automations > Automation Rules), you can do the following:
 
 1. [Create a new automation rule](https://help.zscaler.com/unified/creating-automation-rules).
 2. Search for an automation rule.
@@ -15102,7 +14388,7 @@ On the Automation Rules page (Agentic SOC > Automations > Automation Rules), you
 
 - Source: https://help.zscaler.com/unified/about-custom-dashboards
 - Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Unified Dashboards > Custom Dashboards > About Custom Dashboards
+- Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Custom Dashboards > About Custom Dashboards
 - Last modified: 2026-09-07T04:59Z
 - Summary: Information on viewing, filtering, and creating custom dashboards in Zscaler Admin Console.
 
@@ -15147,16 +14433,16 @@ On the Custom Dashboards page (Analytics> Custom Dashboards), you can do the fol
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-dashboards","lastmod":"2026-09-07T04:59Z","nid":"1545219"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-dashboards","lastmod":"2026-11-27T06:06Z","nid":"1545219"} -->
 ## About Dashboards
 
 - Source: https://help.zscaler.com/unified/about-dashboards
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Dashboards > About Dashboards
-- Last modified: 2026-09-07T04:59Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information about the My Dashboards page in the Agentic Security Operations Platform.
 
-You can create, manage, and monitor custom dashboards in the Agentic Security Operations Platform. These dashboards provide visibility into identity findings, risks, and MITRE ATT&CK techniques across tenants.
+You can create, manage, and monitor custom dashboards in the Agentic Security Operations Platform (Agentic SecOps Platform). These dashboards provide visibility into identity findings, risks, and MITRE ATT&CK techniques across tenants.
 
 Dashboards provide the following benefits and enable you to:
 
@@ -15203,24 +14489,24 @@ On My Dashboards page (Explore > Dashboards), you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-data-model-management","lastmod":"2026-09-07T05:01Z","nid":"1545268"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-data-model-management","lastmod":"2026-10-28T07:31Z","nid":"1545268"} -->
 ## About Data Model Management
 
 - Source: https://help.zscaler.com/unified/about-data-model-management
 - Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Management > About Data Model Management
-- Last modified: 2026-09-07T05:01Z
-- Summary: Information about the Data Model Management page in the Security Operations Platform.
+- Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Management > About Data Model Management
+- Last modified: 2026-10-28T07:31Z
+- Summary: Information about the Data Model Management page in the Agentic Security Operations Platform.
 
-You can view and manage entity and field schemas from the Data Model Management page in the Security Operations Platform (SecOps Platform).
+You can view and manage entity and field schemas from the Data Model Management page in the Agentic Security Operations Platform (Agentic SecOps Platform).
 
 Data model management provides the following benefits and enables you to:
 
-- View all entity types and their fields within the SecOps Platform, which provides visibility into structured data and its consumption.
-- Process all entities or selected entities in the SecOps Platform, which manually applies unification rules and reconciliation logic for newly ingested data outside scheduled runs.
-- Change field visibility within a specific entity, which improves that entity's business context when viewed within SecOps Platform applications.
+- View all entity types and their fields within the Agentic SecOps Platform, which provides visibility into structured data and its consumption.
+- Process all entities or selected entities in the Agentic SecOps Platform, which manually applies unification rules and reconciliation logic for newly ingested data outside scheduled runs.
+- Change field visibility within a specific entity, which improves that entity's business context when viewed within Agentic SecOps Platform applications.
 
-By default, the data model provides a prescriptive schema that has been developed from years of Zscaler expertise and knowledge in the security landscape. It uses source mapping, unification rules, and entity relationships to support this canonical schema for the data needed by the SecOps Platform. To learn more, see [Understanding the Data Model in the Security Operations Platform](https://help.zscaler.com/unified/understanding-data-model-security-operations-platform).
+By default, the data model provides a prescriptive schema that has been developed from years of Zscaler expertise and knowledge in the security landscape. It uses source mapping, unification rules, and entity relationships to support this canonical schema for the data needed by the Agentic SecOps Platform. To learn more, see [Understanding the Data Model in the Agentic Security Operations Platform](https://help.zscaler.com/unified/understanding-data-model-agentic-security-operations-platform).
 
 During account setup, your Zscaler Account team will help you customize and extend the data model to your security landscape and to meet your business objectives. To learn more, see [Adding and Managing Entities and Fields](https://help.zscaler.com/unified/adding-and-managing-entities-and-fields).
 
@@ -15233,7 +14519,7 @@ On the Data Model Management page (Configure > Data Model), you can do the follo
 1. Search for specific entities or fields by entering keywords in the search bar.
 2. Click **Set Visibility** to display or hide the **Show** and **Hide** icons that allow you to [set visibility for multiple selected fields](https://help.zscaler.com/unified/adding-and-managing-entities-and-fields).
 3. [Add an entity](https://help.zscaler.com/unified/adding-and-managing-entities-and-fields).
-4. [Process all entities or selected entities](https://help.zscaler.com/unified/adding-and-managing-entities-and-fields) in the SecOps Platform.
+4. [Process all entities or selected entities](https://help.zscaler.com/unified/adding-and-managing-entities-and-fields) in the Agentic SecOps Platform.
 5. [View aggregate data model runs](https://help.zscaler.com/unified/adding-and-managing-entities-and-fields).
 6. View details of the entities and fields in your data model. You can sort each column. For each entity or field, you can see:
   - **Entity/Field**: The name of the entity or field.
@@ -15241,7 +14527,7 @@ On the Data Model Management page (Configure > Data Model), you can do the follo
   - **System Name**: The database name, which is used in [queries and field-value calculations](https://help.zscaler.com/unified/building-queries-and-searching-logs).
   - **Type**: The field type classification. Available options are **Text**, **Number**, **Boolean**, **Date**, **Date & Time**, **Repeated Text**, **Repeated Number**, **Repeated Boolean**, **Repeated Date**, **Repeated Date & Time**.
   - **Tags**: The tags assigned to the entity or field. Tags are defined by Zscaler and cannot be configured.
-  - **Visibility**: Indicates if the field is visible when the entity is viewed within the SecOps Platform.
+  - **Visibility**: Indicates if the field is visible when the entity is viewed within the Agentic SecOps Platform.
   - **Allow Manual Override**: Indicates if you can manually override the field's value. Some entities do not allow manual override of specific fields.
 7. [Add a field to an entity](https://help.zscaler.com/unified/adding-and-managing-entities-and-fields).
 8. Expand an entity to see its fields. Click to see the field's details, edit its formulas and default values, preview its model, and review its audit log and usage. To learn more, see [Adding and Managing Entities and Fields](https://help.zscaler.com/unified/adding-and-managing-entities-and-fields).
@@ -15323,14 +14609,14 @@ There are two types of changes you can view:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-incident-analytics-dashboard","lastmod":"2026-09-24T21:06Z","nid":"1545184"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-incident-analytics-dashboard","lastmod":"2026-11-04T10:53Z","nid":"1545184"} -->
 ## About the Incident Analytics Dashboard
 
 - Source: https://help.zscaler.com/unified/about-incident-analytics-dashboard
 - Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Unified Dashboards > Data Security > About the Incident Analytics Dashboard
-- Last modified: 2026-09-24T21:06Z
-- Summary: Information about the DLP Incident Analytics dashboard.
+- Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Data Security > About the Incident Analytics Dashboard
+- Last modified: 2026-11-04T10:53Z
+- Summary: Information about the DLP Incident Analytics dashboard within the Zscaler Admin Console.
 
 The Incident Analytics dashboard gives high-level visibility and insight into your organization's [Data Loss Prevention (DLP) incidents](https://help.zscaler.com/zia/about-incidents). It allows you to monitor and analyze incident data from a single location at an organizational level. This dashboard provides a variety of information about the incidents over a specified timeframe, such as the time taken to triage and resolve incidents, previous and current incident counts, and the cumulative number of new and resolved incidents, etc.
 
@@ -15364,13 +14650,13 @@ On the Incident Analytics dashboard (Analytics > Data Security > Incidents), you
   - Months
     - Current Month
     - Last Month
-  - Custom Date Range To view the incidents that occurred in a specific date range, you can use the **Custom Date Range** option and specify the start and end dates and times. To specify a custom date range: The **Custom Date Range** option only supports incidents that are up to 6 months old, and you can only search for a maximum of a three-month window. See image.
+  - Custom Date Range To view the incidents that occurred in a specific date range, you can use the **Custom Date Range** option and specify the start and end dates and times. To specify a custom date range: The **Custom Date Range** option only supports incidents that are up to 6 months old, and you can only search for a maximum of a 3-month window. See image.
     1. Select the **Custom Date Range** option. A calendar appears with the current date selected. To the right of the calendar, three columns appear, displaying the hours, minutes, and seconds for a day. See image.
     2. Select the start date on the calendar, and then in the columns to the right, select the start time (i.e., hour, minute, and second). As you select the date and time, they appear in the **Start date** field under the calendar. See image.
     3. Click **OK**. The date and time you selected appear in the **Start date** field, and the **End date** field is selected.
     4. Select the end date in the calendar, and then in the columns to the right, select the end time (i.e., hour, minute, and second). See image.
     5. Click **OK**.
-3. Filter the incident data to show on the dashboard. If you choose the User Name attribute or Client IP attribute for obfuscation, you cannot filter the incident data on the dashboard using these obfuscated attributes. To learn more about obfuscation settings, see [Managing Account Settings](https://help.zscaler.com/workflow-automation/managing-account-settings) and [Managing Admin Assignments](https://help.zscaler.com/workflow-automation/managing-admin-assignments).
+3. Filter the incident data to show on the dashboard. The filter options are the same as those on the **Incidents** page in Workflow Automation. To learn more, see [Using Incident Filters in Workflow Automation](https://help.zscaler.com/workflow-automation/using-incident-filters-workflow-automation). If you choose the **User Name** attribute, the **Client IP** attribute, or the **Recipient Email** attribute for obfuscation, you cannot filter incidents using these obfuscated user attributes. Obfuscating the **Recipient Email** attribute disables the **External Recipients** filter, the **Internal Recipients**filter, and the **Triggered Recipients** filter. To learn more about obfuscation settings, see [Managing Account Settings](https://help.zscaler.com/workflow-automation/managing-account-settings) and [Managing Admin Assignments](https://help.zscaler.com/workflow-automation/managing-admin-assignments).
 4. Reset all the applied filters.
 5. View the following information about your incidents:
   - **All**: Displays the total number of incidents that have occurred in your organization.
@@ -15395,7 +14681,7 @@ Displays a bar chart of the time taken to triage and resolve incidents for the s
 - **Time to Triage**: The time taken in hours from the occurrence of an incident to its assignment to an admin.
 - **Time to Resolve**: The time taken in hours for the admin to mark an incident as resolved.
 
-On the chart, the darker blue bars signify the current incident time for incidents in the time range selected. The lighter blue bars signify the previous incident time for incidents using the previous time range that is equivalent to the time range selected. For example, if you select Current Month for the time range, this chart displays the time taken to triage and resolve incidents for the current month and the previous month. The actual time is displayed at the top of each bar in hours. You can also hover over the bars to view the current and previous incidents.
+On the chart, the darker blue bars signify the current incident time for incidents in the time range selected. The lighter blue bars signify the previous incident time for incidents using the previous time range that is equivalent to the time range selected. For example, if you select **Current Month** for the time range, this chart displays the time taken to triage and resolve incidents for the current month and the previous month. The actual time is displayed at the top of each bar in hours. You can also hover over the bars to view the current and previous incidents.
 
 See image.
 
@@ -15525,14 +14811,14 @@ On the Linked Services page (Administration > Account Management > Linked Servic
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-playbooks","lastmod":"2026-09-15T17:28Z","nid":"1545359"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-playbooks","lastmod":"2026-12-10T06:06Z","nid":"1545359"} -->
 ## About Playbooks
 
 - Source: https://help.zscaler.com/unified/about-playbooks
 - Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Security Operations Platform > Security Operations Platform Administration > Automations > Playbooks > About Playbooks
-- Last modified: 2026-09-15T17:28Z
-- Summary: Information on the Playbooks feature in the Security Operations Platform
+- Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Administration > Automations > Playbooks > About Playbooks
+- Last modified: 2026-12-10T06:06Z
+- Summary: Information on the Playbooks feature in the Agentic Security Operations Platform
 
 Security Orchestration, Automation, and Response (SOAR) is a solution that enables automated responses to threats and security events. This helps security teams to quickly analyze and respond to security events and prevent future incidents, thereby improving the organization's overall security posture.
 
@@ -15546,23 +14832,23 @@ Playbooks provide the following benefits and enable you to:
 
 ## About the Playbooks Page
 
-On the Playbooks page (Agentic SOC> Automations > Playbooks), you can do the following:
+On the Playbooks page (Agentic SOC orIdentities > Automations > Playbooks), you can do the following:
 
-1. [Duplicate a playbook.](https://help.zscaler.com/unified/managing-playbooks)
-2. [Edit a playbook.](https://help.zscaler.com/unified/managing-playbooks)
-3. [Delete a playbook.](https://help.zscaler.com/unified/managing-playbooks)
-4. [Create a new playbook.](https://help.zscaler.com/unified/creating-playbooks)
+1. [Duplicate a playbook](https://help.zscaler.com/unified/managing-playbooks).
+2. [Edit a playbook](https://help.zscaler.com/unified/managing-playbooks).
+3. [Delete a playbook](https://help.zscaler.com/unified/managing-playbooks).
+4. [Create a new playbook](https://help.zscaler.com/unified/creating-playbooks).
 5. View the list of playbooks. For each playbook, you can see:
   - **Name**: The name of the playbook.
   - **Description**: The description of the playbook.
-  - **Entity Type**: The type of entity that triggers the playbook (**Alert** or **Incident**).
+  - **Entity Type**: The type of entity that triggers the playbook (**Alert**, **Incident**,**User**, or**Identity Finding**).
   - **Owner**: The user who created the playbook.
   - **Last Update**: The date when the playbook was last updated.
   - **Number of Runs**: The number of times the playbook has been run.
   - **Success/Failed**: The number of successful and failed playbook runs.
   - **Status**: Whether the playbook is active or inactive.
 6. View the run history for each playbook, including status and triggering details.
-7. [Export a playbook.](https://help.zscaler.com/unified/managing-playbooks)
+7. [Export a playbook](https://help.zscaler.com/unified/managing-playbooks).
 8. Go to the [Template Gallery](https://help.zscaler.com/unified/creating-playbooks) page to view preconfigured playbook templates.
 
 [Image: Playbooks page]
@@ -15570,14 +14856,14 @@ On the Playbooks page (Agentic SOC> Automations > Playbooks), you can do the fol
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-reports","lastmod":"2026-09-15T22:14Z","nid":"1545510"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-reports","lastmod":"2026-11-24T06:06Z","nid":"1545510"} -->
 ## About Reports
 
 - Source: https://help.zscaler.com/unified/about-reports
 - Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Security Operations Platform > Security Operations Platform Analytics > Reports > About Reports
-- Last modified: 2026-09-15T22:14Z
-- Summary: Information on the Reports page in the Security Operations Platform.
+- Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Reports > About Reports
+- Last modified: 2026-11-24T06:06Z
+- Summary: Information on the Reports page in the Agentic Security Operations Platform.
 
 Reports provide information about security data for key entities such as users, tenants, identity findings, tickets, and assets. You can customize reports with dimensions and measurements to analyze the data and identify trends. Reports can be created manually or scheduled for automatic delivery, helping you track progress, support audits, and keep stakeholders informed.
 
@@ -15618,13 +14904,13 @@ On the Reports page (Explore > Reports), you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-role-management","lastmod":"2026-09-29T10:43Z","nid":"1545458"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-role-management","lastmod":"2026-12-01T06:06Z","nid":"1545458"} -->
 ## About Role Management
 
 - Source: https://help.zscaler.com/unified/about-role-management
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Administration > Role Management > About Role Management
-- Last modified: 2026-09-29T10:43Z
+- Last modified: 2026-12-01T06:06Z
 - Summary: Information on the Role Management page in the Zscaler Admin Console.
 
 Unified Role-Based Access Control (RBAC) is a feature in limited availability. To access this feature, contact your Zscaler Account team.
@@ -15666,13 +14952,13 @@ On the Role Management page (Administration > Role Management > Role Management)
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-role-management-audit-logs","lastmod":"2026-09-29T10:50Z","nid":"1545466"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-role-management-audit-logs","lastmod":"2026-11-20T06:06Z","nid":"1545466"} -->
 ## About Role Management Audit Logs
 
 - Source: https://help.zscaler.com/unified/about-role-management-audit-logs
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Administration > Audit Logs > About Role Management Audit Logs
-- Last modified: 2026-09-29T10:50Z
+- Last modified: 2026-11-20T06:06Z
 - Summary: Information on the Audit Logs page for Role Management in the Zscaler Admin Console.
 
 The Zscaler service records the activity of each admin that uses the [Role Management page](https://help.zscaler.com/unified/about-role-management). The audit log displays information related to creating, updating, and deleting admin roles.
@@ -15708,13 +14994,13 @@ On the Audit Logs page for role management (Data Explorer > Audit Logs > Role Ma
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-signal-history","lastmod":"2026-09-07T04:59Z","nid":"1544667"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-signal-history","lastmod":"2026-11-12T19:51Z","nid":"1544667"} -->
 ## About Signal History
 
 - Source: https://help.zscaler.com/unified/about-signal-history
 - Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Policies > Adaptive Access Engine > About Signal History
-- Last modified: 2026-09-07T04:59Z
+- Path: Getting Started with Zscaler > Getting Started with Experience Center > Adaptive Access Engine > About Signal History
+- Last modified: 2026-11-12T19:51Z
 - Summary: Information on viewing the context signals received from different third-party tools that are integrated with the Adaptive Access Engine.
 
 You can view the history of context signals over time and investigate security incidents that happened in the past. You can view and analyze the context signals for each [Adaptive Access profile](https://help.zscaler.com/unified/about-adaptive-access-profiles).
@@ -15746,13 +15032,53 @@ On the Signal History page (Policies > Common Configuration > Adaptive Access > 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-users-security-operations-platform","lastmod":"2026-09-30T13:01Z","nid":"1545320"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-subscriptions","lastmod":"2026-10-30T08:00Z","nid":"1543381"} -->
+## About Subscriptions
+
+- Source: https://help.zscaler.com/unified/about-subscriptions
+- Product: Getting Started with Zscaler
+- Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Administration > Account Management > About Subscriptions
+- Last modified: 2026-10-30T08:00Z
+- Summary: Information about the Subscriptions page for your organization's Internet & SaaS (ZIA) subscriptions in the Zscaler Admin Console.
+
+Subscriptions define the various Internet & SaaS (ZIA) features and levels of functionality that are available to your organization. In the Zscaler Admin Console, you can view the features subscribed to your account. The Subscriptions page lists the information that is applicable to your admin accounts.
+
+Contact your Zscaler Account team to update your subscriptions. To learn more, see [Zscaler Pricing and Plans](https://www.zscaler.com/pricing-and-plans) and [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
+
+Subscriptions provide the following benefits and enable you to:
+
+- View the various features and levels of functionality that are available to your organization.
+- View the information that is applicable to your admin accounts.
+
+## About the Subscriptions Page
+
+On the Subscriptions page (Administration > Subscription > Internet & SaaS), you can do the following:
+
+1. Search for a subscription.
+2. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
+3. Show and hide filtering options.
+4. Filter table results.
+5. View a list of the features and levels of functionality that are available to your organization:
+  - **Name**: The name of the subscription.
+  - **SKU**: The SKU of the subscription.
+  - **Status**: The status of the subscription (i.e., **Subscribed**or **Trial**). You can filter the table results by **Status**.
+  - **Usage**: The number of users accessing subscription licenses.
+  - **Licenses**: The number of licenses for the subscription.
+  - **Start Date**: The date when the subscription was enabled.
+  - **End Date**: The date when the subscription expires.
+
+[Image: Subcriptions page in the Zscaler Admin Console]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/unified/about-users-agentic-security-operations-platform","lastmod":"2026-11-29T06:06Z","nid":"1545320"} -->
 ## About Users in the Agentic Security Operations Platform
 
-- Source: https://help.zscaler.com/unified/about-users-security-operations-platform
+- Source: https://help.zscaler.com/unified/about-users-agentic-security-operations-platform
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Analytics > Users > About Users in the Agentic Security Operations Platform
-- Last modified: 2026-09-30T13:01Z
+- Last modified: 2026-11-29T06:06Z
 - Summary: Information on the Users page in the Agentic Security Operations Platform.
 
 You can view a consolidated list of user accounts and their identity types, and review the identity findings and total number of critical or high-severity findings to take the necessary action. Only users in an active state are displayed on the Users page.
@@ -15793,13 +15119,13 @@ On the Users page (Agentic SOC > Users, Identities > Users, or AEM > Users), you
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/about-zagent","lastmod":"2026-09-30T13:39Z","nid":"1544587"} -->
+<!-- ZS-ARTICLE {"url":"/unified/about-zagent","lastmod":"2026-11-12T18:02Z","nid":"1544587"} -->
 ## About ZAgent
 
 - Source: https://help.zscaler.com/unified/about-zagent
 - Product: Getting Started with Zscaler
 - Path: Getting Started with Zscaler > Getting Started with Experience Center > ZAgent > About ZAgent
-- Last modified: 2026-09-30T13:39Z
+- Last modified: 2026-11-12T18:02Z
 - Summary: Overview of ZAgent framework where you can ask questions or run predefined agents to analyze and automate systems for a comprehensive view of your organization's security and guardrails.
 
 ZAgent is Zscaler's AI framework for operating and managing Zscaler's Zero Trust Secure Access Service Edge (SASE) platform. You can understand, monitor, troubleshoot, configure, and optimize your Zscaler environment by using ZAgent as a unified, conversational experience.
@@ -15855,7 +15181,7 @@ In ZAgent (showing expanded window), you can:
 
 - Source: https://help.zscaler.com/unified/accessing-and-using-executive-insights-app
 - Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Experience Center > Experience Center Set Up, Onboarding, & Access > Executive Insights App > Accessing and Using the Executive Insights App
+- Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Analytics > Executive Insights App > Accessing and Using the Executive Insights App
 - Last modified: 2026-09-30T11:33Z
 - Summary: Information on the Zscaler Executive Insights App.
 
@@ -15906,13 +15232,13 @@ To install the Executive Insights App on your iOS device:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/unified/adding-adaptive-access-profile","lastmod":"2026-09-07T05:01Z","nid":"1544666"} -->
+<!-- ZS-ARTICLE {"url":"/unified/adding-adaptive-access-profile","lastmod":"2026-11-12T19:48Z","nid":"1544666"} -->
 ## Adding an Adaptive Access Profile
 
 - Source: https://help.zscaler.com/unified/adding-adaptive-access-profile
 - Product: Getting Started with Zscaler
-- Path: Getting Started with Zscaler > Getting Started with Experience Center > Unified Policies > Adaptive Access Engine > Adding an Adaptive Access Profile
-- Last modified: 2026-09-07T05:01Z
+- Path: Getting Started with Zscaler > Getting Started with Experience Center > Adaptive Access Engine > Adding an Adaptive Access Profile
+- Last modified: 2026-11-12T19:48Z
 - Summary: How to add Adaptive Access profiles in the Experience Center and manage the entities' access control to sensitive applications.
 
 The Adaptive Access profile is a measure to calculate the risks associated with users and devices accessing applications via Zscaler. The Adaptive Access profile allows you to define how Zscaler detects any suspicious behavior or malicious activity and remediate the risk by enforcing adaptive policies.
@@ -15952,4 +15278,387 @@ The newly created profile is displayed on the **Profiles**page. The Adaptive Acc
 [Image: Select the profile criteria]
 
 [Image: Click the Plus icon]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/unified/adding-and-managing-entities-and-fields","lastmod":"2026-11-04T12:08Z","nid":"1545270"} -->
+## Adding and Managing Entities and Fields
+
+- Source: https://help.zscaler.com/unified/adding-and-managing-entities-and-fields
+- Product: Getting Started with Zscaler
+- Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Management > Adding and Managing Entities and Fields
+- Last modified: 2026-11-04T12:08Z
+- Summary: Information about how to add and manage fields and entities in the Agentic Security Operations Platform data model.
+
+The Agentic Security Operations Platform (Agentic SecOps Platform) data model comes with many default entity types that define and describe the data created and needed by the applications in the Agentic SecOps Platform. You can manage those entities, their attributes (fields), and their relationships to ensure that business objectives are met. To learn more, see [Understanding Entity Types](https://help.zscaler.com/unified/understanding-entity-types) and [Understanding the Data Model in the Agentic Security Operations Platform](https://help.zscaler.com/unified/understanding-data-model-agentic-security-operations-platform).
+
+Consult your Zscaler Account team when making changes to the data model. Uninformed or well-meaning changes to the data model can affect data integrity and cause fragmented or duplicated data, which can result in operational inefficiencies or noncompliance.
+
+## Adding and Managing Entities
+
+For access to the data model, your assigned role must include the Read, Create, Edit, and Delete permissions under the Platform - Model Management resource. To learn more, see [Creating Custom Roles](https://help.zscaler.com/unified/creating-custom-roles) and [Managing User Roles](https://help.zscaler.com/unified/managing-user-roles#assign-role).
+
+You can add new entities when you need to track distinct objects, resources, or concepts in the Agentic SecOps Platform data model that are not otherwise covered by the default entities.
+
+Add an Entity
+
+To add an entity:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Data Model**.
+3. Click **Add Entity**. See image. This action is irreversible. You cannot delete entities from the Agentic SecOps Platform data model. To delete an existing entity, contact Zscaler Support.
+4. Enter a name for the entity, and click **Add**. An entity is created with the following default fields: `First Seen`, `Last Seen`, `Tags`, `Sources`, `ID`, `Locked`, `State`, `Created`, `Last Update`, `Last State Transition`, `Key`, `Name`, `Type`.
+5. Configure the entity's relationships, fields, unification rules, and usage within the Agentic SecOps Platform. Consult your Zscaler Account team for assistance.
+
+[Image: Add Entity button highlighted on Data Model Management page.]
+
+When managing entities, you can perform the following actions:
+
+Add a Field to an Entity
+
+To add a field to an entity:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Data Model**.
+3. For the entity you want to add a new field to, click the **Add field** icon. See image. [Image: Add field icon highlighted on Data Model Management page] This action is irreversible. You cannot delete fields from the Agentic SecOps Platform data model. To delete an existing field from an entity, contact Zscaler Support.
+4. In the new field window that appears:
+  1. **Field Name**: Enter a name for the field.
+  2. **Field Type**: Select a field type from the drop-down menu. Available fields include **Text**, **Number**, **Boolean**, **Date**, **Date & Time**, **Repeated Text**, **Repeated Number**, **Repeated Boolean**, **Repeated Date**, and **Repeated Date & Tim**e.
+
+Investigate an Entity
+
+To view the Entity Explorer page for an entity:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Data Model**.
+3. Hover over the entity you want to investigate, and click the**Investigate Entity**icon. See image. [Image: Investigate Entity icon highlighted on Alert entity in Data Model Management page] The **Entity Explorer** page appears. To learn more, see [Using the Entity Explorer](https://help.zscaler.com/unified/using-entity-explorer).
+
+Process Entities
+
+To run unification rules and other data manipulation functions:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Data Model**.
+3. Choose one of the following options: See image. [Image: Process All and Process by entity button]
+  1. **Process All**: Click to process all entities.
+  2. **Process by entity**: Click the drop-down menu to select the entities you want to process, and click **Apply**. Select **Run selected and dependent projects**or **Run selected projections only**, and click **Process**.
+4. (Optional) If processing fails, click **Show Logs**to open the **Entity Management Runs** page and review the logs. See image [Image: Show Logs button highlighted on processing notification for failed run]
+
+View Entity Management Runs
+
+To view entity management runs:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Data Model**.
+3. Click the **See Logs**icon. See image. [Image: See Logs icon highlighted on the Data Model Management page] The **Entity Management Runs** page appears.
+4. On the **Entity Management Runs** page, you can perform the following actions:
+  - View details of the entity management runs. You can sort each column. For each run, you can see:
+    - **Status**: The status column displays the outcome of each run:
+      - **Completed**: The run successfully completed without data manipulation issues.
+      - **Canceled**: The run was intentionally stopped by the user.
+      - **Failed**: The run encountered an error during data manipulation that prevented it from completing successfully.
+      - **Partially Completed**: The run encountered some errors during data manipulation. You should manually process this run again to ensure that all data manipulation is completed.
+    - **ID**: A unique identifier for the run that can be used for reference when troubleshooting run failures.
+    - **Category**: The run's category displays the processing type, indicating the level of processing applied to the ingested data. All Entity Management runs are categorized as**Aggregate**runs, where the Agentic SecOps Platform applies data unification rules and other data manipulation processes. To learn more about other run categories, see [Tracking Data Source Runs](https://help.zscaler.com/unified/tracking-data-source-runs).
+    - **Triggered by**: Displays who initiated the run:
+      - **System**: The run was triggered by its [configured schedule](https://help.zscaler.com/unified/creating-data-sources#scheduling-section).
+      - **User**: The run was triggered by a user clicking**Process** or **Process All**.
+    - **Run type**: Indicates how the run was performed: For a complete list of all run types, contact Zscaler Support.
+      - **Agg process:** A run manually initiated by a user by clicking **Process** or **Process All** on the [Data Unification - Entities page](https://help.zscaler.com/unified/managing-entity-unification), [Data Unification - Fields page](https://help.zscaler.com/unified/managing-field-unification), or Data Model Management page.
+      - **Batched**: A run initiated by its [configured schedule](https://help.zscaler.com/unified/creating-data-sources).
+      - **Auto-batched*****:***A run initiated as part of a [platform-managed batch process](https://help.zscaler.com/unified/managing-data-sources).
+      - **Post manual operation**: A run initiated by a user overriding a field value.
+    - **Duration**: The total amount of time the run took to complete.
+    - **Start Time**and**End Time:**The timestamps when the run started and ended. This information can reveal potential issues with data unification and assist during troubleshooting.
+  - Click to expand a run, and drill down into detailed logs about the completion status, duration, and start and end times for each entity processed. See image.
+  - (Optional) For in-progress runs, hover over the run, and click the **Cancel**icon to cancel the run. Confirm your choice to cancel the run instantly. See image.
+
+[Image: Entity management run expanded to show run activities.]
+
+[Image: Cancel icon highlighted on in-progress entity management run]
+
+View Entity Relationships
+
+Relationships between entities and their fields are defined on the Configure > Relationspage. Establishing proper relations prevents orphan records and preserves the integrity of your data. It also allows you to apply referential business logic.
+
+To learn more about establishing relations among entities and their fields, contact your Zscaler Account team.
+
+See image.
+
+[Image: Relations page]
+
+## Managing Fields
+
+When managing fields, you can perform the following actions:
+
+Change Field Visibility
+
+Field visibility determines whether a field is viewable within Unified Vulnerability Management (UVM), Asset Exposure Management (AEM), and other SecOps applications. The Agentic SecOps Platform still processes, aggregates, and runs unification rules for hidden fields.
+
+To change field visibility:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Data Model**.
+3. Change a field's visibility by performing one of the following actions:
+  - Modify multiple fields:
+    1. Click **Set Visibility**. See image.
+    2. Select the fields you want to change visibility for. See image.
+    3. Click **Show** to enable visibility, or click **Hide** to disable visibility. See image.
+  - Modify a single field:
+    1. Click the field you want to change visibility for. The field details drawer opens.
+    2. Enable or disable **Visibility**. See image.
+
+[Image: Visibility toggle highlighted in field drawer]
+
+[Image: Multiple fields selected in the Data Model Management page]
+
+[Image: Show and Hide buttons highlighted in Data Model Management]
+
+[Image: Set Visibility button highlighted in Data Model Management]
+
+Manage Value Calculations
+
+Every field in the data model has a default formula that determines what values the field will contain when data is aggregated. You can see default formulas and calculations (i.e., Python script) for each field in the field drawer. You can also review the [default attribute reconciliation logic](https://help.zscaler.com/unified/attribute-reconciliation-default-functions) to understand how values for certain field types are calculated.
+
+To ensure the field uses value calculations that reflect your current security landscape, Zscaler recommends using [field unification rules](https://help.zscaler.com/unified/configuring-field-unification). This provides an easy, intuitive way to modify field formulas and calculations. However, if you find that the field unification rules are limited and cannot fully define the field's value, you can modify the formulas and Python script directly within the Data Model Management page. To learn more, see [Configuring Field Unification](https://help.zscaler.com/unified/configuring-field-unification) and [Understanding Field Unification, Data Model, and Application Settings](https://help.zscaler.com/unified/understanding-field-unification-data-model-and-application-settings).
+
+To modify the field's default data model logic:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Data Model**.
+3. Click the field for which you want to manage its calculations. The field drawer opens. Field unification rules are the recommended way to specify field value logic, and they automatically override the default data model logic. If you have already configured field unification rules for this field, click **Unlink & Override**. This removes the field from [field unification rules](https://help.zscaler.com/unified/configuring-field-unification). See image.
+4. On the **Calculation** tab:
+  1. (Optional) Click **Add formula**and select a formula from the list, or click **Create new** to add your own. See image. The formula is added to the `eval_first_seen` function in the Editor. See image.
+  2. (Optional) Enable **CEL** to use [Python's Common Expression Language (CEL)](https://python-common-expression-language.readthedocs.io/en/latest/).
+  3. In the **Editor** field, insert a Python script.
+  4. In the **Default values for exception & none cases**section:
+    1. Click the **If Null** drop-down menu and select how null values are handled:
+      - **Set Null**: Set empty or null values as `Null`. This option is default.
+      - **Set Value**: Enter what value should be given to the empty or null value.
+      - **Fail & Set Error**: Set empty or null values to error with the included error message. You can also enter a new message.
+    2. Click the **If Error** drop-down menu and select how errors during value calculations are handled:
+      - **Set Null**: Set values as `Null`. This option is default.
+      - **Set Value**: Enter the value text.
+      - **Fail & Set Error**: Set empty or null values to error with the included error message. You can also enter a new message.
+
+[Image: Add formula button highlighted in the Calculation tab.  The  individual formula and the Create New button are highlighted in the Add formula drop-down.]
+
+[Image: Formula added to the editor]
+
+Preview a Field or Entity Data Model
+
+Review a limited subset of rows to verify how data loads within your field, or inspect your data types and field properties for a given entity.
+
+To preview an entity or field data model:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Data Model**.
+3. Click the field for which you want to view its data model or its associated entity's data model. The field drawer opens.
+4. Click **Preview**. See image. The **Model Preview** page appears.
+5. Use the filters to adjust the data model preview as needed.
+6. (Optional) Click the **Entity** button to view the associated entity's data model. You can [resize or sort the table columns and add filters](https://help.zscaler.com/unified/using-tables). See image.
+
+[Image: Field is configured through unification rules and displays a warning and an Unlink & Override button.]
+
+Allow Manual Updates
+
+Allow users to make manual changes to a field value after aggregation and unification rules have run. Manual updates might be required for flexible business use cases, and you can restrict updates to roles or resources, require rationale, or apply content verification.
+
+To allow manual updates:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Data Model**.
+3. Click the field for which you want to view its data model or its associated entity's data model. The field drawer opens.
+4. Click the **Manual Updates**tab.
+5. Enable **Allow Manual Updates**. See image. Some fields and entities do not allow you to enable manual updates.
+6. Enable the following settings as necessary:
+  1. **Allowed Permissions**: Enable to determine whether manual updates are restricted to specific roles or certain resource permissions, then select an option:
+    - **Restrict to Roles**: Select which roles are allowed to manually update the field.
+    - **Restrict to Resources**: Select which resources are allowed to manually update the field.
+  2. **Require Reason on update**: Enableto require rationale when a manual update occurs, then select an option:
+    - **Always**: A reason is always required when a manual update occurs. This option is selected by default.
+    - **Specific**:Select conditions under which a reason is required.
+  3. **Content Validation**: Enable to apply validation logic when a manual update occurs, then select an option:
+    - **Manual**: Select and enter specific keywords to be checked against the manually added value. Configure [content permissions](https://help.zscaler.com/unified/creating-managing-content-permissions#restrict-manual-override) to further restrict available values to certain users.
+    - **Query**: Select and click the **Field** drop-down menu to select a field.
+
+[Image: Allow Manual Updates toggle highlighted in Manual Updates tab of a field drawer]
+
+View Field Usage
+
+To view field usage:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Configure**.
+2. In the left-side navigation, click **Data Model**.
+3. Click the field for which you want to view its data model or its associated entity's data model. The field details drawer opens.
+4. Click the **Usage**tab.
+5. Click an item under each usage section to open its associated page: Sections are only displayed if the field is currently in use.
+  - **Reports**: All reports that include the field.
+  - **View**: All saved views that include the field.
+  - **Dashboards**: All dashboards that include the field.
+  - **Data Model Fields**: All data model fields that the field is included in.
+  - **Data Source Mapping**: All data sources that include mapping to the field.
+  - **UI Configuration**: All UI configurations that include the field.
+  - **Measurement**: All calculated measurements that include the field.
+
+[Image: Entity and field toggle highlighted on Model Preview page]
+
+[Image: Preview button highlighted on field details drawer in the Data Model Management page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/unified/adding-your-company-logo","lastmod":"2026-09-07T04:59Z","nid":"1543379"} -->
+## Adding Your Company Logo
+
+- Source: https://help.zscaler.com/unified/adding-your-company-logo
+- Product: Getting Started with Zscaler
+- Path: Getting Started with Zscaler > Getting Started with Experience Center > Experience Center Set Up, Onboarding, & Access > Setting Up Policies > Adding Your Company Logo
+- Last modified: 2026-09-07T04:59Z
+- Summary: How to add your company logo to banners, user notifications, and emails sent from Zscaler.
+
+You can customize the Zscaler Admin Console to include your logo in application banners, notifications, and emails sent to your users regarding security issues.
+
+To add a logo during set up:
+
+1. On the **Miscellaneous** page, under **Company Logo**, click **Upload File**.
+
+See image.
+
+1. Upload the logo from your local directory. Zscaler supports logos with the following specifications:
+  - Dimensions of 300 x 220 pixels or less
+  - Size of 10 KB or less
+  - PNG, JPG, or GIF file types
+2. Click **Save**.
+3. Click **Next**to [review and activate policies](https://help.zscaler.com/unified/review-and-activate-policies) and complete your Zscaler Admin Console setup.
+
+If you need to edit the logo later, you can go to **Administration** > **Account Management** > **Branding**. To learn more, see [Customizing Branding](https://help.zscaler.com/unified/customizing-branding).
+
+[Image: Adding a company logo during onboarding]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/unified/agentic-security-operations-platform-configurations-data-source","lastmod":"2026-11-28T06:06Z","nid":"1545237"} -->
+## Agentic Security Operations Platform Configurations by Data Source
+
+- Source: https://help.zscaler.com/unified/agentic-security-operations-platform-configurations-data-source
+- Product: Getting Started with Zscaler
+- Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Data Source Configuration > Agentic Security Operations Platform Configurations by Data Source
+- Last modified: 2026-11-28T06:06Z
+- Summary: The current Agentic Security Operations Platform data sources by vendor.
+
+The Agentic Security Operations Platform (Agentic SecOps Platform) supports a wide range of third-party data sources that ingest security, asset, identity, cloud, and operational data into the platform. Use this article to identify the available data sources, the streams each one supports, and the types of data each stream retrieves. For deployment prerequisites and setup steps, see [Deploying Data Source Configurations](https://help.zscaler.com/unified/deploying-data-source-configurations). To configure a specific source, see [Source Configuration Guides](https://help.zscaler.com/uvm/administration/connectors/sources/source-configuration-guides).
+
+The following table lists the supported Agentic SecOps Platform data sources by vendor, listing the streams it supports and the types of data each stream retrieves.
+
+| Vendor | Data Source | Streams and Data Retrieved |
+| --- | --- | --- |
+| Apiiro | [Apiiro](https://help.zscaler.com/uvm/configuring-apiiro-connector) | **Apiiro SCA:** Retrieves vulnerabilities for open-source and third-party components in application code.; **Apiiro Secrets:** Retrieves vulnerabilities that expose access to sensitive application data.; **Apiiro Terraform Misconfiguration:** Retrieves vulnerabilities related to misconfigurations in Terraform IaC deployments. |
+| Aqua Security | [Aqua Security](https://help.zscaler.com/uvm/configuring-aqua-security-connector) | **Aqua Security - CWPP Functions Vulnerabilities:** Retrieves vulnerability data for functions.; **Aqua Security - CWPP Hosts Vulnerabilities:** Retrieves vulnerability data for hosts.; **Aqua Security - CWPP Images Vulnerabilities:** Retrieves vulnerability data for container images.; **Aqua Security Containers:** Retrieves details about running containers.; **Aqua Security CSPM:** Retrieves cloud misconfigurations, compliance violations, and security alerts.; **Aqua Security Hosts:** Retrieves metadata about managed hosts.; **Aqua Security Images:** Retrieves metadata about container images. |
+| Armis | [Armis](https://help.zscaler.com/uvm/configuring-armis-connector) | **Armis CVE:** Retrieves vulnerability data related to devices, including matched device details.; **Armis Devices:** Retrieves information about discovered devices, including their attributes and states.; **Armis Reports:** Retrieves data from specific reports in Armis using a report ID. |
+| AttackForge | [AttackForge](https://help.zscaler.com/uvm/configuring-attackforge-connector) | **AttackForge:** Retrieves vulnerability data accessible to the user associated with the API key. |
+| AWS | [AWS](https://help.zscaler.com/uvm/configuring-aws-connector) | **AWS Accounts:** Retrieves metadata about AWS accounts, including ID, ARN, email, status, joined method, and tags.; **AWS EC2:** Retrieves metadata about EC2 instances, including ID, type, public IP, security groups, and configuration.; **AWS ECR:** Retrieves metadata about Elastic Container Registries, such as registry ID, image tags, and region.; **AWS ECR Findings:** Retrieves metadata about security vulnerabilities and findings related to container images in ECR.; **AWS EKS Clusters API:** Retrieves metadata about EKS clusters, including name, ARN, endpoint, and tags.; **AWS Inspector Findings:** Retrieves security vulnerability metadata.; **AWS Network:** Retrieves metadata about AWS networking components, such as VPCs, subnets, and security configurations.; **AWS RDS:** Retrieves metadata about RDS database clusters, including ID, engine, status, endpoint, and security groups.; **AWS S3 Buckets:** Retrieves metadata about S3 buckets.; **AWS Security Hub API:** Not explicitly listed. |
+| Axonius | [Axonius](https://help.zscaler.com/uvm/configuring-axonius-connector) | **Axonius:** Retrieves asset inventory data, including device details, custom fields, and associated metadata. |
+| Azure | [Azure Blob](https://help.zscaler.com/uvm/configuring-azure-blob-connector) | **Azure Blob:** Retrieves data from Azure Blob Storage. |
+| Azure | [Azure Cloud Assets](https://help.zscaler.com/uvm/configuring-azure-cloud-assets-connector) | **Azure Cloud - Assets:** Retrieves comprehensive cloud asset data. |
+| Azure | [Microsoft Defender for Cloud Findings](https://help.zscaler.com/uvm/configuring-microsoft-defender-cloud-findings-connector) | **Microsoft Defender for Cloud - Findings:** Retrieves security findings for cloud assets, including vulnerability and compliance issue details. |
+| Bitsight | [Bitsight](https://help.zscaler.com/uvm/configuring-bitsight-connector) | **Bitsight Findings:** Retrieves information about findings, which are security-related events or configurations on an asset.; **Bitsight Observations:** Retrieves detailed observation data about risk categories for companies in your portfolio. |
+| Black Duck | [Black Duck SCA](https://help.zscaler.com/uvm/configuring-black-duck-sca-connector) | **Black Duck SCA:** Retrieves discovered open-source component details. |
+| Burp Suite | [Burp Suite Issues](https://help.zscaler.com/uvm/configuring-burp-suite-issues-connector) | **Burp Suite Issues:** Retrieves Burp Suite sites, scans, and issues data. |
+| Claroty xDome for Healthcare | [Claroty xDome for Healthcare](https://help.zscaler.com/uvm/configuring-claroty-xdome-healthcare-connector) | **Claroty xDome Healthcare - Assets:** Retrieves device information, network details, vulnerabilities, and risk scores.; **Claroty xDome Healthcare - Vulnerabilities:** Retrieves vulnerability data, including severity scores, exploitability, and remediation recommendations. |
+| Code42 | [Code42](https://help.zscaler.com/uvm/configuring-code42-connector) | **Code42:** Retrieves alerts from configured alert rules, including details on alert destinations and alert actors. |
+| CrowdStrike | [CrowdStrike](https://help.zscaler.com/uvm/configuring-crowdstrike-connector) | **CrowdStrike Vulnerabilities:** Retrieves vulnerabilities, including IDs, severity levels, affected systems, and descriptions.; **CrowdStrike Managed Hosts:** Retrieves devices managed by CrowdStrike, such as endpoints running the Falcon sensor.; **CrowdStrike Environmental Assets:** Retrieves assets in your environment, including unsupported and unmanaged assets not directly managed by CrowdStrike.; **CrowdStrike Incidents:** Retrieves security incidents, including status, severity, descriptions, and affected resources.; **CrowdStrike Alerts:** Retrieves security alerts, including activity IDs, timestamps, descriptions, affected resources, and severity. |
+| CrowdStrike | [CrowdStrike CSPM](https://help.zscaler.com/uvm/configuring-crowdstrike-cspm-connector) | **CrowdStrike CSPM Indicators of Misconfiguration (IOM):** Flags suspicious or unauthorized usage patterns within monitored systems or networks.; **CrowdStrike CSPM Indicators of Attack (IOA):** Flags potential signs of active threats or malicious activities detected by CrowdStrike. |
+| CrowdStrike | [CrowdStrike Identity Protection](https://help.zscaler.com/uvm/configuring-crowdstrike-identity-protection-connector) | **CrowdStrike Identity Protection Security Assessment:** Retrieves security risk details, including factors, likelihood, severity, recommendations, and assessment scores.; **CrowdStrike Identity Protection Domain Users:** Retrieves user data, including display names, risk scores, admin status, and archival status. |
+| CyCognito | [CyCognito](https://help.zscaler.com/uvm/configuring-cycognito-connector) | **CyCognito Issues:** Retrieves a detailed, actionable view of security issues.; **CyCognito Assets:** Retrieves a comprehensive view of enterprise digital assets. |
+| Cyera | [Cyera](https://help.zscaler.com/uvm/configuring-cyera-connector) | **Cyera Assets:** Retrieves metadata and security details for assets and data stores.; **Cyera Issues:** Retrieves security and compliance issues related to data misconfigurations and vulnerabilities. |
+| Datto | [Datto](https://help.zscaler.com/uvm/configuring-datto-connector) | **Datto Alerts:** Retrieves open alerts in your Datto account.; **Datto Devices:** Retrieves an inventory of devices, including details such as hostname, site, IP address, and operating system. |
+| Digital Shadows | [Digital Shadows](https://help.zscaler.com/uvm/configuring-digital-shadows-connector) | **Digital Shadows:** Retrieves triage alerts and incidents from your Digital Shadows account.; **Digital Shadows Assets:** Retrieves asset events and detailed asset records, including domains and IP addresses, with asset type, value, status, and timestamps. |
+| Dragos | [Dragos](https://help.zscaler.com/uvm/configuring-dragos-connector) | **Dragos Assets:** Retrieves asset information from your Dragos account.; **Dragos Vulnerabilities:** Retrieves vulnerability data from your Dragos account. |
+| Endor Labs | [Endor Labs](https://help.zscaler.com/uvm/configuring-endor-labs-connector) | **Endor Labs - Containers:** Retrieves container-related findings.; **Endor Labs - SAST:** Retrieves SAST findings.; **Endor Labs - SCA Findings:** Retrieves SCA findings.; **Endor Labs - Secrets:** Retrieves exposed secret findings.; **Endor Labs - Vulnerabilities:** Retrieves vulnerability types with associated metadata. |
+| Flexera | [Flexera Assets](https://help.zscaler.com/uvm/configuring-flexera-assets-connector) | **Flexera Assets:** Retrieves detailed hardware, lifecycle, and ownership information for each asset in your organization. |
+| Freshservice | [Freshservice](https://help.zscaler.com/uvm/configuring-freshservice-connector) | **Freshservice:** Retrieves ticket ID, requester details, ticket status, priority, assignee, and related metadata. |
+| GitHub | [GitHub Advanced Security](https://help.zscaler.com/uvm/configuring-github-advanced-security-connector) | **GitHub Advanced Security - Code Scanning:** Retrieves code scanning data from GitHub repositories, including security vulnerabilities and misconfigurations.; **GitHub Advanced Security - Secret Scanning:** Retrieves secret scanning data, including exposed sensitive information such as API keys, credentials, and tokens. |
+| GitHub | [GitHub Repositories](https://help.zscaler.com/uvm/configuring-github-repositories-connector) | **GitHub Repositories:** Retrieves repository metadata, including name, owner, organization, visibility, URL, and timestamps. |
+| Google Cloud Platform | [Google Cloud Platform](https://help.zscaler.com/uvm/configuring-google-cloud-platform-connector) | **Google Cloud Platform Assets:** Retrieves inventory and metadata for Google Cloud assets.; **Google Cloud Platform Misconfigurations:** Retrieves misconfigurations and compliance risks.; **Google Cloud Platform Vulnerabilities:** Retrieves vulnerability occurrences for resources and container images. |
+| Google Threat Intelligence | [Google Threat Intelligence](https://help.zscaler.com/uvm/configuring-google-threat-intelligence-connector) | **Google Threat Intelligence**: Retrieves CVE vulnerability records from VirusTotal, including the CVE identifier and the date each vulnerability was last modified. |
+| Google Sheets | [Google Sheets](https://help.zscaler.com/uvm/configuring-google-sheets-connector) | **Google Sheets:** Retrieves data from a specified Google Sheets spreadsheet and can optionally filter by specific sheets. |
+| Halo | [Halo Assets](https://help.zscaler.com/uvm/configuring-halo-assets-connector) | **Halo Assets:** Retrieves asset data, including detailed asset records, optional site and asset group information, and CAB owner names. |
+| HCL BigFix | [HCL BigFix Computers](https://help.zscaler.com/uvm/configuring-hcl-bigfix-computers-connector) | **HCL BigFix - Computers:** Retrieves lists of computers and core properties such as IDs, names, operating systems, system statuses, and IP addresses. |
+| Horizon3.ai | [Horizon3.ai](https://help.zscaler.com/uvm/configuring-horizon3-ai-connector) | **Horizon3 Assets:** Retrieves discovered asset details from penetration tests.; **Horizon3 Flat Impacts:** Retrieves flat impact results identified in tests.; **Horizon3 Weaknesses Evidence:** Retrieves weaknesses and supporting evidence. |
+| Invicti | [Invicti](https://help.zscaler.com/uvm/configuring-invicti-connector) | **Invicti:** Retrieves vulnerability data, including severity levels, CVSS scores, remediation guidance, and website group information. |
+| Ionix | [Ionix](https://help.zscaler.com/uvm/configuring-ionix-connector) | **Ionix Assets:** Retrieves organizational assets being monitored, including metadata such as asset ID, asset type, and asset status.; **Ionix Findings:** Retrieves remediation action items, including vulnerabilities, assigned assets, and CVE-level details. |
+| JFrog | [JFrog XRay](https://help.zscaler.com/uvm/configuring-jfrog-xray-connector) | **JFrog XRay:** Retrieves vulnerability data from Artifactory and Xray, including vulnerability details, affected components, and associated security metadata. |
+| Lacework | [Lacework](https://help.zscaler.com/uvm/configuring-lacework-connector) | **Lacework:** Retrieves vulnerability findings, including CVE details, affected assets, risk scores, and fix information. |
+| Legit Security | [Legit Security](https://help.zscaler.com/uvm/configuring-legit-security-connector) | **Legit:** Retrieves all issue types except incidents, including issue source, integration, metadata, issue type, and full payload details.; **Legit Incidents:** Retrieves security incidents, including source, integration, metadata, and full payload details. |
+| Mandiant ASM | [Mandiant ASM](https://help.zscaler.com/uvm/configuring-mandiant-asm-connector) | **Mandiant ASM Entities:** Retrieves exposed assets within the external attack surface, including domains, subdomains, IP addresses, hostnames, URLs, and SSL/TLS certificates.; **Mandiant ASM Issues:** Retrieves detailed issues such as misconfigurations, open ports, vulnerabilities, SSL/TLS weaknesses, statuses, and remediation recommendations. |
+| Microsoft Defender for Endpoint | [Microsoft Defender for Endpoint](https://help.zscaler.com/uvm/configuring-microsoft-defender-endpoint-connector) | **Microsoft Defender for Endpoint Assets:** Retrieves device information, including ID, owner, operating system, and network information.; **Microsoft Defender for Endpoint Vulnerabilities:** Retrieves vulnerabilities affecting the organization by machine and software.; **Microsoft Defender for Endpoint Software Vulnerabilities by Machine:** Retrieves detailed software vulnerabilities for individual machines.; **Microsoft Defender for Endpoint Alerts:** Retrieves security alerts, including impacted resources, severity, detection source, recommendations, and timestamps.; **Microsoft Defender for Endpoint Incidents:** Retrieves incidents, including affected resources, severity, status, related alerts, and timelines. |
+| Microsoft Entra | [Entra ID](https://help.zscaler.com/uvm/configuring-microsoft-entra-id-connector) | **Entra ID - Administrative Units:** Retrieves administrative units and the members assigned to each unit.; **Entra ID - Applications:** Retrieves applications registered in the tenant and the owners for each application.; **Entra ID - Devices:** Retrieves registered devices and the owners for each device.; **Entra ID - Users & Groups:** Retrieves users and the groups each user belongs to. |
+| Microsoft Intune | [Microsoft Intune Assets](https://help.zscaler.com/uvm/configuring-microsoft-intune-assets-connector) | **Microsoft Intune Assets:** Retrieves Microsoft Intune devices that are mapped to assets in the system. |
+| Microsoft Intune | [Microsoft Intune Audit Events](https://help.zscaler.com/uvm/configuring-microsoft-intune-audit-events-connector) | **Microsoft Intune Audit Events:** Retrieves Microsoft Intune audit events and logs using the Microsoft Graph API. |
+| NetBox | [NetBox](https://help.zscaler.com/uvm/configuring-netbox-connector) | **NetBox Devices:** Retrieves inventory of physical and virtual network devices, including hardware types, roles, sites, and operational status.; **NetBox IP Addresses:** Retrieves IPAM data, including networks, VRFs, VLANs, assignment status, and device associations.; **NetBox Virtual Machines:** Retrieves virtualized infrastructure data, including VM configurations, cluster associations, CPU, and memory allocations. |
+| Prisma | [Prisma Cloud](https://help.zscaler.com/uvm/configuring-prisma-cloud-connector) | **Prisma Cloud - Container Issues:** Retrieves container scan compliance reports.; **Prisma Cloud - All Findings:** Retrieves deployed scan vulnerability reports. |
+| Prisma | [Prisma Cloud CSPM](https://help.zscaler.com/uvm/configuring-prisma-cloud-cspm-connector) | **Prisma Cloud CSPM:** Retrieves vulnerabilities and asset data on cloud resources. |
+| Qualys VMDR & PC | [Qualys VMDR & PC](https://help.zscaler.com/uvm/configuring-qualys-vmdr-pc-connector) | **Qualys Assets:** Retrieves host data, including IP addresses, DNS names, serial numbers, operating systems, and tags.; **Qualys Vulnerabilities:** Retrieves vulnerabilities from the vulnerabilities and potential vulnerabilities categories.; **Qualys Policy Compliance:** Retrieves compliance posture info records, including the compliance posture ID. |
+| Qualys WAS | [Qualys WAS](https://help.zscaler.com/uvm/configuring-qualys-was-connector) | **Qualys Assets:** Retrieves the list of web applications within the user's scope.; **Qualys Vulnerabilities:** Retrieves findings, including vulnerabilities, sensitive content, and gathered information associated with web applications within the user's scope. |
+| Quokka | [Quokka](https://help.zscaler.com/uvm/configuring-quokka-connector) | **Quokka:** Retrieves findings data. |
+| Rapid7 InsightVM | [Rapid7 InsightVM](https://help.zscaler.com/uvm/configuring-rapid7-insightvm-connector) | **Rapid7 InsightVM Vulnerabilities:** Retrieves all vulnerabilities found on the assets to which you have access.; **Rapid7 InsightVM Assets:** Retrieves all assets to which you have access.; **Rapid7 InsightVM Policy Compliance:** Retrieves policy compliance data. |
+| runZero | [runZero Assets](https://help.zscaler.com/uvm/configuring-runzero-assets-connector) | **runZero Assets:** Retrieves asset and network device inventory data discovered by runZero. |
+| runZero | [runZero Vulnerabilities](https://help.zscaler.com/uvm/configuring-runzero-vulnerabilities-connector) | **runZero Vulnerabilities:** Retrieves per-asset vulnerability findings and related metadata ID. |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/unified/agentic-security-operations-platform-configurations-outegration","lastmod":"2026-12-02T05:24Z","nid":"1545238"} -->
+## Agentic Security Operations Platform Configurations by Outegration
+
+- Source: https://help.zscaler.com/unified/agentic-security-operations-platform-configurations-outegration
+- Product: Getting Started with Zscaler
+- Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Data Sources, Outegrations, & Data Management > Outegration Configuration > Agentic Security Operations Platform Configurations by Outegration
+- Last modified: 2026-12-02T05:24Z
+- Summary: The current Agentic Security Operations Platform outegrations by vendor.
+
+The Agentic Security Operations Platform (Agentic SecOps Platform) supports outegrations from third parties and from Zscaler. These outegrations dispatch tickets, trigger scans, update CMDB records, export reports to external platforms, and send email notifications. Use this article to identify the available outegrations, the category each one belongs to, the actions each one performs, and whether it supports webhook configuration for bidirectional sync. For deployment prerequisites and setup steps, see [Deploying Outegration Configurations](https://help.zscaler.com/unified/deploying-outegration-configurations). To configure a specific outegration, see [Outegration Configuration Guides](https://help.zscaler.com/uvm/administration/connectors/outegrations/outegration-configuration-guides).
+
+The following table lists the supported third-party outegrations in alphabetical order by vendor. If an outegration supports bidirectional sync, the corresponding webhook guide is listed.
+
+| Vendor | Outegration | Category | Data Dispatched and Actions Triggered | Webhook Guide |
+| --- | --- | --- | --- | --- |
+| Apache | [Apache Kafka](https://help.zscaler.com/uvm/configuring-apache-kafka-outegration) | Alerts | Publishes entity data and ticket events to an external Kafka topic. | Not supported |
+| Atlassian | [Jira (Cloud and Service Location)](https://help.zscaler.com/uvm/configuring-jira-outegration) | Work Management | Dispatches Agentic SecOps Platform tickets to a Jira project as mapped issue types, such as Task or Bug. | [Configuring the Jira Outegration Webhook](https://help.zscaler.com/uvm/configuring-jira-outegration-webhook) |
+| Freshworks | [Freshservice](https://help.zscaler.com/uvm/configuring-freshservice-outegration) | Work Management | Dispatches Agentic SecOps Platform tickets to a specified Freshservice tenant for remediation tracking and management. | [Configuring the Freshservice Outegration Webhook](https://help.zscaler.com/uvm/configuring-freshservice-outegration-webhook) |
+| Google | [GCP Storage](https://help.zscaler.com/uvm/configuring-google-cloud-storage-outegration) | Storage | Delivers exported Agentic SecOps Platform report files to a designated Google Cloud Storage bucket. | Not supported |
+| Microsoft | [Azure DevOps](https://help.zscaler.com/uvm/configuring-azure-devops-outegration) | Work Management | Dispatches tickets and policy violation tickets to Azure DevOps as mapped work item types. | [Configuring the Azure DevOps Outegration Webhook](https://help.zscaler.com/uvm/configuring-azure-devops-outegration-webhook) |
+| ServiceNow | [ServiceNow](https://help.zscaler.com/uvm/configuring-servicenow-outegration) | Work Management | Dispatches Agentic SecOps Platform tickets to a configured ServiceNow table. | [Configuring the ServiceNow Outegration Webhook](https://help.zscaler.com/uvm/configuring-servicenow-outegration-webhook) |
+| ServiceNow | [ServiceNow CMDB](https://help.zscaler.com/uvm/configuring-servicenow-cmdb-outegration) | CMDB | Dispatches asset details from violation tickets to update specified ServiceNow CMDB records. | Not supported |
+| Tenable | [Tenable Vulnerability Management / Security Center](https://help.zscaler.com/uvm/configuring-tenable-outegration) | Scanner | Triggers on-demand vulnerability scans on managed assets to validate remediation after patching. | Not supported |
+
+The following table lists the supported outegration provided by Zscaler:
+
+| Outegration | Category | Data Dispatched and Actions Triggered | Webhook Guide |
+| --- | --- | --- | --- |
+| [Email](https://help.zscaler.com/tech-pubs-drafts/configuring-email-outegration#configure-outegrations) | Alerts | Dispatches details configured in the email to recipients. | Not supported |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/unified/agentic-security-operations-platform-public-ip-addresses","lastmod":"2026-10-28T06:35Z","nid":"1545257"} -->
+## Agentic Security Operations Platform Public IP Addresses
+
+- Source: https://help.zscaler.com/unified/agentic-security-operations-platform-public-ip-addresses
+- Product: Getting Started with Zscaler
+- Path: Getting Started with Zscaler > Getting Started with Agentic Security Operations Platform > Agentic Security Operations Platform Admin Portal Access & Navigation > Agentic Security Operations Platform Public IP Addresses
+- Last modified: 2026-10-28T06:35Z
+- Summary: A list of public IP addresses used by the Agentic Security Operations Platform and its applications for allowlisting when configuring integrations with the platform.
+
+To ensure seamless connectivity and uninterrupted access to essential resources, you can allowlist the public IP addresses used by outgoing traffic from the Agentic Security Operations Platform (Agentic SecOps Platform) and its applications (e.g., UVM, AEM, etc.). These IP addresses serve as the source for all egress traffic originating from the Zscaler tenant.
+
+Add the following IP addresses associated with your instance's region to your firewall's allowlist to ensure uninterrupted access to the required resources.
+
+| **Region** | **IP Addresses** |
+| --- | --- |
+| **US** | 3.137.47.190/32 3.15.110.62/32 3.129.232.141/32 |
+| **EU** | The recommended IP addresses listed in [Zscaler Hub IP Addresses](https://config.zscaler.com/zscalertwo.net/hubs) |
 <!-- /ZS-ARTICLE -->

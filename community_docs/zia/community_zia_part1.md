@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — ZIA — Internet & SaaS (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-10-05 10:48 UTC
-Posts in this file: 356
+Generated: 2026-12-21 11:05 UTC
+Posts in this file: 355
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -7164,6 +7164,388 @@ Blog Details
 
 ---
 
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000i130AA/zscaler-internet-access-updates-from-june-1st-2026","lastmod":"2026-10-26T10:52:51.000Z","id":"aSnPJ0000000i130AA"} -->
+## Zscaler Internet Access Updates from June 1st 2026
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000i130AA/zscaler-internet-access-updates-from-june-1st-2026
+- Type: Blog
+- Last activity: 2026-10-26T10:52:51.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+What's New
+
+BrendonLA_PMM
+
+(Employee) posted a Blog
+
+Edited 22h ago
+
+Zscaler Internet Access Updates from June 1st 2026
+
+Below are brief summaries of new functionality for ZIA organized by category, with supporting documentation links:
+
+Admin Controls
+
+Unified Role-Based Access Control for Internet & SaaS (LA)
+
+Introduces a unified RBAC framework that allows administrators to manage access permissions across both Internet & SaaS (ZIA) services from a single, consolidated role management interface. This streamlines admin delegation and reduces the complexity of maintaining separate role configurations. 🔗
+
+About Internet & SaaS Role Management
+
+Logging
+
+Support for User Group Filter in Logs
+
+Adds the ability to filter Insights Logs by user group, enabling SOC analysts to quickly scope log queries to specific organizational groups for faster troubleshooting and incident investigation. 🔗
+
+About Insights Logs
+
+NSS Support for 3rd-Party App Governance and Posture Management Logs
+
+Extends the Nanolog Streaming Service (NSS) to stream 3rd-Party App Governance and Posture Management log data to your SIEM. This allows SOC teams to ingest SaaS governance events and posture findings into their existing security monitoring workflows for centralized visibility. 🔗
+
+NSS Feed Output Format: 3rd-Party App Governance Logs
+
+Adding Cloud NSS Feeds for 3rd-Party App Governance Logs
+
+Inline Controls – Cyber
+
+Add AI/ML Tagging & Filter for Cyber Threats
+
+Enhances the Admin Console with an AI/ML Detection Source filter and column in Web Insights Logs and the Cybersecurity Insights dashboard. This lets security teams identify which threats were detected using Zscaler's AI/ML engines versus traditional signature-based methods, enabling better tuning and prioritization. 🔗
+
+Web Insights Logs: Filters
+
+Release Upgrade Summary (2026)
+
+Ability to Add Exceptions for Domain Fronting
+
+Adds two new exemption options under Block Domain Fronting in Advanced Settings: Exempted Cloud Applications and URL Category Exemptions. This allows security engineers to selectively permit legitimate applications or URL categories that may trigger domain fronting detection, without disabling the protection entirely. 🔗
+
+Configuring Advanced Settings
+
+Canada Region Added to Isolation Profiles in Internet & SaaS
+
+Canada has been added as an available isolation region for Zero Trust Browser (Cloud Browser Isolation). Admins can now select the Canada region when configuring isolation profiles for Internet & SaaS traffic, providing lower-latency isolation sessions for Canadian users and supporting data residency requirements. 🔗
+
+Creating Isolation Profiles for Internet & SaaS
+
+Release Upgrade Summary (2026)
+
+Inline Controls – SWG
+
+Enhancement to Browser Control Policy
+
+Improves the Browser Control Policy with additional granularity, allowing admins to enforce warnings or blocks based on browser types, versions, plugins, and applications more precisely, strengthening endpoint hygiene enforcement at the proxy layer. 🔗
+
+Configuring the Browser Control Policy
+
+WebSockets Inspection Support for Downstream Traffic
+
+Zscaler now inspects bidirectional WebSocket traffic across applications, extending security and data protection controls to WebSocket communications. This applies to WebSocket traffic carrying supported content, enabling threat inspection and DLP enforcement on persistent, real-time connections. 🔗
+
+Web Insights Logs: Filters
+
+Release Upgrade Summary (2026)
+
+Bandwidth Control Support for the HTTP/2 Protocol
+
+Bandwidth Control policies now take effect for HTTP/2 protocol traffic in addition to previously supported protocols. This ensures consistent bandwidth management across modern web applications that leverage HTTP/2 multiplexing. 🔗
+
+About Bandwidth Control
+
+Release Upgrade Summary (2026)
+
+Inline Controls – App Controls
+
+Support for Claude in Tenant Profile
+
+The Tenant Profiles feature is extended to support the Claude AI application (Anthropic). Admins can configure a Workspace ID for Claude to enforce tenancy restrictions, ensuring users can only access their organization's Claude workspace while blocking personal accounts via the anthropic-allowed-org-ids header. 🔗
+
+Adding Tenant Profiles
+
+Cloud App Control Policy: Upload Action for Google Gemini
+
+The Cloud App Control policy now supports granular upload action control for the Google Gemini application. This allows admins to allow, caution, or block file uploads to Google Gemini or specific instances of it, complementing existing chatting, downloading, and renaming controls. 🔗
+
+Adding an AI & ML Applications Rule for Cloud App Control
+
+DLP
+
+Support for Personal Email Detection in Outbound Email DLP Policy
+
+Outbound Email DLP can now detect and apply policies when users send email from personal email accounts, strengthening DLP coverage by identifying potential data exfiltration through non-corporate email channels within the outbound email flow. 🔗
+
+Configuring Outbound Email Policy Rules
+
+What Is Zscaler Outbound Email DLP?
+
+Added Support for Enhanced Dictionaries and Sub-Dictionaries
+
+Legacy DLP dictionaries for Credentials & Secrets, Driver License (US), International Bank Account Number, Passport Number (Asia), and Passport Number (EU) have been replaced by Enhanced versions with sub-dictionary support. Each sub-dictionary can be individually configured with Confidence Score Thresholds, Proximity Length, and Custom High Confidence Phrases for more precise detection. 🔗
+
+Understanding Predefined DLP Dictionaries
+
+About DLP Dictionaries
+
+Support for External Link Expiration in Google Drive
+
+You can now set periodic or custom expiration periods for Google Drive sharing links (internal or external). Access to shared files is automatically revoked after the configured expiration period. New DLP rule actions include Remove External Sharing Links After Expiry, Remove Internal Sharing Links After Expiry, Remove Collaborators After Expiry, and Remove Sharing After Expiry. 🔗
+
+Configuring the Data at Rest Scanning DLP Policy
+
+Release Upgrade Summary (2026)
+
+SOC Controls
+
+Endpoint Context Controls (LA)
+
+Zscaler Endpoint Context extends the Zero Trust Exchange to provide unified cloud-to-endpoint visibility, detection, and dynamic risk-based policy enforcement. It leverages data collected from Zscaler Client Connector to inventory commonly abused applications on each endpoint (active and at rest), including metadata such as application name, publisher, install path, and threat level. This telemetry can then be used as criteria in Firewall Filtering, DNS Control, and SSL/TLS Inspection policies. 🔗
+
+About Endpoint Context
+
+Release Upgrade Summary (2026)
+
+Traffic Capture for NDR Now Supports Azure
+
+Traffic Capture for Network Detection and Response (NDR) extends support to Microsoft Azure environments. This enables organizations to capture traffic as PCAPNG files based on policy-defined criteria, with granular control over triggers, sampling, and capture volume per connection — now covering Azure-hosted workloads in addition to previously supported platforms. 🔗
+
+About Traffic Capture Settings
+
+Configuring Traffic Capture
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000jpx0AA/evolving-with-zero-trust-meet-certified-champion-raj-khatri","lastmod":"2026-11-30T21:24:19.000Z","id":"aSnPJ0000000jpx0AA"} -->
+## Evolving with Zero Trust: Meet Certified Champion Raj Khatri
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000jpx0AA/evolving-with-zero-trust-meet-certified-champion-raj-khatri
+- Type: Blog
+- Last activity: 2026-11-30T21:24:19.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Certification
+
+Alejandro Knudsen
+
+(Employee) posted a Blog
+
+7h ago
+
+Evolving with Zero Trust: Meet Certified Champion Raj Khatri
+
+Welcome to the latest edition of the Certification Community Spotlight, our monthly series celebrating the dedicated professionals, practitioners, and leaders across our global Zscaler community who are validating their expertise and inspiring others along the way.
+
+In this edition, we are proud to introduce Raj Khatri, Connectivity and Security Manager at AtkinsRéalis. With over 15 years of experience working alongside Zscaler technologies, Raj embodies the mindset of continuous evolution in enterprise cybersecurity.
+
+When enterprise architectures began shifting rapidly toward Zero Trust, Raj recognized that staying ahead required more than familiar operational experience. It demanded deep, validated technical expertise. Starting with his early Zscaler Internet Access and Zscaler Digital Experience credentials, Raj systematically progressed through his Zero Trust Cyber Associate (ZTCA) and Zscaler Digital Transformation Administrator (ZDTA) certifications, ultimately conquering the advanced Zscaler Digital Transformation Engineer (ZDTE) certification.
+
+Deepening Expertise as Responsibilities Evolve
+
+For Raj, pursuing the formal certification path was a deliberate professional choice driven by the growing strategic importance of cloud security within AtkinsRéalis. As Zscaler and Zero Trust principles became core pillars of his day-to-day focus, he made a commitment to ensure his technical capabilities expanded in lockstep with his responsibilities.
+
+"As Zscaler and Zero Trust became central to my role, I wanted my expertise to grow with my responsibilities. With more than 15 years as a Zscaler customer, certifications have accelerated my professional growth by deepening my technical knowledge and keeping me current as technologies evolve."
+
+By grounding his long-standing customer experience in formal architectural training, Raj has strengthened his daily management of Zscaler Internet Access, Zscaler Private Access, and holistic Zero Trust policies across complex enterprise environments.
+
+Conquering ZDTE: Mastering the "Why" Behind the Architecture
+
+Every engineer encounters an exam that tests their limits, and for Raj, that defining milestone was the Zscaler Digital Transformation Engineer (ZDTE) certification. Earning ZDTE required stepping beyond standard administrative workflows and diving deep into intricate engineering and troubleshooting scenarios.
+
+"ZDTE was the most challenging for me because of the technical depth involved. It went beyond understanding concepts and administration and required me to apply that knowledge to engineering and troubleshooting scenarios. It challenged me to understand not just how something is configured, but why you would design or configure it in a particular way."
+
+Passing ZDTE stands as Raj's proudest milestone of his journey, validating not only his ability to deploy configurations, but his architectural intuition in understanding why specific design choices matter in high-stakes environments.
+
+Leading and Giving Back as a Zenith Community Influencer
+
+True expertise shines brightest when it is shared with others. Beyond his technical achievements, Raj is an active Zenith Community Influencer who regularly contributes his time to guide fellow practitioners.
+
+"The Zenith Community has played an important role in my learning journey, both as a resource and as an opportunity to contribute. As an Influencer, I am able to engage with other Zscaler professionals, learn from their real-world scenarios, and give back by sharing my own experiences."
+
+When navigating complex troubleshooting, Raj points to the technical guides published by Zscaler team members in the community as an invaluable asset that bridges formal product documentation and live deployment reality. For Raj, being named a Cyber Academy Certification Champion reflects this exact cycle of continuous learning and community empowerment.
+
+Fun Lightning Round
+
+Coffee or Tea?
+
+Both: coffee for troubleshooting, tea for studying!
+
+Early morning study session or late-night cramming?
+
+Late-night cramming.
+
+Favorite cybersecurity buzzword?
+
+Agentic AI.
+
+Favorite Zscaler feature?
+
+ZPA, because it connects users directly to applications, not networks.
+
+One word that describes your certification journey?
+
+Rewarding.
+
+What is next on your certification roadmap?
+
+ZDXA and Delivery Consultant.
+
+Final Words of Encouragement
+
+When asked what guidance he would offer to fellow professionals taking their first steps in cybersecurity, Raj shares advice that reflects his entire career:
+
+"Stay curious, keep learning, and remember that in cybersecurity, the threats never stop evolving, so neither should you."
+
+Words of Wisdom from Raj Khatri
+
+Understand the Rationale:
+
+Do not settle for knowing what settings to toggle. Invest the time to understand why an architectural design operates the way it does.
+
+Grow with Your Platform:
+
+Even with years of hands-on experience, formal certifications provide structured rigor that unlocks new layers of technical depth.
+
+Learn and Share in the Community:
+
+Treat peer communities as two-way streets where asking questions and sharing your own lessons accelerates everyone's growth.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
 <!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000005aPR0AY/how-to-fail-over-to-a-secondary-or-an-alternate-data-center","lastmod":"2025-10-10T18:15:10.000Z","id":"aSoPJ0000005aPR0AY"} -->
 ## How to fail over to a secondary or an alternate data center
 
@@ -12721,12 +13103,12 @@ Guide Details
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006QEL0A2/redeploying-dlp-index-tool-on-zscaleros42","lastmod":"2026-06-30T19:09:41.000Z","id":"aSoPJ0000006QEL0A2"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006QEL0A2/redeploying-dlp-index-tool-on-zscaleros42","lastmod":"2026-12-16T12:35:29.000Z","id":"aSoPJ0000006QEL0A2"} -->
 ## Redeploying DLP Index Tool on ZscalerOS42
 
 - Source: https://community.zscaler.com/s/Guides/aSoPJ0000006QEL0A2/redeploying-dlp-index-tool-on-zscaleros42
 - Type: Guide
-- Last activity: 2026-06-30T19:09:41.000Z
+- Last activity: 2026-12-16T12:35:29.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Guide Details
@@ -12854,12 +13236,12 @@ Guide Details
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006QHZ0A2/redeploying-dlp-incident-receiver-on-zscaleros42","lastmod":"2026-07-01T18:04:01.000Z","id":"aSoPJ0000006QHZ0A2"} -->
-## Redeploying DLP Incident Receiver on ZscalerOS42
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006QHZ0A2/redeploying-dlp-incident-receiver-on-zscaleros42","lastmod":"2026-12-16T12:35:28.000Z","id":"aSoPJ0000006QHZ0A2"} -->
+## Last Edited: 07/01/2026
 
 - Source: https://community.zscaler.com/s/Guides/aSoPJ0000006QHZ0A2/redeploying-dlp-incident-receiver-on-zscaleros42
 - Type: Guide
-- Last activity: 2026-07-01T18:04:01.000Z
+- Last activity: 2026-12-16T12:35:28.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Guide Details
@@ -12870,7 +13252,9 @@ Andres Garcia
 
 (Employee) posted a Guide
 
-Edited July 1, 2026 at 6:04 PM
+Created: 06/29/2026
+
+Last Edited: 07/01/2026
 
 Redeploying DLP Incident Receiver on ZscalerOS42
 
@@ -13845,6 +14229,1599 @@ The following end user notification will be shown:
 Finding 7-Zip Executables When They Are Not in Inventory
 
 In case if Application is not available in the inventory scan, take a Process monitor (procmon) log capture and filter the processes that contain “7Z”. This will help with locating the executable file running 7-ZIP. A similar process monitor capture is shown below:
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006oYP0AY/configuring-ssl-inspection-and-local-certificates-using-developer-tool-scanner","lastmod":"2026-10-30T19:45:41.000Z","id":"aSoPJ0000006oYP0AY"} -->
+## Configuring SSL Inspection and Local Certificates using Developer Tool Scanner
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006oYP0AY/configuring-ssl-inspection-and-local-certificates-using-developer-tool-scanner
+- Type: Guide
+- Last activity: 2026-10-30T19:45:41.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+Edited 19h ago
+
+Configuring SSL Inspection and Local Certificates using Developer Tool Scanner
+
+Note:
+
+Special thanks to
+
+yogic
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+___________________________________________________________________________________________________
+
+Introduction
+
+The Developer Tool Scanner script automatically identifies developer tools and environments installed on local workstations. By scanning local developer stacks, the script enables organizations to:
+
+Gain full visibility into installed developer runtimes, package managers, CLIs, and tools.
+
+Identify local trust stores requiring Zscaler SSL certificate installation.
+
+Guide the creation of targeted SSL Inspection rules in Zscaler Internet Access (ZIA) to ensure security and prevent workflow disruptions.
+
+Download the script by
+
+clicking here
+
+Supported Developer Tools & Categories
+
+The scanner evaluates the workstation across the following key technical categories:
+
+Languages & Runtimes
+
+: Python 3, Python, Node.js, Bun, Ruby, PHP, Go, Rust (rustc), Java, Swift, Kotlin, Perl, .NET
+
+Package Managers
+
+: npm, Yarn, Pnpm, Pip3, Poetry, Uv, Conda, RubyGems (gem), Bundler, Cargo, Composer, Homebrew, Chocolatey, Winget, Maven, Gradle
+
+Version Managers
+
+: Nvm, Pyenv, Rbenv, Rustup
+
+Source Control
+
+: Git, GitHub CLI, GitLab CLI
+
+Containers & Orchestration
+
+: Docker, Podman, kubectl, Helm, Minikube
+
+Cloud & IaC CLIs
+
+: AWS CLI, Azure CLI, Gcloud, Terraform, Pulumi, Ansible, Firebase CLI, Vercel CLI, Netlify CLI
+
+Editors & IDEs
+
+: VS Code, Cursor
+
+Security & Network
+
+: OpenSSL, curl, wget, Snyk
+
+Databases
+
+: PostgreSQL (psql), MySQL, MongoDB Shell, Redis CLI, SQLite
+
+Executing the Developer Tool Scanner
+
+Execute the scanner script from a terminal or command prompt on the developer workstation using the desired parameters.
+
+Command Line Options & Parameters:
+
+Parameter
+
+Description
+
+-t, --text
+
+Write a plain-text report to a file (Default: dev_tool_report.txt).
+
+-H, --html
+
+Write an HTML report to a file (Default: dev_tool_report.html).
+
+--json
+
+Write JSON-formatted results to a file (Default: dev_tool_report.json).
+
+-a, --all
+
+Shortcut to generate Text, HTML, and JSON reports with default filenames.
+
+--no-console
+
+Suppress standard terminal console output.
+
+Outcomes & Post-Scan Actions
+
+Review Detected Tools:
+
+Examine generated reports to verify installed tools and versions across developer endpoints.
+
+Configure Local Trust Stores:
+
+For tools requiring custom SSL certificates (e.g., npm), update local configurations:
+
+npm config set cafile /path/to/zscaler.pem
+
+# Or set the environment variable:
+
+export NODE_EXTRA_CA_CERTS=/path/to/zscaler.pem
+
+Update ZIA SSL Inspection Rules:
+
+Use the scan findings to define or refine SSL Inspection bypasses or inspection rules within the ZIA Admin Portal.
+
+A video demonstration has been attached to this guide for your reference. Please reach out to us in the comments if you have any questions.
+
+Loading video
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006oa10AA/how-to-blocklist-more-than-16k-ips-in-ztfw-policies-using-custom-url-category","lastmod":"2026-10-30T14:56:09.000Z","id":"aSoPJ0000006oa10AA"} -->
+## How To: Blocklist  more than 16K IPs in  ZTFW policies using Custom URL category
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006oa10AA/how-to-blocklist-more-than-16k-ips-in-ztfw-policies-using-custom-url-category
+- Type: Guide
+- Last activity: 2026-10-30T14:56:09.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+ZIA - Cloud Firewall
+
+siddhartha.aggarwal
+
+(Employee) posted a Guide
+
+Edited 11h ago
+
+How To: Blocklist  more than 16K IPs in  ZTFW policies using Custom URL category
+
+In a ZTFW policy, you can specify up to
+
+16K IP address entries:
+
+https://help.zscaler.com/unified/ranges-limitations
+
+What if you have a custom block list consisting of more that 16K IP addresses and need to block it using firewall filtering rules?
+
+First, verify whether the IPs in your custom block list are already covered by the predefined firewall filtering rule
+
+“Block Malicious IPs and domains.”
+
+In most cases, those custom IPs are already included, so maintaining a large custom block list is unnecessary. You can validate this by enabling the rule and generating test traffic to the listed destination IPs, then checking which requests match the predefined rule.
+
+If you still need to enforce destination-based firewall filtering against
+
+more than 16K IP addresses
+
+, create a
+
+custom URL category
+
+containing those IPs and reference that category in your firewall filtering rules. If additional scale is required, the customer can purchase the
+
+50K URL
+
+SKU
+
+and stack it to support up to
+
+275K URLs total
+
+25K included by default + 5 × 50K add-on
+
+).
+
+Example:
+
+Suppose the custom block list contains the IP address 35.180.86.68 (IP address of portquiz.net).
+
+Create a custom URL category
+
+Search for URL Categories in the top search bar (or navigate to Internet Access > Resources > URL Categories)
+
+Click on Add URL Category and create a new User-Defined category as follows:
+
+Name: Custom IP Addresses
+
+URL Super Category: User-Defined
+
+Custom URLs: 35.180.86.68
+
+Create a Firewall filtering rule
+
+Search for Firewall Control in the top search bar (or navigate to Internet Access > Policy > Firewall Control)
+
+Create a Add Rule and create a new filtering rule as follows:
+
+Rule Name: Firewall_Custom_IP_Addresses
+
+Rule Order: 2 (or as appropriate)
+
+Rule Status: Enabled
+
+Action: Block/Drop
+
+Optional: Logging: Full
+
+Optional: End User Notification: Enabled
+
+Criteria:
+
+Destination IP: URL Categories: Custom IP Addresses
+
+Optional: Additional criteria such as Users, Groups, etc.
+
+Save and activate the changes.
+
+Verification
+
+Now go to a test client machine that is connected to ZIA using ZCC with ZT2.0
+
+Generate test traffic:
+
+Non-web traffic:
+
+e.g. Ping 35.180.86.68.
+
+Web traffic:
+
+Open a browser and try accessing
+
+http://portquiz.net
+
+and/or
+
+http://35.180.86.68
+
+Check Firewall Insights logs
+
+Search for Firewall Insights in the top search bar (or naviate to Data Explorer > Policy > Internet & SaaS > Firewall Insights)
+
+Go to to tab Logs
+
+Apply filters as needed (e.g. Timeframe: Current Day, Rule Name: Firewall_Custom_IP_Addresses) and then click on Run Query
+
+Verify that the traffic was blocked by the firewall filtering rule matching on the blockist (in this case Firewall_Custom_IP_Addresses).
+
+Note: By default, the Default Firewall Filtering Rule drops ICMP unless you’ve created a rule to allow it. So confirm that this ICMP test traffic was blocked by Firewall_Custom_IP_Addresses, not by the default rule.
+
+Associated Tags
+
+cloudfirewall
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006owb0AA/how-to-block-both-uploads-and-downloads-using-cloud-browser-isolation","lastmod":"2026-10-28T11:12:53.000Z","id":"aSoPJ0000006owb0AA"} -->
+## How to block both uploads and downloads using Cloud Browser Isolation.
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006owb0AA/how-to-block-both-uploads-and-downloads-using-cloud-browser-isolation
+- Type: Guide
+- Last activity: 2026-10-28T11:12:53.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+5h ago
+
+How to block both uploads and downloads using Cloud Browser Isolation.
+
+Note:
+
+Special thanks to
+
+SguptaZ32358
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This guide describes how to block file downloads using Cloud Browser Isolation for both predefined cloud apps (example: Google Drive) and non-cloud-app URLs (example: Kaggle). It covers isolation routing, policy design, and verification in Web Insights. This results in downloads being successfully blocked in both approaches when traffic was isolated via CBI.
+
+Prerequisite
+
+ZIA admin access with rights to manage URL Filtering, File Type Control, Device Groups, and Isolation Rules.
+
+Cloud Browser Isolation enabled and licensed.
+
+Solution
+
+Approach Overview
+
+Two complementary paths are covered:
+
+Cloud app available (Google Drive): Route to CBI and block uploads/downloads for the cloud app when isolated.
+
+No cloud app definition (example: Kaggle): Use a custom URL category with a URL Filtering baseline and a File Type Control block when isolated.
+
+Approach 1: Cloud App available (Example: Google Drive)
+
+Create an Isolation Rule to route Google Drive traffic for the target device group through Cloud Browser Isolation (Rule number 2).
+
+Add a higher-priority policy that explicitly blocks Upload and Download for Google Drive when traffic is isolated (Rule number 1).
+
+Outcome: Downloads are blocked when the Google Drive session is isolated via CBI.
+
+Notes
+
+Prioritize the block policy above any allow policies for the same app.
+
+Ensure the Isolation Rule consistently matches the Google Drive app for the target device group.
+
+Approach 2: No Cloud App Available (Example: Kaggle)
+
+Because no predefined cloud app exists for this example, use a URL-based approach.
+
+Build a custom URL Category
+
+Add the relevant site URLs.
+
+Include a keyword entry such as “kaggle” to match download-related URLs where the keyword appears in the path or host, even when the exact URL varies.
+
+Apply policies
+
+URL Filtering Policy: Select the custom URL category and target the device group “all except Cloud Browser Isolation” to provide baseline coverage.
+
+File Type Control Policy: Apply to the same custom URL category, scoped to the Cloud Browser Isolation device group, to block downloads when isolated.
+
+Outcome
+
+The block action triggers during isolated sessions and was confirmed in Web Insights.
+
+Troubleshooting
+
+Policy order and priority: Ensure the block policy is at a higher priority than any permissive policy for the same app or category.
+
+Isolation coverage: Confirm the Isolation Rule routes the intended traffic and applies to the correct device group.
+
+Category membership: Verify the URLs and keyword are correctly present in the custom URL category and that the intended traffic matches it.
+
+Device group scoping: Double-check that “all except Cloud Browser Isolation” and the “Cloud Browser Isolation” device groups are applied to the intended policies.
+
+File types: Confirm the File Type Control policy includes the file types you intend to block.
+
+Reproduce in a clean browser session (for example, incognito) to avoid cached behaviors or tokens.
+
+Notes and Considerations
+
+Keyword matching is broad; periodically review matched traffic to minimize false positives.
+
+Prefer a cloud app–based control when a supported app definition becomes available for more precise matching. The same pattern supports blocking uploads if needed; ensure Upload and Download controls are both configured where required.
+
+Please reach out to us in the comments if you require any further assistance.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006oyD0AQ/how-to-block-netflix-using-zscaler-internet-saas-zia","lastmod":"2026-10-28T12:40:13.000Z","id":"aSoPJ0000006oyD0AQ"} -->
+## How to block Netflix using Zscaler Internet & Saas (ZIA)
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006oyD0AQ/how-to-block-netflix-using-zscaler-internet-saas-zia
+- Type: Guide
+- Last activity: 2026-10-28T12:40:13.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+Edited 3h ago
+
+How to block Netflix using Zscaler Internet & Saas (ZIA)
+
+Note:
+
+Special thanks to
+
+Luis Corrales
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This guide explains how to block Netflix for end users by creating a SaaS/Cloud App Policy rule in the Zscaler Experience Center. You can apply the policy to specific users, groups, or locations based on your organization’s requirements.
+
+Solution
+
+To block Netflix, in Experience Center go to this path: Data Security > Configuration > SaaS/Cloud App Policy > Streaming Media > Add Rule
+
+Go to Criteria > Cloud Application > Choose the Netflix and then click on "Apply"
+
+From here you can customize the policy with specific users, location or groups, depending on the scope you want for the policy:
+
+Now to block Netflix, go to "Actions" options and choose the block options. Followed by this, put a Rule Name, click on Enable, and confirm the policy is in correct order. Then just click "Save".
+
+Click on "Save", activate the change, and click on "Activate":
+
+Now Netflix will be blocked for the specific users, groups, and locations you choose. Please reach out to us in the comments if you have questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006pfl0AA/internet-saas-zia-how-to-configure-a-tenant-profile-for-google-gmail","lastmod":"2026-10-30T07:09:59.000Z","id":"aSoPJ0000006pfl0AA"} -->
+## Internet & SaaS (ZIA): How to Configure a Tenant Profile for Google Gmail
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006pfl0AA/internet-saas-zia-how-to-configure-a-tenant-profile-for-google-gmail
+- Type: Guide
+- Last activity: 2026-10-30T07:09:59.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+19h ago
+
+Internet & SaaS (ZIA): How to Configure a Tenant Profile for Google Gmail
+
+Note:
+
+Special thanks to
+
+Luis Corrales
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This article explains how to configure a tenant profile for Google Gmail so that Zscaler Internet & SaaS (ZIA) can apply Inline Cloud Access Security Broker (CASB) Cloud App Control policy to Gmail traffic.
+
+Use this configuration when the SaaS or Cloud App policy is not blocking users from sending email through personal Gmail accounts, or when the browser does not show a Zscaler certificate for Gmail traffic.
+
+Solution
+
+Verifying the tenant profile configuration
+
+Create a Tenant Profile for the Google domains that you want to control by following these steps:
+
+In the ZIA Admin Portal, go to Data Security > Inline CASB > Configuration > Tenant Profile.
+
+Create a Tenant Profile.
+
+For Cloud Application, select Google.
+
+Add the Google domains that you want to control.
+
+Review the access options. If the "Allow Consumer Access" and "Allow Visitor Access" options are set to "No", it means that the domains you entered will be blocked.
+
+Note
+
+: The domains added to the Tenant Profile are the domains that ZIA uses to identify and control access. If consumer or visitor access is not allowed, access to those domains is blocked based on the Tenant Profile configuration.
+
+Creating an SSL inspection rule for Gmail
+
+Create an SSL Inspection rule so ZIA can inspect Gmail traffic and apply the Cloud App Control policy by following these steps:
+
+Go to Internet Access > Policy > SSL/TLS Inspection.
+
+Create an SSL Inspection rule for Gmail traffic.
+
+In the rule criteria, set Cloud Application to Gmail.
+
+Select the applicable users, groups, departments, or locations.
+
+Place the SSL Inspection rule before any SSL bypass rules that might match Gmail traffic.
+
+Enable the rule. Save and activate the policy.
+
+Note
+
+: The SSL Inspection rule must be evaluated before any SSL bypass rule. If Gmail traffic matches an SSL bypass rule first, ZIA cannot inspect the traffic, and the Cloud App Control policy cannot apply.
+
+Creating the Cloud App Control policy rule
+
+Create or update the Cloud App Control policy for webmail and attach the Tenant Profile by following these steps:
+
+Go to Data Security > Inline CASB > Configuration > Cloud App Control Policy > Webmail.
+
+Create or edit the rule for Gmail.
+
+Set the rule status to Enabled.
+
+Attach the Tenant Profile that contains the Google domains you want to control.
+
+Set the rule action to Allow. Save and activate the policy.
+
+Note
+
+: Set the Cloud App Control policy rule action to Allow. The Tenant Profile controls which domains are blocked based on the consumer and visitor access settings. You do not need to create additional Cloud App Control rules to block the domains configured in the Tenant Profile.
+
+Confirming traffic is reaching ZIA
+
+Verify that Gmail traffic is going through ZIA and matching the expected policies. Check the following items:
+
+The user is forwarding traffic to ZIA.
+
+The user is included in the SSL Inspection rule.
+
+Gmail traffic is not matching an SSL bypass rule before the Gmail SSL Inspection rule.
+
+The browser shows a Zscaler certificate for Gmail traffic.
+
+The Cloud App Control policy is enabled and has the correct Tenant Profile attached.
+
+The policy changes are saved and activated.
+
+You don't need to create any additional rules, because the Tenant Profile itself blocks the domains you entered in the configuration.
+
+After following these steps, when you access a Gmail account through a browser using that domain, you will see a the following message :
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006pkb0AA/internet-saas-zia-how-dns-control-policy-test-fqdns-work","lastmod":"2026-10-30T14:01:19.000Z","id":"aSoPJ0000006pkb0AA"} -->
+## Internet & SaaS (ZIA): How DNS Control Policy Test FQDNs Work?
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006pkb0AA/internet-saas-zia-how-dns-control-policy-test-fqdns-work
+- Type: Guide
+- Last activity: 2026-10-30T14:01:19.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+12h ago
+
+Internet & SaaS (ZIA): How DNS Control Policy Test FQDNs Work?
+
+Note:
+
+Special thanks to
+
+Andres Garcia
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+DNS Control Policy Test fully qualified domain names (FQDNs) are Zscaler-owned and managed domains that customers can use to test DNS Control policy behavior. These FQDNs are intended to validate DNS request category handling, such as whether a request category is allowed or blocked by policy.
+
+These test FQDNs do not host content. As a result, browser-based testing might show certificate or page-rendering errors. This behavior is expected and does not indicate that DNS Control policy testing has failed.
+
+Understanding How the Test FQDNs Resolve
+
+DNS Control Policy Test FQDNs resolve through a canonical name (CNAME) record to
+
+google.com
+
+Because these FQDNs do not host content, opening them in a browser might result in an error. This can happen because:
+
+No unique Secure Sockets Layer/Transport Layer Security (SSL/TLS) certificate is issued for each test FQDN.
+
+No web content is hosted on the test FQDN.
+
+The browser tries to render a site that the test FQDN is not designed to serve.
+
+This behavior is expected. The test FQDNs are intended for DNS testing, not browser rendering or web content validation.
+
+Understanding Security Tool Behavior
+
+Endpoint detection and response (EDR) tools and other network security products might block or flag these FQDNs. This can happen when another security provider classifies the FQDN as miscellaneous, unknown, or uncategorized.
+
+If a third-party security product blocks access to a test FQDN, that result might not reflect DNS Control policy behavior. For accurate validation, focus on the DNS portion of the transaction.
+
+Testing DNS Control Policies
+
+Use DNS Control Policy Test FQDNs to test DNS request categories only. These FQDNs do not test response categories.
+
+For example, if you configure a DNS Control policy to block the request category Gambling, you can test the policy by querying:
+
+gambling.zsthreatlabztest.com
+
+If the policy is configured to block the Gambling request category, the DNS request should be blocked. If Web End User Notification (EUN) is configured in the policy, the user is presented with a DNS block page.
+
+You can also verify the blocked DNS transaction in DNS Insights.
+
+Expected Results
+
+When the DNS Control policy is working as expected:
+
+The DNS request for the test FQDN matches the configured request category.
+
+The policy action is applied to the DNS transaction.
+
+If the request category is blocked, the user receives a DNS block page when Web EUN is configured.
+
+The blocked transaction appears in DNS Insights.
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006pxV0AQ/adding-a-clickable-hyperlink-to-the-zia-browserbased-block-notification-page","lastmod":"2026-10-30T19:34:25.000Z","id":"aSoPJ0000006pxV0AQ"} -->
+## Adding a Clickable Hyperlink to the ZIA Browser-Based Block Notification Page
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006pxV0AQ/adding-a-clickable-hyperlink-to-the-zia-browserbased-block-notification-page
+- Type: Guide
+- Last activity: 2026-10-30T19:34:25.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+Edited 6h ago
+
+Adding a Clickable Hyperlink to the ZIA Browser-Based Block Notification Page
+
+Note:
+
+Special thanks to
+
+Mehak Arora
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+Users often want to display a clickable link on the ZIA browser-based block notification page so that their end users can easily reach an internal unblock request form or a custom policy page. The block page comes with a hardcoded "See our internet use policy" link by default, and Zscaler does not support modifying or replacing that link text directly — which leaves customers looking for an alternative.
+
+However, the Notification Message field under End User Notifications (EUN) supports HTML anchor tags, which can be leveraged to add a fully custom clickable hyperlink on the block page — serving as a practical workaround for this limitation.
+
+Solution
+
+By default, the ZIA browser-based block page displays a plain notification message to end users. While this field appears to accept plain text only, it actually supports HTML anchor tags, which can be used to embed a clickable hyperlink on the block page.
+
+Adding a clickable hyperlink:
+
+Log in to the Experience Center portal and go to Administration → End User Notifications
+
+Under the Global EUN Configuration tab, click Edit
+
+In the Notification Message field, add the following HTML:
+
+Click Save and Activate the changes
+
+Note:
+
+The field also supports Japanese and other Unicode characters. This link text and the URL as a single clickable link on the block page, as shown in the screenshots below.
+
+Verifying the Hyperlink on the Block Page
+
+To confirm that the link appears correctly:
+
+Browse to a URL that triggers the ZIA browser-based block page.
+
+Confirm that your custom link appears in the notification message.
+
+Select the link and verify that it opens the expected page, such as your unblock request form or policy page.
+
+Block page with clickable link:
+
+Form opened after clicking the link:
+
+(Optional) Removing the Default Policy Link Line
+
+Global EUN Configuration → clear Policy Link → Save and Activate.
+
+This removes the “See our internet use policy” line so only your custom link is shown.
+
+After the change is activated, the default policy link line is removed from the block page. Only the custom hyperlink in the notification message is shown.
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006z7F0AQ/how-to-restrict-claude-tenancy-through-zia","lastmod":"2026-12-03T18:15:00.000Z","id":"aSoPJ0000006z7F0AQ"} -->
+## How to Restrict Claude Tenancy through ZIA
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006z7F0AQ/how-to-restrict-claude-tenancy-through-zia
+- Type: Guide
+- Last activity: 2026-12-03T18:15:00.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+Edited 16h ago
+
+How to Restrict Claude Tenancy through ZIA
+
+Note:
+
+Special thanks to
+
+Ambadipudi Sanjay
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This guide explains how to restrict Claude access to approved Claude Enterprise or Business organizations through Zscaler Internet Access (ZIA). You can use Hypertext Transfer Protocol (HTTP) Header Control in ZIA to insert the anthropic-allowed-org-ids header for Claude traffic. This helps allow access only to your approved Claude organization IDs.
+
+Administrators want to allow users to access Claude while restricting access to only approved corporate Claude tenants. Without tenant controls, users might be able to sign in to personal or unauthorized Claude accounts from the corporate network.
+
+Prerequisites
+
+Before you configure Claude tenant restrictions, make sure you have the following:
+
+A Claude Enterprise or Business account
+
+Your Claude organization ID
+
+ZIA administrator access
+
+HTTP Header Control enabled on your ZIA tenant
+
+SSL Inspection enabled for Claude traffic
+
+Note: If you do not see the HTTP Header Control option in the ZIA Admin Portal, create a support ticket with the Zscaler provisioning team to enable HTTP Header Control on your tenant.
+
+Solution
+
+Obtain your Claude Organization ID
+
+Log in to your Claude Enterprise/Business account at
+
+claude.ai
+
+Navigate to Settings → Organization (or Account Settings)
+
+Copy your Organization ID (UUID format, e.g., 550e8400-e29b-41d4-a716-446655440000)
+
+If you have multiple allowed orgs, note all their IDs (comma-separated)
+
+Create an HTTP Header Insertion Profile in ZIA
+
+Log in to the ZIA Admin Portal.
+
+Navigate to: Policies → Access Control → Internet & SaaS → HTTP Header Control
+
+Click "Add HTTP Header Insertion Profile"
+
+Configure the profile:
+
+Profile Name
+
+Claude Tenant Restriction
+
+(or your preferred name)
+
+Description
+
+Restricts Claude access to corporate org only
+
+Domains
+
+claude.ai
+
+anthropic.com
+
+, and
+
+api.anthropic.com
+
+Header
+
+Name
+
+anthropic-allowed-org-ids
+
+Header
+
+Value
+
+Your Organization UUID
+
+(e.g., 550e8400-e29b-41d4-a716-446655440000)
+
+Click Save
+
+Create/Modify a URL Filtering Rule
+
+Navigate to: Policies → Access Control → Internet & SaaS → URL Filtering
+
+Click "Add Rule" (or modify an existing rule for Claude)
+
+Configure the rule:
+
+Rule
+
+Name
+
+Allow Corporate Claude
+
+Action
+
+Allow
+
+URL Categories/Custom URLs
+
+: Add
+
+claude.ai
+
+api.anthropic.com
+
+anthropic.com
+
+Users/Groups/Departments
+
+: Select
+
+applicable users/groups
+
+(or
+
+All Users
+
+HTTP Header Insertion Profile
+
+: Select the profile created in Step 2: Claude Tenant Restriction
+
+Click Save
+
+Ensure SSL Inspection is Enabled
+
+Navigate to: Policies → Access Control → SSL Inspection
+
+Verify that SSL Inspection is enabled for the Claude domains (claude.ai,
+
+anthropic.com
+
+, api.anthropic.com)
+
+If not already inspected, add a rule to inspect traffic to these domains
+
+Activate and verify the output.
+
+Note
+
+: Please enable Cascade to URL Filtering on "Claude Allow" Cloud App Control Rule. Please make sure that your HTTP Header Profile meet the following requirements.
+
+Header
+
+: anthropic-allowed-org-ids
+
+Value
+
+: Comma-separated list of your allowed org UUIDs (e.g., uuid-1,uuid-2)
+
+If you are unable to see the Option HTPP Header then Create a support ticket with the Zscaler provisioning team to enable
+
+Hypertext Transfer Protocol (HTTP) Header Control
+
+on their tenant.
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006zLl0AI/how-to-configure-an-idm-dictionary-and-engine-for-endpoint-dlp","lastmod":"2026-12-04T12:07:07.000Z","id":"aSoPJ0000006zLl0AI"} -->
+## How to Configure an IDM Dictionary and Engine for Endpoint DLP
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006zLl0AI/how-to-configure-an-idm-dictionary-and-engine-for-endpoint-dlp
+- Type: Guide
+- Last activity: 2026-12-04T12:07:07.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+18h ago
+
+How to Configure an IDM Dictionary and Engine for Endpoint DLP
+
+Note:
+
+Special thanks to
+
+Hemleena Barik
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This guide explains how to configure an Indexed Document Match (IDM) dictionary and engine for Endpoint Data Loss Prevention (Endpoint DLP), then create and test an Endpoint DLP policy. IDM lets authorized users fingerprint sensitive documents so Endpoint DLP can detect matching content and enforce policy actions on endpoint channels.
+
+Solution
+
+Configure an IDM template and dictionary
+
+Go to Endpoint Data Scan > Sensitive Information > Indexed Document Match.
+
+Open Settings on the Indexed Document Match tab.
+
+Under Users add the user or users who will index the sensitive documents.
+
+Under Template Select Add Template, enter the required information, and save the template.
+
+Admins configure Endpoint DLP rules using the IDM-linked DLP engines to enforce policies. As of today the Endpoint IDM operates in parallel to the Inline DLP IDM. Enforcement and detection are independent and require reindexing of IDM files using the Endpoint DLP.
+
+EDLP EDM works with workaround logic where you have to create one complex DLP dictionary & call it in DLP Engine which won't generate more false positives, once DLP Engine is created have one sensitive activity created for that DLP engine so that it will be available for selection under dropdown during IDM template creation. Orelse you can choose existing DLP Engine which are visible in Endpoint Data scan.
+
+Even through we select DLP Engine for IDM template, detection is independent DLP Engine classifier  than it depends on the indexing against the match accuracy selected in the template.
+
+The endpoint evaluates match accuracy by priority: High, then Medium, then Low. Processing stops when a valid match is confirmed. Add the dictionary in the intended priority order. In our case, the test-pol dictionary, created in the ZIA portal, is used for all priorities.
+
+Index the documents
+
+An authorized user can right-click a sensitive file on the endpoint and select Index Documents. This creates the file fingerprint.
+
+Select the template you previously created in the ZDP portal from the dropdown, then add it to the index document.
+
+Once the indexing is complete, we will be able to see the file in ZDP portal. Then activated the changes in ZDP portal:
+
+Create the engine and Endpoint DLP policy
+
+In the ZIA portal, create an engine for the dictionaries added to the IDM template.
+
+Create an Endpoint DLP policy for the channel where you want to enforce the match. In this demo, the policy is configured for WhatsApp in the AFA channel category.
+
+Testing the policy
+
+Update the Data Protection (ZDP) policy on the user device.
+
+Test the configured policy by uploading a file that contains data that matches indexed data.
+
+Verify that the policy action is enforced. In this demo, uploading the test file to WhatsApp is blocked by the Endpoint DLP policy.
+
+For more information you can below articles:
+
+About Sensitive Information: Indexed Documents Match (IDM)
+
+Configuring Sensitive Information: Indexed Documents Match (IDM) Settings
 
 Please reach out to us in the comments if you have any questions.
 
@@ -69480,3176 +71457,4 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 Premium DC in China
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmo1CAA/specific-sites-are-not-blocked-in-chrome-when-behind-ipsec","lastmod":"2023-07-06T13:00:53.000Z","id":"0D54u00009evmo1CAA"} -->
-## Specific sites are not blocked in Chrome when behind IPsec
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evmo1CAA/specific-sites-are-not-blocked-in-chrome-when-behind-ipsec
-- Type: Q&A
-- Last activity: 2023-07-06T13:00:53.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZIA - Cloud Firewall
-
-SMenchinger
-
-(Partner) to
-
-sfdc
-
-(Employee): asked a question.
-
-February 15, 2022 at 8:21 PM
-
-Specific sites are not blocked in Chrome when behind IPsec
-
-Currently, when behind an IPsec tunnel, certain sites are not blocked in Chrome despite the proper URL filtering rules in place. QUIC protocol is also blocked under firewall control policy. This is only a problem when using Chrome. I verified that these same URL filtering rules work properly on Firefox and Edge. Two of the sites that I am seeing this with is
-
-Pandora.com
-
-and
-
-music.apple.com
-
-The only resolution is to enable SSL Inspection for those sites. At that point I had cleared all of Chromes data and then reauthenticated. After that, Chrome was blocking both of those sites. I shouldn’t need SSL inspection for these rules to work. Has anyone encountered this and found a fix?
-
-ZIA - Cloud Firewall
-
-Discourse-expand
-
-Far-image
-
-3 answers
-
-1.52K views
-
-Trace Woodbury-RidgeIT
-
-likes this.
-
-Trace Woodbury-RidgeIT
-
-(Partner)
-
-4 years ago
-
-Also for those struggling with this, we found the following article
-
-Configuring Policies for Unauthenticated Traffic | Zscaler
-
-. For our unauthenticated traffic this seemed to do the trick. Administration, Advanced Settings, “Enable Policy for Unauthenticated Traffic?
-
-Trace Woodbury-RidgeIT
-
-(Partner)
-
-Edited by sfdc July 6, 2023 at 12:02 PM
-
-A solution has been found for this issue. First to review the issue at hand, when behind an IPsec tunnel and using location based URL filtering rules. Certain sites are not blocked (
-
-pandora.com
-
-music.apple.com
-
-) within Google Chrome unless SSL inspection is enabled. The same effect was not observed in MS edge or Firefox. Both of these browsers had blocked Pandora with no SSL inspection.
-
-There are 2 steps to take in order to block these sites in Chrome
-
-WITHOUT
-
-SSL inspection.
-
-Update your custom URLs as wildcards. In my case, this was changing
-
-pandora.com
-
-to .pandora.com within my custom URL category.
-
-Enable surrogate IP and change the duration to 8 hours. To do this, go to Administration > Location Management. From here, hit edit on your location or sub-location
-
-Next you will want to scroll down and enable IP surrogate and set your idle time to disassociation to 8 hours.
-
-Image2
-
-1017×97 4.9 KB
-
-This should now allow Chrome to block these sites without needing SSL inspection. In certain deployments from known locations, you can enable the Zscaler surrogate IP service to map a user to a private IP address so it applies the user’s policies, instead of the location’s policies, to traffic that it cannot authenticate, which includes:
-
-Applications that do not support cookies, such as Google Earth and Skydrive
-
-HTTPS transactions that are not decrypted
-
-Transactions that use unknown user agents
-
-If a user browses the internet from multiple private IP addresses, the surrogate IP service maps all the private IP addresses to the user. The service also associates the transactions with the user in the logs.
-
-Pandora could be 1 of them.
-
-1 like
-
-Kaija
-
-(Customer)
-
-4 years ago
-
-Actually you would need SSL inspection to see into these as both Pandora and APPLE are very strict on enforcing encryption on the client, auth and payload — to the point that by default in the Zscaler Tenants - there are entries for Default TLS-bypasses for known software level signed apps for multiple vendors that you can not really ever do full SSL decryption and inspection ------ however they will allow some other software areas of the products to provide for SSL de-cryption and inspection but only to known and trusted 3rd party signed CA s ----- if you are not using the default Zscaler root certs for SSL inspection I would recommend ensuring your ROOTCAs are supplied to the device’s to enable those features on managed devices via GPO policies, Software mgmt and device configuration systems, or MDMs
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-11/29/2018
-
-at
-
-01:07 PM
-
-Ip address as criteria in url policy
-
-ZIA - Cloud Firewall
-
-ram75
-
-1,194
-
-1194 Views
-
-0 Likes
-
-1 Comment
-
-10/8/2020
-
-at
-
-08:41 AM
-
-Block All access & Allow certain user or group (ZIA)
-
-ZIA - Cloud Firewall
-
-Sec_def_Def_sec
-
-1,842
-
-1842 Views
-
-1 Like
-
-2 Comments
-
-12/19/2022
-
-at
-
-04:14 PM
-
-URL filtering policy vs Cloud App policy control
-
-ZIA - Cloud Firewall
-
-Ahmed
-
-4 Views
-
-0 Likes
-
-2 Comments
-
-12/9/2022
-
-at
-
-09:40 PM
-
-Apple News RSS Feed
-
-ZIA - Cloud Firewall
-
-Trace Woodbury-RidgeIT
-
-2 Views
-
-0 Likes
-
-1 Comment
-
-9/20/2022
-
-at
-
-03:20 PM
-
-How does Zscaler Internet Access itself route the traffic to the internet, using what outgoing/next hop GW
-
-ZIA - Cloud Firewall
-
-tamerz
-
-6 Views
-
-0 Likes
-
-5 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Specific sites are not blocked in Chrome when behind IPsec
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmo4CAA/can-you-write-custom-ips-signatures-for-the-cloud-firewall","lastmod":"2023-07-21T17:20:11.000Z","id":"0D54u00009evmo4CAA"} -->
-## Can you write custom IPS signatures for the cloud firewall?
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evmo4CAA/can-you-write-custom-ips-signatures-for-the-cloud-firewall
-- Type: Q&A
-- Last activity: 2023-07-21T17:20:11.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZIA - Cloud Firewall
-
-Nikoolayy1
-
-(Customer) to
-
-sfdc
-
-(Employee): asked a question.
-
-February 11, 2022 at 10:04 PM
-
-Can you write custom IPS signatures for the cloud firewall?
-
-Hello,
-
-I saw a video for the new cloud firewall and I had to ask if you can write custom IPS signatures for the cloud firewall as from what I have seen it may not be possible? If this feature is still not present maybe it is on the Zscaler road map.
-
-ZIA - Cloud Firewall
-
-1 answer
-
-361 views
-
-Top Rated Answers
-
-Nikoolayy1
-
-(Customer)
-
-3 years ago
-
-I got my answer after time. Yes as it seems snort is now supported:
-
-https://help.zscaler.com/zia/adding-custom-signature-rules
-
-https://help.zscaler.com/zia/specifications-limitations-custom-signature-rules
-
-Also the zscaler AppProtection Profile for ZPA that is basically a WAF now has a similar feature:
-
-https://help.zscaler.com/zpa/configuring-custom-controls
-
-Selected as Best
-
-All Answers
-
-Nikoolayy1
-
-(Customer)
-
-3 years ago
-
-I got my answer after time. Yes as it seems snort is now supported:
-
-https://help.zscaler.com/zia/adding-custom-signature-rules
-
-https://help.zscaler.com/zia/specifications-limitations-custom-signature-rules
-
-Also the zscaler AppProtection Profile for ZPA that is basically a WAF now has a similar feature:
-
-https://help.zscaler.com/zpa/configuring-custom-controls
-
-Selected as Best
-
-Log In to Answer
-
-Associated Tags
-
-howto
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-11/29/2018
-
-at
-
-01:07 PM
-
-Ip address as criteria in url policy
-
-ZIA - Cloud Firewall
-
-ram75
-
-1,190
-
-1190 Views
-
-0 Likes
-
-1 Comment
-
-10/8/2020
-
-at
-
-08:41 AM
-
-Block All access & Allow certain user or group (ZIA)
-
-ZIA - Cloud Firewall
-
-Sec_def_Def_sec
-
-1,817
-
-1817 Views
-
-1 Like
-
-2 Comments
-
-12/19/2022
-
-at
-
-04:14 PM
-
-URL filtering policy vs Cloud App policy control
-
-ZIA - Cloud Firewall
-
-Ahmed
-
-4 Views
-
-0 Likes
-
-2 Comments
-
-12/9/2022
-
-at
-
-09:40 PM
-
-Apple News RSS Feed
-
-ZIA - Cloud Firewall
-
-Trace Woodbury-RidgeIT
-
-2 Views
-
-0 Likes
-
-1 Comment
-
-9/20/2022
-
-at
-
-03:20 PM
-
-How does Zscaler Internet Access itself route the traffic to the internet, using what outgoing/next hop GW
-
-ZIA - Cloud Firewall
-
-tamerz
-
-6 Views
-
-0 Likes
-
-5 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Can you write custom IPS signatures for the cloud firewall?
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmo5CAA/diligent-boards-via-zia","lastmod":"2023-05-31T08:45:58.000Z","id":"0D54u00009evmo5CAA"} -->
-## Diligent Boards via ZIA?
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evmo5CAA/diligent-boards-via-zia
-- Type: Q&A
-- Last activity: 2023-05-31T08:45:58.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Client Connector
-
-carol_ostos
-
-(Customer) to
-
-sfdc
-
-(Employee): asked a question.
-
-February 10, 2022 at 8:39 PM
-
-Diligent Boards via ZIA?
-
-Hey guys, we use a SaaS application called Diligent Boards. The Windows app which can be downloaded via Microsoft Store is taking up to 10 minutes to complete sign in process. We have tried with SSL Bypass with a dedicated URL Category (adding all the URLs and IPs provided by the vendor and some that were seeing in data captures) and ZScaler Support tried with pac file, still no joy. Anyone else using Diligent Boards and ZScaler with a good recommendation on what could be causing this? Much appreciated!
-
-Client Connector
-
-4 answers
-
-725 views
-
-carol_ostos
-
-(Customer)
-
-4 years ago
-
-Sorry guys, I moved to another job. The workaround was to have the Board Members to stop using the app and move to use the web based app to avoid the slow login issues.
-
-Thomas Scharl
-
-(Customer)
-
-4 years ago
-
-just a wild guess… proxy authentication?
-
-2wheelsonly
-
-(Customer)
-
-4 years ago
-
-Anyone find a fix for this? I am facing the same thing here.
-
-Vivek_Gupta1
-
-(Customer)
-
-4 years ago
-
-Hi Team,
-
-Did anyone found a workaround for this issue ?
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/7/2020
-
-at
-
-04:05 AM
-
-Z-App -8 Network Error when users log in on Windows 10
-
-Client Connector
-
-cburge97
-
-2,895
-
-2895 Views
-
-0 Likes
-
-11
-
-11 Comments
-
-7/3/2020
-
-at
-
-11:55 AM
-
-ZAPP intune deployment
-
-Client Connector
-
-Mk001
-
-1,386
-
-1386 Views
-
-0 Likes
-
-4 Comments
-
-1/28/2021
-
-at
-
-03:42 PM
-
-Compare ezAgent and ZCC - when to use which?
-
-Client Connector
-
-hukel
-
-704
-
-704 Views
-
-0 Likes
-
-2 Comments
-
-8/18/2020
-
-at
-
-12:15 PM
-
-MacOS Zscaler App Log Location
-
-Client Connector
-
-brad
-
-3,599
-
-3599 Views
-
-0 Likes
-
-2 Comments
-
-3/7/2022
-
-at
-
-03:41 PM
-
-Can a User with multiple devices use them simultaneously whilst logged in using that same single account
-
-Client Connector
-
-michael.makombe
-
-4 Views
-
-0 Likes
-
-12
-
-12 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Diligent Boards via ZIA?
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmo7CAA/behavioral-differences-in-firewall-rules-with-fqdns-and-ips-defined-directly-vs-as-referenced-objects","lastmod":"2026-02-04T18:44:31.000Z","id":"0D54u00009evmo7CAA"} -->
-## Behavioral differences in firewall rules with FQDNs and IPs defined directly vs as referenced objects
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evmo7CAA/behavioral-differences-in-firewall-rules-with-fqdns-and-ips-defined-directly-vs-as-referenced-objects
-- Type: Q&A
-- Last activity: 2026-02-04T18:44:31.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZIA - Cloud Firewall
-
-Stefan Sebastian
-
-(Employee) to
-
-sfdc
-
-(Employee): asked a question.
-
-Edited March 5, 2024 at 12:10 PM
-
-Behavioral differences in firewall rules with FQDNs and IPs defined directly vs as referenced objects
-
-Cloud Firewall (CFW) provides a two main ways of defining policy for domains and IP addresses. Both exhibit different behaviors based on which method is used:
-
-Define them directly into a CFW rule
-
-Reference a URL Category (custom category) object in a CFW rule
-
-CFW behavior with IP Address or FQDN defined directly in a rule
-
-An FQDN value is immediately resolved to an IP address at rule activation with the assigned IP entry persisting to the DNS TTL*2 (TTL multiplied by 2). The CFW runs multiple DNS requests until no new IPs show up in 2 sequential responses (a “resolution batch"). CFW runs these resolution batches based on TTL but not sooner than once a minute.
-
-An IP address doesn’t need resolution of course and is active immediately.
-
-The same behavior for FQDNs directly in CFW rules extends to FQDNs and IP addresses defined as Destination Groups (under Admin --> IP & FQDN Groups).
-
-CFW behavior using URL Categories
-
-URL category in a CFW rule works by parsing the domain/host value (domain, subdomain etc) or – when an IP address is input directly into this object – the IP value of the custom URL category object as it passes through ZIA in an HTTP/FTP header or HTTPS SNI. It is not pre-resolved to an IP address since it examines the values inside HTTP/FTP and HTTPS protocols.
-
-An important further note that while any custom category can take domains along with the full URL paths, if there is a path portion to the URL then this is ignored by the CFW. Only the domain portions are examined as part of CFW policy. So in the example “
-
-subdomain.host.com/path/path.htm
-
-" the portion “path/path.htm" is ignored when the CFW examines HTTP/FTP headers or HTTPS SNIs.
-
-If the same custom category object with a complete URL including a path portion (“
-
-subdomain.host.com/path/path.htm
-
-") is referenced in SWG policy then the complete URL is evaluated as one would expect.
-
-One gotcha using APIs for the above
-
-When using the direct method of blocking an IP or FQDN in a CFW rule via an API or even manually, it is important to keep in mind both the sequence of operations resulting in no condition value. A CFW rule without any conditions will match on all conditions and take the resulting rule action which can lead to a “block all" or “allow all" situation.
-
-For example, if a rule says “if IP x or IP y then block" then the conditions of traffic going to either of those two IP addresses needs to be met in order for the block action to fire. If a user or API action deletes the two IP addresses as conditions and then saves this rule then the result will simply be “if anything then block". This is a valid default block (or default allow in non-zero trust /least privilege security situations) rule but one that would have tragic consequences to all "allow" rules that follow it in the rule order.
-
-It is therefore important that programmatic and manual changes to rules does not unintentionally result in this condition.
-
-ZIA - Cloud Firewall
-
-Discourse-expand
-
-Far-image
-
-4 answers
-
-2.46K views
-
-Kris
-
-jhelmer
-
-, and
-
-4 others
-
-like this.
-
-JeremyPPC
-
-(Customer)
-
-6 months ago
-
-Hello
-
-I tried to use FQDN in Firewall rule, but it seems that the resolved IP is not allowed by Firewall..
-
-I notice, when I try from my computer it worked, but when a colleague not in same country tried it, the resolution is not the same, and Firewall allow rule is not applied..
-
-that is normal ?
-
-CKAIJA
-
-(Employee)
-
-5 months ago
-
-Sometime you need to write the rule to include both unless you can prove out or have documentation that the application or destination only works if accessed by FQDN, the difference here is IP addresses have no DNS lookup resolution and as you drive farther into the Zscaler platform you will see a larger and larger scope where DNS snooping is a key criteria to full accurate policy adherence and enforcement. Keep in mind that multiple engines in Zscaler that enforce policy will always strive to enforce the most Exact match and they do that is at line speed trillions of times a day, this where monitoring your logging and paying close attention when onboarding applications is crucial for easy roll outs with no stress
-
-Stefan Sebastian
-
-(Employee)
-
-5 months ago
-
-An FQDN entered into a ZT Firewall rule is resolved immediately to one or more IP addresses if not wildcarded.    The specific number of IPs depends on how many are associated to that domain entry.  This is from the perspective of the Zscaler public service edge (Zero Trust Exchange) where the policy is stored.  So it's normal that there might be some differences given all that.
-
-Those differences would increase with geography.  If you use a local DNS resolver and do not send your public DNS to or through the Zero Trust Exchange then these differences might be yet greater.
-
-CKAIJA
-
-(Employee)
-
-5 months ago
-
-We can help you with DNS resolutions by enabling the DNS Optimization option in Administration - Advanced Settings, work with your internal DNS team to set this up as needed optimize your tenant
-
-Log In to Answer
-
-Associated Tags
-
-url-filtering
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-11/29/2018
-
-at
-
-01:07 PM
-
-Ip address as criteria in url policy
-
-ZIA - Cloud Firewall
-
-ram75
-
-1,191
-
-1191 Views
-
-0 Likes
-
-1 Comment
-
-10/8/2020
-
-at
-
-08:41 AM
-
-Block All access & Allow certain user or group (ZIA)
-
-ZIA - Cloud Firewall
-
-Sec_def_Def_sec
-
-1,819
-
-1819 Views
-
-1 Like
-
-2 Comments
-
-12/19/2022
-
-at
-
-04:14 PM
-
-URL filtering policy vs Cloud App policy control
-
-ZIA - Cloud Firewall
-
-Ahmed
-
-4 Views
-
-0 Likes
-
-2 Comments
-
-12/9/2022
-
-at
-
-09:40 PM
-
-Apple News RSS Feed
-
-ZIA - Cloud Firewall
-
-Trace Woodbury-RidgeIT
-
-2 Views
-
-0 Likes
-
-1 Comment
-
-9/20/2022
-
-at
-
-03:20 PM
-
-How does Zscaler Internet Access itself route the traffic to the internet, using what outgoing/next hop GW
-
-ZIA - Cloud Firewall
-
-tamerz
-
-6 Views
-
-0 Likes
-
-5 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Behavioral differences in firewall rules with FQDNs and IPs defined directly vs as referenced objects
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmoBCAQ/advanced-threat-protection-exceptions","lastmod":"2023-05-31T08:46:21.000Z","id":"0D54u00009evmoBCAQ"} -->
-## Advanced Threat Protection Exceptions
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evmoBCAQ/advanced-threat-protection-exceptions
-- Type: Q&A
-- Last activity: 2023-05-31T08:46:21.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZIA - URL Filtering
-
-mustafa.atamer
-
-(Partner) to
-
-sfdc
-
-(Employee): asked a question.
-
-February 3, 2022 at 8:00 AM
-
-Advanced Threat Protection Exceptions
-
-Hi,
-
-We have Advanced Threat Protection and Advanced Firewall licenses. I want to create policy that should allow spesific users for a spesific category for threat protection.
-
-In Advanced Thread Protection module it can be created globally, for example Crpytomining. But i want to except only spesific users but all other users should drop. How can i handle this?
-
-When i created IPS Control policy it cant evaluated. As a logical IPS Control is more spesific than ATP, so i expect IPS evaluated first. But according to document, ATP is evaluated first.
-
-Thank you.
-
-ZIA - URL Filtering
-
-3 answers
-
-471 views
-
-mustafa.atamer
-
-(Partner)
-
-4 years ago
-
-Hi, I couldnt understand you advise, i want to know how can i prevent/allow cryptomining for only spesific users.
-
-morningstevenhl
-
-(Customer)
-
-4 years ago
-
-Excuse me, I want to know your specific scenario.
-
-We also have Advanced FW license, but my colleagues and I were confused what traffic can IPS protect. Because Zscaler will proxy all my traffic, and server(Internet) didn’t know my real IP
-
-or Port of my endpoint.
-
-Besides, we don’t particularly understand why IPS policy can prevent specified threats against specified customers, including the ability to customize the source/destination IP(instead of selecting “any?). I’m confused for specific scene of this. Is it to prevent false positive judgement?
-
-Kaija
-
-(Customer)
-
-4 years ago
-
-I would avoid altering the ATP modules all together – you can accomplish this with a the option Cascade Cloud Application to URL - and set a URL and Cloud App policy that allows the for a specific group (AD OU), AD Department — access to the areas of the net that cover what they need ---- if that does not cover you keep in mind the Security Exceptions under malware protection - removes that domain from Malware / ATP / and Sandbox ------ so tread carefully with the main security exceptions bypasses -
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-12/2/2022
-
-at
-
-06:35 PM
-
-SafeSearch Forces YouTube into Restricted Mode
-
-ZIA - URL Filtering
-
-Chunter
-
-5 Views
-
-0 Likes
-
-3 Comments
-
-9/29/2022
-
-at
-
-08:51 PM
-
-What takes precedence - File type control or Cloud App Control
-
-ZIA - URL Filtering
-
-cnicholas
-
-5 Views
-
-0 Likes
-
-2 Comments
-
-11/24/2021
-
-at
-
-08:22 AM
-
-How to prioritize user-defined URLs over URLs defined in the super category
-
-ZIA - URL Filtering
-
-Nyajima
-
-4 Views
-
-0 Likes
-
-4 Comments
-
-2/23/2020
-
-at
-
-11:49 AM
-
-Cloud App Control - whatsapp web
-
-ZIA - URL Filtering
-
-eli.shauly
-
-5,925
-
-5925 Views
-
-2 Likes
-
-20
-
-20 Comments
-
-10/24/2019
-
-at
-
-03:36 PM
-
-Automated way of Cleaning Known Malicious Sites
-
-ZIA - URL Filtering
-
-chsmith
-
-895
-
-895 Views
-
-0 Likes
-
-4 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Advanced Threat Protection Exceptions
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmoKCAQ/do-all-zia-license-levels-include-the-firewall-module","lastmod":"2023-05-31T08:46:26.000Z","id":"0D54u00009evmoKCAQ"} -->
-## Do all ZIA license levels include the firewall module
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evmoKCAQ/do-all-zia-license-levels-include-the-firewall-module
-- Type: Q&A
-- Last activity: 2023-05-31T08:46:26.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZIA - Cloud Firewall
-
-thecollin
-
-(Customer) to
-
-sfdc
-
-(Employee): asked a question.
-
-January 22, 2022 at 4:05 AM
-
-Do all ZIA license levels include the firewall module
-
-Hi, do all ZIA license levels include the firewall module.
-
-ZIA - Cloud Firewall
-
-1 answer
-
-323 views
-
-AVaidyanathan
-
-(Employee)
-
-5 years ago
-
-From the cloud firewall guide-
-
-‘The standard Zscaler Cloud Firewall is included with your subscription for Zscaler Internet
-
-Access services, and the following description includes some of the policy functions that
-
-are already available to you. We’ll also describe the advanced Zscaler Cloud Firewall, a
-
-service included as part of the transformation bundle, which can also be purchased as
-
-an individual upgrade.’ For more, see-
-
-zscaler.com
-
-zscaler-cloud-firewall-guide.pdf
-
-615.05 KB
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-11/29/2018
-
-at
-
-01:07 PM
-
-Ip address as criteria in url policy
-
-ZIA - Cloud Firewall
-
-ram75
-
-1,195
-
-1195 Views
-
-0 Likes
-
-1 Comment
-
-10/8/2020
-
-at
-
-08:41 AM
-
-Block All access & Allow certain user or group (ZIA)
-
-ZIA - Cloud Firewall
-
-Sec_def_Def_sec
-
-1,844
-
-1844 Views
-
-1 Like
-
-2 Comments
-
-12/19/2022
-
-at
-
-04:14 PM
-
-URL filtering policy vs Cloud App policy control
-
-ZIA - Cloud Firewall
-
-Ahmed
-
-4 Views
-
-0 Likes
-
-2 Comments
-
-12/9/2022
-
-at
-
-09:40 PM
-
-Apple News RSS Feed
-
-ZIA - Cloud Firewall
-
-Trace Woodbury-RidgeIT
-
-2 Views
-
-0 Likes
-
-1 Comment
-
-9/20/2022
-
-at
-
-03:20 PM
-
-How does Zscaler Internet Access itself route the traffic to the internet, using what outgoing/next hop GW
-
-ZIA - Cloud Firewall
-
-tamerz
-
-6 Views
-
-0 Likes
-
-5 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Do all ZIA license levels include the firewall module
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmoLCAQ/best-practise-for-httpredirect-requests-in-github-or-other-redirect-szenarios","lastmod":"2023-05-31T08:13:28.000Z","id":"0D54u00009evmoLCAQ"} -->
-## Best practise for "http-redirect" requests in Github (or other redirect szenarios)
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evmoLCAQ/best-practise-for-httpredirect-requests-in-github-or-other-redirect-szenarios
-- Type: Q&A
-- Last activity: 2023-05-31T08:13:28.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZIA - Cloud Firewall
-
-chr1s
-
-(Customer) to
-
-sfdc
-
-(Employee): asked a question.
-
-January 20, 2022 at 12:00 PM
-
-Best practise for "http-redirect" requests in Github (or other redirect szenarios)
-
-Hi community,
-
-at the moment i am dealing with one topic and i would like to ask for best approaches in regards to following szenario with ZIA.
-
-In costumer environment exists servers (and/or other systems) which downloads content from Github. For these downloads the proxy connection should be used.
-
-As an example, for a docker-compose download the following URLs:
-
-https://github.com/docker/compose/releases/download/v2.2.3/docker-compose-linux-x86_64
-
-To filter and to create costum URL categories for constant links are straightforward as of know (either as URL or work with Keywords). However, in this case (or in other circumstances) a ‘http-redirect’ happens (http code 302) and redirect to following Github target:
-
-https://objects.githubusercontent.com/github-production-release-asset-2e65be/15045751/992b9422-bd09-4be4-9c50-27ee8219c1a7?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%2F20220119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20220119T14
-
-This behaviour happens, as i have read, also with other Github links.
-
-What are the best approaches in this case, to allow Download for Github (in this example; Traffic for
-
-object.usercontent.com
-
-) under following circumstances:
-
-How do to allow download for docker-compose but not for anything on github?
-
-How to allow the redirect target (
-
-object.usercontent.com
-
-) without whitelisting the whole domain and subsequently allow any further files on
-
-object.usercontent.com
-
-Thanks for your help and ideas in advance,
-
-Christoph
-
-ZIA - Cloud Firewall
-
-580 views
-
-Log In to Answer
-
-Associated Tags
-
-howto
-
-url-filtering
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-11/29/2018
-
-at
-
-01:07 PM
-
-Ip address as criteria in url policy
-
-ZIA - Cloud Firewall
-
-ram75
-
-1,187
-
-1187 Views
-
-0 Likes
-
-1 Comment
-
-10/8/2020
-
-at
-
-08:41 AM
-
-Block All access & Allow certain user or group (ZIA)
-
-ZIA - Cloud Firewall
-
-Sec_def_Def_sec
-
-1,815
-
-1815 Views
-
-1 Like
-
-2 Comments
-
-12/19/2022
-
-at
-
-04:14 PM
-
-URL filtering policy vs Cloud App policy control
-
-ZIA - Cloud Firewall
-
-Ahmed
-
-4 Views
-
-0 Likes
-
-2 Comments
-
-12/9/2022
-
-at
-
-09:40 PM
-
-Apple News RSS Feed
-
-ZIA - Cloud Firewall
-
-Trace Woodbury-RidgeIT
-
-2 Views
-
-0 Likes
-
-1 Comment
-
-9/20/2022
-
-at
-
-03:20 PM
-
-How does Zscaler Internet Access itself route the traffic to the internet, using what outgoing/next hop GW
-
-ZIA - Cloud Firewall
-
-tamerz
-
-6 Views
-
-0 Likes
-
-5 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Best practise for "http-redirect" requests in Github (or other redirect szenarios)
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmoRCAQ/meaning-of-the-message-displayed-on-ipzscalercom","lastmod":"2023-07-06T12:53:19.000Z","id":"0D54u00009evmoRCAQ"} -->
-## Meaning of the message displayed on ip.zscaler.com
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evmoRCAQ/meaning-of-the-message-displayed-on-ipzscalercom
-- Type: Q&A
-- Last activity: 2023-07-06T12:53:19.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Client Connector
-
-esu
-
-(Customer) to
-
-sfdc
-
-(Employee): asked a question.
-
-January 18, 2022 at 9:09 PM
-
-Meaning of the message displayed on ip.zscaler.com
-
-Hi Community.
-
-In my environment the user is using ZCC and in the PAC file the Global Public Service Edge IP address is configured as a proxy. Communications destined to the proxy reach the Zscaler cloud via a GRE registered to a known location.
-
-If you are logged in to ZCC and go to
-
-ip.zscaler.com
-
-, you will go through Zscaler, but you will see “You’re logged out of your company’s security service? is displayed.
-
-What does this message mean, and why am I getting this message when I am logged into ZCC?" What is the difference between this and the “Would you like to logout? message?
-
-Client Connector
-
-7 answers
-
-2.97K views
-
-alexsunny123
-
-(Customer)
-
-Edited by sfdc July 6, 2023 at 11:53 AM
-
-esu:
-
-Hello.
-
-I have read many of your replies, but I still don’t understand how it works.
-
-Specifically, I do not understand the following
-
-When I connect to Zscaler, the message that appears at the bottom of the screen has the following two patterns, but what is the difference between the two states?
-
-“You’re logged out of your company’s security service?.
-
-“Would you like to logout?
-
-As I mentioned in my previous reply, I have a GRE tunnel set up from the location to Zscaler, but in addition to that, the ZCC for the user connecting from that location has “Tunnel? selected in On Trusted Network. Is this configuration strange?
-
-thanks my issue has been fixed.
-
-esu
-
-(Customer)
-
-4 years ago
-
-Hello.
-
-I have read many of your replies, but I still don’t understand how it works.
-
-Specifically, I do not understand the following
-
-When I connect to “
-
-ip.zscaler.com
-
-?, the message that appears at the bottom of the screen has the following two patterns, but what is the difference between the two states?
-
-“You’re logged out of your company’s security service?.
-
-“Would you like to logout?
-
-As I mentioned in my previous reply, I have a GRE tunnel set up from the location to Zscaler, but in addition to that, the ZCC for the user connecting from that location has “Tunnel? selected in On Trusted Network. Is this configuration strange?
-
-Kaija
-
-(Customer)
-
-4 years ago
-
-Correct ---- if you use Trusted Network detection — you can stand down — the ZCC completely — or if change tunnel type to Tunnel 1.0 — or off ---- this is all so that the Client plays nicely with the Local tunnel configuration — as the Tunnel can send all ports all protocols up to Zscaler -
-
-alexsunny123
-
-(Customer)
-
-4 years ago
-
-thanks for the awesome information.
-
-esu
-
-(Customer)
-
-5 years ago
-
-Hello.
-
-Thanks for the reply.
-
-To add about our current environment, we already have the surrogate IP feature enabled in our environment.
-
-The PAC file retrieval from within the company is done via GRE according to the SDWAN policy.
-
-If the PAC file determines that the access is from within the company, we set the IP address of the Global Public Service Edge as the proxy and route it to GRE over SDWAN. Also, if the PAC file determines that the access is from a road warrior, the IP address returned by the GATEWAY variable is set as the proxy. Because of the need for this process, we are using both GRE and PAC files.
-
-After looking at the reply, I understand that the following message is displayed because of the current configuration.
-
-“You’re logged out of your company’s security service?.
-
-What I would most like to know is if there is a security issue with the current configuration that is displaying this message.
-
-If it is a display issue on the confirmation site, I would like to keep the configuration as it is.
-
-awl
-
-(Employee)
-
-5 years ago
-
-Following up on
-
-@Niladri_Datta
-
-answer you can find help docs on these two topics at the following locations:
-
-help.zscaler.com
-
-Configuring Trusted Networks for Zscaler Client Connector | Zscaler
-
-How to predefine your networks so you can select multiple trusted networks in Zscaler Client Connector forwarding profile.
-
-help.zscaler.com
-
-About Surrogate IP | Zscaler
-
-Information on surrogate IP and the requirements necessary to enable it for the Zscaler service.
-
-Niladri_Datta
-
-(Employee)
-
-5 years ago
-
-Hello -
-
-In my environment the user is using ZCC and in the PAC file the Global Public Service Edge IP address is configured as a proxy. Communications destined to the proxy reach the Zscaler cloud via a GRE registered to a known location.
-
-If you are logged in to ZCC and go to
-
-ip.zscaler.com
-
-, you will go through Zscaler, but you will see “You’re logged out of your company’s security service? is displayed.
-
-The recommended deployment for Client Connector when running at a location with a GRE tunnel is to use “Trusted Network Detection? to detect location and disable ZTunnel since the traffic will be forwarded to Zscaler via the GRE tunnel. Your users will see better performance, especially when running with zTunnels. Secondly, you will want to “Enable IP Surrogate? for the location, so Zscaler will be able to identify the user from initial Integrated Windows Authentication (IWA). This will prevent the above issue.
-
-1 like
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/7/2020
-
-at
-
-04:05 AM
-
-Z-App -8 Network Error when users log in on Windows 10
-
-Client Connector
-
-cburge97
-
-2,886
-
-2886 Views
-
-0 Likes
-
-11
-
-11 Comments
-
-7/3/2020
-
-at
-
-11:55 AM
-
-ZAPP intune deployment
-
-Client Connector
-
-Mk001
-
-1,379
-
-1379 Views
-
-0 Likes
-
-4 Comments
-
-1/28/2021
-
-at
-
-03:42 PM
-
-Compare ezAgent and ZCC - when to use which?
-
-Client Connector
-
-hukel
-
-704
-
-704 Views
-
-0 Likes
-
-2 Comments
-
-8/18/2020
-
-at
-
-12:15 PM
-
-MacOS Zscaler App Log Location
-
-Client Connector
-
-brad
-
-3,575
-
-3575 Views
-
-0 Likes
-
-1 Comment
-
-3/7/2022
-
-at
-
-03:41 PM
-
-Can a User with multiple devices use them simultaneously whilst logged in using that same single account
-
-Client Connector
-
-michael.makombe
-
-4 Views
-
-0 Likes
-
-12
-
-12 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Meaning of the message displayed on ip.zscaler.com
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmoTCAQ/aws-console-not-loading-via-zia","lastmod":"2024-06-19T20:14:51.000Z","id":"0D54u00009evmoTCAQ"} -->
-## AWS console not loading via ZIA
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evmoTCAQ/aws-console-not-loading-via-zia
-- Type: Q&A
-- Last activity: 2024-06-19T20:14:51.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZIA - URL Filtering
-
-tc_zs
-
-(Customer) to
-
-sfdc
-
-(Employee): asked a question.
-
-Edited by sfdc July 6, 2023 at 11:44 AM
-
-AWS console not loading via ZIA
-
-Hi - recently we’ve noticed that the AWS Console is not loading when accessed via Zscaler (GRE tunnel). However the web insights log shows that nothing is being blocked.
-
-This is the same across Chrome, Edge and Firefox for us - and the browser console shows errors similar to:
-
-Refused to load the script 'https://gateway.zscloud.net/auD?origurl=https%3A%2F%2Fcdn%2eassets%2eas2%2eamazonaws%2ecom%2fawsc%2dhead%2ejs%3fversion%3d3%2e0%2e26&wexps=1&_ordtok=RPZ3WVhMQSBS6S7sRSVbgKSHN6' because it violates the following Content Security Policy directive: "script-src https://cdn.assets.as2.amazonaws.com/AWS-UI-Widget-HelpPanel-Loader.js 'self' https://*.cdn.console.awsstatic.com https://*.signin.aws.amazon.com https://cdn.1.as2.amazonaws.com/asset/ https://cdn.2.as2.amazonaws.com/asset/ https://cdn.assets.as2.amazonaws.com https://console.aws.amazon.com/p/ https://console.aws.amazon.com/phd/ https://d1fqdzidq79abj.cloudfront.net https://d2eezf66cfmyv.cloudfront.net/js/ https://d36cz9buwru1tt.cloudfront.net https://eu-west-2.console.aws.amazon.com/api/ https://eu-west-2.prod.signer.console-api.aws.amazon.com https://media.amazonwebservices.com https://phd.aws.amazon.com https://resources.console.aws.amazon.com https://signin.aws.amazon.com https://eu-west-2.console.aws.amazon.com/p/ https://a.b.cdn.console.awsstatic.com 'nonce-bZjhmmycM2V6n0oghBzBvg=='". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.
-
-aws console
-
-3060×1454 279 KB
-
-Has anyone seen anything similar or have an idea how to resolve this?
-
-Thanks,
-
-Tom
-
-ZIA - URL Filtering
-
-Discourse-expand
-
-Far-image
-
-6 answers
-
-3.03K views
-
-Pspearsjr
-
-likes this.
-
-Gloria_Renderos
-
-(Customer)
-
-Edited by sfdc July 6, 2023 at 12:01 PM
-
-tc_zs:
-
-awsstatic.com
-
-Thank you very much, this worked nice!!
-
-tc_zs
-
-(Customer)
-
-4 years ago
-
-Hi Gloria -
-
-Yes, I had to add
-
-.awsstatic.com
-
-to to the “authentication exemptions? list (Administration → Advanced Settings).
-
-Thanks,
-
-Tom
-
-1 like
-
-Gloria_Renderos
-
-(Customer)
-
-4 years ago
-
-Hello Tom, Matias,
-
-Did you find out some way to make it work? I have the same issue but nothing seems to help
-
-Kind regards,
-
-Gloria
-
-tc_zs
-
-(Customer)
-
-4 years ago
-
-Thanks Matias -
-
-Were you able to get this working? Even adding the whole “Amazon Web Services? cloud application to bypass authentication doesn’t seem to help in my case.
-
-I’ve got a support call open with Zscaler, but they aren’t really coming up with anything useful.
-
-Kind regards,
-
-Tom
-
-matiasdg
-
-(Customer)
-
-5 years ago
-
-Hi Tom,
-
-I have similar errors. Try to disable authentication on these sites, probably these sites don´t work with cookie auth.
-
-Regards
-
-avshch
-
-(Customer)
-
-3 years ago
-
-@tc_zs
-
-So “Amazon Web Services” does not include bypass for .awsstatic.com?
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-12/2/2022
-
-at
-
-06:35 PM
-
-SafeSearch Forces YouTube into Restricted Mode
-
-ZIA - URL Filtering
-
-Chunter
-
-5 Views
-
-0 Likes
-
-3 Comments
-
-9/29/2022
-
-at
-
-08:51 PM
-
-What takes precedence - File type control or Cloud App Control
-
-ZIA - URL Filtering
-
-cnicholas
-
-5 Views
-
-0 Likes
-
-2 Comments
-
-11/24/2021
-
-at
-
-08:22 AM
-
-How to prioritize user-defined URLs over URLs defined in the super category
-
-ZIA - URL Filtering
-
-Nyajima
-
-4 Views
-
-0 Likes
-
-4 Comments
-
-2/23/2020
-
-at
-
-11:49 AM
-
-Cloud App Control - whatsapp web
-
-ZIA - URL Filtering
-
-eli.shauly
-
-5,922
-
-5922 Views
-
-2 Likes
-
-20
-
-20 Comments
-
-10/24/2019
-
-at
-
-03:36 PM
-
-Automated way of Cleaning Known Malicious Sites
-
-ZIA - URL Filtering
-
-chsmith
-
-893
-
-893 Views
-
-0 Likes
-
-4 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-AWS console not loading via ZIA
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmodCAA/cryptomining-activity-and-mitigation","lastmod":"2023-05-31T08:46:29.000Z","id":"0D54u00009evmodCAA"} -->
-## Cryptomining activity and mitigation
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evmodCAA/cryptomining-activity-and-mitigation
-- Type: Q&A
-- Last activity: 2023-05-31T08:46:29.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZIA - URL Filtering
-
-salmanaziz
-
-(Customer) to
-
-sfdc
-
-(Employee): asked a question.
-
-January 18, 2022 at 9:58 AM
-
-Cryptomining activity and mitigation
-
-Hello All,
-
-I am seeing lots of Cryptomining activity from a single user machines (Windows 10), ZIA detects it and blocks the URL
-
-sync.minepi.com:443
-
-, however when i check the user machine dont see any issues, AV is not detecting any issues on users machines.
-
-can you please help me to what else i should check / consider on user machine to check the suspicious activity.
-
-salman
-
-ZIA - URL Filtering
-
-3 answers
-
-457 views
-
-fabio_castaneda
-
-(Customer)
-
-4 years ago
-
-Hi, thank you for your answer, could you please be more specific about the app you found related to PI Networks that you un installed? I really appreciate your help…
-
-salmanaziz
-
-(Customer)
-
-4 years ago
-
-Hello Seb,
-
-Thank you very much for detailed information, yes i dont see any activity or issues with end user machine, however i am getting many security alerts from ZIA for specific end users.
-
-we tried scan and checked installed softwares, we found a program related to PI Networks which we un-install from user machine, let see further.
-
-ZIA is already blocking communication however i wanted to see how ti can clean end user machine
-
-thanks once again.
-
-spatrick
-
-(Employee)
-
-4 years ago
-
-Hello Salman
-
-sync.minepi.com
-
-is indeed blocked as we have a Security Alert for it under: Cryptomining
-
-The Pi coin is technically not live (it’s in beta) AND it’s key to note that there is no active mining like Bitcoin or Ethereum. The end user clicks a button, and coins will accumulate over some time. That’s why you won’t see any resource increase from an end-user/machine perspective. Of course this is Pi coin specific.
-
-Your best bet is to continue blocking the Cryptomining category within ZIA.
-
-Many Thanks,
-
-Seb
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-12/2/2022
-
-at
-
-06:35 PM
-
-SafeSearch Forces YouTube into Restricted Mode
-
-ZIA - URL Filtering
-
-Chunter
-
-5 Views
-
-0 Likes
-
-3 Comments
-
-9/29/2022
-
-at
-
-08:51 PM
-
-What takes precedence - File type control or Cloud App Control
-
-ZIA - URL Filtering
-
-cnicholas
-
-5 Views
-
-0 Likes
-
-2 Comments
-
-11/24/2021
-
-at
-
-08:22 AM
-
-How to prioritize user-defined URLs over URLs defined in the super category
-
-ZIA - URL Filtering
-
-Nyajima
-
-4 Views
-
-0 Likes
-
-4 Comments
-
-2/23/2020
-
-at
-
-11:49 AM
-
-Cloud App Control - whatsapp web
-
-ZIA - URL Filtering
-
-eli.shauly
-
-5,913
-
-5913 Views
-
-2 Likes
-
-20
-
-20 Comments
-
-10/24/2019
-
-at
-
-03:36 PM
-
-Automated way of Cleaning Known Malicious Sites
-
-ZIA - URL Filtering
-
-chsmith
-
-888
-
-888 Views
-
-0 Likes
-
-4 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Cryptomining activity and mitigation
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmojCAA/zia-tower-for-philippines-users","lastmod":"2023-05-31T08:46:32.000Z","id":"0D54u00009evmojCAA"} -->
-## ZIA Tower for Philippines Users
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evmojCAA/zia-tower-for-philippines-users
-- Type: Q&A
-- Last activity: 2023-05-31T08:46:32.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Client Connector
-
-thearties
-
-(Customer) to
-
-sfdc
-
-(Employee): asked a question.
-
-January 11, 2022 at 3:54 AM
-
-ZIA Tower for Philippines Users
-
-Hi All,
-
-I have a new situation with English speaking users from the Philippines. As there is no ZIA Tower in country, the nearest available for ZCC to connects to are Hong Kong & Taipei. Mainly our users are connected to Taipei. This resulted in websites showing in Chinese characters. .
-
-Wondering if there’s any admin here who faced similar issue and have found other good solution.
-
-Currently I’m seeing changing the AP_PAC File to route it to Singapore as only possible solution.
-
-Client Connector
-
-4 answers
-
-807 views
-
-Sahil_Bawa
-
-(Employee)
-
-5 years ago
-
-Yes on the zscaler portal
-
-thearties
-
-(Customer)
-
-5 years ago
-
-This redirect policy, is it something to be configured on Zscaler?
-
-Sahil_Bawa
-
-(Employee)
-
-5 years ago
-
-Singapore DC is a better option for PH.
-
-For some websites like google, you can try a redirect policy where google.hk is redirected to google.ph
-
-1 like
-
-Gordon Wright
-
-(Customer)
-
-5 years ago
-
-Singapore is a good option.
-
-1 like
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/7/2020
-
-at
-
-04:05 AM
-
-Z-App -8 Network Error when users log in on Windows 10
-
-Client Connector
-
-cburge97
-
-2,886
-
-2886 Views
-
-0 Likes
-
-11
-
-11 Comments
-
-7/3/2020
-
-at
-
-11:55 AM
-
-ZAPP intune deployment
-
-Client Connector
-
-Mk001
-
-1,379
-
-1379 Views
-
-0 Likes
-
-4 Comments
-
-1/28/2021
-
-at
-
-03:42 PM
-
-Compare ezAgent and ZCC - when to use which?
-
-Client Connector
-
-hukel
-
-704
-
-704 Views
-
-0 Likes
-
-2 Comments
-
-8/18/2020
-
-at
-
-12:15 PM
-
-MacOS Zscaler App Log Location
-
-Client Connector
-
-brad
-
-3,572
-
-3572 Views
-
-0 Likes
-
-1 Comment
-
-3/7/2022
-
-at
-
-03:41 PM
-
-Can a User with multiple devices use them simultaneously whilst logged in using that same single account
-
-Client Connector
-
-michael.makombe
-
-4 Views
-
-0 Likes
-
-12
-
-12 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-ZIA Tower for Philippines Users
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmomCAA/restricting-youtube-to-certain-channels","lastmod":"2023-07-06T13:01:47.000Z","id":"0D54u00009evmomCAA"} -->
-## Restricting Youtube to certain channels
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evmomCAA/restricting-youtube-to-certain-channels
-- Type: Q&A
-- Last activity: 2023-07-06T13:01:47.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZIA - Cloud Firewall
-
-aduncan
-
-(Employee) to
-
-sfdc
-
-(Employee): asked a question.
-
-January 6, 2022 at 9:52 PM
-
-Restricting Youtube to certain channels
-
-Scenario:
-
-You may want to allow access to certain Youtube Channels while blocking the rest. You can use a custom URL to allow based on the video URL ID. However this will mean adding each video ID when a new content is released - which could be very time consuming. (also some channels have hundreds of videos, do you really want to add each one manually?)
-
-A better way is to allow the specific channel, as normally each channel is dedicated to a certain type of content. (ie learning about how cloud technologies work ect).
-
-This guide will show you how simple it is to set up.
-
-NOTE - SSL Inspection needs to be enabled for this to work and you will need to be licensed for Cloud App Controls.
-
-1 - Youtube Channel ID:
-
-You will need to find the Youtube Channel ID.
-
-I used the following URL. ​​
-
-https://commentpicker.com/youtube-channel-id.php
-
-Paste the channel URL, or a video from that channel to get the ID. In my case I pasted one from a channel I like (called Tolarian Community College) .
-
-896×418 35.6 KB
-
-This then gave me the following results.
-
-886×906 187 KB
-
-Copy the Channel ID, in this case its “​​UC7-hR5EfgpM6oHfiGDkxfMA?.
-
-Another way to get the ID is to go onto the video and view source code and search for “channelId?.
-
-2- Youtube Tenant:
-
-On ZIA go to Administration > Tenant Profiles
-
-Then add a new profile for Youtube and select “Youtube Channel ID? as a parameter, then add the Channel IDs.
-
-880×476 54 KB
-
-3- Cloud Application Policy:
-
-Now create a Cloud App policy. We will need x2, one to allow youtube for specific channels and one to block the rest (ie a default block all rule).
-
-Go to Policy > URL & Cloud App Control > Cloud App Control Policy
-
-Add an Allow rule to youtube and select the youtube tenant profile created.
-
-Now add a block rule for Youtube. This will catch anything the first rule doesn’t.
-
-Following is a summary of the configuration
-
-1408×286 31.1 KB
-
-Once enabled, users will only be able to view videos from the specific channel.
-
-4- Testing:
-
-Following is a screenshot of what happens when I watch a video from an authorised channel. (it’s pure Magic!!)
-
-1344×448 631 KB
-
-The following is what you see when you go to a channel that is NOT authorised.
-
-ZIA - Cloud Firewall
-
-Discourse-expand
-
-Far-image
-
-1 answer
-
-3.78K views
-
-avshch
-
-Aleksandr_Avezbakiye
-
-, and
-
-4 others
-
-like this.
-
-thearties
-
-(Customer)
-
-Edited by sfdc July 6, 2023 at 12:03 PM
-
-Great tip.
-
-Now I’m looking for one to block for home usage.
-
-1 like
-
-Log In to Answer
-
-Associated Tags
-
-howto
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-11/29/2018
-
-at
-
-01:07 PM
-
-Ip address as criteria in url policy
-
-ZIA - Cloud Firewall
-
-ram75
-
-1,194
-
-1194 Views
-
-0 Likes
-
-1 Comment
-
-10/8/2020
-
-at
-
-08:41 AM
-
-Block All access & Allow certain user or group (ZIA)
-
-ZIA - Cloud Firewall
-
-Sec_def_Def_sec
-
-1,843
-
-1843 Views
-
-1 Like
-
-2 Comments
-
-12/19/2022
-
-at
-
-04:14 PM
-
-URL filtering policy vs Cloud App policy control
-
-ZIA - Cloud Firewall
-
-Ahmed
-
-4 Views
-
-0 Likes
-
-2 Comments
-
-12/9/2022
-
-at
-
-09:40 PM
-
-Apple News RSS Feed
-
-ZIA - Cloud Firewall
-
-Trace Woodbury-RidgeIT
-
-2 Views
-
-0 Likes
-
-1 Comment
-
-9/20/2022
-
-at
-
-03:20 PM
-
-How does Zscaler Internet Access itself route the traffic to the internet, using what outgoing/next hop GW
-
-ZIA - Cloud Firewall
-
-tamerz
-
-6 Views
-
-0 Likes
-
-5 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Restricting Youtube to certain channels
 <!-- /ZS-POST -->

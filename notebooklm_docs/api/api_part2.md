@@ -1,18 +1,2978 @@
 # Zscaler Help — API / SDK (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-10-05 09:38 UTC
-Articles in this file: 98
+Generated: 2026-12-28 10:19 UTC
+Articles in this file: 92
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-timeout-policies-using-api","lastmod":"2026-01-23T15:55Z","nid":"1484806"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-segment-groups-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484786"} -->
+## Configuring Segment Groups Using API
+
+- Source: https://help.zscaler.com/legacy-apis/configuring-segment-groups-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Segment Groups Using API
+- Last modified: 2026-01-06T23:49Z
+- Summary: Information on Segment Group use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
+
+This article provides information on managing Zscaler Private Access (ZPA) [segment groups](https://help.zscaler.com/zpa/about-segment-groups) using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
+
+## Prerequisite API Call
+
+Before you create a new segment group, you must get the required application segment details. To learn more, see [Configuring Application Segments Using API](https://help.zscaler.com/zpa/configuring-application-segments-using-api).
+
+## Creating a New Segment Group
+
+To add a new segment group:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/segmentGroup`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/72057615512764416/segmentGroup`.
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the entire JSON payload to create a segment group and add the applications to link:
+
+- View the entire JSON payload
+
+```
+{
+        "name": "string",
+        "description": "string",
+        "enabled": true, 
+        "applications": [{
+           "id": "<appId>"
+        }]
+}
+```
+
+- View the minimum criteria for a JSON payload
+
+```
+{
+"name": "string",
+"description": "string",
+"enabled": true
+}
+```
+
+- View an example response
+
+```
+{
+  "id": "217246660303024818",
+  "creationTime": "1614290499",
+  "modifiedBy": "217246660303024817",
+  "name": "Example Test Segment Group",
+  "description": "App Segment Group for testing",
+  "enabled": true,
+  "applications": [
+    {
+      "id": "217246660303024812",
+      "bypassType": "NEVER",
+      "configSpace": "DEFAULT",
+      "isCnameEnabled": "true",
+      "ipAnchored": false,
+      "bypassOnReauth":false,
+      "inspectTrafficWithZia": false
+    }
+  ],
+  "configSpace": "DEFAULT"
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+You choose the segment group criteria you want to include in the JSON payload. You can also use the minimum criteria for a JSON payload to create a segment group. Refer to the Adding Field Descriptions section for supported values.
+
+## Adding Field Descriptions
+
+The following table includes descriptions of available fields you can use for the application segment group use cases:
+
+| Field | Description | Required | Value |
+| --- | --- | --- | --- |
+| name | Name of the segment group | Yes | String |
+| description | Description of the segment group | No | String |
+| enabled | Whether this segment group is enabled or not | Yes | Default: `False` Boolean: `True`, `False` |
+| applications:id | The ID of the applications | No | Long |
+| microtenantId | The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained in the [API Keys](https://help.zscaler.com/zpa/about-api-keys) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations are limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all Microtenants associated with the tenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api). | No | Integer |
+| InspectTrafficWithZia | Indicates if **Inspect Traffic with ZIA** is enabled for the application. When enabled, this leverages a single posture for securing internet/SaaS and private applications, and applies Data Loss Prevention policies to the application segment you are creating. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-application-segments#define-generalinfo). | No | Default: `false` Boolean: `true`, `false` |
+
+## Getting Details for a Particular Segment Group
+
+To get a segment group:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/segmentGroup/{segmentGroupId}`.
+2. Provide the following values in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/217246660302995456/segmentGroup/217246660303026632`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `segmentGroupId`: The particular segment group ID you want details for.
+
+- View an example response
+
+```
+{
+  "id": "217246660303026632",
+  "creationTime": "1660797940",
+  "modifiedBy": "72057594038608960",
+  "name": "01-gdusgotra-app-seg-1",
+  "microtenantName": "Default",
+  "enabled": true,
+  "applications": [
+    {
+      "id": "217246660303026633",
+      "modifiedTime": "1661413693",
+      "creationTime": "1660797940",
+      "modifiedBy": "72057594038608960",
+      "name": "01-gdusgotra-app-seg-1",
+      "domainName": "mywebsite.com",
+      "domainNames": [
+        "mywebsite.com"
+      ],
+      "enabled": true,
+      "passiveHealthEnabled": true,
+      "tcpPortRanges": [
+        "80",
+        "80",
+        "8080",
+        "8080"
+      ],
+      "doubleEncrypt": false,
+      "healthCheckType": "DEFAULT",
+      "icmpAccessType": "NONE",
+      "bypassType": "NEVER",
+      "configSpace": "DEFAULT",
+      "cnameConfig": "NOFLATTEN",
+      "ipAnchored": false,
+"autoAppProtectEnabled": true,
+      "bypassOnReauth":false,
+      "inspectTrafficWithZia": false,
+      "tcpKeepAlive": "0",
+      "useInDrMode": false,
+      "selectConnectorCloseToApp": false,
+"matchStyle": "INCLUSIVE"
+      "tcpPortRange": [
+        {
+          "from": "80",
+          "to": "80"
+        },
+        {
+          "from": "8080",
+          "to": "8080"
+        }
+      ]
+    },
+    {
+      "id": "217246660303027213",
+      "modifiedTime": "1682025474",
+      "creationTime": "1682021568",
+      "modifiedBy": "217246660303024753",
+      "name": "example22",
+      "domainName": "exampledomain.com",
+      "domainNames": [
+        "exampledomain.com"
+      ],
+      "enabled": true,
+      "passiveHealthEnabled": true,
+      "tcpPortRanges": [
+        "53",
+        "53"
+      ],
+      "udpPortRanges": [
+        "54",
+        "54"
+      ],
+      "doubleEncrypt": false,
+      "healthCheckType": "DEFAULT",
+      "icmpAccessType": "NONE",
+      "bypassType": "NEVER",
+      "configSpace": "DEFAULT",
+      "cnameConfig": "NOFLATTEN",
+      "ipAnchored": false,
+      "inspectTrafficWithZia": false,
+      "tcpKeepAlive": "0",
+      "useInDrMode": false,
+      "selectConnectorCloseToApp": false,
+"matchStyle" : "INCLUSIVE",
+      "tcpPortRange": [
+        {
+          "from": "53",
+          "to": "53"
+        }
+      ],
+      "udpPortRange": [
+        {
+          "from": "54",
+          "to": "54"
+        }
+      ]
+    }
+  ],
+  "configSpace": "DEFAULT",
+  "tcpKeepAliveEnabled": "0",
+  "restrictedEntity": false
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Details for All Segment Groups
+
+To get details for all segment groups:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/segmentGroup`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/72057615512764416/segmentGroup`.
+
+- View an example response
+
+```
+{
+  "totalPages": "106",
+  "totalCount": "106",
+  "list": [
+    {
+      "id": "217246660303026632",
+      "creationTime": "1660797940",
+      "modifiedBy": "72057594038608960",
+      "name": "01-gdusgotra-app-seg-1",
+      "microtenantName": "Default",
+      "enabled": true,
+      "applications": [
+        {
+          "id": "217246660303026633",
+          "modifiedTime": "1661413693",
+          "creationTime": "1660797940",
+          "modifiedBy": "72057594038608960",
+          "name": "01-gdusgotra-app-seg-1",
+          "domainName": "mywebsite.com",
+          "domainNames": [
+            "mywebsite.com"
+          ],
+          "enabled": true,
+          "passiveHealthEnabled": true,
+          "tcpPortRanges": [
+            "80",
+            "80",
+            "8080",
+            "8080"
+          ],
+          "doubleEncrypt": false,
+          "healthCheckType": "DEFAULT",
+          "icmpAccessType": "NONE",
+          "bypassType": "NEVER",
+          "configSpace": "DEFAULT",
+          "cnameConfig": "NOFLATTEN",
+          "ipAnchored": false,
+"autoAppProtectEnabled": true,
+          "bypassOnReauth":false,
+          "inspectTrafficWithZia": false,
+          "tcpKeepAlive": "0",
+          "useInDrMode": false,
+          "selectConnectorCloseToApp": false,
+"matchStyle" : "INCLUSIVE",
+          "tcpPortRange": [
+            {
+              "from": "80",
+              "to": "80"
+            },
+            {
+              "from": "8080",
+              "to": "8080"
+            }
+          ]
+        },
+        {
+          "id": "217246660303027213",
+          "modifiedTime": "1682025474",
+          "creationTime": "1682021568",
+          "modifiedBy": "217246660303024753",
+          "name": "example22",
+          "domainName": "exampledomain.com",
+          "domainNames": [
+            "exampledomain.com"
+          ],
+          "enabled": true,
+          "passiveHealthEnabled": true,
+          "tcpPortRanges": [
+            "53",
+            "53"
+          ],
+          "udpPortRanges": [
+            "54",
+            "54"
+          ],
+          "doubleEncrypt": false,
+          "healthCheckType": "DEFAULT",
+          "icmpAccessType": "NONE",
+          "bypassType": "NEVER",
+          "configSpace": "DEFAULT",
+          "cnameConfig": "NOFLATTEN",
+          "ipAnchored": false,
+          "inspectTrafficWithZia": false,
+          "tcpKeepAlive": "0",
+          "useInDrMode": false,
+          "selectConnectorCloseToApp": false,
+"matchStyle" : "INCLUSIVE",
+          "tcpPortRange": [
+            {
+              "from": "53",
+              "to": "53"
+            }
+          ],
+          "udpPortRange": [
+            {
+              "from": "54",
+              "to": "54"
+            }
+          ]
+        }
+      ],
+      "policyMigrated": true,
+      "configSpace": "DEFAULT",
+      "tcpKeepAliveEnabled": "0",
+      "restrictedEntity": false
+    }
+  ]
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+This API supports pagination. To get a paginated response:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/segmentGroup?page=1&pagesize=20` .
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72057615512764416/segmentGroup?page=1&pagesize=2`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - Valid values for page and page size parameters.
+
+- View an example response
+
+```
+{
+  "totalPages": "1",
+  "list": [
+    {
+      "id": "144118148382064801",
+      "modifiedTime": "1603149530",
+      "creationTime": "1489571820",
+      "modifiedBy": "144118148382064642",
+      "name": "Do not delete",
+      "description": "desc",
+      "enabled": true,
+      "applications": [
+        {
+          "id": "144118148382064803",
+          "modifiedTime": "1648481104",
+          "creationTime": "1489571905",
+          "modifiedBy": "144118148382065486",
+          "name": "CRM AWS",
+          "domainName": "crm.lanukcorp.com",
+          "domainNames": [
+            "crm.lanukcorp.com"
+          ],
+          "description": "Test text",
+          "enabled": true,
+          "passiveHealthEnabled": true,
+          "tcpPortRanges": [
+            "80",
+            "80"
+          ],
+          "doubleEncrypt": false,
+          "healthCheckType": "DEFAULT",
+          "icmpAccessType": "NONE",
+          "bypassType": "NEVER",
+          "configSpace": "DEFAULT",
+          "ipAnchored": false,
+"autoAppProtectEnabled": true,
+          "bypassOnReauth":false,
+          "inspectTrafficWithZia": false,
+          "tcpPortRange": [
+            {
+              "from": "80",
+              "to": "80"
+            }
+          ]
+        },
+        {
+          "id": "144118148382065459",
+          "creationTime": "1616227608",
+          "modifiedBy": "144118148382064667",
+          "name": "test",
+          "domainName": "api.github.com",
+          "domainNames": [
+            "api.github.com"
+          ],
+          "enabled": true,
+          "passiveHealthEnabled": true,
+          "tcpPortRanges": [
+            "1",
+            "52",
+            "54",
+            "65535"
+          ],
+          "udpPortRanges": [
+            "1",
+            "52",
+            "54",
+            "65535"
+          ],
+          "doubleEncrypt": false,
+          "healthCheckType": "DEFAULT",
+          "icmpAccessType": "NONE",
+          "bypassType": "NEVER",
+          "configSpace": "DEFAULT",
+          "ipAnchored": false,
+          "inspectTrafficWithZia": false,
+          "tcpPortRange": [
+            {
+              "from": "1",
+              "to": "52"
+            },
+            {
+              "from": "54",
+              "to": "65535"
+            }
+          ],
+          "udpPortRange": [
+            {
+              "from": "1",
+              "to": "52"
+            },
+            {
+              "from": "54",
+              "to": "65535"
+            }
+          ]
+        }
+      ],
+      "policyMigrated": false,
+      "configSpace": "DEFAULT",
+      "tcpKeepAliveEnabled": "0"
+    }
+  ]
+}
+```
+
+If not provided, the default page size is 20. The maximum page size is 500.
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+This API supports a search option to search by features and fields. To search by features and fields:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/segmentGroup&search={searchString}` .
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/73186051597795328/segmentGroup&search=enabled%20EQ%20true`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - Valid search string values. The search string values are in the format `fieldName operator fieldValue`. Only search string values that correspond to the values for valid fields and filters are supported. For example, the string `enabled%20EQ%20true` is supported for the **Status**filter, using the **Equals**(`EQ`) operator, for the **True**(`Enabled`) filter value.
+
+- View an example response
+
+```
+{
+  "totalPages": "8",
+  "totalCount": "8",
+  "list": [
+    {
+      "id": "73186051597800104",
+      "creationTime": "1656365638",
+      "modifiedBy": "73186051597795329",
+      "name": "AD",
+      "enabled": true,
+      "applications": [
+        {
+          "id": "73186051597800105",
+          "modifiedTime": "1667504714",
+          "creationTime": "1656365638",
+          "modifiedBy": "73186051597795329",
+          "name": "Example Server App",
+          "domainName": "10.66.62.15",
+          "domainNames": [
+            "10.66.62.15",
+            "testdc.dummytest.com"
+          ],
+          "enabled": true,
+          "passiveHealthEnabled": true,
+          "doubleEncrypt": false,
+          "healthCheckType": "NONE",
+          "icmpAccessType": "PING",
+          "bypassType": "ALWAYS",
+          "configSpace": "DEFAULT",
+          "ipAnchored": false,
+"autoAppProtectEnabled": true,
+          "tcpKeepAlive": "1",
+          "useInDrMode": false,
+          "selectConnectorCloseToApp": false
+        }
+      ],
+      "policyMigrated": true,
+      "configSpace": "DEFAULT",
+      "tcpKeepAliveEnabled": "0",
+      "microtenantName": "Default"
+    }
+  ]
+}
+```
+
+If you use the [Reference Guide](https://help.zscaler.com/zpa/zpa-api/api-developer-reference-guide/reference-guide) to make your API calls, the search field string does not require any characters. For example, `enabled%20EQ%20true` is `enabled EQ true`.
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating Segment Group Details
+
+To update a segment group:
+
+1. Use the updated JSON payload from Creating a New Segment Group and send a `PUT` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}/segmentGroup/{segmentGroupId}`.
+2. Provide the following values in the request endpoint: For example: `/mgmtconfig/v2/admin/customers/72057615512764416/segmentGroup/72057615512764613`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `segmentGroupId`: The ID of the segment group captured in Creating a New Segment Group.
+
+- View the JSON payload
+
+```
+{
+        "enabled": true,
+        "skipDetailedAppInfo": true,
+        "id":"<segmentGroupId>",
+        "name":"string",
+        "scopeName": "Default",
+        "configSpace":"DEFAULT",
+        "restrictedEntity":false,
+        "hideInfoTooltip":true,
+        "description":"string",
+        "addedApps":["<appId>"],
+        "deletedApps":["<appId>"]
+}
+```
+
+The `addedApps` and `deletedApps` models contain a list of application IDs that can be used to add or remove the applications associated with segment groups.
+
+An unsuccessful response returns code 400.
+
+- View Error Code 400
+
+```
+{
+  "id": "invalid.resource.argument",
+  "reason": "One or more input fields applications are not valid."
+}
+```
+
+A successful response returns code 204, meaning the segment group is updated. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+If a segment group is configured using Zscaler Deception, then the update and delete options are unavailable.
+
+## Deleting a Segment Group
+
+To delete a segment group:
+
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/segmentGroup/{segmentGroupId}`.
+2. Provide the following values in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72057615512764416/segmentGroup/72057615512764613`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `segmentGroupId`: The ID of the segment group.
+
+An object that is referenced in another object cannot be deleted. Error code 400 is returned in this situation.
+
+- View error code 400
+
+```
+{
+    "params": [
+        "Application",
+        "app 3 created on postman feb 5_edited"
+    ],
+    "id": "resource.referenced",
+    "reason": "Resource is being referenced in Application : app 3 created on postman feb 5_edited."
+}
+```
+
+A successful response returns code 204, meaning the segment group is deleted. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+If a segment group is configured using Zscaler Deception, then the update and delete options are unavailable.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-server-groups-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484796"} -->
+## Configuring Server Groups Using API
+
+- Source: https://help.zscaler.com/legacy-apis/configuring-server-groups-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Server Groups Using API
+- Last modified: 2026-01-06T23:49Z
+- Summary: Information about server group use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
+
+This article provides information on managing Zscaler Private Access (ZPA) [server group](https://help.zscaler.com/zpa/about-server-groups) use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
+
+## Prerequisite API Call
+
+Before you create a new server group, you must get the required list of App Connector groups. To learn more, see [Configuring App Connector Groups Using API](https://help.zscaler.com/zpa/configuring-app-connector-groups-using-api#getAppConnectorGroups).
+
+## Creating a New Server Group
+
+To add a new server group:
+
+1. Send a `POST` request to the following endpoint in theserver-group-controller: `/mgmtconfig/v1/admin/customers/{customerId}/serverGroup`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/72057615512764416/serverGroup`.
+3. Include the request headers to provide information about the request context:
+
+- Content-Type: `application/json`
+- Authorization: `Bearer <access_token>`
+
+1. Use the entire JSON payload to create a server group and provide the required details:
+
+- `name`: The name of the server group.
+- `enabled`: Indicates if the server group is enabled (`true`) or disabled (`false`).
+- `dynamicDiscovery`: This field controls dynamic discovery of the servers.
+- Associated App Connector groups
+  - Provide the associated server list only when the auto-server-discovery is disabled (i.e., dynamicDiscovery= false)
+
+- View the JSON payload
+
+```
+{
+   "enabled":true,
+   "dynamicDiscovery":false,
+   "name":"<serverGroupName>",
+   "description":"desc",
+   "servers":[
+      {
+         "id":"<serverId1>",
+      },
+      {
+         "id":"<serverId2>",
+      }
+   ],
+   "appConnectorGroups":[
+      {
+         "id":"<appConnectorGroupId1>",
+      },
+      {
+         "id":"<appConnectorGroupId2>",
+      }
+   ]
+}
+```
+
+- View the example response
+
+```
+{
+  "id": "217246660303024819",
+  "enabled": true,
+  "name": "Example Test Server Group",
+  "description": "Example Server Group for testing",
+  "servers": [
+    {
+      "id": "217246660302995951",
+      "configSpace": "DEFAULT"
+    },
+    {
+      "id": "217246660303024816",
+      "configSpace": "DEFAULT"
+    }
+  ],
+  "ipAnchored": false,
+  "configSpace": "DEFAULT",
+  "dynamicDiscovery": false,
+  "appConnectorGroups": [
+    {
+      "id": "217246660303020475",
+      "name": "11113",
+      "enabled": true,
+      "siemAppConnectorGroup": false
+    },
+    {
+      "id": "217246660303023146",
+      "name": "1 mp connector grp",
+      "enabled": true,
+      "siemAppConnectorGroup": false
+    }
+  ]
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+You choose the server group criteria you want to include in the JSON payload. Refer to the Adding Field Descriptions section below for supported values.
+
+## Adding Field Descriptions
+
+The following table includes descriptions of available fields you can use for the server group use cases:
+
+| Field | Description | Required | Value |
+| --- | --- | --- | --- |
+| name | This field defines the name of the server group | Yes | String |
+| description | This field is the description of the server group | No | String |
+| enabled | This field defines if the server group is enabled or disabled | No | `true`, `false` |
+| dynamicDiscovery | This field controls dynamic discovery of the servers | Yes | `true`, `false` |
+| appConnectorGroups | This field is a json array of App Connector Group IDs | Yes | Accepts values in the format: `{` `"id":"<appConnectorGrpId>",` `}` |
+| servers | This field is a list of servers that are applicable only when dynamic discovery is disabled. Server name is required only in cases where the new servers need to be created in this API. For existing servers, pass only the `serverId`. | No | Accepts values in the format: `{` `"id":"<serverId>",` `}` |
+| microtenantId | The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained in the [API Keys](https://help.zscaler.com/zpa/about-api-keys) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations are limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all Microtenants associated with the tenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api). | No | Integer |
+
+## Getting Details for a Particular Server Group
+
+To get details for a particular server group:
+
+1. Send a `GET` request to the following endpoint in the server-group-controller: `/mgmtconfig/v1/admin/customers/{customerId}/serverGroup/{groupId}`.
+2. Provide the following values in the request endpoint:
+
+- `customerId`: The ZPA tenant ID of the customer.
+- `groupId`: The ID of the particular server group you want to get details for.
+
+For example: `/mgmtconfig/v1/admin/customers/72057615512764416/serverGroup/72057615512764618`.
+
+- View an example response
+
+```
+{
+  "creationTime": "1612476914",
+  "modifiedBy": "72057615512764617",
+  "id": "72057615512764618",
+  "enabled": false,
+  "name": "TestAppServerGrp",
+  "learningEnabled": false,
+  "description": "string",
+  "ipAnchored": false,
+  "configSpace": "DEFAULT"
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Details for All Server Groups
+
+To get details for all the server groups:
+
+1. Send a `GET` request to the following endpoint in the server-group-controller: `/mgmtconfig/v1/admin/customers/{customerId}/serverGroup`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/72057615512764416/serverGroup`.
+
+- View an example response
+
+```
+{
+  "totalPages": "1",
+  "list": [
+    {
+      "modifiedTime": "1612391262",
+      "creationTime": "1574113633",
+      "modifiedBy": "72057615512764552",
+      "id": "72057615512764532",
+      "enabled": true,
+      "name": "AWS Connector",
+      "learningEnabled": true,
+      "ipAnchored": false,
+      "configSpace": "DEFAULT",
+      "connectorGroups": [
+        {
+          "id": "72057615512764441",
+          "modifiedTime": "1610747816",
+          "creationTime": "1553590280",
+          "modifiedBy": "72057594037928174",
+          "name": "AWS",
+          "enabled": true,
+          "location": "Oregon City, OR 97045, USA",
+          "cityCountry": "Oregon City, US",
+          "countryCode": "US",
+          "siemConnectorGroup": false
+        }
+      ]
+    },
+    {
+      "creationTime": "1579729263",
+      "modifiedBy": "72057615512764417",
+      "id": "72057615512764545",
+      "enabled": true,
+      "name": "PB App",
+      "learningEnabled": false,
+      "servers": [
+        {
+          "id": "72057615512764544",
+          "creationTime": "1579729244",
+          "modifiedBy": "72057615512764417",
+          "name": "PB App",
+          "address": "10.0.0.190",
+          "enabled": true,
+          "configSpace": "DEFAULT"
+        },
+        {
+          "id": "72057615512764604",
+          "creationTime": "1612389365",
+          "modifiedBy": "72057615512764603",
+          "name": "TestApplicationServer",
+          "address": "10.0.0.190",
+          "enabled": true,
+          "description": "string",
+          "configSpace": "DEFAULT"
+        }
+      ],
+      "applications": [
+        {
+          "id": "72057615512764533",
+          "name": "PB App"
+        }
+      ],
+      "ipAnchored": false,
+      "configSpace": "DEFAULT",
+      "connectorGroups": [
+        {
+          "id": "72057615512764441",
+          "modifiedTime": "1610747816",
+          "creationTime": "1553590280",
+          "modifiedBy": "72057594037928174",
+          "name": "AWS",
+          "enabled": true,
+          "location": "Oregon City, OR 97045, USA",
+          "cityCountry": "Oregon City, US",
+          "countryCode": "US",
+          "siemConnectorGroup": false
+        }
+      ]
+    },
+    {
+      "modifiedTime": "1560279822",
+      "creationTime": "1551291935",
+      "modifiedBy": "72057615512764417",
+      "id": "72057615512764418",
+      "enabled": true,
+      "name": "Server Group",
+      "learningEnabled": true,
+      "servers": [
+        {
+          "id": "72057615512764604",
+          "creationTime": "1612389365",
+          "modifiedBy": "72057615512764603",
+          "name": "TestApplicationServer",
+          "address": "10.0.0.190",
+          "enabled": true,
+          "description": "string",
+          "configSpace": "DEFAULT"
+        }
+      ],
+      "applications": [
+        {
+          "id": "72057615512764419",
+          "name": "Internal Application"
+        }
+      ],
+      "ipAnchored": false,
+      "configSpace": "DEFAULT",
+      "connectorGroups": [
+        {
+          "id": "72057615512764449",
+          "modifiedTime": "1610747816",
+          "creationTime": "1560278889",
+          "modifiedBy": "72057594037928174",
+          "name": "Azure",
+          "enabled": true,
+          "location": "Oregon, USA",
+          "cityCountry": "Brothers, US",
+          "countryCode": "US",
+          "siemConnectorGroup": false
+        }
+      ]
+    },
+    {
+      "creationTime": "1560983270",
+      "modifiedBy": "72057615512764447",
+      "id": "72057615512764473",
+      "enabled": true,
+      "name": "srvgrp1",
+      "learningEnabled": false,
+      "servers": [
+        {
+          "id": "72057615512764472",
+          "creationTime": "1560983093",
+          "modifiedBy": "72057615512764447",
+          "name": "srv1",
+          "address": "10.0.3.7",
+          "enabled": true,
+          "configSpace": "DEFAULT"
+        },
+        {
+          "id": "72057615512764604",
+          "creationTime": "1612389365",
+          "modifiedBy": "72057615512764603",
+          "name": "TestApplicationServer",
+          "address": "10.0.0.190",
+          "enabled": true,
+          "description": "string",
+          "configSpace": "DEFAULT"
+        }
+      ],
+      "applications": [
+        {
+          "id": "72057615512764474",
+          "name": "app1"
+        },
+        {
+          "id": "72057615512764478",
+          "name": "app2"
+        }
+      ],
+      "ipAnchored": false,
+      "configSpace": "DEFAULT",
+      "connectorGroups": [
+        {
+          "id": "72057615512764449",
+          "modifiedTime": "1610747816",
+          "creationTime": "1560278889",
+          "modifiedBy": "72057594037928174",
+          "name": "Azure",
+          "enabled": true,
+          "location": "Oregon, USA",
+          "cityCountry": "Brothers, US",
+          "countryCode": "US",
+          "siemConnectorGroup": false
+        }
+      ]
+    }
+  ]
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+This API supports pagination. To get a paginated response:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/serverGroup?page=1&pagesize=20`.
+2. Provide the following in the request endpoint:
+
+- `customerId`: The ZPA tenant ID of the customer.
+- Valid values for page and page size parameters.
+
+For example: `/mgmtconfig/v1/admin/customers/72057615512764416/serverGroup?page=1&pagesize=2`.
+
+- View an example response
+
+```
+{
+  "totalPages": "11",
+  "list": [
+    {
+      "modifiedTime": "1584421166",
+      "creationTime": "1492592504",
+      "modifiedBy": "144118148382064930",
+      "id": "144118148382064812",
+      "enabled": true,
+      "name": "161_sg",
+      "description": "DESC - u",
+      "servers": [
+        {
+          "id": "144118148382064811",
+          "modifiedTime": "1498248533",
+          "creationTime": "1492592483",
+          "modifiedBy": "144118148382064667",
+          "name": "Server_161",
+          "address": "10.66.62.243",
+          "enabled": true,
+          "description": "DESC",
+          "configSpace": "DEFAULT"
+        }
+      ],
+      "ipAnchored": false,
+      "configSpace": "DEFAULT",
+      "dynamicDiscovery": false,
+      "appConnectorGroups": [
+        {
+          "id": "144118148382064739",
+          "creationTime": "1471333758",
+          "modifiedBy": "144118148382064667",
+          "name": "New_Connector",
+          "enabled": true,
+          "description": "desc",
+          "overrideVersionProfile": false,
+          "dnsQueryType": "IPV4_IPV6",
+          "lssAppConnectorGroup": false
+        }
+      ]
+    },
+    {
+      "creationTime": "1549613557",
+      "modifiedBy": "144118148382064667",
+      "id": "144118148382065088",
+      "enabled": true,
+      "name": "akk",
+      "servers": [
+        {
+          "id": "144118148382065089",
+          "creationTime": "1549613557",
+          "modifiedBy": "144118148382064667",
+          "name": "akk",
+          "address": "10.65.1.220",
+          "enabled": true,
+          "configSpace": "DEFAULT"
+        }
+      ],
+      "ipAnchored": false,
+      "configSpace": "DEFAULT",
+      "dynamicDiscovery": false,
+      "appConnectorGroups": [
+        {
+          "id": "144118148382064835",
+          "modifiedTime": "1611094156",
+          "creationTime": "1499715985",
+          "modifiedBy": "72057594037928187",
+          "name": "Azure Connectors",
+          "enabled": true,
+          "versionProfileId": "72057594037928267",
+          "overrideVersionProfile": true,
+          "location": "California, USA",
+          "dnsQueryType": "IPV4_IPV6",
+          "cityCountry": "Sanger, US",
+          "countryCode": "US",
+          "lssAppConnectorGroup": false
+        }
+      ]
+    }
+  ]
+}
+```
+
+If not provided, the default page size is 20. The maximum page size is 500.
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+This API supports a search option to search by features and fields. To search by features and fields:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/73186051597795328/serverGroup&search={searchString}`.
+2. Provide the following in the request endpoint:
+
+- `customerId`: The ZPA tenant ID of the customer.
+- Valid search string values. The search string values are in the format `fieldName operator fieldValue`. Only search string values that correspond to the values for valid fields and filters are supported. For example, the string `name%20LIKE%20test` is supported for the **Name**filter, using the **Contains** (`LIKE`) operator, for the filter value `test`.
+
+For example: `/mgmtconfig/v1/admin/customers/73186051597795328/serverGroup&search=name%20LIKE%20test`.
+
+- View an example response
+
+```
+{
+  "totalPages": "16",
+  "totalCount": "16",
+  "list": [
+    {
+      "creationTime": "1657606560",
+      "modifiedBy": "72057594038606761",
+      "id": "72057594038606770",
+      "enabled": true,
+      "name": "test-group1",
+      "description": "Testing",
+      "applications": [
+        {
+          "id": "72057594038606771",
+          "name": "test-segment"
+        }
+      ],
+      "ipAnchored": false,
+      "configSpace": "DEFAULT",
+      "microtenantName": "Default",
+      "dynamicDiscovery": true,
+      "appConnectorGroups": [
+        {
+          "id": "72057594038011105",
+          "modifiedTime": "1664486317",
+          "creationTime": "1620326590",
+          "modifiedBy": "72057594037982266",
+          "name": "App_Connector_Test_1",
+          "enabled": true,
+          "versionProfileId": "0",
+          "overrideVersionProfile": false,
+          "location": "1234 Test Rd, Bronx, NY 10466, USA",
+          "dnsQueryType": "IPV4_IPV6",
+          "cityCountry": "New York, US",
+          "countryCode": "US",
+          "tcpQuickAckApp": false,
+          "tcpQuickAckAssistant": false,
+          "tcpQuickAckReadAssistant": false,
+          "ipAcl": [
+            "::/0"
+          ],
+          "lssAppConnectorGroup": false
+        }
+      ]
+    }
+  ]
+}
+```
+
+If you use the ZPA API Portal or the [Reference Guide](https://help.zscaler.com/zpa/zpa-api/api-developer-reference-guide/reference-guide) to make your API calls, the search field string does not require any characters. For example, `name%20LIKE%20test` is `name LIKE test`.
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating Server Group Details
+
+To update the server group details:
+
+1. Use the updated JSON payload from the Creating a New Server Group section and send a `PUT` request to the following endpoint in the server-group-controller: `/mgmtconfig/v1/admin/customers/{customerId}/serverGroup/{groupId}`.
+
+For example: `/mgmtconfig/v1/admin/customers/72057615512764416/serverGroup/72057615512764618`.
+
+1. Provide the required details:
+
+- `name`: The name of the Server Group.
+- `enabled`: Indicates the status of the Server Group is enabled (`true`) or disabled (`false`).
+- `dynamicDiscovery`: This field controls dynamic discovery of the servers.
+- Information about the associated App Connector Groups.
+  - Provide the associated server list only when the auto-server-discovery is disabled (i.e., `learningEnabled` is `false`)
+
+Refer to the Adding Field Descriptions section for supported values.
+
+1. Provide the following values in the request endpoint:
+
+- `customerId`: The ZPA tenant ID of the customer.
+- `groupId`: The ID of the server group captured in the Creating a New Server Group section.
+
+For example: `/mgmtconfig/v1/admin/customers/72057615512764416/serverGroup/72057615512764618`.
+
+- View the JSON payload
+
+```
+{
+   "enabled":true,
+   "dynamicDiscovery":false,
+   "name":"<serverGroupName>",
+   "description":"desc",
+   "servers":[
+      {
+         "id":"<serverId1>"
+      },
+      {
+         "id":"<serverId2>"
+      }
+   ],
+   "appConnectorGroups":[
+      {
+         "id":"<appConnectorGroupId1>"
+      },
+      {
+         "id":"<appConnectorGroupId2>"
+      }
+   ]
+}
+```
+
+A successful response returns code 204, meaning the server group is updated. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+If a server group is configured using Zscaler Deception, then the update and delete options are unavailable.
+
+## Deleting a Server Group
+
+To delete a server group:
+
+1. Send a `DELETE` request to the following endpoint in the server-group-controller: `/mgmtconfig/v1/admin/customers/{customerId}/serverGroup/{groupId}`.
+2. Provide the following values in the request endpoint:
+
+- `customerId`: The ZPA tenant ID of the customer.
+- `groupId`: The ID of the server group captured in the Creating a New Server Group section.
+
+For example: `/mgmtconfig/v1/admin/customers/72057615512764416/serverGroup/72057615512764618`.
+
+An object that is referenced in another object cannot be deleted. Error code 400 is returned in this situation.
+
+- View error code 400
+
+```
+{
+    "params": [
+        "Application",
+        "app 3 created on postman feb 5_edited"
+    ],
+    "id": "resource.referenced",
+    "reason": "Resource is being referenced in Application : app 3 created on postman feb 5_edited."
+}
+```
+
+A successful response returns code 204, meaning the application server group is deleted. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+If a server group is configured using Zscaler Deception, then the update and delete options are unavailable.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-servers-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484791"} -->
+## Configuring Servers Using API
+
+- Source: https://help.zscaler.com/legacy-apis/configuring-servers-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Servers Using API
+- Last modified: 2026-01-06T23:49Z
+- Summary: Information about server use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
+
+This article provides information on managing Zscaler Private Access (ZPA) [server](https://help.zscaler.com/zpa/about-servers) use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
+
+## Prerequisite API Call
+
+Before you create a new server, you must get the required details for server groups. To learn more, see [Configuring Server Groups Using API](https://help.zscaler.com/zpa/configuring-server-groups-using-api).
+
+## Creating a New Server
+
+To add a new server:
+
+1. Send a `POST` request to the following endpoint in the server-controller: `/mgmtconfig/v1/admin/customers/{customerId}/server`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/72057615512764416/server`.
+3. Include the request headers to provide information about the request context:
+
+- Content-Type: `application/json`
+- Authorization: `Bearer <access_token>`
+
+1. Use the following JSON payload to create the server and provide the following information:
+
+- `name`: The name of the server.
+- `enabled`: Indicates the status of the server (`true`, `false`).
+- `address`: Indicates the server IP or the domain.
+- Information about the associated server groups.
+
+- View the JSON payload
+
+```
+{
+"name":"server_name",
+"description":"description",
+"enabled":true,
+"address":"serverIP or domain",
+"appServerGroupIds":[
+     "serverGroupId1",
+     "serverGroupId2"
+]
+}
+```
+
+- View an example response
+
+```
+{
+  "id": "217246660303024816",
+  "creationTime": "1614272495",
+  "modifiedBy": "217246660303024815",
+  "name": "server_example",
+  "address": "192.168.1.1",
+  "enabled": true,
+  "description": "Test App Server",
+  "appServerGroupIds": [
+    "217246660303020476",
+    "217246660302996731"
+  ],
+  "configSpace": "DEFAULT"
+}
+```
+
+A successful response returns code 201. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+You choose the server criteria you want to include in the JSON payload. Refer to the Adding Field Descriptions section for supported values.
+
+## Adding Field Descriptions
+
+The following table includes descriptions of available fields you can use for the server use cases:
+
+| Field | Description | Required | Value |
+| --- | --- | --- | --- |
+| name | This field defines the name of the server | Yes | String |
+| description | This field defines the description of the server | No | String |
+| enabled | This field defines the status of the server | Yes | true, false |
+| address | This field defines the domain or IP address of the server | Yes | String |
+| appServerGroupIds | This field defines the list of server groups IDs | No | List of strings |
+| microtenantId | The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained in the [API Keys](https://help.zscaler.com/zpa/about-api-keys) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations are limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all Microtenants associated with the tenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api). | No | Integer |
+
+## Getting Details for a Particular Server
+
+To get details for a particular server:
+
+1. Send a `GET` request to the following endpoint in the server-controller: `/mgmtconfig/v1/admin/customers/{customerId}/server/{serverId}`.
+2. Provide the following values in the request endpoint:
+
+- `customerId`: The ZPA tenant ID of the customer.
+- `serverId`: The ID of the server.
+
+For example: `/mgmtconfig/v1/admin/customers/72057615512764416/server/72057615512764544`.
+
+- View an example response
+
+```
+{
+  "id": "72057615512764544",
+  "creationTime": "1579729244",
+  "modifiedBy": "72057615512764417",
+  "name": "PB App",
+  "address": "10.0.0.190",
+  "enabled": true,
+  "appServerGroupAssociations": {
+    "72057615512764545": "PB App"
+  },
+  "configSpace": "DEFAULT"
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Details for All Servers
+
+To get details for all servers:
+
+1. Send a `GET` request to the following endpoint in the server-controller: `/mgmtconfig/v1/admin/customers/{customerId}/server`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/72057615512764416/server`.
+
+- View an example response
+
+```
+{
+  "totalPages": "1",
+  "list": [
+    {
+      "id": "72057615512764544",
+      "creationTime": "1579729244",
+      "modifiedBy": "72057615512764417",
+      "name": "PB App",
+      "address": "10.0.0.190",
+      "enabled": true,
+      "appServerGroupAssociations": {
+        "72057615512764545": "PB App"
+      },
+      "configSpace": "DEFAULT"
+    },
+    {
+      "id": "72057615512764472",
+      "creationTime": "1560983093",
+      "modifiedBy": "72057615512764447",
+      "name": "srv1",
+      "address": "10.0.3.7",
+      "enabled": true,
+      "appServerGroupAssociations": {
+        "72057615512764473": "srvgrp1"
+      },
+      "configSpace": "DEFAULT"
+    },
+    {
+      "id": "72057615512764604",
+      "creationTime": "1612389365",
+      "modifiedBy": "72057615512764603",
+      "name": "TestApplicationServer",
+      "address": "10.0.0.190",
+      "enabled": true,
+      "description": "string",
+      "appServerGroupAssociations": {
+        "72057615512764545": "PB App",
+        "72057615512764418": "Server Group",
+        "72057615512764473": "srvgrp1"
+      },
+      "configSpace": "DEFAULT"
+    }
+  ]
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+This API supports pagination. To get a paginated response:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/server?page=1&pagesize=20` .
+2. Provide the following in the request endpoint:
+
+- `customerId`: The ZPA tenant ID of the customer.
+- Valid values for page and page size parameters.
+
+For example: `/mgmtconfig/v1/admin/customers/144118148382065089/server?page=1&pagesize=2`.
+
+- View an example response
+
+```
+{
+  "totalPages": "7",
+  "list": [
+    {
+      "id": "144118148382065089",
+      "creationTime": "1549613557",
+      "modifiedBy": "144118148382064667",
+      "name": "akk",
+      "address": "10.65.1.220",
+      "enabled": true,
+      "appServerGroupIds": [
+        "144118148382065088"
+      ],
+      "configSpace": "DEFAULT"
+    },
+    {
+      "id": "144118148382065094",
+      "modifiedTime": "1591164519",
+      "creationTime": "1549616584",
+      "modifiedBy": "144118148382064642",
+      "name": "app2.lanukcorp.com",
+      "address": "10.0.1.145",
+      "enabled": true,
+      "appServerGroupIds": [
+        "144118148382065093"
+      ],
+      "configSpace": "DEFAULT"
+    }
+  ]
+}
+```
+
+If not provided, the default page size is 20. The maximum page size is 500.
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+This API supports a search option to search by features and fields. To search by features and fields:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/73186051597795328/server&search={searchString}`.
+2. Provide the following in the request endpoint:
+
+- `customerId`: The ZPA tenant ID of the customer.
+- Valid search string values. The search string values are in the format `fieldName operator fieldValue`. Only search string values that correspond to the values for valid fields and filters are supported. For example, the string `address%20LIKE%20test` is supported for the **Domain or IP Address** filter, using the **Contains**(`LIKE`) operator, for the filter value `test`.
+
+For example: `/mgmtconfig/v1/admin/customers/73186051597795328/server&search=address%20LIKE%20test`.
+
+- View an example response
+
+```
+{
+  "totalPages": "1",
+  "totalCount": "1",
+  "list": [
+    {
+      "id": "72057594037996318",
+      "creationTime": "1615454081",
+      "modifiedBy": "72057594037957297",
+      "name": "Test Error1",
+      "address": "newtest.com",
+      "enabled": true,
+      "description": "&amp;",
+      "appServerGroupIds": [
+        "72057594037988996"
+      ],
+      "configSpace": "DEFAULT"
+    }
+  ]
+}
+```
+
+If you use the ZPA API PortaI or the [Reference Guide](https://help.zscaler.com/zpa/zpa-api/api-developer-reference-guide/reference-guide) to make your API calls, the search field string does not require any characters. For example, `address%20LIKE%20test` is `address LIKE test`.
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating Server Details
+
+To update the server:
+
+1. Use the updated JSON payload from the Creating a New Server section and send a `PUT` request to the following endpoint in the server-controller: `/mgmtconfig/v1/admin/customers/{customerId}/server/{serverId}`.
+2. Provide the following values in the request endpoint:
+
+- `customerId`: The ZPA tenant ID of the customer.
+- `serverId`: The server ID captured in the Creating a New Server section.
+
+For example: `/mgmtconfig/v1/admin/customers/72057615512764416/server/72057615512764544`.
+
+Refer to the Adding Field Descriptions section for supported values.
+
+- View the JSON payload
+
+```
+{
+  "address": "string",
+  "appServerGroupIds": [
+    "string"
+  ],
+  "configSpace": "DEFAULT",
+  "creationTime": 0,
+  "description": "string",
+  "enabled": true,
+  "id": 0,
+  "modifiedBy": 0,
+  "modifiedTime": 0,
+  "name": "string"
+}
+```
+
+A successful response yields code 204, meaning the server is updated. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Deleting a Server
+
+To delete a server:
+
+1. Send a `DELETE` request to the following endpoint in the server-controller: `/mgmtconfig/v1/admin/customers/{customerId}/server/{serverId}`.
+2. Provide the following values in the request endpoint:
+
+- `customerId`: The ZPA tenant ID of the customer.
+- `serverId`: The server ID captured in the Creating a New Server section.
+
+For example: `/mgmtconfig/v1/admin/customers/72057615512764416/server/72057615512764544`.
+
+An object that is referenced in another object cannot be deleted. Error code 400 is returned in this situation. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+- View error code 400
+
+```
+{
+    "params": [
+        "Application",
+        "app 3 created on postman feb 5_edited"
+    ],
+    "id": "resource.referenced",
+    "reason": "Resource is being referenced in Application : app 3 created on postman feb 5_edited."
+}
+```
+
+A successful response yields code 204, meaning the server is deleted.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-tag-groups-using-api","lastmod":"2026-09-20T07:06Z","nid":"1541728"} -->
+## Configuring Tag Groups Using API
+
+- Source: https://help.zscaler.com/legacy-apis/configuring-tag-groups-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Tag Groups Using API
+- Last modified: 2026-09-20T07:06Z
+- Summary: Information on configuring tag groups using Zscaler Private Access (ZPA) cloud service API.
+
+This article provides information on configuring ZPA [tag groups](https://help.zscaler.com/zpa/about-tag-management-application-segments) using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
+
+## Adding a Tag Group
+
+To add a new tag group for the specified customer:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/tagGroup?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/tagGroup?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `name`: The name of the tag group. The string value must match the default name pattern.
+  - `tags[].namespace.id`: The unique identifier of the namespace for the tag. The integer is required and must be passed per item.
+  - `tags[].tagKey.id`: The unique identifier of the key for the tag. The integer is required and must be passed per item.
+  - `tags[].tagValue.id`: The unique identifier of the tag value. The integer is required and must be passed per item.
+  - `tags[].origin`: The origin of the tag. The supported enums are `CUSTOM` or `PREDEFINED`. This field is not required.
+
+- View the JSON payload.
+
+```
+{
+  "name": "<tag group name>",
+  "description": "<tag group description>",
+  "tags": [
+    {
+      "namespace": { "id": "<namespace ID>", "name": "<namespace name>" },
+      "tagKey":    { "id": "<key ID>", "name": "<key name>" },
+      "tagValue":  { "id": "<value ID>", "name": "<value name>" },
+      "origin": "CUSTOM"
+    }
+  ]
+}
+```
+
+- View an example JSON payload.
+
+```
+{
+  "name": "Prod Access",
+  "description": "Tags used for production access",
+  "tags": [
+    {
+      "namespace": { "id": "145260601092866400", "name": "Environment" },
+      "tagKey":    { "id": "145260601092866401", "name": "Region" },
+      "tagValue":  { "id": "145260601092866402", "name": "us-east-1" },
+      "origin": "CUSTOM"
+    }
+  ]
+}
+```
+
+- View an example response.
+
+```
+{
+  "id": "145260601092866500",
+  "modifiedTime": "1705617400",
+  "creationTime": "1705617400",
+  "modifiedBy": "145260601092866482",
+  "name": "Prod Access",
+  "description": "Tags used for production access",
+  "tags": [
+    {
+      "namespace": { "id": "145260601092866400", "name": "Environment", "enabled": true },
+      "tagKey":    { "id": "145260601092866401", "name": "Region", "enabled": true },
+      "tagValue":  { "id": "145260601092866402", "name": "us-east-1" },
+      "origin": "CUSTOM"
+    }
+  ],
+  "microtenantId": "145260601092866314"
+}
+```
+
+A successful response returns code 201. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Details of All Tag Groups
+
+To get details of all tag groups for the specified customer based on the given filter, sort, and pagination criteria:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/tagGroup/search?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/tagGroup/saerch?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `sortBy.sortName`: Denotes the optional field name to sort by. The supported value is a string (e.g., `name`).
+  - `sortBy.sortOrder`: Denotes the optional field for sort direction, and sorts by ascending (`ASC`) or descending (`DESC`) order. The supported value is a string.
+  - `filterBy.operator`: Denotes the optional field for the logical operator that combines filter groups. The supported value is an enum (i.e., `AND` or `OR`).
+  - `filterBy.filterGroups[].operator`: Denotes the optional field for the logical operator that combines filters in the group. The supported value is an enum (i.e., `AND` or `OR`).
+  - `filterBy.filterGroups[].filters[].filterName`: Denotes the optional field for the field name to filter. The supported value is a string (e.g., `name`).
+  - `filterBy.filterGroups[].filters[].operator`: Denotes the optional field for the comparison operator. The supported values are a string (i.e., `EQ` and `LIKE`). The value `EQ` denotes the equals operator, and the value `LIKE` denotes the contains operator.
+  - `filterBy.filterGroups[].filters[].value`: Denotes the optional field for the value to compare against. The supported value is a string (e.g., `env`).
+  - `pageBy.page`: Specifies the page number. The supported value is an integer (e.g., `1`). The default value is `1`.
+  - `pageBy.pageSize`: Specifies the page size. The supported value is an integer (e.g., `20`). If not provided, the default page size is `20`. The maximum page size is `500`.
+
+- View the JSON payload.
+
+```
+{
+  "sortBy": { "sortName": "<sortName>", "sortOrder": "<sortOrder>" },
+  "filterBy": {
+    "operator": "<operator>",
+    "filterGroups": [
+      {
+        "operator": "<operator>",
+        "filters": [
+          { "filterName": "<filterName>", "operator": "<operator>", "value": "<value>" }
+        ]
+      }
+    ]
+  },
+  "pageBy": { "page": "<page>", "pageSize": "<pageSize>" }
+}
+```
+
+- View the sample JSON payload.
+
+```
+{
+  "totalPages": "1",
+  "totalCount": "1",
+  "list": [
+    {
+      "id": "145260601092866500",
+      "name": "Prod Access",
+      "description": "Tags used for production access",
+      "microtenantId": "145260601092866314"
+    }
+  ]
+}
+```
+
+- View an example response.
+
+```
+{
+  "totalPages": "1",
+  "totalCount": "1",
+  "list": [
+    {
+      "id": "145260601092866401",
+      "name": "Region",
+      "enabled": true,
+      "origin": "CUSTOM",
+      "type": "STATIC",
+      "namespaceId": "145260601092866400",
+      "tagValues": [
+        { "id": "145260601092866402", "name": "us-east-1" }
+      ],
+      "scopeId": "145260601092866314"
+    }
+  ]
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Details of a Tag Group
+
+To get the details of a tag group:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/tagGroup/{tagGroupId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/tagGroup/145260601092866500?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `tagGroupId`: The unique identifier of the tag group. To learn more, see Getting Details of All Tag Groups.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+- View an example response.
+
+```
+{
+  "id": "145260601092866500",
+  "modifiedTime": "1705617400",
+  "creationTime": "1705617400",
+  "modifiedBy": "145260601092866482",
+  "name": "Prod Access",
+  "description": "Tags used for production access",
+  "tags": [
+    {
+      "namespace": { "id": "145260601092866400", "name": "Environment", "enabled": true },
+      "tagKey":    { "id": "145260601092866401", "name": "Region", "enabled": true },
+      "tagValue":  { "id": "145260601092866402", "name": "us-east-1" },
+      "origin": "CUSTOM"
+    }
+  ],
+  "microtenantId": "145260601092866314"
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating a Tag Group
+
+To update a tag group for the specified ID:
+
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/tagGroup/{tagGroupId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/tagGroup/145260601092866500?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `tagGroupId`: The unique identifier of the tag group. To learn more, see Getting Details of All Tag Groups.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following fields you want to update for the namespace:
+  - `name`: The name of the tag group.
+  - `description`: The description of the tag group.
+  - `tags[].namespace.id`: The unique identifier of the namespace for the tag. The integer is required and must be passed per item.
+  - `tags[].tagKey.id`: The unique identifier of the key for the tag. The integer is required and must be passed per item.
+  - `tags[].tagValue.id`: The unique identifier of the tag value. The integer is required and must be passed per item.
+  - `tags[].origin`: The origin of the tag. The supported enums are `CUSTOM` or `PREDEFINED`. This field is not required.
+
+- View the JSON payload.
+
+```
+{
+  "name": "<tag group name>",
+  "description": "<description>",
+  "tags": [
+    {
+      "namespace": { "id": "<namespace ID>" },
+      "tagKey":    { "id": "<tag key ID>" },
+      "tagValue":  { "id": "<tag value ID>" },
+      "origin": "CUSTOM"
+    }
+  ]
+}
+```
+
+- View the sample JSON payload.
+
+```
+{
+  "name": "Prod Access",
+  "description": "Updated tag group",
+  "tags": [
+    {
+      "namespace": { "id": "145260601092866400" },
+      "tagKey":    { "id": "145260601092866401" },
+      "tagValue":  { "id": "145260601092866403" },
+      "origin": "CUSTOM"
+    }
+  ]
+}
+```
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Deleting a Tag Group
+
+To delete a tag group for the specified ID:
+
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/tagGroup/{tagGroupId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/tagGroup/145260601092866500?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `tagGroupId`: The unique identifier of the tag group. To learn more, see Getting Details of All Tag Groups.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Field Descriptions
+
+The following table includes available fields you can use for the tag key API use cases:
+
+| Field | Description | Required | Value |
+| --- | --- | --- | --- |
+| customerId | The ZPA tenant ID of the customer. | Yes | Integer |
+| description | The description of the key. | No | String |
+| enabled | Specifies if the key is enabled (`true`) or disabled (`false`). | No | Boolean |
+| microtenantId | The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api). | No | Integer |
+| tags | The array of tag values that belong to the tag group (i.e., the `TagValueSummary` items). | No | Array |
+| tags[].namespace.id | The unique identifier of the namespace for the tag. The integer is required and must be passed per item. | Yes | Integer |
+| tags[].tagKey.id | The unique identifier of the key for the tag. The integer is required and must be passed per item. | Yes | Integer |
+| tags[].tagValue.id | The unique identifier of the tag value. The integer is required and must be passed per item. | Yes | Integer |
+| tags[].origin | The origin of the tag. The supported enums are `CUSTOM` or `PREDEFINED`. This field is not required. | No | Enum Supported values: `CUSTOM`: The custom tag.; `PREDEFINED`: The predefined tag. |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-tag-key-value-pairs-using-api","lastmod":"2026-09-27T07:06Z","nid":"1541720"} -->
+## Configuring Tag Key-Value Pairs Using API
+
+- Source: https://help.zscaler.com/legacy-apis/configuring-tag-key-value-pairs-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Tag Key-Value Pairs Using API
+- Last modified: 2026-09-27T07:06Z
+- Summary: Information on configuring tag key-value pairs using Zscaler Private Access (ZPA) cloud service API.
+
+This article provides information on configuring ZPA [tag key-value pairs](https://help.zscaler.com/zpa/about-tag-management-application-segments) using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
+
+## Adding a Key
+
+To add a new key for the specified namespace:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/namespace/tagKey?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/namespace/tagKey?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `name`: The name of the key. The value must match the key name pattern.
+  - `tagValues[].name`: The name of the tag value. The values must match the `tagValues` name pattern in the provided JSON payload, and the name of the tag value must be entered per tag item.
+
+- View the JSON payload.
+
+```
+{
+  "name": "<key name>",
+  "description": "<description>",
+  "enabled": true,
+  "origin": "CUSTOM",
+  "type": "STATIC",
+  "tagValues": [
+    { "name": "<value name>" },
+    { "name": "<value name>" }
+  ]
+}
+```
+
+- View an example JSON payload.
+
+```
+{
+  "name": "Region",
+  "description": "Cloud region",
+  "enabled": true,
+  "origin": "CUSTOM",
+  "type": "STATIC",
+  "tagValues": [
+    { "name": "us-east-1" },
+    { "name": "us-west-2" }
+  ]
+}
+```
+
+- View an example response.
+
+```
+{
+  "id": "145260601092866401",
+  "name": "Region",
+  "description": "Cloud region",
+  "enabled": true,
+  "origin": "CUSTOM",
+  "type": "STATIC",
+  "namespaceId": "145260601092866400",
+  "tagValues": [
+    { "id": "145260601092866402", "name": "us-east-1" },
+    { "id": "145260601092866403", "name": "us-west-2" }
+  ],
+  "microtenantId": "145260601092866314"
+}
+```
+
+A successful response returns code 201. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Details of All Keys
+
+To get details of all keys for the specified customer and namespace based on the given filter, sort, and pagination criteria:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/namespace/tagKey/search?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/namespace/145260601092866400/tagKey/?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `sortBy.sortName`: Denotes the optional field name to sort by. The supported value is a string (e.g., `name`).
+  - `sortBy.sortOrder`: Denotes the optional field for sort direction, and sorts by ascending (`ASC`) or descending (`DESC`) order. The supported value is a string.
+  - `filterBy.operator`: Denotes the optional field for the logical operator that combines filter groups. The supported value is an enum (i.e., `AND` or `OR`).
+  - `filterBy.filterGroups[].operator`: Denotes the optional field for the logical operator that combines filters in the group. The supported value is an enum (i.e., `AND` or `OR`).
+  - `filterBy.filterGroups[].filters[].filterName`: Denotes the optional field for the field name to filter. The supported value is a string (e.g., `name`).
+  - `filterBy.filterGroups[].filters[].operator`: Denotes the optional field for the comparison operator. The supported values are a string (i.e., `EQ` and `LIKE`). The value `EQ` denotes the equals operator, and the value `LIKE` denotes the contains operator.
+  - `filterBy.filterGroups[].filters[].value`: Denotes the optional field for the value to compare against. The supported value is a string (e.g., `env`).
+  - `pageBy.page`: Specifies the page number. The supported value is an integer (e.g., `1`). The default value is `1`.
+  - `pageBy.pageSize`: Specifies the page size. The supported value is an integer (e.g., `20`). If not provided, the default page size is `20`. The maximum page size is `500`.
+
+- View the JSON payload.
+
+```
+{
+  "sortBy": { "sortName": "<sortName>", "sortOrder": "<sortOrder>" },
+  "filterBy": {
+    "operator": "<operator>",
+    "filterGroups": [
+      {
+        "operator": "<operator>",
+        "filters": [
+          { "filterName": "<filterName>", "operator": "<operator>", "value": "<value>" }
+        ]
+      }
+    ]
+  },
+  "pageBy": { "page": "<page>", "pageSize": "<pageSize>" }
+}
+```
+
+- View the sample JSON payload.
+
+```
+{
+  "sortBy": { "sortName": "name", "sortOrder": "ASC" },
+  "filterBy": {
+    "operator": "AND",
+    "filterGroups": [
+      {
+        "operator": "OR",
+        "filters": [
+          { "filterName": "name", "operator": "LIKE", "value": "env" }
+        ]
+      }
+    ]
+  },
+  "pageBy": { "page": "1", "pageSize": "20" }
+}
+```
+
+- View an example response.
+
+```
+{
+  "totalPages": "1",
+  "totalCount": "1",
+  "list": [
+    {
+      "id": "145260601092866401",
+      "name": "Region",
+      "enabled": true,
+      "origin": "CUSTOM",
+      "type": "STATIC",
+      "namespaceId": "145260601092866400",
+      "tagValues": [
+        { "id": "145260601092866402", "name": "us-east-1" }
+      ],
+      "scopeId": "145260601092866314"
+    }
+  ]
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Details of a Key
+
+To get the details of a key:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/namespace/{namespaceId}/tagKey/{tagKeyId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/namespace/145260601092866400/tagKeyId/145260601092866401?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `tagKeyId`: The unique identifier of the key. To learn more, see Getting Details of All Keys.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+- View an example response.
+
+```
+{
+  "id": "145260601092866401",
+  "name": "Region",
+  "description": "Cloud region",
+  "enabled": true,
+  "origin": "CUSTOM",
+  "type": "STATIC",
+  "namespaceId": "145260601092866400",
+  "tagValues": [
+    { "id": "145260601092866402", "name": "us-east-1" },
+    { "id": "145260601092866403", "name": "us-west-2" }
+  ],
+  "microtenantId": "145260601092866314"
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating a Key
+
+To update a key for the specified ID:
+
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/namespace/{namespaceId}/tagKey/{tagKeyId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/namespace/145260601092866400/tagKey/145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `tagKeyId`: The unique identifier of the key. To learn more, see Getting Details of All Keys.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following fields you want to update for the namespace:
+  - `name`: The name of the key.
+  - `description`: The description of the key.
+  - `enabled`: Specifies if the key is enabled (`true`) or disabled (`false`).
+  - `tagValues`: The array of tag values for the specified key. Each tag value has a name and an ID.
+
+- View the JSON payload.
+
+```
+{
+  "name": "<key name>",
+  "description": "<key description>",
+  "enabled": true,
+  "tagValues": [
+    { "id": "<tag value ID>", "name": "<tag value name>" },
+    { "name": "<tag value name>" }
+  ]
+}
+```
+
+- View the sample JSON payload.
+
+```
+{
+  "name": "Region",
+  "description": "Cloud region (updated)",
+  "enabled": true,
+  "tagValues": [
+    { "id": "145260601092866402", "name": "us-east-1" },
+    { "name": "eu-central-1" }
+  ]
+}
+```
+
+You must pass the full list of tag values in the request payload when updating a key.
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Deleting a Key
+
+To delete a key for the specified ID:
+
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/namespace/{namespaceId}/tagKey/{tagKeyId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/namespace/145260601092866400/tagKey/{tagKeyId}?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `tagKeyId`: The unique identifier of the key. To learn more, see Getting Details of All Keys.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Bulk Enabling or Disabling Keys
+
+To bulk enable or disable keys for the specified customer:
+
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/namespace/{namespaceId}/tagKey/bulkUpdateStatus?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/namespace/145260601092866400/tagKey/145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `namespaceId`: The unique identifier of the namespace. To learn more, see Getting Details of All Keys.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following fields:
+  - `enabled`: Specifies if the keys are enabled (`true`) or disabled (`false`).
+  - `tagKeyIds`: The unique identifiers for the list of keys you want to update.
+
+- View the JSON payload.
+
+```
+{
+  "enabled": false,
+  "tagKeyIds": [ "<tag key ID>", "<tag key ID>" ]
+}
+```
+
+- View an example JSON payload.
+
+```
+{
+  "enabled": false,
+  "tagKeyIds": [ "145260601092866401", "145260601092866404" ]
+}
+```
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Field Descriptions
+
+The following table includes available fields you can use for the tag key API use cases:
+
+| Field | Description | Required | Value |
+| --- | --- | --- | --- |
+| customerId | The ZPA tenant ID of the customer. | Yes | Integer |
+| description | The description of the key. | No | String |
+| enabled | Specifies if the key is enabled (`true`) or disabled (`false`). | No | Boolean |
+| microtenantId | The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api). | No | Integer |
+| name | The name of the key. This value must match the key name pattern. | Yes | String |
+| namespaceId | This field is set automatically from the path and identifies the parent namespace. | No | Integer |
+| type | The type of the key. | No | Enum The supported value is `STATIC`. |
+| tagKeyIds | The unique identifiers for the list of keys you want to update. | Yes | Array of integers |
+| tagValues | The array of values for the key. Each tag value has a name and an ID. | No | Array |
+| tagValues[].name | The name of the tag value. The values must match the `tagValues` name pattern, and the name of the tag value must be entered per tag item. | Yes | String |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-tag-namespaces-using-api","lastmod":"2026-09-27T07:06Z","nid":"1541693"} -->
+## Configuring Tag Namespaces Using API
+
+- Source: https://help.zscaler.com/legacy-apis/configuring-tag-namespaces-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Tag Namespaces Using API
+- Last modified: 2026-09-27T07:06Z
+- Summary: Information on configuring tag namespaces using Zscaler Private Access (ZPA) cloud service API.
+
+This article provides information on configuring ZPA [tag namespaces](https://help.zscaler.com/zpa/about-tag-management-application-segments) using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
+
+## Adding a Namespace
+
+To add a new namespace for the specified customer:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/namespace?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/namespace?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `name`: The name of the namespace. The value must match the namespace name pattern.
+  - `origin`: The origin of the namespace. The supported value is `CUSTOM`.
+
+- View the JSON payload.
+
+```
+{
+  "name": "<name>",
+  "description": "<description>",
+  "enabled": true,
+  "origin": "CUSTOM",
+  "type": "STATIC"
+}
+```
+
+- View an example JSON payload.
+
+```
+{
+  "name": "Environment",
+  "description": "Deployment environment tags",
+  "enabled": true,
+  "origin": "CUSTOM",
+  "type": "STATIC"
+}
+```
+
+- View an example response.
+
+```
+{
+  "id": "145260601092866400",
+  "modifiedTime": "1705617359",
+  "creationTime": "1705617359",
+  "modifiedBy": "145260601092866482",
+  "name": "Environment",
+  "description": "Deployment environment tags",
+  "enabled": true,
+  "origin": "CUSTOM",
+  "type": "STATIC",
+  "microtenantId": "145260601092866314"
+}
+```
+
+A successful response returns code 201. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Details of All Namespaces
+
+To get details of all namespaces based on the given filter, sort, and pagination criteria:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/namespace/search?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/namespace/145260601092866400?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `sortBy.sortName`: Denotes the optional field name to sort by. The supported value is a string (e.g., `name`).
+  - `sortBy.sortOrder`: Denotes the optional field for sort direction, and sorts by ascending (`ASC`) or descending (`DESC`) order. The supported value is a string.
+  - `filterBy.operator`: Denotes the optional field for the logical operator that combines filter groups. The supported value is an enum (i.e., `AND` or `OR`).
+  - `filterBy.filterGroups[].operator`: Denotes the optional field for the logical operator that combines filters in the group. The supported value is an enum (i.e., `AND` or `OR`).
+  - `filterBy.filterGroups[].filters[].filterName`: Denotes the optional field for the field name to filter. The supported value is a string (e.g., `name`).
+  - `filterBy.filterGroups[].filters[].operator`: Denotes the optional field for the comparison operator. The supported values are a string (i.e., `EQ` and `LIKE`). The value `EQ` denotes the equals operator, and the value `LIKE` denotes the contains operator.
+  - `filterBy.filterGroups[].filters[].value`: Denotes the optional field for the value to compare against. The supported value is a string (e.g., `env`).
+  - `pageBy.page`: Specifies the page number. The supported value is an integer (e.g., `1`). The default value is `1`.
+  - `pageBy.pageSize`: Specifies the page size. The supported value is an integer (e.g., `20`). If not provided, the default page size is `20`. The maximum page size is `500`.
+
+- View the JSON payload.
+
+```
+{
+  "sortBy": { "sortName": "<sortName>", "sortOrder": "<sortOrder>" },
+  "filterBy": {
+    "operator": "<operator>",
+    "filterGroups": [
+      {
+        "operator": "<operator>",
+        "filters": [
+          { "filterName": "<filterName>", "operator": "<operator>", "value": "<value>" }
+        ]
+      }
+    ]
+  },
+  "pageBy": { "page": "<page>", "pageSize": "<pageSize>" }
+}
+```
+
+- View the sample JSON payload.
+
+```
+{
+  "sortBy": { "sortName": "name", "sortOrder": "ASC" },
+  "filterBy": {
+    "operator": "AND",
+    "filterGroups": [
+      {
+        "operator": "OR",
+        "filters": [
+          { "filterName": "name", "operator": "LIKE", "value": "env" }
+        ]
+      }
+    ]
+  },
+  "pageBy": { "page": "1", "pageSize": "20" }
+}
+```
+
+- View an example response.
+
+```
+{
+  "totalPages": "1",
+  "totalCount": "1",
+  "list": [
+    {
+      "id": "145260601092866400",
+      "name": "Environment",
+      "enabled": true,
+      "origin": "CUSTOM",
+      "type": "STATIC",
+      "microtenantId": "145260601092866314"
+    }
+  ]
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Details of a Namespace
+
+To get the details of a namespace:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/namespace/{namespaceId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/namespace/145260601092866400?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `namespaceId`: The unique identifier of the namespace. To learn more, see Getting Details of All Namespaces.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+- View an example response.
+
+```
+{
+  "id": "145260601092866400",
+  "modifiedTime": "1705617359",
+  "creationTime": "1705617359",
+  "modifiedBy": "145260601092866482",
+  "name": "Environment",
+  "description": "Deployment environment tags",
+  "enabled": true,
+  "origin": "CUSTOM",
+  "type": "STATIC",
+  "microtenantId": "145260601092866314"
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating a Namespace
+
+To update a namespace:
+
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/namespace/{namespaceId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/namespace/145260601092866400`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `namespaceId`: The unique identifier of the namespace. To learn more, see Getting Details of All Namespaces.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following fields you want to update for the namespace:
+  - `name`: The name of the namespace.
+  - `description`: The description of the namespace.
+  - `enabled`: Specifies if the namespace is enabled (`true`) or disabled (`false`).
+
+- View the JSON payload.
+
+```
+{
+  "name": "<updated name>",
+  "description": "<updated description>",
+  "enabled": true,
+  "origin": "CUSTOM",
+  "type": "STATIC"
+}
+```
+
+- View the sample JSON payload.
+
+```
+{
+  "name": "Environment",
+  "description": "Updated description",
+  "enabled": true,
+  "origin": "CUSTOM",
+  "type": "STATIC"
+}
+```
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Deleting a Namespace
+
+To delete a namespace:
+
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/namespace/{namespaceId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/namespace/145260601092866400`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `namespaceId`: The unique identifier of the namespace. To learn more, see Getting Details of All Namespaces.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Bulk Importing Tags
+
+To bulk import tags (including namespaces, keys, and values) for the specified customer:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/tags/import?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/tags/import?microtenantId=144118148382065713`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `duplicateResolutionStrategy`: This field is optional and resolves tags that already exist. The enum `MERGE` adds new values to existing keys or namespaces, while the enum `REPLACE_EXISTING` overwrites the existing definition.
+  - `data`: The nested map of tags to import. The key is by namespace name, then tag key name, whose value is the list of tag value names. The structure is as follows: `{ "namespaceName": { "tagKeyName": [ "tagValueName1", "tagValueName2" ] } }`
+
+- View an example JSON payload.
+
+```
+{
+  "duplicateResolutionStrategy": "MERGE",
+  "data": {
+    "Environment": {
+      "Region": [ "us-east-1", "us-west-2" ],
+      "Tier": [ "gold", "silver" ]
+    },
+    "Compliance": {
+      "Standard": [ "pci", "hipaa" ]
+    }
+  }
+}
+```
+
+A successful response returns code 200 with an empty response body. For example:
+
+```
+HTTP/1.1 200 OK
+(empty response body)
+```
+
+A partial or failed import returns the following error response:
+
+```
+HTTP/1.1 400 Bad Request
+
+{
+  "Environment": {
+    "Region": {
+      "errors": [
+        { "id": "invalid.tag.value.name", "params": [ "us east 1" ] }
+      ]
+    }
+  }
+}
+```
+
+To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Validating Bulk Imported Tags
+
+Zscaler recommends validating the tag namespaces, keys, and values before calling on a bulk import request to detect problems.
+
+To validate the bulk imported tags without persisting any changes:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/tags/import/validate?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/tags/import/validate?microtenantId=144118148382065713`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `duplicateResolutionStrategy`: This field is optional and resolves tags that already exist. The enum `MERGE` adds new values to existing keys or namespaces, while the enum `REPLACE_EXISTING` overwrites the existing definition.
+  - `data`: The nested map of tags to import. The key is by namespace name, then tag key name, whose value is the list of tag value names. The structure is as follows: `{ "namespaceName": { "tagKeyName": [ "tagValueName1", "tagValueName2" ] } }`
+
+- View an example JSON payload.
+
+```
+{
+  "duplicateResolutionStrategy": "MERGE",
+  "data": {
+    "Environment": {
+      "Region": [ "us-east-1", "us-west-2" ]
+    }
+  }
+}
+```
+
+A successful response returns code 204. For example:
+
+```
+HTTP/1.1 204 No Content
+(empty response body)
+```
+
+A failed validation returns code 400 with a nested error object identifying the offending namespace, key, or value. For example:
+
+```
+HTTP/1.1 400 Bad Request
+
+{
+  "Environment": {
+    "errors": [
+      { "id": "invalid.tag.namespace.name", "params": [ "Environment!" ] }
+    ]
+  }
+}
+```
+
+To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Enabling or Disabling a Predefined Namespace
+
+To enable or disable a predefined namespace for the specified customer:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/namespace/{namespaceId}/status?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/144118148382064640/namespace/145260601092866400/status??microtenantId=144118148382065713`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `namespaceId`: The unique identifier of the namespace. To learn more, see Getting Details of All Namespaces.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the `enabled` field to specify if the predefined namespace is enabled (`true`) or disabled (`false`).
+
+- View the JSON payload.
+
+```
+{
+  "enabled": false
+}
+```
+
+A successful response returns code 204. For example:
+
+```
+HTTP/1.1 204 No Content
+(empty response body)
+```
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-tags-and-tag-groups-policy-rules-using-api","lastmod":"2026-09-27T07:06Z","nid":"1541752"} -->
+## Configuring Tags and Tag Groups with Policy Rules Using API
+
+- Source: https://help.zscaler.com/legacy-apis/configuring-tags-and-tag-groups-policy-rules-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Tags and Tag Groups with Policy Rules Using API
+- Last modified: 2026-09-27T07:06Z
+- Summary: Information on managing tags and tag groups for policy rules applicable to the Zscaler Private Access (ZPA) cloud service API.
+
+This article provides information for managing ZPA tags and tag groups for poicy rules using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
+
+## Prerequisite API Calls
+
+Before you manage tags and tag groups within policy rules, you must get the following required details:
+
+- Tag key IDs and tag value IDs. To learn more, see [Configuring Tag Key-Value Pairs Using API](https://help.zscaler.com/legacy-apis/configuring-tag-key-value-pairs-using-api).
+- Tag group IDs. To learn more, see [Configuring Tag Groups Using API](https://help.zscaler.com/legacy-apis/configuring-tag-groups-using-api).
+- Policy set ID. To learn more, see [Configuring Access Policies Using API](https://help.zscaler.com/legacy-apis/configuring-access-policies-using-api#Prereq).
+
+## Adding a Policy Rule with Tags and Tag Groups
+
+To add a policy rule with tags and tag groups for the specified customer:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}/policySet/{policySetId}/rule?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `name`: The name of the policy rule.
+  - `action`: The action of the rule for the policy type. The supported enum values are:
+    - `ALLOW`: Denotes the Allow Access action when [configuring an access policy](https://help.zscaler.com/zpa/configuring-access-policies).
+    - `DENY`: Denotes the Block Access action when [configuring an access policy](https://help.zscaler.com/zpa/configuring-access-policies).
+    - `INTERCEPT`: Denotes the Forward to ZPA action when [configuring a client forwarding policy](https://help.zscaler.com/zpa/configuring-client-forwarding-policies).
+    - `INTERCEPT_ACCESIBLE`: Denotes the Only Forward Allowed Applications action when [configuring a client forwarding policy](https://help.zscaler.com/zpa/configuring-client-forwarding-policies).
+    - `BYPASS`: Denotes the Bypass ZPA action when [configuring a client forwarding policy](https://help.zscaler.com/zpa/configuring-client-forwarding-policies).
+    - `RE_AUTH`: Denotes the action when [configuring a timeout policy](https://help.zscaler.com/zpa/configuring-timeout-policies).
+  - `conditions`: The set of conditions for the policy rule. Each set must have an operator and a list of operands. The entire set of conditions must be included for any add, update, or delete actions.
+  - `conditions[].operands[].objectType`: The policy criteria. The supported values are:
+    - `ENTITY_TAG_VAL`: The unique identifier of the tag value. To learn more, see [Configuring Tag Key-Value Pairs Using API](https://help.zscaler.com/legacy-apis/configuring-tag-key-value-pairs-using-api).
+    - `ENTITY_TAG_GRP`: The unique identifier of the tag group. To learn more, see [Configuring Tag Groups Using API](https://help.zscaler.com/legacy-apis/configuring-tag-groups-using-api).
+  - `conditions[].operands[].lhs`: The key for the object type.
+  - `conditions[].operands[].rhs`: The value for the given object type. It's value depends on the key.
+  - `operator`: The operation type. The supported values are `AND` or `OR`.
+
+- View the JSON payload.
+
+```
+{
+  "name": "<policy rule name>",
+  "description": "<policy rule description>",
+  "action": "<ALLOW or DENY>",
+  "conditions": [
+    {
+      "operator": "<AND or OR>",
+      "operands": [
+        {
+          "objectType": "<object type>",
+          "lhs": "<LHS value>",
+          "rhs": "<RHS value>"
+        },
+        {
+          "objectType": "<object type>",
+          "rhs": "<RHS value>"
+        }
+      ]
+    }
+  ]
+}
+```
+
+- View an example JSON payload.
+
+```
+{
+  "name": "tag-based-access",
+  "description": "Allow access based on tag value and tag group",
+  "action": "ALLOW",
+  "conditions": [
+    {
+      "operator": "AND",
+      "operands": [
+        {
+          "objectType": "ENTITY_TAG_VAL",
+          "lhs": "145260601092866401",
+          "rhs": "145260601092866402"
+        },
+        {
+          "objectType": "ENTITY_TAG_GRP",
+          "rhs": "145260601092866500"
+        }
+      ]
+    }
+  ]
+}
+```
+
+- View an example response.
+
+```
+{
+  "id": "145260601092866900",
+  "modifiedTime": "1705617600",
+  "creationTime": "1705617600",
+  "modifiedBy": "145260601092866482",
+  "name": "tag-based-access",
+  "action": "ALLOW",
+  "policySetId": "145256180497776773",
+  "conditions": [
+    {
+      "id": "145260601092866901",
+      "operator": "AND",
+      "operands": [
+        {
+          "id": "145260601092866902",
+          "objectType": "ENTITY_TAG_VAL",
+          "lhs": "145260601092866401",
+          "rhs": "145260601092866402",
+          "name": "us-east-1"
+        },
+        {
+          "id": "145260601092866903",
+          "objectType": "ENTITY_TAG_GRP",
+          "rhs": "145260601092866500",
+          "name": "Prod Access"
+        }
+      ]
+    }
+  ]
+}
+```
+
+A successful response returns code 201. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating a Policy Rule with Tags and Tag Groups
+
+To update a policy rule with tags and tag groups:
+
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/policySet/{policySetId}/rule/{ruleId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72057615512764416/policySet/72057615512764474/rule/72057615512764645?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `policySetId`: The unique identifier of the global policy set. To learn more, see [Configuring Access Policies Using API](https://help.zscaler.com/legacy-apis/configuring-access-policies-using-api#Prereq).
+  - `ruleId`: The unique identifier of the policy rule you want to update. To learn more, see [Configuring Access Policies Using API](https://help.zscaler.com/legacy-apis/configuring-access-policies-using-api#Prereq).
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `name`: The name of the policy rule.
+  - `action`: The action of the rule for the policy type. The supported enum values are:
+    - `ALLOW`: Denotes the Allow Access action when [configuring an access policy](https://help.zscaler.com/zpa/configuring-access-policies).
+    - `DENY`: Denotes the Block Access action when [configuring an access policy](https://help.zscaler.com/zpa/configuring-access-policies).
+    - `INTERCEPT`: Denotes the Forward to ZPA action when [configuring a client forwarding policy](https://help.zscaler.com/zpa/configuring-client-forwarding-policies).
+    - `INTERCEPT_ACCESIBLE`: Denotes the Only Forward Allowed Applications action when [configuring a client forwarding policy](https://help.zscaler.com/zpa/configuring-client-forwarding-policies).
+    - `BYPASS`: Denotes the Bypass ZPA action when [configuring a client forwarding policy](https://help.zscaler.com/zpa/configuring-client-forwarding-policies).
+    - `RE_AUTH`: Denotes the action when [configuring a timeout policy](https://help.zscaler.com/zpa/configuring-timeout-policies).
+  - `conditions`: The set of conditions for the policy rule. Each set must have an operator and a list of operands. The entire set of conditions must be included for any add, update, or delete actions.
+  - `conditions[].operands[].objectType`: The policy criteria. The supported values are:
+    - `ENTITY_TAG_VAL`: The unique identifier of the tag value. To learn more, see [Configuring Tag Key-Value Pairs Using API](https://help.zscaler.com/legacy-apis/configuring-tag-key-value-pairs-using-api).
+    - `ENTITY_TAG_GRP`: The unique identifier of the tag group. To learn more, see [Configuring Tag Groups Using API](https://help.zscaler.com/legacy-apis/configuring-tag-groups-using-api).
+  - `conditions[].operands[].lhs`: The key for the object type.
+  - `conditions[].operands[].rhs`: The value for the given object type. It's value depends on the key.
+  - `operator`: The operation type. The supported values are `AND` or `OR`.
+
+- View the JSON payload.
+
+```
+{
+  "name": "<policy rule name>",
+  "description": "<policy rule description>",
+  "action": "<ALLOW or DENY>",
+  "conditions": [
+    {
+      "operator": "<AND or OR>",
+      "operands": [
+        {
+          "objectType": "<object type>",
+          "lhs": "<LHS value>",
+          "rhs": "<RHS value>"
+        },
+        {
+          "objectType": "<object type>",
+          "rhs": "<RHS value>"
+        }
+      ]
+    }
+  ]
+}
+```
+
+- View an example JSON payload.
+
+```
+{
+  "name": "tag-based-access",
+  "description": "Allow access based on tag value and tag group",
+  "action": "ALLOW",
+  "conditions": [
+    {
+      "operator": "AND",
+      "operands": [
+        {
+          "objectType": "ENTITY_TAG_VAL",
+          "lhs": "145260601092866401",
+          "rhs": "145260601092866402"
+        },
+        {
+          "objectType": "ENTITY_TAG_GRP",
+          "rhs": "145260601092866500"
+        }
+      ]
+    }
+  ]
+}
+```
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Field Descriptions
+
+The following table includes descriptions of available fields you can use for the tag and tag group policy rule use cases:
+
+| Field | Description | Required | Value |
+| --- | --- | --- | --- |
+| name | The name of the policy rule. | Yes | String |
+| description | The description of the policy rule. | No | String |
+| action | The rule action. | Yes | String Supported values: `ALLOW`: Denotes the Allow Access action when [configuring an access policy](https://help.zscaler.com/zpa/configuring-access-policies).; `DENY`: Denotes the Block Access action when [configuring an access policy](https://help.zscaler.com/zpa/configuring-access-policies).; `INTERCEPT`: Denotes the Forward to ZPA action when [configuring a client forwarding policy](https://help.zscaler.com/zpa/configuring-client-forwarding-policies).; `INTERCEPT_ACCESIBLE`: Denotes the Only Forward Allowed Applications action when [configuring a client forwarding policy](https://help.zscaler.com/zpa/configuring-client-forwarding-policies).; `BYPASS`: Denotes the Bypass ZPA action when [configuring a client forwarding policy](https://help.zscaler.com/zpa/configuring-client-forwarding-policies).; `RE_AUTH`: Denotes the action when [configuring a timeout policy](https://help.zscaler.com/zpa/configuring-timeout-policies). |
+| conditions | The set of conditions for the policy rule. Each set has an operator and a list of operands. | No | Array of operands |
+| conditions[].operands[].objectType | The policy criteria. | Yes (per operand) | Enum Supported values: `ENTITY_TAG_VAL`: The unique identifier of the tag value. To learn more, see [Configuring Tag Key-Value Pairs Using API](https://help.zscaler.com/legacy-apis/configuring-tag-key-value-pairs-using-api).; `ENTITY_TAG_GRP`: The unique identifier of the tag group. To learn more, see [Configuring Tag Groups Using API](https://help.zscaler.com/legacy-apis/configuring-tag-groups-using-api). |
+| conditions[].operands[].lhs | The key for the object type. To learn more, see [Configuring Access Policies Using API](https://help.zscaler.com/legacy-apis/configuring-access-policies-using-api#lhsandrhsvalues). | Conditional | String (e.g., `"id"`) For `ENTITY_TAG_VAL`, provide the tag key ID. For example: `"operands": [ { "objectType": "ENTITY_TAG_VAL", "lhs": "145260601092866401", "rhs": "145260601092866402" },` |
+| conditions[].operands[].rhs | The value for the given object type. It's value depends on the key. To learn more, see [Configuring Access Policies Using API](https://help.zscaler.com/legacy-apis/configuring-access-policies-using-api#lhsandrhsvalues). | Yes (per operand) | String For `ENTITY_TAG_VAL`, provide the tag value ID. For example: `"operands": [ { "objectType": "ENTITY_TAG_VAL", "lhs": "145260601092866401", "rhs": "145260601092866402" },`For `ENTITY_TAG_GRP`, provide the tag group ID. For example: `"operands": [ { "objectType": "ENTITY_TAG_VAL", "lhs": "145260601092866401", "rhs": "145260601092866402" }, { "objectType": "ENTITY_TAG_GRP", "rhs": "145260601092866500" } ]` |
+| operator | The operation type. |  | Supported values: `AND`: The AND logical operator.; `OR`: The OR logical operator. |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-tags-application-segments-using-api","lastmod":"2026-09-27T07:06Z","nid":"1541748"} -->
+## Configuring Tags for Application Segments Using API
+
+- Source: https://help.zscaler.com/legacy-apis/configuring-tags-application-segments-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Tags for Application Segments Using API
+- Last modified: 2026-09-27T07:06Z
+- Summary: Information on managing tags for application segments applicable to the Zscaler Private Access (ZPA) cloud service API.
+
+This article provides information for managing Zscaler Private Access (ZPA) application segments with tags using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
+
+## Prerequisite API Calls
+
+Before you manage tags within an application segment, you must get the following required details:
+
+- Details of the particular application segments you want to manage. To learn more, see [Configuring Application Segments Using API](https://help.zscaler.com/legacy-apis/configuring-application-segments-using-api).
+- Segment group IDs. To learn more, see [Configuring Segment Groups Using API](https://help.zscaler.com/zpa/configuring-segment-groups-using-api#getSegmentGroups).
+- Server Group IDs. To learn more, see [Configuring Server Groups Using API](https://help.zscaler.com/legacy-apis/configuring-server-groups-using-api).
+- Details of tags (including namespace, key, and value). To learn more, see:
+  - [Configuring Tag Namespaces Using API](https://help.zscaler.com/legacy-apis/configuring-tag-namespaces-using-api)
+  - [Configuring Tag Key-Value Pairs Using API](https://help.zscaler.com/legacy-apis/configuring-tag-key-value-pairs-using-api)
+
+## Adding an Application Segment with Tags
+
+To add an application segment with tags for the specified customer:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/application?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - The name of the application segment.
+  - The domains of the application.
+  - The TCP and UDP ports. You can provide multiple port ranges using the format in the JSON payload.
+  - The segment group and server group IDs.
+  - Tag namespace, key, and key-pair values. To learn more, see [Configuring Tag Namespaces Using API](https://help.zscaler.com/legacy-apis/configuring-tag-namespaces-using-api) and [Configuring Tag Key-Value Pairs Using API.](https://help.zscaler.com/legacy-apis/configuring-tag-key-value-pairs-using-api)
+
+- View the JSON payload.
+
+```
+{
+  "name": "<application segment name>",
+  "description": "<application segment description>",
+  "enabled": true,
+  "domainNames": [ "<domain name>" ],
+  "tcpPortRange": [ { "from": "443", "to": "443" } ],
+  "segmentGroupId": "<segment group ID>",
+  "serverGroups": [ { "id": "<server group ID>" } ],
+  "tags": [
+    {
+      "namespace": { "id": "<namespace ID>" },
+      "tagKey":    { "id": "<key ID>" },
+      "tagValue":  { "id": "<value ID>" },
+      "origin": "CUSTOM"
+    }
+  ]
+}
+```
+
+- View an example JSON payload.
+
+```
+{
+  "name": "app-seg-tagged.com",
+  "description": "Application segment with tags",
+  "enabled": true,
+  "domainNames": [ "app-seg-tagged.com" ],
+  "tcpPortRange": [ { "from": "443", "to": "443" } ],
+  "segmentGroupId": "145260601092866600",
+  "serverGroups": [ { "id": "145260601092866700" } ],
+  "tags": [
+    {
+      "namespace": { "id": "145260601092866400" },
+      "tagKey":    { "id": "145260601092866401" },
+      "tagValue":  { "id": "145260601092866402" },
+      "origin": "CUSTOM"
+    }
+  ]
+}
+```
+
+- View an example response.
+
+```
+{
+  "id": "145260601092866801",
+  "modifiedTime": "1705617500",
+  "creationTime": "1705617500",
+  "modifiedBy": "145260601092866482",
+  "name": "app-seg-tagged.com",
+  "enabled": true,
+  "domainNames": [ "app-seg-tagged.com" ],
+  "tags": [
+    {
+      "namespace": { "id": "145260601092866400", "name": "Environment" },
+      "tagKey":    { "id": "145260601092866401", "name": "Region" },
+      "tagValue":  { "id": "145260601092866402", "name": "us-east-1" },
+      "origin": "CUSTOM"
+    }
+  ]
+}
+```
+
+A successful response returns code 201. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating Tags for an Application Segment
+
+To update the tags for an application segment:
+
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/application/{applicationId}`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application/72057615512764474`.
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - The name of the application segment.
+  - The domains of the application.
+  - The TCP and UDP ports. You can provide multiple port ranges using the format in the JSON payload.
+  - The segment group and server group IDs.
+  - Tag namespace, key, and key-pair values. To learn more, see [Configuring Tag Namespaces Using API](https://help.zscaler.com/legacy-apis/configuring-tag-namespaces-using-api) and [Configuring Tag Key-Value Pairs Using API.](https://help.zscaler.com/legacy-apis/configuring-tag-key-value-pairs-using-api)
+
+- View the JSON payload.
+
+```
+{
+  "name": "<application segment name>",
+  "enabled": true,
+  "domainNames": [ "<domain>" ],
+  "tcpPortRange": [ { "from": "443", "to": "443" } ],
+  "segmentGroupId": "<segment group ID>",
+  "serverGroups": [ { "id": "<server group ID>" } ],
+  "tags": [
+    {
+      "namespace": { "id": "<namespace ID>" },
+      "tagKey":    { "id": "<key ID>" },
+      "tagValue":  { "id": "<value ID>" },
+      "origin": "CUSTOM"
+    }
+  ]
+}
+```
+
+- View an example JSON payload.
+
+```
+{
+  "name": "app-seg-tagged.com",
+  "enabled": true,
+  "domainNames": [ "app-seg-tagged.com" ],
+  "tcpPortRange": [ { "from": "443", "to": "443" } ],
+  "segmentGroupId": "145260601092866600",
+  "serverGroups": [ { "id": "145260601092866700" } ],
+  "tags": [
+    {
+      "namespace": { "id": "145260601092866400" },
+      "tagKey":    { "id": "145260601092866401" },
+      "tagValue":  { "id": "145260601092866403" },
+      "origin": "CUSTOM"
+    }
+  ]
+}
+```
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating Tags for Inherited or Shared Application Segments
+
+To update the tags for inherited or shared application segments:
+
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/application/{applicationId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application/72057615512764474?microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to update data from the Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api). Passing `microtenantId` in the request endpoint updates tags for an inherited or shared application segment. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant.
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following in the tags model. The required fields are highlighted in red:
+  - `namespace.Id`: The unique identifier of the namespace. To learn more, see [Configuring Tag Namespaces Using API](https://help.zscaler.com/legacy-apis/configuring-tag-namespaces-using-api).
+  - `tagKey.Id`: The unique identifier of the key. To learn more, see [Configuring Tag Key-Value Pairs Using API.](https://help.zscaler.com/legacy-apis/configuring-tag-key-value-pairs-using-api)
+  - `tagValue.Id`: The unique identifier of the value. To learn more, see [Configuring Tag Key-Value Pairs Using API.](https://help.zscaler.com/legacy-apis/configuring-tag-key-value-pairs-using-api)
+
+- View the JSON payload.
+
+```
+{
+  "tags": [
+    {
+"namespace": { "id": "<namespace ID>" },
+"tagKey":    { "id": "<key ID>" },
+"tagValue":  { "id": "<value ID>" },
+"origin": "CUSTOM"
+    }
+  ]
+}
+```
+
+- View an example JSON payload.
+
+```
+{
+  "tags": [
+    {
+      "namespace": { "id": "145260601092866400" },
+      "tagKey":    { "id": "145260601092866401" },
+      "tagValue":  { "id": "145260601092866402" },
+      "origin": "CUSTOM"
+    }
+  ]
+}
+```
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Deleting an Application
+
+To delete an application segment and remove the associated tags:
+
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/application/{applicationId}?forceDelete={true|false}&microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72057615512764416/application/72057615512764474?forceDelete=true&microtenantId=145260601092866314`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `forceDelete`: Indicates if the mapping between the application segment and its segment group is deleted (`true`) or not (`false`). This field is optional and is set to `false` by default.
+  - `microtenantId`: The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to update data from the Microtenant. The `microtenantId` can be obtained on the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api). Passing `microtenantId` in the request endpoint updates tags for an inherited or shared application segment. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant.
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-timeout-policies-using-api","lastmod":"2026-12-07T14:35Z","nid":"1484806"} -->
 ## Configuring Timeout Policies Using API
 
 - Source: https://help.zscaler.com/legacy-apis/configuring-timeout-policies-using-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring Timeout Policies Using API
-- Last modified: 2026-01-23T15:55Z
+- Last modified: 2026-12-07T14:35Z
 - Summary: Information about the timeout policy use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
 
 This article provides information on managing Zscaler Private Access (ZPA) timeout policy use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
@@ -1681,6 +4641,345 @@ A successful response returns code 204, meaning the user portal is deleted. To l
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-vpn-access-policy-rules-using-api","lastmod":"2026-12-02T15:41Z","nid":"1547026"} -->
+## Configuring VPN Access Policy Rules Using API
+
+- Source: https://help.zscaler.com/legacy-apis/configuring-vpn-access-policy-rules-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring VPN Access Policy Rules Using API
+- Last modified: 2026-12-02T15:41Z
+- Summary: Information on configuring VPN access policy rules use cases applicable to the Private Access (ZPA) API.
+
+This article provides information on Zscaler Private Access (ZPA) VPN access policy rule use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting) and [About VPN Access Policy](https://help.zscaler.com/zpa/about-vpn-access-policy).
+
+## Getting Details of a VPN Access Policy Rule
+
+To get the details of a VPN access policy rule:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/np/firewall/policy/rules/{ruleId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/np/firewall/policy/rules/144115189149597700?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `ruleId`: The unique identifier of the VPN access policy rule.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+- View an example response.
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Creating a VPN Access Policy Rule
+
+To create a VPN access policy rule at the lowest position of precedence:
+
+1. Send a POST request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/np/firewall/policy/rules?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/np/firewall/policy/rules?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `name`: The name of the rule. A maximum of 128 characters is supported. Letters, digits, spaces, hyphens, underscores, and periods are supported. The rule name must be unique when created within a Microtenant. This field is required, and the value is a string.
+  - `action`: The matching-traffic action. This field is required, and the value is a string. The supported values are `ALLOW` (i.e., allowing access to the network) and `BLOCK` (i.e., blocking access to the network).
+  - `conditions[].negated`: Indicates whether the condition set is negated (i.e., `true`) or not (i.e., `false`). This field is required, and the value is a Boolean. `conditions[].operands[].objectType`: The criteria of the condition set. This field is required, and the value is a string. To learn more, see [Configuring Access Policies Using API](https://help.zscaler.com/legacy-apis/configuring-access-policies-using-api).
+    - View the supported object type values.
+
+- View the minimum criteria JSON payload.
+- View the minimum criteria example JSON payload.
+- View the JSON payload.
+- View an example JSON payload.
+- View an example response.
+
+To learn about additional optional fields you can pass in the payload, see Field Descriptions.
+
+A successful response returns code 201. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating a VPN Access Policy Rule
+
+To update the configurable fields of a VPN access policy rule:
+
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/np/firewall/policy/rules/{ruleId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/np/firewall/policy/rules/144115189149597700?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `ruleId`: The unique identifier of the VPN access policy rule.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `name`: The name of the rule. A maximum of 128 characters is supported. Letters, digits, spaces, hyphens, underscores, and periods are supported. The rule name must be unique when created within a Microtenant. This field is required, and the value is a string.
+  - `action`: The matching-traffic action. This field is required, and the value is a string. The supported values are `ALLOW` (i.e., allowing access to the network) and `BLOCK` (i.e., blocking access to the network).
+  - `conditions[].negated`: Indicates whether the condition set is negated (i.e., `true`) or not (i.e., `false`). This field is required, and the value is a Boolean.
+  - `conditions[].operands[].objectType`: The criteria of the condition set. This field is required, and the value is a string. To learn more, see [Configuring Access Policies Using API](https://help.zscaler.com/legacy-apis/configuring-access-policies-using-api).
+    - View the supported object type values.
+
+- View the JSON payload.
+- View the example JSON payload.
+
+Each direction supports at most 64 combined network addresses, calculated from IP addresses using CIDR notation, IP address ranges, and IP address objects. IP address ranges support IPv4 only, require ordered start-end pairs, and cannot overlap. To learn about additional optional fields you can pass in the payload, see Field Descriptions.
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Deleting a VPN Access Policy Rule
+
+To delete a VPN policy rule and repack the priorities of the remaining rule:
+
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/np/firewall/policy/rules/{ruleId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/np/firewall/policy/rules/144115189149597700?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `ruleId`: The unique identifier of the VPN access policy rule.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating the VPN Access Policy Rule Order
+
+To update the rule order:
+
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/np/firewall/policy/rules/{ruleId}/reorder/{newOrder}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/np/firewall/policy/rules/144115189149597700/reorder/1?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `ruleId`: The unique identifier of the VPN access policy rule.
+  - `newOrder`: The policy evaluation order number for the rule. The minimum supported value is `1`, and the maximum supported value is the number of rules within the Microtenant. This field is required, and the value is an integer.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Applying the VPN Access Policy Rule and IP Address Object
+
+To apply the VPN access policy rule and IP address object:
+
+1. Send a PUT request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/firewallSettings/apply?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/firewallSettings/apply?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+
+At least one VPN access policy rule is required in the specified Microtenant. If pending VPN access policy rule or IP address object changes exist, then the endpoint updates the VPN access policy rule version to the current Unix epoch time in seconds. If there are no pending changes, then the existing rule version is retained.
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Field Descriptions
+
+The following table includes descriptions of available fields you can use for the VPN access policy use cases:
+
+| Field | Description | Required | Value |
+| --- | --- | --- | --- |
+| enabled | Enables (i.e., `true`) or disables (i.e., `false`) the rule | No | Boolean The default value is set to `true`. |
+| sourceCidrs | The canonical destination IPv4 IP addresses in Classless Inter-Domain Routing (CIDR) notation, or the individual IP addresses. The maximum number of IP addresses is 64. | No | Array of strings |
+| sourceNetworkGroupIds | The unique identifiers of the source IP address objects. The maximum number of entries is 64. To learn more, see [Configuring IP Address Objects Using API](https://help.zscaler.com/legacy-apis/configuring-ip-address-objects-using-api). | No | Array of integers |
+| destinationCidrs | The canonical destination IPv4 IP addresses in CIDR notation, or the individual IP addresses. The maximum number of IP addresses is 64. | No | Array of strings |
+| destinationIpRanges | The destination IPv4 IP address range start-end pairs. The maximum number of entries is 128. | No | Array of strings |
+| destinationNetworkGroupIds | The unique identifiers of the destination IP address objects. The maximum number of entries is 64. To learn more, see [Configuring IP Address Objects Using API](https://help.zscaler.com/legacy-apis/configuring-ip-address-objects-using-api). | No | Array of strings |
+| protocols | The Internet Assigned Numbers Authority (IANA) protocol numbers. The maximum number of entries is 50. An empty value denotes any protocol. Port-aware values include TCP 6, UDP 16, DCCP 33, SCTP 132, and UDP-Lite 136. | No | Array of integers |
+| sourceTcpPorts | The source TCP port ranges as a start-end pair. The supported values are `0` through `66,535`. IP address ranges cannot overlap. The maximum number of entries is 64. | No | Array of integers |
+| sourceUdpPorts | The source UDP port ranges as a start-end pair. The supported values are `0` through `66,535`. IP address ranges cannot overlap. The maximum number of entries is 64. | No | Array of integers |
+| sourceUdplitePorts | The source UDP-Lite port ranges as a start-end pair. The supported values are `0` through `66,535`. IP address ranges cannot overlap. The maximum number of entries is 64. | No | Array of integers |
+| sourceSctpPorts | The source SCTP port ranges as a start-end pair. The supported values are `0` through `66,535`. IP address ranges cannot overlap. The maximum number of entries is 64. | No | Array of integers |
+| sourceDccpPorts | The source DCCP port ranges as a start-end pair. The supported values are `0` through `66,535`. IP address ranges cannot overlap. The maximum number of entries is 64. | No | Array of integers |
+| destinationTcpPorts | The destination TCP port ranges as a start-end pair. The supported values are `0` through `66,535`. IP address ranges cannot overlap. The maximum number of entries is 64. | No | Array of integers |
+| destinationUdpPorts | The destination UDP port ranges as a start-end pair. The supported values are `0` through `66,535`. IP address ranges cannot overlap. The maximum number of entries is 64. | No | Array of integers |
+| destinationUdpLitePorts | The destination UDP-Lite port ranges as a start-end pair. The supported values are `0` through `66,535`. IP address ranges cannot overlap. The maximum number of entries is 64. | No | Array of integers |
+| destinationSctpPorts | The destination SCTP port ranges as a start-end pair. The supported values are `0` through `66,535`. IP address ranges cannot overlap. The maximum number of entries is 64. | No | Array of integers |
+| destinationDccpPorts | The destination DCCP port ranges as a start-end pair. The supported values are `0` through `66,535`. IP address ranges cannot overlap. The maximum number of entries is 64. | No | Array of integers |
+| sourceClientStateRules | The source client state rule references. This field is mutually exclusive with the source IP address-based fields. | No | Array |
+| destinationClientStateRules | The destination client state rule references. This field is mutually exclusive with the destination IP address-based fields. | No | Array |
+| sourceClientStateRules[].id | The unique identifier of the existing source client state rule. Omit this field to create an inline rule. | No | Integer |
+| destinationClientStateRules[].id | The unique identifier of the existing destination client state rule. Omit this field to create an inline rule. | No | Integer |
+| sourceClientStateRules[].action | The action of the source client state rule. This field is read only. | No | String Supported value: `ALLOW` |
+| destinationClientStateRules[].action | The action of the destination client state rule. This field is read only. | No | String Supported value: `ALLOW` |
+| sourceClientStateRules[].enabled | Enables (i.e., `true`) or disables (i.e., `false`) the source client state rule | No | Boolean Supported values: `true`; `false`The default value is `true`. |
+| destinationClientStateRules[].enabled | Enables (i.e., `true`) or disables (i.e., `false`) the destination client state rule | No | Boolean Supported values: `true`; `false`The default value is `true`. |
+| sourceClientStateRules[].description | The description of the source client state rule | No | String |
+| destinationClientStateRules[].description | The description of the destination client state rule | No | String |
+| sourceClientStateRules[].conditions | The conditions required for the source client state inline rule | Conditional | Array |
+| destinationClientStateRules[].conditions | The conditions required for the destination client state inline rule | Conditional | Array |
+| conditions[].operator | The operator of the condition set | No | String Supported values: `AND`; `OR` |
+| conditions[].operands[].values | The operand values of the condition set | No | Array of strings |
+
+```
+{
+  "id": 144115189149597700,
+  "customerId": 72059816683503616,
+  "name": "Allow-Internal-DNS",
+  "action": "ALLOW",
+  "enabled": true,
+  "ruleOrder": 3,
+  "sourceCidrs": ["192.168.1.0/24"],
+  "sourceNetworkGroups": [],
+  "destinationCidrs": ["8.8.8.8"],
+  "destinationNetworkGroups": [],
+  "protocols": [6, 17],
+  "destinationTcpPorts": [53, 53],
+  "destinationUdpPorts": [53, 53],
+  "sourceClientStateRules": [],
+  "destinationClientStateRules": [],
+  "microtenantId": 0
+}
+```
+
+```
+{
+  "name": "<rule name>",
+  "action": "<rule action>",
+  "enabled": true,
+  "sourceCidrs": ["<source CIDR>"],
+  "destinationCidrs": ["<destination CIDR>"],
+  "protocols": [<IANA protocol number>, <IANA protocol number>],
+  "destinationTcpPorts": [<starting destination TCP port range>, <ending destination TCP port range>],
+  "destinationUdpPorts": [<starting destination UDP port range>, <ending destination UDP port range>]
+}
+```
+
+```
+{
+  "name": "Allow-Internal-DNS-Updated",
+  "action": "ALLOW",
+  "enabled": true,
+  "sourceCidrs": ["192.168.1.0/24"],
+  "destinationCidrs": ["8.8.8.8/32"],
+  "protocols": [6, 17],
+  "destinationTcpPorts": [53, 53],
+  "destinationUdpPorts": [53, 53]
+}
+```
+
+- `AAE_PROFILE`
+- `APP`
+- `APP_GROUP`
+- `BRANCH_CONNECTOR_GROUP`
+- `B2B_APP`
+- `B2B_PARTNER_APP`
+- `CLIENT_TYPE`
+- `CHROME_ENTERPRISE`
+- `CONSOLE`
+- `COUNTRY_CODE`
+- `EDGE_CONNECTOR_GROUP`
+- `ENTITY_TAG_GROUP`
+- `ENTITY_TAG_VAL`
+- `EXTRANET_LOCATION`
+- `EXTRANET_LOCATION_GROUP`
+- `IAM_IDP_ID`
+- `IDP`
+- `LOCATION`
+- `MACHINE_GRP`
+- `PLATFORM`
+- `POSTURE`
+- `PRIVILEGED_PORTAL`
+- `RISK_FACTOR_TYPE`
+- `SAML`
+- `SCIM`
+- `SCIM_GROUP`
+- `TRUSTED_NETWORK_GROUP`
+- `USER`
+- `USER_GROUP`
+- `USER_PORTAL`
+- `WORKLOAD_TAG_GROUP`
+- `ZSDK_DEVICE_PROFILE`
+
+- `AAE_PROFILE`
+- `APP`
+- `APP_GROUP`
+- `BRANCH_CONNECTOR_GROUP`
+- `B2B_APP`
+- `B2B_PARTNER_APP`
+- `CLIENT_TYPE`
+- `CHROME_ENTERPRISE`
+- `CONSOLE`
+- `COUNTRY_CODE`
+- `EDGE_CONNECTOR_GROUP`
+- `ENTITY_TAG_GROUP`
+- `ENTITY_TAG_VAL`
+- `EXTRANET_LOCATION`
+- `EXTRANET_LOCATION_GROUP`
+- `IAM_IDP_ID`
+- `IDP`
+- `LOCATION`
+- `MACHINE_GRP`
+- `PLATFORM`
+- `POSTURE`
+- `PRIVILEGED_PORTAL`
+- `RISK_FACTOR_TYPE`
+- `SAML`
+- `SCIM`
+- `SCIM_GROUP`
+- `TRUSTED_NETWORK_GROUP`
+- `USER`
+- `USER_GROUP`
+- `USER_PORTAL`
+- `WORKLOAD_TAG_GROUP`
+- `ZSDK_DEVICE_PROFILE`
+
+```
+{
+  "name": "<rule name>",
+  "action": "<ALLOW or BLOCK>"
+}
+```
+
+```
+{
+  "name": "Allow-Internal-DNS",
+  "action": "ALLOW"
+}
+```
+
+```
+{
+  "name": "<rule name>",
+  "action": "<ALLOW or BLOCK>",
+  "enabled": <true or false>,
+  "sourceCidrs": ["<source IP address in CIDR notation>", "<source IP address in CIDR notation>"],
+  "sourceNetworkGroupIds": [<source IP address object>],
+  "destinationCidrs": ["<destination IP address in CIDR notation>"],
+  "protocols": [<protocol>, <protocol>],
+  "destinationTcpPorts": [<starting destination TCP port range>, <ending destination TCP port range>],
+  "destinationUdpPorts": [<starting destination UDP port range>, <ending destination UDP port range>]
+}
+```
+
+```
+{
+  "name": "Allow-Internal-DNS",
+  "action": "ALLOW",
+  "enabled": true,
+  "sourceCidrs": ["192.168.1.0/24", "10.0.0.5"],
+  "sourceNetworkGroupIds": [144115189149597697],
+  "destinationCidrs": ["8.8.8.8/32"],
+  "protocols": [6, 17],
+  "destinationTcpPorts": [53, 53],
+  "destinationUdpPorts": [53, 53]
+}
+```
+
+```
+{
+  "id": 144115189149597700,
+  "customerId": 72059816683503616,
+  "name": "Allow-Internal-DNS",
+  "action": "ALLOW",
+  "enabled": true,
+  "ruleOrder": 3,
+  "sourceCidrs": ["192.168.1.0/24", "10.0.0.5"],
+  "sourceNetworkGroups": [{"id": 144115189149597697, "name": "Internal-Servers", "cidrs": ["10.1.0.0/16"], "ipRanges": []}],
+  "destinationCidrs": ["8.8.8.8"],
+  "destinationNetworkGroups": [],
+  "protocols": [6, 17],
+  "destinationTcpPorts": [53, 53],
+  "destinationUdpPorts": [53, 53],
+  "sourceClientStateRules": [],
+  "destinationClientStateRules": [],
+  "microtenantId": 0
+}
+```
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-vpn-credentials-ipsec-tunnels-using-api","lastmod":"2026-01-06T23:49Z","nid":"1400436"} -->
 ## Configuring VPN Credentials for IPSec Tunnels Using API
 
@@ -1726,6 +5025,568 @@ You cannot update the `fqdn` by sending a PUT request to `/vpnCredentials/{vpnId
 - `pre-shared key`: This key is only required if you are using the `UFQDN` or `IP` authentication type (e.g., "`newPassword123!`").
 
 1. [Activate the changes to your configuration.](https://help.zscaler.com/zia/api-getting-started#ActivateChangestoYourConfiguration)
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-vpn-diagnostic-sessions-using-api","lastmod":"2026-12-02T15:45Z","nid":"1546875"} -->
+## Configuring VPN Diagnostic Sessions Using API
+
+- Source: https://help.zscaler.com/legacy-apis/configuring-vpn-diagnostic-sessions-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring VPN Diagnostic Sessions Using API
+- Last modified: 2026-12-02T15:45Z
+- Summary: Information on VPN diagnostic session use cases applicable to the ZPA API.
+
+This article provides information on VPN diagnostic session use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting) and [Configuring VPN Diagnostic Sessions](https://help.zscaler.com/zpa/configuring-vpn-diagnostic-sessions).
+
+## Searching VPN Diagnostic Sessions
+
+To get paginated sessions matching a time range and search criteria:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/npCommandProbeSession/search/startTime/{startTime}/endTime/{endTime}/pageNum/{pageNum}/pageSize/{pageSize}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/npCommandProbeSession/search/startTime/1792540800/endTime/1792627200/pageNum/1/pageSize/20?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `startTime`: The start time in Unix epoch seconds that the session is created. This field is required, and the supported value is an integer.
+  - `endTime`: The end time in Unix epoch seconds that the session is created. This field is required, and the supported value is an integer.
+  - `pageNum`: The page number. This field is required, and the supported value is an integer.
+  - `pageSize`: Specifies the page size. If not provided, the default page size is `20`. The maximum page size is `500`.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default `Microtenant`. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `filterBy`: The search filters. This field is not required, and the value is an array.
+  - `filterBy[].filterName`: The filter names. This field is not required, and the value is a string. The supported values are: To learn more, see [About VPN Support Information](https://help.zscaler.com/zpa/about-vpn-support-information).
+    - `npConnectorName_id`: Corresponds to the **Network Connectors** filter. The `filterBy[].value` for this field is the unique identifier of the Network Connector.
+    - `npConnectorGroupName_id`: Corresponds to the **Network Connector Groups** filter. The `filterBy[].value` for this field is the unique identifier of the Network Connector group.
+    - `npGatewayName_id`: Corresponds to the **VPN Service Edges** filter. The `filterBy[].value` for this field is the unique identifier of the VPN Service Edge.
+    - `status`: Corresponds to the **Status**filter. The `filterBy[].value` for this field is the status of the VPN diagnostic session.
+    - `name`: Corresponds to the **Sessions** filter. The `filterBy[].value` for this field is the name of the VPN diagnostic session.
+  - `filterBy[].operator`: The operator of the filter. This field is not required, and the value is a string. The supported value is `EQ` (i.e., Equals).
+  - `filterby[].value`: A single search value. This field is not required, and the value is a string.
+  - `filterby[].values`: The search values. This field is not required, and the value is an array.
+
+- View the JSON payload.
+
+```
+{
+  "filterBy": [
+    {"filterName": "<string>", "operator": "<string>", "value": "<string>"}
+  ]
+}
+```
+
+- View the example JSON payload.
+
+```
+{
+  "filterBy": [
+    {"filterName": "status", "operator": "EQ", "value": "COMPLETED"}
+  ]
+}
+```
+
+- View an example response.
+
+```
+{
+  "currentCount": 1,
+  "list": [{"name": "TestSession_ABC", "sessionUuid": "a1b2c3d4", "status": "COMPLETED"}],
+  "message": null,
+  "totalCount": 1,
+  "totalPages": 1
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting VPN Diagnostic Session Details
+
+To get a session, its entities, and command details:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/npCommandProbeSession/{sessionUuid}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/npCommandProbeSession/a1b2c3d4?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `sessionUuid`: The unique identifier of the session.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default `Microtenant`. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+- View an example response.
+
+```
+{
+  "sessionUuid": "a1b2c3d4",
+  "actions": ["ICMP_PING"],
+  "targets": ["10.10.10.10"],
+  "npConnectorTargets": [],
+  "duration": 60,
+  "notes": "Packet capture for incident INC-42",
+  "commandProbeEntityViews": [
+    {
+      "entityId": 145260601092866514,
+      "entityName": "np-connector-01",
+      "entityType": "NP_ASSISTANT",
+      "startTime": 1792627200,
+      "endTime": 1792627260,
+      "status": "COMPLETED",
+      "commandProbeViewList": [
+        {"commandUuid": "c9f8e7d6", "action": "ICMP_PING", "target": "10.10.10.10", "npConnectorTarget": "", "status": "COMPLETED", "startTime": 1792627200, "endTime": 1792627230, "content": "Command completed", "downloadLinks": []}
+      ]
+    }
+  ]
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting VPN Diagnostic Session Entity Details
+
+To get session entity details and session records:
+
+1. Send a GET request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/npCommandProbeSession/{sessionUuid}/entity/{entityId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/npCommandProbeSession/a1b2c3d4/entity/145260601092866514?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `sessionUuid`: The unique identifier of the session.
+  - `entityId`: The unqiue identifier of the Network Connector, Network Connector group, or VPN Service Edge.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default `Microtenant`. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+- View an example response.
+
+```
+{
+  "entityId": 145260601092866514,
+  "entityName": "np-connector-01",
+  "entityType": "NP_ASSISTANT",
+  "startTime": 1792627200,
+  "endTime": 1792627260,
+  "status": "COMPLETED",
+  "commandProbeViewList": [
+    {"commandUuid": "c9f8e7d6", "action": "ICMP_PING", "target": "10.10.10.10", "npConnectorTarget": "", "status": "COMPLETED", "startTime": 1792627200, "endTime": 1792627230, "content": "Command completed", "downloadLinks": []}
+  ]
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Downloading the VPN Diagnostic Session Output
+
+To download the text output for a VPN diagnostic command, session, system, or entity object:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/npCommandProbeSession/output/{objectString}/download?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint:
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `objectString`: The encoded object identifier for the command, session, system, or entity output. This field is required, and the value is a string. The following `objectString` values are accepted:
+    - `command:<uuid>`
+    - `entity:<sessionUuid>:<entityId>`
+    - `session:<sessionUuid>`
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default `Microtenant`. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+- View an example response
+
+```
+Content-Type: application/json
+Content-Disposition: attachment; filename=<name>.json
+```
+
+A successful response returns code 200, and downloads a text output file. The content of the body includes the stored and concatenated JSON output of each command. For file-upload actions (e.g., `PCAP` or `GET_LOGS`), the body is the S3 object instead. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Running a New VPN Diagnostic Session
+
+To run a new VPN diagnostic session for selected entities, actions, and targets:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/npCommandProbeSession?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint:
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default `Microtenant`. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `filterBy`: The search filters defining the session. The session actions and at least one entity filter must be included. This field is not required, and the value is an array.
+  - `filterBy[].commaSepValues`: The filter values represented as a comma-separated string. This field is not required, and the value is a string. `filterBy[].filterName`: The filter names. This field is not required, and the value is a string. The supported values are: To learn more, see [About VPN Support Information](https://help.zscaler.com/zpa/about-vpn-support-information).
+    - `actions`: The command for the VPN diagnostic session.
+      - View the supported actions.
+    - `config_mode`: Pass `generated` for the `filterBy[].values` search values to generate the commands. Pass `override` for the `filterBy[].values` search values to override the commands. This field is supported only for the `CONFIG_VALIDATE` action.
+    - `duration`: The duration for running the command.
+    - `force_reload`: Pass `1` (i.e., enabled) for the `filterBy[].values` search values if you want the VPN diagnostic session to be activated during the selected time range. Pass `0` (i.e., disabled) for the `filterBy[].values` search values if you want the VPN session to be inactive. The value `0` is passed by default. This field is supported only for the `RELOAD_BGP` action.
+    - `Interface`: The network interface name to limit the PCAP command to capture packets on a particular interface (e.g., eth0, eth1, eno). This field is supported only for the `PCAP` action.
+    - `log_type`: Select whether to return service logs or full system logs. This field is supported for only the `JOURNAL_CTL` action.
+    - `max_log_lines`: The maximum number of lines to return. This setting has a default of 1,000, a maximum value of 100,000, and is supported only for the `JOURNAL_CTL` action.
+    - `npConnectorName_id`: The unique identifier of the Network Connector.
+    - `npConnectorGroupName_id`: The unique identifier of the Network Connector group.
+    - `npConnectorTargets`: The unique identifier of the Network Connectors. Mulitple IDs must be separated by commas (e.g., `filterBy[].filterName: "<network connector ID>", "<network connector ID>"`). This field is only supported for the `CRYPTO_PING` action and can only be run from a VPN Service Edge. Values wrapped in brackets (e.g., `[123]`) and positive integers are supported. Each target produces one session under the VPN Service Edge.
+    - `npGatewayName_id`: The unique identifier of the VPN Service Edge.
+    - `number`: The number of command lines you want to set for the VPN diagnostic session. This field is supported only for the `GET_LOGS` action.
+    - `session_name`: The name of the VPN diagnostic session.
+    - `since`: The custom starting time in epoch seconds for the time range. This field is supported only for the `JOURNAL_CTL` or `GET_LOGS` actions. For `JOURNAL_CTL`, the maximum date and time is 4 hours from the current date and time.
+    - `targets`: The destination FQDN or IP address of the VPN diagnostic session.
+    - `until`: The custom ending time in epoch seconds for the time range. This field is supported only for the `JOURNAL_CTL` or `GET_LOGS` actions. For `JOURNAL_CTL`, the maximum date and time is 4 hours from the current date and time.
+  - `filterBy[].operator`: The operator of the filter. This field is not required, and the value is a string. The supported value is `EQ` (i.e., Equals).
+  - `filterBy[].value`: A single search value. This field is not required, and the value is a string.
+  - `filterBy[].values`: The search values. This field is not required, and the value is an array.
+
+- `CLEAR_BGP`: The command to reset all Border Gateway Protocol (BGP) sessions, or a specific peer BGP session, forcing a BGP reconnection.
+- `CONFIG_VALIDATE`: The command to trigger the BGP config validation of the selected config mode (Generated or Override) and provide the validation output.
+- `CONFIG_STATUS`: The command to trigger the BGP config validation and provide the config status of BGP for the VPN (for Legacy Apps) feature.
+- `CONFIG_STATUS_DETAILS`: The command to trigger the BGP config validation based on current config mode and provide the detailed validation output.
+- `CRYPTO_PING`: The crypto ping command verifies connectivity between your VPN Service Edge and one or more Network Connector. This command is exclusive and cannot be run with other commands. This command can only be run from a VPN Service Edge.
+- `DNSLOOKUP_A_RECORD`: The DNS lookup command to resolve the A record. Ports are not specified in DNS lookup commands.
+- `DNSLOOKUP_AAAA_RECORD`: The DNS lookup command to resolve the AAAA record. Ports are not specified in DNS lookup commands.
+- `DNSLOOKUP_SRV_RECORD`: The DNS lookup command to resolve the SRV record. Ports are not specified in DNS lookup commands.
+- `FAILED_CONFIG`: The command to display the last generated BGP configuration that failed to apply to the BGP service.
+- `GENERATED_CONFIG`: The command to display the last generated configuration of the BGP service.
+- `GET_LOGS`: The command to fetch the logs of the BGP service.
+- `ICMP_PING`: The Internet Control Message Protocol (ICMP) ping command to test reachability of a host on an Internet Protocol (IP) network.
+- `IP_ROUTE`: The command to display all the routes or routes for a target network seen by the BGP service for the VPN (for Legacy Apps) feature.
+- `IP_INTERFACES`: The command to display all the interfaces or a specific target interface, seen by the BGP service for the VPN (for Legacy Apps) feature.
+- `IP_BGP`: The command to display all routes, or routes for a specific target network, learned through the BGP service.
+- `IP_BGP_NEIGHBORES`: The command to display all BGP neighbors, or a specific target neighbor, configured on the device. It provides information about the status, connection details, and prefixes exchanged with the neighbor.
+- `IP_BGP_SUMMARY`: The command to display a summary of BGP sessions, including connection state, uptime, and prefixes advertised, for monitoring BGP peers.
+- `JOURNAL_CTL`: The command to fetch service logs or full system logs for an App Connector, Private Service Edge, or Private Cloud Controller to help troubleshoot and diagnose issues.
+- `PCAP`: The PCAP (Packet Capture or TCP Dump) command to capture network traffic. This allows you to troubleshoot connectivity between an App Connector and Public Service Edge for Private Access (ZPA), or between an App Connector and applications.
+- `RELOAD_BGP`: The command to reload the BGP configuration for the VPN (for Legacy Apps) feature.
+- `RESTART_BGP`: The command to restart the BGP for the VPN (for Legacy Apps) feature.
+- `RESTART_PROCESS`: The command to restart the VPN Service Edge or Network Connector process. Canceling a restart command that is in a Processing state is not supported. Restart commands cannot be run at the same time as a DNS lookup command or another restart command.
+- `RESTART_SYSTEM`: The command to restart the VPN Service Edge or Network Connector. Canceling a restart command that is in a Processing state is not supported. Restart commands cannot be run at the same time as a DNS lookup command or another restart command.
+- `RUNNING_CONFIG`: The command to display the currently running BGP configuration for the VPN (for Legacy Apps) feature.
+- `START_BGP`: The command to start the BGP for the selected VPN Service Edge or Network Connector.
+- `STATUS_BGP`: The command to fetch the service status of the BGP for the VPN (for Legacy Apps) feature.
+- `STOP_BGP`: The command to stop the BGP for the VPN (for Legacy Apps) feature.
+- `TCP_PING`: The Transmission Control Protocol (TCP) ping command to test reachability to a port, or range of ports, for a list of hostnames or IP addresses.
+
+To learn more, see [Configuring VPN Diagnostic Sessions](https://help.zscaler.com/zpa/configuring-vpn-diagnostic-sessions#commands-table).
+
+- View the JSON payload.
+
+```
+{
+  "filterBy": [
+    {"filterName": "<string>", "operator": "EQ", "value": "<string or array of strings>"},
+    {"filterName": "<string>", "operator": "EQ", "value": "<string or array of strings>"},
+    {"filterName": "<string>", "operator": "EQ", "value": "<string or array of strings>"},
+    {"filterName": "<string>", "operator": "EQ", "value": "<string or array of strings>"}
+  ]
+}
+```
+
+- View the example JSON payload.
+
+```
+{
+  "filterBy": [
+    {"filterName": "npConnectorName_id", "operator": "EQ", "value": "145260601092866514"},
+    {"filterName": "actions", "operator": "EQ", "value": "ICMP_PING"},
+    {"filterName": "targets", "operator": "EQ", "value": "10.10.10.10"},
+    {"filterName": "session_name", "operator": "EQ", "value": "TestSession_ABC"}
+  ]
+}
+```
+
+- View an example response.
+
+```
+{
+  "name": "TestSession_ABC",
+  "sessionUuid": "a1b2c3d4",
+  "creationTime": 1792627200,
+  "startTime": 1792627200,
+  "status": "PENDING",
+  "modifiedTime": 1792627200,
+  "modifiedBy": "admin@example.com"
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating the Notes for a VPN Diagnostic Session
+
+To update the notes associated with a VPN diagnostic session:
+
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/npCommandProbeSession/{sessionUuid}/notes?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/npCommandProbeSession/a1b2c3d4/notes?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `sessionUuid`: The unique identifier of the session.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default `Microtenant`. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the text you want to update for the `notes` field:
+
+- View the JSON payload.
+
+```
+{
+  "notes": "<string>"
+}
+```
+
+- View the example JSON payload.
+
+```
+{
+  "notes": "Packet capture for incident INC-42"
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Canceling a VPN Diagnostic Session
+
+To request the cancelation of a session that has not yet reached its final state:
+
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/npCommandProbeSession/{sessionUuid}/cancel?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/npCommandProbeSession/a1b2c3d4/cancel?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `sessionUuid`: The unique identifier of the session.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default `Microtenant`. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages). The status of the session changes to `CANCEL_REQUEST`, and then changes later to `CANCELLED`.
+
+## Deleting a VPN Diagnostic Session
+
+To delete the VPN diagnostic session and its associated records:
+
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/npCommandProbeSession/{sessionUuid}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/npCommandProbeSession/a1b2c3d4?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `sessionUuid`: The unique identifier of the session.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default `Microtenant`. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/configuring-vpn-service-edges-using-api","lastmod":"2026-12-02T15:43Z","nid":"1546848"} -->
+## Configuring VPN Service Edges Using API
+
+- Source: https://help.zscaler.com/legacy-apis/configuring-vpn-service-edges-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Configuring VPN Service Edges Using API
+- Last modified: 2026-12-02T15:43Z
+- Summary: Information on VPN Service Edge use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
+
+This article provides information on Zscaler Private Access (ZPA) VPN Service Edge use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting) and [About VPN Service Edges](https://help.zscaler.com/zpa/about-vpn-service-edges).
+
+## Getting All Regions for a VPN Service Edge
+
+To get the names and unique identifiers of all regions available to a customer:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/npRegions/summary`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/72059816683503616/npRegions/summary`.
+
+- View an example response.
+
+```
+[
+  {
+    "enabled": true,
+    "id": 145260601092866514,
+    "name": "us-west"
+  },
+  {
+    "enabled": true,
+    "id": 145260601092866515,
+    "name": "us-east"
+  }
+]
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting VPN Service Edge Details
+
+To get a paginated list of VPN Service Edges for a customer with optional search and sorting:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/nptenantgateway?search={search}&page={page}&pagesize={pagesize}&sortBy={sortBy}&sortDir={sortDir}&microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/nptenantgateway?page=1&pagesize=20&sortBy=name&sortDir=ASC&microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `search`: The search string used to support search by features and fields for the API. This field is a string. The search string values are in the format `fieldName operator fieldValue`. Only search string values that correspond to the values for valid fields and filters are supported. For example, the string **name EQ Globex - Allow RDP for SRE would** is supported for the **Name**filter, using the **Equals (EQ)** operator, for the filter value set to **Globex - Allow RDP for SRE would**.
+  - `page`: Indicates the page. If not provided, the default value is `1`. This field is an integer.
+  - `pagesize`: Indicates the page size. If not provided, the default page size is `20`. The max page size is `500`. This field is an integer.
+  - `sortBy`: Indicates the `sortBy` field name that is used to sort the results. If not provided, the results are sorted by `modifiedTime`. This field is a string, and the supported values are:
+    - `id`
+    - `name`
+    - `creationTime`
+    - `modifiedTime`
+  - `sortDir`: Specifies the sort direction (i.e., ascending or descending order). This value is an enum, and the supported values are:
+    - `ASC`: Sorts in ascending order.
+    - `DSC`: Sorts in descending order.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+- View an example response.
+
+```
+{
+  "currentCount": 1,
+  "list": [
+    {
+      "id": 217311604503481345,
+      "customerId": 72059816683503616,
+      "name": "us-east-1-gateway",
+      "description": "Primary gateway for US East",
+      "regionId": 217311604503470080,
+      "regionName": "us-east-1",
+      "listenerIPAddress": "203.0.113.10",
+      "listenerPort": 443,
+      "gatewayState": "ONLINE",
+      "mtu": 1400,
+      "redundantModeEnabled": true,
+      "localRouterId": "240.0.0.7",
+      "overrideMode": false,
+      "forceReloadConfig": false,
+      "microtenantId": 0,
+      "npClientSubnets": [{"id": 217311604503482112, "subnet": "192.168.10.0/24", "microtenantId": 0}]
+    }
+  ],
+  "message": null,
+  "totalCount": 1,
+  "totalPages": 1
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Creating a VPN Service Edge
+
+To create a VPN Service Edge and start enrollment and provisioning:
+
+1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/nptenantgateway?microtenantId={microtenantId}&checkOverlap={checkOverlap}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/nptenantgateway?microtenantId=0&checkOverlap=true`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+  - `checkOverlap`: When set to `true`, the non-exact overlap between an existing client and LAN subnets is rejected using HTTP 409. The default value is set to `false`. This field is not required, and the value is a Boolean.
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `name`: The name of the VPN Service Edge.
+  - `regionId`: The unique identifier of the region for the VPN Service Edge. This field is required when updating a VPN Service Edge, and cannot be updated after it is created. You must send the existing value. This value is an integer.
+  - `listenerPort`: The external listener port. The minimum supported value is `1`. This field is required when updating a VPN Service Edge, and cannot be updated after it is created. You must send the existing value. This value is an integer.
+
+- View the minimum criteria JSON payload.
+
+```
+{
+  "customerId": <customer ID>,
+  "name": "<VPN Service Edge name>",
+  "regionId": <region ID>,
+  "listenerPort": <listener port>
+}
+```
+
+- View the JSON payload.
+
+```
+{
+  "customerId": <customer ID>,
+  "name": "<VPN Service Edge name>",
+  "description": "<description>",
+  "regionId": <region ID>,
+  "clientSubnets": ["<list of client IPv4 IP addresses using CIDR>"],
+  "listenerPort": <listener port>,
+  "mtu": <496–65,535>,
+  "overrideMode": <true or false>,
+  "forceReloadConfig": <true or false>
+}
+```
+
+- View the example JSON payload.
+
+```
+{
+  "customerId": 72059816683503616,
+  "name": "us-east-1-gateway",
+  "description": "Primary gateway for US East",
+  "regionId": 217311604503470080,
+  "clientSubnets": ["192.168.10.0/24", "192.168.11.0/24"],
+  "listenerPort": 443,
+  "mtu": 1400,
+  "overrideMode": false,
+  "forceReloadConfig": false
+}
+```
+
+Creating a VPN Service Edge requires a valid certificate and region. The service allocates an internal listener port from ports 53,000 through 55,000, and creates a Border Gateway Protocol (BGP) configuration when [VPN redundancy](https://help.zscaler.com/zpa/vpn-redundancy-deployment-guide) is enabled. When `checkOverlap` is set to `true` and non-exact overlap is detected, the endpoint returns `HTTP 409 Conflict` with overlapping client subnets and LAN subnets. After creation, the state of the VPN Service Edge defaults to `ENROLLING`, `mtu` defaults to the system value, `forceReloadConfig` defaults to `false`, and `localRouterId` is allocated automatically when VPN redundancy is enabled.
+
+A successful response returns code 201. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating a VPN Service Edge
+
+To update an existing VPN Service Edge and replace its desired client subnet configuration:
+
+1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/nptenantgateway/{npTenantGatewayId}?microtenantId={microtenantId}&checkOverlap={checkOverlap}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/nptenantgateway/217311604503481345?microtenantId=0&checkOverlap=true`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `npTenantGatewayId`: The unique identifier of the VPN Service Edge. To learn more, see Getting VPN Service Edge Details.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+  - `checkOverlap`: When set to `true`, the non-exact overlap between an existing client and LAN subnets is rejected using HTTP 409. The default value is set to `false`. This field is not required, and the value is a Boolean.
+3. Include the request headers to specify the following parameters about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `name`: The name of the VPN Service Edge.
+  - `regionId`: The unique identifier of the region for the VPN Service Edge. This field is required when updating a VPN Service Edge, and cannot be updated after it is created. You must send the existing value. This value is an integer.
+  - `clientSubnets`: The desired complete list of client IPv4 IP addresses using Classless Inter-Domain Routing (CIDR) notation. This field is required to update a VPN Service Edge. To remove all subnets, use an empty array. The supported value is an array of strings.
+  - `listenerPort`: The external listener port. The minimum supported value is `1`. This field is required when updating a VPN Service Edge, and cannot be updated after it is created. You must send the existing value. This value is an integer.
+  - `mtu`: The Maximum Transmission Unit (MTU) of the VPN Service Edge. Remove this field to use the default MTU. This field is an integer, and the supported values are `496` through `65,535`.
+  - `overrideMode`: Uses a configuration override instead of the generated BGP configuration when set to `true`. This field is not required, and the value is a Boolean.
+  - `forceReloadConfig`: Forces a configuration reload on the next check in. This field is not required, and the value is a Boolean. The default value is `false`.
+
+- View the JSON payload.
+
+```
+{
+  "customerId": <customer ID>,
+  "name": "<VPN Service Edge name>",
+  "description": "<description>",
+  "regionId": <region ID>,
+  "clientSubnets": ["<list of client IPv4 IP addresses using CIDR>"],
+  "listenerPort": <listener port>,
+  "mtu": <496–65,535>,
+  "overrideMode": <true or false>,
+  "forceReloadConfig": <true or false>
+}
+```
+
+- View the example JSON payload.
+
+```
+{
+  "customerId": 72059816683503616,
+  "name": "us-east-1-gateway-updated",
+  "description": "Primary gateway for US East",
+  "regionId": 217311604503470080,
+  "clientSubnets": ["192.168.10.0/24", "192.168.20.0/24"],
+  "listenerPort": 443,
+  "mtu": 1400,
+  "overrideMode": false,
+  "forceReloadConfig": false
+}
+```
+
+Client subnets must use explicit IPv4 CIDR notation, cannot be catch-all, and cannot use prefixes /31 or /32. Exact overlap with existing client or LAN subnets is always rejected. Non-exact overlap is allowed unless `checkOverlap=true`. The gateway cannot be updated while its `gatewayState` is `UNENROLLING`.
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Deleting a VPN Service Edge
+
+To start the VPN Service Edge reprovisioning and delete workflow:
+
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/nptenantgateway/{npTenantGatewayId}?microtenantId={microtenantId}`.
+2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/72059816683503616/nptenantgateway/217311604503481345?microtenantId=0`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `npTenantGatewayId`: The unique identifier of the VPN Service Edge. To learn more, see Getting VPN Service Edge Details.
+  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
+
+The endpoint changes `gatewayState` to `UNENROLLING` and creates a deprovisioning task. Deletion is rejected if its already in progress, or if enrollment is in progress with a provisioning task in `CREATED` or `STARTED` states.
+
+A successful response returns code 204. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -3499,6 +7360,164 @@ Imports the end user attributes as a CSV file. Only a valid CSV file that is con
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/legacy-apis/custom-ip-based-application-controller","lastmod":"2026-12-05T06:06Z","nid":"1546784"} -->
+## Custom IP Based Application Controller
+
+- Source: https://help.zscaler.com/legacy-apis/custom-ip-based-application-controller
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > Zscaler Client Connector API > API Developer & Reference Guide > Reference Guide > Custom IP Based Application Controller
+- Last modified: 2026-12-05T06:06Z
+
+Api Documentation
+
+**Servers:** `http://localhost:8080/papi`
+
+### `GET /public/v2/custom-ip-based-apps/{appId}`
+
+**Retrieve custom IP-based application**
+
+Retrieves the custom IP-based application using application ID.
+
+- Operation ID: `getCustomIPBasedApplication`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `appId` | path | yes | string | Unique identifier of the custom IP-based application. |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+
+### `PUT /public/v2/custom-ip-based-apps/{appId}`
+
+**Update custom IP-based application**
+
+Updates the custom IP-based application using application ID.
+
+- Operation ID: `updateCustomIPBasedApplication`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `appId` | path | yes | string | Unique identifier of the custom IP-based application. |
+
+**Request body:** `application/json` → PublicCustomIPBasedApplication
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+
+### `DELETE /public/v2/custom-ip-based-apps/{appId}`
+
+**Delete custom IP-based application**
+
+Deletes the custom IP-based application using application ID.
+
+- Operation ID: `deleteCustomIPBasedApplication`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `appId` | path | yes | string | Unique identifier of the custom IP-based application. |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 204 | DELETED |
+
+### `PATCH /public/v2/custom-ip-based-apps/{appId}`
+
+**Patch custom IP-based application**
+
+Updates specific properties of the custom IP-based application using application ID.
+
+- Operation ID: `patchCustomIPBasedApplication`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `appId` | path | yes | string | Unique identifier of the custom IP-based application. |
+
+**Request body:** `application/json` → PublicCustomIPBasedApplication
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+
+### `GET /public/v2/custom-ip-based-apps`
+
+**List custom IP-based applications**
+
+Retrieves a list of custom IP-based applications with pagination support.
+
+- Operation ID: `listCustomIPBasedApplications`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `offset` | query | no | integer(int32) | Number of results to skip for pagination. |
+| `limit` | query | no | integer(int32) | Maximum number of results to return per page. |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+
+### `POST /public/v2/custom-ip-based-apps`
+
+**Create custom IP-based application**
+
+Creates a new custom IP-based application with specified configuration.
+
+- Operation ID: `createCustomIPBasedApplication`
+
+**Request body:** `application/json` → PublicCustomIPBasedApplication
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 201 | CREATED |
+
+### Schemas
+
+**`PublicCustomIPBasedApplication`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `id` | integer(int64) | no |
+| `name` | string | no |
+| `isActive` | boolean | no |
+| `uid` | string | no |
+| `appData` | array<PublicAppServiceBlobContract> | no |
+| `appDataV6` | array<PublicAppServiceBlobContract> | no |
+
+**`PublicAppServiceBlobContract`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `protocol` | string | no |
+| `port` | string | no |
+| `ipAddress` | string | no |
+| `fqdn` | string | no |
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/legacy-apis/customer-domain-management","lastmod":"2026-01-06T23:49Z","nid":"1532098"} -->
 ## Customer Domain Management
 
@@ -3794,13 +7813,13 @@ Gets a list of all locations for the specified customer.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/data-loss-prevention","lastmod":"2026-09-15T07:06Z","nid":"1402466"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/data-loss-prevention","lastmod":"2026-12-17T09:00Z","nid":"1402466"} -->
 ## Data Loss Prevention
 
 - Source: https://help.zscaler.com/legacy-apis/data-loss-prevention
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Data Loss Prevention
-- Last modified: 2026-09-15T07:06Z
+- Last modified: 2026-12-17T09:00Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 
@@ -5497,13 +9516,13 @@ Retrieves information about the registered device based on the device ID
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/dlp-incidents-workflow-automation-api","lastmod":"2026-08-14T08:47Z","nid":"1451946"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/dlp-incidents-workflow-automation-api","lastmod":"2026-12-21T21:52Z","nid":"1451946"} -->
 ## DLP Incidents
 
 - Source: https://help.zscaler.com/legacy-apis/dlp-incidents-workflow-automation-api
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > Workflow Automation API > API Developer & Reference Guide > Reference Guide > DLP Incidents
-- Last modified: 2026-08-14T08:47Z
+- Last modified: 2026-12-21T21:52Z
 
 Zscaler Workflow Automation - DLP Incident Management API.
 
@@ -5656,9 +9675,12 @@ Updates the status of the incident to resolved and closes the incident with a re
 | Code | Description |
 | --- | --- |
 | 200 | Successful operation |
-| 400 | Bad request |
+| 400 | Invalid request |
 | 401 | Authorization failure |
+| 403 | Access forbidden |
 | 404 | Resource does not exist |
+| 409 | Conflict - Request could not be processed |
+| 500 | Failed to process the request |
 
 ### `POST /dlp/v1/incidents/{dlpIncidentId}/notes`
 
@@ -5685,7 +9707,7 @@ Adds notes to the incident during updates or status changes
 
 ### `POST /dlp/v1/incidents/{dlpIncidentId}/labels`
 
-Assign lables (a label name and it's associated value) to DLP incidents
+Assign lables (a label name and it's associated value) to DLP incidents.
 
 - Operation ID: `addLabelDLPIncident`
 
@@ -5730,7 +9752,7 @@ The supported time range values are:
 
 | Name | In | Required | Type | Description |
 | --- | --- | --- | --- | --- |
-| `page` | query | no | integer | Specifies the page number of the incident in a multi-paginated response. This field is not required if page ID field is used. |
+| `page` | query | no | integer | Specifies the page number of the incident in a multi-paginated response. Because the page numbering starts from 0, the maximum page number is the total number of pages minus 1 (i.e., total pages - 1). This field is optional if the page ID field is used. |
 | `pageSize` | query | no | integer | Specifies the page size (i.e., number of incidents per page). The maximum page size is 100. |
 | `pageId` | query | no | string | Specifies the page ID of the incident in a multi-paginated response. It is a unique identifier returned in the first search request. You can use the page ID instead of the page number in subsequent search requests for faster and more efficient results. |
 
@@ -5783,7 +9805,7 @@ Downloads the actual trigger metadata of the incident in a nested structure orga
 
 | Code | Description |
 | --- | --- |
-| 200 | Successfully returned DLP incident trigger data |
+| 200 | Successful operation |
 | 401 | Authorization failure |
 | 404 | Resource does not exist |
 
@@ -5834,10 +9856,11 @@ Gets the evidence URL of the incident. You can use the evidence link to view and
 | `lastUpdatedAt` | string(date-time) | yes |
 | `sourceFirstObservedAt` | string(date-time) | yes |
 | `sourceLastObservedAt` | string | yes |
-| `resolvedAt` | ZSDLPIncidentUserInfo | no |
+| `resolvedAt` | string(date-time) | no |
 | `applicationInfo` | object | no |
 | `contentInfo` | object | no |
 | `networkInfo` | object | no |
+| `userInfo` | ZSDLPIncidentUserInfo | no |
 | `metadataFileUrl` | string | no |
 | `status` | ZSDLPIncidentStatus | no |
 | `resolution` | ZSDLPIncidentResolution | no |
@@ -5849,6 +9872,7 @@ Gets the evidence URL of the incident. You can use the evidence link to view and
 | `incidentGroups` | array<ZSDLPIncidentGroupInfoShort> | no |
 | `dlpIncidentTickets` | array<ZSDLPIncidentTicket> | no |
 | `labels` | array<ZSDLPIncidentLabel> | no |
+| `aiAnalysis` | ZSDLPIncidentAIAnalysis | no |
 
 **`ZSDLPIncidentChangeHistory`**
 
@@ -5937,6 +9961,20 @@ Gets the evidence URL of the incident. You can use the evidence link to view and
 | `engines` | array<ZSDLPIncidentMatchingPoliciesEngine> | yes |
 | `rules` | array<ZSDLPIncidentMatchingPoliciesRule> | yes |
 | `dictionaries` | array<ZSDLPIncidentMatchingPoliciesDictionary> | yes |
+| `enginesHtmlLocations` | array<ZSDLPIncidentMatchingPoliciesEngine> | no |
+| `dictionariesHtmlLocations` | array<ZSDLPIncidentMatchingPoliciesDictionary> | no |
+| `enginesEmailBody` | array<ZSDLPIncidentMatchingPoliciesEngine> | no |
+| `dictionariesEmailBody` | array<ZSDLPIncidentMatchingPoliciesDictionary> | no |
+| `enginesEmailSubject` | array<ZSDLPIncidentMatchingPoliciesEngine> | no |
+| `dictionariesEmailSubject` | array<ZSDLPIncidentMatchingPoliciesDictionary> | no |
+| `enginesEmailAttachment` | object | no |
+| `dictionariesEmailAttachment` | object | no |
+| `enginesPropertiesLocation` | array<ZSDLPIncidentMatchingPoliciesEngine> | no |
+| `dictionaryPropertiesLocation` | array<ZSDLPIncidentMatchingPoliciesDictionary> | no |
+| `dictionariesPropertiesLocation` | array<ZSDLPIncidentMatchingPoliciesDictionary> | no |
+| `enginesFilenameLocation` | array<ZSDLPIncidentMatchingPoliciesEngine> | no |
+| `dictionaryFilenameLocation` | array<ZSDLPIncidentMatchingPoliciesDictionary> | no |
+| `dictionariesFilenameLocation` | array<ZSDLPIncidentMatchingPoliciesDictionary> | no |
 
 **`ZSDLPIncidentMatchingPoliciesEngine`**
 
@@ -6030,6 +10068,17 @@ Gets the evidence URL of the incident. You can use the evidence link to view and
 | --- | --- | --- |
 | `key` | string | yes |
 | `value` | string | no |
+
+**`ZSDLPIncidentAIAnalysis`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `assessment` | ZSDLPIncidentAIAssessment | no |
+| `confidence` | number(double) | no |
+| `reasoning` | string | no |
+| `reasoningTags` | array<string> | no |
+
+- `ZSDLPIncidentAIAssessment`: string (enum: STANDARD, FALSE_POSITIVE)
 
 **`ZSDLPIncidentChange`**
 
@@ -6766,13 +10815,13 @@ Fetches the status of quarantined email release process for the recipients of th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/emergency-access-user-management","lastmod":"2026-01-06T23:49Z","nid":"1485966"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/emergency-access-user-management","lastmod":"2026-12-07T11:40Z","nid":"1485966"} -->
 ## Emergency Access User Management
 
 - Source: https://help.zscaler.com/legacy-apis/emergency-access-user-management
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Reference Guide > Emergency Access User Management
-- Last modified: 2026-01-06T23:49Z
+- Last modified: 2026-12-07T11:40Z
 
 To access detailed ZPA API documentation, including references and use cases, refer to the [Zscaler Help Portal](/zpa/about-zpa-api).
 
@@ -7150,13 +11199,13 @@ Retrieves the notification enablement status for user confirmation notification
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/endpoint-data-loss-prevention-dlp-policy","lastmod":"2026-08-23T07:06Z","nid":"1541608"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/endpoint-data-loss-prevention-dlp-policy","lastmod":"2026-12-17T08:08Z","nid":"1541608"} -->
 ## Endpoint Data Loss Prevention (DLP) Policy
 
 - Source: https://help.zscaler.com/legacy-apis/endpoint-data-loss-prevention-dlp-policy
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Endpoint Data Loss Prevention (DLP) Policy
-- Last modified: 2026-08-23T07:06Z
+- Last modified: 2026-12-17T08:08Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
 
@@ -7976,6 +12025,26 @@ Adds a new endpoint application tag group. To learn more, see [Adding Resource T
 | --- | --- |
 | 200 | Successful Operation |
 
+### `GET /endPointApplicationGroups/{id}`
+
+Retrieves information about the endpoint application tag with the specified ID.
+
+**Note**: The `/endPointApplicationGroups` endpoints are exclusive to API operations related to Application File Access and Clipboard channels. For operations related to other channels, use the `/endPointDlpResourceGroups` endpoints with appropriate resources.
+
+- Operation ID: `EndPointApplicationGroupResource_getEndpointApplicationGroupByID`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `id` | path | yes | object | System-generated ID for the endpoint application tag |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | Successful Operation |
+
 ### `DELETE /endPointApplicationGroups/{id}`
 
 Deletes the endpoint application tag with the specified ID
@@ -8325,6 +12394,82 @@ Before sending this request, ensure that you generate a report using `POST /even
 | Code | Description |
 | --- | --- |
 | default | Successful Operation |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/external-iam-idp-mapping","lastmod":"2026-11-27T06:06Z","nid":"1546149"} -->
+## External IAM IdP Mapping
+
+- Source: https://help.zscaler.com/legacy-apis/external-iam-idp-mapping
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Reference Guide > External IAM IdP Mapping
+- Last modified: 2026-11-27T06:06Z
+
+To access detailed ZPA API documentation, including references and use cases, refer to the [Zscaler Help Portal](/zpa/about-zpa-api).
+
+### `GET /mgmtconfig/v1/admin/customers/{customerId}/iamidpmapping`
+
+**Gets the external IAM identity provider (IdP) mapping details for the specified customer.**
+
+- Operation ID: `getIamIdpMapping`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `customerId` | path | yes | integer(int64) | The ZPA tenant ID of the customer. |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 405 | Method Not Allowed |
+| 409 | Conflict |
+| 415 | Unsupported Media Type |
+| 500 | Internal Server Error |
+| 503 | Service Unavailable |
+
+### Schemas
+
+**`IamIdpMapping`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `iamIdpIdToIamIdMapping` | IamIdpIdToIamIdMapping | no |
+| `id` | integer(int32) | no |
+| `sequence` | integer(int64) | no |
+
+**`ZPathAPIError`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `reason` | string | no |
+| `id` | string | no |
+| `params` | array<object> | no |
+| `hostname` | string | no |
+
+**`IamIdpIdToIamIdMapping`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `deliveryTag` | integer(int64) | no |
+| `mappings` | array<Mapping> | no |
+| `orgId` | string | yes |
+| `syncVersion` | integer(int64) | no |
+
+**`Mapping`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `iamIdpId` | string | no |
+| `idpId` | integer(int64) | no |
+| `idpName` | string | no |
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -10363,15 +14508,40 @@ Gets a name and ID dictionary of [time intervals](https://help.zscaler.com/zia/d
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/forwarding-control-policy","lastmod":"2026-01-06T23:49Z","nid":"1468171"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/forwarding-control-policy","lastmod":"2026-12-06T20:18Z","nid":"1468171"} -->
 ## Forwarding Control Policy
 
 - Source: https://help.zscaler.com/legacy-apis/forwarding-control-policy
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Forwarding Control Policy
-- Last modified: 2026-01-06T23:49Z
+- Last modified: 2026-12-06T20:18Z
 
 API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
+
+### `GET /geoLocalized`
+
+Retrieves a list of available geolocalized IP addresses for an organization. To learn more, see
+
+[Understanding Geolocalization IP](https://help.zscaler.com/zia/understanding-geolocalization-ip)
+
+.
+
+- Operation ID: `GeoLocalizedIpResource_getAllGeoLocalizedIpsByCountries`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `query` | query | no | object | A search term to filter the list of IP addresses |
+| `country` | query | no | object | A country name or code to filter the list of IP addresses |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | Successful Operation |
+| 401 | Unauthorized Access |
+| 500 | Internal Server Error |
 
 ### `GET /dedicatedIPGateways/lite`
 
@@ -10896,6 +15066,276 @@ Deletes a ZIA gateway or Log and Control gateway based on the specified ID.
 | `deleted` | boolean | no |
 | `externalId` | string | no |
 | `associationTime` | integer(int32) | no |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/forwarding-profile-controller","lastmod":"2026-12-05T06:06Z","nid":"1546783"} -->
+## Forwarding Profile Controller
+
+- Source: https://help.zscaler.com/legacy-apis/forwarding-profile-controller
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > Zscaler Client Connector API > API Developer & Reference Guide > Reference Guide > Forwarding Profile Controller
+- Last modified: 2026-12-05T06:06Z
+
+Api Documentation
+
+**Servers:** `http://localhost:8080/papi`
+
+### `GET /public/v2/forwarding-profiles/{profileId}`
+
+**Retrieve forwarding profile**
+
+Retrieves the forwarding profile using profile ID.
+
+- Operation ID: `getForwardingProfileById`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `profileId` | path | yes | string | Unique identifier of the forwarding profile. |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+
+### `PUT /public/v2/forwarding-profiles/{profileId}`
+
+**Update forwarding profile**
+
+Updates the forwarding profile using profile ID.
+
+- Operation ID: `updateForwardingProfile`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `profileId` | path | yes | string | Unique identifier of the forwarding profile. |
+
+**Request body:** `application/json` → PublicWebForwardingProfileContract
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+
+### `DELETE /public/v2/forwarding-profiles/{profileId}`
+
+**Delete forwarding profile**
+
+Deletes the forwarding profile using profile ID.
+
+- Operation ID: `deleteForwardingProfile`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `profileId` | path | yes | string | Unique identifier of the forwarding profile. |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 204 | DELETED |
+
+### `PATCH /public/v2/forwarding-profiles/{profileId}`
+
+**Patch forwarding profile**
+
+Updates a specific forwarding profile using profile ID.
+
+- Operation ID: `patchForwardingProfile`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `profileId` | path | yes | string | Unique identifier of the forwarding profile. |
+
+**Request body:** `application/json` → PublicWebForwardingProfileContract
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+
+### `GET /public/v2/forwarding-profiles`
+
+**List forwarding profiles**
+
+Retrieves a list of forwarding profiles with optional keyword filtering and pagination support.
+
+- Operation ID: `listForwardingProfiles`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `offset` | query | no | integer(int32) | Number of results to skip for pagination. |
+| `limit` | query | no | integer(int32) | Maximum number of results to return per page. |
+| `keyword` | query | no | string | Search keyword to filter forwarding profiles by name or other attributes. |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+
+### `POST /public/v2/forwarding-profiles`
+
+**Create forwarding profile**
+
+Creates a new forwarding profile with specified web forwarding configuration.
+
+- Operation ID: `createForwardingProfile`
+
+**Request body:** `application/json` → PublicWebForwardingProfileContract
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 201 | CREATED |
+
+### Schemas
+
+**`PublicWebForwardingProfileContract`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `id` | integer(int64) | no |
+| `companyId` | string | no |
+| `isActive` | boolean | no |
+| `name` | string | no |
+| `conditionType` | string (enum: ALL, ANY) | no |
+| `dnsServers` | string | no |
+| `dnsSearchDomains` | string | no |
+| `enableLwfDriver` | boolean | no |
+| `hostname` | string | no |
+| `resolvedIpsForHostname` | string | no |
+| `trustedSubnets` | string | no |
+| `trustedGateways` | string | no |
+| `trustedDhcpServers` | string | no |
+| `trustedEgressIps` | string | no |
+| `enablePredefinedTrustedNetworks` | boolean | no |
+| `enableAllPredefinedTrustedNetworks` | boolean | no |
+| `trustedNetworkIds` | array<integer(int64)> | no |
+| `trustedNetworks` | array<string> | no |
+| `forwardingProfileActions` | array<PublicForwardingProfileActionContractv2> | no |
+| `forwardingProfileZpaActions` | array<PublicForwardingProfileActionContractZpaV2> | no |
+| `enableAllDefaultAdaptersForTrustedNetwork` | boolean | no |
+| `enableSplitVpnTrustedNetwork` | boolean | no |
+| `enableSkipTrustedCriteriaMatch` | boolean | no |
+| `enableUnifiedTunnel` | boolean | no |
+| `unifiedTunnels` | array<PublicUnifiedTunnelContract> | no |
+
+**`PublicForwardingProfileActionContractv2`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `networkType` | string (enum: ON_TRUSTED_NETWORK, VPN_TRUSTED_NETWORK, OFF_TRUSTED_NETWORK, SPLIT_VPN_TRUSTED_NETWORK) | no |
+| `actionType` | string (enum: OTHER, NONE, TUNNEL, TUNNEL_LOCAL_PROXY, ENFORCE_PROXY) | no |
+| `systemProxy` | string (enum: DISABLED, ENABLED, NOT_ENFORCED) | no |
+| `packetTunnelVersion` | string (enum: Z_TUNNEL_1, Z_TUNNEL_2) | no |
+| `systemProxyData` | PublicWebSystemProxyDataContract | no |
+| `primaryTransport` | string (enum: DTLS, TLS, UDP) | no |
+| `dtlsTimeout` | integer(int32) | no |
+| `udpTimeout` | integer(int32) | no |
+| `tlsTimeout` | integer(int32) | no |
+| `mtuForZadapter` | integer(int32) | no |
+| `enableBlockingUnreachableDomainsTraffic` | boolean | no |
+| `enableTlsFallback` | boolean | no |
+| `tunnel2FallbackType` | string (enum: FOLLOW_APP_FAILED_OPEN_SETTINGS, BYPASS_ALL, BLOCK_ALL) | no |
+| `enableSendAllDnsToTrustedServer` | boolean | no |
+| `v4FailCloseTrustedDnsServer` | string | no |
+| `v6FailCloseTrustedDnsServer` | string | no |
+| `enableDropIpv6Traffic` | boolean | no |
+| `enableRedirectWebTraffic` | boolean | no |
+| `enableDropIpv6IncludeTrafficInT2` | boolean | no |
+| `enableUseTunnel2ForProxiedWebTraffic` | boolean | no |
+| `enableUseTunnel2ForUnencryptedWebTraffic` | boolean | no |
+| `enablePathMtuDiscovery` | boolean | no |
+| `enableLatencyBasedZenEnablement` | boolean | no |
+| `zenProbeInterval` | integer(int32) | no |
+| `zenProbeSampleSize` | integer(int32) | no |
+| `zenThresholdLimit` | integer(int32) | no |
+| `enableDropIpv6TrafficInIpv6Network` | boolean | no |
+| `enableOptimiseForUnstableConnections` | boolean | no |
+| `enableUseZiaBccOnTunnel2Failures` | boolean | no |
+
+**`PublicWebSystemProxyDataContract`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `proxyAction` | string (enum: NEVER, ENFORCE, TRUSTED_NETWORK_CHANGE, ANY_NETWORK_CHANGE) | no |
+| `enableAutoDetect` | boolean | no |
+| `enablePac` | boolean | no |
+| `pacUrl` | string | no |
+| `enableProxyServer` | boolean | no |
+| `proxyServerAddress` | string | no |
+| `proxyServerPort` | string | no |
+| `enableBypassProxyForPrivateIp` | boolean | no |
+| `enablePerformingGpUpdate` | boolean | no |
+| `pacDataPath` | string | no |
+
+**`PublicForwardingProfileActionContractZpaV2`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `networkType` | string (enum: ON_TRUSTED_NETWORK, VPN_TRUSTED_NETWORK, OFF_TRUSTED_NETWORK, SPLIT_VPN_TRUSTED_NETWORK) | no |
+| `actionType` | string (enum: OTHER, NONE, TUNNEL, TUNNEL_LOCAL_PROXY, ENFORCE_PROXY) | no |
+| `primaryTransport` | string (enum: DTLS, TLS, UDP) | no |
+| `dtlsTimeout` | integer(int32) | no |
+| `tlsTimeout` | integer(int32) | no |
+| `mtuForZadapter` | integer(int32) | no |
+| `enableSendTrustedNetworkResultToZpa` | boolean | no |
+| `partnerInfo` | PublicForwardingProfileActionContractPartnerLogin | no |
+| `enableLatencyBasedServerEnablement` | boolean | no |
+| `lbsProbeInterval` | integer(int32) | no |
+| `lbsProbeSampleSize` | integer(int32) | no |
+| `lbsThresholdLimit` | integer(int32) | no |
+| `enableLatencyBasedServerMtEnablement` | boolean | no |
+
+**`PublicForwardingProfileActionContractPartnerLogin`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `primaryTransport` | string (enum: DTLS, TLS, UDP) | no |
+| `enableTlsFallback` | boolean | no |
+| `mtuForZadapter` | integer(int32) | no |
+
+**`PublicUnifiedTunnelContract`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `networkType` | string (enum: ON_TRUSTED_NETWORK, VPN_TRUSTED_NETWORK, OFF_TRUSTED_NETWORK, SPLIT_VPN_TRUSTED_NETWORK) | no |
+| `actionTypeZia` | string (enum: OTHER, NONE, TUNNEL, TUNNEL_LOCAL_PROXY, ENFORCE_PROXY) | no |
+| `actionTypeZpa` | string (enum: OTHER, NONE, TUNNEL, TUNNEL_LOCAL_PROXY, ENFORCE_PROXY) | no |
+| `primaryTransport` | string (enum: DTLS, TLS, UDP) | no |
+| `dtlsTimeout` | integer(int32) | no |
+| `tlsTimeout` | integer(int32) | no |
+| `mtuForZadapter` | integer(int32) | no |
+| `enableTlsFallback` | boolean | no |
+| `enablePathMtuDiscovery` | boolean | no |
+| `enableOptimiseForUnstableConnections` | boolean | no |
+| `tunnel2FallbackType` | string (enum: FOLLOW_APP_FAILED_OPEN_SETTINGS, BYPASS_ALL, BLOCK_ALL) | no |
+| `enableRedirectWebTraffic` | boolean | no |
+| `enableDropIpv6Traffic` | boolean | no |
+| `enableDropIpv6TrafficInIpv6Network` | boolean | no |
+| `enableBlockUnreachableDomainsTraffic` | boolean | no |
+| `enableDropIpv6IncludeTrafficInT2` | boolean | no |
+| `enableSendAllDnsToTrustedServer` | boolean | no |
+| `v4FailCloseTrustedDnsServer` | string | no |
+| `v6FailCloseTrustedDnsServer` | string | no |
+| `systemProxyData` | PublicWebSystemProxyDataContract | no |
+| `enableSameAsOnTrusted` | boolean | no |
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -14499,13 +18939,180 @@ Adds URLs to the exempted from SSL Inspection and policy evaluation list or remo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/inventory","lastmod":"2026-01-06T23:49Z","nid":"1471396"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/internet-saas-zia-posture-profile-controller","lastmod":"2026-12-05T06:06Z","nid":"1546790"} -->
+## Internet & SaaS (ZIA) Posture Profile Controller
+
+- Source: https://help.zscaler.com/legacy-apis/internet-saas-zia-posture-profile-controller
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > Zscaler Client Connector API > API Developer & Reference Guide > Reference Guide > Internet & SaaS (ZIA) Posture Profile Controller
+- Last modified: 2026-12-05T06:06Z
+
+Api Documentation
+
+**Servers:** `http://localhost:8080/papi`
+
+### `GET /public/v2/zia-posture-profiles/{id}`
+
+Retrieves the Internet & SaaS (ZIA) posture profile using profile ID.
+
+- Operation ID: `getZIAPostureProfile`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `id` | path | yes | string | Unique identifier of the Internet & SaaS (ZIA) posture profile. |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+
+### `PUT /public/v2/zia-posture-profiles/{id}`
+
+Updates the Internet & SaaS (ZIA) posture profile using profile ID.
+
+- Operation ID: `putZIAPostureProfile`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `id` | path | yes | string | Unique identifier of the Internet & SaaS (ZIA) posture profile. |
+
+**Request body:** `application/json` → ZIAPostureProfileContractV2
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+
+### `DELETE /public/v2/zia-posture-profiles/{id}`
+
+Deletes the Internet & SaaS (ZIA) posture profile using profile ID.
+
+- Operation ID: `deleteZIAPostureProfile`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `id` | path | yes | string | Unique identifier of the Internet & SaaS (ZIA) posture profile. |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 204 | DELETED |
+
+### `PATCH /public/v2/zia-posture-profiles/{id}`
+
+Updates specific properties of the Internet & SaaS (ZIA) posture profile using profile ID.
+
+- Operation ID: `patchZIAPostureProfile`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `id` | path | yes | string | Unique identifier of the Internet & SaaS (ZIA) posture profile. |
+
+**Request body:** `application/json` → ZIAPostureProfileContractV2
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+
+### `GET /public/v2/zia-posture-profiles`
+
+**List Internet & SaaS (ZIA) posture profiles**
+
+Retrieves a list of Internet & SaaS (ZIA) posture profiles with optional filtering and pagination.
+
+- Operation ID: `listZIAPostureProfiles`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `keyword` | query | no | string | Search keyword to filter Internet & SaaS (ZIA) posture profiles by name or other attributes. |
+| `platformType` | query | no | integer(int32) | Platform type filter (0 for all platforms, or specific platform identifier). |
+| `offset` | query | no | integer(int32) | Number of results to skip for pagination. |
+| `limit` | query | no | integer(int32) | Maximum number of results to return per page. |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+
+### `POST /public/v2/zia-posture-profiles`
+
+**Create Internet & SaaS (ZIA) posture profile**
+
+Creates a new Internet & SaaS (ZIA) posture profile with specified trust criteria for different trust levels.
+
+- Operation ID: `createZIAPostureProfile`
+
+**Request body:** `application/json` → ZIAPostureProfileContractV2
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 201 | CREATED |
+
+### Schemas
+
+**`ZIAPostureProfileContractV2`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `id` | integer(int64) | no |
+| `name` | string | no |
+| `platform` | integer(int32) | no |
+| `highTrustCriteria` | TrustCriteria | no |
+| `mediumTrustCriteria` | TrustCriteria | no |
+| `lowTrustCriteria` | TrustCriteria | no |
+| `createdBy` | integer(int64) | no |
+| `editedBy` | integer(int64) | no |
+| `createTime` | string | no |
+| `updateTime` | string | no |
+
+**`TrustCriteria`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `conditionSets` | array<ConditionSet> | no |
+
+**`ConditionSet`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `conditions` | array<Condition> | no |
+
+**`Condition`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `id` | string | no |
+| `name` | string | no |
+| `udid` | string | no |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/inventory","lastmod":"2026-10-08T16:39Z","nid":"1471396"} -->
 ## Inventory
 
 - Source: https://help.zscaler.com/legacy-apis/inventory
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > ZDX API > API Developer & Reference Guide > Reference Guide > Inventory
-- Last modified: 2026-01-06T23:49Z
+- Last modified: 2026-10-08T16:39Z
 
 APIs for Zscaler Digital Experience (ZDX).
 
@@ -14533,9 +19140,9 @@ Gets the current overview about your organization's distribution of software acr
 | 401 |  |
 | 403 |  |
 
-### `GET /inventory/softwares/{software_key}`
+### `GET /inventory/software/{software_key}`
 
-Gets the list of all users and devices for the given software name and version.
+Gets the list of all users and devices for a given software name and version.
 
 **Parameters:**
 
@@ -14552,7 +19159,7 @@ Gets the list of all users and devices for the given software name and version.
 
 | Code | Description |
 | --- | --- |
-| 200 | Software User List |
+| 200 | Software Group Overview |
 | 401 |  |
 | 403 |  |
 
@@ -14569,22 +19176,6 @@ Gets the list of all users and devices for the given software name and version.
 | `software_install_type` | string | no |
 | `user_total` | integer | no |
 | `device_total` | integer | no |
-
-**`SoftwareUserList`**
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `software_key` | string | no |
-| `software_name` | string | no |
-| `software_version` | string | no |
-| `software_group` | string | no |
-| `os` | string | no |
-| `vendor` | string | no |
-| `user_id` | integer | no |
-| `device_id` | integer | no |
-| `hostname` | string | no |
-| `username` | string | no |
-| `install_date` | string | no |
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -14646,6 +19237,216 @@ Retrieve a list of discovered devices with the following key contexts, IP addres
 | Code | Description |
 | --- | --- |
 | 200 | successful operation |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/ip-address-object-management","lastmod":"2026-12-02T15:42Z","nid":"1547399"} -->
+## IP Address Object Management
+
+- Source: https://help.zscaler.com/legacy-apis/ip-address-object-management
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Reference Guide > IP Address Object Management
+- Last modified: 2026-12-02T15:42Z
+
+To access detailed ZPA API documentation, including references and use cases, refer to the [Zscaler Help Portal](/zpa/about-zpa-api).
+
+### `GET /mgmtconfig/v1/admin/customers/{customerId}/np/networkGroups/{groupId}`
+
+Gets details of a particular IP address object for the specified ID.
+
+- Operation ID: `getNetworkGroupById`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `customerId` | path | yes | integer(int64) | The ZPA tenant ID of the customer. |
+| `groupId` | path | yes | integer(int64) | The unique identifier of the IP address object. |
+| `microtenantId` | query | no | integer(int64) | The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the microtenantId field when making an API call to retrieve data from that Microtenant. The microtenantId can be obtained from the API Keys page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass microtenantId as 0 when making requests to retrieve data from the Default Microtenant. If the microtenantId is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | Successfully retrieved the network group. |
+| 400 | Bad Request |
+| 401 | Unauthorized - The user is not authenticated. |
+| 403 | Forbidden - The user does not have permission to access this resource. |
+| 404 | Not Found - A network group with the specified ID does not exist. |
+| 405 | Method Not Allowed |
+| 409 | Conflict |
+| 415 | Unsupported Media Type |
+| 500 | Internal Server Error |
+| 503 | Service Unavailable |
+
+### `PUT /mgmtconfig/v1/admin/customers/{customerId}/np/networkGroups/{groupId}`
+
+Updates an IP address object for the specified ID.
+
+- Operation ID: `updateNetworkGroup`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `customerId` | path | yes | integer(int64) | The ZPA tenant ID of the customer. |
+| `groupId` | path | yes | integer(int64) | The unique identifier of the IP address object. |
+| `microtenantId` | query | no | integer(int64) | The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the microtenantId field when making an API call to retrieve data from that Microtenant. The microtenantId can be obtained from the API Keys page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass microtenantId as 0 when making requests to retrieve data from the Default Microtenant. If the microtenantId is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. |
+
+**Request body:** `application/json` → NetworkGroupDto
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 204 | IP address object updated successfully. |
+| 400 | Invalid request body provided. |
+| 401 | Unauthorized - The user is not authenticated. |
+| 403 | Forbidden - The user does not have permission to update this resource. |
+| 404 | Not Found - An IP addres object with the specified ID does not exist. |
+| 405 | Method Not Allowed |
+| 409 | Conflict |
+| 415 | Unsupported Media Type |
+| 500 | Internal Server Error |
+| 503 | Service Unavailable |
+
+### `DELETE /mgmtconfig/v1/admin/customers/{customerId}/np/networkGroups/{groupId}`
+
+Deletes an IP address object for the specified ID.
+
+- Operation ID: `deleteNetworkGroup`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `customerId` | path | yes | integer(int64) | The ZPA tenant ID of the customer. |
+| `groupId` | path | yes | integer(int64) | The unique identifier of the IP address object. |
+| `microtenantId` | query | no | integer(int64) | The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the microtenantId field when making an API call to retrieve data from that Microtenant. The microtenantId can be obtained from the API Keys page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass microtenantId as 0 when making requests to retrieve data from the Default Microtenant. If the microtenantId is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | OK |
+| 204 | IP address object deleted successfully. |
+| 400 | Bad Request |
+| 401 | Unauthorized - The user is not authenticated. |
+| 403 | Forbidden - The user does not have permission to delete this resource. |
+| 404 | Not Found - An IP address object with the specified ID does not exist. |
+| 405 | Method Not Allowed |
+| 409 | Conflict |
+| 415 | Unsupported Media Type |
+| 500 | Internal Server Error |
+| 503 | Service Unavailable |
+
+### `GET /mgmtconfig/v1/admin/customers/{customerId}/np/networkGroups`
+
+Gets a list of all IP address objects for the specified customer.
+
+- Operation ID: `getAllNetworkGroups`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `customerId` | path | yes | integer(int64) | The ZPA tenant ID of the customer. |
+| `search` | query | no | string | The search string used to support search by features and fields for the API. |
+| `page` | query | no | integer(int32) | Specifies the page number. |
+| `pagesize` | query | no | integer(int32) | Specifies the page size. If not provided, the default page size is 20. The max page size is 500. |
+| `sortBy` | query | no | string | Indicates the parameter to sort by. |
+| `sortDir` | query | no | string | Specifies the sort direction (i.e., ascending or descending order). |
+| `microtenantId` | query | no | integer(int64) | The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the microtenantId field when making an API call to retrieve data from that Microtenant. The microtenantId can be obtained from the API Keys page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass microtenantId as 0 when making requests to retrieve data from the Default Microtenant. If the microtenantId is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. |
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 200 | Successfully retrieved the list of IP address objects. |
+| 400 | Bad Request |
+| 401 | Unauthorized - The user is not authenticated. |
+| 403 | Forbidden - The user does not have permission to access this resource. |
+| 404 | Not Found |
+| 405 | Method Not Allowed |
+| 409 | Conflict |
+| 415 | Unsupported Media Type |
+| 500 | Internal Server Error |
+| 503 | Service Unavailable |
+
+### `POST /mgmtconfig/v1/admin/customers/{customerId}/np/networkGroups`
+
+Creates an IP address object for the specified customer.
+
+- Operation ID: `createNetworkGroup`
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+| --- | --- | --- | --- | --- |
+| `customerId` | path | yes | integer(int64) | The ZPA tenant ID of the customer. |
+| `microtenantId` | query | no | integer(int64) | The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the microtenantId field when making an API call to retrieve data from that Microtenant. The microtenantId can be obtained from the API Keys page, or can be obtained programmatically using the ZPA API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass microtenantId as 0 when making requests to retrieve data from the Default Microtenant. If the microtenantId is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. |
+
+**Request body:** `application/json` → NetworkGroupDto
+
+**Responses:**
+
+| Code | Description |
+| --- | --- |
+| 201 | IP address object created successfully. |
+| 400 | Invalid request body provided. |
+| 401 | Unauthorized - The user is not authenticated. |
+| 403 | Forbidden - The user does not have permission to create this resource. |
+| 404 | Not Found |
+| 405 | Method Not Allowed |
+| 409 | Conflict - An IP address object with the same name already exists. |
+| 415 | Unsupported Media Type |
+| 500 | Internal Server Error |
+| 503 | Service Unavailable |
+
+### Schemas
+
+**`NpNetworkGroupView`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `cidrs` | array<string(ip-address or cidr)> | no |
+| `creationTime` | integer(int32) | no |
+| `customerId` | integer(int64) | yes |
+| `id` | integer(int64) | no |
+| `ipRanges` | array<string(ip-address)> | no |
+| `isDeleted` | integer(int32) | no |
+| `modifiedBy` | integer(int64) | no |
+| `modifiedTime` | integer(int32) | no |
+| `name` | string | no |
+| `microtenantId` | integer(int64) | no |
+
+**`ZPathAPIError`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `reason` | string | no |
+| `id` | string | no |
+| `params` | array<object> | no |
+| `hostname` | string | no |
+
+**`NetworkGroupDto`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `cidrs` | array<string(ip-address or cidr)> | no |
+| `ipRanges` | array<string(ip-address)> | no |
+| `name` | string | yes |
+
+**`PageListNpNetworkGroupView`**
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `currentCount` | integer(int64) | no |
+| `list` | array<NpNetworkGroupView> | no |
+| `message` | string | no |
+| `totalCount` | integer(int64) | no |
+| `totalPages` | integer(int32) | no |
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -17127,23 +21928,31 @@ To access detailed ZPA API documentation, including references and use cases, re
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/legacy-apis/login-controller","lastmod":"2026-01-06T23:49Z","nid":"1417276"} -->
+<!-- ZS-ARTICLE {"url":"/legacy-apis/login-controller","lastmod":"2026-11-15T06:06Z","nid":"1417276"} -->
 ## Login Controller
 
 - Source: https://help.zscaler.com/legacy-apis/login-controller
 - Product: Legacy Zscaler APIs
 - Path: Legacy Zscaler APIs Help > Zscaler Client Connector API > API Developer & Reference Guide > Reference Guide > Login Controller
-- Last modified: 2026-01-06T23:49Z
+- Last modified: 2026-11-15T06:06Z
 
 Api Documentation
 
-**Servers:** `http://mobileadmin.zscalerbeta.net:80`
+**Servers:** `http://localhost:8080/papi`
 
-### `POST /papi/auth/v1/login`
+### `POST /auth/v1/login`
 
-Authenticate using the `apikey` and the `secretKey`. The response returns a JSON Web Token (JWT), which must be used for authentication against other API calls in subsequent requests. To learn more, see [Locate your base URI.](https://help.zscaler.com/zscaler-client-connector/getting-started-client-connector-api#locate-your-base-url)
+Authenticate using the
 
-- Operation ID: `loginUsingPOST`
+`apikey`
+
+and the
+
+`secretKey`
+
+. The response returns a JSON Web Token (JWT), which must be used for authentication against other API calls in subsequent requests.
+
+- Operation ID: `login`
 
 **Request body:** `application/json` → PApiLoginRequest
 
@@ -17151,11 +21960,7 @@ Authenticate using the `apikey` and the `secretKey`. The response returns a JSON
 
 | Code | Description |
 | --- | --- |
-| 200 | OK |
-| 400 | Bad request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
+| 201 | CREATED |
 
 ### Schemas
 
@@ -20251,6 +25056,408 @@ conn.request("POST", "/api/v1/adminUsers/74611/convertToUser", payload, headers)
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/legacy-apis/managing-ai-powered-recommendations-using-api","lastmod":"2026-12-02T15:35Z","nid":"1546820"} -->
+## Managing AI-Powered Recommendations Using API
+
+- Source: https://help.zscaler.com/legacy-apis/managing-ai-powered-recommendations-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Managing AI-Powered Recommendations Using API
+- Last modified: 2026-12-02T15:35Z
+- Summary: Information on querying AI-powered recommendations use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
+
+This article provides information on Zscaler Private Access (ZPA) AI-powered recommendations use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting) and [About AI-Powered Recommendations for Application Segments](https://help.zscaler.com/zpa/about-ai-powered-recommendations-application-segments).
+
+## Getting the Recommendation Details for an AI-Powered Recommendation Pipeline Trigger
+
+To get the recommendation details for an AI-powered recommendation pipeline trigger:
+
+1. Send a `GET` request to the following endpoint: `/intpolmasterconfig/customers/{customerId}/trigger`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/intpolmasterconfig/customers/72059816683503616/trigger`.
+
+- View an example response.
+
+```
+{
+  "customerId": 72059816683503616,
+  "startTime": 1735689600000,
+  "previousFireTime": 1736899200000,
+  "nextFireTime": 1738108800000,
+  "repeatIntervalInDays": 14,
+  "timesTriggered": 1,
+  "repeatCount": -1,
+  "status": "INPROGRESS",
+  "isEnabled": false,
+  "totalRecommendations": 10,
+  "acceptedRecommendations": 3,
+  "remainingRecommendations": 7
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Attack Surface Reduction (ASR) Details
+
+To get the summarized AI-powered recommendation counts grouped by ASR score range for a customer:
+
+1. Send a `GET` request to the following endpoint: `/analyticsconfig/v1/customers/{customerId}/appRecommendation/attackSurfaceReduction`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/analyticsconfig/v1/customers/72059816683503616/appRecommendation/attackSurfaceReduction`.
+
+- View an example response.
+
+```
+{
+  "totalAppRecommendations": 125,
+  "0-75": 80,
+  "75-100": 45
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Aggregated User Groups
+
+To get the aggregated counts of the top 5 user groups, optionally filtered by ASR score:
+
+1. Send a `GET` request to the following endpoint: `/analyticsconfig/v1/customers/{customerId}/appRecommendation/aggregateUserGroups?asr_gt={asr_gt}&asr_lt={asr_lt}`.
+2. Provide the following in the request endpoint: For example: `/analyticsconfig/v1/customers/72059816683503616/appRecommendation/aggregateUserGroups?asr_gt=0&asr_lt=100`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `asr_gt`: Returns results with an ASR score greater than this value. If no value is entered, then the default value is 0.
+  - `asr_lt`: Returns results with an ASR score less than this value. If no value is entered, the default value is 100.
+
+- View an example response.
+
+```
+{
+  "topUserGroups": [
+    {
+      "GroupName": "Engineering",
+      "Count": 42
+    },
+    {
+      "GroupName": "Finance",
+      "Count": 27
+    }
+  ]
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Top Users
+
+To get the aggregated count of the top 5 observed users, optionally filtered by ASR score:
+
+1. Send a `GET` request to the following endpoint: `GET /analyticsconfig/v1/customers/{customerId}/appRecommendation/topObservedUsers?asr_gt={asr_gt}&asr_lt={asr_lt}`.
+2. Provide the following in the request endpoint: For example: `/analyticsconfig/v1/customers/72059816683503616/appRecommendation/topObservedUsers?asr_gt=0&asr_lt=100`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `asr_gt`: Returns results with an ASR score greater than this value. If no value is entered, then the default value is 0.
+  - `asr_lt`: Returns results with an ASR score less than this value. If no value is entered, the default value is 100.
+
+- View an example response.
+
+```
+{
+  "topUserGroups": [
+    {
+      "GroupName": "user1@example.com",
+      "Count": 31
+    },
+    {
+      "GroupName": "user2@example.com",
+      "Count": 18
+    }
+  ]
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting Aggregated Application Types
+
+To get the aggregated counts of the top 5 application types, optionally filtered by ASR score:
+
+1. Send a `GET` request to the following endpoint: `/analyticsconfig/v1/customers/{customerId}/appRecommendation/aggregateAppTypes?asr_gt={asr_gt}&asr_lt={asr_lt}`.
+2. Provide the following in the request endpoint: For example: `/analyticsconfig/v1/customers/72059816683503616/appRecommendation/aggregateAppTypes?asr_gt=0&asr_lt=100`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `asr_gt`: Returns results with an ASR score greater than this value. If no value is entered, then the default value is 0.
+  - `asr_lt`: Returns results with an ASR score less than this value. If no value is entered, the default value is 100.
+
+- View an example response.
+
+```
+{
+  "topApplicationTypes": [
+    {
+      "ApplicationType": "WEB",
+      "Count": 48
+    },
+    {
+      "ApplicationType": "CLIENT_SERVER",
+      "Count": 29
+    }
+  ]
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Checking Whether a Group Is Synced
+
+To check whether a user grouping attribute or optional subgrouping attribute is synchronized for a customer:
+
+1. Send a `GET` request to the following endpoint: `/analyticsconfig/v1/customers/{customerId}/appRecommendation/groupingType/{groupingType}/synced?subGroupingType={subGroupingType}`.
+2. Provide the following in the request endpoint: For example: `/analyticsconfig/v1/customers/72059816683503616/appRecommendation/groupingType/SCIM_ATTRIBUTE/synced?subGroupingType=DEPARTMENT`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `groupingType`: The user grouping type to check for synchronization. The supported values are:
+    - `SCIM_ATTRIBUTE`
+    - `SAML_ATTRIBUTE`
+    - `SCIM_GROUP`
+  - `subGroupingType`: The optional user subgrouping type to check for synchronization. If `SCIM_ATTRIBUTE` is selected for the `groupingType`, then the supported values are `TITLE`, `DEPARTMENT`, `COSTCENTER`, `DIVISION`, and `ORGANIZATION`. If `SAML_ATTRIBUTE` is selected for the `groupingType`, then the supported values are `SAML_DEPARTMENT` and `SAML_GROUP`.
+
+- View an example response.
+
+```
+true
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting AI-Powered Recommendations
+
+To get AI-powered recommendations for a customer using filter, sort, and pagination criteria:
+
+1. Send a `POST` request to the following endpoint: `/analyticsconfig/v2/customers/{customerId}/appRecommendation/search`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/analyticsconfig/v2/customers/72059816683503616/appRecommendation/search`.
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Provide the following JSON payload and include the following details:
+  - `definedAppSegments`: The defined application segment changes submitted in the request. The value is an object.
+  - `definedAppSegments.appSegmentsAdded`: The defined application segment identifiers submitted for addition. The value is an array of integers.
+  - `definedAppSegments.appSegmentsRemoved`: The defined application segment identifiers submitted for removal. The value is an array of integers.
+  - `ignoredDomains`: The domain changes submitted in the request. The value is an object.
+  - `ignoredDomains.addedItems`: The domains submitted for addition. The value is an array of strings.
+  - `ignoredDomains.removedItems`: The domains submitted for removal. The value is an array of strings.
+
+- View the JSON payload.
+
+```
+{
+  "definedAppSegments": {
+    "appSegmentsAdded": [
+      <application segment ID to be added>,
+      <application segment ID to be added>
+    ],
+    "appSegmentsRemoved": [
+      <application segment ID to be removed>
+    ]
+  },
+  "ignoredDomains": {
+    "addedItems": [
+      "<domain name>",
+      "<domain name>"
+    ],
+    "removedItems": [
+      "<domain name to be removed>"
+    ]
+  }
+}
+```
+
+- View an example JSON payload.
+
+```
+{
+  "definedAppSegments": {
+    "appSegmentsAdded": [
+      145260601092866514,
+      145260601092866515
+    ],
+    "appSegmentsRemoved": [
+      145260601092866500
+    ]
+  },
+  "ignoredDomains": {
+    "addedItems": [
+      "internal.example.com",
+      "*.legacy.example.com"
+    ],
+    "removedItems": [
+      "old.example.com"
+    ]
+  }
+}
+```
+
+- View an example response.
+
+```
+{
+  "definedAppSegments": {
+    "appSegmentsAdded": [
+      145260601092866514,
+      145260601092866515
+    ],
+    "appSegmentsRemoved": [
+      145260601092866500
+    ]
+  },
+  "ignoredDomains": {
+    "addedItems": [
+      "internal.example.com",
+      "*.legacy.example.com"
+    ],
+    "removedItems": [
+      "old.example.com"
+    ]
+  }
+}
+```
+
+A successful response returns code 201. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Updating the Preferred User Grouping Type
+
+To update the preferred grouping type and optional subgrouping type used for a customer's AI-powered recommendation:
+
+1. Send a `PUT` request to the following endpoint: `/analyticsconfig/v2/customers/{customerId}/appRecommendation/preferred/groupingType/{groupingType}?subGroupingType={subGroupingType}`.
+2. Provide the following in the request endpoint: For example: `/analyticsconfig/v2/customers/72059816683503616/appRecommendation/preferred/groupingType/SCIM_ATTRIBUTE?subGroupingType=DEPARTMENT`.
+  - `customerId`: The ZPA tenant ID of the customer.
+  - `groupingType`: The preferred user grouping type. The supported values are:
+    - `SCIM_ATTRIBUTE`
+    - `SAML_ATTRIBUTE`
+    - `SCIM_GROUP`
+  - `subGroupingType`: The preferred subgrouping type. If `SCIM_ATTRIBUTE` is selected for the `groupingType`, then the supported values are `TITLE`, `DEPARTMENT`, `COSTCENTER`, `DIVISION`, and `ORGANIZATION`. If `SAML_ATTRIBUTE` for the `groupingType`, then the supported values are `SAML_DEPARTMENT` and `SAML_GROUP`.
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+
+- View an example response.
+
+```
+{
+  "id": "SCIM_ATTRIBUTE",
+  "synced": true
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Adding Application Segments to the Ignore List
+
+To add or remove defined application segments and domains in a customer's AI-powered recommendation ignore list:
+
+1. Send a `PATCH` request to the following endpoint: `/analyticsconfig/v1/customers/{customerId}/ignoreList`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/analyticsconfig/v1/customers/72059816683503616/ignoreList`.
+3. Include the request headers to provide information about the request context:
+  - Content-Type: `application/json`
+  - Authorization: `Bearer <access_token>`
+4. Use the following JSON payload and provide the following:
+  - `definedAppSegments`: The defined application segments to add or remove from the ignore list. This field is not required, and the value is an object.
+  - `definedAppSegments.appSegmentsAdded`: The unique identifiers of the defined application segments to add to the ignore list. Any duplicate identifiers are ignored. This field is not required, and the value is an array of integers.
+  - `definedAppSegments.appSegmentsRemoved`: The unique identifiers of the defined application segments to remove from the ignore list. This field is not required, and the value is an array of integers.
+  - `ignoredDomains`: The domains to add or remove from the ignore list. This field is not required, and the value is an object.
+  - `ignoredDomains.addedItems`: The domains to add to the ignore list. The domains are normalized to lowercase, and any duplicate entries are ignored. This field is not required, and the value is an array of strings.
+  - `ignoredDomains.removedItems`: The domains to remove from the ignore list. This field is not required, and the value is an array of strings.
+
+- View the JSON payload.
+
+```
+{
+  "definedAppSegments": {
+    "appSegmentsAdded": [
+      <application segment ID>,
+      <application segment ID>
+    ],
+    "appSegmentsRemoved": [
+      <application segment ID>
+    ]
+  },
+  "ignoredDomains": {
+    "addedItems": [
+      "<domain>",
+      "<domain>"
+    ],
+    "removedItems": [
+      "<domain>"
+    ]
+  }
+}
+```
+
+- View an example JSON payload.
+
+```
+{
+  "definedAppSegments": {
+    "appSegmentsAdded": [
+      145260601092866514,
+      145260601092866515
+    ],
+    "appSegmentsRemoved": [
+      145260601092866500
+    ]
+  },
+  "ignoredDomains": {
+    "addedItems": [
+      "internal.example.com",
+      "*.legacy.example.com"
+    ],
+    "removedItems": [
+      "old.example.com"
+    ]
+  }
+}
+```
+
+- View the sample response.
+
+```
+{
+  "definedAppSegments": {
+    "appSegmentsAdded": [
+      145260601092866514,
+      145260601092866515
+    ],
+    "appSegmentsRemoved": [
+      145260601092866500
+    ]
+  },
+  "ignoredDomains": {
+    "addedItems": [
+      "internal.example.com",
+      "*.legacy.example.com"
+    ],
+    "removedItems": [
+      "old.example.com"
+    ]
+  }
+}
+```
+
+A successful response returns code 201. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+## Getting the Preferred User Grouping Type
+
+To get the preferred grouping and subgrouping types used for a customer's AI-powered recommendation:
+
+1. Send a `GET` request to the following endpoint: `/analyticsconfig/v2/customers/{customerId}/appRecommendation/preferred/groupingType`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/analyticsconfig/v2/customers/72059816683503616/appRecommendation/preferred/groupingType`.
+
+- View an example response.
+
+```
+{
+  "groupingType": "SCIM_ATTRIBUTE",
+  "subGroupingType": "DEPARTMENT"
+}
+```
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/legacy-apis/managing-app-connectors-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484941"} -->
 ## Managing App Connectors Using API
 
@@ -20922,6 +26129,197 @@ The following table includes descriptions of available fields you can use for th
 | weight | The weight of the load balancing configuration. Weights with a lower value indicate that a lesser number of requests are served by the App Connectors linked to the server group. Weights with a higher value than other server groups indicate that the App Connectors linked to the server group serve a greater number of requests. Server groups with weights set to 0 do not route requests. | Yes | Integer Supported values are [0–1,000] |
 | passive | Indicates if the server groups are in an active state and can load balance (`false`), or if the server groups stay passive (`true`) | Yes | Boolean Supported values: `true`; `false` |
 | microtenantId | The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained in the [API Keys](https://help.zscaler.com/zpa/about-api-keys) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations are limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all customers associated with the tenant. If the `microtenantId` is not passed in the request endpoint when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api). | No | Integer |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/legacy-apis/managing-business-continuity-settings-using-api","lastmod":"2026-11-23T16:45Z","nid":"1546888"} -->
+## Managing Business Continuity Settings Using API
+
+- Source: https://help.zscaler.com/legacy-apis/managing-business-continuity-settings-using-api
+- Product: Legacy Zscaler APIs
+- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Managing Business Continuity Settings Using API
+- Last modified: 2026-11-23T16:45Z
+- Summary: Information on Business Continuity settings use cases applicable to the Private Access (ZPA) API.
+
+This article provides information for managing Private Access (ZPA) Business Continuity settings using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
+
+## Getting Details of Business Continuity Settings
+
+To get details of client settings for a given customer:
+
+1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/businessContinuitySettings`.
+2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/144118148382064640/businessContinuitySettings`.
+  - View the example response.
+
+A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+```
+{
+  "modifiedTime": "1770222064",
+  "creationTime": "1746245289",
+  "modifiedBy": "72057594038640698",
+  "id": "72057594038887670",
+  "offlineDomain": "encryption1235.com",
+  "newUserSupport": true,
+  "maxAllowedDownTime": "3",
+  "maxAllowedDownTimeUnit": "MINUTES",
+  "maxAllowedSwitchTime": "24",
+  "maxAllowedSwitchTimeUnit": "HOURS",
+  "idpLoginUrl": "https://bcpsp.offline.kkmqa.com:443/auth/72070293182483326/sso",
+  "idpCert": "-----BEGIN CERTIFICATE-----\nMIIDGjCCAgKgAwIBAgIQHRgN/7KFhEgV/LSzG7j81DANBgkqhkiG9w0BAQsFADBJ\nMRAwDgYDVQQKEwdac2NhbGVyMRcwFQYDVQQLEw5Qcml2YXRlIEFjY2VzczEcMBoG\nA1UEAxMTc2l0ZXNwIHNpZ25pbmcgY2VydDAeFw0yNDEwMTQxNDU0MzFaFw0zOTEw\nMTIxNDU0MzFaMEkxEDAOBgNVBAoTB1pzY2FsZXIxFzAVBgNVBAsTDlByaXZhdGUg\nQWNjZXNzMRwwGgYDVQQDExNzaXRlc3Agc2lnbmluZyBjZXJ0MIIBIjANBgkqhkiG\n9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2s4WTuxnDGgkhAs/6fZ3ccq6exjRg78ore9t\nam9qnqpO+8zeQ4wPlK2mrF54932wYE8LCm6nHTHTgVToUx1uLaV+IoIOS6KWkBSj\n+iLou6u9fAwfxrDtFUuHujAYi3I1PiiIXOJyq/ruxST9sCwWo+Myjh/1za8CIyt2\nplYrxgavZ/YzjR26yv0p/7nAm0ShS6Aw9TfKbwe1+XeynDywpDruIGGVMLDfoQ0M\n5mswB4j+OQFN1yS6G3LRB8uLKElhdZAf0eWzwtuCX8Hr5Th/+NQ+sWzNs8Oqmrbw\nYohrYYQ1u8bn/EcU2wpwf1xgfKi1OBsN17jN1XmfyEA/7Y9vCwIDAQABMA0GCSqG\nSIb3DQEBCwUAA4IBAQBpAmUZjAIUi9KJLa2DS0Ute44h0ET6tUIFxfI9rZRFE98/\njKDwy6etI01u954bLgxYHyVBovnQvQDn11j0SQ8cYyk6fQcOopT0gUCBJdjacvex\nf5HzzA//sVwYotnPsfVCBhKOhircmnwngc5BxHC8EPL0zWMCzTLMwkNXzVaaom2o\nLS5PDelk2rda8aulbNfUc+TF3mOUocO9YzpgpcUN1H/kpui812UP3mCIRL1jOf0B\nOSjm/6TdaBdM6poBNLB58GMeE8KzYcelEy430Nke2uzZJXu4niRdBLMrgMK0Q74B\nZZjfJjUElR4wBJt0NM+j323xX7nehquI30C9CG0q\n-----END CERTIFICATE-----\n",
+  "idpEntityId": "https://bcpsp.offline.kkmqa.com:443/auth/metadata/72070293182483326",
+  "switchTimeEnabled": false,
+  "useExistingIdp": false,
+  "backupEnabled": false,
+  "siteSPCertId": "72057594038907388",
+  "siteSPCertName": "ba_arb_cert",
+  "baAuthDomainCertId": "72057594038907388",
+  "baAuthDomainCertName": "ba_arb_cert",
+  "encryptSamlResponse": false,
+  "zscalerManaged": false,
+  "serviceProviderMetadata": {
+    "spEntityId": "https://bcpsp.encryption1235.com:443/auth/metadata/72057594038887670",
+    "spPostUrl": "https://bcpsp.encryption1235.com:443/auth/72057594038887670/sso"
+  }
+}
+```
+
+## Creating or Updating the Business Continuity Settings
+
+To create client settings:
+
+1. Send a `POST` or `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/businessContinuitySettings`.
+2. Provide the following:
+  - Required Fields
+  - Optional Fields
+3. Use the following JSON payload to provide the following information:
+  - View the JSON payload.
+  - View an example JSON payload.
+
+A successful response returns code 201, meaning the client settings are created or updated. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
+
+To create or update Business Continuity settings, the following fields are required:
+
+- `customerId`: The ZPA tenant ID of the customer in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/145256180497776640/businessContinuitySettings`.
+- `idpEntityId`: The identity provider (IdP) Entity ID for SAML configuration.
+- `idpLoginUrl`: The IdP login URL.
+- `offlineDomain`: The offline domain URL for Disaster Recovery fallback.
+
+You can add or update these fields:
+
+- `idpCert`: The IdP certificate for SAML validation.
+- `encryptSamlResponse`: Enable to encrypt SAML responses.
+- `useExistingIdp`: Enable to use the existing IdP configuration.
+- `baAuthDomainCertId`: The certificate ID for the Browser Access authentication domain.
+- `siteSPCertId`: The certificate ID for the service provider.
+- `restrictionType`: The type of access restriction.
+- `newUserSupport`: Enable to allow enrolling new users in Business Continuity.
+- `sitecPreferred`: Enable to prefer public cloud for connections.
+- `switchTimeEnabled`: Enable to switch users to the public cloud after maximum downtime.
+- `maxAllowedDownTime`: The maximum allowed downtime.
+- `maxAllowedDownTimeUnit`: The unit for the maximum amount of downtime in seconds (`SECONDS`), minutes (`MINUTES`), hours (`HOURS`), or days (`DAYS`).
+- `maxAllowedSwitchTime`: The maximum amount of time to switch users to public cloud.
+- `maxAllowedSwitchTimeUnit`: The unit of the maximum amount of switch time in seconds (`SECONDS`), minutes (`MINUTES`), hours (`HOURS`), or days (`DAYS`).
+- `backupEnabled`: Enable backup functionality.
+- `backupBasedir`: The base directory for backups.
+- `backupScheduleType`: The schedule type for backups.
+- `backupScheduleValue`: The schedule value.
+- `backupMaxAllowedNum`: The maximum number of backups to retain.
+- `zscalerManaged`: Indicates a [Zscaler-managed Business Continuity configuration](https://help.zscaler.com/zia/understanding-zscaler-managed-business-continuity-cloud).
+- `readOnly`: Indicate if the configuration is read-only.
+- `metaData`: The service provider metadata.
+
+```
+{
+  "idpEntityId": "https://idp.example.com/saml2/metadata",
+  "idpLoginUrl": "https://idp.example.com/login",
+  "offlineDomain": "bc.example.com",
+  "idpCert": "-----BEGIN CERTIFICATE-----\nMIICljCCAX4CCQCKz...(certificate content)...-----END CERTIFICATE-----",
+  "encryptSamlResponse": true,
+  "useExistingIdp": false,
+  "baAuthDomainCertId": "cert-ba-001",
+  "siteSPCertId": "cert-sitesp-001",
+  "restrictionType": "IP_BASED",
+  "newUserSupport": true,
+  "sitecPreferred": true,
+  "switchTimeEnabled": true,
+  "maxAllowedDownTime": 120,
+  "maxAllowedDownTimeUnit": "SECONDS",
+  "maxAllowedSwitchTime": 30,
+  "maxAllowedSwitchTimeUnit": "MINUTES",
+  "backupEnabled": true,
+  "backupBasedir": "/backup/bc",
+  "backupScheduleType": "DAILY",
+  "backupScheduleValue": "02:00",
+  "backupMaxAllowedNum": 10,
+  "zscalerManaged": true,
+  "readOnly": false,
+  "metaData": {
+    "spEntityId": "https://sp.example.com/saml2/metadata",
+    "spPostUrl": "https://sp.example.com/saml2/acs",
+    "spBaseUrl": "https://sp.example.com",
+    "spMetadataUrl": "https://sp.example.com/saml2/metadata",
+    "certificateUrl": "https://sp.example.com/certificates"
+  }
+}
+```
+
+```
+{
+  "backupBasedir": "string",
+  "backupEnabled": true,
+  "backupMaxAllowedNum": 0,
+  "backupScheduleType": "string",
+  "backupScheduleValue": "string",
+  "encryptSamlResponse": true,
+  "id": "string",
+  "idpCert": "string",
+  "idpEntityId": "string",
+  "idpLoginUrl": "string",
+  "maxAllowedDownTime": 0,
+  "maxAllowedDownTimeUnit": "SECONDS",
+  "maxAllowedSwitchTime": 0,
+  "maxAllowedSwitchTimeUnit": "SECONDS",
+  "newUserSupport": true,
+  "offlineDomain": "string",
+  "readOnly": true,
+  "restrictionType": "string",
+  "sitecPreferred": true,
+  "siteSPCertId": "string",
+  "switchTimeEnabled": true,
+  "useExistingIdp": true,
+  "zscalerManaged": true,
+  "baAuthDomainCertId": "string",
+  "metaData": {
+    "certificateUrl": "string",
+    "spBaseUrl": "string",
+    "spEntityId": "string",
+    "spMetadataUrl": "string",
+    "spPostUrl": "string"
+  },
+  "userIdpsMetaData": [
+    {
+      "certificateUrl": "string",
+      "spBaseUrl": "string",
+      "spEntityId": "string",
+      "spMetadataUrl": "string",
+      "spPostUrl": "string"
+    }
+  ]
+}
+```
+
+## Deleting Business Continuity Settings
+
+To delete client settings:
+
+1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/businessContinuitySettings/{id}`.
+2. Provide the following:
+  - `customerId`: The ZPA tenant ID of the customer in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/145256180497776640/businessContinuitySettings`.
+  - `id`: The unique identifier of the Business Continuity settings.
+
+A successful response returns code 204, meaning the client settings are deleted. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -21916,7024 +27314,4 @@ To delete a location or sublocation based on a specified location ID:
 You can also bulk delete locations, up to a maximum of 100 locations per request, by calling `DELETE /locations/bulkDelete`.
 
 1. [Activate the changes to your configuration.](https://help.zscaler.com/zia/api-getting-started#ActivateChangestoYourConfiguration)
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/managing-log-streaming-service-configurations-using-api","lastmod":"2026-10-04T07:06Z","nid":"1485036"} -->
-## Managing Log Streaming Service Configurations Using API
-
-- Source: https://help.zscaler.com/legacy-apis/managing-log-streaming-service-configurations-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Managing Log Streaming Service Configurations Using API
-- Last modified: 2026-10-04T07:06Z
-- Summary: Information on Log Streaming Service (LSS) configuration applicable to Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information for managing Zscaler Private Access (ZPA) Log Streaming Service (LSS) configuration using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Prerequisite API Calls
-
-Before you create a new LSS configuration, you must get the required LSS configuration details.
-
-### Getting Details of All LSS Configurations
-
-To get details of all LSS configurations for a given customer:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}/lssConfig`.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v2/admin/customers/217246660302995456/lssConfig`.
-
-- View an example response.
-
-```
-{
-  "totalPages": "16",
-"totalCount": "3",
-  "list": [
-    {
-      "id": "217246660303025321",
-      "config": {
-        "id": "217246660303025321",
-        "creationTime": "1628702175",
-        "modifiedBy": "72057594038008981",
-        "name": "Sample-log-receiver",
-        "description": "Log receiver for Sample desktop",
-        "enabled": true,
-        "sourceLogType": "zpn_ast_auth_log",
-        "lssHost": "10.66.62.101",
-        "lssPort": "49003",
-        "useTls": false,
-        "format": "{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"SessionID\": %j{SessionID},\"SessionType\": %j{SessionType},\"SessionStatus\": %j{SessionStatus},\"Version\": %j{Version},\"Platform\": %j{Platform},\"ZEN\": %j{ZEN},\"Connector\": %j{Connector},\"ConnectorGroup\": %j{ConnectorGroup},\"PrivateIP\": %j{PrivateIP},\"PublicIP\": %j{PublicIP},\"Latitude\": %f{Latitude},\"Longitude\": %f{Longitude},\"CountryCode\": %j{CountryCode},\"TimestampAuthentication\": %j{TimestampAuthentication:iso8601},\"TimestampUnAuthentication\": %j{TimestampUnAuthentication:iso8601},\"CPUUtilization\": %d{CPUUtilization},\"MemUtilization\": %d{MemUtilization},\"ServiceCount\": %d{ServiceCount},\"InterfaceDefRoute\": %j{InterfaceDefRoute},\"DefRouteGW\": %j{DefRouteGW},\"PrimaryDNSResolver\": %j{PrimaryDNSResolver},\"HostUpTime\": %j{HostUpTime},\"ConnectorUpTime\": %j{ConnectorUpTime},\"NumOfInterfaces\": %d{NumOfInterfaces},\"BytesRxInterface\": %d{BytesRxInterface},\"PacketsRxInterface\": %d{PacketsRxInterface},\"ErrorsRxInterface\": %d{ErrorsRxInterface},\"DiscardsRxInterface\": %d{DiscardsRxInterface},\"BytesTxInterface\": %d{BytesTxInterface},\"PacketsTxInterface\": %d{PacketsTxInterface},\"ErrorsTxInterface\": %d{ErrorsTxInterface},\"DiscardsTxInterface\": %d{DiscardsTxInterface},\"TotalBytesRx\": %d{TotalBytesRx},\"TotalBytesTx\": %d{TotalBytesTx}}\\n",
-        "auditMessage": "{\"logType\":\"Connector Status\",\"tcpPort\":\"49003\",\"appConnectorGroups\":[{\"name\":\"sample_connector_group\",\"id\":\"217246660303024864\"}],\"domainOrIpAddress\":\"10.66.62.101\",\"logStreamContent\":\"{\\\"LogTimestamp\\\": %j{LogTimestamp:time},\\\"Customer\\\": %j{Customer},\\\"SessionID\\\": %j{SessionID},\\\"SessionType\\\": %j{SessionType},\\\"SessionStatus\\\": %j{SessionStatus},\\\"Version\\\": %j{Version},\\\"Platform\\\": %j{Platform},\\\"ZEN\\\": %j{ZEN},\\\"Connector\\\": %j{Connector},\\\"ConnectorGroup\\\": %j{ConnectorGroup},\\\"PrivateIP\\\": %j{PrivateIP},\\\"PublicIP\\\": %j{PublicIP},\\\"Latitude\\\": %f{Latitude},\\\"Longitude\\\": %f{Longitude},\\\"CountryCode\\\": %j{CountryCode},\\\"TimestampAuthentication\\\": %j{TimestampAuthentication:iso8601},\\\"TimestampUnAuthentication\\\": %j{TimestampUnAuthentication:iso8601},\\\"CPUUtilization\\\": %d{CPUUtilization},\\\"MemUtilization\\\": %d{MemUtilization},\\\"ServiceCount\\\": %d{ServiceCount},\\\"InterfaceDefRoute\\\": %j{InterfaceDefRoute},\\\"DefRouteGW\\\": %j{DefRouteGW},\\\"PrimaryDNSResolver\\\": %j{PrimaryDNSResolver},\\\"HostUpTime\\\": %j{HostUpTime},\\\"ConnectorUpTime\\\": %j{ConnectorUpTime},\\\"NumOfInterfaces\\\": %d{NumOfInterfaces},\\\"BytesRxInterface\\\": %d{BytesRxInterface},\\\"PacketsRxInterface\\\": %d{PacketsRxInterface},\\\"ErrorsRxInterface\\\": %d{ErrorsRxInterface},\\\"DiscardsRxInterface\\\": %d{DiscardsRxInterface},\\\"BytesTxInterface\\\": %d{BytesTxInterface},\\\"PacketsTxInterface\\\": %d{PacketsTxInterface},\\\"ErrorsTxInterface\\\": %d{ErrorsTxInterface},\\\"DiscardsTxInterface\\\": %d{DiscardsTxInterface},\\\"TotalBytesRx\\\": %d{TotalBytesRx},\\\"TotalBytesTx\\\": %d{TotalBytesTx}}\\\\n\",\"name\":\"aanjali-log-receiver\",\"description\":\"Log receiver for Arun desktop\",\"sessionStatuses\":[],\"enabled\":true,\"useTls\":false,\"policy\":{\"policyType\":\"Log Receiver Policy\",\"name\":\"LSS selection rule for sample-log-receiver\"}}"
-      },
-      "connectorGroups": [
-        {
-          "id": "217246660303024864",
-          "modifiedTime": "1631303407",
-          "creationTime": "1617747326",
-          "modifiedBy": "72057594037978891",
-          "name": "Sample_connector_group",
-          "enabled": true,
-          "description": "Sample Connector Group",
-          "versionProfileId": "0",
-          "overrideVersionProfile": true,
-          "versionProfileName": "Default",
-          "versionProfileVisibilityScope": "ALL",
-          "connectors": [
-            {
-              "id": "217246660303024865",
-              "modifiedTime": "1617747782",
-              "creationTime": "1617747781",
-              "modifiedBy": "-2",
-              "name": "sample_provising_key-1",
-              "fingerprint": "ypAytG0R89+86b/HJEP3C86SJNiEjKLMXZGi7UzC070=",
-              "issuedCertId": "10718",
-              "enabled": true,
-              "nonceId": "6211",
-              "connectorVersion": {
-                "id": "217246660303024865",
-                "modifiedTime": "1617751582",
-                "creationTime": "1617748526",
-                "modifiedBy": "72057594037928167",
-                "currentVersion": "21.67.2-5-gc17a10071-dirty",
-                "systemStartTime": "1617750694",
-                "applicationStartTime": "1617750694",
-                "lastBrokerConnectTime": "1617750694139955",
-                "lastBrokerDisconnectTime": "1617751234138000",
-                "brokerId": "72057594038008982",
-                "connectorGroupId": "217246660303024864",
-                "platform": "osx20",
-                "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                "latitude": "53.7266683",
-                "longitude": "-127.647621",
-                "privateIp": "192.168.96.1",
-                "publicIp": "192.168.96.1",
-                "loneWarrior": false,
-                "mtunnelId": "fAb5sxXJ2f0oua9P1Km3",
-                "upgradeAttempt": "0"
-              },
-              "upgradeAttempt": "0"
-            },
-            {
-              "id": "217246660303024871",
-              "modifiedTime": "1617841545",
-              "creationTime": "1617841545",
-              "modifiedBy": "-2",
-              "name": "sample_provising_key-2",
-              "fingerprint": "TQ0iesqrg2CwSD/CyyP/Tdb4XpEid0o/c8v9yTiJZVE=",
-              "issuedCertId": "10723",
-              "enabled": true,
-              "nonceId": "6211",
-              "upgradeAttempt": "0"
-            },
-            {
-              "id": "217246660303025071",
-              "modifiedTime": "1622488661",
-              "creationTime": "1622488661",
-              "modifiedBy": "-2",
-              "name": "sample_provising_key-3",
-              "fingerprint": "bUULiQ4mu6FgMbtjqv4OdJdP02RABbHBdwUsLnUX5IY=",
-              "issuedCertId": "10765",
-              "enabled": true,
-              "nonceId": "6211",
-              "upgradeAttempt": "0"
-            },
-            {
-              "id": "217246660303025075",
-              "modifiedTime": "1622502016",
-              "creationTime": "1622502016",
-              "modifiedBy": "-2",
-              "name": "sample_provising_key-4",
-              "fingerprint": "TkL50KRJxbkaCEOLtkS/Exv9qeUoHcuMtTHfr/gS8FQ=",
-              "issuedCertId": "10766",
-              "enabled": true,
-              "nonceId": "6211",
-              "connectorVersion": {
-                "id": "217246660303025075",
-                "modifiedTime": "1628209140",
-                "creationTime": "1622586222",
-                "modifiedBy": "72057594037928167",
-                "currentVersion": "21.172.1-703-g4f9451e18",
-                "systemStartTime": "1628209103",
-                "applicationStartTime": "1628206943",
-                "lastBrokerConnectTime": "1628206943988515",
-                "lastBrokerDisconnectTime": "1628209139503006",
-                "brokerId": "72057594038008982",
-                "connectorGroupId": "217246660303024864",
-                "platform": "osx20",
-                "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                "latitude": "53.7266683",
-                "longitude": "-127.647621",
-                "privateIp": "192.168.96.1",
-                "publicIp": "192.168.96.1",
-                "loneWarrior": true,
-                "mtunnelId": "TAuFZjNWCttkr7QyOfuk",
-                "previousVersion": "21.172.1-703-g9cedf7b87-dirty",
-                "lastUpgradedTime": "1628190895",
-                "upgradeAttempt": "0"
-              },
-              "upgradeAttempt": "0"
-            },
-            {
-              "id": "217246660303025200",
-              "modifiedTime": "1626298081",
-              "creationTime": "1626298081",
-              "modifiedBy": "-2",
-              "name": "sample_provising_key-5",
-              "fingerprint": "4G3ZCxvitnhAaIJ8l5LE/YAPWNr21ii3KuFALz6boU0=",
-              "issuedCertId": "10806",
-              "enabled": true,
-              "nonceId": "6211",
-              "connectorVersion": {
-                "id": "217246660303025200",
-                "modifiedTime": "1626397193",
-                "creationTime": "1626396809",
-                "modifiedBy": "72057594037928167",
-                "expectedVersion": "21.40.0",
-                "currentVersion": "21.146.1-549-g8df016a-dirty",
-                "systemStartTime": "1626387757",
-                "applicationStartTime": "1626396594",
-                "lastBrokerConnectTime": "1626396594139006",
-                "lastBrokerDisconnectTime": "1626397192900656",
-                "brokerId": "72057594038009216",
-                "restartTimeInSec": "1626397614",
-                "connectorGroupId": "217246660303024864",
-                "platform": "el7",
-                "upgradeStatus": "IN_PROGRESS",
-                "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                "latitude": "53.7266683",
-                "longitude": "-127.647621",
-                "privateIp": "10.80.1.18",
-                "publicIp": "10.80.1.18",
-                "loneWarrior": true,
-                "mtunnelId": "eAAbfYNDhejuw2BQM4KS",
-                "upgradeAttempt": "1"
-              },
-              "upgradeAttempt": "0"
-            },
-            {
-              "id": "217246660303025465",
-              "modifiedTime": "1631824019",
-              "creationTime": "1631824019",
-              "modifiedBy": "-2",
-              "name": "sample_provising_key-6",
-              "fingerprint": "vM16x2nqj14fvEbwcpDlA8Eb3gNnM9AbsQDmn6Hz/v4=",
-              "issuedCertId": "10904",
-              "enabled": true,
-              "nonceId": "6211",
-              "upgradeAttempt": "0"
-            }
-          ],
-          "upgradeTimeInSecs": "25200",
-          "upgradeDay": "MONDAY",
-          "location": "British Columbia, Canada",
-          "latitude": "53.7266683",
-          "longitude": "-127.6476206",
-          "dnsQueryType": "IPV4_IPV6",
-          "cityCountry": "Terrace, CA",
-          "countryCode": "CA",
-          "lssConnectorGroup": false
-        }
-      ],
-      "policyRule": {
-        "id": "217246660303025327",
-        "modifiedTime": "1629109632",
-        "creationTime": "1628702176",
-        "modifiedBy": "72057594037987390",
-        "name": "LSS selection rule for sample-log-receiver",
-        "ruleOrder": "13",
-        "priority": "4",
-        "policyType": "3",
-        "operator": "AND",
-        "actionId": "217246660303025321",
-        "action": "LOG",
-        "policySetId": "217246660303020729",
-        "reauthDefaultRule": false,
-        "bypassDefaultRule": false,
-        "isolationDefaultRule": false,
-        "defaultRule": false,
-        "lssDefaultRule": false
-      }
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}/lssConfig?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v2/admin/customers/217246660302995456/lssConfig?page=1&pagesize=2.`
-
-- View an example response.
-
-```
-{
-  "totalPages": "9",
-"totalCount": "3",
-  "list": [
-    {
-      "id": "217246660303025321",
-      "config": {
-        "id": "217246660303025321",
-        "modifiedTime": "1645764372",
-        "creationTime": "1628702175",
-        "modifiedBy": "72057594038008981",
-        "name": "Test-log-receiver",
-        "description": "Log receiver for Test desktop",
-        "enabled": true,
-        "sourceLogType": "zpn_trans_log",
-        "useTls": false,
-        "format": "{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"SessionID\": %j{SessionID},\"ConnectionID\": %j{ConnectionID},\"InternalReason\": %j{InternalReason},\"ConnectionStatus\": %j{ConnectionStatus},\"IPProtocol\": %d{IPProtocol},\"DoubleEncryption\": %d{DoubleEncryption},\"Username\": %j{Username},\"ServicePort\": %d{ServicePort},\"ClientPublicIP\": %j{ClientPublicIP},\"ClientPrivateIP\": %j{ClientPrivateIP},\"ClientLatitude\": %f{ClientLatitude},\"ClientLongitude\": %f{ClientLongitude},\"ClientCountryCode\": %j{ClientCountryCode},\"ClientZEN\": %j{ClientZEN},\"Policy\": %j{Policy},\"Connector\": %j{Connector},\"ConnectorZEN\": %j{ConnectorZEN},\"ConnectorIP\": %j{ConnectorIP},\"ConnectorPort\": %d{ConnectorPort},\"Host\": %j{Host},\"Hostname\": %j{Hostname},\"Platform\": %j{Platform},\"Application\": %j{Application},\"AppGroup\": %j{AppGroup},\"Server\": %j{Server},\"ServerIP\": %j{ServerIP},\"ServerPort\": %d{ServerPort},\"PolicyProcessingTime\": %d{PolicyProcessingTime},\"ServerSetupTime\": %d{ServerSetupTime},\"TimestampConnectionStart\": %j{TimestampConnectionStart:iso8601},\"TimestampConnectionEnd\": %j{TimestampConnectionEnd:iso8601},\"TimestampCATx\": %j{TimestampCATx:iso8601},\"TimestampCARx\": %j{TimestampCARx:iso8601},\"TimestampAppLearnStart\": %j{TimestampAppLearnStart:iso8601},\"TimestampZENFirstRxClient\": %j{TimestampZENFirstRxClient:iso8601},\"TimestampZENFirstTxClient\": %j{TimestampZENFirstTxClient:iso8601},\"TimestampZENLastRxClient\": %j{TimestampZENLastRxClient:iso8601},\"TimestampZENLastTxClient\": %j{TimestampZENLastTxClient:iso8601},\"TimestampConnectorZENSetupComplete\": %j{TimestampConnectorZENSetupComplete:iso8601},\"TimestampZENFirstRxConnector\": %j{TimestampZENFirstRxConnector:iso8601},\"TimestampZENFirstTxConnector\": %j{TimestampZENFirstTxConnector:iso8601},\"TimestampZENLastRxConnector\": %j{TimestampZENLastRxConnector:iso8601},\"TimestampZENLastTxConnector\": %j{TimestampZENLastTxConnector:iso8601},\"ZENTotalBytesRxClient\": %d{ZENTotalBytesRxClient},\"ZENBytesRxClient\": %d{ZENBytesRxClient},\"ZENTotalBytesTxClient\": %d{ZENTotalBytesTxClient},\"ZENBytesTxClient\": %d{ZENBytesTxClient},\"ZENTotalBytesRxConnector\": %d{ZENTotalBytesRxConnector},\"ZENBytesRxConnector\": %d{ZENBytesRxConnector},\"ZENTotalBytesTxConnector\": %d{ZENTotalBytesTxConnector},\"ZENBytesTxConnector\": %d{ZENBytesTxConnector},\"Idp\": %j{Idp},\"ClientToClient\": %j{c2c}}\\n",
-        "auditMessage": "{\"logType\":\"User Activity\",\"tcpPort\":\"514\",\"appConnectorGroups\":[{\"name\":\"aanjali_connector_group\",\"id\":\"217246660303024864\"}],\"domainOrIpAddress\":\"10.80.1.21\",\"logStreamContent\":\"{\\\"LogTimestamp\\\": %j{LogTimestamp:time},\\\"Customer\\\": %j{Customer},\\\"SessionID\\\": %j{SessionID},\\\"ConnectionID\\\": %j{ConnectionID},\\\"InternalReason\\\": %j{InternalReason},\\\"ConnectionStatus\\\": %j{ConnectionStatus},\\\"IPProtocol\\\": %d{IPProtocol},\\\"DoubleEncryption\\\": %d{DoubleEncryption},\\\"Username\\\": %j{Username},\\\"ServicePort\\\": %d{ServicePort},\\\"ClientPublicIP\\\": %j{ClientPublicIP},\\\"ClientPrivateIP\\\": %j{ClientPrivateIP},\\\"ClientLatitude\\\": %f{ClientLatitude},\\\"ClientLongitude\\\": %f{ClientLongitude},\\\"ClientCountryCode\\\": %j{ClientCountryCode},\\\"ClientZEN\\\": %j{ClientZEN},\\\"Policy\\\": %j{Policy},\\\"Connector\\\": %j{Connector},\\\"ConnectorZEN\\\": %j{ConnectorZEN},\\\"ConnectorIP\\\": %j{ConnectorIP},\\\"ConnectorPort\\\": %d{ConnectorPort},\\\"Host\\\": %j{Host},\"Hostname\": %j{Hostname},\"Platform\": %j{Platform},\\\"Application\\\": %j{Application},\\\"AppGroup\\\": %j{AppGroup},\\\"Server\\\": %j{Server},\\\"ServerIP\\\": %j{ServerIP},\\\"ServerPort\\\": %d{ServerPort},\\\"PolicyProcessingTime\\\": %d{PolicyProcessingTime},\\\"ServerSetupTime\\\": %d{ServerSetupTime},\\\"TimestampConnectionStart\\\": %j{TimestampConnectionStart:iso8601},\\\"TimestampConnectionEnd\\\": %j{TimestampConnectionEnd:iso8601},\\\"TimestampCATx\\\": %j{TimestampCATx:iso8601},\\\"TimestampCARx\\\": %j{TimestampCARx:iso8601},\\\"TimestampAppLearnStart\\\": %j{TimestampAppLearnStart:iso8601},\\\"TimestampZENFirstRxClient\\\": %j{TimestampZENFirstRxClient:iso8601},\\\"TimestampZENFirstTxClient\\\": %j{TimestampZENFirstTxClient:iso8601},\\\"TimestampZENLastRxClient\\\": %j{TimestampZENLastRxClient:iso8601},\\\"TimestampZENLastTxClient\\\": %j{TimestampZENLastTxClient:iso8601},\\\"TimestampConnectorZENSetupComplete\\\": %j{TimestampConnectorZENSetupComplete:iso8601},\\\"TimestampZENFirstRxConnector\\\": %j{TimestampZENFirstRxConnector:iso8601},\\\"TimestampZENFirstTxConnector\\\": %j{TimestampZENFirstTxConnector:iso8601},\\\"TimestampZENLastRxConnector\\\": %j{TimestampZENLastRxConnector:iso8601},\\\"TimestampZENLastTxConnector\\\": %j{TimestampZENLastTxConnector:iso8601},\\\"ZENTotalBytesRxClient\\\": %d{ZENTotalBytesRxClient},\\\"ZENBytesRxClient\\\": %d{ZENBytesRxClient},\\\"ZENTotalBytesTxClient\\\": %d{ZENTotalBytesTxClient},\\\"ZENBytesTxClient\\\": %d{ZENBytesTxClient},\\\"ZENTotalBytesRxConnector\\\": %d{ZENTotalBytesRxConnector},\\\"ZENBytesRxConnector\\\": %d{ZENBytesRxConnector},\\\"ZENTotalBytesTxConnector\\\": %d{ZENTotalBytesTxConnector},\\\"ZENBytesTxConnector\\\": %d{ZENBytesTxConnector},\\\"Idp\\\": %j{Idp},\\\"ClientToClient\\\": %j{c2c}}\\\\n\",\"name\":\"aanjali-log-receiver\",\"description\":\"Log receiver for Arun desktop\",\"sessionStatuses\":[],\"enabled\":true,\"useTls\":false,\"policy\":{\"policyType\":\"Log Receiver Policy\",\"name\":\"SIEM selection rule for aanjali-log-receiver\",\"action\":\"LOG\",\"ruleOrder\":\"13\"}}",
-        "lssHost": "10.80.1.21",
-        "lssPort": "514"
-      },
-      "connectorGroups": [
-        {
-          "id": "217246660303024864",
-          "modifiedTime": "1648582135",
-          "creationTime": "1617747326",
-          "modifiedBy": "72057594038056324",
-          "name": "Test_connector_group",
-          "enabled": true,
-          "description": "Test Connector Group",
-          "versionProfileId": "2",
-          "overrideVersionProfile": true,
-          "versionProfileName": "New Release",
-          "versionProfileVisibilityScope": "ALL",
-          "upgradeTimeInSecs": "25200",
-          "upgradeDay": "TUESDAY",
-          "location": "British Columbia, Canada",
-          "latitude": "53.7266683",
-          "longitude": "-127.6476206",
-          "dnsQueryType": "IPV4_IPV6",
-          "cityCountry": "Telkwa, CA",
-          "countryCode": "CA",
-          "connectors": [
-            {
-              "id": "217246660303024865",
-              "modifiedTime": "1617747782",
-              "creationTime": "1617747781",
-              "modifiedBy": "-2",
-              "name": "Test_provising_key-1",
-              "fingerprint": "ypAytG0R89+86b/HJEP3C86SJNiEjKLMXZGi7UzC070=",
-              "issuedCertId": "10718",
-              "enabled": true,
-              "assistantVersion": {
-                "id": "217246660303024865",
-                "modifiedTime": "1617751582",
-                "creationTime": "1617748526",
-                "modifiedBy": "72057594037928167",
-                "currentVersion": "21.67.2-5-gc17a10071-dirty",
-                "systemStartTime": "1617750694",
-                "applicationStartTime": "1617750694",
-                "lastBrokerConnectTime": "1617750694139955",
-                "lastBrokerDisconnectTime": "1617751234138000",
-                "brokerId": "72057594038008982",
-                "platform": "osx20",
-                "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                "latitude": "53.7266683",
-                "longitude": "-127.647621",
-                "privateIp": "192.168.96.1",
-                "publicIp": "192.168.96.1",
-                "loneWarrior": false,
-                "mtunnelId": "fAb5sxXJ2f0oua9P1Km3",
-                "upgradeAttempt": "0",
-                "appConnectorGroupId": "217246660303024864"
-              },
-              "upgradeAttempt": "0",
-              "provisioningKeyId": "6211"
-            },
-            {
-              "id": "217246660303024871",
-              "modifiedTime": "1617841545",
-              "creationTime": "1617841545",
-              "modifiedBy": "-2",
-              "name": "Test_provising_key-2",
-              "fingerprint": "TQ0iesqrg2CwSD/CyyP/Tdb4XpEid0o/c8v9yTiJZVE=",
-              "issuedCertId": "10723",
-              "enabled": true,
-              "upgradeAttempt": "0",
-              "provisioningKeyId": "6211"
-            },
-            {
-              "id": "217246660303025071",
-              "modifiedTime": "1622488661",
-              "creationTime": "1622488661",
-              "modifiedBy": "-2",
-              "name": "aanjali_provising_key-3",
-              "fingerprint": "bUULiQ4mu6FgMbtjqv4OdJdP02RABbHBdwUsLnUX5IY=",
-              "issuedCertId": "10765",
-              "enabled": true,
-              "upgradeAttempt": "0",
-              "provisioningKeyId": "6211"
-            },
-            {
-              "id": "217246660303025075",
-              "modifiedTime": "1622502016",
-              "creationTime": "1622502016",
-              "modifiedBy": "-2",
-              "name": "Test_provising_key-4",
-              "fingerprint": "TkL50KRJxbkaCEOLtkS/Exv9qeUoHcuMtTHfr/gS8FQ=",
-              "issuedCertId": "10766",
-              "enabled": true,
-              "assistantVersion": {
-                "id": "217246660303025075",
-                "modifiedTime": "1649111254",
-                "creationTime": "1622586222",
-                "modifiedBy": "72057594037928167",
-                "currentVersion": "22.81.3-475-g7a762ab92-dirty",
-                "systemStartTime": "1649111208",
-                "applicationStartTime": "1649110549",
-                "lastBrokerConnectTime": "1649110549447930",
-                "lastBrokerDisconnectTime": "1649111254190488",
-                "brokerId": "72057594038008982",
-                "platform": "osx20",
-                "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                "latitude": "53.7266683",
-                "longitude": "-127.647621",
-                "privateIp": "192.168.96.1",
-                "publicIp": "192.168.96.1",
-                "loneWarrior": false,
-                "mtunnelId": "UUaxEj75U2Zqx26dx+yf",
-                "previousVersion": "22.81.2-371-g32bcc188c-dirty",
-                "lastUpgradedTime": "1649110549",
-                "upgradeAttempt": "0",
-                "sargeVersion": "unknown",
-                "appConnectorGroupId": "217246660303024864"
-              },
-              "upgradeAttempt": "0",
-              "provisioningKeyId": "6211"
-            },
-            {
-              "id": "217246660303025200",
-              "modifiedTime": "1626298081",
-              "creationTime": "1626298081",
-              "modifiedBy": "-2",
-              "name": "Test_provising_key-5",
-              "fingerprint": "4G3ZCxvitnhAaIJ8l5LE/YAPWNr21ii3KuFALz6boU0=",
-              "issuedCertId": "10806",
-              "enabled": true,
-              "assistantVersion": {
-                "id": "217246660303025200",
-                "modifiedTime": "1644895989",
-                "creationTime": "1626396809",
-                "modifiedBy": "72057594037928167",
-                "expectedVersion": "21.40.0",
-                "currentVersion": "22.31.1-330-ga6f852a",
-                "systemStartTime": "1643339140",
-                "applicationStartTime": "1644891085",
-                "lastBrokerConnectTime": "1644891085862327",
-                "lastBrokerDisconnectTime": "1644895645857000",
-                "brokerId": "72057594038009216",
-                "restartTimeInSec": "1626397614",
-                "platform": "el7",
-                "upgradeStatus": "FAILED",
-                "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                "latitude": "53.7266683",
-                "longitude": "-127.647621",
-                "privateIp": "10.80.1.18",
-                "publicIp": "10.80.1.18",
-                "loneWarrior": false,
-                "mtunnelId": "2dQGmAm2lnU8Vr4CDuNE",
-                "previousVersion": "22.31.1-299-g5d10aad",
-                "lastUpgradedTime": "1644891085",
-                "upgradeAttempt": "1",
-                "appConnectorGroupId": "217246660303024864"
-              },
-              "upgradeAttempt": "0",
-              "provisioningKeyId": "6211"
-            },
-            {
-              "id": "217246660303025465",
-              "modifiedTime": "1631824019",
-              "creationTime": "1631824019",
-              "modifiedBy": "-2",
-              "name": "Test_provising_key-6",
-              "fingerprint": "vM16x2nqj14fvEbwcpDlA8Eb3gNnM9AbsQDmn6Hz/v4=",
-              "issuedCertId": "10904",
-              "enabled": true,
-              "upgradeAttempt": "0",
-              "provisioningKeyId": "6211"
-            },
-            {
-              "id": "217246660303026024",
-              "modifiedTime": "1642038720",
-              "creationTime": "1642038720",
-              "modifiedBy": "-2",
-              "name": "Test_provising_key-1642038720187",
-              "fingerprint": "0Go2S8Mn21WNU4/HoqGe+9hIWfGBmQaBCo5rswz1a5I=",
-              "issuedCertId": "11366",
-              "enabled": true,
-              "assistantVersion": {
-                "id": "217246660303026024",
-                "modifiedTime": "1644973491",
-                "creationTime": "1642038783",
-                "modifiedBy": "72057594037928167",
-                "expectedVersion": "22.48.2",
-                "currentVersion": "22.48.2-343-gd207bce",
-                "systemStartTime": "1644615566",
-                "applicationStartTime": "1644973049",
-                "lastBrokerConnectTime": "1644973049533440",
-                "lastBrokerDisconnectTime": "1644973491131990",
-                "brokerId": "72057594038009216",
-                "restartTimeInSec": "1645426800",
-                "platform": "el7",
-                "upgradeStatus": "IN_PROGRESS",
-                "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                "latitude": "53.7266683",
-                "longitude": "-127.647621",
-                "privateIp": "10.80.1.13",
-                "publicIp": "10.80.1.13",
-                "loneWarrior": true,
-                "mtunnelId": "UwE3y7rihtuhmDrbImWx",
-                "previousVersion": "22.31.1-298-g704f14d-dirty",
-                "lastUpgradedTime": "1644973049",
-                "upgradeAttempt": "1",
-                "sargeVersion": "unknown",
-                "appConnectorGroupId": "217246660303024864"
-              },
-              "upgradeAttempt": "0",
-              "provisioningKeyId": "6211"
-            },
-            {
-              "id": "217246660303026200",
-              "modifiedTime": "1647378868",
-              "creationTime": "1647378868",
-              "modifiedBy": "-2",
-              "name": "Test_provising_key-1647378868128",
-              "fingerprint": "2hsPJ82ah0WaJd9ga3+LzUKfkdlGWPUbOR4u49daD7I=",
-              "issuedCertId": "11454",
-              "enabled": true,
-              "assistantVersion": {
-                "id": "217246660303026200",
-                "modifiedTime": "1647386545",
-                "creationTime": "1647379967",
-                "modifiedBy": "72057594037928167",
-                "currentVersion": "22.81.1-280-ged0348f",
-                "systemStartTime": "1646188468",
-                "applicationStartTime": "1647383824",
-                "lastBrokerConnectTime": "1647383824885416",
-                "lastBrokerDisconnectTime": "1647386224883000",
-                "brokerId": "72057594038009216",
-                "platform": "el7",
-                "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                "latitude": "53.7266683",
-                "longitude": "-127.647621",
-                "privateIp": "10.80.1.18",
-                "publicIp": "10.80.1.18",
-                "loneWarrior": false,
-                "mtunnelId": "sIOxkb/nA71MgITUW0Kc",
-                "previousVersion": "22.81.1-272-g0670763",
-                "lastUpgradedTime": "1647382948",
-                "upgradeAttempt": "0",
-                "appConnectorGroupId": "217246660303024864"
-              },
-              "upgradeAttempt": "0",
-              "provisioningKeyId": "6211"
-            },
-            {
-              "id": "217246660303026201",
-              "modifiedTime": "1647379931",
-              "creationTime": "1647379930",
-              "modifiedBy": "-2",
-              "name": "Test_provising_key-1647379930647",
-              "fingerprint": "u9b4oAVtQckEyaIo47wgDjRuWoZ5m33GhsVFs+dx6VY=",
-              "issuedCertId": "11455",
-              "enabled": true,
-              "assistantVersion": {
-                "id": "217246660303026201",
-                "modifiedTime": "1647386665",
-                "creationTime": "1647379966",
-                "modifiedBy": "72057594037928167",
-                "currentVersion": "22.81.1-277-gfa90a4f",
-                "systemStartTime": "1644615619",
-                "applicationStartTime": "1647383916",
-                "lastBrokerConnectTime": "1647383916158382",
-                "lastBrokerDisconnectTime": "1647386316157000",
-                "brokerId": "72057594038009216",
-                "platform": "el7",
-                "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                "latitude": "53.7266683",
-                "longitude": "-127.647621",
-                "privateIp": "10.80.1.19",
-                "publicIp": "10.80.1.19",
-                "loneWarrior": false,
-                "mtunnelId": "EZN/k3wWzFguyrXbWNpW",
-                "upgradeAttempt": "0",
-                "appConnectorGroupId": "217246660303024864"
-              },
-              "upgradeAttempt": "0",
-              "provisioningKeyId": "6211"
-            },
-            {
-              "id": "217246660303026212",
-              "modifiedTime": "1647641202",
-              "creationTime": "1647641202",
-              "modifiedBy": "3",
-              "name": "Test_provising_key-1647641202311",
-              "fingerprint": "bCOax8cjDpModnA2nDKPGsz+ivFPeX627cZ2c/DCBAs=",
-              "issuedCertId": "11461",
-              "enabled": true,
-              "assistantVersion": {
-                "id": "217246660303026212",
-                "modifiedTime": "1649202229",
-                "creationTime": "1647641368",
-                "modifiedBy": "72057594037928167",
-                "expectedVersion": "22.73.4",
-                "currentVersion": "22.81.3-476-g9ac56e3-dirty",
-                "systemStartTime": "1644615566",
-                "applicationStartTime": "1649201603",
-                "lastBrokerConnectTime": "1649201603314251",
-                "lastBrokerDisconnectTime": "1649201903314000",
-                "brokerId": "72057594038009216",
-                "restartTimeInSec": "1649200054",
-                "platform": "el7",
-                "upgradeStatus": "FAILED",
-                "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                "latitude": "53.7266683",
-                "longitude": "-127.647621",
-                "privateIp": "10.80.1.13",
-                "publicIp": "10.80.1.13",
-                "loneWarrior": false,
-                "mtunnelId": "SIje4vBRBMoiU0aIwf6x",
-                "previousVersion": "22.81.1-350-g5719ab8",
-                "lastUpgradedTime": "1649201354",
-                "upgradeAttempt": "3",
-                "appConnectorGroupId": "217246660303024864"
-              },
-              "upgradeAttempt": "0",
-              "provisioningKeyId": "6211"
-            },
-            {
-              "id": "217246660303026219",
-              "modifiedTime": "1647895033",
-              "creationTime": "1647894135",
-              "modifiedBy": "72057594037986439",
-              "name": "1_aws_Test_provising_key-1647894135953",
-              "fingerprint": "APmk0n7apZVWbhK0QfB49YXHI4skEd7DFmnyvdM5vyQ=",
-              "issuedCertId": "11463",
-              "enabled": true,
-              "assistantVersion": {
-                "id": "217246660303026219",
-                "modifiedTime": "1649261054",
-                "creationTime": "1647894141",
-                "modifiedBy": "72057594037928167",
-                "expectedVersion": "22.73.4",
-                "currentVersion": "22.73.4",
-                "systemStartTime": "1647893233",
-                "applicationStartTime": "1649261054",
-                "lastBrokerConnectTime": "1649261054476416",
-                "lastBrokerDisconnectTime": "1649260992179021",
-                "brokerId": "72057594037937052",
-                "restartTimeInSec": "0",
-                "platform": "el7",
-                "upgradeStatus": "COMPLETE",
-                "ctrlChannelStatus": "ZPN_STATUS_AUTHENTICATED",
-                "latitude": "53.7266683",
-                "longitude": "-127.647621",
-                "privateIp": "10.18.7.119",
-                "publicIp": "52.10.226.98",
-                "loneWarrior": true,
-                "mtunnelId": "QidvI4uiIFEG7FYw31vp",
-                "previousVersion": "21.352.1",
-                "lastUpgradedTime": "1648582433",
-                "upgradeAttempt": "0",
-                "sargeVersion": "22.73.4",
-                "appConnectorGroupId": "217246660303024864"
-              },
-              "upgradeAttempt": "0",
-              "provisioningKeyId": "6211"
-            }
-          ],
-          "lssAppConnectorGroup": false
-        }
-      ],
-      "policyRule": {
-        "id": "217246660303025327",
-        "modifiedTime": "1645764372",
-        "modifiedBy": "72057594038008981",
-        "name": "SIEM selection rule for Test-log-receiver",
-        "ruleOrder": "13",
-        "priority": "5",
-        "policyType": "3",
-        "operator": "AND",
-        "actionId": "217246660303025321",
-        "action": "LOG",
-        "policySetId": "217246660303020729",
-        "defaultRule": false
-      }
-    },
-    {
-      "id": "217246660303023855",
-      "config": {
-        "id": "217246660303023855",
-        "modifiedTime": "1599782550",
-        "creationTime": "1592527281",
-        "modifiedBy": "217246660303022625",
-        "name": "Test Receiver For Http Slogging",
-        "description": "For testing HTTP slogging",
-        "enabled": true,
-        "sourceLogType": "zpn_trans_log",
-        "useTls": false,
-        "format": "%s{LogTimestamp:time} User Activity zpa-lss: ,%s{Customer},%s{SessionID},%s{ConnectionID},%s{InternalReason},%s{ConnectionStatus},%d{IPProtocol},%d{DoubleEncryption},%s{Username},%d{ServicePort},%s{ClientPublicIP},%s{ClientPrivateIP},%f{ClientLatitude},%f{ClientLongitude},%s{ClientCountryCode},%s{ClientZEN},%s{Policy},%s{Connector},%s{ConnectorZEN},%s{ConnectorIP},%d{ConnectorPort},%s{Host},%s{Application},%s{AppGroup},%s{Server},%s{ServerIP},%d{ServerPort},%d{PolicyProcessingTime},%d{ServerSetupTime},%s{TimestampConnectionStart:iso8601},%s{TimestampConnectionEnd:iso8601},%s{TimestampCATx:iso8601},%s{TimestampCARx:iso8601},%s{TimestampAppLearnStart:iso8601},%s{TimestampZENFirstRxClient:iso8601},%s{TimestampZENFirstTxClient:iso8601},%s{TimestampZENLastRxClient:iso8601},%s{TimestampZENLastTxClient:iso8601},%s{TimestampConnectorZENSetupComplete:iso8601},%s{TimestampZENFirstRxConnector:iso8601},%s{TimestampZENFirstTxConnector:iso8601},%s{TimestampZENLastRxConnector:iso8601},%s{TimestampZENLastTxConnector:iso8601},%d{ZENTotalBytesRxClient},%d{ZENBytesRxClient},%d{ZENTotalBytesTxClient},%d{ZENBytesTxClient},%d{ZENTotalBytesRxConnector},%d{ZENBytesRxConnector},%d{ZENTotalBytesTxConnector},%d{ZENBytesTxConnector},%s{Idp}\\n",
-        "auditMessage": "{\"logType\":\"User Activity\",\"tcpPort\":\"9412\",\"connectorGroups\":[{\"name\":\"blewis connector group\",\"id\":\"217246660303023569\"}],\"domainOrIpAddress\":\"192.168.111.1\",\"logStreamContent\":\"%s{LogTimestamp:time} User Activity zpa-lss: ,%s{Customer},%s{SessionID},%s{ConnectionID},%s{InternalReason},%s{ConnectionStatus},%d{IPProtocol},%d{DoubleEncryption},%s{Username},%d{ServicePort},%s{ClientPublicIP},%s{ClientPrivateIP},%f{ClientLatitude},%f{ClientLongitude},%s{ClientCountryCode},%s{ClientZEN},%s{Policy},%s{Connector},%s{ConnectorZEN},%s{ConnectorIP},%d{ConnectorPort},%s{Host},%s{Application},%s{AppGroup},%s{Server},%s{ServerIP},%d{ServerPort},%d{PolicyProcessingTime},%d{ServerSetupTime},%s{TimestampConnectionStart:iso8601},%s{TimestampConnectionEnd:iso8601},%s{TimestampCATx:iso8601},%s{TimestampCARx:iso8601},%s{TimestampAppLearnStart:iso8601},%s{TimestampZENFirstRxClient:iso8601},%s{TimestampZENFirstTxClient:iso8601},%s{TimestampZENLastRxClient:iso8601},%s{TimestampZENLastTxClient:iso8601},%s{TimestampConnectorZENSetupComplete:iso8601},%s{TimestampZENFirstRxConnector:iso8601},%s{TimestampZENFirstTxConnector:iso8601},%s{TimestampZENLastRxConnector:iso8601},%s{TimestampZENLastTxConnector:iso8601},%d{ZENTotalBytesRxClient},%d{ZENBytesRxClient},%d{ZENTotalBytesTxClient},%d{ZENBytesTxClient},%d{ZENTotalBytesRxConnector},%d{ZENBytesRxConnector},%d{ZENTotalBytesTxConnector},%d{ZENBytesTxConnector},%s{Idp}\\\\n\",\"name\":\"Barrett Receiver For Http Slogging\",\"description\":\"For%20testing%20HTTP%20slogging\",\"sessionStatuses\":[],\"policy\":{\"policyType\":\"Log Receiver Policy\",\"name\":\"SIEM selection rule for Barrett Receiver For Http Slogging\",\"action\":\"LOG\",\"ruleOrder\":\"8\",\"conditions\":[]}}",
-        "lssHost": "192.168.111.1",
-        "lssPort": "9412"
-      },
-      "connectorGroups": [
-        {
-          "id": "217246660303023569",
-          "modifiedTime": "1631303407",
-          "creationTime": "1573059625",
-          "modifiedBy": "72057594037978891",
-          "name": "blewis connector group",
-          "enabled": true,
-          "description": "Test connector group for testing",
-          "versionProfileId": "0",
-          "overrideVersionProfile": true,
-          "versionProfileName": "default",
-          "versionProfileVisibilityScope": "ALL",
-          "upgradeTimeInSecs": "28800",
-          "upgradeDay": "MONDAY",
-          "location": "Cohasset, CA 95973, USA",
-          "latitude": "39.8633343",
-          "longitude": "-121.85626100000002",
-          "dnsQueryType": "IPV4_IPV6",
-          "cityCountry": "Chico, US",
-          "countryCode": "US",
-          "connectors": [
-            {
-              "id": "217246660303023570",
-              "modifiedTime": "1618335871",
-              "creationTime": "1573059700",
-              "modifiedBy": "-2",
-              "name": "Test provisioning key-1",
-              "fingerprint": "+G26LgiYKkfsTdbWStli74UMp5VNNIBnxDRZCQkFU1s=",
-              "issuedCertId": "10725",
-              "enabled": true,
-              "assistantVersion": {
-                "id": "217246660303023570",
-                "modifiedTime": "1618346625",
-                "creationTime": "1573059703",
-                "modifiedBy": "72057594037928167",
-                "currentVersion": "21.67.2-382-g37085a340",
-                "systemStartTime": "1618346624",
-                "applicationStartTime": "1618337529",
-                "lastBrokerConnectTime": "1618344549545285",
-                "lastBrokerDisconnectTime": "1618346625077444",
-                "brokerId": "72057594037954572",
-                "platform": "osx18",
-                "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                "latitude": "39.8633343",
-                "longitude": "-121.856261",
-                "privateIp": "10.34.32.125",
-                "publicIp": "10.34.32.125",
-                "loneWarrior": true,
-                "mtunnelId": "bnHAKBjz8ChUhU8VPb9h",
-                "previousVersion": "20.58.0-31-g9695bc2f8-dirty",
-                "lastUpgradedTime": "1618335873",
-                "upgradeAttempt": "0",
-                "appConnectorGroupId": "217246660303023569"
-              },
-              "upgradeAttempt": "0",
-              "provisioningKeyId": "5638"
-            }
-          ],
-          "lssAppConnectorGroup": false
-        }
-      ],
-      "policyRule": {
-        "id": "217246660303023861",
-        "modifiedTime": "1637033290",
-        "creationTime": "1592527281",
-        "modifiedBy": "72057594037994933",
-        "name": "SIEM selection rule for Test Receiver For Http Slogging",
-        "ruleOrder": "8",
-        "priority": "10",
-        "policyType": "3",
-        "operator": "AND",
-        "actionId": "217246660303023855",
-        "action": "LOG",
-        "policySetId": "217246660303020729",
-        "defaultRule": false
-      }
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-### Getting Details for a Particular LSS Configuration
-
-To get details for a particular LSS configuration:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}/lssConfig/{lssId}`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `lssId`: The unique identifier of the LSS resource.
-
-For example: `/mgmtconfig/v2/admin/customers/144118148382064640/lssConfig/144118148382065634`.
-
-- View an example response.
-
-```
-{
-"id":"144118148382065634",
-"config":{
-"id":"144118148382065634",
-"modifiedTime":"1706901238",
-"creationTime":"1706901238",
-"modifiedBy":"144118148382065531",
-"name":"ExampleTest1",
-"enabled":true,
-"sourceLogType":"zpn_trans_log",
-"useTls":false,
-"format":"%s{LogTimestamp:time} User Activity zpa-lss: ,%s{Customer},%s{SessionID},%s{ConnectionID},%s{InternalReason},%s{ConnectionStatus},%d{IPProtocol},%d{DoubleEncryption},%s{Username},%d{ServicePort},%s{ClientPublicIP},%s{ClientPrivateIP},%f{ClientLatitude},%f{ClientLongitude},%s{ClientCountryCode},%s{ClientZEN},%s{Policy},%s{Connector},%s{ConnectorZEN},%s{ConnectorIP},%d{ConnectorPort},%s{Host},%s{Application},%s{AppGroup},%s{Server},%s{ServerIP},%d{ServerPort},%d{PolicyProcessingTime},%d{ServerSetupTime},%s{TimestampConnectionStart:iso8601},%s{TimestampConnectionEnd:iso8601},%s{TimestampCATx:iso8601},%s{TimestampCARx:iso8601},%s{TimestampAppLearnStart:iso8601},%s{TimestampZENFirstRxClient:iso8601},%s{TimestampZENFirstTxClient:iso8601},%s{TimestampZENLastRxClient:iso8601},%s{TimestampZENLastTxClient:iso8601},%s{TimestampConnectorZENSetupComplete:iso8601},%s{TimestampZENFirstRxConnector:iso8601},%s{TimestampZENFirstTxConnector:iso8601},%s{TimestampZENLastRxConnector:iso8601},%s{TimestampZENLastTxConnector:iso8601},%d{ZENTotalBytesRxClient},%d{ZENBytesRxClient},%d{ZENTotalBytesTxClient},%d{ZENBytesTxClient},%d{ZENTotalBytesRxConnector},%d{ZENBytesRxConnector},%d{ZENTotalBytesTxConnector},%d{ZENBytesTxConnector},%s{Idp},%s{c2c},%s{ClientCity},%s{MicroTenantID},%s{AppMicroTenantID},%j{Platform},%j{hostname}\\n",
-"auditMessage":"{\"logType\":\"User Activity\",\"tcpPort\":\"443\",\"appConnectorGroups\":[{\"name\":\"Test\",\"id\":\"144118148382064753\"}],\"domainOrIpAddress\":\"ExampleTest1.com\",\"logStreamContent\":\"%s{LogTimestamp:time} User Activity zpa-lss: ,%s{Customer},%s{SessionID},%s{ConnectionID},%s{InternalReason},%s{ConnectionStatus},%d{IPProtocol},%d{DoubleEncryption},%s{Username},%d{ServicePort},%s{ClientPublicIP},%s{ClientPrivateIP},%f{ClientLatitude},%f{ClientLongitude},%s{ClientCountryCode},%s{ClientZEN},%s{Policy},%s{Connector},%s{ConnectorZEN},%s{ConnectorIP},%d{ConnectorPort},%s{Host},%s{Application},%s{AppGroup},%s{Server},%s{ServerIP},%d{ServerPort},%d{PolicyProcessingTime},%d{ServerSetupTime},%s{TimestampConnectionStart:iso8601},%s{TimestampConnectionEnd:iso8601},%s{TimestampCATx:iso8601},%s{TimestampCARx:iso8601},%s{TimestampAppLearnStart:iso8601},%s{TimestampZENFirstRxClient:iso8601},%s{TimestampZENFirstTxClient:iso8601},%s{TimestampZENLastRxClient:iso8601},%s{TimestampZENLastTxClient:iso8601},%s{TimestampConnectorZENSetupComplete:iso8601},%s{TimestampZENFirstRxConnector:iso8601},%s{TimestampZENFirstTxConnector:iso8601},%s{TimestampZENLastRxConnector:iso8601},%s{TimestampZENLastTxConnector:iso8601},%d{ZENTotalBytesRxClient},%d{ZENBytesRxClient},%d{ZENTotalBytesTxClient},%d{ZENBytesTxClient},%d{ZENTotalBytesRxConnector},%d{ZENBytesRxConnector},%d{ZENTotalBytesTxConnector},%d{ZENBytesTxConnector},%s{Idp},%s{c2c},%s{ClientCity},%s{MicroTenantID},%s{AppMicroTenantID}\\\\n\",\"name\":\"ExampleTest1\",\"description\":\"\",\"sessionStatuses\":[],\"enabled\":true,\"useTls\":false,\"policy\":{\"privilegedCapabilities\":{\"capabilities\":[],\"id\":null,\"capabilitiesMask\":0},\"policyType\":\"Log Receiver Policy\",\"name\":\"SIEM selection rule for ExampleTest1\"}}",
-"readOnly":false,
-"zscalerManaged":false,
-"lssHost":"test1.com",
-"lssPort":"443"
-},
-"connectorGroups":[
-{
-"id":"144118148382064753",
-"modifiedTime":"1646169737",
-"creationTime":"1473977866",
-"modifiedBy":"144118148382065457",
-"name":"Example Test",
-"enabled":true,
-"versionProfileId":"0",
-"overrideVersionProfile":false,
-"versionProfileName":"Default",
-"upgradePriority":"WEEK",
-"versionProfileVisibilityScope":"ALL",
-"upgradeTimeInSecs":"43200",
-"upgradeDay":"WEDNESDAY",
-"location":"chd",
-"latitude":"5.0",
-"longitude":"5.0",
-"dnsQueryType":"IPV4_IPV6",
-"praEnabled":true,
-"connectorGroupType":"APP",
-"wafDisabled":false,
-"readOnly":false,
-"zscalerManaged":false,
-"microtenantName":"Default",
-"lssAppConnectorGroup":false
-}
-],
-"policyRule":{
-"id":"144118148382065640",
-"modifiedTime":"1707851751",
-"creationTime":"1706901238",
-"modifiedBy":"144118148382065457",
-"name":"SIEM selection rule for Example Test",
-"ruleOrder":"3",
-"priority":"2",
-"policyType":"3",
-"operator":"AND",
-"actionId":"144118148382065634",
-"action":"LOG",
-"disabled":"0",
-"policySetId":"144118148382064866",
-"defaultRule":false,
-"readOnly":false,
-"zscalerManaged":false
-}
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-### Getting Details of All LSS Status Codes
-
-To get details of all LSS status codes, send a `GET` request to the following endpoint: `/mgmtconfig/v2/admin/lssConfig/statusCodes`.
-
-- View an example response.
-
-```
-{
-"zpn_auth_log": {
-"ZPN_STATUS_AUTH_FAILED": {
-"errorType": "NA",
-"name": "Authentication failed",
-"adminAction": "NA",
-"status": "Error"
-},
-"ZPN_STATUS_DISCONNECTED": {
-"errorType": "NA",
-"name": "Disconnected",
-"adminAction": "NA",
-"status": "Success"
-},
-"ZPN_STATUS_AUTHENTICATED": {
-"errorType": "NA",
-"name": "Authenticated",
-"adminAction": "NA",
-"status": "Success"
-}
-},
-"zpn_ast_auth_log": {
-"ZPN_STATUS_AUTH_FAILED": {
-"errorType": "NA",
-"name": "Authentication failed",
-"adminAction": "NA",
-"status": "Error"
-},
-"ZPN_STATUS_DISCONNECTED": {
-"errorType": "NA",
-"name": "Disconnected",
-"adminAction": "NA",
-"status": "Success"
-},
-"ZPN_STATUS_AUTHENTICATED": {
-"errorType": "NA",
-"name": "Authenticated",
-"adminAction": "NA",
-"status": "Success"
-}
-},
-"zpn_trans_log": {
-"BRK_MT_SETUP_FAIL_BIND_TO_AST_LOCAL_OWNER": {
-"errorType": "InternalError",
-"name": "SE: Error in associating connection to App Connector",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_TERMINATED_IDLE_TIMEOUT": {
-"errorType": "ActionableError",
-"name": "SE: Timeout policy closed idle connection",
-"adminAction": "open a new connection to the application",
-"status": "Info"
-},
-"CLT_INVALID_DOMAIN": {
-"errorType": "InternalError",
-"name": "CLT: Invalid domain",
-"adminAction": "NA",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_HASH_TBL_FULL": {
-"errorType": "InternalError",
-"name": "AC: Connection database is full",
-"adminAction": "NA",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_CONN_PEER": {
-"errorType": "InternalError",
-"name": "AC: Error in creating Service Edge-server connection",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_REJECTED_BY_POLICY_APPROVAL": {
-"errorType": "ActionableError",
-"name": "SE: Application approval policy blocked access",
-"adminAction": "Update the approval policy to allow the user access in the time window.",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_AST_IN_PAUSE_STATE_FOR_UPGRADE": {
-"errorType": "InternalError",
-"name": "AC: App Connector in paused state for upgrade",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_ICMP_RATE_LIMIT_NUM_APP_EXCEEDED": {
-"errorType": "ActionableError",
-"name": "SE: Connection failed due to the number of ICMP requests with different domains exceeded",
-"adminAction": "If the request rate is expected or the problem persists, contact Zscaler Support to learn more.",
-"status": "Error"
-},
-"MT_CLOSED_DTLS_CONN_GONE_CLIENT_CLOSED": {
-"errorType": "NA",
-"name": "SE: Zscaler Client Connector DTLS session not present",
-"adminAction": "NA",
-"status": "Info"
-},
-"EXPTR_MT_TLS_SETUP_FAIL_VERSION_MISMATCH": {
-"errorType": "ActionableError",
-"name": "ZPA BA: TLS Wrong Version Number",
-"adminAction": "BA app need TLS 1.2 to be enabled on application server",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_RATE_LIMIT_LOOP_DETECTED": {
-"errorType": "ActionableError",
-"name": "SE: Connection failed due to Microtunnel loop",
-"adminAction": "Broker rejected the mtunnel request because it detected a potential mtunnel creation looping issue.",
-"status": "Error"
-},
-"MT_CLOSED_DTLS_CONN_GONE": {
-"errorType": "NA",
-"name": "SE: DTLS session not present",
-"adminAction": "NA",
-"status": "Info"
-},
-"CLT_INVALID_TAG": {
-"errorType": "InternalError",
-"name": "CLT: Invalid tag",
-"adminAction": "NA",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_NO_SYSTEM_FD": {
-"errorType": "InternalError",
-"name": "AC: File descriptors are exhausted",
-"adminAction": "NA",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_NO_PROCESS_FD": {
-"errorType": "InternalError",
-"name": "AC: File descriptors are exhausted for App Connector process",
-"adminAction": "NA",
-"status": "Error"
-},
-"BROKER_NOT_ENABLED": {
-"errorType": "InternalError",
-"name": "Client to Client is disabled for Public Service Edge",
-"adminAction": "NA",
-"status": "Error"
-},
-"ZPN_ERR_AUTH_SCOPE_INVALID": {
-"errorType": "NA",
-"name": "SE: User's Microtenant is invalid",
-"adminAction": "NA",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_AST_CFG_DISABLED": {
-"errorType": "ActionableError",
-"name": "AC: Disabled in Admin Portal",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_BROKER_REQUEST_ZVPN_NOT_FOUND": {
-"errorType": "ActionableError",
-"name": "SE: Cannot find ZIA Public Service Edge to service the request ",
-"adminAction": "No action required. If the problem persists, contact Zscaler Support to learn more.",
-"status": "Error"
-},
-"MT_CLOSED_TLS_CONN_GONE_MANUAL_DRAIN": {
-"errorType": "NA",
-"name": "SE: Connection closed by manual drain",
-"adminAction": "NA",
-"status": "Info"
-},
-"BRK_MT_SETUP_FAIL_TOO_MANY_FAILED_ATTEMPTS": {
-"errorType": "ActionableError",
-"name": "SE: Connection failed due to the reached limit of failed attempts",
-"adminAction": "Retry after the preset waiting period has elapsed. If the problem persists, contact Zscaler Support to learn more.",
-"status": "Error"
-},
-"BRK_MT_AUTH_NO_SAML_ASSERTION_IN_MSG": {
-"errorType": "ActionableError",
-"name": "SE: SAML assertion is absent",
-"adminAction": "Update IdP configuration",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_CTRL_BRK_CANNOT_FIND_CONNECTOR": {
-"errorType": "ActionableError",
-"name": "SE: Application access is not available, because broker cannot find the connector",
-"adminAction": "User requested application access is not available due to broker cannot find the connector",
-"status": "Error"
-},
-"INVALID_DOMAIN": {
-"errorType": "InternalError",
-"name": "AC: DNS resolution failed",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_TERMINATED_BRK_SWITCHED": {
-"errorType": "ActionableError",
-"name": "SE: Connection is terminated due to broker switch",
-"adminAction": "Connection is terminated due to broker switch. If the problem persists, contact Zscaler Support to learn more.",
-"status": "Error"
-},
-"BRK_MT_REJECT_HARD_DISABLED_EXTRANET": {
-"errorType": "ActionableError",
-"name": "SE: Cannot send M-Tunnel request due to the disabled Extranet",
-"adminAction": "Contact Zscaler Support to remove the hard disable feature flag for Extranet to continue sending Microtunnel requests.",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_OPEN_SERVER_CLOSE": {
-"errorType": "NA",
-"name": "AC: Connection between server and App Connector was closed",
-"adminAction": "NA",
-"status": "Error"
-},
-"ZPN_ERR_AUTH_SCOPE_NOT_ENABLED": {
-"errorType": "NA",
-"name": "SE: User's Microtenant is disabled",
-"adminAction": "NA",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_BIND_TO_AST_LOCAL_OWNER": {
-"errorType": "InternalError",
-"name": "AC: Error in local connection",
-"adminAction": "NA",
-"status": "Error"
-},
-"NO_CONNECTOR_AVAILABLE": {
-"errorType": "InternalError",
-"name": "CA: App Connector is not available",
-"adminAction": "NA",
-"status": "Error"
-},
-"ZPN_ERR_AUTH_SCOPE_NOT_ALLOWED": {
-"errorType": "NA",
-"name": "SE: User's Microtenant is disabled or does not belong to the Private Service Edge ",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_AUTH_SAML_CANNOT_ADD_ATTR_TO_HEAP": {
-"errorType": "InternalError",
-"name": "SE: Authentication failed due to insufficient memory",
-"adminAction": "NA",
-"status": "Error"
-},
-"EXPTR_MT_TLS_SETUP_FAIL_NOT_TRUSTED_CA": {
-"errorType": "ActionableError",
-"name": "ZPA BA: CA Was Not Trusted",
-"adminAction": "Use a cert with a trusted CA or change settings to not require it",
-"status": "Error"
-},
-"AST_MT_SETUP_TIMEOUT_NO_ACK_TO_BIND": {
-"errorType": "InternalError",
-"name": "AC: Service Edge not responding to connection request from App Connector",
-"adminAction": "NA",
-"status": "Error"
-},
-"MULTIPLE_CLIENT_REGISTRATIONS_FOR_DOMAIN": {
-"errorType": "ActionableError",
-"name": "CLT: Multiple clients registered with the same domain",
-"adminAction": "Try again later. Ensure that no two clients are registered with the same domain. If the problem persists, contact Zscaler Support.",
-"status": "Error"
-},
-"CLT_PORT_UNREACHABLE": {
-"errorType": "InternalError",
-"name": "CLT: Port Unreachable",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_CLOSED_FROM_ASSISTANT": {
-"errorType": "NA",
-"name": "SE: Connection closed by App Connector",
-"adminAction": "NA",
-"status": "Success"
-},
-"C2C_CLIENT_CONN_EXPIRED": {
-"errorType": "InternalError",
-"name": "SE: Connection expired",
-"adminAction": "NA",
-"status": "Error"
-},
-"ZPN_ERR_EXTRANET_NO_TUNNEL_AVAILABLE": {
-"errorType": "ActionableError",
-"name": "CA: Cannot find tunnels for ZPA Public Service Edge",
-"adminAction": "Verify and validate tunnel information.",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_BIND_TO_CLIENT_LOCAL_OWNER": {
-"errorType": "InternalError",
-"name": "SE: Error in associating connection to Client Connector",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_AUTH_SAML_CANNOT_ADD_ATTR_TO_HASH": {
-"errorType": "InternalError",
-"name": "SE: Authentication failed due to insufficient resources",
-"adminAction": "NA",
-"status": "Error"
-},
-"MT_CLOSED_TLS_CONN_GONE_UPGRADE": {
-"errorType": "InternalError",
-"name": "SE: Connection terminated due to upgrade",
-"adminAction": "NA",
-"status": "Info"
-},
-"ZPN_ERR_AUTH_SCOPE_NOT_CONFIGURED": {
-"errorType": "NA",
-"name": "SE: User's Microtenant is not configured due to internal issue",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_REPEATED_DISPATCH": {
-"errorType": "ActionableError",
-"name": "SE: Exceeded limit of connection request attempts",
-"adminAction": "If the error persists, contact Zscaler Support.",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_OPEN_SERVER_ERROR": {
-"errorType": "InternalError",
-"name": "AC: Error connecting to server",
-"adminAction": "NA",
-"status": "Error"
-},
-"MT_CLOSED_TERMINATED": {
-"errorType": "NA",
-"name": "SE: Connection closed successfully",
-"adminAction": "NA",
-"status": "Success"
-},
-"DSP_MT_SETUP_FAIL_DISCOVERY_TIMEOUT": {
-"errorType": "ActionableError",
-"name": "CA: App Connector health information request timed out",
-"adminAction": "Ensure that the App Connector can reach the ZPA Public Service Edge or ZPA Private Service Edge.",
-"status": "Error"
-},
-"ZPN_ERR_AUTH_SCOPE_NOT_FOUND": {
-"errorType": "NA",
-"name": "SE: User's Microtenant does not exist",
-"adminAction": "NA",
-"status": "Error"
-},
-"CUSTOMER_NOT_ENABLED": {
-"errorType": "InternalError",
-"name": "Client to Client is disabled for current customer",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_CONN_UPGRADE_REQUEST_FAILED": {
-"errorType": "ActionableError",
-"name": "SE: Connection upgrade request is failed",
-"adminAction": "Connection upgrade request is failed. If the problem persists, contact Zscaler Support to learn more.",
-"status": "Error"
-},
-"C2C_MTUNNEL_FAILED_FORWARD": {
-"errorType": "InternalError",
-"name": "SE: Connection failed to the ZPA Private Service Edge",
-"adminAction": "NA",
-"status": "Error"
-},
-"EXPTR_MT_TLS_SETUP_FAIL_CERT_CHAIN_ISSUE": {
-"errorType": "ActionableError",
-"name": "ZPA BA: Cert Chaining Issue",
-"adminAction": "Please update the cert with a properly configured chain",
-"status": "Error"
-},
-"MT_CLOSED_DTLS_CONN_GONE_AST_CLOSED": {
-"errorType": "NA",
-"name": "SE: DTLS connection closed by app connector",
-"adminAction": "NA",
-"status": "Info"
-},
-"BRK_MT_SETUP_FAIL_WEBPROBE_HTTPS_DISABLED": {
-"errorType": "ActionableError",
-"name": "AC: Disabled Web probe",
-"adminAction": "Enable the Web probe.",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_RATE_LIMIT_REACHED": {
-"errorType": "ActionableError",
-"name": "ZPA PRA: Application request failed due to an exceeded rate limit",
-"adminAction": "Ask the user to request the application again, after waiting for two seconds. If the error persists, contact Zscaler Support.",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_RATE_LIMIT_NUM_APP_EXCEEDED": {
-"errorType": "ActionableError",
-"name": "SE: Connection failed due to the number of application domains exceeded",
-"adminAction": "Broker rejected the mtunnel request because it exceeded the set rate limit for different domains.",
-"status": "Error"
-},
-"CLT_WRONG_PORT": {
-"errorType": "InternalError",
-"name": "CLT: Wrong port",
-"adminAction": "NA",
-"status": "Error"
-},
-"ZIA_MT_BLOCKED_BY_SYSTEM_ERROR": {
-"errorType": "ActionableError",
-"name": "SE: Blocked by ZIA Inspection due to system error",
-"adminAction": "NA",
-"status": "Error"
-},
-"AST_MT_SETUP_TIMEOUT_CANNOT_CONN_TO_SERVER": {
-"errorType": "ActionableError",
-"name": "AC: Connection request to server timed out",
-"adminAction": "Check connectivity to server",
-"status": "Error"
-},
-"ZIA_MT_BLOCKED_BY_INSPECTION": {
-"errorType": "ActionableError",
-"name": "SE: Blocked by ZIA Inspection",
-"adminAction": "NA",
-"status": "Error"
-},
-"MT_CLOSED_TLS_CONN_GONE_SCIM_USER_DISABLE": {
-"errorType": "InternalError",
-"name": "SE: User disabled via SCIM",
-"adminAction": "NA",
-"status": "Info"
-},
-"MT_CLOSED_TLS_CONN_GONE_CLIENT_CLOSED": {
-"errorType": "InternalError",
-"name": "SE: Client Connector TLS session not present",
-"adminAction": "NA",
-"status": "Info"
-},
-"BRK_MT_SETUP_FAIL_NO_POLICY_FOUND": {
-"errorType": "ActionableError",
-"name": "SE: Policy is not configured for access",
-"adminAction": "Update policy to allow user",
-"status": "PolicyBlock"
-},
-"BRK_MT_AUTH_SAML_FINGER_PRINT_FAIL": {
-"errorType": "ActionableError",
-"name": "SE: Failed to verify the fingerprint of SAML response",
-"adminAction": "Update IdP configuration",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_NO_EPHEMERAL_PORT": {
-"errorType": "InternalError",
-"name": "AC: Source ports are exhausted",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_CONN_UPGRADE_REQUEST_FORBIDDEN": {
-"errorType": "ActionableError",
-"name": "SE: Connection upgrade request is forbidden",
-"adminAction": "Connection upgrade request is forbidden. If the problem persists, contact Zscaler Support to learn more.",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_OPEN_SERVER_CONN": {
-"errorType": "ActionableError",
-"name": "AC: Cannot open connection to server",
-"adminAction": "Check connectivity to server",
-"status": "Error"
-},
-"CLT_PROBE_FAILED": {
-"errorType": "InternalError",
-"name": "CLT: Probe failed",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_REJECT_EXTRANET_CLIENT_NOT_ENABLED": {
-"errorType": "NA",
-"name": "SE: Cannot send Microtunnel request as Extranet client is disabled for tenant",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_REJECTED_BY_POLICY": {
-"errorType": "ActionableError",
-"name": "SE: Application policy blocked access",
-"adminAction": "Update policy to allow user",
-"status": "PolicyBlock"
-},
-"AST_MT_SETUP_ERR_APP_NOT_FOUND": {
-"errorType": "ActionableError",
-"name": "AC: Application segment not configured",
-"adminAction": "Check App availability",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_OPEN_BROKER_CONN": {
-"errorType": "ActionableError",
-"name": "AC: Cannot open connection to Service Edge",
-"adminAction": "Check connectivity to broker",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_ICMP_RATE_LIMIT_EXCEEDED": {
-"errorType": "ActionableError",
-"name": "SE: Connection failed due to rate limiting for ICMP requests",
-"adminAction": "If the request rate is expected or the problem persists, contact Zscaler Support to learn more.",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_OPEN_SERVER_TIMEOUT": {
-"errorType": "InternalError",
-"name": "App Connector timed out while setting up a data connection to a specific server.",
-"adminAction": "NA",
-"status": "Error"
-},
-"ZPN_ERR_AUTH_SCOPE_NOT_CREATED": {
-"errorType": "NA",
-"name": "SE: User's Microtenants are not configured",
-"adminAction": "NA",
-"status": "Error"
-},
-"C2C_MTUNNEL_BAD_STATE": {
-"errorType": "InternalError",
-"name": "SE: Connection is in a bad state",
-"adminAction": "NA",
-"status": "Error"
-},
-"CLT_DUPLICATE_TAG": {
-"errorType": "InternalError",
-"name": "CLT: Duplicate tag",
-"adminAction": "NA",
-"status": "Error"
-},
-"AST_MT_SETUP_TIMEOUT": {
-"errorType": "InternalError",
-"name": "AC: Connection request timed out",
-"adminAction": "NA",
-"status": "Error"
-},
-"CLT_DOUBLEENCRYPT_NOT_SUPPORTED": {
-"errorType": "InternalError",
-"name": "CLT: Double Encryption not supported",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_CANNOT_SEND_MT_COMPLETE": {
-"errorType": "InternalError",
-"name": "SE: Cannot complete data connection setup",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_BIND_RECV_IN_BAD_STATE": {
-"errorType": "InternalError",
-"name": "SE: Unexpected data connection request",
-"adminAction": "NA",
-"status": "Error"
-},
-"APP_NOT_AVAILABLE": {
-"errorType": "InternalError",
-"name": "CA: Application is not available",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_CLOSED_ZIA_CONN_GONE_CLOSED": {
-"errorType": "ActionableError",
-"name": "SE: Connection to ZIA is closed",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_AUTH_SAML_NO_USER_ID": {
-"errorType": "ActionableError",
-"name": "SE: User information missing in SAML response",
-"adminAction": "Update IdP configuration",
-"status": "Error"
-},
-"AST_MT_SETUP_TIMEOUT_CANNOT_CONN_TO_BROKER": {
-"errorType": "ActionableError",
-"name": "AC: Connection request to Service Edge timed out",
-"adminAction": "Check connectivity to broker",
-"status": "Error"
-},
-"DSP_MT_SETUP_FAIL_MISSING_HEALTH": {
-"errorType": "ActionableError",
-"name": "CA: Missing information for continuous health reporting",
-"adminAction": "Ensure that the App Connector can reach the ZPA Public Service Edge or ZPA Private Service Edge.",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_DUP_MT_ID": {
-"errorType": "InternalError",
-"name": "AC: Duplicate connection tag ID",
-"adminAction": "NA",
-"status": "Error"
-},
-"AST_MT_TERMINATED": {
-"errorType": "NA",
-"name": "AC: Connection closed successfully",
-"adminAction": "NA",
-"status": "Success"
-},
-"AST_MT_SETUP_ERR_BIND_GLOBAL_OWNER": {
-"errorType": "InternalError",
-"name": "AC: Error in non local connection",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_CLOSED_FROM_CLIENT": {
-"errorType": "NA",
-"name": "SE: Connection closed by Client Connector",
-"adminAction": "NA",
-"status": "Success"
-},
-"BRK_MT_TERMINATED_APPROVAL_TIMEOUT": {
-"errorType": "ActionableError",
-"name": "SE: Just-in-Time Approval timed out",
-"adminAction": "Ask the user to access the application in the approved time window. Update the approvals for the user.",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_BIND_ACK": {
-"errorType": "InternalError",
-"name": "AC: Error processing response from Service Edge",
-"adminAction": "NA",
-"status": "Error"
-},
-"CLT_CONN_FAILED": {
-"errorType": "InternalError",
-"name": "CLT: Connection failed",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_ACCESS_DENIED": {
-"errorType": "InternalError",
-"name": "SE: ICMP access disabled",
-"adminAction": "NA",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_INIT_FOHH_MCONN": {
-"errorType": "InternalError",
-"name": "AC: Cannot setup connection to Service Edge",
-"adminAction": "NA",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_MEM_LIMIT_REACHED": {
-"errorType": "ActionableError",
-"name": "AC: Memory Limit Exceeded for PRA Connection",
-"adminAction": "Add memory to the App connector or add additional App Connectors. Contact Zscaler Support to learn more.",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_DUPLICATE_TAG_ID": {
-"errorType": "InternalError",
-"name": "SE: Duplicate connection tag ID",
-"adminAction": "NA",
-"status": "Error"
-},
-"ZPN_ERR_EXTRANET_NO_LOCATIONS_ASSOCIATED": {
-"errorType": "ActionableError",
-"name": "CA: Missing locations",
-"adminAction": "Select a valid location for the associated application.",
-"status": "Error"
-},
-"BRK_MT_AUTH_SAML_FAILURE": {
-"errorType": "ActionableError",
-"name": "SE: Authentication unsuccessful",
-"adminAction": "NA",
-"status": "Error"
-},
-"MT_CLOSED_TLS_CONN_GONE": {
-"errorType": "InternalError",
-"name": "SE: TLS session not present",
-"adminAction": "NA",
-"status": "Info"
-},
-"AST_MT_SETUP_ERR_PRA_UNAVAILABLE": {
-"errorType": "InternalError",
-"name": "AC: Connector cannot establish PRA m_tunnel",
-"adminAction": "Check if pra capability is enabled on the app-connector group",
-"status": "Error"
-},
-"C2C_MTUNNEL_NOT_FOUND": {
-"errorType": "InternalError",
-"name": "SE: Connection not found",
-"adminAction": "NA",
-"status": "Error"
-},
-"MT_CLOSED_INTERNAL_ERROR": {
-"errorType": "InternalError",
-"name": "SE: Internal error",
-"adminAction": "NA",
-"status": "Error"
-},
-"DSP_MT_SETUP_FAIL_CANNOT_SEND_TO_BROKER": {
-"errorType": "InternalError",
-"name": "CA: Error communicating with Service Edge",
-"adminAction": "NA",
-"status": "Error"
-},
-"ZPN_AUTH_ERR_BC_GET_FAILED": {
-"errorType": "NA",
-"name": "SE: Failed to get Branch Connector details",
-"adminAction": "NA",
-"status": "Error"
-},
-"CLT_READ_FAILED": {
-"errorType": "InternalError",
-"name": "CLT: Local socket read failed",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_CANNOT_SEND_TO_DISPATCHER": {
-"errorType": "InternalError",
-"name": "SE: Error communicating with CA",
-"adminAction": "NA",
-"status": "Error"
-},
-"OPEN_OR_ACTIVE_CONNECTION": {
-"errorType": "NA",
-"name": "SE: Request was successful",
-"adminAction": "NA",
-"status": "Info"
-},
-"AST_MT_SETUP_ERR_BROKER_BIND_FAIL": {
-"errorType": "InternalError",
-"name": "AC: Error in data connection to Service Edge",
-"adminAction": "NA",
-"status": "Error"
-},
-"EAS_MT_PARTNER_TO_PARTNER_NOT_SUPPORTED": {
-"errorType": "NA",
-"name": "SE: Extranet client cannot access Extranet application",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_RATE_LIMIT_EXCEEDED": {
-"errorType": "ActionableError",
-"name": "SE: Connection failed due to rate limiting",
-"adminAction": "Broker rejected the mtunnel request because it exceeded the set rate limit",
-"status": "Error"
-},
-"BRK_MT_REJECT_MAX_WTAG_EXCEEDED": {
-"errorType": "ActionableError",
-"name": "SE: Maximum workload groups reached",
-"adminAction": "Reduce the number of workload groups.",
-"status": "Error"
-},
-"CLT_INVALID_CLIENT": {
-"errorType": "InternalError",
-"name": "CLT: Invalid client",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_APP_NOT_FOUND": {
-"errorType": "ActionableError",
-"name": "SE: Application not configured",
-"adminAction": "Check App configuration",
-"status": "Error"
-},
-"C2C_NOT_AVAILABLE": {
-"errorType": "ActionableError",
-"name": "SE: Remote assistance connection unavailable",
-"adminAction": "The remote connection is not available.To learn more, contact Zscaler Support.",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_MAX_SESSIONS_REACHED": {
-"errorType": "ActionableError",
-"name": "AC: Maximum PRA Session Limit Reached",
-"adminAction": "Add cores and memory to the App Connector or add additional App Connectors. Contact Zscaler Support to learn more.",
-"status": "Error"
-},
-"BRK_MT_AUTH_TWO_SAML_ASSERTION_IN_MSG": {
-"errorType": "ActionableError",
-"name": "SE: SAML assertion is too large",
-"adminAction": "Update IdP configuration",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_CPU_LIMIT_REACHED": {
-"errorType": "ActionableError",
-"name": "AC: CPU Limit Exceeded for PRA Connection",
-"adminAction": "Add cores to the App Connector or add additional App Connectors. Contact Zscaler Support to learn more.",
-"status": "Error"
-},
-"BRK_MT_TERMINATED": {
-"errorType": "NA",
-"name": "SE: Connection closed by Service Edge",
-"adminAction": "NA",
-"status": "Success"
-},
-"AST_MT_SETUP_ERR_NO_DNS_TO_SERVER": {
-"errorType": "ActionableError",
-"name": "AC: DNS resolution failed for unmonitored app",
-"adminAction": "User requested application access is not available due to the connector not able to resolve DNS. If the error persists, contact Zscaler Support.",
-"status": "Error"
-},
-"BRK_MT_BROKER_REQUEST_FAIL_SEND_TO_ZVPN": {
-"errorType": "ActionableError",
-"name": "SE: Connection failed to forward ZPA Public Service Edge request to ZIA Public Service Edge",
-"adminAction": "No action required. If the problem persists, contact Zscaler Support to learn more.",
-"status": "Error"
-},
-"CLT_PROTOCOL_NOT_SUPPORTED": {
-"errorType": "InternalError",
-"name": "CLT: Protocol not supported",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_AUTH_ALREADY_FAILED": {
-"errorType": "ActionableError",
-"name": "SE: Multiple authentication failures",
-"adminAction": "Ask user to reauthenticate",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_CONNECTOR_GROUPS_MISSING": {
-"errorType": "ActionableError",
-"name": "SE: App Connector group not configured",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_SCIM_INACTIVE": {
-"errorType": "ActionableError",
-"name": "SE: Application access blocked because user was not active with SCIM",
-"adminAction": "Ask admin to sync user accounts via SCIM to activate users",
-"status": "Error"
-},
-"BRK_MT_SETUP_FAIL_SAML_EXPIRED": {
-"errorType": "ActionableError",
-"name": "SE: Timeout policy blocked access",
-"adminAction": "Reauthenticate",
-"status": "reauthBlock"
-},
-"MT_CLOSED_TLS_CONN_GONE_AST_CLOSED": {
-"errorType": "InternalError",
-"name": "SE: App Connector TLS session not present",
-"adminAction": "NA",
-"status": "Info"
-},
-"EXPTR_MT_TLS_SETUP_FAIL_PEER": {
-"errorType": "InternalError",
-"name": "ZPA BA: TLS setup failed with peer",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_REJECT_EXTRANET_NOT_ENABLED": {
-"errorType": "ActionableError",
-"name": "SE: Cannot send Microtunnel request for Extranet application as Extranet is disabled",
-"adminAction": "Contact Zscaler Support to enable Extranet feature for the customer to continue sending Microtunnel requests.",
-"status": "Error"
-},
-"BRK_MT_AUTH_SAML_DECODE_FAIL": {
-"errorType": "InternalError",
-"adminAction": "NA",
-"status": "Error"
-},
-"AST_MT_SETUP_ERR_BRK_HASH_TBL_FULL": {
-"errorType": "InternalError",
-"name": "SE: Failed to process SAML response",
-"adminAction": "NA",
-"status": "Error"
-},
-"APP_NOT_REACHABLE": {
-"errorType": "InternalError",
-"name": "CA: Application is not reachable",
-"adminAction": "NA",
-"status": "Error"
-},
-"BRK_MT_ZVPN_ERROR": {
-"errorType": "ActionableError",
-"name": "SE: Cannot send Microtunnel request",
-"adminAction": "No action required. If the problem persists, contact Zscaler Support to learn more.",
-"status": "Error"
-},
-"BRK_MT_SETUP_TIMEOUT": {
-"errorType": "InternalError",
-"name": "SE: Connection request timed out",
-"adminAction": "NA",
-"status": "Error"
-},
-"ZPN_ERR_SCIM_INACTIVE": {
-"errorType": "InternalError",
-"name": "SE: User termination request received from SCIM",
-"adminAction": "NA",
-"status": "Info"
-}
-},
-"zpn_sys_auth_log": {
-"ZPN_STATUS_AUTH_FAILED": {
-"errorType": "NA",
-"name": "Authentication failed",
-"adminAction": "NA",
-"status": "Error"
-},
-"ZPN_STATUS_DISCONNECTED": {
-"errorType": "NA",
-"name": "Disconnected",
-"adminAction": "NA",
-"status": "Success"
-},
-"ZPN_STATUS_AUTHENTICATED": {
-"errorType": "NA",
-"name": "Authenticated",
-"adminAction": "NA",
-"status": "Success"
-}
-}
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-### Getting Details of All LSS Log Formats
-
-To get details of all LSS log formats:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}lssConfig/logType/formats`.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v2/admin/customers/72057594037927936/lssConfig/logType/formats`.
-
-- View an example response.
-
-```
-{
-"zpn_smb_inspection_log":{
-"tsv":"%s{LogTimestamp:time} SMB Inspection Logs zpa-lss: \\t%s{Customer}\\t%s{ConnectionID}\\t%s{UserID}\\t%d{AssistantID}\\t%s{Domain} \\t%d{ServerPort}\\t%s{Transport}\\t%s{InspectionProtocolConfig}\\t%s{TrafficClassfication}\\t%s{ProtocolClassification}\\t%s{ProtocolInspectionError}\\t%s{ProtocolVersion}\\t%s{ProtocolActivityType}\\t%d{SMBSessionControlRequests}\\t%d{SMBFileOperationRequests}\\t%d{SMBGeneralMessageRequests}\\t%d{SMBRPC}\\t%d{SMBEnumeration}\\t%d{SMBSessionEnumeration}\\t%d{SMBUserListEnum}\\t%d{Application}\\t%d{ApplicationGroup}\\t%d{InspectionPolicy}\\t%d{InspectionProfile}\\t%d{ParanoiaLevel}\\t%d{InspectionControlsHitCount}\\t%d{ProcessingTime}\\t%d{RequestProcessingTime}\\t%d{ResponseProcessingTime}\\t%d{TotalBytesProcessed}\\t%d{RequestBytes}\\t%d{ResponseBytes}\\t%d{DoubleEncryption}\\t%s(,){InspectionControlArray}\\t%s(,){ControlTypeArray}\\t%s(,){InspectionControlCategories}\\t%s(,){Actions}\\t%s(,){SeveritiesArray}\\t%s(,){DescriptiveExplanationsArray}\\n",
-"csv":"%s{LogTimestamp:time} SMB Inspection Logs zpa-lss: ,%s{Customer},%s{ConnectionID},%s{UserID},%d{AssistantID},%s{Domain},%d{ServerPort},%s{Transport},%s{InspectionProtocolConfig},%s{TrafficClassfication},%s{ProtocolClassification},%s{ProtocolInspectionError},%s{ProtocolVersion},%s{ProtocolActivityType},%d{SMBSessionControlRequests},%d{SMBFileOperationRequests},%d{SMBGeneralMessageRequests},%d{SMBRPC},%d{SMBEnumeration},%d{SMBSessionEnumeration},%d{SMBUserListEnum},%d{Application},%d{ApplicationGroup},%d{InspectionPolicy},%d{InspectionProfile},%d{ParanoiaLevel},%d{InspectionControlsHitCount},%d{ProcessingTime},%d{RequestProcessingTime},%d{ResponseProcessingTime},%d{TotalBytesProcessed},%d{RequestBytes},%d{ResponseBytes},%d{DoubleEncryption},%s(,){InspectionControlArray},%s(,){ControlTypeArray},%s(,){InspectionControlCategories},%s(,){Actions},%s(,){SeveritiesArray},%s(,){DescriptiveExplanationsArray}\\n",
-"json":"{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"ConnectionID\": %j{ConnectionID},\"UserID\": %j{UserID},\"AssistantID\": %j{AssistantID},\"Domain\": %j{Domain},\"ServerPort\": %d{ServerPort},\"Transport\": %j{Transport},\"InspectionProtocolConfig\": %j{InspectionProtocolConfig},\"TrafficClassfication\": %j{TrafficClassfication},\"ProtocolClassification\": %j{ProtocolClassification},\"ProtocolInspectionError\": %j{ProtocolInspectionError},\"ProtocolVersion\": %j{ProtocolVersion},\"ProtocolActivityType\": %j{ProtocolActivityType},\"SMBSessionControlRequests\": %d{SMBSessionControlRequests},\"SMBFileOperationRequests\": %d{SMBFileOperationRequests},\"SMBGeneralMessageRequests\": %d{SMBGeneralMessageRequests},\"SMBRPC\": %d{SMBRPC},\"SMBEnumeration\": %d{SMBEnumeration},\"SMBSessionEnumeration\": %d{SMBSessionEnumeration},\"SMBUserListEnum\": %d{SMBUserListEnum},\"Application\": %d{Application},\"ApplicationGroup\": %j{ApplicationGroup},\"InspectionPolicy\": %d{InspectionPolicy},\"InspectionProfile\": %d{InspectionProfile},\"ParanoiaLevel\": %j{ParanoiaLevel},\"InspectionControlsHitCount\": %d{InspectionControlsHitCount},\"ProcessingTime\": %d{ProcessingTime},\"RequestProcessingTime\": %d{RequestProcessingTime},\"ResponseProcessingTime\": %d{ResponseProcessingTime},\"TotalBytesProcessed\": %d{TotalBytesProcessed},\"RequestBytes\": %d{RequestBytes},\"ResponseBytes\": %d{ResponseBytes},\"DoubleEncryption\": %d{DoubleEncryption},\"InspectionControls\": [%j(,){InspectionControlArray}],\"InspectionControlTypes\": [%j(,){ControlTypeArray}],\"InspectionControlCategories\": [%j(,){InspectionControlCategories}],\"Actions\": [%j(,){Actions}],\"Severities\": [%j(,){SeveritiesArray}],\"Descriptions\": [%j(,){DescriptiveExplanationsArray}]}\\n"
-},
-"zpn_ast_comprehensive_stats":{
-"tsv":"%s{LogTimestamp:time} Connector Metric zpa-lss: \\t%s{Connector}\\t%s{CPUUtilization}\\t%s{SystemMemoryUtilization}\\t%s{ProcessMemoryUtilization}\\t%s{AppCount}\\t%s{ServiceCount}\\t%s{TargetCount}\\t%s{AliveTargetCount}\\t%s{ActiveConnectionsToPublicSE}\\t%s{DisconnectedConnectionsToPublicSE}\\t%s{ActiveConnectionsToPrivateSE}\\t%s{DisconnectedConnectionsToPrivateSE}\\t%s{TransmittedBytesToPublicSE}\\t%s{ReceivedBytesFromPublicSE}\\t%s{TransmittedBytesToPrivateSE}\\t%s{ReceivedBytesFromPrivateSE}\\t%s{AppConnectionsCreated}\\t%s{AppConnectionsCleared}\\t%s{AppConnectionsActive}\\t%s{UsedTCPPortsIPv4}\\t%s{UsedUDPPortsIPv4}\\t%s{UsedTCPPortsIPv6}\\t%s{UsedUDPPortsIPv6}\\t%s{AvailablePorts}\\t%s{SystemMaximumFileDescriptors}\\t%s{SystemUsedFileDescriptors}\\t%s{ProcessMaximumFileDescriptors}\\t%s{ProcessUsedFileDescriptors}\\t%s{AvailableDiskBytes}\\t%s{MicroTenantID}\\n",
-"csv":"%s{LogTimestamp:time} Connector Metric zpa-lss: ,%s{Connector},%s{CPUUtilization},%s{SystemMemoryUtilization},%s{ProcessMemoryUtilization},%s{AppCount},%s{ServiceCount},%s{TargetCount},%s{AliveTargetCount},%s{ActiveConnectionsToPublicSE},%s{DisconnectedConnectionsToPublicSE},%s{ActiveConnectionsToPrivateSE},%s{DisconnectedConnectionsToPrivateSE},%s{TransmittedBytesToPublicSE},%s{ReceivedBytesFromPublicSE},%s{TransmittedBytesToPrivateSE},%s{ReceivedBytesFromPrivateSE},%s{AppConnectionsCreated},%s{AppConnectionsCleared},%s{AppConnectionsActive},%s{UsedTCPPortsIPv4},%s{UsedUDPPortsIPv4},%s{UsedTCPPortsIPv6},%s{UsedUDPPortsIPv6},%s{AvailablePorts},%s{SystemMaximumFileDescriptors},%s{SystemUsedFileDescriptors},%s{ProcessMaximumFileDescriptors},%s{ProcessUsedFileDescriptors},%s{AvailableDiskBytes},%s{MicroTenantID}\\n",
-"json":"{\"LogTimestamp\":%j{LogTimestamp:time},\"Connector\":%j{Connector},\"CPUUtilization\":%j{CPUUtilization},\"SystemMemoryUtilization\":%j{SystemMemoryUtilization},\"ProcessMemoryUtilization\":%j{ProcessMemoryUtilization},\"AppCount\":%j{AppCount},\"ServiceCount\":%j{ServiceCount},\"TargetCount\":%j{TargetCount},\"AliveTargetCount\":%j{AliveTargetCount},\"ActiveConnectionsToPublicSE\":%j{ActiveConnectionsToPublicSE},\"DisconnectedConnectionsToPublicSE\":%j{DisconnectedConnectionsToPublicSE},\"ActiveConnectionsToPrivateSE\":%j{ActiveConnectionsToPrivateSE},\"DisconnectedConnectionsToPrivateSE\":%j{DisconnectedConnectionsToPrivateSE},\"TransmittedBytesToPublicSE\":%j{TransmittedBytesToPublicSE},\"ReceivedBytesFromPublicSE\":%j{ReceivedBytesFromPublicSE},\"TransmittedBytesToPrivateSE\":%j{TransmittedBytesToPrivateSE},\"ReceivedBytesFromPrivateSE\":%j{ReceivedBytesFromPrivateSE},\"AppConnectionsCreated\":%j{AppConnectionsCreated},\"AppConnectionsCleared\":%j{AppConnectionsCleared},\"AppConnectionsActive\":%j{AppConnectionsActive},\"UsedTCPPortsIPv4\":%j{UsedTCPPortsIPv4},\"UsedUDPPortsIPv4\":%j{UsedUDPPortsIPv4},\"UsedTCPPortsIPv6\":%j{UsedTCPPortsIPv6},\"UsedUDPPortsIPv6\":%j{UsedUDPPortsIPv6},\"AvailablePorts\":%j{AvailablePorts},\"SystemMaximumFileDescriptors\":%j{SystemMaximumFileDescriptors},\"SystemUsedFileDescriptors\":%j{SystemUsedFileDescriptors},\"ProcessMaximumFileDescriptors\":%j{ProcessMaximumFileDescriptors},\"ProcessUsedFileDescriptors\":%j{ProcessUsedFileDescriptors},\"AvailableDiskBytes\":%j{AvailableDiskBytes},\"MicroTenantID\": %j{MicroTenantID}}\\n"
-},
-"zpn_auth_log_1id":{
-"tsv":"%s{LogTimestamp:time} User Status zpa-lss: \\t%s{Customer}\\t%s{Username}\\t%s{SessionID}\\t%s{SessionStatus}\\t%s{Version}\\t%s{ZEN}\\t%s{CertificateCN}\\t%s{PrivateIP}\\t%s{PublicIP}\\t%f{Latitude}\\t%f{Longitude}\\t%s{CountryCode}\\t%s{TimestampAuthentication:iso8601}\\t%s{TimestampUnAuthentication:iso8601}\\t%d{TotalBytesRx}\\t%d{TotalBytesTx}\\t%s{Idp}\\t%s{Hostname}\\t%s{Platform}\\t%s{ClientType}\\t%s(,){TrustedNetworks}\\t%s(,){TrustedNetworksNames}\\t%s(,){PosturesHit}\\t%s(,){PosturesMiss}\\t%f{ZENLatitude}\\t%f{ZENLongitude}\\t%s{ZENCountryCode}\\t%s{fqdn_registered}\\t%s{fqdn_register_error}\\t%s{City}\\t%s{MicroTenantID}\\n",
-"csv":"%s{LogTimestamp:time} User Status zpa-lss: ,%s{Customer},%s{Username},%s{SessionID},%s{SessionStatus},%s{Version},%s{ZEN},%s{CertificateCN},%s{PrivateIP},%s{PublicIP},%f{Latitude},%f{Longitude},%s{CountryCode},%s{TimestampAuthentication:iso8601},%s{TimestampUnAuthentication:iso8601},%d{TotalBytesRx},%d{TotalBytesTx},%s{Idp},%s{Hostname},%s{Platform},%s{ClientType},%s(,){TrustedNetworks},%s(,){TrustedNetworksNames}%s(,){PosturesHit},%s(,){PosturesMiss},%f{ZENLatitude},%f{ZENLongitude},%s{ZENCountryCode},%s{fqdn_registered},%s{fqdn_register_error},%s{City},%s{MicroTenantID}\\n",
-"json":"{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"Username\": %j{Username},\"SessionID\": %j{SessionID},\"SessionStatus\": %j{SessionStatus},\"Version\": %j{Version},\"ZEN\": %j{ZEN},\"CertificateCN\": %j{CertificateCN},\"PrivateIP\": %j{PrivateIP},\"PublicIP\": %j{PublicIP},\"Latitude\": %f{Latitude},\"Longitude\": %f{Longitude},\"CountryCode\": %j{CountryCode},\"TimestampAuthentication\": %j{TimestampAuthentication:iso8601},\"TimestampUnAuthentication\": %j{TimestampUnAuthentication:iso8601},\"TotalBytesRx\": %d{TotalBytesRx},\"TotalBytesTx\": %d{TotalBytesTx},\"Idp\": %j{Idp},\"Hostname\": %j{Hostname},\"Platform\": %j{Platform},\"ClientType\": %j{ClientType},\"TrustedNetworks\": [%j(,){TrustedNetworks}],\"TrustedNetworksNames\": [%j(,){TrustedNetworksNames}],\"PosturesHit\": [%j(,){PosturesHit}],\"PosturesMiss\": [%j(,){PosturesMiss}],\"ZENLatitude\": %f{ZENLatitude},\"ZENLongitude\": %f{ZENLongitude},\"ZENCountryCode\": %j{ZENCountryCode},\"FQDNRegistered\": %j{fqdn_registered},\"FQDNRegisteredError\": %j{fqdn_register_error},\"City\": %j{City},\"MicroTenantID\": %j{MicroTenantID}}\\n"
-},
-"zpn_audit_log":{
-"tsv":"Audit zpa-lss: \t%s{modifiedTime:iso8601}\t%s{creationTime:iso8601}\t%s{modifiedBy}\t%s{requestId}\t%s{sessionId}\t%s{auditOldValue}\t%s{auditNewValue}\t%s{auditOperationType}\t%s{objectType}\t%s{objectName}\t%d{objectId}\t%d{customerId}\t%s{modifiedByUser}\t%d{clientAuditUpdate}\\n",
-"csv":"Audit zpa-lss: ,%s{modifiedTime:iso8601},%s{creationTime:iso8601},%d{modifiedBy},%s{requestId},%s{sessionId},%s{auditOldValue},%s{auditNewValue},%s{auditOperationType},%s{objectType},%s{objectName},%d{objectId},%d{customerId},%s{modifiedByUser},%d{clientAuditUpdate}\\n",
-"json":"{\"ModifiedTime\":%j{modifiedTime:iso8601},\"CreationTime\":%j{creationTime:iso8601},\"ModifiedBy\":%d{modifiedBy},\"RequestID\":%j{requestId},\"SessionID\":%j{sessionId},\"AuditOldValue\":%j{auditOldValue},\"AuditNewValue\":%j{auditNewValue},\"AuditOperationType\":%j{auditOperationType},\"ObjectType\":%j{objectType},\"ObjectName\":%j{objectName},\"ObjectID\":%d{objectId},\"CustomerID\":%d{customerId},\"User\":%j{modifiedByUser},\"ClientAuditUpdate\":%d{clientAuditUpdate}}\\n"
-},
-"zpn_trans_log":{
-"tsv":"%s{LogTimestamp:time} User Activity zpa-lss: \\t%s{Customer}\\t%s{SessionID}\\t%s{ConnectionID}\\t%s{InternalReason}\\t%s{ConnectionStatus}\\t%d{IPProtocol}\\t%d{DoubleEncryption}\\t%s{Username}\\t%d{ServicePort}\\t%s{ClientPublicIP}\\t%s{ClientPrivateIP}\\t%f{ClientLatitude}\\t%f{ClientLongitude}\\t%s{ClientCountryCode}\\t%s{ClientZEN}\\t%s{Policy}\\t%s{Connector}\\t%s{ConnectorZEN}\\t%s{ConnectorIP}\\t%d{ConnectorPort}\\t%s{Host}\\t%s{Application}\\t%s{AppGroup}\\t%s{Server}\\t%s{ServerIP}\\t%d{ServerPort}\\t%d{PolicyProcessingTime}\\t%d{ServerSetupTime}\\t%s{TimestampConnectionStart:iso8601}\\t%s{TimestampConnectionEnd:iso8601}\\t%s{TimestampCATx:iso8601}\\t%s{TimestampCARx:iso8601}\\t%s{TimestampAppLearnStart:iso8601}\\t%s{TimestampZENFirstRxClient:iso8601}\\t%s{TimestampZENFirstTxClient:iso8601}\\t%s{TimestampZENLastRxClient:iso8601}\\t%s{TimestampZENLastTxClient:iso8601}\\t%s{TimestampConnectorZENSetupComplete:iso8601}\\t%s{TimestampZENFirstRxConnector:iso8601}\\t%s{TimestampZENFirstTxConnector:iso8601}\\t%s{TimestampZENLastRxConnector:iso8601}\\t%s{TimestampZENLastTxConnector:iso8601}\\t%d{ZENTotalBytesRxClient}\\t%d{ZENBytesRxClient}\\t%d{ZENTotalBytesTxClient}\\t%d{ZENBytesTxClient}\\t%d{ZENTotalBytesRxConnector}\\t%d{ZENBytesRxConnector}\\t%d{ZENTotalBytesTxConnector}\\t%d{ZENBytesTxConnector}\\t%s{Idp}\\t%s{c2c}\\t%s{ClientCity}\\t%s{MicroTenantID}\\t%s{AppMicroTenantID}\\t%s{PRAConnectionID}\\t%s{PRAConsoleType}\\t%d{PRAApprovalID}\\t%d{PRACapabilityPolicyID}\\t%d{PRACredentialPolicyID}\\t%s{PRACredentialUserName}\\t%s{PRACredentialLoginType}\\t%s{PRAErrorStatus}\\t%s{PRAFileTransferList}\\t%s{PRARecordingStatus}\\t%s{PRASharedUsersList}\\t%s{PRASessionType}\\t%s{PRASharedMode}\\n",
-"csv":"%s{LogTimestamp:time} User Activity zpa-lss: ,%s{Customer},%s{SessionID},%s{ConnectionID},%s{InternalReason},%s{ConnectionStatus},%d{IPProtocol},%d{DoubleEncryption},%s{Username},%d{ServicePort},%s{ClientPublicIP},%s{ClientPrivateIP},%f{ClientLatitude},%f{ClientLongitude},%s{ClientCountryCode},%s{ClientZEN},%s{Policy},%s{Connector},%s{ConnectorZEN},%s{ConnectorIP},%d{ConnectorPort},%s{Host},%s{Application},%s{AppGroup},%s{Server},%s{ServerIP},%d{ServerPort},%d{PolicyProcessingTime},%d{ServerSetupTime},%s{TimestampConnectionStart:iso8601},%s{TimestampConnectionEnd:iso8601},%s{TimestampCATx:iso8601},%s{TimestampCARx:iso8601},%s{TimestampAppLearnStart:iso8601},%s{TimestampZENFirstRxClient:iso8601},%s{TimestampZENFirstTxClient:iso8601},%s{TimestampZENLastRxClient:iso8601},%s{TimestampZENLastTxClient:iso8601},%s{TimestampConnectorZENSetupComplete:iso8601},%s{TimestampZENFirstRxConnector:iso8601},%s{TimestampZENFirstTxConnector:iso8601},%s{TimestampZENLastRxConnector:iso8601},%s{TimestampZENLastTxConnector:iso8601},%d{ZENTotalBytesRxClient},%d{ZENBytesRxClient},%d{ZENTotalBytesTxClient},%d{ZENBytesTxClient},%d{ZENTotalBytesRxConnector},%d{ZENBytesRxConnector},%d{ZENTotalBytesTxConnector},%d{ZENBytesTxConnector},%s{Idp},%s{c2c},%s{ClientCity},%s{MicroTenantID},%s{AppMicroTenantID},%s{PRAConnectionID},%s{PRAConsoleType},%d{PRAApprovalID},%d{PRACapabilityPolicyID},%d{PRACredentialPolicyID},%s{PRACredentialUserName},%s{PRACredentialLoginType},%s{PRAErrorStatus},%s{PRAFileTransferList},%s{PRARecordingStatus},%s{PRASharedUsersList},%s{PRASessionType},%s{PRASharedMode}\\n",
-"json":"{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"SessionID\": %j{SessionID},\"ConnectionID\": %j{ConnectionID},\"InternalReason\": %j{InternalReason},\"ConnectionStatus\": %j{ConnectionStatus},\"IPProtocol\": %d{IPProtocol},\"DoubleEncryption\": %d{DoubleEncryption},\"Username\": %j{Username},\"ServicePort\": %d{ServicePort},\"ClientPublicIP\": %j{ClientPublicIP},\"ClientPrivateIP\": %j{ClientPrivateIP},\"ClientLatitude\": %f{ClientLatitude},\"ClientLongitude\": %f{ClientLongitude},\"ClientCountryCode\": %j{ClientCountryCode},\"ClientZEN\": %j{ClientZEN},\"Policy\": %j{Policy},\"Connector\": %j{Connector},\"ConnectorZEN\": %j{ConnectorZEN},\"ConnectorIP\": %j{ConnectorIP},\"ConnectorPort\": %d{ConnectorPort},\"Host\": %j{Host},\"Application\": %j{Application},\"AppGroup\": %j{AppGroup},\"Server\": %j{Server},\"ServerIP\": %j{ServerIP},\"ServerPort\": %d{ServerPort},\"PolicyProcessingTime\": %d{PolicyProcessingTime},\"ServerSetupTime\": %d{ServerSetupTime},\"TimestampConnectionStart\": %j{TimestampConnectionStart:iso8601},\"TimestampConnectionEnd\": %j{TimestampConnectionEnd:iso8601},\"TimestampCATx\": %j{TimestampCATx:iso8601},\"TimestampCARx\": %j{TimestampCARx:iso8601},\"TimestampAppLearnStart\": %j{TimestampAppLearnStart:iso8601},\"TimestampZENFirstRxClient\": %j{TimestampZENFirstRxClient:iso8601},\"TimestampZENFirstTxClient\": %j{TimestampZENFirstTxClient:iso8601},\"TimestampZENLastRxClient\": %j{TimestampZENLastRxClient:iso8601},\"TimestampZENLastTxClient\": %j{TimestampZENLastTxClient:iso8601},\"TimestampConnectorZENSetupComplete\": %j{TimestampConnectorZENSetupComplete:iso8601},\"TimestampZENFirstRxConnector\": %j{TimestampZENFirstRxConnector:iso8601},\"TimestampZENFirstTxConnector\": %j{TimestampZENFirstTxConnector:iso8601},\"TimestampZENLastRxConnector\": %j{TimestampZENLastRxConnector:iso8601},\"TimestampZENLastTxConnector\": %j{TimestampZENLastTxConnector:iso8601},\"ZENTotalBytesRxClient\": %d{ZENTotalBytesRxClient},\"ZENBytesRxClient\": %d{ZENBytesRxClient},\"ZENTotalBytesTxClient\": %d{ZENTotalBytesTxClient},\"ZENBytesTxClient\": %d{ZENBytesTxClient},\"ZENTotalBytesRxConnector\": %d{ZENTotalBytesRxConnector},\"ZENBytesRxConnector\": %d{ZENBytesRxConnector},\"ZENTotalBytesTxConnector\": %d{ZENTotalBytesTxConnector},\"ZENBytesTxConnector\": %d{ZENBytesTxConnector},\"Idp\": %j{Idp},\"ClientToClient\": %j{c2c},\"ClientCity\": %j{ClientCity},\"MicroTenantID\": %j{MicroTenantID},\"AppMicroTenantID\": %j{AppMicroTenantID},\"PRAConnectionID\": %j{PRAConnectionID},\"PRAConsoleType\": %j{PRAConsoleType},\"PRAApprovalID\": %d{PRAApprovalID},\"PRACapabilityPolicyID\": %d{PRACapabilityPolicyID},\"PRACredentialPolicyID\": %d{PRACredentialPolicyID},\"PRACredentialUserName\": %j{PRACredentialUserName},\"PRACredentialLoginType\": %j{PRACredentialLoginType},\"PRAErrorStatus\": %j{PRAErrorStatus},\"PRAFileTransferList\": %j{PRAFileTransferList},\"PRARecordingStatus\": %j{PRARecordingStatus},\"PRASharedUsersList\": %j{PRASharedUsersList},\"PRASessionType\": %j{PRASessionType},\"PRASharedMode\": %j{PRASharedMode}}\\n"
-},
-"zpn_waf_http_exchanges_log":{
-"tsv":"%s{LogTimestamp:time} Web Inspection Logs zpa-lss: \\t%s{Customer}\\t%s{ConnectionID}\\t%s{UserID}\\t%d{AssistantID}\\t%s{ConnectionID}\\t%d{ExchangeSequenceIndex}\\t%d{TimestampRequestReceiveStart}\\t%d{TimestampRequestReceiveHeaderFinish}\\t%d{TimestampRequestReceiveFinish}\\t%d{TimestampRequestTransmitStart}\\t%d{TimestampRequestTransmitFinish}\\t%d{TimestampResponseReceiveStart}\\t%d{TimestampResponseReceiveFinish}\\t%d{TimestampResponseTransmitStart}\\t%d{TimestampResponseTransmitFinish}\\t%d{TotalTimeRequestReceive}\\t%d{TotalTimeRequestTransmit}\\t%d{TotalTimeResponseReceive}\\t%d{TotalTimeResponseTransmit}\\t%s{Domain}\\t%s{Method}\\t%s{Protocol}\\t%s{ProtocolVersion}\\t%s{ContentType}\\t%s{ContentEncoding}\\t%s{TransferEncoding}\\t%s{Host}\\t%s{OriginDomain}\\t%s{URL}\\t%s{UserAgent}\\t%s{HTTPError}\\t%s{ClientPublicIp}\\t%d{ClientPort}\\t%d{UpgradeHeaderPresent}\\t%d{StatusCode}\\t%d{RequestHdrSize}\\t%d{ResponseHdrSize}\\t%d{RequestBodySize}\\t%d{ResponseBodySize}\\t%d{Application}\\t%d{ApplicationGroup}\\t%d{InspectionPolicy}\\t%d{InspectionProfile}\\t%d{ParanoiaLevel}\\t%d{InspectionControlsHitCount}\\t%d{InspectionRuleProcessingTime}\\t%d{InspectionReqHeadersProcessingTime}\\t%d{InspectionReqBodyProcessingTime}\\t%d{InspectionRespHeadersProcessingTime}\\t%d{InspectionRespBodyProcessingTime}\\t%d{CertificateId},%d{DoubleEncryption}\\t%d{SSLInspection}\\t%d{TotalBytesProcessed}\t%s(,){InspectionControlArray}\t%s(,){ControlTypeArray}\t%s(,){InspectionControlCategories}\t%s(,){Actions}\t%s(,){SeveritiesArray}\t%s(,){DescriptiveExplanationsArray}\\n",
-"csv":"%s{LogTimestamp:time} Web Inspection Logs zpa-lss: ,%s{Customer},%s{ConnectionID},%s{UserID},%d{AssistantID},%s{ConnectionID},%d{ExchangeSequenceIndex},%d{TimestampRequestReceiveStart},%d{TimestampRequestReceiveHeaderFinish},%d{TimestampRequestReceiveFinish},%d{TimestampRequestTransmitStart},%d{TimestampRequestTransmitFinish},%d{TimestampResponseReceiveStart},%d{TimestampResponseReceiveFinish},%d{TimestampResponseTransmitStart},%d{TimestampResponseTransmitFinish},%d{TotalTimeRequestReceive},%d{TotalTimeRequestTransmit},%d{TotalTimeResponseReceive},%d{TotalTimeResponseTransmit},%s{Domain},%s{Method},%s{Protocol},%s{ProtocolVersion},%s{ContentType},%s{ContentEncoding},%s{TransferEncoding},%s{Host},%s{OriginDomain},%s{URL},%s{UserAgent},%s{HTTPError},%s{ClientPublicIp},%d{ClientPort},%d{UpgradeHeaderPresent},%d{StatusCode},%d{RequestHdrSize},%d{ResponseHdrSize},%d{RequestBodySize},%d{ResponseBodySize},%d{Application},%d{ApplicationGroup},%d{InspectionPolicy},%d{InspectionProfile},%d{ParanoiaLevel},%d{InspectionControlsHitCount},%d{InspectionRuleProcessingTime},%d{InspectionReqHeadersProcessingTime},%d{InspectionReqBodyProcessingTime},%d{InspectionRespHeadersProcessingTime},%d{InspectionRespBodyProcessingTime},%d{CertificateId},%d{DoubleEncryption},%d{SSLInspection},%d{TotalBytesProcessed},%s(,){InspectionControlArray},%s(,){ControlTypeArray},%s(,){InspectionControlCategories},%s(,){Actions},%s(,){SeveritiesArray},%s(,){DescriptiveExplanationsArray}\\n",
-"json":"{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"ConnectionID\": %j{ConnectionID},\"UserID\": %j{UserID},\"AssistantID\": %j{AssistantID},\"ExchangeSequenceIndex\": %d{ExchangeSequenceIndex},\"TimestampRequestReceiveStart\": %d{TimestampRequestReceiveStart},\"TimestampRequestReceiveHeaderFinish\": %d{TimestampRequestReceiveHeaderFinish},\"TimestampRequestReceiveFinish\": %d{TimestampRequestReceiveFinish},\"TimestampRequestTransmitStart\": %d{TimestampRequestTransmitStart},\"TimestampRequestTransmitFinish\": %d{TimestampRequestTransmitFinish},\"TimestampResponseReceiveFinish\": %d{TimestampResponseReceiveFinish},\"TimestampResponseTransmitStart\": %d{TimestampResponseTransmitStart},\"TimestampResponseTransmitFinish\": %d{TimestampResponseTransmitFinish},\"TotalTimeRequestReceive\": %d{TotalTimeRequestReceive},\"TotalTimeRequestTransmit\": %d{TotalTimeRequestTransmit},\"TotalTimeResponseReceive\": %d{TotalTimeResponseReceive},\"TotalTimeResponseTransmit\": %d{TotalTimeResponseTransmit},\"Domain\": %j{Domain},\"Method\": %j{Method},\"Protocol\": %j{Protocol},\"ProtocolVersion\": %j{ProtocolVersion},\"ContentType\": %j{ContentType},\"ContentEncoding\": %j{ContentEncoding},\"TransferEncoding\": %j{TransferEncoding},\"Host\": %j{Host},\"Destination\": %j{Destination},\"OriginDomain\": %j{OriginDomain},\"URL\": %j{URL},\"UserAgent\": %j{UserAgent},\"HTTPError\": %j{HTTPError},\"ClientPublicIp\": %j{ClientPublicIp},\"ClientPort\": %d{ClientPort},\"UpgradeHeaderPresent\": %d{UpgradeHeaderPresent},\"StatusCode\": %d{StatusCode},\"RequestHdrSize\": %d{RequestHdrSize},\"ResponseHdrSize\": %d{ResponseHdrSize},\"RequestBodySize\": %d{RequestBodySize},\"ResponseBodySize\": %d{ResponseBodySize},\"Application\": %d{Application},\"ApplicationGroup\": %d{ApplicationGroup},\"InspectionPolicy\": %d{InspectionPolicy},\"InspectionProfile\": %d{InspectionProfile},\"ParanoiaLevel\": %d{ParanoiaLevel},\"InspectionControlsHitCount\": %d{InspectionControlsHitCount},\"InspectionRuleProcessingTime\": %d{InspectionRuleProcessingTime},\"InspectionReqHeadersProcessingTime\": %d{InspectionReqHeadersProcessingTime},\"InspectionReqBodyProcessingTime\": %d{InspectionReqBodyProcessingTime},\"InspectionRespHeadersProcessingTime\": %d{InspectionRespHeadersProcessingTime},\"InspectionRespBodyProcessingTime\": %d{InspectionRespBodyProcessingTime},\"CertificateId\": %d{CertificateId},\"DoubleEncryption\": %d{DoubleEncryption},\"SSLInspection\": %d{SSLInspection},\"TotalBytesProcessed\": %d{TotalBytesProcessed},\"InspectionControls\": [%j(,){InspectionControlArray}],\"InspectionControlTypes\": [%j(,){ControlTypeArray}],\"InspectionControlCategories\": [%j(,){InspectionControlCategories}],\"Actions\": [%j(,){Actions}],\"Severities\": [%j(,){SeveritiesArray}],\"Descriptions\": [%j(,){DescriptiveExplanationsArray}]}\\n"
-},
-"zpn_sitec_auth_log":{
-"tsv":"%s{LogTimestamp:time} Private Cloud Controller Status zpa-lss: \\t%s{Customer}\\t%s{SessionID}\\t%s{SessionType}\\t%s{SessionStatus}\\t%s{Version}\\t%s{PackageVersion}\\t%s{Platform}\\t%s{ZEN}\\t%s{SiteController}\\t%s{SiteControllerGroup}\\t%s{PrivateIP}\\t%s{PublicIP}\\t%f{Latitude}\\t%f{Longitude}\\t%s{CountryCode}\\t%s{TimestampAuthentication:iso8601}\\t%s{TimestampUnAuthentication:iso8601}\\t%d{CPUUtilization}\\t%d{MemUtilization}\\t%s{InterfaceDefRoute}\\t%s{DefRouteGW}\\t%s{PrimaryDNSResolver}\\t%s{HostUpTime}\\t%s{SiteControllerStartTime}\\t%d{NumOfInterfaces}\\t%d{BytesRxInterface}\\t%d{PacketsRxInterface}\\t%d{ErrorsRxInterface}\\t%d{DiscardsRxInterface}\\t%d{BytesTxInterface}\\t%d{PacketsTxInterface}\\t%d{ErrorsTxInterface}\\t%d{DiscardsTxInterface}\\t%d{TotalBytesRx}\\t%d{TotalBytesTx}\\t%s{MicroTenantID}\\n",
-"csv":"%s{LogTimestamp:time} Private Cloud Controller Status zpa-lss: ,%s{Customer},%s{SessionID},%s{SessionType},%s{SessionStatus},%s{Version},%s{PackageVersion},%s{Platform},%s{ZEN},%s{SiteController},%s{SiteControllerGroup},%s{PrivateIP},%s{PublicIP},%f{Latitude},%f{Longitude},%s{CountryCode},%s{TimestampAuthentication:iso8601},%s{TimestampUnAuthentication:iso8601},%d{CPUUtilization},%d{MemUtilization},%s{InterfaceDefRoute},%s{DefRouteGW},%s{PrimaryDNSResolver},%s{HostUpTime},%s{SiteControllerStartTime},%d{NumOfInterfaces},%d{BytesRxInterface},%d{PacketsRxInterface},%d{ErrorsRxInterface},%d{DiscardsRxInterface},%d{BytesTxInterface},%d{PacketsTxInterface},%d{ErrorsTxInterface},%d{DiscardsTxInterface},%d{TotalBytesRx},%d{TotalBytesTx},%s{MicroTenantID}\\n",
-"json":"{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"SessionID\": %j{SessionID},\"SessionType\": %j{SessionType},\"SessionStatus\": %j{SessionStatus},\"Version\": %j{Version},\"PackageVersion\": %j{PackageVersion},\"Platform\": %j{Platform},\"ZEN\": %j{ZEN},\"PrivateCloudController\": %j{SiteController},\"PrivateCloudControllerGroup\": %j{SiteControllerGroup},\"PrivateIP\": %j{PrivateIP},\"PublicIP\": %j{PublicIP},\"Latitude\": %f{Latitude},\"Longitude\": %f{Longitude},\"CountryCode\": %j{CountryCode},\"TimestampAuthentication\": %j{TimestampAuthentication:iso8601},\"TimestampUnAuthentication\": %j{TimestampUnAuthentication:iso8601},\"CPUUtilization\": %d{CPUUtilization},\"MemUtilization\": %d{MemUtilization},\"InterfaceDefRoute\": %j{InterfaceDefRoute},\"DefRouteGW\": %j{DefRouteGW},\"PrimaryDNSResolver\": %j{PrimaryDNSResolver},\"HostUpTime\": %j{HostUpTime},\"PrivateCloudControllerStartTime\": %j{SiteControllerStartTime},\"NumOfInterfaces\": %d{NumOfInterfaces},\"BytesRxInterface\": %d{BytesRxInterface},\"PacketsRxInterface\": %d{PacketsRxInterface},\"ErrorsRxInterface\": %d{ErrorsRxInterface},\"DiscardsRxInterface\": %d{DiscardsRxInterface},\"BytesTxInterface\": %d{BytesTxInterface},\"PacketsTxInterface\": %d{PacketsTxInterface},\"ErrorsTxInterface\": %d{ErrorsTxInterface},\"DiscardsTxInterface\": %d{DiscardsTxInterface},\"TotalBytesRx\": %d{TotalBytesRx},\"TotalBytesTx\": %d{TotalBytesTx},\"MicroTenantID\": %j{MicroTenantID}}\\n"
-},
-"zpn_http_trans_log":{
-"tsv":"%s{LogTimestamp:time} Browser Access zpa-lss:\t%s{ConnectionID}\t%s{Exporter}\t%s{TimestampRequestReceiveStart:iso8601}\t%s{TimestampRequestReceiveHeaderFinish:iso8601}\t%s{TimestampRequestReceiveFinish:iso8601}\t%s{TimestampRequestTransmitStart:iso8601}\t%s{TimestampRequestTransmitFinish:iso8601}\t%s{TimestampResponseReceiveStart:iso8601}\t%s{TimestampResponseReceiveFinish:iso8601}\t%s{TimestampResponseTransmitStart:iso8601}\t%s{TimestampResponseTransmitFinish:iso8601}\t%d{TotalTimeRequestReceive}\t%d{TotalTimeRequestTransmit}\t%d{TotalTimeResponseReceive}\t%d{TotalTimeResponseTransmit}\t%d{TotalTimeConnectionSetup}\t%d{TotalTimeServerResponse}\t%s{Method}\t%s{Protocol}\t%s{Host}\t%s{URL}\t%s{UserAgent}\t%s{XFF}\t%s{NameID}\t%d{StatusCode}\t%d{RequestSize}\t%d{ResponseSize}\t%d{ApplicationPort}\t%s{ClientPublicIp}\t%d{ClientPublicPort}\t%s{ClientPrivateIp}\t%s{Customer}\t%s{ConnectionStatus}\t%s{ConnectionReason}\t%s{Origin}\t%s{CorsToken}\\n",
-"csv":"%s{LogTimestamp:time} Browser Access zpa-lss: ,%s{ConnectionID},%s{Exporter},%s{TimestampRequestReceiveStart:iso8601},%s{TimestampRequestReceiveHeaderFinish:iso8601},%s{TimestampRequestReceiveFinish:iso8601},%s{TimestampRequestTransmitStart:iso8601},%s{TimestampRequestTransmitFinish:iso8601},%s{TimestampResponseReceiveStart:iso8601},%s{TimestampResponseReceiveFinish:iso8601},%s{TimestampResponseTransmitStart:iso8601},%s{TimestampResponseTransmitFinish:iso8601},%d{TotalTimeRequestReceive},%d{TotalTimeRequestTransmit},%d{TotalTimeResponseReceive},%d{TotalTimeResponseTransmit},%d{TotalTimeConnectionSetup},%d{TotalTimeServerResponse},%s{Method},%s{Protocol},%s{Host},%s{URL},%j{UserAgent},%s{XFF},%s{NameID},%d{StatusCode},%d{RequestSize},%d{ResponseSize},%d{ApplicationPort},%s{ClientPublicIp},%d{ClientPublicPort},%s{ClientPrivateIp},%s{Customer},%s{ConnectionStatus},%j{ConnectionReason},%s{Origin},%s{CorsToken}\\n",
-"json":"{\"LogTimestamp\":%j{LogTimestamp:time},\"ConnectionID\":%j{ConnectionID},\"Exporter\":%j{Exporter},\"TimestampRequestReceiveStart\":%j{TimestampRequestReceiveStart:iso8601},\"TimestampRequestReceiveHeaderFinish\":%j{TimestampRequestReceiveHeaderFinish:iso8601},\"TimestampRequestReceiveFinish\":%j{TimestampRequestReceiveFinish:iso8601},\"TimestampRequestTransmitStart\":%j{TimestampRequestTransmitStart:iso8601},\"TimestampRequestTransmitFinish\":%j{TimestampRequestTransmitFinish:iso8601},\"TimestampResponseReceiveStart\":%j{TimestampResponseReceiveStart:iso8601},\"TimestampResponseReceiveFinish\":%j{TimestampResponseReceiveFinish:iso8601},\"TimestampResponseTransmitStart\":%j{TimestampResponseTransmitStart:iso8601},\"TimestampResponseTransmitFinish\":%j{TimestampResponseTransmitFinish:iso8601},\"TotalTimeRequestReceive\":%d{TotalTimeRequestReceive},\"TotalTimeRequestTransmit\":%d{TotalTimeRequestTransmit},\"TotalTimeResponseReceive\":%d{TotalTimeResponseReceive},\"TotalTimeResponseTransmit\":%d{TotalTimeResponseTransmit},\"TotalTimeConnectionSetup\":%d{TotalTimeConnectionSetup},\"TotalTimeServerResponse\":%d{TotalTimeServerResponse},\"Method\":%j{Method},\"Protocol\":%j{Protocol},\"Host\":%j{Host},\"URL\":%j{URL},\"UserAgent\":%j{UserAgent},\"XFF\":%j{XFF},\"NameID\":%j{NameID},\"StatusCode\":%d{StatusCode},\"RequestSize\":%d{RequestSize},\"ResponseSize\":%d{ResponseSize},\"ApplicationPort\":%d{ApplicationPort},\"ClientPublicIp\":%j{ClientPublicIp},\"ClientPublicPort\":%d{ClientPublicPort},\"ClientPrivateIp\":%j{ClientPrivateIp},\"Customer\":%j{Customer},\"ConnectionStatus\":%j{ConnectionStatus},\"ConnectionReason\":%j{ConnectionReason},\"Origin\":%j{Origin},\"CorsToken\":%j{CorsToken}}\\n"
-},
-"zpn_siem_type_bc_event_log":{
-"tsv":"%s{LogTimestamp:time} Business Continuity Events zpa-lss: \\t%s{Customer}\\t%s{Component}\\t%s{UserName}\\t%s{UserPubIP}\\t%s{BcMode}\\t%s{GeneratedBy}\\t%s{GeneratedByGroup}\\t%s{GeneratorIP}\\t%f{Latitude}\\t%f{Longitude}\\t%s{CountryCode}\\n",
-"csv":"%s{LogTimestamp:time} Business Continuity Events zpa-lss: ,%s{Customer},%s{Component},%s{UserName},%s{UserPubIP},%s{BcMode},%s{GeneratedBy},%s{GeneratedByGroup},%s{GeneratorIP},%f{Latitude},%f{Longitude},%s{CountryCode}\\n",
-"json":"{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"Component\": %j{Component},\"UserName\": %j{UserName},\"UserIP\": %j{UserPubIP},\"BcMode\": %j{BcMode},\"GeneratedBy\": %j{GeneratedBy},\"GeneratedByGroup\": %j{GeneratedByGroup},\"GeneratorIP\": %j{GeneratorIP},\"Latitude\": %f{Latitude},\"Longitude\": %f{Longitude},\"CountryCode\": %j{CountryCode}}\\n"
-},
-"zpn_ldap_inspection_log":{
-"tsv":"%s{LogTimestamp:time} LDAP Inspection Logs zpa-lss: \\t%s{Customer}\\t%s{ConnectionID}\\t%s{UserID}\\t%d{AssistantID}\\t%s{Domain}\\t%d{ServerPort}\\t%s{Transport}\\t%s{InspectionProtocolConfig}\\t%s{TrafficClassfication}\\t%s{ProtocolClassification}\\t%s{ProtocolInspectionError}\\t%s{ProtocolVersion}\\t%s{ProtocolActivityType}\\t%d{LDAPNullBindRequests}\\t%d{LDAPBindRequests}\\t%d{LDAPGeneralRequests}\\t%d{LDAPModifyRequests}\\t%d{LDAPSearchRequests}\\t%d{LDAPGroupQueryRequests}\\t%d{LDAPACLQueryRequests}\\t%d{LDAPObjectPropertyRequests}\\t%d{LDAPBaseObjectQueries}\\t%d{LDAPSingleLevelQueries}\\t%d{LDAPWholeSubTreeQueries}\\t%d{Application}\\t%d{ApplicationGroup}\\t%d{InspectionPolicy}\\t%d{InspectionProfile}\\t%d{ParanoiaLevel}\\t%d{InspectionControlsHitCount}\\t%d{ProcessingTime}\\t%d{RequestProcessingTime}\\t%d{ResponseProcessingTime}\\t%d{TotalBytesProcessed}\\t%d{RequestBytes}\\t%d{ResponseBytes}\\t%d{DoubleEncryption}\t%s(,){InspectionControlArray}\t%s(,){ControlTypeArray}\t%s(,){InspectionControlCategories}\t%s(,){Actions}\t%s(,){SeveritiesArray}\t%s(,){DescriptiveExplanationsArray}\\n",
-"csv":"%s{LogTimestamp:time} LDAP Inspection Logs zpa-lss: ,%s{Customer},%s{ConnectionID},%s{UserID},%d{AssistantID},%s{Domain},%d{ServerPort},%s{Transport},%s{InspectionProtocolConfig},%s{TrafficClassfication},%s{ProtocolClassification},%s{ProtocolInspectionError},%s{ProtocolVersion},%s{ProtocolActivityType},%d{LDAPNullBindRequests},%d{LDAPBindRequests},%d{LDAPGeneralRequests},%d{LDAPModifyRequests},%d{LDAPSearchRequests},%d{LDAPGroupQueryRequests},%d{LDAPACLQueryRequests},%d{LDAPObjectPropertyRequests},%d{LDAPBaseObjectQueries},%d{LDAPSingleLevelQueries},%d{LDAPWholeSubTreeQueries},%d{Application},%d{ApplicationGroup},%d{InspectionPolicy},%d{InspectionProfile},%d{ParanoiaLevel},%d{InspectionControlsHitCount},%d{ProcessingTime},%d{RequestProcessingTime},%d{ResponseProcessingTime},%d{TotalBytesProcessed},%d{RequestBytes},%d{ResponseBytes},%d{DoubleEncryption},%s(,){InspectionControlArray},%s(,){ControlTypeArray},%s(,){InspectionControlCategories},%s(,){Actions},%s(,){SeveritiesArray},%s(,){DescriptiveExplanationsArray}\\n",
-"json":"{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"ConnectionID\": %j{ConnectionID},\"UserID\": %j,{UserID},\"AssistantID\": %j{AssistantID},\"Domain\": %j{Domain},\"ServerPort\": %d{ServerPort},\"Transport\": %j{Transport},\"InspectionProtocolConfig\": %j{InspectionProtocolConfig},\"TrafficClassfication\": %j{TrafficClassfication},\"ProtocolClassification\": %j{ProtocolClassification},\"ProtocolInspectionError\": %j{ProtocolInspectionError},\"ProtocolVersion\": %j{ProtocolVersion},\"ProtocolActivityType\": %j{ProtocolActivityType},\"LDAPNullBindRequests\": %d{LDAPNullBindRequests},\"LDAPBindRequests\": %d{LDAPBindRequests},\"LDAPGeneralRequests\": %d{LDAPGeneralRequests},\"LDAPModifyRequests\": %d{LDAPModifyRequests},\"LDAPSearchRequests\": %d{LDAPSearchRequests},\"LDAPGroupQueryRequests\": %d{LDAPGroupQueryRequests},\"LDAPACLQueryRequests\": %d{LDAPACLQueryRequests},\"LDAPObjectPropertyRequests\": %d{LDAPObjectPropertyRequests},\"LDAPBaseObjectQueries\": %d{LDAPBaseObjectQueries},\"LDAPSingleLevelQueries\": %d{LDAPSingleLevelQueries},\"LDAPWholeSubTreeQueries\": %d{LDAPWholeSubTreeQueries},\"Application\": %d{Application},\"ApplicationGroup\": %j{ApplicationGroup},\"InspectionPolicy\": %d{InspectionPolicy},\"InspectionProfile\": %d{InspectionProfile},\"ParanoiaLevel\": %j{ParanoiaLevel},\"InspectionControlsHitCount\": %d{InspectionControlsHitCount},\"ProcessingTime\": %d{ProcessingTime},\"RequestProcessingTime\": %d{RequestProcessingTime},\"ResponseProcessingTime\": %d{ResponseProcessingTime},\"TotalBytesProcessed\": %d{TotalBytesProcessed},\"RequestBytes\": %d{RequestBytes},\"ResponseBytes\": %d{ResponseBytes},\"DoubleEncryption\": %d{DoubleEncryption},\"InspectionControls\": [%j(,){InspectionControlArray}],\"InspectionControlTypes\": [%j(,){ControlTypeArray}],\"InspectionControlCategories\": [%j(,){InspectionControlCategories}],\"Actions\": [%j(,){Actions}],\"Severities\": [%j(,){SeveritiesArray}],\"Descriptions\": [%j(,){DescriptiveExplanationsArray}]}\\n"
-},
-"zms_flow_log":{
-"tsv":"%s{LogTimestamp:time} Flow Logs zms-lss: \\t%s{Customer}\\t%s{AgentID}\\t%s{AgentName}\\t%s{ResourceID}\\t%s{ResourceName}\\t%s{AppZoneID}\\t%s{AppZoneName}\\t%s{ConnectionStartTime:iso8601}\\t%s{SourceIP}\\t%s{DestinationIP}\\t%d(,){SourcePorts}\\t%d{DestinationPort}\\t%d{Protocol}\\t%s(,){AppName}\\t%s(,){AppExecutablePath}\\t%s{Direction}\\t%s{PolicyID}\\t%s{PolicyName}\\t%s{EnforcementReason}\\t%s{EnforcementAction}\\t%s{EnforcementDisposition}\\n",
-"csv":"%s{LogTimestamp:time} Flow Logs zms-lss: ,%s{Customer},%s{AgentID},%s{AgentName},%s{ResourceID},%s{ResourceName},%s{AppZoneID},%s{AppZoneName},%s{ConnectionStartTime:iso8601},%s{SourceIP},%s{DestinationIP},%d(,){SourcePorts},%d{DestinationPort},%d{Protocol},%s(,){AppName},%s(,){AppExecutablePath},%s{Direction},%s{PolicyID},%s{PolicyName},%s{EnforcementReason},%s{EnforcementAction},%s{EnforcementDisposition}\\n",
-"json":"{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"AgentID\": %j{AgentID},\"AgentName\": %j{AgentName},\"ResourceID\": %j{ResourceID},\"ResourceName\": %j{ResourceName},\"AppZoneID\": %j{AppZoneID},\"AppZoneName\": %j{AppZoneName},\"ConnectionStartTime\": %j{ConnectionStartTime:iso8601},\"SourceIP\": %j{SourceIP},\"DestinationIP\": %j{DestinationIP},\"SourcePorts\": [%d(,){SourcePorts}],\"DestinationPort\": %d{DestinationPort},\"Protocol\": %d{Protocol},\"AppName\": [%j(,){AppName}],\"AppExecutablePath\": [%j(,){AppExecutablePath}],\"Direction\": %j{Direction},\"PolicyID\": %j{PolicyID},\"PolicyName\": %j{PolicyName},\"EnforcementReason\": %j{EnforcementReason},\"EnforcementAction\": %j{EnforcementAction},\"EnforcementDisposition\": %j{EnforcementDisposition}}\\n"
-},
-"zpn_auth_log":{
-"tsv":"%s{LogTimestamp:time} User Status zpa-lss: \\t%s{Customer}\\t%s{Username}\\t%s{SessionID}\\t%s{SessionStatus}\\t%s{Version}\\t%s{ZEN}\\t%s{CertificateCN}\\t%s{PrivateIP}\\t%s{PublicIP}\\t%f{Latitude}\\t%f{Longitude}\\t%s{CountryCode}\\t%s{TimestampAuthentication:iso8601}\\t%s{TimestampUnAuthentication:iso8601}\\t%d{TotalBytesRx}\\t%d{TotalBytesTx}\\t%s{Idp}\\t%s{Hostname}\\t%s{Platform}\\t%s{ClientType}\\t%s(,){TrustedNetworks}\\t%s(,){TrustedNetworksNames}\\t%s{SAMLAttributes}\\t%s(,){PosturesHit}\\t%s(,){PosturesMiss}\\t%f{ZENLatitude}\\t%f{ZENLongitude}\\t%s{ZENCountryCode}\\t%s{fqdn_registered}\\t%s{fqdn_register_error}\\t%s{City}\\t%s{MicroTenantID}\\n",
-"csv":"%s{LogTimestamp:time} User Status zpa-lss: ,%s{Customer},%s{Username},%s{SessionID},%s{SessionStatus},%s{Version},%s{ZEN},%s{CertificateCN},%s{PrivateIP},%s{PublicIP},%f{Latitude},%f{Longitude},%s{CountryCode},%s{TimestampAuthentication:iso8601},%s{TimestampUnAuthentication:iso8601},%d{TotalBytesRx},%d{TotalBytesTx},%s{Idp},%s{Hostname},%s{Platform},%s{ClientType},%s(,){TrustedNetworks},%s(,){TrustedNetworksNames},%s{SAMLAttributes},%s(,){PosturesHit},%s(,){PosturesMiss},%f{ZENLatitude},%f{ZENLongitude},%s{ZENCountryCode},%s{fqdn_registered},%s{fqdn_register_error},%s{City},%s{MicroTenantID}\\n",
-"json":"{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"Username\": %j{Username},\"SessionID\": %j{SessionID},\"SessionStatus\": %j{SessionStatus},\"Version\": %j{Version},\"ZEN\": %j{ZEN},\"CertificateCN\": %j{CertificateCN},\"PrivateIP\": %j{PrivateIP},\"PublicIP\": %j{PublicIP},\"Latitude\": %f{Latitude},\"Longitude\": %f{Longitude},\"CountryCode\": %j{CountryCode},\"TimestampAuthentication\": %j{TimestampAuthentication:iso8601},\"TimestampUnAuthentication\": %j{TimestampUnAuthentication:iso8601},\"TotalBytesRx\": %d{TotalBytesRx},\"TotalBytesTx\": %d{TotalBytesTx},\"Idp\": %j{Idp},\"Hostname\": %j{Hostname},\"Platform\": %j{Platform},\"ClientType\": %j{ClientType},\"TrustedNetworks\": [%j(,){TrustedNetworks}],\"TrustedNetworksNames\": [%j(,){TrustedNetworksNames}],\"SAMLAttributes\": %j{SAMLAttributes},\"PosturesHit\": [%j(,){PosturesHit}],\"PosturesMiss\": [%j(,){PosturesMiss}],\"ZENLatitude\": %f{ZENLatitude},\"ZENLongitude\": %f{ZENLongitude},\"ZENCountryCode\": %j{ZENCountryCode},\"FQDNRegistered\": %j{fqdn_registered},\"FQDNRegisteredError\": %j{fqdn_register_error},\"City\": %j{City},\"MicroTenantID\": %j{MicroTenantID}}\\n"
-},
-"zpn_pbroker_comprehensive_stats":{
-"tsv":"%s{LogTimestamp:time} Service Edge Metric zpa-lss: \\t%s{PrivateSE}\\t%s{CPUUtilization}\\t%s{SystemMemoryUtilization}\\t%s{ProcessMemoryUtilization}\\t%s{UsedTCPPortsIPv4}\\t%s{UsedUDPPortsIPv4}\\t%s{UsedTCPPortsIPv6}\\t%s{UsedUDPPortsIPv6}\\t%s{AvailablePorts}\\t%s{SystemMaximumFileDescriptors}\\t%s{SystemUsedFileDescriptors}\\t%s{ProcessMaximumFileDescriptors}\\t%s{ProcessUsedFileDescriptors}\\t%s{AvailableDiskBytes}\\n",
-"csv":"%s{LogTimestamp:time} Service Edge Metric zpa-lss: ,%s{PrivateSE},%s{CPUUtilization},%s{SystemMemoryUtilization},%s{ProcessMemoryUtilization},%s{UsedTCPPortsIPv4},%s{UsedUDPPortsIPv4},%s{UsedTCPPortsIPv6},%s{UsedUDPPortsIPv6},%s{AvailablePorts},%s{SystemMaximumFileDescriptors},%s{SystemUsedFileDescriptors},%s{ProcessMaximumFileDescriptors},%s{ProcessUsedFileDescriptors},%s{AvailableDiskBytes}\\n",
-"json":"{\"LogTimestamp\":%j{LogTimestamp:time},\"PrivateSE\":%j{PrivateSE},\"CPUUtilization\":%j{CPUUtilization},\"SystemMemoryUtilization\":%j{SystemMemoryUtilization},\"ProcessMemoryUtilization\":%j{ProcessMemoryUtilization},\"UsedTCPPortsIPv4\":%j{UsedTCPPortsIPv4},\"UsedUDPPortsIPv4\":%j{UsedUDPPortsIPv4},\"UsedTCPPortsIPv6\":%j{UsedTCPPortsIPv6},\"UsedUDPPortsIPv6\":%j{UsedUDPPortsIPv6},\"AvailablePorts\":%j{AvailablePorts},\"SystemMaximumFileDescriptors\":%j{SystemMaximumFileDescriptors},\"SystemUsedFileDescriptors\":%j{SystemUsedFileDescriptors},\"ProcessMaximumFileDescriptors\":%j{ProcessMaximumFileDescriptors},\"ProcessUsedFileDescriptors\":%j{ProcessUsedFileDescriptors},\"AvailableDiskBytes\":%j{AvailableDiskBytes}}\\n"
-},
-"zpn_ast_auth_log":{
-"tsv":"%s{LogTimestamp:time} Connector Status zpa-lss: \\t%s{Customer}\\t%s{SessionID}\\t%s{SessionType}\\t%s{SessionStatus}\\t%s{Version}\\t%s{Platform}\\t%s{ZEN}\\t%s{Connector}\\t%s{ConnectorGroup}\\t%s{PrivateIP}\\t%s{PublicIP}\\t%f{Latitude}\\t%f{Longitude}\\t%s{CountryCode}\\t%s{TimestampAuthentication:iso8601}\\t%s{TimestampUnAuthentication:iso8601}\\t%d{CPUUtilization}\\t%d{MemUtilization}\\t%d{ServiceCount}\\t%s{InterfaceDefRoute}\\t%s{DefRouteGW}\\t%s{PrimaryDNSResolver}\\t%s{HostStartTime}\\t%s{ConnectorStartTime}\\t%d{NumOfInterfaces}\\t%d{BytesRxInterface}\\t%d{PacketsRxInterface}\\t%d{ErrorsRxInterface}\\t%d{DiscardsRxInterface}\\t%d{BytesTxInterface}\\t%d{PacketsTxInterface}\\t%d{ErrorsTxInterface}\\t%d{DiscardsTxInterface}\\t%d{TotalBytesRx}\\t%d{TotalBytesTx}\\t%s{MicroTenantID}\\n",
-"csv":"%s{LogTimestamp:time} Connector Status zpa-lss: ,%s{Customer},%s{SessionID},%s{SessionType},%s{SessionStatus},%s{Version},%s{Platform},%s{ZEN},%s{Connector},%s{ConnectorGroup},%s{PrivateIP},%s{PublicIP},%f{Latitude},%f{Longitude},%s{CountryCode},%s{TimestampAuthentication:iso8601},%s{TimestampUnAuthentication:iso8601},%d{CPUUtilization},%d{MemUtilization},%d{ServiceCount},%s{InterfaceDefRoute},%s{DefRouteGW},%s{PrimaryDNSResolver},%s{HostStartTime},%s{ConnectorStartTime},%d{NumOfInterfaces},%d{BytesRxInterface},%d{PacketsRxInterface},%d{ErrorsRxInterface},%d{DiscardsRxInterface},%d{BytesTxInterface},%d{PacketsTxInterface},%d{ErrorsTxInterface},%d{DiscardsTxInterface},%d{TotalBytesRx},%d{TotalBytesTx},%s{MicroTenantID}\\n",
-"json":"{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"SessionID\": %j{SessionID},\"SessionType\": %j{SessionType},\"SessionStatus\": %j{SessionStatus},\"Version\": %j{Version},\"Platform\": %j{Platform},\"ZEN\": %j{ZEN},\"Connector\": %j{Connector},\"ConnectorGroup\": %j{ConnectorGroup},\"PrivateIP\": %j{PrivateIP},\"PublicIP\": %j{PublicIP},\"Latitude\": %f{Latitude},\"Longitude\": %f{Longitude},\"CountryCode\": %j{CountryCode},\"TimestampAuthentication\": %j{TimestampAuthentication:iso8601},\"TimestampUnAuthentication\": %j{TimestampUnAuthentication:iso8601},\"CPUUtilization\": %d{CPUUtilization},\"MemUtilization\": %d{MemUtilization},\"ServiceCount\": %d{ServiceCount},\"InterfaceDefRoute\": %j{InterfaceDefRoute},\"DefRouteGW\": %j{DefRouteGW},\"PrimaryDNSResolver\": %j{PrimaryDNSResolver},\"HostStartTime\": %j{HostStartTime},\"ConnectorStartTime\": %j{ConnectorStartTime},\"NumOfInterfaces\": %d{NumOfInterfaces},\"BytesRxInterface\": %d{BytesRxInterface},\"PacketsRxInterface\": %d{PacketsRxInterface},\"ErrorsRxInterface\": %d{ErrorsRxInterface},\"DiscardsRxInterface\": %d{DiscardsRxInterface},\"BytesTxInterface\": %d{BytesTxInterface},\"PacketsTxInterface\": %d{PacketsTxInterface},\"ErrorsTxInterface\": %d{ErrorsTxInterface},\"DiscardsTxInterface\": %d{DiscardsTxInterface},\"TotalBytesRx\": %d{TotalBytesRx},\"TotalBytesTx\": %d{TotalBytesTx},\"MicroTenantID\": %j{MicroTenantID}}\\n"
-},
-"zpn_sys_auth_log":{
-"tsv":"%s{LogTimestamp:time} Service Edge Status zpa-lss: \\t%s{Customer}\\t%s{SessionID}\\t%s{SessionType}\\t%s{SessionStatus}\\t%s{Version}\\t%s{PackageVersion}\\t%s{Platform}\\t%s{ZEN}\\t%s{ServiceEdge}\\t%s{ServiceEdgeGroup}\\t%s{PrivateIP}\\t%s{PublicIP}\\t%f{Latitude}\\t%f{Longitude}\\t%s{CountryCode}\\t%s{TimestampAuthentication:iso8601}\\t%s{TimestampUnAuthentication:iso8601}\\t%d{CPUUtilization}\\t%d{MemUtilization}\\t%s{InterfaceDefRoute}\\t%s{DefRouteGW}\\t%s{PrimaryDNSResolver}\\t%s{HostUpTime}\\t%s{ServiceEdgeStartTime}\\t%d{NumOfInterfaces}\\t%d{BytesRxInterface}\\t%d{PacketsRxInterface}\\t%d{ErrorsRxInterface}\\t%d{DiscardsRxInterface}\\t%d{BytesTxInterface}\\t%d{PacketsTxInterface}\\t%d{ErrorsTxInterface}\\t%d{DiscardsTxInterface}\\t%d{TotalBytesRx}\\t%d{TotalBytesTx}\\t%s{MicroTenantID}\\n",
-"csv":"%s{LogTimestamp:time} Service Edge Status zpa-lss: ,%s{Customer},%s{SessionID},%s{SessionType},%s{SessionStatus},%s{Version},%s{PackageVersion},%s{Platform},%s{ZEN},%s{ServiceEdge},%s{ServiceEdgeGroup},%s{PrivateIP},%s{PublicIP},%f{Latitude},%f{Longitude},%s{CountryCode},%s{TimestampAuthentication:iso8601},%s{TimestampUnAuthentication:iso8601},%d{CPUUtilization},%d{MemUtilization},%s{InterfaceDefRoute},%s{DefRouteGW},%s{PrimaryDNSResolver},%s{HostUpTime},%s{ServiceEdgeStartTime},%d{NumOfInterfaces},%d{BytesRxInterface},%d{PacketsRxInterface},%d{ErrorsRxInterface},%d{DiscardsRxInterface},%d{BytesTxInterface},%d{PacketsTxInterface},%d{ErrorsTxInterface},%d{DiscardsTxInterface},%d{TotalBytesRx},%d{TotalBytesTx},%s{MicroTenantID}\\n",
-"json":"{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"SessionID\": %j{SessionID},\"SessionType\": %j{SessionType},\"SessionStatus\": %j{SessionStatus},\"Version\": %j{Version},\"PackageVersion\": %j{PackageVersion},\"Platform\": %j{Platform},\"ZEN\": %j{ZEN},\"ServiceEdge\": %j{ServiceEdge},\"ServiceEdgeGroup\": %j{ServiceEdgeGroup},\"PrivateIP\": %j{PrivateIP},\"PublicIP\": %j{PublicIP},\"Latitude\": %f{Latitude},\"Longitude\": %f{Longitude},\"CountryCode\": %j{CountryCode},\"TimestampAuthentication\": %j{TimestampAuthentication:iso8601},\"TimestampUnAuthentication\": %j{TimestampUnAuthentication:iso8601},\"CPUUtilization\": %d{CPUUtilization},\"MemUtilization\": %d{MemUtilization},\"InterfaceDefRoute\": %j{InterfaceDefRoute},\"DefRouteGW\": %j{DefRouteGW},\"PrimaryDNSResolver\": %j{PrimaryDNSResolver},\"HostUpTime\": %j{HostUpTime},\"ServiceEdgeStartTime\": %j{ServiceEdgeStartTime},\"NumOfInterfaces\": %d{NumOfInterfaces},\"BytesRxInterface\": %d{BytesRxInterface},\"PacketsRxInterface\": %d{PacketsRxInterface},\"ErrorsRxInterface\": %d{ErrorsRxInterface},\"DiscardsRxInterface\": %d{DiscardsRxInterface},\"BytesTxInterface\": %d{BytesTxInterface},\"PacketsTxInterface\": %d{PacketsTxInterface},\"ErrorsTxInterface\": %d{ErrorsTxInterface},\"DiscardsTxInterface\": %d{DiscardsTxInterface},\"TotalBytesRx\": %d{TotalBytesRx},\"TotalBytesTx\": %d{TotalBytesTx},\"MicroTenantID\": %j{MicroTenantID}}\\n"
-},
-"zpn_krb_inspection_log":{
-"tsv":"%s{LogTimestamp:time} KRB Inspection Logs zpa-lss: \\t%s{Customer}\\t%s{ConnectionID}\\t%s{UserID}\\t%d{AssistantID}\\t%s{Domain}\\t%d{ServerPort}\\t%s{Transport}\\t%s{InspectionProtocolConfig} \\t%s{TrafficClassfication}\\t%s{ProtocolClassification}\\t%s{ProtocolInspectionError}\\t%s{ProtocolVersion}\\t%s{ProtocolActivityType}\\t%s{KRBRealm}t%s{KRBClientRealm}t%s{KRBUserPrincipal}t%s{KRBServicePrincipal}t%s{KRBEncryption}t%s{KRBTicketEncryption}t%s{KRBErrorCode}\\t%d{Application}\\t%d{ApplicationGroup}\\t%d{InspectionPolicy}\\t%d{InspectionProfile}\\t%d{ParanoiaLevel}\\t%d{InspectionControlsHitCount}\\t%d{ProcessingTime}\\t%d{RequestProcessingTime}\\t%d{ResponseProcessingTime}\\t%d{TotalBytesProcessed}\\t%d{RequestBytes}\\t%d{ResponseBytes}\\t%d{DoubleEncryption}\\t%s(,){InspectionControlArray}\\t%s(,){ControlTypeArray}\\t%s(,){InspectionControlCategories}\\t%s(,){Actions}\\t%s(,){SeveritiesArray}\\t%s(,){DescriptiveExplanationsArray}\\n",
-"csv":"%s{LogTimestamp:time} KRB Inspection Logs zpa-lss:,%s{Customer},%s{ConnectionID},%s{UserID},%d{AssistantID},%s{Domain},%d{ServerPort},%s{Transport},%s{InspectionProtocolConfig},%s{TrafficClassfication},%s{ProtocolClassification},%s{ProtocolInspectionError},%s{ProtocolVersion},%s{ProtocolActivityType},%s{KRBRealm},%s{KRBClientRealm},%s{KRBUserPrincipal},%s{KRBServicePrincipal},%s{KRBEncryption},%s{KRBTicketEncryption},%s{KRBErrorCode},%d{Application},%d{ApplicationGroup},%d{InspectionPolicy},%d{InspectionProfile},%d{ParanoiaLevel},%d{InspectionControlsHitCount},%d{ProcessingTime},%d{RequestProcessingTime},%d{ResponseProcessingTime},%d{TotalBytesProcessed},%d{RequestBytes},%d{ResponseBytes},%d{DoubleEncryption},%s(,){InspectionControlArray},%s(,){ControlTypeArray},%s(,){InspectionControlCategories},%s(,){Actions},%s(,){SeveritiesArray},%s(,){DescriptiveExplanationsArray}\\n",
-"json":"{\"LogTimestamp\": %j{LogTimestamp:time},\"Customer\": %j{Customer},\"ConnectionID\": %j{ConnectionID},\"UserID\": %j{UserID},\"AssistantID\": %j{AssistantID},\"Domain\": %j{Domain},\"ServerPort\": %d{ServerPort},\"Transport\": %j{Transport},\"InspectionProtocolConfig\": %j{InspectionProtocolConfig},\"TrafficClassfication\": %j{TrafficClassfication} ,\"ProtocolClassification\": %j{ProtocolClassification},\"ProtocolInspectionError\": %j{ProtocolInspectionError},\"ProtocolVersion\": %j{ProtocolVersion},\"ProtocolActivityType\": %j{ProtocolActivityType},\"KRBRealm\": %j{KRBRealm},\"KRBClientRealm\": %j{KRBClientRealm},\"KRBUserPrincipal\": %j{KRBUserPrincipal},\"KRBServicePrincipal\": %j{KRBServicePrincipal},\"KRBEncryption\": %j{KRBEncryption},\"KRBTicketEncryption\": %j{KRBTicketEncryption},\"KRBErrorCode\": %j{KRBErrorCode},\"Application\": %d{Application},\"ApplicationGroup\": %j{ApplicationGroup},\"InspectionPolicy\": %d{InspectionPolicy},\"InspectionProfile\": %d{InspectionProfile},\"ParanoiaLevel\": %j{ParanoiaLevel},\"InspectionControlsHitCount\": %d{InspectionControlsHitCount},\"ProcessingTime\": %d{ProcessingTime},\"RequestProcessingTime\": %d{RequestProcessingTime},\"ResponseProcessingTime\": %d{ResponseProcessingTime},\"TotalBytesProcessed\": %d{TotalBytesProcessed},\"RequestBytes\": %d{RequestBytes},\"ResponseBytes\": %d{ResponseBytes},\"DoubleEncryption\": %d{DoubleEncryption},\"InspectionControls\": [%j(,){InspectionControlArray}],\"InspectionControlTypes\": [%j(,){ControlTypeArray}],\"InspectionControlCategories\": [%j(,){InspectionControlCategories}],\"Actions\": [%j(,){Actions}],\"Severities\": [%j(,){SeveritiesArray}],\"Descriptions\": [%j(,){DescriptiveExplanationsArray}]}\\n"
-},
-"zpn_sitec_comprehensive_stats":{
-"tsv":"%s{LogTimestamp:time} Private Cloud Controller Metric zpa-lss: \\t%s{SiteController}\\t%s{CPUUtilization}\\t%s{SystemMemoryUtilization}\\t%s{ProcessMemoryUtilization}\\t%s{UsedTCPPortsIPv4}\\t%s{UsedUDPPortsIPv4}\\t%s{UsedTCPPortsIPv6}\\t%s{UsedUDPPortsIPv6}\\t%s{AvailablePorts}\\t%s{SystemMaximumFileDescriptors}\\t%s{SystemUsedFileDescriptors}\\t%s{ProcessMaximumFileDescriptors}\\t%s{ProcessUsedFileDescriptors}\\t%s{AvailableDiskBytes}\\n",
-"csv":"%s{LogTimestamp:time} Private Cloud Controller Metric zpa-lss: ,%s{SiteController},%s{CPUUtilization},%s{SystemMemoryUtilization},%s{ProcessMemoryUtilization},%s{UsedTCPPortsIPv4},%s{UsedUDPPortsIPv4},%s{UsedTCPPortsIPv6},%s{UsedUDPPortsIPv6},%s{AvailablePorts},%s{SystemMaximumFileDescriptors},%s{SystemUsedFileDescriptors},%s{ProcessMaximumFileDescriptors},%s{ProcessUsedFileDescriptors},%s{AvailableDiskBytes}\\n",
-"json":"{\"LogTimestamp\":%j{LogTimestamp:time},\"PrivateCloudController\":%j{SiteController},\"CPUUtilization\":%j{CPUUtilization},\"SystemMemoryUtilization\":%j{SystemMemoryUtilization},\"ProcessMemoryUtilization\":%j{ProcessMemoryUtilization},\"UsedTCPPortsIPv4\":%j{UsedTCPPortsIPv4},\"UsedUDPPortsIPv4\":%j{UsedUDPPortsIPv4},\"UsedTCPPortsIPv6\":%j{UsedTCPPortsIPv6},\"UsedUDPPortsIPv6\":%j{UsedUDPPortsIPv6},\"AvailablePorts\":%j{AvailablePorts},\"SystemMaximumFileDescriptors\":%j{SystemMaximumFileDescriptors},\"SystemUsedFileDescriptors\":%j{SystemUsedFileDescriptors},\"ProcessMaximumFileDescriptors\":%j{ProcessMaximumFileDescriptors},\"ProcessUsedFileDescriptors\":%j{ProcessUsedFileDescriptors},\"AvailableDiskBytes\":%j{AvailableDiskBytes}}\\n"
-}
-}
-```
-
-## Creating a New LSS Configuration
-
-To create a new LSS configuration:
-
-1. Send a `POST` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}/lssConfig`.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v2/admin/customers/217246660302995456/lssConfig`.
-3. Include the request headers to provide information about the request context:
-
-- Content-Type: `application/json`
-- Authorization: `Bearer <access_token>`
-
-1. Use the following JSON payload to create a new LSS configuration and provide the following information:
-
-- `name`: The object of the LSS resource.
-- `format`: The format of the LSS resource.
-- `lssHost`: The host of the LSS resource.
-- `lssPort`: The port of the LSS resource.
-- `filter`: The filter of the LSS resource.
-- `sourceLogType`: The log type of the LSS resource. The supported values are:
-  - `zpn_trans_log`: Denotes the [User Activity](https://help.zscaler.com/zpa/about-user-activity-log-fields) log type.
-  - `zpn_auth_log`: Denotes the [User Status](https://help.zscaler.com/zpa/about-user-status-log-fields) log type.
-  - `zpn_ast_auth_log`: Denotes the [App Connector Status](https://help.zscaler.com/zpa/about-connector-status-log-fields) log type.
-  - `zpn_http_trans_log`: Denotes the [Browser Access](https://help.zscaler.com/zpa/about-browser-access-log-fields) log type.
-  - `zpn_audit_log`: Denotes the [Audit Log](https://help.zscaler.com/zpa/about-audit-log-fields) log type.
-  - `zpn_sys_auth_log`: Denotes the [Private Service Edge Status](https://help.zscaler.com/zpa/about-private-service-edge-status-log-fields) log type.
-  - `zpn_ast_comprehensive_stats`: Denotes the [App Connector Metrics](https://help.zscaler.com/zpa/about-app-connector-metrics-log-fields) log type.
-  - `zpn_waf_http_exchanges_log`: Denotes the [AppProtection](https://help.zscaler.com/zpa/about-appprotection-log-fields) log type.
-  - `zpn_smb_inspection_log`: Denotes the SMB Inspection log type.
-  - `zpn_ldap_inspection_log`: Denotes the LDAP Inspection log type.
-  - `zpn_krb_inspection_log`: Denotes the KRB Inspection log type.
-  - `zpn_pbroker_comprehensive_stats`: Denotes the [Private Service Edge Metrics](https://help.zscaler.com/zpa/about-private-service-edge-metrics-log-fields) log type.
-  - `zpn_sitec_auth_log`: Denotes the [Private Cloud Controller Status](https://help.zscaler.com/zpa/understanding-private-cloud-controller-status-log-fields) log type.
-  - `zpn_sitec_comprehensive_stats`: Denotes the [Private Cloud Controller Metrics](https://help.zscaler.com/zpa/understanding-private-cloud-controller-metrics-log-fields) log type.
-  - `zms_flow_log`: Denotes the [Microsegmentation Flow Logs](https://help.zscaler.com/zpa/about-microsegmentation-flow-log-fields) log type.
-  - `zpn_siem_type_bc_event_log`: Denotes the [Business Continuity Events](https://help.zscaler.com/zpa/understanding-business-continuity-event-log-fields) log type. You cannot create or update LSS configurations using the `zpn_siem_type_bc_event_log` value for `sourceLogType`.
-
-- View the JSON payload.
-
-```
-{
-   "config":{
-      "name":"<Name of LSS Config>",
-      "description":"<Description of LSS Config>",
-      "format":"<Format of LSS Config>",
-      "lssHost":"<LSS Host>",
-      "lssPort":"<LSS Port>",
-      "enabled":<LSS Enabled>,
-      "filter":[
-         "<Success Code of LSS Config>"
-      ],
-      "useTls":"<Use TLS>",
-      "sourceLogType":"<Log Type>"
-   },
-   "appConnectorGroups":[
-      {
-         "id":"<App Connector Group Id>"
-      }
-   ],
-   "policyRuleResource":{
-      "conditions":[
-         {
-            "operands":[
-               {
-                  "objectType":"<Type of Object>",
-                  "values":[
-                     "<Object IDs>"
-                  ]
-               },
-               {
-                  "objectType":"<Type of Object>",
-                  "values":[
-                     "<Object IDs>"
-                  ]
-               }
-            ]
-         }
-      ]
-   }
-}
-```
-
-- View the sample JSON payload.
-
-```
-{
-   "config":{
-      "name":"Test_Lss1",
-      "description":"Test_Lss1",
-      "enabled":true,
-      "format":"%s{LogTimestamp:time} User Activity zpa-lss: ,%s{Customer},%s{SessionID},%s{ConnectionID},%s{InternalReason},%s{ConnectionStatus},%d{IPProtocol},%d{DoubleEncryption},%s{Username},%d{ServicePort},%s{ClientPublicIP},%s{ClientPrivateIP},%f{ClientLatitude},%f{ClientLongitude},%s{ClientCountryCode},%s{ClientZEN},%s{Policy},%s{Connector},%s{ConnectorZEN},%s{ConnectorIP},%d{ConnectorPort},%s{Host},%s{Application},%s{AppGroup},%s{Server},%s{ServerIP},%d{ServerPort},%d{PolicyProcessingTime},%d{ServerSetupTime},%s{TimestampConnectionStart:iso8601},%s{TimestampConnectionEnd:iso8601},%s{TimestampCATx:iso8601},%s{TimestampCARx:iso8601},%s{TimestampAppLearnStart:iso8601},%s{TimestampZENFirstRxClient:iso8601},%s{TimestampZENFirstTxClient:iso8601},%s{TimestampZENLastRxClient:iso8601},%s{TimestampZENLastTxClient:iso8601},%s{TimestampConnectorZENSetupComplete:iso8601},%s{TimestampZENFirstRxConnector:iso8601},%s{TimestampZENFirstTxConnector:iso8601},%s{TimestampZENLastRxConnector:iso8601},%s{TimestampZENLastTxConnector:iso8601},%d{ZENTotalBytesRxClient},%d{ZENBytesRxClient},%d{ZENTotalBytesTxClient},%d{ZENBytesTxClient},%d{ZENTotalBytesRxConnector},%d{ZENBytesRxConnector},%d{ZENTotalBytesTxConnector},%d{ZENBytesTxConnector},%s{Idp},%s{c2c}\\n",
-      "lssHost":"10.1.1.5",
-      "lssPort":"8081",
-      "filter":[
-         
-      ],
-      "useTls":false,
-      "sourceLogType":"zpn_trans_log",
-      "logFormat":"csv"
-   },
-   "connectorGroups":[
-      {
-         "id":"72057594038010497",
-         "name":"Abcdefg"
-      },
-      {
-         "id":"72057594038011105",
-         "name":"App_Connector_Test_1"
-      },
-      {
-         "id":"72057594038011108",
-         "name":"App_Connector_Test_3"
-      }
-   ],
-   "policyRuleResource":{
-      "conditions":[
-         {
-            "operands":[
-               {
-                  "objectType":"SAML",
-                  "entryValues":[
-                     {
-                        "lhs":"72057594038060988",
-                        "rhs":"123"
-                     },
-                     {
-                        "lhs":"72057594038052744",
-                        "rhs":"testEmail@123.com"
-                     }
-                  ]
-               },
-               {
-                  "objectType":"SCIM_GROUP",
-                  "entryValues":[
-                     {
-                        "lhs":"72057594037961373",
-                        "rhs":"20471"
-                     },
-                     {
-                        "lhs":"72057594037961373",
-                        "rhs":"20524"
-                     }
-                  ]
-               },
-               {
-                  "objectType":"SCIM",
-                  "entryValues":[
-                     {
-                        "lhs":"72057594037988777",
-                        "rhs":"Barbara"
-                     },
-                     {
-                        "lhs":"72057594037988776",
-                        "rhs":"Jensen"
-                     }
-                  ]
-               }
-            ],
-            "operator":"OR"
-         }
-      ],
-      "name":"Lss selection rule for Test_Lss"
-   }
-}
-```
-
-- View an example response.
-
-```
-{
-  "id": "72057594038062417",
-  "config": {
-    "id": "72057594038062417",
-    "creationTime": "1638941485",
-    "modifiedBy": "72057594038046610",
-    "name": "Test_Lss1",
-    "description": "Test_Lss1",
-    "enabled": true,
-    "sourceLogType": "zpn_trans_log",
-    "useTls": false,
-    "format": "%s{LogTimestamp:time} User Activity zpa-lss: ,%s{Customer},%s{SessionID},%s{ConnectionID},%s{InternalReason},%s{ConnectionStatus},%d{IPProtocol},%d{DoubleEncryption},%s{Username},%d{ServicePort},%s{ClientPublicIP},%s{ClientPrivateIP},%f{ClientLatitude},%f{ClientLongitude},%s{ClientCountryCode},%s{ClientZEN},%s{Policy},%s{Connector},%s{ConnectorZEN},%s{ConnectorIP},%d{ConnectorPort},%s{Host},%s{Application},%s{AppGroup},%s{Server},%s{ServerIP},%d{ServerPort},%d{PolicyProcessingTime},%d{ServerSetupTime},%s{TimestampConnectionStart:iso8601},%s{TimestampConnectionEnd:iso8601},%s{TimestampCATx:iso8601},%s{TimestampCARx:iso8601},%s{TimestampAppLearnStart:iso8601},%s{TimestampZENFirstRxClient:iso8601},%s{TimestampZENFirstTxClient:iso8601},%s{TimestampZENLastRxClient:iso8601},%s{TimestampZENLastTxClient:iso8601},%s{TimestampConnectorZENSetupComplete:iso8601},%s{TimestampZENFirstRxConnector:iso8601},%s{TimestampZENFirstTxConnector:iso8601},%s{TimestampZENLastRxConnector:iso8601},%s{TimestampZENLastTxConnector:iso8601},%d{ZENTotalBytesRxClient},%d{ZENBytesRxClient},%d{ZENTotalBytesTxClient},%d{ZENBytesTxClient},%d{ZENTotalBytesRxConnector},%d{ZENBytesRxConnector},%d{ZENTotalBytesTxConnector},%d{ZENBytesTxConnector},%s{Idp},%s{c2c}\\n",
-    "auditMessage": "{\"logType\":\"User Activity\",\"tcpPort\":\"8081\",\"appConnectorGroups\":[{\"name\":\"Abcdefg\",\"id\":\"72057594038010497\"},{\"name\":\"App_Connector_Test_1\",\"id\":\"72057594038011105\"},{\"name\":\"App_Connector_Test_3\",\"id\":\"72057594038011108\"}],\"domainOrIpAddress\":\"10.1.1.5\",\"logStreamContent\":\"%s{LogTimestamp:time} User Activity zpa-lss: ,%s{Customer},%s{SessionID},%s{ConnectionID},%s{InternalReason},%s{ConnectionStatus},%d{IPProtocol},%d{DoubleEncryption},%s{Username},%d{ServicePort},%s{ClientPublicIP},%s{ClientPrivateIP},%f{ClientLatitude},%f{ClientLongitude},%s{ClientCountryCode},%s{ClientZEN},%s{Policy},%s{Connector},%s{ConnectorZEN},%s{ConnectorIP},%d{ConnectorPort},%s{Host},%s{Application},%s{AppGroup},%s{Server},%s{ServerIP},%d{ServerPort},%d{PolicyProcessingTime},%d{ServerSetupTime},%s{TimestampConnectionStart:iso8601},%s{TimestampConnectionEnd:iso8601},%s{TimestampCATx:iso8601},%s{TimestampCARx:iso8601},%s{TimestampAppLearnStart:iso8601},%s{TimestampZENFirstRxClient:iso8601},%s{TimestampZENFirstTxClient:iso8601},%s{TimestampZENLastRxClient:iso8601},%s{TimestampZENLastTxClient:iso8601},%s{TimestampConnectorZENSetupComplete:iso8601},%s{TimestampZENFirstRxConnector:iso8601},%s{TimestampZENFirstTxConnector:iso8601},%s{TimestampZENLastRxConnector:iso8601},%s{TimestampZENLastTxConnector:iso8601},%d{ZENTotalBytesRxClient},%d{ZENBytesRxClient},%d{ZENTotalBytesTxClient},%d{ZENBytesTxClient},%d{ZENTotalBytesRxConnector},%d{ZENBytesRxConnector},%d{ZENTotalBytesTxConnector},%d{ZENBytesTxConnector},%s{Idp},%s{c2c}\\\\n\",\"name\":\"Test_Lss1\",\"description\":\"Test_Lss1\",\"sessionStatuses\":[],\"enabled\":true,\"useTls\":false,\"policy\":{\"policyType\":\"App Policy\",\"name\":\"Lss selection rule for Test_Lss\",\"conditions\":[{\"criteria\":[{\"id\":\"72057594038060988\",\"type\":\"SAML\",\"value\":\"123\"},{\"id\":\"72057594038052744\",\"type\":\"SAML\",\"value\":\"testEmail@123.com\"},{\"id\":\"72057594037961373\",\"type\":\"SCIM_GROUP\",\"value\":\"20471\"},{\"id\":\"72057594037961373\",\"type\":\"SCIM_GROUP\",\"value\":\"20524\"},{\"id\":\"72057594037988777\",\"type\":\"SCIM\",\"value\":\"Barbara\"},{\"id\":\"72057594037988776\",\"type\":\"SCIM\",\"value\":\"Jensen\"}],\"operator\":\"OR\"}]}}",
-    "lssHost": "10.1.1.5",
-    "lssPort": "8081"
-  },
-  "connectorGroups": [
-    {
-      "id": "72057594038010497",
-      "name": "Abcdefg",
-      "lssAppConnectorGroup": false
-    },
-    {
-      "id": "72057594038011105",
-      "name": "App_Connector_Test_1",
-      "lssAppConnectorGroup": false
-    },
-    {
-      "id": "72057594038011108",
-      "name": "App_Connector_Test_3",
-      "lssAppConnectorGroup": false
-    }
-  ],
-  "policyRule": {
-    "id": "72057594038062423",
-    "modifiedTime": "1638941486",
-    "creationTime": "1638941486",
-    "modifiedBy": "72057594038046610",
-    "name": "SIEM selection rule for Test_Lss1",
-    "ruleOrder": "64",
-    "priority": "1",
-    "policyType": "3",
-    "operator": "AND",
-    "actionId": "72057594038062417",
-    "conditions": [
-      {
-        "id": "4860132",
-        "modifiedTime": "1638941486",
-        "creationTime": "1638941486",
-        "modifiedBy": "72057594038046610",
-        "operator": "OR",
-        "negated": false,
-        "operands": [
-          {
-            "id": "4860133",
-            "creationTime": "1638941486",
-            "modifiedBy": "72057594038046610",
-            "objectType": "SAML",
-            "lhs": "72057594038060988",
-            "rhs": "123",
-            "name": "Example"
-          },
-          {
-            "id": "4860134",
-            "creationTime": "1638941486",
-            "modifiedBy": "72057594038046610",
-            "objectType": "SAML",
-            "lhs": "72057594038052744",
-            "rhs": "testEmail@123.com",
-            "name": "Email_test"
-          },
-          {
-            "id": "4860135",
-            "creationTime": "1638941486",
-            "modifiedBy": "72057594038046610",
-            "objectType": "SCIM_GROUP",
-            "lhs": "72057594037961373",
-            "rhs": "20471",
-            "name": "test"
-          },
-          {
-            "id": "4860136",
-            "creationTime": "1638941486",
-            "modifiedBy": "72057594038046610",
-            "objectType": "SCIM_GROUP",
-            "lhs": "72057594037961373",
-            "rhs": "20524",
-            "name": "test"
-          },
-          {
-            "id": "4860137",
-            "creationTime": "1638941486",
-            "modifiedBy": "72057594038046610",
-            "objectType": "SCIM",
-            "lhs": "72057594037988777",
-            "rhs": "Barbara",
-            "name": "name.givenName"
-          },
-          {
-            "id": "4860138",
-            "creationTime": "1638941486",
-            "modifiedBy": "72057594038046610",
-            "objectType": "SCIM",
-            "lhs": "72057594037988776",
-            "rhs": "Jensen",
-            "name": "name.familyName"
-          }
-        ]
-      }
-    ],
-    "action": "LOG",
-    "defaultRule": false
-  },
-  "policyRuleResource": {
-    "conditions": [
-      {
-        "negated": false,
-        "operands": [
-          {
-            "entryValues": [
-              {
-                "lhs": "72057594038060988",
-                "rhs": "123"
-              },
-              {
-                "lhs": "72057594038052744",
-                "rhs": "testEmail@123.com"
-              }
-            ],
-            "objectType": "SAML"
-          },
-          {
-            "entryValues": [
-              {
-                "lhs": "72057594037961373",
-                "rhs": "20471"
-              },
-              {
-                "lhs": "72057594037961373",
-                "rhs": "20524"
-              }
-            ],
-            "objectType": "SCIM_GROUP"
-          },
-          {
-            "entryValues": [
-              {
-                "lhs": "72057594037988777",
-                "rhs": "Barbara"
-              },
-              {
-                "lhs": "72057594037988776",
-                "rhs": "Jensen"
-              }
-            ],
-            "objectType": "SCIM"
-          }
-        ],
-        "operator": "OR"
-      }
-    ],
-    "name": "Lss selection rule for Test_Lss",
-    "operator": "AND",
-    "policyType": "0"
-  }
-}
-```
-
-A successful response returns code 201, meaning the LSS configuration is created. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-You can choose the LSS configuration criteria you want to include in the JSON payload. Refer to the Adding Field Descriptions section for supported values.
-
-## Adding Field Descriptions
-
-The following table includes available fields you can use for the LSS configuration API use cases:
-
-| Field | Description | Required | Value |
-| --- | --- | --- | --- |
-| config.name | The name of the LSS configuration | Yes | String |
-| config.description | The description of the LSS configuration | No | String |
-| config.enabled | Whether this LSS configuration is enabled or not | No | Default: `true` Supported values: `true`, `false` |
-| config.format | The format of the log type | Yes | The format given by the following API to get formats: `/mgmtconfig/v2/admin/lssConfig/logType/formats`. To learn more, see the Getting Details of All LSS Log Formats section. |
-| config.lssPort | The port of the LSS configuration | Yes | String |
-| config.lssHost | The host of the LSS configuration | Yes | String |
-| config.filter | The filter for the LSS configuration | Yes | The format given by the following API to get status codes: `/mgmtconfig/v2/admin/lssConfig/statusCodes`. To learn more, see the Getting Details of All LSS Status Codes section. |
-| config.useTls | Whether TLS is enabled or not | Yes | Default: `false` Supported values: `true`, `false` |
-| config.sourceLogType | The log type of the LSS configuration | Yes | Supported log type values: `zpn_trans_log`: Denotes the [User Activity](https://help.zscaler.com/zpa/about-user-activity-log-fields) log type.; `zpn_auth_log`: Denotes the [User Status](https://help.zscaler.com/zpa/about-user-status-log-fields) log type.; `zpn_ast_auth_log`: Denotes the [App Connector Status](https://help.zscaler.com/zpa/about-connector-status-log-fields) log type.; `zpn_http_trans_log`: Denotes the [Browser Access](https://help.zscaler.com/zpa/about-browser-access-log-fields) log type.; `zpn_audit_log`: Denotes the [Audit Log](https://help.zscaler.com/zpa/about-audit-log-fields) log type.; `zpn_sys_auth_log`: Denotes the [Private Service Edge Status](https://help.zscaler.com/zpa/about-private-service-edge-status-log-fields) log type.; `zpn_ast_comprehensive_stats`: Denotes the [App Connector Metrics](https://help.zscaler.com/zpa/about-app-connector-metrics-log-fields) log type.; `zpn_waf_http_exchanges_log`: Denotes the [AppProtection](https://help.zscaler.com/zpa/about-appprotection-log-fields) log type.; `zpn_smb_inspection_log`: Denotes the SMB Inspection log type.; `zpn_ldap_inspection_log`: Denotes the LDAP Inspection log type.; `zpn_krb_inspection_log`: Denotes the KRB Inspection log type.; `zpn_pbroker_comprehensive_stats`: Denotes the [Private Service Edge Metrics](https://help.zscaler.com/zpa/about-private-service-edge-metrics-log-fields) log type.; `zpn_sitec_auth_log`: Denotes the [Private Cloud Controller Status](https://help.zscaler.com/zpa/understanding-private-cloud-controller-status-log-fields) log type.; `zpn_sitec_comprehensive_stats`: Denotes the [Private Cloud Controller Metrics](https://help.zscaler.com/zpa/understanding-private-cloud-controller-metrics-log-fields) log type.; `zms_flow_log`: Denotes the [Microsegmentation Flow Logs](https://help.zscaler.com/zpa/about-microsegmentation-flow-log-fields) log type.; `zpn_siem_type_bc_event_log`: Denotes the [Business Continuity Events](https://help.zscaler.com/zpa/understanding-business-continuity-event-log-fields) log type. You cannot create or update LSS configurations using the `zpn_siem_type_bc_event_log` value for `sourceLogType`. |
-| appConnectorGroups | The App Connector groups to be added to the LSS configuration | No | Any long value in the App Connector Group IDs |
-| policyRuleResource.objectType | The object type of the rule as part of the log receiver configuration. To learn more, see [Configuring a Log Receiver](https://help.zscaler.com/zpa/configuring-log-receiver#Step2). | No | Supported values: `APP`: Denotes the Applications streaming policy criteria for the log receiver.; `APP_GROUP`: Denotes the segments groups for the Applications streaming policy criteria for the log receiver.; `CLIENT_TYPE`: Denotes the Client Types streaming policy criteria for the log receiver.; `SAML`: Denotes the SAML attributes for the SAML and SCIM Attributes streaming policy criteria for the log receiver.; `SCIM`: Denotes the SCIM attributes for the SAML and SCIM Attributes streaming policy criteria for the log receiver.; `SCIM_GROUP`: Denotes the SCIM groups for the SAML and SCIM Attributes streaming policy criteria for the log receiver.To learn more about the supported key (i.e., lhs) and object (i.e., rhs) values for criteria, see [Configuring Access Policies Using API](https://help.zscaler.com/zpa/configuring-access-policies-using-api#lhsandrhsvalues). |
-
-## Getting Details of All LSS Client Types
-
-To get details of all client types:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v2/admin/lssConfig/customers/{customerId}/clientTypes`.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v2/admin/lssConfig/customers/217246660302995456/clientTypes`.
-
-- View an example response.
-
-```
-{
-  "zpn_client_type_exporter":"Web Browser",
-  "zpn_client_type_exporter_noauth":"Web Browser Unauthenticated",
-  "zpn_client_type_machine_tunnel":"Machine Tunnel",
-  "zpn_client_type_edge_connector":"Cloud Connector",
-  "zpn_client_type_zia_inspection":"ZIA Inspection",
-  "zpn_client_type_zapp":"Client Connector",
-  "zpn_client_type_slogger":"ZPA LSS",
-  "zpn_client_type_browser_isolation":"Cloud Browser",
-  "zpn_client_type_ip_anchoring":"ZIA Service Edge",
-  "zpn_client_type_zapp_partner":"Client Connector Partner",
-  "zpn_client_type_branch_connector":"Branch Connector",
-  "zpn_client_type_vdi":"Client Connector for VDI",
-"zpn_client_type_eas_client": "Extranet",
-"zpn_client_type_simple_zsdk": "ZSDK Pre Login Tunnel",
-"zpn_client_type_zsdk": "ZSDK Zero Trust Tunnel"
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Updating an LSS Attribute
-
-To update an LSS attribute:
-
-1. Provide the updated JSON payload from Creating a New LSS Configuration.
-2. Send a `PUT` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}/lssConfig/{lssId}.`
-3. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `lssId`: The unique identifier of the LSS resource.
-
-For example: `/mgmtconfig/v2/admin/customers/217246660302995456/lssConfig/217246660303023855`.
-
-- View the JSON payload.
-
-```
-{
-   "config":{
-      "name":"<Name of LSS Config>",
-      "description":"<Description of LSS Config>",
-      "format":"<Format of LSS Config>",
-      "lssHost":"<LSS Host>",
-      "lssPort":"<LSS Port>",
-      "enabled":<LSS Enabled>,
-      "filter":[
-         "<Success Code of LSS Config>"
-      ],
-      "useTls":"<Use TLS>",
-      "sourceLogType":"<Log Type >"
-   },
-   "appConnectorGroups":[
-      {
-         "id":"<App Connector Group Id>"
-      }
-   ],
-   "policyRuleResource":{
-      "conditions":[
-         {
-            "operands":[
-               {
-                  "objectType":"<Type of Object>",
-                  "values":[
-                     "<Object IDs>"
-                  ]
-               },
-               {
-                  "objectType":"<Type of Object>",
-                  "values":[
-                     "<Object IDs>"
-                  ]
-               }
-            ]
-         }
-      ]
-   }
-}
-```
-
-A successful response returns code 204, meaning the LSS attribute is updated. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-If an LSS attribute is configured using Zscaler Deception, then the update option is unavailable.
-
-## Deleting an LSS Attribute
-
-To delete an LSS attribute:
-
-1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}/lssConfig/{lssId}`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `lssId`: The unique identifier of the LSS resource.
-
-For example: `/mgmtconfig/v2/admin/customers/{217246660302995456/lssConfig/217246660303025321`.
-
-A successful response yields code 204, meaning the LSS attribute is deleted. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-If an LSS attribute is configured using Zscaler Deception, then the delete option is unavailable.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/managing-private-cloud-controller-groups-using-api","lastmod":"2026-01-06T23:49Z","nid":"1531213"} -->
-## Managing Private Cloud Controller Groups Using API
-
-- Source: https://help.zscaler.com/legacy-apis/managing-private-cloud-controller-groups-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Managing Private Cloud Controller Groups Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on Private Cloud Controller group management use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information on Private Cloud Controller group use cases using APIs. All APIs are rate limited. To learn more, see [About Private Cloud Controller Groups](https://help.zscaler.com/zpa/about-private-cloud-controller-groups) and [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Creating a Private Cloud Controller Group
-
-To create a Private Cloud Controller group:
-
-1. Send a `POST` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/privateCloudControllerGroup?microtenantId={microtenantId}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/289397352052031488/privateCloudControllerGroup?microtenantId=0`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-3. Include the request headers to provide information about the request context:
-  - Content-Type: `application/json`
-  - Authorization: `Bearer <access_token>`
-4. Use the following JSON payload and provide the following:
-  - `countryCode`: The country code of the Private Cloud Controller group.
-  - `latitude`: The latitude of the Private Cloud Controller group.
-  - `location`: The location of the Private Cloud Controller group.
-  - `longitude`: The longitude of the Private Cloud Controller group.
-  - `name`: The name of the Private Cloud Controller group.
-  - `upgradeDay`: Private Cloud Controllers in this group attempt to update to a newer version of the software during this specified day.
-  - `upgradeTimeInSecs`: Private Cloud Controllers in this group attempt to update to a newer version of the software during this specified time.
-
-- View the JSON payload
-
-```
-{
-    "name": "<name>",
-    "enabled": true,
-    "description": "<description>",
-    "site": [
-        {
-            "id": "",
-            "name": ""
-        }
-    ],
-    "overrideVersionProfile": false,
-    "upgradeDay": "<DAY>",
-    "upgradeTimeInSecs": "<Upgrade time in seconds>",
-    "location": "<location>",
-    "latitude": <latitude>,
-    "longitude": <longitude>,
-    "countryCode": "<country code>",
-    "siteId": "",
-    "siteName": ""
-}
-```
-
-- View a sample JSON payload
-
-```
-{
-    "name": "Test_AK",
-    "enabled": true,
-    "description": "Test_AK",
-    "site": [
-        {
-            "id": "",
-            "name": ""
-        }
-    ],
-    "overrideVersionProfile": false,
-    "upgradeDay": "MONDAY",
-    "upgradeTimeInSecs": "25200",
-    "location": "Hyderabad, Telangana, India",
-    "latitude": 17.406498,
-    "longitude": 78.47724389999999,
-    "countryCode": "IN",
-    "siteId": "",
-    "siteName": ""
-}
-```
-
-- View an example response
-
-```
-{
-    "modifiedTime": "1753252360",
-    "creationTime": "1753252360",
-    "modifiedBy": "72057594038609323",
-    "id": "289397352052032393",
-    "enabled": true,
-    "description": "Test_AK",
-    "overrideVersionProfile": false,
-    "upgradeTimeInSecs": "25200",
-    "upgradeDay": "MONDAY",
-    "isPublic": "FALSE",
-    "location": "Hyderabad, Telangana, India",
-    "latitude": "17.406498",
-    "longitude": "78.47724389999999",
-    "cityCountry": "Hyderabad, IN",
-    "countryCode": "IN",
-    "name": "Test_AK"
-}
-```
-
-You can choose the Private Cloud Controller group criteria you want to include in the JSON payload. Refer to Adding Field Descriptions for supported fields and values.
-
-A successful response returns code 201, meaning the Private Cloud Controller group is created. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details of All Private Cloud Controller Groups
-
-To get details of all Private Cloud Controller groups:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/privateCloudControllerGroup?page={page}&pagesize={pagesize}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/289397352052031488/privateCloudController?page=1&pagesize=2`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `page`: Specifies the page number.
-  - `pagesize`: Specifies the page size. If not provided, the default page size is 20. The maximum page size is 500.
-
-- View an example response
-
-```
-{
-    "totalPages": "4",
-    "totalCount": "8",
-    "list": [
-        {
-            "modifiedTime": "1740024243",
-            "creationTime": "1740023898",
-            "modifiedBy": "72057594038834533",
-            "id": "289397352052032169",
-            "scopeName": "Default",
-            "enabled": true,
-            "versionProfileId": "72057594038893230",
-            "overrideVersionProfile": false,
-            "siteId": "289397352052032172",
-            "versionProfileName": "ramesh-version-profile",
-            "upgradePriority": "FORCE_NOW",
-            "versionProfileVisibilityScope": "CUSTOM",
-            "upgradeTimeInSecs": "0",
-            "upgradeDay": "MONDAY",
-            "siteName": "ankur-pc",
-            "isPublic": "FALSE",
-            "location": "Bengaluru, Karnataka, India",
-            "siteControllers": [
-                {
-                    "id": "289397352052032238",
-                    "modifiedTime": "1742974453",
-                    "creationTime": "1742974452",
-                    "modifiedBy": "3",
-                    "name": "ankur-pcc-key-1742974452949",
-                    "fingerprint": "Qk7xCDo8HK9QuoA9lRAzEppa9NxSfnq6gIkwFm00c2w=",
-                    "issuedCertId": "2104",
-                    "enabled": true,
-                    "siteControllerVersion": {
-                        "id": "289397352052032238",
-                        "modifiedTime": "1743744152",
-                        "creationTime": "1742974467",
-                        "modifiedBy": "72057594037928167",
-                        "currentVersion": "25.44.0-datapath44-g16a09e8efd-dirty",
-                        "systemStartTime": "1742875832",
-                        "applicationStartTime": "1743061798",
-                        "lastConnectTime": "1743061803494634",
-                        "lastDisconnectTime": "1743744152075266",
-                        "platform": "el9",
-                        "runtimeOS": "Red Hat Enterprise Linux 9.5",
-                        "brokerId": "72057594038878207",
-                        "siteControllerGroupId": "289397352052032169",
-                        "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                        "privateIp": "10.10.10.114",
-                        "publicIp": "34.53.54.187",
-                        "loneWarrior": true,
-                        "tunnelId": "v3jCUR3VUvgNucLvbjYF",
-                        "upgradeAttempt": "0",
-                        "platformDetail": "GCP",
-                        "osUpgradeEnabled": false
-                    },
-                    "nonceId": "933",
-                    "upgradeAttempt": "0"
-                },
-                {
-                    "id": "289397352052032268",
-                    "modifiedTime": "1750655686",
-                    "creationTime": "1745475250",
-                    "modifiedBy": "72057594038834533",
-                    "name": "ankur-bansal-dfa3a.gcplab.dev.zpath.net",
-                    "fingerprint": "CqQetS4iWtuGZIRo/4guF1HvRrXazhtnZo48TmdzT4w=",
-                    "issuedCertId": "2128",
-                    "enabled": true,
-                    "siteControllerVersion": {
-                        "id": "289397352052032268",
-                        "modifiedTime": "1753251896",
-                        "creationTime": "1745475309",
-                        "modifiedBy": "72057594038609323",
-                        "expectedVersion": "25.44.6",
-                        "currentVersion": "25.47.0-ET-90082-notific-gd6aecbef90",
-                        "systemStartTime": "1752053559",
-                        "applicationStartTime": "1752834806",
-                        "lastConnectTime": "1752834991190453",
-                        "lastDisconnectTime": "1752852335349736",
-                        "masterLastSyncTime": "1752850800",
-                        "userdbLastSyncTime": "1752834508",
-                        "shardLastSyncTime": "1752835046",
-                        "platform": "el9",
-                        "runtimeOS": "Red Hat Enterprise Linux 9.5",
-                        "brokerId": "72057594038877360",
-                        "siteControllerGroupId": "289397352052032169",
-                        "restartTimeInSec": "1753252196",
-                        "upgradeStatus": "FAILED",
-                        "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                        "privateIp": "10.10.10.147",
-                        "publicIp": "34.168.195.122",
-                        "loneWarrior": true,
-                        "tunnelId": "c/70HBKKA0sAZHqJdnXe",
-                        "previousVersion": "25.46.0-ET-87495-extendi-g3b29a7200b",
-                        "lastUpgradedTime": "1752834531",
-                        "upgradeAttempt": "3",
-                        "platformDetail": "GCP",
-                        "upgradeNowOnce": true,
-                        "platformVersion": "NA"
-                    },
-                    "nonceId": "933",
-                    "upgradeAttempt": "0"
-                },
-                {
-                    "id": "289397352052032375",
-                    "modifiedTime": "1753251191",
-                    "creationTime": "1752761344",
-                    "modifiedBy": "72057594038609323",
-                    "name": "ankur-pcc-key-1752761344576",
-                    "fingerprint": "Test__1223",
-                    "enabled": true,
-                    "nonceId": "933",
-                    "upgradeAttempt": "0"
-                }
-            ],
-            "latitude": "12.9715987",
-            "longitude": "77.5945627",
-            "cityCountry": "Bengaluru, IN",
-            "countryCode": "IN",
-            "name": "ankur-pcc-group",
-            "readOnly": false,
-            "restrictedEntity": false,
-            "zscalerManaged": false
-        },
-        {
-            "modifiedTime": "1750917498",
-            "creationTime": "1749017571",
-            "modifiedBy": "72057594038071237",
-            "id": "289397352052032350",
-            "scopeId": "289397352052032197",
-            "scopeName": "firedrill_scope-1",
-            "enabled": true,
-            "versionProfileId": "72057594038893230",
-            "overrideVersionProfile": false,
-            "siteId": "289397352052032349",
-            "versionProfileName": "ramesh-version-profile",
-            "upgradePriority": "FORCE_NOW",
-            "versionProfileVisibilityScope": "CUSTOM",
-            "upgradeTimeInSecs": "66600",
-            "upgradeDay": "SUNDAY",
-            "siteName": "hgurram.ddil.pcc",
-            "isPublic": "FALSE",
-            "location": "San Jose, CA, USA",
-            "siteControllers": [
-                {
-                    "id": "289397352052032351",
-                    "modifiedTime": "1749018052",
-                    "creationTime": "1749018052",
-                    "modifiedBy": "3",
-                    "name": "hgurram.ddil.pcc.prov.key-1749018052365",
-                    "scopeId": "289397352052032197",
-                    "fingerprint": "T/zkKeSsROOdAFPJmPBezOnKHIDzThSBBCHsWRDvkaU=",
-                    "issuedCertId": "2166",
-                    "enabled": true,
-                    "nonceId": "1022",
-                    "upgradeAttempt": "0"
-                },
-                {
-                    "id": "289397352052032352",
-                    "modifiedTime": "1749018479",
-                    "creationTime": "1749018478",
-                    "modifiedBy": "3",
-                    "name": "hgurram.ddil.pcc.prov.key-1749018478778",
-                    "scopeId": "289397352052032197",
-                    "fingerprint": "cJ+DHvewTEyqfgnI+/ez9KPKydTUdLIKLuDZiSaXbf8=",
-                    "issuedCertId": "2167",
-                    "enabled": true,
-                    "nonceId": "1022",
-                    "upgradeAttempt": "0"
-                },
-                {
-                    "id": "289397352052032353",
-                    "modifiedTime": "1749026115",
-                    "creationTime": "1749026115",
-                    "modifiedBy": "3",
-                    "name": "hgurram.ddil.pcc.prov.key-1749026115652",
-                    "scopeId": "289397352052032197",
-                    "fingerprint": "+deYCUNbDuojOBBs3eZ9mfQfecW/MygXivRLynTKmBI=",
-                    "issuedCertId": "2168",
-                    "enabled": true,
-                    "siteControllerVersion": {
-                        "id": "289397352052032353",
-                        "modifiedTime": "1749100352",
-                        "creationTime": "1749026209",
-                        "modifiedBy": "72057594037928167",
-                        "expectedVersion": "25.42.4",
-                        "currentVersion": "25.46.0-ET-86305-firedri-g3ac9811820",
-                        "systemStartTime": "1745556022",
-                        "applicationStartTime": "1749100318",
-                        "lastConnectTime": "1749100332793988",
-                        "lastDisconnectTime": "1749100352317487",
-                        "platform": "el9",
-                        "runtimeOS": "Red Hat Enterprise Linux 9.5",
-                        "brokerId": "72057594038825700",
-                        "siteControllerGroupId": "289397352052032350",
-                        "restartTimeInSec": "1749100932",
-                        "upgradeStatus": "IN_PROGRESS",
-                        "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                        "privateIp": "10.12.12.10",
-                        "publicIp": "34.47.166.180",
-                        "loneWarrior": true,
-                        "tunnelId": "UA2+OYcaTCfLkepvc/uh",
-                        "previousVersion": "25.46.0-PR-11294-46-g5bebf6b965",
-                        "lastUpgradedTime": "1749100332",
-                        "upgradeAttempt": "1",
-                        "platformDetail": "GCP",
-                        "upgradeNowOnce": false,
-                        "platformVersion": "NA"
-                    },
-                    "nonceId": "1022",
-                    "upgradeAttempt": "0"
-                },
-                {
-                    "id": "289397352052032356",
-                    "modifiedTime": "1749100667",
-                    "creationTime": "1749100666",
-                    "modifiedBy": "3",
-                    "name": "hgurram.ddil.pcc.prov.key-1749100666769",
-                    "scopeId": "289397352052032197",
-                    "fingerprint": "DnZhFch0JRbB6t+6yhLnK7Q58TAtjdXRT5q7HF45BOo=",
-                    "issuedCertId": "2169",
-                    "enabled": true,
-                    "nonceId": "1022",
-                    "upgradeAttempt": "0"
-                },
-                {
-                    "id": "289397352052032357",
-                    "modifiedTime": "1749198878",
-                    "creationTime": "1749198878",
-                    "modifiedBy": "3",
-                    "name": "hgurram.ddil.pcc.prov.key-1749198878202",
-                    "scopeId": "289397352052032197",
-                    "fingerprint": "A/sG3bulN7CUcDK+vhDmngO73imiGXtCQ8iXKnxg9cY=",
-                    "issuedCertId": "2170",
-                    "enabled": true,
-                    "siteControllerVersion": {
-                        "id": "289397352052032357",
-                        "modifiedTime": "1750224610",
-                        "creationTime": "1749443434",
-                        "modifiedBy": "72057594037928167",
-                        "expectedVersion": "25.42.4",
-                        "currentVersion": "25.46.0-ET-93456-bcp-fir-gb900556476",
-                        "systemStartTime": "1745556022",
-                        "applicationStartTime": "1750224225",
-                        "lastConnectTime": "1750224591799181",
-                        "lastDisconnectTime": "1750224610352596",
-                        "masterLastSyncTime": "1750222800",
-                        "userdbLastSyncTime": "1750221180",
-                        "shardLastSyncTime": "1750224591",
-                        "platform": "el9",
-                        "runtimeOS": "Red Hat Enterprise Linux 9.5",
-                        "brokerId": "72057594038881706",
-                        "siteControllerGroupId": "289397352052032350",
-                        "restartTimeInSec": "1749458208",
-                        "upgradeStatus": "FAILED",
-                        "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                        "privateIp": "10.12.12.10",
-                        "publicIp": "34.47.166.180",
-                        "loneWarrior": true,
-                        "tunnelId": "3gA9bPi0ynZprq5U5quE",
-                        "previousVersion": "25.46.0-ET-93456-bcp-fir-g2a2ac140af-dirty",
-                        "lastUpgradedTime": "1750221207",
-                        "upgradeAttempt": "3",
-                        "platformDetail": "GCP",
-                        "upgradeNowOnce": false,
-                        "platformVersion": "NA"
-                    },
-                    "nonceId": "1022",
-                    "upgradeAttempt": "0"
-                },
-                {
-                    "id": "289397352052032360",
-                    "modifiedTime": "1750225021",
-                    "creationTime": "1750225021",
-                    "modifiedBy": "3",
-                    "name": "hgurram.ddil.pcc.prov.key-1750225021041",
-                    "scopeId": "289397352052032197",
-                    "fingerprint": "oBBezrYFIhvvowRCZc8o9Ss/56bmk964Fmyd+RghQ24=",
-                    "issuedCertId": "2171",
-                    "enabled": true,
-                    "siteControllerVersion": {
-                        "id": "289397352052032360",
-                        "modifiedTime": "1750226150",
-                        "creationTime": "1750225136",
-                        "modifiedBy": "72057594037928167",
-                        "expectedVersion": "25.42.4",
-                        "currentVersion": "25.46.0-ET-93456-bcp-fir-gb900556476",
-                        "systemStartTime": "1745556022",
-                        "applicationStartTime": "1750225967",
-                        "lastConnectTime": "1750226033175736",
-                        "lastDisconnectTime": "1750226149968928",
-                        "masterLastSyncTime": "1750225114",
-                        "userdbLastSyncTime": "1750225090",
-                        "shardLastSyncTime": "1750226053",
-                        "platform": "el9",
-                        "runtimeOS": "Red Hat Enterprise Linux 9.5",
-                        "brokerId": "72057594038881706",
-                        "siteControllerGroupId": "289397352052032350",
-                        "restartTimeInSec": "1750226633",
-                        "upgradeStatus": "IN_PROGRESS",
-                        "ctrlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-                        "privateIp": "10.12.12.10",
-                        "publicIp": "34.47.166.180",
-                        "loneWarrior": true,
-                        "tunnelId": "sxsGXSjxmGv7DMii9BNq",
-                        "upgradeAttempt": "1",
-                        "platformDetail": "GCP",
-                        "upgradeNowOnce": false,
-                        "platformVersion": "NA"
-                    },
-                    "nonceId": "1022",
-                    "upgradeAttempt": "0"
-                },
-                {
-                    "id": "289397352052032363",
-                    "modifiedTime": "1752819435",
-                    "creationTime": "1750226714",
-                    "modifiedBy": "3",
-                    "name": "hgurram.ddil.pcc.prov.key-1750226714381",
-                    "scopeId": "289397352052032197",
-                    "fingerprint": "sc/0kNvrpioIbVI4hoHwhWVVF+2bTbXvzLRjzsTfV64=",
-                    "issuedCertId": "2213",
-                    "enabled": true,
-                    "siteControllerVersion": {
-                        "id": "289397352052032363",
-                        "modifiedTime": "1753254148",
-                        "creationTime": "1750226810",
-                        "modifiedBy": "72057594037928167",
-                        "expectedVersion": "25.44.6",
-                        "currentVersion": "25.46.0-ET-94753-observi-g2fc0a9a4d7-dirty",
-                        "systemStartTime": "1745556022",
-                        "applicationStartTime": "1752244927",
-                        "lastConnectTime": "1752244993458924",
-                        "lastDisconnectTime": "1752732208784000",
-                        "masterLastSyncTime": "1753254000",
-                        "userdbLastSyncTime": "1750226782",
-                        "shardLastSyncTime": "1753252361",
-                        "platform": "el9",
-                        "runtimeOS": "Red Hat Enterprise Linux 9.5",
-                        "brokerId": "72057594038881706",
-                        "siteControllerGroupId": "289397352052032350",
-                        "restartTimeInSec": "1752244925",
-                        "upgradeStatus": "FAILED",
-                        "ctrlChannelStatus": "ZPN_STATUS_AUTHENTICATED",
-                        "privateIp": "10.12.12.10",
-                        "publicIp": "34.47.166.180",
-                        "loneWarrior": true,
-                        "tunnelId": "6TdmnJu0Y0STd0RzLM3R",
-                        "previousVersion": "25.46.0-ET-93456-bcp-fir-g388fe22bba-dirty",
-                        "lastUpgradedTime": "1750935451",
-                        "upgradeAttempt": "3",
-                        "platformDetail": "GCP",
-                        "upgradeNowOnce": false,
-                        "platformVersion": "NA"
-                    },
-                    "nonceId": "1022",
-                    "upgradeAttempt": "0"
-                }
-            ],
-            "latitude": "37.33874",
-            "longitude": "-121.8852525",
-            "cityCountry": "San Jose, US",
-            "countryCode": "US",
-            "name": "hgurram.ddil.pcc.grp",
-            "readOnly": false,
-            "restrictedEntity": false,
-            "zscalerManaged": false
-        }
-    ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details for a Particular Private Cloud Controller Group
-
-To get details for a particular Private Cloud Controller group:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/privateCloudControllerGroup/{privateCloudControllerGroupId}&microtenantId={microtenantId}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/289397352052031488/privateCloudControllerGroup/289397352052032393&microtenantId=0`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `privateCloudControllerGroupId`: The unique identifier of the Private Cloud Controller group. To learn more, see Getting Details of All Private Cloud Controller Groups.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-
-- View an example response
-
-```
-{
-    "modifiedTime": "1753252360",
-    "creationTime": "1753252360",
-    "modifiedBy": "72057594038609323",
-    "id": "289397352052032393",
-    "MicrotenantName": "Default",
-    "enabled": true,
-    "description": "Test_AK",
-    "versionProfileId": "72057594038893230",
-    "overrideVersionProfile": false,
-    "versionProfileName": "ramesh-version-profile",
-    "upgradePriority": "FORCE_NOW",
-    "versionProfileVisibilityScope": "CUSTOM",
-    "upgradeTimeInSecs": "25200",
-    "upgradeDay": "MONDAY",
-    "isPublic": "FALSE",
-    "location": "Hyderabad, Telangana, India",
-    "latitude": "17.406498",
-    "longitude": "78.47724389999999",
-    "cityCountry": "Hyderabad, IN",
-    "countryCode": "IN",
-    "name": "Test_AK",
-    "readOnly": false,
-    "restrictedEntity": false,
-    "zscalerManaged": false
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting All Configured Private Cloud Controller Groups by ID and Name
-
-To get all configured Private Cloud Controller groups by ID and name:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/privateCloudControllerGroup/summary?page={page}&pagesize={pagesize}&microtenantId={microtenantId}`.
-2. Provide the following in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/{customerId}/privateCloudControllerGroup/summary?page={page}&pagesize={pagesize}&microtenantId={microtenantId}`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `page`: Specifies the page number.
-  - `pagesize`: Specifies the page size. If not provided, the default page size is 20. The maximum page size is 500.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-
-- View an example response
-
-```
-{
-    "totalPages": "8",
-    "totalCount": "8",
-    "list": [
-        {
-            "id": "289397352052032169",
-            "name": "ankur-pcc-group",
-            "enabled": true
-        }
-    ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Updating a Private Cloud Controller Group
-
-To update a Private Cloud Controller group:
-
-1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/privateCloudControllerGroup/{privateCloudControllerGroupId}?microtenantId={microtenantId}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/289397352052031488/privateCloudControllerGroup/289397352052032393?microtenantId=0`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `privateCloudControllerGroupId`: The unique identifier of the Private Cloud Controller group. To learn more, see Getting Details of All Private Cloud Controller Groups.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-3. Include the request headers to provide information about the request context:
-  - Content-Type: `application/json`
-  - Authorization: `Bearer <access_token>`
-4. Use the following JSON payload and provide the following:
-  - `countryCode`: The country code of the Private Cloud Controller group.
-  - `latitude`: The latitude of the Private Cloud Controller group.
-  - `location`: The location of the Private Cloud Controller group.
-  - `longitude`: The longitude of the Private Cloud Controller group.
-  - `name`: The name of the Private Cloud Controller group.
-  - `upgradeDay`: Private Cloud Controllers in this group attempt to update to a newer version of the software during this specified day.
-  - `upgradeTimeInSecs`: Private Cloud Controllers in this group attempt to update to a newer version of the software during this specified time.
-
-- View the JSON payload
-
-```
-{
-    "name": "<name>",
-    "enabled": true,
-    "description": "<description>",
-    "site": [
-        {
-            "id": "",
-            "name": ""
-        }
-    ],
-    "overrideVersionProfile": false,
-    "upgradeDay": "<DAT>",
-    "upgradeTimeInSecs": "<upgrade time in seconds>",
-    "id": "289397352052032393",
-    "location": "<location>",
-    "latitude": "<latitude>",
-    "longitude": "<longitude>",
-    "countryCode": "<country code>",
-    "siteId": ""
-}
-```
-
-- View an example JSON payload
-
-```
-{
-    "name": "Test_AK",
-    "enabled": true,
-    "description": "Test_AK",
-    "site": [
-        {
-            "id": "",
-            "name": ""
-        }
-    ],
-    "overrideVersionProfile": false,
-    "upgradeDay": "MONDAY",
-    "upgradeTimeInSecs": "25200",
-    "id": "289397352052032393",
-    "location": "Hyderabad, Telangana, India",
-    "latitude": "17.406498",
-    "longitude": "78.47724389999999",
-    "countryCode": "IN",
-    "siteId": ""
-}
-```
-
-You can choose the Private Cloud Controller group criteria you want to include in the JSON payload. Refer to Adding Field Descriptions for supported fields and values.
-
-A successful response returns code 204, meaning the Private Cloud Controller group is updated. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Deleting a Private Cloud Controller Group
-
-To delete a Private Cloud Controller group:
-
-1. Send a `DELETE` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/privateCloudControllerGroup/{privateCloudControllerGroupId}&microtenantId={microtenantId}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/289397352052031488/privateCloudControllerGroup/289397352052032393&microtenantId=0`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `privateCloudControllerGroupId`: The unique identifier of the Private Cloud Controller group. To learn more, see Getting Details of All Private Cloud Controller groups.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the API Keys page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-
-A successful response returns code 204, meaning the Private Cloud Controller group is deleted. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Adding Field Descriptions
-
-The following table includes descriptions of available fields you can use for the Private Cloud Controller group use cases:
-
-| Field | Description | Required | Value |
-| --- | --- | --- | --- |
-| countryCode | The country code of the Private Cloud Controller group | Yes | String |
-| description | The description of the Private Cloud Controller group | No | String |
-| enabled | Whether or not the Private Cloud Controller group is enabled | No | Default: `true` Supported values: `true`, `false` |
-| latitude | The latitude of the Private Cloud Controller group | Yes | Integer or decimal, with values in the range of –90 to 90 |
-| location | The location of the Private Cloud Controller group | Yes | String |
-| longitude | The longitude of the Private Cloud Controller group | Yes | Integer or decimal, with values in the range of –180 to 180 |
-| overrideVersionProfile | Whether or not the default version profile of the Private Cloud Controller group is applied or overridden | No | Default: `false` Supported values: `true`, `false` |
-| siteId | The ID of the Private Cloud | No | Integer |
-| siteName | The name of the Private Cloud | No | String |
-| upgradeDay | Private Cloud Controllers in this group attempt to update to a newer version of the software during this specified day | No | Default value: `MONDAY` List of valid days (e.g., Sunday, Monday) |
-| upgradeTimeInSecs | Private Cloud Controllers in this group attempt to update to a newer version of the software during this specifeid time | No | Default value: `66600` Integer in seconds (i.e., –66600). The integer should be greater than or equal to 0, and less than 86400, in 15-minute intervals. |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/managing-private-cloud-controllers-using-api","lastmod":"2026-01-06T23:49Z","nid":"1531060"} -->
-## Managing Private Cloud Controllers Using API
-
-- Source: https://help.zscaler.com/legacy-apis/managing-private-cloud-controllers-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Managing Private Cloud Controllers Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on Private Cloud Controller management use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information on Private Cloud Controller use cases using APIs. All APIs are rate limited. To learn more, see [About Private Cloud Controllers](https://help.zscaler.com/zpa/about-private-cloud-controllers) and [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Updating a Private Cloud Controller
-
-To update a Private Cloud Controller:
-
-1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/privateCloudController/{privateCloudControllerId}?microtenantId={microtenantId}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/289397352052031488/privateCloudController/289397352052032375?microtenantId=0`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `privateCloudControllerId`: The unique identifier of the Private Cloud Controller. To learn more, see Getting Details of All Private Cloud Controllers.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-3. Include the request headers to provide information about the request context:
-  - Content-Type: `application/json`
-  - Authorization: `Bearer <access_token>`
-4. Use the following JSON payload and provide the following:
-  - `name`: The name of the Private Cloud Controller.
-  - `id`: The unique identifier of the Private Cloud Controller.
-
-- View the JSON payload
-
-```
-{
-   "name":"<Private Cloud Controller name>",
-   "description":"",
-   "enabled":true,
-   "id":"289397352052032375"
-}
-```
-
-Refer to Adding Field Descriptions for supported fields and values.
-
-A successful response returns code 204, meaning the Private Cloud Controller is updated. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details of All Private Cloud Controllers
-
-To get details of all Private Cloud Controllers:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/privateCloudController?page={page}&pagesize={pagesize}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/289397352052031488/privateCloudController?page=1&pagesize=20`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `page`: Specifies the page number.
-  - `pagesize`: Specifies the page size. If not provided, the default page size is 20. The maximum page size is 500.
-
-- View an example response
-
-```
-{
-    "totalPages": "86",
-    "totalCount": "86",
-    "list": [
-        {
-            "modifiedTime": "1750655686",
-            "creationTime": "1745475250",
-            "modifiedBy": "72057594038834533",
-            "id": "289397352052032268",
-            "scopeName": "Default",
-            "fingerprint": "CqQetS4iWtuGZIRo/4guF1HvRrXazhtnZo48TmdzT4w=",
-            "issuedCertId": "2128",
-            "enabled": true,
-            "name": "ankur-bansal-dfa3a.gcplab.dev.zpath.net",
-            "nonceId": "933",
-            "nonceName": "ankur-pcc-key",
-            "PrivateCloudControllerGroupId": "289397352052032169",
-            "PrivateCloudControllerGroupName": "ankur-pcc-group",
-            "signingCert": {
-                "id": "2526",
-                "name": "Root"
-            },
-            "latitude": "12.9715987",
-            "longitude": "77.5945627",
-            "location": "Bengaluru, Karnataka, India",
-            "siteSpDnsName": "bcpsp-289397352052032268.ddiltest-od.com",
-            "expectedVersion": "25.44.6",
-            "currentVersion": "25.47.0-ET-90082-notific-gd6aecbef90",
-            "previousVersion": "25.46.0-ET-87495-extendi-g3b29a7200b",
-            "lastUpgradeTime": "1752834531",
-            "expectedUpgradeTime": "1752244842",
-            "upgradeStatus": "FAILED",
-            "controlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-            "upgradeAttempt": "3",
-            "lastBrokerConnectTime": "1752834991",
-            "lastBrokerConnectTimeDuration": "04d 19h 46m 45s",
-            "lastBrokerDisconnectTime": "1752852335",
-            "lastBrokerDisconnectTimeDuration": "04d 14h 57m 41s",
-            "masterLastSyncTime": "1752850800",
-            "userdbLastSyncTime": "1752834508",
-            "shardLastSyncTime": "1752835046",
-            "privateIp": "10.10.10.147",
-            "publicIp": "34.168.195.122",
-            "platform": "el9",
-            "runtimeOS": "Red Hat Enterprise Linux 9.5",
-            "applicationStartTime": "1752834806",
-            "platformDetail": "GCP",
-            "zpnSubModuleUpgradeList": [
-                {
-                    "id": "289397352052032269",
-                    "modifiedTime": "1745480246",
-                    "creationTime": "1745475309",
-                    "modifiedBy": "72057594037928167",
-                    "entityGid": "289397352052032268",
-                    "entityType": "SITE_CONTROLLER",
-                    "role": "MMDB_GEOIP",
-                    "currentVersion": "20221018"
-                },
-                {
-                    "id": "289397352052032270",
-                    "modifiedTime": "1745480246",
-                    "creationTime": "1745475309",
-                    "modifiedBy": "72057594037928167",
-                    "entityGid": "289397352052032268",
-                    "entityType": "SITE_CONTROLLER",
-                    "role": "MMDB_ISP",
-                    "currentVersion": "20221018"
-                }
-            ],
-            "sargeUpgradeStatus": "UNKNOWN",
-            "osUpgradeStatus": "UNKNOWN",
-            "platformVersion": "NA",
-            "readOnly": false,
-            "restrictedEntity": false,
-            "zscalerManaged": false
-        }
-    ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details for a Particular Private Cloud Controller
-
-To get details for a particular Private Cloud Controller:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/privateCloudController/{privateCloudControllerId}&microtenantId={microtenantId}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/289397352052031488/privateCloudController/289397352052032375&microtenantId=0`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `privateCloudControllerId`: The unique identifier of the Private Cloud Controller. To learn more, see Getting Details of All Private Cloud Controllers.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the API Keys page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-
-- View an example response
-
-```
-{
-    "creationTime": "1752761344",
-    "modifiedBy": "3",
-    "id": "289397352052032375",
-    "scopeName": "Default",
-    "fingerprint": "Test__1223",
-    "enabled": true,
-    "name": "ankur-pcc-key-1752761344576",
-    "nonceId": "933",
-    "nonceName": "ankur-pcc-key",
-    "privateCloudControllerGroupId": "289397352052032169",
-    "privateCloudControllerGroupName": "ankur-pcc-group",
-    "latitude": "12.9715987",
-    "longitude": "77.5945627",
-    "location": "Bengaluru, Karnataka, India",
-    "siteSpDnsName": "bcpsp-289397352052032375.ddiltest-od.com",
-    "upgradeAttempt": "0",
-    "readOnly": false,
-    "restrictedEntity": false,
-    "zscalerManaged": false
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Restarting a Private Cloud Controller
-
-To restart a Private Cloud Controller:
-
-1. Send a `PUT` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/privateCloudController/{privateCloudControllerId}/restart?microtenantId={microtenantId}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/289397352052031488/privateCloudController/289397352052032268/restart?microtenantId=0`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `privateCloudControllerId`: The unique identifier of the Private Cloud Controller. To learn more, see Getting Details of All Private Cloud Controllers.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-3. Include the request headers to provide information about the request context:
-  - Content-Type: `application/json`
-  - Authorization: `Bearer <access_token>`
-
-A successful response returns code 204, meaning the Private Cloud Controller is restarted. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Deleting a Private Cloud Controller
-
-To delete a Private Cloud Controller:
-
-1. Send a DELETE request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/privateCloudController/{privateCloudControllerId}&microtenantId={microtenantId}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/admin/customers/289397352052031488/privateCloudController/289397352052032377&microtenantId=0`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `privateCloudControllerId`: The unique identifier of the Private Cloud Controller. To learn more, see Getting Details of All Private Cloud Controllers.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the API Keys page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-
-A successful response returns code 204, meaning the Private Cloud Controller is deleted. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Adding Field Descriptions
-
-The following table includes descriptions of available fields you can use for the Private Cloud Controller use cases:
-
-| Field | Description | Required | Value |
-| --- | --- | --- | --- |
-| description | The description of the Private Cloud Controller | No | String |
-| enabled | Whether or not the Private Cloud Controller is enabled | No | Default: `true` Supported values: `true`, `false` |
-| microtenantId | The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the API Keys page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api). | No | Integer |
-| name | The name of the Private Cloud Controller | Yes | String |
-| page | Specifies the page number | No | Integer |
-| pagesize | Specifies the page size. If not provided, the default page size is 20. The maximum page size is 500. | No | Integer |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/managing-url-allowlist-and-denylist-using-api","lastmod":"2026-01-06T23:49Z","nid":"1400421"} -->
-## Managing URL Allowlist and Denylist Using API
-
-- Source: https://help.zscaler.com/legacy-apis/managing-url-allowlist-and-denylist-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Working with APIs > Managing URL Allowlist and Denylist Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on security policy settings use cases applicable to Zscaler Internet Access (ZIA) cloud service API.
-
-The endpoint for managing denylists is `/security/advanced`. You can use this endpoint to retrieve or replace the entire denylist. To add or remove individual URLs to or from the denylist, use the `security/advanced/blacklistUrls` endpoint. The endpoint for managing allowlists is `/security`. You can use this endpoint to retrieve or replace the entire allowlist. However, you cannot add or remove individual URLs to or from the allowlist.
-
-You can add up to 25,000 custom URLs and IPs across all categories (custom and predefined) and your organization's custom denylist and allowlist. For additional information on policy enforcement and prioritization of denylists, see [About Policy Enforcement](https://help.zscaler.com/zia/about-policy-enforcement).
-
-## Managing a Denylist
-
-To update your custom denylist:
-
-1. (Optional) Get the current denylist by sending a GET request to `/security/advanced`.
-2. Modify the denylist's information by sending a PUT request to `/security/advanced`, and including all of the proper URLs to denylist in the Body. This action completely replaces the previous denylist.
-3. [Activate the changes to your configuration.](https://help.zscaler.com/zia/api-getting-started#ActivateChangestoYourConfiguration)
-
-To add or remove a URL from a denylist:
-
-1. (Optional) Get the current denylist by sending a GET request to `/security/advanced`.
-2. Modify the denylist's information by sending a POST request to `/security/advanced/blacklistUrls`, with the `action` parameter set to `ADD_TO_LIST` or `REMOVE_FROM_LIST`, including all of the proper URLs in the Body.
-3. [Activate the changes to your configuration.](https://help.zscaler.com/zia/api-getting-started#ActivateChangestoYourConfiguration)
-
-To learn more about the endpoints, see Security Policy Settings in the [API Reference](https://help.zscaler.com/zia/security-policy-settings).
-
-## Managing an Allowlist
-
-To update your custom allowlist:
-
-1. (Optional) Get the current allowlist by sending a GET request to `/security`.
-2. Modify the allowlist's information by sending a PUT request to `/security`, and including all of the proper URLs to allowlist in the Body. This action completely replaces the previous allowlist.
-3. [Activate the changes to your configuration.](https://help.zscaler.com/zia/api-getting-started#ActivateChangestoYourConfiguration)
-
-To learn more about the endpoints, see Security Policy Settings in the [API Reference](https://help.zscaler.com/zia/security-policy-settings).
-
-When adding URLs to a denylist or allowlist, if a single URL uses an invalid format, the request is rejected and an error code is produced. A valid URL must meet the following requirements:
-
-- The URL must use a standard URI format.
-- The URL length cannot exceed 1024 characters.
-- The URL cannot contain non-ASCII characters.
-- The domain name before the colon (:) cannot exceed 255 characters.
-- The domain name between periods (.) cannot exceed 63 characters.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/managing-users-using-api","lastmod":"2026-01-06T23:49Z","nid":"1400426"} -->
-## Managing Users Using API
-
-- Source: https://help.zscaler.com/legacy-apis/managing-users-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Working with APIs > Managing Users Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on user management use cases applicable to Zscaler Internet Access (ZIA) cloud service API.
-
-Typically, organizations synchronize users from Microsoft Active Directory (AD) or some other identity provider (IdP). However, if you create a user by sending a POST request to `/users`, the user's information is stored in Zscaler's hosted user database, and is not synchronized back to the IdP (e.g., AD). So, sending a GET request to `/users` returns non-hosted users (e.g., users synchronized from AD) but you cannot perform an action (i.e., updating or deleting) on those user IDs. To learn more, see [About the Hosted User Database](https://help.zscaler.com/zia/about-hosted-user-database). For detailed information about the API endpoints involved in managing users, see User Management in the [API Reference](https://help.zscaler.com/zia/user-management).
-
-Zscaler recommends adopting the following best practices when managing users:
-
-- Periodically iterate through the list of users, resetting passwords to random values.
-- Reassign inactive user accounts to new users via password reset to avoid continually creating new users. Constantly creating new users can degrade performance over time.
-
-To learn more, see [Managing Users, Groups, and Departments](https://help.zscaler.com/zia/documentation-knowledgebase/authenticating-and-managing-users/managing-users-groups-and-departments).
-
-Admins who have permission to manage other admins can only create, edit, or view admins that have an equal or lower rank. To learn more, see [About Admin Rank](https://help.zscaler.com/zia/about-admin-rank). So when you retrieve, create, update, or delete admin credentials via the API, it's only for admins of an equal or lower rank to yours.
-
-## Getting a List of Users
-
-To get a list of users, send a GET request to `/users`. You can use the following parameters to:
-
-- Specify a page offset (`page`).
-- Specify the page length (`pageSize`), up to a limit of 10,000.
-- Sort users alphabetically by `name`.
-- Request users that belong to a specific `group`.
-- Request users that belong to a specific `dept`.
-
-For example, in Python:
-
-```
-conn.request("GET", "/api/v1/users?page=1&pageSize=100", headers=headers)
-conn.request("GET", "/api/v1/users?name=auto", headers=headers)
-conn.request("GET", "/api/v1/users?group=guest-wifi", headers=headers)
-conn.request("GET", "/api/v1/users?dept=testdept", headers=headers)
-```
-
-## Adding a User
-
-To add a user:
-
-1. Send a POST request to /users and use the following key-value pairs in the Body:
-  - `name`: A string (e.g., "`guest1234`"). The `name` field allows values containing UTF-8 characters up to a maximum of 127 characters.
-  - `email`: A string (e.g., "`guest1234@antest.com`"). The `email` field allows values of alphanumeric characters and certain special characters up to a maximum of 127 characters. The use of the `@` symbol is mandatory. This field corresponds to the User ID (also referred to as Login ID) field in the UI. However, the data validation in the UI uses different constraints.
-  - `groups`: An array of key-value pairs containing the `id` and `name` of one or more groups to which the user belongs. For example:
-
-```
-"groups": [
-  {
-    "id": 75457,
-    "name": "guest-wifi"
-  }
-],
-```
-
-- `department`: An array of name value pairs containing `id`and `name` of the unique department to which the user belongs.
-- `comments`: A string (e.g., "`guest wi-fi user`").
-- `adminUser`: A Boolean that enables (`true`) or disables (`false`) administrative privileges for the user.
-
-1. [Activate the changes to your configuration.](https://help.zscaler.com/zia/api-getting-started#ActivateChangestoYourConfiguration)
-
-## Updating Information for a Specific User
-
-To update information for a specific user:
-
-1. Get information for a specific user by sending a GET request to `/users/{userId}`.
-2. Modify the user's information by sending a PUT request to `/users/{userId}` along with all of the required key-value pairs in the Body.
-3. [Activate the changes to your configuration.](https://help.zscaler.com/zia/api-getting-started#ActivateChangestoYourConfiguration)
-
-### Modifying Group Association for a User
-
-You can modify group association for individual users by sending a PUT request to `/users/{userId}` and specifying the groups that must be associated with the user. However, you cannot change a group directly to modify the users that are associated with the group.
-
-User group information sent in a PUT request to `/users/{userId}` essentially replaces the current group associations for the user. So when using this request to add or remove groups associated with a user, make sure to include all other existing group associations that you want to preserve. Consider a user associated with two groups, namely IT Security and Operations. A GET request to `/users/{userId}` would return the following information along with the user’s group association:
-
-```
-{
-    "id": 17073377,
-    "name": "guest user",
-    "email": "guestuser@safemarch.com",
-    "groups": [
-    {
-        "id": 3830452,
-        "name": "IT Security"
-    },
-    {
-        "id": 3830440,
-        "name": "Operations"
-    }
-    ],
-    "department": {
-        "id": 7390365,
-        "name": "Engineering"
-    },
-    "adminUser": false,
-    "deleted": false
-}
-```
-
-Let's say you want to add this user to one more group, Support. To do this, you need to send a PUT request to `/users/{userId}` by specifying all of the group associations that must be preserved for the user in the request Body, including Support, IT Security, and Operations. This request would be:
-
-```
-{
-    "name": "guest user",
-    "email": "guestuser@safemarch.com",
-    "groups": [
-    {
-        "id": 3830448,
-        "name": "Support"
-    },
-    {
-        "id": 3830452,
-        "name": "IT Security"
-    },
-    {
-        "id": 3830440,
-        "name": "Operations"
-    }
-    ],
-    "department": 
-    {
-        "id": 7390365,
-        "name": "Engineering"
-    }
-}
-```
-
-In another scenario, if you want to associate only the Support group with the user and remove the existing groups associated, you can send a request with the following payload:
-
-```
-{
-    "name": "guest user",
-    "email": "guestuser@safemarch.com",
-    "groups": [
-    {
-        "id": 3830448,
-        "name": "Support"
-    }    
-],
-    "department": 
-    {
-        "id": 7390365,
-        "name": "Engineering"
-    }
-}
-```
-
-This request would associate the user with the Support group and remove the user's existing association with the IT Security and Operations groups.
-
-## Deleting a Specific User
-
-To delete a specific user:
-
-1. Send a DELETE request to `/users/{userId}`.
-
-Although you can retrieve all admins using the `/users` endpoint, you can only delete regular users (i.e., non-admins) when sending a DELETE request to `/users/{userId}`.
-
-1. [Activate the changes to your configuration.](https://help.zscaler.com/zia/api-getting-started#ActivateChangestoYourConfiguration)
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/managing-zpa-private-service-edges-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484961"} -->
-## Managing ZPA Private Service Edges Using API
-
-- Source: https://help.zscaler.com/legacy-apis/managing-zpa-private-service-edges-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Managing ZPA Private Service Edges Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on ZPA Private Service Edges applicable to Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information for managing Zscaler Private Access (ZPA) [Private Service Edges](https://help.zscaler.com/zpa/about-zpa-private-service-edges) using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Getting Details for All Private Service Edges
-
-To get details for all Private Service Edges:
-
-1. Send a `GET` request to the following endpoint in the service-edge-controller: `/mgmtconfig/v1/admin/customers/{customerId}/serviceEdge`.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/217246660302995456/serviceEdge`.
-
-- View an example response
-
-```
-{
-  "totalPages": "54",
-  "list": [
-    {
-      "id": "217246660303024723",
-      "modifiedTime": "1607915744",
-      "creationTime": "1607887364",
-      "modifiedBy": "72057594037950342",
-      "name": "1 mp pb-1",
-      "fingerprint": "asbErAYZ7/mNUcQhRPd8XFMIRutWjMsWrfot1dDrOOY=",
-      "issuedCertId": "10591",
-      "enabled": true,
-      "listenIps": [
-        "192.168.255.2"
-      ],
-      "publishIps": [
-        "192.168.255.2"
-      ],
-      "latitude": "37.4181643",
-      "longitude": "-121.9531325",
-      "location": "Example Way, San Jose, CA 95134, USA",
-      "currentVersion": "21.67.2-2-g1a8538e55-dirty",
-      "previousVersion": "21.26.0-91-g018c50e7f-dirty",
-      "lastUpgradeTime": "1617857786",
-      "upgradeStatus": "UNKNOWN",
-      "controlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-      "upgradeAttempt": "0",
-      "lastBrokerConnectTime": "1618417904",
-      "lastBrokerConnectTimeDuration": "128d 06h 52m 31s",
-      "lastBrokerDisconnectTime": "1618419214",
-      "lastBrokerDisconnectTimeDuration": "128d 06h 30m 40s",
-      "platform": "osx20",
-      "platformDetail": "ESXi",
-      "provisioningKeyId": "6115",
-      "provisioningKeyName": "1 mp pb",
-      "serviceEdgeGroupId": "217246660303024722",
-      "serviceEdgeGroupName": "1 mp pb group",
-      "enrollmentCert": {
-        "id": "2858",
-        "name": "Mock Company Root Certificate"
-      }
-    },
-    {
-      "id": "217246660303024725",
-      "modifiedTime": "1607918700",
-      "creationTime": "1607918700",
-      "modifiedBy": "3",
-      "name": "1 mp pb-2",
-      "fingerprint": "37As8jQglTtuEr5XXkb1MuMHXeYSLTG0+OLeJneupJE=",
-      "issuedCertId": "10593",
-      "enabled": true,
-      "latitude": "37.4181643",
-      "longitude": "-121.9531325",
-      "location": "Example Way, San Jose, CA 95134, USA",
-      "expectedVersion": "20.40.2",
-      "currentVersion": "20.148.2-59-gb3abc04-asan",
-      "upgradeStatus": "FAILED",
-      "controlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-      "upgradeAttempt": "1",
-      "ctrlBrokerName": "broker2a.pdx2",
-      "lastBrokerConnectTime": "1607918775",
-      "lastBrokerConnectTimeDuration": "249d 19h 18m ",
-      "lastBrokerDisconnectTime": "1607918775",
-      "lastBrokerDisconnectTimeDuration": "249d 19h 18m ",
-      "platform": "el7",
-      "platformDetail": "AWS",
-      "provisioningKeyId": "6115",
-      "provisioningKeyName": "1 mp pb",
-      "serviceEdgeGroupId": "217246660303024722",
-      "serviceEdgeGroupName": "1 mp pb group",
-      "enrollmentCert": {
-        "id": "2858",
-        "name": "Mock Company Root Certificate"
-      }
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/serviceEdge?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v1/admin/customers/217246660302995456/serviceEdge?page=1&pagesize=2.`
-
-- View an example response
-
-```
-{
-  "totalPages": "60",
-  "list": [
-    {
-      "id": "217246660303024723",
-      "modifiedTime": "1607915744",
-      "creationTime": "1607887364",
-      "modifiedBy": "72057594037950342",
-      "name": "Test Service Edge",
-      "fingerprint": "asbErAYZ7/mNUcQhRPd8XFMIRutWjMsWrfot1dDrOOY=",
-      "issuedCertId": "10591",
-      "enabled": true,
-      "listenIps": [
-        "192.168.255.2"
-      ],
-      "publishIps": [
-        "192.168.255.2"
-      ],
-      "latitude": "37.4181643",
-      "longitude": "-121.9531325",
-      "location": "120 Holger Way, San Jose, CA 95134, USA",
-      "currentVersion": "21.67.2-2-g1a8538e55-dirty",
-      "previousVersion": "21.26.0-91-g018c50e7f-dirty",
-      "lastUpgradeTime": "1617857786",
-      "upgradeStatus": "UNKNOWN",
-      "controlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-      "upgradeAttempt": "0",
-      "lastBrokerConnectTime": "1618417904",
-      "lastBrokerConnectTimeDuration": "356d 22h 58m 54s",
-      "lastBrokerDisconnectTime": "1618419214",
-      "lastBrokerDisconnectTimeDuration": "356d 22h 37m 03s",
-      "platform": "osx20",
-      "platformDetail": "ESXi",
-      "provisioningKeyId": "6115",
-      "provisioningKeyName": "Test Pkey",
-      "serviceEdgeGroupId": "217246660303024722",
-      "serviceEdgeGroupName": "Test Service Edge Group",
-      "enrollmentCert": {
-        "id": "2858",
-        "name": "Mock Company Root Certificate"
-      }
-    },
-    {
-      "id": "217246660303024725",
-      "modifiedTime": "1607918700",
-      "creationTime": "1607918700",
-      "modifiedBy": "3",
-      "name": "Test Service Edge 2",
-      "fingerprint": "37As8jQglTtuEr5XXkb1MuMHXeYSLTG0+OLeJneupJE=",
-      "issuedCertId": "10593",
-      "enabled": true,
-      "latitude": "37.4181643",
-      "longitude": "-121.9531325",
-      "location": "120 Holger Way, San Jose, CA 95134, USA",
-      "expectedVersion": "20.40.2",
-      "currentVersion": "20.148.2-59-gb3abc04-asan",
-      "upgradeStatus": "FAILED",
-      "controlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-      "upgradeAttempt": "1",
-      "ctrlBrokerName": "broker2a.pdx2",
-      "lastBrokerConnectTime": "1607918775",
-      "lastBrokerConnectTimeDuration": "478d 11h 24m 22s",
-      "lastBrokerDisconnectTime": "1607918775",
-      "lastBrokerDisconnectTimeDuration": "478d 11h 24m 22s",
-      "platform": "el7",
-      "platformDetail": "ESXi",
-      "provisioningKeyId": "6115",
-      "provisioningKeyName": "Test Pkey 2",
-      "serviceEdgeGroupId": "217246660303024722",
-      "serviceEdgeGroupName": "Test Service Edge Group 2",
-      "enrollmentCert": {
-        "id": "2858",
-        "name": "Mock Company Root Certificate"
-      }
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports a search option to search by features and fields. To search by features and fields:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/73186051597795328/serviceEdge&search={searchString}`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid search string values. The search string values are in the format `fieldName operator fieldValue`. Only search string values that correspond to the values for valid fields and filters are supported. For example, the string `name%20LIKE%20test` is supported for the **Name**filter, using the **Contains** (`LIKE`) operator, for the filter value `test`.
-
-For example: `/mgmtconfig/v1/admin/customers/73186051597795328/serviceEdge&search=name%20LIKE%20test`.
-
-- View an example response
-
-```
-{
-  "totalPages": "1",
-  "totalCount": "1",
-  "list": [
-    {
-      "id": "72057594038079655",
-      "modifiedTime": "1663627925",
-      "creationTime": "1653333859",
-      "modifiedBy": "72057594038078999",
-      "name": "test-service-edge-1653333859596",
-      "fingerprint": "Od92F7BxT619g5uRTNAX/oUfbSX6jAMD8NCtau0iYbk=",
-      "issuedCertId": "27972",
-      "enabled": true,
-      "latitude": "17.39869",
-      "longitude": "78.3557962",
-      "location": "My Home Avatar Rd, Narsingi, Telangana 500075, India",
-      "expectedVersion": "22.137.0",
-      "currentVersion": "21.172.4-1009-g0c4b138-dirty",
-      "upgradeStatus": "FAILED",
-      "controlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-      "upgradeAttempt": "0",
-      "ctrlBrokerName": "broker2.ashekar.dev.zpath.net",
-      "lastBrokerConnectTime": "1653333862",
-      "lastBrokerConnectTimeDuration": "202d 22h 05m 59s",
-      "lastBrokerDisconnectTime": "1653350481",
-      "lastBrokerDisconnectTimeDuration": "202d 17h 29m ",
-      "platform": "el7",
-      "platformDetail": "ESXi",
-      "microtenantName": "Default",
-      "provisioningKeyId": "57274",
-      "provisioningKeyName": "test-service-edge",
-      "serviceEdgeGroupId": "72057594038009373",
-      "serviceEdgeGroupName": "Test Broker",
-      "enrollmentCert": {
-        "id": "14009",
-        "name": "test1"
-      }
-    }
-  ]
-}
-```
-
-If you use the ZPA API PortaI or the [Reference Guide](https://help.zscaler.com/zpa/zpa-api/api-developer-reference-guide/reference-guide) to make your API calls, the search field string does not require any characters. For example, `name%20LIKE%20test` is `name LIKE test`.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details for a Particular Private Service Edge
-
-To get details for a particular Private Service Edge:
-
-1. Send a `GET` request to the following endpoint in the service-edge-controller: `/mgmtconfig/v1/admin/customers/{customerId}/serviceEdge/{serviceEdgeId}`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `serviceEdgeId`: The Private Service Edge ID of the customer.
-
-For example: `/mgmtconfig/v1/admin/customers/217246660302995456/serviceEdge/217246660303024723`.
-
-- View an example response
-
-```
-{
-  "id": "217246660303024723",
-  "modifiedTime": "1607915744",
-  "creationTime": "1607887364",
-  "modifiedBy": "72057594037950342",
-  "name": "1 mp pb-1",
-  "fingerprint": "asbErAYZ7/mNUcQhRPd8XFMIRutWjMsWrfot1dDrOOY=",
-  "issuedCertId": "10591",
-  "enabled": true,
-  "listenIps": [
-    "192.168.255.2"
-  ],
-  "publishIps": [
-    "192.168.255.2"
-  ],
-  "latitude": "37.4181643",
-  "longitude": "-121.9531325",
-  "location": "Example Way, San Jose, CA 95134, USA",
-  "currentVersion": "21.67.2-2-g1a8538e55-dirty",
-  "previousVersion": "21.26.0-91-g018c50e7f-dirty",
-  "lastUpgradeTime": "1617857786",
-  "upgradeStatus": "UNKNOWN",
-  "controlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-  "upgradeAttempt": "0",
-  "lastBrokerConnectTime": "1618417904",
-  "lastBrokerConnectTimeDuration": "131d 01h 55m 13s",
-  "lastBrokerDisconnectTime": "1618419214",
-  "lastBrokerDisconnectTimeDuration": "131d 01h 33m 22s",
-  "platform": "osx20",
-  "platformDetail": "ESXi",
-  "provisioningKeyId": "6115",
-  "provisioningKeyName": "1 mp pb",
-  "serviceEdgeGroupId": "217246660303024722",
-  "serviceEdgeGroupName": "1 mp pb group",
-  "enrollmentCert": {
-    "id": "2858",
-    "name": "Mock Company Root Certificate"
-  }
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-To search for all Private Service Edges that last connected with the ZPA Public Service Edge, use `search=lastBrokerConnectTimeDuration LT (N)`, where `(N)` equals the days (d), hours (h), minutes (m), and seconds (s) in integers.
-
-To search for all Private Service Edges that last disconnected with the ZPA Public Service Edge, use `search=lastBrokerDisconnectTimeDuration LT (N)`, where (N) equals the days (d), hours (h), minutes (m), and seconds (s) in integers.
-
-For example, to search for Private Service Edges that last connected with the ZPA Public Service Edge within 150 days, use `search=lastBrokerConnectTimeDuration LT 150d`.
-
-The following filters are supported for use with the search parameter:
-
-- `lastBrokerConnectTimeDuration`: Filters for Private Service Edges that last connected with the ZPA Public Service Edge.
-- `lastBrokerDisconnectTimeDuration`: Filters for Private Service Edges that last disconnected with the ZPA Public Service Edge.
-- `controlChannelStatus`: Filters for inactive Private Service Edges.
-- `currentVersion`: Filters for the current version of the Private Service Edge.
-- `expectedVersion`: Filters for the expected version of the Private Service Edge based on the associated version profile.
-
-For example, to search for an Private Service Edge that has `controlChannelStatus` as disconnected with the last disconnected time greater than (N) days, use `controlChannelStatus EQ ZPN_STATUS_DISCONNECTED AND lastBrokerDisconnectTimeDuration GT 15d`.
-
-- View an example response
-
-```
-{
-  "totalPages": "36",
-  "list": [
-    {
-      "id": "217246660303024723",
-      "modifiedTime": "1607915744",
-      "creationTime": "1607887364",
-      "modifiedBy": "72057594037950342",
-      "name": "1 mp pb-1",
-      "fingerprint": "asbErAYZ7/mNUcQhRPd8XFMIRutWjMsWrfot1dDrOOY=",
-      "issuedCertId": "10591",
-      "enabled": true,
-      "listenIps": [
-        "192.168.255.2"
-      ],
-      "publishIps": [
-        "192.168.255.2"
-      ],
-      "latitude": "37.4181643",
-      "longitude": "-121.9531325",
-      "location": "120 Holger Way, San Jose, CA 95134, USA",
-      "currentVersion": "21.67.2-2-g1a8538e55-dirty",
-      "previousVersion": "21.26.0-91-g018c50e7f-dirty",
-      "lastUpgradeTime": "1617857786",
-      "upgradeStatus": "UNKNOWN",
-      "controlChannelStatus": "ZPN_STATUS_DISCONNECTED",
-      "upgradeAttempt": "0",
-      "lastBrokerConnectTime": "1618417904",
-      "lastBrokerConnectTimeDuration": "175d 44m 32s",
-      "lastBrokerDisconnectTime": "1618419214",
-      "lastBrokerDisconnectTimeDuration": "175d 22m 41s",
-      "platform": "osx20",
-      "platformDetail": "ESXi",
-      "provisioningKeyId": "6115",
-      "provisioningKeyName": "1 mp pb",
-      "serviceEdgeGroupId": "217246660303024722",
-      "serviceEdgeGroupName": "1 mp pb group",
-      "enrollmentCert": {
-        "id": "2858",
-        "name": "Mock Company Root Certificate"
-      }
-    }
-  ]
-}
-```
-
-The following rule tag operations are allowed:
-
-- `GT`: Greater than
-- `LT`: Less than
-- `GTEQ`: Greater than or equal to
-- `LTEQ`: Less than or equal to
-
-## Updating a Private Service Edge
-
-To update a Private Service Edge:
-
-1. Send a `PUT` request to the following endpoint in the service-edge-controller: `/mgmtconfig/v1/admin/customers/{customerId}/serviceEdge/{serviceEdgeId}`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `serviceEdgeId`: The Private Service Edge ID of the customer.
-
-For example: `/mgmtconfig/v1/admin/customers/217246660302995456/serviceEdge/217246660303024723`.
-
-1. Use the following JSON payload to update a Private Service Edge and provide the following information about the Private Service Edge:
-
-- `name`: The name of the Private Service Edge.
-- `description`: The description of the Private Service Edge.
-- `enabled`: Whether the Private Service Edge is enabled or not.
-
-- View the JSON payload
-
-```
-{
-"description": "Test Service Edge",
-"enabled": true,
-"name": "Test_Service Edge",
-}
-```
-
-A successful response returns code 204, meaning the Private Service Edge is updated. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-Refer to theAdding Field Descriptions section for the supported values.
-
-## Adding Field Descriptions
-
-The following table includes descriptions of available fields you can use for the Private Service Edge use cases:
-
-| Field | Description | Required | Value |
-| --- | --- | --- | --- |
-| name | Name of the Private Service Edge | No | String |
-| description | Description of the Private Service Edge | No | String |
-| enabled | Whether the Private Service Edge is enabled or not | No | Default: `true` Supported values: `true`, `false` |
-| microtenantId | The unique identifier of the Microtenant for the ZPA tenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained in the [API Keys](https://help.zscaler.com/zpa/about-api-keys) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations are limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. Pass `microtenantId` as null to retrieve data from all Microtenants associated with the tenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api). | No | Integer |
-
-## Deleting a Private Service Edge
-
-To delete a Private Service Edge:
-
-1. Send a `DELETE` request to the following endpoint in the service-edge-controller: `/mgmtconfig/v1/admin/customers/{customerId}/serviceEdge/{serviceEdgeId}`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `serviceEdgeId`: The Private Service Edge ID of the customer.
-
-For example: `/mgmtconfig/v1/admin/customers/217246660302995456/serviceEdge/217246660303024723`.
-
-A successful response yields code 204, meaning the Private Service Edge is deleted. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Bulk Deleting Private Service Edges
-
-To bulk delete Private Service Edges:
-
-1. Provide the following JSON payload with the Private Service Edge IDs you wish to bulk delete, then send a `POST` request to the following endpoint in the service-edge-controller: `/mgmtconfig/v1/admin/customers/{customerId}/serviceEdge/bulkDelete`.
-
-- View the JSON payload
-
-```
-{
-"ids": [
-"<serviceEdgeId",
-"<serviceEdgeId2>"
-]
-}
-```
-
-- View the example JSON payload
-
-```
-{
-"ids": [
-"217246660303024723",
-"217246660303024725"
-]
-}
-```
-
-1. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
-
-For example: `/mgmtconfig/v1/admin/customers/217246660302995456/serviceEdge/bulkDelete`.
-
-A successful response returns code 200, meaning the Private Service Edges are deleted. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/microsegmentation-api-graphql-schema-reference","lastmod":"2026-02-17T06:06Z","nid":"1532673"} -->
-## Microsegmentation API GraphQL Schema Reference
-
-- Source: https://help.zscaler.com/legacy-apis/microsegmentation-api-graphql-schema-reference
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > Microsegmentation API > Microsegmentation API GraphQL Schema Reference
-- Last modified: 2026-02-17T06:06Z
-- Summary: How to manage the Zscaler Private Access (ZPA) Microsegmentation GraphQL API via OneAPI to query and manage agents, groups, policies, and resource groups.
-
-Microsegmentation APIs enable customers and partners to visualize workload traffic flows, manage segmentation policies, and query agent and resource telemetry through a single GraphQL endpoint on OneAPI.
-
-### Understanding the General Structure
-
-- The API uses two root types for all operations:
-  - **Query**: To retrieve existing information (read-only). This is conceptually similar to a `GET` request in a REST API.
-  - **Mutation**: To create, update, or delete objects in the system. This is conceptually similar to `POST`, `PUT`, `PATCH`, or `DELETE`requests in a REST API.
-- Common input patterns:
-  - **Pagination**: `page` or `pageNum` and `pageSize`.
-  - **Sorting**: `sort` and `sortDir` (`ASC` or `DESC`).
-  - **Filtering**: Filter inputs tailored to each resource (e.g., `ResourceGroupsFilter`).
-  - **Multiple queries per request**: GraphQL can execute multiple queries in one request. The response is successful only when all queries succeed; otherwise the request returns errors.
-- Handling Errors: Errors are reported within the response body. A request can fail at the service level, while still returning an HTTP `200 OK` response code. Always check the response body for errors.
-  - View a sample error format
-
-```
-{
-  "errors": [
-    {
-      "message": "Data fetching Failed: Forbidden to use API",
-      "locations": [
-        {
-          "line": 51,
-          "column": 9
-        }
-      ],
-      "path": [
-        "agentGroupUpdate",
-        "protocols"
-      ],
-      "extensions": {
-        "code": "FORBIDDEN",
-        "http_status": 403,
-        "classification": "INTERNAL_ERROR"
-      }
-    }
-  ],
-  "data": {
-    "agentGroupUpdate": {
-      "protocols": {
-        "entries": []
-      }
-    }
-  }
-}
-```
-
-## Supported Data Domains
-
-The following data domains are available to be queried via the Microsegmentation APIs.
-
-#### Query Type
-
-Root query type is available for management and policy APIs. Use it to retrieve agents, groups, statistics, metadata, nonces, and microsegmentation resources.
-
-- Query type operations
-
-#### Mutation Type
-
-Root mutation type is available for management and policy operations. Use it to create, update, or delete agents, groups, nonces, policy rules, and resource groups.
-
-- Mutation type operations
-
-- `AgentConnectionStatusStatisticsConnection`: Return aggregated agent connection status statistics for the specified customer.
-- `agentGroups`: Return a paged list of agent groups for the specified customer. Supports search and sorting.
-- `agentVersionStatistics`: Return aggregated agent version statistics for the specified customer.
-- `agents`: Return a paged list of agents for the specified customer. Supports search and sorting.
-- `metadata`: Return event metadata for the specified customer as a JSON object.
-- `nonce`: Return a nonce for the specified eyezId.
-- `nonces`: Return a paged list of nonces for the specified customer. Supports search and sorting.
-- `appZones`: Return app zones for the specified customer. Supports filtering and sorting.
-- `defaultPolicyRules`: Return default policy rules for the specified customer with pagination.
-- `policyRules`: Return policy rules for the specified customer. Supports filtering, pagination, and fetch-all.
-- `recommendedResourceGroups`: : Return ML-based recommended resource groups for the specified customer. Supports filtering and pagination.
-- `resourceGroupMembers`: Return resources that belong to the specified resource group.
-- `resourceGroupProtectionStatus`: Return protection status for resource groups with optional detail per group.
-- `resourceGroups`: Return resource groups for the specified customer. Supports filtering and pagination.
-- `resourceProtectionStatus`: Return protection status for resources with optional detail per resource.
-- `resources`: Return resources that match the specified filters. Supports sorting, pagination, and inclusion of deleted resources.
-- `resourcesByFilters`: Return resources filtered by multiple criteria for resource group recommendations.
-
-- `agentDelete`: Remove an existing agent.
-- `agentGroupCreate`: Create a new agent group.
-- `agentGroupDelete`: Delete an agent group.
-- `agentGroupUpdate`: Update an existing agent group.
-- `agentGroupUpgradeStatusReset`: Reset the upgrade status of an agent group.
-- `agentUpdate`: Update an existing agent.
-- `nonceCreate`: Create a new nonce (provisioning key) for an existing agent group.
-- `nonceDelete`: Delete a nonce.
-- `nonceUpdate`: Update an existing nonce.
-- `nonceWithAgentGroupCreate`: Create a new nonce (provisioning key) and a new agent group.
-- `defaultPolicyRulesCreate`: Create default policy rules in batch.
-- `defaultPolicyRulesDelete`: Delete multiple default policy rules in batch.
-- `defaultPolicyRulesUpdate`: Update multiple default policy rules in batch.
-- `managedRecommendedResourceGroupUpdate`: Update a recommended resource group.
-- `managedResourceGroupCreate`: Create a managed resource group.
-- `managedResourceGroupUpdate`: Update a managed resource group.
-- `policyRuleCreate`: Create a policy rule.
-- `policyRuleDelete`: Delete a policy rule.
-- `policyRuleUpdate`: Update a policy rule.
-- `resourceGroupDelete`: Delete a resource group.
-- `unmanagedResourceGroupCreate`: Create an unmanaged resource group.
-- `unmanagedResourceGroupUpdate`: Update an unmanaged resource group.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/mobile-malware-protection-policy","lastmod":"2026-01-06T23:49Z","nid":"1528940"} -->
-## Mobile Malware Protection Policy
-
-- Source: https://help.zscaler.com/legacy-apis/mobile-malware-protection-policy
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > Mobile Malware Protection Policy
-- Last modified: 2026-01-06T23:49Z
-
-API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
-
-### `GET /mobileAdvanceThreatSettings`
-
-Retrieves all the rules in the Mobile Malware Protection policy. To learn more, see
-
-[Understanding Mobile Malware Protection](https://help.zscaler.com/zia/understanding-mobile-malware-protection)
-
-.
-
-- Operation ID: `MobileMalwareProtectionResource_getMobileMalwareProtectionConfig`
-
-**Responses:**
-
-| Code | Description |
-| --- | --- |
-| 200 | Successful Operation |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-
-### `PUT /mobileAdvanceThreatSettings`
-
-Updates the Mobile Malware Protection rule information. To learn more, see
-
-[Configuring the Mobile Malware Protection Policy](https://help.zscaler.com/zia/configuring-mobile-malware-protection-policy)
-
-.
-
-- Operation ID: `MobileMalwareProtectionResource_updateMobileMalwareProtectionConfig`
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-| --- | --- | --- | --- | --- |
-| `body` | body | yes | MobileMalwareProtection | The Mobile Malware Protection rule information |
-
-**Responses:**
-
-| Code | Description |
-| --- | --- |
-| 200 | Successful Operation |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/nat-control-policy","lastmod":"2026-01-06T23:49Z","nid":"1529043"} -->
-## NAT Control Policy
-
-- Source: https://help.zscaler.com/legacy-apis/nat-control-policy
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Reference Guide > NAT Control Policy
-- Last modified: 2026-01-06T23:49Z
-
-API Reference Guide for the ZIA Cloud Service and Sandbox Submission APIs
-
-### `GET /dnatRules`
-
-Retrieves a list of all configured and predefined DNAT Control policies. To learn more, see
-
-[About NAT Control](https://help.zscaler.com/zia/about-nat-control)
-
-.
-
-- Operation ID: `DnatRuleResource_getRules`
-
-**Responses:**
-
-| Code | Description |
-| --- | --- |
-| 200 | Successful Operation |
-
-### `POST /dnatRules`
-
-Adds a new DNAT Control policy rule. To learn more, see
-
-[Configuring the NAT Control Policy](https://help.zscaler.com/zia/configuring-nat-control-policy)
-
-.
-
-- Operation ID: `DnatRuleResource_addRule`
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-| --- | --- | --- | --- | --- |
-| `body` | body | no | DnatRule | The DNAT Control policy rule information |
-
-**Responses:**
-
-| Code | Description |
-| --- | --- |
-| 200 | Successful Operation |
-
-### `GET /dnatRules/{ruleId}`
-
-Retrieves the DNAT Control policy rule information based on the specified ID
-
-- Operation ID: `DnatRuleResource_updateRule`
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-| --- | --- | --- | --- | --- |
-| `ruleId` | path | yes | object | Unique identifier for the policy rule |
-
-**Responses:**
-
-| Code | Description |
-| --- | --- |
-| 200 | Successful Operation |
-
-### `PUT /dnatRules/{ruleId}`
-
-Updates the DNAT Control policy rule information based on the specified ID
-
-- Operation ID: `DnatRuleResource_updateRule`
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-| --- | --- | --- | --- | --- |
-| `ruleId` | path | yes | object | Unique identifier for the policy rule |
-| `body` | body | no | DnatRule | The DNAT Control policy rule information |
-
-**Responses:**
-
-| Code | Description |
-| --- | --- |
-| 200 | Successful Operation |
-
-### `DELETE /dnatRules/{ruleId}`
-
-Deletes the DNAT Control policy rule information based on the specified ID
-
-- Operation ID: `DnatRuleResource_deleteRule`
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-| --- | --- | --- | --- | --- |
-| `ruleId` | path | yes | object | Unique identifier for the policy rule |
-
-**Responses:**
-
-| Code | Description |
-| --- | --- |
-| default | Successful Operation |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-access-policy-details-federated-applications-using-api","lastmod":"2026-09-20T07:06Z","nid":"1540991"} -->
-## Obtaining Access Policy Details for Federated Applications Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-access-policy-details-federated-applications-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining Access Policy Details for Federated Applications Using API
-- Last modified: 2026-09-20T07:06Z
-- Summary: Information on obtaining access policy details for federated application use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information on Zscaler Private Access (ZPA) access policies for federated application use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting) and [Understanding Business-to-Business Federation](https://help.zscaler.com/zpa/understanding-business-business-b2b-federation).
-
-## Getting Access Policy Rules for Federated Applications
-
-To get access policy rules for federated applications that the host partner has federated to the guest:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/customers/{customerId}/policySet/rules/policyType/GLOBAL_POLICY/guest/{guest_id}?microtenantId={microtenantId}&page=1&pagesize=20&search={search}`.
-2. Provide the following in the request endpoint: For example: `/mgmtconfig/v1/customers/72057595111669760/policySet/rules/policyType/GLOBAL_POLICY/guest/72057595111669761?page=1&pagesize=20&microtenantId=145260601092866314`.
-  - `customerId`: The ZPA tenant ID of the customer.
-  - `guest_id`: The partner or guest tenant ID for the policy rules you want to view. This is the `partnerGid` value when sending a `GET` request to [get all active federation partners](https://help.zscaler.com/legacy-apis/federating-partners-using-api#getActivePartnersResponse).
-  - Valid search string values. The search string values are in the format `fieldName operator fieldValue`. Only search string values that correspond to the values for valid fields and filters are supported. For example, the string `name EQ Globex - Allow RDP for SRE would` is supported for the **Name**filter, using the **Equals (EQ)** operator, for the filter value set to **Globex - Allow RDP for SRE would**.
-  - `microtenantId`: The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api).
-
-- View an example response.
-
-```
-{
-  "totalPages": "1",
-  "totalCount": "1",
-  "list": [
-    {
-      "id": "145260601092866900",
-      "name": "Globex - Allow RDP for SRE",
-      "description": "Policy created by Globex Inc on the RDP app federated by Acme Corp",
-      "action": "ALLOW",
-      "operator": "AND",
-      "policyType": "1",
-      "ruleOrder": "1",
-      "priority": "1",
-      "conditions": [
-        {
-          "operator": "OR",
-          "negated": false,
-          "operands": [
-            {
-              "objectType": "APP",
-              "lhs": "id",
-              "rhs": "145260601092866519",
-              "name": "rdp-internal-host.com"
-            }
-          ]
-        }
-      ],
-      "defaultRule": false
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Field Descriptions
-
-The following table includes descriptions of available fields you can use for the access policy rules for federated applications use cases:
-
-| Field | Description | Required | Value |
-| --- | --- | --- | --- |
-| customerId | The unique identifier of the ZPA tenant | Yes | Integer |
-| guestId | The partner or guest tenant GID for the policy rules you want to view. This is the `partnerGid` value when sending a `GET` request to [get all active federation partners](https://help.zscaler.com/legacy-apis/federating-partners-using-api#getActivePartnersResponse). | Yes | Integer |
-| microtenantId | The unique identifier of the Microtenant. If you are within a Microtenant, you must pass the `microtenantId` field when making an API call to retrieve data from that Microtenant. The `microtenantId` can be obtained from the [API Keys](https://help.zscaler.com/zpa/about-api-key-management) page, or can be obtained programmatically using the ZPA cloud service API. Access to certain operations is limited when you are within a Microtenant. If you are within the Default Microtenant, pass `microtenantId` as `0` when making requests to retrieve data from the Default Microtenant. If the `microtenantId` is not passed in the request when creating or updating a resource, then the resource is created or updated in the Default Microtenant. To learn more, see [Configuring Microtenants Using API](https://help.zscaler.com/zpa/configuring-microtenants-using-api). | No | Integer |
-| page | Specifies the page number | No | Integer This field is `1` by default. |
-| pagesize | Specifies the page size | No | Integer If not provided, the default page size is `20`. The maximum page size is `500`. |
-| search | The search string used to support search by features and fields for the API | No | String |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-alternative-cloud-domain-details-using-api","lastmod":"2026-01-06T23:49Z","nid":"1485756"} -->
-## Obtaining Alternative Cloud Domain Details Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-alternative-cloud-domain-details-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining Alternative Cloud Domain Details Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on alternative cloud domains application to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information for getting alternative cloud domain details using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-To get all alternative cloud domain details for the Zscaler cloud, send a `GET` request to the following endpoint in the Zscaler Path Cloud Controller: `/mgmtconfig/v1/admin/zpathCloud/getAltClouds`.
-
-The following is an example response:
-
-```
-[
-  "TestCloud.com",
-  "TestCloud2.com"
-]
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-cloud-connector-group-details-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484861"} -->
-## Obtaining Cloud Connector Group Details Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-cloud-connector-group-details-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining Cloud Connector Group Details Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information about [[variable:zscaler-cloud-connector]] Group use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information on managing Zscaler Private Access (ZPA) Cloud Connector Group use cases using APIs. All APIs are rate limited. To learn more, see [About Rate Limiting](https://help.zscaler.com/zpa/about-rate-limiting).
-
-## Getting Details for All Cloud Connector Groups
-
-To get details for all the Cloud Connector groups:
-
-1. Send a `GET` request to the endpoint `/mgmtconfig/v1/admin/customers/{customerId}/cloudConnectorGroup` in the cloud-connector-group-controller.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/72057615512764416/cloudConnectorGroup`.
-
-- View an example response
-
-```
-{
-  "totalPages": "1",
-  "list": [
-    {
-      "creationTime": "1569858419",
-      "modifiedBy": "72057594037927958",
-      "id": "217246660303023507",
-      "name": "TestZNF",
-      "enabled": true,
-      "cloudConnectors": [
-        {
-          "id": "217246660303023508",
-          "modifiedTime": "1601588754",
-          "creationTime": "1569876403",
-          "modifiedBy": "3",
-          "name": "TestZNF-1",
-          "fingerprint": "my_fingerprint",
-          "issuedCertId": "10230",
-          "enabled": true
-        },
-        {
-          "id": "217246660303023540",
-          "modifiedTime": "1571609955",
-          "creationTime": "1571609954",
-          "modifiedBy": "3",
-          "name": "TestZNF-2",
-          "fingerprint": "my-fingerprint",
-          "issuedCertId": "1480",
-          "enabled": true
-        },
-        {
-          "id": "217246660303023559",
-          "modifiedTime": "1572472297",
-          "creationTime": "1572472296",
-          "modifiedBy": "3",
-          "name": "TestZNF-3",
-          "fingerprint": "test1",
-          "issuedCertId": "1491",
-          "enabled": true
-        },
-        {
-          "id": "217246660303023565",
-          "modifiedTime": "1572896745",
-          "creationTime": "1572896744",
-          "modifiedBy": "3",
-          "name": "TestZNF-4",
-          "fingerprint": "my-fingerprint-haha",
-          "issuedCertId": "1497",
-          "enabled": true
-        },
-        {
-          "id": "217246660303023627",
-          "modifiedTime": "1576242337",
-          "creationTime": "1576242334",
-          "modifiedBy": "3",
-          "name": "TestZNF-5",
-          "fingerprint": "my-fingerprint-so-unique",
-          "issuedCertId": "1857",
-          "enabled": true
-        },
-        {
-          "id": "217246660303024153",
-          "modifiedTime": "1604707454",
-          "creationTime": "1604707454",
-          "modifiedBy": "3",
-          "name": "TestZNF-6",
-          "fingerprint": "my-fingerprint-hahahahah23",
-          "issuedCertId": "10548",
-          "enabled": true
-        }
-      ]
-    },
-    {
-      "creationTime": "1579645656",
-      "modifiedBy": "72057594037928105",
-      "id": "217246660303023669",
-      "name": "Test ZNF group",
-      "enabled": true,
-      "cloudConnectors": [
-        {
-          "id": "217246660303023670",
-          "modifiedTime": "1579646496",
-          "creationTime": "1579646495",
-          "modifiedBy": "3",
-          "name": "Test ZNF group provisioning key-1",
-          "fingerprint": "Testy-fingerprint",
-          "issuedCertId": "1889",
-          "enabled": true
-        }
-      ]
-    },
-    {
-      "creationTime": "1596498299",
-      "modifiedBy": "72057594037953048",
-      "id": "217246660303023942",
-      "name": "Test_znf_group",
-      "enabled": true,
-      "ziaCloud": "zscaler.net",
-      "ziaOrgId": "12345",
-      "cloudConnectors": [
-        {
-          "id": "217246660303023943",
-          "modifiedTime": "1596499647",
-          "creationTime": "1596499647",
-          "modifiedBy": "3",
-          "name": "TestZNF-1",
-          "fingerprint": "Testfingerprint_0001",
-          "issuedCertId": "2383",
-          "enabled": true
-        }
-      ]
-    },
-    {
-      "creationTime": "1598635915",
-      "modifiedBy": "72057594037950342",
-      "id": "217246660303024004",
-      "name": "Tesst_ZNF",
-      "enabled": true,
-      "ziaCloud": "zscaler.net",
-      "ziaOrgId": "12345",
-      "cloudConnectors": [
-        {
-          "id": "217246660303024005",
-          "modifiedTime": "1598638787",
-          "creationTime": "1598638787",
-          "modifiedBy": "3",
-          "name": "Tesstt_ZNF-1",
-          "fingerprint": "test-fingerprint-1",
-          "issuedCertId": "10104",
-          "enabled": true
-        },
-        {
-          "id": "217246660303024724",
-          "modifiedTime": "1607900877",
-          "creationTime": "1607900877",
-          "modifiedBy": "3",
-          "name": "MP_ZNF-2",
-          "fingerprint": "test-fingerprint-2",
-          "issuedCertId": "10592",
-          "enabled": true
-        }
-      ]
-    },
-    {
-      "creationTime": "1599259086",
-      "modifiedBy": "72057594037941168",
-      "id": "217246660303024029",
-      "name": "test-econnector-grp",
-      "enabled": true,
-      "ziaCloud": "zscaler.net",
-      "ziaOrgId": "12345"
-    },
-    {
-      "creationTime": "1599763819",
-      "modifiedBy": "72057594037941168",
-      "id": "217246660303024036",
-      "name": "test_example",
-      "enabled": true,
-      "ziaCloud": "zscaler.net",
-      "ziaOrgId": "12345",
-      "cloudConnectors": [
-        {
-          "id": "217246660303024037",
-          "modifiedTime": "1599764564",
-          "creationTime": "1599764563",
-          "modifiedBy": "3",
-          "name": "test_example_1-1",
-          "fingerprint": "test111121212121",
-          "issuedCertId": "10142",
-          "enabled": true
-        }
-      ]
-    },
-    {
-      "creationTime": "1603994989",
-      "modifiedBy": "72057594037959758",
-      "id": "217246660303024130",
-      "name": "test2 edge connector group",
-      "enabled": true,
-      "ziaCloud": "zscaler.net",
-      "ziaOrgId": "111111",
-      "cloudConnectors": [
-        {
-          "id": "217246660303024131",
-          "modifiedTime": "1603996783",
-          "creationTime": "1603996782",
-          "modifiedBy": "3",
-          "name": "test nonce-1",
-          "fingerprint": "Test0001",
-          "issuedCertId": "10531",
-          "enabled": true
-        }
-      ]
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [About Error Codes](https://help.zscaler.com/zpa/about-error-codes).
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the endpoint `/mgmtconfig/v1/admin/customers/{customerId}/cloudConnectorGroup?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v1/admin/customers/217246660302995456/cloudConnectorGroup?page=1&pagesize=2.`
-
-- View an example response
-
-```
-{
-  "totalPages": "8",
-  "list": [
-    {
-      "creationTime": "1628119973",
-      "modifiedBy": "72057594038044466",
-      "id": "217246660303025287",
-      "name": "Test_cloud_connector_group",
-      "enabled": true,
-      "ziaCloud": "zscaler.net",
-      "ziaOrgId": "12345",
-      "cloudConnectors": [
-        {
-          "id": "217246660303025288",
-          "modifiedTime": "1628122567",
-          "creationTime": "1628122567",
-          "modifiedBy": "3",
-          "name": "Test nonce-1",
-          "fingerprint": "Test-fingerprint",
-          "issuedCertId": "10829",
-          "enabled": true
-        },
-        {
-          "id": "217246660303025478",
-          "modifiedTime": "1632766307",
-          "creationTime": "1632766306",
-          "modifiedBy": "3",
-          "name": "Test nonce-2",
-          "fingerprint": "Test-fingerprint002",
-          "issuedCertId": "10912",
-          "enabled": true
-        },
-        {
-          "id": "217246660303025510",
-          "modifiedTime": "1634187902",
-          "creationTime": "1634187902",
-          "modifiedBy": "3",
-          "name": "Test nonce-3",
-          "fingerprint": "Test-fingerprint003",
-          "issuedCertId": "10926",
-          "enabled": true
-        }
-      ]
-    },
-    {
-      "creationTime": "1644974062",
-      "modifiedBy": "72057594037988394",
-      "id": "217246660303026090",
-      "name": "branch_connector",
-      "enabled": true,
-      "description": "branch connector poc",
-      "ziaCloud": "zscaler.net",
-      "ziaOrgId": "21400",
-      "cloudConnectors": [
-        {
-          "id": "217246660303026091",
-          "modifiedTime": "1644975292",
-          "creationTime": "1644975292",
-          "modifiedBy": "3",
-          "name": "branch_conn_poc-1644975292103",
-          "fingerprint": "branch_connector_poc-vp1",
-          "issuedCertId": "11409",
-          "enabled": true
-        }
-      ]
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [About Error Codes](https://help.zscaler.com/zpa/about-error-codes).
-
-## Getting Details for a Particular Cloud Connector Group
-
-To get details of a particular Cloud Connector group:
-
-1. Send a `GET` request to the endpoint `mgmtconfig/v1/admin/customers/{customerId}/cloudConnectorGroup/{id}` in the cloud-connector-group-controller.
-2. Provide the following values pairs in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `id`: The ID of the desired cloud connector group.
-
-For example: `/mgmtconfig/v1/admin/customers/72057615512764416/cloudConnectorGroup/217246660303023507`.
-
-- View an example response
-
-```
-{
-  "creationTime": "1569858419",
-  "modifiedBy": "72057594037927958",
-  "id": "217246660303023507",
-  "name": "TestZNF",
-  "enabled": true,
-  "cloudConnectors": [
-    {
-      "id": "217246660303023508",
-      "modifiedTime": "1601588754",
-      "creationTime": "1569876403",
-      "modifiedBy": "3",
-      "name": "TestTestZNF-1",
-      "fingerprint": "my_fingerprint",
-      "issuedCertId": "10230",
-      "enabled": true
-    },
-    {
-      "id": "217246660303023540",
-      "modifiedTime": "1571609955",
-      "creationTime": "1571609954",
-      "modifiedBy": "3",
-      "name": "TestTestZNF-2",
-      "fingerprint": "my-fingerprint",
-      "issuedCertId": "1480",
-      "enabled": true
-    },
-    {
-      "id": "217246660303023559",
-      "modifiedTime": "1572472297",
-      "creationTime": "1572472296",
-      "modifiedBy": "3",
-      "name": "TestTestZNF-3",
-      "fingerprint": "Testprivatebroker1",
-      "issuedCertId": "1491",
-      "enabled": true
-    },
-    {
-      "id": "217246660303023565",
-      "modifiedTime": "1572896745",
-      "creationTime": "1572896744",
-      "modifiedBy": "3",
-      "name": "TestTestZNF-4",
-      "fingerprint": "my-fingerprint-haha",
-      "issuedCertId": "1497",
-      "enabled": true
-    },
-    {
-      "id": "217246660303023627",
-      "modifiedTime": "1576242337",
-      "creationTime": "1576242334",
-      "modifiedBy": "3",
-      "name": "TestTestZNF-5",
-      "fingerprint": "my-fingerprint-so-unique",
-      "issuedCertId": "1857",
-      "enabled": true
-    },
-    {
-      "id": "217246660303024153",
-      "modifiedTime": "1604707454",
-      "creationTime": "1604707454",
-      "modifiedBy": "3",
-      "name": "TestTestZNF-6",
-      "fingerprint": "my-fingerprint-hahahahah23",
-      "issuedCertId": "10548",
-      "enabled": true
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [About Error Codes](https://help.zscaler.com/zpa/about-error-codes).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-customer-details-using-api","lastmod":"2026-01-06T23:49Z","nid":"1485186"} -->
-## Obtaining Customer Details Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-customer-details-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining Customer Details Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on customer use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information for managing Zscaler Private Access (ZPA) customers using APIs. All APIs are rate limited. To learn more, see [About Rate Limiting](https://help.zscaler.com/zpa/about-rate-limiting).
-
-## Getting Authentication Domains for a Customer
-
-To get authentication domains for the customer:
-
-1. Send a `GET` request to the endpoint `/mgmtconfig/v1/admin/customers/{customerId}/authdomains` in the customer-controller.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/217246660302995456/authdomains`.
-
-- View an example response
-
-```
-{
-  "authDomains": [
-    "mockcompany.com",
-    "test1000.com",
-    "test2000.com",
-    "test3000.com"
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [About Error Codes](https://help.zscaler.com/zpa/about-error-codes).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-enrollment-certificate-details-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484951"} -->
-## Obtaining Enrollment Certificate Details Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-enrollment-certificate-details-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining Enrollment Certificate Details Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on enrollment certificate use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information for managing Zscaler Private Access (ZPA) [enrollment certificates](https://help.zscaler.com/zpa/about-enrollment-ca-certificates) using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Getting Details for All Enrollment Certificates
-
-To get all enrollment certificates:
-
-1. Send a `GET` request to the following endpoint in the enrollment-cert-controller: `/mgmtconfig/v2/admin/customers/{customerId}/enrollmentCert`.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v2/admin/customers/217246660302995456/enrollmentCert`.
-
-- View an example response
-
-```
-{
-  "totalPages": "15",
-  "list": [
-    {
-      "id": "22143",
-      "creationTime": "1563925306",
-      "modifiedBy": "217246660302995849",
-      "description": "2",
-      "name": "1",
-      "allowSigning": false,
-      "privateKeyPresent": true,
-      "clientCertType": "NONE",
-      "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIICwTCCAakCAQAwSjEQMA4GA1UEChMHWnNjYWxlcjEXMBUGA1UECxMOUHJpdmF0\nZSBBY2Nlc3MxHTAbBgNVBAMTFG15LW1vY2tjb21wYW55LmN\n-----END CERTIFICATE REQUEST-----\n"
-    },
-    {
-      "id": "22144",
-      "modifiedTime": "1580448229",
-      "creationTime": "1563925326",
-      "modifiedBy": "217246660303023681",
-      "cName": "my-mockcompany.com/12345",
-      "validFromInEpochSec": "1563838926",
-      "validToInEpochSec": "2510005326",
-      "certificate": "-----BEGIN CERTIFICATE-----\nMIIDSjCCAjKgAwIBAgIRAPq0bFzg30vMM3efHU83n9EwDQYJKoZIhvcNAQELBQAw\nTjEQMA4GA1UEChMHWnNjYWxlcjEXMBUGA1UECxMOUHJpdm\n-----END CERTIFICATE-----",
-      "issuedTo": "O=Zscaler,OU=Private Access,CN=my-mockcompany.com/12345",
-      "issuedBy": "O=Zscaler,OU=Private Access,CN=my-mockcompany.com/12345",
-      "serialNo": "333243810239587973493898071045372878801",
-      "description": "2",
-      "name": "12345\"&lt;&gt;",
-      "allowSigning": true,
-      "privateKeyPresent": true,
-      "clientCertType": "NONE",
-      "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIICxTCCAa0CAQAwTjEQMA4GA1UEChMHWnNjYWxlcjEXMBUGA1UECxMOUHJpdmF0\nZSBBY2Nlc3MxITAfBgNVBAMTGG15LW1vY2tjb21wYW55Lm\n-----END CERTIFICATE REQUEST-----\n"
-    },
-    {
-      "id": "23164",
-      "creationTime": "1612417564",
-      "modifiedBy": "72057594037973665",
-      "cName": "root.zscaler.com/clien2",
-      "validFromInEpochSec": "1612331164",
-      "validToInEpochSec": "2558497564",
-      "certificate": "----BEGIN CERTIFICATE----\nMIIDSjCCAjKgAwIBAgIRAJePjUG/811dcldsFg74MxUwDQYJKoZIhvcNAQELBQAw\nTTEQMA4GA1UEChM\n----END CERTIFICATE----\n",
-      "issuedTo": "O=Zscaler,OU=Private Access,CN=root.zscaler.com/clien2",
-      "issuedBy": "O=Zscaler,OU=Private Access,CN=root.zscaler.com/clien2",
-      "serialNo": "201458790843283302225978988853372400405",
-      "name": "clien2",
-      "allowSigning": true,
-      "privateKeyPresent": true,
-      "clientCertType": "ZAPP_CLIENT",
-      "csr": "----BEGIN CERTIFICATE REQUEST----\nMIICxDCCAawCAQAwTTEQMA4GA1UEChMHWnNjYWxlcjEXMBUGA1UECxMOUHJpdmF0\nZSBBY2Nlc3MxIDAenk\n-----END CERTIFICATE REQUEST-----\n"
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-To get enrollment certificates for use with creating provisioning keys, provide the `privateKeyPresent EQ` as set to `true` in the search parameters. For example: `privateKeyPresent EQ true`.
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}/enrollmentCert?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v2/admin/customers/217246660302995456/enrollmentCert?page=1&pagesize=2.`
-
-- View an example response
-
-```
-{
-  "totalPages": "15",
-  "list": [
-    {
-      "id": "22143",
-      "modifiedTime": "1646153872",
-      "creationTime": "1563925306",
-      "modifiedBy": "72057594038009308",
-      "description": "2",
-      "name": "1",
-      "allowSigning": false,
-      "privateKeyPresent": true,
-      "clientCertType": "NONE",
-      "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIICwTCCAakCAQAwSjEQMA4GA1UEChMHWnNjYWxlcjEXMBUGA1UECxM\n-----END CERTIFICATE REQUEST-----\n"
-    },
-    {
-      "id": "22144",
-      "modifiedTime": "1646153872",
-      "creationTime": "1563925326",
-      "modifiedBy": "72057594038009308",
-      "cName": "my-testcompany.com/12345",
-      "validFromInEpochSec": "1563838926",
-      "validToInEpochSec": "2510005326",
-      "certificate": "-----BEGIN CERTIFICATE-----\nMIIDSjCCAjKgAwIBAgIRAPq0bFzg30vMM3efHU83n9EwDQYJKoZIhvcNAQELBQAw\nTjEQMA4GA1UEChMHWnNjYWxlcj\n-----END CERTIFICATE-----",
-      "issuedTo": "O=Zscaler,OU=Private Access,CN=my-mockcompany.com/12345",
-      "issuedBy": "O=Zscaler,OU=Private Access,CN=my-mockcompany.com/12345",
-      "serialNo": "333243810239587973493898071045372878801",
-      "description": "2",
-      "name": "12345\"&lt;&gt;",
-      "allowSigning": true,
-      "privateKeyPresent": true,
-      "clientCertType": "NONE",
-      "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIICxTCCAa0CAQAwTjEQMA4GA1UEChMHWnNjYWxlcjEXMBUGA1UECxMOUHJpdmF0\nZSBBY2Nlc3MxITAfBgNVBAMTGG=\n-----END CERTIFICATE REQUEST-----\n"
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports a search option to search by features and fields. To search by features and fields:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/73186051597795328/enrollmentCert&search={searchString}`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid search string values. The search string values are in the format `fieldName operator fieldValue`. Only search string values that correspond to the values for valid fields and filters are supported. For example, the string `name%20LIKE%20test` is supported for the **Name**filter, using the **Contains**(`LIKE`) operator, for the `test` filter value.
-
-For example: `/mgmtconfig/v1/admin/customers/73186051597795328/enrollmentCert&search=name%20LIKE%20test`.
-
-- View an example response
-
-```
-{
-  "totalPages": "15",
-  "totalCount": "15",
-  "list": [
-    {
-      "id": "23841",
-      "modifiedTime": "1646194497",
-      "creationTime": "1614304266",
-      "modifiedBy": "72057594038009308",
-      "cName": "root.zscaler.com/Isolation Cert Test",
-      "validFromInEpochSec": "1614217866",
-      "validToInEpochSec": "2560384266",
-      "certificate": "-----BEGIN CERTIFICATE-----\nMIIDZDCCAkygAwIBAgIRAJWAvoGLsEiEGgOHCRoGwT4wDQYJKoZIhvcNAQELBQAw\nWjEQMA4GA1UEChMHWnNjYWxlcjEXMBUGA1UECxMOUHJpdmF0ZSBBY2Nlc3MxLTAr\nBgNVBAMTJHJvb3QuenNjYWxlci5jb20vSXNvbGF0aW9uIENlcnQgVGVzdDAgFw0y\nMTAyMjUwMTUxMDZaGA8yMDUxMDIxOTAxNTEwNlowWjEQMA4GA1UEChMHWnNjYWxl\ncjEXMBUGA1UECxMOUHJpdmF0ZSBBY2Nlc3MxLTArBgNVBAMTJHJvb3QuenNjYWxl\nci5jb20vSXNvbGF0aW9uIENlcnQgVGVzdDCCASIwDQYJKoZIhvcNAQEBBQADggEP\nADCCAQoCggEBANlcrFANmS4c8VDsQTD8j+N083qOryHzf02tUJnQG3SxqL9U7LSz\nJXkBzZqaTdPbitBYUQipwQdANJ76/ckNHPkJD0U0BMhcCxABRlOv/3gkKbDsP0GP\nSeIi/ZthsNkXfDwBydB4uKypmsPan5sNPtQfDKQb8vbzEZ6+YRdI24untMNHGYDV\n7xo5Pg50AVQIC4pZuvr0x3+67C5Hbx7NNrdWkagbYgtML3FkLxQ+EaPzVbvKohde\njtd6uqjb/ou9lJtVPImd5JmZCmeV+gFceHbccVi4MdsNqILeILD59WHKeo5BJkb1\nXz5TBErBk9LM63Nt9oTr7RpUuhxsSKQOOQMCAwEAAaMjMCEwDwYDVR0TAQH/BAUw\nAwEB/zAOBgNVHQ8BAf8EBAMCAQYwDQYJKoZIhvcNAQELBQADggEBAH0MrPIFr3KD\n7RH5D0IjgQNloBn+2cQlf0wLh3kcgldqBHZWUlXJRiVsIWZiVTW7hwUZ9WXHj8aYF2fLPxD7EBUBXlBJIEI3oyzwk\n6iAJ/0tu2vs=\n-----END CERTIFICATE-----\n",
-      "issuedTo": "O=Zscaler,OU=Private Access,CN=root.zscaler.com/Isolation Cert Test",
-      "issuedBy": "O=Zscaler,OU=Private Access,CN=root.zscaler.com/Isolation Cert Test",
-      "serialNo": "198723449291334110913249869031511867710",
-      "name": "Isolation Cert Test",
-      "allowSigning": true,
-      "privateKeyPresent": true,
-      "clientCertType": "NONE",
-      "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIIC0TCCAbkCAQAwWjEQMA4GA1UEChMHWnNjYWxlcjEXMBUGA1UECxMOUHJpdmF0\nZSBBY2Nlc3MxLTArBgNVBAMTJHJvb3QuenNjYWxlci5jb20vSXNvbGF0aW9uIENl\ncnQgVGVzdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANlcrFANmS4c\n8VDsQTD8j+N083qOryHzf02tUJnQG3SxqL9U7LSzJXkBzZqaTdPbitBYUQipwQdA\nNJ76/ckNHPkJD0U0BMhcCxABRlOv/3gkKbDsP0GPSeIi/ZthsNkXfDwBydB4uKyp\nmsPan5sNPtQfDKQb8vbzEZ6+YRdI24untMNHGYDV7xo5Pg50AVQIC4pZuvr0x3+6\n7C5Hbx7NNrdWkagbYgtML3FkLxQ+EaPzVbvKohdejtd6uqjb/ou9lJtVPImd5JmZ\nCmeV+gFceHbccVi4MdsNqILeILD59WHKeo5BJkb1Xz5TBErBk9LM63Nt9oTr7RpU\nuhxsSKQOOQMCAwEAAaAyMDAGCSqGSIb3DQEJDjEjMCEwDwYDVR0TAQH/BAUwAwEB\n-----END CERTIFICATE REQUEST-----\n"
-    }
-  ]
-}
-```
-
-If you use the ZPA API PortaI or the [Reference Guide](https://help.zscaler.com/zpa/zpa-api/api-developer-reference-guide/reference-guide) to make your API calls, the search field string does not require any characters. For example, `name%20LIKE%20test` is `name LIKE test`.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details of a Particular Enrollment Certificate
-
-To get details of a particular enrollment certificate:
-
-1. Send a `GET` request to the following endpoint in the enrollment-cert-controller: `/mgmtconfig/v1/admin/customers/{customerId}/enrollmentCert/{enrollmentCertId}`.
-2. Provide the following parameters in the request:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `enrollmentCertId`: The ID of the enrollment certificate.
-
-For example: `/mgmtconfig/v1/admin/customers/217246660302995456/enrollmentCert/22144`.
-
-- View an example response
-
-```
-{
-  "id": "22144",
-  "modifiedTime": "1580448229",
-  "creationTime": "1563925326",
-  "modifiedBy": "217246660303023681",
-  "cName": "my-mockcompany.com/12345",
-  "validFromInEpochSec": "1563838926",
-  "validToInEpochSec": "2510005326",
-  "certificate": "-----BEGIN CERTIFICATE-----\nMIIDSjCCAjKgAwIBAgIRAPq0bFzg30vMM3efHU83n9EwDQYJKoZIhvcNAQELBQAw\nTjEQMA4GA1UEChMHWnNjYWxlcjEXMBUGA1UECxMOUHJpdmF0ZSBB\n-----END CERTIFICATE-----",
-  "issuedTo": "O=Zscaler,OU=Private Access,CN=my-mockcompany.com/12345",
-  "issuedBy": "O=Zscaler,OU=Private Access,CN=my-mockcompany.com/12345",
-  "serialNo": "333243810239587973493898071045372878801",
-  "description": "2",
-  "name": "12345\"&lt;&gt;",
-  "allowSigning": true,
-  "privateKeyPresent": true,
-  "clientCertType": "NONE",
-  "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIICxTCCAa0CAQAwTjEQMA4GA1UEChMHWnNjYWxlcjEXMBUGA1UECxMOUHJpdmF0\nZSBBY2Nlc3MxITAfBgNVBAMTGG15LW1vY2tjb21wYW55LmNvbS8x\n-----END CERTIFICATE REQUEST-----\n"
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-idp-configuration-details-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484821"} -->
-## Obtaining IdP Configuration Details Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-idp-configuration-details-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining IdP Configuration Details Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information about IdP configuration use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information on managing Zscaler Private Access (ZPA) [IdP configurations](https://help.zscaler.com/zpa/about-idp-configuration) using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Getting Details for All IdPs V2
-
-To get the configured IdP details:
-
-1. Send a `GET` request to the following endpoint in the idp-controller: `/mgmtconfig/v2/admin/customers/{customerId}/idp`.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v2/admin/customers/217246660302995456/idp`.
-
-- View an example response
-
-```
-{
-  "totalPages": "3",
-  "list": [
-    {
-      "id": "217246660303022670",
-      "modifiedTime": "1619718855",
-      "creationTime": "1547402803",
-      "modifiedBy": "217246660303024869",
-      "name": "Custom entityId IDP configuration - User sso - do NOT delete Changed",
-      "loginUrl": "https://mockcompany2.okta.com/app/mockcompany2_mymockcomanydomusersso_1/exkli5sevfsnKhh6n0x7/sso/saml",
-      "idpEntityId": "http://www.okta.com/exkli5sevfsnKhh6n0x7",
-      "autoProvision": "0",
-      "signSamlRequest": "1",
-      "ssoType": [
-        "USER"
-      ],
-      "domainList": [
-        "mockcompany.com"
-      ],
-      "useCustomSPMetadata": false,
-      "scimEnabled": false,
-      "enableScimBasedPolicy": false,
-      "disableSamlBasedPolicy": false,
-      "reauthOnUserUpdate": false,
-      "userSpSigningCertId": "0",
-      "adminSpSigningCertId": "0",
-      "scimSharedSecretExists": false,
-      "forceAuth": false,
-      "enabled": true,
-      "redirectBinding": false
-    },
-    {
-      "id": "217246660303022599",
-      "modifiedTime": "1624663236",
-      "creationTime": "1542394689",
-      "modifiedBy": "72057594037928105",
-      "name": "IDP Config - Admin SSO",
-      "loginUrl": "https://mockcompany2.okta.com/app/mockcompany2_zpaadminsso_1/exkgdl7ctkw3I3cWW0x7/sso/saml",
-      "idpEntityId": "http://www.okta.com/exkgdl7ctkw3I3cWW0x7",
-      "autoProvision": "0",
-      "signSamlRequest": "0",
-      "ssoType": [
-        "ADMIN"
-      ],
-      "domainList": [
-        "mockcompany.com"
-      ],
-      "useCustomSPMetadata": false,
-      "scimEnabled": false,
-      "enableScimBasedPolicy": false,
-      "disableSamlBasedPolicy": false,
-      "reauthOnUserUpdate": false,
-      "adminSpSigningCertId": "0",
-      "scimSharedSecretExists": false,
-      "forceAuth": false,
-      "enabled": true,
-      "redirectBinding": true
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}/idp?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v2/admin/customers/217246660302995456/idp?page=1&pagesize=2.`
-
-- View an example response
-
-```
-{
-  "totalPages": "3",
-  "list": [
-    {
-      "id": "217246660303022670",
-      "modifiedTime": "1648147227",
-      "creationTime": "1547402803",
-      "modifiedBy": "72057594038052745",
-      "name": "Test entityId IDP configuration - User sso",
-      "loginUrl": "https://testcompany.okta.com/app/testcompany_mytestcomanydomusersso_1/exkli5sevfsnKhh6n0x/sso/saml",
-      "idpEntityId": "http://www.okta.com/exkli5sevfsnKhh6n0x7",
-      "autoProvision": "0",
-      "signSamlRequest": "1",
-      "ssoType": [
-        "USER"
-      ],
-      "domainList": [
-        "mockcompany.com"
-      ],
-      "useCustomSPMetadata": false,
-      "scimEnabled": false,
-      "enableScimBasedPolicy": false,
-      "disableSamlBasedPolicy": false,
-      "reauthOnUserUpdate": false,
-      "userSpSigningCertId": "0",
-      "adminSpSigningCertId": "0",
-      "scimSharedSecretExists": false,
-      "forceAuth": false,
-      "enabled": true,
-      "redirectBinding": false
-    },
-    {
-      "id": "217246660303022599",
-      "modifiedTime": "1624663236",
-      "creationTime": "1542394689",
-      "modifiedBy": "72057594037928105",
-      "name": "IDP Config - Admin SSO",
-      "loginUrl": "https://testcompany.com/app/testcompany_zpaadminsso_1/exkgdl7ctkw3I3cWW0x7/sso/saml",
-      "idpEntityId": "http://www.okta.com/exkgdl7ctkw3I3cWW0x7",
-      "autoProvision": "0",
-      "signSamlRequest": "0",
-      "ssoType": [
-        "ADMIN"
-      ],
-      "domainList": [
-        "mockcompany.com"
-      ],
-      "useCustomSPMetadata": false,
-      "scimEnabled": false,
-      "enableScimBasedPolicy": false,
-      "disableSamlBasedPolicy": false,
-      "reauthOnUserUpdate": false,
-      "adminSpSigningCertId": "0",
-      "scimSharedSecretExists": false,
-      "forceAuth": false,
-      "enabled": true,
-      "redirectBinding": true
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports a search option to search by features and fields. To search by features and fields:
-
-1. Send a GET request to the following endpoint: `/mgmtconfig/v1/admin/customers/73186051597795328/idp&search={searchString}`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid search string values. The search string values are in the format `fieldName operator fieldValue`. Only search string values that correspond to the values for valid fields and filters are supported. For example, the string `name%20LIKE%20test` is supported for the **Name**filter, using the **Contains**(`LIKE`) operator, for the `test` filter value.
-
-For example: `/mgmtconfig/v1/admin/customers/73186051597795328/idp&search=name%20LIKE%20test`.
-
-- View an example response
-
-```
-{
-  "totalPages": "2",
-  "totalCount": "2",
-  "list": [
-    {
-      "id": "72057594037961373",
-      "modifiedTime": "1668808938",
-      "creationTime": "1572496367",
-      "modifiedBy": "72057594038006517",
-      "name": "test2",
-      "loginUrl": "http://test.com/sso",
-      "idpEntityId": "https://test1.com",
-      "autoProvision": "0",
-      "signSamlRequest": "1",
-      "ssoType": [
-        "USER"
-      ],
-      "domainList": [
-        "1467901757270.com"
-      ],
-      "useCustomSPMetadata": true,
-      "scimEnabled": true,
-      "enableScimBasedPolicy": true,
-      "disableSamlBasedPolicy": false,
-      "reauthOnUserUpdate": false,
-      "userSpSigningCertId": "0",
-      "enableArbitraryAuthDomains": "0",
-      "scimSharedSecretExists": false,
-      "forceAuth": false,
-      "loginHint": true,
-      "enabled": true,
-      "redirectBinding": true
-    }
-  ]
-}
-```
-
-If you use the ZPA API PortaI or the [Reference Guide](https://help.zscaler.com/zpa/zpa-api/api-developer-reference-guide/reference-guide) to make your API calls, the search field string does not require any characters. For example, `name%20LIKE%20test` is `name LIKE test`.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details for a Particular IdP
-
-To get details for a particular IdP:
-
-1. Send a `GET` request to following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/idp/{idpId}` in the idp-controller.
-2. Provide the following values in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `idpId`: The ID of the desired IdP.
-
-For example: `/mgmtconfig/v1/admin/customers/72057615512764416/idp/72057615512764510`.
-
-- View an example response
-
-```
-{
-  "id": "72057615512764510",
-  "modifiedTime": "1571334125",
-  "creationTime": "1571334045",
-  "modifiedBy": "72057615512764417",
-  "name": "AAD",
-  "certificates": [
-    {
-      "cName": "Microsoft Azure Federated SSO Certificate",
-      "serialNo": "52394493998477153587022235475127474407",
-      "certificate": "-----BEGIN CERTIFICATE-----\nMIIC8DCCAdigAwIBAgIQJ2rP/22CQ6BDYyU1iU6Y5zANBgkqhkiG9w0BAQsFADA0\nMTIwMAYDVQQDEylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZp\nY2F0ZTAeFw0xOTEwMTcxNzM5NTZaFw0yMjEwMTcxNzM5NTZaMDQxMjAwBgNVBAMT\nKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQgU1NPIENlcnRpZmljYXRlMIIBIjAN\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmom8BuAvTHJ6Oj69fH4t2iFHNDrh\nE4MUs2TkeH474ogEPG1ilGS2qJW1XBc0XDny5Kior1GC6+q92OL6/VeNHQD1vDPd\nC2u5P+qui6SacjHV/3sM7pDfI01hCF3BxRLo3zEk9ir44lKmRo3B81L+ioGRVgJg\nJj3mbGez8v6YUnHkoSnBrU74Px4wB8DmyeZkZvwyey8+yKse03zC5nzwTDKalOvz\nu1NT09tWQXjvqfn3xyT8RCzo4ukZCF/Fn4CzhldvhO2ERcRlxPY8SxvJTkm26BCr\nrPTlOwY5D3XXEtJdamfziUO2hOdi/GmfC7PIbg7HOF+hTl9uDf+o6C+PSwIDAQAB\nMA0GCSqGSIb3DQEBCwUAA4IBAQBLqHfmFXnDCbVd6ZFkc6NmHE5IK2rCC5tpt3+i\nwjcHYCAScnI+lxmf3snb2E8kBvD7YVA45DUHEI1N1IiF76z1CkxAOIDjgeCFslQ5\nawnVJzHu17J/cTYCD579J9YWdDyz0AaD+lmwRrUP0QoxNZRtjq8dFLh8NGXW87wo\nlAhNXZEIo71Z0dbuAJLKHMSYLGwRG6jBmBzKp0rO4Z8nF3MLJ+bVhX5aYvVKSR8k\nmt/ZAkwqc1ePiiWeru/7VyDypz26fBFJk4UaLz0F9NMDkICR//zWQdfXXDTiKm53\nY/9cwLyFLj3fjRI3f/Qa2gkKU8f1WAqHXhBIPS/4XPaDU4IJ\n-----END CERTIFICATE-----\n",
-      "validFromInSec": "1571333996",
-      "validToInSec": "1666028396"
-    }
-  ],
-  "loginUrl": "https://login.microsoftonline.com/fe4036f5-76ad-4232-9bda-313544c3ad54/saml2",
-  "idpEntityId": "https://sts.windows.net/fe4036f5-76ad-4232-9bda-313544c3ad54/",
-  "autoProvision": "0",
-  "signSamlRequest": "1",
-  "ssoType": [
-    "USER"
-  ],
-  "domainList": [
-    "lanuk.net"
-  ],
-  "useCustomSPMetadata": true,
-  "scimEnabled": true,
-  "enableScimBasedPolicy": false,
-  "disableSamlBasedPolicy": false,
-  "reauthOnUserUpdate": false,
-  "userMetadata": {
-    "spEntityId": "https://samlsp.zpabeta.net/auth/metadata/72057615512764510",
-    "spPostUrl": "https://samlsp.zpabeta.net/auth/72057615512764510/sso",
-    "certificateUrl": "https://samlsp.zpabeta.net/auth/certificate",
-    "spMetadataUrl": "https://samlsp.zpabeta.net/auth/72057615512764510/metadata"
-  },
-  "scimServiceProviderEndpoint": "https://scim1.zpabeta.net/scim/1/72057615512764510/v2",
-  "scimSharedSecretExists": true,
-  "forceAuth": false,
-  "enabled": true,
-  "redirectBinding": true
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-isolation-profile-details-using-api","lastmod":"2026-01-06T23:49Z","nid":"1485731"} -->
-## Obtaining Isolation Profile Details Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-isolation-profile-details-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining Isolation Profile Details Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on isolation profile use cases applicable to Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information for managing Zscaler Private Access (ZPA) isolation profiles using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Getting Details of All Isolation Profiles
-
-To get details of all isolation profiles for a specific customer:
-
-1. Send a `GET` request to the following endpoint in the isolation-profile-controller: `/mgmtconfig/v1/admin/customers/{customerId}/isolation/profiles`.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/73189906330943488/isolation/profiles`.
-
-- View an example response
-
-```
-{
-  "totalPages": "1",
-  "totalCount": "3",
-  "list": [
-    {
-      "id": "73186051597800349",
-      "creationTime": "1665399497",
-      "modifiedBy": "72057594037986137",
-      "name": "Test Isolation Profile",
-      "enabled": true,
-      "isolationTenantId": "5469af78-c8d5-48ab-8018-d499c9fb875b",
-      "isolationProfileId": "02b320ad-aef7-4cfa-a763-5cf8524544f7",
-      "isolationUrl": "https://fb.4af6eb6dad89.appsulate.com/profile/02b320ad-aef7-4cfa-a763-5cf8524544f7/zpa/render"
-    },
-    {
-      "id": "73186051597800311",
-      "modifiedTime": "1663869847",
-      "creationTime": "1663836249",
-      "modifiedBy": "72057594037986137",
-      "name": "Test Isolation Profile 1",
-      "enabled": true,
-      "isolationTenantId": "5469af78-c8d5-48ab-8018-d499c9fb875b",
-      "isolationProfileId": "92924d37-cb71-4a14-9bc4-cb5682062729",
-      "isolationUrl": "https://sf.4af6eb6dad89.appsulate.com/profile/92924d37-cb71-4a14-9bc4-cb5682062729/zpa/render"
-    },
-    {
-      "id": "73186051597800310",
-      "modifiedTime": "1663836536",
-      "creationTime": "1663836115",
-      "modifiedBy": "72057594037986137",
-      "name": "Test Isolation Profile 2",
-      "enabled": true,
-      "isolationTenantId": "5469af78-c8d5-48ab-8018-d499c9fb875b",
-      "isolationProfileId": "91a5ba7a-1e84-49a3-ba92-ccba306c6a29",
-      "isolationUrl": "https://sb.4af6eb6dad89.appsulate.com/profile/91a5ba7a-1e84-49a3-ba92-ccba306c6a29/zpa/render"
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the following endpoint in the isolation-profile-controller: `/mgmtconfig/v1/admin/customers/{customerId}/isolation/profiles?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: the ZPA tenant ID of the customer, in the request endpoint.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v1/admin/customers/73189906330943488/isolation/profiles?page=1&pagesize=2`.
-
-- View an example response
-
-```
-{
-  "totalPages": "2",
-  "totalCount": "3",
-  "list": [
-    {
-      "id": "73186051597800349",
-      "creationTime": "1665399497",
-      "modifiedBy": "72057594037986137",
-      "name": "Test Isolation Profile",
-      "enabled": true,
-      "isolationTenantId": "5469af78-c8d5-48ab-8018-d499c9fb875b",
-      "isolationProfileId": "02b320ad-aef7-4cfa-a763-5cf8524544f7",
-      "isolationUrl": "https://fb.4af6eb6dad89.appsulate.com/profile/02b320ad-aef7-4cfa-a763-5cf8524544f7/zpa/render"
-    },
-    {
-      "id": "73186051597800311",
-      "modifiedTime": "1663869847",
-      "creationTime": "1663836249",
-      "modifiedBy": "72057594037986137",
-      "name": "Test Isolation Profile 1",
-      "enabled": true,
-      "isolationTenantId": "5469af78-c8d5-48ab-8018-d499c9fb875b",
-      "isolationProfileId": "92924d37-cb71-4a14-9bc4-cb5682062729",
-      "isolationUrl": "https://sf.4af6eb6dad89.appsulate.com/profile/92924d37-cb71-4a14-9bc4-cb5682062729/zpa/render"
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-machine-group-details-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484856"} -->
-## Obtaining Machine Group Details Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-machine-group-details-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining Machine Group Details Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information about machine group use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information on managing Zscaler Private Access (ZPA) [machine group](https://help.zscaler.com/zpa/about-machine-groups) use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Getting Details for All Machine Groups
-
-To get details for all the machine groups:
-
-1. Send a `GET` request to the following endpoint in the machine-group-controller: `/mgmtconfig/v1/admin/customers/{customerId}/machineGroup`.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/72057615512764416/machineGroup`.
-
-- View an example response
-
-```
-{
-  "totalPages": "1",
-  "list": [
-    {
-      "id": "73196561382769734",
-      "creationTime": "1612770231",
-      "modifiedBy": "73196561382768641",
-      "name": "Example machine group 1 DND",
-      "enabled": true
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/machineGroup?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v1/admin/customers/217246660302995456/machineGroup?page=1&pagesize=2.`
-
-- View an example response
-
-```
-{
-  "totalPages": "2",
-  "list": [
-    {
-      "id": "217246660303025140",
-      "creationTime": "1624496602",
-      "modifiedBy": "217246660303023906",
-      "name": "test_machine_group",
-      "enabled": true,
-      "description": "test_machine_group"
-    },
-    {
-      "id": "217246660303023893",
-      "creationTime": "1594844294",
-      "modifiedBy": "72057594037935690",
-      "name": "Test",
-      "enabled": true,
-      "description": "test"
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports a search option to search by features and fields. To search by features and fields:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/73186051597795328/machineGroup&search={searchString}`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid search string values. The search string values are in the format `fieldName operator fieldValue`. Only search string values that correspond to the values for valid fields and filters are supported. For example, the string `name%20LIKE%20123` is supported for the **Name**filter, using the **Contains**(`LIKE`) operator, for the filter value `123`.
-
-For example: `/mgmtconfig/v1/admin/customers/73186051597795328/machineGroup&search=name%20LIKE%20123`.
-
-- View an example response
-
-```
-{
-  "totalPages": "2",
-  "totalCount": "2",
-  "list": [
-    {
-      "id": "72057594037987359",
-      "modifiedTime": "1646157983",
-      "creationTime": "1610701957",
-      "modifiedBy": "72057594038052745",
-      "name": "123",
-      "enabled": true,
-      "description": "/&gt;&lt;img src=x onerror=alert(document.cookie)&gt;"
-    }
-  ]
-}
-```
-
-If you use the ZPA API Portal or the [Reference Guide](https://help.zscaler.com/zpa/zpa-api/api-developer-reference-guide/reference-guide) to make your API calls, the search field string does not require any characters. For example, `name%20LIKE%20123` is `name LIKE 123`.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details for a Particular Machine Group
-
-To get details of a particular machine group:
-
-1. Send a `GET` request to the following endpoint in the machine-group-controller: `/mgmtconfig/v1/admin/customers/{customerId}/machineGroup/{Id}`.
-2. Provide the following values in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `id`: The ID of the desired machine group.
-
-For example: `/mgmtconfig/v1/admin/customers/72057615512764416/machineGroup/73196561382769734`.
-
-- View an example response
-
-```
-{
-  "id": "73196561382769734",
-  "creationTime": "1612770231",
-  "modifiedBy": "73196561382768641",
-  "name": "Example machine group 1 DND",
-  "enabled": true
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-posture-profile-details-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484836"} -->
-## Obtaining Posture Profile Details Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-posture-profile-details-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining Posture Profile Details Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information about posture profile use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information on managing Zscaler Private Access (ZPA) [posture profile](https://help.zscaler.com/client-connector/about-device-posture-profiles) use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Getting Details for All Posture Profiles V2
-
-To get the details for all posture profiles:
-
-1. Send a `GET` request to the following endpoint in the posture-profile-controller: `/mgmtconfig/v2/admin/customers/{customerId}/posture`.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v2/admin/customers/217246660302995456/posture`.
-
-- View an example response
-
-```
-{
-  "totalPages": "13",
-  "list": [
-    {
-      "id": "217246660303020736",
-      "creationTime": "1502955460",
-      "modifiedBy": "72057594037928107",
-      "name": "39845-registryTest",
-      "postureUdid": "014b03ff-bcfd-4219-b574-5b7f74aa4a68",
-      "zscalerCloud": "zscalerbeta"
-    },
-    {
-      "id": "217246660303021896",
-      "modifiedTime": "1544470438",
-      "creationTime": "1511380873",
-      "modifiedBy": "72057594037928107",
-      "name": "Android Test",
-      "postureUdid": "4eb1ecd4-8e05-425f-b677-4340381ea849",
-      "zscalerCloud": "zscalerbeta"
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}/posture?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v2/admin/customers/217246660302995456/posture?page=1&pagesize=2.`
-
-- View an example response
-
-```
-{
-  "totalPages": "15",
-  "list": [
-    {
-      "id": "217246660303020736",
-      "creationTime": "1502955460",
-      "modifiedBy": "72057594037928107",
-      "name": "39845-registryTest (zscalerbeta.net)",
-      "postureUdid": "014b03ff-bcfd-4219-b574-5b7f74aa4a68",
-      "zscalerCloud": "zscalerbeta"
-    },
-    {
-      "id": "217246660303021896",
-      "modifiedTime": "1544470438",
-      "creationTime": "1511380873",
-      "modifiedBy": "72057594037928107",
-      "name": "Android Test (zscalerbeta.net)",
-      "postureUdid": "4eb1ecd4-8e05-425f-b677-4340381ea849",
-      "zscalerCloud": "zscalerbeta"
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports a search option to search by features and fields. To search by features and fields:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/73186051597795328/posture&search={searchString}`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid search string values. The search string values are in the format `fieldName operator fieldValue`. Only search string values that correspond to the values for valid fields and filters are supported. For example, the string `name%20LIKE%20test` is supported for the **Name**filter, using the **Equals**(`EQ`) operator, for the filter value **test**.
-
-For example: `/mgmtconfig/v1/admin/customers/73186051597795328/posture&search=name%20EQ%20test`.
-
-- View an example response
-
-```
-{
-  "totalPages": "1",
-  "totalCount": "1",
-  "list": [
-    {
-      "id": "72057594038041099",
-      "modifiedTime": "0",
-      "creationTime": "1624340878",
-      "modifiedBy": "72057594037987389",
-      "name": "test (cloud.net)",
-      "postureUdid": "test",
-      "zscalerCloud": "cloud"
-    }
-  ]
-}
-```
-
-If you use the ZPA API Portal or the [Reference Guide](https://help.zscaler.com/zpa/zpa-api/api-developer-reference-guide/reference-guide) to make your API calls, the search field string does not require any characters. For example, `name%20LIKE%20test` is `name LIKE test`.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details for a Particular Posture Profile
-
-To get details for a particular posture profile:
-
-1. Send a `GET` request to the following endpoint in the posture-profile-controller: `/mgmtconfig/v1/admin/customers/{customerId}/posture/{id}`.
-2. Provide the following values in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `id`: The ID of the desired posture profile.
-
-For example: `/mgmtconfig/v1/admin/customers/72057615512764416/posture/217246660303022290`.
-
-- View an example response
-
-```
-{
-  "id": "217246660303022290",
-  "creationTime": "1531369746",
-  "modifiedBy": "72057594037928107",
-  "name": "test123",
-  "postureUdid": "519fe22c-bfd8-418a-ab9d-5c7f77f3ac54",
-  "zscalerCloud": "zscalerbeta"
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-saml-attribute-details-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484826"} -->
-## Obtaining SAML Attribute Details Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-saml-attribute-details-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining SAML Attribute Details Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information about SAML attributes use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information on managing Zscaler Private Access (ZPA) SAML attribute use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Getting Details for a Particular SAML Attribute
-
-To get details by ID for a particular SAML attribute:
-
-1. Send a `GET` request to the following endpoint in the saml-attr-controller: `/mgmtconfig/v1/admin/customers/{customerId}/samlAttribute/{attrId}`.
-2. Use the following values in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `attrId`: The ID of the desired SAML attribute.
-
-For example: `/mgmtconfig/v1/admin/customers/72057615512764416/samlAttribute/72057615512764585`.
-
-- View an example response
-
-```
-{
-  "id": "72057615512764585",
-  "creationTime": "1611878400",
-  "modifiedBy": "72057615512764552",
-  "name": "Department",
-  "userAttribute": false,
-  "idpId": "72057615512764429",
-  "samlName": "Department",
-  "idpName": "Okta"
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details of All SAML Attributes V2
-
-To get all SAML attributes by page:
-
-1. Send a `GET` request to the following endpoint in the saml-attr-controller: `/mgmtconfig/v2/admin/customers/{customerId}/samlAttribute`.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v2/admin/customers/72057594037927936/samlAttribute`.
-
-- View an example response
-
-```
-{
-  "totalPages": "3",
-  "list": [
-    {
-      "id": "72057594038042068",
-      "creationTime": "1625606470",
-      "modifiedBy": "72057594038006701",
-      "name": "dssd",
-      "userAttribute": false,
-      "idpId": "72057594037961373",
-      "samlName": "ds",
-      "idpName": "test"
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}/samlAttribute?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v2/admin/customers/217246660302995456/samlAttribute?page=1&pagesize=2.`
-
-- View an example response
-
-```
-"totalPages": "9",
-  "list": [
-    {
-      "id": "217246660303022132",
-      "creationTime": "1521664572",
-      "modifiedBy": "217246660302996239",
-      "name": "Department",
-      "userAttribute": false,
-      "idpId": "217246660303022502",
-      "samlName": "Dept",
-      "idpName": "IDP Configuration - User SSO"
-    },
-    {
-      "id": "217246660303022772",
-      "creationTime": "1549853479",
-      "modifiedBy": "217246660302995744",
-      "name": "Department my1",
-      "userAttribute": false,
-      "idpId": "217246660303022502",
-      "samlName": "departmentmy1",
-      "idpName": "IDP Configuration - User SSO"
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details of All SAML Attributes by Given Customer
-
-To get all SAML attributes by customer:
-
-1. Send a `GET` request to the following endpoint in the saml-attr-controller: `/mgmtconfig/v2/admin/customers/{customerId}/samlAttribute/idp/{idpId}`.
-2. Use the following values in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `idpId`: The ID of the IdP corresponding to the SAML attribute.
-
-For example: `/mgmtconfig/v2/admin/customers/217246660302995456/samlAttribute/idp/217246660303022670`.
-
-- View an example response
-
-```
-{
-  "totalPages": "1",
-  "list": [
-    {
-      "id": "217246660303022795",
-      "creationTime": "1550435486",
-      "modifiedBy": "217246660302995986",
-      "name": "login_Custom entityId IDP configuration - User sso - do NOT delete",
-      "userAttribute": false,
-      "idpId": "217246660303022670",
-      "samlName": "login"
-    },
-    {
-      "id": "217246660303024892",
-      "creationTime": "1617867425",
-      "modifiedBy": "217246660303024869",
-      "name": "s",
-      "userAttribute": false,
-      "idpId": "217246660303022670",
-      "samlName": "as"
-    },
-    {
-      "id": "217246660303022796",
-      "creationTime": "1550435486",
-      "modifiedBy": "217246660302995986",
-      "name": "username_Custom entityId IDP configuration - User sso - do NOT delete",
-      "userAttribute": false,
-      "idpId": "217246660303022670",
-      "samlName": "username"
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v2/admin/customers/{customerId}/samlAttribute/idp/{idpId}?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `idpId`: The ID of the IdP corresponding to the SAML attribute.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v2/admin/customers/217246660302995456/samlAttribute/idp/217246660303022670?page=1&pagesize=2.`
-
-- View an example response
-
-```
-{
-  "totalPages": "2",
-  "list": [
-    {
-      "id": "217246660303022795",
-      "creationTime": "1550435486",
-      "modifiedBy": "217246660302995986",
-      "name": "login_Custom entityId IDP configuration - User sso - do NOT delete",
-      "userAttribute": false,
-      "idpId": "217246660303022670",
-      "samlName": "login"
-    },
-    {
-      "id": "217246660303024892",
-      "creationTime": "1617867425",
-      "modifiedBy": "217246660303024869",
-      "name": "s",
-      "userAttribute": false,
-      "idpId": "217246660303022670",
-      "samlName": "as"
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-sandbox-reports-using-api","lastmod":"2026-01-06T23:49Z","nid":"1400811"} -->
-## Obtaining Sandbox Reports Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-sandbox-reports-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZIA API > API Developer & Reference Guide > Working with APIs > Obtaining Sandbox Reports Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information on Sandbox Report use cases applicable to Zscaler's cloud service API.
-
-Sandbox Report API resources are only accessible to Sandbox subscribers.
-
-Sandbox Report API resources allow you to get a Sandbox Detail Report for any file that was sent for analysis from any organization on Zscaler cloud. Zscaler stores Sandbox Detail Reports for all files that were detonated within Sandbox. Therefore, information such as the threat name, threat score, category, etc. is available within a report. However, the sample file itself and any potentially sensitive information such as screenshots or filenames are removed
-
-To learn more, see [About Sandbox](https://help.zscaler.com/zia/about-sandbox).
-
-## Determining your Quota for the Sandbox Report API
-
-The resource access quota for retrieving Sandbox Detail Reports is restricted to 3,000 requests per day, with a [rate limit](https://help.zscaler.com/zia/understanding-rate-limiting) of 2/sec and 1,000/hour.
-
-Getting the Sandbox Report API quota allows you to monitor your organization's used, unused, and allocated quota on a daily basis. To determine your quota, send a `GET` request to `/sandbox/report/quota`. For example, in Python:
-
-```
-conn.request("GET", "/api/v1/sandbox/report/quota", headers=headers)
-```
-
-To learn more, see Sandbox Report in the [API Reference](https://help.zscaler.com/zia/sandbox-report).
-
-## Getting a Full or Summary Sandbox Detail Report
-
-To get a full (i.e., complete) or summary Sandbox Detail Report, send a `GET` request to `/sandbox/report/{md5Hash}` and specify whether the `details` parameter should be `full` or `summary`. For example, in Python, you would use the following code to get a `summary` report:
-
-```
-conn.request("GET", "/api/v1/sandbox/report/8350dED6D39DF158E51D6CFBE36FB012?details=summary", headers=headers)
-```
-
-`GET /sandbox/report/{md5Hash}` returns a report only if the MD5 file was analyzed previously. If a report for a requested MD5 does not exist, the request still counts against your quota.
-
-To learn more about the API endpoint, see [API Reference](https://help.zscaler.com/zia/sandbox-report).
-
-A Sandbox Detail Report always provides the following information:
-
-- `Status`: The summary status of the file analysis, which includes one of the following values:
-  - `COMPLETED`: The file analysis was completed
-  - `NODYNAMIC`: The file analysis was completed, but dynamic analysis was not performed
-  - `INPROGRESS`: The file analysis is in progress
-  - `NOTFOUND`: The MD5 hash was not found
-
-For example (value highlighted in green):
-
-```
-"Summary": {
-            "Status": "
-COMPLETED
-",
-            "Category": "SCRIPT",
-            "FileType": "CMD",
-            "Start Time": 1509567511,
-            "Duration": 454557,
-            "Analysis": "0",
-            "Url": "",
-            "TimeUnit": "ms",
-            "StartTime": "Nov 1, 2017 1:18:31 PM"
-        },
-```
-
-- `Category`: The summary category of the analyzed file, which includes one of the following values:
-  - `SCRIPT`
-  - `PDF`
-  - `ANDROID`
-  - `ARCHIVE`
-  - `JAR`
-  - `DOCS`
-  - `FLASH`
-  - `EXECS`
-  - `OTHER`
-  - `ANY`
-
-For example (value highlighted in green):
-
-```
-"Summary": {
-            "Status": "COMPLETED",
-            "Category": "
-SCRIPT
-",
-            "FileType": "CMD",
-            "Start Time": 1509567511,
-            "Duration": 454557,
-            "Analysis": "0",
-            "Url": "",
-            "TimeUnit": "ms",
-            "StartTime": "Nov 1, 2017 1:18:31 PM"
-        },
-```
-
-- `Type`: The classification type of the analyzed file, which includes one of the following values:
-  - `MALICIOUS`
-  - `SUSPICIOUS`
-  - `BENIGN`
-
-For example (value highlighted in green):
-
-```
-"Classification": {
-            "Type": "
-MALICIOUS
-",
-            "Category": "MALWARE_BOTNET",
-            "Score": 86,
-            "Max Score": 100,
-            "DetectedMalware": ""
-        },
-```
-
-- `Category`: The classification category of the analyzed file, which includes one of the following values:
-  - `BENIGN`
-  - `SUSPICIOUS`
-  - `ADWARE`
-  - `MALWARE_BOTNET`
-  - `ANONYMIZER_P2P`
-
-For example (value highlighted in green):
-
-```
-"Classification": {
-            "Type": "MALICIOUS",
-            "Category": "
-MALWARE_BOTNET
-",
-            "Score": 86,
-            "Max Score": 100,
-            "DetectedMalware": ""
-        },
-```
-
-A summary Sandbox Detail Report only includes `Summary`, `Classification`, and `FileProperties` information.
-
-- Summary Sandbox Detail Report Example for a MALICIOUS File
-
-```
-{
-    "Summary": {
-        "Summary": {
-            "Status": "COMPLETED",
-            "Category": "EXECS",
-            "FileType": "DLL",
-            "StartTime": 1522111841,
-            "Duration": 481690
-        },
-        "Classification": {
-            "Type": "MALICIOUS",
-            "Category": "MALWARE_BOTNET",
-            "Score": 82,
-            "DetectedMalware": "Win32/TrojanDownloader.Banload.TNJ trojan"
-        },
-        "FileProperties": {
-            "FileType": "DLL",
-            "FileSize": 2358272,
-            "MD5": "b3b13c2fe5710507612106cb11ceced3",
-            "SHA1": "6f30404f8b30812758acc06455bc95348c86f9f2",
-            "Sha256": "c77ab4c60b73c8f8135d54162813ab7c63432058f17ff00754d5fd547c22db76",
-            "Issuer": "",
-            "DigitalCerificate": "",
-            "SSDeep": "49152:mQU0HSp/RcGuBLe/PESBbFVZ86MfBWPvGZxnBGVV3NcKRLFcTOJP:mQUn6LsPQp6vkoiKt",
-            "RootCA": ""
-        }
-    }
-}
-```
-
-A full Sandbox Detail Report includes the same information as in a summary report, and also includes `System Summary`, `Networking`, and other information specific to the analyzed file.
-
-- Full Sandbox Detail Report Example for a MALICIOUS File
-
-```
-{
-    "Full Details": {
-        "Summary": {
-            "Status": "COMPLETED",
-            "Category": "SCRIPT",
-            "FileType": "CMD",
-            "Start Time": 1509567511,
-            "Duration": 454557,
-            "Analysis": "0",
-            "Url": "",
-            "TimeUnit": "ms",
-            "StartTime": "Nov 1, 2017 1:18:31 PM"
-        },
-        "Classification": {
-            "Type": "MALICIOUS",
-            "Category": "MALWARE_BOTNET",
-            "Score": 86,
-            "Max Score": 100,
-            "DetectedMalware": ""
-        },
-        "File Properties": {
-            "File Type": "CMD",
-            "File Size": 9810,
-            "MD5": "8350ded6d39df158e51d6cfbe36fb012",
-            "SHA1": "f4dd1d176975c70ba8963ebc654a78a6e345cfb6",
-            "Sha256": "aff2d40828597fbf482753bec73cc9fc2714484262258875cc23c7d5a7372cee",
-            "Issuer": "",
-            "Digital Cerificate": "",
-            "SSDeep": "192:+cgNT7Zj4tvl2Drc+gEakjqBT1W431lXXH1TR8J:InZjevl2Drc+gEakmBT44rXVR8J",
-            "RootCA": ""
-        },
-        "System Summary": [
-            {
-                "Risk": "LOW",
-                "Signature": "Allocates memory within range which is reserved for system DLLs",
-                "Signature Sources": [
-                    "",
-                    "76E70000 page execute and read and write",
-                    "76E70000 page execute and read and write",
-                    "76E70000 page execute and read and write",
-                    "76E70000 page execute and read and write",
-                    "76F90000 page execute and read and write",
-                    "76F90000 page execute and read and write",
-                    "76F90000 page execute and read and write",
-                    "76F90000 page execute and read and write"
-                ]
-            },
-            {
-                "Risk": "LOW",
-                "Signature": "Classification label",
-                "Signature Sources": [
-                    "",
-                    "mal68.winCMD@53/26@0/0"
-                ]
-            },
-            {
-                "Risk": "LOW",
-                "Signature": "Creates files inside the user directory",
-                "Signature Sources": [
-                    "",
-                    "C:\\Users\\win_7_64bit\\Desktop\\WlanTraces"
-                ]
-            },
-            {
-                "Risk": "LOW",
-                "Signature": "Found command line output",
-                "Signature Sources": [
-                    ""
-                ]
-            },
-            {
-                "Risk": "LOW",
-                "Signature": "Queries the cryptographic machine GUID",
-                "Signature Sources": [
-                    "",
-                    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Cryptography MachineGuid"
-                ]
-            },
-            {
-                "Risk": "LOW",
-                "Signature": "Reads software policies",
-                "Signature Sources": [
-                    "",
-                    "HKEY_USERS\\Software\\Policies\\Microsoft\\Windows\\Safer\\CodeIdentifiers"
-                ]
-            },
-            {
-                "Risk": "LOW",
-                "Signature": "Sample sleeps for a long time",
-                "Signature Sources": [
-                    ""
-                ]
-            },
-            {
-                "Risk": "LOW",
-                "Signature": "Spawns processes",
-                "Signature Sources": [
-                    "",
-                    "C:\\Windows\\SysWOW64\\cmd.exe ",
-                    "C:\\Windows\\SysWOW64\\cmd.exe ",
-                    "C:\\Windows\\SysWOW64\\cmd.exe ",
-                    "C:\\Windows\\SysWOW64\\find.exe ",
-                    "C:\\Windows\\SysWOW64\\find.exe ",
-                    "C:\\Windows\\SysWOW64\\logman.exe ",
-                    "C:\\Windows\\SysWOW64\\netsh.exe ",
-                    "C:\\Windows\\SysWOW64\\whoami.exe "
-                ]
-            },
-            {
-                "Risk": "LOW",
-                "Signature": "Uses an in-process (OLE) Automation server",
-                "Signature Sources": [
-                    "",
-                    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{03837525-098B-11D8-9414-505054503030}\\InprocServer32"
-                ]
-            }
-        ],
-        "Networking": [
-            {
-                "Risk": "MODERATE",
-                "Signature": "Uses ipconfig to modify the Windows network settings",
-                "Signature Sources": [
-                    "",
-                    "C:\\Windows\\SysWOW64\\ipconfig.exe "
-                ]
-            },
-            {
-                "Risk": "HIGH",
-                "Signature": "Uses netsh to modify the Windows network and firewall settings",
-                "Signature Sources": [
-                    "",
-                    "C:\\Windows\\SysWOW64\\netsh.exe "
-                ]
-            }
-        ],
-        "Security Bypass": [
-            {
-                "Risk": "LOW",
-                "Signature": "Checks for kernel debuggers",
-                "Signature Sources": [
-                    "",
-                    "KernelDebuggerInformation"
-                ]
-            },
-            {
-                "Risk": "LOW",
-                "Signature": "Executes massive amount of sleeps in a loop",
-                "Signature Sources": [
-                    "",
-                    "-60000ms >= -60000ms",
-                    "-60000ms >= -60000ms",
-                    "-60000ms >= -60000ms",
-                    "-60000ms >= -60000ms",
-                    "-60000ms >= -60000ms"
-                ]
-            },
-            {
-                "Risk": "MODERATE",
-                "Signature": "Enables debug privileges",
-                "Signature Sources": [
-                    "",
-                    "Debug"
-                ]
-            },
-            {
-                "Risk": "MODERATE",
-                "Signature": "Sample sleeps for a long time (installer files shows these property).",
-                "Signature Sources": [
-                    ""
-                ]
-            }
-        ],
-        "Stealth": [
-            {
-                "Risk": "LOW",
-                "Signature": "Disables application error messages",
-                "Signature Sources": [
-                    "",
-                    "NOOPENFILEERRORBOX",
-                    "NOOPENFILEERRORBOX",
-                    "NOOPENFILEERRORBOX",
-                    "NOOPENFILEERRORBOX"
-                ]
-            },
-            {
-                "Risk": "MODERATE",
-                "Signature": "Very long cmdline option found",
-                "Signature Sources": [
-                    "",
-                    "C:\\Windows\\SysWOW64\\logman.exe logman  create trace autosession\\IntelNetwfw02 -p  0xffffffff 255 -f bincirc -max 250 -o C:\\Users\\win_7_64bit\\Desktop\\WlanTraces\\WIN_7_64BIT-PC-11-01-2017_0825\\IntelNetwfw02_WIN_7_64BIT-PC_11-01-2017_0825.etl",
-                    "C:\\Windows\\SysWOW64\\logman.exe logman  create trace autosession\\bcrmwlan -p {CEA4623F-AA31-4286-B3A5-797EF8A75C17} 0xffffffff 255 -f bincirc -max 250 -o C:\\Users\\win_7_64bit\\Desktop\\WlanTraces\\WIN_7_64BIT-PC-11-01-2017_0825\\BCRMwlan_WIN_7_64BIT-PC_11-01-2",
-                    "C:\\Windows\\SysWOW64\\logman.exe logman  create trace autosession\\mwls97w8arm -p {BFA91C93-9E18-497C-971B-490D06089E97} 0x1 255 -f bincirc -max 250 -o C:\\Users\\win_7_64bit\\Desktop\\WlanTraces\\WIN_7_64BIT-PC-11-01-2017_0825\\Marvell_WIN_7_64BIT-PC_11-01-2017_0",
-                    "C:\\Windows\\SysWOW64\\logman.exe logman  create trace autosession\\qcwlan -p {BB6F5B93-635C-47BE-816F-E895E77064A8} 0xffff 18 -f bincirc -max 250 -o C:\\Users\\win_7_64bit\\Desktop\\WlanTraces\\WIN_7_64BIT-PC-11-01-2017_0825\\QCwlan_WIN_7_64BIT-PC_11-01-2017_0825.",
-                    "C:\\Windows\\SysWOW64\\logman.exe logman  start bcrmwlan -p {CEA4623F-AA31-4286-B3A5-797EF8A75C17} 0xffffffff 255 -f bincirc -max 150 -o C:\\Users\\win_7_64bit\\Desktop\\WlanTraces\\WIN_7_64BIT-PC-11-01-2017_0825\\BCRMwlan_WIN_7_64BIT-PC_11-01-2017_0825.etl -ets",
-                    "C:\\Windows\\SysWOW64\\logman.exe logman  start mwls97w8arm -p {BFA91C93-9E18-497C-971B-490D06089E97} 0x1 255 -f bincirc -max 150 -o C:\\Users\\win_7_64bit\\Desktop\\WlanTraces\\WIN_7_64BIT-PC-11-01-2017_0825\\Marvell_WIN_7_64BIT-PC_11-01-2017_0825.etl -ets",
-                    "C:\\Windows\\SysWOW64\\logman.exe logman  start qcwlan -p {BB6F5B93-635C-47BE-816F-E895E77064A8} 0xffff 18 -f bincirc -max 150 -o C:\\Users\\win_7_64bit\\Desktop\\WlanTraces\\WIN_7_64BIT-PC-11-01-2017_0825\\QCwlan_WIN_7_64BIT-PC_11-01-2017_0825.etl -ets",
-                    "C:\\Windows\\SysWOW64\\netsh.exe netsh  trace sta wireless_dbg provider={21ba7b61-05f8-41f1-9048-c09493dcfe38} 0xff globallevel=0xff persistent=yes trace=C:\\Users\\win_7_64bit\\Desktop\\WlanTraces\\WIN_7_64BIT-PC-11-01-2017_0825\\wlan_WIN_7_64BIT-PC_11-01-2017_08"
-                ]
-            }
-        ],
-        "Persistence": [
-            {
-                "Risk": "MODERATE",
-                "Signature": "Creates or modifies Windows services",
-                "Signature Sources": [
-                    "",
-                    "HKEY_LOCAL_MACHINE\\SYSTEM\\ControlSet001\\services\\IKEEXT\\Parameters"
-                ]
-            },
-            {
-                "Risk": "HIGH",
-                "Signature": "Modifies security policies related information",
-                "Signature Sources": [
-                    "",
-                    "HKEY_LOCAL_MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa\\Kerberos\\Parameters KerbDebugLevel"
-                ]
-            },
-            {
-                "Risk": "HIGH",
-                "Signature": "Uses sc.exe to modify the status of services",
-                "Signature Sources": [
-                    "",
-                    "C:\\Windows\\SysWOW64\\sc.exe "
-                ]
-            }
-        ]
-    }
-}
-```
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-scim-attribute-details-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484851"} -->
-## Obtaining SCIM Attribute Details Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-scim-attribute-details-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining SCIM Attribute Details Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information about SCIM attribute use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information on managing Zscaler Private Access (ZPA) SCIM attribute use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Getting Details for All SCIM Attributes
-
-To get details for all the SCIM attributes:
-
-1. Send a `GET` request to the endpoint `/mgmtconfig/v1/admin/customers/{customerId}/idp/{idpId}/scimattribute` in the scim-attribute-header-controller.
-2. Provide the following values in the request body:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `idpId`: The ID of the IdP corresponding to the SCIM attribute.
-
-For example: `/mgmtconfig/v1/admin/customers/72057615512764416/idp/73196561382768893/scimattribute`.
-
-- View an example response
-
-```
-{
-  "totalPages": "1",
-  "list": [
-    {
-      "id": "73196561382768901",
-      "creationTime": "1610625597",
-      "modifiedBy": "73196561382768641",
-      "name": "active",
-      "idpId": "73196561382768893",
-      "dataType": "Boolean",
-      "schemaURI": "urn:ietf:params:scim:schemas:core:2.0:User",
-      "multivalued": false,
-      "required": false,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    },
-    {
-      "id": "73196561382768904",
-      "creationTime": "1610625597",
-      "modifiedBy": "73196561382768641",
-      "name": "costCenter",
-      "idpId": "73196561382768893",
-      "dataType": "String",
-      "schemaURI": "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User",
-      "multivalued": false,
-      "required": false,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    },
-    {
-      "id": "73196561382768903",
-      "creationTime": "1610625597",
-      "modifiedBy": "73196561382768641",
-      "name": "department",
-      "idpId": "73196561382768893",
-      "dataType": "String",
-      "schemaURI": "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User",
-      "multivalued": false,
-      "required": false,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    },
-    {
-      "id": "73196561382768899",
-      "creationTime": "1610625597",
-      "modifiedBy": "73196561382768641",
-      "name": "displayName",
-      "idpId": "73196561382768893",
-      "dataType": "String",
-      "schemaURI": "urn:ietf:params:scim:schemas:core:2.0:User",
-      "multivalued": false,
-      "required": false,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    },
-    {
-      "id": "73196561382768906",
-      "creationTime": "1610625597",
-      "modifiedBy": "73196561382768641",
-      "name": "division",
-      "idpId": "73196561382768893",
-      "dataType": "String",
-      "schemaURI": "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User",
-      "multivalued": false,
-      "required": false,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    },
-    {
-      "id": "73196561382768902",
-      "creationTime": "1610625597",
-      "modifiedBy": "73196561382768641",
-      "name": "emails.value",
-      "idpId": "73196561382768893",
-      "dataType": "String",
-      "schemaURI": "urn:ietf:params:scim:schemas:core:2.0:User",
-      "multivalued": true,
-      "required": false,
-      "canonicalValues": [
-        "work"
-      ],
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    },
-    {
-      "id": "73196561382768895",
-      "creationTime": "1610625597",
-      "modifiedBy": "73196561382768641",
-      "name": "name.familyName",
-      "idpId": "73196561382768893",
-      "dataType": "String",
-      "schemaURI": "urn:ietf:params:scim:schemas:core:2.0:User",
-      "multivalued": false,
-      "required": false,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    },
-    {
-      "id": "73196561382768897",
-      "creationTime": "1610625597",
-      "modifiedBy": "73196561382768641",
-      "name": "name.formatted",
-      "idpId": "73196561382768893",
-      "dataType": "String",
-      "schemaURI": "urn:ietf:params:scim:schemas:core:2.0:User",
-      "multivalued": false,
-      "required": false,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    },
-    {
-      "id": "73196561382768896",
-      "creationTime": "1610625597",
-      "modifiedBy": "73196561382768641",
-      "name": "name.givenName",
-      "idpId": "73196561382768893",
-      "dataType": "String",
-      "schemaURI": "urn:ietf:params:scim:schemas:core:2.0:User",
-      "multivalued": false,
-      "required": false,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    },
-    {
-      "id": "73196561382768898",
-      "creationTime": "1610625597",
-      "modifiedBy": "73196561382768641",
-      "name": "nickName",
-      "idpId": "73196561382768893",
-      "dataType": "String",
-      "schemaURI": "urn:ietf:params:scim:schemas:core:2.0:User",
-      "multivalued": false,
-      "required": false,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    },
-    {
-      "id": "73196561382768905",
-      "creationTime": "1610625597",
-      "modifiedBy": "73196561382768641",
-      "name": "organization",
-      "idpId": "73196561382768893",
-      "dataType": "String",
-      "schemaURI": "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User",
-      "multivalued": false,
-      "required": false,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    },
-    {
-      "id": "73196561382768894",
-      "creationTime": "1610625597",
-      "modifiedBy": "73196561382768641",
-      "name": "userName",
-      "idpId": "73196561382768893",
-      "dataType": "String",
-      "schemaURI": "urn:ietf:params:scim:schemas:core:2.0:User",
-      "multivalued": false,
-      "required": true,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": true
-    },
-    {
-      "id": "73196561382768900",
-      "creationTime": "1610625597",
-      "modifiedBy": "73196561382768641",
-      "name": "userType",
-      "idpId": "73196561382768893",
-      "dataType": "String",
-      "schemaURI": "urn:ietf:params:scim:schemas:core:2.0:User",
-      "multivalued": false,
-      "required": false,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [About Error Codes](https://help.zscaler.com/zpa/about-error-codes).
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the endpoint `/mgmtconfig/v1/admin/customers/{customerId}/idp/{idpId}/scimattribute?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer, in the request endpoint.
-- `idpId`: The ID of the IdP corresponding to the SCIM attribute.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v1/admin/customers/144118148382064640/idp/144118148382065427/scimattribute?page=1&pagesize=2.`
-
-- View an example response
-
-```
-{
-  "totalPages": "7",
-  "list": [
-    {
-      "id": "144118148382065476",
-      "creationTime": "1621016226",
-      "modifiedBy": "144118148382065457",
-      "name": "active",
-      "idpId": "144118148382065427",
-      "dataType": "Boolean",
-      "schemaURI": "urn:ietf:params:scim:schemas:core:2.0:User",
-      "multivalued": false,
-      "required": false,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    },
-    {
-      "id": "144118148382065479",
-      "creationTime": "1621016226",
-      "modifiedBy": "144118148382065457",
-      "name": "costCenter",
-      "idpId": "144118148382065427",
-      "dataType": "String",
-      "schemaURI": "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User",
-      "multivalued": false,
-      "required": false,
-      "caseSensitive": false,
-      "mutability": "readWrite",
-      "returned": "default",
-      "uniqueness": false
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details for a Particular SCIM Attribute
-
-To get the name, or key, for a particular SCIM attribute:
-
-1. Send a `GET` request to the endpoint `/mgmtconfig/v1/admin/customers/{customerId}/idp/{idpId}/scimattribute/``{scimAttributeId}` in the scim-attribute-header-controller.
-2. Provide the following values in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `idpId`: The ID of the Idp corresponding to the SCIM attribute.
-- `scimAttributeId`: The ID of the SCIM attribute.
-
-For example: `/mgmtconfig/v1/admin/customers/72057615512764416/idp/73196561382768893/scimattribute/73196561382768901`.
-
-- View an example response
-
-```
-{
-  "id": "73196561382768901",
-  "creationTime": "1610625597",
-  "modifiedBy": "73196561382768641",
-  "name": "active",
-  "idpId": "73196561382768893",
-  "dataType": "Boolean",
-  "schemaURI": "urn:ietf:params:scim:schemas:core:2.0:User",
-  "multivalued": false,
-  "required": false,
-  "caseSensitive": false,
-  "mutability": "readWrite",
-  "returned": "default",
-  "uniqueness": false
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details for a SCIM Attribute Value
-
-To get the value of the particular key for a SCIM attribute value:
-
-1. Send a `GET` request to the endpoint `/userconfig/v1/customers/{customerId}/scimattribute/idpId/{idpId}/attributeId/{attributeId}` in the scim-attribute-header-controller**.**
-2. Provide the following values in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `idpId`: The ID of the IdP corresponding to the SCIM attribute.
-- `attributeId`: The ID of the SCIM attribute.
-
-For example: `/mgmtconfig/v1/admin/customers/72057615512764416/idp/73196561382768893/scimattribute/73196561382768901`.
-
-- View an example response
-
-```
-{
-  "totalPages": "1",
-  "totalCount": "1",
-  "list": [
-    "true"
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the endpoint `/userconfig/v1/customers/{customerId}/scimattribute/idpId/{idpId}/attributeId/{attributeId}?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`, the ZPA tenant ID of the customer, in the request endpoint.
-- `idpId`: The ID of the IdP corresponding to the SCIM attribute.
-- `attributeId`: The ID of the SCIM attribute.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v1/admin/customers/217246660302995456/idp/217246660303022670/scimattribute/217246660303023460?page=1&pagesize=2.`
-
-- View an example response
-
-```
-{
-  "totalPages": 1,
-  "totalCount": 1,
-  "list": [
-    "true"
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-scim-group-details-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484846"} -->
-## Obtaining SCIM Group Details Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-scim-group-details-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining SCIM Group Details Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information about SCIM group use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information on managing Zscaler Private Access (ZPA) SCIM group use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Getting Details of All SCIM Groups
-
-To get details of all SCIM groups for the specified IdP ID:
-
-1. Send a `GET` request to the following endpoint: `/userconfig/v1/customers/{customerId}/scimgroup/idpId/{idpId}`.
-2. Provide the following values in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `idpId`: The ID of a particular IdP. To learn more, see [Obtaining IdP Configuration Details Using API](https://help.zscaler.com/zpa/obtaining-idp-configuration-details-using-api).
-
-For example: `/userconfig/v1/customers/72057615512764416/scimgroup/idpId/73196561382768893`.
-
-- View an example response
-
-```
-{
-  "totalPages": "1",
-  "totalCount": "2",
-  "list": [
-    {
-      "id": "20464",
-      "modifiedTime": "1610781818",
-      "creationTime": "1610626185",
-      "name": "group 2 public api",
-      "idpId": "73196561382768893",
-      "idpGroupId": null
-    },
-    {
-      "id": "20463",
-      "modifiedTime": "1610781110",
-      "creationTime": "1610626168",
-      "name": "group 1 public api",
-      "idpId": "73196561382768893",
-      "idpGroupId": null
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports pagination and sort capabilities. To get a paginated response and sort:
-
-1. Send a `GET` request to the following endpoint: `/userconfig/v1/customers/{customerId}/scimgroup/idpId/{idpId}?page=1&pagesize=5&sortBy=name&sortOrder=DSC`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer, in the request endpoint.
-- `idpId`: The ID of a particular IdP.
-- Valid values for page and page size parameters.
-- Valid `sortBy` string values (e.g., `name`).
-
-For example: `/userconfig/v1/customers/145254298228359168/scimgroup/idpId/145254298228359525?page=1&pagesize=5&sortBy=name&sortOrder=DSC`.
-
-- View an example response
-
-```
-{
-  "totalPages": 70000,
-  "totalCount": 350000,
-  "list": [
-    {
-      "id": 1981044,
-      "modifiedTime": 1666936258,
-      "creationTime": 1666073884,
-      "name": "grp99999",
-      "idpId": 145254298228359520,
-      "idpGroupId": "grp99999",
-      "internalId": "1981044"
-    },
-    {
-      "id": 1981043,
-      "modifiedTime": 1666936258,
-      "creationTime": 1666073884,
-      "name": "grp99998",
-      "idpId": 145254298228359520,
-      "idpGroupId": "grp99998",
-      "internalId": "1981043"
-    },
-    {
-      "id": 1981042,
-      "modifiedTime": 1666936258,
-      "creationTime": 1666073884,
-      "name": "grp99997",
-      "idpId": 145254298228359520,
-      "idpGroupId": "grp99997",
-      "internalId": "1981042"
-    },
-    {
-      "id": 1981041,
-      "modifiedTime": 1666936258,
-      "creationTime": 1666073884,
-      "name": "grp99996",
-      "idpId": 145254298228359520,
-      "idpGroupId": "grp99996",
-      "internalId": "1981041"
-    },
-    {
-      "id": 1981040,
-      "modifiedTime": 1666936258,
-      "creationTime": 1666073884,
-      "name": "grp99995",
-      "idpId": 145254298228359520,
-      "idpGroupId": "grp99995",
-      "internalId": "1981040"
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details for a Particular SCIM Group
-
-To get details of a particular SCIM group:
-
-1. Send a `GET` request to the following endpoint: `/userconfig/v1/customers/{customerId}/scimgroup/{scimGroupId}`.
-2. Use the following values in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `scimGroupId`: The ID of a particular SCIM group.
-
-For example: `/userconfig/v1/customers/72057615512764416/scimgroup/20464`.
-
-- View an example response
-
-```
-{
-  "id": "20464",
-  "modifiedTime": "1610781818",
-  "creationTime": "1610626185",
-  "name": "group 2 public api",
-  "idpId": "73196561382768893",
-  "idpGroupId": null
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Field Descriptions
-
-The following table includes descriptions of available fields for the SCIM group use cases:
-
-| Field | Description | Required | Value |
-| --- | --- | --- | --- |
-| page | Indicates the page. If not provided, the default value is `1`. | No | Integer |
-| pageSize | Indicates the page size. If not provided, the default page size is `20`. The max page size is `500`. | No | Integer |
-| sortBy | Indicates the `sortBy` field name that is used to sort the results. If not provided, the results are sorted by `modifiedTime`. | No | Supported values: `id`; `name`; `creationTime`; `modifiedTime` |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-trusted-network-details-using-api","lastmod":"2026-01-06T23:49Z","nid":"1484841"} -->
-## Obtaining Trusted Network Details Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-trusted-network-details-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining Trusted Network Details Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information about trusted network use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information on managing Zscaler Private Access (ZPA) trusted network use cases using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Getting Details for All Trusted Networks V2
-
-To get details for all the trusted networks:
-
-1. Send a `GET` request to the following endpoint in the trusted-network-controller: `/mgmtconfig/v2/admin/customers/{customerId}/network`.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v2/admin/customers/217246660302995456/network`.
-
-- View an example response
-
-```
-{
-  "totalPages": "3",
-  "list": [
-    {
-      "id": "217246660303023500",
-      "creationTime": "1568929136",
-      "modifiedBy": "72057594037928107",
-      "name": "example mac",
-      "networkId": "1cd35d99-e509-49c6-a0fe-a1e1f754ac3e",
-      "zscalerCloud": "zpadev"
-    },
-    {
-      "id": "217246660303023640",
-      "creationTime": "1578427726",
-      "modifiedBy": "72057594037959595",
-      "name": "test1",
-      "networkId": "f373dbe7-1a21-488e-bd2b-6557e702357c",
-      "zscalerCloud": "zscalerone"
-    }
-  ]
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/{customerId}/network?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer, in the request endpoint.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v1/admin/customers/217246660302995456/network?page=1&pagesize=2.`
-
-- View an example response
-
-```
-{
-  "totalPages": "3",
-  "list": [
-    {
-      "id": "217246660303023500",
-      "creationTime": "1568929136",
-      "modifiedBy": "72057594037928107",
-      "name": "Test network",
-      "networkId": "1cd35d99-e509-49c6-a0fe-a1e1f754ac3e",
-      "zscalerCloud": "zpaTest"
-    },
-    {
-      "id": "217246660303023640",
-      "creationTime": "1578427726",
-      "modifiedBy": "72057594037959595",
-      "name": "test1 (zscalerone.net)",
-      "networkId": "f373dbe7-1a21-488e-bd2b-6557e702357c",
-      "zscalerCloud": "zscalerone"
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports a search option to search by features and fields. To search by features and fields:
-
-1. Send a `GET` request to the following endpoint: `/mgmtconfig/v1/admin/customers/73186051597795328/network&search={searchString}`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid search string values. The search string values are in the format `fieldName operator fieldValue`. Only search string values that correspond to the values for valid fields and filters are supported. For example, the string `enabled%20EQ%20true` is supported for the **Name**filter, using the **Contains**(`LIKE`) operator, for the filter value `test`.
-
-For example: `/mgmtconfig/v1/admin/customers/73186051597795328/network&search=name%20LIKE%20test`.
-
-- View an example response
-
-```
-{
-  "totalPages": "1",
-  "totalCount": "2",
-  "list": [
-    {
-      "id": "72057594038041097",
-      "creationTime": "1624340572",
-      "modifiedBy": "72057594037987389",
-      "name": "Test (cloud.net)",
-      "networkId": "1",
-      "zscalerCloud": "cloud"
-    },
-    {
-      "id": "72057594038041098",
-      "creationTime": "1624340631",
-      "modifiedBy": "72057594037987389",
-      "name": "Test 20 (cloud.net)",
-      "networkId": "2",
-      "zscalerCloud": "cloud"
-    }
-  ]
-}
-```
-
-If you use the ZPA API PortaI or the [Reference Guide](https://help.zscaler.com/zpa/zpa-api/api-developer-reference-guide/reference-guide) to make your API calls, the search field string does not require any characters. For example, `name%20LIKE%20test` is `name LIKE test`.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-## Getting Details for a Particular Trusted Network
-
-To get details of a particular trusted network:
-
-1. Send a `GET` request to the following endpoint in the trusted-network-controller: `/mgmtconfig/v1/admin/customers/{customerId}/network/{id}`.
-2. Provide the following values in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- `id`: The ID of the desired trusted network.
-
-For example:`/mgmtconfig/v1/admin/customers/72057615512764416/network/72057615512764509`.
-
-- View an example response
-
-```
-{
-  "id": "72057615512764509",
-  "creationTime": "1571232759",
-  "modifiedBy": "72057594037927995",
-  "name": "Home",
-  "networkId": "2b8a83bd-3fab-4961-b12c-e64553f15327",
-  "zscalerCloud": "zscalerbeta"
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/legacy-apis/obtaining-version-profile-details-using-api","lastmod":"2026-01-06T23:49Z","nid":"1485041"} -->
-## Obtaining Version Profile Details Using API
-
-- Source: https://help.zscaler.com/legacy-apis/obtaining-version-profile-details-using-api
-- Product: Legacy Zscaler APIs
-- Path: Legacy Zscaler APIs Help > ZPA API > API Developer & Reference Guide > Working with APIs > Obtaining Version Profile Details Using API
-- Last modified: 2026-01-06T23:49Z
-- Summary: Information about version profile use cases applicable to the Zscaler Private Access (ZPA) cloud service API.
-
-This article provides information for managing Zscaler Private Access (ZPA) version profiles using APIs. All APIs are rate limited. To learn more, see [Understanding Rate Limiting](https://help.zscaler.com/zpa/understanding-rate-limiting).
-
-## Getting Details of All Version Profiles
-
-To get details of all version profiles:
-
-1. Send a `GET` request to the endpoint `/mgmtconfig/v1/admin/customers/{customerId}/visible/versionProfiles` in the customer-version-profile-controller.
-2. Provide the `customerId`, the ZPA tenant ID of the customer, in the request endpoint. For example: `/mgmtconfig/v1/admin/customers/72057594037927936/visible/versionProfiles`.
-
-- View an example response
-
-```
-{
-"totalPages": "1",
-"list": [
-{
-"id": "0",
-"modifiedTime": "1626626015",
-"modifiedBy": "72057594037939756",
-"name": "Default",
-"upgradePriority": "WEEK",
-"visibilityScope": "ALL",
-"customerId": "72057594037927936"
-},
-{
-"id": "1",
-"modifiedTime": "1629892276",
-"creationTime": "1624262913",
-"modifiedBy": "72057594037988570",
-"name": "Previous Default",
-"description": "Cloud wide previous stable/default build. Provides roll-back ability",
-"upgradePriority": "FORCE_NOW",
-"visibilityScope": "ALL",
-"customerId": "72057594037927936"
-},
-{
-"id": "2",
-"modifiedTime": "1631705841",
-"creationTime": "1624262914",
-"modifiedBy": "72057594037939756",
-"name": "New Release",
-"upgradePriority": "WEEK",
-"visibilityScope": "ALL",
-"customerId": "72057594037927936"
-}
-```
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
-
-This API supports pagination. To get a paginated response:
-
-1. Send a `GET` request to the endpoint `/mgmtconfig/v1/admin/customers/{customerId}/visible/versionProfiles?page=1&pagesize=20`.
-2. Provide the following in the request endpoint:
-
-- `customerId`: The ZPA tenant ID of the customer.
-- Valid values for page and page size parameters.
-
-For example: `/mgmtconfig/v1/admin/customers/144118148382065089/server?page=1&pagesize=2.`
-
-- View an example response
-
-```
-{
-  "totalPages": "2",
-  "list": [
-    {
-      "id": "0",
-      "modifiedTime": "1644938687",
-      "creationTime": "1475127781",
-      "modifiedBy": "72057594037928187",
-      "name": "Default",
-      "upgradePriority": "WEEK",
-      "visibilityScope": "ALL",
-      "customerId": "72057594037927936"
-    },
-    {
-      "id": "1",
-      "modifiedTime": "1634285256",
-      "creationTime": "1631577657",
-      "modifiedBy": "72057594037928193",
-      "name": "Previous Default",
-      "upgradePriority": "DAY",
-      "visibilityScope": "ALL",
-      "customerId": "72057594037927936"
-    }
-  ]
-}
-```
-
-If not provided, the default page size is 20. The maximum page size is 500.
-
-A successful response returns code 200. To learn more, see [API Response Codes and Error Messages](https://help.zscaler.com/zpa/api-response-codes-and-error-messages).
 <!-- /ZS-ARTICLE -->

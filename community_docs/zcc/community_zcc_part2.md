@@ -1,10 +1,1008 @@
 # Zscaler Zenith Community — ZCC — Zscaler Client Connector (part 2)
 
 Source: https://community.zscaler.com
-Generated: 2026-10-05 10:48 UTC
+Generated: 2026-12-28 12:16 UTC
 Posts in this file: 304
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmpKCAQ/how-to-bypass-multiple-urls-with-one-definition-in-the-zcc-portal","lastmod":"2023-05-31T09:27:08.000Z","id":"0D54u00009evmpKCAQ"} -->
+## How to bypass multiple URLs with one definition in the ZCC portal
+
+- Source: https://community.zscaler.com/s/question/0D54u00009evmpKCAQ/how-to-bypass-multiple-urls-with-one-definition-in-the-zcc-portal
+- Type: Q&A
+- Last activity: 2023-05-31T09:27:08.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+Nyajima
+
+(Customer) to
+
+sfdc
+
+(Employee): asked a question.
+
+November 17, 2021 at 1:17 AM
+
+How to bypass multiple URLs with one definition in the ZCC portal
+
+I specified the URL of “
+
+Box.com
+
+? in the “Host name or Ipaddress Bypass for vpn gateway? setting in the App Profile of the ZCC management portal.
+
+However, when a subdirectory or subdomain was added to the “
+
+box.com
+
+? URL, it was no longer bypassed.
+
+Does anyone know how to specify all URLs including “
+
+box.com
+
+? in the App Profile settings?
+
+I want to minimize the number of URLs to set.
+
+Client Connector
+
+2 answers
+
+1.51K views
+
+Top Rated Answers
+
+mharris30
+
+(Employee)
+
+5 years ago
+
+Naoki - I’m afraid you have to specify each subdomain. It resolves the domain provided so using a wildcard like asterisk won’t work. So the solution would be to assign a PAC file in the app profile and bypass using the PAC file where wildcard (e.g. “*.domain.com?) can be used as well as URI, including directories (e.g. “
+
+domain.com/login/user.api
+
+?).
+
+From the help portal:
+
+If you use a hostname in the VPN Gateway Bypasses, Zscaler Client Connector resolves the hostname to an IP address before adding it to the bypass. For every hostname entered, a DNS resolution is performed by the client.
+
+Selected as Best
+
+1 like
+
+All Answers
+
+kj665
+
+(Employee)
+
+5 years ago
+
+I agree with Mark. You cannot use wildcard in VPN bypass. PAC file is the way to go here.
+
+On a slightly different angle, if there is any chance you do not NEED to bypass this, you could start with putting it in a custom URL category retaining parent category and just do SSL bypass for it. Just a thought.
+
+1 like
+
+mharris30
+
+(Employee)
+
+5 years ago
+
+Naoki - I’m afraid you have to specify each subdomain. It resolves the domain provided so using a wildcard like asterisk won’t work. So the solution would be to assign a PAC file in the app profile and bypass using the PAC file where wildcard (e.g. “*.domain.com?) can be used as well as URI, including directories (e.g. “
+
+domain.com/login/user.api
+
+?).
+
+From the help portal:
+
+If you use a hostname in the VPN Gateway Bypasses, Zscaler Client Connector resolves the hostname to an IP address before adding it to the bypass. For every hostname entered, a DNS resolution is performed by the client.
+
+Selected as Best
+
+1 like
+
+Log In to Answer
+
+Associated Tags
+
+howto
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+2,896
+
+2896 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,386
+
+1386 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+706
+
+706 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+3,615
+
+3615 Views
+
+0 Likes
+
+2 Comments
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+How to bypass multiple URLs with one definition in the ZCC portal
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmpLCAQ/zscaler-and-monterey-os12-for-the-mac","lastmod":"2023-05-31T08:46:43.000Z","id":"0D54u00009evmpLCAQ"} -->
+## Zscaler and Monterey (OS12 for the Mac)
+
+- Source: https://community.zscaler.com/s/question/0D54u00009evmpLCAQ/zscaler-and-monterey-os12-for-the-mac
+- Type: Q&A
+- Last activity: 2023-05-31T08:46:43.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+kos
+
+(Customer) to
+
+sfdc
+
+(Employee): asked a question.
+
+November 16, 2021 at 11:02 PM
+
+Zscaler and Monterey (OS12 for the Mac)
+
+Does anyone know if Zscaler 3.2.3.17 works with Monterey, Apple’s latest operating system (OS 12)? Or any other Zscaler version?
+
+Client Connector
+
+3 answers
+
+450 views
+
+Kaija
+
+(Customer)
+
+4 years ago
+
+Works in my environment — using SSO - SAML auth - the new client works like a champ – what are you seeing - issue with the MDM / Domain policies applying / Auth issues / SSL cert store problem - Safari fine - Chrome / Firefox not ?
+
+WonYong_Jung
+
+(Customer)
+
+4 years ago
+
+Same here. In my case I am using 2.2.4.0 for Mac and it break wifi connection even if sso login was successful. So I have to another way. I don’t know where is latest version of zscaler client.
+
+I try to find on internet but I couldn’t.
+
+I read somthing on some web pages that zscaler.Inc just making mobile app.
+
+(So, I don’t know who make version of pc and Mac.)
+
+So, I’m using anyconnect now. (I was lucky why I can take another choice.)
+
+If you can use another way like anyconnect, it will be better.
+
+P.S : I upgraded my windows PC from windows 10 to 11 last night, zscaler starting to not work today morning. It is similar with mac OS.
+
+Kris_Hubert
+
+(Employee)
+
+5 years ago
+
+I don’t know about 3.2.17, but i am running 3.4.0.144 on Monterey.
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+2,881
+
+2881 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,376
+
+1376 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+701
+
+701 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+3,565
+
+3565 Views
+
+0 Likes
+
+1 Comment
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Zscaler and Monterey (OS12 for the Mac)
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmpMCAQ/zcaler-client-connector-doesnt-work-in-china","lastmod":"2023-05-31T08:46:47.000Z","id":"0D54u00009evmpMCAQ"} -->
+## Zcaler client connector doesn't work in China
+
+- Source: https://community.zscaler.com/s/question/0D54u00009evmpMCAQ/zcaler-client-connector-doesnt-work-in-china
+- Type: Q&A
+- Last activity: 2023-05-31T08:46:47.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+huang_clack
+
+(Customer) to
+
+sfdc
+
+(Employee): asked a question.
+
+November 16, 2021 at 6:56 AM
+
+Zcaler client connector doesn't work in China
+
+Our company is a global company, we are deploying zscaler client connector to all global computers for internet protect when they are out of office. In other contries, no issue. But in China, we find the Zscaler auto proxy the data to Japan Zscaler datacenters There are three datacenters in China, by geographical location auto section, it should use China datacenter proxies first…
+
+Anyone got the similar problem? And any solution for it?
+
+Client Connector
+
+4 answers
+
+664 views
+
+huang_clack
+
+(Customer)
+
+5 years ago
+
+I justed check list, and see there is a green icon on the three China data centers, and say “An additional fee is required in order to use this data center?
+
+Thtat’s maybe the cause, I will check with TAM. thank your very much.
+
+1 like
+
+mharris30
+
+(Employee)
+
+5 years ago
+
+I just meant the subscription for China premium bandwidth is the same as the rest of APAC. Yes, you need premium bandwidth to use those locations. You can verify at
+
+https://config.zscaler.com
+
+to see the locations in Shanghai, Beijing, and Tianjin are regional surcharge locations.
+
+huang_clack
+
+(Customer)
+
+5 years ago
+
+Thanks for your reply. But we it is a global project, we don’t have problem in other countries, such as Austrilia, Sinagpore, India, Hongkong Japan etc… Are you sure we need a special premium bandwidth subscription for China? Sometimes we think the geographical location auto section is blocked by the China GFW policy.
+
+mharris30
+
+(Employee)
+
+5 years ago
+
+Hi - use of the three public service edges inainland China require a special premium bandwidth subscription. Contact your Zscaler Sales Mamager for a quote and information on the premium bandwidth subs riptide which will also allow use of premium locations in South America, Australia, New Zealand and others .
+
+Log In to Answer
+
+Associated Tags
+
+china
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+2,884
+
+2884 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,378
+
+1378 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+704
+
+704 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+3,567
+
+3567 Views
+
+0 Likes
+
+1 Comment
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Zcaler client connector doesn't work in China
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evmpOCAQ/full-tunnel-vpn-identification-zscaler-client-connector","lastmod":"2023-05-31T08:46:47.000Z","id":"0D54u00009evmpOCAQ"} -->
+## Full Tunnel VPN Identification - Zscaler Client Connector
+
+- Source: https://community.zscaler.com/s/question/0D54u00009evmpOCAQ/full-tunnel-vpn-identification-zscaler-client-connector
+- Type: Q&A
+- Last activity: 2023-05-31T08:46:47.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+rvennu7
+
+(Customer) to
+
+sfdc
+
+(Employee): asked a question.
+
+November 15, 2021 at 3:14 AM
+
+Full Tunnel VPN Identification - Zscaler Client Connector
+
+Does the Zscaler Client Connector identifies a Full Tunnel VPN
+
+only
+
+if the
+
+DEFAULT ROUTE
+
+is installed ?
+
+Else, are there any other ways as well which it will identify?
+
+Thanks,
+
+Rahul
+
+Client Connector
+
+1 answer
+
+348 views
+
+G-Man8
+
+(Customer)
+
+5 years ago
+
+Hi Rahul,
+
+Maybe this will help ?
+
+Best Practices for Zscaler Client Connector and VPN Client Interoperability | Zscaler
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+2,881
+
+2881 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,376
+
+1376 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+701
+
+701 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+3,565
+
+3565 Views
+
+0 Likes
+
+1 Comment
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Full Tunnel VPN Identification - Zscaler Client Connector
+<!-- /ZS-POST -->
 
 ---
 
@@ -79166,1086 +80164,4 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 Can Zscaler allow for only register devices (Win iOS ..)?
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evn1HCAQ/device-cleanup-suggestions-recommendations","lastmod":"2025-08-22T07:27:35.000Z","id":"0D54u00009evn1HCAQ"} -->
-## Device Cleanup Suggestions / Recommendations
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evn1HCAQ/device-cleanup-suggestions-recommendations
-- Type: Q&A
-- Last activity: 2025-08-22T07:27:35.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Client Connector
-
-illadelph
-
-(Customer) to
-
-sfdc
-
-(Employee): asked a question.
-
-September 23, 2019 at 6:30 PM
-
-Device Cleanup Suggestions / Recommendations
-
-Hi, I’m struggling with agent cleanup. Is there a feature request already for auto device cleanup after it’s been aging off? Many of our users get new laptops, and their old ones don’t get removed from the console. From what I see, the only cleanup is when a user enrolls 16 or more devices.
-
-Another suggestion for features, in the Enrolled Devices page, can we have the ability to sort by the columns. I’d like to at least sort by user ID so I can see how all the users with 2 or more devices.
-
-Client Connector
-
-11 answers
-
-726 views
-
-BluEng01
-
-G-Man8
-
-, and
-
-2 others
-
-like this.
-
-menewol
-
-(Customer)
-
-5 years ago
-
-one further issue i found with not being able to remove duplication machines properly is the following:
-
-When updating the zApp via Zscaler Client Connector Portal via a policy that pins to a certain version, all the clients automatically update within the following days/weeks of setting, or changing, the policy. all good so far, because the problem only starts now: days/weeks after changing the policy for the zApp to update to a newer version i still see around 600 machines (in a ~5k machines environment) on that old version.
-
-even though one can kind of query for these machines, for us the numbers did not align - indicating a couple duplicated, non-removed machines
-
-menewol
-
-(Customer)
-
-Edited by sfdc July 6, 2023 at 12:08 PM
-
-are there any further updates on this yet? Regarding the duplicate-devices: If you are certain this is a duplicate why even show it to the user at all? If not showing the device is no option then i suggest using a “disabled/read-only? entry style to let the user know this is one of the devices not to be messed with.
-
-after 1.3 yrs of waiting for this feature,
-
-@illadelph
-
-is rly looking forward to having his duplicate machines finally cleared - i guess.
-
-I like this feature request!
-
-Raj90909
-
-(Customer)
-
-6 years ago
-
-What suggestions do you have to manage duplicate systems that show up in Enrolled Devices? It skews the Device Snapshot numbers and the only way to view this information is to export to CSV and filter/sort by hostname. If multiple users log into the same system, it get registered multiple times so you end up with different versions of ZCC. It’s quite frustrating to get an accurate count, especially when the client is upgraded to a newer version.
-
-brad
-
-(Customer)
-
-6 years ago
-
-Has there been any update to this? I’d love to be able to filter a list and remove all that have not communicated in 90-120 days… Right now you have to click into each on and find the last check-in date and then remove. Or export a CSV and sort by “Keep Alive Timestamp?, then reference the list while searching the web admin. … this does not scale very well.
-
-dcreedy
-
-(Employee)
-
-Edited by sfdc July 6, 2023 at 12:16 PM
-
-Thomas:
-
-Typically users have just 1, max. 3 devices in parallel; even with 8 (lowest possible value) old cruft piles up (and confuses mgmt. because the number of devices is so high, even higher than the number of employees)
-
-Hi Thomas,
-
-The first point would be covered by the generic improvements to the devices list. This would essentially become a fully sortable/searchable/customizable table.
-
-The second point around the devices limit, I’ve just filed this. You can reference ER-6820 in future if you want to ask for a status on this.
-
-Cheers
-
-David
-
-1 like
-
-Thomas Scharl
-
-(Customer)
-
-7 years ago
-
-Hi David,
-
-how about the feature to
-
-show more/other columns in the list view (machine owner, onetime password, machine/policy name, last seen, etc.)
-
-option to set the device limit to lower value than 8. Typically users have just 1, max. 3 devices in parallel; even with 8 (lowest possible value) old cruft piles up (and confuses mgmt. because the number of devices is so high, even higher than the number of employees)
-
-Thanks/BR
-
-1 like
-
-dcreedy
-
-(Employee)
-
-7 years ago
-
-Hi all,
-
-Thanks for the feedback. There’s a few different enhancements we are talking about here, I believe these have all been filed, I think I can summarize them here:
-
-The ability to properly search and sort the enrolled devices page
-
-The ability to bulk force remove devices
-
-The ability to flag devices for removal that haven’t been seen in a certain time frame.
-
-Any I’ve missed there?
-
-Also, we do currently have the device threshold option for cleanup. You could set this to something like “10?, and that would mean when a user enrolls the 11th device under their username, the oldest device (checked-in the longest time ago) is automatically removed. Just an FYI in case you hadn’t seen this.
-
-Regards
-
-David
-
-1 like
-
-rudkowski
-
-(Customer)
-
-7 years ago
-
-Is there an enhancement request for this feature yet?
-
-GregL
-
-(Partner)
-
-7 years ago
-
-Agreed! Zscaler needs to improve ZAPP Portal to allow easier device/user administration. I need to be able to easily force remove devices with outdated status, older ZAPP versions, inactive users, etc…
-
-Gordon Wright
-
-(Customer)
-
-7 years ago
-
-I would like this option as well. We have just migrated a large number of user from windows 7 to windows 10 and all the older machines remain.
-
-You can export the data and use something like Excel or PowerBI to view the data which gives you many more query options.
-
-More answers
-
-10 of 11
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/7/2020
-
-at
-
-04:05 AM
-
-Z-App -8 Network Error when users log in on Windows 10
-
-Client Connector
-
-cburge97
-
-2,895
-
-2895 Views
-
-0 Likes
-
-11
-
-11 Comments
-
-7/3/2020
-
-at
-
-11:55 AM
-
-ZAPP intune deployment
-
-Client Connector
-
-Mk001
-
-1,386
-
-1386 Views
-
-0 Likes
-
-4 Comments
-
-1/28/2021
-
-at
-
-03:42 PM
-
-Compare ezAgent and ZCC - when to use which?
-
-Client Connector
-
-hukel
-
-704
-
-704 Views
-
-0 Likes
-
-2 Comments
-
-8/18/2020
-
-at
-
-12:15 PM
-
-MacOS Zscaler App Log Location
-
-Client Connector
-
-brad
-
-3,595
-
-3595 Views
-
-0 Likes
-
-2 Comments
-
-3/7/2022
-
-at
-
-03:41 PM
-
-Can a User with multiple devices use them simultaneously whilst logged in using that same single account
-
-Client Connector
-
-michael.makombe
-
-4 Views
-
-0 Likes
-
-12
-
-12 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Device Cleanup Suggestions / Recommendations
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evn1ICAQ/zapp-and-10064","lastmod":"2023-07-06T13:14:45.000Z","id":"0D54u00009evn1ICAQ"} -->
-## Zapp and 100.64
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evn1ICAQ/zapp-and-10064
-- Type: Q&A
-- Last activity: 2023-07-06T13:14:45.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Client Connector
-
-Lmay
-
-(Customer) to
-
-sfdc
-
-(Employee): asked a question.
-
-September 23, 2019 at 6:01 AM
-
-Zapp and 100.64
-
-Hello All,
-
-When local networks consist of 100.64.0.0/22, tunnel mode seem to work fine, however once connecting to a split tunnel VPN, the app fails to connect, probably due to the static route to this network being added and pointing to the virtual adapter representing the VPN connection.
-
-Any solution for this scenario? Aside for switching to local proxy…
-
-Thanks!
-
-Client Connector
-
-3 answers
-
-687 views
-
-mharris30
-
-(Employee)
-
-7 years ago
-
-Sounds like switching to local proxy is the only option if 10.64.0.0/22 is going to be shared between the two networks.
-
-Lmay
-
-(Customer)
-
-Edited by sfdc July 6, 2023 at 12:17 PM
-
-It’s a given fact
-
-Now we need to work with it to integrate with Zapp…
-
-Gordon Wright
-
-(Customer)
-
-7 years ago
-
-I’m pretty sure you shouldn’t be using 100.64.0.0/22 for your local client network. This is reserved for special use by telecoms providers.
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/7/2020
-
-at
-
-04:05 AM
-
-Z-App -8 Network Error when users log in on Windows 10
-
-Client Connector
-
-cburge97
-
-2,886
-
-2886 Views
-
-0 Likes
-
-11
-
-11 Comments
-
-7/3/2020
-
-at
-
-11:55 AM
-
-ZAPP intune deployment
-
-Client Connector
-
-Mk001
-
-1,379
-
-1379 Views
-
-0 Likes
-
-4 Comments
-
-1/28/2021
-
-at
-
-03:42 PM
-
-Compare ezAgent and ZCC - when to use which?
-
-Client Connector
-
-hukel
-
-704
-
-704 Views
-
-0 Likes
-
-2 Comments
-
-8/18/2020
-
-at
-
-12:15 PM
-
-MacOS Zscaler App Log Location
-
-Client Connector
-
-brad
-
-3,575
-
-3575 Views
-
-0 Likes
-
-1 Comment
-
-3/7/2022
-
-at
-
-03:41 PM
-
-Can a User with multiple devices use them simultaneously whilst logged in using that same single account
-
-Client Connector
-
-michael.makombe
-
-4 Views
-
-0 Likes
-
-12
-
-12 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Zapp and 100.64
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evn1MCAQ/zapp-and-ios-13","lastmod":"2023-05-31T08:51:51.000Z","id":"0D54u00009evn1MCAQ"} -->
-## ZAPP and iOS 13
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evn1MCAQ/zapp-and-ios-13
-- Type: Q&A
-- Last activity: 2023-05-31T08:51:51.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Client Connector
-
-buchmeier_avantec.ch
-
-(Partner) to
-
-sfdc
-
-(Employee): asked a question.
-
-September 17, 2019 at 3:25 PM
-
-ZAPP and iOS 13
-
-What’s the current state of ZAPP and iOS 13?
-
-Client Connector
-
-2 answers
-
-292 views
-
-JeremyM
-
-(Customer)
-
-7 years ago
-
-Hi David,
-
-In iOS 13 setting up a new device we are seeing issues with strict enforcement. The whitelisting rules that have been set for months do not appear to be honored now. We are investigating more, but wanted to see if this is an open item from other customers.
-
-Thanks,
-
-Jeremy
-
-dcreedy
-
-(Employee)
-
-7 years ago
-
-Hi Martina,
-
-As always we aim for day-zero support of new OS updates. iOS 13 is a supported release.
-
-Our testing throughout the betas with iOS 13 did not show any issues, and our latest round of longevity testing (battery usage, etc) is nearing completion.
-
-Have you experienced any issues with iOS 13?
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/7/2020
-
-at
-
-04:05 AM
-
-Z-App -8 Network Error when users log in on Windows 10
-
-Client Connector
-
-cburge97
-
-2,896
-
-2896 Views
-
-0 Likes
-
-11
-
-11 Comments
-
-7/3/2020
-
-at
-
-11:55 AM
-
-ZAPP intune deployment
-
-Client Connector
-
-Mk001
-
-1,386
-
-1386 Views
-
-0 Likes
-
-4 Comments
-
-1/28/2021
-
-at
-
-03:42 PM
-
-Compare ezAgent and ZCC - when to use which?
-
-Client Connector
-
-hukel
-
-706
-
-706 Views
-
-0 Likes
-
-2 Comments
-
-8/18/2020
-
-at
-
-12:15 PM
-
-MacOS Zscaler App Log Location
-
-Client Connector
-
-brad
-
-3,616
-
-3616 Views
-
-0 Likes
-
-2 Comments
-
-3/7/2022
-
-at
-
-03:41 PM
-
-Can a User with multiple devices use them simultaneously whilst logged in using that same single account
-
-Client Connector
-
-michael.makombe
-
-4 Views
-
-0 Likes
-
-12
-
-12 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-ZAPP and iOS 13
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evn1cCAA/zapp-policy-on-device-level","lastmod":"2023-05-31T08:51:54.000Z","id":"0D54u00009evn1cCAA"} -->
-## ZApp Policy on Device Level
-
-- Source: https://community.zscaler.com/s/question/0D54u00009evn1cCAA/zapp-policy-on-device-level
-- Type: Q&A
-- Last activity: 2023-05-31T08:51:54.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Client Connector
-
-Omar
-
-(Customer) to
-
-sfdc
-
-(Employee): asked a question.
-
-September 16, 2019 at 9:04 PM
-
-ZApp Policy on Device Level
-
-Hi All,
-
-Is there a way to have a policy for Zapp on a device level instead of a user level. We have users using both there Work and Personnel devices, where we want to enforce ZIA on the Work PC but allow the user to turn it off on their personnel PC.
-
-Take into account they are using the same user account for both devices.
-
-Client Connector
-
-3 answers
-
-396 views
-
-Manoj07
-
-(Partner)
-
-5 years ago
-
-Is Device based Policies available now?
-
-I want to Restrict Users with Particular Device should only access via Zscaler.
-
-Can you Please share some inputs!!
-
-Regards
-
-Manoj P
-
-Omar
-
-(Customer)
-
-7 years ago
-
-Thank You David.
-
-For now we found a workaround. Will enforce PAC file to all company remote devices, personnel devices will use the Zapp with the option to disable it.
-
-This way Remote Work PCs all always protected and personnel PC have the option to disable Zscaler for personnel use.
-
-dcreedy
-
-(Employee)
-
-7 years ago
-
-Hi Omar,
-
-This isn’t possible today no. Policies are applied at the user level.
-
-I will check if there is an ER filed for this already and if not, I will raise one for you!
-
-Regards
-
-David
-
-1 like
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/7/2020
-
-at
-
-04:05 AM
-
-Z-App -8 Network Error when users log in on Windows 10
-
-Client Connector
-
-cburge97
-
-2,888
-
-2888 Views
-
-0 Likes
-
-11
-
-11 Comments
-
-7/3/2020
-
-at
-
-11:55 AM
-
-ZAPP intune deployment
-
-Client Connector
-
-Mk001
-
-1,379
-
-1379 Views
-
-0 Likes
-
-4 Comments
-
-1/28/2021
-
-at
-
-03:42 PM
-
-Compare ezAgent and ZCC - when to use which?
-
-Client Connector
-
-hukel
-
-704
-
-704 Views
-
-0 Likes
-
-2 Comments
-
-8/18/2020
-
-at
-
-12:15 PM
-
-MacOS Zscaler App Log Location
-
-Client Connector
-
-brad
-
-3,575
-
-3575 Views
-
-0 Likes
-
-1 Comment
-
-3/7/2022
-
-at
-
-03:41 PM
-
-Can a User with multiple devices use them simultaneously whilst logged in using that same single account
-
-Client Connector
-
-michael.makombe
-
-4 Views
-
-0 Likes
-
-12
-
-12 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-ZApp Policy on Device Level
 <!-- /ZS-POST -->

@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / ユーザー・デバイス・ロール・マネージド ID (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 54
+Pages in this file: 55
 
 ---
 
@@ -134,7 +134,7 @@ Microsoft Entra ID でデバイス ID を構成および管理する方法につ
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/assign-local-admin
 - Service: entra-id / devices
-- Article date: 2026-06-17
+- Article date: 2026-11-23
 - Summary: Windows デバイスのローカル管理者グループに Azure のロールを割り当てる方法について説明します。
 
 Windows デバイスを管理するには、ローカル管理者グループのメンバーになる必要があります。 Microsoft Entra 参加プロセスの一環として、Microsoft Entra ID によってデバイスでのこのグループのメンバーシップが更新されます。 メンバーシップの更新方法は、ビジネス要件に応じてカスタマイズすることもできます。 メンバーシップの更新は、たとえば、デバイスへの管理者権限を要するタスクをヘルプデスク スタッフが実行できるようにするうえで役立ちます。
@@ -159,7 +159,7 @@ Microsoft Entra 参加時に、次のセキュリティ プリンシパルが、
 [管理者ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference) ロールのメンバーシップを表示および更新するには、次を参照してください。
 
 - [Microsoft Entra ID で管理者ロールのすべてのメンバーを表示する](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/view-assignments)
-- [Microsoft Entra ID でユーザーを管理者ロールに割り当てる](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal)
+- [Microsoft Entra IDでユーザーを管理者ロールに割り当てる](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal)
 
 ### Microsoft Entra 参加済みデバイスのローカル管理者ロールを管理する
 
@@ -196,7 +196,7 @@ Microsoft Entra グループを使用すると、 [ローカル ユーザーお�
 - ポリシーを使用して Microsoft Entra グループを追加するには、Microsoft [Graph API for Groups](https://learn.microsoft.com/ja-jp/graph/api/resources/group) を実行して取得できるグループのセキュリティ識別子 (SID) が必要です。 SID は、API 応答の `securityIdentifier` プロパティと同等です。
 - このポリシーを使う管理者特権は、Windows 10 以降のデバイスの既知のグループ (Administrators、Users、Guests、Power Users、リモート デスクトップ Users、Remote Management Users) に対してのみ評価されます。
 - Microsoft Entra グループを使用したローカル管理者の管理は、Microsoft Entra ハイブリッド参加済みデバイスまたは Microsoft Entra 登録済みデバイスには適用されません。
-- このポリシーを使用してデバイスに展開された Microsoft Entra グループは、リモート デスクトップ接続には適用されません。 Microsoft Entra 参加済みデバイスに対するリモート デスクトップのアクセス許可を制御するには、個々のユーザーの SID を適切なグループに追加する必要があります。
+- このポリシーを使用してデバイスに展開されたMicrosoft Entra グループは、`\\<device>\C$`や`\\<device>\Admin$`などの管理共有へのリモート デスクトップ接続またはサーバー メッセージ ブロック (SMB) アクセスには適用されません。 Microsoft Entra に参加済みのデバイスに対してこれらのアクセス許可を付与するには、個々のユーザーの SID を適切なローカル グループに追加します。 管理共有の場合は、ローカルの Administrators グループにユーザーを追加します。
 
 重要
 
@@ -206,9 +206,9 @@ Microsoft Entra ID による Windows サインインでは、最大 20 グルー
 
 Microsoft Entra ID では既定で、Microsoft Entra 参加を実行するユーザーはデバイスの管理者グループに追加されます。 通常のユーザーがローカル管理者になることを防ぐ必要がある場合は、次のオプションで対応できます。
 
-- **デバイス登録ポリシー** - デバイス登録ポリシーは、Microsoft Entra参加を実行するユーザーが、参加するデバイスのローカル管理者になるかどうかを制御します。 この設定は、参加しているデバイスのローカル Administrators グループのメンバーシップに影響します。 グローバル管理者などのMicrosoft Entra ディレクトリ ロールは割り当てられません。また、Microsoft Entra参加済みデバイスローカル管理者ロールにはユーザーを追加しません。 Microsoft Graphでは、この設定は`azureADJoin.localAdmins.registeringUsers`の  プロパティによって表されます。
-- [Windows Autopilot](https://learn.microsoft.com/ja-jp/autopilot/windows-autopilot) - Windows Autopilot には、 [Autopilot プロファイルを作成](https://learn.microsoft.com/ja-jp/autopilot/enrollment-autopilot#create-an-autopilot-deployment-profile)することで、参加を実行するプライマリ ユーザーがローカル管理者になることを防ぐオプションが用意されています。
-- [一括登録](https://learn.microsoft.com/ja-jp/mem/intune/enrollment/windows-bulk-enroll) - 一括登録のコンテキストで実行される Microsoft Entra の結合は、自動生成されたユーザーのコンテキストで行われます。 デバイスの参加後にサインインしたユーザーは、管理者グループに追加されません。
+- **デバイス登録ポリシー** - デバイス登録ポリシーは、Microsoft Entra 参加を行うユーザーが、参加するデバイスのローカル管理者になるかどうかを制御します。 この設定は、参加しているデバイスのローカル Administrators グループのメンバーシップに影響します。 グローバル管理者などのMicrosoft Entra ディレクトリ ロールは割り当てられません。また、Microsoft Entra参加済みデバイスローカル管理者ロールにはユーザーを追加しません。 Microsoft Graphでは、この設定は`azureADJoin.localAdmins.registeringUsers`の  プロパティによって表されます。
+- [Windows Autopilot](https://learn.microsoft.com/ja-jp/autopilot/windows-autopilot) - Windows Autopilotには、[Autopilot プロファイルを作成](https://learn.microsoft.com/ja-jp/autopilot/enrollment-autopilot#create-an-autopilot-deployment-profile)して、参加を実行しているプライマリ ユーザーがローカル管理者にならないようにするオプションが用意されています。
+- [一括登録](https://learn.microsoft.com/ja-jp/mem/intune/enrollment/windows-bulk-enroll) - 一括登録のコンテキストで実行される Microsoft Entra 参加は、自動作成されたユーザーのコンテキストで行われます。 デバイスの参加後にサインインしたユーザーは、管理者グループに追加されません。
 
 ### デバイスのユーザーを手動で昇格させる
 
@@ -411,8 +411,8 @@ Microsoft Entra 参加 は、次の方法のいずれかを使用してデプロ
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-hybrid-join
 - Service: entra-id / devices
-- Article date: 2025-06-27
-- Summary: デバイス ID 管理を使用して、環境内のリソースにアクセスしているデバイスを管理する方法について説明します。
+- Article date: 2026-10-06
+- Summary: Microsoft Entra Hybrid に参加しているデバイスが、Active Directory と Microsoft Entra ID をどのように連携させるか、また Cloud Sync がそれらのコンピューター オブジェクトをどのように同期させるかについてご説明します。
 
 既存の Active Directory 実装を持つ組織は、Microsoft Entra ハイブリッド参加済みデバイスを実装することで、Microsoft Entra ID によって提供される機能の一部を活用できます。 これらのデバイスは、オンプレミスの Active Directory に参加し、Microsoft Entra ID に登録されます。
 
@@ -438,7 +438,9 @@ Microsoft Entra ハイブリッド参加を使用したデバイスには、オ�
 |  | ドメイン参加または Intune (共同管理されている場合) による条件付きアクセス |
 |  | [ロック画面でのセルフサービス パスワード リセットおよび Windows Hello PIN のリセット](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-sspr-windows) |
 
-[Image: ハイブリッド参加済みデバイスのしくみを示す図。]
+Microsoft Entra Cloud Sync を有効にすると、Active Directory コンピューター オブジェクトを Microsoft Entra ハイブリッド参加のために Microsoft Entra ID に同期できます。 AD FS やその他のフェデレーション設定の構成は行われません。 構成手順については、「[Microsoft Entra Cloud Sync を使用したデバイス同期の構成](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/device-sync)」を参照してください。
+
+[Image: Active Directory Domain Services がハイブリッド参加のためにデバイス情報を Microsoft Entra ID に送信することを示す図。]
 
 ### シナリオ
 
@@ -467,9 +469,9 @@ Microsoft Entra ハイブリッド参加を使用したデバイスには、オ�
 
 次の Windows コンポーネントは、プライマリ更新トークン (PRT) の要求と使用において重要な役割を果たします。
 
-| **用語** | **説明** |
+| **用語** | **Description** |
 | --- | --- |
-| **ブローカー** | ID ブローカーは、ID プロバイダー (IdP) とサービス プロバイダー (SP) の間の仲介役として機能し、認証と承認を簡素化するサービスです。 Web アカウント マネージャーは、ID ブローカーの例です。 |
+| **broker** | ID ブローカーは、ID プロバイダー (IdP) とサービス プロバイダー (SP) の間の仲介役として機能し、認証と承認を簡素化するサービスです。 Web アカウント マネージャーは、ID ブローカーの例です。 |
 | **クラウド認証プロバイダー (CloudAP)** | CloudAP は、Windows サインイン用の最新の認証プロバイダーであり、ユーザーが Windows 10 以降のデバイスにログインしていることを確認します。 ID プロバイダーは、CloudAP が提供するプラグイン フレームワークを利用して、その ID プロバイダーの資格情報を使った Windows への認証を有効にすることができます。 |
 | **Web アカウント マネージャー (WAM)** | WAM は、Windows 10 以降のデバイスの既定のトークン ブローカーです。 また ID プロバイダーは、WAM が提供するプラグイン フレームワークを利用して、その ID プロバイダーを利用しているアプリケーションへの SSO を有効にすることができます。 |
 | **Microsoft Entra CloudAP プラグイン** | Windows サインイン中に Microsoft Entra ID を使用してユーザー資格情報を検証する CloudAP フレームワーク上に構築された Microsoft Entra 固有のプラグイン。 |
@@ -479,16 +481,16 @@ Microsoft Entra ハイブリッド参加を使用したデバイスには、オ�
 
 ### PRT は何に使用されますか?
 
-- **シングル Sign-On (SSO)** - ユーザーがデバイスにサインインすると、PRT により、ユーザーが資格情報を再入力しなくても、Microsoft 365、Azure、およびその他のクラウド アプリにアクセスできるようになります。 Office、Microsoft Edge、Teams などのアプリは、ブローカーを介して PRT を使用してユーザーをサイレント認証し、ユーザー エクスペリエンスを向上させ、複数のサインインの必要性を減らし、生産性を向上させます。
+- **シングル Sign-On (SSO)** - ユーザーがデバイスにサインインすると、PRT はユーザーが資格情報の再入力を必要とせずに、Microsoft 365、Azure、その他のクラウド アプリにアクセスできるようにします。 Office、Microsoft Edge、Teams などのアプリは、ブローカーを介して PRT を使用してユーザーをサイレント認証し、ユーザー エクスペリエンスを向上させ、複数のサインインの必要性を減らし、生産性を向上させます。
 - **トークンの取得** - PRT は、Windows Web アカウント マネージャー (WAM) または他のプラットフォーム上のブローカー プラグインを使用して、さまざまなサービス (Outlook、Teams、SharePoint など) のアクセス トークンと更新トークンを要求するために使用されます。
-- **条件付きアクセス コンプライアンス** - デバイスとユーザーの要求を保持します。この要求は、条件付きアクセス ポリシーを適用するために Microsoft Entra ID によって評価されます (準拠しているデバイスや MFA などを要求する場合など)。
+- **条件付きアクセスコンプライアンス** - デバイスとユーザーの要求が含まれ、条件付きアクセス ポリシーを適用するためにMicrosoft Entra IDによって評価されます (準拠しているデバイスや MFA などを要求する場合など)。
 
 ### PRT の種類は何ですか?
 
 大まかに言えば、2 種類の PRT 成果物があります。
 
-- **登録済みデバイス PRT は** 、関連付けられた Microsoft Entra ID を持つデバイスにバインドされます。
-- **未登録のデバイス PRT は** 、Microsoft Entra ID を持たないデバイスにバインドされます。この ID は、クライアントによって生成されたデバイス上の暗号化キー ペアに関連付けられています。
+- **登録済みデバイス PRT は**、関連付けられたMicrosoft Entra ID を持つデバイスにバインドされます。
+- **未登録のデバイス PRT は**、クライアントによって生成されたデバイス上の暗号キー ペアに関連付けられた Microsoft Entra を持たないデバイスにバインドされます。
 
 クライアントは、可能な限り常に "登録済みデバイス PRT" の使用を試みます。 PRT がデバイス登録ポリシーを満たすのは、登録済みデバイスに対して発行されている場合のみです。 未登録のデバイス PRT は、ユーザーが個人用デバイスのブラウザーにサインインしたときや、デバイス登録をサポートしていないアプリにユーザーがサインインしたときなど、デバイスに Microsoft Entra ID がないシナリオで使用されます。
 
@@ -505,13 +507,13 @@ PRT は Microsoft Entra から送信される不透明な BLOB であり、そ�
 
 PRT は、Microsoft Entra ID ブローカーが存在する場合にのみ発行できます。 Broker は、macOS と Linux の Intune ポータル サイト、iOS 上の Authenticator、Authenticator、Windows へのリンク、Android 上のポータル サイトの各アプリで配布されるコンポーネントです。 Mac では、モバイル デバイス管理 (MDM) が SSO 拡張機能プロファイルと共にブローカーをアクティブ化するために必要です: [Apple SSO プラグイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/apple-sso-plugin)
 
-## [ウィンドウズ](#tab/windows-prt-issued)
+## [Windows](#tab/windows-prt-issued)
 デバイスに有効で機能する TPM/セキュア ハードウェア ストレージがある場合、秘密キーは、サポートされているプラットフォーム上のデバイスの Secure Storage にバインドされます。 公開キーは、PRT 要求中にデバイスの状態を検証するために、デバイス登録プロセス中に Microsoft Entra ID に送信されます。
 
 PRT は Windows 10 以降のデバイス上でのユーザー認証中に発行され、2 つのシナリオがあります。
 
-- **Microsoft Entra 参加済み** または **Microsoft Entra ハイブリッド参加済み**: ユーザーが組織の資格情報でサインインすると、Windows サインイン中に PRT が発行されます。 PRT は、パスワードや Windows Hello for Business など、Windows 10 以降でサポートされているすべての資格情報と共に発行されます。 このシナリオでは、Microsoft Entra CloudAP プラグインが PRT の主要な権限主体です
-- **Microsoft Entra 登録済みデバイス**: ユーザーが Windows 10 以降のデバイスにセカンダリ職場アカウントを追加すると、PRT が発行されます。 ユーザーは、次の 2 つの方法で Windows 10 以降にアカウントを追加できます。
+- **Microsoft Entra 参加済み**または**Microsoft Entra ハイブリッド参加済み**: ユーザーが組織の資格情報を使用してサインインすると、Windowsサインイン中に PRT が発行されます。 PRT は、パスワードや Windows Hello for Business など、Windows 10 以降でサポートされているすべての資格情報と共に発行されます。 このシナリオでは、Microsoft Entra CloudAP プラグインが PRT の主要な権限主体です
+- **Microsoft Entra登録済みデバイス**: ユーザーがセカンダリ職場アカウントを Windows 10 以降のデバイスに追加すると、PRT が発行されます。 ユーザーは、次の 2 つの方法で Windows 10 以降にアカウントを追加できます。
     - アプリ (Outlook など) にサインインした後で、 **[組織がデバイスを管理できるようにする]** プロンプトからアカウントを追加する
     - **[設定]**&gt;**[アカウント]**&gt;**[Access Work or School](https://learn.microsoft.com/ja-jp/entra/identity/devices/職場または学校にアクセスする)**&gt;**[接続]** からアカウントを追加する
 
@@ -532,11 +534,11 @@ macOS は、Microsoft Edge に未登録の PRT をサポートし、デバイス
 
 登録が正常に完了すると、macOS はデバイス署名キーで署名されたサインイン要求を開始します。 Microsoft Entra ID は、要求、デバイス署名キー、および関連するパラメーターを検証し、PRT 応答を発行します。
 
-## [iOS と Android](#tab/other-prt-issued)
-**iOS、macOS、および Android では、** ブローカーが存在する場合、Microsoft Edge の未登録 PRT と登録済み PRT の両方がサポートされます。
+## [iOS および Android](#tab/other-prt-issued)
+**iOS、macOS、および Android では、**ブローカーが存在する場合に、Microsoft Edgeの未登録 PRT と登録済み PRT の両方がサポートされます。
 
-## [リナックス](#tab/linux-prt-issued)
-**Linux** では、ブローカーが存在する場合、Microsoft Edge の未登録 PRT と登録済み PRT の両方がサポートされます。
+## [Linux](#tab/linux-prt-issued)
+**Linux** では、ブローカーが存在する場合、Microsoft Edgeの未登録 PRT と登録済み PRT の両方がサポートされます。
 
 ---
 
@@ -544,14 +546,14 @@ macOS は、Microsoft Edge に未登録の PRT をサポートし、デバイス
 
 ブラウザーは、オペレーティング システムに応じて、複数の方法で PRT にアクセスできます。
 
-## [ウィンドウズ](#tab/browser-behavior-windows)
+## [Windows](#tab/browser-behavior-windows)
 Windows - 以下のブラウザーで、ブローカーからブラウザーへ PRT をプルします。
 
 - Microsoft Edge
 - Firefox
 - クロム
 
-## [アンドロイド](#tab/browser-behavior-android)
+## [Android](#tab/browser-behavior-android)
 Android - Microsoft Edge はブローカーからブラウザーに PRT をプルします
 
 ## [iOS と macOS](#tab/browser-behavior-apple)
@@ -561,7 +563,7 @@ iOS および macOS では、SSO 拡張機能プロファイルのインスト�
 - iOS と macOS の両方での Safari サポート
 - iOS および macOS の Microsoft Edge
 
-## [リナックス](#tab/browser-behavior-linux)
+## [Linux](#tab/browser-behavior-linux)
 Linux - Microsoft Edge はブローカーからブラウザーに PRT をプルします。
 
 ---
@@ -574,7 +576,7 @@ Microsoft 以外の ID プロバイダーとの Entra フェデレーション�
 
 注
 
-ADFS の場合、 `usernamemixed` エンドポイントが必要です。 Windows サインイン中に `Smartcard/certificate` を使用する場合は、 `certificatemixed` エンドポイントを ADFS で構成する必要があります。 `windowstransport` は、イントラネットに接続するエンドポイントとしてのみ有効にする必要があり、Web アプリケーション プロキシを介してエクストラネットに接続するエンドポイントとして **公開しないでください** 。
+ADFS の場合、 `usernamemixed` エンドポイントが必要です。 Windows サインイン中に `Smartcard/certificate` を使用する場合は、 `certificatemixed` エンドポイントを ADFS で構成する必要があります。 `windowstransport`は、イントラネットに接続するエンドポイントとしてのみ有効にする必要があり、Web アプリケーション プロキシを介してエクストラネットに接続するエンドポイントとして**公開してはなりません**。
 
 注
 
@@ -586,11 +588,11 @@ Microsoft Entra PRT の発行と更新については、Microsoft 以外の資�
 
 ### PRT はどのように使用されますか?
 
-## [ウィンドウズ](#tab/windows-prt-used)
+## [Windows](#tab/windows-prt-used)
 Windows で、PRT は 2 つの主要コンポーネントによって使用されます。
 
-- **Microsoft Entra CloudAP プラグイン:**Windows サインイン時に、Microsoft Entra CloudAP プラグインは、ユーザーが入力した資格情報を使用して Microsoft Entra ID に PRT を要求します。 また、PRT をキャッシュして、ユーザーがインターネット接続にアクセスできないときのキャッシュ サインインを有効にします。
-- **Microsoft Entra WAM プラグイン:** ユーザーがアプリケーションにアクセスしようとすると、Microsoft Entra WAM プラグインは PRT を使用して、Windows 10 以降で SSO を有効にします。 Microsoft Entra WAM プラグインは、トークン要求に WAM を使用するアプリケーションに対して、PRT を使用して更新トークンおよびアクセス トークンを要求します。 また、ブラウザーの要求に PRT を挿入して、ブラウザー上で SSO を有効にします。 Windows 10 以降のブラウザー SSO は、Microsoft Edge (ネイティブ)、Chrome ([Microsoft シングル サインオン](https://chrome.google.com/webstore/detail/windows-10-accounts/ppnbnpeolgkicgegkbkbjmhlideopiji?hl=en)拡張機能を使用)、Mozilla Firefox v91+ (Firefox [Windows SSO 設定](https://support.mozilla.org/kb/windows-sso)) でサポートされています。
+- **Microsoft Entra CloudAP プラグイン:** Windowsサインイン中に、Microsoft Entra CloudAP プラグインは、ユーザーによって提供された資格情報を使用してMICROSOFT ENTRA IDに PRT を要求します。 また、PRT をキャッシュして、ユーザーがインターネット接続にアクセスできないときのキャッシュ サインインを有効にします。
+- **Microsoft Entra WAM プラグイン:** ユーザーがアプリケーションにアクセスしようとすると、Microsoft Entra WAM プラグインは PRT を使用して Windows 10 以降で SSO を有効にします。 Microsoft Entra WAM プラグインは、トークン要求に WAM を使用するアプリケーションに対して、PRT を使用して更新トークンおよびアクセス トークンを要求します。 また、ブラウザーの要求に PRT を挿入して、ブラウザー上で SSO を有効にします。 Windows 10 以降のブラウザー SSO は、Microsoft Edge (ネイティブ)、Chrome ([Microsoft シングル サインオン](https://chrome.google.com/webstore/detail/windows-10-accounts/ppnbnpeolgkicgegkbkbjmhlideopiji?hl=en)拡張機能を使用)、Mozilla Firefox v91+ (Firefox [Windows SSO 設定](https://support.mozilla.org/kb/windows-sso)) でサポートされています。
     注
 
     ユーザーが同じ Microsoft Entra テナントの 2 つのアカウントでブラウザー アプリケーションにサインインしている場合、プライマリ アカウントの PRT が提供するデバイス認証は、2 つ目のアカウントにも自動的に適用されます。 その結果、2 番目のアカウントも、テナントのデバイスベースの条件付きアクセス ポリシーに適合します。
@@ -603,10 +605,10 @@ PRT は、アプリや Web サイトに SSO を提供するために SSO [拡張
 ## [iOS](#tab/ios-prt-used)
 iOS の場合、Browser SSO では Microsoft Edge と Safari のみがサポートされています。
 
-## [アンドロイド](#tab/android-prt-used)
+## [Android](#tab/android-prt-used)
 Android の場合、Browser SSO では Microsoft Edge のみがサポートされています。
 
-## [リナックス](#tab/linux-prt-used)
+## [Linux](#tab/linux-prt-used)
 現在統合されているネイティブ アプリは、Intune と Microsoft Edge Browser のみです。 ブラウザーのサポートでは、デバイス バインド トークンと条件付きアクセスの適用に対して Microsoft Edge Browser のみが保護されます。
 
 ---
@@ -617,13 +619,13 @@ Android の場合、Browser SSO では Microsoft Edge のみがサポートさ�
 
 ### PRT はどのように更新されますか?
 
-## [ウィンドウズ](#tab/windows-prt-renewal)
+## [Windows](#tab/windows-prt-renewal)
 ##### Windows プラットフォーム
 
 PRT は、次の 2 つの異なる方法で更新されます。
 
-- **Microsoft Entra CloudAP プラグインによる 4 時間ごとの更新 :** CloudAP プラグインは、Windows サインイン中、4 時間ごとに PRT を更新します。 その時点でユーザーがインターネットに接続していない場合でも、デバイスがインターネットに接続されて新たに Windows にサインインすると、CloudAP プラグインが PRT を更新します。
-- **アプリのトークン要求時の Microsoft Entra WAM プラグインによる更新**WAM プラグインは、Windows 10 以降のデバイスでアプリケーションに対するサイレント トークン要求を可能にすることで、SSO を実現します。 WAM プラグインは、これらのトークン要求中に 2 つの異なる方法で PRT を更新できます。
+- **Microsoft Entra CloudAP プラグインは 4 時間ごとに:** CloudAP プラグインは、Windows へのサインイン中に 4 時間ごとに PRT を更新します。 その時点でユーザーがインターネットに接続していない場合でも、デバイスがインターネットに接続されて新たに Windows にサインインすると、CloudAP プラグインが PRT を更新します。
+- **Microsoft Entra WAM プラグインのアプリ トークン要求時:**WAM プラグインは、アプリケーションのサイレント トークン要求を有効にすることで、Windows 10 以降のデバイスで SSO を有効にします。 WAM プラグインは、これらのトークン要求中に 2 つの異なる方法で PRT を更新できます。
     - アプリが WAM に対してサイレントにアクセス トークンを要求するが、そのアプリ用の更新トークンが存在しない場合。 この場合、WAM は PRT を使用してアプリのトークンを要求し、応答で新しい PRT を再取得します。
     - アプリが WAM にアクセス トークンを要求するが、PRT が無効であるか、Microsoft Entra ID が追加の認証 (たとえば、Microsoft Entra の多要素認証) を要求している場合。 このシナリオでは、WAM は対話型サインインを開始し、ユーザーが再認証または追加の検証を行う必要があり、認証が成功すると新しい PRT が発行されます。
 
@@ -641,10 +643,10 @@ macOS では、PSSO プライマリ更新トークン (PRT) が 4 時間ごと�
 ## [iOS](#tab/iOS-prt-renewal)
 iOS では、iOS オペレーティング システムによるリソースの割り当てに応じて、デバイスの充電中に 2 日に 1 回以上発生しない日和見的な更新もあります。 他のプラットフォームと同様に、PRT は使用されている場合は 90 日間有効です。
 
-## [リナックス](#tab/linux-prt-renewal)
+## [Linux](#tab/linux-prt-renewal)
 PRT は 90 日間有効であり、ユーザーがデバイスをアクティブに使用している場合は 4 時間ごとに更新されます。
 
-## [アンドロイド](#tab/android-prt-renewal)
+## [Android](#tab/android-prt-renewal)
 - PRT は 90 日間有効であり、ユーザーがデバイスをアクティブに使用している限り、継続的に更新されます。
 - PRT はネイティブ アプリの認証中にのみ発行および更新されます。 PRT はブラウザー セッション中は更新も発行もされません。
 - デバイス登録 ([Workplace Join](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-fs/operations/walkthrough--workplace-join-to-an-android-device)) の必要なしに PRT を取得し、SSO を有効にすることもできます。
@@ -658,13 +660,13 @@ MICROSOFT Entra 条件付きアクセス ポリシーは、PRT が更新され�
 
 ### PRT はどのように保護されますか?
 
-## [ウィンドウズ](#tab/windows-prt-protection)
+## [Windows](#tab/windows-prt-protection)
 PRT は、ユーザーがサインインしたデバイスにバインドすることで保護されます。この場合、使用可能でサポートされている場合はハードウェア バインドが使用されます。
 
 Microsoft Entra ID と Windows 10 以降では、次の方法によって PRT 保護を有効にします。
 
-- **初回サインイン中**: 初回サインイン中、暗号化形式でデバイス登録中に生成されたデバイス キーを使用して要求に署名することによって PRT が発行されます。 TPM が有効に動作しているデバイスでは、デバイス キーは TPM によってセキュリティで保護され、悪意のあるアクセスを防ぎます。 対応するデバイス キーの署名を検証できない場合、PRT は発行されません。
-- **トークンの要求および更新中**: PRT が発行されると、Microsoft Entra ID は暗号化されたセッション キーもデバイスに発行します。 それは生成されたパブリック トランスポート キー (tkpub) を使用して暗号化され、デバイス登録の一環として Microsoft Entra ID に送信されます。 このセッション キーは、TPM によってセキュリティで保護されたプライベート トランスポート キー (tkpriv) によってのみ復号化できます。 セッション キーは、Microsoft Entra ID に送信されるすべての要求に対しての所有証明 (POP) キーです。 セッション キーも TPM によって保護され、他の OS コンポーネントからアクセスできません。 トークン要求または PRT 更新要求は、TPM を使用してこのセッション キーによって安全に署名されるため、改ざんできません。 Microsoft Entra では、対応するセッション キーによって署名されていないデバイスからの要求が無効になります。
+- **最初のサインイン時:** 最初のサインイン時に、PRT は、デバイス登録時に暗号化で生成されたデバイス キーを使用して要求に署名することによって発行されます。 TPM が有効に動作しているデバイスでは、デバイス キーは TPM によってセキュリティで保護され、悪意のあるアクセスを防ぎます。 対応するデバイス キーの署名を検証できない場合、PRT は発行されません。
+- **トークンの要求と更新中:**PRT が発行されると、Microsoft Entra IDは暗号化されたセッション キーもデバイスに発行します。 それは生成されたパブリック トランスポート キー (tkpub) を使用して暗号化され、デバイス登録の一環として Microsoft Entra ID に送信されます。 このセッション キーは、TPM によってセキュリティで保護されたプライベート トランスポート キー (tkpriv) によってのみ復号化できます。 セッション キーは、Microsoft Entra ID に送信されるすべての要求に対しての所有証明 (POP) キーです。 セッション キーも TPM によって保護され、他の OS コンポーネントからアクセスできません。 トークン要求または PRT 更新要求は、TPM を使用してこのセッション キーによって安全に署名されるため、改ざんできません。 Microsoft Entra では、対応するセッション キーによって署名されていないデバイスからの要求が無効になります。
 
 これらのキーを TPM で保護することで、キーの窃取や PRT のリプレイを試みる悪意のある攻撃者から PRT のセキュリティを強化できます。 そのため、TPM を使用することで、Microsoft Entra 参加済みデバイス、Microsoft Entra hybrid 参加済みデバイス、および Microsoft Entra 登録デバイスの認証情報窃取に対するセキュリティが大幅に向上します。 パフォーマンスと信頼性の観点から、Windows 10 以降のすべての Microsoft Entra デバイス登録シナリオでは、TPM 2.0 の使用が推奨されています。 Windows 10、1903 の更新後、Microsoft Entra ID では、信頼性の問題のため、上記のキーに TPM 1.2 は使用されません。
 
@@ -688,7 +690,7 @@ iOS と Mac でハードウェア バインドを有効にするには、[Apple 
 
 トークンの一般的な保護方法の概要については、[Microsoft Entra ID でのトークンの保護に関するページを](https://learn.microsoft.com/ja-jp/entra/identity/devices/protecting-tokens-microsoft-entra-id)参照してください。
 
-## [ウィンドウズ](#tab/windows-apptokens)
+## [Windows](#tab/windows-apptokens)
 - アプリが WAM を介してトークンを要求すると、Microsoft Entra ID はアクセス トークンを発行し、一部の種類の要求では更新トークンを発行します。 ただし、WAM はアクセス トークンのみをアプリに返し、更新トークンをセキュリティで保護します。
     - SSO ユーザーの更新トークンである場合、この更新トークンは、セッション キー (PRT と同じ) またはデバイス キーを使用してデバイスにバインドされます。
     - SSO 以外のユーザーの更新トークンである場合、この更新トークンはデバイスにバインドされません。
@@ -698,10 +700,10 @@ iOS と Mac でハードウェア バインドを有効にするには、[Apple 
 - **iOS アンマネージド**: MDM SSO 拡張機能プロファイルがないデバイスでは、ブローカーはアクセス トークンと更新トークンの両方を呼び出し元アプリに返します。 呼び出し元のアプリは、後続の更新に更新トークンを使用し、その更新トークンは保護されません。
 - **macOS/iOS マネージド**: MDM SSO 拡張機能プロファイルを持つデバイスでは、ブローカーは呼び出し元アプリにアクセス トークンのみを返します。 ブローカーは後続のトークン更新に PRT を使用し、保護されていない更新トークンは使用しません。 この構成は、追加の保護が提供されるため、アンマネージド構成よりも使用することをお勧めします。
 
-## [アンドロイド](#tab/android-apptokens)
+## [Android](#tab/android-apptokens)
 - ブローカーは、呼び出し元のアプリにのみアクセス トークンを返し、マネージド デバイスとアンマネージド デバイスの両方のアプリ更新トークンをローカルに格納します。
 
-## [リナックス](#tab/linux-apptokens)
+## [Linux](#tab/linux-apptokens)
 - Linux では、ブローカーは呼び出し元アプリにのみアクセス トークンを返し、マネージド デバイスとアンマネージド デバイスの両方の更新トークンをローカルに格納します。
 - ローカルに格納された更新トークンは、UNIX ユーザーのサインイン キーリングに格納されている暗号化キーで暗号化されます。
 
@@ -709,17 +711,17 @@ iOS と Mac でハードウェア バインドを有効にするには、[Apple 
 
 ### ブラウザーの Cookie の保護方法
 
-## [ウィンドウズ](#tab/windows-browsercookies)
+## [Windows](#tab/windows-browsercookies)
 - Windows 10 以降では、Microsoft Entra ID は、ネイティブサポートまたは [拡張機能](https://chromewebstore.google.com/detail/microsoft-single-sign-on/ppnbnpeolgkicgegkbkbjmhlideopiji) を介して Google Chrome で、ブラウザー設定を介して Mozilla Firefox v91+ で、Microsoft Edge でブラウザー SSO をネイティブにサポートしています。
 - ユーザーがブラウザーの対話を開始すると、ブラウザー (または拡張機能) によって [プラットフォーム API](https://learn.microsoft.com/ja-jp/windows/win32/api/proofofpossessioncookieinfo/nf-proofofpossessioncookieinfo-iproofofpossessioncookieinfomanager-getcookieinfoforuri) が呼び出されます。 拡張機能は、ネイティブ メッセージング ホストを介してこの API を呼び出します。 API は、ページが許可されているドメインの 1 つからのものであることを確認します。 ブラウザーは、nonce を含む完全なクエリ文字列を送信します。 プラットフォーム API は、TPM で保護されたキーで署名された PRT およびデバイス ヘッダーを作成します。 PRT ヘッダーはセッション キーによって署名され、デバイス ヘッダーはデバイス キーによって署名されるため、改ざんが困難です。 これらのヘッダーは、送信元のデバイスとユーザーを検証するための Microsoft Entra ID のすべての要求に含まれます。 Microsoft Entra ID は、これらのヘッダーを検証すると、ブラウザーにセッション Cookie を発行します。 このセッション Cookie には、要求の署名に使用したのと同じセッションまたはデバイス キーも含まれています。 後続の要求の間、セッション キーが検証されます。このとき、Cookie は事実上デバイスにバインドされ、他の場所からの再生を防ぎます。
 
 ## [iOS と Mac](#tab/iOS-browsercookies)
 SSO 拡張機能プロファイルを使用する Safari と Microsoft Edge には、PRT セッション キーによって保護された Cookie が含まれます。 Microsoft Edge では、ユーザーが Microsoft Edge プロファイルにログインしている必要があります。 COOKIE は、SSO 拡張機能プロファイルなしでは保護されません。
 
-## [アンドロイド](#tab/android-browsercookies)
+## [Android](#tab/android-browsercookies)
 対話型サインイン中に、ブラウザーの SSO Cookie が生成されます (Android アカウントのマネージド ストレージにある PRT とセッション キーを使用)。 Microsoft Edge ブラウザーにのみ適用され、ユーザーはサインインする必要があります。
 
-## [リナックス](#tab/linux-browsercookies)
+## [Linux](#tab/linux-browsercookies)
 Microsoft Edge on Linux では、ブラウザーの SSO Cookie をブローカーに要求して、Microsoft Edge で SSO を有効にすることができます。 ブローカーは、生成された Cookie を Microsoft Edge に返すために、それぞれユーザーとデバイス ブローカーのコンテキストに格納されている PRT とセッション キーを使用して SSO Cookie を生成します。 Microsoft Edge では、ユーザーがプロファイルにログインしている必要があります。 理論的には、Linux プラットフォームにはアプリ ID がないため、Microsoft Edge 以外のアプリでもこの Cookie をブローカーに要求できます。 OS のセキュリティ境界は UNIX ユーザーの周囲にあり、同じユーザー コンテキスト内のアプリのみが、そのコンテキストでユーザーの SSO Cookie を取得できます。
 
 ---
@@ -728,10 +730,10 @@ Microsoft Edge on Linux では、ブラウザーの SSO Cookie をブローカ�
 
 特定のシナリオで、PRT が多要素認証要求を受けることがあります。 アプリケーションのトークンを要求するために MFA ベースの PRT が使用されると、MFA 要求がアプリ トークンに転送されます。 この機能は、それが必要なすべてのアプリでの MFA チャレンジを防ぐことによって、シームレスなエクスペリエンスをユーザーに提供します。 PRT は次の方法で MFA 要求を取得できます。
 
-## [ウィンドウズ](#tab/windows-mfa)
-- **Windows Hello for Business を使用してサインイン**: Windows Hello for Business は、パスワードを置き換え、暗号化キーを使用して強力な 2 要素認証を提供します。 Windows Hello for Business はデバイス上のユーザーに固有であり、それ自体がプロビジョニングのために MFA を必要とします。 ユーザーが Windows Hello for Business を使用してログインすると、ユーザーの PRT が MFA 要求を取得します。 このシナリオは、スマート カード認証が ADFS から MFA 要求を生成する場合に、スマート カードを使用してログインするユーザーにも適用されます。
+## [Windows](#tab/windows-mfa)
+- **Windows Hello for Businessでサインインします。**Windows Hello for Businessはパスワードを置き換え、暗号化キーを使用して強力な 2 要素認証を提供します。 Windows Hello for Business はデバイス上のユーザーに固有であり、それ自体がプロビジョニングのために MFA を必要とします。 ユーザーが Windows Hello for Business を使用してログインすると、ユーザーの PRT が MFA 要求を取得します。 このシナリオは、スマート カード認証が ADFS から MFA 要求を生成する場合に、スマート カードを使用してログインするユーザーにも適用されます。
     - Windows Hello for Business は多要素認証と見なされ、PRT 自体が更新されると MFA 要求が更新されるため、ユーザーが Windows Hello for Business を使用してサインインすると MFA の期間は継続的に延長されます。
-- **WAM 対話型サインイン中の MFA:**WAM を通じたトークン要求中に、ユーザーがアプリにアクセスするために MFA を実行する必要がある場合、この対話中に更新される PRT には MFA 要求が刻印されます。
+- **WAM 対話型サインイン中の MFA:**WAM を介したトークン要求中に、ユーザーがアプリにアクセスするために MFA を実行する必要がある場合、この操作中に更新された PRT は MFA 要求と組み合わされます。
     - この場合、MFA 要求は継続的に更新されないため、MFA 期間はディレクトリで設定された有効期間に基づきます。
     - 以前の既存の PRT と RT がアプリへのアクセスに使用されている場合、PRT と RT は最初の認証の証明と見なされます。 2 番目の証明と刻印された MFA 要求で、新しい RT が必要になります。 このプロセスにより、新しい PRT と RT も発行されます。
 - Windows 10 以降では、PRT のパーティション分割されたリストを資格情報ごとに保持します。 したがって、Windows Hello for Business、パスワード、またはスマート カードのそれぞれに PRT があります。 このパーティション分割により、使用する資格情報に基づいて MFA 要求が分離され、トークン要求中に混同されないことが保証されます。
@@ -749,12 +751,12 @@ CA ポリシーが管理者によって設定されている場合、ユーザ�
 
 次のシナリオでは、PRT が無効になります。
 
-- **無効なユーザー:** ユーザーが Microsoft Entra ID で削除または無効化された場合、そのユーザーの PRT は無効になり、アプリケーションのトークンを取得するために使用できません。 削除または無効化されたユーザーがデバイスに既にサインインしていた場合、CloudAP が無効状態を認識するまで、そのユーザーはキャッシュ サインインによってログイン可能です。 CloudAP は、ユーザーが無効であると判断すると、それ以降のログオンをブロックします。 無効なユーザーは、資格情報がキャッシュされていない新しいデバイスへのサインインを自動的にブロックされます。
-- **無効なデバイス**: Microsoft Entra ID でデバイスが削除または無効化された場合、そのデバイスで取得された PRT は無効になり、他のアプリケーションのトークンを取得するために使用できません。 無効なデバイスにユーザーが既にサインインしている場合、その状態を継続できます。 ただし、デバイス上のすべてのトークンは無効になり、ユーザーはそのデバイスのリソースに対する SSO を失います。
-- **パスワードの変更**: ユーザーがパスワードを使用して PRT を取得した場合、ユーザーがパスワードを変更すると、Microsoft Entra ID によって PRT が無効になります。 パスワードを変更すると、ユーザーは新しい PRT を取得することになります。 この無効化は、次の 2 とおりの方法で発生します。
+- **無効なユーザー:**ユーザーがMicrosoft Entra IDで削除または無効化された場合、PRT は無効になり、アプリケーションのトークンを取得するために使用することはできません。 削除または無効化されたユーザーがデバイスに既にサインインしていた場合、CloudAP が無効状態を認識するまで、そのユーザーはキャッシュ サインインによってログイン可能です。 CloudAP は、ユーザーが無効であると判断すると、それ以降のログオンをブロックします。 無効なユーザーは、資格情報がキャッシュされていない新しいデバイスへのサインインを自動的にブロックされます。
+- **無効なデバイス:**Microsoft Entra IDでデバイスが削除または無効化された場合、そのデバイスで取得された PRT は無効になり、他のアプリケーションのトークンを取得するために使用することはできません。 無効なデバイスにユーザーが既にサインインしている場合、その状態を継続できます。 ただし、デバイス上のすべてのトークンは無効になり、ユーザーはそのデバイスのリソースに対する SSO を失います。
+- **パスワードの変更:**ユーザーがパスワードを使用して PRT を取得した場合、ユーザーがパスワードを変更すると、Microsoft Entra IDによって PRT が無効になります。 パスワードを変更すると、ユーザーは新しい PRT を取得することになります。 この無効化は、次の 2 とおりの方法で発生します。
     - ユーザーが新しいパスワードで Windows にサインインした場合、CloudAP は古い PRT を破棄し、新しいパスワードに対する PRT を Microsoft Entra ID に要求します。 ユーザーがインターネットに接続していない場合、新しいパスワードを検証できないため、Windows は古いパスワードの入力をユーザーに要求することがあります。
     - ユーザーが古いパスワードを使用してログインしていたか、または Windows へのサインイン後にパスワードを変更した場合、WAM ベースのトークン要求には古い PRT が使用されます。 このシナリオでは、ユーザーは WAM トークンの要求中に再認証を求められ、新しい PRT が発行されます。
-- **TPM に関する問題:** デバイスの TPM の不具合または故障により、TPM で保護されているキーにアクセスできなくなることがあります。 この場合、暗号キーの所有を証明できないため、デバイスは PRT を取得できず、既存の PRT を使用してトークンを要求することもできません。 その結果、既存の PRT はすべて Microsoft Entra ID. によって無効化されます。 Windows 10 が障害を検出すると、新しい暗号化キーを使用してデバイスを再登録するための復旧フローが開始します。 Microsoft Entra ハイブリッド 参加済みの場合は、初回登録時と同様、ユーザーによる入力なしでサイレントに回復が行われます。 Microsoft Entra 参加済みまたは Microsoft Entra 登録済みデバイスの場合、そのデバイスに対する管理者特権を持つユーザーが復旧を実行する必要があります。 このシナリオでは、復旧フローは、デバイスを正常に復旧できるようユーザーをガイドする Windows プロンプトによって開始されます。
+- **TPM の問題:** デバイスの TPM が不安定または失敗し、TPM によってセキュリティ保護されたキーにアクセスできなくなる場合があります。 この場合、暗号キーの所有を証明できないため、デバイスは PRT を取得できず、既存の PRT を使用してトークンを要求することもできません。 その結果、既存の PRT はすべて Microsoft Entra ID. によって無効化されます。 Windows 10 が障害を検出すると、新しい暗号化キーを使用してデバイスを再登録するための復旧フローが開始します。 Microsoft Entra ハイブリッド 参加済みの場合は、初回登録時と同様、ユーザーによる入力なしでサイレントに回復が行われます。 Microsoft Entra 参加済みまたは Microsoft Entra 登録済みデバイスの場合、そのデバイスに対する管理者特権を持つユーザーが復旧を実行する必要があります。 このシナリオでは、復旧フローは、デバイスを正常に復旧できるようユーザーをガイドする Windows プロンプトによって開始されます。
 
 ### 詳細なフロー
 
@@ -764,7 +766,7 @@ Windows オペレーティング システムに固有の詳細なフローを�
 
 #### 初回サインイン時の PRT 発行 (Windows)
 
-[Image: 初回サインイン中の PRT 発行の詳細フロー]
+[Image: 初回サインイン時の PRT 発行の詳細フロー]
 
 注
 
@@ -803,7 +805,7 @@ Microsoft Entra ハイブリッド参加済みの Windows 環境では、PRT が
 
 #### アプリ トークン要求中の PRT の使用 (Windows)
 
-[Image: アプリ トークン要求中の PRT 使用状況]
+[Image: アプリ トークン要求中の PRT の使用]
 
 | ステップ | 説明 |
 | --- | --- |
@@ -1230,7 +1232,7 @@ PSSO PRT に加えて、Microsoft Entraはオンプレミスとクラウドベ�
 ### 前提条件
 
 - **macOS 14.6 Sonoma の最小バージョン**。
-- [Microsoft Intune Company Portal](https://learn.microsoft.com/ja-jp/mem/intune/apps/apps-company-portal-macos) バージョン 5.2408.0 以降
+- [Microsoft Intune ポータル サイト](https://learn.microsoft.com/ja-jp/mem/intune/apps/apps-company-portal-macos) バージョン 5.2408.0 以降
 - モバイル デバイス管理 (MDM) に登録された Mac デバイス。
 - 管理者によるプラットフォーム SSO 設定を使用して構成された SSO 拡張機能 MDM ペイロードは、すでにデバイスに展開されています。 Intune が MDM である場合は、[プラットフォーム SSO ドキュメント](https://learn.microsoft.com/ja-jp/entra/identity/devices/macos-psso) または [Intune 展開ガイド](https://learn.microsoft.com/ja-jp/mem/intune/configuration/platform-sso-macos) をご覧ください。
 - Microsoft Entra Kerberos をデプロイします。これは、オンプレミスの Active Directory でいくつかの Kerberos 機能に必要です。 詳細については、Windows Hello for BusinessCloud Kerberos 信頼展開ガイドを参照するか>Cloud Kerberos 信頼の構成手順を参照してセットアップを開始します。 Windowsの Cloud Kerberos 信頼またはパスワードなしのセキュリティ キーサインインを使用してWindows Hello for Businessを既に展開している場合、この手順は既に完了しています。
@@ -1239,11 +1241,11 @@ PSSO PRT に加えて、Microsoft Entraはオンプレミスとクラウドベ�
 
 プラットフォーム SSO の構成とデプロイについては、[Microsoft Entra ID macOS Platform SSO のドキュメント](https://learn.microsoft.com/ja-jp/entra/identity/devices/macos-psso)を参照してください。 このガイドを使用して Kerberos SSO を展開するかどうかに関係なく、エンタープライズ管理の Mac にはプラットフォーム SSO を展開する必要があります。
 
-### on-premises Active Directoryの Kerberos SSO MDM プロファイル構成
+### オンプレミスの Active Directoryの Kerberos SSO MDM プロファイル構成
 
-Microsoft Entra ID Cloud Kerberos 領域と on-premises Active Directory 領域の両方を使用する予定の場合は、個別の Kerberos SSO MDM プロファイルを構成する必要があります。 Microsoft Entra Cloud Kerberos TGT を使用する予定がない場合は、オンプレミスの Kerberos SSO プロファイルのみを構成する必要があります。
+Microsoft Entra ID Cloud Kerberos 領域と オンプレミスの Active Directory 領域の両方を使用する予定の場合は、個別の Kerberos SSO MDM プロファイルを構成する必要があります。 Microsoft Entra Cloud Kerberos TGT を使用する予定がない場合は、オンプレミスの Kerberos SSO プロファイルのみを構成する必要があります。
 
-次の設定を使用してon-premises Active Directory プロファイルを構成し、**contoso.com** および **Contoso** へのすべての参照を環境に適した値に置き換えます。
+次の設定を使用してオンプレミスの Active Directory プロファイルを構成し、**contoso.com** および **Contoso** へのすべての参照を環境に適した値に置き換えます。
 
 | 構成キー | 推奨値 | 注 |
 | --- | --- | --- |
@@ -1326,7 +1328,7 @@ Microsoft Entra ID Cloud Kerberos 領域と on-premises Active Directory 領域�
 
 ### Microsoft Entra ID Cloud Kerberos の Kerberos SSO MDM プロファイル構成
 
-Microsoft Entra ID Cloud Kerberos 領域と on-premises Active Directory 領域の両方を使用する予定の場合は、個別の Kerberos SSO MDM プロファイルを構成する必要があります。 Microsoft Entra ID Cloud Kerberos プロファイルの前にon-premises Active Directoryプロファイルをデプロイすることをお勧めします。
+Microsoft Entra ID Cloud Kerberos 領域と オンプレミスの Active Directory 領域の両方を使用する予定の場合は、個別の Kerberos SSO MDM プロファイルを構成する必要があります。 Microsoft Entra ID Cloud Kerberos プロファイルの前にオンプレミスの Active Directoryプロファイルをデプロイすることをお勧めします。
 
 次の設定を使用して、Microsoft Entra ID Cloud Kerberos プロファイルを構成し、すべての参照をテナントの適切な値に置き換えます。
 
@@ -1408,7 +1410,7 @@ Microsoft Entra ID Cloud Kerberos 領域と on-premises Active Directory 領域�
 
 注
 
-「usePlatformSSOTGT キーと performKerberosOnly キーを必ず注意してください。」 usePlatformSSOTGT が true に設定されている場合、Kerberos 拡張機能は同じ領域でプラットフォーム SSO からの TGT を使用します。 既定値は false です。 performKerberosOnly が true に設定されている場合、Kerberos 拡張機能はパスワードの有効期限チェック、外部パスワード変更チェック、またはユーザーのホーム ディレクトリの取得を実行しません。 既定値は false です。 これは、オンプレミスとクラウドの両方の構成に適用できます。これらのキーは両方のプロファイルで構成する必要があります。
+usePlatformSSOTGT キーと performKerberosOnly キーを必ず注意してください。 usePlatformSSOTGT が true に設定されている場合、Kerberos 拡張機能は同じ領域でプラットフォーム SSO からの TGT を使用します。 既定値は false です。 performKerberosOnly が true に設定されている場合、Kerberos 拡張機能はパスワードの有効期限チェック、外部パスワード変更チェック、またはユーザーのホーム ディレクトリの取得を実行しません。 既定値は false です。 これは、オンプレミスとクラウドの両方の構成に適用できます。これらのキーは両方のプロファイルで構成する必要があります。
 
 ### Intune の構成手順
 
@@ -1426,7 +1428,7 @@ Intune を MDM として使用する場合は、次の手順を実行してプ�
 6. **次へ**を選択します。
 7. **カスタム構成プロファイル名**ボックスに名前を入力します。
 8. **デプロイ チャネル**を選択します。 デバイス チャネルをお勧めします。
-9. フォルダーアイコンをクリックして、**構成プロファイルファイル**をアップロードします。 テンプレートをカスタマイズした後、以前に保存した *kerberos.mobileconfig* ファイルを選択します（[オンプレミス Active Directory 用の Kerberos SSO MDM プロファイル構成](#Kerberos SSO MDM profile configuration for on-premises Active Directory)）。
+9. フォルダーアイコンをクリックして、**構成プロファイルファイル**をアップロードします。 テンプレートをカスタマイズした後、以前に保存した *kerberos.mobileconfig* ファイルを選択します（[オンプレミス Active Directory 用の Kerberos SSO MDM プロファイル構成](#Kerberos SSO MDM profile configuration for オンプレミスの Active Directory)）。
 10. **次へ**を選択します。
 11. **スコープ タグ** (オプション) で、`US-NC IT Team` や `JohnGlenn_ITDepartment` など、特定の IT グループにプロファイルをフィルター処理するためのタグを割り当てます。 **次へ**を選択します。
     - スコープ タグの詳細については、「[分散 IT に RBAC ロールとスコープのタグを使用する](https://learn.microsoft.com/ja-jp/mem/intune/fundamentals/scope-tags)」を参照してください。
@@ -1452,7 +1454,7 @@ app-sso platform -s
 
 適切な Kerberos 対応リソースを使用してテストすることで、構成が機能していることを確認します。
 
-- Finder を使用してオンプレミスの AD 統合ファイル サーバーにアクセスするか、Safari を使用して Web アプリケーションにアクセスして、on-premises Active Directory機能をテストします。 ユーザーは、対話型の資格情報を要求されることなく、ファイル共有にアクセスできる必要があります。
+- Finder を使用してオンプレミスの AD 統合ファイル サーバーにアクセスするか、Safari を使用して Web アプリケーションにアクセスして、オンプレミスの Active Directory機能をテストします。 ユーザーは、対話型の資格情報を要求されることなく、ファイル共有にアクセスできる必要があります。
 - Microsoft Entra ID クラウド Kerberos を利用可能にした Azure Files 共有にアクセスして、Kerberos 機能をテストします。 ユーザーは、対話型の資格情報を要求されることなく、ファイル共有にアクセスできる必要があります。
 
 注
@@ -1461,11 +1463,11 @@ Microsoft のプラットフォーム SSO 実装は、Kerberos TGT を発行し�
 
 ### Cloud Kerberos TGT を使用して Azure ファイル ストレージにアクセスする
 
-プラットフォーム SSO を通じて発行されたクラウド TGT を使用すると、ユーザーに対話型資格情報の入力を求めることなく、Azureファイル共有にシームレスにアクセスできます。 PSSO Kerberos TGT 機能を使用したAzureファイル共有へのアクセスは、現在限定プレビュー段階であることに注意してください。 試してみる場合は、オンボード サポートの azurefiles@microsoft.com にお問い合わせください。 Azure Filesでのクラウド ファイル共有の構成に関するガイダンスが必要な場合は、[こちらのガイド](https://learn.microsoft.com/ja-jp/azure/storage/files/storage-files-identity-auth-hybrid-identities-enable)を参照してください。
+プラットフォーム SSO を通じて発行されたクラウド TGT を使用すると、ユーザーに対話型資格情報の入力を求めることなく、Azureファイル共有にシームレスにアクセスできます。 Platform SSO Kerberos TGT を使用したAzureファイル共有へのアクセスは、パブリック プレビュー段階です。 セットアップ手順については、「[プラットフォーム SSO を使用して macOS でAzure Files Microsoft Entra Kerberos 認証を有効にする](https://learn.microsoft.com/ja-jp/azure/storage/files/identity-kerberos-authentication-macos)」を参照してください。
 
 注
 
-SMB 経由でファイル共有をマウントする場合は、Azure ファイル共有のアプリ登録に関連付けられているマニフェスト ファイルに、`cifs` マッピングが **lowercase** に含まれていることを確認します。 この値を大文字の `CIFS`に設定すると、マウント プロセス中に問題が発生する可能性があります。
+SMB 経由でファイル共有をマウントする場合は、ストレージ アカウントのアプリ登録の識別子 URI が小文字の `cifs` プレフィックスを使用していることを確認します。 大文字の `CIFS` プレフィックスを使用している場合、macOS は共有をマウントできません。 手順については、「[アプリ登録識別子 URI を更新する](https://learn.microsoft.com/ja-jp/azure/storage/files/identity-kerberos-authentication-macos#update-the-app-registration-identifier-uri)」を参照してください。
 
 ### 既知の問題
 
@@ -1483,10 +1485,10 @@ macOS デバイスで Platform SSO を使って Kerberos を有効にしてい�
 
 - Safari: 既定で Kerberos SSO をサポートします
 - Microsoft Edge:
-    - AuthNegotiateDelegateAllowlist 設定を構成して、オンプレミス Active Directory フォレスト情報 (AuthNegotiateDelegateAllowlist) に含めるよう設定してください。
+    - **AuthNegotiateDelegateAllowlist** 設定を構成して、オンプレミスの Active Directory フォレスト情報 [(AuthNegotiateDelegateAllowlist)](https://learn.microsoft.com/ja-jp/DeployEdge/microsoft-edge-policies#authnegotiatedelegateallowlist)に含めるよう設定してください。
     - **AuthServerAllowlist** 設定を構成して、オンプレミス Active Directory フォレスト情報 ([AuthServerAllowlist](https://learn.microsoft.com/ja-jp/DeployEdge/microsoft-edge-policies#authserverallowlist)) を含めます。
 - Google Chrome
-    - AuthNegotiateDelegateAllowlist 設定を構成して、オンプレミス Active Directory フォレスト情報 (AuthNegotiateDelegateAllowlist) に含めるよう設定してください。
+    - **AuthNegotiateDelegateAllowlist** 設定を構成して、オンプレミスの Active Directory フォレスト情報 [(AuthNegotiateDelegateAllowlist)](https://chromeenterprise.google/policies/#AuthNegotiateDelegateAllowlist)に含めるよう設定してください。
     - **AuthServerAllowlist** 設定を構成して、オンプレミス Active Directory フォレスト情報 ([AuthServerAllowlist](https://chromeenterprise.google/policies/#AuthServerAllowlist)) を含めます。
 - Mozilla Firefox
     - Kerberos SSO のサポートを有効にするには、Mozilla Firefox の設定 **network.negotiate-auth.trusted-uris** と **network.automatic-ntlm-auth.trusted-uris** を構成します
@@ -3250,7 +3252,11 @@ Microsoft Entra ID ベースの認証を使用して、Azure Arcを使用して�
 
 Important
 
-この機能を有効にすると、Arc 対応マシンが Microsoft Entra に参加します。 このシナリオは、オンプレミスの Active DirectoryやMicrosoft Entra Domain Servicesなど、別のドメインに参加しないように計画されているマシンを対象とします。 必要な場合は、拡張機能をアンインストールしてデバイスをMicrosoft Entraから切断し、代わりに [Entra ハイブリッド参加](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-hybrid-join)ソリューションを使用します。 さらに、サポートされているゴールデン イメージをデプロイする場合は、拡張機能をインストールしてMicrosoft Entra ID認証を有効にすることができます。 条件付きAccessは、Azure Arc対応サーバーの Microsoft Entra 参加拡張機能を使用する Windows Server ではサポートされていません。
+この機能を有効にすると、Arc 対応マシンが Microsoft Entra に参加します。 このシナリオは、オンプレミスの Active DirectoryやMicrosoft Entra Domain Servicesなど、別のドメインに参加しないように計画されているマシンを対象とします。 必要な場合は、拡張機能をアンインストールしてデバイスをMicrosoft Entraから切断し、代わりに [Entra ハイブリッド参加](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-hybrid-join)ソリューションを使用します。 サポートされているゴールデン イメージをデプロイする場合は、マシンの展開後に拡張機能をインストールすることで、Microsoft Entra ID認証を有効にすることができます。 Entra の条件付きアクセス ポリシーの一部としてのデバイス構成の詳細は、Windows Serverオペレーティング システムでは使用できません。
+
+Important
+
+テナント管理者が [Intune を使用してWindows Serverを管理するためにパブリック プレビュー](https://aka.ms/IntuneServerPreview)にオプトインしている場合は、スコープを確認し、Entra 拡張機能の展開時に対象となるデバイスが自動的に登録される可能性があるかどうかを理解します。
 
 ### Requirements
 
@@ -3280,21 +3286,21 @@ Azure グローバル:
 - `https://enterpriseregistration.windows.net`: デバイスの登録。
 - `http://localhost:40342`: Arc Instance Metadata Service エンドポイント。
 - `https://login.microsoftonline.com`: 認証フロー。
-- `https://pas.windows.net`: Azure のロールベースのアクセスコントロールフロー。
+- `https://pas.windows.net`: Azure のロールベースのアクセス制御フロー
 
 Azure Government:
 
 - `https://enterpriseregistration.microsoftonline.us`: デバイスの登録。
 - `http://localhost:40342`: Arc Instance Metadata Service エンドポイント。
 - `https://login.microsoftonline.us`: 認証フロー。
-- `https://pasff.usgovcloudapi.net`: Azure のロールベースのアクセスコントロールフロー。
+- `https://pasff.usgovcloudapi.net`: Azure のロールベースのアクセス制御フロー
 
 21Vianet が運営する Microsoft Azure:
 
 - `https://enterpriseregistration.partner.microsoftonline.cn`: デバイスの登録。
 - `http://localhost:40342`: Arc Instance Metadata Service エンドポイント。
 - `https://login.chinacloudapi.cn`: 認証フロー。
-- `https://pas.chinacloudapi.cn`: Azure のロールベースのアクセスコントロールフロー。
+- `https://pas.chinacloudapi.cn`: Azure のロールベースのアクセス制御フロー
 
 その他のネットワーク要件については、[Arc に接続されたサーバーのドキュメント](https://learn.microsoft.com/ja-jp/azure/azure-arc/servers/network-requirements)を参照してください。
 
@@ -3304,8 +3310,8 @@ Azure Arc対応の Windows Server については、[Arc に接続されたサ�
 
 Microsoft Entra IDを使用してAzure Arc対応 Windows Server に正常に認証してサインインするには、次の要件を満たす必要があります。
 
-- **User アカウントの種類**: Azure Arc対応サーバーと同じテナントの標準の Microsoft Entra ユーザー アカウントのみがサポートされます。 [ゲスト アカウント (B2B ユーザー)](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b) を認証に使用することはできません。
-- **ロールの割り当て**: ユーザーには、次のいずれかのAzureロールが割り当てられている必要があります。
+- **ユーザー アカウントの種類**: Azure Arc対応サーバーと同じテナントの標準Microsoft Entra ユーザー アカウントのみがサポートされます。 [ゲスト アカウント (B2B ユーザー)](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b) を認証に使用することはできません。
+- **ロールの割り当て**: ユーザーには、次のAzureロールのいずれかを割り当てる必要があります。
 
     - **仮想マシン管理者ログイン**: サーバーに対する管理者特権を付与します。
     - **仮想マシン ユーザー ログイン**: サーバーに対する標準ユーザー特権を付与します。
@@ -3319,14 +3325,14 @@ Microsoft Entra IDを使用してAzure Arc対応 Windows Server に正常に認�
 
 - **認証方法**: 次の認証方法がサポートされています。
 
-    - **パスワードレス認証**: パスキー、FIDO2 セキュリティ キー、その他のパスワードレスメソッドなど、Microsoft Entra 資格情報を使用した Web アカウントサインインをサポートします。
-    - **パスワードベースの認証**: Microsoft Entra 登録済みデバイスのユーザーは、 `AzureAD\UPN` 形式 ( `AzureAD\john@contoso.com` など) を使用する必要があります。
+    - **パスワードレス認証**: パスキー、FIDO2 セキュリティ キー、その他のパスワードレスメソッドなどのMicrosoft Entra資格情報を使用した Web アカウントのサインインをサポートします。
+    - **パスワードベースの認証**: Microsoft Entra に登録されたデバイスを使用するユーザーは、`AzureAD\UPN` という形式 (例: `AzureAD\john@contoso.com`) を使用する必要があります。
 - **クライアント デバイスの要件**: RDP 接続を開始するデバイスは次の条件を満たす必要があります。
 
     - Microsoft Entra が Arc 対応サーバーと同じディレクトリに参加しているか、または
     - 同じディレクトリに参加している Microsoft Entra ハイブリッド、または
     - Microsoft Entra が同じディレクトリに登録されました (Windows 10 20H1 以降)。
-- **Password の制限**: 一時パスワードをremote desktop接続に使用することはできません。 一時パスワードを持つユーザーは、接続を試みる前に、別の方法 (Azure portal など) を使用してパスワードを変更する必要があります。
+- **パスワードの制限**: リモート デスクトップ接続には一時パスワードを使用できません。 一時パスワードを持つユーザーは、接続を試みる前に、別の方法 (Azure portal など) を使用してパスワードを変更する必要があります。
 
 ### Arc 対応 Windows Server の Microsoft Entra サインインを有効にする
 
@@ -3387,9 +3393,9 @@ Arc 対応 Windows Server の Microsoft Entra サインイン拡張機能には�
 
 次のドキュメントでは、Azureのロールの割り当てにユーザー アカウントを追加する手順について説明します。
 
-- [Azure ポータルを使用して Azure ロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-portal)
-- [Azure CLI を使用して Azure のロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-cli)
-- [Azure PowerShell を使用して Azure ロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-powershell)
+- [Azure ポータルを使用してAzureロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-portal)
+- [Azure CLIを使用してAzureロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-cli)
+- [Azure PowerShellを使用してAzureロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-powershell)
 
 ### Arc 対応 Windows Server に Microsoft Entra 資格情報を使用してサインインする
 
@@ -3479,7 +3485,7 @@ Azure Policyを使用して次の手順を実行します。
     - `curl.exe https://device.login.microsoftonline.com/ -D -`
     - `curl.exe https://pas.windows.net/ -D -`
 
-    `<TenantID>` を、Azure サブスクリプションに関連付けられている Microsoft Entra テナント ID に置き換えます。 `login.microsoftonline.com/<TenantID>`、`enterpriseregistration.windows.net`、および `pas.windows.net` は、予期される動作である 404 Not Found を返す必要があります。
+    `<TenantID>` を、Azure サブスクリプションに関連付けられている Microsoft Entra テナント ID に置き換えます。 `login.microsoftonline.com/<TenantID>`、`enterpriseregistration.windows.net`、および `pas.windows.net` は、404 Not Found を返すことが想定される動作です。
 4. `dsregcmd /status` を実行してデバイスの状態を表示します。 目標は、デバイスの状態で `AzureAdJoined : YES` と表示されることです。
 
     Microsoft Entra の参加操作は、イベント ビューアー の *User Device Registration\Admin* ログ、*イベント ビューアー (local)\Applications* および *Services Logs\Microsoft\Windows\User Device Registration\Admin* でキャプチャされます。
@@ -3539,7 +3545,7 @@ Microsoft Entra アカウント経由の RDP サインインは、*Applications 
 
 デバイスへのリモート デスクトップ接続を開始する際、次のエラーメッセージが表示されることがあります。「お使いのアカウントは、このデバイスの使用を防ぐように構成されています。」 詳細については、システム管理者にお問い合わせください。"
 
-アカウントがこのデバイスを使用できないように構成されていることを示すメッセージのスクリーンショット
+[Image: このデバイスを使用できないようにアカウントが構成されていることを示すメッセージのスクリーンショット。]
 
 Azureロールベースのaccess control ポリシーを確認します。このポリシーによって、ユーザーに仮想マシン管理者ログインロールまたは仮想マシン ユーザー ログイン ロールが付与されます。
 
@@ -4400,6 +4406,32 @@ az ssh vm -n myVM -g MyResourceGroup -- -A -o "PubkeyAcceptedKeyTypes= +ssh-rsa-
 Host *
 PubkeyAcceptedKeyTypes +ssh-rsa-cert-v01@openssh.com
 ```
+
+#### RHEL 8.x から RHEL 9.x へのインプレース アップグレードを実行した後、Red Hat Enterprise Linux VM に接続しようとするとアクセス許可が拒否される
+
+VM を RHEL 8.x から RHEL 9.x にインプレース アップグレードした後、アップグレード前に VM が Microsoft Entra ログイン用に構成されている場合、`Permission denied (publickey)` で Microsoft Entra ID SSH サインインが失敗する可能性があります。
+
+この問題は、アップグレードプロセス中にパッケージ `aadsshlogin` が自動的に削除される可能性があるために発生します。これは、Leapp がサードパーティのパッケージとして扱うためです。
+
+メモ
+
+サード パーティ製パッケージは、ターゲット システムに存在しない公式の配布コンテンツに依存している場合、アップグレード中に自動的に削除される可能性があります。これは、このようなパッケージの RPM 依存関係を満たすことができず、その結果、ターゲット システム上で維持できないためです。 詳細については、[「カスタム アプリケーションとサードパーティ アプリケーションの移行の処理」](https://red.ht/customize-rhel-upgrade-actors)を参照してください。
+
+対応策 :
+
+解決策は、VM から AADLoginForLinux VM 拡張機能をアンインストールしてから、もう一度再インストールすることです。
+
+1. VM の AADLoginForLinux 拡張機能をアンインストールします。
+
+```azurecli
+az vm extension delete -g MyResourceGroup --vm-name MyVm -n AADSSHLoginForLinux
+```
+
+1. VM に AADLoginForLinux 拡張機能をインストールします。
+
+```azurecli
+az vm extension set --publisher Microsoft.Azure.ActiveDirectory --name AADSSHLoginForLinux --resource-group myResourceGroup --vm-name myVM
+```
 <!-- /MSL-PAGE -->
 
 ---
@@ -4432,7 +4464,11 @@ MDM 自動登録には P1 ライセンスMicrosoft Entra ID必要があります
 
 重要
 
-この機能を有効にすると、Azure仮想マシンが Microsoft Entra に参加します。 オンプレミスの Active Directoryや Microsoft Entra Domain Services などの別のドメインに参加することはできません。 必要であれば、拡張機能をアンインストールして、Microsoft Entra からデバイスを切断します。 さらに、サポートされているゴールデン イメージをデプロイする場合は、拡張機能をインストールしてMicrosoft Entra ID認証を有効にすることができます。 条件付きAccessは、Azure Windows virtual machines の Microsoft Entra 参加拡張機能を使用した Windows Server ではサポートされていません。
+この機能を有効にすると、Arc 対応マシンが Microsoft Entra に参加します。 このシナリオは、オンプレミスの Active DirectoryやMicrosoft Entra Domain Servicesなど、別のドメインに参加しないように計画されているマシンを対象とします。 必要な場合は、拡張機能をアンインストールしてデバイスをMicrosoft Entraから切断し、代わりに [Entra ハイブリッド参加](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-hybrid-join)ソリューションを使用します。 サポートされているゴールデン イメージをデプロイする場合は、マシンの展開後に拡張機能をインストールすることで、Microsoft Entra ID認証を有効にすることができます。 Entra の条件付きアクセス ポリシーの一部としてのデバイス構成の詳細は、Windows Serverオペレーティング システムでは使用できません。
+
+重要
+
+テナント管理者が [Intune を使用してWindows Serverを管理するためにパブリック プレビュー](https://aka.ms/IntuneServerPreview)にオプトインしている場合は、スコープを確認し、Entra 拡張機能の展開時に対象となるデバイスが自動的に登録される可能性があるかどうかを理解します。
 
 ### 必要条件
 
@@ -4460,36 +4496,36 @@ Azure で Microsoft Entra 認証を仮想マシンで有効にするには、ネ
 Azure グローバル:
 
 - `https://enterpriseregistration.windows.net`: デバイスの登録。
-- `http://169.254.169.254`：Azure インスタンス メタデータ サービス エンドポイント。
+- `http://169.254.169.254`: Azure Instance Metadata Service エンドポイント。
 - `https://login.microsoftonline.com`: 認証フロー。
-- `https://pas.windows.net`: Azure のロールベースのアクセス制御フロー。
+- `https://pas.windows.net`: Azure のロールベースのアクセス制御フロー
 
 Azure Government:
 
 - `https://enterpriseregistration.microsoftonline.us`: デバイスの登録。
-- `http://169.254.169.254`：Azure インスタンス メタデータ サービス エンドポイント。
+- `http://169.254.169.254`: Azure Instance Metadata Service エンドポイント。
 - `https://login.microsoftonline.us`: 認証フロー。
-- `https://pasff.usgovcloudapi.net`: Azure のロールベースのアクセス制御フロー。
+- `https://pasff.usgovcloudapi.net`: Azure のロールベースのアクセス制御フロー
 
 21Vianet が運営する Microsoft Azure:
 
 - `https://enterpriseregistration.partner.microsoftonline.cn`: デバイスの登録。
-- `http://169.254.169.254`：Azure インスタンス メタデータ サービス エンドポイント。
+- `http://169.254.169.254`: Azure Instance Metadata Service エンドポイント。
 - `https://login.chinacloudapi.cn`: 認証フロー。
-- `https://pas.chinacloudapi.cn`: Azure のロールベースのアクセス制御フロー。
+- `https://pas.chinacloudapi.cn`: Azure のロールベースのアクセス制御フロー
 
 #### 認証の要件
 
-- **User アカウントの種類**: azure Windows 仮想マシンと同じテナントの標準の Microsoft Entra ユーザー アカウントのみがサポートされます。 [ゲスト アカウント (B2B ユーザー)](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b) を認証に使用することはできません。
-- **管理 ID**: Microsoft Entra サインイン仮想マシン拡張機能をインストールする前に、Azure仮想マシンでシステム割り当てマネージド ID を有効にする必要があります。 マネージド ID は単一の Microsoft Entra テナントに格納され、現在、クロス ディレクトリ シナリオはサポートされていません。
+- **ユーザー アカウントの種類**: Azure Windows virtual machine と同じテナントの標準 Microsoft Entra ユーザー アカウントのみがサポートされます。 [ゲスト アカウント (B2B ユーザー)](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b) を認証に使用することはできません。
+- **マネージド ID**: Microsoft Entraサインイン仮想マシン拡張機能をインストールする前に、Azure仮想マシンでシステム割り当てマネージド ID を有効にする必要があります。 マネージド ID は単一の Microsoft Entra テナントに格納され、現在、クロス ディレクトリ シナリオはサポートされていません。
 - **ロールの割り当て**: VM にサインインするには、 **仮想マシン管理者ログイン** ロールまたは **仮想マシン ユーザー ログイン** ロールをユーザーに割り当てる必要があります。 所有者ロールまたは共同作成者ロールだけでは、サインイン特権は付与されません。
-- **仮想マシン管理者ログイン:** このロールが割り当てられているユーザーは、管理者特権でAzure仮想マシンにサインインできます。
-- **仮想マシン ユーザー ログイン:** このロールが割り当てられているユーザーは、通常のユーザー特権でAzure仮想マシンにサインインできます。
+- **仮想マシン管理者ログイン:** このロールが割り当てられているユーザーは、管理者特権で Azure 仮想マシンにサインインできます。
+- **仮想マシン ユーザー ログイン:** このロールが割り当てられているユーザーは、通常のユーザー特権で Azure 仮想マシンにサインインできます。
 - **認証方法**:
 
-    - [パスワードレス認証](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2) が推奨され、Microsoft Entra 資格情報を使用してサポートされます
+    - [パスワードレス認証](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2)が推奨され、Microsoft Entra資格情報を使用してサポートされる
     - [パスワードベースの認証](https://learn.microsoft.com/ja-jp/entra/architecture/auth-password-based-sso) は、適切なロールの割り当てでサポートされています
-    - [Windows Hello for Business](https://learn.microsoft.com/ja-jp/windows/security/identity-protection/hello-for-business/) は、証明書信頼モデルのみを使用してサポートされます (キー信頼モデルではありません)
+    - [Windows Hello for Business](https://learn.microsoft.com/ja-jp/windows/security/identity-protection/hello-for-business/)は、証明書信頼モデルのみを使用してサポートされます (キー信頼モデルではありません)
     - ローカル グループにユーザーを追加して手動で作成されたローカル管理者アカウントはサポートされていません
 
 ### Azure で Windows 仮想マシンの Microsoft Entra サインインを有効にする
@@ -4501,7 +4537,7 @@ Windows 仮想マシンに Microsoft Entra サインインを使用するには�
 
 #### Microsoft Entra サインイン拡張機能を有効にする
 
-- [Azure Windows を実行している仮想マシン](https://learn.microsoft.com/ja-jp/azure/virtual-machines/extensions/features-windows#run-vm-extensions)
+- [Windows を実行している Azure 仮想マシン](https://learn.microsoft.com/ja-jp/azure/virtual-machines/extensions/features-windows#run-vm-extensions)
 
 Microsoft Entra サインイン仮想マシン拡張機能をインストールする前に、Azure仮想マシンでシステム割り当てマネージド ID を有効にする必要があります。 マネージド ID は単一の Microsoft Entra テナントに格納され、現在、クロス ディレクトリ シナリオはサポートされていません。
 
@@ -4540,8 +4576,8 @@ Microsoft Entra サインイン仮想マシン拡張機能をインストール�
 
 ユーザー ロールを割り当てるには、[Virtual Machine Data Access Administrator](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#virtual-machine-data-access-administrator-preview) ロール、または `Microsoft.Authorization/roleAssignments/write` ロールなどの  アクションを含むロールが必要です。 ただし、Virtual Machine Data Access Administrator とは異なるロールを使用する場合は、[ロールの割り当てを作成するアクセス許可を減らす条件を追加することをお勧めします](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/delegate-role-assignments-overview)。
 
-- **仮想マシン管理者ログイン:** このロールが割り当てられているユーザーは、管理者特権でAzure仮想マシンにサインインできます。
-- **仮想マシン ユーザー ログイン:** このロールが割り当てられているユーザーは、通常のユーザー特権でAzure仮想マシンにサインインできます。
+- **仮想マシン管理者ログイン:** このロールが割り当てられているユーザーは、管理者特権で Azure 仮想マシンにサインインできます。
+- **仮想マシン ユーザー ログイン:** このロールが割り当てられているユーザーは、通常のユーザー特権で Azure 仮想マシンにサインインできます。
 
 注意
 
@@ -4553,9 +4589,9 @@ Microsoft Entra サインイン仮想マシン拡張機能をインストール�
 
 次のドキュメントでは、Azureのロールの割り当てにユーザー アカウントを追加する手順について説明します。
 
-- [Azure ポータルを使用して Azure ロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-portal)
-- [Azure CLI を使用して Azure のロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-cli)
-- [Azure PowerShell を使用して Azure ロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-powershell)
+- [Azure ポータルを使用してAzureロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-portal)
+- [Azure CLIを使用してAzureロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-cli)
+- [Azure PowerShellを使用してAzureロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-powershell)
 
 ### Microsoft Entra 資格情報を使用して Windows VM にサインインする
 
@@ -4668,7 +4704,7 @@ Azure Policyを使用して次の手順を実行します。
     - `curl.exe https://device.login.microsoftonline.com/ -D -`
     - `curl.exe https://pas.windows.net/ -D -`
 
-    `<TenantID>` を、Azure サブスクリプションに関連付けられている Microsoft Entra テナント ID に置き換えます。 `login.microsoftonline.com/<TenantID>`、`enterpriseregistration.windows.net`、および `pas.windows.net` は、予期される動作である 404 Not Found を返す必要があります。
+    `<TenantID>` を、Azure サブスクリプションに関連付けられている Microsoft Entra テナント ID に置き換えます。 `login.microsoftonline.com/<TenantID>`、`enterpriseregistration.windows.net`、および `pas.windows.net` は、404 Not Found を返すことが想定される動作です。
 4. `dsregcmd /status` を実行してデバイスの状態を表示します。 目標は、デバイスの状態で `AzureAdJoined : YES` と表示されることです。
 
     Microsoft Entra の参加操作は、イベント ビューアー の *User Device Registration\Admin* ログ、*イベント ビューアー (local)\Applications* および *Services Logs\Microsoft\Windows\User Device Registration\Admin* でキャプチャされます。
@@ -4732,7 +4768,7 @@ Microsoft Entra アカウント経由の RDP サインインは、*Applications 
 
 デバイスへのリモート デスクトップ接続を開始する際、次のエラーメッセージが表示されることがあります。「お使いのアカウントは、このデバイスの使用を防ぐように構成されています。」 詳細については、システム管理者にお問い合わせください。"
 
-アカウントがこのデバイスを使用できないように構成されていることを示すメッセージのスクリーンショット
+[Image: このデバイスを使用できないようにアカウントが構成されていることを示すメッセージのスクリーンショット。]
 
 Azureロールベースのaccess control ポリシーを確認します。このポリシーによって、ユーザーに仮想マシン管理者ログインロールまたは仮想マシン ユーザー ログイン ロールが付与されます。
 
@@ -5625,6 +5661,241 @@ Mac で SSO をオプトアウトするには、[ **このデバイスのシン�
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity/devices/macos-platform-sso-architecture"} -->
+## Microsoft Entra IDでの macOS Platform SSO のアーキテクチャと認証フロー - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/macos-platform-sso-architecture
+- Service: entra-id / devices
+- Article date: 2026-10-14
+- Summary: macOS Platform SSO 登録、デバイス キー、プラットフォーム SSO PRT、アプリ SSO、プラットフォーム資格情報がMicrosoft Entra IDでどのように機能するかを理解します。
+
+macOS プラットフォーム シングル サインオン (PSSO) は、ユーザーの組織 ID を macOS に統合します。 PSSO が Microsoft Entra ID で構成されている場合、マネージド Mac はデバイスバインド ID を確立し、ローカル ユーザーを登録し、サポートされているアプリケーションと Web サイトにシングル サインオン (SSO) を提供できます。
+
+この記事では、そのエクスペリエンスの背後にあるアーキテクチャと認証のライフサイクルについて説明します。 デバイス管理、macOS、Microsoft Enterprise SSO プラグイン、Microsoft Entra ID、アプリケーションの責任の境界に焦点を当てています。
+
+Important
+
+この記事では、概念アーキテクチャの概要について説明します。 正確な動作は、macOS のバージョン、構成された認証方法、Microsoft Enterprise SSO プラグインのバージョン、モバイル デバイス管理 (MDM) の構成、およびテナント ポリシー Microsoft Entraによって異なります。
+
+### 役割と責任
+
+PSSO は、ID プロバイダーの SSO 拡張機能を通じて実装される Apple プラットフォーム機能です。 これはスタンドアロンのMicrosoft資格情報プロバイダーではなく、アプリケーションはデバイスとユーザー登録プロトコル自体を実装しません。
+
+Microsoft Entra IDの場合:
+
+- **デバイス管理サービスは** 、拡張可能 SSO ポリシーと PSSO 構成をデプロイします。
+- **Microsoft Enterprise SSO プラグインは**、Mac とユーザーをMicrosoft Entra IDに登録し、macOS で必要な ID プロバイダー構成を提供します。
+- **macOS Platform SSO (Apple)** は、オペレーティング システムのエクスペリエンスを担います。 登録を呼び出し、プラットフォームの資格情報を保護し、認証を調整し、結果として得られるプラットフォーム SSO PRT を Apple がサポートするフレームワークを介して Microsoft SSO 拡張機能に提供します。
+- **Microsoft Entra ID**は、登録された認証情報を検証し、ユーザーとデバイスの証明を検証し、プラットフォーム SSO プライマリ更新トークン (PRT) を発行します。
+- **アプリケーションとブラウザーは** リソースへのアクセスを要求し、目的のトークンまたはセッションのみを受け取ります。
+
+[Image: プラットフォーム SSO の役割と責任を示す図。]
+
+*図 1. デバイス管理が PSSO をデプロイし、Microsoft がデバイスとユーザーを登録し、macOS が認証を調整し、アプリケーションは SSO の恩恵を受けます。*
+
+### Components
+
+| コンポーネント | 主な責任 |
+| --- | --- |
+| Microsoft Intuneまたはその他のサポート対象の MDM | Extensible SSO 構成をデプロイし、PSSO 認証方法を選択する |
+| macOS 用 ポータル サイト | Microsoft Entra PSSO に使用される Microsoft Enterprise SSO プラグインを提供する |
+| Microsoft Enterprise SSO プラグイン | Microsoft Entra を使用してデバイスとユーザーの登録を行い、macOS に ID プロバイダーを構成する |
+| macOS Platform SSO (Apple) | 登録と認証を連携し、プラットフォームの認証情報を保護し、組織の ID を macOS と統合する |
+| Microsoft Entra ID | 登録された認証情報を確認し、ユーザーとデバイスの証明を検証し、Platform SSO PRT を発行します |
+| セキュリティで保護されたエンクレーブ | デバイス バインド キーを保護し、UserSecureEnclaveKey メソッドを使用してユーザー バインド キーを保護する |
+| アプリとブラウザー | Platform SSO Foundation によってサポートされるリソース トークンまたは Web セッションを要求する |
+
+### ポリシーの展開とデバイス キー
+
+登録が開始される前に、Mac は MDM を介して拡張可能な SSO 構成を受け取ります。 この構成は SSO 拡張機能を識別し、選択した認証方法や登録動作など、組織の PSSO 設定が含まれます。
+
+デバイスが MDM に登録され、PSSO 構成の SSO 拡張機能ポリシーがデプロイされると、macOS によって、Secure Enclave によって保護されたデバイスキーが 2 つ生成されます。
+
+- **デバイス署名キー:** デバイスにバインドされた PSSO 要求に署名します。
+- **デバイス暗号化キー:** Microsoft Entra ID が応答を保護し、登録済みの Mac のみがその応答を復号できるようにします。
+
+このキー生成手順は、Microsoft Entra デバイス登録の前に行われます。 登録は既存のキーにアクセスします。サービス交換の一部としてそれらを生成することはありません。 秘密キーは Mac で保護されたままであり、アプリケーションやMicrosoft Entra IDにエクスポートされません。
+
+### デバイス登録
+
+デバイス登録により、Mac が既知のMicrosoft Entra デバイスとして確立されます。
+
+1. macOS は、Microsoft Enterprise SSO プラグインを呼び出します。
+2. macOS では、PSSO フレームワークを通じて、以前に生成されたデバイス署名キーと暗号化キーを使用できるようになります。
+3. この拡張機能は、デバイス登録証明を作成し、必要な公開キーマテリアルをMicrosoft Entra IDに送信します。
+4. Microsoft Entra IDは要求を検証し、デバイス ID エンティティを作成または更新します。
+5. Microsoft Entra IDは、デバイス署名公開キーに関連付けられている**登録証明書**を返します。
+6. この拡張機能は、PSSO フレームワークを通じて登録証明書を保存し、登録を完了します。
+
+登録証明書には、デバイス署名公開キーが含まれており、その公開キーを登録済みデバイスIDにバインドします。 秘密署名キーではなく、ユーザーの認証資格情報ではありません。
+
+### ユーザーの登録
+
+ユーザー登録は、ローカル macOS ユーザーをMicrosoft Entra ID に関連付け、管理者が選択した認証方法をプロビジョニングします。 詳細については、以下の「認証方法」セクションを参照してください。
+
+サポートされているメソッドは次のとおりです。
+
+- Password
+- UserSecureEnclaveKey
+- スマート カード
+
+[Image: プラットフォーム SSO デバイスとユーザー登録シーケンスを示す図。]
+
+*図 2. デバイス登録によってデバイスの信頼性が確立されます。ユーザー登録によって、ユーザーと認証方法が Mac に関連付けられます。*
+
+### 認証方法
+
+認証方法によって、ユーザーが自分が本人であることを証明する方法が決まります。
+
+#### Password
+
+Password メソッドを使用すると、macOS はローカル アカウントのパスワードをユーザーの Microsoft Entra パスワードと同期します。
+
+1. プラットフォーム SSO のユーザー登録が完了すると、macOS Platform SSO (Apple) はユーザーにMicrosoft Entraパスワードの入力を求めます。
+2. macOS は、ユーザーのMicrosoft Entraユーザー名とパスワードを使用して、プラットフォーム SSO PRT を要求します。 この要求には、登録済みの Mac に紐づけられたことを示すデバイスの証明情報も含まれています。
+3. Microsoft Entra ID は資格情報を検証し、デバイスの証明を検証し、PRT を発行します。
+4. PRT が正常に発行されると、macOS はローカル アカウントのパスワードを Microsoft Entra パスワードと一致するように更新します。
+5. Microsoft Entraパスワードが後で変更された場合、macOS はユーザーに認証を求め、パスワードの同期を維持するようにローカル パスワードを更新します。
+
+この方法では、ユーザーが管理する必要があるパスワードの数が減りますが、パスワードレスではなく、フィッシング耐性もありません
+
+#### UserSecureEnclaveKey
+
+UserSecureEnclaveKey メソッドを使用すると、ユーザー登録によってハードウェア にバインドされたユーザー キーもプロビジョニングされます。
+
+1. macOS Platform SSO (Apple) は、Secure Enclave によって保護されたユーザーキーを生成します。
+2. ユーザーは、Microsoft Entra認証と、キーの登録に必要な追加認証を完了します。
+3. 公開キーはMicrosoft Entra IDに登録され、ユーザーと登録済みの Mac に関連付けられます。
+4. 秘密キーはSecure Enclaveによって保護されたままで、Macからエクスポートされません。
+5. Microsoft Enterprise SSO プラグインは、ユーザーの Platform SSO 構成を完了します。
+6. プラットフォーム SSO PRT を要求すると、macOS はアサーションを作成し、Secure Enclave で保護された秘密鍵を使用して署名します。 この要求には、登録済みの Mac に紐づけられたことを示すデバイスの証明情報も含まれています。
+7. Microsoft Entra IDは、登録済みの公開キーを使用してアサーションを検証し、ユーザーとデバイスの証明を検証し、PRT を発行します。
+
+ローカル アカウントのパスワードは別個のローカル認証情報のままであり、この認証方法を使用して PSSO の一部として更新されることはありません。 Microsoftでは、ほとんどのプラットフォーム SSO デプロイに UserSecureEnclaveKey が推奨されています。
+
+#### SmartCard
+
+Smart Card メソッドを使用すると、ユーザーは証明書とそれに関連付けられている秘密キーを使用して自分の身元を証明します。
+
+1. ユーザーは、必要なスマートカードと PIN による操作を完了します。
+2. macOS は認証アサーションを作成し、スマート カードの秘密キーを使用して署名します。 秘密キーはスマート カードに残り、エクスポートされません。
+3. PRT 要求には、署名されたアサーション、関連付けられている証明書情報、および登録された Mac に要求をバインドするデバイスの証明が含まれます。
+4. Microsoft Entra の証明書ベース認証は、Microsoft Entra ID がプラットフォーム SSO PRT を発行する前に、証明書、ユーザー マッピング、署名付きアサーション、およびデバイス証明を検証します。
+
+[Image: プラットフォーム SSO 認証方法の比較を示す図。]
+
+*図 3。 パスワード、UserSecureEnclaveKey、スマート カードは、ユーザー認証の証明を提供するための代替方法です。*
+
+### ID プロバイダーの構成
+
+登録後、Microsoft拡張機能は、Microsoft Entra認証プロトコルを動作させるために必要な構成を macOS に提供します。 概念的には、この構成によって次の内容が識別されます。
+
+- Microsoft Entra 認証とエンドポイント。
+- 登録済みユーザー。
+- アクティブな認証方法。
+- プロトコルによって使用されるアプリケーション、対象ユーザー、およびスコープ。
+- サービス応答を検証するための要件。
+- 選択した認証方法の要求形式。
+- 該当する場合の Kerberos TGT マッピング。
+
+macOS は、Apple の PSSO フレームワークを通じてこの情報を保持します。 この配置により、macOS はログイン、ロック解除、アカウント管理、資格情報の更新、システム設定のエクスペリエンスを調整でき、Microsoft は Microsoft Entra の登録とサービス固有の検証を引き続き担当します。
+
+### プラットフォーム SSO PRT の取得
+
+PSSO によって使用される Microsoft Entra SSO 資格情報は、ハードウェア バインド PRT です。 ユーザー確認は認証方法によって異なりますが、大まかなフローは共通しています。
+
+1. macOS は、Platform SSO PRT を取得または更新する必要があると判断します。
+2. macOS は、登録時に保存された ID プロバイダー構成を読み込みます。
+3. macOS は、Microsoft Entra ID からリプレイ攻撃防止情報を取得します。
+4. macOS は、構成されたユーザー認証情報を収集または呼び出します。
+5. macOS は、認証を登録済みのデバイス識別情報にバインドします。
+6. Microsoft Entra IDは、登録済みの認証情報を検証し、ユーザーとデバイスの証明情報の妥当性を確認します。
+7. Microsoft Entra IDは、登録済みの Mac 用に保護されたプラットフォーム SSO PRT を返します。
+8. macOS は、オペレーティング システム保護を使用してプラットフォーム SSO PRT を復号化、検証、および保存します。
+9. macOS では、Apple の PSSO フレームワークを通じて、Microsoft SSO 拡張機能に PRT を提供します。
+10. この拡張機能では、PRT を使用してアプリ固有のトークンを取得するか、サポートされている Web SSO を実現します。
+11. macOS では、プラットフォーム SSO PRT の更新が自動的に管理されます。 プラットフォーム SSO トークンが見つからない、有効期限が切れている、または 4 時間を超えて経過している場合、macOS Platform SSO はそれらを更新するか、Microsoft Entra ID から新しいトークンを取得しようとします。
+
+ユーザーのパスワード、UserSecureEnclaveKey によって使用される秘密キー、またはスマート カードの秘密キーは PRT に変換されません。 これらの資格情報は、ユーザーの ID を証明します。 Microsoft Entra ID、その証明と登録済みのデバイス コンテキストを検証した後、PRT を発行します。
+
+[Image: macOS が Platform SSO PRT を取得して保護する方法を示す図。]
+
+*図 4. macOS は、デバイスバインド認証要求を送信し、返されたプラットフォーム SSO PRT を保護し、Microsoft SSO 拡張機能と共有します。*
+
+### Kerberos TGT を取得する
+
+プラットフォーム SSO PRT に加えて、Microsoft Entra ID は保護されたプラットフォーム SSO 応答で Kerberos チケット付与チケット (TGT) を返すことができます。
+
+- Microsoft Entra Kerberos を使用するクラウド リソースにアクセスするためのクラウド TGT。
+- オンプレミスの Active Directory Domain Services 環境のリソースにアクセスするためのオンプレミス TGT。
+
+TGT は、Microsoft Entra ID がそれらを同じ認証応答で返す場合でも、プラットフォーム SSO PRT とは別です。
+
+大まかなフローは次のとおりです。
+
+1. Microsoft Enterprise SSO プラグインは、Microsoft Entra IDから使用可能な Kerberos TGT を要求するように macOS Platform SSO (Apple) を構成します。
+2. SSO プラグインは、Microsoft Entra 応答のクラウドとオンプレミスの TGT フィールドを識別する Kerberos チケット マッピングを macOS Platform SSO (Apple) に提供します。
+3. macOS Platform SSO (Apple) は、プラットフォーム SSO PRT 要求をMicrosoft Entra IDに送信します。 SSO プラグインによって提供される構成に基づいて、要求は、同じ保護された応答で使用可能な Kerberos TGT を PRT と共に返す必要があることを示します。
+4. Microsoft Entra IDは、登録済みの認証情報を検証し、ユーザーとデバイスの証明情報の妥当性を確認します。 その後、保護された応答の中に、Platform SSO PRT と利用可能なクラウドまたはオンプレミスの TGT を返します。
+5. macOS Platform SSO (Apple) は応答を復号化して検証します。
+6. 構成された TGT マッピングに基づいて、macOS は選択した TGT を Kerberos 資格情報キャッシュにインポートします。 **custom\_tgt\_setting**が指定されていない場合、SSO プラグインは既定でクラウドとオンプレミスの両方の TGT をマップします。 管理者は、両方の TGT、クラウド TGT のみ、オンプレミス TGT のみ、またはどちらの TGT もマップしないように構成できます。
+7. Kerberos SSO 拡張機能が **usePlatformSSOTGT** を有効にして構成されている場合、macOS は、チケットのレルムが拡張機能によって要求されたレルムと一致する場合に、プラットフォーム SSO TGT を拡張機能で利用可能にします。
+8. Kerberos SSO 拡張機能は、TGT が有効であり、リソース構成で SSO が許可されている場合、ユーザーに再認証を求めることなく、一致する TGT を使用してクラウドまたはオンプレミスの Kerberos リソースのサービス チケットを取得します。
+
+### アプリケーションとブラウザーの SSO
+
+アプリケーションは、ユーザーの秘密キー、登録証明書、またはプラットフォーム SSO PRT を受け取りません。
+
+サポートされているアプリまたはブラウザーは、通常のMicrosoft Entra認証操作を開始します。 Microsoft Enterprise SSO プラグインは、macOS に互換性のあるプラットフォーム SSO PRT があるかどうかを確認します。 使用可能な場合、拡張機能はそれを使用してアプリ固有のトークンを要求するか、サポートされている Web SSO フローを完了します。
+
+生成されたリソース トークンは、要求元のクライアントとリソースのスコープ内にとどまります。 PSSO は、再利用可能なデバイスおよびユーザー認証の基盤を提供しますが、あるアプリケーションに別のアプリケーションのトークンへのアクセスを許可するものではありません。
+
+[Image: プラットフォーム SSO アプリケーションとブラウザーのサインイン シーケンスを示す図。]
+
+*図 5. この拡張機能では、プラットフォーム SSO PRT を使用して SSO を完了しますが、各アプリケーションは独自の認可のみを受け取ります。*
+
+### プラットフォームの認証情報とパスキー
+
+プラットフォーム認証情報のパスキー認証は、オプションの関連機能です。 プラットフォーム SSO PRT を取得または使用する必要はありません。
+
+サポートされている Microsoft Entra シナリオでは、Secure Enclave Platform Credential（UserSecureEnclaveKey 認証方法での PSSO 中に登録された Secure Enclave によって保護されたユーザー キー）は、WebAuthn チャレンジに応答できます。
+
+1. ブラウザーまたはアプリケーションは、Microsoft Entra IDから WebAuthn チャレンジを受け取ります。
+2. macOS は、対象となる Platform Credential を提示します。
+3. ユーザーは、必要に応じて Touch ID などの検証を完了します。
+4. セキュリティで保護されたエンクレーブ キーは、WebAuthn アサーションに署名します。
+5. Microsoft Entra IDは、登録済みの公開キーを使用してアサーションを検証します。
+
+[Image: プラットフォーム資格情報のパスキー認証を示す図。]
+
+*図 6. パスキー操作では、その秘密キーをエクスポートせずに、WebAuthn に対して登録済みのハードウェアにバインドされた認証情報を使用します。*
+
+定期的な PRT 取得とパスキー認証では、同じ登録済みのハードウェアベースの ID を使用できますが、異なるプロトコル要求に応答します。
+
+- PSSO 認証は、プラットフォーム SSO PRT を取得または更新します。
+- パスキー認証は、依存先の WebAuthn チャレンジに応答します。
+
+### ライフサイクル全体
+
+完全な概念ライフサイクルは次のとおりです。
+
+1. MDM 登録では、SSO 拡張機能ポリシーと PSSO 構成がデプロイされます。
+2. macOS では、Secure Enclave によって保護されたデバイス署名キーと暗号化キーが生成されます。
+3. macOS は、デバイス登録用の拡張機能を呼び出します。
+4. Microsoft Entra IDは、デバイスの公開キーを登録し、デバイス ID と登録証明書を返します。
+5. macOS はユーザー登録を開始します。
+6. ユーザーは、構成されたパスワード、UserSecureEnclaveKey、またはスマート カードメソッドを登録します。
+7. この拡張機能は、Apple の PSSO フレームワークを使用して、Microsoft Entra ID プロバイダの構成を保存します。
+8. macOS は、プラットフォーム SSO PRT を取得、検証、および保護します。
+9. macOS は、Apple のフレームワークを通じて PRT を Microsoft SSO 拡張機能と共有します。
+10. サポートされているアプリケーションとブラウザーでは、拡張機能を使用して独自のトークンまたはセッションを取得します。
+11. ポリシーで新しい証明情報が必要な場合、macOS は構成された認証方法を再度実行します。
+12. UserSecureEnclaveKey を使用すると、プラットフォーム認証情報は、サポートされている WebAuthn パスキーのチャレンジにも応答できます。
+13. macOS(Apple) はマシン上の登録状態を維持し、必要に応じて登録フローを再トリガーする場合があります。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity/devices/macos-psso"} -->
 ## macOS Platform Single Sign-on (PSSO) の概要 - Microsoft Entra ID
 
@@ -6110,7 +6381,7 @@ BitLocker キーを表示またはコピーするには、デバイスの所有�
 
 ### デバイスのダウンロード
 
-クラウド デバイス管理者と Intune 管理者は、**[デバイスのダウンロード]** オプションを使用して、デバイスが一覧表示された CSV ファイルをエクスポートできます。 フィルターを適用して、一覧表示するデバイスを決定できます。 フィルターを適用しないと、すべてのデバイスが一覧表示されます。 エクスポートされた一覧には、次のデバイス ID 属性が含まれています。
+すべてのユーザーは、[ **デバイスをダウンロード** ] オプションを使用して、デバイスを一覧表示する CSV ファイルをエクスポートできます。 フィルターを適用して、一覧表示するデバイスを決定できます。 フィルターを適用しないと、すべてのデバイスが一覧表示されます。 エクスポートされた一覧には、次のデバイス ID 属性が含まれています。
 
 `id,deviceId,isManaged,profileType,systemLabels,model,displayName,accountEnabled,operatingSystem,operatingSystemVersion,trustType(joinType),mdm,securitySettingsManagement,isCompliant,registrationDateTime,approximateLastSignInDateTime,owner,upnName`
 
@@ -6264,10 +6535,10 @@ Microsoft Entra ID 内の古いデバイスは、組織内のデバイスの一�
 
 - すべてのデバイス ページの **[アクティビティ]** 列。
 
-    [Image: デバイスの名前、所有者、およびその他の情報が一覧表示されたスクリーンショット。1 つの列には、アクティビティのタイム スタンプがリストされている。]
+    [Image: デバイスの名前、所有者、およびその他の情報を示すスクリーンショット。1 つの列にアクティビティのタイム スタンプが一覧表示されます。]
 - [Get-MgDevice](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdevice) コマンドレット。
 
-    [Image: コマンド ライン出力のスクリーンショット。強調表示された行に ApproximateLastSignInDateTime 値のタイム スタンプが表示されています。]
+    [Image: コマンド ライン出力を示すスクリーンショット。1 行が強調表示され、ApproximateLastSignInDateTime 値のタイム スタンプが一覧表示されます。]
 
 ### 古いデバイスのクリーンアップを計画する
 
@@ -6320,8 +6591,8 @@ Microsoft Entra ID でデバイスを更新するには、次のいずれかの�
 
 Microsoft Entra ID をクリーンアップするには:
 
-- **Windows 10 以降のデバイス** - オンプレミス AD で Windows 10 以降のデバイスを無効化または削除し、Microsoft Entra Connect によって、変更されたデバイス ステータスを Microsoft Entra ID に同期します。
-- **Windows 7/8** - 最初にオンプレミス AD で Windows 7/8 デバイスを無効化または削除します。 Microsoft Entra Connect を使用して、Microsoft Entra ID で Windows 7/8 デバイスを無効化または削除することはできません。 代わりに、オンプレミスで変更を行う場合は、Microsoft Entra ID で無効化または削除する必要があります。
+- **Windows 10以降のデバイス** - オンプレミス AD でWindows 10以降のデバイスを無効または削除し、Microsoft Entra Connect が変更されたデバイスの状態をMicrosoft Entra IDに同期できるようにします。
+- **Windows 7/8** - オンプレミス AD の Windows 7/8 デバイスを最初に無効にするか、削除します。 Microsoft Entra Connect を使用して、Microsoft Entra ID で Windows 7/8 デバイスを無効化または削除することはできません。 代わりに、オンプレミスで変更を行う場合は、Microsoft Entra ID で無効化または削除する必要があります。
 
 注
 
@@ -6377,7 +6648,7 @@ Get-MgDevice -All | Where {$_.ApproximateLastSignInDateTime -le $dt} | select-ob
 
 警告
 
-一部のアクティブなデバイスには、空白のタイム スタンプが設定されている場合があります。
+一部のアクティブなデバイスには、空白のタイムスタンプが設定されている場合があります。
 
 ##### デバイスを無効に設定する
 
@@ -6426,7 +6697,7 @@ foreach ($Device in $Devices) {
 
 Windows Autopilot オブジェクトに関連付けられていた Microsoft Entra デバイスを削除した場合、デバイスが将来再利用される場合に、次の 3 つのシナリオが発生する可能性があります。
 
-- 事前プロビジョニングを使用しない Windows Autopilot のユーザー主導型のデプロイを実行すると、新しい Microsoft Entra デバイスが作成されますが、ZTDID にタグ付けされません。
+- Windows Autopilotユーザー主導のデプロイでは、事前プロビジョニングを使用せずに、新しいMicrosoft Entra デバイスが作成されますが、ZTDID ではタグ付けされません。
 - Windows Autopilot の自己デプロイ モードのデプロイでは、Microsoft Entra デバイスの関連付けが見つからないため、これらのデプロイは失敗します。 (このエラーは、"なりすまし" デバイスが資格情報を使用せずに Microsoft Entra ID への参加を試行しないようにするためのセキュリティ メカニズムです。)この失敗は、ZTDID の不一致を示します。
 - Windows Autopilot の事前プロビジョニング デプロイの場合、Microsoft Entra デバイスの関連付けが見つからないため、これらのデプロイは失敗します。 (バックグラウンドでは、事前プロビジョニング デプロイで同じ自己デプロイ モード プロセスが使用されるため、同じセキュリティ メカニズムが適用されます。)
 
@@ -6440,9 +6711,9 @@ Windows Autopilot オブジェクトに関連付けられていた Microsoft Ent
 
 Microsoft Entra ID への認証にデバイスが使用されているすべての認証は拒否されます。 一般的な例を次に示します。
 
-- **Microsoft Entra Hybrid 参加済みデバイス** - ユーザーはデバイスを使用してオンプレミス ドメインにサインインできます。 ただし、Microsoft 365 などの Microsoft Entra リソースにはアクセスできません。
+- **Microsoft Entra ハイブリッド参加済みデバイス** - ユーザーは、デバイスを使用してオンプレミス ドメインにサインインできる場合があります。 ただし、Microsoft 365 などの Microsoft Entra リソースにはアクセスできません。
 - **Microsoft Entra 参加済みデバイス** - ユーザーはデバイスを使用してサインインできません。
-- **モバイル デバイス** - ユーザーは Microsoft 365 などの Microsoft Entra リソースにアクセスできません。
+- **モバイル デバイス** - ユーザーは、Microsoft 365などのMicrosoft Entraリソースにアクセスできません。
 <!-- /MSL-PAGE -->
 
 ---
@@ -7043,9 +7314,9 @@ Important
 IT 管理者は、Windows 11 バージョン 24H2 および 25H2 のセキュリティ更新プログラム (前述) 以降、次のレジストリ ポリシーを展開して、マネージド デバイスに対する SSO アクセス許可を自動的に受け入れることができます。
 
 >
-> **レジストリ パス:**HKLM\SOFTWARE\Policies\Microsoft\Windows\AAD**値：** AutoAcceptSsoPermission (DWORD) = 1
+> **レジストリ パス:**HKLM\SOFTWARE\Policies\Microsoft\Windows\AAD **値:** AutoAcceptSsoPermission (DWORD) = 1
 
-[Image: この画像には、Windows のレジストリ エディターが表示されています。最初の行には、]
+[Image: この画像は、Windows のレジストリエディタを表示したものです。1 行目には「ComputerHKEY_LOCAL_MACHINESOFTWAREPoliciesMicrosoftAAD」というパスが表示されています。その下にはツリー ビューがあり、右側にはコンテンツペインがあります。ツリー ビューには「Policies」が表示されており、その子要素として「Adobe」、「Google」、「Microsoft」があります。また、「Microsoft」には「AAD」という子キーがあります。右側には、作成中のレジストリ キーが表示されています。名前は「AutoAcceptSsoPermission」で、その右側には、ValueName を「AutoAcceptSsoPermission」、ValueData を「1」、基数を「16 進数」として新しい値を作成、編集するためのポップアップが表示されています。]
 
 ### 作業の開始
 

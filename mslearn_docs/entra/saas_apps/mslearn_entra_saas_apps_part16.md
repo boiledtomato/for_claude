@@ -2724,7 +2724,7 @@ myPolicies では自動ユーザー プロビジョニングもサポートさ�
 
 - my.sdworx.com にアクセスできるユーザーを Microsoft Entra ID で制御する。
 - ユーザーが自分の Microsoft Entra アカウントを使って my.sdworx.com に自動的にサインインできるようにする。
-- 1 つの場所でアカウントを管理します。
+- アカウントを一元的に管理する。
 
 テスト環境 (my.acc.sdworx.com) での my.sdworx.com に対して Microsoft Entra のシングル サインオンを構成してテストしますが、このギャラリー アプリ (sp メタデータをインポートして、my.sdworx.com の連絡先から提供される) を使用しないでください。 my.sdworx.com では、 **IDP** と **SP** によって開始されるシングル サインオンがサポートされます。
 
@@ -2734,15 +2734,15 @@ myPolicies では自動ユーザー プロビジョニングもサポートさ�
 
 **SP** 開始シングル サインオンを使用する場合は、"電子メール ドメイン" 領域の検出のみがサポートされます。つまり、会社またはエンタープライズの電子メール アドレスのみが許可されます。
 
-注意
+注
 
 このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
 
 ### 前提条件
 
-Microsoft Entra ID を my.sdworx.commy.sdworx.com と統合するには、次のものが必要です。
+Microsoft Entra ID を my.sdworx.com と統合するには、次のものが必要です。
 
-- Microsoft Entra テナントにアプリケーションを追加する前に、まず SD Worx のコンサルタントに連絡して、自社の SSO をアクティブにするための追跡を始めてください。 SSO は、SD Worx サービス プロバイダー上で実装してアクティブ化しなければ機能しません。
+- Microsoft Entra テナントにアプリケーションを追加する前に、まず SD Worx のコンサルタントに連絡して、自社の SSO を有効化するための手続きを開始してください。 SSO は、SD Worx サービス プロバイダー上で実装してアクティブ化しなければ機能しません。
 - Microsoft Entra ユーザー アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)できます。
 - アプリケーション管理者、[クラウド アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)[管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)、または[アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)のいずれかのロール。
 - Microsoft Entra サブスクリプション。 サブスクリプションをお持ちでない場合は、 [無料アカウント](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)を取得できます。
@@ -2760,14 +2760,14 @@ Microsoft Entra アプリケーション ギャラリーから my.sdworx.com を
 
 [作成とユーザー アカウントの割り当て](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users)に関する記事のガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
 
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントへのアプリケーションの追加、アプリへのユーザーとグループの追加、ロールの割り当てができます。 このウィザードには、シングル サインオン構成ウィンドウへのリンクも表示されます。 [Microsoft 365 ウィザードの詳細を確認してください](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)。.
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントへのアプリケーションの追加、アプリへのユーザーとグループの追加、ロールの割り当てができます。 このウィザードには、シングル サインオン構成ペインへのリンクも表示されます。 [Microsoft 365 ウィザードの詳細を確認してください](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)。.
 
 ### Microsoft Entra SSO の構成
 
 Microsoft Entra シングル サインオンを有効にするには、次の手順を行います。
 
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **Entra ID**&gt;**エンタープライズ アプリ**&gt;**my.sdworx.com**&gt;**シングルサインオン**を表示します。
+2. **Entra ID**&gt;**エンタープライズ アプリ**&gt;**my.sdworx.com**&gt;**シングルサインオン**に遷移します。
 3. [ **シングル サインオン方法の選択** ] ページで、[SAML] を選択 **します**。
 4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
 
@@ -2777,20 +2777,20 @@ Microsoft Entra シングル サインオンを有効にするには、次の手
 
     [Image: [証明書のダウンロード] リンクを示すスクリーンショット。]
 
-### my.sdworx.com の SSO を構成する
+### my.sdworx.com の SSO を設定
 
-**my.sdworx.com** 側でシングル サインオンを構成するには、**アプリのフェデレーション メタデータ URL を**[サポート チーム my.sdworx.com](mailto:prod_cloud&amp;busoper_middleware&amp;hostsol@sdworx.com) 送信する必要があります。 サポート チームはこれを設定して、SAML SSO 接続が両方の側で正しく設定されるようにします。
+**my.sdworx.com** 側でシングル サインオンを構成するには、**アプリのフェデレーション メタデータ URL を**[サポート チーム my.sdworx.com](mailto:Integrated_Federated_Services@sdworx.com) 送信する必要があります。 この設定を行って、SAML SSO 接続が両側で正しく設定されるようにします。
 
 #### my.sdworx.com テスト ユーザーを作成する
 
-このセクションでは、my.sdworx.com で Britta Simon というユーザーを作成します。 [my.sdworx.com サポート チーム](mailto:prod_cloud&amp;busoper_middleware&amp;hostsol@sdworx.com)と協力して、my.sdworx.com プラットフォームにユーザーを追加します。 シングル サインオンを使用する前に、ユーザーを作成し、有効化する必要があります。
+このセクションでは、my.sdworx.com で Britta Simon というユーザーを作成します。 [my.sdworx.com サポート チーム](mailto:Integrated_Federated_Services@sdworx.com)と協力して、my.sdworx.com プラットフォームにユーザーを追加します。 シングル サインオンを使用する前に、ユーザーを作成し、有効化する必要があります。
 
 ### SSO のテスト
 
 このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
 
 - [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した my.sdworx.com に自動的にサインインします。
-- Microsoft マイ アプリを使用することができます。 マイ アプリで [my.sdworx.com] タイルを選択すると、SSO を設定した my.sdworx.com に自動的にサインインします。 詳細については、「 [Microsoft Entra My Apps](https://learn.microsoft.com/ja-jp/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps)」を参照してください。
+- Microsoft マイ アプリを使用することができます。 マイ アプリで [my.sdworx.com] タイルを選択すると、SSO を設定した my.sdworx.com に自動的にサインインします。 詳細については、「 [Microsoft Entra マイ アプリ](https://learn.microsoft.com/ja-jp/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps)」を参照してください。
 <!-- /MSL-PAGE -->
 
 ---

@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — Deception / Threat (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-08-01 20:41 UTC
-Posts in this file: 39
+Generated: 2026-11-16 11:57 UTC
+Posts in this file: 41
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -2852,6 +2852,232 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 Error
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000hL70AI/from-the-conversation-what-happens-when-ai-cant-tell-whats-real","lastmod":"2026-10-08T18:10:33.000Z","id":"aSnPJ0000000hL70AI"} -->
+## From the Conversation: What Happens When AI Can't Tell What's Real?
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000hL70AI/from-the-conversation-what-happens-when-ai-cant-tell-whats-real
+- Type: Blog
+- Last activity: 2026-10-08T18:10:33.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Community Highlights
+
+Ben_Garrison
+
+(Employee) posted a Blog
+
+Edited 2h ago
+
+From the Conversation: What Happens When AI Can't Tell What's Real?
+
+I've been thinking a lot lately about how AI changes the advantage between attackers and defenders. Most of the conversation I've heard focuses on what AI gives the attacker: more speed, more automation, and the ability to process a ridiculous amount of information in a very short period of time. But there's one part I keep coming back to. If an AI agent is making decisions based on what it finds in an environment, what happens when it can't trust what it's finding? That's where deception gets really interesting to me.
+
+I'll admit, when I used to think about deception in cybersecurity, my mind immediately went to the Hollywood version of a honeypot. You put something fake out there, the hacker takes the bait, alarms go off, and somewhere a guy in a hoodie realizes he's been caught. Obviously, there's a little more to it than that. But once I started thinking about deception in the context of AI agents, the concept clicked for me in a completely different way. An attacker, human or AI, has to make decisions based on the information available to them. So what happens when we deliberately make some of those decisions harder?
+
+Speed is useful when you know where you're going
+
+One of the things that makes AI potentially valuable to an attacker is speed. Think about everything an attacker has to figure out once they gain some kind of foothold. What's around me? What can I access? Which credentials are useful? Where does this system connect? What's valuable? Where should I go next? A human has to work through those questions. An AI agent could potentially work through some of them much faster. But faster decision-making is only an advantage if the information you're using to make those decisions is reliable.
+
+That's what I find interesting about deception. What happens if the credential the attacker discovers isn't real? What if the resource that looks valuable isn't valuable at all? What if the system that appears to be the obvious next step exists specifically because you want an attacker to interact with it? Now the attacker has another problem. It has to figure out what's real.
+
+Sometimes buying time is enough
+
+I think there's a tendency to view security controls as successful only when they completely stop something. Attack blocked. Problem solved. But I'm not sure that's always the right way to think about it. Sometimes making an attacker hesitate is valuable. Every additional decision takes time. Every decoy an attacker investigates is somewhere they aren't supposed to be. And interacting with something that no legitimate user or system should ever interact with can tell defenders something too.
+
+That becomes particularly interesting to me when we're talking about autonomous or semi-autonomous AI agents. An agent isn't magic. It still has to observe something, interpret that information and decide what to do next. If everything it discovers is legitimate, it can keep making those decisions. Introduce uncertainty and suddenly the decision gets harder. Is this a real credential? Is this actually an important server? Why does this resource exist? Should I interact with it? Maybe the goal isn't always to build a wall the attacker can't get through. Maybe sometimes you want them confidently walking through the wrong door.
+
+AI could make deception more valuable, not less
+
+My first instinct was actually the opposite. If AI becomes smarter, wouldn't it just get better at identifying what's fake? Probably. I think we should assume offensive AI will get better at recognizing deception just like it will get better at everything else. But that creates an interesting back-and-forth. If attackers use AI to understand environments, defenders can use AI to make those environments harder to understand. Decoys don't necessarily have to remain static. Deception could become more dynamic. What an attacker sees could potentially change based on behavior, identity, location, communication patterns or what they're attempting to access. That's where this starts getting really interesting to me. Instead of security being entirely about blocking the next action, part of the defensive strategy could be influencing the next action. Those are two very different ideas.
+
+There's another advantage to being somewhere nobody should be
+
+There's also a simpler side to deception that I think is easy to overlook. If I put a fake resource somewhere that no legitimate user should ever access, anyone interacting with it immediately becomes interesting. Normal environments are noisy. People mistype things. Applications behave strangely. Systems generate huge amounts of traffic. Security teams have to separate something genuinely malicious from everything else happening across the business. But if nobody should ever touch a particular resource, there's not much ambiguity when somebody does. That seems especially valuable as AI increases the amount of automated activity defenders may eventually have to deal with. More automation could mean more noise. Deception gives you places where the signal is potentially much clearer.
+
+I keep coming back to the decision
+
+The more I think about AI and cybersecurity, the less interested I am in the idea that this is simply a race to see who gets the smarter AI. Attackers will use AI. Defenders will use AI. Both will get better. What I find more interesting is what happens when those systems start interacting with each other. An offensive agent discovers something and has to decide whether it's valuable. A defensive system recognizes the behavior and changes what the attacker can see. The attacker adapts. The defender adapts again. At that point, we're not just talking about detecting attacks faster. We're talking about shaping the environment in which those attacks are making decisions. And that leaves me with a question I hadn't really considered before I started digging into deception: We've spent decades asking how we keep attackers from finding what they're looking for. With AI, maybe we should also be asking: What do we want them to find instead?
+
+The thoughts in this blog came from ideas I found myself thinking about while recording a recent episode of the Zscaler Pulse podcast. If you’d like to hear the full conversation that inspired them, you can listen to the episode here:
+
+[Listen to the Zscaler Pulse episode →]
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000j0L0AQ/deception-in-the-age-of-ai-deploying-decoys-to-outsmart-autonomous-threats","lastmod":"2026-11-10T18:22:58.000Z","id":"aSnPJ0000000j0L0AQ"} -->
+## Deception in the Age of AI: Deploying Decoys to Outsmart Autonomous Threats
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000j0L0AQ/deception-in-the-age-of-ai-deploying-decoys-to-outsmart-autonomous-threats
+- Type: Blog
+- Last activity: 2026-11-10T18:22:58.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+ZIA
+
+Chris Henson
+
+(Employee) posted a Blog
+
+Edited 14h ago
+
+Deception in the Age of AI: Deploying Decoys to Outsmart Autonomous Threats
+
+Security must now move at machine speed.  The mordern reality for Defenders is sometimes hard to take in. Attackers are using coordinated, agentic AI to probe, pivot, and act faster than human defenders can manually investigate. In today's present world,  speed is no longer just an advantage in defense and detection—it is the difference between containment and compromise.
+
+The old model of analysts copying queries into SIEMs and digging through logs for every alert cannot keep pace with threats that operate in real time.  We need to know the moment Agentic attacks are happenening in our networks. We need deterministic alerts.
+
+What do I mean by that? What are deterministic alerts? Think of Sea battles, when a defending vessel looks out across the bow into open water and spots a periscope break the surface about 400 yards out the instant it happens.  Because the Defender knows their own fleet deployment, they know the periscope is NOT a "friendly" - they can act!
+
+In Infosec, a periscope event is exactly this; a signal in the network / or system where we know that signal was not generated by a 'friendly' or internal employee or normal business event.  This is where Deception and Honey surfaces enter.
+
+I believe in the idea of Honey surfaces and Deception as a whole. I am 20 year Security veternan and my United States patent for 'sytem for malware detection' included a component called 'honeyd' a, software that would respond to infected endpoints, where honeyd would act as the command and control [C2]; to trick the endpoint into starting comms so we could detect them. ( periscope events! )  Taking this a relating it back to AI attacks; the deployment of decoys in a network as a means to be an attactive target for coordinated agentic attackers is a must!
+
+CISA strongly recommends the use of decoys as part of modern AI defense.
+
+https://www.cisa.gov/resources-tools/resources/using-cyber-decoys-strengthen-detection-and-response
+
+At Zscaler, I did an internal deep dive with our Product Team on our own Deception product - spent a day doing 'Flag and Dagger' Attack and Defense with this tool - and I was impressed, (not just as a Zscaler employee, but someone who has worked with honey deployments for a long time). Zscaler Deception allows you to create  realistic decoys, credentials, and lures throughout your environment - things such as  deceptive endpoints, applications, data, Active Directory objects, and “landmines” such as fake credentials, mapped shares, service accounts, or embedded artifacts that are invisible to legitimate users but highly attractive to attackers. . . . All to create fast, extremely high probablility, deterministic alerts. periscope events!
+
+Agentic attacks are especially likely to trigger deception decoys because autonomous AI-driven attackers operate at incredible speed, scale, and with limited real-world judgment. They are designed to rapidly enumerate systems, test credentials, inspect shares, follow embedded clues, and pursue anything that appears valuable.
+
+Take a look at Zscaler Deception. It is part of Zscaler's Agentic SecOps platform. We are currently developing training and certifications for this as well; and I will be teaching the Deception course; along with others. I hope to see you there!
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
 <!-- /ZS-POST -->
 
 ---

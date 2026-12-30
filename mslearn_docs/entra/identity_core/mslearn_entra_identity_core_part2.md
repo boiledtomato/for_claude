@@ -868,7 +868,7 @@ Jamf Connect を使用する場合は、Jamf Connect と Microsoft Entra ID の�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension
 - Service: entra-id / devices
-- Article date: 2024-12-19
+- Article date: 2026-11-30
 - Summary: macOS プラットフォーム シングル サインオン (PSSO) に関する既知の問題を特定して解決します。
 
 この記事では、macOS プラットフォーム シングル サインオン (PSSO) に関する現在の既知の問題とよく寄せられる質問の概要をまとめています。 問題の解決策と、カバーされていない問題を報告する方法に関する情報を提供します。 この記事にはトラブルシューティングのガイダンスも含まれています。
@@ -1042,6 +1042,18 @@ PSSO が設定されているアカウントでユーザーごとの MFA が有�
 
 セキュリティで保護されたエンクレーブ キーはローカル アカウントのパスワードによって保護されているため、このパスワード (FileVault や MDM ベースの回復など) を指定せずにパスワードをリセットすると、セキュリティで保護されたエンクレーブがリセットされます。 Secure Enclave をリセットすると、このアカウントに以前保存されたキーにアクセスできなくなります。 セキュリティで保護されたエンクレーブ キーが失われたデバイスは、Platform SSO を使用するために再登録する必要があります。
 
+#### Mac をロックまたはウェイクした後の認証エラー
+
+プラットフォーム SSO に登録されている Mac では、デバイスのスリープ解除またはデバイスのロック解除後に、アプリに `4ut1e`、 `-42008`、"要求に署名できませんでした" などのサインイン エラーが表示されることがあります。 これは、macOS がユーザーの暗号化キーのロックを解除する前にトークン要求が開始され、トークンの復号または要求の署名が失敗した場合に発生する可能性があります。 これらのエラーには、他の原因もあります。
+
+macOS 14 以降では、プラットフォーム SSO 構成で **共有デバイス キーを使用** すると、これらのアプリのサインイン エラーを防ぐことができます。 macOS ログインウインドウでのサインインに オンプレミスの Active Directory (AD) を使用しない Mac でのみこれを有効にします。 この設定により、ユーザーがデバイスのロックを解除する前に、デバイス認証キーを使用できるようになります。 構成の詳細については、「 [Intune でのプラットフォーム SSO の構成](https://learn.microsoft.com/ja-jp/intune/device-configuration/settings-catalog/configure-platform-sso-macos#step-2---create-the-platform-sso-policy-in-intune)」を参照してください。
+
+ログイン ウィンドウで AD サインインが必要な AD バインド Mac では、設定を無効のままにします。 これを有効にすると、初回の AD サインインとモバイル アカウントの作成がブロックされる可能性があります。 ユーザーは、AD グループを通じて付与された管理者権限を失う可能性もあります。 設定を変更せずにアプリのサインイン エラーを回避するには、Mac のロックを解除して、もう一度アプリにサインインしてみてください。
+
+Important
+
+既存のデプロイでこの設定を変更すると、プラットフォーム SSO の再登録がトリガーされます。
+
 ### 問題の報告
 
 PSSO で問題が発生している場合は、ポータル サイト で報告できます。
@@ -1152,7 +1164,7 @@ Important
 
 [Image: シングル サインオン用のアカウントの登録中に拡張機能に問題があるためサインインできないというダイアログのスクリーンショット。]
 
-**問題の概要: Setup Assistant 中は ポータル サイト/SSO 拡張機能を利用できない**
+**問題の概要: セットアップ アシスタント中は ポータル サイト/SSO 拡張機能が利用不可**
 
 構成プロファイルと (SSO 拡張機能を提供する) ポータル サイト アプリが遅れた場合、PSSO プロファイルが既に配信されている場合でも、Setup Assistant に SSO アプリの不足メッセージが表示されることがあります。
 
@@ -1714,7 +1726,7 @@ Linux ディストリビューションに適切なパッケージ リポジト�
     EOF
     ```
 
-## [RHEL 8/9 インサイダーズ・ファスト](#tab/redhat-install-insiders-fast)
+## [RHEL 8/9 insiders-fast](#tab/redhat-install-insiders-fast)
 1. Microsoft パッケージ署名キーをインストールします。
 
     ```bash
@@ -1736,7 +1748,7 @@ Linux ディストリビューションに適切なパッケージ リポジト�
     sudo dnf config-manager --add-repo https://packages.microsoft.com/yumrepos/microsoft-rhel10-insiders-fast-prod
     ```
 
-## [RHEL 10 インサイダーズ・ファスト](#tab/redhat10-install-insiders-fast)
+## [RHEL 10 insiders-fast](#tab/redhat10-install-insiders-fast)
 1. Microsoft パッケージ署名キーをインストールします。 RHEL 10 パッケージは、RHEL 8 および RHEL 9 で使用される `microsoft.asc` キーとは異なる、新しい Microsoft GPG キー (RSA-4096) で署名されます。
 
     ```bash
@@ -1765,7 +1777,7 @@ Linux ディストリビューションに適切なパッケージ リポジト�
 
 #### 3.0.2 - 2026 年 4 月 27 日
 
-Ubuntu 26.04 LTS のサポートおよび Ubuntu 22.04 LTS Microsoft Intuneで Ubuntu 26.04 LTS がサポートされるようになりました。 Ubuntu 22.04 LTS のサポートは 2026 年 8 月に終了します。 Ubuntu 22.04 に既に登録されているデバイスは登録されたままですが、サポートされている Ubuntu バージョンにアップグレードするようにユーザーに通知する必要があります。 Intune 管理センターで Ubuntu 22.04 を実行しているデバイスを識別するには、デバイス &gt; すべてのデバイスに移動し、Linux でフィルター処理し、OS バージョン列を追加します。 詳細については、「[Microsoft Intuneにデスクトップ デバイスLinux登録](https://learn.microsoft.com/ja-jp/intune/device-enrollment/guide-linux)する」を参照してください。
+**Ubuntu 26.04 LTS のサポートと Ubuntu 22.04 LTS の非推奨に関する通知** Microsoft Intune で、Ubuntu 26.04 LTS がサポートされるようになりました。 Ubuntu 22.04 LTS のサポートは 2026 年 8 月に終了します。 Ubuntu 22.04 に既に登録されているデバイスは登録されたままですが、サポートされている Ubuntu バージョンにアップグレードするようにユーザーに通知する必要があります。 Intune 管理センターで Ubuntu 22.04 を実行しているデバイスを識別するには、デバイス &gt; すべてのデバイスに移動し、Linux でフィルター処理し、OS バージョン列を追加します。 詳細については、「[Microsoft Intuneにデスクトップ デバイスLinux登録](https://learn.microsoft.com/ja-jp/intune/device-enrollment/guide-linux)する」を参照してください。
 
 **修正プログラム/機能強化**
 
@@ -2019,7 +2031,7 @@ Microsoft Identity Broker for Linux の GA リリース。以前の Java ベー�
 
 #### 移行に関する一般的な問題
 
-**Java から C++ へのブローカーの移行 (2.0.1 → 2.0.2 以降):**
+**Java から C++ Broker への移行 (2.0.1 → 2.0.2+):**
 
 - 現象: アップグレード後の認証エラー
 - 解決策:完全なアンインストールとクリーン再インストールが必要
@@ -3022,7 +3034,7 @@ VM でシステム割り当てマネージド ID を無効にするには、お�
 システム割り当て ID は不要になったが、ユーザー割り当て ID はまだ必要な仮想マシンがある場合は、次のコマンドを使用します。
 
 ```azurecli
-az vm update -n myVM -g myResourceGroup --set identity.type='UserAssigned' 
+az vm update -n myVM -g myResourceGroup --set identity.type='UserAssigned'
 ```
 
 システム割り当て ID は不要になった、ユーザー割り当て ID がない仮想マシンがある場合は、次のコマンドを使用します。
@@ -3039,7 +3051,7 @@ az vm update -n myVM -g myResourceGroup --set identity.type="none"
 
 このセクションでは、Azure CLI を使用して、Azure VM に対してユーザー割り当てマネージド ID を追加および削除する方法について説明します。 VM とは異なるリソース グループにユーザー割り当てマネージド ID を作成する場合、 マネージド ID の URL を使用して、それを VM に割り当てる必要があります。 次に例を示します。
 
-`--identities "/subscriptions/<SUBID>/resourcegroups/<RESROURCEGROUP>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/<USER_ASSIGNED_ID_NAME>"`
+`--identities "/subscriptions/<SUBID>/resourcegroups/<RESOURCEGROUP>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/<USER_ASSIGNED_ID_NAME>"`
 
 #### Azure VM の作成中にユーザー割り当てマネージド ID を割り当てる
 
@@ -3073,13 +3085,13 @@ az vm update -n myVM -g myResourceGroup --set identity.type="none"
         "resourceGroup": "<RESOURCE GROUP>",
         "tags": {},
         "tenantId": "aaaabbbb-0000-cccc-1111-dddd2222eeee",
-        "type": "Microsoft.ManagedIdentity/userAssignedIdentities"    
+        "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
     }
     ```
 3. [az vm create](https://learn.microsoft.com/ja-jp/cli/azure/vm#az-vm-create) を使用して VM を作成します。 次の例では、`--assign-identity` パラメーターで指定されたとおり、`--role` と `--scope` を指定して、新しいユーザー割り当て ID に関連付けられている VM を作成します。 `<RESOURCE GROUP>`、`<VM NAME>`、`<USER NAME>`、`<PASSWORD>`、`<USER ASSIGNED IDENTITY NAME>`、`<ROLE>`、`<SUBSCRIPTION>` の各パラメーターの値は、必ず実際の値に置き換えてください。
 
     ```azurecli
-    az vm create --resource-group <RESOURCE GROUP> --name <VM NAME> --image <SKU linux image>  --admin-username <USER NAME> --admin-password <PASSWORD> --assign-identity <USER ASSIGNED IDENTITY NAME> --role <ROLE> --scope <SUBSCRIPTION> 
+    az vm create --resource-group <RESOURCE GROUP> --name <VM NAME> --image <SKU linux image>  --admin-username <USER NAME> --admin-password <PASSWORD> --assign-identity <USER ASSIGNED IDENTITY NAME> --role <ROLE> --scope <SUBSCRIPTION>
     ```
 
 #### ユーザー割り当てマネージド ID を既存の Azure VM に割り当てる
@@ -3109,7 +3121,7 @@ az vm update -n myVM -g myResourceGroup --set identity.type="none"
       "resourceGroup": "<RESOURCE GROUP>",
       "tags": {},
       "tenantId": "aaaabbbb-0000-cccc-1111-dddd2222eeee",
-      "type": "Microsoft.ManagedIdentity/userAssignedIdentities"    
+      "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
     }
     ```
 2. [az vm identity assign](https://learn.microsoft.com/ja-jp/cli/azure/vm) を使用して、ユーザー割り当て ID を VM に割り当てます。 `<RESOURCE GROUP>` と `<VM NAME>` のパラメーターの値は、必ず実際の値に置き換えてください。 `<USER ASSIGNED IDENTITY NAME>` は、前の手順で作成されたユーザー割り当てマネージド ID のリソース `name` プロパティです。 VMとは異なるRGにユーザー割り当てマネージドIDを作成した場合、 マネージド ID の URL を使用する必要があります。
@@ -3141,7 +3153,7 @@ az vm update -n myVM -g myResourceGroup --set identity.type="none" identity.user
 VM にシステム割り当て ID とユーザー割り当て ID の両方がある場合は、システム割り当て ID のみを使用するように切り替えることによって、すべてのユーザー割り当て ID を削除できます。 次のコマンドを使用します。
 
 ```azurecli
-az vm update -n myVM -g myResourceGroup --set identity.type='SystemAssigned' identity.userAssignedIdentities=null 
+az vm update -n myVM -g myResourceGroup --set identity.type='SystemAssigned' identity.userAssignedIdentities=null
 ```
 
 ::: zone-end
@@ -7400,7 +7412,7 @@ Microsoft Entra は、マネージド ID 用のサービス プリンシパル�
 
 Important
 
-ソフト削除されたオブジェクトは、全体のクォータ使用量に含まれます。
+論理的に削除されたオブジェクトは、全体的なクォータ使用量にカウントされます。
 
 #### ブロックされたマネージド ID 操作を解決する
 

@@ -331,11 +331,11 @@ Domain Services には、仮想ネットワークからの無制限の送信ア�
 - Article date: 2025-01-21
 - Summary: Microsoft Entra Domain Services のサービス プリンシパル構成アラートのトラブルシューティングを行う方法について説明します
 
-[サービス プリンシパル](https://learn.microsoft.com/ja-jp/azure/active-directory/develop/app-objects-and-service-principals)は、Azure プラットフォームが Microsoft Entra Domain Services マネージド ドメインの管理、更新、維持を行うために使用するアプリケーションです。 サービス プリンシパルが削除されると、マネージド ドメインの機能に影響します。
+[サービス プリンシパル](https://learn.microsoft.com/ja-jp/azure/active-directory/develop/app-objects-and-service-principals)は、Azure プラットフォームがMicrosoft Entra Domain Servicesマネージド ドメインの管理、更新、保守に使用するアプリケーションです。 サービス プリンシパルが削除されると、マネージド ドメインの機能が影響を受けます。
 
 この記事は、サービス プリンシパルに関連した構成アラートのトラブルシューティングと解決に役立ちます。
 
-### アラート AADDS102: Service principal not found (サービス プリンシパルが見つかりません)
+### アラート AADDS102: サービス プリンシパルが見つかりません
 
 #### アラート メッセージ
 
@@ -347,15 +347,15 @@ Domain Services には、仮想ネットワークからの無制限の送信ア�
 
 不足していて再作成が必要なサービス プリンシパルを確認するには、次の手順を行います。
 
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)で、**[エンタープライズ アプリケーション]** を検索して選択します。 *[アプリケーションの種類]* ドロップダウン メニューの **[すべてのアプリケーション]** を選択し、 **[適用]** を選択します。
-2. 次のアプリケーション ID をそれぞれ検索します。 Azure Global の場合は、AppId 値 `2565bd9d-da50-47d4-8b85-4c97f669dc36` を検索します。 他の Azure クラウドの場合は、AppId 値 `6ba9a5d4-8456-4118-b521-9c5ca10cdf84` を検索します。 既存のアプリケーションが見つからない場合は、*解決策*の手順に従ってサービス プリンシパルを作成するか、名前空間を再登録します。
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)で、**[エンタープライズ アプリケーション]** を検索して選択します。 *[すべてのアプリケーション]* を **[アプリケーションの種類]** ドロップダウン メニューから選択し、**[適用]** を選択します。
+2. 次のアプリケーション ID をそれぞれ検索します。 Azure Global の場合は、AppId 値 `2565bd9d-da50-47d4-8b85-4c97f669dc36` を検索します。 他の Azure クラウドの場合は、AppId 値 `6ba9a5d4-8456-4118-b521-9c5ca10cdf84` を検索します。 既存のアプリケーションが見つからない場合は、*解決方法*の手順に従ってサービス プリンシパルを作成するか、名前空間を再登録します。
 
     | アプリケーション ID | 解決方法 |
     | --- | --- |
     | 2565bd9d-da50-47d4-8b85-4c97f669dc36 | 不足しているサービス プリンシパルを再作成する |
-    | 443155a6-77f3-45e3-882b-22b3a8d431fb | `Microsoft.AAD` 名前空間を再登録する |
-    | abba844e-bc0e-44b0-947a-dc74e5d09022 | `Microsoft.AAD` 名前空間を再登録する |
-    | d87dcbc6-a371-462e-88e3-28ad15ec4e64 | `Microsoft.AAD` 名前空間を再登録する |
+    | 443155a6-77f3-45e3-882b-22b3a8d431fb | `Microsoft.AAD`名前空間を再登録する |
+    | abba844e-bc0e-44b0-947a-dc74e5d09022 | `Microsoft.AAD`名前空間を再登録する |
+    | d87dcbc6-a371-462e-88e3-28ad15ec4e64 | `Microsoft.AAD`名前空間を再登録する |
 
 #### 不足しているサービス プリンシパルを再作成する
 
@@ -366,7 +366,7 @@ Domain Services には、仮想ネットワークからの無制限の送信ア�
     ```powershell
     Install-Module Microsoft.Graph -Scope CurrentUser
     ```
-2. 次に、[New-MgServicePrincipal][/powershell/module/microsoft.graph.applications/new-mgserviceprincipal] コマンドレットを使ってサービス プリンシパルを再作成します。
+2. 次に、 [New-MgServicePrincipal](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.applications/new-mgserviceprincipal) コマンドレットを使用してサービス プリンシパルを再作成します。
 
     ```powershell
     New-MgServicePrincipal -AppId "2565bd9d-da50-47d4-8b85-4c97f669dc36"
@@ -381,7 +381,7 @@ Domain Services には、仮想ネットワークからの無制限の送信ア�
 1. [Azure portal](https://portal.azure.com) で、**[サブスクリプション]** を検索して選択します。
 2. マネージド ドメインに関連付けられているサブスクリプションを選択します。
 3. 左側のナビゲーションから **[設定]** を展開してから、**[リソース プロバイダー]** を選択します。
-4. `Microsoft.AAD` を検索し、**[再登録]** を選択します。
+4. `Microsoft.AAD` を探して、**[再登録]** を選択します。
 
 マネージド ドメインの正常性が 2 時間以内に自動的に更新され、アラートが削除されます。
 
@@ -408,7 +408,7 @@ Domain Services は、Microsoft Entra ID からユーザー アカウントと�
     Install-Module Microsoft.Graph -Scope CurrentUser
     Connect-MgGraph -Scopes "Application.ReadWrite.All"
     $app = Get-MgApplication -Filter "DisplayName eq 'Azure AD Domain Services Sync'"
-    Remove-MgApplication -ApplicationId $app.Id   
+    Remove-MgApplication -ApplicationId $app.Id
     ```
 
 両方のアプリケーションを削除した後、Azure プラットフォームによってそれらが自動的に再作成され、パスワード同期の再開が試行されます。 マネージド ドメインの正常性が 2 時間以内に自動的に更新され、アラートが削除されます。

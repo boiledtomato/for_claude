@@ -1,10 +1,3151 @@
 # Zscaler Zenith Community — ZIA — Internet & SaaS (part 4)
 
 Source: https://community.zscaler.com
-Generated: 2026-10-05 10:48 UTC
-Posts in this file: 162
+Generated: 2026-12-21 11:05 UTC
+Posts in this file: 184
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AbX7GBCQ0/generating-report-on-site-visit-counts","lastmod":"2024-09-19T18:30:02.000Z","id":"0D54u0000AbX7GBCQ0"} -->
+## Generating  report on site visit counts
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AbX7GBCQ0/generating-report-on-site-visit-counts
+- Type: Q&A
+- Last activity: 2024-09-19T18:30:02.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - Logging
+
+igado19
+
+(Customer) asked a question.
+
+September 16, 2024 at 6:33 AM
+
+Generating  report on site visit counts
+
+Hi Zscaler Community,
+
+Has anyone found a way to generate reports based on site visit counts? Generating such report in Z Analytics normally are transaction/session based which is not reliable since it logs as well those that are not actually a website visit. Any work arounds or recommendations?
+
+ZIA - Logging
+
+3 answers
+
+421 views
+
+manuel
+
+(Customer)
+
+2 years ago
+
+Hello Igado19,
+
+hm, good question. I think there is no way atm to do this by the report function. But you should be able to export logs via WebInsight to csv and then do some filtering on particular websites e.g. with empty referer URL field and maybe combined with some other fields like request method or content type.
+
+BR
+
+Manuel
+
+1 like
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+Go to web insights - select time frame , apply filter
+
+click overall traffic - select URL host and top 100
+
+In the top right most, click print view
+
+1 like
+
+manuel
+
+(Customer)
+
+2 years ago
+
+You will only get "transactions" for listed sites by this. But transactions do not necessarily reflect the number how often a site has been called by users in their browsers as one call to a dedicated website usually causes many following "transactions" to this website (e.g. by loading assets or css etc.).
+
+Therefore filtering a csv and removing all "Referrer URL" entries containing the URL in questions will return complete other numbers.
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+6/8/2023
+
+at
+
+08:51 PM
+
+URL Reporting
+
+ZIA - Logging
+
+akita_down
+
+12
+
+12 Views
+
+0 Likes
+
+4 Comments
+
+11/3/2023
+
+at
+
+06:08 PM
+
+ZIA - NSS Feed Status
+
+ZIA - Logging
+
+Rallis
+
+614
+
+614 Views
+
+0 Likes
+
+3 Comments
+
+2/21/2024
+
+at
+
+10:43 PM
+
+Find if User is behind a VPN
+
+ZIA - Logging
+
+venG
+
+542
+
+542 Views
+
+0 Likes
+
+2 Comments
+
+3/13/2025
+
+at
+
+01:56 AM
+
+How to Extract Logs from Web Insight
+
+ZIA - Logging
+
+JSK27
+
+667
+
+667 Views
+
+0 Likes
+
+8 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Generating  report on site visit counts
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000Ac6WyXCQU/how-to-block-rammerhead-interstellar-doge-etc-","lastmod":"2024-09-24T12:48:09.000Z","id":"0D54u0000Ac6WyXCQU"} -->
+## How to Block Rammerhead, Interstellar, Doge etc ?
+
+- Source: https://community.zscaler.com/s/question/0D54u0000Ac6WyXCQU/how-to-block-rammerhead-interstellar-doge-etc-
+- Type: Q&A
+- Last activity: 2024-09-24T12:48:09.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - URL Filtering
+
+Chatter is not enabled
+
+Associated Tags
+
+accesspolicy
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+12/2/2022
+
+at
+
+06:35 PM
+
+SafeSearch Forces YouTube into Restricted Mode
+
+ZIA - URL Filtering
+
+Chunter
+
+5 Views
+
+0 Likes
+
+3 Comments
+
+9/29/2022
+
+at
+
+08:51 PM
+
+What takes precedence - File type control or Cloud App Control
+
+ZIA - URL Filtering
+
+cnicholas
+
+5 Views
+
+0 Likes
+
+2 Comments
+
+11/24/2021
+
+at
+
+08:22 AM
+
+How to prioritize user-defined URLs over URLs defined in the super category
+
+ZIA - URL Filtering
+
+Nyajima
+
+4 Views
+
+0 Likes
+
+4 Comments
+
+2/23/2020
+
+at
+
+11:49 AM
+
+Cloud App Control - whatsapp web
+
+ZIA - URL Filtering
+
+eli.shauly
+
+5,930
+
+5930 Views
+
+2 Likes
+
+20
+
+20 Comments
+
+10/24/2019
+
+at
+
+03:36 PM
+
+Automated way of Cleaning Known Malicious Sites
+
+ZIA - URL Filtering
+
+chsmith
+
+895
+
+895 Views
+
+0 Likes
+
+4 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+How to Block Rammerhead, Interstellar, Doge etc ?
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000Ac8AnpCQE/zscaler-email-dlp-policies-finetuning","lastmod":"2024-09-24T09:21:51.000Z","id":"0D54u0000Ac8AnpCQE"} -->
+## Zscaler email dlp policies finetuning
+
+- Source: https://community.zscaler.com/s/question/0D54u0000Ac8AnpCQE/zscaler-email-dlp-policies-finetuning
+- Type: Q&A
+- Last activity: 2024-09-24T09:21:51.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Policy Rules
+
+rohinr
+
+(Partner) asked a question.
+
+September 23, 2024 at 5:21 AM
+
+Zscaler email dlp policies finetuning
+
+Hello. I am currently working on finetuning zscaler email dlp policies for our client organization. I intend to reduce the false positives and increase the efficiency of exact data match my introducing new pattern matching techniques like regular expressions or adding words in dictionaries. Any kind of suggestions, resources, links would be appreciated. Hoping to connect!
+
+Policy Rules
+
+2 answers
+
+304 views
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+Step by step configuration :
+
+https://help.zscaler.com/zia/policies/outbound-email-data-loss-prevention
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+See this community link. this will help
+
+Step-by-step instructions to set up sample DLP rules (zscaler.com)
+
+Log In to Answer
+
+Associated Tags
+
+accesspolicy
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+No posts to show.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Zscaler email dlp policies finetuning
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AcYhqOCQS/troubleshooting","lastmod":"2024-10-08T13:58:31.000Z","id":"0D54u0000AcYhqOCQS"} -->
+## Troubleshooting
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AcYhqOCQS/troubleshooting
+- Type: Q&A
+- Last activity: 2024-10-08T13:58:31.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZUG - India
+
+rohinr
+
+(Partner) asked a question.
+
+Edited September 25, 2024 at 9:48 AM
+
+Troubleshooting
+
+Hi, I would be grateful if anyone shares some resources (links/articles/documents) which can help me troubleshoot issues faced by my clients due to Zscaler. A proper guide or user manual can prove extremely helpful. Also any tips or suggestions regarding Zscaler troubleshooting process would be appreciated
+
+ZUG - India
+
+3 answers
+
+516 views
+
+GordonWright
+
+(Customer)
+
+2 years ago
+
+Troubleshooting | Zscaler
+
+1 like
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+I would recommend you to go with "support-specialist" certification which help you to identify, isolate and eradicate the issue in a systematic manner
+
+1 like
+
+Meventy
+
+(Customer)
+
+2 years ago
+
+I am able to share this one:
+
+Logs from ZCC:
+
+AppInfo - System and App Info
+
+Setupapi.dev
+
+- Driver/Installation issues
+
+ZSAAuth - Authentication/Login issues
+
+ZSAService - Service/Registry or session related issues.
+
+ZSATray - UI/Interaction or Windows proxy settings.
+
+ZSATunnel - Traffic/Network issues
+
+ZSAUpdate - App update/Auto update issues
+
+And for me were very useful to know that:
+
+ZPHM: Cleanup which is Zscaler Proxy Health Monitoring Cleanup.
+
+And the string in the logs:
+
+INF
+
+notify connectivity change
+
+means that there was a network issue on user end, which leads to the reconnection on Zscaler client side.
+
+I don't know if it is useful for you :)
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/21/2025
+
+at
+
+07:29 AM
+
+Zscaler Learning Path for Zscaler Private Access
+
+ZUG - India
+
+TechExeprt
+
+220
+
+220 Views
+
+0 Likes
+
+2 Comments
+
+7/7/2026
+
+at
+
+07:26 AM
+
+Guided Tour asking Enter your username or email to sign in -Solution Demo Center
+
+ZUG - India
+
+neerajkumar.jagetia
+
+264
+
+264 Views
+
+2 Likes
+
+5 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Troubleshooting
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AcYxNDCQ0/eta-for-zia-browser-isolation-for-zscaler-gov-clouds","lastmod":"2025-10-28T19:28:16.000Z","id":"0D54u0000AcYxNDCQ0"} -->
+## ETA for ZIA Browser isolation for Zscaler Gov clouds
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AcYxNDCQ0/eta-for-zia-browser-isolation-for-zscaler-gov-clouds
+- Type: Q&A
+- Last activity: 2025-10-28T19:28:16.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - Browser Isolation
+
+avshch
+
+(Customer) asked a question.
+
+September 25, 2024 at 4:49 PM
+
+ETA for ZIA Browser isolation for Zscaler Gov clouds
+
+ETA for ZIA Browser isolation for Zscaler Gov clouds?
+
+ZIA - Browser Isolation
+
+1 answer
+
+264 views
+
+Armando
+
+(Employee)
+
+9 months ago
+
+Hi @Alex Shchukin​ this should be available now. In case you have something different please let us know to help you further. Thank you.
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+No posts to show.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+ETA for ZIA Browser isolation for Zscaler Gov clouds
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000Acs5OFCQY/range-of-app-bypass-and-one-click-office-365-for-ms-teams","lastmod":"2024-10-10T07:20:28.000Z","id":"0D54u0000Acs5OFCQY"} -->
+## Range of App Bypass and One Click Office 365 for MS Teams
+
+- Source: https://community.zscaler.com/s/question/0D54u0000Acs5OFCQY/range-of-app-bypass-and-one-click-office-365-for-ms-teams
+- Type: Q&A
+- Last activity: 2024-10-10T07:20:28.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - SSL Inspection
+
+Terutoshi Ono | 大野 照俊
+
+(Employee) asked a question.
+
+October 10, 2024 at 3:03 AM
+
+Range of App Bypass and One Click Office 365 for MS Teams
+
+My customer is asking about the range of Application Bypass for MS teams and FW rule (Office 365 One Click Rule) for MS teams traffic.
+
+According to the help page, the One Click Office 365 configuration enables us to forward O365 all Optimize and most Allow category endpoints without SSL inspection.
+
+On the other hand, Default category endpoints are inspected without any bypass.
+
+* Microsoft-Recommended One Click Office 365 Configuration | Firewall Control Policy
+
+https://help.zscaler.com/zia/about-microsoft-one-click-options#firewall-control
+
+When it comes to ZCC Application Bypass for MS teams and FW rule (Office 365 One Click Rule) for MS teams traffic, FW allow and bypass rules only include Optimize /Allow Required address (Red Frame in Screenshot) or include Default required (non-red frame in Screenshot) as well?
+
+* About Application Bypass
+
+https://help.zscaler.com/client-connector/about-application-bypass-info
+
+ZIA - SSL Inspection
+
+1 answer
+
+570 views
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+Application bypass is only for MS teams,
+
+MS one-clicks option enables recommended policies and bypassed for entire MS 365 apps.
+
+1 like
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+11/29/2021
+
+at
+
+07:54 PM
+
+Youtube Restricted Mode Bypass Safe Search
+
+ZIA - SSL Inspection
+
+JonM
+
+8 Views
+
+1 Like
+
+5 Comments
+
+11/24/2021
+
+at
+
+06:09 AM
+
+Reflection time of SSL inspection exclusion settings
+
+ZIA - SSL Inspection
+
+Nyajima
+
+4 Views
+
+0 Likes
+
+1 Comment
+
+4/26/2024
+
+at
+
+02:39 PM
+
+End User Notifcation - Submit To Security Cloud option
+
+ZIA - SSL Inspection
+
+citrus3118
+
+311
+
+311 Views
+
+0 Likes
+
+1 Comment
+
+8/21/2024
+
+at
+
+08:06 PM
+
+StackHawk with Zscaler SSL Inspection
+
+ZIA - SSL Inspection
+
+User16182582818315999266
+
+568
+
+568 Views
+
+0 Likes
+
+4 Comments
+
+3/10/2025
+
+at
+
+12:22 AM
+
+Reputation Block policy
+
+ZIA - SSL Inspection
+
+JM
+
+417
+
+417 Views
+
+0 Likes
+
+2 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Range of App Bypass and One Click Office 365 for MS Teams
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AcshvVCQQ/sandbox-quarantine","lastmod":"2024-10-11T10:46:45.000Z","id":"0D54u0000AcshvVCQQ"} -->
+## Sandbox Quarantine
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AcshvVCQQ/sandbox-quarantine
+- Type: Q&A
+- Last activity: 2024-10-11T10:46:45.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - Cloud Sandbox
+
+qamar.ali.khan
+
+(Partner) asked a question.
+
+October 11, 2024 at 6:36 AM
+
+Sandbox Quarantine
+
+We recently applied Sandbox Policy to scan malicious traffic. Ideally, traffic shoud send to Sandbox Quarantine when someone download anything, it get scan and action (allow/block) must be applied after scan.
+
+But In our scenario, it is going to quarantine to scan but no further action happened. it took always to downlod a file and we niether see any block logs as well
+
+ZIA - Cloud Sandbox
+
+2 answers
+
+451 views
+
+manuel
+
+(Customer)
+
+2 years ago
+
+Hello Qamar, please post your sandbox policy so we can try to assist. Anyway the default sandbox policy described here is a good starting point:
+
+https://help.zscaler.com/unified/configuring-default-sandbox-rule
+
+qamar.ali.khan
+
+(Partner)
+
+2 years ago
+
+Hey Manuel,
+
+Thanks for replying.
+
+I would n't be able to paste Policies here but we created it for all download types like zip etc, all URL categories,all Protocols.. Action is Allow and Scan first Time and Block subsequently. Zscaler TAC assure us to provide Feature enhancement but meanwhile as a workaround asked to configure Threat score. As currently threat score is not configured in Policy and consequently it is goig for Block
+
+Log In to Answer
+
+Associated Tags
+
+accesspolicy
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+1/21/2020
+
+at
+
+01:31 PM
+
+Does Zscaler Scan Email Traffic?
+
+ZIA - Cloud Sandbox
+
+Omar
+
+1,230
+
+1230 Views
+
+1 Like
+
+3 Comments
+
+1/2/2020
+
+at
+
+12:25 PM
+
+Prevent Malicious VPN Connection
+
+ZIA - Cloud Sandbox
+
+Omar
+
+1,197
+
+1197 Views
+
+0 Likes
+
+8 Comments
+
+10/2/2017
+
+at
+
+04:47 AM
+
+Alerting positive 'allow and scan'
+
+ZIA - Cloud Sandbox
+
+Lmay
+
+430
+
+430 Views
+
+1 Like
+
+2 Comments
+
+9/11/2017
+
+at
+
+09:37 PM
+
+How do I determine which of the files that were submitted to Cloud Sandbox were found to be malicious?
+
+ZIA - Cloud Sandbox
+
+awl
+
+528
+
+528 Views
+
+0 Likes
+
+1 Comment
+
+9/11/2017
+
+at
+
+09:35 PM
+
+What is the recommended “best practice? Cloud Sandbox rule policy?
+
+ZIA - Cloud Sandbox
+
+awl
+
+590
+
+590 Views
+
+0 Likes
+
+4 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Sandbox Quarantine
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AdAZQQCQ4/cloudflare-ech","lastmod":"2024-10-15T04:15:08.000Z","id":"0D54u0000AdAZQQCQ4"} -->
+## Cloudflare ECH
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AdAZQQCQ4/cloudflare-ech
+- Type: Q&A
+- Last activity: 2024-10-15T04:15:08.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - SSL Inspection
+
+Gianluca.bastia
+
+(Partner) asked a question.
+
+October 14, 2024 at 8:03 PM
+
+Cloudflare ECH
+
+Does Zscaler have a proactive solution to websites that will be leveraging cloudflare ECH?
+
+Starting to see this come up more and more in the SSL handshake logs for my customer tenants. Will it automatically failover or will there be actual issues?
+
+ZIA - SSL Inspection
+
+1 answer
+
+427 views
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+I don't see any options to handle ECH in Zscaler.  Recommend you check with CSM/TAM.
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+11/29/2021
+
+at
+
+07:54 PM
+
+Youtube Restricted Mode Bypass Safe Search
+
+ZIA - SSL Inspection
+
+JonM
+
+8 Views
+
+1 Like
+
+5 Comments
+
+11/24/2021
+
+at
+
+06:09 AM
+
+Reflection time of SSL inspection exclusion settings
+
+ZIA - SSL Inspection
+
+Nyajima
+
+4 Views
+
+0 Likes
+
+1 Comment
+
+4/26/2024
+
+at
+
+02:39 PM
+
+End User Notifcation - Submit To Security Cloud option
+
+ZIA - SSL Inspection
+
+citrus3118
+
+311
+
+311 Views
+
+0 Likes
+
+1 Comment
+
+8/21/2024
+
+at
+
+08:06 PM
+
+StackHawk with Zscaler SSL Inspection
+
+ZIA - SSL Inspection
+
+User16182582818315999266
+
+574
+
+574 Views
+
+0 Likes
+
+4 Comments
+
+3/10/2025
+
+at
+
+12:22 AM
+
+Reputation Block policy
+
+ZIA - SSL Inspection
+
+JM
+
+420
+
+420 Views
+
+0 Likes
+
+2 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Cloudflare ECH
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AdDE0TCQW/pac-file-statements","lastmod":"2024-10-21T05:35:47.000Z","id":"0D54u0000AdDE0TCQW"} -->
+## PAC File Statements
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AdDE0TCQW/pac-file-statements
+- Type: Q&A
+- Last activity: 2024-10-21T05:35:47.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - Forwarding
+
+sharuk
+
+(Partner) asked a question.
+
+October 18, 2024 at 11:06 PM
+
+PAC File Statements
+
+How the expressions work in the pac when we give the staements.
+
+(localHostOrDomainIs(host, "example.com")) ||
+
+(shExpMatch(host, "example.com")) ||
+
+isInNet(host, "10.0.0.0", "255.0.0.0") ||
+
+IsinNet is user for IP address so that it will check fo the IP. In case of localhost or DoaminIs host and shExpMatch how does it work and how the statements works and how it will check
+
+ZIA - Forwarding
+
+1 answer
+
+472 views
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+localHostOrDomainIs
+
+Evaluates hostname and only returns true if exact hostname match is found.
+
+(localHostOrDomainIs(host, "
+
+example.com
+
+")) - This validated and return true if
+
+example.com
+
+matches as hostname
+
+shExpMatch
+
+Will attempt to match hostname or URL to a specified shell expression, and returns true if matched.
+
+(shExpMatch(host, "
+
+example.com
+
+"))  - Returns true if any requests request for hostname
+
+example.com
+
+or if its files or folder
+
+isInNet
+
+This function evaluates the IP address of a hostname, and if within a specified subnet returns true. If a hostname is passed the function will resolve the hostname to an IP address.
+
+isInNet(host, "10.0.0.0", "255.0.0.0") - Returns true if ip address of the hostname is in this range
+
+myIpAddress()  - This will resolve the Ip address of the host machine and can use as below,
+
+isInNet(myIpAddress(), "10.0.0.0", "255.0.0.0") -  Returns true if the user host machine IP address is this range mentioned.
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+2/15/2023
+
+at
+
+10:07 PM
+
+Initial login to Azure VDI gets struck for few minutes with ZCC (Tunnel 2.0)
+
+ZIA - Forwarding
+
+rajk5
+
+3 Views
+
+0 Likes
+
+6 Comments
+
+2/14/2023
+
+at
+
+04:13 PM
+
+Forwarding Port 8443 through GRE Tunnel
+
+ZIA - Forwarding
+
+Omar
+
+9 Views
+
+0 Likes
+
+2 Comments
+
+10/23/2022
+
+at
+
+02:29 PM
+
+PZEN localized content
+
+ZIA - Forwarding
+
+mohammad.rummaneh
+
+3 Views
+
+0 Likes
+
+2 Comments
+
+2/18/2022
+
+at
+
+08:24 AM
+
+Premium DC in China
+
+ZIA - Forwarding
+
+Ezzzzh
+
+6 Views
+
+0 Likes
+
+6 Comments
+
+2/15/2021
+
+at
+
+11:58 PM
+
+Disney Circle + Zscaler blocking internet access
+
+ZIA - Forwarding
+
+JamesK
+
+491
+
+491 Views
+
+0 Likes
+
+5 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+PAC File Statements
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AdE8c0CQC/does-it-require-public-ip-if-using-private-vzen-to-connect","lastmod":"2024-10-22T10:28:55.000Z","id":"0D54u0000AdE8c0CQC"} -->
+## Does it require Public IP if using Private VZEN to connect
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AdE8c0CQC/does-it-require-public-ip-if-using-private-vzen-to-connect
+- Type: Q&A
+- Last activity: 2024-10-22T10:28:55.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - Forwarding
+
+selva
+
+(Partner) asked a question.
+
+October 22, 2024 at 6:20 AM
+
+Does it require Public IP if using Private VZEN to connect
+
+As per the below link, if customer wants to setup private traffic forwarding using VZEN (hosted either in OnPrem or Cloud).
+
+https://help.zscaler.com/zia/about-virtual-service-edges
+
+Does it require
+
+Public IP
+
+to configure on the Virtual Service Edge servers to connect with the Zscaler cloud?
+
+ZIA - Forwarding
+
+2 answers
+
+230 views
+
+Top Rated Answers
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+If the Private VZEN / Virtual service edge is going to deploy for internal users connects from private network doesn't public IP. The traffic needs to forward to GRE / IPsec or PAC or L2 forwarding.
+
+If your external users wants to connect from public IPs or DCs through internet then Public Ips is needed. Not recommended to such deployment with VZEN. You may go with physical private service edges.
+
+Selected as Best
+
+1 like
+
+All Answers
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+If the Private VZEN / Virtual service edge is going to deploy for internal users connects from private network doesn't public IP. The traffic needs to forward to GRE / IPsec or PAC or L2 forwarding.
+
+If your external users wants to connect from public IPs or DCs through internet then Public Ips is needed. Not recommended to such deployment with VZEN. You may go with physical private service edges.
+
+Selected as Best
+
+1 like
+
+selva
+
+(Partner)
+
+2 years ago
+
+Understood. Thanks for your reply and this helps me understand more about my requirement. Appreciate your quick support.
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+2/15/2023
+
+at
+
+10:07 PM
+
+Initial login to Azure VDI gets struck for few minutes with ZCC (Tunnel 2.0)
+
+ZIA - Forwarding
+
+rajk5
+
+3 Views
+
+0 Likes
+
+6 Comments
+
+2/14/2023
+
+at
+
+04:13 PM
+
+Forwarding Port 8443 through GRE Tunnel
+
+ZIA - Forwarding
+
+Omar
+
+9 Views
+
+0 Likes
+
+2 Comments
+
+10/23/2022
+
+at
+
+02:29 PM
+
+PZEN localized content
+
+ZIA - Forwarding
+
+mohammad.rummaneh
+
+3 Views
+
+0 Likes
+
+2 Comments
+
+2/18/2022
+
+at
+
+08:24 AM
+
+Premium DC in China
+
+ZIA - Forwarding
+
+Ezzzzh
+
+6 Views
+
+0 Likes
+
+6 Comments
+
+2/15/2021
+
+at
+
+11:58 PM
+
+Disney Circle + Zscaler blocking internet access
+
+ZIA - Forwarding
+
+JamesK
+
+492
+
+492 Views
+
+0 Likes
+
+5 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Does it require Public IP if using Private VZEN to connect
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AdZRjPCQW/chat-gpt-blocked","lastmod":"2024-11-07T06:27:19.000Z","id":"0D54u0000AdZRjPCQW"} -->
+## Chat GPT Blocked
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AdZRjPCQW/chat-gpt-blocked
+- Type: Q&A
+- Last activity: 2024-11-07T06:27:19.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - URL Filtering
+
+danosullivan
+
+(Customer) asked a question.
+
+Edited by Ben_Garrison October 22, 2024 at 6:39 PM
+
+Chat GPT Blocked
+
+Hey Guys
+
+Our users in Singapore are being blocked by chatgpt from accessing the site with the below message.. looks like chatgpt thinks zscaler is a VPN. If we disable zscaler we are able to access. I logged with support but they are saying its a cloudflare server that is causing the block!? Surely this should be on zscaler to resolve? has anyone had this happen to them?
+
+ZIA - URL Filtering
+
+6 answers
+
+3K views
+
+danosullivan
+
+(Customer)
+
+2 years ago
+
+This is the page we get
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+Have your seen any logs at zscaler end.? was its allowed or blocked? You may try to do SSL bypass as well.
+
+Ramesh Mani
+
+(Partner)
+
+2 years ago
+
+Also If Cloudflare ECH is enabled, whenever a user visits a website, intermediaries will be able to see that you are visiting a website on Cloudflare, but they will not be able to determine which one. Check if this is enabled if you dont find any logs in Zscaler .
+
+1 like
+
+manuel
+
+(Customer)
+
+2 years ago
+
+In general ChatGPT works quite well with SSL-Inspection enabled (also as Zscaler is obviously preparing prompt-scanning, see yet to be enabled switches in "Advanced Policy Settings" in "URL & Cloud App Control").
+
+So I would recommend to investigate what Ramesh proposed above and/or try exempt particular openai-domain to narrow down the issue.
+
+josip.zrnic
+
+(Partner)
+
+2 years ago
+
+Definitely review the logs for that specific user and address. Have you tested reaching that site as well and do you have any issues reaching
+
+chatgpt.com
+
+zulfadli
+
+(Partner)
+
+2 years ago
+
+Previously we encounter similar when action set to CAUTION, fixed after change to Allow
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+12/2/2022
+
+at
+
+06:35 PM
+
+SafeSearch Forces YouTube into Restricted Mode
+
+ZIA - URL Filtering
+
+Chunter
+
+5 Views
+
+0 Likes
+
+3 Comments
+
+9/29/2022
+
+at
+
+08:51 PM
+
+What takes precedence - File type control or Cloud App Control
+
+ZIA - URL Filtering
+
+cnicholas
+
+5 Views
+
+0 Likes
+
+2 Comments
+
+11/24/2021
+
+at
+
+08:22 AM
+
+How to prioritize user-defined URLs over URLs defined in the super category
+
+ZIA - URL Filtering
+
+Nyajima
+
+4 Views
+
+0 Likes
+
+4 Comments
+
+2/23/2020
+
+at
+
+11:49 AM
+
+Cloud App Control - whatsapp web
+
+ZIA - URL Filtering
+
+eli.shauly
+
+5,923
+
+5923 Views
+
+2 Likes
+
+20
+
+20 Comments
+
+10/24/2019
+
+at
+
+03:36 PM
+
+Automated way of Cleaning Known Malicious Sites
+
+ZIA - URL Filtering
+
+chsmith
+
+893
+
+893 Views
+
+0 Likes
+
+4 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Chat GPT Blocked
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AdZtI7CQK/google-chrome-does-not-work-with-zscaler","lastmod":"2024-10-31T01:38:27.000Z","id":"0D54u0000AdZtI7CQK"} -->
+## Google Chrome does not work with ZScaler.
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AdZtI7CQK/google-chrome-does-not-work-with-zscaler
+- Type: Q&A
+- Last activity: 2024-10-31T01:38:27.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - Browser Isolation
+
+mdpaula
+
+(Customer) asked a question.
+
+October 23, 2024 at 1:39 PM
+
+Google Chrome does not work with ZScaler.
+
+Hello everyone! good morning/afternoon!
+
+I am not an expert in your solutions (so I don't if i classified correctly Category and Topic...), but I am bringing this difficulty in Google Chrome here to see if there is any "how to" tip that I can forward to my security team to solve this problem, since we have several questions about problems with Chrome here in Brazil. My understanding is that security software in the context that we have implemented here is causing a lot of difficulty in the user experience, that is, we should be thinking about a security solution to help users and we end up "forcing" them to use personal equipment many times because they cannot execute things in a corporate environment.
+
+I follow this steps but not possible to solve, when I unload ZScaler everything is good.
+
+It sounds frustrating to have Zscaler working on Edge but not on Chrome. Here are some steps you can try to resolve these issues:
+
+Update Chrome
+
+: Ensure that Chrome is updated to the latest version. Sometimes, compatibility issues can be fixed with an update.
+
+Clear Cache and Cookies
+
+: Go to Chrome’s settings and clear the cache and cookies. This can often resolve navigation and performance issues.
+
+Check Proxy Settings
+
+: Make sure the proxy settings in Chrome are correctly configured and match those in Edge. Zscaler might be using different settings for each browser.
+
+Disable Extensions
+
+: Some Chrome extensions might interfere with Zscaler. Try disabling all extensions and see if the problem persists. If it resolves the issue, enable them one by one to identify the culprit.
+
+Authentication Settings
+
+: Verify that the authentication settings in Zscaler are correctly configured for Chrome. Sometimes, different browsers handle authentication differently.
+
+Reinstall Zscaler Client Connector
+
+: If none of the above steps work, try reinstalling the Zscaler Client Connector. This can fix any corrupted installation issues.
+
+Thank you!
+
+ZIA - Browser Isolation
+
+4 answers
+
+3.68K views
+
+manuel
+
+(Customer)
+
+2 years ago
+
+Hey mdpaula,
+
+what kind of traffic forwarding is in place in your company? Sound a little like PAC-File forwarding. Maybe your company only enforces PAC-files for Edge via GPOs and not for Chrome. As a starting point I would recommend to check here:
+
+https://help.zscaler.com/unified/choosing-traffic-forwarding-methods
+
+BR
+
+Manuel
+
+manuel
+
+(Customer)
+
+2 years ago
+
+Public posting your companys PAC-file link here is not a good idea at all for security reasons. I already triggered mods to remove this in your own interest.
+
+mdpaula
+
+(Customer)
+
+2 years ago
+
+Hello @Manuel Bock​  thank you for the answer! Once we don't have access as usual in Chrome by "Open your computer's proxy settings" I open the settings by inetcpl.cpl as admin account and I can able see "Use automatic configuration script" and our correct pac file "XXX" but in the chrome we have persistent disconnects...
+
+Finally, my long journey of making security software work without compromising the user experience continues, this is terrible!If I were the company's CIO I would have already removed this a long time ago, this is a huge problem and there is no how to for anything, selling a lot of complexity without the return in value!
+
+postalspin
+
+(Customer)
+
+2 years ago
+
+Hi mdpaula
+
+We are using Zscaler globally and Chrome works just as well as edge or Firefox.
+
+When you say you have presistent disconnects when using chrome what error messages do you see in the browser?
+
+Does the same behavior occur for the user when they are in the office and when working from home?
+
+It sounds like an issue with the current deployment
+
+2 likes
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+No posts to show.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Google Chrome does not work with ZScaler.
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AdrQn7CQE/zia-ms-edge-browser-issues","lastmod":"2024-11-05T21:16:08.000Z","id":"0D54u0000AdrQn7CQE"} -->
+## ZIA -  MS Edge browser issues
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AdrQn7CQE/zia-ms-edge-browser-issues
+- Type: Q&A
+- Last activity: 2024-11-05T21:16:08.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - URL Filtering
+
+Cyber trooper
+
+(Customer) asked a question.
+
+November 5, 2024 at 2:39 AM
+
+ZIA -  MS Edge browser issues
+
+We're having an issue with ZIA and MS Edge browser. Users are noticing delayed page loading in Edge when connecting to various Microsoft sites via ZIA, such as security.microsoft.com. Chrome works fine, the page loads in roughly 2 seconds, while Edge takes 29 seconds. When we disable ZIA in the client connector, Edge works fine, the page loads in roughly 2 seconds. I am new to Zscaler, so any guidance would be appreciated.
+
+ZIA - URL Filtering
+
+2 answers
+
+541 views
+
+Top Rated Answers
+
+G-Man8
+
+(Customer)
+
+2 years ago
+
+Hi ,
+
+This sounds like a QUIC related issue especially if you are running Win11.
+
+Kindly see similar topic below
+
+https://community.zscaler.com/s/question/0D54u0000AXRTC5CQP/managine-quic-v2-webview2dll-embedded-browser-functionality-not-respecting-browser-contro
+
+If you have access to ZIA portal also look at the statement below
+
+"Block/reset would be recommended as it speeds up the failover from QUIC to older versions of HTTP"
+
+Selected as Best
+
+2 likes
+
+All Answers
+
+G-Man8
+
+(Customer)
+
+2 years ago
+
+Hi ,
+
+This sounds like a QUIC related issue especially if you are running Win11.
+
+Kindly see similar topic below
+
+https://community.zscaler.com/s/question/0D54u0000AXRTC5CQP/managine-quic-v2-webview2dll-embedded-browser-functionality-not-respecting-browser-contro
+
+If you have access to ZIA portal also look at the statement below
+
+"Block/reset would be recommended as it speeds up the failover from QUIC to older versions of HTTP"
+
+Selected as Best
+
+2 likes
+
+Cyber trooper
+
+(Customer)
+
+2 years ago
+
+Thanks G!!! that took care of it.
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+12/2/2022
+
+at
+
+06:35 PM
+
+SafeSearch Forces YouTube into Restricted Mode
+
+ZIA - URL Filtering
+
+Chunter
+
+5 Views
+
+0 Likes
+
+3 Comments
+
+9/29/2022
+
+at
+
+08:51 PM
+
+What takes precedence - File type control or Cloud App Control
+
+ZIA - URL Filtering
+
+cnicholas
+
+5 Views
+
+0 Likes
+
+2 Comments
+
+11/24/2021
+
+at
+
+08:22 AM
+
+How to prioritize user-defined URLs over URLs defined in the super category
+
+ZIA - URL Filtering
+
+Nyajima
+
+4 Views
+
+0 Likes
+
+4 Comments
+
+2/23/2020
+
+at
+
+11:49 AM
+
+Cloud App Control - whatsapp web
+
+ZIA - URL Filtering
+
+eli.shauly
+
+5,916
+
+5916 Views
+
+2 Likes
+
+20
+
+20 Comments
+
+10/24/2019
+
+at
+
+03:36 PM
+
+Automated way of Cleaning Known Malicious Sites
+
+ZIA - URL Filtering
+
+chsmith
+
+888
+
+888 Views
+
+0 Likes
+
+4 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+ZIA -  MS Edge browser issues
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AdrW2HCQU/avd-getting-disconnect","lastmod":"2025-02-28T19:53:57.000Z","id":"0D54u0000AdrW2HCQU"} -->
+## AVD getting disconnect.
+
+- Source: https://community.zscaler.com/s/question/0D54u0000AdrW2HCQU/avd-getting-disconnect
+- Type: Q&A
+- Last activity: 2025-02-28T19:53:57.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - Forwarding
+
+AshwinC1
+
+(Customer) asked a question.
+
+November 5, 2024 at 7:47 AM
+
+AVD getting disconnect.
+
+Hello Everyone,
+
+Our customer deployed the virtual desktop in Azure cloud and we are using T2.0 traffic forwarding method for it.
+
+We bypassed
+
+*.wvd.microsoft.com
+
+and their ip address in APP pac and forwarding pac file. The same access we directly allowed from firewall.
+
+When users turns on their AVD and enter their credentials after that they getting banner to accept it. Once banner is accepted the it shows the loading the desktop after some time(few sec) white screen is occurring and then getting error
+
+reconnecting 1 of 5". Error enclosed.
+
+We tried all the possible ways to bypass the AVD(WVD) urls in PAC file, VPN gateway, DNS exclusion, IPv4 Exclusion but still issue is there.
+
+ZIA - Forwarding
+
+13 answers
+
+1.84K views
+
+G-Man8
+
+(Customer)
+
+2 years ago
+
+Hi,
+
+Are you using Strict Enforcement and if so have you applied the same bypasses to your Policy Token App Profile ?
+
+http://help.zscaler.com/client-connector/configuring-zscaler-client-connector-microsoft-365-cloud-pcs
+
+We dont use the double PAC, only a single PAC on App Profile using the above guidance without any issues. One additional step we've added is to configure RDP to only use TCP.
+
+Hope this helps
+
+1 like
+
+AshwinC1
+
+(Customer)
+
+2 years ago
+
+Hi,
+
+Thanks for the response.
+
+Do we really need to bypass all WVD Relay ip address in APP policy? Also i tried with one pac file but some internet application won't work.
+
+Unknown file type
+
+ServiceTags_Public_20241021
+
+3.6
+
+MB
+
+G-Man8
+
+(Customer)
+
+2 years ago
+
+It depends which Azure regions you are using, but we've added all 270 subnets to our IPV4 bypasses for both User/Policy Token App Profile.
+
+You could slim is down by only adding
+
+"id": "WindowsVirtualDesktop.<YOUR Azure Regions>"
+
+I know someone that used new 'Custom IP -based bypass' to manage the IP's from one location. We currently still have the old 350 subnets entries which required a Zscaler ticket to increase our IPV4 bypass list.
+
+I've tried in the past using a 'Custom Process-based' with no success :(
+
+1 like
+
+manuel
+
+(Customer)
+
+2 years ago
+
+Could not agree more with G-man8. We both struggled some time and finally solved it with this bypasses. Nowadays you can also try to create an IP-based application bypass in mobile portal, which makes things a lot easier.
+
+1 like
+
+AshwinC1
+
+(Customer)
+
+2 years ago
+
+Hello,
+
+I tried the application bypass but all the IP's are not taking. getting error message while saving. Cloud you please confirm how many ip we can add into application bypass?
+
+Thanks.
+
+manuel
+
+(Customer)
+
+2 years ago
+
+AFAIR there WAS a max char limitation for some environments. Please check with your TAM or Zscaler Support. In our env the max is 12288 chars.
+
+AshwinC1
+
+(Customer)
+
+2 years ago
+
+Hi @Manuel Bock​ , @Gerhard Van Staden​
+
+I created entries in application bypass and added into APP profile. Till date disconnection is not happened.
+
+This issue has been resolved in my customer zscaler environment.
+
+Thanks for your valuable inputs and support.
+
+Regards
+
+2 likes
+
+TheDeep
+
+(Customer)
+
+a year ago
+
+Hi Ashwin - Can you please share a screenshot of your Application Bypass Detail screen? I cannot get this working on my end.
+
+AshwinC1
+
+(Customer)
+
+a year ago
+
+Hi Deep,
+
+I have created custom entries in Application bypass for WVD(AVD) region wise ip address like below.
+
+TheDeep
+
+(Customer)
+
+a year ago
+
+Very helpful - Thank you for posting this. I think I am hitting the max character limitation like Manuel mentioned because I unable to paste all of the 270 IPs. I will report back.
+
+More answers
+
+10 of 13
+
+Log In to Answer
+
+Associated Tags
+
+azure-ad
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+2/15/2023
+
+at
+
+10:07 PM
+
+Initial login to Azure VDI gets struck for few minutes with ZCC (Tunnel 2.0)
+
+ZIA - Forwarding
+
+rajk5
+
+3 Views
+
+0 Likes
+
+6 Comments
+
+2/14/2023
+
+at
+
+04:13 PM
+
+Forwarding Port 8443 through GRE Tunnel
+
+ZIA - Forwarding
+
+Omar
+
+9 Views
+
+0 Likes
+
+2 Comments
+
+10/23/2022
+
+at
+
+02:29 PM
+
+PZEN localized content
+
+ZIA - Forwarding
+
+mohammad.rummaneh
+
+3 Views
+
+0 Likes
+
+2 Comments
+
+2/18/2022
+
+at
+
+08:24 AM
+
+Premium DC in China
+
+ZIA - Forwarding
+
+Ezzzzh
+
+6 Views
+
+0 Likes
+
+6 Comments
+
+2/15/2021
+
+at
+
+11:58 PM
+
+Disney Circle + Zscaler blocking internet access
+
+ZIA - Forwarding
+
+JamesK
+
+492
+
+492 Views
+
+0 Likes
+
+5 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+AVD getting disconnect.
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000Ads9AWCQY/request-to-eliminate-forgigate-virtual-firewall-in-azure","lastmod":"2024-11-07T12:15:25.000Z","id":"0D54u0000Ads9AWCQY"} -->
+## Request to eliminate ForgiGate Virtual Firewall in Azure
+
+- Source: https://community.zscaler.com/s/question/0D54u0000Ads9AWCQY/request-to-eliminate-forgigate-virtual-firewall-in-azure
+- Type: Q&A
+- Last activity: 2024-11-07T12:15:25.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZWS
+
+allenb090
+
+(Customer) asked a question.
+
+November 6, 2024 at 9:57 AM
+
+Request to eliminate ForgiGate Virtual Firewall in Azure
+
+We want to eliminate the existing deployed FortiGate Virtual Firewall in Azure and want to leverage Zscaler to take it's place and ensure all of our public websites on IIS servers are able to function correctly. Can someone guide me on how to make this possible as with some detailed info.
+
+FYI: We already have deployed ZPA which gives us VPN access to the resources.
+
+ZWS
+
+5 answers
+
+221 views
+
+manuel
+
+(Customer)
+
+2 years ago
+
+Hello allenb090,
+
+that won't work. Zscaler does not provide this feature, at least not for websites which should be public available and easily accessible (see also Zscalers "Browser Access"-feature). To replace your FortiGate you will need to leverage Azure Services like AppGw with WAF or Azure Firewall.
+
+BR
+
+Manuel
+
+allenb090
+
+(Customer)
+
+2 years ago
+
+Hi Manuel,
+
+So there’s absolutely no way to protect the Azure Infra with Zscaler or by any of it’s products?
+
+manuel
+
+(Customer)
+
+2 years ago
+
+It depends how you see "protect Azure Infra". You CAN use Zscaler (e.g. ZPA) to leverage secure access to Azure Services without the need to make your Azure Services visible for the public internet for your internal company employees, assets and ressources. But if you want to protect e.g. your public accessible company website hosted on an Azure VM for lets say OWASP10 vulnerabilities there is no Zscaler product to archieve this - at least none I am aware of.
+
+allenb090
+
+(Customer)
+
+2 years ago
+
+How about the Zscaler Cloud Connector?
+
+manuel
+
+(Customer)
+
+2 years ago
+
+No. Please also check Zscalers help and kb:
+
+Cloud Connectors are virtual machines (VMs) that
+
+simplify traffic forwarding to Zscaler services
+
+. The Cloud Connector also secures s
+
+erver access to the internet
+
+and provides direct connectivity to the Zscaler cloud, providing apps with highly secure and simplified access
+
+to the internet
+
+https://help.zscaler.com/unified/about-cloud-connectors
+
+Log In to Answer
+
+Associated Tags
+
+azure
+
+best-practice
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+No posts to show.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Request to eliminate ForgiGate Virtual Firewall in Azure
+<!-- /ZS-POST -->
 
 ---
 
@@ -5507,19 +8648,19 @@ How to find AIP/MIP/Pureview Sensitivity Label of file
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000RKAwd0AH/zscalers-one-click-for-microsoft-365","lastmod":"2025-06-27T00:31:47.000Z","id":"0D5PJ00000RKAwd0AH"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000RKAwd0AH/zscalers-one-click-for-microsoft-365","lastmod":"2026-10-30T19:58:43.000Z","id":"0D5PJ00000RKAwd0AH"} -->
 ## Zscaler's One Click for Microsoft 365
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000RKAwd0AH/zscalers-one-click-for-microsoft-365
 - Type: Q&A
-- Last activity: 2025-06-27T00:31:47.000Z
+- Last activity: 2026-10-30T19:58:43.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZIA - Cloud Firewall
 
 siddhartha.aggarwal
 
-(Employee) asked a question.
+(Employee) asked a question
 
 Edited June 27, 2025 at 12:31 AM
 
@@ -5625,53 +8766,31 @@ Zscaler and Microsoft partnership
 
 ZIA - Cloud Firewall
 
-3 answers
-
-3.35K views
-
-User16740286988473709053
-
-Anamika_R
-
-, and
-
-3 others
-
-like this.
-
 Maarten van den Bogaard
 
 (Partner)
 
-2 years ago
+1y ago
 
 Thank you for this clear and informative overview.
-
-1 like
 
 Ramesh Mani
 
 (Partner)
 
-2 years ago
+1y ago
 
 Thanks for this detailed information.
-
-1 like
 
 Danielo
 
 (Partner)
 
-2 years ago
+1y ago
 
 This is an excellent article @Siddhartha Aggarwal​
 
 Many thanks for sharing this.
-
-1 like
-
-Log In to Answer
 
 Associated Tags
 
@@ -5699,9 +8818,9 @@ ZIA - Cloud Firewall
 
 ram75
 
-1,193
+1,293
 
-1193 Views
+1293 Views
 
 0 Likes
 
@@ -5719,9 +8838,9 @@ ZIA - Cloud Firewall
 
 Sec_def_Def_sec
 
-1,833
+1,956
 
-1833 Views
+1956 Views
 
 1 Like
 
@@ -22310,19 +25429,19 @@ E911 and zScaler
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000cEWWN0A4/zdta-exam-prep-help-needed","lastmod":"2026-09-18T02:01:05.000Z","id":"0D5PJ00000cEWWN0A4"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000cEWWN0A4/zdta-exam-prep-help-needed","lastmod":"2026-12-15T04:00:24.000Z","id":"0D5PJ00000cEWWN0A4"} -->
 ## ZDTA Exam Prep - Help Needed
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000cEWWN0A4/zdta-exam-prep-help-needed
 - Type: Q&A
-- Last activity: 2026-09-18T02:01:05.000Z
+- Last activity: 2026-12-15T04:00:24.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Certification
 
 stephanieculver
 
-(Customer) asked a question.
+(Prospect) asked a question
 
 August 1, 2025 at 5:04 AM
 
@@ -22350,15 +25469,11 @@ I’m serious about preparing effectively, so any guidance, whether it’s about
 
 Certification
 
-2 answers
-
-1.2K views
-
 Ramesh Mani
 
 (Partner)
 
-a year ago
+1y ago
 
 You will have a blueprint for ZTDA certification when you enroll it. That will help you to see the exact quantification for each topic within Zscaler ZTDA Syllabus
 
@@ -22366,13 +25481,9 @@ Jerry P. Gurrea
 
 (Customer)
 
-9 months ago
+1y ago
 
 I passed it last year and eLearning help me a lot. Answer all those quizzes until you are 100% confident. Doing the eLabs is a good memory retaining tool but best of all is your access to ZPA, ZIA and ZDX and understanding how all components work.
-
-1 like
-
-Log In to Answer
 
 Associated Tags
 
@@ -22400,9 +25511,9 @@ Certification
 
 User16739629112679781823
 
-1,247
+1,446
 
-1247 Views
+1446 Views
 
 0 Likes
 
@@ -24751,45 +27862,41 @@ WeTransfer not blocked with the cloud app
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000e4WrF0AU/dlp-in-zscaler","lastmod":"2025-09-04T12:02:28.000Z","id":"0D5PJ00000e4WrF0AU"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000e4WrF0AU/dlp-in-zscaler","lastmod":"2026-12-09T11:44:17.000Z","id":"0D5PJ00000e4WrF0AU"} -->
 ## DLP in ZScaler
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000e4WrF0AU/dlp-in-zscaler
 - Type: Q&A
-- Last activity: 2025-09-04T12:02:28.000Z
+- Last activity: 2026-12-09T11:44:17.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Data Classification
 
 TheEnd
 
-(Customer) asked a question.
+(Customer) asked a question
 
-September 2, 2025 at 10:34 PM
+Edited September 4, 2025 at 12:02 PM
 
 DLP in ZScaler
 
-In working with ZScaler, when we set a DLP policy we get the words for that DLP policy but not the tags, etc we're looking for. Has anyone else had this issue, and if so, how did you fix it?
+In working with ZScaler, when we set a DLP policy we get the words for that DLP policy but not the tags, etc we're looking for.  Has anyone else had this issue, and if so, how did you fix it?
 
 Data Classification
-
-3 answers
-
-404 views
 
 Maarten van den Bogaard
 
 (Partner)
 
-10 months ago
+1y ago
 
 Hi there! Zscaler DLP may detect content but not metadata like tags or labels unless properly integrated. If for example you're referring to Microsoft Information Protection labels, could you clarify whether those are the "tags" you're expecting? That may help narrow down the fix.
 
 TheEnd
 
-(Customer)
+(Partner)
 
-10 months ago
+1y ago
 
 Hi Maarten, to begin, we in IT will have to add these labels to any Controlled Information we're looking to have a DLP policy on. Is there a best policy for this? Meaning, does ZScaler perform with one label better over another? I remember with working from Sophos this was the case.
 
@@ -24799,7 +27906,7 @@ Maarten van den Bogaard
 
 (Partner)
 
-10 months ago
+1y ago
 
 In my experience Zscaler works flawlessly with MIP labels if your integration and DLP policy is setup correctly. Once you have MIP integrated with Zscaler you can import labels used on your sensitive data and create DLP Dictionaries with them to use in your DLP Engines, which you can then create a policy with. Keep in mind that SSL inspection must be performed on your traffic for this to work.
 
@@ -24812,8 +27919,6 @@ With Zscaler Client Connector you can also extend DLP to the endpoint, more info
 About Endpoint Data Loss Prevention | Zscaler
 
 I hope this answers your question. If so please mark the answer as best, thank you.
-
-Log In to Answer
 
 Associated Tags
 
@@ -28851,19 +31956,19 @@ SSL Inspection / short-lived issuing CA
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000m6Pt20AE/browser-extension-block","lastmod":"2025-12-17T14:33:35.000Z","id":"0D5PJ00000m6Pt20AE"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000m6Pt20AE/browser-extension-block","lastmod":"2026-12-07T01:25:32.000Z","id":"0D5PJ00000m6Pt20AE"} -->
 ## Browser Extension Block
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000m6Pt20AE/browser-extension-block
 - Type: Q&A
-- Last activity: 2025-12-17T14:33:35.000Z
+- Last activity: 2026-12-07T01:25:32.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZIA - Browser Isolation
 
 gayatri.debnath
 
-(Partner) asked a question.
+(Partner) asked a question
 
 December 17, 2025 at 2:33 PM
 
@@ -28876,10 +31981,6 @@ I am aware of being able to block specific file types or vpn domains , so that t
 However is there a way to straight up block browser extensions itself?
 
 ZIA - Browser Isolation
-
-153 views
-
-Log In to Answer
 
 Associated Tags
 
@@ -30296,21 +33397,21 @@ GRE and tunnel version
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000og1y00AA/using-firewall-rules-without-affecting-browser-web-traffic","lastmod":"2026-02-05T15:01:02.000Z","id":"0D5PJ00000og1y00AA"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000og1y00AA/using-firewall-rules-without-affecting-browser-web-traffic","lastmod":"2026-12-01T01:07:10.000Z","id":"0D5PJ00000og1y00AA"} -->
 ## Using Firewall Rules Without Affecting Browser Web Traffic
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000og1y00AA/using-firewall-rules-without-affecting-browser-web-traffic
 - Type: Q&A
-- Last activity: 2026-02-05T15:01:02.000Z
+- Last activity: 2026-12-01T01:07:10.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZIA - Cloud Firewall
 
 JeremyPPC
 
-(Customer) asked a question.
+(Customer) asked a question
 
-Edited by Naman February 4, 2026 at 4:22 AM
+Edited December 1, 2026 at 1:07 AM
 
 Using Firewall Rules Without Affecting Browser Web Traffic
 
@@ -30356,9 +33457,41 @@ Thanks!
 
 ZIA - Cloud Firewall
 
-268 views
+Pablo Guzman
 
-Log In to Answer
+(Employee)
+
+5 days ago
+
+*Yes—your observation about ports 80/443 is correct.* However, forwarding browser traffic to the listening proxy does *not* automatically exempt it from Firewall Control.
+
+What the two settings do
+
+•*Redirect Web Traffic to Zscaler Client Connector Listening Proxy* automatically redirects included *TCP 80/443* traffic to the local listener. It does not automatically redirect TCP 8080.
+
+•*Use Z-Tunnel 2.0 for Proxied Web Traffic* controls how traffic _already received by the listener_ is tunneled onward; it does not expand the interception ports.
+
+Your Forwarding Profile PAC approach is therefore valid for sending *proxy-aware browser HTTP/HTTPS traffic on nonstandard ports* to 127.0.0.1:9000. It does not make the proxy-unaware application honor the PAC; that application's traffic still needs Z-Tunnel 2.0 capture.
+
+Recommended configuration
+
+*Separate web from non-web traffic—not simply browsers from other applications.* Firewall rules can also apply to web traffic, and a matching firewall block takes precedence over a web-policy allow.
+
+•*Keep TCP 8080 included in Z-Tunnel 2.0* for the proxy-unaware application. Scope its firewall allow rule to the required destinations, users, and service rather than broadly allowing port 8080 everywhere.
+
+•*Keep both listening-proxy options enabled* for standard web traffic; this is Zscaler’s documented recommendation.
+
+•*For browser HTTP/HTTPS on nonstandard ports*, retain a targeted Forwarding Profile PAC rule sending those requests to the local listener. Avoid interpreting this as a way to proxy arbitrary non-web protocols.
+
+•*Ensure the firewall permits the intended web traffic.* Sending a request through the proxy is not, by itself, a firewall bypass.
+
+Alternatives to a client-side PAC
+
+•*Known custom web ports:* configure a custom network service under *Advanced Settings → Services Forwarded to HTTP Web Proxy*, selecting HTTP Services or HTTPS Services as appropriate.
+
+•*Dynamic/non-defined web ports:* with *Advanced Firewall*, consider *Auto Proxy Forwarding for Non-Defined Ports*. This requires an Allow rule using HTTP/HTTPS as Network Application conditions; it cannot rescue traffic already blocked by an earlier rule.
+
+This is the key distinction: *URL Filtering controls permitted web requests; it does not override a firewall deny.*
 
 Associated Tags
 
@@ -30386,9 +33519,9 @@ ZIA - Cloud Firewall
 
 ram75
 
-1,190
+1,375
 
-1190 Views
+1375 Views
 
 0 Likes
 
@@ -30406,9 +33539,9 @@ ZIA - Cloud Firewall
 
 Sec_def_Def_sec
 
-1,818
+2,035
 
-1818 Views
+2035 Views
 
 1 Like
 
@@ -30945,21 +34078,21 @@ Understanding workflows in Zscaler Workflow Automation
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000otE8v0AE/remove-proxy-server-config","lastmod":"2026-02-25T09:27:40.000Z","id":"0D5PJ00000otE8v0AE"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000otE8v0AE/remove-proxy-server-config","lastmod":"2026-12-01T01:05:14.000Z","id":"0D5PJ00000otE8v0AE"} -->
 ## Remove Proxy server config
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000otE8v0AE/remove-proxy-server-config
 - Type: Q&A
-- Last activity: 2026-02-25T09:27:40.000Z
+- Last activity: 2026-12-01T01:05:14.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZIA - Posture
 
 GilderJ
 
-(Customer) asked a question.
+(Customer) asked a question
 
-February 6, 2026 at 11:10 AM
+Edited February 9, 2026 at 7:29 AM
 
 Remove Proxy server config
 
@@ -30968,14 +34101,6 @@ Hey,
 we are in the process of moving to ZIA from an on-premise Cisco WSA, we configure the users proxy server via GPO I was wondering if there was a way ZCC could remove that proxy server config without messing with our group policy?
 
 ZIA - Posture
-
-297 views
-
-Saffiiqq
-
-likes this.
-
-Log In to Answer
 
 Associated Tags
 
@@ -31003,9 +34128,9 @@ ZIA - Posture
 
 Diode
 
-1,609
+1,939
 
-1609 Views
+1939 Views
 
 0 Likes
 
@@ -34784,27 +37909,27 @@ private ip 192.168.1.67 is intercepted by zscaler . is there anyway to bypass it
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000w0I2f0AE/gemini-and-other-ai-apps-no-ssl-decryption","lastmod":"2026-06-18T15:13:29.000Z","id":"0D5PJ00000w0I2f0AE"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000w0I2f0AE/gemini-and-other-ai-apps-no-ssl-decryption","lastmod":"2026-10-18T16:12:47.000Z","id":"0D5PJ00000w0I2f0AE"} -->
 ## Gemini and other AI apps - No SSL Decryption
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000w0I2f0AE/gemini-and-other-ai-apps-no-ssl-decryption
 - Type: Q&A
-- Last activity: 2026-06-18T15:13:29.000Z
+- Last activity: 2026-10-18T16:12:47.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZIA - SSL Inspection
 
 skywalker
 
-(Partner) asked a question.
+(Partner) asked a question
 
-June 5, 2026 at 4:48 PM
+Edited June 18, 2026 at 3:13 PM
 
 Gemini and other AI apps - No SSL Decryption
 
 Hello , I have ZCC tunnel 2.0 and my top SSL rule is to have all AI apps Gemini , claude , etc to be inspected . I also have top firewall rule to block QUIC for everybody .
 
-WHat i am seeing is when i browse gemini ,ssl inspection works intermittently . when i enter my google creds to login to my gemini account , and then if i ask some question to LLM , and then if i check the certificate it shows Google's own cert and not Zscaler
+WHat i am seeing is when i browse gemini ,ssl inspection works intermittently . when i enter my google creds to login to my gemini account , and then if i ask some question to LLM  , and then if i check the certificate it shows Google's own cert and not Zscaler
 
 Same with claude and chatgpt . The goal here is not to see what is being asked to LLM to make some broader strict controls . but SSL decryption being intermittent in this case is the problem.
 
@@ -34814,21 +37939,13 @@ Any idea what is causing this ?
 
 ZIA - SSL Inspection
 
-1 answer
-
-386 views
-
 Ramesh M
 
 (Employee)
 
-a month ago
+3 months ago
 
 You would need to work with support team and understand if this is failing when traffic goes to  specific instance or all the instances. Try with another browser and try disable QUIC in browser level.
-
-1 like
-
-Log In to Answer
 
 Associated Tags
 
@@ -34892,9 +38009,9 @@ ZIA - SSL Inspection
 
 citrus3118
 
-309
+358
 
-309 Views
+358 Views
 
 0 Likes
 
@@ -34912,9 +38029,9 @@ ZIA - SSL Inspection
 
 User16182582818315999266
 
-566
+626
 
-566 Views
+626 Views
 
 0 Likes
 
@@ -34932,9 +38049,9 @@ ZIA - SSL Inspection
 
 JM
 
-415
+479
 
-415 Views
+479 Views
 
 0 Likes
 
@@ -37727,19 +40844,19 @@ Tenant restriction for Chatgpt
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000012mlKm0AI/zia-activation","lastmod":"2026-09-17T05:28:23.000Z","id":"0D5PJ000012mlKm0AI"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000012mlKm0AI/zia-activation","lastmod":"2026-10-06T21:00:28.000Z","id":"0D5PJ000012mlKm0AI"} -->
 ## ZIA Activation
 
 - Source: https://community.zscaler.com/s/question/0D5PJ000012mlKm0AI/zia-activation
 - Type: Q&A
-- Last activity: 2026-09-17T05:28:23.000Z
+- Last activity: 2026-10-06T21:00:28.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 mitesh.nandu
 
-(Partner) asked a question.
+(Partner) asked a question
 
-6h ago
+September 17, 2026 at 5:28 AM
 
 ZIA Activation
 
@@ -37750,10 +40867,6 @@ Customer is already using ZPA past one year, now they have gone with ZIA & DLP s
 As per the zscaler architecture ZCC default authnetication happens via ZIA & its automatically authnetication happens on ZPA.
 
 If we enable ZIA services in the tenant what issues we will face & how to mitigate the downtime?
-
-13 views
-
-Log In to Answer
 
 Associated Tags
 
@@ -37779,9 +40892,9 @@ Misspelled  "Zscaler" Footer in Communication Emails
 
 ozanogur
 
-247
+269
 
-247 Views
+269 Views
 
 3 Likes
 
@@ -37797,9 +40910,9 @@ Direct certain countries to different SE for a URL
 
 danbro185
 
-531
+557
 
-531 Views
+557 Views
 
 1 Like
 
@@ -37860,21 +40973,21 @@ ZIA Activation
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ0000136P250AE/traffic-going-to-port-9480-is-now-ssl-inspected-why","lastmod":"2026-09-22T17:11:47.000Z","id":"0D5PJ0000136P250AE"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ0000136P250AE/traffic-going-to-port-9480-is-now-ssl-inspected-why","lastmod":"2026-10-06T07:08:23.000Z","id":"0D5PJ0000136P250AE"} -->
 ## Traffic going to Port 9480 is now SSL inspected - why?
 
 - Source: https://community.zscaler.com/s/question/0D5PJ0000136P250AE/traffic-going-to-port-9480-is-now-ssl-inspected-why
 - Type: Q&A
-- Last activity: 2026-09-22T17:11:47.000Z
+- Last activity: 2026-10-06T07:08:23.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZIA - SSL Inspection
 
 User15799282573041325541
 
-(Customer) asked a question.
+(Customer) asked a question
 
-22h ago
+Edited October 6, 2026 at 7:08 AM
 
 Traffic going to Port 9480 is now SSL inspected - why?
 
@@ -37882,11 +40995,11 @@ Dear forum,
 
 in the past we used to route traffic for some devices to the proxy "gateway.zscaler.net:9480" - mostly for server traffic.
 
-Not only was no user authentication needed for this traffic but also SSL inspection was disabled.
+Not only was no  user authentication needed  for this traffic but also SSL inspection was disabled.
 
 A short while ago we noticed, that SSL inspection was suddenly on for this traffic.
 
-Is it only me that sees this behavior?
+Is it only me  that sees this behavior?
 
 We recently started with ZPA - is this maybe the cause for the SSL inspection on Port 9480?
 
@@ -37896,9 +41009,41 @@ Volker
 
 ZIA - SSL Inspection
 
-20 views
+mmckinley4810
 
-Log In to Answer
+(Employee)
+
+4 days ago
+
+Volker,
+
+The address gateway.zscaler.net:9480 is a specific proxy port that can be used to direct traffic from Zscaler Internet Access (ZIA) to ZPA for inspection and policy enforcement. Before you enabled ZPA, this traffic was likely being handled by ZIA in a way that bypassed SSL inspection. However, with ZPA now active, the traffic is being redirected for deeper inspection within the ZPA service.
+
+In short, the traffic flow has changed:
+
+Before ZPA: Your server traffic went to gateway.zscaler.net:9480 and was likely subject to a ZIA policy that had SSL inspection disabled for that port. After ZPA: The traffic is now being funneled from ZIA to ZPA through that same port, and ZPA is applying its own, more stringent, security policies which include SSL inspection.
+
+To manage this, you will need to review your ZPA security policies and adjust them to handle this server traffic according to your organization's requirements. You may need to create a specific policy to exempt this traffic from SSL inspection.
+
+Our help website is very useful for finding information related to security exceptions. Long story short, you were correct. The implementation of ZPA was likely the culprit.
+
+Let us know if this helps. If not, we can dig deeper and retool the answer if necessary. I hope all's well, and thanks for using Community.
+
+-Matt
+
+User15799282573041325541
+
+(Customer)
+
+4 days ago
+
+Hi Matt,
+
+thank you very much for your explanation - now I do understand what happened,
+
+I think we will find a way now on our own, thanks again.
+
+Best regards, Volker
 
 Associated Tags
 
@@ -37962,9 +41107,9 @@ ZIA - SSL Inspection
 
 citrus3118
 
-325
+358
 
-325 Views
+358 Views
 
 0 Likes
 
@@ -37982,9 +41127,9 @@ ZIA - SSL Inspection
 
 User16182582818315999266
 
-600
+626
 
-600 Views
+626 Views
 
 0 Likes
 
@@ -38002,9 +41147,9 @@ ZIA - SSL Inspection
 
 JM
 
-447
+480
 
-447 Views
+480 Views
 
 0 Likes
 
@@ -38252,4 +41397,1195 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 Group on Entra id doesn't appear on Zscaler ZIA
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ0000143Rk90AE/ipsec-tunnel-mob6-issue","lastmod":"2026-10-10T01:57:47.000Z","id":"0D5PJ0000143Rk90AE"} -->
+## Ipsec Tunnel MOB6 Issue
+
+- Source: https://community.zscaler.com/s/question/0D5PJ0000143Rk90AE/ipsec-tunnel-mob6-issue
+- Type: Q&A
+- Last activity: 2026-10-10T01:57:47.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - Forwarding
+
+Naushad
+
+(Partner) asked a question
+
+October 8, 2026 at 8:24 AM
+
+Ipsec Tunnel MOB6 Issue
+
+Hi Team,
+
+We are observing intermittent IPsec tunnel drops due to Dead Peer Detection (DPD) timeouts for one of our customers.
+
+Upon initial troubleshooting:
+
+Zscaler Support
+
+states there are no issues or packet drops identified on their edge infrastructure.
+
+Palo Alto Support
+
+indicates that the firewall is sending DPD probes, but is not receiving DPD acknowledgments/responses back from the Zscaler phase-2 endpoint.
+
+A similar issue occurred approximately two years ago with another customer, making it unclear whether the root cause lies within Zscaler’s IPsec processing or Palo Alto’s DPD handling. Has anyone encountered a similar issue between Palo Alto and Zscaler, and how was it resolved?
+
+ZIA - Forwarding
+
+Associated Tags
+
+accesspolicy
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+2/15/2023
+
+at
+
+10:07 PM
+
+Initial login to Azure VDI gets struck for few minutes with ZCC (Tunnel 2.0)
+
+ZIA - Forwarding
+
+rajk5
+
+3 Views
+
+0 Likes
+
+6 Comments
+
+2/14/2023
+
+at
+
+04:13 PM
+
+Forwarding Port 8443 through GRE Tunnel
+
+ZIA - Forwarding
+
+Omar
+
+9 Views
+
+0 Likes
+
+2 Comments
+
+10/23/2022
+
+at
+
+02:29 PM
+
+PZEN localized content
+
+ZIA - Forwarding
+
+mohammad.rummaneh
+
+3 Views
+
+0 Likes
+
+2 Comments
+
+2/18/2022
+
+at
+
+08:24 AM
+
+Premium DC in China
+
+ZIA - Forwarding
+
+Ezzzzh
+
+6 Views
+
+0 Likes
+
+6 Comments
+
+2/15/2021
+
+at
+
+11:58 PM
+
+Disney Circle + Zscaler blocking internet access
+
+ZIA - Forwarding
+
+JamesK
+
+566
+
+566 Views
+
+0 Likes
+
+5 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Ipsec Tunnel MOB6 Issue
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000014HqM20AK/zscaler-ipsec-tunnels-limit-of-400-mbps-for-each-public-source-ip-address","lastmod":"2026-10-23T17:43:34.000Z","id":"0D5PJ000014HqM20AK"} -->
+## Zscaler IPSec tunnels  limit of 400 Mbps for each public source IP address
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000014HqM20AK/zscaler-ipsec-tunnels-limit-of-400-mbps-for-each-public-source-ip-address
+- Type: Q&A
+- Last activity: 2026-10-23T17:43:34.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+zscaler_cisco
+
+(Prospect) asked a question
+
+12h ago
+
+Zscaler IPSec tunnels  limit of 400 Mbps for each public source IP address
+
+According Zsclaer own documentation - Zscaler IPSec tunnels support a limit of 400 Mbps for each public source IP address -
+
+https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel
+
+I have a single Site-to-Site VPN tunnel between my Cisco IOS router and Zscaler, I am able to push 600Mbps in this tunnel.  How is it possible when Zscaler own documentation stated that the limitation is only 400Mbps?
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+10/17/2024
+
+at
+
+06:58 AM
+
+Misspelled  "Zscaler" Footer in Communication Emails
+
+ozanogur
+
+282
+
+282 Views
+
+3 Likes
+
+1 Comment
+
+1/28/2025
+
+at
+
+09:23 AM
+
+Direct certain countries to different SE for a URL
+
+danbro185
+
+569
+
+569 Views
+
+1 Like
+
+5 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Zscaler IPSec tunnels  limit of 400 Mbps for each public source IP address
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000014vTQn0AM/zia-shows-no-scopes-available-on-my-oneapi-api-client-in-zidentity","lastmod":"2026-10-21T16:42:13.000Z","id":"0D5PJ000014vTQn0AM"} -->
+## ZIA shows “No scopes available” on my OneAPI API client in ZiDentity
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000014vTQn0AM/zia-shows-no-scopes-available-on-my-oneapi-api-client-in-zidentity
+- Type: Q&A
+- Last activity: 2026-10-21T16:42:13.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+skywalker
+
+(Partner) asked a question
+
+5h ago
+
+ZIA shows “No scopes available” on my OneAPI API client in ZiDentity
+
+Hi all,
+
+I’m using the Zscaler MCP Server with OneAPI in my lab. ZPA worked fine, but every ZIA call failed with “Error executing tool”. The cause turned out to be on the Zscaler side, not the MCP server: the ZIA entry on my API client in ZIdentity said
+
+“No scopes available”
+
+. Sharing the fix since the message doesn’t really tell you what to do.
+
+How OneAPI permissions work
+
+A OneAPI API client gets a role per product. When you open the client in ZIdentity (Administration → API → OneAPI → API Clients → Edit API Client), you see each linked service, for example ZIA, ZPA, ZDX, ZCC and Cloud Connector, with the roles you can choose for it.
+
+The key point: those roles aren’t created in ZIdentity. The panel itself notes that the scopes are auto-populated and map to roles in the individual Zscaler services. ZPA already had API roles such as “API Full Access” and “API Read Only Access”, so it showed choices straight away. ZIA had no API role yet, so there was nothing for ZIdentity to offer.
+
+The symptom
+
+ZPA questions returned real data.
+
+Every ZIA question failed.
+
+The API client in ZIdentity showed “No scopes available” under the ZIA entry.
+
+If the ZIA entry is missing entirely (rather than showing “No scopes available”), that’s a different issue: your ZIA tenant isn’t linked to that ZIdentity. Check Linked Services in ZIdentity, or ask support.
+
+The fix
+
+Create an API role in ZIA.
+
+In the ZIA Admin Portal, go to Administration → Role Management and add an
+
+API role
+
+(not a normal admin role). I gave it a clear name and only the access I needed.
+
+Activate.
+
+ZIA changes are staged until you activate them, and the new role won’t show up elsewhere until you do.
+
+Assign it in ZIdentity.
+
+Reopen the API client. Under ZIA, the new role now appears as a scope. Select it and save. If it doesn’t show yet, give it a few minutes and refresh.
+
+Check the other products while you’re there.
+
+Every product you want to use needs a role selected, including ZDX. For ZPA, consider “API Read Only Access” instead of “Full Access” if you only need to read.
+
+Get a fresh token.
+
+Restart your MCP client (or whatever integration you use) so it requests a new token that includes the new role.
+
+After that, ZIA calls worked straight away.
+
+Why it’s worth getting this right
+
+The role on the API client is the real ceiling on what any OneAPI integration can do. Whatever an integration or an AI agent tries, the Zscaler API only allows what that role permits. So a read-only role is a solid safety net, even if a tool’s own settings are misconfigured.
+
+My question:
+
+What permissions are you giving your ZIA API roles for integrations like this? I kept mine fairly broad in the lab to get things working, but for real tenants I’d like a minimal read-only set. Is there a recommended baseline, or are people building it up area by area (policies, locations, URL categories and so on)?
+
+Thanks!
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+10/17/2024
+
+at
+
+06:58 AM
+
+Misspelled  "Zscaler" Footer in Communication Emails
+
+ozanogur
+
+287
+
+287 Views
+
+3 Likes
+
+1 Comment
+
+1/28/2025
+
+at
+
+09:23 AM
+
+Direct certain countries to different SE for a URL
+
+danbro185
+
+577
+
+577 Views
+
+1 Like
+
+5 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+ZIA shows “No scopes available” on my OneAPI API client in ZiDentity
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000016ZGhE0AW/google-ai-mode-uploadonly-block","lastmod":"2026-12-02T18:40:09.000Z","id":"0D5PJ000016ZGhE0AW"} -->
+## Google AI Mode Upload-Only Block
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000016ZGhE0AW/google-ai-mode-uploadonly-block
+- Type: Q&A
+- Last activity: 2026-12-02T18:40:09.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - CASB
+
+hansa.sethi199907
+
+(Partner) asked a question
+
+Edited December 2, 2026 at 6:40 PM
+
+Google AI Mode Upload-Only Block
+
+We are currently looking into means to apply upload block restrictions to Google AI Mode at a customer environment (not Gemini), instead of implementing an all-or-nothing block on the application. Upload policies are not applying correctly as of now. Upon research, sources mention that blocking the link
+
+lensfrontend-pa.clients6.google.com/v1/crupload
+
+via URL filtering can restrict uploads.
+
+Has anyone implemented this solution successfully as of now and can confirm, or completed this use case through other means?
+
+ZIA - CASB
+
+Chris Henson
+
+(Employee)
+
+3 days ago
+
+Hi  Hansa -  I may have something you can look at + course of action. You may be able to achieve this by blocking the specific upload-related URL
+
+lensfrontend-pa.clients6.google.com/v1/crupload
+
+through URL filtering, rather than fully blocking Google AI Mode.
+
+Since upload policies do not appear to be applying correctly at this time, this would be a reasonable workaround to test. We would recommend confirming: that requests to this exact URL are visible in the logs,
+
+that SSL inspection is enabled so the URL can be matched consistently, that blocking this path prevents uploads without disrupting the rest of the Google AI Mode experience.
+
+Re: if we have seen this before....  our official support channels would know best. if you have not already done so, we would also recommend opening an informational-only case with Zscaler Support so they can confirm current product behavior, in your tenant, plus supported policy controls, and whether there is an officially recommended approach for Google AI Mode upload-only blocking. I hope this helps some!
+
+with gratitude,
+
+Chris
+
+Associated Tags
+
+accesspolicy
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+4/6/2025
+
+at
+
+05:57 PM
+
+Cloud App Control - Google Drive subactions
+
+ZIA - CASB
+
+Danielo
+
+704
+
+704 Views
+
+0 Likes
+
+7 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Google AI Mode Upload-Only Block
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000016ZR1Q0AW/ms-copilot-implementing-tenant-restriction","lastmod":"2026-12-07T01:40:56.000Z","id":"0D5PJ000016ZR1Q0AW"} -->
+## MS Copilot - Implementing Tenant Restriction
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000016ZR1Q0AW/ms-copilot-implementing-tenant-restriction
+- Type: Q&A
+- Last activity: 2026-12-07T01:40:56.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - CASB
+
+hansa.sethi199907
+
+(Partner) asked a question
+
+Edited November 18, 2026 at 3:39 PM
+
+MS Copilot - Implementing Tenant Restriction
+
+We need to implement tenant/domain-based controls in a customer environment specifically for Copilot. While we are able to apply tenant restrictions at other required apps (such as OneDrive), we are unable to do the same for Copilot.
+
+We have looked into injecting the header sec-Restrict-Tenant-Access-Policy as per the following documentation:
+
+https://learn.microsoft.com/en-us/entra/external-id/tenant-restrictions-v2
+
+, however as per our understanding, this applies restrictions on the entire O365 environment. Our requirements are strictly confined to Copilot.
+
+Are there any other means in order to accomplish this use case?
+
+ZIA - CASB
+
+Associated Tags
+
+accesspolicy
+
+casb
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+4/6/2025
+
+at
+
+05:57 PM
+
+Cloud App Control - Google Drive subactions
+
+ZIA - CASB
+
+Danielo
+
+701
+
+701 Views
+
+0 Likes
+
+7 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+MS Copilot - Implementing Tenant Restriction
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017jp6q0AA/ssm-agent-in-aws","lastmod":"2026-12-08T00:44:57.000Z","id":"0D5PJ000017jp6q0AA"} -->
+## SSM Agent in AWS
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000017jp6q0AA/ssm-agent-in-aws
+- Type: Q&A
+- Last activity: 2026-12-08T00:44:57.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - Forwarding
+
+zerotrustwarrior
+
+(Customer) asked a question
+
+December 8, 2026 at 12:44 AM
+
+SSM Agent in AWS
+
+Hi,
+
+There are various ssm, ec2messages, ssmmessages endpoints in AWS which are used by the ssm agents on the ec2 of it to be registered with the service.
+
+While I cannot find any evidence from Zscaler or AWS that these endpoints require some sort of bypass from Zscaler, how would i verify such endpoints can still be ssl inspected by ZIA?
+
+ZIA - Forwarding
+
+Associated Tags
+
+aws
+
+ssl
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+2/15/2023
+
+at
+
+10:07 PM
+
+Initial login to Azure VDI gets struck for few minutes with ZCC (Tunnel 2.0)
+
+ZIA - Forwarding
+
+rajk5
+
+3 Views
+
+0 Likes
+
+6 Comments
+
+2/14/2023
+
+at
+
+04:13 PM
+
+Forwarding Port 8443 through GRE Tunnel
+
+ZIA - Forwarding
+
+Omar
+
+9 Views
+
+0 Likes
+
+2 Comments
+
+10/23/2022
+
+at
+
+02:29 PM
+
+PZEN localized content
+
+ZIA - Forwarding
+
+mohammad.rummaneh
+
+3 Views
+
+0 Likes
+
+2 Comments
+
+2/18/2022
+
+at
+
+08:24 AM
+
+Premium DC in China
+
+ZIA - Forwarding
+
+Ezzzzh
+
+6 Views
+
+0 Likes
+
+6 Comments
+
+2/15/2021
+
+at
+
+11:58 PM
+
+Disney Circle + Zscaler blocking internet access
+
+ZIA - Forwarding
+
+JamesK
+
+658
+
+658 Views
+
+0 Likes
+
+5 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+SSM Agent in AWS
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000018JW2Y0AW/gen-ai-prompt-logs-empty-since-end-of-october","lastmod":"2026-12-18T04:01:14.000Z","id":"0D5PJ000018JW2Y0AW"} -->
+## Gen AI prompt logs empty since end of October
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000018JW2Y0AW/gen-ai-prompt-logs-empty-since-end-of-october
+- Type: Q&A
+- Last activity: 2026-12-18T04:01:14.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZIA - SSL Inspection
+
+Mohan M
+
+(Partner) asked a question
+
+December 17, 2026 at 2:58 PM
+
+Gen AI prompt logs empty since end of October
+
+Hi all,
+
+We have the
+
+Platform bundle licence
+
+with the
+
+Gen AI Security add-ons for data classification and prompt classification
+
+Prompt visibility worked as expected at first. We could see the prompts users submitted across all Gen AI applications.
+
+Since
+
+late October
+
+, however, the prompt logs have been
+
+empty
+
+, even though Gen AI traffic is still being seen. TAC has confirmed this is a
+
+known issue (ESR-3233, Prompt Inspection Visibility)
+
+, but they can't give an estimated time to resolution yet.
+
+Is anyone else seeing the same behaviour? It would help to know:
+
+whether you've seen the same issue since around the same time;
+
+whether you've found a workaround or partial fix;
+
+whether you've had any update or timeline from Zscaler on ESR-3233.
+
+Thanks in advance.
+
+ZIA - SSL Inspection
+
+cdobol
+
+(Customer)
+
+7h ago
+
+I have seen this behavior with Microsoft Copilot, but not others.  I worked with Zscaler and the Copilot prompt capture is resolved as of now.   Which GenAI site is not capturing prompts for you?
+
+Associated Tags
+
+ssl
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+11/29/2021
+
+at
+
+07:54 PM
+
+Youtube Restricted Mode Bypass Safe Search
+
+ZIA - SSL Inspection
+
+JonM
+
+8 Views
+
+1 Like
+
+5 Comments
+
+11/24/2021
+
+at
+
+06:09 AM
+
+Reflection time of SSL inspection exclusion settings
+
+ZIA - SSL Inspection
+
+Nyajima
+
+4 Views
+
+0 Likes
+
+1 Comment
+
+4/26/2024
+
+at
+
+02:39 PM
+
+End User Notifcation - Submit To Security Cloud option
+
+ZIA - SSL Inspection
+
+citrus3118
+
+458
+
+458 Views
+
+0 Likes
+
+1 Comment
+
+8/21/2024
+
+at
+
+08:06 PM
+
+StackHawk with Zscaler SSL Inspection
+
+ZIA - SSL Inspection
+
+User16182582818315999266
+
+737
+
+737 Views
+
+0 Likes
+
+4 Comments
+
+3/10/2025
+
+at
+
+12:22 AM
+
+Reputation Block policy
+
+ZIA - SSL Inspection
+
+JM
+
+589
+
+589 Views
+
+0 Likes
+
+2 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Gen AI prompt logs empty since end of October
 <!-- /ZS-POST -->

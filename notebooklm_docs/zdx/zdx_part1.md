@@ -1,66 +1,21 @@
 # Zscaler Help — ZDX — Digital Experience Monitoring (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-10-05 09:38 UTC
-Articles in this file: 128
+Generated: 2026-12-28 10:19 UTC
+Articles in this file: 124
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-admin-groups","lastmod":"2025-04-29T07:06Z","nid":"1507736"} -->
-## About Admin Groups
-
-- Source: https://help.zscaler.com/zdx/about-admin-groups
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > About Admin Groups
-- Last modified: 2025-04-29T07:06Z
-- Summary: Overview information about how ZDX Admins can organize admins into Admin Groups to organize admin scopes and roles.
-
-Admin groups are created when you enable SCIM Auto Provisioning on the Administrator Management page. When enabled, they are auto-provisioned based on the user's SCIM group. You can then associate the admin group with admin scopes and roles. With Zscaler role-based administration, you can create Admin Groups to meet the needs of your organization. You can create, edit, or delete an admin group to better manage your use of admin groups.
-
-Admin Groups provide the following benefits and enable you to:
-
-- Configure admin groups in the ZDX Admin Portal for specific admin roles (specified by role).
-- Configure admin groups for different administrators for the entire organization, location, or department (specified by scope).
-
-## Prerequisites
-
-In order to view the Admin Groups page, make sure the following prerequisites are met:
-
-- Have Full or View access to Administrator Management to access the Admin Groups page. To learn more, see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
-- Enable SCIM Auto Provisioning on the Administrator Management page. To learn more, see [Configuring Administrator Management Settings](https://help.zscaler.com/zdx/configuring-administrator-management-settings).
-
-## About the Admin Groups Page
-
-You can view the different admin groups that have been set up, including their details, on the Admin Group page.
-
-On the Admin Groups page (Administrator > Administrator Management > Administrator > Admin Groups tab), you can do the following:
-
-1. [Add an admin group.](https://help.zscaler.com/zdx/managing-admin-groups)
-2. Search for an admin group.
-3. View a list of admin groups with the following information:
-  - **Group Name**: The SCIM group name.
-  - **Scope**: The type of admin scope. To learn more, see [Understanding the Admin Scope](https://help.zscaler.com/zdx/understanding-admin-scope).
-  - **Role**: The type of admin role. To learn more, see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
-  - **Comments**: Any comments to describe the admin group.
-  - **Actions**: The actions you can use to manage the admin group.
-4. [View, edit, or delete an admin group.](https://help.zscaler.com/zdx/managing-admin-groups) Based on the Admin Group and your ZDX admin's scope and role, you can have different actions. For example, if you have a scope based on an HR department, then you can view admin groups outside the HR department. You cannot add, edit, or delete them. You can view them.
-5. Go to the [Administrator Management](https://help.zscaler.com/zdx/configuring-saml-zdx-admins) page or [Admins](https://help.zscaler.com/zdx/about-administrators) tab.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zdx/about-administrators","lastmod":"2026-08-21T21:06Z","nid":"1374826"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-administrators","lastmod":"2026-10-19T12:32Z","nid":"1374826"} -->
 ## About Administrators
 
 - Source: https://help.zscaler.com/zdx/about-administrators
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > About Administrators
-- Last modified: 2026-08-21T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > About Administrators
+- Last modified: 2026-10-19T12:32Z
 - Summary: Provide overview information for the Administrators page for ZDX admins.
 
-[Watch a video about Administrators in ZDX](https://fast.wistia.net/embed/iframe/eidy76se80) (shows legacy UI).
-
-On the Administrators page for Zscaler Digital Experience (ZDX), admins can manage users, create new admins, and reassign existing admins. With Zscaler role-based administration, you can add as many additional admins as necessary to meet the specific needs of your organization. You can also edit and delete admins as necessary at any time. Also, depending on their admin role and scope, configured admins can add, edit, or delete admin accounts.
+On the Administrators page for Digital Experience (ZDX), admins can manage users, create new admins, and reassign existing admins. With Zscaler role-based administration, you can add as many additional admins as necessary to meet the specific needs of your organization. You can also edit and delete admins as necessary at any time. Also, depending on their admin role and scope, configured admins can add, edit, or delete admin accounts.
 
 ZDX Administration provides the following benefits and enables you to:
 
@@ -97,13 +52,13 @@ On the Administrators page (Administration > Admin Management > Role Based Acces
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-alerts","lastmod":"2026-10-01T11:21Z","nid":"1364426"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-alerts","lastmod":"2026-11-04T12:45Z","nid":"1364426"} -->
 ## About Alerts
 
 - Source: https://help.zscaler.com/zdx/about-alerts
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > About Alerts
-- Last modified: 2026-10-01T11:21Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > About Alerts
+- Last modified: 2026-11-04T12:45Z
 - Summary: Information on alerts for Digital Experience (ZDX).
 
 [Watch a video about Alerts in ZDX.](https://fast.wistia.net/embed/iframe/q2kipsz543)
@@ -156,7 +111,7 @@ On the Alerts Overview page (Digital Experience > Alerts > Alerts Overview), you
 - **Monitoring**: The type of monitoring for this rule. End User indicates the alert rule was created by the user. Managed indicates the alert rule was created for Managed Monitoring.
 - **Type**: The type is Application, Network, or Device.
 - **Impacted Application**: The number of applications impacted by this alert.
-- **Impacted Geolocation**: The number of geolocations impacted by this alert.
+- **Impacted Geolocations**: The number of geolocations impacted by this alert.
 - **Impacted Devices / Users**: Depending on the type of alert rule, you see the number of impacted devices or users.
 - **Started On**: The date and time this alert was triggered.
 - **Ended On**: The date and time this alert ended. This column is on the Alert History tab.
@@ -165,14 +120,14 @@ On the Alerts Overview page (Digital Experience > Alerts > Alerts Overview), you
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-api-key-management","lastmod":"2026-09-29T17:32Z","nid":"1397201"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-api-key-management","lastmod":"2026-11-09T20:06Z","nid":"1397201"} -->
 ## About API Key Management
 
 - Source: https://help.zscaler.com/zdx/about-api-key-management
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > API Key Management > About API Key Management
-- Last modified: 2026-09-29T17:32Z
-- Summary: To provide overview information on how to use the API Key Management.
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > API Key Management > About API Key Management
+- Last modified: 2026-11-09T20:06Z
+- Summary: To provide overview information on how to use the Digital Experience (ZDX) API Key Management.
 
 API Key Management is a repository for an organization to store created API keys for admin roles. An API key consists of an API Key ID and Secret. These two items are required for access to Digital Experience (ZDX) APIs.
 
@@ -186,32 +141,35 @@ If you must obtain API keys or secrets to access [Zscaler OneAPI](https://help.z
 
 ## About the API Key Management Page
 
-On the API Key Management page (Administration > API > Legacy API > Digital Experience API), you can do the following:
+On the API Key Management page (Administration > API > Legacy API > Digital Experience API Keys), you can do the following:
 
-1. [Create a new API key.](https://help.zscaler.com/zdx/managing-zdx-api-keys/#CreateAPIKey)
-2. View a list of created API keys. For each API key, you can view:
+1. Search for an API key.
+2. [Create a new API key.](https://help.zscaler.com/zdx/managing-zdx-api-keys/#CreateAPIKey)
+3. Configure fields to display.
+4. View a list of created API keys. For each API key, you can view:
   - **Name**: The name of the API key.
   - **Key ID**: The ID of the API key.
   - **Role**: The role the API key is assigned to.
   - **Created By**: The username that created the API key.
   - **Last Updated On**: The timestamp of when the API key was last updated.
   - **Actions**: The View, Edit, and Delete actions that can be performed on the API key.
-3. [View an API key.](https://help.zscaler.com/zdx/managing-zdx-api-keys/#ViewAPIKey)
-4. [Edit an API key.](https://help.zscaler.com/zdx/managing-zdx-api-keys/#EditAPIKey)
-5. [Delete an API key.](https://help.zscaler.com/zdx/managing-zdx-api-keys/#DeleteAPIKey)
+5. [View an API key.](https://help.zscaler.com/zdx/managing-zdx-api-keys/#ViewAPIKey)
+6. [Edit an API key.](https://help.zscaler.com/zdx/managing-zdx-api-keys/#EditAPIKey)
+7. [Delete an API key.](https://help.zscaler.com/zdx/managing-zdx-api-keys/#DeleteAPIKey)
+8. Configure the number of API keys to display per page or navigate the API keys pages.
 
 [Image: The Digital Experience API page displaying the different aspects on the page.]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-audit-logs","lastmod":"2026-04-20T15:51Z","nid":"1416976"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-audit-logs","lastmod":"2026-10-30T10:42Z","nid":"1416976"} -->
 ## About Audit Logs
 
 - Source: https://help.zscaler.com/zdx/about-audit-logs
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > About Audit Logs
-- Last modified: 2026-04-20T15:51Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > About Audit Logs
+- Last modified: 2026-10-30T10:42Z
 - Summary: To an overview of information about the ZDX Audit Logs and its use.
 
 Zscaler records the session information for each admin that signs in to Digital Experience features. The audit log displays information related to sign-in or sign-out attempts (e.g., timestamps, actions, IP addresses, etc.) and any configuration changes that were completed during their session such as updates or deletes.
@@ -228,7 +186,7 @@ Audit logs are stored for a period of 6 months.
 
 ## About the Audits Log Page
 
-On the Audit Logs page (Administration > Admin Management > Audit Logs > Digital Experience), you can do the following:
+On the Audit Logs page (Data Explorer > Audit Logs > Digital Experience), you can do the following:
 
 1. Filter by Time Range, Action, Category, Sub-Category, Interface, or Result. You can also search for selected items on each filter. The default Time Range is Current Day while the defaults of the other filters are set to All.
   - List of potential Time Ranges
@@ -334,13 +292,13 @@ On the Audit Logs page (Administration > Admin Management > Audit Logs > Digital
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-configuration","lastmod":"2026-09-25T15:27Z","nid":"1535088"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-configuration","lastmod":"2026-11-13T20:06Z","nid":"1535088"} -->
 ## About Configuration
 
 - Source: https://help.zscaler.com/zdx/about-configuration
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > About Configuration
-- Last modified: 2026-09-25T15:27Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > About Configuration
+- Last modified: 2026-11-13T20:06Z
 - Summary: Information on configuring collections, applications, and probes.
 
 Configuration for Digital Experience in the Zscaler Admin Console allows you to configure collections for configured applications with Web and Cloud Path probes. After an application is configured successfully with a probe, you can monitor the digital experience of impacted users, groups, locations, and departments. The End User collection starts with three types of collections called Unified Communication Collection, Predefined Apps Collection, and Custom Apps Collection. The Managed collection starts with the Default Managed Collection. You can also view and configure top private applications.
@@ -357,7 +315,7 @@ You can rank [collections](https://help.zscaler.com/zdx/understanding-collection
 
 ## About the Configuration Page
 
-On the Configuration page (Policies > Digital Experience Monitoring > Probes), you can do the following:
+On the Configuration page (Digital Experience > Settings & Configurations > Probes), you can do the following:
 
 1. Switch between the views. The default view is **End User**. Depending on your [ZDX role](https://help.zscaler.com/zdx/adding-zdx-roles) and [subscription level](https://help.zscaler.com/zdx/ranges-limitations), you might not see some of the views.
   - **End User**: View all the collections of [configured applications](https://help.zscaler.com/zdx/about-applications) and their [configured probes](https://help.zscaler.com/zdx/configuring-probe). The total number of probes are displayed. You can drag and drop customized collections to alternate their ranking. Default collections cannot alternate their rankings (e.g., Unified Communication Collection).
@@ -386,11 +344,11 @@ The End User and Managed views have similar collection configurations and probe 
 - For filters:
   - **Departments**
   - **Status**
+  - **OS**
   - **Zscaler Locations**
   - **Devices**
   - **Users**
   - **User Groups**
-  - **Location Groups**
 - For the list:
   - **Rank**: The ranking of the collection.
   - **Collection**: The collection name.
@@ -419,13 +377,13 @@ A configured application for Managed Monitoring can exist in only one collection
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-data-collection","lastmod":"2026-09-28T15:42Z","nid":"1478616"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-data-collection","lastmod":"2026-11-04T20:06Z","nid":"1478616"} -->
 ## About Data Collection
 
 - Source: https://help.zscaler.com/zdx/about-data-collection
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Tenant Integrations > About Data Collection
-- Last modified: 2026-09-28T15:42Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Tenant Integrations > About Data Collection
+- Last modified: 2026-11-04T20:06Z
 - Summary: Overview information about SaaS application tenant integrations with ZDX.
 
 Zscaler uses integrations to provide visibility and security for SaaS applications used in your organization. You can authorize SaaS applications with Zscaler by adding them as tenants. In ZDX, you can configure a data collection integration to a tenant for data collection, or webhooks.
@@ -455,16 +413,16 @@ On the Data Collection page (**Digital Experience** > **Settings & Configuration
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-diagnostics","lastmod":"2026-09-28T17:44Z","nid":"1370081"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-diagnostics","lastmod":"2026-12-01T13:37Z","nid":"1370081"} -->
 ## About Diagnostics
 
 - Source: https://help.zscaler.com/zdx/about-diagnostics
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Troubleshoot > Diagnostics > About Diagnostics
-- Last modified: 2026-09-28T17:44Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Troubleshoot > Diagnostics > About Diagnostics
+- Last modified: 2026-12-01T13:37Z
 - Summary: Overview information about Diagnostics in the Zscaler Admin Console.
 
-[Watch a video about Diagnostics](https://fast.wistia.net/embed/iframe/e2o61x5z73) (shows legacy UI).
+[Watch a video about Diagnostics.](https://fast.wistia.net/embed/iframe/e2o61x5z73)
 
 Diagnostics for Digital Experience (ZDX) can provide deeper granularity into process-level information for a user. During a session, information is collected every minute for the Web probe and Cloud Path probe, as well as device statistics.
 
@@ -508,13 +466,13 @@ On the Diagnostics page (Digital Experience > Reports > Diagnostics), you can do
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-labels","lastmod":"2026-10-02T11:55Z","nid":"1461826"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-labels","lastmod":"2026-10-20T21:06Z","nid":"1461826"} -->
 ## About Labels
 
 - Source: https://help.zscaler.com/zdx/about-labels
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Alert Rule Configuration > About Labels
-- Last modified: 2026-10-02T11:55Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Alert Rule Configuration > About Labels
+- Last modified: 2026-10-20T21:06Z
 - Summary: Provides an overview of Digital Experience (ZDX) labels that are used to group alert rules.
 
 Admins can create Digital Experience (ZDX) labels and then assign the labels as an option during alert rule configuration. After assigning the label, the label becomes part of the alert details and is seen in the delivered alert details when you configure webhooks.
@@ -547,16 +505,14 @@ On the Labels page (Administration > Alerts > Digital Experience > Labels), you 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-rules","lastmod":"2026-10-02T10:08Z","nid":"1364451"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-rules","lastmod":"2026-10-29T16:00Z","nid":"1364451"} -->
 ## About Rules
 
 - Source: https://help.zscaler.com/zdx/about-rules
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Alert Rule Configuration > About Rules
-- Last modified: 2026-10-02T10:08Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Alert Rule Configuration > About Rules
+- Last modified: 2026-10-29T16:00Z
 - Summary: Provides an overview about alert rules for Digital Experience (ZDX).
-
-[Watch a video about alerts and alert rules in ZDX.](https://fast.wistia.net/embed/iframe/5ozc9luba9)
 
 The Rules page for Digital Experience (ZDX) provides an overview of details of all the configured rules, including each rule's status and alert delivery method. Rules allow you to configure metrics for alert throttling when a predetermined threshold is met.
 
@@ -601,13 +557,13 @@ After a rule is configured and if the rule's criteria [trigger an alert](https:/
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-scripts","lastmod":"2026-09-22T18:30Z","nid":"1531183"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-scripts","lastmod":"2026-11-10T20:06Z","nid":"1531183"} -->
 ## About Scripts
 
 - Source: https://help.zscaler.com/zdx/about-scripts
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Troubleshoot > Remediation > About Scripts
-- Last modified: 2026-09-22T18:30Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Troubleshoot > Remediation > About Scripts
+- Last modified: 2026-11-10T20:06Z
 - Summary: Overview information on the Scripts page where you can manage the number of scripts.
 
 You can run PowerShell scripts remotely to schedule system updates, gather information on the issue, or fix the issue on impacted devices. You can configure for two types of scripts: customized scripts or predefined scripts. If you create a customized script or import a predefined script and configure it specific to your needs, then you can store the scripts for on-demand or later use. You can then monitor the progress of any script jobs on the Remediation Jobs page.
@@ -624,7 +580,7 @@ Prior to running a custom script, all custom scripts must be [signed with a cert
 
 To access the Scripts page, you must have the following:
 
-- The appropriate ZDX subscription level to support scripts. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
+- The appropriate Digital Experience (ZDX) subscription level to support scripts. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
 - The appropriate permission level to configure scripts. To learn more, see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
   - Script Management
   - Script Templates
@@ -632,7 +588,7 @@ To access the Scripts page, you must have the following:
 
 ## About the Scripts Page
 
-On the Scripts page (Digital Experience > Scripts), you can do the following:
+On the Scripts page (Digital Experience > Devices > Scripts), you can do the following:
 
 1. Filter for a script type (Custom or Predefined). Click **Reset** to reset the view.
 2. [Add a script.](https://help.zscaler.com/zdx/managing-scripts#add)
@@ -642,23 +598,23 @@ On the Scripts page (Digital Experience > Scripts), you can do the following:
   - **Name**: The name of the script. Click the **name** or the **View** icon to view the script details where you can run, download, or copy the script. You can view the parameters and preview the end user confirmation message if they are [defined](https://help.zscaler.com/zdx/managing-scripts#add) in the script. See image. This is the same action as viewing the script.
   - **Description**: The description of the script.
   - **Type**: The type of script (**Custom** or **Predefined**).
-  - **Operating System**: The operating system the script can run on.
+  - **Operating System**: The OS the script can run on.
   - **Status**: The status of the script (**Enabled**, **Disabled**, or **Revoked**).
-    - **Enabled**: The remote script is enabled for remediation job use.
-    - **Disabled**: The remote script is disabled from remediation job use.
-    - **Revoked**: The remote script is outdated and cannot run as there is a newer version of the predefined script from the [Scripts Templates](https://help.zscaler.com/zdx/managing-scripts) page. Remove the outdated script and import the latest predefined script. See image.
+    - **Enabled**: The script is enabled for remediation job use.
+    - **Disabled**: The script is disabled from remediation job use.
+    - **Revoked**: The script is outdated and cannot run as there is a newer version of the predefined script from the [Scripts > Templates](https://help.zscaler.com/zdx/managing-scripts) page. Remove the outdated script and import the latest predefined script. See image.
   - **Created By**: The user that created the script.
   - **Created On**: The timestamp of when the script was created.
   - **Last Modified**: The timestamp of when the script was last modified.
   - **Last Run**: The timestamp of when the script last ran.
 6. View the script. This is the same action as clicking the script name.
-7. [Run the script.](https://help.zscaler.com/zdx/managing-scripts#run) If the script is disabled, then you cannot run the script. [Enable it](https://help.zscaler.com/zdx/managing-scripts#edit) to run the script.
-8. [Edit the script.](https://help.zscaler.com/zdx/managing-scripts#edit)
-9. [Delete the script.](https://help.zscaler.com/zdx/managing-scripts#delete)
+7. [Edit the script.](https://help.zscaler.com/zdx/managing-scripts#edit)
+8. [Delete the script.](https://help.zscaler.com/zdx/managing-scripts#delete)
+9. [Run the script.](https://help.zscaler.com/zdx/managing-scripts#run) If the script is disabled, then you cannot run the script. [Enable it](https://help.zscaler.com/zdx/managing-scripts#edit) to run the script.
 10. Configure the number of scripts to display per page or navigate through the pages.
-11. Go to the [Remediation Jobs](https://help.zscaler.com/zdx/viewing-and-managing-device-remediation) page to manage and view your script runs or go to the [Script Templates](https://help.zscaler.com/zdx/managing-scripts#predefined) to see predefined scripts.
+11. Go to the [Remediation Jobs](https://help.zscaler.com/zdx/viewing-and-managing-device-remediation) page to manage and view your script runs or go to the [Scripts > Templates](https://help.zscaler.com/zdx/managing-scripts#predefined) page to see predefined scripts.
 
-[Image: View the Remote Scripts page]
+[Image: View the Scripts page]
 
 [Image: Run, download, or copy remote script details]
 
@@ -667,16 +623,14 @@ On the Scripts page (Digital Experience > Scripts), you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-templates","lastmod":"2026-10-02T10:26Z","nid":"1488201"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-templates","lastmod":"2026-10-19T12:57Z","nid":"1488201"} -->
 ## About Templates
 
 - Source: https://help.zscaler.com/zdx/about-templates
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Alert Rule Configuration > About Templates
-- Last modified: 2026-10-02T10:26Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Alert Rule Configuration > About Templates
+- Last modified: 2026-10-19T12:57Z
 - Summary: Provides configuration steps on how to create a template for Digital Experience (ZDX) alert rules.
-
-[Watch a video about Templates in ZDX](https://fast.wistia.net/embed/iframe/t4mafl179c) (shows legacy UI).
 
 You can create Digital Experience (ZDX) templates to save frequently used alert rule criteria. After saving a template, you can then use it to prefill an alert rule when you configure a [Zscaler Managed probe](https://help.zscaler.com/zdx/configuring-zscaler-managed-probes).
 
@@ -711,16 +665,14 @@ On the Templates page (Administration > Alerts > Digital Experience > Templates)
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-webhooks","lastmod":"2026-10-02T15:46Z","nid":"1534194"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-webhooks","lastmod":"2026-10-30T10:27Z","nid":"1534194"} -->
 ## About Webhooks
 
 - Source: https://help.zscaler.com/zdx/about-webhooks
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > About Webhooks
-- Last modified: 2026-10-02T15:46Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > About Webhooks
+- Last modified: 2026-10-30T10:27Z
 - Summary: Information about webhooks for Digital Experience (ZDX).
-
-[Watch a video about Configuring Webhooks](https://fast.wistia.net/embed/iframe/sizniej3b3) (shows legacy UI).
 
 Webhooks are a great way to send alerts about events (i.e., incidents, network performance) on your application. When an event occurs, the webhook sends real-time data to a specific URL or API endpoint as an HTTP callback.
 
@@ -752,16 +704,14 @@ On the Webhooks page (Digital Experience > Settings & Configurations > Webhooks)
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/about-zdx-role-based-administration","lastmod":"2026-09-29T13:57Z","nid":"1358781"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/about-zdx-role-based-administration","lastmod":"2026-11-09T20:06Z","nid":"1358781"} -->
 ## About ZDX Role-Based Administration
 
 - Source: https://help.zscaler.com/zdx/about-zdx-role-based-administration
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > About ZDX Role-Based Administration
-- Last modified: 2026-09-29T13:57Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > Admin Configuration > About ZDX Role-Based Administration
+- Last modified: 2026-11-09T20:06Z
 - Summary: Introduces information about role-based administration for Digital Experience (ZDX) admins.
-
-[Watch a video about ZDX Role-Based Administration.](https://fast.wistia.net/embed/iframe/aouq1i024g)
 
 With role-based administration, organizations can easily add admins and assign them multiple or specific roles with different levels of access. It is possible to add admins in Digital Experience (ZDX) who are also admins in Internet & SaaS.
 
@@ -788,36 +738,38 @@ For each admin, you can choose from one of the following predefined roles:
 
 If you are an admin with ZDX Super Admin level privileges, you can also create a custom ZDX Role for your organization. Zscaler recommends that you add roles before adding admins, because you must select a role for each admin that you create.
 
-## About the Role Management Page
+## About the Digital Experience Role Management Page
 
-On the Role Management page, certain options are not available if you are subscribed to Authentication Service due to read-only permissions. Instead, you can manage and configure the options in Authentication Service.
+On the Digital Experience Role Management page, certain options are not available if you are subscribed to Authentication Service due to read-only permissions. Instead, you can manage and configure the options in Authentication Service.
 
-On the Role Management page (Administration > Role Management > Digital Experience), you can do the following:
+On the Digital Experience Role Management page (Administration > Role Management > Digital Experience), you can do the following:
 
-1. [Add a new role](https://help.zscaler.com/zdx/adding-zdx-roles).
-2. Export a CSV file of ZDX roles.
-3. Search for a role.
-4. View a list of all admin roles that are configured for your organization. For each role, you can see:
+1. Search for a role.
+2. [Add a new role](https://help.zscaler.com/zdx/adding-zdx-roles).
+3. Export a CSV file of ZDX roles.
+4. Configure which fields to display.
+5. View a list of all admin roles that are configured for your organization. For each role, you can see:
   - **Name**: The name of the role.
   - **Full Access**: Which Full Access the role has.
   - **View-Only Access**: Which View-Only Access the role has.
   - **Visible**: Which information the role can view.
   - **Obfuscated**: Which information the role cannot view.
   - **Actions**: Displays which actions you can take for the role. ZDX roles to which you have Full access are indicated by the **Edit** and **Delete** icon. If you have View-Only access, then the ZDX Role shows a **View** icon and you cannot edit or delete them.
-5. [Edit, delete, or view the ZDX Role details](https://help.zscaler.com/zdx/managing-zdx-roles).
+6. [Edit, delete, or view the ZDX Role details](https://help.zscaler.com/zdx/managing-zdx-roles).
+7. Navigate between pages of ZDX roles.
 
 [Image: Role Management - Add ZDX Role]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/adding-zdx-roles","lastmod":"2026-09-29T16:17Z","nid":"1358811"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/adding-zdx-roles","lastmod":"2026-11-18T14:25Z","nid":"1358811"} -->
 ## Adding ZDX Roles
 
 - Source: https://help.zscaler.com/zdx/adding-zdx-roles
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > Adding ZDX Roles
-- Last modified: 2026-09-29T16:17Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > Admin Configuration > Adding ZDX Roles
+- Last modified: 2026-11-18T14:25Z
 - Summary: Information on how to create administration roles for Digital Experience (ZDX) in the Zscaler Admin Console.
 
 Digital Experience (ZDX) roles are used by admins to create levels of permissions for other admin users within an organization. To learn more, see [About ZDX Role-Based Administration](https://help.zscaler.com/zdx/about-zdx-role-based-administration).
@@ -844,14 +796,15 @@ To add a ZDX role:
     - Locations
     - Webhooks
     - User Management
-    - Zscaler Client Connector Portal
+    - Zscaler Client Connector
     - Remote Assistance Management
     - Remediation
     - Self Service
     - Wi-Fi Dashboard
     - Device Health Scoring
     - Inventory Management
-    - Copilot
+    - Digital Experience Agent
+    - VIP
     - Time Duration
 4. Click **Save** and [activate the changes](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
@@ -1191,11 +1144,11 @@ Choose one of the following permissions for access to Self Service:
 
 To learn more, see [Monitoring the Self Service Dashboard](https://help.zscaler.com/zdx/monitoring-self-service-dashboard).
 
-Choose one of the following permissions for access to ZAgent:
+Choose one of the following permissions for access to Digital Experience agent:
 
-- **Full**: Allows admins to access and utilize ZAgent.
-- **View Only**: Allows admins to view ZAgent.
-- **None**: Does not allow admins to access ZAgent.
+- **Full**: Allows admins to access and utilize Digital Experience agent.
+- **View Only**: Allows admins to view Digital Experience agent.
+- **None**: Does not allow admins to access Digital Experience agent.
 
 To learn more, see [About ZAgent](https://help.zscaler.com/unified/about-zagent).
 
@@ -1244,853 +1197,14 @@ Choose one of the following permissions for access to the Remediation Settings p
 - **None**: Does not allow admins to access or view the Remediation settings.
 
 To learn more, see [Configuring Remediation Settings](https://help.zscaler.com/zdx/configuring-remediation-settings).
-<!-- /ZS-ARTICLE -->
 
----
+Choose one of the following permissions for access to VIP information:
 
-<!-- ZS-ARTICLE {"url":"/zdx/admin-saml-configuration-guide-ad-fs-3.0","lastmod":"2026-09-29T17:00Z","nid":"1420001"} -->
-## Admin SAML Configuration Guide for AD FS 3.0
+- **Full**: Allows admins to access and manage the VIP Users page.
+- **View Only**: Allows admins to view the VIP Users page.
+- **None**: Does not allow admins to access or view the VIP Users page.
 
-- Source: https://help.zscaler.com/zdx/admin-saml-configuration-guide-ad-fs-3.0
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > Admin SAML Configuration Guides > Admin SAML Configuration Guide for AD FS 3.0
-- Last modified: 2026-09-29T17:00Z
-- Summary: How to configure AD FS as the identity provider for Digital Experience (ZDX) and use SAML single sign-on for your organization's admins.
-
-This guide illustrates how to configure a Windows Server 2012 R2 running Active Directory Federation Services (AD FS) 3.0 as the identity provider (IdP) for Digital Experience (ZDX) and use [SAML single sign-on (SSO) for your organization's admins](https://help.zscaler.com/zdx/configuring-saml-zdx-admins/). Refer to the [Microsoft AD FS documentation](https://docs.microsoft.com/en-us/windows-server/identity/active-directory-federation-services) for the Windows Server 2012 R2 steps.
-
-## Prerequisites
-
-Ensure you have the following before configuring AD FS:
-
-- [AD FS account with admin privileges](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/overview/ad-fs-requirements#permissions-requirements)
-- [ZDX Admin accounts](https://help.zscaler.com/zdx/adding-zdx-admins) created for your organization's admins
-- Zscaler Admin XML Metadata
-
-## Configuring Admin SAML SSO in AD FS
-
-To configure AD FS as the IdP for the Zscaler service and use SAML SSO for admins:
-
-1. Add a Relying Party Trust and Claim Rule.
-2. Export the IdP SAML SSL Certificate.
-3. [Configure SAML Admin SSO in the Zscaler Admin Console.](https://help.zscaler.com/zdx/configuring-saml-zdx-admins#configuring-saml-admins)
-4. Add the Relay State URL as required.
-
-## **Verifying ZDX Access via SSO**
-
-To verify the ZDX access via SSO:
-
-1. On a Windows device, browse to the following URL:
-
-```
-https://
-<AD FS Server>
-/adfs/ls/idpinitiatedSignOn.aspx
-```
-
-The <AD FS Server> depends on your AD FS server name. For example, if your AD FS server name is adfs.safemarch.com, browse and select https://adfs.safemarch.com/adfs/ls/idpinitiatedSignOn.aspx.
-
-1. Verify that you are directed to the AD FS login screen.
-2. Log in using your SAML admin login credentials to authenticate.
-
-In AD FS, a relying party is a Federation Service or application that requests and processes claims from a claims provider in a particular transaction. Configure the Zscaler service as a relying party trust. After, add a claim rule, which is a statement that provides information about a user. It is used by the Zscaler service to determine if the user is allowed access.
-
-To add Zscaler as a relying party trust and to add a claim rule:
-
-1. On the **Server Manager**, go to **Tools** >**AD FS Management**.
-2. In the left navigation panel of the **AD FS** window, go to **AD FS** >**Trust Relationships** > **Relying Party Trusts**.
-
-See image.
-
-1. In the **Actions** panel on the right, under **Relying Party Trusts**, click **Add Relying Party Trust…**.
-
-See image.
-
-1. When the **Add Relying Party Trust** **Wizard** appears, click **Start**. The wizard sections are listed on the left pane.
-
-See image.
-
-1. In **Select Data Source**:
-  1. Select **Import data about the relying party from a file**.
-  2. Under **Federation metadata file location**, click **Browse**.
-  3. **Open** your downloaded Admin SP XML metadata file from the prerequisites.
-
-When the location of the Admin SP XML metadata file displays, click **Next**.
-
-See image.
-
-1. In **Specify Display Name** , enter a display name for ZDX, such as Zscaler Admin SAML.
-
-Click **Next**.
-
-See image.
-
-1. In **Configure Multi-factor Authentication Now?** ,select **I do not want to configure multi-factor authentication settings for this relying party trust at this time**.
-
-Click **Next**.
-
-See image.
-
-1. In **Choose Issuance Authorization Rules** , select **Permit all users to access this relying party**.
-
-Click **Next**.
-
-See image.
-
-1. In **Ready to Add Trust** , review your settings.
-
-Click **Next**.
-
-See image.
-
-1. In **Finish** , select **Open the** **Edit Claim Rules dialog for this relying party trust when the wizard closes**.
-
-Click **Finish** to add the relying party trust to the database.
-
-See image.
-
-1. When the **Edit Claim Rules** window appears, click **Add Rule**.
-
-See image.
-
-1. In **Choose Rule Type** of the **Add Transform Claim Rule** **Wizard**, choose **Send LDAP Attributes as Claims** from the drop-down menu.
-
-Click **Next**.
-
-See image.
-
-1. In **Configure Claim Rule**:
-  1. Enter a name for the claim rule, such as `ZDX claims`.
-  2. Choose **Active Directory** from the **Attribute Store** drop-down menu.
-  3. Map the LDAP attributes that represent the admin's login name, full name, department, group to fields in the outgoing claim type.
-    - Map the LDAP attribute for login name to an outgoing claim type.
-      - In the **LDAP Attribute** column, choose **User-Principal-Name**.
-      - In the **Outgoing Claim Type** column, choose **Name ID**. The email address is sent as the Name ID.
-    - Map the LDAP attribute for full name to an outgoing claim type.
-      - In the **LDAP Attribute**column, choose **Display-Name**.
-      - In the **Outgoing Claim Type**column, enter **displayName**.
-
-Click **Finish** to add the claim rule.
-
-See image.
-
-1. When the **Edit Claim Rules** window displays the newly added claim rule in the list, click **Apply**.
-
-Click **OK**.
-
-See image.
-
-[Image: Find Relying Trust Folder]
-
-[Image: Select Add Relying Party Trust]
-
-[Image: Start Add Relying Party Trust Wizard]
-
-[Image: Import Admin SAML Metadata]
-
-[Image: Enter your display name]
-
-[Image: Select I do not want to configure Multi-factor Authentication settings.]
-
-[Image: ​​​​Select Issuance Authorization Rules]
-
-[Image: Ready to Add Trust]
-
-[Image: Select Edit Claim Rules]
-
-[Image: Issuance Transform Rules - Add Rule]
-
-[Image: Configure Claim Rules - LDAP]
-
-[Image: Fill out the Claim Rule Name]
-
-[Image: Apply ZDX Claims]
-
-To export the AD FS token-signing certificate that you will upload to the Zscaler service:
-
-1. In the left navigation panel of the **AD FS** window, go to **Service** > **Certificates**.
-
-See image.
-
-1. In the **Certificates** panel, right-click the certificate under **Token-signing**, and click **View Certificate...**.
-
-See image.
-
-1. In the **Certificate** window, select the **Details** tab, and click **Copy to File…**.
-
-See image.
-
-1. When the**Certificate Export** **Wizard** appears, click **Next**.
-
-See image.
-
-1. In **Export File Format**, select **Base-64 encoded X.509 (.CER)**.
-
-Click **Next**.
-
-See image.
-
-1. In **File to Export**, click **Browse** to navigate to the location where you want to export the certificate, enter a certificate name. In this example, the certificate is called `adfsadmin`.
-
-Click **Next**.
-
-See image.
-
-1. When the export is complete, click **Finish**.
-
-See image.
-
-1. Click **OK** to close the **Certificate** window.
-2. Go to the exported certificate, and ensure the following:
-  - The certificate file name has a .pem extension. (For example, rename `adfsadmin.cer` to `adfsadmin.pem`.) The Zscaler service accepts certificates with the `.pem` extension only.
-  - The file name contains one dot (".") only.
-
-By default, Windows hides extensions for known file types.
-
-- Change the Windows Folder Properties to View and Edit Extensions
-
-Upload this IdP SAML SSL certificate to the Zscaler Admin Console.
-
-1. Start Windows **Control Panel**.
-2. Go to **Appearance** > **Folder Options** > **View**.
-3. When the **Folder Option** window appears, deselect **Hide extensions for known file types** to view extensions.
-4. Rename the extension of the exported certificate.
-
-[Image: Select Certificates]
-
-[Image: View Certificate]
-
-[Image: Certificate - Details - Copy to File]
-
-[Image: Certificate Export Wizard]
-
-[Image: Select Certificate Format]
-
-[Image: Browse Folder to export]
-
-[Image: Complete Certificate Export Wizard]
-
-The relay state is required if you have a domain defined on multiple Internet & SaaS clouds, enter the Internet & SaaS cloud name that is associated with ZDX in the Relay State field (for example, `zscalertwo.net`) for each application. To learn more, see [Microsoft's AD FS 2.0 RelayState](https://techcommunity.microsoft.com/t5/ask-the-directory-services-team/ad-fs-2-0-relaystate/ba-p/400145).
-
-To download the XML Metadata from ZDX:
-
-1. Sign in to ZDX as an administrator.
-2. Go to **Administration** > **Legacy Administrator Management** > **Digital Experience**.
-3. Click **Download**.
-
-See image.
-
-[Image: Download XML Metadata.]
-
-To learn more, see [Configuring SAML for ZDX Admins](https://help.zscaler.com/zdx/configuring-saml-zdx-admins).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zdx/admin-saml-configuration-guide-azure-active-directory","lastmod":"2026-09-29T17:16Z","nid":"1415166"} -->
-## Admin SAML Configuration Guide for Azure Active Directory
-
-- Source: https://help.zscaler.com/zdx/admin-saml-configuration-guide-azure-active-directory
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > Admin SAML Configuration Guides > Admin SAML Configuration Guide for Azure Active Directory
-- Last modified: 2026-09-29T17:16Z
-- Summary: Configuration guide for Azure Active Directory (Azure AD) as the identity provider (IdP ) for Digital Experience (ZDX) and use SAML single sign-on (SSO) for the organization's admins.
-
-Digital Experience (ZDX) provides information on the configuration of Microsoft Azure Active Directory (Azure AD) as an identity provider (IdP) service for the use of [SAML single sign-on (SSO) for your organization's admins](https://help.zscaler.com/zdx/configuring-saml-zdx-admins). To learn more about the steps in the Azure portal, see the [Microsoft Azure AD documentation](https://docs.microsoft.com/en-us/azure/active-directory/saas-apps/zscaler-internet-access-administrator-tutorial).
-
-## Prerequisites
-
-Ensure that you have the following before you start configuring Azure AD as the IdP:
-
-- [Existing Azure AD account](https://learn.microsoft.com/en-us/azure/active-directory/saas-apps/zscaler-internet-access-administrator-tutorial#prerequisites)
-- [ZDX Admin accounts](https://help.zscaler.com/zdx/adding-zdx-admins) created for your organization's admins
-- ZDX cloud URL
-
-## Configuring SAML Admin SSO with Azure
-
-To configure Azure AD as the IdP for ZDX and use SAML SSO for admins:
-
-1. Add the Zscaler Digital Experience Administrator Application.
-2. Configure SAML Admin SSO in Azure.
-3. Assign Admins to ZDX Admin Application.
-4. (Optional) Enable IdP-Initiated SSO.
-5. [Configure SAML Admin SSO in the Zscaler Admin Console.](https://help.zscaler.com/zdx/configuring-saml-zdx-admins)
-
-## Testing the SAML Configuration
-
-To test the SAML admin SSO, users can initiate the SAML connection from the ZDX SAML SSO application. There are two ways to do this:
-
-- Go to Microsoft My Apps Portal
-- Browse to the User Access URL
-
-Ensure you enable the new experience preview for Enterprise applications and the Azure AD gallery.
-
-To add the ZDX Administrator application in Azure:
-
-1. Sign in to the [Azure portal](http://portal.azure.com/).
-2. Go to **Azure Active Directory**.
-
-See image.
-
-1. On the left navigation pane, click **Enterprise applications**.
-
-See image.
-
-1. Click **New application**.
-
-See image.
-
-The **Browse Azure AD Gallery (Preview)** page appears.
-
-1. On the **Browse Azure AD Gallery (Preview)** page, enter `zscaler` in the search bar, and click the **Zscaler Internet Access Administrator** application.
-
-See image.
-
-1. Rename the application to a preferred name. Then click **Create**.
-
-For example purposes, the application is named ZDX SAML SSO.
-
-See image.
-
-The Azure AD service displays a notification that the ZDX SAML SSO application was added.
-
-****[Image: Screenshot highlighting the Azure Active Directory menu in the Azure portal]****
-
-****[Image: Screenshot highlighting the Enterprise applications menu for Azure AD]****
-
-[Image: New application link on the Enterprise applications | All applications (Preview) page]
-
-[Image: Screenshot highlighting the search bar and the Zscaler Internet Access Administrator application on the Browse Azure AD Gallery (Preview) page]
-
-****[Image: Screenshot highlighting the Create button for the Zscaler Internet Access Administrator application]****
-
-To configure SAML admin SSO in Azure:
-
-1. On the left navigation pane of the Azure Active Directory, go to **Enterprise Applications** > **ZDX SAML SSO**.
-
-See image.
-
-1. On the left navigation pane for the ZDX SAML SSO application, click **Single sign-on**.
-
-See image.
-
-1. Choose **SAML**.
-
-See image.
-
-1. In **Basic SAML Configuration**, click the **Edit** icon.
-
-See image.
-
-1. In the **Basic SAML Configuration** window:
-
-- **Identifier (Entity ID)**: Enter the following identifier.
-
-```
-admin.
-<ZDX Cloud>
-.net
-```
-
-The identifier depends on the URL you use to log in to the Zscaler service. For example, if you log in to https://admin.zdxbeta.net, then the identifier is admin.zdxbeta.net. To learn more, see [Configuring SAML for ZDX Admins](https://help.zscaler.com/zdx/configuring-saml-zdx-admins#CloudURLs).
-
-- **Reply URL (Assertion Consumer Service URL)**: Click **Add reply URL**to select one of the following Zscaler admin SSO URLs with your Zscaler cloud name.
-  - **https://admin.zdxcloud.net/zdx/idp-auth**
-  - **https://admin.zdxpreview.net/zdx/idp-auth**
-  - **https://admin.zdxbeta.net/zdx/idp-auth**
-
-The Zscaler cloud name depends on the URL you use to log in to the Zscaler service. For example, if you log in to https://admin.zdxbeta.net, then select **https://admin.zdxbeta.net/zdx/idp-auth**. To learn more, see [Configuring SAML for ZDX Admins](https://help.zscaler.com/zdx/configuring-saml-zdx-admins#CloudURLs).
-
-See image.
-
-- **Sign on URL**: Leave this field blank.
-- **Relay State (As Required)**: If tenants are defined on multiple Internet & SaaS clouds and have a common domain, you need to configure authentication with a specific Internet & SaaS cloud by entering and selecting the Internet & SaaS cloud domain name (e.g., zscalertwo.net).
-- **Logout URL**: Leave this field blank.
-
-See image.
-
-1. Click **Save** and exit the window.
-2. In **SAML Signing Certificate**, download **Certificate (Base64)**. You need it for [Configure SAML Admin SSO in the Zscaler Admin Console](https://help.zscaler.com/zdx/configuring-saml-zdx-admins).
-
-See image.
-
-****[Image: Screenshot highlighting the Single sign-on menu for the added Zscaler cloud application]****
-
-****[Image: Screenshot highlighting SAML for the single sign-on method]****
-
-[Image: Screenshot of the Edit icon for the the Basic SAML Configuration section.]
-
-[Image: Screenshot of the admin SAML configuration in the Basic SAML Configuration window.]
-
-****[Image: Screenshot highlighting the Download button for the Base64 Azure signing certificate in the SAML Signing Certificate section.]****
-
-In order for Azure AD admins to authenticate through the Zscaler service, you must assign Azure AD admins to the ZDX SAML SSO application.
-
-To assign admins to the Zscaler cloud application in Azure:
-
-1. On the left navigation pane of the ZDX SAML SSO application, click **Users and groups**.
-
-See image.
-
-1. Click **Add user/group**.
-
-See image.
-
-1. In the **Add Assignment** window, click **Users and groups**.
-
-See image.
-
-1. In the **Users and groups** window, select the admins you want to assign to the ZDX SAML SSO application, and click **Select**.
-
-See image.
-
-1. In the **Add Assignment** window, click **Assign**.
-
-See image.
-
-[Image: Screenshot highlighting the Users and groups menu for the added Zscaler cloud application.]
-
-[Image: Screenshot highlighting the Add user button on the Users and groups page.]
-
-[Image: Screenshot highlighting the Users and groups button in the Add Assignment window.]
-
-[Image: Screenshot of the selected admins in the Users and groups window.]
-
-[Image: Screenshot highlighting the Assign button in the Add Assignment window.]
-
-By default, the ZDX SAML SSO application is visible to admins in their My Apps portal.
-
-To enable or disable application visibility:
-
-1. On the left navigation pane for the ZDX SAML SSO application, click **Properties**.​​​​​
-
-See image.
-
-1. For **Visible to users?**, choose **Yes** or **No**.​​​
-
-See image.
-
-[Image: Screenshot highlighting the Properties menu for the ZDX Admin application.]
-
-[Image: Screenshot highlighting the Visible to users? field on the Properties page.]
-
-You use this method if you've enabled application visibility in Step b of 4. (Optional) Enable IdP-Initiated SSO.
-
-To go to the Microsoft My Apps portal:
-
-1. Sign in to the [Microsoft My Apps portal](https://myapps.microsoft.com) to get access to all your assigned visible applications.
-2. Click the **Zscaler Digital Experience**.
-
-You are automatically signed in to the Zscaler Admin Console.
-
-If you've disabled application visibility in Step b of 4. (Optional) Enable IdP-Initiated SSO, you use this method to directly access the ZDX SAML SSO application from the browser.
-
-To browse to the user access URL:
-
-1. On the left navigation pane for the ZDX SAML SSO application, click **Properties**.
-
-See image.
-
-1. Copy the **User access URL**.
-
-See image.
-
-1. Browse to the user access URL.
-
-See image.
-
-You are automatically signed in to the ZDX SAML SSO Portal.
-
-[Image: Screenshot highlighting the Copy icon for the User access URL.]
-
-[Image: Screenshot of the Sign In page for the ZDX Admin application.]
-
-[Image: Select Enterprise Applications to access ZDX SAML SSO Configuration.]
-
-[Image: Select ZDX SAML SSO Configuration from Enterprise Applications.]
-
-[Image: SAML Single-Sign on configuration for Reply URL.]
-
-[Image: Screenshot highlighting the Properties menu for the ZDX Admin application.]
-
-When configuring IdPs, the following information might be required for ZDX.
-
-- ACS URL:
-
-For ZDX Cloud:
-
-```
-https://admin.zdxcloud.net/zdx/idp-auth
-```
-
-For ZDX Beta Cloud:
-
-```
-https://admin.zdxbeta.net/zdx/idp-auth
-```
-
-- Download the SAML SSL certificate from the IdP. It must be in Base64-encoded PEM format.
-- Entity ID:
-
-For ZDX Cloud:
-
-```
-https://admin.zdxcloud.net
-```
-
-For ZDX Beta Cloud:
-
-```
-https://admin.zdxbeta.net
-```
-
-If you have a domain defined on multiple ZIA clouds, enter the ZIA cloud name that is associated with ZDX in the **Relay State** field (for example, `zscalertwo.net`) for each application.
-
-You must also create admin accounts for your organization's admins. To learn more, see [Adding ZDX Admins](https://help.zscaler.com/zdx/adding-zdx-admins).
-
-To learn more, see [Configuring SAML for ZDX Admins](https://help.zscaler.com/zdx/configuring-saml-zdx-admins).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zdx/admin-saml-configuration-guide-okta","lastmod":"2026-09-29T17:20Z","nid":"1413011"} -->
-## Admin SAML Configuration Guide for Okta
-
-- Source: https://help.zscaler.com/zdx/admin-saml-configuration-guide-okta
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > Admin SAML Configuration Guides > Admin SAML Configuration Guide for Okta
-- Last modified: 2026-09-29T17:20Z
-- Summary: How to configure Okta as the identity provider for Digital Experience (ZDX) as a Zscaler service and use SAML single sign-on for administrators.
-
-This guide illustrates how to configure Okta as the identity provider for the Digital Experience (ZDX) as a Zscaler service and use [SAML single sign-on (SSO) for admins](https://help.zscaler.com/zdx/configuring-saml-zdx-admins). Refer to the [Okta documentation](https://developer.okta.com/docs/guides/build-sso-integration/saml2/main/#create-your-integration) for additional information about the steps in the guide.
-
-## Prerequisites
-
-Ensure you have the following before configuring Okta:
-
-- [Okta account with admin privileges](https://developer.okta.com/docs/guides/build-sso-integration/saml2/main/)
-- [ZDX Admin accounts](https://help.zscaler.com/zdx/adding-zdx-admins) created for your organization's admins
-- ZDX cloud URL
-
-## Configuring Admin SAML SSO in Okta
-
-To configure Okta as the IdP for the Zscaler service and use SAML SSO for admins:
-
-1. Go **Applications** > **Create App Integration**.
-2. Enter `ZDX` in the **Search** field to select **ZDX SAML**.
-3. Select **SAML 2.0** as the sign-in method and click **Next**. See image.
-4. In the **Create SAML Integration** wizard, for **General Settings**, enter the **App Name** for the Zscaler service's display name and then click **Next.** See image.
-5. For **Configure SAML**, enter your Access (ACS) URL to **Single sign on URL**, **Recipient URL**, **Destination URL**, and **Audience URI (SP Entity ID)**. Click **Next**. See image.
-
-If **Use this for Recipient URL and Destination URL** is selected, then your **Single sign on URL** is copied into the **Single sign on URL** and **Audience URI (SP Entity ID)** fields.
-
-If you have a domain defined on multiple Internet & SaaS clouds, then enter the Internet & SaaS name that is associated with ZDX in the **Default RelayState** field (e.g., zscaler.net).
-
-See image.
-
-1. For **Feedback**, choose **I'm a software vendor. I'd like to integrate my app with Okta** and then click **Finish** to complete the SAML integration. See image.
-2. In the **Assign ZDX SAML SSO to People**, enter the admin's name or email address (Username) to search, and click **Assign**. See image.
-3. Confirm the selected admin by their user name and click **Save and go back**. See image.
-4. Review the assigned admin in the SAML Service Provider and exit from the window. See image.
-
-The admin can now access ZDX through Okta by clicking the configured Zscaler application for Admin SAML.
-
-See image.
-
-[Image: General Settings Tab for Add SAML Service Provider.]
-
-[Image: Feedback selection]
-
-[Image: Select Admin to assign SAML provider.]
-
-[Image: Save and go back to confirm assignment to admin.]
-
-[Image: Exit upon confirmation of assignment]
-
-[Image: Screenshot of the Okta app with the admin SAML app now available]
-
-[Image: Choose SAML 2.0.]
-
-[Image: Configure SAML with Access URLs]
-
-[Image: Add Relay State URL]
-
-When configuring IdPs, the following information might be required for ZDX.
-
-- ACS URL:
-
-For ZDX Cloud:
-
-```
-https://admin.zdxcloud.net/zdx/idp-auth
-```
-
-For ZDX Beta Cloud:
-
-```
-https://admin.zdxbeta.net/zdx/idp-auth
-```
-
-- Download the SAML SSL certificate from the IdP. It must be in Base64-encoded PEM format.
-- Entity ID:
-
-For ZDX Cloud:
-
-```
-https://admin.zdxcloud.net
-```
-
-For ZDX Beta Cloud:
-
-```
-https://admin.zdxbeta.net
-```
-
-If you have a domain defined on multiple ZIA clouds, enter the ZIA cloud name that is associated with ZDX in the **Relay State** field (for example, `zscalertwo.net`) for each application.
-
-You must also create admin accounts for your organization's admins. To learn more, see [Adding ZDX Admins](https://help.zscaler.com/zdx/adding-zdx-admins).
-
-To learn more, see [Configuring SAML for ZDX Admins](https://help.zscaler.com/zdx/configuring-saml-zdx-admins).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zdx/admin-saml-sso-configuration-guide-pingfederate","lastmod":"2026-09-29T17:26Z","nid":"1452751"} -->
-## Admin SAML SSO Configuration Guide for PingFederate
-
-- Source: https://help.zscaler.com/zdx/admin-saml-sso-configuration-guide-pingfederate
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > Admin SAML Configuration Guides > Admin SAML SSO Configuration Guide for PingFederate
-- Last modified: 2026-09-29T17:26Z
-- Summary: How to configure Ping Identity's PingFederate server as the identity provider for Digital Experience (ZDX).
-
-This guide illustrates how to configure Ping Identity's PingFederate server as the identity provider (IdP) for Digital Experience (ZDX).
-
-## Prerequisites
-
-Ensure that you have the following before you start configuring PingFederate as your IdP:
-
-- [PingFederate admin account](http://docs.pingidentity.com/r/en-us/pingfederate-112/help_administrativeaccountstasklet_administrativeaccountsstate)
-- PingFederate server with the Zscaler Internet Access Connector add-on
-- Export PingFederate Signing Certificate for Zscaler Services
-- Zscaler cloud name
-- ZDX XML metadata
-
-To download the Zscaler Internet Access Connector:
-
-1. Go to the [PingFederate Server Add-Ons](https://www.pingidentity.com/en/resources/downloads/pingfederate.html) page.
-2. Under **SaaS Connectors**, download **Zscaler Internet Access Connector 1.1**. See image.
-3. Unzip the connector folder to extract the **pf-zscaler-zia-quickconnection-1.1.jar** file.
-4. Add the **pf-zscaler-zia-quickconnection-1.1.jar** file to **PingFederate** > **Server** > **default** > **deploy**folder.
-
-When configuring IdPs, the following information might be required for ZDX.
-
-- ACS URL:
-
-For ZDX Cloud:
-
-```
-https://admin.zdxcloud.net/zdx/idp-auth
-```
-
-For ZDX Beta Cloud:
-
-```
-https://admin.zdxbeta.net/zdx/idp-auth
-```
-
-- Download the SAML SSL certificate from the IdP. It must be in Base64-encoded PEM format.
-- Entity ID:
-
-For ZDX Cloud:
-
-```
-https://admin.zdxcloud.net
-```
-
-For ZDX Beta Cloud:
-
-```
-https://admin.zdxbeta.net
-```
-
-If you have a domain defined on multiple ZIA clouds, enter the ZIA cloud name that is associated with ZDX in the **Relay State** field (for example, `zscalertwo.net`) for each application.
-
-You must also create admin accounts for your organization's admins. To learn more, see [Adding ZDX Admins](https://help.zscaler.com/zdx/adding-zdx-admins).
-
-To download the XML Metadata from ZDX:
-
-1. Sign in to ZDX as an administrator.
-2. Go to **Administration** > **Legacy Administrator Management** > **Digital Experience**.
-3. Click **Download**.
-
-See image.
-
-[Image: Download XML Metadata.]
-
-Remember where you saved the metadata as you will upload it for creating a service provider (SP) connection.
-
-To learn more, see [Configuring SAML for ZDX Admins](https://help.zscaler.com/zdx/configuring-saml-zdx-admins).
-
-To export your PingFederate signing certificate on the PingFederate admin console:
-
-1. Log in to your PingFederate administrative console.
-2. Go to **Security** > **Signing & Decryption Keys & Certificates**. See image.
-3. Click **Select Action** on the certificate you want to use.
-4. Click **Export**. See image.
-5. On the **Export Certificate** tab, click **Next**. See image.
-6. On the **Export & Summary** tab, click **Export**. See image.
-7. Rename the downloaded certificate's extension to `.pem`.
-8. Save this certificate for when you are ready to add PingFederate as an IdP in ZDX.
-
-## Configuring SAML SSO for ZDX
-
-You need to register PingFederate as an IdP for ZDX for SAML Single Sign-On (SSO).
-
-To add PingFederate as an IdP in ZDX:
-
-1. If you haven't renamed your certificate from the prerequisites step, rename your certificate's extension to `.pem`.
-2. Upload your IdP signing certificate as described in [Configuring SAML SSO for ZDX Admin.](https://help.zscaler.com/zdx/configuring-saml-zdx-admins#configuring-saml-admins)
-3. Click **Save**.
-4. Save your configuration changes by [activating the changes](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-## Configuring a Service Provider Connection on PingFederate
-
-To configure a Service Provider (SP) Connection on the PingFederate administrative console:
-
-1. Verify SAML 2.0 entity ID:
-  1. Go to **System** > **Server** > **Protocol Settings** > **Federation Info**.
-  2. In the **SAML 2.0 Entity ID** field: Enter a name for PingFederate to use when SAML applications need to identify it.
-  3. Click **Save**.
-2. Create a service provider connection:
-  1. Use the **SP Connections** shortcut or go to **Applications**>**Integration** > **SP Connections**.
-  2. Click **Create Connection**. See image.
-  3. In the Create Connection wizard, configure:
-    - Connection Template
-    - Connection Type
-    - Connection Options
-    - General Info
-    - Browser SSO
-    - Credentials
-
-## Initiate SSO
-
-ZDX and PingFederate support Identity Provider- and Service Provider-initiated single sign-on. PingFederate's documentation provides information for invoking IdP initiated SSO. Refer to the [PingFederate documentation](https://docs.pingidentity.com/r/en-us/pingfederate-112/idp_endpoints).
-
-When using IdP-initiated SSO, ZDX requires the cloud name (e.g., `zscalerthree.net`) passed through the SAML Relay State if you have a domain defined on multiple Internet & SaaS clouds. Zscaler recommends using the SAML Relay State in a single Internet & SaaS cloud deployment to avoid any disruption if a second Internet & SaaS cloud is added in the future. PingFederate supports this by passing the necessary Relay State value by using the TargetResource query parameter in the `/idp/startSSO.ping` application endpoint.
-
-For example (the green text shows where to insert the Internet & SaaS Cloud Name associated with ZDX):
-
-```
-https://{PingFederate hostname}/idp/startSSO.ping?PartnerSpId={ZDX Connection ID}&TargetResource=
-zscalerthree.net
-```
-
-[Image: Start the Create SP Connection Wizard]
-
-1. Select **Use a template for this connection**.
-2. For **Connection Template**, select **Zscaler ZIA Connector**.
-3. For **Metadata File**, upload your metadata file into the **Metadata File** field.
-
-Click **Next**.
-
-[Image: SP Connection Connection Template]
-
-Ensure the **Browser SSO Profiles** checkbox is selected, then click **Next**.
-
-[Image: SP Connection Connection Type]
-
-Ensure the **Browser SSO** checkbox is selected, then click **Next**.
-
-[Image: Connection Options]
-
-On the **General Info** tab:
-
-- **Partner's Entity ID (Connection ID)**: Verify the Partner's Entity ID.
-- **Connection Name**: Enter a connection name. This might be pre-populated and can be revised to your preference.
-- **Base URL**: Verify the Base URL. You must append `:443` to the end of your base URL.
-
-For example, if your base URL is `https://login.zscaler.net`, then your new base URL is:
-
-```
-https://login.zscaler.net:443
-```
-
-Click **Next**.
-
-[Image: Configure General Info]
-
-1. On the **Browser SSO** page, click **Configure Browser SSO.**
-2. On the **Assertion Creation**page, click **Configure Assertion Creation**.
-3. On the **Authentication Source Mapping** page, click **Map New Authentication Policy**.
-4. On the **Authentication Policy Contract** tab, select **subject** for the **Authentication Policy Contract** field. This allows the authentication to be connected to policies. If required, you can configure the contract attribute that is applicable to you. Click **Next**. See image.
-5. On the **Mapping Method**page, select **Retrieve Additional Attributes from a data store -- includes options to use alternate data stores and/or a failsafe mapping**. Click **Next**. See image.
-6. On the **Attribute Sources & User Lookup** tab, click **Add Attribute Source**.
-7. On the **Data Store** page: Click **Next**. See image.
-  - **Attribute Source Description**: Enter a description for the Attribute Source.
-  - **Active Data Store**: Select **PingDirectory**.
-8. On the **LDAP Directory Search** page: Click **Next**. See image.
-  - **Base DN**: Enter `ou=Zscaler Users,dc=example,dc=com`.
-  - **Search Scope**: Select **Subtree** from the drop-down menu.
-  - Attributes to select from the search:
-    - **Root Object Class**: Select **<Show All Attributes>**.
-    - **Attribute**: Select **mail**.
-    - After **mail** is added, click **Add Attribute** next to it.
-9. On the **LDAP Filter** page, for the **Filter** field, enter `uid=${subject}`. Click **Next**. See image.
-10. On the **Attribute Contract Fulfillment** page: Click **Next**. See image.
-  - **SAML_Subject**: Select **LDAP (pd)**.
-  - **Value**: Select **mail**.
-11. On the **Summary** page, click **Done**after you verify your attribute source configuration.
-12. On the **Attribute Sources & User Lookup** page, click **Next** after you verify your data store to supply user information in the SAML assertion to the SP. See image.
-13. On the**Failsafe Attribute Source** page, select **Abort the SSO Transaction**. Click **Next**. See image.
-14. Click **Done** after reviewing your **Authentication Source Mapping** configuration. See image.
-15. Click **Done** after reviewing your **Summary**.
-16. On the **Assertion Creation** page, click **Next**. See image.
-17. On the **Protocol Settings** page, click **Next**. See image.
-18. On the **Summary** page, click **Done** to save your configuration. See image.
-
-1. On the **Credentials** page, click**Configure Credentials**. See image.
-2. Select your Signing Certificate. Click **Done**. See image.
-
-[Image: Select ZIA Connector]
-
-[Image: Select Signing & Description Keys & Certificates]
-
-[Image: Select a certificate to export.]
-
-[Image: Click Next to confirm Certificate Options]
-
-[Image: Export your Export Certificate]
-
-[Image: Select Authentication Policy Contract]
-
-[Image: Mapping Method]
-
-[Image: Mapping Method - Data Store]
-
-[Image: Search for mail attribute]
-
-[Image: Added mail attribute]
-
-[Image: Enter the LDAP Filter]
-
-[Image: Attribute Contract Fulfillment - Select your SAML_Subject]
-
-[Image: Attribute Sources & User Lookup]
-
-[Image: Failsafe Attribute Source]
-
-[Image: Authentication Source Mapping]
-
-[Image: Assertion Creation]
-
-[Image: Protocol Settings]
-
-[Image: Summary of Browser SSO]
-
-[Image: Select Configure Credentials]
-
-[Image: Select your credentials]
+To learn more, see [Tagging Users as VIP Users](https://help.zscaler.com/zdx/tagging-users-vip-users).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -2099,8 +1213,8 @@ Click **Next**.
 ## Administrator Management Settings
 
 - Source: https://help.zscaler.com/zdx/administrator-management-settings
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Administrator Management Settings
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > Administrator Management Settings
 - Last modified: 2026-08-21T21:06Z
 - Summary: Information on password management for administrators in ZDX.
 
@@ -2132,13 +1246,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/allowlist-domains-zdx","lastmod":"2026-06-24T21:06Z","nid":"1355766"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/allowlist-domains-zdx","lastmod":"2026-11-04T20:06Z","nid":"1355766"} -->
 ## Allowlist Domains for ZDX
 
 - Source: https://help.zscaler.com/zdx/allowlist-domains-zdx
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Allowlist Domains for ZDX
-- Last modified: 2026-06-24T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Allowlist Domains for ZDX
+- Last modified: 2026-11-04T20:06Z
 - Summary: Information for destination domains to allowlist if using ZDX for your organization.
 
 Certain destination domains are required to be placed on the allowlist on your corporate firewall or non-Zscaler proxy, including probes that are initiated by Zscaler Client Connector, as well as the monitored information sent by Zscaler Client Connector to the Zscaler cloud. If you are tunneling probe traffic through a GRE/IPSec tunnel at a corporate location, this action might optional.
@@ -2171,13 +1285,13 @@ Ensure that certain domains or IPs are on the allowlist for Zscaler Client Conne
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/cloud-path-errors","lastmod":"2026-05-04T21:06Z","nid":"1358806"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/cloud-path-errors","lastmod":"2026-12-02T06:01Z","nid":"1358806"} -->
 ## Cloud Path Errors
 
 - Source: https://help.zscaler.com/zdx/cloud-path-errors
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Users > Cloud Path Errors
-- Last modified: 2026-05-04T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Cloud Path Errors
+- Last modified: 2026-12-02T06:01Z
 - Summary: Information on Cloud Path error codes as seen in the User details.
 
 If there are any errors in the Cloud Path in the Users dashboard, users see error icons in the Hop View as well as the Command Line View. In the Hop View, the icons are displayed under the hop, while in the Command Line View, icons are displayed next to the IP address. Clicking the icon displays the error message.
@@ -2208,8 +1322,8 @@ The icons in the Cloud Path indicate the following:
 | Data from external proxy to destination is not discoverable. | Path is not available. | No action required. |
 | Data from external proxy to egress is not discoverable. | Path is not available. | No action required. |
 | Cloud Path packets are not reaching the external proxy. | ICMP protocol might not be supported on the network. | Ensure the underlying network allows ICMP packets. |
-| Data from external proxy to data center egress is not discoverable. | Path is not available. | No action required. |
-| Data from data center egress to destination is not discoverable when external proxy is present. | Path is not available. | No action required. |
+| Data from external proxy to service location egress is not discoverable. | Path is not available. | No action required. |
+| Data from service location egress to destination is not discoverable when external proxy is present. | Path is not available. | No action required. |
 | Data from egress to destination is not discoverable when external proxy is present. | Path is not available. | No action required. |
 | The client egress router did not respond to Cloud Path probes coming from the ZIA Public Service Edge. | The egress could not be probed. It did not respond with an ICMP TTL expired message for the ZDX Cloud Path probe. | Configure the router to return ICMP TTL expired messages for packets with IP TTL1. |
 
@@ -2238,74 +1352,22 @@ ZDX can report error codes for the following Private Access errors. These errors
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-administrator-management-settings","lastmod":"2026-09-29T16:47Z","nid":"1507761"} -->
-## Configuring Administrator Management Settings
-
-- Source: https://help.zscaler.com/zdx/configuring-administrator-management-settings
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > Configuring Administrator Management Settings
-- Last modified: 2026-09-29T16:47Z
-- Summary: Configuration information about the Administrator Management page for Digital Experience (ZDX).
-
-On the Administrator Management page (Administration > Legacy Administrator Management > Digital Experience), you can configure password management, SAML authentication, advanced configuration, and SCIM auto provisioning for Digital Experience (ZDX) admins.
-
-The Administrator Management page allows you to configure the following:
-
-See image.
-
-- ZDX Portal Session Timeout
-- [Password Management](https://help.zscaler.com/zdx/configuring-password-expiration)
-- [SAML Authentication for Administrators](https://help.zscaler.com/zdx/configuring-saml-zdx-admins)
-- SCIM Auto Provisioning
-
-Admins can configure the Session Timeout Duration to determine when a user's session in the Zscaler Admin Console times out due to inactivity.
-
-To configure the duration for a user's session:
-
-1. Go to the **ZDX Portal Session Timeout** section.
-2. Choose a **Session Timeout Duration** (**10 minutes**, **20 minutes**, **30 minutes**, **1 hour**, **2 hours**, **3 hours**, **4 hours**). The default is **30 minutes**.
-3. Click **Save** and [activate the changes](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-SCIM Auto Provisioning allows Zscaler to automatically create admin groups in the Zscaler Admin Console based on a SCIM user's group information. By enabling this setting, you can manage limitations and access to the Zscaler Admin Console for ZDX admins with admin groups.
-
-To enable SCIM Auto Provisioning for admins:
-
-1. Go to the **SCIM Auto Provisioning** section.
-2. Select to **Enable SCIM Auto Provisioning**.
-3. Click **Save** and [activate the changes](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-Admins can choose the action to be taken against an admin account if the linked admin user account is deleted using the System for Cross-Domain Identity Management (SCIM) protocol. Admins can allow SCIM to delete the admin user and its linked user account, or they can prevent SCIM from deleting the admin user and its linked user account.
-
-To configure SCIM protocol for admins:
-
-1. Choose one of the following options for the **Admin Account Action When SCIM Deletes Linked User Account** drop-down menu:
-  - Select **Delete** if you want to allow SCIM to delete the admin user and its linked user account.
-  - Select **Do Nothing** if you do not want to allow SCIM to delete the admin user and its linked user account. SCIM will return error `409` (Admin user cannot be deleted). Do Nothing is the default.
-2. Click **Save** and [activate the changes](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-[Image: Administrator Management Page]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-alert-rule","lastmod":"2026-10-01T14:53Z","nid":"1364456"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-alert-rule","lastmod":"2026-11-18T13:13Z","nid":"1364456"} -->
 ## Configuring an Alert Rule
 
 - Source: https://help.zscaler.com/zdx/configuring-alert-rule
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Alert Rule Configuration > Configuring an Alert Rule
-- Last modified: 2026-10-01T14:53Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Alert Rule Configuration > Configuring an Alert Rule
+- Last modified: 2026-11-18T13:13Z
 - Summary: How to configure alert rules for Digital Experience (ZDX).
-
-[Watch a video about Configuring Alerts for ZDX.](https://fast.wistia.net/embed/iframe/5ozc9luba9)
 
 For Digital Experience (ZDX), you can configure alert rules to modify an expression to create criteria based on real-time user experience.
 
 To configure a rule for an alert:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Administration** > **Alerts** > **Digital Experience** > **Rules**.
-2. Click **Add Alert Rule**. The **Add Alert Rule** window appears. See image.
-3. In the **Add New Alert Rule** window:
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Alerts** > **Digital Experience**.
+2. Under the **Rules** tab, click **Add Alert Rule**. The **Add Alert Rule** window appears. See image.
+3. In the **Add Alert Rule** window:
   - a. Configure Rule
   - b. Filters
   - c. Criteria
@@ -2366,7 +1428,7 @@ You can change the Boolean logic of the metrics for the alert rule. Select **All
 
 See image.
 
-You can select additional metrics for the alert rule type by clicking **Add**. Depending on the metric, the criteria can use the <, >, **<=**,or **>=** symbols and the time (in ms) or percent (%) options to set up the criteria for your alert rule. For ZDX Score, choose between 1 and 100 for your alert rule. For ZDX Score Drops, you can choose the threshold sensitivity (e.g., high, medium, low), which is based on a baseline score.
+You can select additional metrics for the alert rule type by clicking **Add**. Depending on the metric, the criteria can use the **<**, **>**, **<=**,or **>=** symbols and the time (in ms) or percent (%) options to set up the criteria for your alert rule. For **ZDX Score**, enter a number within the range of `1` and `100` for your alert rule. For **ZDX Score Drops**, you can choose the threshold sensitivity (e.g., **High - 20%**, **Medium - 30%**, **Low - 40%**), which is based on the percentage dropped from the baseline score.
 
 Click **Show Preview** to show the modified expression of your selected criteria, or click **Hide Preview** to hide them.
 
@@ -2438,13 +1500,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-data-explorer-views","lastmod":"2026-09-25T15:52Z","nid":"1487146"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-data-explorer-views","lastmod":"2026-12-02T06:04Z","nid":"1487146"} -->
 ## Configuring Data Explorer Views
 
 - Source: https://help.zscaler.com/zdx/configuring-data-explorer-views
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Configuring Data Explorer Views
-- Last modified: 2026-09-25T15:52Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Configuring Data Explorer Views
+- Last modified: 2026-12-02T06:04Z
 - Summary: How to configure Data Explorer views in the Zscaler Admin Console.
 
 Data Explorer provides the flexibility to build and organize your own customized views of applications and metrics to analyze data. To learn more, see [Monitoring Data Explorer Views](https://help.zscaler.com/zdx/monitoring-data-explorer-views).
@@ -2462,7 +1524,7 @@ You have the option to create a view from either End User or Managed Monitoring 
 
 To begin creating your view:
 
-1. Go to **Digital Experience** > **Reports** > **Data Explorer**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Reports** > **Data Explorer**.
 2. Click **Create New View**. See image.
 
 ### Create a View for End User Monitoring
@@ -2480,15 +1542,18 @@ To create a view for End User Monitoring:
   - d. Operations
   - e. View Type
 4. Apply filters such as **User Groups** to analyze interactions tied to a specific group or **Geolocations**to focus on data based on user locations.
-5. Click **Run Query** to display your customized view:
-  - The chart format displays individual charts for your selected applications and metrics. For details about the interaction and format of Data Explorer charts, see [Viewing Predefined Reports](https://help.zscaler.com/zdx/viewing-predefined-reports). See image.
+5. Click **Run Query** to display your customized view.
+  - The chart format displays individual charts for your selected applications and metrics. For details about the interaction and format of Data Explorer charts, see [Viewing Predefined Reports](https://help.zscaler.com/zdx/viewing-predefined-reports).
+  - The range format displays your selected applications and metrics as dispersed data points across a continuous range of values, helping you analyze distribution patterns. See image.
   - The tabular format provides the flexibility to filter your selected applications and metrics for an instant view of the data. To capture your configured table information in a CSV file, click **Export**, then click the **Download**icon. See image.
 6. Click **Save**to keep your view for future access. To learn more, see [Monitoring Data Explorer Views](https://help.zscaler.com/zdx/monitoring-data-explorer-views).
 7. Enter a name for your view in the dialog window, and click **Save**to save your configuration.
 
-The total number of views you can save depends on your ZDX subscription level. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
+[Image: Tabular view]
 
 [Image: Tabular view]
+
+The total number of views you can save depends on your ZDX subscription level. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
 
 ### Create a View for Managed Monitoring
 
@@ -2496,7 +1561,7 @@ To create a view for Managed Monitoring:
 
 1. On the **Untitled View** page, select **Managed Monitoring** from the **Data Source** drop-down menu.
 2. Use the time range filter to narrow the results of your view. The default time range is 24 Hours. Your time range also determines the granularity of the data displayed in your views.
-3. Use the **Zscaler Managed Locations** filter to select the Zscaler data centers to run your probes. You can select the following:
+3. Under **Filters**, select the **Zscaler Managed Locations** filter to select the Zscaler service locations to run your probes. You can select the following:
   - List of Zscaler Managed Locations
 4. Structure your view:
   - a. Probes
@@ -2522,9 +1587,9 @@ Only the ZDX Super Admin or the admin who created the view can edit a configured
 
 To edit a Data Explorer view:
 
-1. Go to **Digital Experience** > **Reports** > **Data Explorer**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Reports** > **Data Explorer**.
 2. Search for the view you want to edit in the Data Explorer table.
-3. Under **Actions**, click the **View**icon.
+3. Click the desired name and click the **Edit** icon.
 4. Make your edits.
 5. Click **Run Query** to display your view.
 6. Click **Update**.
@@ -2536,7 +1601,7 @@ Only the ZDX Super Admin or the admin who created the view can delete a configur
 
 To delete a Data Explorer view:
 
-1. Go to **Digital Experience** > **Reports** > **Data Explorer**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Reports** > **Data Explorer**.
 2. Search for the view you want to delete in the Data Explorer table.
 3. Under **Actions**, click the **Delete**icon.
 4. In the dialog window, confirm you want to delete the view.
@@ -2569,11 +1634,11 @@ Click **Add**to specify the probes for your view. You can add up to 10 probes fo
 
 Click **Add**to specify the metrics for your view. The number of metrics you can add depends on your ZDX subscription level. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
 
-After selecting your metrics, you can apply Metric-Based filters to refine the dataset being displayed in your view. These filters allow you to specify conditions or thresholds based on the metrics you've chosen.
+After selecting your metrics, you can apply Metrics-Based filters to refine the dataset being displayed in your view. These filters allow you to specify conditions or thresholds based on the metrics you've chosen.
 
 [Image: Adding Metrics to your view]
 
-Click **Add** to select filters for your view.
+Click **Add** to select filters for your view. You can select from **Properties**, **Departments**, **User Groups**, **Zscaler Locations**, **Geolocations**, **Last Mile ISPs**, **Wi-Fi SSID**, **Wireless Connectivity**, **Zscaler Service Locations**, **Models**, and **Operating Systems**.
 
 [Image: Filters Selection]
 
@@ -2581,16 +1646,17 @@ You can group data based on selected filters and select how data is aggregated.
 
 - Group By
 - Aggregation Type
+- Sort By
 
 Click **Add**to specify the metrics for your view. You can add up to 10 metrics for Managed Monitoring.
 
 If a Web probe is configured with a Cloud Path probe as a companion probe, **Page Fetch Time** and **End-to-End Latency** metrics are automatically selected by default.
 
-After selecting your metrics, you can apply Metric-Based filters to refine the dataset being displayed in your view. These filters allow you to specify conditions or thresholds based on the metrics you've chosen.
+After selecting your metrics, you can apply Metrics-based filters to refine the dataset being displayed in your view. These filters allow you to specify conditions or thresholds based on the metrics you've chosen.
 
 [Image: Adding Metrics to Managed Monitoring]
 
-Select an option to group data by **Zscaler Locations**, **Geolocations**, **Departments**, **Applications, Last Mile ISPs,**or **Zscaler Data Center**. If you group by Applications, views are rendered for each metric. If you group by other options in the drop-down menu, views are rendered for each application and metric.
+Select an option to group data by **Zscaler Locations**, **Geolocations**, **Departments**, **Applications, Last Mile ISPs,**or **Zscaler Service Locations**. If you group by Applications, views are rendered for each metric. If you group by other options in the drop-down menu, views are rendered for each application and metric.
 
 If you've selected more than one metric for your view in chart format, your **Group By** option is limited to **Applications**.
 
@@ -2599,6 +1665,10 @@ If you've selected more than one metric for your view in chart format, your **Gr
 Select the option to group data by**Probes**or **Zscaler Managed Locations**.
 
 If you've selected more than one metric for your view in chart format, your **Group By** option is limited to **Probes**.
+
+[Image: Select how to group data]
+
+Select an option to sort data by **Descending**or **Ascending**.
 
 [Image: Select how to group data]
 
@@ -2639,7 +1709,7 @@ Select the **Average**, **Minimum**, **Maximum**, or **Median**method for data a
 
 [Image: Select Aggregation Type]
 
-Select a **View Type** icon to display views in a chart or tabular format.
+Select a **View Type** icon to display views in a chart, range, or tabular format.
 
 [Image: Select View Type options]
 
@@ -2662,8 +1732,8 @@ Select a **Percentile Threshold**, such as the 99th (P99) or 95th (P95) percenti
 ## Configuring Inventory Settings
 
 - Source: https://help.zscaler.com/zdx/configuring-inventory-settings
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Configuring Inventory Settings
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > Configuring Inventory Settings
 - Last modified: 2026-04-20T15:44Z
 - Summary: Provides configuration steps of Inventory Settings.
 
@@ -2714,13 +1784,13 @@ Process Inventory monitors the number of CPU Incidents that exceed the CPU Usage
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-microsoft-intune-zdx","lastmod":"2026-09-29T17:55Z","nid":"1409701"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-microsoft-intune-zdx","lastmod":"2026-11-04T20:06Z","nid":"1409701"} -->
 ## Configuring Microsoft Intune for ZDX
 
 - Source: https://help.zscaler.com/zdx/configuring-microsoft-intune-zdx
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Applications > Configuring Microsoft Intune for ZDX
-- Last modified: 2026-09-29T17:55Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Applications > Configuring Microsoft Intune for ZDX
+- Last modified: 2026-11-04T20:06Z
 - Summary: How to integrate Microsoft Intune with ZDX to generate Microsoft Endpoint analytics.
 
 The integration of Microsoft Intune with Digital Experience (ZDX) provides access to Endpoint Analytics for user and device insights. To learn more, see [Understanding Microsoft Endpoint Analytics for ZDX](https://help.zscaler.com/zdx/understanding-microsoft-endpoint-analytics-zdx).
@@ -2729,7 +1799,7 @@ The integration of Microsoft Intune with Digital Experience (ZDX) provides acces
 
 In the Zscaler Admin Console:
 
-1. Go to **Digital Experience** > **Settings & Configurations**> **Data Collection**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations**> **Data Collection**.
 2. Click **Add New Integration**.
 3. Select **Microsoft Intune**from the drop-down menu. The **Add New Microsoft Intune Integration** window appears. See image.
 4. In the **Add New Microsoft Intune Integration** window:
@@ -2771,13 +1841,13 @@ To delete the Microsoft Intune integration from the **Data Collection** page:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-microsoft-teams-call-quality-zdx","lastmod":"2026-09-30T15:02Z","nid":"1386186"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-microsoft-teams-call-quality-zdx","lastmod":"2026-11-30T20:06Z","nid":"1386186"} -->
 ## Configuring Microsoft Teams Call Quality for ZDX
 
 - Source: https://help.zscaler.com/zdx/configuring-microsoft-teams-call-quality-zdx
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Applications > Configuring Microsoft Teams Call Quality for ZDX
-- Last modified: 2026-09-30T15:02Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Applications > Configuring Microsoft Teams Call Quality for ZDX
+- Last modified: 2026-11-30T20:06Z
 - Summary: How to configure a new tenant to monitor Microsoft Teams Call Quality.
 
 You can configure Microsoft Teams Call Quality to monitor audio calls among two or more users. Call Quality can help you pinpoint issues that are unique to a device or the network by working in parallel with its Cloud Path probe. When onboarding a Microsoft Teams Call Quality tenant for the first time, a ZDX Autosense Cloud Path probe is automatically generated that detects the destination IP address. To learn more, see [Understanding Microsoft Teams Call Quality for ZDX](https://help.zscaler.com/zdx/understanding-microsoft-teams-call-quality-zdx).
@@ -2797,7 +1867,7 @@ Verify the following before onboarding a Microsoft Teams Call Quality tenant:
 
 In the Zscaler Admin Console:
 
-1. Go to **Digital Experience** > **Settings & Configurations**> **Probes**> **End User** > **Unified Communication Collection** > **Microsoft Teams Call Quality**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations**> **Probes**> **End User** > **Unified Communication Collection** > **Microsoft Teams Web App**.
 2. From the **Actions** menu (vertical ellipsis), select **Onboard Application**. See image.
 3. In the **Microsoft Teams Call Quality** drawer, click **Authenticate**. See image.
 4. Sign in and enter your password. Verify your identity if multi-factor authentication is required. See image. To authenticate M365 for application integration, you must be a Global Administrator in the Azure Active Directory (AD). To learn more, refer to the [Azure AD documentation](https://docs.microsoft.com/en-us/azure/active-directory/roles/permissions-reference).
@@ -2809,7 +1879,7 @@ In the Zscaler Admin Console:
 
 In the Zscaler Admin Console:
 
-1. Go to **Digital Experience** > **Settings & Configurations**> **Probes**>**End User** > **Unified Communication Collection** > **Microsoft Teams Call Quality**.
+1. Go to **Digital Experience** > **Settings & Configurations**> **Probes**>**End User** > **Unified Communication Collection** > **Microsoft Teams Web App**.
 2. Click **Add** and then click **Tenant** to begin configuring a Unified Communications as a Service (UCaaS) tenant. See image.
 3. For **Select an Application**: Select a UCaaS application (i.e., Microsoft Teams Call Quality). See image.
 4. For **Configure Tenant**: See image.
@@ -2852,55 +1922,22 @@ To learn more about managing your collections, see [Managing Collections](https:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-password-expiration","lastmod":"2025-10-30T12:07Z","nid":"1374821"} -->
-## Configuring Password Expiration
-
-- Source: https://help.zscaler.com/zdx/configuring-password-expiration
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Configuring Password Expiration
-- Last modified: 2025-10-30T12:07Z
-- Summary: How to configure password expiration in the ZDX Admin Portal.
-
-[Watch a video about Configuring Password Expiration in ZDX.](https://fast.wistia.net/embed/iframe/5llwj5nox8)
-
-To provide additional security, admins have the option to enable password expiration for all admins logging in to the ZIA and ZDX Admin Portals. The latest password expiration settings configured in either the ZDX Admin Portal or the ZIA Admin Portal apply to both.
-
-If you do not enable this feature, passwords will never expire.
-
-## Configuring Password Expiration
-
-If this feature is enabled, a column showing if an admin's password has expired can be seen on the Administrators tab in Administration > Administration Management. To learn more about the Administrators page, see [About Administrators](https://help.zscaler.com/zdx/about-administrators).
-
-To enable this feature:
-
-1. Go to Administration > Administrator Management.
-2. Click the **Administrator Management** tab.
-3. In the **Password Management** section:
-  - **Password Expiration**: Enable passwords to expire for all admins in the ZIA and ZDX Admin Portals. If enabled, you can see a column showing if an admin's password has expired on the Administrators page (Administration > Administration Management). To learn more, see [About Administrators](https://help.zscaler.com/zia/about-administrators) (ZIA) and [About Administrators](https://help.zscaler.com/zdx/about-administrators) (ZDX). The following field appears: See image.
-    - **Password Expires After**: Enter the number of days you want passwords to be valid for ZIA and ZDX admins. The default is 180 days. The days can range from 15 to 365. When there are 15 days left, the Zscaler service reminds admins to change their password and shows how many days it will remain valid for when they log in. If admins change their password before it expires, their new password will be valid for the specified time. However, if their password expires, admins must register a new password to access any features in the ZIA and ZDX Admin Portals. The new password can't be the same as the previous one. Also, the password used must be at least 8 characters in length and include at least one uppercase letter, one number, and one special character.
-4. Click Save and [activate the change](https://help.zscaler.com/zdx/saving-and-activating-changes-admin-portal).
-
-[Image: Setting Password Expiration in ZDX]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-predefined-application","lastmod":"2026-09-30T15:09Z","nid":"1355646"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-predefined-application","lastmod":"2026-12-09T16:08Z","nid":"1355646"} -->
 ## Configuring a Predefined Application
 
 - Source: https://help.zscaler.com/zdx/configuring-predefined-application
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Applications > Configuring a Predefined Application
-- Last modified: 2026-09-30T15:09Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Applications > Configuring a Predefined Application
+- Last modified: 2026-12-09T16:08Z
 - Summary: Information about how to configure a predefined application for ZDX.
 
-[Watch a video about Predefined Applications for ZDX.](https://fast.wistia.net/embed/iframe/nomenzv7yc)
+[Watch a video about Predefined Applications for Digital Experience.](https://fast.wistia.net/embed/iframe/nomenzv7yc)
 
 Predefined applications are made with readily available data for ZDX to allow fast and seamless configuration. To learn more, see [About Applications](https://help.zscaler.com/zdx/about-applications).
 
 To configure a predefined application:
 
-1. Go to **Digital Experience** > **Settings & Configuratios** > **Probes** > **End User** > **Predefined Apps Collection**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations** > **Probes** > **End User** > **Predefined Apps Collection**. See image.
 2. Select an application from the [Predefined Applications list](https://help.zscaler.com/zdx/predefined-applications-zdx).
 3. Click **Add Probe**. If you want to use Real User Monitoring metrics, verify that **Real User Monitoring**is **Enabled**. To learn more, see [Understanding Real User Monitoring](https://help.zscaler.com/zdx/understanding-real-user-monitoring). See image.
 4. [Configure the probe fields.](https://help.zscaler.com/zdx/configuring-probe)
@@ -2914,16 +1951,14 @@ To configure a predefined application:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-probe","lastmod":"2026-09-28T17:51Z","nid":"1350846"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-probe","lastmod":"2026-12-27T06:06Z","nid":"1350846"} -->
 ## Configuring a Probe
 
 - Source: https://help.zscaler.com/zdx/configuring-probe
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Probes > Configuring a Probe
-- Last modified: 2026-09-28T17:51Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Probes > Configuring a Probe
+- Last modified: 2026-12-27T06:06Z
 - Summary: How to add a probe for an application for ZDX.
-
-[Watch a video about probes in ZDX](https://fast.wistia.net/embed/iframe/ni88xj64fh) (shows legacy UI).
 
 You can configure a probe by doing the following:
 
@@ -2954,7 +1989,7 @@ To copy a probe for an application:
 
 1. Go to one of the following:
   - **Digital Experience** > **Settings & Configurations**> **Probes**> **End User** > **Custom Apps Collection**
-  - **Digital Experience** > **Settings & Configurations**> **Probes**> **End User** > **<Custom Collection name>**.
+  - **Digital Experience** > **Settings & Configurations**> **Probes**> **End User** > **<Custom Collection name>**
 2. Select an application from the **Collections** menu.
 3. Under the **Actions** column, click the **Kebab** icon (3 vertical dots), and then click **Copy** on the probe you want to copy. [Image: Click Copy]
 4. The **Copy Probe** configuration allows you to configure certain fields similar to when you add a probe. See image. Click **Next** to go through the configuration.
@@ -2965,7 +2000,7 @@ To delete a probe for an application:
 
 1. Go to one of the following:
   - **Digital Experience** > **Settings & Configurations**> **Probes**> **End User** > **Custom Apps Collection**
-  - **Digital Experience** > **Settings & Configurations**> **Probes**> **End User** > **<Custom Collection name>**.
+  - **Digital Experience** > **Settings & Configurations**> **Probes**> **End User** > **<Custom Collection name>**
 2. Select an application from the **Collections** menu.
 3. Under the **Actions** column, click the **Kebab** icon (3 vertical dots), and then click **Delete** on the probe you want to delete. [Image: Click Delete]
 4. In the **Delete** window, click **Delete** to confirm the deletion. [Image: Deletion Window]
@@ -3164,13 +2199,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-remediation-settings","lastmod":"2026-04-20T14:31Z","nid":"1531248"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-remediation-settings","lastmod":"2026-12-01T14:14Z","nid":"1531248"} -->
 ## Configuring Remediation Settings
 
 - Source: https://help.zscaler.com/zdx/configuring-remediation-settings
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Configuring Remediation Settings
-- Last modified: 2026-04-20T14:31Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > Configuring Remediation Settings
+- Last modified: 2026-12-01T14:14Z
 - Summary: Provides steps on the configuration settings for Remediation settings.
 
 Remediation empowers IT administrators to remotely and securely schedule script jobs to remediate IT issues. When enabled for your users, you can run certified PowerShell scripts remotely on compatible devices.
@@ -3179,21 +2214,25 @@ Remediation empowers IT administrators to remotely and securely schedule script 
 
 In order to enable Remediation for users, you must have the following:
 
-- The minimum required versions of Zscaler Client Connector and ZDX Module. To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility#SelfService).
+- Your monitored device runs the following: To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility#SelfService).
+  - The required minimum or later versions of Zscaler Client Connector and ZDX Module
+  - A supported OS
 - Your ZDX subscription level supports Remediation. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
 - Full permission level for Remediation Settings. To learn more, see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
-- Enable End User Notifications for Zscaler Client Connector. To learn more, see [Configuring End User Notifications for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-end-user-notifications-zscaler-client-connector).
+- Enabled End User Notifications for Zscaler Client Connector. To learn more, see [Configuring End User Notifications for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-end-user-notifications-zscaler-client-connector).
 
 ## Configure Remediation Settings for Users
 
 To configure the Remediation settings:
 
-1. In the Zscaler Admin Console, go to **Policies**> **Digital Experience Monitoring**> **Remediation Settings**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience**> **Settings & Configurations**> **Remediation**.
 2. Select **Enable Remediation** to create user criteria for Remediation.
 3. After enabling, you can configure the following: See image.
   - **General**: Configure the General settings of Remediation jobs to include and exclude specific users, user groups, locations, location groups, departments, and devices. This allows specific users to receive Remediation jobs to solve their own IT issues. You cannot select deleted or unknown users for the include and exclude criteria.
-  - **Security**: Enable **Require Definitive Certification Revocation Status** to ensure each script is checked for certification validity. When enabled, a script cannot run on any device if its certification revocation status is invalid.
-4. **Save** your Remediation Settings.
+  - For Windows devices only:
+    - **Security**: Enable **Require Definitive Certification Revocation Status** to ensure each script is checked for certification validity. When enabled, a script cannot run on any device if its certification revocation status is invalid.
+    - **PowerShell Execution Policy**: Select **Enforced** for a strict check of the PowerShell Execution Policy prior to running the script on a Windows device.
+4. **Save** your Remediation settings.
 
 If Remediation is enabled and the jobs have started to run scripts, you can review all jobs on the [Remediation Jobs page](https://help.zscaler.com/zdx/viewing-and-managing-remediation-jobs).
 
@@ -3202,95 +2241,16 @@ If Remediation is enabled and the jobs have started to run scripts, you can revi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-saml-zdx-admins","lastmod":"2026-09-29T16:32Z","nid":"1382401"} -->
-## Configuring SAML for ZDX Admins
-
-- Source: https://help.zscaler.com/zdx/configuring-saml-zdx-admins
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > Configuring SAML for ZDX Admins
-- Last modified: 2026-09-29T16:32Z
-- Summary: How to configure SAML authentication for Digital Experience (ZDX) administrators in the Zscaler Admin Console.
-
-The Zscaler service supports identity provider (IdP)-initiated SAML to authenticate administrators. The admin can log in to the Zscaler Admin Console directly from a Single Sign-On (SSO) provider's portal. This feature also enables you to integrate admin authentication with your existing two-factor authentication solution.
-
-Admins are not added through auto-provisioning. Rather, an admin must be [added](https://help.zscaler.com/zdx/adding-zdx-admins) in the Zscaler Admin Console, and then the admin can use SAML authentication to log in. The Zscaler service provides a password authentication option for admins, but the Zscaler service recommends that admins use SAML authentication to log in to the Zscaler Admin Console. However, the service also recommends that you have at least one super admin with password authentication enabled to ensure an admin can still access the Zscaler Admin Console if SAML servers external to the Zscaler service become unreachable. The Zscaler service supports SAML 2.0 and later.
-
-## Prerequisites
-
-Before you configure SAML SSO for ZDX admins, you must configure an IdP, such as AD FS, Okta, or Azure Active Directory.
-
-The following are guides for configuring admin SAML SSO with specific IdPs:
-
-- [Admin SAML Configuration Guide for AD FS 3.0](https://help.zscaler.com/zdx/admin-saml-configuration-guide-ad-fs-3.0)
-- [Admin SAML Configuration Guide for Azure Active Directory](https://help.zscaler.com/zdx/admin-saml-configuration-guide-azure-active-directory)
-- [Admin SAML Configuration Guide for Okta](https://help.zscaler.com/zdx/admin-saml-configuration-guide-okta)
-- [Admin SAML Configuration Guide for PingFederate](https://help.zscaler.com/zdx/admin-saml-sso-configuration-guide-pingfederate)
-
-When configuring IdPs, the following information might be required for ZDX.
-
-- ACS URL:
-
-For ZDX Cloud:
-
-```
-https://admin.zdxcloud.net/zdx/idp-auth
-```
-
-For ZDX Beta Cloud:
-
-```
-https://admin.zdxbeta.net/zdx/idp-auth
-```
-
-- Download the SAML SSL certificate from the IdP. It must be in Base64-encoded PEM format.
-- Entity ID:
-
-For ZDX Cloud:
-
-```
-https://admin.zdxcloud.net
-```
-
-For ZDX Beta Cloud:
-
-```
-https://admin.zdxbeta.net
-```
-
-If you have a domain defined on multiple ZIA clouds, enter the ZIA cloud name that is associated with ZDX in the **Relay State** field (for example, `zscalertwo.net`) for each application.
-
-You must also create admin accounts for your organization's admins. To learn more, see [Adding ZDX Admins](https://help.zscaler.com/zdx/adding-zdx-admins).
-
-## Configuring SAML SSO for ZDX Admins
-
-To configure SAML SSO for admins in the Zscaler Admin Console:
-
-1. Go to**Administration**>**Legacy Administrator Management** > **Digital Experience**.
-2. Click the **Administrator Management** tab.
-3. In the **SAML Authentication for Administrators** section, do the following:
-  - **Enable** **SAML Authentication**: Enable this setting to allow admins to log in to the Zscaler Admin Console directly from your SSO provider portal. An IdP (such as AD FS or Okta) must already be configured for your organization, and you must add the admin account in the Zscaler Admin Console, rather than through auto-provisioning.
-  - **IdP SAML Certificate**:Upload the SAML public certificate that is used to verify the digital signature of the IdP. This is the Base64-encoded PEM format that you downloaded from the IdP. The file extension must be .pem or .cer and have only alphanumeric characters in the file name. If the file name contains non-alphanumeric characters (e.g., period, hyphen), rename the file name to consist of only alphanumeric characters. See image.
-  - **Download XML Metadata**:Download the XML metadata of the Zscaler service. The metadata details Zscaler SAML capabilities and is used for auto-configuration. Some IdPs require the metadata to configure service providers.
-  - **Issuer**: (Optional) Enter the IdP issuer associated with the Zscaler service, and click **Add Items**. You can enter multiple entries. Press `Enter` after each entry. For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove all items from the list (**Remove All**) or only items from a specific page (**Remove Page**). If you select **Remove All** or **Remove Page**, a confirmation window appears. See image.
-4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-[Image: Screenshot of Upload button for the IdP SAML certificate]
-
-[Image: Screenshot of the SAML Authentication for Administrators section on the Administrator Management page]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-self-service-settings","lastmod":"2026-04-20T15:53Z","nid":"1459021"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-self-service-settings","lastmod":"2026-12-04T14:05Z","nid":"1459021"} -->
 ## Configuring Self Service Settings
 
 - Source: https://help.zscaler.com/zdx/configuring-self-service-settings
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Configuring Self Service Settings
-- Last modified: 2026-04-20T15:53Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > Configuring Self Service Settings
+- Last modified: 2026-12-04T14:05Z
 - Summary: Provides steps on the configuration settings for Self Service settings.
 
-[Watch a video about Self Service](https://fast.wistia.net/embed/iframe/3lcjrdtwo6) (shows legacy UI).
+[Watch a video about Self Service.](https://fast.wistia.net/embed/iframe/3lcjrdtwo6)
 
 Self Service can help users identify the root cause of issues related to CPU usage and Wi-Fi access, allowing users to investigate potential solutions without the need to contact customer support. When enabled for your users, Self Service provides notifications when issues are detected and need attention. Each notification contains a brief diagnosis and recommendation that might resolve the CPU or Wi-Fi issue.
 
@@ -3323,13 +2283,13 @@ If Self Service is enabled and notifications have started, you can review the no
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-webex-call-quality-zdx","lastmod":"2026-09-30T15:07Z","nid":"1443551"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-webex-call-quality-zdx","lastmod":"2026-11-30T20:06Z","nid":"1443551"} -->
 ## Configuring Webex Call Quality for ZDX
 
 - Source: https://help.zscaler.com/zdx/configuring-webex-call-quality-zdx
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Applications > Configuring Webex Call Quality for ZDX
-- Last modified: 2026-09-30T15:07Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Applications > Configuring Webex Call Quality for ZDX
+- Last modified: 2026-11-30T20:06Z
 - Summary: How to configure a new tenant to monitor Webex Call Quality.
 
 You can configure Webex Call Quality to monitor audio calls or meetings among two or more users. Call Quality can help you pinpoint issues that are unique to a device or the network by working in parallel with its Cloud Path probe. To learn more, see [Understanding Webex Call Quality for ZDX](https://help.zscaler.com/zdx/understanding-webex-call-quality-zdx).
@@ -3347,7 +2307,7 @@ Before onboarding a Webex Call Quality tenant, ensure:
 
 In the Zscaler Admin Console:
 
-1. Go to **Digital Experience** > **Settings & Configurations**> **Probes**> **Unified Communication Collection** > **Webex Call Quality**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations**> **Probes**> **Unified Communication Collection** > **Webex**. See image.
 2. Click **Onboard Application**. The Webex Call Quality drawer appears. See image.
 3. Click **Authenticate**. You must authenticate with Webex before you can save the new tenant. You must also reauthenticate whenever you update the Monitoring Criteria settings.
 4. Enter your Webex credentials to sign in. See image.
@@ -3360,7 +2320,7 @@ In the Zscaler Admin Console:
 
 In the Zscaler Admin Console:
 
-1. Go to **Digital Experience**> **Settings & Configurations** > **Probes**>**End User** > **Unified Communication Collection** > **Webex Call Quality**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience**> **Settings & Configurations** > **Probes**>**End User** > **Unified Communication Collection** > **Webex**.
 2. Click **Add** and then click **Tenant** to begin configuring a Unified Communications as a Service (UCaaS) tenant. See image.
 3. For **Select an Application**: Select a UCaaS application (i.e., Webex Call Quality). See image.
 4. For **Configure Tenant**: See image.
@@ -3403,22 +2363,22 @@ To learn more about managing your collections, see [Managing Collections](https:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-webhooks","lastmod":"2026-10-02T16:28Z","nid":"1364556"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-webhooks","lastmod":"2026-11-05T16:57Z","nid":"1364556"} -->
 ## Configuring Webhooks
 
 - Source: https://help.zscaler.com/zdx/configuring-webhooks
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Configuring Webhooks
-- Last modified: 2026-10-02T16:28Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Configuring Webhooks
+- Last modified: 2026-11-05T16:57Z
 - Summary: Information on configuring webhooks to deliver alerts for Digital Experience (ZDX).
 
-[Watch a video about Configuring Webhooks for ZDX](https://fast.wistia.net/embed/iframe/sizniej3b3) (shows legacy UI).
+[Watch a video about Webhooks.](https://fast.wistia.net/embed/iframe/sizniej3b3)
 
 You can configure webhooks for Digital Experience (ZDX) to deliver alerts about your application, device, or network performance. You can also use webhooks in an alert rule and configure multiple alert rules to the same webhook from your third-party provider. To learn more, see [Configuring an Alert Rule](https://help.zscaler.com/zdx/configuring-alert-rule).
 
 To configure a new webhook for ZDX:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
 2. Click **Add Webhook**.
 3. In the **Add Webhook** window:
   - **Name**: Enter the name of the webhook.
@@ -3485,13 +2445,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-zoom-call-quality-zdx","lastmod":"2026-09-29T18:00Z","nid":"1386326"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-zoom-call-quality-zdx","lastmod":"2026-11-30T20:06Z","nid":"1386326"} -->
 ## Configuring Zoom Call Quality for ZDX
 
 - Source: https://help.zscaler.com/zdx/configuring-zoom-call-quality-zdx
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Applications > Configuring Zoom Call Quality for ZDX
-- Last modified: 2026-09-29T18:00Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Applications > Configuring Zoom Call Quality for ZDX
+- Last modified: 2026-11-30T20:06Z
 - Summary: How to configure Zoom Call Quality monitoring for ZDX.
 
 You can configure Zoom Call Quality to monitor calls among two or more users. Call Quality can help you pinpoint issues that are unique to a device or the network by working in parallel with its Cloud Path probe. To learn more, see [Understanding Zoom Call Quality for ZDX](https://help.zscaler.com/zdx/understanding-zoom-call-quality-zdx).
@@ -3511,8 +2471,8 @@ Before onboarding a Zoom Call Quality tenant, ensure:
 
 In the Zscaler Admin Console:
 
-1. Go to **Digital Experience** > **Settings & Configurations**> **Probes**>**End User** > **Unified Communication Collection** > **Zoom Call Quality** > **Onboard Application**. See image
-2. On the **Zoom Call Quality** window, click **Authenticate**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations**> **Probes**>**End User** > **Unified Communication Collection** > **Zoom** > **Onboard Application**. See image
+2. On the **Zoom** window, click **Authenticate**. See image.
 3. Sign in with your email and password, and then click **Authorize**to accept the Zoom permissions. A Zoom API tenant is created under **Zoom Call Quality** on the Applications page. You can either onboard the Zoom API tenant or onboard a Zoom Quality of Service Subscription (QSS) tenant for Zoom's data streaming service. See image. You cannot onboard both a Zoom API tenant and a Zoom QSS tenant at the same time.
 4. (Optional) Click **Validate**to verify your setup with Zoom was successful.
 5. Click **Save**.
@@ -3522,7 +2482,7 @@ In the Zscaler Admin Console:
 
 In the Zscaler Admin Console:
 
-1. Go to **Digital Experience** > **Settings & Configurations**> **Probes**>**End User** > **Unified Communication Collection** > **Zoom Call Quality**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations**> **Probes**>**End User** > **Unified Communication Collection** > **Zoom**.
 2. Click **Add** and then click **Tenant** to begin configuring a Unified Communications as a Service (UCaaS) tenant. See image.
 3. For **Select an Application**: Click **Next**. See image.
   - **Add To Application**: Select a UCaaS application (i.e., Zoom Call Quality).
@@ -3568,18 +2528,16 @@ To learn more about managing your collections, see [Managing Collections](https:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/configuring-zscaler-managed-probes","lastmod":"2026-09-28T17:04Z","nid":"1505996"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/configuring-zscaler-managed-probes","lastmod":"2026-12-02T06:02Z","nid":"1505996"} -->
 ## Configuring Zscaler Managed Probes
 
 - Source: https://help.zscaler.com/zdx/configuring-zscaler-managed-probes
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Probes > Configuring Zscaler Managed Probes
-- Last modified: 2026-09-28T17:04Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Probes > Configuring Zscaler Managed Probes
+- Last modified: 2026-12-02T06:02Z
 - Summary: How to configure Zscaler Managed collections and probes.
 
-[Watch a video about configuring and managing Zscaler Managed Probes.](https://fast.wistia.net/embed/iframe/3kol3ib93j)
-
-Zscaler Managed probes operate from within the Zscaler cloud infrastructure as a multi-tenant service. The service allows you to logically group Web and Cloud Path probes into independent collections to set up your own tests for monitoring performance. As an extension to ZDX probes for predefined and custom applications, Zscaler Managed probes monitor the performance of a specific service or application directly from a Zscaler data center to an endpoint destination. To learn about managed probe metrics, see [Understanding Managed Monitoring](https://help.zscaler.com/zdx/understanding-managed-monitoring).
+Zscaler Managed probes operate from within the Zscaler cloud infrastructure as a multi-tenant service. The service allows you to logically group Web and Cloud Path probes into independent collections to set up your own tests for monitoring performance. As an extension to ZDX probes for predefined and custom applications, Zscaler Managed probes monitor the performance of a specific service or application directly from a Zscaler service location to an endpoint destination. To learn about managed probe metrics, see [Understanding Managed Monitoring](https://help.zscaler.com/zdx/understanding-managed-monitoring).
 
 ## Prerequisites
 
@@ -3593,7 +2551,7 @@ Before configuring Zscaler Managed probes, ensure:
 
 After configuring an application, add a probe:
 
-1. Go to **Digital Experience**> **Probes** > **Managed Collection** > **<application name>**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience**> **Settings & Configurations**> **Probes**> **Managed** > **<collection name>**> **<application name>**.
 2. Click **Add Probe**.
 3. In the **Select a Probe Type** tab:
   1. **Add to Application**: Select which collection you are adding the probe to.
@@ -3622,7 +2580,7 @@ Web probe configuration consists of the following steps:
 - **Run Frequency (minutes)**: Enter the number of minutes that indicates how frequently your probe should run. The default frequency can vary, based on your subscription plan. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
 - **Follow Redirect**: Select **Enable** or **Disable** to follow redirect URLs.
 - **Maximum Redirects**: Enter the number of times the probe attempts to follow the HTTP redirect before it is considered failed. The default is `5` redirects. If **Follow Redirect** is disabled, **Maximum Redirects**is also disabled.
-- **Zscaler Managed Locations**: From the drop-down menu, select the Zscaler data centers from where the probe is running.
+- **Zscaler Managed Locations**: From the drop-down menu, select the Zscaler service locations from where the probe is running.
 
 See image.
 
@@ -3731,7 +2689,7 @@ Managed Cloud Path configuration consists of the following steps:
 - **Interval (ms)**: Enter the time interval between probe packets with the same TTL. Probe packets of incremental TTL are paced evenly within this time interval. The number of iterations or cycles is defined by the configured **Packet Count**. The default is `1000`, the maximum is `10000`, and the minimum is `1000`.
 - **Timeout (ms)**: Enter the time to wait for a response to a probe packet before considering loss. The default is `500`, the maximum is `2000`, and the minimum is `500`.
 - **Host**: Enter the host IP address or fully qualified domain name for the host (i.e., the IPv4 IP address, as IPv6 is not supported).
-- **Zscaler Managed Locations**: From the drop-down menu, select the Zscaler data centers from where the probe is run.
+- **Zscaler Managed Locations**: From the drop-down menu, select the Zscaler service locations from where the probe is run.
 
 See image.
 
@@ -3748,40 +2706,13 @@ Click **Next**.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/downloading-quarterly-business-review-reports","lastmod":"2026-09-24T13:57Z","nid":"1456811"} -->
-## Downloading Quarterly Business Review Reports
-
-- Source: https://help.zscaler.com/zdx/downloading-quarterly-business-review-reports
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Downloading Quarterly Business Review Reports
-- Last modified: 2026-09-24T13:57Z
-- Summary: How to download QBR reports from the left-side navigation menu of the Zscaler Admin Console.
-
-The Quarterly Business Review (QBR) report provides extensive insight into how Zscaler is helping protect your network, quarter to quarter. The reports can help you observe emerging traffic trends and the types of threats that Zscaler is blocking. To learn more, see [Viewing Quarterly Business Review Reports](https://help.zscaler.com/zdx/viewing-quarterly-business-review-reports).
-
-A new QBR report is generated on the first weekend of every month, and each report is securely stored as a PowerPoint file in the Zscaler cloud. These reports are available to ZDX users of all ZDX subscription levels. If you don't see the reports, contact your support team or open a Zscaler Support ticket to have it enabled.
-
-You must have a minimum of 100 active devices for 30 days to generate and view QBR reports.
-
-You can download and view the reports from the left-side navigation of the Zscaler Admin Console:
-
-1. Go to **Analytics**> **Reports**> **ZPA QBR Reports**.
-2. Click the **Download**icon within the table to download a specific report.
-
-Use the search field if you're unable to find a report. Search for any character string that might be part of the report name or time period.
-
-[Image: Download Quarterly Business Review Reports]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zdx/editing-alert-rule","lastmod":"2026-10-01T15:00Z","nid":"1364461"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/editing-alert-rule","lastmod":"2026-10-20T21:06Z","nid":"1364461"} -->
 ## Editing an Alert Rule
 
 - Source: https://help.zscaler.com/zdx/editing-alert-rule
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Alert Rule Configuration > Editing an Alert Rule
-- Last modified: 2026-10-01T15:00Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Alert Rule Configuration > Editing an Alert Rule
+- Last modified: 2026-10-20T21:06Z
 - Summary: Provide step-by-step instructions on how to edit an alert rule.
 
 After configuring an alert rule for Digital Experience (ZDX) and saving it, you can edit certain rule fields. The editable fields for a rule depend on the rule type.
@@ -3797,7 +2728,7 @@ The ZDX Score alert rule type is no longer recommended for use. Any pre-existing
 
 The throttling and other field values remain the same.
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Administration** > **Alerts** > **Digital Experience** > **Rules**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Alerts** > **Digital Experience** > **Rules**.
 2. Click the **Edit** icon listed next to the details for a particular rule. The **Edit**window opens.
 3. In the **Edit**window:
   - a. Configure Rule
@@ -3834,18 +2765,18 @@ On the **Review** tab, review your rule configuration and click **Submit**.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/editing-application","lastmod":"2026-09-29T16:58Z","nid":"1355651"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/editing-application","lastmod":"2026-11-25T20:06Z","nid":"1355651"} -->
 ## Editing an Application
 
 - Source: https://help.zscaler.com/zdx/editing-application
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Applications > Editing an Application
-- Last modified: 2026-09-29T16:58Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Applications > Editing an Application
+- Last modified: 2026-11-25T20:06Z
 - Summary: Information about how to edit an application for ZDX.
 
 To edit an application:
 
-1. Go to **Digital Experience** > **Settings & Configurations** > **Probes**, and select a collection or search for the application.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations** > **Probes**, and select a collection or search for the application.
 2. Under **Actions**, click **Edit**for the application you want to edit. See image. The **Edit Application** drawer appears. See image.
 3. In the **Edit Application**drawer, you can edit the following:
   - **Name:**Change the name of any custom application. You cannot change the name of predefined applications.
@@ -3861,13 +2792,13 @@ To edit an application:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/editing-probe","lastmod":"2026-09-28T17:23Z","nid":"1355656"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/editing-probe","lastmod":"2026-11-17T16:13Z","nid":"1355656"} -->
 ## Editing a Probe
 
 - Source: https://help.zscaler.com/zdx/editing-probe
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Probes > Editing a Probe
-- Last modified: 2026-09-28T17:23Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Probes > Editing a Probe
+- Last modified: 2026-11-17T16:13Z
 - Summary: Information about how to edit a probe for ZDX.
 
 After adding an application and configuring its probes, you can edit any probe details that are not preconfigured.
@@ -3876,8 +2807,8 @@ You cannot reconfigure preset probe configurations. To learn more about configur
 
 To edit a probe:
 
-1. Go to **Digital Experience**> **Settings & Configurations**> **Probes**> **<collection name>**> **<application name>**.
-2. Under **Actions**, click **Edit**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience**> **Settings & Configurations**> **Probes**> **<collection name>**> **<application name>**.
+2. Under the **Actions**column, click the **Column Menu**icon (3 vertical dots), and then click **Edit**. See image.
 3. In the **Edit Probe** window, configure the fields as needed. To learn more about the fields, see [Configuring a Probe](https://help.zscaler.com/zdx/configuring-probe). See image. Some fields cannot be edited due to the nature of the previously selected probe configuration. Click **Next**.
 4. **Submit** your settings on the **Review** tab.
 5. [Activate your changes.](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console)
@@ -3891,14 +2822,14 @@ Zscaler recommends waiting at least 30 minutes after editing probe settings to b
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/evaluating-application-details","lastmod":"2026-06-18T11:15Z","nid":"1535278"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/evaluating-application-details","lastmod":"2026-12-04T06:06Z","nid":"1535278"} -->
 ## Evaluating Application Details
 
 - Source: https://help.zscaler.com/zdx/evaluating-application-details
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Applications > Evaluating Application Details
-- Last modified: 2026-06-18T11:15Z
-- Summary: Information on evaluating application details to summarize the application's digital experience.
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Applications > Evaluating Application Details
+- Last modified: 2026-12-04T06:06Z
+- Summary: Information on evaluating application details to summarize the application's Digital Experience (ZDX).
 
 For each application on the Applications Overview, you can click the name in the table to view more information about it. This includes the application score over time, the impact it has on different groups (e.g., regions, departments), and the probes that are tracking the status of the application. If the application has [Real User Monitoring (RUM) enabled](https://help.zscaler.com/zdx/adding-custom-application), you can view additional, RUM-specific performance metrics. For network applications that use a single Cloud Path probe, End-to-End Latency information is provided in place of Page Fetch Time to calculate the [ZDX Score](https://help.zscaler.com/zdx/understanding-zdx-score). To learn more, see [Adding a Custom Application](https://help.zscaler.com/zdx/adding-custom-application).
 
@@ -3916,7 +2847,7 @@ You can view the following application tabs depending if [Real User Monitoring i
 
 Review the [prerequisites for Real User Monitoring](https://help.zscaler.com/zdx/understanding-real-user-monitoring) in order to view Real User Monitoring details.
 
-Any filters you select on the Applications Overview page remain in place after selecting an application. You can adjust the filters or remove all of your filter selections by clicking **Reset**. Similar to the Applications Overview page, you can also click **Share Snapshot**to capture a snapshot of the current state of the details page to share with other ZDX users or admins. To learn more, see [Sharing ZDX Snapshots](https://help.zscaler.com/zdx/sharing-zdx-snapshots).
+Any filters you select on the Applications Overview page remain in place after selecting an application. You can adjust the filters or remove all of your filter selections by clicking **Reset**. Similar to the Applications Overview page, you can also click **Share Snapshot**to capture a snapshot of the current state of the details page to share with other Digital Experience (ZDX) users or admins. To learn more, see [Sharing ZDX Snapshots](https://help.zscaler.com/zdx/sharing-zdx-snapshots).
 
 - Departments
 - Zscaler Locations
@@ -3929,12 +2860,16 @@ Any filters you select on the Applications Overview page remain in place after s
 
 ## Summary
 
-On the **Summary** tab, you view an overall summary of how the web application is doing. You see the following information:
+You view an overall summary of how the web application is doing.
+
+See image.
+
+On the **Summary** tab, you see the following information:
 
 - **Web & Network Probe Performance**: The network performance metrics for both the web and network probe.
   - **Average Page Fetch Time**: The average, the percentage change, and a graphical representation of the page fetch time.
   - **Average Latency**: The average, the percentage change, and a graphical representation of the network latency.
-- **Real User Performance**: Real user performance and experience with the following metrics:
+- **Real-User Performance**: Real-user performance and experience with the following metrics:
   - **Total Page Views**: The total number, percentage change, and a graphical representation of page views.
   - **Total Route Changes**: The total number, percentage change, and a graphical representation of route changes.
   - **Average Page Load Time**: The average, percentage change, and a graphical representation of the page load time.
@@ -3948,11 +2883,13 @@ On the **Summary** tab, you view an overall summary of how the web application i
 - **Browsers Distribution**: A distribution chart of the browsers used to access the application.
 - **Operating Systems Distribution**: A distribution chart of devices and their associated operating systems accessing the application.
 
-See image.
-
 ## Web Probe Performance
 
-The **Web Probe Performance** tab provides details on the Web probe that captures page fetch time metrics. You can view the following metrics:
+The **Web Probe Performance** tab provides details on the Web probe that captures page fetch time metrics.
+
+See image.
+
+On the **Web Probe Performance** tab, you can view the following metrics:
 
 - **Application Probe Status**: The overall probe status of the configured application and its URL. Each metric includes the minimum, average, and maximum for the following: If the Web probe is configured for different URLs, then you can opt to switch between views.
   - Page Fetch Time
@@ -3965,11 +2902,13 @@ The **Web Probe Performance** tab provides details on the Web probe that capture
 - **Impacted Regions**: Up to the 5 most impacted regions and their Synthetic Probe Score.
 - **Impacted Locations**: Up to the 5 most impacted locations and their Synthetic Probe Score.
 
-See image.
-
 ## Real-User Performance
 
-The Real-User Performance tab evaluates page views, route changes, page load time, and time to first byte. These metrics provide a comprehensive visibility into the application pages to understand which pages is most used for the application.
+The **Real-User Performance** tab evaluates page views, route changes, page load time, and time to first byte. These metrics provide a comprehensive visibility into the application pages to understand which pages are used most by the application. You
+
+See image.
+
+On the **Real-User Performance** tab, you can see the following metrics:
 
 - **Total Page Views**: The total number, percentage change, and a graphical representation of page views.
 - **Total Route Changes**: The total number, percentage change, and a graphical representation of route changes.
@@ -3995,9 +2934,9 @@ The Real-User Performance tab evaluates page views, route changes, page load tim
     - **Average Error Rate**: The average error rate that occurs.
     - **Average Page Load Time**: The average page load time.
   - Under **Waterfall Chart**, click the **View** icon to go to the **Waterfall Analysis** page of the user. See image. You can see the following metrics:
-    - User Page Load Time Summary
-    - Page Overview that includes Total Requests, Resources, Resource Size, Uncompressed Resources, Uncached Resources, Number of Users, Total Errors, and Core Web Vitals (LCP, INP, CLS).
-    - Resource Overview that includes Document Request, Size, Protocol, Status.
+    - **User Page Load / Navigation / Interaction Summary**: View route changes and interactions to understand user page load, navigation, and interaction for an application's page.
+    - **Page Overview**: View **Total Requests**, **Resources**, **Resource Size**, **Uncompressed Resources**, **Uncached Resources, Number of Users**, **Total Errors**, **Largest Contentful Paint (LCP)**, **Interaction to Next Paint (INP)**, and **Cumulative Layout Shift (CLS)** to understand the page usage and information.
+    - **Resource Overview**: View **Method**, **Protocol**, **Status**, **Remote Address**, **Type**, **Size**, **Transfer Size**, and **Request Header Size** to understand a page's resources.
 - **Top XHR and Fetch Analysis**: A list of XMLHttpRequests (XHR) and fetch calls with the following information: You can view the **Resource Analysis** page. See image. On the **Resource Analysis** page, you can:
   - **Resource Path**: The resource path URL to the page.
   - **Requests**: The number of XHR requests sent.
@@ -4022,11 +2961,9 @@ The Real-User Performance tab evaluates page views, route changes, page load tim
   - Users by Cumulative Layout Shift (CLS)
 - **Core Web Vitals**: Switch between **Largest Contentful Paint**, **Interaction to Next Paint**, and **Cumulative Layout Shift** views. See image.
 
-See image.
-
 ## Errors
 
-The Errors tab accounts how many errors the application's page has encountered by displaying the following information:
+The Errors tab accounts for how many errors the application's page has encountered by displaying the following information:
 
 - **Total Errors**: The total number, percentage change, and a graphical representation of errors.
 - **Error Rate**: The error rate and a graphical representation of the error rate.
@@ -4037,7 +2974,9 @@ See image.
 
 ## Network Probe Performance
 
-The Network Probe Performance tab provides details on the probe that was configured for the network when configuring an application. The Network Probe Performance tab provides the following information:
+The Network Probe Performance tab provides details on the probe that was configured for the network when configuring an application.
+
+The Network Probe Performance tab provides the following information:
 
 - **Application Probe Status**: View the overall probe status of the configured application and its URL. Each metric includes the minimum, average, and maximum for the following: If the network probe is configured for different URLs, then you can opt to switch between views.
   - End-to-End
@@ -4072,13 +3011,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/evaluating-cloud-path","lastmod":"2026-06-11T13:43Z","nid":"1450291"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/evaluating-cloud-path","lastmod":"2026-12-02T06:03Z","nid":"1450291"} -->
 ## Evaluating the Cloud Path
 
 - Source: https://help.zscaler.com/zdx/evaluating-cloud-path
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Users > Evaluating the Cloud Path
-- Last modified: 2026-06-11T13:43Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Evaluating the Cloud Path
+- Last modified: 2026-12-02T06:03Z
 - Summary: Information about monitoring the Cloud Path Hop View and Command Line View.
 
 The Cloud Path provides a path visualization of metrics between hop points of traffic. It can capture a direct traffic path, as in the case of Zscaler Client Connector to Egress to destination, or tunneling through a Public Service Edge for Internet & SaaS (from Zscaler Client Connector to Egress to Public Service Edge to destination). The Cloud Path has the following views:
@@ -4114,7 +3053,7 @@ See image.
 - Cloud Path Protocols
 - SIPA on Cloud Path
 
-Differential latency is shown over the different legs of the Cloud Path, and the leg with the highest latency displays in orange. The latency shown on top of the Public Service Edge represents the network latency between the Public Service Edge and the first router in the Zscaler Data Center. This might indicate Public Service Edge congestion. Click the magnifying glass icon to expand the Hop View and to see the individual values. To learn more about Service Edges, see [Service Edges](https://help.zscaler.com/zia/traffic-forwarding/service-edges) for Internet & SaaS and [Understanding Service Edges](https://help.zscaler.com/zpa/understanding-service-edges) for Private Access.
+Differential latency is shown over the different legs of the Cloud Path, and the leg with the highest latency displays in orange. The latency shown on top of the Public Service Edge represents the network latency between the Public Service Edge and the first router in the Zscaler Service Location. This might indicate Public Service Edge congestion. Click the magnifying glass icon to expand the Hop View and to see the individual values. To learn more about Service Edges, see [Service Edges](https://help.zscaler.com/zia/traffic-forwarding/service-edges) for Internet & SaaS and [Understanding Service Edges](https://help.zscaler.com/zpa/understanding-service-edges) for Private Access.
 
 See image.
 
@@ -4184,8 +3123,6 @@ When the traffic is configured for routing to an internal or external destinatio
 
 See image.
 
-This feature is in Limited Availability. To enable this feature, contact Zscaler Support.
-
 ### Command Line View
 
 Click the **Command Line View** tab to view further details about the Cloud Path, including the Hop Direction (probe direction, from the client to your egress IP ↓, from Public Service Edge or Private Service Edge to your egress IP ↑, and from Service Edges to destination ↓), Region and Geolocation, Packet Loss (%) and Packets Failed, as well as Latency metrics. If there are any errors, they are indicated by an icon next to the IP address. Click the icon to display the error message. To learn more, see [Cloud Path Errors](https://help.zscaler.com/zdx/cloud-path-errors).
@@ -4221,23 +3158,23 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/evaluating-diagnostics-session-information","lastmod":"2024-05-09T17:08Z","nid":"1443581"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/evaluating-diagnostics-session-information","lastmod":"2026-11-05T11:31Z","nid":"1443581"} -->
 ## Evaluating Diagnostics Session Information
 
 - Source: https://help.zscaler.com/zdx/evaluating-diagnostics-session-information
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Troubleshoot > Diagnostics > Evaluating Diagnostics Session Information
-- Last modified: 2024-05-09T17:08Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Troubleshoot > Diagnostics > Evaluating Diagnostics Session Information
+- Last modified: 2026-11-05T11:31Z
 - Summary: Provides in-depth information about Diagnostics sessions for a user's evaluation.
 
 Diagnostics sessions for your organization are displayed in the **In Progress** and the **History** tables. Sessions in both tables display the following information:
 
-- **Expand**: This describes the Packet Capture (PCAP) information entered during configuration for the selected session.
+- **Expand**: If the Diagnostics session is a Packet Capture Probing session, then you can expand to view Packet Capture (PCAP) information entered during configuration for the selected session.
 - **Name**: The name entered for the session during configuration.
 - **Session Type**: The type of session selected during configuration.
 - **User**: The name and email address of the user are listed.
 - **Device**: The device analyzed for the session.
-- **Created Time**: The time the session was created by the ZDX admin.
+- **Created Time**: The time the session was created by the Digital Experience (ZDX) admin.
 - **Start Time**: The time that Zscaler Client Connector accepted the request and started collecting data.
 - **Status**: The current session status differs depending on the table in which the session is listed. To learn more, see [Understanding the Diagnostics Session Status](https://help.zscaler.com/zdx/understanding-diagnostics-session-status).
 - **Application**: The application being monitored for the session.
@@ -4245,8 +3182,7 @@ Diagnostics sessions for your organization are displayed in the **In Progress** 
 
 The following information is seen only in their respective tables:
 
-- **Duration (minutes)**: How long the Diagnostics Session is, in minutes, in the **In Progress** table.
-- **Probe Settings**: The type of probes used to monitor the Diagnostics Session in the **History** table.
+- **Duration (minutes)**: How long the Diagnostics session is, in minutes, in the **In Progress** table.
 - **End Time**: The time the session ended in the **History** table.
 
 By default, the lists are sorted by the Start Time, displaying the session with the latest Start Time first. You can also sort the sessions by using the Sort arrows next to the column names.
@@ -4256,13 +3192,13 @@ By default, the lists are sorted by the Start Time, displaying the session with 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/evaluating-individual-alert-details","lastmod":"2026-10-02T14:19Z","nid":"1414451"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/evaluating-individual-alert-details","lastmod":"2026-12-02T06:04Z","nid":"1414451"} -->
 ## Evaluating Individual Alert Details
 
 - Source: https://help.zscaler.com/zdx/evaluating-individual-alert-details
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Evaluating Individual Alert Details
-- Last modified: 2026-10-02T14:19Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Evaluating Individual Alert Details
+- Last modified: 2026-12-02T06:04Z
 - Summary: Information on individual alert details where you can view the impacted devices and their respective departments and locations.
 
 Individual alert details about Digital Experience (ZDX) can provide insight into impacted devices and their respective departments and locations.
@@ -4315,7 +3251,7 @@ See image.
 If you are monitoring end users, and you configured an alert rule with Network Intelligence as a rule type, then you see the following alert details:
 
 - **Impacted Geolocations**: The number of devices by geolocation and the total number of impacted geolocations. Click **View All** to view all the impacted geolocations in a dialog window.
-- **Associated Zscaler Data Centers**: The number of Zscaler data centers by geolocation and the total number of impacted Zscaler data centers. Click **View All** to view all impacted Zscaler data centers in a dialog window.
+- **Associated Zscaler Service Locations**: The number of Zscaler service locations by geolocation and the total number of impacted Zscaler service locations. Click **View All** to view all impacted Zscaler service locations in a dialog window.
 - **Expression Triggers**: The alert rule's expression triggers.
 - **Impacted Geolocations**: This map has similar functionality to other rule types. For Network Intelligence alerts, the impacted geolocations that are anomalies are highlighted as red circles.
 - **Impacted Users**: A table that lists impacted geolocations and displays the following information:
@@ -4371,13 +3307,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/evaluating-user-details","lastmod":"2026-09-10T17:11Z","nid":"1391316"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/evaluating-user-details","lastmod":"2026-11-18T14:21Z","nid":"1391316"} -->
 ## Evaluating User Details
 
 - Source: https://help.zscaler.com/zdx/evaluating-user-details
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Users > Evaluating User Details
-- Last modified: 2026-09-10T17:11Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Evaluating User Details
+- Last modified: 2026-11-18T14:21Z
 - Summary: Information about the user details page, accessed from the Users Dashboard.
 
 To better understand the digital experience for a user, view the user details page for user and device metrics.
@@ -4385,7 +3321,7 @@ To better understand the digital experience for a user, view the user details pa
 To access user details, choose one of the following options:
 
 - From the User Overview page, select one or more applications from the Applications filter drop-down menu and click **Apply.**Click the table cell for User or Devices to view a page with details about the user's digital experience.
-- Search for a user in the Search panel and view their page. To learn more, see [Searching in the Zscaler Admin Console](https://help.zscaler.com/unified/searching-zscaler-admin-console).
+- Search for a user in the Search panel and view their page. To learn more, see [Using Search in the Zscaler Admin Console](https://help.zscaler.com/unified/searching-zscaler-admin-console).
 
 Any filters used on the User Overview page remain in place after selecting a user or the user's device. Click **Reset**to adjust or remove the filters.
 
@@ -4404,7 +3340,21 @@ Alternatively, if you would like to troubleshoot device issues or share user det
 - [Run Remediation](https://help.zscaler.com/zdx/viewing-and-managing-remediation-jobs#start)
 - [Share a ZDX Snapshot](https://help.zscaler.com/zdx/sharing-zdx-snapshots)
 
-This section displays the devices in use and specific device information, such as the OS type and version, CPU, Memory, Private IP, Public IP, etc. If there is more than one device, the first device is automatically selected. You can also use the scroll bar on the left to select and view device information when multiple devices are in use. The device remains selected even with time range and other filter changes. Devices in this section are displayed depending on the time selected and factors such as device network issues, offline/sleep status, etc. The data on the remainder of the page also populates depending on the device selected.
+## Multiple Users for a Single Device
+
+When a device is shared between multiple users, the user count is higher than the device count.
+
+For example:
+
+- User A is on Device X.
+- User B is also on Device X.
+- Therefore, User A and User B access Device X at different times.
+
+In this scenario, there are two users and one device.
+
+This section displays the devices in use and specific device information, such as the OS type and version, CPU, Memory, Private IP, Public IP, etc. IPv6 is displayed in canonical form.
+
+If there is more than one device, the first device is automatically selected. You can also use the scroll bar on the left to select and view device information when multiple devices are in use. The device remains selected even with time range and other filter changes. Devices in this section are displayed depending on the time selected and factors such as device network issues, offline/sleep status, etc. The data on the remainder of the page also populates depending on the device selected.
 
 The Tunnel Type that displays depends on the device profile. The available tunnel types are:
 
@@ -4417,15 +3367,15 @@ If a Tunnel Type is Unknown, it means ZDX could not detect it.
 
 [Image: View device details in the user details page]
 
-The User Device Information window displays additional device information organized under the Hardware, Network, or Software tabs. Click the different tabs to view additional information. For example, on the Software tab, you can view the ZDX and Zscaler Client Connector versions for the device.
+The User Device Information window displays additional device information organized under the Hardware, Network, or Software tabs. Click the different tabs to view additional information. For example, on the Capabilities tab, you can view the ZDX and Zscaler Client Connector versions for the device.
 
-[Image: View Additional User Device Details]
+[Image: View Capabilities Details]
 
 All the applications selected in the Applications filter are shown. You can see the period of time that is covered above the applications.
 
 Each application has a ZDX Score. If the application has [Real User Monitoring](https://help.zscaler.com/zdx/understanding-real-user-monitoring) enabled, then the Real User score is displayed. Compare the different applications to understand how they are impacting a user's particular ZDX Score. If there are more than three applications, scroll left or right to see more applications. By default, the application with the lowest ZDX Score is selected.
 
-[Image: Select an application on user details page]
+[Image: Select an application on the user details page]
 
 Selecting an application updates the information that appears in the page. By changing the application, the subsequent sections update accordingly. Each of these allow you to further understand the application and its impact to the user for the selected point in time. The metric information is based on what was chosen when setting up a probe. To learn more, see [Configuring a Probe](https://help.zscaler.com/zdx/configuring-probe).
 
@@ -4473,7 +3423,7 @@ Automated analysis for Poor ZDX Scores is not applicable to ZDX Call Quality app
 
 If you select a different data point on the graph for a Poor score at a specific date and time, click **Analyze Score** within the tooltip to, again, trigger potential factors that might have contributed to the score.
 
-[Image: Analyze Score button in tooltip of ZDX Score Over Time graph with corresponding table]
+[Image: Click Analyze Score]
 
 The analysis table provides the following information for a particular date and time in the graph:
 
@@ -4632,9 +3582,9 @@ The side panel reveals a granular breakdown that includes timestamps, category, 
 
 [Image: User Device Events]
 
-The Category drop-down menu provides the option to filter the event categories for Zscaler, Hardware, Software, and Network:
+The Category drop-down menu provides the option to filter the event categories for Zscaler, Hardware, Software, Network, and Microsoft Endpoint:
 
-[Image: Screen shows the category drop-down menu]
+[Image: Screen shows the device event icons and the category drop-down menu]
 
 To learn more, see [Viewing Device Events Reports](https://help.zscaler.com/zdx/viewing-device-events-reports).
 
@@ -4673,13 +3623,13 @@ To learn more, see [Viewing Device Events Reports](https://help.zscaler.com/zdx/
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/first-time-provisioning-zdx-admins","lastmod":"2026-09-29T13:53Z","nid":"1358786"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/first-time-provisioning-zdx-admins","lastmod":"2026-11-09T20:06Z","nid":"1358786"} -->
 ## First Time Provisioning for ZDX Admins
 
 - Source: https://help.zscaler.com/zdx/first-time-provisioning-zdx-admins
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > First Time Provisioning for ZDX Admins
-- Last modified: 2026-09-29T13:53Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > Admin Configuration > First Time Provisioning for ZDX Admins
+- Last modified: 2026-11-09T20:06Z
 - Summary: How to configure initial provisioning for your organization to use Digital Experience (ZDX).
 
 To onboard Digital Experience (ZDX) for your organization, first reach out to Zscaler Support. Support will set up a default admin role and send an email requesting the password be reset for that role. After you have reset that password, you can act as the first default admin to log in and begin creating other admins and roles for ZDX.
@@ -4689,7 +3639,7 @@ You will be able to see all functions of ZDX due to the default admin role. This
 To complete first time provisioning and establish your own admin user details:
 
 1. Go to **Administration** > **Legacy Admin Management**> **Digital Experience** to configure other admins and admin roles. To learn more, see [About ZDX Role-Based Administration](https://help.zscaler.com/zdx/about-zdx-role-based-administration).
-2. Click **Add New ZDX Role**. This role is to pair with the default admin created initially. Even though the default admin settings cannot be changed, a role type is still needed to allow the creation of other admins and role types. To learn more, see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
+2. Click **Add ZDX Role**. This role is to pair with the default admin created initially. Even though the default admin settings cannot be changed, a role type is still needed to allow the creation of other admins and role types. To learn more, see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
 3. Edit the new role to have the highest level of permissions:
   - **Dashboard**: View Only
   - **Configuration**: Full
@@ -4698,7 +3648,7 @@ To complete first time provisioning and establish your own admin user details:
   - **Locations**: View Only
   - **User Management**: View Only
 4. **Save** your changes.
-5. Click **Add New ZDX Admin**. This will be the admin user you will use as your own to manage the admin settings for your organization. To learn more, see [Adding ZDX Admins](https://help.zscaler.com/zdx/adding-zdx-admins). See image.
+5. Click **Add New ZDX Admin**. This is the admin user you use as your own to manage the admin settings for your organization. To learn more, see [Adding ZDX Admins](https://help.zscaler.com/zdx/adding-zdx-admins). See image.
 6. Edit your admin user settings and set your role to the one you just created that has the highest levels of permissions.
 7. **Save** and [activate your changes](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
@@ -4709,90 +3659,21 @@ Now that you've created your personal admin user, use these credentials to manag
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/managing-admin-groups","lastmod":"2025-04-29T07:06Z","nid":"1507751"} -->
-## Managing Admin Groups
-
-- Source: https://help.zscaler.com/zdx/managing-admin-groups
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > Managing Admin Groups
-- Last modified: 2025-04-29T07:06Z
-- Summary: Configuration steps on how to manage admin groups in the ZDX Admin Portal.
-
-If you have the Full permission level for Administrator Management and you have SCIM Auto Provisioning enabled on the Administrator Management page, you can manage (add, edit, or delete) Admin Groups. If there is an admin group outside your scope or role, you can view an admin group. You can assign an admin scope or role to an admin group to organize your admins into groups and provide limitations and access to certain features of the ZDX Admin Portal.
-
-An admin group consists of the following:
-
-- Group Selection: A SCIM group based on what you have uploaded to the Administrator Management page. To learn more, see [Configuring SAML for ZDX Admins](https://help.zscaler.com/zdx/configuring-saml-zdx-admins).
-- Role: A ZDX role is associated with the admin group to provide limitations and access to the ZDX Admin Portal. To learn more, see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
-- Scope: An admin scope is associated with the admin group to provide limitations and access to granular details of your organization's users. To learn more, see [Understanding the Admin Scope](https://help.zscaler.com/zdx/understanding-admin-scope).
-
-On the Admin Groups page (Administration > Administration Controls > Administrator Management > Admin Groups), you can perform the following actions:
-
-- Add an Admin Group
-- Edit an Admin Group
-- Delete an Admin Group
-- View an Admin Group
-
-Depending on your scope and role, you might be unable to configure an admin group and instead only view an admin group.
-
-To add an admin group:
-
-1. Click **Add Admin Group**. The **Add Admin Group**window appears. See image.
-2. In the **Add Admin Group** window:
-  - **Group Selection**: Select a SCIM group to associate a role and scope to.
-  - **Role**: Select a [ZDX role](https://help.zscaler.com/zdx/adding-zdx-roles) that you have created.
-  - **Scope**: Select Organization, Department, Application, or Location. Organization is selected by default.
-3. Click **Save**.
-
-To edit an admin group:
-
-1. Click the **Edit** icon of an admin group. The **Edit Admin Group**window appears. See image.
-2. In the **Edit Admin Group** window:
-  - **Group Selection**: Select an SCIM group to associate a role and scope with.
-  - **Role**: Select a [ZDX role](https://help.zscaler.com/zdx/adding-zdx-roles) that you have created.
-  - **Scope**: Select Organization, Department, Application, or Location.
-3. Click **Save**.
-
-To delete an admin group:
-
-1. Click the **Delete** icon of an admin group. The **Warning**window appears. See image.
-2. In the **Warning** window, click **Delete** to confirm the deletion of the selected admin group.
-
-To view an admin group:
-
-1. Click the **View** icon of an admin group. The **View Admin Group**window appears. See image.
-2. In the **View Admin Group** window, you can view:
-  - **Group Selection**: The name of the SCIM group.
-  - **Role**: The ZDX role associated with the admin group.
-  - **Scope**: The scope associated with the admin group.
-3. Click **Save**.
-
-[Image: Add Admin Group Window]
-
-[Image: Edit Admin Group Window]
-
-[Image: Delete Confirmation Window]
-
-[Image: View Admin Group Window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zdx/managing-collections","lastmod":"2026-09-25T15:40Z","nid":"1535219"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/managing-collections","lastmod":"2026-11-13T20:06Z","nid":"1535219"} -->
 ## Managing Collections
 
 - Source: https://help.zscaler.com/zdx/managing-collections
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Managing Collections
-- Last modified: 2026-09-25T15:40Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Managing Collections
+- Last modified: 2026-11-13T20:06Z
 - Summary: Information on managing collections in the Zscaler Admin Console.
 
 ZDX allows you to manage your collections to easily organize your applications and probes.
 
 The difference between the configuration steps for managing collections for End User and Managed users depends on where the collections are located:
 
-- End User Monitoring page: Policies > Digital Experience Monitoring > Probes > End User
-- Managed Monitoring page: Policies > Digital Experience Monitoring > Probes > Managed
+- End User Monitoring page: **Digital Experience** > **Settings & Configurations** > **Probes** > **End User**
+- Managed Monitoring page: **Digital Experience** > **Settings & Configurations** > **Probes** > **Managed**
 
 You can manage your collections with the following actions:
 
@@ -4830,8 +3711,8 @@ On the End User Monitoring page:
   1. Under **End User Collection Settings**: Click **Next**.
     - **Name**: Enter the name of the collection.
     - **Status**: Click to enable or disable the collection.
-    - **Tags**: Select or create tags for the collection to easily identify your collection.
-    - **Description**: Enter a description of the collection.
+    - **Tags**: (Optional) Select or create tags for the collection to easily identify your collection.
+    - **Description**: (Optional) Enter a description of the collection.
   2. Under **Exclusion Criteria** and **Probing Criteria**, you can configure policies for the following criteria: See image. To learn more, see [Understanding Probing Criteria Logic](https://help.zscaler.com/zdx/understanding-probing-criteria-logic). Any application under the collection follows the collection's probing criteria instead of its own probing criteria.
     - User Groups
     - Users
@@ -4849,8 +3730,8 @@ On the Managed Monitoring page:
 2. Configure the following:
   - **Name**: Enter the name of the collection.
   - **Status**: Toggle to enable or disable the collection.
-  - **Tags**: Select or create tags for the collection to easily identify your collection.
-  - **Description**: Enter a description of the collection.
+  - **Tags**: (Optional) Select or create tags for the collection to easily identify your collection.
+  - **Description**: (Optional) Enter a description of the collection.
 3. Click **Add**.
 
 You can edit a collection using the following steps:
@@ -4948,13 +3829,13 @@ After you have deleted the probe, you can delete the application on the Managed 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/managing-labels","lastmod":"2026-10-01T14:45Z","nid":"1458916"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/managing-labels","lastmod":"2026-10-20T21:06Z","nid":"1458916"} -->
 ## Managing Labels
 
 - Source: https://help.zscaler.com/zdx/managing-labels
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Alert Rule Configuration > Managing Labels
-- Last modified: 2026-10-01T14:45Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Alert Rule Configuration > Managing Labels
+- Last modified: 2026-10-20T21:06Z
 - Summary: To provide instructions on how to manage labels on the Labels page for alert rules.
 
 After you have acquired the full permission for Alerts, you can manage your labels and access the Labels page for alert rules.
@@ -4966,12 +3847,12 @@ To manage your labels, you can:
 - Edit the label.
 - Delete the label.
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to one of the following to add a label:
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to one of the following to add a label:
   - **Administration** > **Alerts**> **Digital Experience** > **Labels** > **Add New Label** See image.
   - **Administration**> **Alerts** > **Digital Experience** > **Rules**> **Add Alert Rule** > **Labels (Optional)** > **Add New Label** See image.
 2. In the **Create New Label** window:
   - **Name**: Enter the name of the label.
-  - **Description** (Optional): Enter the description of the label. The **Label Name** and **Description** can each consist of a maximum 120 alphanumeric characters including: hyphen (-), space ( ), or underscore (_). See image.
+  - **Description** (Optional): Enter the description of the label. The **Name** and **Description** can each consist of a maximum 120 alphanumeric characters including: hyphen (-), space ( ), or underscore (_). See image.
 3. Click **Save**.
 
 You can assign the label to an alert rule in either the**Add New Alert Rule** or **Edit Alert Rule** window. To learn more, see [Configuring an Alert Rule](https://help.zscaler.com/zdx/configuring-alert-rule) and [Editing an Alert Rule](https://help.zscaler.com/zdx/editing-alert-rule).
@@ -4989,7 +3870,7 @@ On the Labels page (Administration > Alerts > Digital Experience > Labels):
 1. Click the **Edit**icon on your selected label.
 2. In the **Edit Label** window:
   - **Name**: Enter the name of the label.
-  - **Description** (Optional): Enter the description of the label. The **Label Name** and **Description** can each consist of a maximum 120 alphanumeric characters including: hyphen (-), space ( ), or underscore (_). See image.
+  - **Description** (Optional): Enter the description of the label. The **Name** and **Description** can each consist of a maximum 120 alphanumeric characters including: hyphen (-), space ( ), or underscore (_). See image.
 3. Click **Save**.
 
 You cannot delete a label if an alert rule is tagged with it.
@@ -5016,13 +3897,13 @@ On the Labels page (Administration > Alerts > Digital Experience > Labels):
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/managing-scripts","lastmod":"2026-09-23T13:49Z","nid":"1526076"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/managing-scripts","lastmod":"2026-10-27T16:16Z","nid":"1526076"} -->
 ## Managing Scripts
 
 - Source: https://help.zscaler.com/zdx/managing-scripts
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Troubleshoot > Remediation > Managing Scripts
-- Last modified: 2026-09-23T13:49Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Troubleshoot > Remediation > Managing Scripts
+- Last modified: 2026-10-27T16:16Z
 - Summary: Configuration steps on remote scripts for remediation.
 
 Scripts are a great way to automate PowerShell scripts for specific device tasks. Zscaler provides predefined scripts to help you get started.
@@ -5038,7 +3919,7 @@ To manage the Scripts page, you must have the following:
   - The supporting OS
 - If you are uploading a customized script, the script must have a signed certificate. To learn more, see [Preparing Custom Script Signing](https://help.zscaler.com/zdx/preparing-custom-script-signing).
 
-On the **Scripts** page (Digital Experience > Scripts), you can:
+From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to Digital Experience > Devices > Scripts. On the **Scripts** page, you can:
 
 - Add a script.
 - Run a script.
@@ -5049,11 +3930,11 @@ On the **Scripts** page (Digital Experience > Scripts), you can:
 
 Predefined scripts are useful because they are certified and ready for use script templates. Zscaler recommends testing the script prior to deploying production to devices.
 
-Predefined scripts are found on the Scripts Templates page (Digital Experience > Scripts > View Script Templates). For each predefined script, you see:
+Predefined scripts are found on the Scripts > Templates page (Digital Experience > Devices > Scripts > View Script Templates). For each predefined script, you see:
 
 - **Name**: The name of the predefined script.
 - **Description**: The description of the predefined script.
-- **Operating System**: The supported operating system.
+- **Operating System**: The supported OS.
 - **Scripts In Use**: Displays the number of scripts currently using the predefined script.
 - **Last Updated**: The timestamp of when the predefined script was released.
 
@@ -5078,13 +3959,13 @@ Consider the following when configuring scripts:
     2. **Script Details**: If you configured [script parameters or an end user notification](https://help.zscaler.com/zdx/managing-remote-scripts#fields), then you can modify the script parameters and preview the end user notification.
     3. **Script Run Settings**: Enter the number of seconds the script can run for.
   2. Under **Select Devices**, click **Add** to open the **Select Devices** drawer. If you cannot select a device, check its version compatibility or OS. To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility). See image.
-    1. **Criteria**: Select **Devices**, **Users**, **User Groups**, **Location**, **Location Groups**, or **Departments**.
+    1. **Criteria**: Select **Devices**, **Users**, **User Groups**, **Locations**, **Location Groups**, or **Departments**.
     2. **Search**: You can search for the name of the selected criteria. Click the **Remove** icon to reset your search.
-    3. Click **Done** to save your selection.
+    3. Enable **Display selected only** to filter for your selected criteria.
+    4. Click **Done** to save your selection.
   3. Under **Job Details**:
-    1. **Name**: Enter the name of the Remediation job.
-    2. **Wait for devices to be online for a maximum of**: Enter the number of minutes or days a script must wait to run on a device.
-    3. **Schedule Job for later**: Enable to select a date for when you want to run the script.
+    1. **Wait for devices to be online for a maximum of**: Enter the number of minutes or days a script must wait to run on a device.
+    2. **Schedule Job for later**: Enable to select a date for when you want to run the script.
 3. Click **Start**.
 
 View the job's progress on the [Jobs](https://help.zscaler.com/zdx/viewing-and-managing-jobs) page.
@@ -5093,7 +3974,7 @@ View the job's progress on the [Jobs](https://help.zscaler.com/zdx/viewing-and-m
 2. In the **Add Script** window: See image.
   - **Script Name**: Enter a name for the script.
   - **Description**: Enter a description of the script.
-  - **Operating System**: Select which operating system this impacts (**Windows**).
+  - **Operating System**: Select which OS this impacts (**Windows**).
   - **Upload Script File**: Upload a PS1 file to run the script. The maximum script file size when uploading is 512 KB.
   - **Run Script with Elevated Permissions (System Account)**: Select if you want to run the script on a system account.
   - **Script Parameters (Optional)**: Add parameters to determine when to run the script. See image.
@@ -5133,16 +4014,14 @@ View the job's progress on the [Jobs](https://help.zscaler.com/zdx/viewing-and-m
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/managing-templates","lastmod":"2026-10-01T15:02Z","nid":"1499921"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/managing-templates","lastmod":"2026-10-29T16:32Z","nid":"1499921"} -->
 ## Managing Templates
 
 - Source: https://help.zscaler.com/zdx/managing-templates
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Alert Rule Configuration > Managing Templates
-- Last modified: 2026-10-01T15:02Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Alert Rule Configuration > Managing Templates
+- Last modified: 2026-10-29T16:32Z
 - Summary: To provide steps for managing or configuring templates.
-
-[Watch a video about Templates for ZDX](https://fast.wistia.net/embed/iframe/t4mafl179c) (shows legacy UI).
 
 On the Templates page, you can manage and configure Digital Experience (ZDX) templates by adding, editing, copying, or deleting a [Zscaler Managed probe](https://help.zscaler.com/zdx/configuring-zscaler-managed-probes). You can use the template to create an alert rule with prefilled criteria.
 
@@ -5155,7 +4034,7 @@ Before you manage templates, ensure that:
 
 ## Managing Templates
 
-To manage your templates (Administration > Alerts > Templates), you can perform the following actions:
+To manage your templates (Administration > Alerts > Digital Experience > Templates), you can perform the following actions:
 
 - Add a new template.
 - Edit a template.
@@ -5226,13 +4105,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/managing-top-private-applications","lastmod":"2026-09-29T16:35Z","nid":"1456301"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/managing-top-private-applications","lastmod":"2026-11-25T20:06Z","nid":"1456301"} -->
 ## Managing Top Private Applications
 
 - Source: https://help.zscaler.com/zdx/managing-top-private-applications
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Applications > Managing Top Private Applications
-- Last modified: 2026-09-29T16:35Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Applications > Managing Top Private Applications
+- Last modified: 2026-11-25T20:06Z
 - Summary: Provides an overview and summary of how to manage and configure top private applications from Private Access.
 
 The list of Top Private Apps is created with readily available data from Private Access to provide an overview of the top private applications and a seamless probe configuration. You can search for application data based on the port numbers that you enter and then sort by users or bandwidth. You can configure the private applications and their respective probes in the configuration wizard, which pre-populates with application information from Private Access.
@@ -5241,7 +4120,7 @@ ZDX can monitor top private applications accessed over IPv6 when integrated with
 
 To view a list of Top Private Apps:
 
-1. Go to **Digital Experience**> **Settings & Configurations** > **Probes**> **Top Private Apps**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience**> **Settings & Configurations** > **Probes**> **Top Private Apps**.
 2. Enter the port numbers that a private application uses. Separate each port number with a comma.
 3. Sort by users or bandwidth. The default is set to users.
 4. Click **Submit**. See image.
@@ -5414,13 +4293,13 @@ Review your **Cloud Path probe** configuration or edit any field as required.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/managing-zdx-admins","lastmod":"2026-09-29T13:59Z","nid":"1479156"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/managing-zdx-admins","lastmod":"2026-11-09T20:06Z","nid":"1479156"} -->
 ## Managing ZDX Admins
 
 - Source: https://help.zscaler.com/zdx/managing-zdx-admins
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > Managing ZDX Admins
-- Last modified: 2026-09-29T13:59Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > Admin Configuration > Managing ZDX Admins
+- Last modified: 2026-11-09T20:06Z
 - Summary: Provides steps on how to manage and configure a Digital Experience (ZDX) Admin.
 
 After you have the Full permission level for Administrator Management, you can manage and configure a Digital Experience (ZDX) Admin by adding, editing, or deleting a ZDX Admin. You can assign a scope to a ZDX Admin to provide limitations and access to certain areas within an organization. To learn more, see [Understanding the Admin Scope](https://help.zscaler.com/zdx/understanding-admin-scope).
@@ -5509,16 +4388,16 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/managing-zdx-api-keys","lastmod":"2026-09-29T17:34Z","nid":"1403316"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/managing-zdx-api-keys","lastmod":"2026-11-09T20:06Z","nid":"1403316"} -->
 ## Managing ZDX API Keys
 
 - Source: https://help.zscaler.com/zdx/managing-zdx-api-keys
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > API Key Management > Managing ZDX API Keys
-- Last modified: 2026-09-29T17:34Z
-- Summary: Information about how to manage the Digital Experience (ZDX) API Key Management.
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > API Key Management > Managing ZDX API Keys
+- Last modified: 2026-11-09T20:06Z
+- Summary: Information about how to manage the Digital Experience (ZDX) API keys .
 
-After your API subscription is enabled, the Digital Experience API Key Management page is accessible to a ZDX admin. From there, the admin can provision and display available API keys.
+After your API subscription is enabled, the Digital Experience API Keys page is accessible to a ZDX admin. From there, the admin can provision and display available API keys.
 
 If you must obtain API keys or secrets to access [Zscaler OneAPI](https://help.zscaler.com/oneapi) endpoints, see [About API Clients](https://help.zscaler.com/authentication-service/about-api-clients).
 
@@ -5558,14 +4437,14 @@ To learn more, see [About API Key Management](https://help.zscaler.com/zdx/about
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/managing-zdx-roles","lastmod":"2026-09-29T16:17Z","nid":"1487681"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/managing-zdx-roles","lastmod":"2026-11-09T20:06Z","nid":"1487681"} -->
 ## Managing ZDX Roles
 
 - Source: https://help.zscaler.com/zdx/managing-zdx-roles
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > Managing ZDX Roles
-- Last modified: 2026-09-29T16:17Z
-- Summary: How to manage ZDX Roles in the Zscaler Admin Console.
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > Admin Configuration > Managing ZDX Roles
+- Last modified: 2026-11-09T20:06Z
+- Summary: How to manage Digital Experience (ZDX) Roles in the Zscaler Admin Console.
 
 You can add, edit, delete, or view a Digital Experience (ZDX) Role in the Zscaler Admin Console depending on what permission levels you have. ZDX Roles to which you have Full access are indicated by the **Edit** and **Delete**icon. If you have View Only access, then the ZDX Role shows a **View** icon and you cannot edit or delete them.
 
@@ -5611,22 +4490,20 @@ To delete a specific ZDX Role:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/managing-zscaler-managed-probes","lastmod":"2026-09-28T16:42Z","nid":"1506026"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/managing-zscaler-managed-probes","lastmod":"2026-11-13T20:06Z","nid":"1506026"} -->
 ## Managing Zscaler Managed Probes
 
 - Source: https://help.zscaler.com/zdx/managing-zscaler-managed-probes
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Probes > Managing Zscaler Managed Probes
-- Last modified: 2026-09-28T16:42Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Probes > Managing Zscaler Managed Probes
+- Last modified: 2026-11-13T20:06Z
 - Summary: How to manage Zscaler Managed probes within an application.
-
-[Watch a video about configuring and managing Zscaler Managed Probes.](https://fast.wistia.net/embed/iframe/3kol3ib93j)
 
 Managed Monitoring operates from within the Zscaler cloud infrastructure as a multi-tenant service. The service allows you to logically group Web and Cloud Path probes into independent collections to create your own tests to monitor performance. To learn about configuring Zscaler Managed probes and the required prerequisites for monitoring, see [Configuring Zscaler Managed Probes](https://help.zscaler.com/zdx/configuring-zscaler-managed-probes).
 
 ## Managing an Application's Zscaler Managed Probes
 
-To view and manage configured probes within a collection, go to **Digital Experience**> **Settings & Configuration**> **Probes**> **Managed** > **<collection name>** > **<application name>**.
+To view and manage configured probes within a collection, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience**> **Settings & Configuration**> **Probes**> **Managed** > **<collection name>** > **<application name>**.
 
 The page provides the following details and actions for the selected application:
 
@@ -5647,7 +4524,7 @@ The page provides the following details and actions for the selected application
   - **Alert Rules**: The number of alert templates associated with the probe.
   - **Frequency**: The time interval for how often the probe is run.
   - **Actions**: The option to edit or delete the probe, or to configure alert rules.
-9. **Actions**: Edit or delete the probes.
+9. **Actions**: Edit or delete the probe.
 10. **Add Probe**: Add a probe to the selected collection.
 11. Edit the columns displayed on the table.
 
@@ -5662,7 +4539,7 @@ You can manage the number of active probes with the following actions:
 
 You can enable a collection for active use or disable a collection if you want to use it later and to manage the amount of active Zscaler Managed probes.
 
-1. Go to **Configuration**> **Managed**. Select the collection you want to configure.
+1. Go to **Digital Experience**> **Settings & Configurations**> **Probes** > **Managed** and select the collection you want to configure.
 2. Toggle the blue toggle of the collection to **Enabled** or **Disabled**. [Image: Disable the Enabled toggle] A confirmation window appears briefly to confirm that the collection was enabled or disabled and its configuration was saved.
 
 When disabling a collection, you disable all probes within the collection.
@@ -5671,7 +4548,7 @@ You can [create a collection](https://help.zscaler.com/zdx/configuring-zscaler-m
 
 To delete a collection:
 
-1. Go to **Digital Experience**> **Settings & Configuration**> **Probes**> **Managed**. Select the collection you want to delete.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience**> **Settings & Configurations**> **Probes**> **Managed** > **<collection name>** > **<application name>**. Select the collection you want to delete.
 2. Click the **Actions**icon and click **Delete** to begin collection deletion. The **Delete Collection** window appears.
 3. Confirm the deletion of the collection by clicking **Delete**. [Image: Confirm the deletion of the collection]
 
@@ -5693,7 +4570,7 @@ You can [add a probe](https://help.zscaler.com/zdx/configuring-zscaler-managed-p
 
 You can delete a probe and its companion probe if they are no longer of use to you.
 
-To delete a probe, click on the **Delete** icon, then you can confirm its deletion in the **Delete Probe** window.
+To delete a probe, click the **Delete** icon, then you can confirm its deletion in the **Delete Probe** window.
 
 [Image: Confirm probe deletion]
 
@@ -5753,13 +4630,13 @@ To learn more about monitoring the probes, see [Understanding Managed Monitoring
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/microsoft-teams-webhook-configuration-guide","lastmod":"2026-10-02T16:33Z","nid":"1440861"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/microsoft-teams-webhook-configuration-guide","lastmod":"2026-10-16T21:06Z","nid":"1440861"} -->
 ## Microsoft Teams Webhook Configuration Guide
 
 - Source: https://help.zscaler.com/zdx/microsoft-teams-webhook-configuration-guide
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > Microsoft Teams Webhook Configuration Guide
-- Last modified: 2026-10-02T16:33Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > Microsoft Teams Webhook Configuration Guide
+- Last modified: 2026-10-16T21:06Z
 - Summary: Information on how to configure webhooks for Digital Experience (ZDX) alerts using Microsoft Teams.
 
 You must have a Microsoft Teams account to configure a webhook.
@@ -5775,7 +4652,7 @@ This guide provides information on configuring webhooks using Microsoft Teams fo
   6. Copy the Zscaler Webhook Channel’s URL from the webhook configuration page. See image.
   7. Click **Save**.
 2. [Create a webhook in the Zscaler Admin Console](https://help.zscaler.com/zdx/configuring-webhooks).
-  1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
+  1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
   2. Click **Add Webhook**.
   3. Enter the following information: See image.
     - **Name**: The name of the webhook for Microsoft Teams.
@@ -5812,16 +4689,16 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-applications-overview","lastmod":"2026-09-14T14:07Z","nid":"1545457"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-applications-overview","lastmod":"2026-12-02T06:04Z","nid":"1545457"} -->
 ## Monitoring the Applications Overview
 
 - Source: https://help.zscaler.com/zdx/monitoring-applications-overview
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Applications > Monitoring the Applications Overview
-- Last modified: 2026-09-14T14:07Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Applications > Monitoring the Applications Overview
+- Last modified: 2026-12-02T06:04Z
 - Summary: The Applications Overview provides information about the applications users are accessing and the impact of those applications on an organization's digital experience.
 
-The Applications Overview provides information about the applications users are accessing and the impact of those applications on your organization's digital experience. If you have [Real User Monitoring (RUM)](https://help.zscaler.com/zdx/understanding-real-user-monitoring) enabled for an application, then you can view RUM metrics (e.g., RUM Users, application details specific to RUM).
+The Applications overview provides information about the applications users are accessing and the impact of those applications on your organization's digital experience. If you have [Real User Monitoring (RUM)](https://help.zscaler.com/zdx/understanding-real-user-monitoring) enabled for an application, then you can view RUM metrics (e.g., RUM Users, application details specific to RUM).
 
 See image.
 
@@ -5833,8 +4710,8 @@ The Applications Overview allows you to:
   - **Current**: View the most current ZDX Score captured within the previous 30 minutes.
   - **2 Hours** to **48 Hours**: Specify a time interval between 2 hours and 48 hours as shown in the drop-down menu.
   - **Custom**: Specify a custom time range. The start date must be within the last 14 days, and the minimum time range is 15 minutes. You can set any time range greater than 15 minutes in 5-minute increments.
-- **Filter data**: Click the filters to select options for Departments, Zscaler Locations, User Groups, Geolocations, Location Groups, Last Mile ISPs, Operating Systems, Monitoring Type, Zscaler Data Centers. Each filter allows you to include or exclude individual options. Click **Select All Displayed** to select all options at once. See image.
-- **Share a ZDX Snapshot**: Click **Share Snapshot**to capture a snapshot of the current state of the Applications Overview page. Share it with other ZDX users or admins for view-only access. To learn more, see [Sharing ZDX Snapshots](https://help.zscaler.com/zdx/sharing-zdx-snapshots).
+- **Filter data**: Click the filters to select options for User Priority, Departments, Zscaler Locations, User Groups, Geolocations, Location Groups, Last Mile ISPs, Operating System, Monitoring Type, and Zscaler Service Locations. Each filter allows you to include or exclude individual options. Click **Select All Displayed** to select all options at once. See image.
+- **Share a ZDX Snapshot**: Click **Share Snapshot**to capture a snapshot of the current state of the Applications Overview page. Share it with other Digital Experience (ZDX) users or admins for view-only access. To learn more, see [Sharing ZDX Snapshots](https://help.zscaler.com/zdx/sharing-zdx-snapshots).
 - **Compare Applications**: Click the **Open in a New Tab** icon next to the application name to open the application page in a new tab. You can use this icon to open multiple applications and compare their details.
 
 ### Filtering
@@ -5842,15 +4719,16 @@ The Applications Overview allows you to:
 To configure filters:
 
 1. Determine which options to include or exclude from each of the filter drop-down menus:
+  - **User Priority**:The priority level assigned to users.
   - **Departments**: Your departments, as defined in ZDX. To learn more, see [About Departments](https://help.zscaler.com/zdx/about-departments).
   - **Zscaler Locations**: The Zscaler locations where your devices are connected to the application.
   - **User Groups**: The names of user groups in your organization.
   - **Geolocations**: The geographic area where users accessed the applications.
   - **Location Groups**: The names of groups based on location in your organization.
   - **Last Mile ISPs**: The Internet Service Providers (ISPs) to which your users are connecting.
-  - **Operating Systems**: The operating system versions installed on user devices in your organization.
+  - **Operating Systems**: The OS versions installed on user devices in your organization.
   - **Monitoring Type**: The type of application monitoring to which your users are connecting.
-  - **Zscaler Data Centers:** The data centers that the users were connected through.
+  - **Zscaler Service Locations:** The service locations that the users were connected through.
 2. Click **Apply** after completing your selections.
 
 You can adjust the filters as needed, or remove all of your filter selections by clicking **Reset**.
@@ -5874,13 +4752,13 @@ The table displays the following information about applications and the impact t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-data-explorer-views","lastmod":"2026-09-24T16:44Z","nid":"1487211"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-data-explorer-views","lastmod":"2026-11-03T20:06Z","nid":"1487211"} -->
 ## Monitoring Data Explorer Views
 
 - Source: https://help.zscaler.com/zdx/monitoring-data-explorer-views
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Monitoring Data Explorer Views
-- Last modified: 2026-09-24T16:44Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring Data Explorer Views
+- Last modified: 2026-11-03T20:06Z
 - Summary: Information about monitoring the Data Explorer views configured for ZDX.
 
 Data Explorer offers the flexibility to build and organize your own customized views of applications and metrics. This flexibility can help provide context when analyzing and correlating data across your organization.
@@ -5915,53 +4793,53 @@ Only the Super Admin, or the admin who created the view, can edit or delete a co
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-devices-overview","lastmod":"2026-10-02T21:06Z","nid":"1529520"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-devices-overview","lastmod":"2026-11-24T13:57Z","nid":"1529520"} -->
 ## Monitoring the Devices Overview
 
 - Source: https://help.zscaler.com/zdx/monitoring-devices-overview
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Monitoring the Devices Overview
-- Last modified: 2026-10-02T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring the Devices Overview
+- Last modified: 2026-11-24T13:57Z
 - Summary: Information on devices and their Device Health Score to determine the overall device health across an organization.
 
-The Devices overview uses existing user and device data to create a comprehensive device health scoreboard that monitors the performance of Windows and macOS devices. The dashboard provides useful data in evaluating trends to identify and understand the root causes of poor-performing devices. Then you can proactively collect device data and identify which devices require an IT admin's attention to remedy the device's poor performance (e.g., high CPU usage). With a dedicated dashboard, you can target hardware upgrades based on the device's usage for greater cost-effectiveness.
+The Devices Overview uses existing user and device data to create a comprehensive device health scoreboard that monitors the performance of Windows and macOS devices. The dashboard provides useful data in evaluating trends to identify and understand the root causes of poor-performing devices. Then you can proactively collect device data and identify which devices require an IT admin's attention to remedy the device's poor performance (e.g., high CPU usage). With a dedicated dashboard, you can target hardware upgrades based on the device's usage for greater cost-effectiveness.
 
-The Device Health Score provides a comprehensive view of struggling devices across an entire organization, department, user group, or location. The score is determined by individual contributing metrics (e.g., CPU usage, memory usage, disk usage). The Device Health Scores are categorized as:
+The Device Health Score provides a comprehensive view of struggling devices across an entire organization, department, user group, or location. The score is determined by individual contributing metrics (e.g., CPU usage, memory usage, disk usage). The Device Health Score is categorized as:
 
 - **Good**: The usage profile has an acceptable Device Health Score and ranges from 66-100. The color for this range is green.
 - **Okay**: The usage profile has an acceptable Device Health Score and ranges from 34-65. The color for this range is amber.
-- **Poor**: The usage profile has a below an acceptable Device Health Score and ranges from 0-33. The color for this range is red.
+- **Poor**: The usage profile has a below acceptable Device Health Score and ranges from 0-33. The color for this range is red.
 
 All scores are rounded to the nearest whole number.
 
 ## Prerequisites
 
-To monitor device performance within the Devices overview, ensure:
+To monitor device performance within the Devices Overview, ensure:
 
-- Your ZDX subscription level supports monitoring the Devices overview. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
+- Your Digital Experience (ZDX) subscription level supports monitoring the Devices Overview. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
 - Your ZDX role has the proper permission level. To learn more, see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
 
 ## Viewing the Devices Overview
 
-To access the Devices overview, go to **Analytics** > **Digital Experience** > **Devices Overview**. You can view Thresholds to understand the device metrics.
+To access the Devices Overview, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Devices** > **Devices Overview**. You can view Thresholds to understand the device metrics.
 
 Access the Summary, Device List, or Hardware Analysis tab to monitor device performance at varying levels in your organization.
 
 ### Summary
 
-The Summary provides device health analysis, a geographical map of impacted devices, and profiles based on device usage. You can filter by **Vendors**, **Models**, **Profiles**, **Operating System**, **Geolocations**, **User Groups**, or **Departments**. Time range options are available in increments from the previous **2 Hours** to **48 Hours**, or a **Custom Range** within the last 14 days. Use the time range filter and page filters to help narrow your scope of information.
+The Summary provides device health analysis, a geographical map of impacted devices, and profiles based on device usage. You can filter by **User Priority**, **Vendors**, **Models**, **Profiles**, **Operating System**, **Zscaler** **Locations**, **Geolocations**, **User Groups**, or **Departments**. Time range options are available in increments from the previous **2 Hours** to **48 Hours**, or a **Custom Range** within the last 14 days. Use the time range filter and page filters to help narrow your scope of information.
 
 You can view the following:
 
 1. **Organization Device Health Score**: Displays the overall health of devices across the organization by using key performance indicators (e.g., CPU Usage, Memory Usage, Disk Usage).
-2. **Impacted Device Over Time**: View how devices are impacted over time. Switch between the **Impacted Device** and **Device Health Trend**views. You can click a data point to view the Health Score and impacted devices' distribution for the selected time range.
-  - **Impacted Device**: Displays the number of impacted devices over time.
+2. **Impacted Devices Over Time**: View how devices are impacted over time. Switch between the **Impacted Devices** and **Device Health Trend**views. You can click a data point to view the Health Score and impacted devices' distribution for the selected time range.
+  - **Impacted Device**: Displays a bar chart of impacted devices over time.
   - **Device Health Trend**: Displays the health of devices using the categories of Good, Okay, and Poor devices. See image.
 3. **Device Health by Region**: A map to highlight the most impacted geolocations with a high number of impacted devices with poor experience.
 4. **Useful Links**: Navigate to additional device monitoring data pages in the Zscaler Admin Console.
 5. **Hardware Usage Analysis**: Devices are categorized into usage profiles based on their average CPU and memory usage.
-6. **Device Count By Usage Profile**: The number of impacted devices are categorized into Light, Normal, and Power based on their device usage profile.
-7. **Device Count by Hardware Profile**: The number of impacted devices are categorized into Low, Standard, and High based on the hardware profiles,
+6. **Device Count By Usage Profile**: The number of impacted devices is categorized into Light, Normal, and Power based on their device usage profile.
+7. **Device Count by Hardware Profile**: The number of impacted devices is categorized into Low, Standard, and High based on the hardware profiles.
 
 See image.
 
@@ -5969,7 +4847,7 @@ See image.
 
 The Device List provides an exportable list of impacted devices for viewing purposes.
 
-You can filter by **Device Scores**, **Vendors**, **Models**, **Profiles**, **Operating System**, **Geolocations**, **User Groups**, **Departments**,**Users**, or **Devices**. Time range options are available in increments from the previous **2 Hours** to **48 Hours**, or a **Custom Range** within the last 14 days. Use the time range filter and page filters to help narrow your scope of information.
+You can filter by **User Priority**, **Device Scores**, **Vendors**, **Models**, **Profiles**, **Operating System**, **Zscaler** **Locations**, **Geolocations**, **User Groups**, **Departments**,**Users**, or **Devices**. Time range options are available in increments from the previous **2 Hours** to **48 Hours**, or a **Custom Range** within the last 14 days. Use the time range filter and page filters to help narrow your scope of information.
 
 On the **Device List** tab, you can view a list of impacted devices with the following information:
 
@@ -5977,8 +4855,8 @@ On the **Device List** tab, you can view a list of impacted devices with the fol
 - **User**: The user associated with the device name. Clicking the user allows you to [evaluate user details](https://help.zscaler.com/zdx/evaluating-user-details).
 - **Device Health**: The Device Health Score and its classification (**Poor**, **Okay**,or **Good**).
 - **User Groups**: The user group of the user.
-- **Geolocations**: The geolocation of the user.
-- **OS**: The operating system of the device.
+- **Geolocation**: The geolocation of the user.
+- **OS**: The OS of the device.
 - **Hardware Profile**: The number of devices and their hardware profile of RAM, Disk Size, Disk Type, CPU speed, number of cores, and logical processors. The hardware profiles are categorized into:
   - **Low**: The device uses a lower than acceptable hardware configuration.
   - **Standard**: The device uses an acceptable hardware configuration.
@@ -6039,7 +4917,7 @@ You can switch between the **Usage Analysis** and **Inventory** views.
 
 Usage Analysis provides a comprehensive analysis of device usage (e.g., hardware usage, CPU usage, memory usage) and the number of impacted devices. This information is useful in identifying devices that are using a high number of resources based on their usage. An IT admin can focus and analyze the data to determine if a remediation solution is required. The Usage Analysis analyzes every 7 days, and you can look up to the previous 14 days of data.
 
-You can filter by **Vendors**, **Models**, **Profiles**, **Operating System**, **Geolocations**, **User Groups**, or **Departments**.
+You can filter by **Vendors**, **Models**, **Profiles**, **Operating System**, **Zscaler** **Locations**, **Geolocations**, **User Groups**, **Departments**, **CPU**, and **Memory**.
 
 You can view:
 
@@ -6065,23 +4943,25 @@ You can view:
     - **Disk**: View the distribution of devices with disk storage allocated.
   - Switch between **Department** and **User Groups** views.
     - **Department**: View the number of devices associated with a department.
-    - **User Groups**: view the number of devices associated with a user group.
+    - **User Groups**: View the number of devices associated with a user group.
 - A Device List table with the following information: There might be inaccurate metrics or scores due to insufficient data if the device is unavailable for the majority of the time. You can disable **Hide Insufficient Metrics** to see these data points on the Device List.
   - **Name**: The name of the device. Clicking the device name allows you to [evaluate user details](https://help.zscaler.com/zdx/evaluating-user-details).
-  - **User**: The user associated with the device name. Clicking the user allows you to [evaluate user details](https://help.zscaler.com/zdx/evaluating-user-details).
-  - **Device Health**: The Device Health Score and its classification.
-  - **User Groups**: The user group of the user.
-  - **OS**: The operating system of the device.
+  - **User Name**: The user associated with the device name. Clicking the user allows you to [evaluate user details](https://help.zscaler.com/zdx/evaluating-user-details).
+  - **Operating System**: The OS of the device.
+  - **Geolocation**: The geolocation of the user.
+  - **Average CPU (P95)**: The 95th percentile of the device's average CPU usage over the selected analysis period.
+  - **Average Memory (P95)**: The 95th percentile of the device's average memory usage over the selected analysis period.
   - **Hardware Profile**: The hardware profile classification of the device.
   - **Usage Profile**: The usage profile classification of the device.
+  - **Usage Assessment**: The assessment of whether the device is right-sized, over-provisioned, or under-provisioned by comparing the device's hardware profile with its usage profile.
 
 See image.
 
 #### Inventory
 
-Inventory allows you to view all current hardware information (e.g., **OS**, **Vendor**, **Memory**, **Disk**) and provide a holistic view of your organization's hardware inventory. The device data are gathered from the previous 14 days.
+Inventory allows you to view all current hardware information (e.g., **OS**, **Vendor**, **Memory**, **Disk**) and provide a holistic view of your organization's device inventory. The device data are gathered from the previous 14 days.
 
-You can filter by **Vendors**, **Models**, **Operating System**, **Geolocations**, **User Groups**, or **Departments**.
+You can filter by **Vendors**, **Models**, **Operating System**, **Zscaler** **Locations**, **Geolocations**, **User Groups**, **Departments**, **CPU**, and **Memory**.
 
 You can view:
 
@@ -6097,9 +4977,9 @@ You can view:
     - **Memory**: View a bar chart of the distribution of devices with RAM allocation.
     - **Disk**: View a bar chart of the distribution of devices with disk storage allocated.
 - A Device List table with the following information: You can export to download a CSV file of the device list.
-  - **Name**: The name of the device. Clicking the device name allows you to [evaluate user details](https://help.zscaler.com/zdx/evaluating-user-details).
-  - **User**: The user associated with the device name. Clicking the user allows you to [evaluate user details](https://help.zscaler.com/zdx/evaluating-user-details).
-  - **Operating System**: The operating system of the device.
+  - **Device Name**: The name of the device. Clicking the device name allows you to [evaluate user details](https://help.zscaler.com/zdx/evaluating-user-details).
+  - **User Name**: The user associated with the device name. Clicking the user allows you to [evaluate user details](https://help.zscaler.com/zdx/evaluating-user-details).
+  - **Operating System**: The OS of the device.
   - **Geolocation**: The geolocation of the device.
   - **Device Vendor**: The vendor of the device.
   - **Device Model**: The model name of the device.
@@ -6112,7 +4992,7 @@ See image.
 
 ### Thresholds
 
-You can view the thresholds for Device Scoring or Hardware Performance to understand how scoring is determined by clicking the Thresholds icon ([Image: Click the Thresholds icon]) located in the upper-right corner of the page.
+You can view the thresholds for Device Scoring or Hardware Performance to understand how scoring is determined by clicking the Thresholds button ([Image: Click the Thresholds icon]) located in the upper-right corner of the page.
 
 - Device Scoring
 - Hardware Performance
@@ -6177,14 +5057,16 @@ In this scenario, there are two users and one device.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-incidents-dashboard","lastmod":"2026-10-02T21:06Z","nid":"1459026"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-incidents-dashboard","lastmod":"2026-12-02T06:03Z","nid":"1459026"} -->
 ## Monitoring the Incidents Dashboard
 
 - Source: https://help.zscaler.com/zdx/monitoring-incidents-dashboard
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Monitoring the Incidents Dashboard
-- Last modified: 2026-10-02T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring the Incidents Dashboard
+- Last modified: 2026-12-02T06:03Z
 - Summary: Information on the Incidents dashboard and accessible data within the Zscaler Admin Console.
+
+[Watch a video about Incidents.](https://fast.wistia.net/embed/iframe/gkj13dpxgq)
 
 The Incidents Dashboard displays incidents in 7 area types: Device, Wi-Fi, Last Mile ISP, Intermediate ISP, ZIA (Internet & SaaS) Public Service Edge, ZPA (Private Access), or Application. Incidents are issues that impact the device performance of multiple users. ZDX uses AI and machine learning (ML) to detect and identify incidents using the best metrics that correlate to the issues. The incidents displayed are based on the selected time range in the UI and show incidents over time, impacted users, and where on the map they occur.
 
@@ -6197,7 +5079,7 @@ To access the Incidents Dashboard, you must have the following:
 
 ## Incidents Dashboard
 
-To access the Incidents Dashboard, go to **Analytics** > **Digital Experience** > **Incidents**.
+To access the Incidents Dashboard, go to **Digital Experience** > **Alerts** > **Incidents**.
 
 Use the filters on the Incidents Dashboard page to narrow your scope of Incidents information.
 
@@ -6240,11 +5122,11 @@ You can review the Incidents by Epicenters list with the following information:
   - **Last Mile ISP**: The geographical area of impacted users with the ISP. Click **Last Mile ISP** under **Incidents Across Key Areas** or the **View** icon underneath the **Incidents by Epicenter** map to view what subtype of Last Mile ISP Incident occurred.
     - **Blackout**: A subtype of Last Mile ISP. The area of impacted users with connectivity issues on the Last Mile ISP.
     - **Brownout**: A subtype of Last Mile ISP. The area of impacted users with a performance degradation on the Last Mile ISP.
-  - **Intermediate ISP**: Represents network issues that occur between ISPs or within an ISP backbone. Incidents can be Internal (affected hops inside a single ISP/ASN) , between ISP-ISP (affected hops between two ISPs/ASNs at the peering point), or peering ISP to Zscaler Data Center. If probes are routed through a Zscaler Data Center, the epicenter is the data center location. If probes are direct, the epicenter is the approximate geolocation of affected users.
-  - **ZIA Public Service Edge**: The location of the Public Service Edge at the Zscaler Data Center.
+  - **Intermediate ISP**: Represents network issues that occur between ISPs or within an ISP backbone. Incidents can be Internal (affected hops inside a single ISP/ASN) , between ISP-ISP (affected hops between two ISPs/ASNs at the peering point), or peering ISP to Zscaler Service Location. If probes are routed through a Zscaler Service Location, the epicenter is the service location location. If probes are direct, the epicenter is the approximate geolocation of affected users.
+  - **ZIA Public Service Edge**: The location of the Public Service Edge at the Zscaler Service Location.
   - **ZPA**: The geographical area of impacted users with ZPA.
-    - **ZPA App Connector**: The location of the App Connector at the Zscaler Data Center.
-    - **ZPA Public Service Edge**: The location of the Public Service Edge at the Zscaler Data Center.
+    - **ZPA App Connector**: The location of the App Connector at the Zscaler Service Location.
+    - **ZPA Public Service Edge**: The location of the Public Service Edge at the Zscaler Service Location.
   - **Application**: The area of impacted users and can go across multiple countries.
 - **Total User(s)**: See the total number of users within the incident.
 - **Impacted Users**: See the number of impacted users within the incident.
@@ -6280,11 +5162,11 @@ Provides an overview of the selected incident with the following details:
   - **Last Mile ISP**: The geographical area of impacted users with the ISP.
     - **Blackout**: A subtype of Last Mile ISP. The area of impacted users with connectivity issues on the Last Mile ISP.
     - **Brownout**: A subtype of Last Mile ISP. The area of impacted users with a performance degradation on the Last Mile ISP.
-  - **Intermediate ISP**: The geographical area of impacted users when degradation occurs between ISPs or within an ISP backbone. Incidents can be Internal or Peering; the epicenter is shown at the Zscaler Data Center if probes route via a data center, or at the approximate user location if probes are direct.
-  - **ZIA Public Service Edge**: The location of the Public Service Edge for Internet & SaaS at the Zscaler Data Center.
+  - **Intermediate ISP**: The geographical area of impacted users when degradation occurs between ISPs or within an ISP backbone. Incidents can be Internal or Peering; the epicenter is shown at the Zscaler Service Location if probes route via a service location, or at the approximate user location if probes are direct.
+  - **ZIA Public Service Edge**: The location of the Public Service Edge for Internet & SaaS at the Zscaler Service Location.
   - **ZPA**: The geographical area of impacted users with Private Access.
-    - **ZPA App Connector**: The location of the App Connector fat the Zscaler Data Center.
-    - **ZPA Public Service Edge**: The location of the Public Service Edge at the Zscaler Data Center.
+    - **ZPA App Connector**: The location of the App Connector fat the Zscaler Service Location.
+    - **ZPA Public Service Edge**: The location of the Public Service Edge at the Zscaler Service Location.
   - **Application**: The area of impacted users and can go across multiple countries.
 - **Started On**: The date and time the incident started.
 - **Ended On**: The date and time the incident ended.
@@ -6313,8 +5195,6 @@ Displays key metrics based on the Incident type.
 - ZIA Public Service Edge
 - ZPA
 - Application
-
-New Intermediate ISP Key Metrics section
 
 Intermediate ISP key metrics provide visibility into degradation occurring between ISPs or within an ISP backbone.
 
@@ -6374,12 +5254,12 @@ Wi-Fi key metrics provide an overview of the signal strength and latency of Wi-F
 ZIA Public Service Edge provides an overview on ZIA transactions, connectivity, and latency for impacted users.
 
 - **ZDX Score for Impacted Users**: The ZDX Score for Impacted Users is calculated across each impacted user and their aggregated ZDX Score from all their configured applications.
-- **First Hop Latency Around SME**: The time calculated, from the ZIA Public Service Edge perspective, across all the users of the SME going through the affected Zscaler Data Center.
-- **Second Hop Latency Around SME**: The average Second Hop Latency, from the ZIA Public Service Edge perspective, across all the users of the SME going through the affected Zscaler Data Center.
-- **ZIA Transactions**: Displays the number of ZIA transactions going through the affected Zscaler Data Center.
-- **ZIA Connectivity Errors**: Displays the number of ZIA errors connecting to the affected Zscaler Data Center.
-- **Cloud Path Probe Errors**: The number of Cloud Path probe errors at the Zscaler Data Center.
-- **Web Probe Errors**: The number of Web probe errors at the Zscaler Data Center.
+- **First Hop Latency Around SME**: The time calculated, from the ZIA Public Service Edge perspective, across all the users of the SME going through the affected Zscaler Service Location.
+- **Second Hop Latency Around SME**: The average Second Hop Latency, from the ZIA Public Service Edge perspective, across all the users of the SME going through the affected Zscaler Service Location.
+- **ZIA Transactions**: Displays the number of ZIA transactions going through the affected Zscaler Service Location.
+- **ZIA Connectivity Errors**: Displays the number of ZIA errors connecting to the affected Zscaler Service Location.
+- **Cloud Path Probe Errors**: The number of Cloud Path probe errors at the Zscaler Service Location.
+- **Web Probe Errors**: The number of Web probe errors at the Zscaler Service Location.
 
 Depending on the Service Edge, you get different key metrics.
 
@@ -6391,15 +5271,15 @@ ZPA App Connector key metrics provides an overview of App Connector traffic, con
 - **ZDX Score**: The ZDX Score is calculated across each impacted user and their aggregated ZDX Score from all their configured applications.
 - **First Hop Latency Around ZPA**: The average First Hop Latency across all the users going through Private Access.
 - **Second Hop Latency Around ZPA**: The average Second Hop Latency across all the users going through Private Access.
-- **ZPA App Connector Cloud Path Probe Errors**: The number of Cloud Path probe errors at the Zscaler Data Center.
+- **ZPA App Connector Cloud Path Probe Errors**: The number of Cloud Path probe errors at the Zscaler Service Location.
 
 ZPA Public Service Edge key metrics provides an overview of ZPA Public Service Edge traffic, connectivity, and latency for impacted users.
 
 - **ZDX Score**: The ZDX Score is calculated across each impacted user and their aggregated ZDX Score from all their configured applications.
 - **First Hop Latency around ZPA**: The average First Hop Latency, from the Public Service Edge perspective, across all the users going through Private Access.
 - **Second Hop Latency around ZPA**: The average Second Hop Latency, from the Public Service Edge perspective, across all the users going through Private Access.
-- **ZPA Public Service Edge Cloud Path Probe Errors**: The number of Cloud Path probe errors at the Zscaler Data Center.
-- **ZPA Public Service Edge Web Probe Errors**: The number of Public Service Edge Web probe errors at the Zscaler Data Center.
+- **ZPA Public Service Edge Cloud Path Probe Errors**: The number of Cloud Path probe errors at the Zscaler Service Location.
+- **ZPA Public Service Edge Web Probe Errors**: The number of Public Service Edge Web probe errors at the Zscaler Service Location.
 
 Blackout key metrics provides an overview of connectivity issues with an ISP.
 
@@ -6443,27 +5323,192 @@ In order to be considered an incident, the following must be considered to categ
 | Application | 50 | Country; Application | ZDX Score; HTTP errors; TTFB-PFT Ratio; Last Server Leg Latency; Number of redirects; TTFB:PFT ratio |
 | Last Mile ISP - Blackout | 20 | Geohash; ISP | Application Score; All Probe Errors; DNS Resolution Time; Cloud Path Probe Errors |
 | Last Mile ISP - Brownout | Minimum 10 across all customers; Minimum 5 per customer | Geohash; ISP | ZDX Score Drop; DNS Latency; Leg Latency; Packet Loss |
-| Intermediate ISP | Minimum 10 users per ASN - ASN edge in Network Intelligence; Minimum 10 users per customer | Geohash; ISP; CCID; ASN; ZIA Data Center | ZDX Score for Impacted Users; ISP Internal/Peering Latency; End-to-End Latency; Leg Latency; Packet Loss; DNS Resolution Time; Intermediate ISP Latency |
-| ZIA Public Service Edge | Minimum 100 across all customers; Minimum 10 per customer | ZIA Data Center | ZDX Score for Impacted Users; First Hop Latency around SME; Second Hop Latency around SME; ZIA Transactions; ZIA Connectivity Errors; Cloud Path Probe Errors; Web Probe Errors |
+| Intermediate ISP | Minimum 10 users per ASN - ASN edge in Network Intelligence; Minimum 10 users per customer | Geohash; ISP; CCID; ASN; ZIA Service Location | ZDX Score for Impacted Users; ISP Internal/Peering Latency; End-to-End Latency; Leg Latency; Packet Loss; DNS Resolution Time; Intermediate ISP Latency |
+| ZIA Public Service Edge | Minimum 100 across all customers; Minimum 10 per customer | ZIA Service Location | ZDX Score for Impacted Users; First Hop Latency around SME; Second Hop Latency around SME; ZIA Transactions; ZIA Connectivity Errors; Cloud Path Probe Errors; Web Probe Errors |
 | Wi-Fi | 4 | ZIA Location; SSID | ZDX Score; First Hop Latency around ZPA; Second Hop Latency around ZPA; ZPA App Connector Cloud Path Probe Errors |
 | ZPA - App Connector | Minimum 10 per customer per App Connector | App Connector | ZDX Score; First Hop Latency around ZPA; Second Hop Latency around ZPA; ZPA App Connector Cloud Path Probe Errors |
-| ZPA - Public Service Edge | Minimum 100 across all customers; Minimum 10 per customer | ZPA Data Center | ZDX Score; First Hop Latency around ZPA; Second Hop Latency around ZPA; ZPA Public Service Edge Cloud Path Probe Errors; ZPA Public Service Edge Web Probe Errors |
+| ZPA - Public Service Edge | Minimum 100 across all customers; Minimum 10 per customer | ZPA Service Location | ZDX Score; First Hop Latency around ZPA; Second Hop Latency around ZPA; ZPA Public Service Edge Cloud Path Probe Errors; ZPA Public Service Edge Web Probe Errors |
 | Device - System Software Crash | 50 | Devices | Impacted OSs; Impacted Software; CPU Usage; Memory Usage; Event Trend |
 | Device - System Software Hang | 50 | Devices | Impacted OSs; Impacted Software; CPU Usage; Memory Usage; Event Trend |
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-network-intelligence-dashboard","lastmod":"2026-10-02T21:06Z","nid":"1529289"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-map-view","lastmod":"2026-12-02T06:03Z","nid":"1355786"} -->
+## Monitoring the Map View
+
+- Source: https://help.zscaler.com/zdx/monitoring-map-view
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring the Map View
+- Last modified: 2026-12-02T06:03Z
+- Summary: Information on the ZDX dashboard and widgets accessible within the Zscaler Admin Console.
+
+The Map View dashboard provides an overview about the Digital Experience (ZDX) for your organization.
+
+See image.
+
+## Dashboard Tools
+
+The Map View dashboard allows you to:
+
+- **View performance data over time**: Use the Time Range filter to choose a specific time range to view data. The selected period applies to all data within the dashboard. The default time range is**2 Hours**.
+  - **Current**: View the most current ZDX Score captured within the previous 30 minutes.
+  - **2 Hours** to **48 Hours**: Specify a time interval between 2 hours and 48 hours as shown in the drop-down menu.
+  - **Custom**: Specify a custom time range. The start date must be within the last 14 days, and the minimum time range is 15 minutes. You can set any time range greater than 15 minutes in 5-minute increments.
+- **Filter data**: Click the filters to select options for Departments, Zscaler Locations, User Groups, Geolocations, Location Groups, Last Mile ISPs, Operating Systems, and Zscaler Service Location. Each filter allows you to include or exclude individual options. Click **Select All Displayed** to select all options at once. See image.
+
+Click the drop-down menu option to choose locations in the **Geolocations** filter. This hierarchical display includes the continent, country, states, and cities within the US, while non-US geolocations show the continent, countries, and then cities. Click **Reset** on the right side of the page to reset your selection.
+
+See image.
+
+### Filtering
+
+To configure filters:
+
+1. Determine which options to include or exclude from each of the filter drop-down menus:
+  - **Departments**: Your departments, as defined in Internet & SaaS. To learn more, see [About Departments](https://help.zscaler.com/zia/about-departments).
+  - **Zscaler Locations**: Your locations, as defined in Internet & SaaS. To learn more, see [About Locations](https://help.zscaler.com/zia/about-locations).
+  - **User Groups**: The names of user groups in your organization.
+  - **Geolocations**: The geographic areas where your users are located.
+  - **Location Groups**: The names of groups based on location in your organization.
+  - **Last Mile ISPs**: The Internet Service Providers (ISPs) to which your users are connecting.
+  - **Operating Systems**: The operating system versions installed on user devices in your organization.
+  - **Zscaler Locations**: Your locations, as defined in Internet & SaaS. To learn more, see [About Locations](https://help.zscaler.com/zia/about-locations).
+2. Click **Apply** after completing your selections.
+
+You can adjust the filters as needed or remove all of your filter selections by clicking **Reset**.
+
+## Widgets
+
+The Map View dashboard provides the following widgets:
+
+- Most Impacted Applications
+- Regions by ZDX Score
+- ZDX Score
+- Page Fetch Time
+- Page Views and Load Time Trend
+
+The dashboard preselects the application with the lowest score, and the rest of the page automatically tracks information based on that application. By selecting another application, the page adjusts to reflect information based on the newly selected application.
+
+Each application shows:
+
+- **Synthetic Monitoring** (blue) or **Real-User Monitoring** (orange): Synthetic monitoring indicates the application is not enabled for [Real User Monitoring (RUM)](https://help.zscaler.com/zdx/understanding-real-user-monitoring). Real-User monitoring indicates the application is enabled for RUM.
+- **Score Trend**: The score trend of the application for the selected time period that is dependent on the type of monitoring (Synthetic Monitoring or Real-User Monitoring). The trend can be one of the following:
+  - If the application is disabled for RUM and uses only Synthetic Monitoring, then the Score Trend is based on ZDX Scores.
+  - If the application is enabled for RUM and uses only Real-User Monitoring, then the Score Trend is based on Real User Scores.
+  - If the application is enabled for RUM and uses both Synthetic Monitoring and Real-User Monitoring, the Score Trend includes both ZDX Scores and Real User Scores.
+- **Score**: If the application does not have RUM enabled and uses synthetic monitoring, then the score is the ZDX Score. The ZDX Score represents the total experience of all users in your organization for all locations during the selected time period. The ZDX Score is based on a scale of 1 (lowest) to 100 (highest), with the lowest numbers indicating a poor score and highest numbers indicating a good score. To learn more, see [About the ZDX Score](https://help.zscaler.com/zdx/about-zdx-score). If the application has RUM enabled, then the score is the **Real User Score**. The Real User Score represents the experience of all users accessing the RUM-enabled application across all locations during the selected time period. The Real User Score uses a similar scale and categories to the ZDX Score.
+- Viewing the application: Click the **Open in New Tab** icon to view the application details. To learn more, see [Evaluating Application Details](https://help.zscaler.com/zdx/evaluating-application-details).
+
+You can use the following actions on the Most Impacted Applications menu:
+
+- Search for an application.
+- Click the **Sort** button to filter and sort applications. See image.
+- Collapse the menu.
+
+The **Regions by ZDX Score** map takes the geographic locations of all users accessing the selected application and organizes the data for the score down to the city level for major cities around the world. This information is displayed in a map. You can zoom in and out of the map to better view regions of interest.
+
+ZDX currently supports Windows, macOS, Android, Android on ChromeOS, and iOS devices only.
+
+ZDX uses a device's location service to determine a user's location. It takes the longitude and latitude coordinates from the location service and compares it to Zscaler's geographic IP database. That information is then displayed in the Zscaler Admin Console in a map with major cities and towns.
+
+If a user's latitude and longitude are closer to the center of another city, instead of their own city, the user's location might be misidentified as connecting from the neighboring city. If the location service is not enabled on the device, then ZDX uses the device's IP address to determine the location.
+
+For each marked location on the map, you can see the name of the city, the ZDX Score, and the number of users while hovering the mouse over the marked spot. Click the **Details**icon ([Image: Details icon within tooltip]) to view user information in the Users Overview specific to the location.
+
+[Image: City information in tooltip of the Regions by ZDX Score map]
+
+The ZDX Score falls into one of three classifications: Good, Okay, or Poor.
+
+To see more about a city or a set of cities, you can set up a fence on the map. To learn more, see Drawing a Fence.
+
+### Drawing a Fence
+
+Within the **Regions by ZDX Score** map, you can filter the data seen on the map by creating a fence.
+
+To draw a fence:
+
+1. Adjust the map to an area you want to view, and click **Draw Fence**.
+2. Select a portion of the map. A window with the number of locations selected appears. See image.
+3. Click **Filter Selection**. A list of the locations within the fence appears at the bottom of the map.
+4. (Optional) Deselect any locations in the **Custom fence** table you do not want to use in a filter.
+5. Click **View in Users Page** to see data filtered by these locations. The [Users Overview](https://help.zscaler.com/zdx/monitoring-users-dashboard) appears with data relevant only to those locations. After applying the fence, you can also go to the [Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview) or return to the Map View dashboard and the location fence remains as part of your filters.
+
+To redraw the fence, click **Clear Selection** in the map or **Clear Fence** at the bottom of the **Regions by ZDX Score**map. To move the map and select another region, click **Reset** above the map.
+
+See image.
+
+### Map Functionality
+
+The following is the functionality in the **Regions by ZDX Score**map in the Map View dashboard:
+
+| Map Interaction | Results |
+| --- | --- |
+| Mouse over a pin | View a tooltip that shows the geolocation, ZDX Score, and number of users. Click the **Details**icon ([Image: Details icon within tooltip]) to view user and location information in the Users Overview. |
+| Zoom in/out on a pin | Zoom closer to or farther from the city/region/state/country. |
+| Double-click a pin | Zoom into the city level of a region/state/country. |
+| Drag the map | Data is displayed per the map boundary. No additional interaction or data is loaded. |
+| Draw a fence around a pin and then click **Filter Selection** | View a table that shows the location, users, and ZDX Score. |
+
+The **ZDX Score**graph shows how the ZDX Score trends over the selected time period.
+
+The overall score tracks as a line across the graph. Scores fall into three classifications:
+
+- **Good**: The score is above an acceptable threshold and ranges from 66–100. The color for this range is green.
+- **Okay**: The score is acceptable and ranges from 34–65. The color for this range is amber.
+- **Poor**: The score is below an acceptable threshold and ranges from 0–33. The color for this range is red.
+
+The graph also tracks the score of the most impacted application, as determined by the applied filters, for comparison. This lets you view the application's impact on the overall score.
+
+For comparison, you can select up to four additional applications by clicking **Add Another Application** in the application selector below the graph. In the drop-down menu, select the additional applications to view. The ZDX Score for the selected applications is displayed. Clicking a point in the graph displays the ZDX Score for the selected applications at that time; you can also click the arrow within the display to go to that application page. To remove an application, deselect it in the application selector. Selections made in the application selector for the ZDX Score are also reflected in the Page Fetch Time graph.
+
+[Image: Example of ZDX Score graph]
+
+The **Page Fetch Time** graph tracks how long it takes the selected application to transfer the fetched page to the user during the selected time period. The time is tracked in milliseconds.
+
+A line runs across the graph that indicates the 95th percentile, as identified by **P95**. It indicates that 95 percent of the fetch time is below this amount.
+
+You can select a point on the graph to see the exact date and time, the application's fetch time at that point, and the 95th percentile fetch time for comparison. To explore more about the application, click **Analyze** to view the Applications Overview and filter by the application. To learn more, see [Monitoring the Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview).
+
+For comparison, you can select up to four additional applications by clicking **Add Another Application** in the application selector below the graph. In the drop-down menu, select the additional applications to view. The Page Fetch Time for the selected applications is displayed. Clicking a point in the graph displays the Page Fetch Time for the selected applications at that time; you can also click the arrow within the display to go to that application page. To remove an application, deselect it in the application selector. Selections made in the application selector for the Page Fetch Time are also reflected in the ZDX Score graph.
+
+See image.
+
+If the selected application has RUM enabled, then the Page Views and Load Time trend are displayed. The graph captures the amount of page views and page load times across the selected time period.
+
+A line runs across the graph that indicates the 95th percentile, as identified by **P95**. It indicates that 95 percent of the page loading time is below this amount.
+
+See image.
+
+[Image: Map View dashboard]
+
+[Image: Example of drawing a fence on the ZDX Score map]
+
+[Image: Shows buttons to clear fence in a Regions by ZDX Score map]
+
+[Image: Example of Page Fetch Time graph]
+
+[Image: View the Page Views and Load Time Trend]
+
+[Image: Example of Geolocations filter drop-down in Map View dashboard]
+
+[Image: Filter drop-down in Map View dashboard]
+
+[Image: Filter or sort the most impacted applications]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-network-intelligence-dashboard","lastmod":"2026-12-02T06:04Z","nid":"1529289"} -->
 ## Monitoring the Network Intelligence Dashboard
 
 - Source: https://help.zscaler.com/zdx/monitoring-network-intelligence-dashboard
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Monitoring the Network Intelligence Dashboard
-- Last modified: 2026-10-02T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring the Network Intelligence Dashboard
+- Last modified: 2026-12-02T06:04Z
 - Summary: Information on the Network Intelligence Dashboard and accessible data within the Zscaler Admin Console.
 
-Network Intelligence provides end-to-end multi-path network visibility from Last Mile Internet Service Providers (ISPs) to Zero Trust Exchange (ZTE) to applications. Digital Experience (ZDX) runs Cloud Path probes to gather network metrics (e.g., network latency, packet loss) to establish a baseline for network latency and compares the network performance against the baseline. ZDX detects and analyzes network anomalies to create a deep analysis and allows you to investigate root causes. You can analyze and pinpoint Last Mile or Intermediate ISP issues, understand root causes, and assess their impact on end users using ML-based algorithms to extract patterns and identify anomalies, and then you can observe and determine the most optimal routing paths to data centers. With all this knowledge at your disposal, you can take proactive measures to resolve network issues to improve the overall organization's digital experience.
+Network Intelligence provides end-to-end multi-path network visibility from Last Mile Internet Service Providers (ISPs) to Zero Trust Exchange (ZTE) to applications. Digital Experience (ZDX) runs Cloud Path probes to gather network metrics (e.g., network latency, packet loss) to establish a baseline for network latency and compares the network performance against the baseline. ZDX detects and analyzes network anomalies to create a deep analysis and allows you to investigate root causes. You can analyze and pinpoint Last Mile or Intermediate ISP issues, understand root causes, and assess their impact on end users using ML-based algorithms to extract patterns and identify anomalies, and then you can observe and determine the most optimal routing paths to service locations. With all this knowledge at your disposal, you can take proactive measures to resolve network issues to improve the overall organization's digital experience.
 
 ## Prerequisites
 
@@ -6472,7 +5517,7 @@ To access the Network Intelligence Dashboard, you must have the following:
 - Your ZDX subscription level supports Network Intelligence. To learn more, see [Ranges and Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
 - View Only permission for the Network Intelligence Dashboard. To learn more, see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
 
-To access the Network Intelligence Dashboard, go to **Analytics** > **Digital Experience** > **Network Intelligence**.
+To access the Network Intelligence Dashboard, go to **Digital Experience** > **Networks** > **Network Intelligence**.
 
 ## Overview of Network Health
 
@@ -6492,7 +5537,7 @@ Interactions in these widgets do not apply to global filters. Use the map or fil
 
 To adjust your Network Intelligence Dashboard view, you can:
 
-- Filter by **Zscaler Data Centers,** **Application**, **Zscaler Locations**, or **Geolocations**. When you select the **Application** filter, the map displays all geolocations where users are accessing the selected application and does not contain flickering anomalies. Instead, anomalies are detected at runtime and you must select a geolocation on the map to populate the anomaly data.
+- Filter by **Zscaler Service Locations,** **Application**, **Zscaler Locations**, or **Geolocations**. When you select the **Application** filter, the map displays all geolocations where users are accessing the selected application and does not contain flickering anomalies. Instead, anomalies are detected at runtime and you must select a geolocation on the map to populate the anomaly data.
 - Select a time range (**2 Hours**, **4 Hours**, **6 Hours**, **12 Hours**, **24 Hours**, **48 Hours**, **Current**, **Custom**).
 
 You can view the total of each impacted geolocation when the network latency deviates from the baseline and is considered an anomaly.
@@ -6524,7 +5569,7 @@ If you do not select a network anomaly geolocation from the drill-down view, the
 You can switch views for the following legs and their network metrics, pathways, and performance tables:
 
 - **Client to Zero Trust Exchange**: From the client's ISP to the Zero Trust Exchange.
-  - **Forward Path**: From the ISP to the Zero Trust Exchange data center.
+  - **Forward Path**: From the ISP to the Zero Trust Exchange service location.
   - **Reverse Path**: From Zero Trust Exchange to the Last Mile ISP.
 - **Zero Trust Exchange to Application**: From the Zero Trust Exchange to the application.
 - **Client to Application (Direct)**: From the direct path to the application.
@@ -6642,7 +5687,7 @@ The ISP Performance table displays the top 200 Last Mile ISPs by ASN with the fo
 - **P95 Latency**: The latency for the 95th percentile of impacted users.
 - **Baseline**: The established baseline for the Last Mile ISP from the previous 7 days when users access the Last Mile ISP.
 - **Baseline Deviation**: The deviation from the baseline for the Last Mile ISP. This information determines the Last Mile ISP performance by comparing it to the baseline.
-- **Zero Trust Exchange**: The names of the Zero Trust Exchange data centers connected to the ISP.
+- **Zero Trust Exchange**: The names of the Zero Trust Exchange service locations connected to the ISP.
 
 See image.
 
@@ -6679,200 +5724,24 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-performance-dashboard","lastmod":"2026-09-24T17:25Z","nid":"1355786"} -->
-## Monitoring the Performance Dashboard
-
-- Source: https://help.zscaler.com/zdx/monitoring-performance-dashboard
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Monitoring the Performance Dashboard
-- Last modified: 2026-09-24T17:25Z
-- Summary: Information on the ZDX dashboard and widgets accessible within the Zscaler Admin Console.
-
-The Performance Dashboard provides an overview about the Digital Experience (ZDX) for your organization.
-
-See image.
-
-## Dashboard Tools
-
-The Performance Dashboard allows you to:
-
-- **View performance data over time**: Use the Time Range filter to choose a specific time range to view data. The selected period applies to all data within the dashboard. The default time range is**2 Hours**.
-  - **Current**: View the most current ZDX Score captured within the previous 30 minutes.
-  - **2 Hours** to **48 Hours**: Specify a time interval between 2 hours and 48 hours as shown in the drop-down menu.
-  - **Custom**: Specify a custom time range. The start date must be within the last 14 days, and the minimum time range is 15 minutes. You can set any time range greater than 15 minutes in 5-minute increments.
-- **Filter data**: Click the filters to select options for Departments, Zscaler Locations, User Groups, Geolocations, Location Groups, Last Mile ISPs, and Operating System. Each filter allows you to include or exclude individual options. Click **Select All Displayed** to select all options at once. See image.
-
-Click the drop-down menu option to choose locations in the **Geolocations** filter. This hierarchical display includes the continent, country, states, and cities within the US, while non-US geolocations show the continent, countries, and then cities. Click **Reset** on the right side of the page to reset your selection.
-
-See image.
-
-### Filtering
-
-To configure filters:
-
-1. Determine which options to include or exclude from each of the filter drop-down menus:
-  - **Departments**: Your departments, as defined in Internet & SaaS. To learn more, see [About Departments](https://help.zscaler.com/zia/about-departments).
-  - **Zscaler Locations**: Your locations, as defined in Internet & SaaS. To learn more, see [About Locations](https://help.zscaler.com/zia/about-locations).
-  - **User Groups**: The names of user groups in your organization.
-  - **Geolocations**: The geographic areas where your users are located.
-  - **Location Groups**: The names of groups based on location in your organization.
-  - **Last Mile ISPs**: The Internet Service Providers (ISPs) to which your users are connecting.
-  - **Operating Systems**: The operating system versions installed on user devices in your organization.
-2. Click **Apply** after completing your selections.
-
-You can adjust the filters as needed or remove all of your filter selections by clicking **Reset**.
-
-## Widgets
-
-The Performance Dashboard provides the following widgets:
-
-- Most Impacted Applications
-- Regions by ZDX Score
-- ZDX Score
-- Page Fetch Time
-- Page Views and Load Time Trend
-
-The dashboard preselects the application with the lowest score, and the rest of the page automatically tracks information based on that application. By selecting another application, the page adjusts to reflect information based on the newly selected application.
-
-Each application shows:
-
-- **Synthetic Monitoring** (blue) or **Real-User Monitoring** (orange): Synthetic monitoring indicates the application is not enabled for [Real User Monitoring (RUM)](https://help.zscaler.com/zdx/understanding-real-user-monitoring). Real-User monitoring indicates the application is enabled for RUM.
-- **Score Trend**: The score trend of the application for the selected time period that is dependent on the type of monitoring (Synthetic Monitoring or Real-User Monitoring). The trend can be one of the following:
-  - If the application is disabled for RUM and uses only Synthetic Monitoring, then the Score Trend is based on ZDX Scores.
-  - If the application is enabled for RUM and uses only Real-User Monitoring, then the Score Trend is based on Real User Scores.
-  - If the application is enabled for RUM and uses both Synthetic Monitoring and Real-User Monitoring, the Score Trend includes both ZDX Scores and Real User Scores.
-- **Score**: If the application does not have RUM enabled and uses synthetic monitoring, then the score is the ZDX Score. The ZDX Score represents the total experience of all users in your organization for all locations during the selected time period. The ZDX Score is based on a scale of 1 (lowest) to 100 (highest), with the lowest numbers indicating a poor score and highest numbers indicating a good score. To learn more, see [About the ZDX Score](https://help.zscaler.com/zdx/about-zdx-score). If the application has RUM enabled, then the score is the **Real User Score**. The Real User Score represents the experience of all users accessing the RUM-enabled application across all locations during the selected time period. The Real User Score uses a similar scale and categories to the ZDX Score.
-- Viewing the application: Click the **Open in New Tab** icon to view the application details. To learn more, see [Evaluating Application Details](https://help.zscaler.com/zdx/evaluating-application-details).
-
-You can use the following actions on the Most Impacted Applications menu:
-
-- Search for an application.
-- Click the **Sort** button to filter and sort applications. See image.
-- Collapse the menu.
-
-The **Regions by ZDX Score** map takes the geographic locations of all users accessing the selected application and organizes the data for the score down to the city level for major cities around the world. This information is displayed in a map. You can zoom in and out of the map to better view regions of interest.
-
-ZDX uses a device's location service to determine a user's location. It takes the longitude and latitude coordinates from the location service and compares it to Zscaler's geographic IP database. That information is then displayed in the Zscaler Admin Console in a map with major cities and towns.
-
-If a user's latitude and longitude are closer to the center of another city, instead of their own city, the user's location might be misidentified as connecting from the neighboring city. If the location service is not enabled on the device, then ZDX uses the device's IP address to determine the location.
-
-ZDX currently supports Windows, macOS, Android, Android on ChromeOS, and iOS devices only.
-
-For each marked location on the map, you can see the name of the city, the ZDX Score, and the number of users while hovering the mouse over the marked spot. Click the **Details**icon ([Image: Details icon within tooltip]) to view user information in the Users Overview specific to the location.
-
-[Image: City information in tooltip of the Regions by ZDX Score map]
-
-The ZDX Score falls into one of three classifications: Good, Okay, or Poor.
-
-To see more about a city or a set of cities, you can set up a fence on the map. To learn more, see Drawing a Fence.
-
-### Drawing a Fence
-
-Within the **Regions by ZDX Score** map, you can filter the data seen on the map by creating a fence.
-
-To draw a fence:
-
-1. Adjust the map to an area you want to view, and click **Draw Fence**.
-2. Select a portion of the map. A window with the number of locations selected appears. See image.
-3. Click **Filter Selection**. A list of the locations within the fence appears at the bottom of the map.
-4. (Optional) Deselect any locations in the **Custom fence** table you do not want to use in a filter.
-5. Click **View in Users Page** to see data filtered by these locations. The [Users Overview](https://help.zscaler.com/zdx/monitoring-users-dashboard) appears with data relevant only to those locations. After applying the fence, you can also go to the [Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview) or return to the Performance Dashboard and the location fence remains as part of your filters.
-
-To redraw the fence, click **Clear Selection** in the map or **Clear Fence** at the bottom of the **Regions by ZDX Score**map. To move the map and select another region, click **Reset** above the map.
-
-See image.
-
-### Unknown Locations
-
-The Unknown Locations widget is visible in the bottom-left corner of the map when a user location is determined to be unknown. Use this widget to filter the users from unknown locations and view their details. If there are no users from unknown locations, this widget is not visible.
-
-[Image: Map shows widget for Unknown Locations]
-
-To use the Unknown Locations widget:
-
-1. Click **Filter Unknown Locations**. A **Custom fence** table appears that lists the unknown locations, the users, and their ZDX Scores. Click **Clear Fence**to clear the filter.
-2. Select the unknown locations as desired and then click **View in Users Page** to apply the **Unknown Locations** filter.
-3. The number of users from unknown locations and their ZDX Scores are visible in the Users Overview and Applications Overview.
-
-### Map Functionality
-
-The following is the functionality in the **Regions by ZDX Score**map in the Performance Dashboard:
-
-| Map Interaction | Results |
-| --- | --- |
-| Mouse over a pin | View a tooltip that shows the geolocation, ZDX Score, and number of users. Click the **Details**icon ([Image: Details icon within tooltip]) to view user and location information in the Users Overview. |
-| Zoom in/out on a pin | Zoom closer to or farther from the city/region/state/country. |
-| Double-click a pin | Zoom into the city level of a region/state/country. |
-| Drag the map | Data is displayed per the map boundary. No additional interaction or data is loaded. |
-| Draw a fence around a pin and then click **Filter Selection** | View a table that shows the location, users, and ZDX Score. |
-
-The **ZDX Score**graph shows how the ZDX Score trends over the selected time period.
-
-The overall score tracks as a line across the graph. Scores fall into three classifications:
-
-- **Good**: The score is above an acceptable threshold and ranges from 66–100. The color for this range is green.
-- **Okay**: The score is acceptable and ranges from 34–65. The color for this range is amber.
-- **Poor**: The score is below an acceptable threshold and ranges from 0–33. The color for this range is red.
-
-The graph also tracks the score of the most impacted application, as determined by the applied filters, for comparison. This lets you view the application's impact on the overall score.
-
-For comparison, you can select up to four additional applications by clicking **Add Another Application** in the application selector below the graph. In the drop-down menu, select the additional applications to view. The ZDX Score for the selected applications is displayed. Clicking a point in the graph displays the ZDX Score for the selected applications at that time; you can also click the arrow within the display to go to that application page. To remove an application, deselect it in the application selector. Selections made in the application selector for the ZDX Score are also reflected in the Page Fetch Time graph.
-
-[Image: Example of ZDX Score graph]
-
-The **Page Fetch Time** graph tracks how long it takes the selected application to transfer the fetched page to the user during the selected time period. The time is tracked in milliseconds.
-
-A line runs across the graph that indicates the 95th percentile, as identified by **P95**. It indicates that 95 percent of the fetch time is below this amount.
-
-You can select a point on the graph to see the exact date and time, the application's fetch time at that point, and the 95th percentile fetch time for comparison. To explore more about the application, click **Analyze** to view the Applications Overview and filter by the application. To learn more, see [Monitoring the Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview).
-
-For comparison, you can select up to four additional applications by clicking **Add Another Application** in the application selector below the graph. In the drop-down menu, select the additional applications to view. The Page Fetch Time for the selected applications is displayed. Clicking a point in the graph displays the Page Fetch Time for the selected applications at that time; you can also click the arrow within the display to go to that application page. To remove an application, deselect it in the application selector. Selections made in the application selector for the Page Fetch Time are also reflected in the ZDX Score graph.
-
-See image.
-
-If the selected application has RUM enabled, then the Page Views and Load Time trend are displayed. The graph captures the amount of page views and page load times across the selected time period.
-
-A line runs across the graph that indicates the 95th percentile, as identified by **P95**. It indicates that 95 percent of the page loading time is below this amount.
-
-See image.
-
-[Image: Performance Dashboard]
-
-[Image: Example of drawing a fence on the ZDX Score map]
-
-[Image: Shows buttons to clear fence in a Regions by ZDX Score map]
-
-[Image: Example of Page Fetch Time graph]
-
-[Image: View the Page Views and Load Time Trend]
-
-[Image: Example of Geolocations filter drop-down in Performance Dashboard]
-
-[Image: Filter drop-down in Performance Dashboard]
-
-[Image: Filter or sort the most impacted applications]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-self-service-dashboard","lastmod":"2026-10-02T21:06Z","nid":"1462916"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-self-service-dashboard","lastmod":"2026-12-04T14:05Z","nid":"1462916"} -->
 ## Monitoring the Self Service Dashboard
 
 - Source: https://help.zscaler.com/zdx/monitoring-self-service-dashboard
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Monitoring the Self Service Dashboard
-- Last modified: 2026-10-02T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring the Self Service Dashboard
+- Last modified: 2026-12-04T14:05Z
 - Summary: Overview of notification data in the Self Service Dashboard.
 
-[Watch a video about Monitoring the Self Service Dashboard](https://fast.wistia.net/embed/iframe/3lcjrdtwo6) (shows legacy UI).
+[Watch a video about Self Service.](https://fast.wistia.net/embed/iframe/3lcjrdtwo6)
 
 Self Service can help users identify the root cause of issues related to CPU usage and Wi-Fi access, allowing users to investigate potential solutions without the need to contact customer support. When enabled for your users, Self Service provides notifications when issues are detected and might need attention. Each notification contains a brief diagnosis and recommendation that might help resolve the CPU or Wi-Fi issue. To learn more about the notifications, see [Viewing Self Service User Notifications](https://help.zscaler.com/zdx/viewing-self-service-user-notifications). To learn more about configuring the notifications for your users, see [Configuring Self Service Settings](https://help.zscaler.com/zdx/configuring-self-service-settings).
 
-The Self Service Dashboard consolidates user data pulled from the user notifications, and can provide a correlation between your users and the number, type, and frequency of notifications. To access the Self Service Dashboard in the Zscaler Admin Console, go to **Digital Experience** > **Users** > **Self Service**.
+The Self Service Dashboard consolidates user data pulled from the user notifications, and can provide a correlation between your users and the number, type, and frequency of notifications. To access the Self Service Dashboard in the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience**> **Users** > **Self Service**.
 
 ## Prerequisites
 
-Before you can monitor notification and user data in the Self Service Dashboard, ensure:
+Before you can monitor notifications and user data in the Self Service Dashboard, ensure:
 
 - You're running the required versions of Zscaler Client Connector and ZDX Module. To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility#SelfService).
 - Your subscription level supports Self Service. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
@@ -6882,7 +5751,8 @@ Before you can monitor notification and user data in the Self Service Dashboard,
 
 Use the time range filter and page filters to help narrow the scope of notifications. Time range options are available in increments from the previous **2 Hours** to **14 Days**.
 
-- **Departments**: Your departments, as defined in Internet & SaaS. To learn more, see [About Departments](https://help.zscaler.com/zia/about-departments).
+- **User Priority**:The priority level assigned to users.
+- **Departments**: Your departments, as defined in Internet & SaaS (ZIA). To learn more, see [About Departments](https://help.zscaler.com/zia/about-departments).
 - **Zscaler Locations**: Your locations, as defined in Internet & SaaS. To learn more, see [About Locations](https://help.zscaler.com/zia/about-locations).
 - **Geolocations**: The geographic areas where your users are located.
 - **Notification Types**: Identified as Wi-Fi, CPU, or Other.
@@ -6892,7 +5762,7 @@ Use the time range filter and page filters to help narrow the scope of notificat
 View the numerical counts for notifications and users, based on your selected time range:
 
 - **Total Notifications Sent**: The number of notifications sent, including a percentage increase or decrease.
-- **Notifications By Type**: The number of notifications related to Wi-Fi, CPU, or Other.
+- **Notifications By Types**: The number of notifications related to Wi-Fi, CPU, or Other.
 - **Total Users Notified**: The number of users who received notifications, including a percentage increase or decrease.
 - **Users Found Notifications Helpful**: The number of users who provided feedback and indicated their notifications were helpful, including a percentage increase or decrease.
 - **Active Users with Self Service Enabled**: The number of active users who have Self Service enabled, including a percentage increase or decrease.
@@ -6921,13 +5791,13 @@ Click the username in the notifications table to view the related event in the *
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-users-overview","lastmod":"2026-09-10T17:39Z","nid":"1355791"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-users-overview","lastmod":"2026-12-02T06:04Z","nid":"1355791"} -->
 ## Monitoring the Users Overview
 
 - Source: https://help.zscaler.com/zdx/monitoring-users-overview
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Users > Monitoring the Users Overview
-- Last modified: 2026-09-10T17:39Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Monitoring the Users Overview
+- Last modified: 2026-12-02T06:04Z
 - Summary: Information on the Users Overview and widgets accessible within the Zscaler Admin Console.
 
 The Users Overview provides information about the digital experience of users in your organization during the selected time frame. By default, the Active User Details are displayed in the overview without a selected application.
@@ -6949,22 +5819,23 @@ The Users Overview allows you to:
   - **Current**: View the most current ZDX Score captured within the previous 30 minutes.
   - **2 Hours**to **48 Hours**: Specify a time interval between 2 hours and 48 hours as shown in the drop-down menu.
   - **Custom**: Specify a custom time range. The start date must be within the last 14 days, and the minimum time range is 15 minutes. You can set any time range greater than 15 minutes in 5-minute increments.
-- Filter data: Click the filters to select options for Applications, Departments, Zscaler Locations, Geolocations, User Groups, Users, Location Groups, Last Mile ISPs, Operating System, and Zscaler Data Centers. Each filter allows you to include or exclude individual options. Click **Select All Displayed** to select all options at once. These filters apply to only this page and do not apply to the Probes configuration page. Any disabled applications in the Applications filter are shown in gray, and deleted applications are indicated with a strikethrough on the application name. See image.
+- Filter data: Click the filters to select options for User Priority, Applications, Departments, Zscaler Locations, Geolocations, User Groups, Users, Location Groups, Last Mile ISPs, Operating System, and Zscaler Service Locations. Each filter allows you to include or exclude individual options. Click **Select All Displayed** to select all options at once. These filters apply to only this page and do not apply to the Probes configuration page. Any disabled applications in the Applications filter are shown in gray, and deleted applications are indicated with a strikethrough on the application name. See image.
 - Understand user digital experience: Click the table cell for User or Devices in the User list table to view a page with details about the user's digital experience.
 
 To view user information using filters:
 
 1. Determine which options to include or exclude from each of the filter drop-down menus:
+  - **User Priority**:The priority level assigned to users.
   - **Applications**: The applications used by users.
-  - **Departments**: Your departments, as defined in Internet & SaaS. To learn more, see [About Departments](https://help.zscaler.com/zia/about-departments).
+  - **Departments**: Your departments, as defined in Internet & SaaS (ZIA). To learn more, see [About Departments](https://help.zscaler.com/zia/about-departments).
   - **Zscaler Locations**: Your locations, as defined in Internet & SaaS. To learn more, see [About Locations](https://help.zscaler.com/zia/about-locations).
   - **Geolocations**: The geographic areas where your users are located.
   - **User Groups**: The names of user groups in your organization.
   - **Users**: The names of your users.
   - **Location Groups**: The names of groups based on location in your organization.
   - **Last Mile ISPs**: The Internet Service Providers (ISPs) to which your users are connecting.
-  - **Operating System**: The operating system versions installed on user devices in your organization.
-  - **Zscaler Data Centers:**The data centers that the users were connected through.
+  - **Operating System**: The OS versions installed on user devices in your organization.
+  - **Zscaler Service Locations:**The service locations that the users were connected through.
 2. Click **Apply**after completing your selections.
 3. You can select other options in the Time Range filter to view data over a time period.
 
@@ -6979,7 +5850,7 @@ To get a brief overview of your organization's digital experience, use the follo
 
 ## Viewing User Information
 
-The User list displays up to 100 users in the **Poor**, **Okay**, or **Good**ZDX Score category for the selected time period. By default, users with Poor, Okay, or Good scores are displayed under their respective tabs within the table and the page displays the Poor tab on loading. However, if there are no users with a specific score (e.g., Poor), then the table displays the next tab that applies to any users in your organization.
+The Users list displays up to 100 users in the **Poor**, **Okay**, or **Good**ZDX Score category for the selected time period. By default, users with Poor, Okay, or Good scores are displayed under their respective tabs within the table and the page displays the Poor tab on loading. However, if there are no users with a specific score (e.g., Poor), then the table displays the next tab that applies to any users in your organization.
 
 The **Download** icon ([Image: Using the download CSV icon for current table view]) allows you to download the current table view of listed users in CSV format for each ZDX Score category. If no users are listed for any ZDX Score category, the icon does not appear.
 
@@ -7013,11 +5884,11 @@ The **ZDX Score**column shows the user's ZDX Score from 1–100, with 1 being th
 
 The **Real-User Score** column shows the user's Real-User Score from 1–100, with 1 being the lowest and 100 being the highest. It is an average score for the selected time period. It uses similar categories to the ZDX Score.
 
-The **Zscaler Locations** column provides a list of the locations where the user accessed their device. These locations are defined in ZIA. To learn more, see [About Locations](https://help.zscaler.com/zia/about-locations).
+The **Zscaler Locations** column provides a list of the locations where the user accessed their device. These locations are defined in Internet & SaaS. To learn more, see [About Locations](https://help.zscaler.com/zia/about-locations).
 
 The **Geolocations** column lists all the areas where users accessed their devices for the selected time period.
 
-ZDX uses a device's location service to determine a user's location. It takes the longitude and latitude coordinates from the location service and compares them to Zscaler's geographic IP database. That information is then listed, by corresponding major cities and towns, in the Zscaler Admin Console.
+Digital Experience (ZDX) uses a device's location service to determine a user's location. It takes the longitude and latitude coordinates from the location service and compares them to Zscaler's geographic IP database. That information is then listed, by corresponding major cities and towns, in the Zscaler Admin Console.
 
 If a user's latitude and longitude are closer to the center of another city, instead of their own city, the user's location might be misidentified as connecting from the neighboring city. If the location service is not enabled on the device, then ZDX uses the device's IP address to determine the location.
 ZDX currently supports Windows, macOS, Android, Android on ChromeOS, and iOS devices only.
@@ -7030,7 +5901,7 @@ In the Users list, you can:
 
 - Compare user details: Click the **Open in a New Tab** icon ( [Image: Open in a New Tab Icon]) to open the user page in a new tab. You can compare multiple users using this option.
 - View user details: Click a user name to go to the user page and view user details.
-- View device details: Click the Device Count icon () and then click the device name to view device details.
+- View device details: Click the **Device Count** icon () and then click the device name to view device details.
 - [Start a Diagnostics session](https://help.zscaler.com/zdx/starting-new-diagnostics-session): Click the **Diagnostics** icon ( [Image: Using the Diagnostics icon to start a session]) to start a session for a user.
 
 To learn more about user and device details, see [Evaluating User Details](https://help.zscaler.com/zdx/evaluating-user-details).
@@ -7046,13 +5917,13 @@ To learn more about user and device details, see [Evaluating User Details](https
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-wi-fi-dashboard","lastmod":"2026-10-02T21:06Z","nid":"1503411"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-wi-fi-dashboard","lastmod":"2026-12-08T20:06Z","nid":"1503411"} -->
 ## Monitoring the Wi-Fi Dashboard
 
 - Source: https://help.zscaler.com/zdx/monitoring-wi-fi-dashboard
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Monitoring the Wi-Fi Dashboard
-- Last modified: 2026-10-02T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring the Wi-Fi Dashboard
+- Last modified: 2026-12-08T20:06Z
 - Summary: Information about Wi-Fi access point status on user devices.
 
 The Wi-Fi Dashboard utilizes existing user and device Wi-Fi data in your organization to monitor device performance. This data can help identify specific locations in which users might have issues with their Wi-Fi access points.
@@ -7061,41 +5932,44 @@ The Wi-Fi Dashboard utilizes existing user and device Wi-Fi data in your organiz
 
 To monitor Wi-Fi performance within the Wi-Fi Dashboard, ensure:
 
-- Your ZDX subscription level supports monitoring the Wi-Fi Dashboard. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
+- Your Digital Experience (ZDX) subscription level supports monitoring the Wi-Fi Dashboard. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
 - Your ZDX role has the proper permission level. To learn more, see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
 
 ## Viewing the Wi-Fi Dashboard
 
-To access the Wi-Fi Dashboard, go to **Digital Experience** > **Networks** > **WiFi**. Time range options are available in increments from the previous **2 Hours** to **48 Hours**, or a **Custom Range** within the last 14 Days. Use the time range filter and page filters to help narrow your scope of information:
+To access the Wi-Fi Dashboard, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Networks** > **Wi-Fi**.
 
+Certain operating systems (e.g., macOS, Windows 11), with the latest updates, do not enable [Zscaler Client Connector's privacy settings](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-collect-zdx-location-information) by default. When Zscaler Client Connector's **Collection Location Info for ZDX** is not enabled, privacy information for Wi-Fi details, such as SSID and BSSID, are not captured in the Wi-Fi Dashboard.
+
+Use the following filters to help narrow your scope of information:
+
+- **Time Range**: Available options are in increments from the previous **2 Hours** to **48 Hours**, or a **Custom Range** within the last 14 Days.
 - **Wi-Fi SSID**: The network Service Set Identifier. You can select up to 5 SSIDs from the drop-down menu. The SSID associated with the highest number of devices is selected by default.
 - **Departments**: See [About Departments](https://help.zscaler.com/zdx/about-departments).
 - **Zscaler Locations**: See [About Locations](https://help.zscaler.com/zdx/about-locations).
 - **Geolocations**: The geographic areas where your users are located.
-- **Operating System**: The operating system versions installed on user devices in your organization.
+- **Operating Systems**: The OS versions installed on user devices in your organization.
 - **Vendors**: Supported Wi-Fi vendors.
 - **AP Prefix**: Enter up to 6 prefixed characters to filter access points.
 
-Certain OSs (i.e., macOS, Windows 11), with the latest updates, do not enable [Zscaler Client Connector's privacy settings](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-collect-zdx-location-information) by default. When Zscaler Client Connector's **Collection Location Info for ZDX** is not enabled, privacy information for Wi-Fi details, such as SSID and BSSID, are not captured in the Wi-Fi Dashboard.
-
-[Image: View an overview about Wi-Fi access points on the Wi-Fi Dashboard]
-
 View details about the distribution and performance of Wi-Fi access points and connected devices:
 
-- **Total Access Points**: The current number of active access points with a percentage increase or decrease over the selected time period.
-- **Wi-Fi Performance of Access Points**: A performance distribution based on Good, Okay, and Poor ZDX Scores. Hover over the bar chart to view the performance distribution.
-- **Total Devices Connected**: The current number of active devices with a percentage increase or decrease over the selected time period.
-- **ZDX Score Distribution**: The distribution of Good, Okay, and Poor ZDX Scores for all connected devices. Hover over the bar chart to view the device count distribution.
+- **Access Points Overview**: Information about Wi-Fi access points.
+  - **Total Access Points**: The current number of active access points with a percentage increase or decrease over the selected time period.
+  - **Wi-Fi Performance of Access Points**: A performance distribution based on Good, Okay, and Poor ZDX Scores. Hover over the bar chart to view the performance distribution.
+- **Devices Overview**: Information about connected devices to their Wi-Fi access points and their Digital Experience.
+  - **Total Devices Connected**: The current number of active devices with a percentage increase or decrease over the selected time period.
+  - **ZDX Score Distribution**: The distribution of Good, Okay, and Poor ZDX Scores for all connected devices. Hover over the bar chart to view the device count distribution.
 - **Wi-Fi Band Distribution**: The estimated number of total active devices delineated by Wi-Fi band percentage. The device count is duplicated for any device using more than one Wi-Fi band at a given time.
-- **Top Geolocations by Devices Connected**: The top 5 geolocations with the highest device counts, along with the distribution of their respective ZDX Scores.
+- **Top Geolocations by Devices Connected**: The top 5 geolocations with the highest device counts, along with the distribution of their respective [ZDX Scores](https://help.zscaler.com/zdx/understanding-zdx-score).
   - Click an individual location to launch a consolidated view of its Wi-Fi access points.
   - Hover over the **Score Distribution** bar chart to view a device count per ZDX Score.
-- **Wi-Fi Performance by Geolocation**: The SSID performance distribution via location. You can switch between **Map View** or **List View**. The **Map View** is the default view.
+- **Wi-Fi Performance by Geolocation**: The SSID performance distribution via location. You can switch between **Map View** or **List View**. **Map View** is the default view.
   - On the **Map View**, you can:
     - View color-coded locations to reflect the Wi-Fi performance of devices in that location.
     - Hover over a Wi-Fi location to launch a tooltip with Wi-Fi and device details.
     - Click **View Access Points** within the tooltip to launch a consolidated view of Wi-Fi access points within the location.
-  - On the **List View**, you can see the following information: See image.
+  - On the **List View**, you can see the following information: You can switch between **Geolocations** or **Zscaler Locations**. See image.
     - **Name**: The name of the Wi-Fi access point.
     - **Wi-Fi Performance**: The category of Wi-Fi performance for the Wi-Fi access point (**Good**, **Okay**, **Poor**).
     - **Access Points**: The number of access points at the location.
@@ -7103,9 +5977,9 @@ View details about the distribution and performance of Wi-Fi access points and c
     - **Poor ZDX Score Devices**: The number of poor ZDX Score devices at the location.
     - **% Poor ZDX Score Devices**: The percentage of poor ZDX Score devices at the location.
 
-Optionally, you can configure your Wi-Fi data collection to use signal strength and retransmission rate to identify low-performing Wi-Fi devices instead of ZDX Score. To learn more, see [Configuring Inventory Settings](https://help.zscaler.com/zdx/configuring-inventory-settings#Wi-Fi).
+Optionally, you can [configure your Wi-Fi data collection](https://help.zscaler.com/zdx/configuring-inventory-settings#Wi-Fi) to use signal strength and retransmission rate to identify low-performing Wi-Fi devices instead of [ZDX Score](https://help.zscaler.com/zdx/understanding-zdx-score).
 
-To learn more about ZDX Score categories, see [About the ZDX Score](https://help.zscaler.com/zdx/about-zdx-score).
+[Image: View an overview about Wi-Fi access points on the Wi-Fi Dashboard]
 
 ## Viewing Wi-Fi Access Points
 
@@ -7148,7 +6022,7 @@ The access point details page provides a brief summary of a selected access poin
 - **Location**: The geographic location of the access point.
 - **Wi-Fi Performance**: The ZDX Score rating as Good, Okay, or Poor.
 - **AP MAC**: The MAC address of the access point.
-- **Access Point Info**: The renamed or customized access point, or the link to add info to customize the access point.
+- **Access Point Info**: The renamed or customized access point. Click **Add** to provide additional information to customize the access point.
 - **Devices**: The number of devices within the access point location.
 
 See image.
@@ -7159,6 +6033,7 @@ Salient metrics are provided for the access point in the following charts:
 
 - **Source to Gateway Latency**: The average time for a data packet to travel from the source device to the gateway within the selected time range.
 - **Source to Gateway Jitter**: The average variation in latency between data packets traveling from the source device to the gateway within the selected time range.
+- **Retransmission Rate**: The percentage of transmitted packets that was sent again because the original transmission wasn't acknowledged within the expected time.
 - **Active Users**: The number of active users and devices connected to the access point within the selected time range.
 
 A table that identifies each user connected to the access point provides additional Wi-Fi information. Click a user or device name within the table to view details about each entry.
@@ -7171,7 +6046,7 @@ A table that identifies each user connected to the access point provides additio
 - **Signal Strength**: The average Wi-Fi signal strength of the device.
 - **Wi-Fi Type**: The wireless communication standard of the access point.
 - **Wi-Fi Channel**: The channel number associated with the band frequency.
-- **OS**: The device's operating system.
+- **OS**: The device's OS.
 
 [Image: Access point details page]
 
@@ -7186,16 +6061,16 @@ A table that identifies each user connected to the access point provides additio
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/monitoring-zia-private-service-edge-dashboard","lastmod":"2026-09-24T16:51Z","nid":"1525341"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/monitoring-zia-private-service-edge-dashboard","lastmod":"2026-12-02T06:04Z","nid":"1525341"} -->
 ## Monitoring the ZIA Private Service Edge Dashboard
 
 - Source: https://help.zscaler.com/zdx/monitoring-zia-private-service-edge-dashboard
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Monitoring the ZIA Private Service Edge Dashboard
-- Last modified: 2026-09-24T16:51Z
-- Summary: A statistical overview of Private Service Edges for Internet & SaaS in data centers.
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Monitoring the ZIA Private Service Edge Dashboard
+- Last modified: 2026-12-02T06:04Z
+- Summary: A statistical overview of Private Service Edges for Internet & SaaS in service locations.
 
-Internet & SaaS (ZIA) Private Service Edge Health provides a statistical overview of Zscaler Private Service Edges deployed in your data centers. View details of overall traffic, internal latency, and transactions within the previous 24 hours to 14 days, as allowed per your ZDX subscription level.
+Internet & SaaS (ZIA) Private Service Edge Health provides a statistical overview of Zscaler Private Service Edges deployed in your service locations. View details of overall traffic, internal latency, and transactions within the previous 24 hours to 14 days, as allowed per your ZDX subscription level.
 
 ## Prerequisites
 
@@ -7208,44 +6083,44 @@ To monitor Private Service Edge for Internet & SaaS metrics within the dashboard
 
 To access the ZIA Private Service Edge Health dashboard, go to **Private Access**> **Dashboards** > **Health**. The tiles provide metrics from the previous 24-hour period to the current time. Click **Refresh**in the upper-right corner of the page to reload any real-time updates.
 
-- **Total PSE Data Centers**: The total number of data centers with Private Service Edges within your organization.
-- **Total Throughput**: The average amount of data (in bits) processed in your data centers within the previous 24 hours.
-- **Transactions/Sec**: The aggregate number of transactions processed per second in your data centers within the previous 24 hours.
+- **Total PSE Service Locations**: The total number of service locations with Private Service Edges within your organization.
+- **Total Throughput**: The average amount of data (in bits) processed in your service locations within the previous 24 hours.
+- **Transactions/Sec**: The aggregate number of transactions processed per second in your service locations within the previous 24 hours.
 
 [Image: ZIA PSE Health Dashboard]
 
-The **Overall Traffic** chart provides an overview of traffic from all data centers processed by Private Service Edge instances within your selected time range. If you select 24 Hours or 48 Hours, traffic displays in 5-minute intervals. If you select 7 Days or 14 Days, traffic displays in 1-hour intervals.
+The **Overall Traffic** chart provides an overview of traffic from all service locations processed by Private Service Edge instances within your selected time range. If you select 24 Hours or 48 Hours, traffic displays in 5-minute intervals. If you select 7 Days or 14 Days, traffic displays in 1-hour intervals.
 
-Optionally, click **Export CSV** to capture total throughput for the data centers, designated by date and time.
+Optionally, click **Export CSV** to capture total throughput for the service locations, designated by date and time.
 
 The dashboard table provides the following information:
 
-- **PSE Data Center Name**: The specific data center in your organization with Private Service Edges.
-- **Location**: The geographic location of the data center.
+- **PSE Service Location Name**: The specific service location in your organization with Private Service Edges.
+- **Location**: The geographic location of the service location.
 - **Instances**: The number of Private Service Edge proxy instances.
 - **Throughput**: The average amount of data processed per second for the date and time within your selected time range.
 - **Latency**: The average time (in milliseconds) to send data from the beginning to the end of your selected time range.
 - **Transactions/Sec**: The aggregate number of transactions processed per second within your selected time range.
 
-Click any data center name to view its details, including all Private Service Edges deployed within it.
+Click any service location name to view its details, including all Private Service Edges deployed within it.
 
-## Viewing a Data Center
+## Viewing a Service Location
 
-The time range selected for **Overall Traffic** from the dashboard is carried over to the data center page by default. If you change the time range, all chart metrics reflect your updated selection, accordingly.
+The time range selected for **Overall Traffic** from the dashboard is carried over to the service location page by default. If you change the time range, all chart metrics reflect your updated selection, accordingly.
 
-You can download metrics for each data center chart in CSV format. You also have the option to click **Report Issue** and submit a help ticket if you experience issues that require administrator support.
+You can download metrics for each service location chart in CSV format. You also have the option to click **Report Issue** and submit a help ticket if you experience issues that require administrator support.
 
-- **PSE Details**: A summary of metrics for the selected data center within the data time range.
+- **PSE Details**: A summary of metrics for the selected service location within the data time range.
   - **Throughput**: The average amount of data processed per second within the data time range.
   - **Latency**: The time (in milliseconds) to send data within the data time range.
-  - **Location**: The geographic location of the data center.
+  - **Location**: The geographic location of the service location.
   - **VIP Address**: The Virtual IP address.
   - **Cluster**: The individual names for the VIP address.
-- **Overall Traffic**: The overview of traffic from all your data centers, as shown in the ZIA Private Service Edge Health dashboard.
+- **Overall Traffic**: The overview of traffic from all your service locations, as shown in the ZIA Private Service Edge Health dashboard.
 - **PSE Internal Latency**: The P95 latency (in milliseconds) calculated for the data point within the selected time range.
 - **Transactions/Sec**: The total number of transactions processed per second for the data point within the selected time range.
 
-The data center table provides the following information:
+The service location table provides the following information:
 
 - **Instance**: A Private Service Edge identified by node name extension (e.g., pchi1-**1a1-sme**, pchi1-**1a2-sme**, pchi1-**1a3-sme**, etc). Each Private Service Edge instance belongs to a node cluster that is grouped by a physical node name (e.g., **1a**, **1b**, **1c**, etc).
 - **Node Name**: The name of the physical server on which the instance resides. Optionally, you can use the Node Name drop-down menu to search for Private Service Edge clusters: See image.
@@ -7267,7 +6142,7 @@ For each Private Service Edge instance, metrics are provided for the following c
 
 See image.
 
-[Image: View Data Center metrics]
+[Image: View Service Location metrics]
 
 [Image: Node Name drop-down menu]
 
@@ -7276,13 +6151,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/opsgenie-webhook-configuration-guide","lastmod":"2026-10-02T16:39Z","nid":"1450476"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/opsgenie-webhook-configuration-guide","lastmod":"2026-10-16T21:06Z","nid":"1450476"} -->
 ## OpsGenie Webhook Configuration Guide
 
 - Source: https://help.zscaler.com/zdx/opsgenie-webhook-configuration-guide
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > OpsGenie Webhook Configuration Guide
-- Last modified: 2026-10-02T16:39Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > OpsGenie Webhook Configuration Guide
+- Last modified: 2026-10-16T21:06Z
 - Summary: Information on how to configure webhooks for alerts using OpsGenie.
 
 This guide provides information on configuring webhooks using OpsGenie for Digital Experience (ZDX) alerts. The following instructions provide a sample configuration that you can use based on the user's requirements.
@@ -7306,7 +6181,7 @@ This guide provides information on configuring webhooks using OpsGenie for Digit
 
 ## Setting Up Alert Webhooks in the Zscaler Admin Console
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
 2. Click **Add Webhook**.
 3. Enter the following information:
   1. **Name**: Enter the name of the webhook for OpsGenie.
@@ -7365,13 +6240,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/pagerduty-webhook-configuration-guide","lastmod":"2026-10-02T16:40Z","nid":"1376326"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/pagerduty-webhook-configuration-guide","lastmod":"2026-10-16T21:06Z","nid":"1376326"} -->
 ## PagerDuty Webhook Configuration Guide
 
 - Source: https://help.zscaler.com/zdx/pagerduty-webhook-configuration-guide
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > PagerDuty Webhook Configuration Guide
-- Last modified: 2026-10-02T16:40Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > PagerDuty Webhook Configuration Guide
+- Last modified: 2026-10-16T21:06Z
 - Summary: Information on configuring webhooks for alerts using PagerDuty.
 
 This guide provides information on using PagerDuty for configuring webhooks for Digital Experience (ZDX) alerts. These instructions provide a sample configuration that you can use based on user requirements.
@@ -7391,7 +6266,7 @@ This guide provides information on using PagerDuty for configuring webhooks for 
   6. **Copy** the Events API Endpoint address as the URL to use when configuring a webhook in the Zscaler Admin Console. See image.
   7. Click **Save**.
 3. [Configure a webhook in the Zscaler Admin Console.](https://help.zscaler.com/zdx/configuring-webhooks)
-  1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
+  1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
   2. Click **Add Webhook**.
   3. In the **Add Webhook** window:
     - **Name**: Enter the name of the webhook for PagerDuty.
@@ -7470,20 +6345,20 @@ export function transform(PD) {
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/predefined-applications-zdx","lastmod":"2026-09-30T15:12Z","nid":"1355886"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/predefined-applications-zdx","lastmod":"2026-12-09T16:14Z","nid":"1355886"} -->
 ## Predefined Applications for ZDX
 
 - Source: https://help.zscaler.com/zdx/predefined-applications-zdx
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Applications > Predefined Applications for ZDX
-- Last modified: 2026-09-30T15:12Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Applications > Predefined Applications for ZDX
+- Last modified: 2026-12-09T16:14Z
 - Summary: Information about predefined applications and how to configure them for ZDX.
 
-[Watch a video about Predefined Applications for ZDX.](https://fast.wistia.net/embed/iframe/nomenzv7yc)
+[Watch a video about Predefined Applications for Digital Experience.](https://fast.wistia.net/embed/iframe/nomenzv7yc)
 
 Predefined applications are available for ZDX when you log in. The predefined applications provide quick and seamless application onboarding for admins.
 
-To find the list of predefined applications in the Zscaler Admin Console, go to **Digital Experience** > **Settings & Configurations** > **Probes** > **End User**> **Predefined Apps Collection**.
+To find the list of predefined applications in the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations** > **Probes** > **End User**> **Predefined Apps Collection**.
 
 Your available predefined applications depend upon your particular ZDX subscription:
 
@@ -7495,25 +6370,37 @@ Your available predefined applications depend upon your particular ZDX subscript
 The Standard subscription provides the following applications:
 
 - Box
-- ServiceNow
-- Salesforce Classic
-- Salesforce Lightning
+- ChatGPT
+- Claude
+- Google Docs
+- Google Drive
+- Gemini
+- Gmail
+- Google Account
+- Google Meet
+- Google Meet Lens
+- Microsoft Copilot
+- Microsoft Login
+- Microsoft Teams Web App
+- Network App
 - Okta
 - OneDrive for Business
 - Outlook Online
+- Salesforce Classic
+- Salesforce Lightning
+- ServiceNow
 - SharePoint Online
-- Microsoft Login
-- Microsoft Teams Web App
-- Webex Web App
-- Zoom Web App
+- Webex
+- Zoom
 
 The Microsoft 365 subscription provides the following applications:
 
 - Unified Communication
   - Microsoft Teams Call Quality
 - Web Applications
-  - Microsoft Teams Web App
+  - Microsoft Copilot
   - Microsoft Login
+  - Microsoft Teams Web App
   - OneDrive for Business
   - Outlook Online
   - SharePoint Online
@@ -7526,17 +6413,27 @@ The Advanced subscription provides the following applications:
   - Zoom Call Quality
 - Web Applications
   - Box
-  - ServiceNow
-  - Salesforce Classic
-  - Salesforce Lightning
+  - ChatGPT
+  - Claude
+  - Google Docs
+  - Google Drive
+  - Gemini
+  - Gmail
+  - Google Account
+  - Google Meet
+  - Google Meet Lens
+  - Microsoft Copilot
+  - Microsoft Login
+  - Microsoft Teams Web App
+  - Network App
   - Okta
   - OneDrive for Business
   - Outlook Online
+  - Salesforce Classic
+  - Salesforce Lightning
+  - ServiceNow
   - SharePoint Online
-  - Microsoft Login
-  - Microsoft Teams Web App
-  - Webex Web App
-  - Zoom Web App
+  - Slack
 
 The Advanced Plus subscription provides the following applications:
 
@@ -7546,17 +6443,26 @@ The Advanced Plus subscription provides the following applications:
   - Zoom Call Quality
 - Web Applications
   - Box
-  - ServiceNow
-  - Salesforce Classic
-  - Salesforce Lightning
-  - Okta
+  - ChatGPT
+  - Claude
+  - Google Docs
+  - Google Drive
+  - Gemini
+  - Gmail
+  - Google Account
+  - Google Meet
+  - Google Meet Lens
+  - Microsoft Copilot
+  - Microsoft Login
   - OneDrive for Business
   - Outlook Online
+  - Salesforce Classic
+  - Salesforce Lightning
+  - ServiceNow
   - SharePoint Online
-  - Microsoft Login
-  - Microsoft Teams Web App
-  - Webex Web App
-  - Zoom Web App
+  - Slack
+  - Webex
+  - Zoom
 
 The Microsoft 365 subscription and Advanced subscription both support Unified Communications as a Service (UCaaS) voice monitoring. However, only Microsoft Teams Call Quality is currently supported for the Microsoft 365 subscription.
 
@@ -7567,13 +6473,13 @@ To learn more about ZDX features unique to each ZDX subscription, see [Ranges & 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/preparing-custom-script-signing","lastmod":"2026-09-22T17:55Z","nid":"1531247"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/preparing-custom-script-signing","lastmod":"2026-11-10T20:06Z","nid":"1531247"} -->
 ## Preparing Custom Script Signing
 
 - Source: https://help.zscaler.com/zdx/preparing-custom-script-signing
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Troubleshoot > Remediation > Preparing Custom Script Signing
-- Last modified: 2026-09-22T17:55Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Troubleshoot > Remediation > Preparing Custom Script Signing
+- Last modified: 2026-11-10T20:06Z
 - Summary: These are the device preparation and configuration steps that are required to sign a script certificate prior to uploading it to the Zscaler Admin Console.
 
 Each customized and uploaded script must have a signed certificate to allow any scripts to run on a device. This ensures each script meets the minimum security requirements and is validated by an admin for use.
@@ -7888,8 +6794,8 @@ After the certificates are created, check if they exist in the `Certificates` fo
 ## Release Upgrade Summary (2020)
 
 - Source: https://help.zscaler.com/zdx/release-upgrade-summary-2020
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Release Notes > Release Upgrade Summary (2020)
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Release Notes > Release Upgrade Summary (2020)
 - Last modified: 2020-10-20T22:29Z
 - Summary: Zscaler Digital Experience (ZDX) Release Upgrade Summary for service updates deployed per cloud in 2020.
 
@@ -7902,8 +6808,8 @@ This article provides a summary of all new features and enhancements per Zscaler
 ## Release Upgrade Summary (2021)
 
 - Source: https://help.zscaler.com/zdx/release-upgrade-summary-2021
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Release Notes > Release Upgrade Summary (2021)
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Release Notes > Release Upgrade Summary (2021)
 - Last modified: 2022-02-28T13:12Z
 - Summary: Zscaler Digital Experience (ZDX) Release Upgrade Summary for service updates deployed per cloud in 2021.
 
@@ -7916,8 +6822,8 @@ This article provides a summary of all new features and enhancements per Zscaler
 ## Release Upgrade Summary (2022)
 
 - Source: https://help.zscaler.com/zdx/release-upgrade-summary-2022
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Release Notes > Release Upgrade Summary (2022)
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Release Notes > Release Upgrade Summary (2022)
 - Last modified: 2022-03-14T09:52Z
 - Summary: Zscaler Digital Experience (ZDX) Release Upgrade Summary for service updates deployed per cloud in 2022.
 
@@ -7926,13 +6832,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2023","lastmod":"2023-04-04T07:06Z","nid":"1440731"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2023","lastmod":"2026-12-02T06:08Z","nid":"1440731"} -->
 ## Release Upgrade Summary (2023)
 
 - Source: https://help.zscaler.com/zdx/release-upgrade-summary-2023
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Release Notes > Release Upgrade Summary (2023)
-- Last modified: 2023-04-04T07:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Release Notes > Release Upgrade Summary (2023)
+- Last modified: 2026-12-02T06:08Z
 - Summary: Zscaler Digital Experience (ZDX) Release Upgrade Summary for service updates deployed per cloud in 2023.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Zscaler Digital Experience (ZDX). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -7940,13 +6846,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2024","lastmod":"2026-09-30T13:02Z","nid":"1473296"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2024","lastmod":"2026-12-02T06:09Z","nid":"1473296"} -->
 ## Release Upgrade Summary (2024)
 
 - Source: https://help.zscaler.com/zdx/release-upgrade-summary-2024
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Release Notes > Release Upgrade Summary (2024)
-- Last modified: 2026-09-30T13:02Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Release Notes > Release Upgrade Summary (2024)
+- Last modified: 2026-12-02T06:09Z
 - Summary: Digital Experience (ZDX) Release Upgrade Summary for service updates deployed per cloud in 2024.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Digital Experience (ZDX). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -7954,13 +6860,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2025","lastmod":"2026-07-13T17:31Z","nid":"1515696"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2025","lastmod":"2026-12-03T08:55Z","nid":"1515696"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/zdx/release-upgrade-summary-2025
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-07-13T17:31Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Release Notes > Release Upgrade Summary (2025)
+- Last modified: 2026-12-03T08:55Z
 - Summary: Digital Experience (ZDX) Release Upgrade Summary for service updates deployed per cloud in 2025.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Digital Experience (ZDX). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -7968,13 +6874,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2026","lastmod":"2026-09-30T12:57Z","nid":"1534310"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/release-upgrade-summary-2026","lastmod":"2026-12-15T12:37Z","nid":"1534310"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/zdx/release-upgrade-summary-2026
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-09-30T12:57Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Release Notes > Release Upgrade Summary (2026)
+- Last modified: 2026-12-15T12:37Z
 - Summary: Digital Experience (ZDX) Release Upgrade Summary for service updates deployed per cloud in 2026.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for Digital Experience (ZDX). Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -7982,13 +6888,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/remediation-errors","lastmod":"2026-03-01T06:06Z","nid":"1532069"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/remediation-errors","lastmod":"2026-11-05T11:30Z","nid":"1532069"} -->
 ## Remediation Errors
 
 - Source: https://help.zscaler.com/zdx/remediation-errors
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Troubleshoot > Remediation > Remediation Errors
-- Last modified: 2026-03-01T06:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Troubleshoot > Remediation > Remediation Errors
+- Last modified: 2026-11-05T11:30Z
 - Summary: Information on error messages when you use Remediation.
 
 The following table provides a list of error messages you might encounter when running a script for a Remediation job:
@@ -8021,11 +6927,11 @@ The following table provides a list of error messages you might encounter when r
 | Unsupported script type. | ZUPM_WORKFLOW_ECODE_SCRIPT_TYPE_NOT_SUPPORTED | The Remediation job has an unsupported type. | No action required. |
 | Script execution failed due to unknown result. | ZUPM_WORKFLOW_ECODE_SCRIPT_UNKNOWN_RESULT | The script failed to run due to an unknown JSON response. | No action required. |
 | Script execution error or exception occurred. | ZUPM_WORKFLOW_ECODE_SCRIPT_EXECUTION_ERR | The script failed to run due to runtime errors within the script. | Check and resolve the runtime errors in the script. |
-| Script execution failed due to timeout. | ZUPM_WORKFLOW_ECODE_SCRIPT_EXECUTION_TIMEDOUT | The script failed to run due to the defined timeout. | Extend the runtime of the Remediation job. To learn more, see [Viewing and Managing Remediation jobs](https://help.zscaler.com/zdx/viewing-and-managing-remote-script-runs). |
+| Script execution failed due to timeout. | ZUPM_WORKFLOW_ECODE_SCRIPT_EXECUTION_TIMEDOUT | The script failed to run due to the defined timeout. | Extend the runtime of the Remediation job. To learn more, see [Viewing and Managing Jobs](https://help.zscaler.com/zdx/viewing-and-managing-jobs). |
 | Script execution aborted. | ZUPM_WORKFLOW_ECODE_SCRIPT_EXECUTION_ABORTED | The Remediation job was aborted by an admin. | No action required. |
 | Script execution is deferred by user action. | ZUPM_WORKFLOW_ECODE_SCRIPT_RUN_USER_DEFERRED | The user postponed the Remediation job. | No action required. |
 | Script execution is declined by user action. | ZUPM_WORKFLOW_ECODE_SCRIPT_RUN_USER_DECLINED | The user declined the Remediation job. | No action required. |
-| Script execution failed due to hitting maximum defer count limit. | ZUPM_WORKFLOW_ECODE_LOG_FETCH_MAX_DEFER_REACHED | The Remediation job did not run because you have exceeded the maximum number of Remediation jobs. | Wait to complete the other Remediation jobs and then re-run the job. To learn more, see [Ranges & Limitations](https://help.zscaler.com/zdx/ranges-limitations). |
+| Script execution failed due to hitting maximum defer count limit. | ZUPM_WORKFLOW_ECODE_LOG_FETCH_MAX_DEFER_REACHED | The Remediation job did not run because you have exceeded the maximum number of Remediation jobs. | Wait to complete the other Remediation jobs and then re-run the job. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience). |
 | Script execution failed due to handler init failure. | ZUPM_WORKFLOW_ECODE_SCRIPT_HANDLER_INIT_FAILED | The Remediation job failed to initialize. | Contact Zscaler Support |
 | Script job ID not found in ZCC SE Platform. | ZUPM_WORKFLOW_ECODE_SCRIPT_JOB_ID_NOT_FOUND | The Remediation job has an invalid ID in the Zscaler Client Connector Script Execution (SE) Platform. | No action required. |
 | Script execution failed due to Script Orchestrator Service is not started or unavailable. | ZUPM_WORKFLOW_ECODE_SCRIPT_ORCHESTRATOR_RPC_FAILURE | The Remediation job cannot run because of the unavailable Script Orchestrator Service. | No action required. |
@@ -8040,13 +6946,13 @@ The following table provides a list of error messages you might encounter when r
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/servicenow-webhook-configuration-guide","lastmod":"2026-10-02T16:54Z","nid":"1414521"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/servicenow-webhook-configuration-guide","lastmod":"2026-10-16T21:06Z","nid":"1414521"} -->
 ## ServiceNow Webhook Configuration Guide
 
 - Source: https://help.zscaler.com/zdx/servicenow-webhook-configuration-guide
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > ServiceNow Configuration Guides > ServiceNow Webhook Configuration Guide
-- Last modified: 2026-10-02T16:54Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > ServiceNow Configuration Guides > ServiceNow Webhook Configuration Guide
+- Last modified: 2026-10-16T21:06Z
 - Summary: Information on configuring webhook integration for ServiceNow Incident Management and Event Management.
 
 Digital Experience (ZDX) supports the integration of IT Service Management (ITSM) via Incident Management (IM) and IT Operations Management (ITOM) via Event Management (EM). You can configure webhooks to deliver alerts about an application, device, or network performance. You can also use webhooks in an alert rule and configure multiple alert rules for the webhook. To learn more, see [Configuring an Alert Rule](https://help.zscaler.com/zdx/configuring-alert-rule).
@@ -8113,7 +7019,7 @@ In your ServiceNow Console:
 3. Click **Save**.
 4. [Activate the changes.](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console)
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
 2. Click **Add Webhook**.
 3. In the **Add Webhook** window:
   - **Name**: Enter a name for the webhook.
@@ -8212,13 +7118,13 @@ Click **Save**to save your webhook configuration.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/servicenow-webhook-configuration-guide-developers","lastmod":"2026-10-02T16:53Z","nid":"1367296"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/servicenow-webhook-configuration-guide-developers","lastmod":"2026-10-16T21:06Z","nid":"1367296"} -->
 ## ServiceNow Webhook Configuration Guide for Developers
 
 - Source: https://help.zscaler.com/zdx/servicenow-webhook-configuration-guide-developers
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > ServiceNow Configuration Guides > ServiceNow Webhook Configuration Guide for Developers
-- Last modified: 2026-10-02T16:53Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > ServiceNow Configuration Guides > ServiceNow Webhook Configuration Guide for Developers
+- Last modified: 2026-10-16T21:06Z
 - Summary: How to configure webhooks using ServiceNow with a ServiceNow Developer account.
 
 This guide provides information on configuring webhooks using ServiceNow for Digital Experience (ZDX) alerts. This article provides a sample configuration that you can build upon per user requirements. The ServiceNow webhook sample configuration here uses a ServiceNow developer configuration.
@@ -8244,7 +7150,7 @@ You must create a ServiceNow Developer Account to configure instances where you 
 
 To create a webhook in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
 2. Click **Add Webhook**.
 3. In the **Add Webhook** window:
   - **Name**: Enter a name for the webhook.
@@ -8796,13 +7702,13 @@ var reqData = request.body.dataString;
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/sharing-zdx-snapshots","lastmod":"2026-10-02T21:06Z","nid":"1462931"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/sharing-zdx-snapshots","lastmod":"2026-11-03T20:06Z","nid":"1462931"} -->
 ## Sharing ZDX Snapshots
 
 - Source: https://help.zscaler.com/zdx/sharing-zdx-snapshots
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Users > Sharing ZDX Snapshots
-- Last modified: 2026-10-02T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Sharing ZDX Snapshots
+- Last modified: 2026-11-03T20:06Z
 - Summary: How to share ZDX Snapshots with non-admin users.
 
 The ZDX Snapshot feature captures the current state of a UI page, and provides a URL that admins can share with ZDX users or other admins for view-only access. ZDX Snapshot enables users without Digital Experience login access to view a subset of ZDX features while bypassing the login authentication process.
@@ -8874,13 +7780,13 @@ A ZDX Snapshot has only limited user interaction within the page, depending on w
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/slack-webhook-configuration-guide","lastmod":"2026-10-02T16:43Z","nid":"1376321"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/slack-webhook-configuration-guide","lastmod":"2026-10-16T21:06Z","nid":"1376321"} -->
 ## Slack Webhook Configuration Guide
 
 - Source: https://help.zscaler.com/zdx/slack-webhook-configuration-guide
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > Slack Webhook Configuration Guide
-- Last modified: 2026-10-02T16:43Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > Slack Webhook Configuration Guide
+- Last modified: 2026-10-16T21:06Z
 - Summary: Information on configuring webhooks using Slack.
 
 This guide provides information on configuring webhooks using Slack for Digital Experience (ZDX) alerts. Incoming webhooks provide a simple way to post messages from ZDX to Slack. The incoming webhook provides a unique URL that sends a JSON payload with the message text.
@@ -8903,7 +7809,7 @@ To configure a workflow for your Slack application to send notifications to a se
   6. In your desktop Slack app, go to **Workspace** > **Tools** > **Workflow Builder**.
   7. Select your newly created workflow and go to **Edit** > **Webhook** > **Copy URL**. See image.
 2. [Create a webhook in the Zscaler Admin Console](https://help.zscaler.com/zdx/configuring-webhooks).
-  1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
+  1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
   2. Click **Add Webhook**.
   3. In the **Add Webhook** window:
     - **Name**: Enter a webhook name.
@@ -8931,7 +7837,7 @@ To configure a workflow for your free Slack application to send notifications to
   8. Select an existing channel or create a new one to send the webhook messages to.
   9. Click **Copy** for the webhook URL.
 2. [Create a webhook in the Zscaler Admin Console](https://help.zscaler.com/zdx/configuring-webhooks).
-  1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
+  1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
   2. Click **Add Webhook**.
   3. In the **Add Webhook** window:
     - **Name**: Enter a webhook name.
@@ -8963,13 +7869,13 @@ To configure a workflow for your free Slack application to send notifications to
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/splunk-webhook-configuration-guide","lastmod":"2026-10-02T16:44Z","nid":"1390521"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/splunk-webhook-configuration-guide","lastmod":"2026-10-16T21:06Z","nid":"1390521"} -->
 ## Splunk Webhook Configuration Guide
 
 - Source: https://help.zscaler.com/zdx/splunk-webhook-configuration-guide
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > Splunk Webhook Configuration Guide
-- Last modified: 2026-10-02T16:44Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > Splunk Webhook Configuration Guide
+- Last modified: 2026-10-16T21:06Z
 - Summary: How to configure webhooks using Splunk.
 
 This guide provides information on configuring webhooks using Splunk Enterprise for Digital Experience (ZDX) alerts. The instructions provide a sample configuration that you can configure based on user requirements.
@@ -9014,7 +7920,7 @@ Create a token to receive data:
 
 [To configure a webhook in the Zscaler Admin Console](https://help.zscaler.com/zdx/configuring-webhooks):
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations** > **Webhooks**.
 2. Click **Add Webhook**.
 3. In the **Add Webhook** window:
   - **Name**: Enter a webhook name for Splunk.
@@ -9044,13 +7950,13 @@ Create a token to receive data:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/starting-new-diagnostics-session","lastmod":"2026-09-22T13:23Z","nid":"1370101"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/starting-new-diagnostics-session","lastmod":"2026-11-10T20:06Z","nid":"1370101"} -->
 ## Starting a New Diagnostics Session
 
 - Source: https://help.zscaler.com/zdx/starting-new-diagnostics-session
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Troubleshoot > Diagnostics > Starting a New Diagnostics Session
-- Last modified: 2026-09-22T13:23Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Troubleshoot > Diagnostics > Starting a New Diagnostics Session
+- Last modified: 2026-11-10T20:06Z
 - Summary: Information about configuration steps for starting a new diagnostics session in the Zscaler Admin Console.
 
 To start a new Diagnostics session for Digital Experience (ZDX) monitoring:
@@ -9075,9 +7981,9 @@ To start a new Diagnostics session for Digital Experience (ZDX) monitoring:
 
 After you click **Save**, you see the session in the In Progress table on the Diagnostics page. As the session progresses, its status is updated and it eventually moves to the History table. You can view session results by clicking the **View** icon. To learn more, see [Viewing Diagnostics Session Results](https://help.zscaler.com/zdx/viewing-diagnostics-session-results).
 
-- Go to **Digital Experience** > **Users Overview**. Select a user. On the **User Overview** page, click the **Start New Diagnostics Session** button in the user's row. This opens a new Start New Diagnostics Session window with the user name prefilled.
-- Go to **Digital Experience** > **Users Overview** or **User Search**. Search to select a user. On the **User Details** page, click the **Start New Diagnostics Session**button. This opens a new Start New Diagnostics Session window with the user name and device details prefilled.
-- On the **Diagnostics** page, copy an existing session using the **Copy** icon. This opens a new Start New Diagnostics Session window with all details of an existing session copied. All fields are editable. If the device has a session in progress or is no longer associated with the user, it is not copied.
+- Go to **Digital Experience** > **Users** > **Users Overview**. Select a user. On the **User Overview** page, click the **Start Diagnostics**button in the user's row. This opens a new **Start New Diagnostics Session** window with the user name prefilled.
+- Go to **Digital Experience** > **Users**> **Users Overview** or **User Search**. Search to select a user. On the **User Details** page, click the **Start Diagnostics**button. This opens a new **Start New Diagnostics Session** window with the user name and device details prefilled.
+- On the **Diagnostics** page, copy an existing session using the **Copy** icon. This opens a new **Start New Diagnostics Session** window with all details of an existing session copied. All fields are editable. If the device has a session in progress or is no longer associated with the user, it is not copied.
 
 You can start a Deep Tracing session to analyze issues that a user, device, or application is facing when connecting to the network.
 
@@ -9131,22 +8037,22 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/step-step-configuration-guide-zdx","lastmod":"2026-03-31T12:07Z","nid":"1355756"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/step-step-configuration-guide-zdx","lastmod":"2026-11-24T13:17Z","nid":"1355756"} -->
 ## Step-by-Step Configuration Guide for ZDX
 
 - Source: https://help.zscaler.com/zdx/step-step-configuration-guide-zdx
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Step-by-Step Configuration Guide for ZDX
-- Last modified: 2026-03-31T12:07Z
-- Summary: This is a chronological process that must be completed for the ZDX service to be used by an organization.
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Step-by-Step Configuration Guide for ZDX
+- Last modified: 2026-11-24T13:17Z
+- Summary: This is a chronological process that must be completed for the Digital Experience (ZDX) service to be used by an organization.
 
 This guide provides the configuration steps needed to begin using Digital Experience (ZDX) for your organization.
 
 Before you begin configuring ZDX, Zscaler recommends reading the articles:
 
-- [What Is Zscaler Digital Experience?](https://help.zscaler.com/zdx/about-zscaler-digital-experience)
+- [What Is Digital Experience?](https://help.zscaler.com/zdx/what-digital-experience)
 - Accessing and Navigating the Zscaler Admin Console, including:
-  - [Monitoring the Performance Dashboard](https://help.zscaler.com/zdx/monitoring-performance-dashboard)
+  - [Monitoring the Map View](https://help.zscaler.com/zdx/monitoring-map-view)
   - [Monitoring the Users Overview](https://help.zscaler.com/zdx/monitoring-users-overview)
   - [Monitoring the Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview)
 - [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience)
@@ -9158,22 +8064,29 @@ To configure ZDX, complete the steps:
 
 - Step 1: Configure Authentication and Provisioning Settings in Internet & SaaS
 - Step 2: Configure Role-Based Administration
-- Step 3: Allowlist Domains on Zscaler cloud
+- Step 3: Allowlist Domains on Zscaler Cloud
 - Step 4: Configure Zscaler Client Connector for ZDX
 - Step 5: Configure an Application
 - Step 6: Configure a Probe
 - Step 7: Configure Alerting
 - Step 8: Configure Diagnostics
 
-To configure ZDX, have users, authentication, and provisioning set up for your organization in Internet & SaaS. To configure these settings in ZIA, see [About Provisioning and Authenticating Users](https://help.zscaler.com/zia/about-provisioning-authenticating-users) and [Choosing Provisioning and Authentication Methods](https://help.zscaler.com/zia/choosing-provisioning-authentication-methods). If you cannot configure these settings in ZIA, contact Zscaler Support.
+To configure ZDX, have users, authentication, and provisioning set up for your organization in Internet & SaaS (ZIA). To configure these settings in ZIA, see [About Provisioning and Authenticating Users](https://help.zscaler.com/zia/about-provisioning-authenticating-users) and [Choosing Provisioning and Authentication Methods](https://help.zscaler.com/zia/choosing-provisioning-authentication-methods). If you cannot configure these settings in ZIA, contact Zscaler Support.
 
-To create admin users and roles in the ZDX Admin Portal, complete the steps to set up role-based administration. To learn more, see [About ZDX Role-Based Administration](https://help.zscaler.com/zdx/about-zdx-role-based-administration) and [First Time Provisioning for ZDX Admins](https://help.zscaler.com/zdx/first-time-provisioning-zdx-admins).
+To create admin users and roles in the Zscaler Admin Console, complete the steps to set up role-based administration. To learn more, see [About ZDX Role-Based Administration](https://help.zscaler.com/zdx/about-zdx-role-based-administration) and [First Time Provisioning for ZDX Admins](https://help.zscaler.com/zdx/first-time-provisioning-zdx-admins).
 
 Each cloud requires a list of domains to be placed on the allowlist for your organization to configure ZDX. To learn more, see [Allowlist Domains for ZDX](https://help.zscaler.com/zdx/allowlist-domains-zdx).
 
-To configure ZDX, you must first deploy Zscaler Client Connector. Minimum versions of Zscaler Client Connector and ZDX Module are required. To configure Zscaler Client Connector for your organization, see [What is the Zscaler Client Connector?](https://help.zscaler.com/z-app/what-zscaler-app), [Step-by-Step Configuration Guide for Zscaler Client Connector](https://help.zscaler.com/z-app/step-step-configuration-guide-zscaler-app), and [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/feature-version-compatibilities).
+To configure ZDX, you must first deploy Zscaler Client Connector. Minimum versions of Zscaler Client Connector and ZDX Module are required. To configure Zscaler Client Connector for your organization, see [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector), [Step-by-Step Configuration Guide for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/step-step-configuration-guide-zscaler-client-connector), and [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/feature-version-compatibilities).
 
-After you configure Zscaler Client Connector for your organization, you can also enable ZDX for a select group of users. To learn more, see [Selective Entitlement: Enabling ZDX for a Group of Users](https://help.zscaler.com/z-app/selective-entitlement-enabling-zdx-group-users).
+After you configure Zscaler Client Connector for your organization, you can also enable ZDX for a select group of users. To learn more, see [Enabling ZDX for a Group of Users](https://help.zscaler.com/zscaler-client-connector/selective-entitlement-enabling-digital-experience-group-users).
+
+If you're deploying both ZDX and Private Access App Connector, Zscaler recommends an App Connector to have the following:
+
+- 8 GB RAM
+- 4 CPU cores
+
+To learn more, see [App Connector Deployment Prerequisites](https://help.zscaler.com/zpa/connector-deployment-prerequisites).
 
 Configure the SaaS web-based applications on your network that you want to probe via ZDX. To add and configure applications, see the following articles:
 
@@ -9193,12 +8106,9 @@ Configure rules to trigger alerts when a preset threshold is reached. To learn m
 1. [About Alerts](https://help.zscaler.com/zdx/about-alerts)
 2. [About Rules](https://help.zscaler.com/zdx/about-rules)
 3. [Configuring an Alert Rule](https://help.zscaler.com/zdx/configuring-alert-rule)
-4. [Editing an Alert Rule](https://help.zscaler.com/zdx/editing-alert-rule)
-5. [Triggering an Alert](https://help.zscaler.com/zdx/triggering-alert)
-6. [Configuring Webhooks](https://help.zscaler.com/zdx/configuring-webhooks)
-7. [Understanding the Alert Email](https://help.zscaler.com/zdx/understanding-alerts-email)
+4. [Configuring Webhooks](https://help.zscaler.com/zdx/configuring-webhooks)
 
-Start a Diagnostics session to analyze any issues that users might be facing. To learn more, see following the articles:
+Start a Diagnostics session to analyze any issues that users might be facing. To learn more, see the following articles:
 
 1. [About Diagnostics](https://help.zscaler.com/zdx/about-diagnostics)
 2. [Starting a Diagnostics Session](https://help.zscaler.com/zdx/starting-new-diagnostics-session)
@@ -9207,25 +8117,20 @@ Start a Diagnostics session to analyze any issues that users might be facing. To
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/supported-versions-feature-compatibility","lastmod":"2026-08-27T13:34Z","nid":"1433851"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/supported-versions-feature-compatibility","lastmod":"2026-11-12T16:35Z","nid":"1433851"} -->
 ## Supported Versions & Feature Compatibility
 
 - Source: https://help.zscaler.com/zdx/supported-versions-feature-compatibility
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Supported Versions & Feature Compatibility
-- Last modified: 2026-08-27T13:34Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Supported Versions & Feature Compatibility
+- Last modified: 2026-11-12T16:35Z
 - Summary: To provide information on version compatibility and operating system that a user needs in order to use specific features of ZDX with Zscaler Client Connector.
 
 To begin configuring Digital Experience (ZDX), you must first deploy the minimum required or later version of Zscaler Client Connector based on your OS.
 
 To configure Zscaler Client Connector for your organization, see [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector) and [Step-by-Step Configuration Guide for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/step-step-configuration-guide-zscaler-client-connector).
 
-Zscaler supports the latest software version and the two previous versions for Zscaler Client Connector due to the commitment of continuous improvement for Zscaler products. To learn more, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions), and [Viewing and Configuring ZDX Module Upgrades](https://help.zscaler.com/zscaler-client-connector/viewing-and-configuring-zdx-module-upgrades).
-
-Additional prerequisites might also be required to access or use certain features. These can include:
-
-- [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience): To ensure the feature is supported by your subscription level.
-- [ZDX Role](https://help.zscaler.com/zdx/adding-zdx-roles): To ensure you have the proper permissions for feature access.
+Zscaler supports the latest software version and the two previous versions for Zscaler Client Connector due to the commitment of continuous improvement for Zscaler products. To learn more, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions) and [Viewing and Configuring ZDX Module Upgrades](https://help.zscaler.com/zscaler-client-connector/viewing-and-configuring-zdx-module-upgrades).
 
 To determine if a feature requires additional prerequisites, see the feature's respective help articles.
 
@@ -9241,160 +8146,217 @@ Each OS with a base ZDX Module version requires a compatible Zscaler Client Conn
 | Android on ChromeOS | 1.12 | 1.0.0 |
 | iOS | 3.8 | 3.6 |
 
-If you have the base ZDX Module version with the respective Zscaler Client Connector version per OS, then you have access to the following in the Zscaler Admin Console:
+If you have the base ZDX Module version with the respective Zscaler Client Connector version per OS, then you have access to the following monitoring features that gather telemetry metrics in the Zscaler Admin Console:
 
-- Dashboard
-- Analytics
-- Applications
-- Users
-- Configuration
-- Administration
+- Overviews:
+  - Digital Experience Overview
+  - Users Overview
+  - Applications Overview
+  - Map View
 - Alerts
-- Search
-- Activation
-- Profile
+- Settings & Configuration > Probes
 
-Specific features (e.g., Software Inventory) require a later version compatibility or they are not available to the OS (e.g., Software and Device Inventory is unavailable for Android).
+Specific features for monitoring are limited to the following requirements:
+
+- A later version compatibility (e.g., Software Inventory)
+- OS availability (e.g., Software and Device Inventory are unavailable for Android)
+- [ZDX Subscription Level](https://help.zscaler.com/unified/ranges-limitations#digital-experience)
+- [ZDX Role](https://help.zscaler.com/zdx/adding-zdx-roles)
+
+To view ZDX metrics and see limitations per OS, see [ZDX Metrics](https://help.zscaler.com/zdx/zdx-metrics).
 
 ## Supported Versions & Feature Compatibility
 
-Some ZDX features require a Zscaler Client Connector version for certain OS as indicated. The feature version compatibility is applicable to later versions (e.g., Software and Device Inventory requires a Zscaler Client Connector version 3.7.1.56 or later for Windows). If your organization does not meet the required feature version compatibility, upgrade your Zscaler Client Connector or ZDX Module as required.
+Some ZDX features require a Zscaler Client Connector version for certain operating systems as indicated. The feature version compatibility is applicable to later versions (e.g., Software and Device Inventory requires a Zscaler Client Connector version 3.7.1.56 or later for Windows). If your organization does not meet the required feature version compatibility, upgrade your Zscaler Client Connector or ZDX Module as required.
 
-### Cloud Path Probe Protocols
+- Windows
+- macOS
+- Android and Android on ChromeOS
+- iOS
 
-The required version compatibility for the following [Cloud Path probe protocols](https://help.zscaler.com/zdx/configuring-probe#cp-protcols) are:
+View the following ZDX features for Windows:
 
-| Protocol Type | OS | Zscaler Client Connector Version | ZDX Module Version |
+| Feature | Type | Zscaler Client Connector Version | ZDX Module Version |
 | --- | --- | --- | --- |
-| [Adaptive Mode](https://help.zscaler.com/zdx/about-adaptive-mode) | Windows | 3.4 | 2.3 |
-| [Adaptive Mode](https://help.zscaler.com/zdx/about-adaptive-mode) | macOS | 3.2 | 2.3.1 |
-| ICMP | Windows | 2.2.1 | 1.0.0 |
-| [TCP - Conventional](https://help.zscaler.com/zdx/configuring-probe#tcp) | Windows | 3.4 | 2.3 |
-| [TCP - Resilent](https://help.zscaler.com/zdx/configuring-probe#tcp) | Windows | 4.9 | 4.8.1.67 |
-| [TCP- Strict](https://help.zscaler.com/zdx/configuring-probe#tcp) | Windows | 4.9 | 4.8.1.67 |
-| UDP | Windows | 3.0 | 2.0 |
+| Autosense Cloud Path | Microsoft Teams | 4.3 | 3.8 |
+| Autosense Cloud Path | Webex | 4.3.0.121 | 3.8.0.80 |
+| Autosense Cloud Path | Zoom | 4.3 | 3.8 |
+| [Cloud Path Probe Protocol](https://help.zscaler.com/zdx/configuring-probe#cp_additional) | [Adaptive Mode](https://help.zscaler.com/zdx/about-adaptive-mode) | 3.4 | 2.3 |
+| [Cloud Path Probe Protocol](https://help.zscaler.com/zdx/configuring-probe#cp_additional) | ICMP | 2.2.1 | 1.0.0 |
+| [Cloud Path Probe Protocol](https://help.zscaler.com/zdx/configuring-probe#cp_additional) | [TCP - Conventional](https://help.zscaler.com/zdx/configuring-probe#tcp) | 3.4 | 2.3 |
+| [Cloud Path Probe Protocol](https://help.zscaler.com/zdx/configuring-probe#cp_additional) | [TCP - Resilent](https://help.zscaler.com/zdx/configuring-probe#tcp) | 4.9 | 4.8.1.67 |
+| [Cloud Path Probe Protocol](https://help.zscaler.com/zdx/configuring-probe#cp_additional) | [TCP- Strict](https://help.zscaler.com/zdx/configuring-probe#tcp) | 4.9 | 4.8.1.67 |
+| [Cloud Path Probe Protocol](https://help.zscaler.com/zdx/configuring-probe#cp_additional) | UDP | 3.0 | 2.0 |
+| [Diagnostics](https://help.zscaler.com/zdx/about-diagnostics) | Deep Tracing | 3.1.0.103 | 2.0.0.21 |
+| [Diagnostics](https://help.zscaler.com/zdx/about-diagnostics) | Hi-Fi Cloud Path | 4.2 | 4.1 |
+| [Diagnostics](https://help.zscaler.com/zdx/about-diagnostics) | Bandwidth Test | 3.9 | 3.8 |
+| [Diagnostics](https://help.zscaler.com/zdx/about-diagnostics) | Bandwidth Test with Destination Network Address Translation (DNAT) Details | N/A | 4.4 |
+| [Diagnostics](https://help.zscaler.com/zdx/about-diagnostics) | Packet Capture Probing | 3.9 | 3.5 |
+| [Device Events Reports](https://help.zscaler.com/zdx/viewing-device-events-reports) | System Crashes | 4.5.1 | 4.4 |
+| [Device Events Reports](https://help.zscaler.com/zdx/viewing-device-events-reports) | Software Crashes | 4.5 | 4.5 |
+| [Inventory](https://help.zscaler.com/zdx/analytics/inventory) | [Hardware Inventory](https://help.zscaler.com/zdx/viewing-hardware-overview-and-hardware-inventory) | 3.7.1.56 | 3.3.0.50 |
+| [Inventory](https://help.zscaler.com/zdx/analytics/inventory) | [Process Inventory](https://help.zscaler.com/zdx/viewing-process-inventory) [Process Inventory CPU Incidents](https://help.zscaler.com/zdx/configuring-inventory-settings#ProcessInventoryCPUIncidents) | 3.9.0.189 | 3.8.0.37 |
+| [Inventory](https://help.zscaler.com/zdx/analytics/inventory) | [Software Inventory](https://help.zscaler.com/zdx/viewing-software-inventory) [Software Inventory Data Collection](https://help.zscaler.com/zdx/configuring-inventory-settings#SoftwareInventoryDataCollection) | 3.7.1.56 | 3.3.0.50 |
+| [Inventory](https://help.zscaler.com/zdx/analytics/inventory) | [Software Patch Inventory](https://help.zscaler.com/zdx/viewing-software-patch-inventory) [Software Patch Inventory Data Collection](https://help.zscaler.com/zdx/configuring-inventory-settings#PatchInventory) | 3.9 | 4.0 |
+| [Inventory](https://help.zscaler.com/zdx/analytics/inventory) | [Wi-Fi Dashboard](https://help.zscaler.com/zdx/monitoring-wi-fi-dashboard) [Wi-Fi Data Collection](https://help.zscaler.com/zdx/configuring-inventory-settings#Wi-Fi) | 4.5.0.1 | 4.5.0.1 |
+| [Real User Monitoring (RUM)](https://help.zscaler.com/zdx/understanding-real-user-monitoring) | N/A | 4.8 | 4.6 |
+| [Remediation](https://help.zscaler.com/zdx/understanding-remediation) | N/A | 4.8.0.151 | 4.7.0.48 |
+| [Self Service](https://help.zscaler.com/zdx/monitoring-self-service-dashboard) | [Self Service Dashboard](https://help.zscaler.com/zdx/monitoring-self-service-dashboard) [Self Service Settings](https://help.zscaler.com/zdx/configuring-self-service-settings) | 4.4 | 4.0.1 |
 
-### Diagnostics
+View the following ZDX features for macOS:
 
-The [Diagnostics](https://help.zscaler.com/zdx/about-diagnostics) feature consists of multiple types of Diagnostics. Version compatibility is specific to the Diagnostics type and OS.
-
-#### Windows
-
-| Type | Zscaler Client Connector Version | ZDX Module Version |
-| --- | --- | --- |
-| Deep Tracing | 3.1.0.103 | 2.0.0.21 |
-| Hi-Fi Cloud Path | 4.2 | 4.1 |
-| Bandwidth Test | 3.9 | 3.8 |
-| Bandwidth Test with Destination Network Address Translation (DNAT) Details | N/A | 4.4 |
-| Packet Capture Probing | 3.9 | 3.5 |
-
-#### macOS
-
-| Type | Zscaler Client Connector Version | ZDX Module Version |
-| --- | --- | --- |
-| Deep Tracing | 3.0.0.144 | 2.0.0.15 |
-| Hi-Fi Cloud Path | 4.5.1 | 4.4 |
-| Bandwidth Test | 4.3.1 | 3.9 |
-| Packet Capture Probing | 3.6 | 3.5 |
-
-#### Android and Android on ChromeOS
-
-| Type | Zscaler Client Connector Version | ZDX Module Version for Windows |
-| --- | --- | --- |
-| Deep Tracing | 3.7 | 3.2 |
-
-### Device Events Reports
-
-The required version compatibility for the [Device Events reports](https://help.zscaler.com/zdx/viewing-device-events-reports) are:
-
-| Type | OS | Zscaler Client Connector Version | ZDX Module Version |
+| Feature | Type | Zscaler Client Connector Version | ZDX Module Version |
 | --- | --- | --- | --- |
-| System Crashes | Windows | 4.5 | 4.5 |
-| Software Crashes | Windows | 4.5 | 4.2 |
-| macOS | 4.5.1 | 4.4 |  |
+| [Cloud Path Probe Protocol](https://help.zscaler.com/zdx/configuring-probe#cp_additional) | [Adaptive Mode](https://help.zscaler.com/zdx/about-adaptive-mode) | 3.4 | 2.3 |
+| [Diagnostics](https://help.zscaler.com/zdx/about-diagnostics) | Deep Tracing | 3.0.0.144 | 2.0.0.15 |
+| [Diagnostics](https://help.zscaler.com/zdx/about-diagnostics) | Hi-Fi Cloud Path | 4.5.1 | 4.4 |
+| [Diagnostics](https://help.zscaler.com/zdx/about-diagnostics) | Bandwidth Test | 4.3.1 | 3.9 |
+| [Diagnostics](https://help.zscaler.com/zdx/about-diagnostics) | Packet Capture Probing | 3.6 | 3.5 |
+| [Device Events Reports](https://help.zscaler.com/zdx/viewing-device-events-reports) | Software Crashes | 4.5 | 4.5 |
+| [Inventory](https://help.zscaler.com/zdx/analytics/inventory) | [Hardware Inventory](https://help.zscaler.com/zdx/viewing-hardware-overview-and-hardware-inventory) | 3.6 | 3.3.2 |
+| [Inventory](https://help.zscaler.com/zdx/analytics/inventory) | [Software Inventory](https://help.zscaler.com/zdx/viewing-software-inventory) [Software Inventory Data Collection](https://help.zscaler.com/zdx/configuring-inventory-settings#SoftwareInventoryDataCollection) | 3.6 | 3.3.2 |
+| [Inventory](https://help.zscaler.com/zdx/analytics/inventory) | [Process Inventory](https://help.zscaler.com/zdx/viewing-process-inventory) [Process Inventory CPU Incidents](https://help.zscaler.com/zdx/configuring-inventory-settings#ProcessInventoryCPUIncidents) | 3.6 | 3.5 |
+| [Real User Monitoring (RUM)](https://help.zscaler.com/zdx/understanding-real-user-monitoring) | N/A | 4.8 | 4.6 |
+| [Remediation](https://help.zscaler.com/zdx/understanding-remediation) | N/A | 5.0 | 4.7 |
+| [Self Service](https://help.zscaler.com/zdx/monitoring-self-service-dashboard) | [Self Service Dashboard](https://help.zscaler.com/zdx/monitoring-self-service-dashboard) [Self Service Settings](https://help.zscaler.com/zdx/configuring-self-service-settings) | 4.3.1 | 3.9 |
 
-### Software Inventory
+View the following ZDX features for iOS.
 
-The required version compatibility for [Software Inventory](https://help.zscaler.com/zdx/viewing-software-inventory) and [Configuring Software Inventory Data Collection](https://help.zscaler.com/zdx/configuring-inventory-settings#SoftwareInventoryDataCollection) is:
+| Feature | Type | Zscaler Client Connector Version | ZDX Module Version |
+| --- | --- | --- | --- |
+| [Cloud Path Probe](https://help.zscaler.com/zdx/configuring-probe#cp_additional)* | N/A | 3.8 | 3.6 |
+| [Web Probe](https://help.zscaler.com/zdx/configuring-probe#end_user_web) | N/A | 3.8 | 3.6 |
 
-| OS | Zscaler Client Connector Version | ZDX Module Version |
-| --- | --- | --- |
-| Windows | 3.7.1.56 | 3.3.0.50 |
-| macOS | 3.6 | 3.3.2 |
+* With some limitations.
 
-### Wi-Fi Data Collection
+### Limitations
 
-The required version compatibility for [Wi-Fi data collection](https://help.zscaler.com/zdx/configuring-inventory-settings#Wi-Fi) of the [Wi-Fi Dashboard](https://help.zscaler.com/zdx/monitoring-wi-fi-dashboard) is:
+If the device runs iOS, the following features are limited.
 
-| OS | Zscaler Client Connector Version | ZDX Module Version |
-| --- | --- | --- |
-| Windows | 4.5.0.1 | 4.5.0.1 |
+| Feature | Limitations |
+| --- | --- |
+| Call Quality | Retrieves call data with API to show metrics. |
+| Cloud Path Probe | The Cloud Path probe configuration is supported, but Autosense for Call Quality monitoring is not available for iOS devices. |
 
-### Process Inventory
+ZDX is restricted or limited in collecting the following metrics for specific ZDX features due to iOS capabilities. To learn more, see [ZDX Metrics](https://help.zscaler.com/zdx/zdx-metrics).
 
-The required version compatibility for [Process Inventory](https://help.zscaler.com/zdx/viewing-process-inventory) and [Configuring Process Inventory CPU Incidents](https://help.zscaler.com/zdx/configuring-inventory-settings#ProcessInventoryCPUIncidents) is:
+View the following ZDX features for Android and Android on ChromeOS.
 
-| OS | Zscaler Client Connector Version | ZDX Module Version |
-| --- | --- | --- |
-| Windows | 3.9.0.189 | 3.8.0.37 |
-| macOS | 3.6 | 3.5 |
+| Feature | Type | Zscaler Client Connector Version | ZDX Module Version |
+| --- | --- | --- | --- |
+| [Cloud Path Probe](https://help.zscaler.com/zdx/configuring-probe#cp_additional)* | N/A | 1.12 | 1.0 |
+| [Web Probe](https://help.zscaler.com/zdx/configuring-probe#end_user_web) | N/A | 1.12 | 1.0 |
 
-### Software Patch Inventory
+* With some limitations.
 
-The required version compatibility for [Software Patch Inventory](https://help.zscaler.com/zdx/viewing-software-patch-inventory) is:
+### Limitations
 
-| **OS** | **Zscaler Client Connector Version** | **ZDX Module Version** |
-| --- | --- | --- |
-| Windows | 3.9 | 4.0 |
+If the device runs Android and Android on ChromeOS, the following features are limited.
 
-### Real User Monitoring
-
-The required version compatibility for [Real User Monitoring](https://help.zscaler.com/zdx/understanding-real-user-monitoring) is:
-
-| **OS** | **Zscaler Client Connector Version** | **ZDX Module Version** |
-| --- | --- | --- |
-| Windows | 4.8 | 4.7 |
-| macOS | 4.8 | 4.6 |
-
-### Remediation
-
-The required version compatibility for [Remediation](https://help.zscaler.com/zdx/understanding-remediation) is:
-
-| **OS** | **Zscaler Client Connector Version** | **ZDX Module Version** |
-| --- | --- | --- |
-| Windows | 4.8.0.151 | 4.7.0.48 |
-
-### Self Service
-
-The required version compatibility for [Self Service](https://help.zscaler.com/zdx/monitoring-self-service-dashboard) and [Configuring Self Service Settings](https://help.zscaler.com/zdx/configuring-self-service-settings) is:
-
-| **OS** | **Zscaler Client Connector Version** | ZDX Module Version |
-| --- | --- | --- |
-| Windows | 4.4 | 4.0.1 |
-| macOS | 4.3.1 | 3.9 |
-
-### ZDX Autosense for Call Quality
-
-ZDX Autosense feature is available for [Microsoft Teams](https://help.zscaler.com/zdx/configuring-microsoft-teams-call-quality-zdx), [Webex](https://help.zscaler.com/zdx/configuring-webex-call-quality-zdx), and [Zoom](https://help.zscaler.com/zdx/configuring-zoom-call-quality-zdx). Version compatibility is specific to the Call Quality and OS.
-
-#### Windows
-
-| Call Quality | Zscaler Client Connector Version | ZDX Module Version |
-| --- | --- | --- |
-| Microsoft Teams | 4.3 | 3.8 |
-| Webex | 4.3.0.121 | 3.8.0.80 |
-| Zoom | 4.3 | 3.8 |
+| Feature | Limitations |
+| --- | --- |
+| Call Quality | Retrieves call data with API to show metrics. |
+| Cloud Path Probe | The Cloud Path probe configuration is supported, but Autosense for Call Quality monitoring is not available for Android and Android on ChromeOS devices. |
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/troubleshooting-remediation","lastmod":"2026-06-29T07:06Z","nid":"1538986"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/tagging-users-vip-users","lastmod":"2026-11-27T06:06Z","nid":"1543012"} -->
+## Tagging Users as VIP Users
+
+- Source: https://help.zscaler.com/zdx/tagging-users-vip-users
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Tagging Users as VIP Users
+- Last modified: 2026-11-27T06:06Z
+- Summary: Tag users and user groups as a Very Important Person (VIP) user to categorize them as high-impact users to view across Digital Experience (ZDX) dashboards and details.
+
+Tag a user as a Very Important Person (VIP) user to categorize them as high-impact users. After users are tagged as VIP users, you can filter to display information where the dashboard or details focus for the filtered group.
+
+## Prerequisites
+
+To view or access the VIP Users page, you must have the following:
+
+- The appropriate subscription level. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
+- The appropriate permissions for a Digital Experience (ZDX) role where you can: To learn more, see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
+  - Configure VIP users.
+  - View user information.
+  - View selected dashboards
+
+## Accessing the VIP Users Page
+
+To access the VIP Users Management page from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to Digital Experience > Settings & Configurations > VIP Users Management.
+
+The VIP Users or User Groups pages have similar functionalities where you can:
+
+1. Search for users or user groups that are tagged as VIP Users.
+2. Add up to 100 users or 100 user groups to tag as VIP Users. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
+3. Configure columns to display fields. Name and Actions are not configurable.
+4. Select multiple users or user groups to delete a VIP tag or click the **Delete** icon to delete a specific one. See image.
+5. View the users or user groups tagged as VIP Users. Each row has the following fields.
+  - **Name**: The name of the VIP user or user group.
+  - **Login ID**: The login ID of the user. This field is not applicable on the **User Groups** page.
+  - **Added By**: The admin who configured the users or user group as VIPs.
+  - **Added On**: The date when the VIP user was added.
+  - **Actions**: The list of actions you can do for the VIP user or user group.
+6. Select the number of items to display per Users or User Groups page or navigate through the pages of Users or User Groups.
+7. Switch between Users and User Groups pages.
+
+[Image: VIP Users Management Overview]
+
+## Tagging Users as VIP
+
+To tag a user as a VIP:
+
+1. On the **Users** page, click **Add User**. The **Add User** window appears. See image.
+2. Search and select for users to tag as VIP. See image.
+3. Click **Submit**.
+
+## Tagging User Groups as VIP
+
+To tag a user group as a VIP:
+
+1. On the **Users** page, go to **User Groups**.
+2. Click **Assign Groups**. The **Add Group** window appears. See image.
+3. Search for the users or user group to tag as VIP. See image.
+4. Click **Submit**.
+
+## Filtering for VIP Users Data
+
+On the dashboards and overviews filters menu, you can enable VIP to filter data for VIP users only.
+
+[Image: Filter to view VIP users]
+
+The following are examples of where to filter for VIP users:
+
+- [Performance Dashboard](https://help.zscaler.com/zdx/monitoring-performance-dashboard)
+- [Devices Overview](https://help.zscaler.com/zdx/monitoring-devices-overview)
+- [Incidents Dashboard](https://help.zscaler.com/zdx/monitoring-incidents-dashboard)
+- [Users Overview](https://help.zscaler.com/zdx/monitoring-users-overview)
+
+If a user is tagged as VIP, they are tagged with a star icon in user details.
+
+[Image: VIP Tag as a Start Icon]
+
+[Image: Add User Window]
+
+[Image: Search and select users for VIP Tag]
+
+[Image: Add Group Window]
+
+[Image: Search and select user groups to tag as VIP]
+
+[Image: Select multiple to delete or delete one]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zdx/troubleshooting-remediation","lastmod":"2026-11-05T11:31Z","nid":"1538986"} -->
 ## Troubleshooting Remediation
 
 - Source: https://help.zscaler.com/zdx/troubleshooting-remediation
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Troubleshoot > Remediation > Troubleshooting Remediation
-- Last modified: 2026-06-29T07:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Troubleshoot > Remediation > Troubleshooting Remediation
+- Last modified: 2026-11-05T11:31Z
 - Summary: Detailed information on how to troubleshoot issues with Remediation.
 
 This article provides troubleshooting information and guidelines for [Remediation](https://help.zscaler.com/zdx/understanding-remediation).
@@ -9417,8 +8379,8 @@ If the Remediation job did not complete because the remote script did not run on
   - The device is not connected to Wi-Fi.
 - Selected device is running Zscaler Client Connector version that is older than 4.8.0.151 or ZDX Module is older than 4.6.0. To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility).
 - An admin aborted the Remediation job mid-way and the remote script only ran on selected devices before the abortion.
-- Internet & SaaS policy blocks remote scripts from running on device. If this occurs, check to see if: If any of these are the issue, configure them accordingly to allow `ps1` files to run on devices and allow your specified remediation URL into a URL category.
-  - `ps1` files are blocked. To learn more, see [About File Type Control](https://help.zscaler.com/zia/about-file-type-control).
+- Internet & SaaS (ZIA) policy blocks remote scripts from running on device. If this occurs, check to see if: If any of these are the issue, configure them accordingly to allow `ps1` files to run on devices and allow your specified remediation URL into a URL category.
+  - `ps1` files are blocked. To learn more, see [About File Type Control Policy](https://help.zscaler.com/zia/about-file-type-control-policy).
   - The URL policy is blocking unknown URLs. To learn more, see [About URL Categories](https://help.zscaler.com/zia/about-url-categories).
 
 You cannot run a remote script that is signed with an invalid certificate due to certificate expiration or invalid credentials.
@@ -9434,8 +8396,8 @@ To learn more, see [Preparing Custom Script Signing](https://help.zscaler.com/zd
 ## Understanding the Admin Scope
 
 - Source: https://help.zscaler.com/zdx/understanding-admin-scope
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Understanding the Admin Scope
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > Understanding the Admin Scope
 - Last modified: 2026-03-31T15:26Z
 - Summary: Provides in-depth information on the admin scope, such as the benefits of using a role and scope for ZDX admins.
 
@@ -9541,8 +8503,8 @@ The following table outlines how admin scope impacts the ability to access ZDX f
 ## Understanding the Alert Status
 
 - Source: https://help.zscaler.com/zdx/understanding-alert-status
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Understanding the Alert Status
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Understanding the Alert Status
 - Last modified: 2022-09-13T07:00Z
 - Summary: Provides a summary of the available Alert Status
 
@@ -9560,16 +8522,14 @@ An alert status can be:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-alert-triggers","lastmod":"2026-10-02T15:12Z","nid":"1389151"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-alert-triggers","lastmod":"2026-10-29T16:06Z","nid":"1389151"} -->
 ## Understanding Alert Triggers
 
 - Source: https://help.zscaler.com/zdx/understanding-alert-triggers
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Understanding Alert Triggers
-- Last modified: 2026-10-02T15:12Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Understanding Alert Triggers
+- Last modified: 2026-10-29T16:06Z
 - Summary: Detailed information about how alerts are triggered for Digital Experience (ZDX).
-
-[Watch a video about configuring alerts in ZDX.](https://fast.wistia.net/embed/iframe/5ozc9luba9)
 
 Each Digital Experience (ZDX) alert rule can be triggered differently based on the type of alert rule. Each alert rule type (Application, Device, Incident, Network, or Call Quality) has different criteria for an alert rule to trigger based on their metrics. If the criteria are met, then the alert triggers and provides notification through an [alert email](https://help.zscaler.com/zdx/understanding-alerts-email).
 
@@ -9745,16 +8705,16 @@ The alert for Call Quality triggers only if all the criteria and conditions are 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-alerts-email","lastmod":"2026-09-14T11:05Z","nid":"1364566"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-alerts-email","lastmod":"2026-10-20T21:06Z","nid":"1364566"} -->
 ## Understanding the Alert Email
 
 - Source: https://help.zscaler.com/zdx/understanding-alerts-email
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Understanding the Alert Email
-- Last modified: 2026-09-14T11:05Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Understanding the Alert Email
+- Last modified: 2026-10-20T21:06Z
 - Summary: Information about the alert email sent.
 
-Alert notifications are sent via email if this option is chosen when configuring the alert rule. To learn more, see [Configuring a Rule](https://help.zscaler.com/zdx/configuring-rule).
+Alert notifications are sent via email if this option is chosen when configuring the alert rule. To learn more, see [Configuring an Alert Rule](https://help.zscaler.com/zdx/configuring-alert-rule).
 
 The alert email shows the following:
 
@@ -9802,13 +8762,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-collections","lastmod":"2026-09-25T15:34Z","nid":"1535199"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-collections","lastmod":"2026-12-02T06:01Z","nid":"1535199"} -->
 ## Understanding Collections
 
 - Source: https://help.zscaler.com/zdx/understanding-collections
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Understanding Collections
-- Last modified: 2026-09-25T15:34Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Understanding Collections
+- Last modified: 2026-12-02T06:01Z
 - Summary: Information on collections in the Zscaler Admin Console.
 
 A collection is useful in organizing and categorizing your applications with their probes. Each collection consists of the following:
@@ -9827,7 +8787,7 @@ A probe can be a:
 
 To learn more, see [About Probes](https://help.zscaler.com/zdx/about-probes).
 
-If you have a [Managed Monitoring subscription](https://help.zscaler.com/zdx/ranges-limitations), you can [configure Zscaler Hosted probes](https://help.zscaler.com/zdx/configuring-zscaler-hosted-probes). Zscaler Hosted probes monitor the performance of a specific service or application directly from a Zscaler data center to an endpoint destination and allows you to logically group Web and Cloud Path probes into independent collections for easy organization.
+If you have a [Managed Monitoring subscription](https://help.zscaler.com/zdx/ranges-limitations), you can [configure Zscaler Hosted probes](https://help.zscaler.com/zdx/configuring-zscaler-hosted-probes). Zscaler Hosted probes monitor the performance of a specific service or application directly from a Zscaler service location to an endpoint destination and allows you to logically group Web and Cloud Path probes into independent collections for easy organization.
 
 If you configure an application for the end user, then you can assign the application to different collections. If you configure an application for a Hosted user, then you can only assign the application to one collection.
 
@@ -9865,13 +8825,13 @@ If the application is in multiple collections, then the ranking is:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-diagnostics-session-status","lastmod":"2026-09-22T17:51Z","nid":"1443586"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-diagnostics-session-status","lastmod":"2026-11-10T20:06Z","nid":"1443586"} -->
 ## Understanding the Diagnostics Session Status
 
 - Source: https://help.zscaler.com/zdx/understanding-diagnostics-session-status
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Troubleshoot > Diagnostics > Understanding the Diagnostics Session Status
-- Last modified: 2026-09-22T17:51Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Troubleshoot > Diagnostics > Understanding the Diagnostics Session Status
+- Last modified: 2026-11-10T20:06Z
 - Summary: To describe each existing Diagnostics status in the table.
 
 The Diagnostics Session Status indicates the current status of a Diagnostics Session. The Diagnostics Session status can be seen in both the In Progress and History tables as an overview or in the Individual Diagnostics Session Information window as part of the in-depth information of the Diagnostics Session.
@@ -9894,26 +8854,24 @@ Diagnostics Sessions in the **History** table can have one of the following stat
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-managed-monitoring","lastmod":"2026-09-24T16:41Z","nid":"1505966"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-managed-monitoring","lastmod":"2026-12-02T06:02Z","nid":"1505966"} -->
 ## Understanding Managed Monitoring
 
 - Source: https://help.zscaler.com/zdx/understanding-managed-monitoring
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Understanding Managed Monitoring
-- Last modified: 2026-09-24T16:41Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Understanding Managed Monitoring
+- Last modified: 2026-12-02T06:02Z
 - Summary: Understanding Zscaler Managed collections and probes.
 
-[Watch a video about Managed Monitoring.](https://fast.wistia.net/embed/iframe/vcmq8namoq)
-
-Managed Monitoring operates from within the Zscaler cloud infrastructure as a multi-tenant service. The service allows you to logically group Web and Cloud Path probes into independent collections to set up your own tests for monitoring performance. As an extension to ZDX probes for predefined and custom applications, Zscaler Managed Probes monitor the performance of a specific service or application directly from a Zscaler data center to an endpoint destination.
+Managed Monitoring operates from within the Zscaler cloud infrastructure as a multi-tenant service. The service allows you to logically group Web and Cloud Path probes into independent collections to set up your own tests for monitoring performance. As an extension to ZDX probes for predefined and custom applications, Zscaler Managed Probes monitor the performance of a specific service or application directly from a Zscaler service location to an endpoint destination.
 
 To access Managed Monitoring, make sure you've configured Zscaler Managed Probes and met the feature prerequisites. To learn more, see [Configuring Zscaler Managed Probes](https://help.zscaler.com/zdx/configuring-zscaler-managed-probes).
 
 To access Managed Monitoring:
 
-1. Go to **Digital Experience** > **Applications** > **Managed Monitoring**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Applications** > **Managed Monitoring**.
 2. Select a probe from a collection in the left-side navigation.
-3. Select the **Zscaler Managed Locations** from the drop-down menu to specify the Zscaler data centers from where the probe is run. All locations are selected by default. You can select the following:
+3. Select the **Zscaler Managed Locations** from the drop-down menu to specify the Zscaler service locations from where the probe is run. All locations are selected by default. You can select the following:
   - List of Zscaler Managed Locations
 4. Click **Apply**. The applicable probe charts are displayed for either a Web probe or Cloud Path probe. See image.
 
@@ -10069,13 +9027,13 @@ To learn more about the visualization of data traffic, see [Evaluating the Cloud
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-microsoft-endpoint-analytics-zdx","lastmod":"2023-10-03T19:30Z","nid":"1413026"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-microsoft-endpoint-analytics-zdx","lastmod":"2026-11-25T20:06Z","nid":"1413026"} -->
 ## Understanding Microsoft Endpoint Analytics for ZDX
 
 - Source: https://help.zscaler.com/zdx/understanding-microsoft-endpoint-analytics-zdx
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Users > Understanding Microsoft Endpoint Analytics for ZDX
-- Last modified: 2023-10-03T19:30Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Understanding Microsoft Endpoint Analytics for ZDX
+- Last modified: 2026-11-25T20:06Z
 - Summary: Information about the integration of Microsoft Endpoint analytics in the ZDX Admin Portal.
 
 Microsoft Endpoint Analytics can help identify issues with user software or devices that might be impacting performance and reliability. After you integrate Microsoft Intune with Digital Experience (ZDX), metrics are garnered from the Microsoft Intune API and mapped to individual ZDX users and devices to provide Endpoint Analytics scores and metrics.
@@ -10085,7 +9043,7 @@ To view Endpoint Analytics data, you should first configure the Intune applicati
 To access Endpoint Analytics, choose one of the following options to view the user details page:
 
 - From the User Overview page, select one or more applications from the Applications filter drop-down menu and click **Apply.**Click the table cell for a user or device to view a page with user details.
-- Search for a specific user in Search and view their page. To learn more, see [Using Search in the ZDX Admin Portal](https://help.zscaler.com/zdx/using-user-search-zdx-admin-portal).
+- Search for a specific user in Search and view their page. To learn more, see [User Search for ZDX](https://help.zscaler.com/zdx/user-search-zdx).
 
 ## Viewing User Details
 
@@ -10174,13 +9132,13 @@ To learn more about **Software Reliability**, see the [Microsoft documentation](
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-microsoft-teams-call-quality-zdx","lastmod":"2026-09-24T13:28Z","nid":"1386191"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-microsoft-teams-call-quality-zdx","lastmod":"2026-11-25T20:06Z","nid":"1386191"} -->
 ## Understanding Microsoft Teams Call Quality for ZDX
 
 - Source: https://help.zscaler.com/zdx/understanding-microsoft-teams-call-quality-zdx
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Applications > Understanding Microsoft Teams Call Quality for ZDX
-- Last modified: 2026-09-24T13:28Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Applications > Understanding Microsoft Teams Call Quality for ZDX
+- Last modified: 2026-11-25T20:06Z
 - Summary: Information about monitoring Microsoft Teams Call Quality in the Zscaler Admin Console.
 
 Microsoft Teams Call Quality allows you to monitor actual one-to-one calls or meetings among two or more participants in a configured Microsoft Teams tenant. The ZDX Score for Call Quality can reflect either a Mean Opinion Score (MOS) average, or metric thresholds for latency, jitter, and packet loss. Call Quality works in parallel with Cloud Path probes, device metrics, and device events to help you identify issues that are unique to a device, application, or network.
@@ -10189,10 +9147,7 @@ When a call has ended, Call Quality data is retrieved using the Microsoft Graph 
 
 To monitor calls or meetings with Microsoft Teams Call Quality, you first must configure the application and meet the feature prerequisites. To learn more, see [Configuring Microsoft Teams Call Quality for ZDX](https://help.zscaler.com/zdx/configuring-microsoft-teams-call-quality-zdx).
 
-To access Microsoft Teams Call Quality monitoring, do one of the following from the Zscaler Admin Console:
-
-- Go to **Applications**and click **Microsoft Teams** **Call Quality** in the Applications Overview page.
-- Click the **Microsoft Teams Call Quality** application card.
+To access Microsoft Teams Call Quality monitoring, from the[navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience**>**Settings & Configurations**> **Probes**>**Unified Communication Collection** >**Microsoft Teams Call Quality**.
 
 See image.
 
@@ -10316,13 +9271,13 @@ If all three metrics for latency, jitter, and packet loss are unavailable, the Z
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-probing-criteria-logic","lastmod":"2026-08-23T07:06Z","nid":"1486366"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-probing-criteria-logic","lastmod":"2026-11-04T20:06Z","nid":"1486366"} -->
 ## Understanding Probing Criteria Logic
 
 - Source: https://help.zscaler.com/zdx/understanding-probing-criteria-logic
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Probes > Understanding Probing Criteria Logic
-- Last modified: 2026-08-23T07:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Probes > Understanding Probing Criteria Logic
+- Last modified: 2026-11-04T20:06Z
 - Summary: Provides supplemental details on the logic when configuring a probe for an application.
 
 When you configure a probe for an application, the inclusion and exclusion configuration fields use different logic based on what you select. You can create a combination of the inclusion and exclusion criteria to be specific towards your probing data needs.
@@ -10422,16 +9377,16 @@ If you do not find any results, Zscaler recommends reducing the amount of criter
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-real-user-monitoring","lastmod":"2026-09-02T13:29Z","nid":"1535279"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-real-user-monitoring","lastmod":"2026-11-18T11:51Z","nid":"1535279"} -->
 ## Understanding Real User Monitoring
 
 - Source: https://help.zscaler.com/zdx/understanding-real-user-monitoring
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Users > Understanding Real User Monitoring
-- Last modified: 2026-09-02T13:29Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Understanding Real User Monitoring
+- Last modified: 2026-11-18T11:51Z
 - Summary: Information on Real User Monitoring that captures metrics to analyze user interactions with applications and their web browsers.
 
-Real User Monitoring (RUM) captures metrics where you can analyze user interactions with applications through their web browsers on Windows and macOS devices. RUM creates a comprehensive view into the application's digital experience. Use RUM to identify bottlenecks a user encounters while they are accessing their applications through their web browsers. RUM provides metrics based on web pages such as Page Fetch Time, Page Loading Time, and Core Web Vitals (i.e., Largest Contentful Paint).
+Real User Monitoring (RUM) captures metrics where you can analyze user interactions with applications through their web browsers on Windows and macOS devices. RUM creates a comprehensive view into the web application's Digital Experience (ZDX). The application can be either a Single-Page Application (SPA) or Multi-Page Application (MPA, also known as Traditional Web Application). Use RUM to identify bottlenecks a user encounters while they are accessing their applications through their web browsers. RUM provides web page metrics for SPAs or MPAs such as Page Fetch Time, Page Loading Time, and Core Web Vitals (i.e., Largest Contentful Paint).
 
 ## Prerequisites
 
@@ -10442,8 +9397,8 @@ Before RUM can gather metrics, you must have the following:
   - Configure applications.
   - View user information and the performance dashboard.
 - The appropriate version compatibility for Zscaler Client Connector and ZDX Module. To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility).
-- The device's browser has installed the latest RUM browser extension. For Chrome browsers, refer to [Chrome Web Store - Zscaler Real User Monitoring (RUM)](https://chromewebstore.google.com/detail/zscaler-real-user-monitor/eojpolfgdcogokpbcgejpgeblcjellak?utm_source=item-share-cb). For Microsoft Edge browsers, refer to [Microsoft Edge Add-ons - Zscaler Real Time User Monitoring](https://microsoftedge.microsoft.com/addons/detail/realtimeusermonitoring/dggndchpbpgadddajngjekkkegacfaea).
-- You must allowlist `ZUpmApplication.exe` on the device. To learn more, see [ZDX Module Processes to Allowlist](https://help.zscaler.com/zdx/zdx-module-processes-allowlist).
+- The device's browser has installed the latest RUM browser extension. For Chrome browsers, refer to [Chrome Web Store - Zscaler Real User Monitoring (RUM)](https://chromewebstore.google.com/detail/zscaler-real-user-monitor/eojpolfgdcogokpbcgejpgeblcjellak?utm_source=item-share-cb). For Microsoft Edge browsers, refer to [Microsoft Edge Add-ons - RealTimeUserMonitoring](https://microsoftedge.microsoft.com/addons/detail/realtimeusermonitoring/dggndchpbpgadddajngjekkkegacfaea).
+- You must allowlist `ZUpmApplication.exe` on the device. To learn more, see [ZDX Module Processes to Allowlist](https://help.zscaler.com/zdx/zdx-module-processes-allowlist). If you are managing Chrome Policy with Intune, you must allowlist `com.zscaler.zdx.rum.native.app` for the **NativeMessagingAllowlist**. To learn more, refer to [Chrome Enterprise's - NativeMessagingAllowlist](https://chromeenterprise.google/policies/native-messaging-allowlist/).
 
 ## Configuring for Real User Monitoring
 
@@ -10472,13 +9427,13 @@ Depending on your ZDX role, you might not see some of these overviews, details, 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-remediation","lastmod":"2026-09-23T18:26Z","nid":"1526086"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-remediation","lastmod":"2026-11-10T20:06Z","nid":"1526086"} -->
 ## Understanding Remediation
 
 - Source: https://help.zscaler.com/zdx/understanding-remediation
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Troubleshoot > Remediation > Understanding Remediation
-- Last modified: 2026-09-23T18:26Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Troubleshoot > Remediation > Understanding Remediation
+- Last modified: 2026-11-10T20:06Z
 - Summary: Information for Remediation for Digital Experience (ZDX) where you can remotely configure specific PowerShell scripts or use a predefined script to remediate device issues.
 
 Remediation for Digital Experience (ZDX) allows IT admins to anticipate potential issues and proactively resolve them by deploying remote scripts before end users can report a problem. With fewer support tickets reported, IT admins have improved focus and productivity on resolving device issues directly that enhance the overall digital experience.
@@ -10572,13 +9527,13 @@ You can view the job status and details on the [Jobs](https://help.zscaler.com/z
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-tunnel-information-cloud-path","lastmod":"2026-05-07T21:06Z","nid":"1374021"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-tunnel-information-cloud-path","lastmod":"2026-11-03T20:06Z","nid":"1374021"} -->
 ## Understanding Tunnel Information in the Cloud Path
 
 - Source: https://help.zscaler.com/zdx/understanding-tunnel-information-cloud-path
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Users > Understanding Tunnel Information in the Cloud Path
-- Last modified: 2026-05-07T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Understanding Tunnel Information in the Cloud Path
+- Last modified: 2026-11-03T20:06Z
 - Summary: Information about the tunnels shown in the Cloud Path section in the User details.
 
 In the Cloud Path section in the User details, you can view the flow of traffic through the applicable tunnels as per the configured policies.
@@ -10608,13 +9563,13 @@ If the client connects to an application using a Direct Request, then this situa
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-webex-call-quality-zdx","lastmod":"2026-09-24T13:30Z","nid":"1446941"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-webex-call-quality-zdx","lastmod":"2026-11-03T20:06Z","nid":"1446941"} -->
 ## Understanding Webex Call Quality for ZDX
 
 - Source: https://help.zscaler.com/zdx/understanding-webex-call-quality-zdx
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Applications > Understanding Webex Call Quality for ZDX
-- Last modified: 2026-09-24T13:30Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Applications > Understanding Webex Call Quality for ZDX
+- Last modified: 2026-11-03T20:06Z
 - Summary: Information about monitoring Webex Call Quality in the Zscaler Admin Console.
 
 Webex Call Quality allows you to monitor actual one-to-one calls or meetings among two or more participants in a configured Webex tenant. The ZDX Score for Call Quality can reflect either a Mean Opinion Score (MOS) average, or metric thresholds for latency, jitter, and packet loss. Call Quality works in parallel with cloud path probes, device metrics, and device events to help you identify issues that are unique to a device, application, or network.
@@ -10750,13 +9705,13 @@ If all three metrics for latency, jitter, and packet loss are unavailable, the Z
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-zdx-application-fields-servicenow","lastmod":"2026-10-02T17:09Z","nid":"1456846"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-zdx-application-fields-servicenow","lastmod":"2026-11-26T20:06Z","nid":"1456846"} -->
 ## Understanding the ZDX Application Fields on ServiceNow
 
 - Source: https://help.zscaler.com/zdx/understanding-zdx-application-fields-servicenow
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > ServiceNow Configuration Guides > Understanding the ZDX Application Fields on ServiceNow
-- Last modified: 2026-10-02T17:09Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > ServiceNow Configuration Guides > Understanding the ZDX Application Fields on ServiceNow
+- Last modified: 2026-11-26T20:06Z
 - Summary: To describe the configurable settings and mappings module fields in the Digital Experience (ZDX) application on ServiceNow for alerting requirements.
 
 After assigning the Incident Management role `x_zsca2_zdx_manage.zdx_management` to your ServiceNow service user, you can configure the following in the Digital Experience (ZDX) application on ServiceNow:
@@ -10771,6 +9726,7 @@ From the **Zscaler Digital Experience** application menu, go to the **Mappings**
 - **Enter a username to use for Caller Name field (Make sure to use web service user's ID)**: The name or ID of the user who is designated to create the incidents. It is mandatory to use the user ID of the service user created for the application. Otherwise, the Caller name remains empty in incidents.
 - **Specify the logging level for the transform script**: Specifies the minimum level of log messages to be created. The default is **Information**. For example, if the logging level is set to Information, only Information and Error messages are logged, and the debug messages are skipped.
 - **Only create incidents for severity level or higher**: Specifies the minimum level of severity for incoming alerts. The default level is **High**. For example, if the severity is set to Medium, only alerts with the severity of Medium or High are created, and Low severity alerts are skipped.
+- **Choose the field to identify User (default: Email)**: Specifies which entry field to identify a user.
 - **Automatically resolve incidents if the alert ended**: Enables the application to automatically resolve incidents whose source alert ended in ZDX. For example, if the value is set to **Yes**, then the state of the incident is set to **Resolved**. Otherwise, the state does not change, but the Active field is set to **false**.
 - **Enter a default name or ID of the resolver for automatically resolved incidents (Make sure to use web service user's ID)**: The name or ID of the user who is designated to resolve the incidents. It is mandatory to use the user ID of the service user created for the application. Otherwise, the Caller name remains empty in incidents.
 - **Select resolution code for automatically resolved incidents**: The code used when resolving an incident. You can select one of the options defined for the property. The options match SeviceNow's resolution code values. The default is **Closed/Resolved by the caller**.
@@ -10822,12 +9778,12 @@ See image.
 ## Understanding the ZDX Cloud Architecture
 
 - Source: https://help.zscaler.com/zdx/understanding-zdx-cloud-architecture
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Understanding the ZDX Cloud Architecture
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Understanding the ZDX Cloud Architecture
 - Last modified: 2026-03-31T12:57Z
-- Summary: Information on the Zscaler Digital Experience (ZDX) service and key components.
+- Summary: Information on the Digital Experience (ZDX) service and key components.
 
-With Zscaler Digital Experience (ZDX), organizations can fully monitor the cloud application experience simply and intuitively from the end user perspective. ZDX delivers holistic, end-to-end user experience monitoring across any network, helping IT teams streamline troubleshooting and improve user productivity.
+With Digital Experience (ZDX), organizations can fully monitor the cloud application experience simply and intuitively from the end user perspective. ZDX delivers holistic, end-to-end user experience monitoring across any network, helping IT teams streamline troubleshooting and improve user productivity.
 
 ZDX provides application performance monitoring for customer-defined applications and predefined applications such as Zoom, Box, Salesforce, ServiceNow, and Microsoft 365 applications, including Microsoft Teams, SharePoint Online, OneDrive for Business, and Outlook.
 
@@ -10885,16 +9841,14 @@ An aggregated user experience performance score is tracked over time at the user
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-zdx-score","lastmod":"2026-09-24T16:55Z","nid":"1355816"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-zdx-score","lastmod":"2026-12-04T16:43Z","nid":"1355816"} -->
 ## Understanding the ZDX Score
 
 - Source: https://help.zscaler.com/zdx/understanding-zdx-score
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Understanding the ZDX Score
-- Last modified: 2026-09-24T16:55Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Understanding the ZDX Score
+- Last modified: 2026-12-04T16:43Z
 - Summary: Information on Digital Experience (ZDX) scores for an organization, applications, locations, departments, and users.
-
-[Watch a video about the ZDX Score](https://fast.wistia.net/embed/iframe/1dbnua67qk) (shows legacy UI).
 
 A ZDX Score represents all users in your organization, across all applications, all locations, and all cities. You can see the score on the Zscaler Admin Console dashboards that capture Digital Experience (ZDX) metrics. Depending on the time period and filters selected within the dashboards, the score adjusts accordingly.
 
@@ -10942,11 +9896,11 @@ These scores can differ from each other as they use different application config
 | Cloud Path probe metrics for network performance: End-to-End latency; Packet Loss; Hops; Packet Count | Synthetic Probe Score | RUM Score | Both Scores |
 | Web browser metrics: Page Views; Route Changes; Page Load Time; Core Web Vitals | N/A | RUM Score | RUM Score |
 
-To determine the score for an application, Zscaler takes all the users that accessed the application for the selected time period and finds the lowest value each user would have experienced for the application. The lowest values for each user are added together and divided by the number of users. This is the application's ZDX Score.
+To determine the score for an application, Zscaler Client Connector probes the application during the selected time period. It then finds the lowest value each user would have experienced for the application. The lowest values for each user are added together and divided by the number of users. This is the application's ZDX Score.
 
-The ZDX Score, for applications, is based primarily on the Page Fetch Time of an application, which is then compared to the weighted average of the Page Fetch of others in the same region. Page Fetch Time includes a baseline for any given region with at least one active device, and baseline metrics are calculated daily for each application on a rolling timeline of the previous 7 days. Regions by ZDX Score assesses the country locations of all users accessing a selected application. In addition, availability of an application can also impact the score (e.g., probes fail because the network is down). To learn more, see [Evaluating User Details](https://help.zscaler.com/zdx/evaluating-user-details) and [Monitoring the Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview).
+The ZDX Score, for applications, is based primarily on the Page Fetch Time of an application, which is then compared to the weighted average of the Page Fetch of others in the same region. Page Fetch Time includes a baseline for any given region with at least one active device, and baseline metrics are calculated daily for each application on a rolling timeline of the previous 7 days. Regions by ZDX Score assesses the country locations of all users measured for a selected application. Application availability can also affect the score (e.g., probes fail because the network is down). To learn more, see [Evaluating User Details](https://help.zscaler.com/zdx/evaluating-user-details) and [Monitoring the Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview).
 
-For example, three users accessed an application during a 24-hour period. The lowest values for the users are: 42, 76, and 62. When calculated, the application's score is 60.
+For example, probes from three users' devices measured an application during a 24-hour period. The lowest values for the users are: 42, 76, and 62. When calculated, the application's score is 60.
 
 The ZDX Score, for departments, locations, and cities, identifies the lowest value for users accessing the applications from those places and groups during time intervals based on the selected time range. The lowest value represents the department's, location's, or city's score for each time interval. An average of all the time intervals for the selected time period is calculated to provide the score for the time range.
 
@@ -10961,13 +9915,13 @@ For a user's ZDX Score, a comparison of the values across each application they 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-zdx-service-desk-role","lastmod":"2026-09-29T16:24Z","nid":"1398521"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-zdx-service-desk-role","lastmod":"2026-11-05T11:29Z","nid":"1398521"} -->
 ## Understanding the ZDX Service Desk Role
 
 - Source: https://help.zscaler.com/zdx/understanding-zdx-service-desk-role
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Administration > Admin Configuration > Understanding the ZDX Service Desk Role
-- Last modified: 2026-09-29T16:24Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Administration > Admin Configuration > Understanding the ZDX Service Desk Role
+- Last modified: 2026-11-05T11:29Z
 - Summary: To provide information on the ZDX Service Desk Role and its tiers.
 
 The Digital Experience (ZDX) Service Desk Role is a predefined role and can support the following goals:
@@ -10991,13 +9945,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/understanding-zoom-call-quality-zdx","lastmod":"2026-05-26T12:01Z","nid":"1386321"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/understanding-zoom-call-quality-zdx","lastmod":"2026-11-25T20:06Z","nid":"1386321"} -->
 ## Understanding Zoom Call Quality for ZDX
 
 - Source: https://help.zscaler.com/zdx/understanding-zoom-call-quality-zdx
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Applications > Understanding Zoom Call Quality for ZDX
-- Last modified: 2026-05-26T12:01Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Applications > Understanding Zoom Call Quality for ZDX
+- Last modified: 2026-11-25T20:06Z
 - Summary: Information about monitoring Zoom Call Quality in the Zscaler Admin Console.
 
 Zoom Call Quality allows you to monitor actual one-to-one calls or meetings among two or more participants in a configured Zoom tenant. The ZDX Score for Call Quality can reflect either a Mean Opinion Score (MOS) average, or metric thresholds for latency, jitter, and packet loss. Call Quality works in parallel with Cloud Path probes, device metrics, and device events to help you identify issues that are unique to a device, application, or network.
@@ -11006,7 +9960,7 @@ Call Quality data is retrieved using the Zoom API, and data is captured in real 
 
 To monitor calls or meetings with Zoom Call Quality, you must first configure the application and onboard a Zoom API tenant or Zoom QSS tenant, as well as meet the feature prerequisites. To learn more, see [Configuring Zoom Call Quality for ZDX](https://help.zscaler.com/zdx/configuring-zoom-call-quality-zdx).
 
-To access Zoom Call Quality monitoring in the Zscaler Admin Console: Go to **Analytics** > **Digital Experience** > **Applications**> **Zoom Call Quality**.
+To access Zoom Call Quality monitoring in the Zscaler Admin Console: From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Settings & Configurations**> **Probes**> **Unified Communication Collection**> **Zoom Call Quality**.
 
 ## Viewing Zoom Call Quality Data
 
@@ -11143,13 +10097,51 @@ If all three metrics for latency, jitter, and packet loss are unavailable, the Z
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/using-adaptive-mode","lastmod":"2026-06-25T21:06Z","nid":"1379636"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/user-search-zdx","lastmod":"2026-12-03T20:06Z","nid":"1358886"} -->
+## User Search for ZDX
+
+- Source: https://help.zscaler.com/zdx/user-search-zdx
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > User Search for ZDX
+- Last modified: 2026-12-03T20:06Z
+- Summary: User Search for Digital Experience (ZDX).
+
+To help you find users quickly, you can use User Search for Digital Experience (ZDX). User Search is available by Users and Devices.
+
+To access User Search:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Users** > **User Search**.
+2. Select **Users** or **Devices**.
+3. Enter your search text:
+  - **Users**: Enter an email or name to search for a user.
+  - **Devices**: Enter a device hostname to search for a device.
+4. The first 10 most relevant results are displayed. To display more results, you can: See image.
+  - Click **View All Search Results for** to display a list of all search results for the text you entered.
+  - Click **Load More** to display 10 more results consecutively until complete. If there are fewer than 10 results, the **Load More** button does not display.
+5. Click the relevant name or email to view the user details page for that user. To learn more, see [Evaluating User Details](https://help.zscaler.com/zdx/evaluating-user-details).
+
+If a user profile was recently deleted, that profile is displayed in the search results. Clicking the deleted user profile and accessing the user page also indicates that the profile is deleted. For data retention limits on user information, see [Ranges and Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
+
+The **Search** keeps a history of the last 5 users whose details you viewed. If a deleted user profile was part of the search history, that is also indicated.
+
+See image.
+
+[Image: User Search Example in the Zscaler Admin Console]
+
+[Image: Click View All Search Results]
+
+[Image: Search Results]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zdx/using-adaptive-mode","lastmod":"2026-11-04T20:06Z","nid":"1379636"} -->
 ## Using Adaptive Mode
 
 - Source: https://help.zscaler.com/zdx/using-adaptive-mode
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Probes > Using Adaptive Mode
-- Last modified: 2026-06-25T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Probes > Using Adaptive Mode
+- Last modified: 2026-11-04T20:06Z
 - Summary: This article contains information about the Adaptive mode in Cloud Path probe configuration.
 
 Adaptive mode selects the best protocol for the Cloud Path probe to reach the destination. Adaptive mode tries the TCP, UDP, and ICMP protocols for each run, and picks the best available protocol for the probe. The best protocol for each leg in the Cloud Path is selected via an auto-discovery process and results in a combination of more than one protocol for the Cloud Path.
@@ -11178,13 +10170,96 @@ The protocol used is visible in the Cloud Path section on the user details page.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-and-managing-jobs","lastmod":"2026-09-23T18:43Z","nid":"1528756"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/using-auto-deploy-zdx-wizard","lastmod":"2026-12-15T12:40Z","nid":"1386536"} -->
+## Using the Auto-Deploy ZDX Wizard
+
+- Source: https://help.zscaler.com/zdx/using-auto-deploy-zdx-wizard
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Getting Started > Using the Auto-Deploy ZDX Wizard
+- Last modified: 2026-12-15T12:40Z
+- Summary: A first-time Digital Experience (ZDX) admin can use the Auto-Deploy ZDX Wizard to start monitoring applications.
+
+First-time Digital Experience (ZDX) admins can use the Auto-Deploy ZDX Wizard to quickly deploy ZDX.
+
+## Getting Started with ZDX
+
+To start deploying ZDX:
+
+1. Go to one of the following locations: The **Digital Experience** landing page appears as a preview. See image. If you have only [viewing permissions](https://help.zscaler.com/zdx/adding-zdx-roles), you are unable to access the Wizard. Contact your ZDX Super Admin or contact Zscaler Support to check your permissions.
+  - From the [Experience Center home page](https://help.zscaler.com/unified/viewing-experience-center-home-page), click **Learn More**. See image.
+  - From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > click **Learn More** or **Overview**. See image.
+2. In the **Digital Experience** landing page, click **Deploy Now**.
+3. In the Wizard, view and configure the following: See image.
+  1. ZDX preselects two applications as per recommended best practices. Click an application to select a different predefined application. View and configure probes to monitor the applications.
+  2. ZDX preconfigured an alert for each application. You can toggle to enable email notifications to selected recipients.
+  3. Select to acknowledge information on how ZDX deploys monitoring.
+4. Click **Start Monitoring**. You are redirected to the ZDX landing page. See image.
+
+## During Deployment
+
+While waiting for data to populate, click **Deployment Health**in the top right to view the **Deployment Status**drawer.
+
+[Image: Click Deployment Health to view Deployment Status]
+
+In the **Deployment Status** drawer, you can:
+
+- View the errors for applications or networks. See image.
+- Hover over the errors and then click **Show Devices** to view the **Impacted Devices** drawer for more details about the impacted devices. See image.
+
+## After Deployment
+
+After deployment is successful, data will populate in the Deployment Summary as devices enroll in ZDX.
+
+In the **Overview** page, you can:
+
+- In the upper right:
+  - Click **Deployment Health** to view the Deployment Status drawer.
+  - Use the Time Range filter to choose a specific time range.
+- View the **Application Experience Trend** for a graphical representation of the number of applications and their ZDX Score over time.
+  - Use the **Applications** filter to filter based on a configured application. The default is set to **All Applications**.
+  - Click **View Applications** to view the [Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview) page.
+- View the **Applications Requiring Attention** to monitor which applications experienced an incident and its [ZDX Score](https://help.zscaler.com/zdx/understanding-zdx-score). Click **View Applications** to view the [Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview) page.
+
+[Image: View the Deployment Summary after 20 minutes]
+
+## Expanding Digital Experience Monitoring
+
+To increase your understanding or monitoring of your organization's digital experience, you can:
+
+- [View the Digital Experience dashboard](https://help.zscaler.com/zdx/viewing-digital-experience-dashboard).
+- [Monitor Digital Experience in a Map View](https://help.zscaler.com/zdx/monitoring-map-view).
+- [View current or past alerts](https://help.zscaler.com/zdx/about-alerts) or [configure additional rules](https://help.zscaler.com/zdx/configuring-alert-rule). Optionally, you can [configure webhooks](https://help.zscaler.com/zdx/configuring-webhooks).
+- [Start a diagnostics session.](https://help.zscaler.com/zdx/starting-new-diagnostics-session)
+
+Refer to the following to understand:
+
+- [Subscription](https://help.zscaler.com/unified/about-subscriptions): Your subscription level.
+- [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience): The ranges & limitations of ZDX features for your subscription.
+
+[Image: View the Deployment Summary]
+
+[Image: Landing Page - Learn More about Digital Experience]
+
+[Image: Navigation Menu - Learn More about Digital Experience]
+
+[Image: Preview Page, to start monitoring, click Deploy Now]
+
+[Image: View and add information as required to start monitoring applications]
+
+[Image: View the top 5 errors in the Deployment Health]
+
+[Image: View impacted devices]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-and-managing-jobs","lastmod":"2026-12-11T16:31Z","nid":"1528756"} -->
 ## Viewing and Managing Jobs
 
 - Source: https://help.zscaler.com/zdx/viewing-and-managing-jobs
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Troubleshoot > Remediation > Viewing and Managing Jobs
-- Last modified: 2026-09-23T18:43Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Troubleshoot > Remediation > Viewing and Managing Jobs
+- Last modified: 2026-12-11T16:31Z
 - Summary: Information about viewing and managing Remediation jobs.
 
 Remediation Jobs runs a script on selected devices as a job, and you can schedule the job as needed. Scripts are useful for remediating software issues by running PowerShell scripts on the selected devices. The Jobs page gathers parameter support and script output to categorize each job into the In Progress, Completed, or Scheduled tables for easy visibility and management. If a script fails, you can re-run the job or edit the script as required to run the job again.
@@ -11201,7 +10276,7 @@ Prior to running scripts on a device, you must have:
 
 ## Jobs Management
 
-To manage the number of jobs on the Device Remediation page (Digital Experience > Jobs), you can:
+From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to Digital Experience > Devices > Jobs. To manage the number of jobs on the Jobs page, you can:
 
 - Start a new job.
 - Edit a job.
@@ -11209,12 +10284,12 @@ To manage the number of jobs on the Device Remediation page (Digital Experience 
 
 ## Jobs Tables
 
-There are 3 Jobs tables based on the status of the job: In Progress, Completed, or Scheduled. These tables help you focus on which jobs need attention by providing granular details of the success rate or progress of each job.
+There are three Jobs tables based on the status of the job: In Progress, Completed, and Scheduled. These tables help you focus on which jobs need attention by providing granular details of the success rate or progress of each job.
 
-For each table on the Jobs page (Digital Experience > Jobs), you can:
+For each table on the Jobs page (Digital Experience > Devices > Jobs), you can:
 
 - View the In Progress, Completed, or Scheduled tables based on the job's progress.
-- Click **View Scripts** to view a collection of configured or predefined scripts on the [Scripts page](https://help.zscaler.com/zdx/about-scripts).
+- Click **View Scripts** to view a collection of configured or predefined scripts on the [Scripts](https://help.zscaler.com/zdx/about-scripts) page.
 - Start a new job.
 - Search for jobs in the respective table.
 - Modify the columns displayed in the table.
@@ -11240,6 +10315,7 @@ The In Progress table provides the following:
   - **Name**: The name of the job. Click the **Name** to view job details.
   - **Progress**: A progression bar to display the percentage of job completion.
   - **Script**: The name of the script.
+  - **Operating System**: The OS the script is for.
   - **Devices**: The number of devices selected for the job.
   - **Created By**: The user that started the job.
   - **Started On**: The timestamp of when the job started.
@@ -11257,14 +10333,15 @@ The Completed table provides the following:
   - **Name**: The name of the job. The status of the job is displayed if the script run has **Expired**or **Aborted**. Click the **Name** to view job details.
   - **Success Rate**: A percentage display bar to indicate how many of the jobs were completed over the number of selected devices.
   - **Script**: The name of the script.
+  - **Operating System**: The OS the script is for.
   - **Devices**: The number of devices selected for the job.
   - **Created By**: The user that started the job.
   - **Started On**: The timestamp of when the job started.
   - **Ended On**: The timestamp of when the job ended.
   - **Actions**: The available actions for the job.
-2. View the job details where you can view the impacted devices, select and export a list of the impacted devices, or view the script output.
-3. Rerun the job.
-4. Delete the job.
+2. Delete the job. You can select multiple jobs for deletion.
+3. View the job details where you can view the impacted devices, select and export a list of the impacted devices, or view the script output.
+4. Rerun the job.
 
 [Image: View a list of completed jobs]
 
@@ -11275,12 +10352,13 @@ The Scheduled table provides the following:
 1. A list of jobs that are completed to view the following information:
   - **Name**: The name of the job. Click the **Name** to view job details.
   - **Script**: The name of the script.
+  - **Operating System**: The OS the script is for.
   - **Devices**: The number of devices selected for the job.
   - **Created By**: The user that started the job.
   - **Scheduled for**: The timestamp of when the job is scheduled to start.
   - **Actions**: The available actions for the job.
-2. Edit the job.
-3. Delete the job.
+2. Delete the job. You can select multiple jobs for deletion.
+3. Edit the job.
 
 [Image: View the scheduled jobs]
 
@@ -11291,15 +10369,15 @@ You can view a job's granular details by clicking a row on any of the tables. Ea
 - Under **Job Details**:
   - **Success Rate**: The percentage bar to indicate how many times the job was completed.
   - **Success**: The number of devices that have completed the job.
-  - **Failed**: The number of devices that have failed to run the script. If the job is aborted, then ZDX tries its best effort to stop the script.
+  - **Failed**: The number of devices that have failed to run the script. If the job is aborted, then Digital Experience (ZDX) tries its best effort to stop the script.
   - **Script**: The name of the script.
-  - **Operating System**: The operating system the script is for.
+  - **Operating System**: The OS the script is for.
   - **Devices**: The number of selected devices.
   - **Created By**: The user that started the job.
   - **Started On**: The timestamp of when the job started.
   - **Ended On**: The timestamp of when the job ended.
   - **Targeted**: The number of devices, users, user groups, locations, location groups, or departments that are targeted for the job. The targeted number is based on the job's selection.
-- Under the **Devices** table, you can view which group of devices based on their job status (**All**, **Success**, or **Failed**). **All** is the default view of both **Success** and **Failed** jobs on selected devices. Each row has:
+- Under the **Devices** table, you can view each group of devices based on their job status (**All**, **Success**, or **Failed**). **All** is the default view of both **Success** and **Failed** jobs on selected devices. Each row has:
   - **Device**: The name of the device.
   - **User**: The name of the user.
   - **Execution Status**: The status of the job.
@@ -11325,51 +10403,64 @@ Consider the following when configuring scripts:
 3. Under **Select Script**:
   1. **Script**: Search and select which script you want to run for the job. You can also [create a script](https://help.zscaler.com/zdx/managing-remote-scripts#add).
   2. **Script Details**: If you configured [script parameters or an end user notification](https://help.zscaler.com/zdx/managing-remote-scripts#fields), then you can modify the script parameters and preview the end user notification.
-  3. **Script Run Settings**: Enter the number of seconds the script runs for the job.
+  3. **Script Timeout**: Enter the number of seconds the script runs for the job.
 4. Under **Select Devices**, click **Add** to open the **Select Devices** drawer. You cannot select a device if it does not meet the version compatibility or OS. To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility). See image.
   1. **Criteria**: Select **Devices**, **Users**, **User Groups**, **Locations**, **Location Groups**, or **Departments**.
   2. **Display selected only**: Enable to display only the selected items.
   3. **Search**: You can search for the name of the selected criteria. Click the **Remove** icon to reset your search.
   4. Click **Done** to save your selection.
-5. Under **Job Details**: See image.
+5. Under **Job Details**:
   1. **Wait for devices to be online for a maximum of**: Enter the number of minutes, hours, or days a script must wait to run on a device.
   2. **Schedule Job for later**: Enable to select a date on which to run the script.
-6. Click **Start**.
+6. Click **Start**. If you enable **Schedule Job for later**, click **Schedule**.
 
 You can edit a job on the page if it's **Scheduled**.
 
 1. Click the **Edit** icon on the job that you want to modify.
-2. In the **Edit Job** window, modify the fields as needed. See image.
-3. Click **Save**.
+2. In the **Edit Remediation Job** window, modify the fields as needed. See image.
+3. Click **Schedule**.
 
-[Image: Modify the fields for the remote script run]
+[Image: Edit the fields for the Remediation Job]
 
 You can delete to cancel or abort a job on any table.
 
+You can:
+
+- Delete a single job.
+- Delete multiple jobs.
+
 1. Click the **Delete** icon.
-2. In the **Delete Remediation Job** window, click **Delete**. [Image: Confirm the remote script run deletion]
+2. In the **Delete Remediation Job** window, click **Delete**. [Image: Confirm the Remediation job for deletion]
+
+1. Select multiple jobs for deletion. See image.
+2. Click **Delete Selected**.
+3. In the **Delete Remediation Jobs** window, click **Delete** to confirm the number of jobs selected for deletion. See image.
 
 [Image: Select which devices to run the script on]
 
-[Image: Start a remote script run]
+[Image: Start Remediation Job]
 
 [Image: View the Job Details]
+
+[Image: Select multiple jobs for deletion]
+
+[Image: Delete Remediation Jobs Confirmation]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-device-events-reports","lastmod":"2026-10-04T07:06Z","nid":"1529314"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-device-events-reports","lastmod":"2026-12-04T16:40Z","nid":"1529314"} -->
 ## Viewing Device Events Reports
 
 - Source: https://help.zscaler.com/zdx/viewing-device-events-reports
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Viewing Device Events Reports
-- Last modified: 2026-10-04T07:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Viewing Device Events Reports
+- Last modified: 2026-12-04T16:40Z
 - Summary: Provide details about viewing device events in the Zscaler Admin Console.
 
 Device events are captured in the Zscaler Admin Console to provide aggregated insights into common system and software crashes that impact users and their devices. You can analyze system crashes and software crashes across your organization or drill down into the user details page to understand the specific device event's information. You can then plan your next course of action to remediate the crashes.
 
-Go to Digital Experience > Devices > Device Events to view the aggregated view of critical device events.
+From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Devices**> **Device Events** to view the aggregated view of critical device events.
 
 The System Crashes and Software Crashes reports are shown for the previous 30 days by default.
 
@@ -11396,7 +10487,7 @@ In the System Crashes report, you see:
 
 1. Filter tools to view System Crashes data:
   - Time range selection (**2 Hours** to **30 Days**)
-  - Filters (**Users**, **Devices**, **Vendors**, **Models**, **Operating System**, **User Groups**, **Departments**, or **Geolocations**)
+  - Filters (**Users**, **Devices**, **Vendors**, **Models**, **Operating Systems**, **User Groups**, **Departments**, and **Geolocations**)
 2. An overview of the total impacted users, devices, and system crashes for the selected time range.
   - **Total Users Affected**: The total number of users affected that experience software crashes and its percentage change.
   - **Total Devices Affected**: The total number of devices affected that experience software crashes and its percentage change.
@@ -11404,15 +10495,16 @@ In the System Crashes report, you see:
 3. View the supported versions of Zscaler Client Connector and ZDX Module. To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility).
 4. **Impacted Devices and Users**: Displays the number of impacted users and devices by date (i.e., the previous 30 days) when there is a system crash.
 5. **System Crashes By Type**: Displays the number of Blue Screens and Unexpected Shutdowns/Reboots.
-6. **System Crashes Tables**: Switch between views to review the following information:
-  - **Impacted Operating System**: Displays Impacted OS, Blue Screens, Unexpected Shutdowns/Reboots, and Total Devices.
-  - **Impacted Geolocations**: Displays Impacted Geolocations, Blue Screens, Unexpected Shutdowns/Reboots, and Total Devices.
-  - **Impacted Vendors**: Displays Impacted Vendors, Blue Screens, Unexpected Shutdowns/Reboots, and Total Devices.
-  - **Impacted Models**: Displays Impacted Models, Blue Screens, Unexpected Shutdowns/Reboots, and Total Devices.
-7. **Device List**: Displays a list of impacted devices with the following information: On the Device list, you can:
+6. **Impacted Operating System**: Switch between views to review the following information:
+  - **Operating Systems**: Displays Impacted OS, Blue Screen, Unexpected Shutdowns/Reboots, and Total Devices.
+  - **Geolocations**: Displays Impacted Geolocation, Blue Screen, Unexpected Shutdowns/Reboots, and Total Devices.
+7. **Impacted Vendors**: Switch between views to review the following information:
+  - **Vendors**: Switch between views to review
+  - **Models**: Displays Impacted Vendors, Blue Screen, Unexpected Shutdowns/Reboots, and Total Devices.
+8. **Device List**: Displays a list of impacted devices with the following information: On the Device List, you can:
   - **Device Name**: The name of the device.
   - **User**: The user associated with the device name.
-  - **OS**: The operating system the device runs on.
+  - **OS**: The OS the device runs on.
   - **Vendor**: The vendor that manufactured the device.
   - **Model**: The device model.
   - **Blue Screen (BSOD)**: The number of Blue Screens.
@@ -11420,7 +10512,7 @@ In the System Crashes report, you see:
   - **Crashes Timeline**: View the Crashes Timeline to understand the types of crash events that occurred and their metrics details. Under **Time**, you can [evaluate user details](https://help.zscaler.com/zdx/evaluating-user-details) at the selected time, and then you can analyze granular information (e.g., Applications, CPU Utilization, Memory, Battery Level, Disk, Network Bandwidth, User Device Events). You can access the user details page from the previous 14 days. See image.
   - Download the **Device List** table by clicking the **Export** button.
   - Arrange the displayed columns with the **Table Options** button.
-  - Sort the **Device List** based on the field (**Device Name**, **User**, **OS**, **Vendor**, **Model**, **Crashes**, **Hangs, Total Issues)**.
+  - Sort the **Device List** based on the field (**Device Name**, **User**, **OS**, **Vendor**, **Model**, **Crashes Timeline)**.
   - Navigate through pages of impacted devices.
 
 See image.
@@ -11432,19 +10524,19 @@ The Software Crashes report displays impacted devices that experience software c
 In the Software Crashes report, you see:
 
 - Filter tools to view Software Crashes data:
-  - Filter by **Users**, **Devices**, **Software Crash Types**, **Vendors**, **Models**, **Operating System**, **User Groups**, **Departments**, or **Geolocations**.
+  - Filter by **Users**, **Devices**, **Software Crash Types**, **Vendors**, **Operating Systems**, **User Groups**, **Departments**, or **Geolocations**.
   - Select a time range to display Software Crashes data.
   - Search for software by name.
 - In the Software list, you see: On the Software list, you can:
-  - **Name**: The name of the impacted software that experienced a software crash. Select a software to view its details.
-  - **OS**: The operating system of the software.
+  - **Software Name**: The name of the impacted software that experienced a software crash. Select a software to view its details.
+  - **OS**: The OS of the software.
   - **Publisher**: The publisher of the software.
-  - **User Interface:** Whether there is a user interface impacted.
+  - **User Interface:** Whether there is a UI impacted.
   - **Total Crashes**: The total number of software crashes.
   - **Total Hangs**: The total number of hangs.
   - **Impacted Devices**: The number of impacted devices.
   - Arrange the displayed columns with the **Table Options** button.
-  - Sort the **Device List** based on the field (**Device Name**, **User**, **OS**, **Vendor**, **Model**, **Blue Screen (BSOD)**, **Unexpected Shutdowns/Reboots**).
+  - Sort the **Software list** based on the field (**Software Name**, **OS**, **Publisher**, **User Interface**, **Total Crashes**, **Total Hangs**, **Impacted Devices**).
   - Navigate through pages of impacted devices.
 
 See image.
@@ -11462,20 +10554,18 @@ When you select software, you see:
   - **Total Software Crashes**: The total number of software crashes across your organization and its percentage change.
 3. View the supported versions of Zscaler Client Connector and ZDX Module. To learn more, see [Supported Versions & Feature Compatibility](https://help.zscaler.com/zdx/supported-versions-feature-compatibility).
 4. **Impacted Devices and Users**: The number of impacted devices and users across the selected time range.
-5. **Software Crashes By Type**: The number of software crashes across the selected time range.
-6. **Software Crashes and Hangs Tables**: Switch between views to analyze where the most impacted software crashes and hangs are. Each selected view contains:
-  - **Versions**: A list of impacted software versions.
-  - **Geolocations**: A list of impacted geolocations.
-  - **Vendors**: A list of impacted vendors.
-  - **Models**: A list of impacted models.
-  - **OS**: A list of impacted OSs.
-  - **Software Crashes**: The number of software crashes.
-  - **Software Hangs**: The number of software hangs associated.
-  - **Total Devices**: The total number of impacted devices.
-7. **Device List**: View the device list for the following information: On the Device list, you can:
+5. **Software Crashes By Type**: The number of software hangs and crashes across the selected time range.
+6. **Impacted Versions**:
+  1. Versions: A list of impacted software versions.
+  2. Geolocations: A list of impacted geolocations.
+7. **Impacted Vendors**:
+  1. Vendors: A list of impacted software versions.
+  2. Models: A list of impacted models.
+  3. OS: A list of impacted OSs.
+8. **Device List**: View the device list for the following information: On the Device List, you can:
   - **Device Name**: The name of the device.
   - **User**: The user associated with the device name.
-  - **OS**: The operating system of the software.
+  - **OS**: The OS of the software.
   - **Vendor**: The vendor that manufactured the device.
   - **Model**: The device model.
   - **Crashes**: The total number of crashes the device is experiencing.
@@ -11484,7 +10574,7 @@ When you select software, you see:
   - **Issues Timeline**: View the Issues Timeline to understand the types of crash events that occurred and their metrics details. Under **Time**, you can [evaluate user details](https://help.zscaler.com/zdx/evaluating-user-details) at the selected time, and then you can analyze granular information (e.g., Applications, CPU Utilization, Memory, Battery Level, Disk, Network Bandwidth, User Device Events). You can access the user details page from the previous 14 days. See image.
   - Download the **Device List** table by clicking the **Export** button.
   - Arrange the displayed columns with the **Table Options** button.
-  - Sort the **Device List** based on the field (**Device Name**, **User**, **OS**, **Vendor**, **Model**, **Blue Screen (BSOD)**, **Unexpected Shutdowns/Reboots**).
+  - Sort the **Device List** based on the field (**Device Name**, **User**, **OS**, **Vendor**, **Model**, **Crashes**, **Hangs**, **Total Issues**, **Issues Timeline**).
   - Navigate through pages of impacted devices.
 
 See image.
@@ -11516,13 +10606,13 @@ In this scenario, there are two users and one device.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-diagnostics-session-results","lastmod":"2026-09-22T17:51Z","nid":"1370176"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-diagnostics-session-results","lastmod":"2026-12-02T06:03Z","nid":"1370176"} -->
 ## Viewing Diagnostics Session Results
 
 - Source: https://help.zscaler.com/zdx/viewing-diagnostics-session-results
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Troubleshoot > Diagnostics > Viewing Diagnostics Session Results
-- Last modified: 2026-09-22T17:51Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Troubleshoot > Diagnostics > Viewing Diagnostics Session Results
+- Last modified: 2026-12-02T06:03Z
 - Summary: How to view and store Diagnostics session results in the Zscaler Admin Console.
 
 Diagnostics sessions for Digital Experience (ZDX) can provide much more granular information to analyze any issues that your users might be facing. After a session is run, you can see the results by clicking the View icon in the session row.
@@ -11540,8 +10630,6 @@ To view a Diagnostics session results:
 
 You can then click the **Export PDF** button to export and save a PDF file of the session information.
 
-See image.
-
 ### Deep Tracing
 
 Deep tracing provides an overview of a user, device, or application connecting to a network with the following:
@@ -11554,20 +10642,22 @@ The Diagnostics session results display information based on options chosen duri
 
 See image.
 
-- **Name of the User**: The name and email address of the user.
-- **Session Type**: The type of session selected during configuration.
-- **Status**: This lists the status of the session. To learn more, see [Understanding the Diagnostics Status](https://help.zscaler.com/zdx/understanding-diagnostics-session-status).
-- **Application**: The application the session was run on. If you did not choose an application, this field is empty.
+- **Session ID**: The ID of the session and session name.
 - **Device**: The selected device. If you disabled **Device Probing**, nothing is listed. To learn more, see [Starting a New Diagnostics Session](https://help.zscaler.com/zdx/starting-new-diagnostics-session).
-- **End time**: This shows the date and time the session ended.
+- **Session Initiated On**: The date and timestamp when the session started.
+- **Status**: This lists the status of the session. To learn more, see [Understanding the Diagnostics Session Status](https://help.zscaler.com/zdx/understanding-diagnostics-session-status).
+- **User**: The name and email address of the user.
+- **End Time**: The date and timestamp when the session started.
+- **Applications**: The application the session ran on. If you did not choose an application, this field is empty.
+- **Duration**: The time duration when the session ended.
 
-- **Web Probe Metrics**: This section shows data for the Page Fetch Time, Server Response Time, DNS Resolve Time, and Availability. The name of the probe is also listed in parentheses. If you had not selected a Web probe while configuring a session, this section is not displayed. The start and end times of the graphs align with the times for the Diagnostics session.
+- **Web Probe Metrics**: This section shows data for the Page Fetch Time, Zscaler TIme to First Byte, DNS Resolve Time, and Availability. The name of the probe is also listed in parentheses. If you had not selected a Web probe while configuring a session, this section is not displayed. The start and end times of the graphs align with the times for the Diagnostics session.
 - **Cloud Path**: This section displays a graph where you can choose to view either Latency or Packet Loss from the drop-down menu. It shows the Hop View and the Command Line View of the path taken by the probe. You can click the **Zoom** icon to view details of the Cloud Path till the probe reached its destination. If you did not select a Cloud Path probe while configuring a session, this section is not displayed. The Cloud Path also displays details such as tunnel information and differential latency. To learn more, see [Evaluating the Cloud Path](https://help.zscaler.com/zdx/evaluating-cloud-path). If you select a point on a graph, a tooltip with the appropriate metric, the date and time are displayed in all the charts. If there is no data for two consecutive time points, a gap in the charts is displayed. An error message in the chart indicates the issue.
 
 Network applications do not have a web front end, and therefore, Web Probe Metrics are not available. ZDX Scores are calculated using latency with only a single Cloud Path probe. To learn more, see [About Applications](https://help.zscaler.com/zdx/about-applications) and [Monitoring the Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview).
 
-- **Device Health**: Displays graphs for CPU Usage, Wi-Fi Signal, Memory, Battery Level, Disk information, and Network information are displayed. Not all Device Health metrics are preselected; in the drop-down menu, you can select the elements you want to review. If you chose to disable the Device Probing while configuring the session, this section is not listed.
-- **Top Processes**: Lists the top processes that are consuming resources by Memory Usage, CPU Usage, Disk Usage, and Network Usage, with the Process ID in parentheses. If the Device Probing option is not selected during configuration, this section is not listed.
+- **Device Health**: Displays graphs for CPU Utilization, Memory, Battery Level, Disk information, and Network information are displayed. Not all Device Health metrics are preselected; in the drop-down menu, you can select the elements you want to review. If you chose to disable the Device Probing while configuring the session, this section is not listed.
+- **Top Processes**: Lists the top processes that are consuming resources by CPU Usage, Disk Inbound/Outbound (I/O), Memory Usage, and Network I/O, with the Process ID in parentheses. If the Device Probing option is not selected during configuration, this section is not listed.
 - **User Device Events**: Shows the events for a device for the selected period of time. If the Device Probing option is disabled during configuration, this section is not listed.
 
 ### Hi-Fi Cloud Path
@@ -11582,24 +10672,26 @@ Each Hi-Fi Cloud Path shows the following:
 
 See image.
 
-- **Name of the User**: The name and email address of the user.
-- **Session Type**: The type of session selected during configuration.
-- **Status**: This lists the status of the session. To learn more, see [Understanding the Diagnostics Status](https://help.zscaler.com/zdx/understanding-diagnostics-session-status).
-- **Device**: The selected device name.
+- **Session ID**: The ID of the session and session name.
+- **Device**: The selected device. If you disabled **Device Probing**, nothing is listed. To learn more, see [Starting a New Diagnostics Session](https://help.zscaler.com/zdx/starting-new-diagnostics-session).
+- **Session Initiated On**: The date and timestamp when the session started.
+- **Status**: This lists the status of the session. To learn more, see [Understanding the Diagnostics Session Status](https://help.zscaler.com/zdx/understanding-diagnostics-session-status).
+- **User**: The name and email address of the user.
+- **End Time**: The date and timestamp when the session started.
 
-- Under **Data Center Details**:
-  - **Data Center Name**: The name of the Zscaler data center.
-  - **Location**: The location of the data center.
-  - **Proxy Hostname**: The proxy hostname of the Zscaler data center.
-  - **IP**: The IP address of the Zscaler data center.
-  - **Cloud Name**: The ZDX cloud name. To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+- Under **Service Location Details**:
+  - **Service Location Name**: The name of the Zscaler service location.
+  - **Location**: The location of the service location.
+  - **Proxy Hostname**: The proxy hostname of the Zscaler service location.
+  - **IP**: The IP address of the Zscaler service location.
+  - **Cloud Name**: The ZDX cloud name. To learn more, see [Understanding the Diagnostics Session Status](https://help.zscaler.com/zdx/understanding-diagnostics-session-status).
 - Under **User Details**:
   - **User Name**: The name of the user.
   - **Location**: The location of the user device.
   - **IP**: The IP address of the user device.
   - **ISP**: The internet service provider (ISP) the user device is connected to.
 
-You can also view a map of where the impacted device and data center are. Click to zoom in or out with the map buttons or use your mouse scroll.
+You can also view a map of where the impacted device and service location are. Click to zoom in or out with the map buttons or use your mouse scroll.
 
 This section displays a graph where you can choose to view either Latency or Packet Loss from the drop-down menu. It shows the Hop View and the Command Line View of the path taken by the probe. You can click the **Zoom** icon to view details of the Cloud Path till the probe reached its destination. If you did not select a Cloud Path probe while configuring a session, this section is not displayed. The Cloud Path also displays details such as tunnel information and differential latency. To learn more, see [Evaluating the Cloud Path](https://help.zscaler.com/zdx/evaluating-cloud-path).
 
@@ -11627,16 +10719,18 @@ A packet capture probing (PCAP) session provides information on the file path, p
 
 See image.
 
-- **Name of the User**: The name and email address of the user.
-- **Session Type**: The type of session selected during configuration.
-- **Status**: This lists the status of the session. To learn more, see [Understanding the Diagnostics Status](https://help.zscaler.com/zdx/understanding-diagnostics-session-status).
-- **Device**: The selected device name.
+- **Session ID**: The ID of the session and session name.
+- **Device**: The selected device. If you disabled **Device Probing**, nothing is listed. To learn more, see [Starting a New Diagnostics Session](https://help.zscaler.com/zdx/starting-new-diagnostics-session).
+- **Session Initiated On**: The date and timestamp when the session started.
+- **Status**: This lists the status of the session. To learn more, see [Understanding the Diagnostics Session Status](https://help.zscaler.com/zdx/understanding-diagnostics-session-status).
+- **User**: The name and email address of the user.
+- **End Time**: The date and timestamp when the session started.
 
-- Under **Data Center Details**:
-  - **Data Center Name**: The name of the Zscaler data center.
-  - **Location**: The location of the data center.
-  - **Proxy Hostname**: The proxy hostname of the Zscaler data center.
-  - **IP**: The IP address of the Zscaler data center.
+- Under **Service Location Details**:
+  - **Service Location Name**: The name of the Zscaler service location.
+  - **Location**: The location of the service location.
+  - **Proxy Hostname**: The proxy hostname of the Zscaler service location.
+  - **IP**: The IP address of the Zscaler service location.
   - **Cloud Name**: The ZDX cloud name. To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 - Under **User Details**:
   - **User Name**: The name of the user.
@@ -11644,7 +10738,7 @@ See image.
   - **IP**: The IP address of the user device.
   - **ISP**: The internet service provider (ISP) the user device is connected to.
 
-You can also view a map of where the impacted device and data center are. Click to zoom in or out with the map buttons or use your mouse scroll.
+You can also view a map of where the impacted device and service location are. Click to zoom in or out with the map buttons or use your mouse scroll.
 
 Depending on how the device is connected to a network, there are different bandwidth results displayed.
 
@@ -11679,13 +10773,91 @@ If you have View Only permission for Diagnostics details, you cannot use the Exp
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-hardware-overview-and-hardware-inventory","lastmod":"2026-10-02T21:06Z","nid":"1396666"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-digital-experience-dashboard","lastmod":"2026-10-27T08:58Z","nid":"1546997"} -->
+## Viewing the Digital Experience Dashboard
+
+- Source: https://help.zscaler.com/zdx/viewing-digital-experience-dashboard
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Viewing the Digital Experience Dashboard
+- Last modified: 2026-10-27T08:58Z
+- Summary: Information on the Digital Experience dashboard and widgets accessible within the Zscaler Admin Console.
+
+The Digital Experience dashboard provides an overview of your organization's Digital Experience in terms of user, devices, applications, and unified communication experience, as well as overall network activity and latency.
+
+From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), access the Digital Experience dashboard in one of the following ways:
+
+- Analytics > Digital Experience
+- Digital Experience > Overview
+
+## Filtering
+
+Use the **Time Range** filter in the upper right to choose a specific time range between 2 hours and 48 hours in which to view data. Select **Custom** to select a specific time range. The start date must be within the last 14 days, and the minimum time range is 15 minutes. You can set any time range greater than 15 minutes in 5-minute increments.
+
+The selected period applies to all data within the dashboard. The default time range is **48 Hours**.
+
+## Dashboard Widgets
+
+- Top Issues Affecting User Experience
+- Network Anomalies and Top 3 High-Latency ASNs
+- Application Experience Trend and Applications Requiring Attention
+- Organization Device Health and Hardware Usage Analysis
+
+Depending on your [role](https://help.zscaler.com/zdx/adding-zdx-roles) and [limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience), you might not see all of these widgets.
+
+This overview displays the total incidents, impacted users, and total active users based on device performance. If incidents have occurred, they are captured in the Incidents Overview based on the Incident type (e.g., Device, Wi-Fi). Click [Incidents Dashboard](https://help.zscaler.com/zdx/monitoring-incidents-dashboard) to go to a more detailed view of incidents in your organization.
+
+[Image: View information on incidents, impacted users, and total active users]
+
+These widgets provide network anomalies from Last Mile Internet Service Providers (ISPs) to Zero Trust Exchange (ZTE) to applications. Click [Network Intelligence Dashboard](https://help.zscaler.com/zdx/monitoring-network-intelligence-dashboard) to go to a more detailed overview of network latency and network performance.
+
+If you hover over a time range or an Autonomous Synchronous Number (ASN) and click **View Details**, you can go see specific Network Intelligence details.
+
+[Image: View network anomalies about ISPs]
+
+These widgets show the performance of applications in your organization. Each application is categorized based on its [Digital Experience (ZDX) Score](https://help.zscaler.com/zdx/understanding-zdx-score):
+
+- Poor (0-33, Red)
+- Okay (34-65, Orange)
+- Good (66-100, Green)
+
+On these widgets, you can:
+
+- **Application Experience Trend**: View the applications and their performance.
+  - Click **All Applications** to filter for specific applications. See image.
+  - Hover over a time range and click **View Details**, you can see a list of filtered devices based on the date in the [Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview).
+  - Click **View All Applications** to see a list of all applications in the [Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview).
+- **Applications Requiring Attention**:
+  - Click the application name to access the specific [application's details page](https://help.zscaler.com/zdx/evaluating-application-details).
+  - Click **View All Applications** to see a list of all applications in the [Applications Overview](https://help.zscaler.com/zdx/monitoring-applications-overview).
+
+[Image: View application performance]
+
+These widgets provide information on device health and its hardware usage in your organization.
+
+- **Organization Device Health**: View the health status of all impacted devices.
+  - If you hover over a bar under **Organization Device Health** and click **View Details**, you can see the **Device List** from the Devices Overview.
+  - Switch between **Trend** and **Contributors** views. The default view is **Trend**. See image.
+  - Click **Device Health Dashboard** to view [Devices Overview](https://help.zscaler.com/zdx/monitoring-devices-overview) for in-depth device health information (e.g., usage and impacted devices).
+- **Hardware Usage Analysis**: View impacted devices and their hardware usage from the previous 14 days. Usage Profiles are categorized accordingly to their hardware profile and usage profile.
+  - If you click a profile (e.g., Low and Light), you can view **Hardware Analysis** from **Devices Overview** and information is filtered based on the selected usage profile.
+  - Click **Hardware Analysis Dashboard** to go directly to **Hardware Analysis** from **Devices Overview**.
+
+[Image: View device health and hardware usage]
+
+[Image: Applications Filter]
+
+[Image: View the contributors to device health]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-hardware-overview-and-hardware-inventory","lastmod":"2026-11-03T20:06Z","nid":"1396666"} -->
 ## Viewing Hardware Overview and Hardware Inventory
 
 - Source: https://help.zscaler.com/zdx/viewing-hardware-overview-and-hardware-inventory
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Inventory > Viewing Hardware Overview and Hardware Inventory
-- Last modified: 2026-10-02T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Inventory > Viewing Hardware Overview and Hardware Inventory
+- Last modified: 2026-11-03T20:06Z
 - Summary: Information about viewing the current status, updates, and history of user hardware or devices.
 
 Hardware Overview and Hardware Inventory allow you to view current information about your organization's devices and their hardware information based on their associated users.
@@ -11752,80 +10924,136 @@ On the **Hardware Inventory**page, you can:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-ipv6-configurations","lastmod":"2026-04-20T18:34Z","nid":"1528983"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-ipv6-configurations","lastmod":"2026-11-24T14:47Z","nid":"1528983"} -->
 ## Viewing IPv6 Configurations
 
 - Source: https://help.zscaler.com/zdx/viewing-ipv6-configurations
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Viewing IPv6 Configurations
-- Last modified: 2026-04-20T18:34Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Viewing IPv6 Configurations
+- Last modified: 2026-11-24T14:47Z
 - Summary: Information on how to view IPv6 details for ZDX.
 
-ZDX supports IPv6 configurations for secure and reliable access to applications. You can view dual-stack (IPv4 and IPv6) or IPv6-only configurations. ZDX relies on Internet & SaaS to route and inspect IPv6 traffic for telemetry collection and for clients inside a location. ZDX relies on Zscaler Client Connector to forward and detect IPv6 traffic for clients outside a location.
+Digital Experience (ZDX) supports IPv6 configurations for secure and reliable access to applications. You can view dual-stack (IPv4 and IPv6) or IPv6-only.
+
+ZDX relies on:
+
+- Internet & SaaS (ZIA) to route and inspect IPv6 traffic for telemetry collection and for clients inside a location.
+- Zscaler Client Connector to forward and detect IPv6 traffic for clients outside a location.
 
 To learn more, see [Understanding IPv6 Support](https://help.zscaler.com/zia/understanding-ipv6-support).
 
 ## Prerequisites
 
-To begin viewing IPv6 details, you must:
+To begin viewing IPv6 details, you must enable IPv6 in the following:
 
-- Enable IPv6 for Internet & SaaS. To learn more, see [Configuring IPv6 Settings](https://help.zscaler.com/zia/configuring-ipv6-settings#enable-ipv6).
-- Enable IPv6 for Zscaler Client Connector. To learn more, see [Enable IPv6 Resolution for Zscaler Domains](https://help.zscaler.com/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains)
+- ZIA: [Configuring IPv6 Settings](https://help.zscaler.com/zia/configuring-ipv6-settings#enable-ipv6)
+- Zscaler Client Connector: [Enabling IPv6 Resolution for Zscaler Domains](https://help.zscaler.com/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains)
 
-## Viewing IPv6 Configurations for ZDX
+## IPv6 Configurations for ZDX
 
-To view IPv6 configurations, see:
+To find IPv6 configurations, see:
 
 - [Evaluating the Cloud Path](https://help.zscaler.com/zdx/evaluating-cloud-path)
 - [Evaluating User Device Details](https://help.zscaler.com/zdx/evaluating-user-details)
 - [Configuring a Probe](https://help.zscaler.com/zdx/configuring-probe)
 - [Configuring Zscaler Hosted Probes](https://help.zscaler.com/zdx/configuring-zscaler-hosted-probes)
 - [Managing Top Private Applications](https://help.zscaler.com/zdx/managing-top-private-applications)
+
+## Understanding IPv6 Details on the Cloud Path
+
+Depending on if you are using an IPv4, dual stack, or IPv6 configuration, you see the following on the Cloud Path:
+
+| Configuration | Web Probe Destination | Direct Path | Cloud Path |
+| --- | --- | --- | --- |
+| IPv4 | IPv4 only | Leg is Client to Application: IPv4 | Leg 1 is Client to Internet & SaaS: IPv4 Leg 2 is Internet & SaaS cloud to Application: IPv4 |
+| IPv4 | IPv6 only | (NAT64 only) Leg is Client to application: IPv6 | Leg 1 is Client to Internet & SaaS: IPv4 Leg 2 is Internet & SaaS cloud to Application: IPv6 |
+| IPv4 | Dual Stack (IPv4 and IPv6) | Leg is Client to Application: IPv4 | Leg 1 is Client to Internet & SaaS: IPv4 Leg 2 is Internet & SaaS cloud to Application: IPv4 |
+| Dual Stack (IPv4 and IPv6) | Dual Stack (IPv4 and IPv6) | Leg is Client to Application: IPv4 | Leg 1 is Client to Internet & SaaS: IPv4 Leg 2 is Internet & SaaS cloud to application and can be IPv4 or IPv6 depending on how the DNS is resolved. |
+| IPv6 | IPv4 only | Leg is Client to Application: Supports both IPv4 and IPv6 | Leg 1 is Client to Internet & SaaS cloud: IPv6 Leg 2 is Internet & SaaS cloud to application: IPv4 |
+| IPv6 | IPv6 only | Leg is Client to application: IPv6 | Leg 1 is Client to Internet & SaaS cloud: IPv6 Leg 2 is Internet & SaaS cloud to application: IPv6 |
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-predefined-reports","lastmod":"2026-09-24T13:44Z","nid":"1456566"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-meetings-dashboard","lastmod":"2026-10-29T10:17Z","nid":"1547007"} -->
+## Viewing the Meetings Dashboard
+
+- Source: https://help.zscaler.com/zdx/viewing-meetings-dashboard
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Applications > Viewing the Meetings Dashboard
+- Last modified: 2026-10-29T10:17Z
+- Summary: Information on the Meetings dashboard and widgets is accessible within the Zscaler Admin Console.
+
+The Meetings dashboard provides an overview of the performance of meetings and video conferencing applications in your organization.
+
+## Meetings
+
+This table shows all the meetings that occurred in your organization for the selected time range and filters:
+
+- **Meeting ID**: The unique identifier of the meeting.
+- **Application Name**: The name of the meeting application used for this meeting.
+- **MOS Score**: The Mean Opinion Score of the meeting, on a scale of 1 (worst) to 5 (best). MOS is calculated based on metrics such as latency, jitter, and packet loss.
+- **Host**: The user who hosted the meeting.
+- **Start Time**: The beginning time of the meeting.
+- **Active Participants**: The number of participants as reflected in the session data. Participants who join a call from multiple devices or who leave and rejoin a call are counted per session.
+
+See image.
+
+Click any meeting row to see additional details about that meeting:
+
+- **Meeting Details**: Includes the unique identifier of the meeting, the host, number of participants, start and end times, and the ZDX Score, which is derived from the MOS Score.
+  - If the MOS is 0 to 3.6 the ZDX Score is **Poor**.
+  - If the MOS is greater than 3.6 but less than 4.34, the ZDX Score is **Okay**.
+  - If the MOS is 4.34 or greater, the ZDX Score is **Good**.
+- **Participants**: The list of users, the Session ID (this is the internal meeting session ID), the user's start and end times, their device OS, IP Address, Geolocation, and individual MOS and ZDX scores. Some information may not be available for all participants (such as if the user does not have Digital Experience enabled).
+
+See image.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-predefined-reports","lastmod":"2026-12-03T20:06Z","nid":"1456566"} -->
 ## Viewing Predefined Reports
 
 - Source: https://help.zscaler.com/zdx/viewing-predefined-reports
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Viewing Predefined Reports
-- Last modified: 2026-09-24T13:44Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Viewing Predefined Reports
+- Last modified: 2026-12-03T20:06Z
 - Summary: Provides details about predefined reports, available in the Zscaler Admin Console.
 
 Predefined reports allow you to view user data across your organization that can reveal distinctive patterns among various metrics and applications. Details for each report are aggregated day-to-day and most reports are captured in a rolling 14-day cycle.
 
 ## Prerequisites
 
-To access and view system-generated reports, ensure:
+To access and view predefined reports, ensure:
 
-- Your ZDX subscription level supports viewing system-generated reports. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
+- Your Digital Experience (ZDX) subscription level supports viewing predefined reports. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#digital-experience).
 - Your admin role is configured to view predefined reports using the System Generated Reports permission. To learn more, see [Adding ZDX Roles](https://help.zscaler.com/zdx/adding-zdx-roles).
 
 ## Accessing Reports
 
 To access the reports:
 
-1. Go to **Digital Experience** > **Reports** > **Predefined Reports**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Reports** > **Predefined Reports**.
 2. Select the report name or click the **View**icon to access a report.
 
-Use the search field to find a specific report. Search for any character string that might be part of the report name.
+On the Predefined Reports page, you can:
 
-The report table provides the following information:
+- Search for a specific report. Search for any character string that might be part of the report name.
+- Configure the column settings to display which fields
+- View the following report information in a table:
+  - **Name**: The name of the predefined report.
+  - **Type**: Indicates the report is predefined.
+  - **Applications**: Indicates either a particular application or all applications.
+  - **Data Source**: Specifies which data is captured (**All Cloud Path**, **All Web Probes**, **All Devices**).
+  - **Metrics**: Identifies the type of metrics reflected in the report.
+  - **Last Updated On**: Indicates the date and time when the report was revised.
 
-- **Name**: The name of the system-generated report.
-- **Type**: Indicates the report is predefined.
-- **Application**: Indicates either a particular application or all applications.
-- **Data Source**: Specifies which data is captured (**All Cloud Path**, **All Web Probes**, **All Devices**).
-- **Metrics**: Identifies the type of metrics reflected in the report.
-- **Last Updated On**: Indicates the date and time when the report was revised.
-
-[Image: View a list of predefined system-generated reports]
+[Image: View a list of predefined reports]
 
 ## Viewing Report Details
 
-View details for each of the following system-generated reports:
+View details for each of the following predefined reports:
 
 - Cloud Path: End-to-End
 - Last Mile ISP Performance
@@ -11836,13 +11064,13 @@ View details for each of the following system-generated reports:
 - Active Users by Zscaler Destination
 - Top Users with Poor ZDX Scores
 - Probe Assignments
-- User Location
+- User Location Report
 
 The Cloud Path: End-to-End report captures the average latency in the Cloud Path within a 14-day time range.
 
-Filter by **Departments**, **Zscaler Locations**, **Geolocations**, or **Applications**. You can hide the filters or reset your selection.
+Filter by **User Priority**, **Departments**, **Zscaler Locations**, **Geolocations**, or **Applications**. You can hide the filters or reset your selection.
 
-Similar to other system-generated reports, you can view a more granular time range:
+Similar to other predefined reports, you can view a more granular time range:
 
 1. Select a point in the graph. A tooltip displays the latency metrics for the selected locations.
 2. Drag your mouse from left-to-right to capture your time range. The graph automatically adjusts to show the latency within the new timeline.
@@ -11854,9 +11082,9 @@ Up to 20 device locations are displayed at a time within the legend on the right
 
 The Last Mile ISP Performance report captures ISP latency within a 14-day time range.
 
-Filter by **Departments**, **Zscaler Locations**, or **Geolocations**. You can hide the filters or reset your selection.
+Filter by **User Priority**, **Departments**, **Zscaler Locations**, or **Geolocations**. You can hide the filters or reset your selection.
 
-Similar to other system-generated reports, you can view a more granular time range:
+Similar to other predefined reports, you can view a more granular time range:
 
 1. Select a point in the graph. A tooltip displays the latency metrics for the selected ISPs.
 2. Drag your mouse from left-to-right to capture your time range. The graph automatically adjusts to show the latency within the new timeline.
@@ -11868,9 +11096,9 @@ Up to 20 ISPs are displayed at a time within the legend on the right side of the
 
 The DNS Performance report captures the average DNS latency within a 14-day time range.
 
-Filter by **Departments**, **Zscaler Locations**, **Geolocations**, or **Applications**. You can hide the filters or reset your selection.
+Filter by **User Priority**, **Departments**, **Zscaler Locations**, **Geolocations**, or **Applications**. You can hide the filters or reset your selection.
 
-Similar to other system-generated reports, you can view a more granular time range:
+Similar to other predefined reports, you can view a more granular time range:
 
 1. Select a point in the graph. A tooltip displays the latency metrics for the selected locations.
 2. Drag your mouse from left-to-right to capture your time range. The graph automatically adjusts to show the latency within the new timeline.
@@ -11882,7 +11110,7 @@ Up to 20 device locations are displayed at a time within the legend on the right
 
 The Application Performance report captures the daily distribution of ZDX Scores within a 14-day time range.
 
-Filter by **Departments**, **Zscaler Locations**, **Geolocations**, or **Applications**. You can hide the filters or reset your selection.
+Filter by **User Priority**, **Departments**, **Zscaler Locations**, **Geolocations**, or **Applications**. You can hide the filters or reset your selection.
 
 On hover, the graph shows the count and percentage of users with a corresponding ZDX Score level for the selected application. To learn more about the range of ZDX Scores, see [About the ZDX Score](https://help.zscaler.com/zdx/about-zdx-score).
 
@@ -11890,21 +11118,21 @@ On hover, the graph shows the count and percentage of users with a corresponding
 
 The ZDX Score by Application report captures the average ZDX Score per application within a 14-day time range.
 
-Filter by **Departments**, **Zscaler Locations**, or **Geolocations**. You can hide the filters or reset your selection.
+Filter by **User Priority**, **Departments**, **Zscaler Locations**, or **Geolocations**. You can hide the filters or reset your selection.
 
-Similar to other system-generated reports, you can view a more granular time range:
+Similar to other predefined reports, you can view a more granular time range:
 
 1. Select a point in the graph. A tooltip displays the ZDX Scores for all active applications selected on the right-side of the graph.
 2. Drag your mouse from left-to-right to capture your time range. The graph automatically adjusts to show the latency within the new timeline.
 3. Click **Zoom Out** to reset the graph back to the original view.
 
-Up to 20 applications are displayed at one time on the right side of the graph, based on available applications. Each application is color-coded to correspond to its trend line within the graph. A minimum of one application is always displayed. To learn more about the range of ZDX Scores, see [About the ZDX Score](https://help.zscaler.com/zdx/about-zdx-score).
+Up to 20 applications are displayed at one time on the right side of the graph, based on available applications. Each application is color-coded to correspond to its trend line within the graph. A minimum of one application is always displayed. To learn more about the range of ZDX Scores, see [Understanding the ZDX Score](https://help.zscaler.com/zdx/understanding-zdx-score).
 
 [Image: Report for ZDX Score by Application]
 
 The Wi-Fi Distribution report captures the daily distribution of ZDX Scores within a 14-day time range.
 
-Filter by **Departments**, **Zscaler Locations**, or **Geolocations**. You can hide the filters or reset your selection.
+Filter by **User Priority**, **Departments**, **Zscaler Locations**, or **Geolocations**. You can hide the filters or reset your selection.
 
 On hover, the graph shows the device count per Wi-Fi band and its percentage from the total number of user devices across your organization.
 
@@ -11912,7 +11140,7 @@ On hover, the graph shows the device count per Wi-Fi band and its percentage fro
 
 The Active Users by Zscaler Destination report captures the current distribution of active users and devices per Zscaler destination.
 
-Filter by **Departments**, **Zscaler Locations**, or **Geolocations**. You can hide the filters or reset your selection.
+Filter by **User Priority**, **Departments**, **Zscaler Locations**, or **Geolocations**. You can hide the filters or reset your selection.
 
 On hover, the graph shows the user and device counts within a 2-hour time range.
 
@@ -11924,7 +11152,7 @@ Switch views between the graph or list view. You can view up to 100 destinations
 
 The Top Users with Poor ZDX Scores report captures the top 100 users within a 14-day time range who have the lowest Poor ZDX Scores, based on the selected application.
 
-Filter by **Departments**, **Zscaler Locations**, **Geolocations** or **Applications**. You can hide the filters or reset your selection.
+Filter by **User Priority**, **Departments**, **Zscaler Locations**, **Geolocations**, or **Applications**. You can hide the filters or reset your selection.
 
 The report provides the following information:
 
@@ -11943,11 +11171,11 @@ To access Probe Assignments, ensure you have the [appropriate permission](https:
 
 The report provides the following:
 
-- Filter by **User Name**, **User Groups**, **Location Groups**, **Departments**, **Zscaler Locations**, or **Geolocations**. You can hide the filters or reset your selection.
+- Filter by **User Priority**, **User Name**, **User Groups**, **Location Groups**, **Departments**, **Zscaler Locations**, or **Geolocations**. You can hide the filters or reset your selection.
 - In the summary section, you can view:
-  - **Total Enabled Probes**: The total number of enabled probes with an active application.
+  - **Total Probes across All Users**: The total number of enabled probes with an active application.
   - **Total User**: The total number of impacted users assigned to enabled probes. You can also view the percentage of impacted users and a trend chart of total users.
-  - **Probe Usage**: The number of devices assigned to a number of enabled probes. You can click one of the sections of the bar to filter for the report. The probe ranges are **0-10**, **11-20**, **21-25**,or **>25**. The default filter is **>25**.
+  - **Device Distribution by Probe Usage**: The number of devices assigned to a number of enabled probes. You can click one of the sections of the bar to filter for the report. The probe ranges are **0-10**, **11-20**, **21-25**,or **>25**. The default filter is **>25**.
 - In the **Users** list, you can:
   - Download a CSV file of impacted users.
   - Search for an impacted user.
@@ -11963,11 +11191,11 @@ If the report query finds more than 1,000 impacted users, then the report displa
 
 [Image: View Probe Assignments report to identify number probes assigned to a user]
 
-The User Location report provides an overview of your user devices' geolocations and granular information about the user device's geolocation in Location History.
+The User Location Report provides an overview of your user devices' geolocations and granular information about the user device's geolocation in Location History.
 
 The report provides the following information:
 
-- Filter by **Geolocations**, **Zscaler Locations**, **User Groups**, **Departments**, **Location Groups**, **Last Mile ISPs**, **Operating System**, or **Users**. Click **Reset** to go back to the default filters.
+- Filter by **User Priority**, **Geolocations**, **Zscaler Locations**, **User Groups**, **Departments**, **Location Groups**, **Last Mile ISPs**, **Operating System**, or **Users**. Click **Reset** to go back to the default filters. You must select a geolocation before data is displayed on the report.
 - View the **Device Locations** map for an overview of your user devices' geolocation. You can click a geolocation to view the **Total Users** and **Total Devices**. Optionally, you can filter to that location to focus on those users and devices on the list. You can click to **Zoom In** or **Zoom Out**. Click **Reset** on the map to go back to your default view of the map.
 - Search for specific devices.
 - View a list with the following information: Click **Location History** to view the history of the location for that user. See image.
@@ -11986,13 +11214,13 @@ The report displays up to 5,000 devices. You can use the filters to reduce the a
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-process-inventory","lastmod":"2026-10-02T21:06Z","nid":"1440651"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-process-inventory","lastmod":"2026-11-25T20:06Z","nid":"1440651"} -->
 ## Viewing Process Inventory
 
 - Source: https://help.zscaler.com/zdx/viewing-process-inventory
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Inventory > Viewing Process Inventory
-- Last modified: 2026-10-02T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Inventory > Viewing Process Inventory
+- Last modified: 2026-11-25T20:06Z
 - Summary: Information about viewing process statistics for a user's device.
 
 Process Inventory allows you to monitor processes that might be impacting the behavior of your users' devices. Process calculations are updated in one-minute rolling intervals, and the top processes are displayed every five minutes.
@@ -12007,7 +11235,7 @@ To view the processes, ensure:
 
 ## Viewing the Process Overview
 
-To access the Process Overview page, go to **Digital Experience** > **Process**> **Process Overview**. Use the time range filter and page filters to help narrow the scope of CPU incidents based on your CPU usage threshold setting:
+To access the Process Overview page, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Devices**> **Process Overview**. Use the time range filter and page filters to help narrow the scope of CPU incidents based on your CPU usage threshold setting:
 
 - **Device Vendors**: The names of supported device vendors.
 - **Departments**: The names of your organization's departments.
@@ -12036,7 +11264,7 @@ To view details about a specific process:
 
 ## Viewing Process Inventory
 
-To access the Process Inventory page, go to **Digital Experience** > **Process**> **Process Inventory**. Use the time range filter and page filters to help narrow your scope for the top processes based on your threshold setting to trigger CPU incidents. The page provides a current snapshot of CPU usage that has exceeded the threshold on user devices. The table on the Process Inventory page provides the following information:
+To access the Process Inventory page, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Devices**> **Process Inventory**. Use the time range filter and page filters to help narrow your scope for the top processes based on your threshold setting to trigger CPU incidents. The page provides a current snapshot of CPU usage that has exceeded the threshold on user devices. The table on the Process Inventory page provides the following information:
 
 1. **Name**: The name of the process.
 2. **Devices**: The number of devices impacted.
@@ -12084,37 +11312,49 @@ Click **Device Performance** to view Device Health metrics for the selected devi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-quarterly-business-review-reports","lastmod":"2024-03-17T07:06Z","nid":"1458626"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-quarterly-business-review-reports","lastmod":"2026-12-21T08:52Z","nid":"1458626"} -->
 ## Viewing Quarterly Business Review Reports
 
 - Source: https://help.zscaler.com/zdx/viewing-quarterly-business-review-reports
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Viewing Quarterly Business Review Reports
-- Last modified: 2024-03-17T07:06Z
-- Summary: Descriptions of individual sections within a ZDX Quarterly Business Review report.
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Viewing Quarterly Business Review Reports
+- Last modified: 2026-12-21T08:52Z
+- Summary: Descriptions of individual sections within a ZDX Quarterly Business Review (QBR) report.
 
-html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"
+Quarterly Business Review (QBR) reports provide extensive insight into emerging traffic trends and the types of threats that Zscaler is blocking to protect the network. The QBR reports for Digital Experience (ZDX) are available for download for ZDX admins of all subscription levels and if the admin has the appropriate [role permission to view QBRs](https://help.zscaler.com/zdx/adding-zdx-roles).
 
-Quarterly Business Review (QBR) reports are available for download to ZDX users of all subscription levels. The reports can help provide insight into emerging traffic trends and the types of threats that Zscaler is blocking to protect your network. You can access the reports from the **Analytics**icon in the left-side navigation of the ZDX Admin Portal. To learn more, see [Downloading Quarterly Business Review Reports](https://help.zscaler.com/zdx/downloading-quarterly-business-review-reports).
+A new QBR report is generated on the first weekend of every month, and each report is securely stored as a PowerPoint file in the Zscaler cloud.
 
 You must have a minimum of 100 active devices for 30 days to generate and view QBR reports.
 
-## Viewing the QBR Reports
+To access QBR reports:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics**> **Reports**> **QBR Reports**.
+2. For the **Product** filter, select **Zscaler Digital Experience**.
+
+Use the search field if you're unable to find a report. Search for any character string that might be part of the report name or time period.
+
+[Image: QBR Reports Page]
+
+## Viewing a ZDX QBR Report
+
+Download a QBR report as PowerPoint or Google Slides to save as a local backup and have more control over how you organize and share the QBR report. On the **QBR Reports** page, click the **Download**icon () to download a specific report for a time period.
 
 Each report provides the following information:
 
 - Quarterly Snapshot
 - Where Are Your End Users
 - Incidents Overview
-- Network Incidents Overview
+- Network Incident Overview
 - Top ISPs by Users
-- Application Incident Overview
-- End-to-End ZDX Score
-- Average DNS Resolution Time
-- Average Latency from Source Network
+- Applications Incident Overview
+- End-to-End Application Experience (ZDX Score)
+- Average DNS Resolution Time by Geolocations (ms)
+- Average Latency from Source Network to Zscaler
 - Alerts Overview
 - Wi-Fi Analysis
 - Device Analysis
+- Application Analytics
 - License Comparison
 
 Shows a quarterly snapshot of your Application ZDX Score, Network Average Latency, and Users Monitored. To determine the score for an application, Zscaler identifies all the users that accessed the application for the calendar quarter, and then finds the lowest value each user experienced for the application. The average value is used to determine the application's ZDX Score for the quarterly snapshot.
@@ -12141,18 +11381,20 @@ Shows device counts for the quarter that reflect Wi-Fi connectivity versus wired
 
 Shows monthly device counts per operating systems, event names, and models across the organization.
 
+Shows an application's analytics based on ZDX Scores, active users and devices, egress ISP, triggered alerts, and average DNS latency. The application is selected if it is a top 3 application based on the number of probes.
+
 Shows a matrix that delineates ZDX feature support for Standard, M365, Advanced, and Advanced Plus subscriptions.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-self-service-user-notifications","lastmod":"2023-10-19T09:00Z","nid":"1463121"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-self-service-user-notifications","lastmod":"2026-11-03T20:06Z","nid":"1463121"} -->
 ## Viewing Self Service User Notifications
 
 - Source: https://help.zscaler.com/zdx/viewing-self-service-user-notifications
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Users > Viewing Self Service User Notifications
-- Last modified: 2023-10-19T09:00Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Viewing Self Service User Notifications
+- Last modified: 2026-11-03T20:06Z
 - Summary: Information about user notifications displayed for ZDX Self Service.
 
 This article consolidates the Digital Experience (ZDX) Self Service user notifications that can help identify the root cause of device and network issues, allowing users to investigate potential solutions without the need to contact customer support. Each notification contains a brief description, diagnosis, and recommendation for issues that have been detected and might need attention.
@@ -12173,16 +11415,14 @@ To learn more about configuring the notifications for users, see [Configuring Se
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-software-inventory","lastmod":"2026-10-02T21:06Z","nid":"1391206"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-software-inventory","lastmod":"2026-11-24T15:07Z","nid":"1391206"} -->
 ## Viewing Software Inventory
 
 - Source: https://help.zscaler.com/zdx/viewing-software-inventory
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Inventory > Viewing Software Inventory
-- Last modified: 2026-10-02T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Inventory > Viewing Software Inventory
+- Last modified: 2026-11-24T15:07Z
 - Summary: Information about viewing the history of software versions and updates for a user's device.
-
-[Watch a video about Viewing Software Inventory in ZDX.](https://fast.wistia.net/embed/iframe/yrkhm4ia2y)
 
 Software Inventory allows you to view current and historical information about software versions and updates on your users' devices.
 
@@ -12198,10 +11438,7 @@ Availability of Software Inventory data might take up to one day after Data Coll
 
 ## Viewing the Software Overview
 
-You can access the Software Inventory page by doing either of the following:
-
-- Go to **Digital Experience** > **Software**> **Software Overview**. Use the filters to help you find specific software or applications, and select the associated color-coded tile.
-- Go to **Digital Experience** > **Software**> **Software Inventory**. Use the filters to help you find specific software or applications listed within the table.
+To access the Software Overview page, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Devices**> **Software Overview**. Use the filters to help you find specific software or applications, and select the associated color-coded tile.
 
 Use the filters on the Software Overview page to narrow your scope of inventory information:
 
@@ -12212,7 +11449,7 @@ Use the filters on the Software Overview page to narrow your scope of inventory 
 
 View the current count for installed software, vendors, users, and devices from the day Software Inventory was enabled until the start of the UTC day. The percentage in each card indicates how the count has increased or decreased over the past 24 hours.
 
-[Image: Software Inventory Overview]
+[Image: Software Overview Widgets]
 
 ### Select the Software or Application
 
@@ -12230,7 +11467,17 @@ To view details about a specific application or software:
 
 ## Viewing Software Inventory
 
-The Software Inventory page provides a snapshot of your users' installed applications and software. Use the filters at the top of the page to narrow your search for a specific application or software. The table on the Software Inventory page provides the following information:
+To access the Software Overview page, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience** > **Devices**> **Software Inventory**. The Software Inventory page provides a snapshot of your users' installed applications and software. You can filter the table by **Software App Groups**, **Vendors**, **Zscaler Locations**, **Geolocations**, **OS**, and **End of Life**.
+
+View the current count for installed software, vendors, users, and the end of life distribution from the day Software Inventory was enabled until the start of the UTC day. The percentage in each widget indicates how the count has increased or decreased over the past 24 hours.
+
+[Image: Software Inventory Widgets]
+
+You can hover over a bar to view the software count for each year or status. Clicking a bar updates the **End of Life** filter and refreshes the table to show software versions that match the selected value.
+
+[Image: End of Life (Year) Distribution widget]
+
+The table on the Software Inventory page provides the following information:
 
 - **Name**: The software or application version name.
 - **Version:**The numbered version of the software or application.
@@ -12303,13 +11550,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/viewing-software-patch-inventory","lastmod":"2026-10-02T21:06Z","nid":"1471776"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/viewing-software-patch-inventory","lastmod":"2026-11-03T20:06Z","nid":"1471776"} -->
 ## Viewing Software Patch Inventory
 
 - Source: https://help.zscaler.com/zdx/viewing-software-patch-inventory
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Inventory > Viewing Software Patch Inventory
-- Last modified: 2026-10-02T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Inventory > Viewing Software Patch Inventory
+- Last modified: 2026-11-03T20:06Z
 - Summary: Information about the distribution of software patches installed on user devices.
 
 Software Patch Inventory allows you to monitor the current distribution of software patches on user devices across your organization. Each patch is associated with a user and device, and identified as either a software or security patch update, as applicable.
@@ -12325,7 +11572,7 @@ To view software patches, first ensure:
 
 ## Viewing Software Patch Inventory
 
-To access current software patches, go to **Digital Experience > Software**> **Software Patches**. The page consolidates the distribution of all software patches with their associated devices.
+To access current software patches, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience > Software**> **Software Patches**. The page consolidates the distribution of all software patches with their associated devices.
 
 Use the page filters to help narrow the scope of patches, based on Zscaler location and geolocation. View the numerical counts for software patches and devices:
 
@@ -12376,27 +11623,27 @@ The details page for a specific user provides the following software patch infor
 ## Visualizing User Connectivity with Zscaler Digital Experience
 
 - Source: https://help.zscaler.com/zdx/visualizing-user-connectivity-zscaler-digital-experience
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Reference Architecture > Visualizing User Connectivity with Zscaler Digital Experience
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Reference Architecture > Visualizing User Connectivity with Zscaler Digital Experience
 - Last modified: 2025-06-07T07:06Z
-- Summary: The Visualizing User Connectivity with Zscaler Digital Experience (ZDX) reference architecture guide steers you through the architecture process, and provides technical deep dives into specific platform functionality and integrations.
+- Summary: The Visualizing User Connectivity with Digital Experience (ZDX) reference architecture guide steers you through the architecture process, and provides technical deep dives into specific platform functionality and integrations.
 
 The Zscaler Reference Architecture series delivers best practices based on real-world deployments. The recommendations in this series were developed by Zscaler's transformation experts from across the company. This guide will steer you through the architecture process and provide technical deep dives into specific platform functionality and integrations. The Zscaler Reference Architecture series is designed to be modular, so this guide will show you how to configure a different aspect of the platform in order to allow you meet your specific policy goals.
 
-Zscaler Digital Experience (ZDX) provides visibility into the experience for your end user. ZDX delivers Digital Experience Monitoring (DEM) via Zscaler Client Connector, a small agent that probes the device itself. Zscaler Client Connector sends probes to cloud applications you define and performs network health checks from your client devices. ZDX also proactively alerts you to problems that are occurring.
+Digital Experience (ZDX) provides visibility into the experience for your end user. ZDX delivers Digital Experience Monitoring (DEM) via Zscaler Client Connector, a small agent that probes the device itself. Zscaler Client Connector sends probes to cloud applications you define and performs network health checks from your client devices. ZDX also proactively alerts you to problems that are occurring.
 
 [Visualizing User Connectivity with Zscaler Digital Experience: Reference Architecture Guide](https://help.zscaler.com/downloads/zdx/reference-architecture/visualizing-user-connectivity-zscaler-digital-experience/visualizing-user-connectivity-with-zscaler-digital-experience.pdf) [Download PDF](https://help.zscaler.com/downloads/zdx/reference-architecture/visualizing-user-connectivity-zscaler-digital-experience/visualizing-user-connectivity-with-zscaler-digital-experience.pdf)
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/web-probe-errors","lastmod":"2026-05-06T21:06Z","nid":"1368676"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/web-probe-errors","lastmod":"2026-11-03T20:06Z","nid":"1368676"} -->
 ## Web Probe Errors
 
 - Source: https://help.zscaler.com/zdx/web-probe-errors
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Users > Web Probe Errors
-- Last modified: 2026-05-06T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Users > Web Probe Errors
+- Last modified: 2026-11-03T20:06Z
 - Summary: Information on Web probe error messages as seen in the User details.
 
 At times, you might see error icons in the Web probe Metrics section of the User details. When you click the icon, you see related metrics information.
@@ -12443,13 +11690,13 @@ The following table provides a list of possible error messages and a description
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/zdx-integration-servicenow","lastmod":"2026-10-02T17:02Z","nid":"1461996"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/zdx-integration-servicenow","lastmod":"2026-10-16T21:06Z","nid":"1461996"} -->
 ## ZDX Integration on ServiceNow
 
 - Source: https://help.zscaler.com/zdx/zdx-integration-servicenow
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > ServiceNow Configuration Guides > ZDX Integration on ServiceNow
-- Last modified: 2026-10-02T17:02Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Alerts > Webhook Configuration Guides for Supported Platforms > ServiceNow Configuration Guides > ZDX Integration on ServiceNow
+- Last modified: 2026-10-16T21:06Z
 - Summary: To provide configuration steps for Digital Experience (ZDX) integration with ServiceNow.
 
 With your Incident Management service user role and webhook configured, you can integrate ServiceNow with Digital Experience (ZDX) to:
@@ -12647,16 +11894,134 @@ Configuring user domain settings does not manipulate the existing data in the Se
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/zdx-module-processes-allowlist","lastmod":"2026-10-01T07:06Z","nid":"1541220"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/zdx-metrics","lastmod":"2026-12-23T06:06Z","nid":"1546817"} -->
+## ZDX Metrics
+
+- Source: https://help.zscaler.com/zdx/zdx-metrics
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > ZDX Metrics
+- Last modified: 2026-12-23T06:06Z
+- Summary: A list of Digital Experience (ZDX) metrics.
+
+Digital Experience (ZDX) collects or calculates the following metrics to monitor applications, devices, and users to compile analytical views.
+
+- Call Quality
+- Device
+- Network Interface
+- Telemetry
+
+## Call Quality
+
+ZDX collects the following Call Quality metrics for Inbound and Outbound:
+
+| Metric | Windows | macOS | iOS |
+| --- | --- | --- | --- |
+| Audio Mean Opinion Score (MOS) | Yes | Yes | Yes |
+| Audio Latency | Yes | Yes | Yes |
+| Audio Jitter | Yes | Yes | Yes |
+| Audio Average Loss | Yes | Yes | Yes |
+| Audio Max Loss | Yes | Yes | Yes |
+| Video Latency | Yes | Yes | Yes |
+| Video Jitter | Yes | Yes | Yes |
+| Video Average Loss | Yes | Yes | Yes |
+| Video Max Loss | Yes | Yes | Yes |
+| Sharing Quality Latency | Yes | Yes | Yes |
+| Sharing Quality Jitter | Yes | Yes | Yes |
+| Sharing Quality Average Loss | Yes | Yes | Yes |
+| Sharing Quality Max Loss | Yes | Yes | Yes |
+
+## Device
+
+ZDX collects the following device metrics for device details:
+
+| Metric | Windows | macOS | iOS |
+| --- | --- | --- | --- |
+| Battery Level | Yes | Yes | Yes |
+| Network for Inbound and Outbound | Yes | Yes | Yes |
+| Device Health | Yes | Yes | No |
+| Device Name | Yes | Yes | Yes |
+| Disk Disk Usage; Disk Size; Disk Model; Disk Type | Yes | Yes | Yes |
+| CPU CPU Manufacturer; CPU Model; CPU Speed in GHz; CPU Usage | Yes | Yes | Yes |
+| Memory Memory Usage; Total Installed Memory; Total Memory | Yes | Yes | Yes |
+| GPU | Yes | Yes | Yes |
+| Hardware Hardware Model; Hardware Manufacturer; Hardware Type; Hardware Serial Number; Hardware Profile | Yes | Yes | Yes |
+| Hostname | Yes | Yes | Yes |
+| Logical Processors | Yes | Yes | Yes |
+| Number of Cores | Yes | Yes | Yes |
+| Usage Profile | Yes | Yes | No |
+| Usage Assessment | Yes | Yes | No |
+| Zscaler Client Connector Tunnel Type | Yes | Yes | Yes |
+| Zscaler States: Internet & SaaS (ZIA); Private Access (ZPA) State | Yes | Yes | Yes |
+| DNS DNS Suffix; DNS Servers (IPv4); DNS Servers (IPv6) | Yes | Yes | Yes |
+| Gateway Gateway (IPv4); Gateway (IPv6) | Yes | Yes | Yes |
+| Public IP; Private IPIPv4; IPv6 | Yes | Yes | Yes |
+| OS OS Build; OS Installation Type; OS Name; OS Version | Yes | Yes | Yes |
+| Netbios Name | Yes | Yes | Yes |
+| Current Logged-in User | Yes | Yes | Yes |
+| Zscaler Client Connector Version | Yes | Yes | Yes |
+| ZDX Module Version | Yes | Yes | Yes |
+| System States Start Time; Wake Time; Standby Time; Modern Standby Time | Yes | Yes | Yes |
+| Patch Patch Name; Patch Type; Patch Install Date; OS Distribution | Yes | No | No |
+| Software Software Groups; End of Life; End of Support; Version History; Install Location; Install Source; Language; Publisher; Install Date; Installation Date; Uninstallation Date | Yes | Yes | No |
+| Device Vendor | Yes | Yes | No |
+| Window Tile | Yes | No | No |
+| Binary Path | Yes | No | No |
+| Process Process ID of Program; Process Name; Process Path; Process CPU Usage; Process Memory Usage; Disk Read and Write; Focus Start Time; Focus End Time; Network Upload and Download | Yes | Yes | No |
+| Policy Version; Version Timestamp | Yes | Yes | Yes |
+
+## Network Interface
+
+ZDX collects the following network interface metrics:
+
+| Metric | Windows | macOS | iOS |
+| --- | --- | --- | --- |
+| Access Point (AP) | Yes | Yes | Yes |
+| Basic Service Set Identifier (BSSID) | Yes | Yes | Yes |
+| GUID | Yes | Yes | Yes |
+| MAC Address | Yes | Yes | iOS Restricted |
+| Wi-Fi Adapter; Jitter; Latency; Signal Strength; SSID; Wi-Fi Band Distribution; Wi-Fi Performance; Wi-Fi Retransmission Rate | Yes | Yes | Yes, except for: Wi-Fi Band Distribution: No; Wi-Fi Performance: iOS Restricted; Wi-Fi Retransmission Rate: No |
+| Network Type | Yes | Yes | Yes |
+| Network Interface Status | Yes | Yes | Yes |
+| IPv4 | Yes | Yes | Yes |
+| IPv6 | Yes | Yes | Yes |
+| DNS DNS Suffix; DNS Servers (IPv4); DNS Servers (IPv6) | Yes | Yes | Yes |
+| Gateway Gateway (IPv4); Gateway (IPv6) | Yes | Yes | Yes |
+
+## Telemetry
+
+ZDX measures and calculates the following telemetry metrics:
+
+| Metric | Windows | macOS | iOS |
+| --- | --- | --- | --- |
+| ZDX Score | Yes | Yes | Yes |
+| Page Fetch Time | Yes | Yes | Yes |
+| Time to First Byte (TTFB) | Yes | Yes | Yes |
+| DNS Resolve Time | Yes | Yes | Yes |
+| Availability | Yes | Yes | Yes |
+| Cloud Path | Yes | Yes | Yes |
+| Device Events | Yes | Yes | Yes |
+| Departments | Yes | Yes | Yes |
+| Geolocations | Yes | Yes | Yes |
+| Zscaler Locations | Yes | Yes | Yes |
+| Number of Devices | Yes | No | No |
+| CPU Incidents | Yes | Yes | Yes |
+| Username | Yes | Yes | Yes |
+| Average Memory Usage | Yes | Yes | Yes |
+| Real User Monitoring (RUM) Metrics Page Views; Page Load Time; Route Changes; Browsers; Browsers Distribution; Load Time Trends; RUM Score; Core Web Vitals:First Contentful Paint; Total Blocking Time; Total Long Tasks: Longest Long Task Duration; Total Long Task Duration; Users by Largest Contentful Paint (LCP); Users by Interaction to Next Paint (INP); Users by Cumulative Layout Shift (CLS); XMLHttpRequests (XHR):Resource Path; XHR Requests; Resource Duration; Resource Size; Application Page ErrorsJavaScript Errors; Network Errors | Yes | No | No |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zdx/zdx-module-processes-allowlist","lastmod":"2026-12-05T06:06Z","nid":"1541220"} -->
 ## ZDX Module Processes to Allowlist
 
 - Source: https://help.zscaler.com/zdx/zdx-module-processes-allowlist
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Getting Started > ZDX Module Processes to Allowlist
-- Last modified: 2026-10-01T07:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Getting Started > ZDX Module Processes to Allowlist
+- Last modified: 2026-12-05T06:06Z
 - Summary: Information on binaries and processes that the users' devices should allowlist for ZDX Module.
 
-Zscaler recommends that your users' devices have rules that allow the binaries and processes for ZDX Module. These are important prerequisites to allow ZDX Module to run specific ZDX features.
+Zscaler recommends that your users' devices have rules that allow the binaries and processes for Digital Experience (ZDX) Module. These are important prerequisites to allow ZDX Module to run specific ZDX features.
 
 For some endpoint protection products like antivirus and personal firewalls, you might need to update additional allowlists for full functionality.
 
@@ -12679,6 +12044,8 @@ If your organization uses Group Policy Object (GPO) to push policies on both Win
 - Windows: 64-bit version
 
 `%ProgramFiles(x86)%` and `%ProgramFiles%` are environmental variables that represent the drive where the Windows program files are located. Typically, program files are located on the C drive. However, there are exceptions. For example, on Amazon WorkSpaces, program files are on the D drive.
+
+To continue using the latest features, Zscaler recommends migrating Windows 32-bit devices to Windows 64-bit. For help migrating to Windows 64-bit, refer to [Microsoft's 32-bit and 64-bit Windows: Frequently asked questions](https://support.microsoft.com/en-us/windows/32-bit-and-64-bit-windows-frequently-asked-questions-c6ca9541-8dce-4d48-0415-94a3faa2e13d).
 
 Allowlist the file or file path of the following:
 
@@ -12716,13 +12083,13 @@ The following list describes what each process is used for:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/zoom-call-quality-zdx-integration-requirements","lastmod":"2026-09-24T13:35Z","nid":"1389081"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/zoom-call-quality-zdx-integration-requirements","lastmod":"2026-11-25T20:06Z","nid":"1389081"} -->
 ## Zoom Call Quality for ZDX Integration Requirements
 
 - Source: https://help.zscaler.com/zdx/zoom-call-quality-zdx-integration-requirements
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Analytics > Applications > Zoom Call Quality for ZDX Integration Requirements
-- Last modified: 2026-09-24T13:35Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Dashboard & Analytics > Applications > Zoom Call Quality for ZDX Integration Requirements
+- Last modified: 2026-11-25T20:06Z
 - Summary: Integration requirements for Zoom Call Quality.
 
 Review the following Zoom application requirements before configuring and using Zoom Call Quality for Digital Experience (ZDX). You must already have a ZDX subscription and ZDX admin access.
@@ -12761,8 +12128,8 @@ To learn more, see [Understanding Zoom Call Quality for ZDX](https://help.zscale
 
 To remove Zoom Call Quality for ZDX from the Zscaler Admin Console:
 
-1. Go to **Configuration**>**Applications**.
-2. Click **Delete** to remove the tenant for Zoom Call Quality.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Digital Experience**>**Settings & Configurations**> **Probes** > **Unified Communication Collection** > **Zoom Call Quality**.
+2. Under the **Actions**column, click the **Kebab**icon (3 vertical dots), and then click **Remove from Collection**.
 
 ## Removing Zoom Call Quality from the Zoom App Marketplace
 
@@ -12776,13 +12143,13 @@ To remove Zoom Call Quality for ZDX from the Zoom App Marketplace:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zdx/zscaler-managed-probe-errors","lastmod":"2026-06-25T21:06Z","nid":"1506091"} -->
+<!-- ZS-ARTICLE {"url":"/zdx/zscaler-managed-probe-errors","lastmod":"2026-11-04T20:06Z","nid":"1506091"} -->
 ## Zscaler Managed Probe Errors
 
 - Source: https://help.zscaler.com/zdx/zscaler-managed-probe-errors
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Configuration > Probes > Zscaler Managed Probe Errors
-- Last modified: 2026-06-25T21:06Z
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Configuration > Probes > Zscaler Managed Probe Errors
+- Last modified: 2026-11-04T20:06Z
 - Summary: Information on Zscaler Managed probe error messages seen.
 
 At times, you might see errors for the Zscaler Managed probes. The types of errors seen are based on the type of probe:
@@ -12867,8 +12234,8 @@ The following table provides a list of possible Cloud Path probe error messages,
 ## Zscaler Service Continuity Customer Notification Protocol
 
 - Source: https://help.zscaler.com/zdx/zscaler-service-continuity-customer-notification-protocol
-- Product: Digital Experience Monitoring (ZDX)
-- Path: Digital Experience Monitoring (ZDX) Help > Zscaler Service Continuity Customer Notification Protocol
+- Product: Digital Experience (ZDX)
+- Path: Digital Experience (ZDX) Help > Zscaler Service Continuity Customer Notification Protocol
 - Last modified: 2026-03-27T17:36Z
 - Summary: Information about the Service Continuity Customer Notification Protocol for Zscaler Digital Experience (ZDX).
 

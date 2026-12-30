@@ -1,10 +1,1092 @@
 # Zscaler Zenith Community — ZCC — Zscaler Client Connector (part 3)
 
 Source: https://community.zscaler.com
-Generated: 2026-10-05 10:48 UTC
+Generated: 2026-12-28 12:16 UTC
 Posts in this file: 278
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evn1HCAQ/device-cleanup-suggestions-recommendations","lastmod":"2025-08-22T07:27:35.000Z","id":"0D54u00009evn1HCAQ"} -->
+## Device Cleanup Suggestions / Recommendations
+
+- Source: https://community.zscaler.com/s/question/0D54u00009evn1HCAQ/device-cleanup-suggestions-recommendations
+- Type: Q&A
+- Last activity: 2025-08-22T07:27:35.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+illadelph
+
+(Customer) to
+
+sfdc
+
+(Employee): asked a question.
+
+September 23, 2019 at 6:30 PM
+
+Device Cleanup Suggestions / Recommendations
+
+Hi, I’m struggling with agent cleanup. Is there a feature request already for auto device cleanup after it’s been aging off? Many of our users get new laptops, and their old ones don’t get removed from the console. From what I see, the only cleanup is when a user enrolls 16 or more devices.
+
+Another suggestion for features, in the Enrolled Devices page, can we have the ability to sort by the columns. I’d like to at least sort by user ID so I can see how all the users with 2 or more devices.
+
+Client Connector
+
+11 answers
+
+726 views
+
+BluEng01
+
+G-Man8
+
+, and
+
+2 others
+
+like this.
+
+menewol
+
+(Customer)
+
+5 years ago
+
+one further issue i found with not being able to remove duplication machines properly is the following:
+
+When updating the zApp via Zscaler Client Connector Portal via a policy that pins to a certain version, all the clients automatically update within the following days/weeks of setting, or changing, the policy. all good so far, because the problem only starts now: days/weeks after changing the policy for the zApp to update to a newer version i still see around 600 machines (in a ~5k machines environment) on that old version.
+
+even though one can kind of query for these machines, for us the numbers did not align - indicating a couple duplicated, non-removed machines
+
+menewol
+
+(Customer)
+
+Edited by sfdc July 6, 2023 at 12:08 PM
+
+are there any further updates on this yet? Regarding the duplicate-devices: If you are certain this is a duplicate why even show it to the user at all? If not showing the device is no option then i suggest using a “disabled/read-only? entry style to let the user know this is one of the devices not to be messed with.
+
+after 1.3 yrs of waiting for this feature,
+
+@illadelph
+
+is rly looking forward to having his duplicate machines finally cleared - i guess.
+
+I like this feature request!
+
+Raj90909
+
+(Customer)
+
+6 years ago
+
+What suggestions do you have to manage duplicate systems that show up in Enrolled Devices? It skews the Device Snapshot numbers and the only way to view this information is to export to CSV and filter/sort by hostname. If multiple users log into the same system, it get registered multiple times so you end up with different versions of ZCC. It’s quite frustrating to get an accurate count, especially when the client is upgraded to a newer version.
+
+brad
+
+(Customer)
+
+6 years ago
+
+Has there been any update to this? I’d love to be able to filter a list and remove all that have not communicated in 90-120 days… Right now you have to click into each on and find the last check-in date and then remove. Or export a CSV and sort by “Keep Alive Timestamp?, then reference the list while searching the web admin. … this does not scale very well.
+
+dcreedy
+
+(Employee)
+
+Edited by sfdc July 6, 2023 at 12:16 PM
+
+Thomas:
+
+Typically users have just 1, max. 3 devices in parallel; even with 8 (lowest possible value) old cruft piles up (and confuses mgmt. because the number of devices is so high, even higher than the number of employees)
+
+Hi Thomas,
+
+The first point would be covered by the generic improvements to the devices list. This would essentially become a fully sortable/searchable/customizable table.
+
+The second point around the devices limit, I’ve just filed this. You can reference ER-6820 in future if you want to ask for a status on this.
+
+Cheers
+
+David
+
+1 like
+
+Thomas Scharl
+
+(Customer)
+
+7 years ago
+
+Hi David,
+
+how about the feature to
+
+show more/other columns in the list view (machine owner, onetime password, machine/policy name, last seen, etc.)
+
+option to set the device limit to lower value than 8. Typically users have just 1, max. 3 devices in parallel; even with 8 (lowest possible value) old cruft piles up (and confuses mgmt. because the number of devices is so high, even higher than the number of employees)
+
+Thanks/BR
+
+1 like
+
+dcreedy
+
+(Employee)
+
+7 years ago
+
+Hi all,
+
+Thanks for the feedback. There’s a few different enhancements we are talking about here, I believe these have all been filed, I think I can summarize them here:
+
+The ability to properly search and sort the enrolled devices page
+
+The ability to bulk force remove devices
+
+The ability to flag devices for removal that haven’t been seen in a certain time frame.
+
+Any I’ve missed there?
+
+Also, we do currently have the device threshold option for cleanup. You could set this to something like “10?, and that would mean when a user enrolls the 11th device under their username, the oldest device (checked-in the longest time ago) is automatically removed. Just an FYI in case you hadn’t seen this.
+
+Regards
+
+David
+
+1 like
+
+rudkowski
+
+(Customer)
+
+7 years ago
+
+Is there an enhancement request for this feature yet?
+
+GregL
+
+(Partner)
+
+7 years ago
+
+Agreed! Zscaler needs to improve ZAPP Portal to allow easier device/user administration. I need to be able to easily force remove devices with outdated status, older ZAPP versions, inactive users, etc…
+
+Gordon Wright
+
+(Customer)
+
+7 years ago
+
+I would like this option as well. We have just migrated a large number of user from windows 7 to windows 10 and all the older machines remain.
+
+You can export the data and use something like Excel or PowerBI to view the data which gives you many more query options.
+
+More answers
+
+10 of 11
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+2,895
+
+2895 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,386
+
+1386 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+704
+
+704 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+3,595
+
+3595 Views
+
+0 Likes
+
+2 Comments
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Device Cleanup Suggestions / Recommendations
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evn1ICAQ/zapp-and-10064","lastmod":"2023-07-06T13:14:45.000Z","id":"0D54u00009evn1ICAQ"} -->
+## Zapp and 100.64
+
+- Source: https://community.zscaler.com/s/question/0D54u00009evn1ICAQ/zapp-and-10064
+- Type: Q&A
+- Last activity: 2023-07-06T13:14:45.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+Lmay
+
+(Customer) to
+
+sfdc
+
+(Employee): asked a question.
+
+September 23, 2019 at 6:01 AM
+
+Zapp and 100.64
+
+Hello All,
+
+When local networks consist of 100.64.0.0/22, tunnel mode seem to work fine, however once connecting to a split tunnel VPN, the app fails to connect, probably due to the static route to this network being added and pointing to the virtual adapter representing the VPN connection.
+
+Any solution for this scenario? Aside for switching to local proxy…
+
+Thanks!
+
+Client Connector
+
+3 answers
+
+687 views
+
+mharris30
+
+(Employee)
+
+7 years ago
+
+Sounds like switching to local proxy is the only option if 10.64.0.0/22 is going to be shared between the two networks.
+
+Lmay
+
+(Customer)
+
+Edited by sfdc July 6, 2023 at 12:17 PM
+
+It’s a given fact
+
+Now we need to work with it to integrate with Zapp…
+
+Gordon Wright
+
+(Customer)
+
+7 years ago
+
+I’m pretty sure you shouldn’t be using 100.64.0.0/22 for your local client network. This is reserved for special use by telecoms providers.
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+2,886
+
+2886 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,379
+
+1379 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+704
+
+704 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+3,575
+
+3575 Views
+
+0 Likes
+
+1 Comment
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Zapp and 100.64
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evn1MCAQ/zapp-and-ios-13","lastmod":"2023-05-31T08:51:51.000Z","id":"0D54u00009evn1MCAQ"} -->
+## ZAPP and iOS 13
+
+- Source: https://community.zscaler.com/s/question/0D54u00009evn1MCAQ/zapp-and-ios-13
+- Type: Q&A
+- Last activity: 2023-05-31T08:51:51.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+buchmeier_avantec.ch
+
+(Partner) to
+
+sfdc
+
+(Employee): asked a question.
+
+September 17, 2019 at 3:25 PM
+
+ZAPP and iOS 13
+
+What’s the current state of ZAPP and iOS 13?
+
+Client Connector
+
+2 answers
+
+292 views
+
+JeremyM
+
+(Customer)
+
+7 years ago
+
+Hi David,
+
+In iOS 13 setting up a new device we are seeing issues with strict enforcement. The whitelisting rules that have been set for months do not appear to be honored now. We are investigating more, but wanted to see if this is an open item from other customers.
+
+Thanks,
+
+Jeremy
+
+dcreedy
+
+(Employee)
+
+7 years ago
+
+Hi Martina,
+
+As always we aim for day-zero support of new OS updates. iOS 13 is a supported release.
+
+Our testing throughout the betas with iOS 13 did not show any issues, and our latest round of longevity testing (battery usage, etc) is nearing completion.
+
+Have you experienced any issues with iOS 13?
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+2,896
+
+2896 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,386
+
+1386 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+706
+
+706 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+3,616
+
+3616 Views
+
+0 Likes
+
+2 Comments
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+ZAPP and iOS 13
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u00009evn1cCAA/zapp-policy-on-device-level","lastmod":"2023-05-31T08:51:54.000Z","id":"0D54u00009evn1cCAA"} -->
+## ZApp Policy on Device Level
+
+- Source: https://community.zscaler.com/s/question/0D54u00009evn1cCAA/zapp-policy-on-device-level
+- Type: Q&A
+- Last activity: 2023-05-31T08:51:54.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+Omar
+
+(Customer) to
+
+sfdc
+
+(Employee): asked a question.
+
+September 16, 2019 at 9:04 PM
+
+ZApp Policy on Device Level
+
+Hi All,
+
+Is there a way to have a policy for Zapp on a device level instead of a user level. We have users using both there Work and Personnel devices, where we want to enforce ZIA on the Work PC but allow the user to turn it off on their personnel PC.
+
+Take into account they are using the same user account for both devices.
+
+Client Connector
+
+3 answers
+
+396 views
+
+Manoj07
+
+(Partner)
+
+5 years ago
+
+Is Device based Policies available now?
+
+I want to Restrict Users with Particular Device should only access via Zscaler.
+
+Can you Please share some inputs!!
+
+Regards
+
+Manoj P
+
+Omar
+
+(Customer)
+
+7 years ago
+
+Thank You David.
+
+For now we found a workaround. Will enforce PAC file to all company remote devices, personnel devices will use the Zapp with the option to disable it.
+
+This way Remote Work PCs all always protected and personnel PC have the option to disable Zscaler for personnel use.
+
+dcreedy
+
+(Employee)
+
+7 years ago
+
+Hi Omar,
+
+This isn’t possible today no. Policies are applied at the user level.
+
+I will check if there is an ER filed for this already and if not, I will raise one for you!
+
+Regards
+
+David
+
+1 like
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+2,888
+
+2888 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,379
+
+1379 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+704
+
+704 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+3,575
+
+3575 Views
+
+0 Likes
+
+1 Comment
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+ZApp Policy on Device Level
+<!-- /ZS-POST -->
 
 ---
 
@@ -51559,25 +52641,29 @@ Deploying ZCC with strict enforcement to Mac OS using workspace one
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AM63bOCQR/how-to-dns-filtering-to-block-domains-with-zccztunnel-20","lastmod":"2024-03-08T05:26:32.000Z","id":"0D54u0000AM63bOCQR"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AM63bOCQR/how-to-dns-filtering-to-block-domains-with-zccztunnel-20","lastmod":"2026-10-26T14:12:40.000Z","id":"0D54u0000AM63bOCQR"} -->
 ## How To: DNS Filtering to block domains with ZCC/Z-Tunnel 2.0
 
 - Source: https://community.zscaler.com/s/question/0D54u0000AM63bOCQR/how-to-dns-filtering-to-block-domains-with-zccztunnel-20
 - Type: Q&A
-- Last activity: 2024-03-08T05:26:32.000Z
+- Last activity: 2026-10-26T14:12:40.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZIA - Cloud Firewall
 
 siddhartha.aggarwal
 
-(Employee) asked a question.
+(Employee) asked a question
 
-Edited March 8, 2024 at 5:26 AM
+Edited October 26, 2026 at 2:12 PM
 
 How To: DNS Filtering to block domains with ZCC/Z-Tunnel 2.0
 
-In this article, we will see how to apply DNS filtering to block access to a gambling site, such as 888.com.
+Last update: Oct 23, 2026 (updated for the new UI navigation).
+
+In this article, we will see how to apply DNS filtering to block access to a gambling site, such as
+
+888.com
 
 Setup
 
@@ -51587,7 +52673,15 @@ Open the Client Connector on your client machine and verify you are connected to
 
 Verify that your traffic is indeed being tunneled to the ZIA cloud, for this do the following on your client machine:
 
-Go to whatismyip.com and verify the public IP address is that of Zscaler:
+Go to
+
+whatismyip.com
+
+and verify the public IP address is that of Zscaler (alternatively you can also go to
+
+ip.zscaler.com
+
+and check the same):
 
 Go to
 
@@ -51607,65 +52701,113 @@ Before we configure a DNS filtering rule to block gambling sites such as
 
 888.com
 
-, verify that you can do a DNS lookup for it:
+, verify that you can successfully resolve the DNS for it:
 
-Now, in the admin portal of your ZIA tenant, go to: Policy > Firewall > DNS Control.
+In the admin portal of your ZIA tenant, search for DNS Control in the top search bar (or navigate to Internet Access > Policy > DNS Control).
 
-Then click on Add DNS Filtering Rule:
+Add a DNS Filtering rule to block gambling category sites:
 
-Under DNS Application tab: Choose Gambling in the Request Categories:
+Rule Name: Block Gambling
 
-You can choose to set Gambling in the Response Categories as well. If you set both Request and Response Categories, the matching is an OR condition.
+Rule Order: 1 (or as appropriate depending on other DNS Filtering rules)
 
-Click on Save. Your rules should now look as follows:
+Rule Status: Enabled
 
-Click on Activation > Activate for the new changes to take effect:
+Action: Block
+
+Criteria:
+
+DNS Applications:
+
+Request Categories: Gambling
+
+Response Categories: Gambling
+
+Note:
+
+If you set both Request and Response Categories, the matching is an OR condition.
+
+Note:
+
+Zscaler also supports different types of End User Notifications (EUNs) for the DNS Control policy. These EUNs are displayed to end users when their activities trigger DNS Control rules with specific actions, such as blocking traffic or redirecting responses. See the following help articles:
+
+https://help.zscaler.com/zia/dns-end-user-notifications
+
+https://help.zscaler.com/zia/configuring-dns-control-policy
+
+Save and activate the changes.
 
 Verification
 
-Now, from your client machine, try doing a DNS lookup for 888.com:
+On the client machine, flush the DNS cache and then run another DNS lookup for
+
+888.com
+
+. The query should time out as shown below. Alternatively, you can test with a different domain (for example, gambling.com) that is unlikely to already exist in the client’s DNS cache.
 
 Verify that DNS resolution is working for regular sites not blocked by DNS filtering:
 
-Check logs:
+Checks DNS Insights logs:
 
-Go to Analytics > DNS Insights:
+Search for DNS Insights in the top search bar (or navigate to Data Explorer > Internet & SaaS > DNS Insights
 
-Under Logs: Select the time duration and click on Apply Filter.
+Go to the tab Logs
 
-You should see a log entry such as the following :
+Choose the timeframe, add filters as necessary (e.g., filter based on the rule name "Block Gambling"), and then click on Run Query.
 
-As one can see:
+You should see DNS Insights logs for the matching DNS traffic (may take a couple of minutes for the logs to be populated). For example, you should see a log entry such as the following:
+
+Request Rule Name is "Block Gambling"
 
 Request Category is "Gambling"
-
-Request Rule Name is "Block Gambling Request"
 
 Request Action is "Block"
 
 Subtle point to keep in mind
 
-While it appears that DNS resolution for regular sites that are not blocked, such as sdxcentral.com, is performed by a public DNS resolver such as 8.8.8.8 or 9.9.9.9, that is not the case.
+While it appears that DNS resolution for regular sites that are not blocked, such as
 
-By default there is a DNAT rule by which the DNS traffic in the ZIA tenant is sent to ZTR for resolution. It is the ZTR, acting as a recursive resolver, that actually resolves this DNS query.
+sdxcentral.com
 
-See the following documentation for reference:
+, is performed by a public DNS resolver such as 8.8.8.8 or 9.9.9.9, that is not the case.
+
+By default, your ZIA tenant includes a DNAT rule that forwards DNS traffic to ZTR for resolution. ZTR functions as the recursive resolver and performs the actual DNS lookup. For more details, refer to the documentation:
 
 https://help.zscaler.com/zia/about-nat-control
 
 Next steps
 
-You can implement DNS filtering based on the recommended best practices:
+The following DNS filtering rules should be available by default in your ZIA tenant:
+
+Critical risk DNS categories
+
+Critical risk DNS tunnels
+
+High risk DNS categories
+
+High risk DNS tunnels
+
+Risky DNS categories
+
+Risky DNS tunnels
+
+Enabling these four rules is recommended (and they are enabled by default in new tenants):
+
+Critical risk DNS categories
+
+Critical risk DNS tunnels
+
+High risk DNS categories
+
+High risk DNS tunnels
+
+The remaining two rules are also beneficial to enable, but some organizations may prefer to test them first before rolling them out broadly.
+
+Also see other recommended best practices at:
 
 https://help.zscaler.com/zia/best-practices-dns-control-rules
 
-Alternatively, the DNS control policies for these best practices should now be available by default in your ZIA tenant:
-
 ZIA - Cloud Firewall
-
-936 views
-
-Log In to Answer
 
 Associated Tags
 
@@ -51695,9 +52837,9 @@ ZIA - Cloud Firewall
 
 ram75
 
-1,189
+1,304
 
-1189 Views
+1304 Views
 
 0 Likes
 
@@ -51715,9 +52857,9 @@ ZIA - Cloud Firewall
 
 Sec_def_Def_sec
 
-1,816
+1,966
 
-1816 Views
+1966 Views
 
 1 Like
 
@@ -74318,1150 +75460,4 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 ZCC client connector error -14 ??
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000Watzo0AB/zscaler-cloud-name-retention-for-zcc-cleint","lastmod":"2025-04-28T05:13:11.000Z","id":"0D5PJ00000Watzo0AB"} -->
-## Zscaler cloud  name retention for ZCC cleint
-
-- Source: https://community.zscaler.com/s/question/0D5PJ00000Watzo0AB/zscaler-cloud-name-retention-for-zcc-cleint
-- Type: Q&A
-- Last activity: 2025-04-28T05:13:11.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZPA - Authentication
-
-avshch
-
-(Customer) asked a question.
-
-April 24, 2025 at 10:16 PM
-
-Zscaler cloud  name retention for ZCC cleint
-
-Hi All,
-
-We have the following issue with ZCC
-
-A user have to provide Zscaler cloud name every time after a user logs out from ZCC client. Is there a way to retain Zscaler Cloud name for ZCC client?
-
-Thanks,
-
-ZPA - Authentication
-
-3 answers
-
-328 views
-
-Danielo
-
-(Partner)
-
-a year ago
-
-Hi,
-
-what do you mean by "Zscaler Cloud name"?
-
-Does he need to specify "
-
-zscaler.net
-
-",
-
-zscalertwo.net
-
-", etc.?
-
-How have you deployed the ZCC?
-
-I am not sure but I'm thinking that it might be related to how you have specified the cloud when installing the ZCC:
-
-https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-exe
-
-2 likes
-
-Osho_Dwivedi
-
-(Employee)
-
-a year ago
-
-This occurs due to the reason that you have the same domain provisioned on two different zscaler clouds, hence to send the user to the correct IDP associated with the tenant we pop this up.
-
-As Danielo mentioned above, this can be solved by installing the ZCC with Cloudname switch, the recommendation is to have both CLOUDNAME and USERDOMAIN atleast pushed as a part of the ZCC package.
-
-Depending on which device management tool and platform you deploy ZCC to user's machine from, you can refer to deployment options
-
-here
-
-2 likes
-
-Jainil_G
-
-(Employee)
-
-a year ago
-
-Hello @Alex Shchukin​ A recently published article highlights both options: pre-configuring ZCC to automatically connect to the intended cloud as highlighted in the above post
-
-OR
-
-addressing what to do if the cloud information is incorrect.
-
-How to Remove Unused Zscaler Clouds from ZCC Login Options -
-
-https://community.zscaler.com/s/question/0D5PJ00000V6Op20AF/how-to-remove-unused-zscaler-clouds-from-zcc-login-options
-
-BR
-
-Jainil_G
-
-If a
-
-post
-
-solves your
-
-question
-
-please use the '
-
-Select as Best
-
-option
-
-1 like
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-5/27/2022
-
-at
-
-03:55 PM
-
-ZPA Authentication Timeout
-
-ZPA - Authentication
-
-katlyn.gallo
-
-8 Views
-
-0 Likes
-
-4 Comments
-
-12/18/2021
-
-at
-
-04:06 AM
-
-ZPA Authentication timers
-
-ZPA - Authentication
-
-xavi1
-
-3 Views
-
-0 Likes
-
-4 Comments
-
-10/1/2020
-
-at
-
-02:18 PM
-
-Accessing AWS Workspaces
-
-ZPA - Authentication
-
-Gordon Wright
-
-4,342
-
-4342 Views
-
-0 Likes
-
-5 Comments
-
-8/22/2024
-
-at
-
-08:03 PM
-
-ZPA device authentication
-
-ZPA - Authentication
-
-avshch
-
-680
-
-680 Views
-
-0 Likes
-
-3 Comments
-
-1/28/2025
-
-at
-
-07:02 AM
-
-PSE can't connect to APC
-
-ZPA - Authentication
-
-Vinod
-
-270
-
-270 Views
-
-0 Likes
-
-2 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Zscaler cloud  name retention for ZCC cleint
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000XRoe40AD/t64-libs-version-selected-instead-of-required-by-linux-connector-installer","lastmod":"2025-05-21T10:56:26.000Z","id":"0D5PJ00000XRoe40AD"} -->
-## t64 libs version selected instead of required by Linux connector installer
-
-- Source: https://community.zscaler.com/s/question/0D5PJ00000XRoe40AD/t64-libs-version-selected-instead-of-required-by-linux-connector-installer
-- Type: Q&A
-- Last activity: 2025-05-21T10:56:26.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Client Connector
-
-peter_misovic_dsm
-
-(Customer) asked a question.
-
-Edited May 13, 2025 at 5:38 AM
-
-t64 libs version selected instead of required by Linux connector installer
-
-Hello, I have downloaded Linux Zscaler client installer (as run file:
-
-Zscaler-linux-1.5.1.27-installer.run
-
-).
-
-I run installer following the process described here https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-linux.
-
-Installation process is done for 99%, when I get following
-
-error
-
-: "
-
-libglib2.0-0, libqt5dbus5, libqt5core5a, libqt5gui5, libqt5opengl5, libqt5widgets5, libpcap0.8 Failed installation due to missing dependency : , libglib2.0-0, libqt5dbus5, libqt5core5a, libqt5gui5, libqt5opengl5, libqt5widgets5, libpcap0.8"
-
-If I execute installation of ZScaler dependencies (as descibed in link posted above) or I run "
-
-apt-get install
-
-" for all those libraries I can clearly see in output I have *t64 libs versions of libraries already installed - apt output:
-
-Note, selecting 'libglib2.0-0t64' instead of 'libglib2.0-0', Note, selecting 'libqt5core5t64' instead of 'libqt5core5a', Note, selecting 'libqt5sql5t64' instead of 'libqt5sql5', Note, selecting 'libpcap0.8t64' instead of 'libpcap0.8' etc
-
-I have
-
-Ubuntu 24.04.2 LTS
-
-(noble), here is
-
-uname -a
-
-command output: 6.11.0-25-generic #25~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Apr 15 17:20:50 UTC 2 x86_64 x86_64 x86_64 GNU/Linux.
-
-Could you please help me somehow?
-
-Thanks & regards,
-
-Peter
-
-Client Connector
-
-4 answers
-
-900 views
-
-Top Rated Answers
-
-Ramesh Mani
-
-(Partner)
-
-a year ago
-
-Look at this guide for supported versions,
-
-https://help.zscaler.com/eos-eol/supported-versions
-
-Selected as Best
-
-All Answers
-
-Ramesh Mani
-
-(Partner)
-
-a year ago
-
-Look at this guide for supported versions,
-
-https://help.zscaler.com/eos-eol/supported-versions
-
-Selected as Best
-
-peter_misovic_dsm
-
-(Customer)
-
-a year ago
-
-Great, I asked for 3.7.1 and it does work, thanks!
-
-Ramesh Mani
-
-(Partner)
-
-a year ago
-
-Great News,
-
-If a
-
-post
-
-solves your
-
-question;
-
-please use the '
-
-Select as Best
-
-option.
-
-1 like
-
-peter_misovic_dsm
-
-(Customer)
-
-a year ago
-
-Done.
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/7/2020
-
-at
-
-04:05 AM
-
-Z-App -8 Network Error when users log in on Windows 10
-
-Client Connector
-
-cburge97
-
-2,886
-
-2886 Views
-
-0 Likes
-
-11
-
-11 Comments
-
-7/3/2020
-
-at
-
-11:55 AM
-
-ZAPP intune deployment
-
-Client Connector
-
-Mk001
-
-1,379
-
-1379 Views
-
-0 Likes
-
-4 Comments
-
-1/28/2021
-
-at
-
-03:42 PM
-
-Compare ezAgent and ZCC - when to use which?
-
-Client Connector
-
-hukel
-
-704
-
-704 Views
-
-0 Likes
-
-2 Comments
-
-8/18/2020
-
-at
-
-12:15 PM
-
-MacOS Zscaler App Log Location
-
-Client Connector
-
-brad
-
-3,575
-
-3575 Views
-
-0 Likes
-
-1 Comment
-
-3/7/2022
-
-at
-
-03:41 PM
-
-Can a User with multiple devices use them simultaneously whilst logged in using that same single account
-
-Client Connector
-
-michael.makombe
-
-4 Views
-
-0 Likes
-
-12
-
-12 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-t64 libs version selected instead of required by Linux connector installer
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000XZsr50AD/3-years-and-counting-zscaler-slow-internet-for-pldt-users-in-philippines-january-2022-until-may-2025","lastmod":"2025-05-16T19:07:40.000Z","id":"0D5PJ00000XZsr50AD"} -->
-## 3 years and counting. Zscaler Slow Internet for PLDT users in Philippines January 2022 until May 2025
-
-- Source: https://community.zscaler.com/s/question/0D5PJ00000XZsr50AD/3-years-and-counting-zscaler-slow-internet-for-pldt-users-in-philippines-january-2022-until-may-2025
-- Type: Q&A
-- Last activity: 2025-05-16T19:07:40.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Client Connector
-
-Bruno
-
-(Customer) asked a question.
-
-May 13, 2025 at 12:42 PM
-
-3 years and counting. Zscaler Slow Internet for PLDT users in Philippines January 2022 until May 2025
-
-Almost four years now.
-
-The issue kept recurring whenever there was an ISP problem, but it was resolved by disabling Zscaler. This has been going on for about four years now, with no definitive solution other than to disable Zscaler.
-
-Since this issue is isolated to PLDT users and has persisted for four years, doesn't it make sense to consider that Zscaler might not be optimized for PLDT (or vice versa)? And yet, it seems like no one is taking any action.
-
-Client Connector
-
-4 answers
-
-758 views
-
-Ben_Garrison
-
-(Employee)
-
-a year ago
-
-Let me get someone with ZCC internally to take a look here and see what we can uncover.
-
-Ramesh Mani
-
-(Partner)
-
-a year ago
-
-I would suggest the ZCC logs check and validate the logs at the time of issues. There could be multiple reasons for this failure.
-
-Osho_Dwivedi
-
-(Employee)
-
-a year ago
-
-What are the ZS Public Service Edges that you're using to connect to?
-
-As referenced above there can be numerous reasons for this, one being ZS not having a POP nearby and peering issues with PLDT.
-
-Have there been a discussion of deploying a ZIA VSE/Private SE in Philippines in order to bring the POP home?
-
-Gianluca.bastia
-
-(Partner)
-
-a year ago
-
-Since there's no POP available, I'd suggest deploying a private service edge and that should help
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/7/2020
-
-at
-
-04:05 AM
-
-Z-App -8 Network Error when users log in on Windows 10
-
-Client Connector
-
-cburge97
-
-2,895
-
-2895 Views
-
-0 Likes
-
-11
-
-11 Comments
-
-7/3/2020
-
-at
-
-11:55 AM
-
-ZAPP intune deployment
-
-Client Connector
-
-Mk001
-
-1,385
-
-1385 Views
-
-0 Likes
-
-4 Comments
-
-1/28/2021
-
-at
-
-03:42 PM
-
-Compare ezAgent and ZCC - when to use which?
-
-Client Connector
-
-hukel
-
-704
-
-704 Views
-
-0 Likes
-
-2 Comments
-
-8/18/2020
-
-at
-
-12:15 PM
-
-MacOS Zscaler App Log Location
-
-Client Connector
-
-brad
-
-3,578
-
-3578 Views
-
-0 Likes
-
-1 Comment
-
-3/7/2022
-
-at
-
-03:41 PM
-
-Can a User with multiple devices use them simultaneously whilst logged in using that same single account
-
-Client Connector
-
-michael.makombe
-
-4 Views
-
-0 Likes
-
-12
-
-12 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-3 years and counting. Zscaler Slow Internet for PLDT users in Philippines January 2022 until May 2025
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000XaAJV0A3/verifying-zscaler-client-connector-installation-via-registry","lastmod":"2025-05-15T11:02:49.000Z","id":"0D5PJ00000XaAJV0A3"} -->
-## Verifying Zscaler Client Connector Installation via Registry
-
-- Source: https://community.zscaler.com/s/question/0D5PJ00000XaAJV0A3/verifying-zscaler-client-connector-installation-via-registry
-- Type: Q&A
-- Last activity: 2025-05-15T11:02:49.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Client Connector
-
-jiri.pesik
-
-(Customer) asked a question.
-
-May 13, 2025 at 1:50 PM
-
-Verifying Zscaler Client Connector Installation via Registry
-
-Hello,
-
-I am currently developing an automated verification process to check whether the Zscaler Client Connector is installed on our Windows computers and to confirm the installed version. I plan to utilize registry keys located under:
-
-HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall
-
-Could someone please clarify exactly what values I should expect for the following registry fields when Zscaler Client Connector is installed?
-
-DisplayName
-
-DisplayVersion
-
-Publisher
-
-Specifically, I'm interested in real-world examples of these fields to accurately detect the presence and exact version of the Zscaler Client Connector. If there are variations based on different versions or deployment methods, please mention that as well. If you have some general knowledge or experience with Zscaler Client Connector values in that registry keys, I will be happy to hear about it.
-
-Thank you very much! :-)
-
-Client Connector
-
-2 answers
-
-922 views
-
-Top Rated Answers
-
-Osho_Dwivedi
-
-(Employee)
-
-a year ago
-
-You can use the following with
-
-HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall
-
-DisplayName       -    Zscaler
-
-DisplayVersion   -    Rolled Out ZCC Version (eg. 4.6.0.200)
-
-Publisher                -    Zscaler Inc.
-
-Also check for
-
-Computer\HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Zscaler Inc.\Zscaler
-
-which let's you know that the Zscaler Client Connector exists on the Machine.
-
-If this response
-
-solves your
-
-question
-
-please use the
-
-Select as Best
-
-option
-
-.﻿
-
-Selected as Best
-
-2 likes
-
-All Answers
-
-Ramesh Mani
-
-(Partner)
-
-a year ago
-
-Check these registry values ,
-
-https://help.zscaler.com/zscaler-client-connector/zscaler-app-registry-keys
-
-, this would help you.
-
-Also , See this path, Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Zscaler Inc.\Zscaler . Install the ZCC on few test machines and capture the reg value as bench mark. Then decide which is more convenient option for you.
-
-2 likes
-
-Osho_Dwivedi
-
-(Employee)
-
-a year ago
-
-You can use the following with
-
-HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall
-
-DisplayName       -    Zscaler
-
-DisplayVersion   -    Rolled Out ZCC Version (eg. 4.6.0.200)
-
-Publisher                -    Zscaler Inc.
-
-Also check for
-
-Computer\HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Zscaler Inc.\Zscaler
-
-which let's you know that the Zscaler Client Connector exists on the Machine.
-
-If this response
-
-solves your
-
-question
-
-please use the
-
-Select as Best
-
-option
-
-.﻿
-
-Selected as Best
-
-2 likes
-
-Log In to Answer
-
-Associated Tags
-
-windows
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/7/2020
-
-at
-
-04:05 AM
-
-Z-App -8 Network Error when users log in on Windows 10
-
-Client Connector
-
-cburge97
-
-2,881
-
-2881 Views
-
-0 Likes
-
-11
-
-11 Comments
-
-7/3/2020
-
-at
-
-11:55 AM
-
-ZAPP intune deployment
-
-Client Connector
-
-Mk001
-
-1,377
-
-1377 Views
-
-0 Likes
-
-4 Comments
-
-1/28/2021
-
-at
-
-03:42 PM
-
-Compare ezAgent and ZCC - when to use which?
-
-Client Connector
-
-hukel
-
-701
-
-701 Views
-
-0 Likes
-
-2 Comments
-
-8/18/2020
-
-at
-
-12:15 PM
-
-MacOS Zscaler App Log Location
-
-Client Connector
-
-brad
-
-3,565
-
-3565 Views
-
-0 Likes
-
-1 Comment
-
-3/7/2022
-
-at
-
-03:41 PM
-
-Can a User with multiple devices use them simultaneously whilst logged in using that same single account
-
-Client Connector
-
-michael.makombe
-
-4 Views
-
-0 Likes
-
-12
-
-12 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Verifying Zscaler Client Connector Installation via Registry
 <!-- /ZS-POST -->

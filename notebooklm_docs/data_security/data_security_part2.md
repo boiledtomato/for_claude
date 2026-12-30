@@ -1,99 +1,19 @@
 # Zscaler Help — Data Security — DSPM (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-10-05 09:38 UTC
-Articles in this file: 25
+Generated: 2026-12-28 10:19 UTC
+Articles in this file: 24
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-compliance-details","lastmod":"2026-09-23T21:26Z","nid":"1514771"} -->
-## Viewing Compliance Details
-
-- Source: https://help.zscaler.com/dspm/viewing-compliance-details
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Compliance > Viewing Compliance Details
-- Last modified: 2026-09-23T21:26Z
-- Summary: Viewing additional compliance details of compliance breaches in the Zscaler Admin Console.
-
-You can view additional details of the compliance breaches, such as the list of [policies](https://help.zscaler.com/dspm/about-data-posture-policies) that are noncompliant for a specific compliance framework, failed [resources](https://help.zscaler.com/dspm/viewing-resource-details), and policies mapped to compliance frameworks. This allows you to quickly investigate and remediate the issue.
-
-To view the compliance details:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security**> **DSPM** > **Compliance**.
-2. On the **Compliance**page, click any tile to view the compliance details. See image.
-3. On the compliance framework page, you can see the following tabs: See image. The following fields are common across the tabs:
-  - Summary
-  - Policies
-  - Resources
-  - Findings
-  - Configuration
-  - **Cloud**: The name of the cloud service provider.
-  - **Cloud Account**: The account ID of the cloud account where the resource is stored.
-  - **Region**: The region where the resource is located.
-  - **Policy Name**: The name of the failed policy. Click to view the [policy details](https://help.zscaler.com/dspm/viewing-policy-details).
-  - **DLP Engines**: The DLP engines that match the data in the resource.
-  - **Resource ID**: The unique identifier for the resource.
-  - **Control Category**: The control category groups security controls addressing similar risks or compliance requirements.
-  - **Severity**: The severity (**Critical**, **High**, **Medium**, or **Low**) of policy failure.
-4. On each tab, you can: See image.
-  1. Apply [filters](https://help.zscaler.com/unified/using-tables) to view specific data.
-  2. [Customize and save a page setting](https://help.zscaler.com/dspm/customizing-page-settings).
-  3. Search for a specific policy (not applicable for the **Summary**tab).
-  4. Export the data and [download the report](https://help.zscaler.com/dspm/about-reports) as an Excel file (not applicable for the **Summary**tab).
-
-View a high-level overview of the total failed policies by severity and control category. You can see:
-
-1. The compliance framework details:
-  - **Description**: The name of the compliance framework.
-  - **DLP Engines**: The DLP engines mapped to the compliance framework.
-  - **Data Stores**: The total number of noncompliant data stores.
-2. The number of failed policies by severity (**Critical**, **High**, **Medium**, and **Low**). Hover over the donut chart to see the number of failed policies for each severity. Click to view the list of policies on the **Policies**tab with the severity filter preselected.
-3. The number of failed policies for each control category. Click to view the list of policies on the **Policies**tab with the control category filter preselected.
-4. The failed compliance trend for policies and resources. Hover over the chart to view the number of failed policies and resources for the control category. You can view the data for the last 7, 15, 30, 60, or 90 days.
-
-[Image: The summary tab with the list of policies and alerts for compliance issues]
-
-[Image: The Compliance dashboard with annotation around one of the compliance tiles]
-
-View the policies mapped to compliance frameworks. For each policy, you can see:
-
-- **Policy Name**: The name of the policy mapped to the compliance framework.
-- **Control Number**: A unique identifier assigned to a specific policy within a compliance framework.
-
-[Image: The configuration tab displaying the mapping of DSPM policies to compliance frameworks]
-
-View the list of noncompliant [resources](https://help.zscaler.com/dspm/about-data-inventory). For each resource, you can see the name of the noncompliant resource along with its additional details.
-
-[Image: The resources tab displaying the list of failed resources]
-
-View the list of noncompliant policies. For each failed policy, you can see:
-
-- **Control Number**: A unique identifier assigned to a specific policy within a compliance framework.
-- **Data Stores**: The number of data stores for which the policy failed. Click to view the noncompliant policies and resources on the Findingstab with the Policy ID preselected.
-
-[Image: The policies tab displaying the list of failed policies]
-
-View the list of noncompliant policies along with the corresponding resources for the selected compliance framework. For each policy, you can see the name of the noncompliant resource along with its additional details.
-
-[Image: The findings tab displaying the list of failed policies and resources]
-
-[Image: The Compliance page with annotation around the available tabs for the selected compliance framework]
-
-[Image: The Findings tab with annotation around the common options across the compliance framework tabs]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-data-discovery-dashboard","lastmod":"2026-09-28T22:32Z","nid":"1477746"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-data-discovery-dashboard","lastmod":"2026-10-20T09:12Z","nid":"1477746"} -->
 ## Viewing the Data Discovery Dashboard
 
 - Source: https://help.zscaler.com/dspm/viewing-data-discovery-dashboard
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Dashboards > Viewing the Data Discovery Dashboard
-- Last modified: 2026-09-28T22:32Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Dashboards > Viewing the Data Discovery Dashboard
+- Last modified: 2026-10-20T09:12Z
 - Summary: Information about the aggregated scan results displayed on the DSPM Data Discovery dashboard in the Zscaler Admin Console.
-
-[Watch a video about the DSPM data discovery dashboard](https://fast.wistia.net/embed/iframe/0s27bvrf53) (shows legacy UI).
 
 The DSPM Data Discovery dashboard provides a high-level overview of your cloud accounts' data security posture. The dashboard includes interactive widgets that visually depict the number of data stores scanned, sensitive data discovered, top accounts and data stores that contain the maximum amount of sensitive data, number of DLP engines and dictionaries used to classify the sensitive data, geographic location of your cloud accounts along with the resources containing sensitive data, and data types. All of this information helps you prioritize and take the necessary action. Some of the data displayed on this dashboard are clickable, and you can go to other pages (Alerts, Policies, Resource Inventory, etc.) to gather more context and information for further analysis.
 
@@ -156,13 +76,13 @@ The size of the circles is relative to each other. A bigger circle indicates tha
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-graph-ai-services","lastmod":"2026-09-29T03:14Z","nid":"1524201"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-graph-ai-services","lastmod":"2026-10-04T21:40Z","nid":"1524201"} -->
 ## Viewing the Graph for AI Services
 
 - Source: https://help.zscaler.com/dspm/viewing-graph-ai-services
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Graphs > Viewing the Graph for AI Services
-- Last modified: 2026-09-29T03:14Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Graphs > Viewing the Graph for AI Services
+- Last modified: 2026-10-04T21:40Z
 - Summary: Information on the Resource Inventory graph for AI services that have access to sensitive data.
 
 After DSPM scans an Artificial Intelligence (AI) service, the Resource Inventory graph provides information about the primary resource, its associated resources, and its security posture. Depending on the AI service, the graph displays access paths to resources containing sensitive data, entities that can access the AI service, and public exposure information.
@@ -324,8 +244,8 @@ View details of the primary resource.
 ## Viewing the Graph for AWS Data Stores
 
 - Source: https://help.zscaler.com/dspm/viewing-graph-aws-data-stores
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Graphs > Viewing the Graph for AWS Data Stores
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Graphs > Viewing the Graph for AWS Data Stores
 - Last modified: 2026-09-25T09:58Z
 - Summary: Information on the Resource Inventory graph that depict the AWS data stores containing sensitive data.
 
@@ -429,13 +349,13 @@ View the external entities that can access the resource. These entities are part
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-graph-azure-data-stores","lastmod":"2026-09-25T10:25Z","nid":"1519951"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-graph-azure-data-stores","lastmod":"2026-10-16T07:06Z","nid":"1519951"} -->
 ## Viewing the Graph for Azure Data Stores
 
 - Source: https://help.zscaler.com/dspm/viewing-graph-azure-data-stores
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Graphs > Viewing the Graph for Azure Data Stores
-- Last modified: 2026-09-25T10:25Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Graphs > Viewing the Graph for Azure Data Stores
+- Last modified: 2026-10-16T07:06Z
 - Summary: Information on the Resource Inventory graph that depicts AWS data stores containing sensitive data.
 
 After DSPM scans an [Azure resource](https://help.zscaler.com/dspm/supported-data-stores), the Resource Inventory graph provides information about the primary resource, its associated resources, and its security posture. Depending on the resource, the graph displays details about sensitive data, entities that can access the resource, public exposure, vulnerabilities, and malware.
@@ -546,13 +466,13 @@ View the AI agent identities that can access the resource.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-graph-databases","lastmod":"2026-09-29T03:01Z","nid":"1532158"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-graph-databases","lastmod":"2026-12-02T05:54Z","nid":"1532158"} -->
 ## Viewing the Graph for Databases
 
 - Source: https://help.zscaler.com/dspm/viewing-graph-databases
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Graphs > Viewing the Graph for Databases
-- Last modified: 2026-09-29T03:01Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Graphs > Viewing the Graph for Databases
+- Last modified: 2026-12-02T05:54Z
 - Summary: Graph for a database (unmanaged, on-premises, or Snowflake) is a visual representation of the scan result.
 
 After DSPM completes the [data scan](https://help.zscaler.com/dspm/about-scan-settings) of the resources, scan results are displayed in the [Resource Inventory](https://help.zscaler.com/dspm/about-resource-inventory) graph. The graph illustrates data stores containing sensitive records, matching DLP engines and dictionaries, public internet exposure paths, and the entities (users, roles, and services) with access permissions. Security administrators use these graphs to evaluate risk relationships, inspect access paths, and remediate misconfigurations.
@@ -600,8 +520,8 @@ View the following details of the primary resource:
 
 - **Resource Category**: The type of data store.
 - **Resource Type**: The type of resource.
-- **Data Center ID**: The unique identifier of the data center.
-- **Data Center Name**: The name of the data center.
+- **Service Location ID**: The unique identifier of the service location.
+- **Service Location Name**: The name of the service location.
 - **Region**: The region where the resource is located.
 - **Last Scan Status**: The status (e.g., completed) of the last scan.
 - **Last Completed Scan**: The date and time when the last scan was completed.
@@ -810,8 +730,8 @@ View all the associated resources, including those that do not contain any sensi
 ## Viewing the Graph for GCP Data Stores
 
 - Source: https://help.zscaler.com/dspm/viewing-graph-gcp-data-stores
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Graphs > Viewing the Graph for GCP Data Stores
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Graphs > Viewing the Graph for GCP Data Stores
 - Last modified: 2026-09-25T10:31Z
 - Summary: Information on the Resource Inventory graph that depicts the GCP data stores containing sensitive data.
 
@@ -899,13 +819,13 @@ View the service accounts that can access the primary resource.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-investigation-results","lastmod":"2026-10-01T04:52Z","nid":"1478451"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-investigation-results","lastmod":"2026-10-04T22:15Z","nid":"1478451"} -->
 ## Viewing the Investigation Results
 
 - Source: https://help.zscaler.com/dspm/viewing-investigation-results
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Investigation > Viewing the Investigation Results
-- Last modified: 2026-10-01T04:52Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Investigation > Viewing the Investigation Results
+- Last modified: 2026-10-04T22:15Z
 - Summary: Information about the investigation queries created in the Zscaler Admin Console.
 
 The investigation queries you create are displayed on the [Investigation page](https://help.zscaler.com/dspm/about-investigation). You can run the investigation query and view the investigation results.
@@ -931,8 +851,8 @@ To view the investigation results:
 ## Viewing the Malware Details
 
 - Source: https://help.zscaler.com/dspm/viewing-malware-details
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Resource Inventory > Resource Details > Viewing the Malware Details
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Resource Inventory > Resource Details > Viewing the Malware Details
 - Last modified: 2026-09-30T02:16Z
 - Summary: Information on malware and malicious files in the cloud resources that are scanned and displayed on the Zscaler Admin Console.
 
@@ -967,13 +887,13 @@ To view the malware details:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-onboarded-account-details","lastmod":"2026-09-29T08:12Z","nid":"1520536"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-onboarded-account-details","lastmod":"2026-10-07T09:07Z","nid":"1520536"} -->
 ## Viewing the Onboarded Account Details
 
 - Source: https://help.zscaler.com/dspm/viewing-onboarded-account-details
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing the Onboarded Account Details
-- Last modified: 2026-09-29T08:12Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing the Onboarded Account Details
+- Last modified: 2026-10-07T09:07Z
 - Summary: Information about the Cloud Accounts page and the actions available in the Zscaler Admin Console.
 
 After onboarding the accounts successfully, you can view the details of all the onboarded accounts on the Cloud Accounts page.
@@ -1027,13 +947,13 @@ In this article, the **Accounts**tab is shown as an example. On the **Accounts**
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-onboarding-issues","lastmod":"2026-09-29T23:01Z","nid":"1474921"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-onboarding-issues","lastmod":"2026-10-07T09:07Z","nid":"1474921"} -->
 ## Viewing Onboarding Issues
 
 - Source: https://help.zscaler.com/dspm/viewing-onboarding-issues
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing Onboarding Issues
-- Last modified: 2026-09-29T23:01Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing Onboarding Issues
+- Last modified: 2026-10-07T09:07Z
 - Summary: Information about how to resolve issues in the cloud account.
 
 DSPM detects issues in the [onboarded AWS organization](https://help.zscaler.com/dspm/onboarding-aws-organization), [GCP organization](https://help.zscaler.com/dspm/onboarding-gcp-organization), or [Azure tenant](https://help.zscaler.com/dspm/onboarding-microsoft-azure-tenant) and lists them on the Issues tab. You can also view the resolution steps to resolve the issue.
@@ -1067,13 +987,13 @@ If an issue is detected in the target accounts, or projects, the status of the t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-onboarding-status","lastmod":"2026-09-29T22:49Z","nid":"1520571"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-onboarding-status","lastmod":"2026-11-27T06:06Z","nid":"1520571"} -->
 ## Viewing the Onboarding Status
 
 - Source: https://help.zscaler.com/dspm/viewing-onboarding-status
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing the Onboarding Status
-- Last modified: 2026-09-29T22:49Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing the Onboarding Status
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to view the onboarding status for a cloud account in the Zscaler Admin Console.
 
 DSPM runs a health validation service to check if the onboarding templates are deployed successfully and roles and permissions are configured for each [cloud account](https://help.zscaler.com/dspm/about-cloud-accounts). After the validation is completed, the onboarding status of the target accounts and [orchestrator accounts](https://help.zscaler.com/dspm/understanding-orchestrator) are displayed on the Overview tab.
@@ -1125,13 +1045,13 @@ To view the onboarding status:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-orchestrator-status","lastmod":"2026-09-29T22:55Z","nid":"1487776"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-orchestrator-status","lastmod":"2026-10-07T09:07Z","nid":"1487776"} -->
 ## Viewing Orchestrator Status
 
 - Source: https://help.zscaler.com/dspm/viewing-orchestrator-status
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing Orchestrator Status
-- Last modified: 2026-09-29T22:55Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing Orchestrator Status
+- Last modified: 2026-10-07T09:07Z
 - Summary: Information about the orchestrator status in the Zscaler Admin Console.
 
 DSPM regularly scans the data stores (databases, virtual machines, etc.) within your target accounts by leveraging the [orchestrator](https://help.zscaler.com/dspm/understanding-orchestrator)that is deployed in your [cloud account](https://help.zscaler.com/dspm/about-cloud-accounts) during the onboarding process. The orchestrator instance launches [scanner instances](https://help.zscaler.com/dspm/understanding-scanner-instances) in the regions where the target account data stores exist and scans the data.
@@ -1157,13 +1077,13 @@ To view the orchestrator status:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-policy-details","lastmod":"2026-09-28T08:02Z","nid":"1478166"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-policy-details","lastmod":"2026-10-04T21:58Z","nid":"1478166"} -->
 ## Viewing the Policy Details
 
 - Source: https://help.zscaler.com/dspm/viewing-policy-details
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Data Posture Policies > Viewing the Policy Details
-- Last modified: 2026-09-28T08:02Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Data Posture Policies > Viewing the Policy Details
+- Last modified: 2026-10-04T21:58Z
 - Summary: Information about the data posture policy details in the Zscaler Admin Console.
 
 Data posture policies are queries that looks for vulnerabilties or misconfigurations in the data stores and detect any potential possibilities of a data breach. You can view the details of policies that are used to query data stores in AWS, Azure, and GCP cloud resources. You can see the policy description, the query used to define the policy, remediation steps, and options to disable or clone the policy. To learn more, see [About Data Posture Policies](https://help.zscaler.com/dspm/about-data-posture-policies).
@@ -1208,13 +1128,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-public-exposure-path","lastmod":"2026-09-29T04:03Z","nid":"1480566"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-public-exposure-path","lastmod":"2026-10-04T21:41Z","nid":"1480566"} -->
 ## Viewing the Public Exposure Path
 
 - Source: https://help.zscaler.com/dspm/viewing-public-exposure-path
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Graphs > Viewing the Public Exposure Path
-- Last modified: 2026-09-29T04:03Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Graphs > Viewing the Public Exposure Path
+- Last modified: 2026-10-04T21:41Z
 - Summary: How to view the graph related to the public exposure path in the Zscaler Admin Console.
 
 Attack paths allow you to address security issues in your cloud infrastructure. A public exposure path is an attack path that shows the resources that contain sensitive data and are publicly exposed, which could allow adversaries to directly access such resources from the internet, leading to data breaches.
@@ -1283,13 +1203,13 @@ The resources are publicly exposed in the following ways:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-remediation-details","lastmod":"2026-09-29T02:36Z","nid":"1478186"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-remediation-details","lastmod":"2026-10-07T09:15Z","nid":"1478186"} -->
 ## Viewing Remediation Details
 
 - Source: https://help.zscaler.com/dspm/viewing-remediation-details
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Alerts > Alert Details > Viewing Remediation Details
-- Last modified: 2026-09-29T02:36Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Alerts > Alert Details > Viewing Remediation Details
+- Last modified: 2026-10-07T09:15Z
 - Summary: Information on DSPM alert remediation details.
 
 You can manually remediate the [alerts](https://help.zscaler.com/dspm/about-alerts) generated for a [policy](https://help.zscaler.com/dspm/about-data-posture-policies). The Remediation tab provides detailed steps that you need to perform in your cloud service provider (CSP) to address the policy violation. After the violation is addressed in the CSP, all the corresponding alerts generated for that policy are [resolved](https://help.zscaler.com/dspm/alert-status).
@@ -1314,8 +1234,8 @@ To view the remediation details:
 ## Viewing the Resource Details
 
 - Source: https://help.zscaler.com/dspm/viewing-resource-details
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Resource Inventory > Resource Details > Viewing the Resource Details
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Resource Inventory > Resource Details > Viewing the Resource Details
 - Last modified: 2026-09-29T21:41Z
 - Summary: Information about vulnerabilities and sensitive data detected in resources and displayed in the Zscaler Admin Console.
 
@@ -1366,13 +1286,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-resource-inventory-graph","lastmod":"2026-09-29T03:11Z","nid":"1478111"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-resource-inventory-graph","lastmod":"2026-11-20T06:06Z","nid":"1478111"} -->
 ## Viewing the Resource Inventory Graph
 
 - Source: https://help.zscaler.com/dspm/viewing-resource-inventory-graph
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Graphs > Viewing the Resource Inventory Graph
-- Last modified: 2026-09-29T03:11Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Graphs > Viewing the Resource Inventory Graph
+- Last modified: 2026-11-20T06:06Z
 - Summary: Viewing the resource details and its associated vulnerabilities as a graph in the Zscaler Admin Console.
 
 After DSPM [scans a resource](https://help.zscaler.com/dspm/about-scan-settings), the graph provides information about the primary resource, its associated resources, and its security posture. It displays details such as the cloud account, resource type, resource ID, file path, sensitive data, and access levels. The graph also displays applicable attack paths, including public exposure, malware, IAM access, and vulnerabilities. These paths help you identify potential security risks associated with the resource.
@@ -1439,13 +1359,13 @@ The following table lists the nodes represented on the graph:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-roles-and-templates","lastmod":"2026-09-29T09:04Z","nid":"1518586"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-roles-and-templates","lastmod":"2026-10-07T09:07Z","nid":"1518586"} -->
 ## Viewing the Roles and Templates
 
 - Source: https://help.zscaler.com/dspm/viewing-roles-and-templates
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing the Roles and Templates
-- Last modified: 2026-09-29T09:04Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Cloud Accounts Onboarding > Cloud Account Management > Viewing the Roles and Templates
+- Last modified: 2026-10-07T09:07Z
 - Summary: Information on how to view roles and download onboarding templates in the Zscaler Admin Console.
 
 DSPM creates IAM or custom roles in the cloud accounts, and these roles are assigned with various permissions that allow DSPM to connect to the cloud account and discover resources for data scanning. You can view these roles on the Roles and Templates tab, copy them and verify if they are the same in the respective cloud account, in case of any [issues](https://help.zscaler.com/dspm/viewing-onboarding-issues).
@@ -1506,13 +1426,13 @@ Download the following templates to your local system, extract the ZIP file, and
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-saas-overview-dashboard","lastmod":"2026-09-28T22:49Z","nid":"1542064"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-saas-overview-dashboard","lastmod":"2026-11-20T06:06Z","nid":"1542064"} -->
 ## Viewing the SaaS Overview Dashboard
 
 - Source: https://help.zscaler.com/dspm/viewing-saas-overview-dashboard
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Dashboards > Viewing the SaaS Overview Dashboard
-- Last modified: 2026-09-28T22:49Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Dashboards > Viewing the SaaS Overview Dashboard
+- Last modified: 2026-11-20T06:06Z
 - Summary: Information on the SaaS Overview dashboard in DSPM.
 
 Software as a Service (SaaS) applications often handle sensitive data, including customer information, financial data, and intellectual property. This data needs to be protected from unauthorized access, breaches, and data loss. Identifying and addressing vulnerabilities within SaaS applications reduces the risk of security incidents, such as data breaches, malware infections, or insider threats.
@@ -1554,13 +1474,13 @@ This table shows details about the SaaS applications with the most data exposure
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-sensitive-data-details","lastmod":"2026-09-30T02:04Z","nid":"1478121"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-sensitive-data-details","lastmod":"2026-10-09T07:06Z","nid":"1478121"} -->
 ## Viewing the Sensitive Data Details
 
 - Source: https://help.zscaler.com/dspm/viewing-sensitive-data-details
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Resource Inventory > Resource Details > Viewing the Sensitive Data Details
-- Last modified: 2026-09-30T02:04Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Resource Inventory > Resource Details > Viewing the Sensitive Data Details
+- Last modified: 2026-10-09T07:06Z
 - Summary: Information about cloud resources containing sensitive data that is detected by DSPM.
 
 You can view additional details of sensitive data found in the data stores.
@@ -1605,8 +1525,8 @@ To view the sensitive data:
 ## Viewing the Timeline Details for Resources
 
 - Source: https://help.zscaler.com/dspm/viewing-timeline-details-resources
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Resource Inventory > Resource Details > Viewing the Timeline Details for Resources
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Resource Inventory > Resource Details > Viewing the Timeline Details for Resources
 - Last modified: 2026-09-30T02:19Z
 - Summary: Information on the resource timeline, which provides a consolidated view of events related to configuration and management changes made to a resource for a given period of time.
 
@@ -1635,13 +1555,13 @@ To view the events related to a resource:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/viewing-user-access-path","lastmod":"2026-09-28T08:22Z","nid":"1482986"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/viewing-user-access-path","lastmod":"2026-11-21T06:06Z","nid":"1482986"} -->
 ## Viewing the User Access Path
 
 - Source: https://help.zscaler.com/dspm/viewing-user-access-path
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Graphs > Viewing the User Access Path
-- Last modified: 2026-09-28T08:22Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Graphs > Viewing the User Access Path
+- Last modified: 2026-11-21T06:06Z
 - Summary: Information about the graph that depicts the user access to cloud resources.
 
 The user access path includes details of identity and access management (IAM) entities that can access the primary resource containing sensitive data. The nodes in the graph are interactive. You can click each node to view granular details of each entity.
@@ -1750,8 +1670,8 @@ See image.
 ## Viewing the Vulnerability Details
 
 - Source: https://help.zscaler.com/dspm/viewing-vulnerability-details
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > Resource Inventory > Resource Details > Viewing the Vulnerability Details
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > Resource Inventory > Resource Details > Viewing the Vulnerability Details
 - Last modified: 2026-09-29T21:47Z
 - Summary: Information about viewing the vulnerabilities associated with the cloud resources in the Zscaler Admin Console.
 
@@ -1780,20 +1700,20 @@ To view the vulnerability details:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/dspm/what-data-security-posture-management","lastmod":"2026-04-01T01:22Z","nid":"1474181"} -->
+<!-- ZS-ARTICLE {"url":"/dspm/what-data-security-posture-management","lastmod":"2026-12-02T05:53Z","nid":"1474181"} -->
 ## What is Data Security Posture Management?
 
 - Source: https://help.zscaler.com/dspm/what-data-security-posture-management
-- Product: Data Security Posture Management (DSPM)
-- Path: Data Security Posture Management (DSPM) Help > What is Data Security Posture Management?
-- Last modified: 2026-04-01T01:22Z
+- Product: Data Security Posture Management
+- Path: Data Security Posture Management Help > What is Data Security Posture Management?
+- Last modified: 2026-12-02T05:53Z
 - Summary: Information about the DSPM product and its key benefits.
 
 Zscaler Data Security Posture Management (DSPM) is an AI-powered solution to protect your organization’s data stored on-premises and in the cloud against data theft, misuse, or loss by continuously scanning the data for numerous potential misconfigurations, vulnerabilities, and permissions that might contribute to attack vectors. DSPM provides detailed insights into where this sensitive data resides in your cloud environment, identifies and classifies sensitive data, detects duplicate data and misconfigurations in data stores containing sensitive data, and contextualizes data exposure and security posture.
 
 DSPM aggregates security data and prioritizes risk based on severity, coupled with step-by-step remediation guidance and configurable, near-real-time alerts and notifications. Knowing the risk in full context enables security teams to resolve potential risks or threats. DSPM provides enriched and interactive dashboards, graphs, and reports that enable security teams to quickly evaluate the severity of the risk, remediate the issues, and prevent data breaches at scale. DSPM is crucial for an effective cloud data security posture management.
 
-DSPM is robust and extends data security for cloud resources and on-premises data centers. It provides complete visibility into data flows, blocks unsanctioned apps, and eliminates risks, enabling granular control over sensitive data. This helps prevent accidental exposure, overly permissive or unauthorized access, and potential compliance violations.
+DSPM is robust and extends data security for cloud resources and on-premises service locations. It provides complete visibility into data flows, blocks unsanctioned apps, and eliminates risks, enabling granular control over sensitive data. This helps prevent accidental exposure, overly permissive or unauthorized access, and potential compliance violations.
 
 ## Key Features and Benefits
 
@@ -1809,8 +1729,8 @@ DSPM includes the following key features and benefits:
 
 DSPM comprises the following features to achieve continuous security, compliance, and governance for data in your cloud infrastructure:
 
-- **Scan and monitor cloud and on-premises resources**: Works with minimal access to resources in cloud environments (AWS, Azure, and GCP), on-premises data centers, and discovers sensitive data.
-- **Agentless deep scanning**: Uses an agentless approach to continuously scan resources (cloud storage, databases, virtual machines, on-premises data centers).
+- **Scan and monitor cloud and on-premises resources**: Works with minimal access to resources in cloud environments (AWS, Azure, and GCP), on-premises service locations, and discovers sensitive data.
+- **Agentless deep scanning**: Uses an agentless approach to continuously scan resources (cloud storage, databases, virtual machines, on-premises service locations).
 - **Detect data misconfigurations**: Scans data for any vulnerabilities such as data exposure, publicly exposed sensitive data, over-privileged access to data without proper role-based access control (RBAC), sensitive data exposed to unmanaged services and models, etc.
 - **Apply security policies**: Identifies security policy violations at the resource and data level. It also provides a complete mapping of security policies within various compliance frameworks.
 - **Dashboard, graphs, and reports**: Intuitive dashboards, graphs, and analytical reports provide detailed insights into the risks and issues associated with sensitive data.

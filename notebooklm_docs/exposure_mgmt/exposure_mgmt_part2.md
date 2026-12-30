@@ -1,8 +1,1504 @@
 # Zscaler Help — Risk & Exposure Management (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-10-05 09:38 UTC
-Articles in this file: 165
+Generated: 2026-12-28 10:19 UTC
+Articles in this file: 125
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/creating-jira-tickets-findings","lastmod":"2026-02-17T06:06Z","nid":"1534125"} -->
+## Creating Jira Tickets for Findings
+
+- Source: https://help.zscaler.com/easm/creating-jira-tickets-findings
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Findings > Creating Jira Tickets for Findings
+- Last modified: 2026-02-17T06:06Z
+- Summary: Information on how to create and view Jira tickets for EASM findings.
+
+You can integrate your Jira instance with one or more EASM organizations to create and track Jira tickets for the organization's [findings](https://help.zscaler.com/easm/about-findings) directly from the EASM Admin Portal. Admins with full permission to the organization can create Jira tickets for different projects and different issue types (e.g., Task, Story, and Bug) that exist in your Jira environment. To learn how to set up this integration, see [Configuring the Jira Integration](https://help.zscaler.com/easm/configuring-jira-integration). After an authenticated connection is established between an EASM organization and Jira through a valid personal access token (retrieved from Jira), admins can start creating Jira tickets for the corresponding findings.
+
+When creating the tickets, you can fill out a set of predefined Jira fields, such as Project, Issue Type, Component, Priority, and Assignee. After you create the ticket, the record is added to Jira along with data fetched from EASM such as the finding details and any attachment files present for the finding. The ticket details automatically synchronize between Jira and EASM until token expiration.
+
+To create Jira tickets for your findings:
+
+1. Go to **Insights** > **Findings** from the left-side navigation.
+2. Select the required organization using the drop-down menu in the top-right corner.
+3. Locate the finding for which you want to create a Jira ticket and click the finding. The **Finding Details** drawer appears.
+4. In the **Finding Details** drawer, click **Tickets**. Alternatively, you can click **View more details** on the drawer to go to the **Finding Details** page and then click the **Tickets** tab. The **Create Jira Ticket** window appears.
+5. In the **Create Jira Ticket** window, provide information for the following fields that correspond to Jira: Fields that have predefined values are automatically populated from Jira. See image.
+  1. **Ticket Name**: Enter a name that identifies your ticket.
+  2. **Project**: Select the Jira project to which the ticket must be added.
+  3. **Issue Type**: Select the issue type from the drop-down menu.
+  4. **Component**: Select the component that you want to associate with the ticket.
+  5. **Assignee**: Enter the name or email address of the Jira user who you want to assign to the ticket. As you type, EASM suggests matching user results, and you can select the required user from the populated list.
+  6. **Priority**: Select a priority for the ticket from the drop-down menu.
+  7. **Description**: Enter a description for the ticket.
+6. Click **Create**.
+
+The Jira ticket is created, and the record is added to Jira along with the finding details and any attachment files present for the finding in EASM. On the **Tickets** tab, the newly created ticket is listed. This tabulated list includes additional information about the ticket fetched from Jira, such as the ticket ID (labeled as **ID**), status (e.g., Open), and created and updated times. You can click the Jira ID to access the ticket details page in Jira.
+
+See image.
+
+Admins can create Jira tickets and the ticket records are synchronized between Jira and EASM until the Jira token expires. When the token expires, you need to [reconfigure the integration](https://help.zscaler.com/easm/configuring-jira-integration) using a new token generated in Jira.
+
+[Image: Adding Jira ticket in the EASM Admin Portal]
+
+[Image: Jira ticket listing in EASM for associated finding]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/creating-managing-discovery-profiles","lastmod":"2024-11-29T06:06Z","nid":"1503561"} -->
+## Creating & Managing Discovery Profiles
+
+- Source: https://help.zscaler.com/easm/creating-managing-discovery-profiles
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Asset Discovery > Creating & Managing Discovery Profiles
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to create and manage discovery profiles in Zscaler EASM Admin Portal.
+
+While setting up asset discovery, EASM allows you to configure seeds by creating a discovery profile. A discovery profile adds a layer of granular control to build the attack surface by including specific seeds. For each custom organization that you add, you can configure discovery profiles by adding seeds. To learn more, see [About Discovery Profiles](https://help.zscaler.com/easm/about-discovery-profiles).
+
+Only admins with full access permissions can create and manage discovery profiles. To learn more, see [Creating and Managing Roles](https://help.zscaler.com/easm/creating-and-managing-roles).
+
+The following sections explain how you can create and manage discovery profiles in the EASM Admin Portal. To learn how to configure and initiate asset discovery in EASM, see [Setting Up Asset Discovery](https://help.zscaler.com/easm/setting-up-asset-discovery).
+
+## Creating a Discovery Profile
+
+1. Go to **Administration** > **Organizations**. The **Organization** window appears.
+2. In the **Organization**window:
+  1. Locate and click the organization for which you want to create a discovery profile on the left pane.
+  2. Click the **Add Discovery Profile** button. See image. The **Profile Details** window appears.
+3. In the **Profile Details** window:
+  1. **Name**: Enter a name for the discovery profile.
+  2. **Description**: Enter a brief description for the profile.
+  3. The **Scan Frequency** is automatically set to **Weekly** and is non-editable.
+  4. Under **Manage Seeds** section:
+    - Select the type of the seed asset by clicking the respective tab. Currently, you can configure domains, IP addresses, and IP blocks as seed assets.
+    - When you are in the respective tab for adding seeds of a specific asset type, you can add seeds for that particular asset type. To add the list of seeds that must be included in the discovery profile, enter the seed name in the text box provided under the **Include** section. To add multiple seeds manually, press `Enter` or click **Add** after specifying each item. Alternatively, you can import a list of seeds from a CSV file by using the **Upload File** option. When you add the seeds manually, the seeds are displayed in a list under the **Include** section. To remove any seeds from the list, use the **Delete** icon that appears next to the seed name.
+4. Click **Save**. See image.
+
+The discovery profile is saved and displayed under a new **Discovery Profile** tab created for the organization. Additionally, an **Included Seeds**tab, appears for the organization where you can view the list of seeds configured for the entire organization. You can view the list of seeds along with their name, domain type, and the discovery profile to which they are mapped.
+
+See image.
+
+When you submit the discovery profile, EASM starts scanning the internet for asset connections using the seeds to map your organization’s attack surface and build an inventory of the internet-exposed assets. This process typically takes 24–48 hours and then you can view the asset inventory and the associated risks identified for the assets within the EASM Admin Portal.
+
+## Managing a Discovery Profile
+
+You can perform actions such as editing, disabling or enabling, and deleting discovery profiles within an organization. You can disable a discovery profile if you no longer want to monitor the inventoried assets or continue mapping the attack surface for a specific set of seeds. When a discovery profile is disabled, periodic scans for the inventoried assets are discontinued and the asset data and the associated risk information are no longer updated. Also, the asset discovery process using the seeds and their connections is suspended and no new asset links in the attack surface are identified.
+
+After disabling a discovery profile, you can still view the asset and findings data reported henceforth via the discovery profile in the EASM Admin Portal. However, you cannot perform any actions on the data (e.g., changing asset status) or modify the discovery profile configuration, including the seeds.
+
+If you no longer require the assets and findings data reported via a disabled discovery profile, you can take a further step to delete the discovery profile if needed. However, this action of deleting a discovery profile requires careful consideration about data backup and restoration before implementation. EASM allows you to download the list of assets and findings for an organization on the respective [Assets](https://help.zscaler.com/easm/about-asset-inventory) and [Findings](https://help.zscaler.com/easm/about-findings) page.
+
+Zscaler recommends exercising great caution when disabling or deleting a discovery profile for the following reasons:
+
+- If you disable a discovery profile, all scans defined within the profile are disabled. Only an admin user can re-enable the discovery profile.
+- If you delete a discovery profile, all associated assets and findings data are permanently removed. This action cannot be reversed and the deleted data cannot be restored.
+
+### Editing a Discovery Profile
+
+To edit a discovery profile:
+
+1. Go to **Administration** > **Organizations**. The **Organization** window appears.
+2. In the **Organization** window, under the **Discovery Profile** tab:
+  1. Locate the discovery profile that you want to modify and click the **Edit** icon displayed under the **Actions** column.
+  2. Under **Profile Details**, you can make changes to the **Name** and **Description** fields as needed.
+  3. Under **Manage Seeds**, you can select the respective tab for the seeds that you want to modify to add or remove seeds. To learn more about how to perform these actions, see Creating a Discovery Profile.
+3. Click **Save**.
+
+### Deleting a Discovery Profile
+
+Exercise caution when deleting a discovery profile because this permanently deletes all associated components, including the historical assets and findings discovered and inventoried via the discovery profile. This action cannot be reversed and the deleted data cannot be restored.
+
+You can delete only discovery profiles that have been disabled.
+
+To delete a discovery profile:
+
+1. Go to **Administration** > **Organizations**. The **Organization** window appears.
+2. In the **Organization** window under the **Discovery Profile** tab, locate the discovery profile that you want to delete and click the **Delete** icon displayed under the **Actions** column.
+
+[Image: The Add Discovery Profile button is annotated in EASM Admin Portal]
+
+[Image: The discovery profile configuration details in EASM Admin Portal]
+
+[Image: The discovery profile list view with discovery profile configuration details in EASM]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/creating-managing-organizations","lastmod":"2024-11-29T06:06Z","nid":"1503551"} -->
+## Creating & Managing Organizations
+
+- Source: https://help.zscaler.com/easm/creating-managing-organizations
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Asset Discovery > Creating & Managing Organizations
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to create and manage organizations in Zscaler EASM Admin Portal.
+
+EASM allows you to add custom organizations to help keep your attack surface discovery and inventory management separate for distinct entities, subsidiaries, or business verticals that are part of your company. For each custom organization, you can configure distinct discovery profiles by adding seeds, which are known legitimate assets belonging to that specific organization. A discovery profile adds a layer of granular control to build the attack surface by including specific seeds. To learn more, see [Understanding Asset Discovery](https://help.zscaler.com/easm/understanding-asset-discovery).
+
+EASM provides a default organization out of the box, which you can configure to set up your discovery profile. Additionally, if your organization uses Zscaler's Risk Management platform, Risk360, and if you have a Risk360 tenant, an organization is created for you in the EASM Admin Portal through the seamless integration between Risk360 and EASM. To learn more, see [What is Risk360?](https://help.zscaler.com/risk360/what-risk360)
+
+Only super admins can create and manage organization-specific configurations.
+
+The following sections explain how you can add and manage organizations in the EASM Admin Portal. To learn more about how to configure asset discovery in EASM, see [Setting Up Asset Discovery](https://help.zscaler.com/easm/setting-up-asset-discovery).
+
+## Adding an Organization
+
+To add a new organization:
+
+1. Go to **Administration** > **Organizations**. The **Organization** window appears.
+2. In the **Organization** window: A new organization is added with options to configure the discovery profile and other details for the organization shown on the right side. By default, the organization is enabled and this is required to initiate the asset discovery scan. To learn about discovery profiles, see [About Discovery Profiles](https://help.zscaler.com/easm/about-discovery-profiles). See image.
+  1. Click the **Add** icon on the left pane. If this is your first organization, you can alternatively use the **Add Organization** button. A text box to enter the name for the organization appears on the left pane.
+  2. Enter a name for the organization in the text box and click the **Tick** icon. See image.
+
+## Managing an Organization
+
+You can perform actions such as editing, disabling or enabling, and deleting the organizations added to the EASM Admin Portal. You can disable an organization if you no longer want to monitor the inventoried assets or continue mapping the organization's attack surface. When an organization is disabled:
+
+- all discovery profiles configured for the organization are disabled.
+- periodic scans for the inventoried assets performed via the discovery profiles are also discontinued and the asset data and the associated risk information are no longer updated.
+- the asset discovery process using the seeds within the discovery profiles and their connections is suspended, and no new asset links in the organization’s attack surface are identified.
+
+After disabling an organization, you can still view the assets and findings data reported henceforth for the organization in the EASM Admin Portal. However, you cannot perform any actions on the data (e.g., changing asset status) or modify any organization details. If you want to disable scans performed through specific discovery profiles, you can disable that discovery profile instead. To learn more, see [Creating & Managing Discovery Profiles](https://help.zscaler.com/easm/creating-managing-discovery-profiles).
+
+If you no longer require the historical assets and findings data reported for a disabled organization, you can take a further step to delete the organization if needed. However, this action of deleting an organization requires careful consideration about data backup and restoration before implementation. EASM allows you to download the list of assets and findings for an organization on the respective [Assets](https://help.zscaler.com/easm/about-asset-inventory) and [Findings](https://help.zscaler.com/easm/about-findings) pages.
+
+Zscaler recommends exercising great caution when disabling or deleting an organization for the following reasons:
+
+- If you disable an organization, all associated discovery profile scans are disabled and the admins are locked out of the organization.
+- If you delete an organization, all associated components, including the historical assets and findings that were discovered and inventoried for that organization, are permanently removed. This action cannot be reversed and the deleted data cannot be restored.
+
+### Editing an Organization
+
+To modify the name or the status of an organization:
+
+1. Go to **Administration** > **Organizations**. The **Organization** window appears.
+2. In the Organization window, locate and click the organization for which you want to make changes.
+3. You can make the following changes to the organization:
+  - To modify the name of the organization, click the **Edit** icon, modify the name in the text box, and click the **Tick** icon to save the changes.
+  - To disable or re-enable the organization, use the **Enabled** slider provided and confirm your action in the confirmation pop-up window.
+
+### Deleting an Organization
+
+Exercise caution when deleting an organization because this would permanently delete all associated components, including historical assets and findings discovered and inventoried for the organization. This action cannot be reversed and the data deleted cannot be restored.
+
+You can only delete organizations that have been disabled. To delete an organization:
+
+1. Go to **Administration** > **Organizations**. The **Organization** window appears.
+2. In the Organization window, locate and click the organization for which you want to make changes.
+3. Click the **More** icon on the top-right corner of the page and click **Delete**. A confirmation window appears.
+4. In the confirmation window, click **Delete**.
+
+[Image: Add EASM organization for attack surface discovery and management]
+
+[Image: EASM organization added for attack surface discovery and management]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/downloading-assets","lastmod":"2024-12-02T06:06Z","nid":"1503581"} -->
+## Downloading Assets
+
+- Source: https://help.zscaler.com/easm/downloading-assets
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Asset Inventory > Downloading Assets
+- Last modified: 2024-12-02T06:06Z
+- Summary: How to download the list of assets from the Assets page in Zscaler EASM Admin Portal.
+
+You can download the list of all assets that are part of your organization's external attack surface from the [Assets page](https://help.zscaler.com/easm/about-asset-inventory) as a CSV file. The data captured in the file directly replicates the table as it is displayed on the Assets page, reflecting any customization made through sorting, filtering, and selecting columns. This ensures that the downloaded file precisely mirrors the current view of the assets as seen on the page.
+
+To download a list of assets in the CSV format:
+
+1. Go to the **Assets** page.
+2. To customize the asset list:
+  - Apply filters to display the assets that must be downloaded.
+  - Select the required columns from the **Column Chooser** to include the respective data of the assets in the downloaded file.
+  - Sort the list of asset records by a specific column using the **Sorting** icon in the column header.
+3. Click the **Download** icon on the top-right corner of the page. The assets are downloaded as a CSV file.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/downloading-findings","lastmod":"2024-12-02T06:06Z","nid":"1503606"} -->
+## Downloading Findings
+
+- Source: https://help.zscaler.com/easm/downloading-findings
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Findings > Downloading Findings
+- Last modified: 2024-12-02T06:06Z
+- Summary: Information on how to download the list of findings from the Findings page in Zscaler EASM Admin Portal.
+
+You can download the list of all findings that are tracked in the discovered assets as part of your organization's external attack surface from the [Findings page](https://help.zscaler.com/easm/about-findings) as a CSV file. The data captured in the file directly replicates the table as it is displayed on the Findings page, reflecting any customization made through sorting, filtering, and selecting columns. This ensures that the downloaded file precisely mirrors the current view of the findings as seen on the page.
+
+To download a list of findings in the CSV format:
+
+1. Go to **Insights**> **Findings**.
+2. Customize the list as required using the following options:
+  - Apply filters to display the findings that must be downloaded.
+  - Select the required columns from the **Column Chooser** to include the respective data of the findings in the downloaded file.
+  - Sort the list of finding records by a specific column using the **Sorting** icon in the column header.
+3. Click the **Download**icon on the top-right corner of the page. The findings are downloaded as a CSV file.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/downloading-lookalike-domains","lastmod":"2024-12-19T06:06Z","nid":"1508156"} -->
+## Downloading Lookalike Domains
+
+- Source: https://help.zscaler.com/easm/downloading-lookalike-domains
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Downloading Lookalike Domains
+- Last modified: 2024-12-19T06:06Z
+- Summary: Information on how to download lookalike domains detected for an organization as a CSV file in the EASM Admin Portal.
+
+You can download the list of all lookalike domains that are tracked for your seed domains as a CSV file from the [Lookalike Domains](https://help.zscaler.com/easm/about-lookalike-domains) page. The data captured in the file directly replicates the table as it is displayed on the Lookalike Domains page, reflecting any customization made through sorting, filtering, and selecting columns. This ensures that the downloaded file precisely mirrors the current view of the lookalike domains as seen on the page.
+
+To download a list of lookalike domains in the CSV format:
+
+1. Go to **Insights** > **Lookalike Domains**.
+2. Customize the list as required using the following options:
+  - Apply filters to display the lookalike domains that must be downloaded.
+  - Select the required columns from the **Column Chooser** to include the respective data of the lookalike domains in the downloaded file.
+  - Sort the list of lookalike domain records by a specific column using the **Sorting** icon in the column header.
+3. Click the **Download** icon on the top-right corner of the page. The lookalike domains are downloaded as a CSV file.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/filtering-customizing-assets-page","lastmod":"2024-11-29T06:06Z","nid":"1503586"} -->
+## Filtering & Customizing the Assets Page
+
+- Source: https://help.zscaler.com/easm/filtering-customizing-assets-page
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Asset Inventory > Filtering & Customizing the Assets Page
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to download the list of inventoried assets from the Assets page in Zscaler EASM Admin Portal.
+
+The [Assets page](https://help.zscaler.com/easm/about-asset-inventory) includes a set of filtering options that allows you to view a subset of data that matches specified criteria. You can set the criteria based on specific parameters of assets such as risk level, last seen, and type. These parameters can be applied individually or together to the Assets table to filter the data. After building a search query using the filters, you can optionally save the query as a custom filter to reuse it in the future for routine tasks. In addition, you can customize the table columns by choosing to show or hide specific columns from the table and by reordering and sorting the columns.
+
+The following sections describe how to apply filters on assets and how to customize the Assets table columns.
+
+The data on the Assets page corresponds to your organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
+
+## Applying Filters
+
+On the Assets page, you can select the required filters and select appropriate values to apply the filters. The mode of selection varies across the filters with some filters using a single select drop-down, while other filters support multiple select drop-downs from a predefined set of options. Some filters also support the use of logical operators to build more specific queries by manually entering the required values for match criteria.
+
+The following filters are available:
+
+- **Status**: Filters the assets based on their status. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The following statuses are available for assets: Approved, Candidate, and Archived.
+- **Risk Level**: Filters the assets based on their criticality into Minimal, Low, Medium, High, and Critical risk levels, depending on the values chosen. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The risk level assigned to an asset is based on the dynamic risk score generated for the asset. Mapping between Risk Level and Risk Score
+- **Last Seen**: Filters the assets based on when they were last detected in the EASM asset scan. This filter allows you to obtain the list of exposed assets that were observed in the most recent scans (within the last 7 days or 30 days) to a much greater range of timeline of 1 year. This filter supports single value selection using a drop-down menu and comes with the following options: Within 7 Days, Within 30 Days, Within 90 Days, and Within 1 Year.
+- **Type**: Filters the assets based on the type into which the asset is classified by EASM. The assets are classified into one or more of the following types: This filter allows you to select multiple values simultaneously by using the respective checkboxes.
+  - Domains
+  - Hosts
+  - Web Pages
+  - Certificates
+  - ASNs
+  - IP Addresses
+  - IP Blocks
+
+See image.
+
+## Customizing Table Columns
+
+You can customize the columns that appear within the Assets table by using the following options on the Assets page:
+
+- Select the columns that must be shown within the table by clicking the **Settings** icon in the top-right corner. In the **Column Chooser** window that appears, you can select or deselect columns by clicking on them to add or remove them from the table respectively. The table refreshes and displays the new column set. The **Name** column is always shown and cannot be modified.
+- Sort the list by a specific column in an alphabetical or numerical order by using the **Sort** icon shown in the column header. The sorting option is available only for specific columns, indicated by the **Sort** icon displayed next to the column name. To appropriately sort the columns, ensure that only one column is sorted at a time and deselect the Sort icon for other columns which use the functionality simultaneously.
+
+| Risk Level | Risk Score Range |
+| --- | --- |
+| Minimal | 0 |
+| Low | 1–39 |
+| Medium | 40–69 |
+| High | 70–89 |
+| Critical | 90–100 |
+
+[Image: Asset filters in EASM to view a subset of the asset data]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/filtering-customizing-findings-page","lastmod":"2024-11-29T06:06Z","nid":"1503611"} -->
+## Filtering & Customizing the Findings Page
+
+- Source: https://help.zscaler.com/easm/filtering-customizing-findings-page
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Findings > Filtering & Customizing the Findings Page
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to filter findings data and customize the Findings page in Zscaler EASM Admin Portal.
+
+The [Findings page](https://help.zscaler.com/easm/about-findings) includes a set of filtering options that allows you to view a subset of data that match a specified criteria. You can set the criteria based on specific parameters of findings such as risk level, last seen, category, and type. These parameters can be applied individually or together to the Findings table to filter the data. After building a search query using the filters, you can optionally save the query as a custom filter to reuse it in the future for routine tasks. In addition, you can customize the table columns by choosing to show or hide specific columns in the table and by reordering and sorting the columns.
+
+The following sections describe how to apply filters on findings and how to customize the Findings table columns.
+
+The data on the Findings page corresponds to your organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
+
+## Applying Filters
+
+On the Findings page (Insights > Findings), you can select the required filters and select appropriate values to apply the filters. The mode of selection varies across the filters with some filters using single select drop-down, while other filters support multiple select drop-down from a predefined set of options. Some filters also support the use of logical operators to build more specific queries by manually entering the required values for match criteria.
+
+The following filters are available:
+
+- **Status**: Filters the findings based on their status. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The following statuses are available for findings: Not Verified, Verified, and Risk Accepted, Resolved, and Disputed.
+- **Risk Level**: Filters the findings based on their criticality into Low, Medium, High, and Critical risk levels, depending on the values chosen. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The risk level assigned to a finding is based on the dynamic risk score generated for the finding. Mapping between Risk Level and Risk Score
+- **Last Seen**: Filters the findings based on when they were last detected in the EASM asset scan. This filter allows you to obtain the list of findings that were observed in the most recent scans (within the last 7 days or 30 days) to a much greater range of timeline of 1 year. This filter supports single value selection using a drop-down menu and comes with the following options: Within 7 Days, Within 30 Days, Within 90 Days, and Within 1 Year.
+- **Category**: Filters the findings based on the category assigned to them by EASM, allowing you to view the findings based on context. For example, you can get a list of all findings classified as vulnerabilities or misconfigurations using this filter. The categories available are: This filter supports single value selection using a drop-down menu.
+  - **Exposure**: Shows the percentage of business-critical services, such as SSH, FTP, Telnet, and VPN services, MySQL data stores, revealing hostnames, etc.
+  - **Misconfiguration**: Shows the percentage of outdated SSL/TLS versions, SSL/TLS certificate expirations, domain registration expiration, usage of self-signed certificates, absence of common security headers in HTTP requests including but not limited to HTTP Strict Transport Security (HSTS), X-XSS-Protection, Set-Cookie, Cross-Origin-Opener-Policy (COOP), Permissions-Policy, etc.
+  - **Vulnerability**: Shows the percentage of vulnerabilities that are part of the CVE database.
+- **Type**: Filters the findings based on the type into which the finding is classified by EASM. While Categories are broader classifications of findings, Types are sub-classifications of findings within specific Categories which enables a more specific categorization of findings. For example, if you want to view misconfigurations of a specific kind, such as expired SSL/TLS certificate, you can simply choose the type filter as Expired SSL/TLS Certificate. Zscaler uses a number of types to classify the findings, and this list is constantly updated based on new vulnerability and exploit discoveries and threat intelligence information. You can view the current list of filtering options available within Type by clicking this filter on the Findings page of the EASM Admin Portal.
+
+See image.
+
+## Customizing Table Columns
+
+You can customize the columns that appear within the Findings table by using the following options:
+
+- Choose the columns that must be shown within the table by clicking the **Settings** icon in the top-right corner. In the **Column Chooser** window that appears, you can click on the columns to add or remove them from the table. The table refreshes and displays the new column set. The **Name** column is always shown and cannot be modified.
+- Sort the list by a specific column in an alphabetical or numerical order by using the **Sort** icon shown in the column header. The sorting option is available only for specific columns, indicated by the **Sort** icon displayed next to the column name. To appropriately sort the columns, ensure that only one column is sorted at a time and deselect the **Sort** icon for other columns which use the functionality simultaneously.
+
+| Risk Level | Risk Score |
+| --- | --- |
+| Low | 1–39 |
+| Medium | 40–69 |
+| High | 70–89 |
+| Critical | 90–100 |
+
+[Image: Finding filters to view a subset of findings data in the EASM Admin Portal]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/filtering-customizing-lookalike-domains-page","lastmod":"2024-11-29T06:06Z","nid":"1508161"} -->
+## Filtering & Customizing the Lookalike Domains Page
+
+- Source: https://help.zscaler.com/easm/filtering-customizing-lookalike-domains-page
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Filtering & Customizing the Lookalike Domains Page
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to filter lookalike domain data and customize the Lookalike Domains page in Zscaler EASM Admin Portal.
+
+The [Lookalike Domains](https://help.zscaler.com/easm/about-lookalike-domains) page includes a set of filtering options that allows you to view a subset of data that matches specified criteria. You can set the criteria based on specific parameters of lookalike domains such as status, exposure score, risk category, and deception method. These parameters can be applied individually or together to the Lookalike Domains table to filter the data. You can customize the table columns by choosing to show or hide specific columns in the table and by reordering and sorting the columns.
+
+The following sections describe how to apply filters on lookalike domains and how to customize the Lookalike Domains table columns.
+
+The data on the Lookalike Domains page corresponds to your organization selected on the top-right corner.
+
+## Applying Filters
+
+On the Lookalike Domains page (Insights > Lookalike Domains), you can select one or more filters along with appropriate values and apply the filters.
+
+The following filters are available:
+
+- **Status**: Filters the lookalike domains based on their [status](https://help.zscaler.com/easm/modifying-lookalike-domain-status). This filter allows you to select multiple values simultaneously by using the respective checkboxes. The following statuses are available for lookalike domains: Not Verified, Verified, and Risk Accepted, Resolved, and Disputed.
+- **Exposure Score**: Filters the lookalike domains based on their exposure score and categorization into Low, Medium, High, and Critical, depending on the values chosen. This filter allows you to select multiple values simultaneously by using the respective checkboxes.
+- **Risk Category**: Filters the lookalike domains based on the risk category assigned. This filter allows you to select multiple values simultaneously by using the respective checkboxes. Available Risk Categories
+- **Deception Method**: Filters the lookalike domains based on the deception tactic used in the domain name. Examples of deception techniques include the use of homograph (i.e., by exploiting similar-looking characters or homoglyphs), substituting letters with numbers, hyphenation, intentional typos, adding, removing, or transposing letters, etc. This filter allows you to select multiple values simultaneously by using the respective checkboxes.
+
+See image.
+
+## Customizing Table Columns
+
+You can customize the columns that appear within the Lookalike Domains table by using the following options:
+
+- Choose the columns that must be shown within the table by clicking the **Settings** icon on the top-right corner. In the **Column Chooser** window that appears, you can select or deselect the columns by clicking on them to add or remove them from the table respectively. The table refreshes and displays the new column set. The **Lookalike Domain** column is always shown and cannot be modified.
+- Sort the list by a specific column in an alphabetical or numerical order by using the **Sort** icon shown in the column header. The sorting option is available only for specific columns, indicated by the **Sort** icon displayed next to the column name. To appropriately sort the columns, ensure that only one column is sorted at a time and deselect the **Sort** icon for other columns which use the functionality simultaneously.
+
+- **Verified Phishing**: Indicates that the domain is verified to be a phishing site by Zscaler's web risk analyzer service.
+- **Registered Lookalike**: Indicates that the domain is registered through an internet company that provides domain registration services (i.e., registrar).
+- **Preventative Lookalike**: Indicates that the domain is not registered with a registrar.
+
+[Image: Applying filters on the lookalike domains list to view a subset of data in EASM Admin Portal]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/generating-reports","lastmod":"2026-02-17T06:06Z","nid":"1534364"} -->
+## Generating Reports
+
+- Source: https://help.zscaler.com/easm/generating-reports
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Dashboards & Analytics > Generating Reports
+- Last modified: 2026-02-17T06:06Z
+- Summary: Information on how to generate reports for EASM organizations, presenting key aggregated data and insights into the organization's external security posture.
+
+EASM allows you to generate reports aggregating key analytic data and insights into an organization's exposure to cyber risk. You can generate reports for individual EASM organizations in the PPTX format, translating real-time technical security data from automated discovery findings into actionable strategic insights for diverse stakeholders. These reports consolidate critical asset findings along with their mitigation strategies, which helps organizations assess the resulting business and financial impact and focus on high-impact risk remediation. The report data varies across EASM organizations depending on the available discoveries, and some key metrics included are known vulnerabilities, exposed servers and public cloud instances, outdated SSL/TLS, domain expiration, and registered lookalike domains, emphasizing phishing domains for virtual takedown.
+
+These presentations can be used in executive- and board-level communication to report on the organization's external posture across dimensions, such as vulnerabilities, exposures, and compliance, aiding in key business decision-making and strategic management and governance. They can also be used in mergers and acquisitions to summarize the inherited risks of a target company, providing visibility into vulnerabilities and misconfigurations without requiring invasive internal scans. These reports also serve auditing purposes to demonstrate continuous monitoring and adherence to regulatory frameworks.
+
+Admins require full permission to an EASM organization to generate reports.
+
+To generate a report:
+
+1. Go to **Administration** > **Organization**.
+2. Select the required organization from the left pane. The organization page appears.
+3. On the organization page, click **Generate Report** displayed in the top-right corner. See image. The report is generated and downloaded to your system as a PPTX file.
+
+[Image: Generating reports for EASM organizations]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/modifying-asset-status","lastmod":"2025-10-23T03:52Z","nid":"1503576"} -->
+## Modifying Asset Status
+
+- Source: https://help.zscaler.com/easm/modifying-asset-status
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Asset Inventory > Modifying Asset Status
+- Last modified: 2025-10-23T03:52Z
+- Summary: Information on how to change the asset status in Zscaler EASM Admin Portal.
+
+When your organization's assets are discovered, EASM maps them to your external attack surface by assigning the Approved status to the assets. The asset status allows you to manage your external attack surface by reviewing whether the assets should be included as part of the particular organization's external attack surface. Additionally, EASM offers a distinct advantage by uniquely monitoring and processing assets across various statuses. This enables your organization to maintain clear visibility into the most critical assets that are directly under your responsibility. The following three statuses are supported for assets, and assets can be transitioned from one status to any other status depending on the requirements:
+
+- Approved
+- Candidate
+- Archived
+
+You can view and manage all assets across all statuses from the Assets page. By default, the assets page is filtered to show only the approved assets. You can use the Status filter to include Candidate and Archived assets. To learn more, see [Filtering & Customizing the Assets Page](https://help.zscaler.com/easm/filtering-customizing-assets-page). You can modify the status of individual assets from the Asset Details drawer or the Asset Details page.
+
+To modify the status of an asset:
+
+The data on the Assets page corresponds to your organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
+
+1. Go to the **Assets** page.
+2. Click the asset record for which you want to modify the status. The Asset Details drawer opens on the right side.
+3. In the Asset Details drawer, under the **Asset Details** tab, you can modify the asset's status by using the **Status** drop-down menu. Alternatively, you can click the **View More Details** button to go to the asset details page and modify the status from there. See image. A **Status Update Confirmation** window appears.
+4. In the **Status Update Confirmation** window, enter the reason for modifying the asset's status which can be useful for auditing trails and general tracking purposes.
+5. Click **Accept**.
+
+**Approved**: Indicates that the asset comes under the responsibility or management of your organization. Assets in this state are periodically scanned to update their inventory details and their connections are also scanned. After assets are attributed to your organization through the discovery process, they are validated by EASM and the verified assets are marked with this status. Approved assets that are identified as forming your external attack surface are closely monitored and are given higher visibility in the EASM Admin Portal to help you easily identify, prioritize, and manage them. This is reflected in the [Assets Overview dashboard](https://help.zscaler.com/easm/accessing-interacting-assets-overview-dashboard), which provides insights into critical assets on the attack surface by highlighting key metrics on approved assets and the [Assets page](https://help.zscaler.com/easm/about-asset-inventory) that lists the approved assets by default.
+
+All seed assets are marked as approved by default.
+
+**Candidate**: Indicates that the asset needs further review and investigation into whether it comes under your organization's responsibility. This is the default status for all attributed assets before they are validated and marked as approved. Attributed assets are automatically validated by EASM after discovery. However, specific assets that are not validated by EASM need to be manually verified by admins. Additionally, you can review approved assets and manually change the status to Candidate if you want to investigate the asset's link to your organization or if the asset is not established to have a strong connection with your organization. Candidate assets are not included in periodic scans and are no longer part of the discovery chain that's established by its initial connection to the seed. Scanning of assets in this state is temporarily suspended, and the asset's successive connections are also not scanned.
+
+**Archived**: Assets that are reviewed confirmed to have no relationship with your organization or that no longer require monitoring can be marked as Archived. Assets in this state and their successive connections are removed from the scanning process. Archived assets are also not included in scanning and are not part of the discovery chain established by their original connection to the seed. Archived assets and their successive connections are permanently removed from the scanning process.
+
+[Image: Asset status change from Asset Details drawer and Asset Details page in EASM]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/modifying-finding-status","lastmod":"2024-11-29T06:06Z","nid":"1503601"} -->
+## Modifying Finding Status
+
+- Source: https://help.zscaler.com/easm/modifying-finding-status
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Findings > Modifying Finding Status
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to change the finding status in Zscaler EASM Admin Portal.
+
+[Findings](https://help.zscaler.com/easm/about-findings) offer deeper insights into your external attack surface, enabling you to identify, prioritize, and remediate business-critical risks and vulnerabilities. EASM supports various statuses for findings to help you effectively manage findings from discovery to closure, with different types of processing and management options based on the findings' statuses. For example, only findings in specific statuses relevant to the management of risks are highlighted on the [Insights Overview dashboard](https://help.zscaler.com/accessing-interacting-insights-overview-dashboard).
+
+When the risk parameters are initially detected in assets, they are populated in the EASM Admin Portal, automatically tagged with the label "Not Verified". You can validate the findings reported by EASM individually and mark them as "Verified" if they need to be managed as risks. The available finding statuses are:
+
+- **Not Verified**: All the risk findings identified by EASM in your organization's attack surface are tagged with the label "Not Verified".
+- **Verified**: Risk findings are investigated manually and it's verified that the risk is present (e.g., verifying an open port flagged on a host).
+- **Risk Accepted**: Represents risk findings that are deemed acceptable. For example, a jump server with port 22 open and exposed to the internet might be for intended use.
+- **Resolved**: Risk findings for which remediation steps are taken or are planned can be marked as resolved. With the previous example, if the server is decided to be moved behind Zscaler Private Access (ZPA) for example, then it could be marked as resolved. However, if the finding is discovered again in a subsequent scan, then it is marked as "Not Verified".
+- **Disputed**: If the manual verification of the finding turns out differently from the risk finding, the finding can be moved to the Disputed status, indicating that it might be a false positive.
+
+The Insights Overview dashboard focuses on findings that are in Not Verified and Verified statuses, highlighting risks that need immediate attention to prevent threats and penetration by bad actors into your network. Findings that are in Risk Accepted, Resolved, or Disputed statuses are excluded from the dashboard, as these risks are considered as not requiring any further actions from your security team. However, risks in these statuses can be moved to Not Verified or Verified if they require further examination.
+
+To modify the status of a finding:
+
+The data on the Findings page is specific to the organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
+
+1. Go to the **Findings** page.
+2. Click the finding record for which you want to modify the status. The **Finding Details** drawer opens on the right side.
+3. In the **Finding Details** drawer, under the **Finding Details** tab, you can modify the finding's status by using the **Status** drop-down menu. Alternatively, you can click the **View More Details** button to go to the finding details page and modify the status from there. See image. A **Status Update Confirmation** window appears.
+4. In the **Status Update Confirmation** window, enter the reason for modifying the finding's status which can be useful for auditing trails and general tracking purposes.
+5. Click **Accept**.
+
+[Image: Changing finding status from Finding Details drawer and Finding Details page in EASM Admin Portal]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/modifying-lookalike-domain-status","lastmod":"2024-11-29T06:06Z","nid":"1508151"} -->
+## Modifying Lookalike Domain Status
+
+- Source: https://help.zscaler.com/easm/modifying-lookalike-domain-status
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Modifying Lookalike Domain Status
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to change the status of lookalike domains in the EASM Admin Portal.
+
+EASM supports various statuses for [lookalike domains](https://help.zscaler.com/easm/about-lookalike-domains) to help you effectively track and manage these domains and gain visibility into the threats posed by phishing domains detected for your legitimate domains. The following statuses are supported for lookalike domains:
+
+- **Not Verified**: All lookalike domains initially detected by EASM for your legitimate seed domains are automatically tagged with the label "Not Verified".
+- **Verified**: Lookalike domains are manually investigated and verified for risks. An example could be a high-risk domain that is verified to be a phishing site.
+- **Risk Accepted**: Represents that the risk is deemed acceptable. An example could be a domain that is not registered yet and can be put on the watchlist.
+- **Resolved**: Lookalike domains for which remediation steps are taken or are planned can be marked as resolved. For example, if a fake domain is taken offline or suspended by the registrar after reporting and the threat is eliminated, it can be marked as resolved. However, if the lookalike domain is discovered again in a subsequent scan, then it is marked as "Not Verified".
+- **Disputed**: If the manual verification of a lookalike domain turns out differently from the original detection, the lookalike domain can be moved to the Disputed status, indicating that it might be a false positive.
+
+To modify the status of a lookalike domain:
+
+The data on the Lookalike Domains page is specific to the organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
+
+1. Go to the Lookalike Domains page.
+2. Click the lookalike domain record for which you want to modify the status. The **Lookalike Domain Details** drawer opens on the right side.
+3. In the **Lookalike Domain Details** drawer, you can modify the domain's status by using the **Status** drop-down menu. See image. A **Status Update Confirmation** window appears.
+4. In the **Status Update Confirmation** window, enter the reason for modifying the lookalike domain's status which can be useful for auditing trails and general tracking purposes.
+5. Click **Accept**.
+
+[Image: Changing lookalike domain status in the EASM Admin Portal]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/release-upgrade-summary-2025","lastmod":"2026-01-04T00:33Z","nid":"1516016"} -->
+## Release Upgrade Summary (2025)
+
+- Source: https://help.zscaler.com/easm/release-upgrade-summary-2025
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Release Notes > Release Upgrade Summary (2025)
+- Last modified: 2026-01-04T00:33Z
+- Summary: EASM Release Upgrade Summary for service updates deployed in 2025.
+
+This article provides a summary of all new features and enhancements for EASM.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/setting-up-asset-discovery","lastmod":"2024-11-29T06:06Z","nid":"1503546"} -->
+## Setting Up Asset Discovery
+
+- Source: https://help.zscaler.com/easm/setting-up-asset-discovery
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Asset Discovery > Setting Up Asset Discovery
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on how to configure and initiate the Asset Discovery process in Zscaler External Attack Surface Management (EASM).
+
+Asset Discovery, a core function of EASM, enables an organization to identify and inventory all their internet-facing assets and gain insights into an organization's external attack surface. To initiate a scan and discover assets, EASM requires seeds. A seed is a known legitimate asset of your organization. Domains, IP addresses, and IP blocks are assets that can be configured as seeds. While setting up asset discovery, EASM allows you to configure seeds by creating a [discovery profile](https://help.zscaler.com/easm/about-discovery-profiles). A discovery profile adds a layer of granular control to build the attack surface by including specific seeds. In addition, EASM allows you to set up [organizations](https://help.zscaler.com/easm/creating-managing-organizations) to help keep your attack surface discovery and inventory management separate for distinct entities, such as parent companies, subsidiaries, or acquisitions that are part of your company. For each organization, you can configure distinct discovery profiles with seeds for known legitimate assets of that specific organization.
+
+When a discovery profile is created and submitted, EASM initially scans the configured seeds to discover assets that are immediately connected to the seeds. Then the first level of connections are scanned further to discover a second level of connected assets, followed by each consecutive level of connections being recursively scanned, leading up to the formation of a discovery chain and ultimately mapping the organization's attack surface. The assets discovered in each level of connections are evaluated to determine if their relationship with the previous seed is strong enough before being recursively scanned to discover subsequent connections. This recursive scanning continues until the weak links exposed in your online infrastructure, including unknown and unmonitored assets, are discovered. The scanning stops when all the internet-facing assets which your organization is responsible for managing are identified and tracked.
+
+After discovering and inventorying the assets, EASM investigates a number of asset parameters to identify the associated risks, such as known vulnerabilities, misconfigurations, exposed credentials, sensitive enterprise information, etc. that can be potentially exploited as attack vectors. EASM continuously monitors the discovered assets and the changing attack landscape using periodic scans to provide real-time visibility into the risk exposure of your internet-facing asset infrastructure and to help prioritize risks with contextual and actionable information for risk remediation.
+
+You need to complete the following steps to enable EASM to start discovering your internet-facing assets and building visibility into the attack surface:
+
+- 1. Set up an organization.
+- 2. Create a discovery profile for the organization by including seeds.
+
+EASM provides a default organization out of the box, which you can configure to set up your discovery profile. Additionally, if your organization uses Zscaler's Risk Management platform, [Risk360](https://help.zscaler.com/risk360/what-risk360), and if you have a Risk360 tenant, an organization is created for you in the EASM Admin Portal through the seamless integration between Risk360 and EASM. You can also add custom organizations per your requirements.
+
+To add a custom organization:
+
+Only super admins can create and manage organization-specific configurations.
+
+1. Go to **Administration** > **Organizations**. The Organization window appears.
+2. In the **Organization** window: A new organization is added with options to configure the discovery profile and other details for the organization shown on the right side. By default, the organization is enabled and this is required to initiate the asset discovery scan. See image.
+  1. Click the **Add** icon on the left pane. If this is your first organization, you can alternatively use the **Add Organization** button. A text box to enter the name for the organization appears on the left pane.
+  2. Enter a name for the organization in the text box and click the **Tick** icon. See image.
+
+After creating an organization, you can set up a discovery profile for the organization. To learn more, see [Creating & Managing Organizations](https://help.zscaler.com/easm/creating-managing-organizations).
+
+To create a discovery profile for an organization:
+
+Only admins with full access permission to the target organization can perform this action.
+
+1. Go to **Administration** > **Organizations**. The **Organization** window appears.
+2. In the **Organization** window:
+  1. Locate and click the organization for which you want to create a discovery profile on the left pane.
+  2. Click the **Add Discovery Profile** button. See image. The **Profile Details** window appears.
+3. In the **Profile Details** window:
+  1. **Name**: Enter a name for the discovery profile.
+  2. **Description**: Enter a brief description for the profile.
+  3. The **Scan Frequency** is automatically set to **Weekly** and is non-editable.
+  4. Under **Manage Seeds** section:
+    1. Select the type of the seed asset by clicking the respective tab. Currently, you can configure domains, IP addresses, and IP blocks as seed assets.
+    2. When you are in the respective tab for adding seeds of a specific asset type, you can add seeds for that particular asset type. To add the list of seeds that must be included in the discovery profile, enter the seed name in the text box provided under the **Include** section. To add multiple seeds manually, press `Enter` or click **Add** after specifying each item. Alternatively, you can import a list of seeds from a CSV file by using the **Upload File** option. When you add the seeds manually, the seeds are displayed in a list under the **Include**section. To remove any seeds from the list, use the **Delete** icon that appears next to the seed name.
+4. Click **Save**. See image.
+
+When you save the discovery profile, EASM starts scanning the internet for asset connections using the seeds to map your organization's attack surface and build an inventory of the internet-exposed assets. This process typically takes 24–48 hours and then you can view the asset inventory and the associated risks identified for the assets within the EASM Admin Portal.
+
+The discovery profile is saved and displayed under a new **Discovery Profile** tab created for the organization. Additionally, an **Included Seeds** tab appears for the organization where you can view the list of seeds configured for the entire organization. To learn more, see [Configuring & Managing Discovery Profiles](https://help.zscaler.com/easm/creating-managing-discovery-profiles).
+
+See image.
+
+[Image: Adding a new organization for attack surface discovery and management]
+
+[Image: New organization added for attack surface discovery and management]
+
+[Image: The Add Discovery Profile button is annotated]
+
+[Image: Creating discovery profile by configuring seeds in EASM]
+
+[Image: Discovery profile details in EASM Admin Portal]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/step-step-configuration-guide-easm","lastmod":"2024-11-29T06:06Z","nid":"1503641"} -->
+## Step-by-Step Configuration Guide for EASM
+
+- Source: https://help.zscaler.com/easm/step-step-configuration-guide-easm
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Getting Started > Step-by-Step Configuration Guide for EASM
+- Last modified: 2024-11-29T06:06Z
+- Summary: A step-by-step guide to set up and configure Zscaler EASM for your organization.
+
+This guide takes you through the configuration steps you need to complete to begin using EASM for your organization. Each step guides you through essential tasks, ensuring you are fully equipped to start securing and monitoring your external attack surface efficiently.
+
+Zscaler recommends reviewing the following articles to learn more about the EASM configuration:
+
+- [What is Zscaler EASM?](https://help.zscaler.com/easm/what-zscaler-easm)
+- [Understanding Asset Discovery](https://help.zscaler.com/easm/understanding-asset-discovery)
+- [Accessing and Navigating the EASM Admin Portal](https://help.zscaler.com/easm/accessing-navigating-easm-admin-portal)
+
+## Configuring EASM
+
+To configure EASM, complete the following steps:
+
+- Step 1: Set Up Your Account
+- Step 2: Create Your Organization
+- Step 3: Configure a Discovery Profile
+- Step 4: Get Your Asset Inventory Information
+- Step 5: Monitor Your Attack Surface Using Dashboards
+
+After Zscaler provisions an EASM tenant for your organization, an email with instructions to complete your account registration is sent to you. To gain access to the EASM Admin Portal, you need to complete the account registration process by following the instructions in the email. To learn more, see [Accessing and Navigating the EASM Admin Portal](https://help.zscaler.com/easm/accessing-and-navigating-easm-admin-portal).
+
+Following your account setup, you can provision users on Authentication Service, Zscaler's centralized identity management platform, to provide them access to EASM. To do this, ensure that you have Authentication Service enabled for your organization. After provisioning is complete, you can assign roles to users to manage controlled access to specific organizations within the EASM Admin Portal. To learn more, see [Creating & Managing Roles](https://help.zscaler.com/easm/creating-managing-roles).
+
+The first step in setting up your attack surface discovery is to create an organization and configure a discovery profile for the organization. EASM offers a default organization out of the box, which you can configure to set up your discovery profile. Additionally, if your organization uses Zscaler's Risk Management platform, [Risk360](https://help.zscaler.com/risk360/what-risk360), and if you have a Risk360 tenant, an organization is created for you in the EASM Admin Portal through the seamless integration between Risk360 and EASM.
+
+In addition, you can create new organizations to discover and distinctly monitor the attack surface associated with different entities of your enterprise. To learn more, see [Creating & Managing Organizations](https://help.zscaler.com/easm/creating-managing-organizations).
+
+To begin the discovery process for your internet-facing assets, EASM requires a known, legitimate asset from your organization, referred to as a "seed". This seed acts as the central node to discover connected assets in your digital asset infrastructure that are exposed to the internet, using various open-source intelligence (OSINT) methods employed by EASM. A discovery profile allows you to group multiple seeds and submit them for scanning. You can configure different types of assets as seeds, including domains, IP addresses, and IP blocks. To learn more, see [Creating & Managing Discovery Profiles](https://help.zscaler.com/easm/creating-managing-discovery-profiles).
+
+After the initial scan, EASM compiles extensive data on the internet-facing assets that are discovered and inventoried as part of your organization's digital attack surface. This asset inventory consists of a vast amount of data that includes critical information such as asset details, key insights into vulnerabilities and risks, and the asset's relationship to your organization. The asset inventory is continuously updated through periodic scans, ensuring it reflects your evolving digital landscape with the latest data in the EASM Admin Portal.
+
+To get a high-level view of your threat landscape and assess your organization's security posture, you can start with the key metrics presented in EASM's dashboards. These dashboards summarize key information about your digital attack surface in highly interactive, visual representations that are easy to understand. Using these dashboards, you can identify the most critical threats in your asset infrastructure and then drill down on the individual assets or risk findings for further analysis. The dashboards essentially serve as the starting points for understanding your asset infrastructure, identifying key areas of concerns, and efficiently planning risk-mitigation strategies. To learn more, see [Accessing & Interacting with Insights Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-insights-overview-dashboard) and [Accessing & Interacting with Assets Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-assets-overview-dashboard).
+
+To analyze the individual assets in your inventory, EASM offers a customizable, tabulated list of the assets on the Assets page. You can customize the list by using filters to view specific asset data and further access detailed information to investigate each asset from this page. To learn more, see [About Asset Inventory](https://help.zscaler.com/easm/about-asset-inventory) and [Understanding Assets Details](https://help.zscaler.com/easm/understanding-asset-details).
+
+EASM also catalogs the risk findings discovered for the assets in a separate, highly customizable Findings page (Insights > Findings). This page provides essential information to help you assess the severity of risks, prioritize them, and plan mitigation strategies. To learn more, see [About Findings](https://help.zscaler.com/easm/about-findings) and [Understanding Finding Details](https://help.zscaler.com/easm/understanding-finding-details).
+
+EASM continuously monitors your asset infrastructure through periodic scans, ensuring your asset inventory is always up to date with the latest information. These scans can detect changes such as new assets detected in your attack surface through connections to existing assets or removal of previously discovered assets. You can track and monitor these changes in your digital attack surface and take remediation actions by using the key metrics presented on assets and risk findings in EASM's dashboards. To learn more, see [Accessing & Interacting with Insights Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-insights-overview-dashboard) and [Accessing & Interacting with Assets Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-assets-overview-dashboard).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/understanding-asset-details","lastmod":"2025-10-23T03:47Z","nid":"1503571"} -->
+## Understanding Asset Details
+
+- Source: https://help.zscaler.com/easm/understanding-asset-details
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Asset Inventory > Understanding Asset Details
+- Last modified: 2025-10-23T03:47Z
+- Summary: Information on understanding and analyzing asset inventory details in Zscaler External Attack Surface Management (EASM).
+
+The assets discovered as part of your digital attack surface are automatically added to your inventory and appear on the Assets page. These assets are continuously monitored through periodic scans, and they are subsequently used as targets to identify other linked assets that can be attributed to your organization. This process involves scanning across the internet recursively to uncover connected assets. Your external attack surface is constantly monitored and any changes to the attack surface, including new assets discovered and changes in the inventoried assets and their risk associations, are promptly reflected on the Assets page.
+
+The Assets page offers a highly customizable, tabulated list of assets, where you can click on each record to access detailed information and perform specific actions on a per-asset basis. The asset details consist of contextual information tailored to each asset type, helping you understand key aspects such as the technologies and services running on the asset, SSL/TLS certificates used, the asset's risk score and risk level, vulnerabilities and risks associated with the asset, and the asset's relationship to your organization through the discovery chain. The vulnerabilities and risks are evaluated based on a wide range of factors, including the technologies and services running on the asset, digital certificates used by the asset, domain registration, host names, HTTP headers used, other exposures, etc. The assets are mapped to their risk findings in a many-to-many relationship (i.e., one asset can have multiple risk findings and vice-versa). The discovered assets are categorized into one or more of the following types, with the details varying across asset types to ensure relevant and actionable insights for each category.
+
+- Domain
+- Host
+- Web Page
+- Certificate
+- ASN
+- IP Address
+- IP Block
+
+The asset details are presented in two different views, offering users the flexibility to drill down on the asset details as required. When you click on a row of the assets table, a right-side drawer referred to as the Asset Details drawer, opens, providing a quick overview of essential information. This drawer features a tabbed interface for the asset details and its associated findings. To further drill down on the asset information, from the Asset Details drawer, you can access a comprehensive, full-page view, referred to as the Asset Details page. This page offers more extensive details compared to the Asset Details drawer. To access the full-page view, click the View More Details button on the Asset Details tab of the Asset Details drawer.
+
+See image.
+
+The Asset Details page provides extensive information about the asset and also mirrors the tabbed interface for the asset details and findings, as seen in the Asset Details drawer. The Asset Details drawer serves as a streamlined, condensed version of the Asset Details page, allowing you to quickly switch between different assets to view their details from the list view with ease. On the other hand, the Asset Details page is designed for deeper analysis of a specific asset, offering full access to the complete data set available. This makes it particularly useful when a more thorough examination of the asset details is required. When you are in the Asset Details page, you can go back to the assets list view to access details of other assets.
+
+See image.
+
+The following sections provide a detailed overview of all the asset details that are available, following the presentation layout and the comprehensive information tracked in the Asset Details page. On the Asset Details page (Insights > [Asset record] > Asset Details > View More Details), the asset name is displayed at the top along with the asset's overview, details, and risks.
+
+Some of the following documented fields under each section are exclusive to the Asset Details page and might not appear in the Asset Details drawer and vice-versa. Additionally, the content organization differs between the two views to optimize the user experience for each.
+
+## Asset Overview
+
+This section provides the following high-level information about the asset:
+
+- **Type**: The type of the asset categorized into Domain, Host, Web Page, Certificate, ASN, IP Address, or IP Block. Depending on the type, the asset details presented in the inventory differ.
+- **Risk Level**: The risk level quantifies the amount of risk posed by an asset, and it is derived from the risk score calculated for the associated findings. The risk level ranges from Minimum to Critical, giving users an immediate sense of asset's criticality and providing guidance in prioritizing business-critical or concerning assets. For example, a critical or high risk level indicates that an asset poses significant risk without mitigation controls, whereas a low risk level might indicate an acceptable risk or commonly found issues. A medium risk level might indicate that the asset should be safeguarded but might have a lower priority compared to higher-risk assets. Available risk levels: Minimum, Low, Medium, High, and Critical.
+- **ID**: A Universally Unique Identifier (UUID) generated and assigned to the asset by EASM.
+- **First Seen**: The timestamp when the asset was first discovered in a scan.
+- **Last Seen**: The timestamp when the asset was last observed in a scan.
+- **Status**: Indicates the status of the asset's relationship with your organization and allows you to review and determine whether an asset must be included in the inventory. You can modify the status of the asset using the drop-down menu. The following three statuses are supported for assets, and assets can be transitioned from one status to any other status depending on the requirements: Available Statuses
+
+See image.
+
+## Asset Details
+
+On the Details tab, you can access extensive information including the asset metadata, comprehensive information about the asset registry obtained from the Whois database, technologies and services observed to be running on the asset, and the digital certificates associated with it. This tab includes the following sections:
+
+- **General Information**: This section provides basic information about the asset, which varies across the different types of asset, as captured in the following table. Available Fields for Each Asset Type
+- **Whois**: The Whois protocol is a query-and-response system used to retrieve registration and ownership data of internet resources. EASM uses this protocol to provide detailed information about the registry of an asset using Whois for different types of assets including domains, hosts, web pages, ASNs, IP addresses, and IP blocks. Available Fields
+- **Discovery Chain**: This section presents the full path of asset discovery in a sequential link chain, originating from the seed asset and interconnected to a series of assets identified in the subsequent mapping, leading up to the discovery of the current asset. It enables asset source traceability and provides attestation of auto-attributed assets based on a seed, allowing you to self-validate your assets using the investigative trail provided. The discovery path is presented as a link chain, featuring the seed asset, intermediate nodes, and the current asset in a sequence, along with the services and attributes used to identify assets in each discovery hop as applicable. See Examples The following actions are supported: When an asset is discovered in more than one way, the discovery path with the highest confidence is shown.
+  - Each asset node in the discovery chain is clickable and takes you to the corresponding asset page for further investigation.
+  - To view the asset link with more contextual text, you can turn off the toggle button on the top right of this section. This displays the asset links in a series of steps with additional information about each asset node.
+  - You can zoom in and out of the discovery chain when viewing it in the link chain view and move it around the canvas.
+- **Technologies**: This section provides a tabulated list of technologies used on the asset and their associated details, such as the version number, CVE ID for any associated vulnerabilities or exploits, and more. This data highlights risky technologies used on the asset, such as those with known vulnerabilities or deprecated technologies (e.g., ISC BIND, Apache HTTP Server, etc.). This data helps you quickly identify potential weakness in your external attack surface.
+- **Services**: This section provides a tabulated list of services that are observed to be running on the asset. It includes details such as open ports and their associated services, allowing you to identify any risky or unsecured ports that should not be accessible from the internet (e.g., insecure remote services commonly targeted by attackers). Information such as port number, protocol, and dates when the open port was first and last observed is available.
+- **SSL/TLS Certificates**: This section provides a tabulated list of SSL/TLS certificates used by the asset, highlighting old or outdated certificate versions that are often targeted by nefarious actors or versions that can be reverted to a previous version. The information provided includes SSL/TLS version, the server name protected by the certificate, issued date and expiration date for the certificate, and dates when the certificate was first and last observed in a scan.
+
+See image.
+
+## Risk Insights
+
+On the Risk tab, you can access information about the vulnerabilities and risks identified in the asset. This information helps you identify and remediate these issues by applying patches to mitigate the CVEs, retiring old technologies and services that are not in commission anymore, and adopting an access solution that can avoid exposure to unauthorized parties.
+
+This tab includes an overview of the asset's risk metrics and a list of risk findings associated with the asset, as explained in the following sections:
+
+- **Findings by Risk Level**: The findings associated with the asset plotted against risk levels in a bar graph, providing an overview of the distribution of findings across the risk levels. You can hover over each bar to view the number of findings marked with that specific risk level.
+- **Findings**: A tabulated list of all risk findings identified in the asset along with the number of findings indicated in the table header. This information provides visibility into all vulnerabilities, misconfigurations, and exposures detected in the asset, helping you assess the asset's potential threat vectors and address the issues. Available Fields
+
+You can use the **Settings** icon to select the columns that must be shown or hidden from the asset table. In addition, you can sort the list by specific table columns using the **Sort** icon that appears in the column header.
+
+See image.
+
+- **Approved**: Indicates that the asset comes under your organization's responsibility or management. Assets in this state are periodically scanned to update their inventory details and their connections are also scanned. After assets are attributed to your organization through the discovery process, they are validated by EASM and the verified assets are marked with this status. All seed assets are marked as Approved by default.
+- **Candidate**: Indicates that the asset needs further investigation into whether it comes under the responsibility of your organization. This is the default status for all attributed assets before they are validated and marked as Approved. Attributed assets are automatically validated by EASM after discovery. However, specific assets that are not validated by EASM need to be manually verified by admins. Additionally, if an asset's connection with your organization needs to be reviewed, you can change the asset's status to Candidate. Scanning of assets in this state is temporarily suspended, and the asset's successive connections are also not scanned.
+- **Archived**: Indicates that the assets are reviewed and are confirmed to have no link to your organization, or can be permanently removed from scanning for other reasons. Assets in this state and their successive connections are removed from the scanning process.
+
+See image.
+
+Approved assets are continuously monitored and are given higher visibility in the EASM Admin Portal to help you easily identify, prioritize, and manage them. This is reflected in the [Assets Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-assets-overview-dashboard) that highlights key metrics on approved assets and the Assets page that lists the approved assets by default.
+
+- **Name**: An identifier for the finding sourced from the scan or assigned by EASM. Depending on the type of finding, this field can contain a wide variety of identifiers, such as CVE ID, VPN, Self-Signed Certificate, etc.
+- **Risk Level**: The amount of risk quantified for the finding using one of the following values: Low, Medium, High, and Critical.
+- **Category**: The classification of the finding as Exposure, Vulnerability, or Misconfiguration, which provides context about the finding instantly.
+- **Scan Type**: The scanning service that was used to uncover the risk finding. The available scan types are Web, Network, Certificate, and DNS scans.
+- **First Seen**: The timestamp when the finding was first detected in the asset.
+- **Last Seen**: The timestamp when the finding was last observed in the asset.
+
+You can access detailed information about each finding from the Findings page. To learn more, see [Understanding Finding Details](https://help.zscaler.com/easm/understanding-finding-details).
+
+| Asset Type | Field Name | Description |
+| --- | --- | --- |
+| **Domain** | No of Subdomains | The number of subdomains associated with the asset. |
+| Registration Expiration | The date when the asset's registration expires. |  |
+| WHOIS Registrar | The registrar listed in the Whois record. |  |
+| **Host** | Revealing Hostname | A Boolean value indicating whether the hostname exposes sensitive information about your asset infrastructure. |
+| TLS Versions Supported | The TLS versions supported by the asset. |  |
+| Country | The country of origin detected for the asset. |  |
+| IP Address | The IP address detected for the asset. |  |
+| **Web Page** | Revealing Hostname | A Boolean value indicating whether the hostname exposes sensitive information about your asset infrastructure. |
+| TLS Versions Supported | The TLS versions supported by the asset. |  |
+| **Certificate** | Certificate Issued | The date when the certificate was issued. |
+| Certificate Expires | The date when the certificate expires. |  |
+| Issuer Organization Name | The name of the entity (i.e., Certificate Authority) that was responsible for issuing the certificate. |  |
+| Country | The country where the subject's organization is located. |  |
+| Signature Algorithm | The signature key algorithm used to encrypt the certificate. |  |
+| Subject Common Name | The server name protected by the SSL certificate. |  |
+| Subject Organization Name | The name of the organization to which the certificate is issued. |  |
+| **ASN** | Allocation Date | The date when the Internet Assigned Numbers Authority (IANA) allocated an Autonomous System Number (ASN). |
+| Registry | The IANA registry which is responsible for overseeing the global coordination of the internet's unique identifiers, such as IP addresses, domain names, and protocol parameters. |  |
+| IPv4 Addresses | The IPv4 address space controlled by the AS. |  |
+| IPv6 Prefixes | The IPv6 prefix owned by the AS. |  |
+| Registrant Organization | The organization that owns the registered entity. |  |
+| AS Full Name | The full name of ASN. |  |
+| **IP Address** | Country | The country of origin detected for the asset. |
+| ASN | The ASN associated with the asset. |  |
+| WHOIS Registrant Organization | The organization that owns the registered entity as listed in the Whois record. |  |
+| WHOIS Registrar | The internet company whose service was used to register the entity as listed in the Whois record. |  |
+
+- **Registrant Organization**: The organization that owns the registered entity.
+- **Registrant Email**: Any contact email addresses provided by the registrant.
+- **Registrar**: The internet company that was used to register the asset. Popular registrars include GoDaddy, Namecheap, Bluehost, Domain.com, etc.
+
+These fields are available for all asset types except for certificates.
+
+- **Web Page**: In this example, the source is a seed domain configured by the admin. A Whois query for the registrant organization reveals a domain, and subsequently, a web page is discovered via the HTTP header for URL redirection. See image.
+- **IP Address**: The source is a seed domain. The domain host is identified, and the IP address is obtained using DNS records. See image.
+- **TLS Certificate**: The source is a seed domain. The domain host is identified, and then the host certificate is obtained through TLS discovery. See image.
+
+[Image: Accessing asset details page from the list view in EASM]
+
+[Image: Going back to the list view from asset details page in EASM]
+
+[Image: Asset overview section providing general information]
+
+[Image: Asset details tab providing extensive information about the asset in EASM]
+
+[Image: Risk findings associated with asset in EASM]
+
+[Image: Asset status change from the asset details page in EASM]
+
+[Image: Asset discovery chain for a web page]
+
+[Image: Asset discovery chain for an IP address]
+
+[Image: Asset discovery chain for a TLS certificate]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/understanding-asset-discovery","lastmod":"2024-11-29T06:06Z","nid":"1503541"} -->
+## Understanding Asset Discovery
+
+- Source: https://help.zscaler.com/easm/understanding-asset-discovery
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Asset Discovery > Understanding Asset Discovery
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on Zscaler EASM asset discovery, its features, benefits and use cases for securing internet-facing assets.
+
+In the modern digital landscape, organizations deal with increasingly complex external attack surfaces, driven by their expanding online presence. As organizations expand digitally, their attack surfaces grow, introducing new potential vulnerabilities. Unknown or unmonitored assets are particularly dangerous because they might not be regularly updated or secured, leaving them exposed to attacks. This expansion includes assets resulting from mergers and acquisitions or third-party services that were once used but have since been forgotten.
+
+Asset discovery, a core function of EASM, helps organizations identify, inventory, and continuously monitor their internet-facing assets. This capability provides critical visibility into risks and potential vulnerabilities. Asset discovery involves identifying and inventorying all internet-facing assets an organization owns or manages. These assets include domains, hosts, web pages, certificates, ASNs, IP addresses, and IP blocks exposed to the public internet. In EASM, asset discovery provides organizations with a clear view of their external attack surface by mapping out these assets and any risks associated with them. The discovery process ensures that even unknown, unmanaged, or forgotten assets—often referred to as "shadow IT"—are identified and brought under security management.
+
+Effective asset discovery enables organizations to:
+
+- **Gain Visibility**: Establish a complete inventory of all internet-facing assets, which is critical for managing external threats.
+- **Identify Risks**: Proactively uncover and address risks from both known and unknown assets.
+- **Prioritize Remediation**: Prioritize actions to mitigate vulnerabilities, based on the risks associated with each asset.
+- **Monitor Changes**: Continuously track changes in the asset inventory, allowing security teams to respond quickly to new risks.
+
+To learn more about the use cases of EASM, see [What is Zscaler EASM?](https://help.zscaler.com/easm/what-zscaler-easm)
+
+## How Asset Discovery Works in EASM
+
+EASM's asset discovery process starts with the use of seeds. A seed is a legitimate asset provided by the organization, such as a known domain, IP address, or IP block, which serves as the starting point for discovery. EASM then uses this seed to begin mapping the organization’s external attack surface through a recursive process.
+
+Seeds are part of the discovery profile and EASM allows you to create distinct discovery profiles for different business entities (e.g., parent companies, subsidiaries), allowing organizations to have granular control over how they manage their attack surface.
+
+The following sections outline the key steps in EASM's asset discovery and monitoring process:
+
+1. **Seed-based Scanning**: EASM starts by scanning the seed, mapping its direct connections and discovering related assets.
+2. **Discovery Chain**: When the first level of assets connected to the seed is found, EASM recursively scans subsequent levels of connections, ultimately building a comprehensive map of the organization's attack surface.
+3. **Risk Evaluation**: After assets are discovered, EASM evaluates each asset against a set of risk parameters. This includes identifying known vulnerabilities, misconfigurations, and exposed sensitive services. Risks are continuously monitored as part of the asset inventory to provide real-time updates on the organization's external exposure.
+4. **Automated Monitoring**: After the discovery process is complete, EASM continues to monitor the organization's external attack surface through periodic scans. This ensures that any new risks are detected promptly and that any changes to existing assets are tracked.
+
+To learn how to set up asset discovery in EASM, see [Step-by-Step Configuration Guide for EASM](https://help.zscaler.com/easm/step-step-configuration-guide-easm).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/understanding-dashboards","lastmod":"2025-01-28T00:36Z","nid":"1503521"} -->
+## Understanding Dashboards
+
+- Source: https://help.zscaler.com/easm/understanding-dashboards
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Dashboards & Analytics > Understanding Dashboards
+- Last modified: 2025-01-28T00:36Z
+- Summary: Information on dashboards in Zscaler External Attack Surface Management (EASM), their features, and how they help in monitoring digital assets and assessing risk insights.
+
+Dashboards are essential tools for presenting key information from related data sources in a format that is easy to interpret, using various data visualization elements, such as graphs, tables, and charts. Zscaler EASM provides two dynamic and interactive dashboards, namely Assets Overview and Insights Overview. The Assets Overview dashboard provides a summary of the approved asset inventory that constitutes your organization's external attack surface, while the Insights Overview dashboard provides information on the vulnerabilities and risks associated with those assets. These dashboards are designed to aggregate and display key metrics related to assets and risk insights, helping you quickly identify areas of concern. By offering a near real-time view of your organization's evolving attack surface, these dashboards enable you to prioritize and address business-critical vulnerabilities, ensuring the protection of your internet-exposed asset infrastructure from potential threats.
+
+The Assets Overview and Insights Overview dashboards serve as valuable starting points for identifying and understanding the threat landscape of your digital assets. Each dashboard features a collection of widgets specifically designed to present key metrics relating to assets or risk findings. These dashboards are highly interactive, allowing you to perform various actions within each widget, such as adjusting time frames, hovering over data points to view detailed information, and clicking on specific data points to access a filtered view of relevant entities on a different page in EASM. After identifying the most critical threats in your infrastructure using the information presented on the dashboard, you can drill down on the assets or risk findings for further analysis.
+
+The following sections provide a detailed breakdown of each dashboard.
+
+## Insights Overview Dashboard
+
+The Insights Overview dashboard provides a comprehensive summary of risk findings within your organization's digital attack surface, using clear graphical representations to highlight critical risk metrics. These findings include undetected vulnerabilities, misconfigurations, and compliance violations across your internet-exposed digital assets, which have been discovered and inventoried by EASM.
+
+The dashboard presents key metrics across various parameters, such as risk trends, distribution of findings by risk levels and predefined categories, and the top locations with the highest concentration of risks. Additionally, it summarizes critical findings in specific areas, such as exposed sensitive services, VPN appliances, and risks associated with SSL/TLS certificate expiration and domain registration expiration. Specific examples of risk findings include Common Vulnerabilities and Exposures (CVEs), SSL/TLS misconfigurations or outdated versions, expired digital certificates, domain registration expiration, insecure HTTP headers, exposed VPN appliances, and sensitive services such as RDP, SSH, VNC, Telnet, and SNMP.
+
+The dashboard also monitors lookalike domains—fraudulent domains created by bad actors to resemble legitimate domain names associated with your organization, which are often used to deceive users into downloading malware, divulging sensitive information, and perpetrating other forms of cyberattacks.
+
+Each of these key metrics is displayed within an interactive widget on the dashboard, allowing you to drill down into specific data points for further analysis. You can easily switch between different EASM organizations by selecting the desired organization within the user interface, enabling you to effectively monitor and address the most critical threats to your infrastructure.
+
+See image.
+
+To learn more about this dashboard and how to interact with the dashboard widgets, see [Accessing & Interacting with the Insights Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-insights-overview-dashboard).
+
+## Assets Overview Dashboard
+
+The Assets Overview dashboard provides a comprehensive summary of your organization's internet-facing digital assets, which have been verified as part of your digital infrastructure. This dashboard offers visibility into your external attack surface, presenting key metrics related to the risks and vulnerabilities associated with these assets. EASM uses advanced scanning techniques and intelligence-gathering tools to identify and analyze exposed assets across the internet, including unknown or forgotten assets. When discovered, these assets are inventoried, classified, and monitored through periodic scans. The latest data is then presented on the Assets Overview dashboard using graphical representations.
+
+This dashboard allows you to quickly assess the security posture of your asset infrastructure, providing real-time updates on vulnerabilities, misconfigurations, and compliance violations. By offering a high-level view of your organization's external attack surface, the dashboard enables timely identification of business-critical assets and the remediation of vulnerabilities, helping to prevent potential exploits.
+
+See image.
+
+To learn more about this dashboard and how to interact with the dashboard widgets, see [Accessing & Interacting with the Assets Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-assets-overview-dashboard).
+
+[Image: Insights Overview dashboard that provides a summary of risks and vulnerabilities discovered in the digital attack surface]
+
+[Image: Assets Overview dashboard that provides a summary of most concerning assets discovered in the digital attack surface]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/understanding-finding-details","lastmod":"2025-12-16T03:22Z","nid":"1503596"} -->
+## Understanding Finding Details
+
+- Source: https://help.zscaler.com/easm/understanding-finding-details
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Findings > Understanding Finding Details
+- Last modified: 2025-12-16T03:22Z
+- Summary: Information on understanding and analyzing finding details in Zscaler External Attack Surface Management (EASM), including risk assessment, impacted assets, and remediation insights.
+
+EASM investigates the security risks (or findings) that are uncovered in your organization's digital attack surface and catalogs them on the [Findings page](https://help.zscaler.com/easm/about-findings) (Insights > Findings). This page features a highly customizable, tabulated list of findings, allowing you to click each record to access detailed information about the finding and perform specific actions on a per-finding basis. The details provided for each finding are crucial for assessing the severity of risks, prioritizing them, and planning mitigation strategies. Additionally, each finding is also mapped to the assets affected by the finding in a many-to-many relationship (i.e., one finding can impact multiple assets and vice-versa).
+
+The finding details are presented in two distinct views, offering users the flexibility to drill down on the finding details as required. When you click a row in the findings table, a quick view of essential information about the finding opens in a right-side drawer (referred to as "Finding Details drawer" henceforth). This drawer features a tabbed interface for finding details, impacted assets, status change history, and Jira tickets. To view more detailed finding information, from the Finding Details drawer, you can access a full-page view of comprehensive details about the finding (referred to as "Finding Details page" henceforth). To do this, you need to click the View More Details button on the Finding Details tab of the Finding Details drawer.
+
+See image.
+
+The Finding Details page provides extensive information about the finding and also mirrors the tabbed interface for finding details, impacted assets, and tickets as seen in the Finding Details drawer. The Finding Details drawer is essentially a limited version of the Finding Details page and allows you to easily switch between different findings to view their details from the list view. On the other hand, the Finding Details page is more useful when analyzing a specific finding, and you need to access the complete data available for the finding. When you are on the Finding Details page, you can go back to the findings list view to access details of other findings.
+
+See image.
+
+The next sections cover all the finding details that are available, following the presentation layout and the comprehensive information tracked on the Finding Details page. On the Finding Details page (Insights > [Finding] > Finding Details > View More Details), the finding name is displayed at the top along with the finding's overview, details, and impacted assets.
+
+Some of the following documented fields are only available on the Finding Details page and are not present in the Finding Details drawer. Additionally, the organization of the content differs between the two views.
+
+## Finding Overview
+
+This section contains high-level information about the finding to help users get a baseline of the finding at a glance. This section includes:
+
+- **Category/Type**: The classification of the finding as **Exposure**, **Vulnerability**, or **Misconfiguration**, which provides context about the finding instantly. Each category of findings is uniquely processed and has slightly varying information presented for the findings within that category based on relevance. For example, the NVD CVSS Severity, CISA KEV Likelihood, and EPSS Likelihood are all most relevant to vulnerability findings rather than exposures or misconfigurations.
+- **Risk Level**: The risk level quantifies the amount of risk associated with a finding, and it is derived from the risk score computed for the finding. The risk level ranges from **Low**, **Medium**, **High**, and **Critical**. Risk levels help you with instant information about prioritizing business-critical findings. For example, a critical or high risk level indicates that the finding poses significant risk without mitigation controls, whereas a low risk level might indicate an acceptable risk. A medium risk level might indicate that the issue needs to be resolved to improve your security defenses but might have a lower priority compared to serious risks.
+- **Impacted Asset**: The asset impacted by the risk finding. Assets and findings can have many-to-many relationships (i.e., one finding can impact multiple assets and an asset can have multiple findings), and the complete list of assets impacted by the finding is listed under the **Other Impacted Assets** tab along with the count of assets displayed in the tab name.
+- **First Seen**: The timestamp of when the finding was first detected during scanning, adding more context to understanding the interaction with the finding.
+- **Last Seen**: The timestamp when the finding was last detected during scanning, adding more context to understanding the interaction with the finding.
+- **Finding Age**: The number of days elapsed since the first encounter with the finding until it was last seen, indicating how long the finding has been present in your asset infrastructure.
+- **Status**: Indicates the current stage in which the finding is present from discovery to closure. You can modify the status of the finding using the drop-down menu. List of Available Statuses
+
+See image.
+
+## Finding Details
+
+On the Details tab, you can find crucial information about the finding that provides more context about the finding to help you understand and analyze the finding more in depth. This section includes:
+
+- **Finding Risk Score**: A risk score computed for the finding based on multiple vectors such as threat severity, likelihood, and impact using a combination of open source intelligence (OSINT) on vulnerability risk computation and Zscaler's proprietary risk computation techniques. The risk score is a numerical value ranging from 1 to 100. The risk score is shown in a half donut chart with the risk score and risk level presented at the center and an indicator used to point towards the color-coded risk score meter in the donut chart.
+- **Scan Type**: The scanning service that was used to uncover the risk. The available scan types are **Web**, **Network**, **Certificate**, and **DNS** scans. For example, domain expiration is likely to be detected in a DNS scan, SSL/TLS outdated version might be detected in a web scan, and a CVE vulnerability might be detected in a web, DNS, or network scan.
+- **NVD CVSS Severity**: The Common Vulnerability Scoring System (CVSS) score that indicates the qualitative measure of severity of a vulnerability using a numerical value ranging from 1 to 10, if applicable.
+- **CISA KEV Likelihood**: Indicates whether a vulnerability is listed in the [Known Exploited Vulnerabilities (KEV) catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) using a Boolean value, if applicable.
+- **EPSS Likelihood**: The Exploit Prediction Scoring System (EPSS) likelihood indicates the probability that a vulnerability can be exploited in the wild, if applicable. The value is represented in a percentage.
+- **Description**: A detailed description of the finding gathered from an open-source intelligence, such as [National Vulnerability Database (NVD)](https://nvd.nist.gov/), and Zscaler's research team.
+- **[Scan Output]**: This section contains the complete output of the scan that was used to identify the finding. This section is labeled differently for assets depending on their type and the corresponding scan performed (e.g., HTTP Response, Nmap Response, and Certificate Response).
+- **Matched Evidence**: This section contains specific portions of the scan results that attest to the finding. This information provides attestation of detected findings and enables organizations to self-validate their findings using the investigative trail provided.
+
+See image.
+
+Specific finding details, such as NVD CVSS Severity, CISA KEV Likelihood, and EPSS Likelihood are only applicable to vulnerability findings which group Common Vulnerabilities and Exposures (CVE). CVE is a list of publicly disclosed vulnerabilities maintained by MITRE.
+
+## Impacted Assets
+
+On the **Other Impacted Assets** tab, you can access the list of all assets that are impacted by the risk, excluding the asset that's already displayed in the Overview section. This section provides visibility into how widely the risk is spread within your asset infrastructure by aggregating the risk impact. The assets are tabulated, and the following information is available for each asset.
+
+Available Fields
+
+The number of assets that are impacted by the risk is included in the tab name. You can use the **Settings** icon to select the columns that must be shown or hidden from the asset table. In addition, you can sort the list by specific table columns using the **Sort** icon that appears in the column header.
+
+See image.
+
+## Tickets
+
+This tab is available if [Jira integration is enabled](https://help.zscaler.com/easm/configuring-jira-integration) for the organization with the finding is associated. On this tab, you can create and view Jira tickets for this finding. When creating the tickets, you can fill out a set of predefined Jira fields, such as Project, Issue Type, Component, Priority, and Assignee.
+
+Jira ticket creation in EASM and ticket synchronization between Jira and EASM requires an active connection established between your Jira instance and EASM organization through a valid personal access token retrieved from Jira.
+
+To add a new ticket, click **Create**, provide the required information, and submit the details. To learn more, see [Creating Jira Tickets for Findings](https://help.zscaler.com/easm/creating-jira-tickets-findings). After the ticket is created, the record is added to Jira along with data fetched from EASM such as the finding details and any attachment files. The Jira ticket ID and status are reflected in EASM immediately along with other information submitted. The ticket record details automatically synchronize between Jira and EASM.
+
+See image.
+
+- **Not Verified**: All the risk findings identified by EASM in your organization's attack surface are tagged with the label, Not Verified.
+- **Verified**: Risk findings are investigated manually and are verified to be present (e.g., verifying an open port flagged on a host).
+- **Risk Accepted**: Represents risk findings that are deemed acceptable. For example, a jump server with port 22 open and exposed to the internet might be for intended use.
+- **Resolved**: Risk findings for which remediation steps are taken or are planned can be marked as resolved. With the previous example, if the server is planned to be moved behind Zscaler Private Access (ZPA) as a resolution, then it could be marked as resolved. However, if the finding is discovered again in a subsequent scan, then it is marked as Not Verified.
+- **Disputed**: If the manual verification of the finding turns out different from the risk finding, the finding can be moved to the Disputed status, indicating that it might be a false positive.
+
+See image.
+
+The Insights Overview dashboard presents data on findings that are in Not Verified and Verified statuses to highlight risks that need to be addressed to eliminate threats and penetration by bad actors into your network. Findings that are in Risk Accepted, Resolved, or Disputed statuses are not presented in the dashboard, as these risks are considered as not requiring any further actions from your security team. However, risks in these statuses can be moved to Not Verified or Verified if they require further examination. To learn more, see [Modifying Finding Status](https://help.zscaler.com/easm/modifying-finding-status).
+
+- **Name**: The name of the asset.
+- **Risk Level**: The risk level assigned to the asset.
+- **Scan Type**: The type of scan through which the asset was discovered, such as Web, DNS, or Network type scans.
+- **Status**: The [status](https://help.zscaler.com/easm/changing-asset-status) of the asset from Approved, Candidate, or Archived.
+- **First Seen**: The timestamp when the finding was first detected in the asset.
+- **Last Seen**: The timestamp when the finding was last observed in the asset.
+
+You can access detailed information about each asset from the Assets page. To learn more, see [Understanding Asset Details](https://help.zscaler.com/easm/understanding-asset-details).
+
+[Image: Accessing finding details page from list view in EASM]
+
+[Image: Navigating to findings list view from details page in the EASM Admin Portal]
+
+[Image: Finding overview section in EASM showing basic information about the finding]
+
+[Image: Finding status drop-down menu in the finding details page in EASM Admin Portal]
+
+[Image: Finding details tab in EASM Admin Portal showing key information about the finding]
+
+[Image: List of assets impacted by a finding shown in the EASM Admin Portal]
+
+[Image: Creating and linking Jira ticket with EASM finding from the EASM Admin Portal]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/understanding-lookalike-domain-details","lastmod":"2024-11-29T06:06Z","nid":"1508146"} -->
+## Understanding Lookalike Domain Details
+
+- Source: https://help.zscaler.com/easm/understanding-lookalike-domain-details
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Understanding Lookalike Domain Details
+- Last modified: 2024-11-29T06:06Z
+- Summary: Information on lookalike or phishing domains along with their details populated in EASM which can be analyzed for enforcing threat mitigation controls.
+
+The lookalike domains that are detected for your seed domains are investigated and cataloged on the [Lookalike Domains page](https://help.zscaler.com/easm/about-lookalike-domains) (Insights > Lookalike Domains). This page provides a customizable, tabulated list where you can click each domain entry to access more detailed information and take specific actions. The lookalike domain details consist of contextual information, helping you understand key aspects, such as the original domain forged by the lookalike domain, domain registration details, risk category and risk score, deception tactics used in the domain name, domain detection timeline, and status.
+
+To view comprehensive information about a lookalike domain, click on an entry in the table. A right-side drawer referred to as the Lookalike Domain Details drawer opens. In this drawer, you can access the following information about the lookalike domain:
+
+- **Original Domain**: The legitimate domain mimicked by the lookalike domain.
+- **Lookalike Domain Annotation**: A label for the lookalike domain.
+- **Risk Category**: The risk categorization of the lookalike domain. Available Risk Categories
+- **Risk Score**: A risk score assigned for the lookalike domain.
+- **Deception Method**: The deception tactic used in the lookalike domain name to impersonate a legitimate domain. Examples of deception techniques include the use of homograph (i.e., by exploiting similar-looking characters or homoglyphs), substituting letters with numbers, hyphenation, intentional typos, adding, removing, or transposing letters, etc.
+- **Lookalike Domain Registrar**: The internet company that was used to register the domain, if available. Popular registrars include GoDaddy, Namecheap, Bluehost, Domain.com, etc.
+- **Lookalike Domain Registered**: Indicates whether the domain is registered with a registrar or not.
+- **Lookalike Registrant Organization**: An individual or entity that owns the registered domain, if available.
+- **Lookalike Registration Expiration**: The domain registration expiration date, if available.
+- **First Seen**: The timestamp when the lookalike domain was first identified in a scan.
+- **Last Seen**: The timestamp when the lookalike domain was last observed in a scan.
+- **Status**: The status assigned to the lookalike domain entry from Not Verified, Verified, Risk Accepted, Resolved, and Disputed. You can modify the status using the drop-down menu as needed. Available Statuses
+- **Description**: A description of the lookalike domain, why it is suspicious, and the deception tactics used.
+
+See image.
+
+- **Verified Phishing**: Indicates that the domain is verified to be a phishing site by Zscaler's web risk analyzer service.
+- **Registered Lookalike**: Indicates that the domain is registered through an internet company that provides domain registration services (i.e., registrar).
+- **Preventative Lookalike**: Indicates that the domain is not registered with a registrar.
+
+- **Not Verified**: All lookalike domains initially detected by EASM for your legitimate seed domains are automatically tagged with the label "Not Verified".
+- **Verified**: Lookalike domains are manually investigated and verified for risks. An example could be a high-risk domain that is verified to be a phishing site.
+- **Risk Accepted**: Represents that the risk is deemed acceptable. An example could be a domain that is not registered yet and can be put on the watch list.
+- **Resolved**: Lookalike domains for which remediation steps are taken or are planned can be marked as resolved. For example, if a fake domain is taken offline or suspended by the registrar after reporting and the threat is eliminated, it can be marked as resolved. However, if the lookalike domain is discovered again in a subsequent scan, then it is marked as "Not Verified".
+- **Disputed**: If the manual verification of a lookalike domain turns out differently from the original detection, the lookalike domain can be moved to the Disputed status, indicating that it might be a false positive.
+
+See image.
+
+[Image: Lookalike domain details page showing key information in the EASM Admin Portal]
+
+[Image: Lookalike domain status change in the EASM Admin Portal]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/easm/what-zscaler-easm","lastmod":"2025-01-06T23:56Z","nid":"1503636"} -->
+## What Is Zscaler EASM?
+
+- Source: https://help.zscaler.com/easm/what-zscaler-easm
+- Product: External Attack Surface Management
+- Path: External Attack Surface Management Help > Getting Started > What Is Zscaler EASM?
+- Last modified: 2025-01-06T23:56Z
+- Summary: Information on Zscaler External Attack Surface Management (EASM), its features, benefits, and use cases for securing internet-facing assets.
+
+In today's digital landscape, organizations face an ever-expanding attack surface due to rapid cloud adoption, the proliferation of shadow IT, and the continuous evolution of cyber threats. Zscaler External Attack Surface Management (EASM) addresses these challenges to help organizations gain visibility into and protect their internet-facing digital assets.
+
+External Attack Surface Management refers to the continuous discovery, inventory, classification, and monitoring of an organization's digital assets that are exposed to the internet. These assets include domains, IP addresses, subdomains, SSL/TLS certificates, and more. EASM tools are crucial because they provide a real-time view of the external attack surface, helping organizations identify and mitigate vulnerabilities before they can be exploited by malicious actors.
+
+Zscaler EASM distinguishes itself by integrating advanced scanning techniques and intelligence gathering with Zscaler's Zero Trust Exchange (ZTE) platform. This integration allows the tool to not only identify exposed assets but also prioritize vulnerabilities based on the likelihood of exploitation and the potential impact on the organization.
+
+## Key Features and Benefits
+
+The key features and benefits offered by EASM for managing and securing your external attack surface are as follows:
+
+- **Comprehensive Asset Discovery**: EASM uses both passive and active scanning methods to continuously discover and inventory all internet-facing assets. This includes not only known assets but also forgotten or unknown assets in your digital infrastructure that might have been overlooked.
+- **Risk-Based Prioritization**: Unlike traditional vulnerability management tools that focus solely on severity, EASM employs a risk-based approach. It considers factors such as exploit likelihood, derived from sources like the CISA KEV catalog, to prioritize remediation efforts.
+- **Real-Time Monitoring**: EASM continuously monitors the discovered assets for changes or new vulnerabilities, providing real-time alerts to security teams. This proactive approach ensures that organizations can respond swiftly to emerging threats.
+- **Actionable Insights**: EASM not only identifies vulnerabilities but also provides detailed remediation guidance. This includes suggestions for mitigating risks associated with misconfigurations, outdated software, and other security issues.
+
+## EASM Use Cases
+
+The following use cases highlight how EASM empowers organizations in different scenarios to enhance their security posture:
+
+- **Security Posture Management**: By providing a complete view of the external attack surface, EASM helps organizations manage their security posture effectively, ensuring that all internet-facing assets are secure and compliant.
+- **M&A Diligence**: During mergers and acquisitions, EASM can be used to assess the security posture of the target company's digital footprint, identifying any potential risks that need to be addressed.
+- **Continuous Compliance Monitoring**: EASM supports compliance efforts by continuously monitoring and reporting on the organization's external assets, helping to meet regulatory requirements.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/identity-protection/about-alerts","lastmod":"2026-11-11T08:40Z","nid":"1538787"} -->
+## About Alerts
+
+- Source: https://help.zscaler.com/identity-protection/about-alerts
+- Product: Identity Protection
+- Path: Identity Protection Help > Alerts > About Alerts
+- Last modified: 2026-11-11T08:40Z
+- Summary: Information on how the Alerts page in Identity Protection helps you monitor alert activity.
+
+Alerts are triggered to notify you about anomalous activities related to identities. Alerts provide details about the detected activity, associated user or entity, and the risk level. Alerts for similar kinds of anomalous activities are correlated and grouped into incidents to help security teams investigate potential threats and remediate issues. Alerts aggregate data from different sources such as [ITDR Change Detection AD](https://help.zscaler.com/itdr/about-active-directory-change-detection) and [ITDR Change Detection Entra](https://help.zscaler.com/itdr/about-entra-id-change-detection).
+
+Alerts provide the following benefits and enable you to:
+
+- Review alerts aggregated from different sources to get in-depth insights about identity-related threats across your organization.
+- Review the alert details and remediate the issues.
+
+## About the Alerts Page
+
+On the Alerts page (Identities > Alerts), you can do the following:
+
+1. Select from system-saved views or [views you previously saved](https://help.zscaler.com/identity-protection/managing-saved-views).
+2. Search for an alert.
+3. [Save the current view](https://help.zscaler.com/identity-protection/managing-saved-views).
+4. [Filter](https://help.zscaler.com/identity-protection/using-filters) the alert information.
+5. View the number of alerts triggered for each integrated product (e.g., Okta, Gmail).
+6. View the distribution of alerts across different severity score ranges, and identify the overall risk level to prioritize high severity alerts and remediate the issues.
+7. View the number of alerts detected, the number of incidents created by grouping similar types of alerts, and the number of active incidents. This overview depicts the alert volume versus the actual investigated incidents.
+8. Select alerts from the list, and click **Update**to change the settings.
+  - See instructions.
+9. Select similar alerts from the list, and click **Create Incident**to create a new incident from the selected alerts.
+  - See instructions.
+10. Group the alerts by category (**Alert First Seen**, **Alert Last Seen**, **Alert Tags**,etc.).
+11. Refresh the alerts table to reflect the most current information.
+12. Export the list of alerts and their associated details as a CSV file.
+13. [Modify the columns displayed in the table](https://help.zscaler.com/unified/managing-table-columns).
+14. View the list of alerts. For each alert, you can see: Click the alert row to [view its details](https://help.zscaler.com/identity-protection/viewing-managing-alerts).
+  - **ID**: The unique identifier of the alert.
+  - **Severity**: The severity level of the alert (**Critical**, **High**, **Low**, **Medium**, or **None**).
+  - **Severity Score**: The severity score of the alert.
+  - **Title**: The title of the alert.
+  - **Created**: The date the alert was created.
+  - **Sources**: The source of the alert (alerts triggered by Zscaler have the Zscaler logo).
+  - **Tactic**: The MITRE ATT&CK tactic for which the alert is triggered.
+  - **Technique**: The MITRE ATT&CK technique for which the alert is triggered.
+
+[Image: The Alerts page in Identity Protection]
+
+1. **Severity**: Select the severity level for the alert (**Critical**, **High**, **Low**, **Medium**, or **None**).
+2. **Status**: Select the status for the alert (**Discovered**, **Acknowledged**, **Remediated**or**Confirmed**).
+3. **Title**: Enter a title for the alert.
+4. **Verdict**: Select the inference for the alert (**Benign**, **False Positive**, **Inconclusive**, **Malicious, Suspicious**, or **True Positive**).
+5. Click **Save**. See image.
+
+In the **Create Incident from Alerts** window:
+
+1. **Severity**: Select the severity level for an incident (**Critical**, **High**, **Low**, **Medium**, or **None**).
+2. **Status**: Select the status for an incident (**New**, **Acknowledged**, **Remediated**, **Pending Remediation,** or **Closed**).
+3. **Title**: Enter a title for the incident.
+4. **Verdict**: Select the inference for the incident (**Benign**, **False Positive**, **Inconclusive**, **Malicious, Suspicious**, or **True Positive**).
+5. Click **Create Incident**. See image.
+
+[Image: Update Alerts]
+
+[Image: Create Incident from Alerts window]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/identity-protection/about-identity-findings","lastmod":"2026-05-17T07:06Z","nid":"1538792"} -->
+## About Identity Findings
+
+- Source: https://help.zscaler.com/identity-protection/about-identity-findings
+- Product: Identity Protection
+- Path: Identity Protection Help > Identity Findings > About Identity Findings
+- Last modified: 2026-05-17T07:06Z
+- Summary: Information about identity findings in Identity Protection.
+
+Identity Findings provide visibility into identity-related security issues detected across connected identity providers and directories. These findings highlight misconfigurations, insecure authentication methods, exposed credentials, and other identity risks that attackers could exploit. Security teams can review the security risks and prioritize remediation based on severity.
+
+Identity Findings provides the following benefits and enables you to:
+
+- Identify identity-related security risks such as exposed credentials, insecure authentication methods, and misconfigured settings.
+- Prioritize remediation based on severity.
+- Monitor identity security posture over time using severity trends and distribution insights.
+- Investigate affected identity entities such as users, groups, or applications associated with each finding.
+- Understand potential attack paths through mapped adversary tactics and techniques associated with identity risks.
+
+## About the Identity Findings Page
+
+On the Identity Findings page (Identities > Identity Findings), you can do the following:
+
+1. [Filter identity findings based on different parameters](https://help.zscaler.com/identity-protection/using-filters) (e.g., **Title**, **Tenant Name**, and **MITRE ATT&CK ID**).
+2. Search for an identity finding based on keywords.
+3. View the summary of identity findings in the following widgets:
+  - **Identity Findings Severity Over Time**: Displays the trend of identity findings across severity levels (**Critical**, **High**, **Medium**, or **Low**) over a period of time.
+  - **Identity Findings Severity**: Displays the distribution of identity findings by severity level (**Critical**, **High**, **Medium**, or **Low**).
+4. View the list of identity findings across tenants of identity providers and directories. For each finding, you can see:
+  - **ID:**The unique identifier for the identity finding.
+  - **Severity Score**: The risk level of the finding based on the severity score.
+  - **Title**: The title of the finding.
+  - **Tenant**: The tenant where the finding was detected.
+  - **Affected Entities**: The count and type of the impacted entities.
+  - **Vulnerability Exploit Ease**: How easily an attacker can exploit the vulnerability based on required skills, conditions, and available tools.
+  - **Techniques**: The relevant MITRE techniques associated with the risk.
+  - **Last Seen**: When the finding was first and most recently detected.
+  - **Vulnerability Remediate Ease**: How easily the vulnerability can be fixed based on required effort, changes, and potential impact on systems and operations.
+5. Group the list of identity findings based on specific parameters (e.g., **Identity Finding ID**, **Identity Finding First Seen**, **Identity Finding Last Seen**).
+6. Refresh the data in the identity findings list.
+7. Export the identity findings list as a CSV file.
+8. Customize the identity findings list by including or excluding specific columns.
+9. [View detailed information for each identity finding](https://help.zscaler.com/identity-protection/viewing-identity-finding-details).
+10. Display a different page of the identity findings list.
+
+[Image: About the Identity Findings page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/identity-protection/about-remediation-dashboard","lastmod":"2026-10-06T10:07Z","nid":"1545650"} -->
+## About the Remediation Dashboard
+
+- Source: https://help.zscaler.com/identity-protection/about-remediation-dashboard
+- Product: Identity Protection
+- Path: Identity Protection Help > Analytics > About the Remediation Dashboard
+- Last modified: 2026-10-06T10:07Z
+- Summary: Information on the Remediation dashboard in Identity Protection.
+
+The Remediation dashboard in Identity Protection provides insights into critical identity risks such as insecure account management, credential exposure, etc. You can view metrics related to severity distribution, exploitability, remediation ease, and findings across tenant, type, and identities. This helps security teams to assess the risks, prioritize recurring issues, and remediate quickly.
+
+The Remediation dashboard provides the following benefits and enables you to:
+
+- Have consolidated visibility into identity risks across tenants, categories, and user types.
+- Prioritize vulnerabilities based on exploit and remediation ease.
+- Strengthen security posture with actionable insights, including configuration changes, privilege adjustments, and alternative control applications.
+
+## About the Remediation Dashboard
+
+On the Remediation dashboard (Identities > Remediation), you can do the following:
+
+1. [Apply filters](https://help.zscaler.com/unified/using-filters) to view specific data and [save a view](https://help.zscaler.com/unified/creating-managing-saved-views).
+2. Click the **Export** icon to download the data as a PDF.
+3. View statistics of critical findings in the following widgets:
+  - Statistics
+  - Critical Findings By Tenant
+  - Critical Findings By Type
+  - Critical Findings By Remediation Ease
+  - Critical Findings By Exploit Ease
+  - Critical Findings By Admin
+  - Findings By User Type
+  - Admin Related Critical Findings By Exploit Ease
+
+View the total critical findings that can be easily exploited and remediated, and newly detected critical findings.
+
+See image.
+
+[Image: Critical identity findings overview]
+
+View the distribution of identity risks across tenants in a bar chart. Each bar represents tenants and the number of critical findings detected.
+
+See image.
+
+[Image: Critical findings distribution across tenants]
+
+View the identity risks categorized by vulnerability type, such as insecure password and group management, weak authentication measures, insecure permissions, etc.
+
+See image.
+
+[Image: Critical findings based on type]
+
+View the identity risks based on the effort required to fix them. The donut chart divides critical findings into easy, moderate, and difficult. This breakdown helps you understand both the scale of critical issues and the effort required to address them.
+
+The chart shows the proportion of findings in each category, while the table lists vulnerabilities, such as exposed passwords, legacy authentication, or missing MFA, along with their remediation ease.
+
+See image.
+
+[Image: Critical findings based on remediation ease and vulnerability]
+
+View identity vulnerabilities based on how easily an attacker can exploit them. The donut chart divides critical findings into exploitable levels, such as easy, moderate, and difficult. The chart shows the distribution across these categories, while the table lists specific vulnerabilities, such as excessive access groups, exposed passwords, or legacy authentication, along with their exploit ease rating. Easily exploitable represents the highest risk because these findings require minimal attacker effort, where difficulty demands more advanced attack techniques.
+
+See image.
+
+View the distribution of critical identity findings across different categories of users. The donut chart provides a quick visual breakdown of internal users, external users, and other identities, with the total number of findings displayed at the center.
+
+See image.
+
+[Image: Critical findings based on exploit ease and severity]
+
+View the identity vulnerabilities associated with administrative accounts. The donut chart shows the proportion of admin accounts with active critical findings, indicating risk spread. The table breaks down the type of vulnerabilities detected, such as weak authentication measures, insecure permissions, privilege management issues, etc.
+
+See image.
+
+[Image: Critical findings based on admin account and vulnerability]
+
+[Image: Remediation Dashboard with critical findings, filters, downloads, and widgets]
+
+[Image: Critical findings based on user type]
+
+View vulnerabilities associated with administrative accounts, indicating ease level of attack and number of active critical findings. The table helps security teams identify which admin-related risks are most susceptible to attack by categorizing issues into exploitability levels, such as Easy or Moderate, and pairing them with severity and counts.
+
+See image.
+
+[Image: Critical findings for admins based on exploit ease]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/identity-protection/about-tenants","lastmod":"2026-10-02T21:06Z","nid":"1538950"} -->
+## About Tenants
+
+- Source: https://help.zscaler.com/identity-protection/about-tenants
+- Product: Identity Protection
+- Path: Identity Protection Help > Tenants > About Tenants
+- Last modified: 2026-10-02T21:06Z
+- Summary: Information on how the Tenants page helps you monitor a tenant's activity in Identity Protection.
+
+You can view a consolidated list of tenant accounts and their identities on the Tenants page. You can also review the [identity findings](https://help.zscaler.com/identity-protection/about-identity-findings) for each tenant and the total number of critical or high-severity findings so that you can take the necessary action. Only tenants in an active state are displayed on the Tenants page.
+
+Managing tenants provides the following benefits and enables you to:
+
+- Identify high-risk tenants and impacted identities.
+- View tenant details and identity findings for each tenant.
+
+## About the Tenants Page
+
+On the Tenants page (Identities > Tenants), you can do the following:
+
+1. Select from system-saved views or [views you previously saved](https://help.zscaler.com/identity-protection/managing-saved-views).
+2. Search for a tenant.
+3. [Save the current view](https://help.zscaler.com/identity-protection/managing-saved-views).
+4. [Apply filters](https://help.zscaler.com/unified/using-filters) to view specific information.
+5. View the number of tenants grouped by severity level (e.g., **Critical**, **High**, **Medium**, and **Low**).
+6. View the total identity findings across all tenants.
+7. View the total active identity providers with identity findings.
+8. Group tenants by category (e.g., **Tenant First Seen**, **Tenant Last Seen**, **Tenant Tags**, etc).
+9. Refresh the table to reflect the most current information.
+10. Export the list of tenants and their associated details as a CSV file.
+11. [Modify the columns displayed in the table](https://help.zscaler.com/unified/managing-table-columns).
+12. View the list of tenants. Click a tenant to [view detailed information](https://help.zscaler.com/identity-protection/viewing-tenant-details). For each tenant in the list, you can see:
+  - **ID**: The unique identifier of the tenant.
+  - **Name**: The name of the tenant.
+  - **Severity Score**: The severity score of the tenant.
+  - **Total Identity Findings**: The total number of critical, high, medium, and low identity findings for the tenant.
+  - **Sources**: The source of the identity finding (e.g., **ITDR Change Detection AD**, **ITDR Domains AD**, etc.).
+  - **Last Seen**: The date of the most recent activity.
+  - **State**: The state of the tenant's account (**Active**or **Inactive**).
+  - **Identity Provider**: The identity provider configured for the tenant (e.g., **AD**, **Entra ID**, etc.).
+  - **Next Scan**: The date and time of the next scan for a data sync.
+
+[Image: Tenants page in the Identities app.]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/identity-protection/managing-itdr-configurations","lastmod":"2026-09-07T03:55Z","nid":"1538791"} -->
+## Managing ITDR Configurations
+
+- Source: https://help.zscaler.com/identity-protection/managing-itdr-configurations
+- Product: Identity Protection
+- Path: Identity Protection Help > Managing ITDR Configurations
+- Last modified: 2026-09-07T03:55Z
+- Summary: How to manage ITDR Configurations from the Zscaler Security Operations (SecOps) platform.
+
+You can access the ITDR settings for Identity Protection within the Zscaler Security Operations (SecOps) platform (Identities > ITDR Config). While the ITDR Config page is available on the SecOps platform, the detailed configuration is managed in the legacy Zscaler ITDR Admin Portal.
+
+The ITDR Config page is organized into the following sections:
+
+- ITDR Manage
+- ITDR Settings
+- Endpoint Settings
+- Server Agent Settings
+
+Configure identity scans and policies for posture, change detection, credential exposure, and identity threats across AD, Entra ID, and Okta.
+
+- **Active Directory (AD) Posture Scan**: You can configure AD posture scans by choosing attributes, selecting domain controllers, defining scan timeouts, and running scans on demand. To learn more, see [About Active Directory Posture Scan](https://help.zscaler.com/itdr/about-active-directory-posture-scan).
+- **Active Directory Privileged Account Tracking**: Track high-risk AD accounts by defining which privileged users to monitor for misuse and threats. This enables monitoring of sensitive accounts to detect suspicious activity or privilege abuse. To learn more, see [About Active Directory Privileged Account Tracking](https://help.zscaler.com/itdr/about-active-directory-privileged-account-tracking).
+- **Endpoint Credential Exposure Scan**: Scan endpoints for exposed credentials and secrets to uncover theft and privilege-escalation risks. This feature strengthens detection of credential harvesting from user systems. To learn more, see [About Endpoint Credential Exposure Scan](https://help.zscaler.com/itdr/about-endpoint-credential-exposure-scan).
+- **Entra ID Posture Scan**: Connect Entra ID tenants, deploy scanners, and run posture checks on identities and configurations. This provides visibility into misconfigurations and risky identity settings within Entra ID environments. To learn more, see [About Entra ID Posture Scan](https://help.zscaler.com/itdr/about-entra-id-posture-scan).
+- **Threat Detection Policies**: Configure and tune threat detection policies to monitor identity attacks, define detection scope, evaluate findings, and protect Active Directory. These policies determine how identity threats are identified and evaluated across the environment. To learn more, see [About Threat Detection Policies](https://help.zscaler.com/itdr/about-threat-detection-policies).
+- **Okta**: Integrate with Okta to enrich the identity metadata, identify real-time changes to an Okta identity, and perform actions on an Okta identity like activate user, suspend user, clear user sessions, etc. To learn more, see [Integrating with Okta](https://help.zscaler.com/itdr/integrating-itdr-okta).
+- **Active Directory Change Detection**: Configure and manage AD change detection policies to monitor critical directory changes and trigger security alerts. This helps track risky modifications in AD objects and configurations. To learn more, see [About Active Directory Change Detection Policies](https://help.zscaler.com/itdr/about-active-directory-change-detection-policies).
+- **Entra Change Detection**: Configure Entra ID change detection policies to track critical directory changes, apply custom rules, and trigger alerts on risky activities. This provides real-time visibility into high-impact changes within Entra ID. To learn more, see [About Entra ID Change Detection Policies](https://help.zscaler.com/itdr/about-entra-id-change-detection-policies).
+
+You can use the ITDR Settings section to configure safelists for AD and Entra ID issues and objects. Safelists allow you to exclude known, trusted, or accepted issues and objects from being accounted for risk scores and reduce alert noise.
+
+- **Active Directory Issue Safelist:** Exclude known, accepted AD issues from posture scans and alerts. To learn more, see [About the Active Directory Issue Safelist](https://help.zscaler.com/itdr/about-active-directory-issue-safelist).
+- **Active Directory Object Safelist**: Exclude trusted AD objects from identity issues, alerts, and posture findings. To learn more, see [About the Active Directory Object Safelist](https://help.zscaler.com/itdr/about-active-directory-object-safelist).
+- **Active Directory Change Detection Issue Safelist**: Add, view, and manage safelisted change-detection issues to suppress expected alerts and focus on real identity risks. To learn more, see [Adding a Change Detection Issue to the Safelist](https://help.zscaler.com/itdr/adding-change-detection-issue-safelist).
+- **Active Directory Change Detection Object Safelist**: Exclude specific AD objects from change detection issues to reduce alert noise. To learn more, see [About the AD Change Detection Object Safelist](https://help.zscaler.com/itdr/about-ad-change-detection-object-safelist).
+- **Entra ID Issue Safelist**: Suppress known Entra ID findings so change detection focuses on relevant identity risks. To learn more, see [About the Entra ID Issue Safelist](https://help.zscaler.com/itdr/about-entra-id-issue-safelist).
+- **Entra ID Object Safelist**: Exclude known safe Entra ID objects from detection to reduce false positives. To learn more, see [About the Entra ID Object Safelist](https://help.zscaler.com/itdr/about-entra-id-object-safelist).
+- **Entra ID Change Detection Issue Safelist:** Suppress alerts for known Entra ID change-detection issues while maintaining visibility into real threats. To learn more, see [About the Entra ID Change Detection Issue Safelist](https://help.zscaler.com/itdr/about-entra-id-change-detection-issue-safelist).
+- **Entra ID Change Detection Object Safelist**: Exclude trusted objects from Entra ID change detection so expected changes do not trigger issues. To learn more, see [About the Entra ID Change Detection Object Safelist](https://help.zscaler.com/itdr/about-entra-id-change-detection-object-safelist).
+
+You can use the Endpoint Settings section to configure and control endpoint agents, monitor user systems, run targeted scans, and detect identity threats.
+
+- Agents: Monitor and manage all endpoint agents. You can view device details, check policy status, review logs, and take action directly when needed.
+- Agent Configuration: Customize how agents behave by renaming services, adding descriptions, automatically cleaning up duplicates. This improves manageability of deployed agents.
+- Agent Update Groups: Control agent updates by, grouping endpoints, rolling out updates in phases, tracking update progress, and exporting update details. This allows controlled and phased deployment of endpoint agent updates.
+
+To learn more, see [About Endpoint Settings](https://help.zscaler.com/itdr/about-endpoint-settings).
+
+You can use the Server Agent Settings section to configure and control server agents, manage domain settings, monitor authentication activity, and detect identity threats.
+
+- **Domains**: Manage domains and controllers to track domain health, monitor logons, identify weak or compromised passwords. This provides centralized visibility into domain-level identity security.
+- **Agents**: Monitor and manage server agents. You can view system's status, review policies and logs, take action directly when needed.
+- **Agent Update Groups**: Control server agent updates by grouping servers, managing phased rollouts, monitoring update status, etc.
+- **Configuration**: Configure server agents to detect weak passwords, set custom keywords, simulate attacks, strengthen password security locally. This enhances detection capabilities within domain infrastructure.
+
+To learn more, see [About Server Agent Settings](https://help.zscaler.com/itdr/about-server-agent-settings).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/identity-protection/release-upgrade-summary-2026","lastmod":"2026-12-15T03:20Z","nid":"1539537"} -->
+## Release Upgrade Summary (2026)
+
+- Source: https://help.zscaler.com/identity-protection/release-upgrade-summary-2026
+- Product: Identity Protection
+- Path: Identity Protection Help > Release Notes > Release Upgrade Summary (2026)
+- Last modified: 2026-12-15T03:20Z
+- Summary: Identity Protection Release Upgrade Summary for service updates deployed in 2026.
+
+This article provides a summary of all new features and enhancements for Identity Protection.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/identity-protection/step-step-configuration-guide-identity-protection","lastmod":"2026-12-10T06:06Z","nid":"1543189"} -->
+## Step-by-Step Configuration Guide for Identity Protection
+
+- Source: https://help.zscaler.com/identity-protection/step-step-configuration-guide-identity-protection
+- Product: Identity Protection
+- Path: Identity Protection Help > Step-by-Step Configuration Guide for Identity Protection
+- Last modified: 2026-12-10T06:06Z
+- Summary: How to configure Identity Protection, set up identity scans, and configure threat detection.
+
+This guide explains the configuration steps that you need to complete to begin using Identity Protection for your organization.
+
+Before you begin configuring Identity Protection, Zscaler recommends reading the following articles:
+
+- [What Is Identity Protection?](https://help.zscaler.com/identity-protection/what-identity-protection)
+- [Understanding Identity Protection Architecture](https://help.zscaler.com/identity-protection/understanding-identity-protection-architecture)
+- [What Is the Agentic Security Operations Platform?](https://help.zscaler.com/unified/what-security-operations-platform)
+- [MITRE ATT&CK Overview](https://attack.mitre.org/)
+
+## Configuring Identity Protection
+
+To configure Identity Protection, complete the following steps:
+
+- Step 1: Set Up Your Account
+- Step 2: Configure Users & Roles
+- Step 3: Assess the Security Threats
+- Step 4: Monitor Threats Using Dashboards and Reports
+- Step 5: Remediate Identity Risks
+
+After your organization is provisioned for the Agentic Security Operations Platform (SecOps Platform), you will receive an email at your registered email address with a username and password to sign in to the Agentic SecOps Platform Admin Portal. To learn more, see [Signing In to the Agentic Security Operations Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal).
+
+Add users and assign roles to control their level of access to the SecOps Platform. To learn more, see [User Management](https://help.zscaler.com/unified/getting-started-security-operations-platform/security-operations-platform-administration/account-management/user-management).
+
+Identity Protection includes comprehensive charts, tables, and graphs that provide visibility into the identity threats in your organization. You can use the interconnected data points to easily switch from macro to micro views, and drill down to view granular details (e.g., click identity findings on the dashboard to show the identity details).
+
+Use the following basic workflow to assess threat risks:
+
+- a. Evaluate overall findings.
+- b. View a list of users.
+- c. View a list of tenants.
+- d. Assess identity‑related security risks.
+- e. Review the alerts associated with identity findings.
+
+The[Findings Overview](https://help.zscaler.com/identity-protection/viewing-overview-dashboard) dashboard provides a high-level view of the identity findings and their overall security posture in your organization. Findings are categorized by severity, type, affected tenants, identity providers, remediation ease, exploitability, and impacted assets. This helps security teams prioritize the most critical and easily exploitable findings and remediate them immediately.
+
+View a list of users, their identity types, and the total number of critical or high-severity findings to take the necessary action. To learn more, see [About Users in the Agentic Security Operations Platform](https://help.zscaler.com/unified/about-users-security-operations-platform).
+
+View a list of tenant accounts and the total identity findings with their severity levels for all active tenants. To learn more, see [About Tenants](https://help.zscaler.com/identity-protection/about-tenants).
+
+View a list of identity-related security issues detected across connected identity sources, such as Active Directory or Entra ID. These findings help you analyze misconfigurations, exposed credentials, and other risks. To learn more, see [About Identity Findings](https://help.zscaler.com/identity-protection/about-identity-findings).
+
+View alerts from all source applications on the Alerts page. To learn more, see [About Alerts](https://help.zscaler.com/identity-protection/about-alerts).
+
+After you've examined the identity data, you can set up custom [dashboards and reports](https://help.zscaler.com/unified/getting-started-security-operations-platform/security-operations-platform-analytics) to better analyze threat data in your organization.
+
+View the identity findings categorized by tenant, admins, user types, ease of remediation, etc. To learn more, see [About the Remediation Dashboard](https://help.zscaler.com/identity-protection/viewing-remediation-dashboard).
+<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -116,13 +1612,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/identity-protection/viewing-managing-alerts","lastmod":"2026-09-29T04:58Z","nid":"1540824"} -->
+<!-- ZS-ARTICLE {"url":"/identity-protection/viewing-managing-alerts","lastmod":"2026-12-10T06:06Z","nid":"1540824"} -->
 ## Viewing & Managing Alerts
 
 - Source: https://help.zscaler.com/identity-protection/viewing-managing-alerts
 - Product: Identity Protection
 - Path: Identity Protection Help > Alerts > Viewing & Managing Alerts
-- Last modified: 2026-09-29T04:58Z
+- Last modified: 2026-12-10T06:06Z
 - Summary: How to view detailed alerts information in Identity Protection.
 
 You can analyze [alerts in Identity Protection](https://help.zscaler.com/identity-protection/about-alerts) by viewing the detailed information about each alert. This helps security teams understand the associated tactics and techniques, related incidents, and impacted users or assets, and take the necessary remediation.
@@ -136,7 +1632,7 @@ To view the alert details:
   - Details
   - Entities
   - Related Incidents
-4. Click **Apply Changes** after making changes to the alert, or close the drawer.
+4. Click **Apply Changes**, or close the drawer.
 
 In the top panel of the alert drawer, you can view:
 
@@ -151,28 +1647,28 @@ Additionally, you can perform the following actions:
 - **Copy**icon: Copy a shareable link to the alert.
 - **Expand**icon: Expand the alert's drawer to full screen.
 - **Close**icon: Close the alert drawer.
-- **Alert Status**: Mark the status of the alert (**Discovered**, **Acknowledged**, **Confirmed**, or **Remediated**).
+- **Alert Status**: Select the alert status (**Discovered**, **Acknowledged**, **Confirmed**, or **Remediated**).
 
 See image.
 
 On the **Details**tab, you can view:
 
-- **Source**: The source of the alert (e.g., Okta Alerts).
+- **Source**: The source of the alert (e.g., Okta).
 - **Frequency**: The count of alerts with the same name for the last month.
-- **Tactic**: The [MITRE ATT&CK tactic](https://attack.mitre.org/) associated with the alert.
-- **Technique**: The MITRE ATT&CK technique associated with the alert.
+- **Tactic**: The [MITRE ATT&CK tactic](https://attack.mitre.org/tactics/enterprise/) associated with the alert.
+- **Technique**: The[MITRE ATT&CK technique](https://attack.mitre.org/techniques/enterprise/) associated with the alert.
 - **Incidents**: The number of incidents associated with the alert.
 - **Created Time**: The date and time when the alert was triggered.
 - **Verdict**: The verdict of the alert which is used to calculate the alert risk score. Select one of the following verdicts:
-  - **No verdict**: No determination is made for the alert yet.
+  - **No verdict**: No inference has been made for the alert yet.
   - **Benign**: The alert does not indicate a security threat.
-  - **False Positive**: The alert is triggered, but the detected condition does not represent the threat the alert is intended to detect.
-  - **Inconclusive**: The available evidence is not enough to determine whether the alert indicates a legitimate or malicious condition.
-  - **Malicious**: The alert indicates a malicious condition that represents a security threat.
-  - **Suspicious**: The alert indicates a potential security threat, but the available evidence is not enough to confirm it as malicious.
-  - **True Positive**: The alert identifies the security condition or threat it is intended to detect.
+  - **False Positive**: The alert is triggered, but the detected threat is not what the alert is intended to detect.
+  - **Inconclusive**: The available evidence is not sufficient to determine whether the alert indicates a legitimate or malicious threat.
+  - **Malicious**: The alert is triggered for a malicious threat.
+  - **Suspicious**: The alert is triggered for a potential security threat, but the available evidence is not sufficient to confirm it as malicious.
+  - **True Positive**: The alert is triggered for the intended threat.
 - **Description**: The description of the alert.
-- **Score Calculation**: The alert's cumulative score that is calculated by summing the severity scores of the alert (i.e., **Critical**, **High**, **Medium**, **Low**) and the alert verdict, and rounding the result. This indicator can be used to prioritize alerts.
+- **Score Calculation**: The alert's cumulative score, which is calculated by summing the severity scores of the alert (i.e., **Critical**, **High**, **Medium**, **Low**) and the alert verdict, and rounding the result. This indicator can be used to prioritize alerts.
 
 See image.
 
@@ -203,6 +1699,97 @@ See image.
 [Image: Related Incidents tab]
 
 [Image: Top panel on alert detail's page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/identity-protection/viewing-overview-dashboard","lastmod":"2026-12-11T06:06Z","nid":"1546095"} -->
+## Viewing the Findings Overview Dashboard
+
+- Source: https://help.zscaler.com/identity-protection/viewing-overview-dashboard
+- Product: Identity Protection
+- Path: Identity Protection Help > Analytics > Viewing the Findings Overview Dashboard
+- Last modified: 2026-12-11T06:06Z
+- Summary: How to view and interpret the Findings Overview dashboard in Identity Protection.
+
+The Findings Overview dashboard provides a comprehensive view of identity findings in your organization. You can analyze findings by severity, finding type, tenant, identity, asset, and user type, and view their exploitability and remediation ease.
+
+The dashboard data is based on the selected view and filters. You can use the [filters](https://help.zscaler.com/unified/using-filters) to customize the view, and also [save the view](https://help.zscaler.com/unified/creating-managing-saved-views) for later. You can click the Export icon at the top of the dashboard to export the data as a PDF file.
+
+See image.
+
+To view the Findings Overview dashboard:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Identities**.
+2. In the left-side navigation, click **Overview**. The **Findings Overview**page appears.
+3. On the **Findings Overview**page, you can view the following widgets:
+  - Top Panel Tiles
+  - Identity Findings By Severity
+  - Identity Findings By Tenant By Severity
+  - Identity Findings By Provider
+  - Finding By Remediation Ease
+  - Exploitability
+  - Findings By Assets
+  - Identity Findings By Severity By Exploit Ease
+  - Assets By Number Of Findings
+  - Findings by Identities
+  - Findings By User Type
+  - Admin Related Identity Findings By Severity By Exploit Ease
+  - Users By Number Of Findings
+
+The tiles provide an overview of identity findings categorized by easy exploit and severity level.Each tile shows the current number of findings in your account. Click the number to go to the [Identity Findings](https://help.zscaler.com/identity-protection/about-identity-findings) page and analyze the issue.
+
+[Image: Top panel tiles]
+
+View identity findings by severity.
+
+[Image: Identity Findings By Severity Widget]
+
+View the distribution of identity findings across tenants by severity.
+
+[Image: Identity Findings By Tenant By Severity Widget]
+
+View the distribution of identity findings by identity provider, the total identity findings detected by each identity provider, and the overall findings count.
+
+[Image: Identity Findings By Provider Widget]
+
+View the distribution of identity findings based on their complexity level to remediate. For example, you can prioritize a finding that is high risk and can be easily remediated.
+
+[Image: Finding By Remediation Ease Widget]
+
+View identity findings based on their exploitability and severity.
+
+[Image: Exploitability Tiles]
+
+View the number of identity findings associated with assets. This allows you to quickly review findings for assets based on total findings, critical findings, and high findings. Click the number to go to the [Identity Findings](https://help.zscaler.com/identity-protection/about-identity-findings) page and analyze the issue.
+
+[Image: Findings By Assets Tiles]
+
+View identity findings by finding type, exploit ease, and severity, along with the total number of findings for each type.
+
+[Image: Identity Findings By Severity By Exploit Case Table]
+
+View the assets list and the number of identity findings associated with them grouped by severity.
+
+[Image: Assets By Number Of Findings Table]
+
+View the total users and the number of identity findings associated with them.
+
+[Image: Findings By Identities Tiles]
+
+View the distribution of identity findings across different user types and severities.
+
+[Image: Finding By User Type Graph]
+
+View identity findings for admins by finding type, exploit ease, and severity.
+
+[Image: Admin Related Identity Findings By Severity By Exploit Case Table]
+
+View the number of identity findings associated with each user, grouped by severity.
+
+[Image: Users By Number of Findings Table]
+
+[Image: Findings Overview page Top Panel]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -451,6 +2038,141 @@ The drawer shows the following information about the alert:
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/risk360/about-alerts-risk360","lastmod":"2026-10-14T00:08Z","nid":"1546777"} -->
+## About Alerts in Risk360
+
+- Source: https://help.zscaler.com/risk360/about-alerts-risk360
+- Product: Risk360
+- Path: Risk360 Help > Alerts > About Alerts in Risk360
+- Last modified: 2026-10-14T00:08Z
+- Summary: Information on Alerting for Risk360.
+
+Alerting helps you meet your security compliance requirements and reduce potential financial losses by getting timely notifications when the configured criteria in the alert rule are met. This also helps take swift action towards events impacting your organization's risk exposure.
+
+Alerts provide the following benefits and enable you to:
+
+- Configure alert rules that help trigger alerts when an alert rule is activated.
+- Configure rules for various criteria (i.e., change in risk score at the organization, factor group, and factor levels, and change in potential financial loss).
+- Receive triggered notifications sent via emails and webhooks.
+- Get actionable recommendations as part of alerts to tackle security events.
+
+## How Alerting Works
+
+1. When the alert rule's criteria is satisfied for the throttling period defined in the alert rule, the alert becomes an ongoing alert and starts to get displayed on the Ongoing Alerts tab.
+2. The users receive an alert notification in the form of an email and webhook, depending on the configured delivery method.
+3. The Started On field in the alert notification shows the date and time when the alert started and the Ended On field shows Ongoing because the alert is still persisting.
+4. Users receive a daily alert notification as long as the alert criteria are true and until the alert rule is not modified, disabled, deleted, or muted.
+  - Disabling an alert rule causes the alerting engine not to evaluate the alert criteria. However, the alert rule stays configured on the Alert Rules tab. You can enable the alert at a later time based on your alert requirement.
+  - Deleting an alert removes the alert rule from the Alert Rules page.
+  - Muting an ongoing alert stops sending alert notifications. However, it doesn't impact the evaluation of the alert, and you can still track the ongoing alert on the Ongoing Alerts tab.
+5. When the criteria of the alert are no longer satisfied, the alert stops and is listed under the Alert History tab. Subsequently, the users receive an alert notification with the Ended On field in the notification showing the date and time when the alert ended.
+
+## About the Alerts Page
+
+The Alerts page contains the following 4 tabs to manage various alerting stages:
+
+- Ongoing Alerts
+- Alerts History
+- Alert Rules
+- Webhooks
+
+The Ongoing Alerts tab (Analytics > Risk360 > Alerts > Ongoing Alerts) shows alerts that are currently being triggered and persisting. On this page, you can do the following:
+
+1. Filter the data on the page for the last 1 day, 2, 5, 7, or 14 days.
+2. Filter the ongoing alerts by Severity or Rule Name.
+3. View a list of ongoing alerts. For each alert, you can view:
+  - **Severity**: The severity of the alert rule (Critical, High, Medium, or Low).
+  - **Rule Name**: The name of the rule.
+  - **Alert ID**: The unique ID assigned to the alert.
+  - **Criteria**: The criteria added in the rule that triggers the rule.
+  - **Cause**: The reason the criteria in the rule were satisfied and the alert was triggered. Alert rules can be defined at the following 4 levels: The cause of an alert is due to risk score or financial loss changes at one level below the defined alert criteria. For example, if the criteria is defined at the organization level, then the cause is due to changes in the 4 attack stages. When the alert criteria is a composite rule with the criteria at different levels, the alerting engine breaks the rule into each element and derives the cause for each element separately. For example, if the rule criteria has an Org level and factor group elements, the causes would be due to changes at the 4 attack stages of the attack and the changes in the factors under the factor group.
+    - Organization
+    - Category
+    - Factor group
+    - Factor
+  - **Throttling**: The time frame during which the criteria in the rule persisted.
+  - **Delivery Method**: The method by which the alert was delivered to the recipients (i.e., Webhook or Email).
+  - **Muted?**: Whether the alert is currently on mute or not.
+  - **Started On**: The date and time when the alert started. Click an alert to view the following information in the drawer view.
+    - Drawer
+
+The Alert History tab (Analytics > Risk360 > Alerts > Alert History) shows all the historically configured alerts. On this page, you can do the following:
+
+1. Filter the data on the page for the last 1 day, 2, 5, 7, or 14 days.
+2. Filter completed alerts by Severity, Rule Name, or Status.
+3. View a list of completed alerts. For each alert, you can view:
+  - **Severity**: The severity of the alert rule (Critical, High, Medium, or Low).
+  - **Rule Name**: The name of the rule.
+  - **Criteria**: The criteria added in the rule that triggers the rule.
+  - **Alert ID**: The unique ID assigned to the alert.
+  - **Cause**: The reason the criteria in the rule were satisfied and the alert was triggered. Alert rules can be defined at the following 4 levels: The cause of an alert is due to risk score or financial loss changes at one level below the defined alert criteria. For example, if the criteria is defined at the organization level, then the cause is due to changes in the 4 attack stages. When the alert criteria is a composite rule with the criteria at different levels, the alerting engine breaks the rule into each element and derives the cause for each element separately. For example, if the rule criteria has an Org level and factor group elements, the causes would be due to changes at the 4 attack stages of the attack and the changes in the factors under the factor group.
+    - Organization
+    - Category
+    - Factor group
+    - Factor
+  - **Throttling**: The time frame during which the criteria in the rule persisted.
+  - **Delivery Method**: The method by which the alert was delivered to the recipients (i.e., Webhook or Email).
+  - **Started On**: The date and time when the alert started.
+  - **Ended On**: The date and time when the alert ended. Click an alert to view the following information in the drawer view.
+    - Drawer
+
+The Alert Rules tab (Analytics > Risk360 > Alerts > Alert Rules) shows all the configured alerts. On this page, you can do the following:
+
+1. Filter the alerts by Severity or Rule Name.
+2. [Add an alert rule](https://help.zscaler.com/unified/configuring-alert-rule-risk360).
+3. View a list of alerts. For each alert, you can view:
+  - **Rule Name**: The name of the rule.
+  - **Severity**: The severity of the alert rule (Critical, High, Medium, or Low).
+  - **Criteria**: The criteria added in the rule that triggers the rule alert.
+  - **Throttling**: The time frame during which the criteria in the rule were satisfied.
+  - **Delivery Method**: The method by which the alert was delivered to the recipients (i.e., Webhook or Email).
+  - **Status**: The status of the alert, whether enabled or disabled.
+4. Edit a rule.
+5. Mute or unmute notifications from an alert rule. This ensures the rule is enabled, but no notification is initiated when the alert is triggered.
+6. Delete an alert rule or clone the rule to configure a new alert rule.
+
+The Webhook tab (Analytics > Risk360 > Alerts > Webhook) shows all the configured webhook integrations. You can use integrations into an alert rule from the third-party provider to receive alerts. On this page, you can do the following:
+
+1. Filter the ongoing alerts by Name, Authentication Type, or Status.
+2. [Add webhook](https://help.zscaler.com/unified/configuring-alert-webhooks-risk360).
+3. View a list of configured integrations. For each integration, you can view:
+  - **Name**: The name of the integration.
+  - **URL**: The URL of the integration.
+  - **Authentication Type**: The authentication type configured for the integration (Basic or Token).
+  - **Authentication Status**: This shows the integration authentication status (Active, Error, or In Progress). Fix the configuration if the field displays an error.
+  - **Alert Status**: The status of the alert, whether enabled or disabled.
+4. Edit an integration.
+5. Delete an integration.
+
+The drawer consists of the following two tabs:
+
+### Details
+
+The Details tab shows the following information about the alert:
+
+- **Alert ID**: The unique ID assigned to the alert.
+- **Criteria**: The criteria added in the rule that triggers the alert.
+- **Throttling**: The time frame during which the criteria in the rule persisted.
+- **Alert Delivery Method**: The method by which the alert was delivered to the recipients (i.e., Webhook or Email).
+- **Cause**: The change in the risk score or potential loss at different levels (i.e., organization, category, factor group, and factor) in the last 24 hours. The red, green, and gray colors indicate an increase, decrease, and no change in the risk score or potential financial loss, respectively. See image.
+
+### Alert Cause History
+
+The Alert Cause History tab shows the history of whenever the alert is triggered for the change in the risk score or potential loss at different levels (i.e., organization, category, factor group, and factor). The red, green, and gray colors indicate an increase, decrease, and no change in the risk score or potential financial loss, respectively. Click the dropdowns to view the change cause for that date.
+
+See image.
+
+The drawer shows the following information about the alert:
+
+- **Alert ID**: The unique ID assigned to the alert.
+- **Criteria**: The criteria added in the rule that triggers the alert.
+- **Throttling**: The time frame during which the criteria in the rule persisted.
+- **Alert Delivery Method**: The method by which the alert was delivered to the recipients (i.e., Webhook or Email).
+- **Cause**: The change in the risk score or potential loss at different levels (i.e., organization, category, factor group, and factor) in the last 24 hours. The red, green, and gray colors indicate an increase, decrease, and no change in the risk score or potential financial loss, respectively. See image.
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/risk360/about-asset-level-risk","lastmod":"2024-07-10T07:06Z","nid":"1486691"} -->
 ## About Asset-Level Risk
 
@@ -459,10 +2181,6 @@ The drawer shows the following information about the alert:
 - Path: About Asset-Level Risk
 - Last modified: 2024-07-10T07:06Z
 - Summary: Information about assets and their risk score significance in your organization's overall risk.
-
-html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"
-
-?xml version='1.0' encoding='UTF-8'?
 
 Asset-level risk aggregates and visualizes the total number of assets in your organization, highlights risky assets, and further provides drill-downs on these risky assets to understand what's driving the risk. In progression to the Risk360's organizational-level risk score representation, and over 100 factors that can drill down to show specific users and locations at risk, asset-level risk helps view the risk score assigned at the asset level. It facilitates the monitoring and remediation of risky assets.
 
@@ -573,16 +2291,14 @@ Suspicious behavior indicators are similar to pre-infection indicators, with les
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/about-audit-logs","lastmod":"2026-09-29T08:32Z","nid":"1463846"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/about-audit-logs","lastmod":"2026-10-27T07:07Z","nid":"1463846"} -->
 ## About Audit Logs
 
 - Source: https://help.zscaler.com/risk360/about-audit-logs
 - Product: Risk360
 - Path: Risk360 Help > Logs > About Audit Logs
-- Last modified: 2026-09-29T08:32Z
+- Last modified: 2026-10-27T07:07Z
 - Summary: Information regarding audit logs within the Risk360 service.
-
-[Watch a video About Audit Logs in Risk360.](https://fast.wistia.net/embed/iframe/6vloz7chdy)
 
 Zscaler records the login name and IP address of every user who changes configuration settings. Audit logs display the user's login and logout record (timestamps, actions, client IP, etc.), and the configuration changes they perform.
 
@@ -593,7 +2309,7 @@ Audit Logs provide the following benefits and enable you to:
 
 ## About the Risk360 Audit Logs Page
 
-On the Audit Logs page (Data Explorer > Risk360 > Audit Logs), you can do the following:
+On the Audit Logs page (Data Explorer > Audit Logs > Risk360), you can do the following:
 
 1. Search for the logs by Resource, Admin ID, or Client IP.
 2. Download a CSV file. The times mentioned in the CSV file are in PDT.
@@ -602,8 +2318,8 @@ On the Audit Logs page (Data Explorer > Risk360 > Audit Logs), you can do the fo
 5. Filter logs by Time Range, Action, Category, Sub-Category, Interface, or Result.
 6. View a list of user logins. For each user login, you can see:
   - **Timestamp**: The date and time of the user's action.
-  - **Action**:The action performed by the user in the Risk360 Admin Portal.
-  - **Category**: A location within the Risk360 Admin Portal where the action is performed.
+  - **Action**:The action performed by the user in the Zscaler Admin Console.
+  - **Category**: A location within the Zscaler Admin Console where the action is performed.
   - **Sub-Category**: The subject under the selected category.
   - **Resource**: The item within the selected sub-category.
   - **Admin ID**: The user's login ID.
@@ -611,7 +2327,7 @@ On the Audit Logs page (Data Explorer > Risk360 > Audit Logs), you can do the fo
   - **Interface**: How the user performed their actions. The interface is either UI or API based.
   - **Result**: The outcome of an action (Success, Failure, or Partially Failed).
 
-[Image: Audit Logs Page in the Risk360 Admin Portal]
+[Image: Audit Logs Page in Risk360]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -875,16 +2591,14 @@ On the Insights page, you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/about-role-management-risk360","lastmod":"2026-09-29T08:08Z","nid":"1456991"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/about-role-management-risk360","lastmod":"2026-10-27T22:32Z","nid":"1456991"} -->
 ## About Role Management
 
 - Source: https://help.zscaler.com/risk360/about-role-management-risk360
 - Product: Risk360
 - Path: Risk360 Help > Role Management > About Role Management
-- Last modified: 2026-09-29T08:08Z
+- Last modified: 2026-10-27T22:32Z
 - Summary: Information on managing roles in the Zscaler Admin Console.
-
-[Watch a video about Role Management in Risk360.](https://fast.wistia.net/embed/iframe/zg7mhxhigs)
 
 The roles that are assigned to admins dictate the level of access they have to the Risk360 features in the Experience Center. Zscaler provides a default super admin role that has full access to the Risk360. This role is assigned to the default admin, but you can assign this role to other admins as necessary.
 
@@ -900,35 +2614,29 @@ On the Role Management page (Administration > Role Management > Risk360), you ca
 
 1. [Add an admin role](https://help.zscaler.com/risk360/adding-admin-roles-risk360).
 2. Search for a configured admin role.
-3. View a list of all admin roles configured for your organization. For each role, you can view the following information:
-  - **Name**: The name of the role.
+3. [Modify the table and its columns](https://help.zscaler.com/unified/using-tables).
+4. View a list of all admin roles configured for your organization. For each role, you can view the following information:
   - **Full Access**: The areas of Risk360 where admins with this role have full access.
   - **View-Only Access**: The areas of Risk360 where admins with this role have view-only access.
-  - **Risk360 User Device Name Access**: This shows whether the user names are visible or obfuscated within the Zscaler service
-  - **Device Information**: This shows whether the device information is visible or obfuscated within Risk360 features.
-  - **Functional Scope**: The features of Risk360 that admins with this role can access.
-  - **Type**: The type of role. Currently, there is only one role type.
-4. Modify the table and its columns.
-5. Edit a configured admin role with lesser scope.
-6. View a configured admin role.
+  - **Name**: The name of the role.
+5. View a configured admin role.
+6. Edit a configured admin role with lesser scope.
 
-[Image: Role Management Page in Risk360 Admin Portal]
+[Image: Role Management Page for Risk360]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/about-seeds-management","lastmod":"2026-09-29T08:15Z","nid":"1504376"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/about-seeds-management","lastmod":"2026-10-27T22:36Z","nid":"1504376"} -->
 ## About Seeds Management
 
 - Source: https://help.zscaler.com/risk360/about-seeds-management
 - Product: Risk360
 - Path: Risk360 Help > Seed Management > About Seeds Management
-- Last modified: 2026-09-29T08:15Z
+- Last modified: 2026-10-27T22:36Z
 - Summary: Information on managing domains for external surface attack analysis in the Zscaler Admin Console].
 
-[Watch a video about Seeds Management in Risk360.](https://fast.wistia.net/embed/iframe/el04010hfk)
-
-Seeds Management helps you manage domains that you want to analyze for external surface attacks. After you add the domains (manually or by uploading a CSV file), the Risk360 service performs weekly scans to identify publicly exposed assets within the domains for potential cyberattacks and helps you secure those exposed assets. The Risk360 service also quantifies the risk determined on various parameters for the exposed assets and visualizes them as factors on the [Factors](https://help.zscaler.com/unified/viewing-risk-factors) page. You can add up to 10 domains for scanning. After adding the domains, the Risk360 service takes up to 24–48 hours to scan and analyze the domains.
+Seeds Management helps you manage domains that you want to analyze for external surface attacks. After you add the domains (manually or by uploading a CSV file), the Risk360 service performs weekly scans to identify publicly exposed assets within the domains for potential cyberattacks and helps you secure those exposed assets. The Risk360 service also quantifies the risk determined on various parameters for the exposed assets and visualizes them as factors on the [Factors](https://help.zscaler.com/risk360/viewing-risk-factors) page. You can add up to 10 domains for scanning. After adding the domains, the Risk360 service takes up to 24–48 hours to scan and analyze the domains.
 
 Seeds Management provides the following benefits and allows you to:
 
@@ -938,7 +2646,7 @@ Seeds Management provides the following benefits and allows you to:
 
 ## About the Seeds Management Page
 
-On the Seeds Management Page (Administration > Legacy Admin Management > Risk360), you can do the following:
+On the Seeds Management page (Administration > Legacy Admin Management > Risk360), you can do the following:
 
 1. View scan frequency that detects external surface vulnerabilities of the domains.
 2. [Add a domain](https://help.zscaler.com/risk360/adding-domain-external-attack-surface-analysis).
@@ -951,16 +2659,14 @@ On the Seeds Management Page (Administration > Legacy Admin Management > Risk360
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/adding-admin-roles-risk360","lastmod":"2026-09-29T08:11Z","nid":"1456996"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/adding-admin-roles-risk360","lastmod":"2026-10-29T15:49Z","nid":"1456996"} -->
 ## Adding Admin Roles
 
 - Source: https://help.zscaler.com/risk360/adding-admin-roles-risk360
 - Product: Risk360
 - Path: Risk360 Help > Role Management > Adding Admin Roles
-- Last modified: 2026-09-29T08:11Z
+- Last modified: 2026-10-29T15:49Z
 - Summary: How to add administrator roles in the Zscaler Admin Console.
-
-[Watch a video about Role Management in Risk360.](https://fast.wistia.net/embed/iframe/zg7mhxhigs)
 
 Configuring the Risk360 admin role is one of the tasks you must complete when configuring role-based administration.
 
@@ -1023,7 +2729,7 @@ Choose one of the following permissions:
 - **View** **Only**: Allows admins to view the User Management page.
 - **None**: Doesn’t allow access to the User Management page.
 
-In **Remote Assistance Management**, admins can allow Zscaler Support to securely and remotely log in to your Admin Portal.
+In **Remote Assistance Management**, admins can allow Zscaler Support to securely and remotely log in to your Zscaler Admin Console.
 
 Choose one of the following permissions:
 
@@ -1031,7 +2737,7 @@ Choose one of the following permissions:
 - **View** **Only**: Allows admins to view the Remote Assistance.
 - **None**: Doesn’t allow access to the Remote Assistance.
 
-[Image: Add Risk360 Roles Window]
+[Image: Add Risk360 Role Window]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1060,16 +2766,16 @@ The domain is added successfully. The Risk360 service takes up to 24–48 hours 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/adding-domains-using-csv","lastmod":"2026-09-29T08:18Z","nid":"1504411"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/adding-domains-using-csv","lastmod":"2026-10-16T01:48Z","nid":"1504411"} -->
 ## Adding Domains Using a CSV
 
 - Source: https://help.zscaler.com/risk360/adding-domains-using-csv
 - Product: Risk360
 - Path: Risk360 Help > Seed Management > Adding Domains Using a CSV
-- Last modified: 2026-09-29T08:18Z
+- Last modified: 2026-10-16T01:48Z
 - Summary: Information on how to add domains for external attack surface analysis in the Zscaler Admin Console.
 
-You can add domains on the Seeds Management page to run frequent scans on them to detect vulnerabilities for external attack surfaces. The Risk360 service then quantifies the risk determined on various parameters on exposed assets for potential breach and visualizes them as factors on the [Factors](https://help.zscaler.com/unified/viewing-risk-factors) page.
+You can add domains on the Seeds Management page to run frequent scans on them to detect vulnerabilities for external attack surfaces. The Risk360 service then quantifies the risk determined on various parameters on exposed assets for potential breach and visualizes them as factors on the [Factors](https://help.zscaler.com/risk360/viewing-risk-factors) page.
 
 To add domains:
 
@@ -1077,7 +2783,7 @@ To add domains:
 2. In the **Domains** field, click **Upload File**.
 3. Click **Download CSV Template**. A CSV template for uploading the domains is downloaded to your device. See image.
 4. Update the file with the list of domains that you want to scan for external attack surface analysis. You can add up to 10 domains. See image.
-5. Click **Upload CSV**, go to the file on your device, and select the file.
+5. Click **Upload File**, go to the file on your device, and select the file.
 6. After a successful upload message is displayed, click **Save**. If an error message is displayed, ensure that the domains are added in the correct format in the CSV file and reupload the file. The [Seeds Management](https://help.zscaler.com/risk360/about-seeds-management) page displays all the domains from the CSV file. The Risk360 service takes up to 24–48 hours to scan and analyze the domains.
 
 [Image: Upload CSV window]
@@ -1175,18 +2881,18 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/assessing-compliance","lastmod":"2026-03-08T23:27Z","nid":"1532479"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/assessing-compliance","lastmod":"2026-10-30T21:06Z","nid":"1546771"} -->
 ## Assessing Compliance
 
 - Source: https://help.zscaler.com/risk360/assessing-compliance
 - Product: Risk360
-- Path: Assessing Compliance
-- Last modified: 2026-03-08T23:27Z
-- Summary: Information about risk frameworks and how Zscaler's Risk360 helps you identify and analyze your security stance in accordance with these frameworks.
+- Path: Risk360 Help > Dashboard & Analytics > Assessing Compliance
+- Last modified: 2026-10-30T21:06Z
+- Summary: Information about risk frameworks and how Risk360 helps you identify and analyze your security stance in accordance with these frameworks.
 
 The integration of various risk frameworks with Risk360 helps you identify, assess, mitigate, and monitor risk, ensuring informed decision-making and abiding by regulatory compliance mandated or recommended based on your organization's geography and industry.
 
-The Risk360 service supports the following risk frameworks:
+The Risk360 service supports the following risk frameworks (Analytics > Risk360 > [select a framework]):
 
 - ISO27001
 - MITRE ATT&CK
@@ -1197,20 +2903,25 @@ The Risk360 service supports the following risk frameworks:
 - HIPAA
 - PCI DSS
 - CIS
+- CAF
+- HITRUST
+- HECVAT
+- SOC 2
+- GDPR
 
 ## Analyzing the Framework
 
-The framework page (Analytics > Risk360> Frameworks > select a framework) shows all the control IDs, maps these IDs to your current Zscaler protections, and provides you with a holistic overview of your organization's risk, as well as in-depth analysis for each technique. The page also shows any policy misconfigurations that are refraining you from securing techniques that can be reconfigured to strengthen your security stance.
+The framework page shows all the control IDs and maps these IDs to your current Zscaler protections and provides you with a holistic, as well as in-depth analysis for each technique. The page also shows any policy misconfigurations that are refraining you from securing techniques that can be reconfigured to strengthen your security stance.
 
 Each tile shows the name of the technique and the ID. When you click a tile, it opens all the sub-techniques under it. The tiles highlighted in blue indicate that they are covered by Zscaler protection, and the green or red color at the right side of these tiles indicates whether the protection is configured correctly or not.
 
-You can search for a technique by its name or the factor mapped to it. Click the **Save**icon () to download the framework as a CSV file.
+You can search for a technique by its name or the factor mapped to it.
 
 ### Overview
 
 The Legend section provides the following overview:
 
-- The donut chart shows the split between the number of techniques covered by the Zscaler service and those that are not. The center of the donut chart shows the total percentage of technique coverage.
+- The donut chart shows the split between the number of techniques covered by Zscaler and those that are not. The center of the donut chart shows the total percentage of technique coverage.
 - **Configurations**: This section shows the number of configurations or policies that are misconfigured and configured correctly for your organization.
 - You can show or hide this section by using the arrow at the top right of this section.
 
@@ -1223,10 +2934,9 @@ Click a technique or sub-technique to view the following information in a drawer
 - Techniques
 - Sub-Techniques
 
-The ISO 27001 is a set of standards for establishing, implementing, maintaining, and continually improving an information security management system (ISMS) for any organization. This helps your organization become more resilient to cyber attacks, maintain data integrity, confidentiality, and availability, while also achieving significant cost savings.
+The ISO 27001 is a set of standards for establishing, implementing, maintaining, and continually improving an information security management system (ISMS) for any organization. This helps your organization become more resilient to cyberattacks, maintain data integrity, confidentiality, and availability, while also achieving significant cost savings.
 
-MITRE ATT&CK is a cybersecurity framework funded by the US government that is used to detect, identify, and classify various tactics, techniques, and procedures (TTPs) used for cyber attacks by attackers. It helps you assess your organization's security posture and calculate the risk of a cyber attack.
-
+MITRE ATT&CK is a cybersecurity framework funded by the US government that is used to detect, identify, and classify various tactics, techniques, and procedures (TTPs) used for cyberattacks by attackers. It helps you assess your organization's security posture and calculate the risk of a cyberattack.
 The MITRE ATT&CK framework assumes the attacker's point of view to navigate through your organization's network. This helps in highlighting the attacker's journey from the point of access to a potential data exfiltration, among other harmful acts.
 
 To learn more, refer to the [MITRE ATT&CK website](https://attack.mitre.org/).
@@ -1234,15 +2944,14 @@ To learn more, refer to the [MITRE ATT&CK website](https://attack.mitre.org/).
 The National Institute of Standards and Technology (NIST) cybersecurity framework (CSF) is a set of recommendations and processes that you can implement and follow to strengthen your organization's security posture against malicious attackers that also provides guidance on how to respond and recover from a security breach event.
 The NIST CSF is considered a very high-standard risk management tool across the industry as it provides great value at any stage of your cybersecurity journey. The Risk360 service supports both versions of NIST CSF (1.1 and 2.0) in the Zscaler Admin Console. You can use both versions of the framework to manage your organization's risk.
 
-The National Institute of Standards and Technology (NIST) Special Publication (SP) 800-53 is a set of structured security and privacy controls applicable specifically to federal information systems and organizations. It provides guidance on how to implement, assess, and strengthen an organization's security posture against malicious attackers while also making them breach ready with respond and recovery catalogs. NIST SP 800-53 helps federal agencies and organizations comply with the mandatory Federal Information Security Management Act (FISMA) and other applicable laws and regulations for security.
-
+The National Institute of Standards and Technology (NIST) Special Publication (SP) 800-53 is a set of structured security and privacy controls applicable specifically to federal information systems and organizations. It provides guidance on how to implement, assess, and strengthen an organization's security posture against malicious attackers while also making them breach ready with respond and recovery catalogs. The NIST SP 800-53 helps federal agencies and organizations comply with the mandatory Federal Information Security Management Act (FISMA) and other applicable laws and regulations for security.
 While NIST CSF provides a comprehensive set of best practices for organizations to follow, the NIST SP 800-53 provides specific security controls that must be implemented by federal agencies and organizations.
 
-The Network and Information Security Directive 2 (NIS2) is a European Union (EU) law that aims to improve cybersecurity across member states. It is a set of firm requirements for organizations in essential sectors, including risk management, incident reporting, and supply chain security, to create a common, high level of network and information security throughout the EU.
+The Network and Information Security Directive 2 (NIS2) is a European Union (EU) law that aims to improve cybersecurity across member states. A set of firm requirements for organizations in essential sectors, including risk management, incident reporting, and supply chain security, to create a common, high level of network and information security throughout the EU.
 
 To learn more, refer to the [NIS2 Directive Document](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32022L2555).
 
-The Digital Operational Resilience Act (DORA) is a European Union (EU) regulation for the financial sector that mandates strong cybersecurity resilience and risk management for financial entities and critical Information and Communication Technology (ICT) third-party providers.
+The Digital Operational Resilience Act (DORA), a European Union (EU) regulation for the financial sector that mandates strong cybersecurity resilience and risk management for financial entities and critical Information and Communication Technology (ICT) third-party providers.
 
 To learn more, refer to the [DORA Directive Document](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32022R2554&from=EN).
 
@@ -1258,22 +2967,41 @@ The Center for Internet Security (CIS) Critical Security Controls are a prescrip
 
 To learn more, refer to the [CIS Website](https://www.cisecurity.org/controls).
 
-- The name of the technique, its ID, and the state of the sub-techniques (i.e., whether they are Zscaler protected or not).
-- **Details**: A link that opens a PDF file that explains the technique in detail.
+The Cyber Assessment Framework (CAF) is a standardized, outcome-focused compliance developed by the UK's National Cyber Security Centre (NCSC) in 2018 to help organizations evaluate and improve their cyber resilience.
+
+To learn more, refer to the [National Cyber Security Centre Website](https://www.ncsc.gov.uk/collection/cyber-assessment-framework).
+
+The HITRUST compliance is a comprehensive and certifiable security framework that integrates with multiple standards to help organizations with risk compliance and cyber resilience.
+
+To learn more, refer to the [HITRUST Website](https://hitrustalliance.net/).
+
+The Higher Education Community Vendor Assessment Toolkit (HECVAT) is developed by EDUCAUSE as a questionnaire framework intended for colleges and universities to evaluate compliance of their vendors.
+
+To learn more, refer to the [EDUCAUSE Website](https://www.educause.edu/higher-education-community-vendor-assessment-toolkit).
+
+System and Organization Controls 2 is a compliance standard for organizations that handle customer data, such as cloud providers and Software as a Service vendors. Based on the American Institute of Certified Public Accountants (AICPA) Trust Services Criteria, it focuses on controls for security, availability, processing integrity, confidentiality, and privacy.
+
+To learn more, refer to the [AICPA Website](https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services).
+
+The General Data Protection Regulation (GDPR) is a European Union (EU) regulation that protects the personal data and privacy of individuals in the EU. It applies to any organization that processes the personal data of EU residents, regardless of where the organization is located. Non-compliance can result in significant penalties.
+
+To learn more, refer to the [GDPR Website](https://gdpr.eu/what-is-gdpr/).
+
+- The name of the technique, its ID, and the state of the sub-techniques (i.e., whether it is Zscaler-protected or not).
+- **Details**: A link that opens the PDF file where the technique is explained in detail.
 - **Description**: A description of the technique. This field name differs depending on the framework you're viewing (e.g., NIST Description and ISO 27001 Description).
-- **Zscaler Comment**: A note on how Zscaler can help mitigate the risk from this attack technique by using one of the Zscaler progressive protection portfolios. If the mitigation strategy isn't available, this field shows no information.
+- **Zscaler Comment**: A note on how Zscaler can help mitigate the risk from this attack technique by using one of Zscaler's progressive protection portfolios. This field shows no information if the mitigation strategy isn't available.
 - **TTP to Zscaler Product Mapping**: Maps the attack technique to the Zscaler feature responsible for protecting against these attack techniques, whether the features that are responsible for protecting against these tactics, techniques, and procedures (TTPs) are licensed by your organization or not, and the Risk360 category that the TTP falls under.
-- **TTP to Risk360 Factor Mapping**: Maps all the attack sub-techniques to the [Risk360 Factors](https://help.zscaler.com/risk360/about-factors) and shows the status of each sub-technique.
-- **Notes**: Any notes that you added for the technique. Click the **Edit**or **Delete**icon to modify or delete the note, respectively.
+- **TTP to Risk360 Factor Mapping**: Maps all the attack sub-techniques to the [Risk360 Factors](https://help.zscaler.com/risk360/viewing-risk-factors) and shows the status of each sub-technique.
+- **Notes**: Any notes that you added for the technique.
 
 See image.
 
-- The name of the sub-technique, its ID, and its state, whether or not Zscaler protects against it.
+- The name of the technique, its ID, and the state of the sub-technique, whether it is covered by Zscaler protection or not.
 - **Details**: A link that opens the PDF file where the technique is explained in detail.
-- **Description**: A description of the technique. This field name differs depending on the framework you're viewing (e.g., NIST Description and ISO 27001 Description)
-- **Zscaler Comment**: A note on how Zscaler can help mitigate the risk from this attack technique by using one of the Zscaler progressive protection portfolios. This field shows no information if the mitigation strategy isn't available.
+- **Description**: A description of the technique. This field name differs depending on the framework you're viewing (e.g., NIST Description and ISO 27001 Description).
+- **Zscaler Comment**: A note on how Zscaler can help mitigate the risk from this attack technique by using one of Zscaler's progressive protection portfolios. This field shows no information if the mitigation strategy isn't available.
 - **TTP to 3rd Party Tools Mapping**: Shows whether the sub-technique is securely configured, misconfigured, or not covered by the any third-party security control policies.
-- **Notes**: Any notes that you added for the technique. Click the **Edit**or **Delete**icon to modify or delete the note, respectively.
 
 See image.
 
@@ -1281,9 +3009,9 @@ See image.
 
 Hover over a technique or sub-technique tile to view the following information:
 
-- Whether Zscaler protects your organization against this attack technique, and if so, whether the protections against these attack techniques are configured correctly.
+- Whether the protections against these attack techniques are misconfigured or configured correctly and if Zscaler protects your organization against this attack technique.
 - **Zscaler Control**: The Zscaler feature that is responsible for helping protect against these attack techniques.
-- **Related Risk360 Factors**: The [Risk360 Factors](https://help.zscaler.com/risk360/about-factors) that are related to the attack.
+- **Related Risk360 Factors**: The [Risk360 Factors](https://help.zscaler.com/risk360/viewing-risk-factors) that are related to the attack.
 - **Licensed?**: Whether or not you are subscribed to the Zscaler feature that protects against these attacks.
 - **Notes**: Any notes that you added for the technique.
 
@@ -1347,6 +3075,97 @@ In the **Configure Delivery Method**section:
 - Click **Add**.
 
 See image.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/risk360/configuring-alert-rule-risk360","lastmod":"2026-10-27T22:22Z","nid":"1546778"} -->
+## Configuring an Alert Rule for Risk360
+
+- Source: https://help.zscaler.com/risk360/configuring-alert-rule-risk360
+- Product: Risk360
+- Path: Risk360 Help > Alerts > Configuring an Alert Rule for Risk360
+- Last modified: 2026-10-27T22:22Z
+- Summary: How to configure alert rules in Risk360.
+
+You can configure alert rules for various criteria (i.e., financial loss or risk score changes at organization, category, factor group, or factor levels) that trigger an email or webhook notification to the recipients.
+
+To configure an alert rule:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Risk360** > **Alerts** > **Rules**.
+2. Click **Add Alert Rule**.
+3. Choose an existing rule template or start configuring from the beginning by clicking **Create New**. See image. The **Add Alert Rule** wizard appears.
+4. In the **Add Alert Rule** wizard, complete the following steps: The alert rule is successfully created.
+  - a. Define Criteria & Throttling
+  - b. Configure Delivery Method
+
+If you've selected a rule template, the service skips to the Configure Delivery Method section. However, you can click **Back**to edit the predefined values in the **Define Criteria &** **Throttling** section. In this section:
+
+- **Criteria**: Set the criteria for the alert rule to be triggered:
+  1. Select **All** or **Any** from the drop-down menu.
+  2. Select the item for which you want to trigger the alert from **Org**, **Category**, **Factor Group**, or**Factor**.
+  3. Based on your selection, the next drop-down menus are auto-populated. Select the required options.
+  4. Select the operator for the criteria, i.e., equal to (**=**), greater than (**>**), less than (**<**), greater than or equal to (**≥**), less than or equal to (**≤**), **increases by**, or **decreases by**.
+  5. Enter the value for the operator.
+  6. Click **Add** to add another criterion to the rule. For example, see the following GIF to understand how to set the criteria for an alert to be triggered when the risk score for the Data Loss category exceeds 55. See image.
+- **Expression Preview**: You can view a logical preview for the criteria set in the preceding fields. This field is uneditable.
+- **Minimum Throttling Criteria**: Enter the number of days the criteria must persist before triggering the alert notification.
+- Click **Next**.
+
+See image.
+
+In the **Configure Delivery Method**section:
+
+- **Rule Name**: Enter a name to identify the rule.
+- **Severity**: Select the severity of the rule from **Critical**, **High**, **Medium**, or **Low**.
+- **Status**: Select **Enabled** or **Disabled** for the rule.
+- **Delivery Method**: Select the alert delivery methods from **Email**and**Webhook.**
+- **Webhooks**: Select from the existing configured webhooks or configure a new webhook by clicking **Configure Webhooks** to receive alerts via webhooks. To learn more, see [Configuring Alert Webhooks for Risk360](https://help.zscaler.com/risk360/configuring-alert-webhooks-risk360).
+- **Email Recipient**: Enter the email address to which you want the alerts to be sent. To learn more about the information sent, see [Understanding Alert Email for Risk360](https://help.zscaler.com/risk360/understanding-alert-email-risk360).
+- **Custom Message**: Enter a custom message that is displayed within the alert notification when this alert is triggered. This message is applicable for both email and webhooks.
+- Click **Add**.
+
+See image.
+
+[Image: Define Criteria & Throttling on the Add Alert Rule page for Risk360]
+
+[Image: Basic Information and alert delivery method configuration in Risk360]
+
+[Image: Adding Criteria GIF]
+
+[Image: Templates for Risk360 alert rules]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/risk360/configuring-alert-webhooks-risk360","lastmod":"2026-10-27T07:13Z","nid":"1546779"} -->
+## Configuring Alert Webhooks for Risk360
+
+- Source: https://help.zscaler.com/risk360/configuring-alert-webhooks-risk360
+- Product: Risk360
+- Path: Risk360 Help > Alerts > Configuring Alert Webhooks for Risk360
+- Last modified: 2026-10-27T07:13Z
+- Summary: Information on configuring webhooks to deliver alerts in Risk360.
+
+You can configure and use webhooks in an alert rule and assign multiple alert rules to the same webhook from your third-party provider for alert delivery.
+
+To configure a webhook:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Risk360** > **Alerts**> **Webhooks** > **Add Webhook**. The **Add New Webhook** drawer appears.
+2. In the **Add New Webhook** drawer:
+  - **Name**: Enter the name of the webhook.
+  - **Status**: Select **Enabled** or **Disabled**for the webhook.
+  - **URL**: Enter the URL of the webhook provider. Ensure the URL does not include any spaces.
+  - **Authentication Type**: Select the authentication type for the webhook from **Basic**or **Token**. The webhook provider determines the authentication type used. Refer to your provider for details. See image.
+    - Basic
+    - Token
+3. Click **Save** to save the webhook configuration. If the webhook is configured successfully, the [Alert Status](https://help.zscaler.com/risk360/about-alerts-risk360) field on the Webhooks page displays **Active**. If not, the field displays **Error**. To resolve the error, check for issues in the **URL** or the **Authentication Type** fields.
+
+Enter a **Username**and**Password**. Password information is hidden by default. You can view it by clicking the **View** icon.
+
+Enter the bearer token. A bearer token is a unique alphanumeric string used for authentication. You can obtain the bearer token from your webhook provider.
+
+[Image: Add New Webhook]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1494,29 +3313,29 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/downloading-risk-reports","lastmod":"2025-11-16T06:06Z","nid":"1461841"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/downloading-risk-reports","lastmod":"2026-10-27T07:59Z","nid":"1546770"} -->
 ## Downloading Risk Reports
 
 - Source: https://help.zscaler.com/risk360/downloading-risk-reports
 - Product: Risk360
-- Path: Downloading Risk Reports
-- Last modified: 2025-11-16T06:06Z
-- Summary: Information about how to download various risk reports in the Risk360 Admin Portal.
+- Path: Risk360 Help > Dashboard & Analytics > Downloading Risk Reports
+- Last modified: 2026-10-27T07:59Z
+- Summary: Information about how to download various risk reports in the Zscaler Admin Console.
 
-You can download various risk-related reports from the Reports page. The page contains the following reports and documents:
+You can download various risk-related reports from the Reports page (Analytics > Reports > Risk360 Reports). The page contains the following reports and documents:
 
 - **CISO Board Slides**: The slides provide customers with extensive insight into how Risk360 is helping quantify and measure risk in their network. A new slide is generated for a period of 7 days. The reports are securely stored as a PowerPoint file.
 - **Attack Surface Report**: A report that provides you with the details of your organization's exposed applications and servers to a public network, such as the internet, and their possible exploitation.
 - **Cybersecurity Maturity Assessment**: A report that provides a holistic view of your zero trust journey. It is generated by a custom large language model (LLM) developed by Zscaler.
 - **SEC Disclosures**: A document with a sample format and content that can be a helpful starting point for security and legal teams in addressing the Securities and Exchange Commission's (SEC's) new cyber risk reporting regulations.
-- **Miscellaneous**: Various materials on risk management, including books published on how board members can manage cyber risk.
+- **Miscellaneous**: Various materials on risk management, including books published on how board members can manage cyber risk and how translating cybersecurity into financial terms enables strategic decision-making.
 - **Risk Management Mitigation Strategy Report**: A report that outlines the mitigation strategy for important risk factors impacting your organization's risk. This report is autogenerated once a week.
-- **Operating Entity Risk**: A weekly and on-demand report for portfolio risk assessment by quantifying risk at the operating entity level. You can click the **Settings**icon to change the entity source for the report. To learn more, see [Managing Operating Entity Risk Report Settings](https://help.zscaler.com/risk360/managing-operating-entity-risk-report-settings).
+- **Operating Entity Risk**: A weekly and on-demand report for portfolio risk assessment by quantifying risk at the operating entity level.
 - **Cyber Insurance Addendum**: A comprehensive quarterly and on-demand report of your zero trust security posture for cyber insurance underwriters.
 
 Click **View All** to view all the reports for a specific category.
 
-[Image: Reports page in the Risk360 Admin Portal.]
+[Image: Download various risk reports for Risk360]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1581,16 +3400,36 @@ Click the Investigate link available for each section and you're redirected to t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/integrating-3rd-party-connectors-risk-factors","lastmod":"2025-07-27T07:06Z","nid":"1529546"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/exploring-risk-problems","lastmod":"2026-10-13T23:40Z","nid":"1546766"} -->
+## Exploring Risk Problems
+
+- Source: https://help.zscaler.com/risk360/exploring-risk-problems
+- Product: Risk360
+- Path: Risk360 Help > Dashboard & Analytics > Exploring Risk Problems
+- Last modified: 2026-10-13T23:40Z
+- Summary: Information on how to explore a risk problem on the Explore page in the Admin Portal.
+
+The Explore page (Analytics > Risk360 > Insights > [click the Explore link on a problem card]) shows in-depth analysis of a problem by presenting multiple sections highlighting the affected areas within your organization. The following screenshot illustrates an example problem analyzed on the Explore page. You can scroll down to view all the sections available for that problem.
+
+[Image: The Explore page in the Risk360 Portal]
+
+Click the Investigate link available for each section and you're redirected to the [Investigate](https://help.zscaler.com/risk360/investigating-sections-risk-problem) page where you can view detailed data for the sections in a tabular form.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/risk360/integrating-3rd-party-connectors-risk-factors","lastmod":"2026-10-28T21:06Z","nid":"1546620"} -->
 ## Integrating 3rd-Party Connectors for Risk Factors
 
 - Source: https://help.zscaler.com/risk360/integrating-3rd-party-connectors-risk-factors
 - Product: Risk360
-- Path: Integrating 3rd-Party Connectors for Risk Factors
-- Last modified: 2025-07-27T07:06Z
-- Summary: Information about 3rd-party app integration for risk factors in the Risk360 Admin Portal.
+- Path: Risk360 Help > 3rd-Party Integration > Integrating 3rd-Party Connectors for Risk Factors
+- Last modified: 2026-10-28T21:06Z
+- Summary: Information about 3rd-party app integration for risk factors in the Risk360.
 
 The Risk360 service's integration with Zscaler Data Fabric helps in providing better security and a risk assessment that creates a holistic risk quantification environment observed for Zscaler and other third-party technologies. Data Fabric ingests Zscaler and third-party data sources and then harmonizes, deduplicates, correlates, and enriches the ingested data that is used in the Risk360 service for risk quantification. You can configure connectors in the Data Fabric to ingest third-party data sources.
+
+Reach out to your Zscaler Account team to define and implement third-party custom risk factors to serve your organization's specific requirements. Third-party integration is available with the Risk360 Advanced license.
 
 The following out-of-the-box risk factors based on third-party data sources are available in the Risk360 Admin Portal with a connector configuration:
 
@@ -1608,14 +3447,13 @@ The following out-of-the-box risk factors based on third-party data sources are 
 | Critical and High Severity Vulnerabilities | CrowdStrike Vulnerabilities Qualys Vulnerabilities Tenable Vulnerability Management Rapid7 InsightVM Wiz Vulnerability Findings Microsoft Defender for Endpoints - Vulnerabilities |
 | Highly Exploitable Vulnerabilities | CrowdStrike Vulnerabilities Qualys Vulnerabilities Tenable Vulnerability Management Rapid7 InsightVM Wiz Vulnerability Findings Microsoft Defender for Endpoints - Vulnerabilities |
 | Unaddressed Critical and High Severity Vulnerabilities | CrowdStrike Vulnerabilities Qualys Vulnerabilities Tenable Vulnerability Management Rapid7 InsightVM Wiz Vulnerability Findings Microsoft Defender for Endpoints - Vulnerabilities |
-
-Reach out to your Zscaler Account team to define and implement custom risk factors not listed in the preceding table to serve your organization's specific requirements.
+| Is WAF Enabled Is WAF Enforced Is DDoS Protection Enabled | F5 WAF Data |
 
 Refer to the following deployment guides for configuring connectors in Zscaler Data Fabric to implement the preceding factors:
 
-- Configuration Guides
+- Deployment Guides
 
-| Connector | Configuration Guide |
+| Connector | Deployment Guides |
 | --- | --- |
 | Microsoft Defender for Endpoints - Vulnerabilities | [Zscaler UVM and Microsoft Services Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-services-deployment-guide) |
 | CrowdStrike Incidents CrowdStrike Alerts CrowdStrike Environment Assets CrowdStrike Vulnerabilities | [Zscaler and CrowdStrike Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-crowdstrike-deployment-guide) |
@@ -1652,27 +3490,52 @@ The following screenshot illustrates an example section from a problem analyzed 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/managing-financial-risk-settings","lastmod":"2025-09-11T23:02Z","nid":"1504426"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/investigating-sections-risk-problem","lastmod":"2026-10-13T23:43Z","nid":"1546767"} -->
+## Investigating Sections of a Risk Problem
+
+- Source: https://help.zscaler.com/risk360/investigating-sections-risk-problem
+- Product: Risk360
+- Path: Risk360 Help > Dashboard & Analytics > Investigating Sections of a Risk Problem
+- Last modified: 2026-10-13T23:43Z
+- Summary: Information about how to investigate the Explore page sections in the Admin Portal.
+
+When you click on the Investigate link for a section on the [Explore](https://help.zscaler.com/risk360/exploring-risk-problems) page, you are redirected to the Investigate page where you can view the data shown in the section in detail for each asset involved in the section (e.g., server, ports, etc.). You can filter the table using the available filter options to narrow your search. The filter options vary based on the section that you investigate.
+
+If available, you can include or exclude an entity in the table from risk score computation by providing an explanation:
+
+1. Enable or disable the **Include** toggle of your choice. See image.
+2. Click **Save**. The **Entity Override Note** window appears.
+3. In the **Entity Override Note** window, provide an explanation as to why you chose to include or exclude the entity. See image.
+4. Click **Save**. You can modify the **Include** toggle for multiple entities at once and provide an explanation in the same **Entity Override Note** window.
+
+The changes made by the admin are captured in the [audit logs](https://help.zscaler.com/risk360/about-audit-logs) with the username and reason provided for the override.
+
+The following screenshot illustrates an example section from a problem analyzed on its Investigate page:
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/risk360/managing-financial-risk-settings","lastmod":"2026-10-27T07:53Z","nid":"1546775"} -->
 ## Managing Financial Risk Settings
 
 - Source: https://help.zscaler.com/risk360/managing-financial-risk-settings
 - Product: Risk360
-- Path: Managing Financial Risk Settings
-- Last modified: 2025-09-11T23:02Z
-- Summary: Information on managing financial risk settings in the Risk360 Admin Portal.
+- Path: Risk360 Help > Financial Risk > Managing Financial Risk Settings
+- Last modified: 2026-10-27T07:53Z
+- Summary: Information on managing financial risk settings in the Zscaler Admin Console.
 
-You can customize the parameters of the financial model that determines the financial exposure of your organization in Risk360.
+You can customize the parameters of the financial model that determines the financial exposure of your organization.
 
 To customize the parameters:
 
-1. Go to the **Financial Risk** > **Settings**page. The **Financial Risk Settings** drawer appears.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics > Risk360 > Financial Risk** > **Settings**. The **Financial Risk Settings** drawer appears.
 2. Under the**Default Values**, you can view the default values set for your organization during onboarding. To customize these values, under **Customized Values**: See image.
   - **Industry Vertical**: Select the industry vertical that best represents your organization.
   - **Industry Annual Revenue Range**: Select the annual revenue range for the organization's industry vertical.
   - **Financial Loss Range**: Enter the lower and upper bounds of the financial loss, in case your organization faces a breach. These values are used for simulating financial loss estimations within the set range.
 3. Click **Save**. You can click **Reset to Default** if you want the Risk360 service to use the default values for calculation.
 
-The [Financial Risk](https://help.zscaler.com/risk360/about-financial-risk) model inherits the latest values from the preceding settings to perform loss estimations.
+The [Financial Risk](https://help.zscaler.com/unified/viewing-financial-risk) model inherits the latest values from the preceding settings to perform loss estimations.
 
 [Image: The Financial Risk Settings showing the fields for the Default Values and Customized Values]
 <!-- /ZS-ARTICLE -->
@@ -1705,16 +3568,16 @@ The settings are successfully saved, and the next [Operating Entity Risk Report]
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/managing-peer-score-settings","lastmod":"2025-08-15T07:06Z","nid":"1529151"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/managing-peer-score-settings","lastmod":"2026-10-14T00:49Z","nid":"1546772"} -->
 ## Managing Peer Score Settings
 
 - Source: https://help.zscaler.com/risk360/managing-peer-score-settings
 - Product: Risk360
-- Path: Managing Peer Score Settings
-- Last modified: 2025-08-15T07:06Z
-- Summary: Information on managing peer score settings in the Risk360 Admin Portal.
+- Path: Risk360 Help > Dashboard & Analytics > Managing Peer Score Settings
+- Last modified: 2026-10-14T00:49Z
+- Summary: Information on managing peer score settings in the Risk360 Dashboard.
 
-The Peer Score Settings drawer (Dashboard > click the Settings icon in the Risk Score Trend section) shows the strategy selected for calculating your industry's peer risk score. The defaultstrategy is Zscaler-defined. You can add, modify, or delete custom strategies for peer score calculation.
+The Peer Score Settings drawer (Analytics > Risk360 > click the Settings icon in the Risk Score Trend section) shows the strategy selected for calculating your industry's peer risk score. The defaultstrategy is Zscaler-defined. You can add, modify, or delete custom strategies for peer score calculation.
 
 ## Adding a Strategy
 
@@ -1792,13 +3655,13 @@ You can update the operating entity settings to set the entity source based on w
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/quantifying-loss-monte-carlo-simulation","lastmod":"2025-06-30T22:20Z","nid":"1472081"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/quantifying-loss-monte-carlo-simulation","lastmod":"2026-10-14T00:50Z","nid":"1546776"} -->
 ## Quantifying Loss With Monte Carlo Simulation
 
 - Source: https://help.zscaler.com/risk360/quantifying-loss-monte-carlo-simulation
 - Product: Risk360
-- Path: Quantifying Loss With Monte Carlo Simulation
-- Last modified: 2025-06-30T22:20Z
+- Path: Risk360 Help > Financial Risk > Quantifying Loss With Monte Carlo Simulation
+- Last modified: 2026-10-14T00:50Z
 - Summary: Information about Monte Carlo Simulation and how it helps you quantify the probability of exceeding loss in millions of dollars.
 
 The Monte Carlo Simulation is a renowned method to determine the probability of an outcome from a range of outcomes with a random set of variables as the source of uncertainty. This simulation helps organizations quantify various risk-related parameters.
@@ -1812,14 +3675,14 @@ The Risk360 service runs the Monte Carlo simulations 1,000 times. In each simula
 
 ## Analyzing the Monte Carlo Simulation
 
-The Monte Carlo Simulation page (Financial Risk > Monte Carlo Simulation) consists of the following metrics to help you analyze the simulated results:
+The Monte Carlo Simulation page (Analytics > Risk360 > Financial Risk > Monte Carlo Simulation) consists of the following metrics to help you analyze the simulated results:
 
 ### Loss Exceedance
 
 This graph shows the probability of exceeding loss values (in percentage) in millions of dollars. The graph shows the simulation across 4 risk parameters:
 
 - **Inherent Risk (Current Risk Score)**: This simulation is based on your current organization's risk score. This shows the probability of loss based on your overall organization risk score.
-- **Residual Risk (Risk score after addressing top 10 factors)**: The residual risk is the risk score obtained after rectifying the 10 [Risk360 Factors](https://help.zscaler.com/risk360/about-factors). This simulation helps you see the financial impact of addressing the top 10 [Risk360 Factors](https://help.zscaler.com/risk360/about-factors).
+- **Residual Risk (Risk score after addressing top 10 factors)**: The residual risk is the risk score obtained after rectifying the 10 [Risk360 Factors](https://help.zscaler.com/risk360/viewing-risk-factors). This simulation helps you see the financial impact of addressing the top 10 [Risk360 Factors](https://help.zscaler.com/risk360/viewing-risk-factors).
 - **Last 30 Days Average Risk**: This simulation is based on the average risk of the last 30 days. This helps you see the impact of changes in risk score for the last 30 days.
 - **Industry Peer Risk**: This simulation is based on the industry peer risk score. This helps you in comparing loss probability to your industry peers.
 
@@ -1892,13 +3755,13 @@ This article provides a summary of all new features and enhancements for Risk360
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/release-upgrade-summary-2026","lastmod":"2026-09-30T12:59Z","nid":"1534327"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/release-upgrade-summary-2026","lastmod":"2026-11-23T18:00Z","nid":"1534327"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/risk360/release-upgrade-summary-2026
 - Product: Risk360
 - Path: Risk360 Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-09-30T12:59Z
+- Last modified: 2026-11-23T18:00Z
 - Summary: Risk360 Advanced Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Risk360 Advanced.
@@ -1914,8 +3777,6 @@ This article provides a summary of all new features and enhancements for Risk360
 - Path: SAML Configuration Guide for Microsoft Entra ID
 - Last modified: 2024-07-02T20:04Z
 - Summary: How to configure SAML SSO for Risk360 with Microsoft Entra ID.
-
-html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"
 
 The Risk360 service supports identity provider (IdP)-initiated SAML authentication for admins. The admin can log in to the [Risk360 Admin Portal](https://help.zscaler.com/risk360/accessing-and-navigating-risk-360-admin-portal) directly from a single sign-on (SSO) provider's portal by clicking the Risk360 application icon. This guide illustrates how to configure SAML SSO with Microsoft Entra ID for the Risk360 service.
 
@@ -2025,8 +3886,6 @@ The certificate is downloaded to your system. Upload the certificate as part of 
 - Path: SAML Configuration Guide for Okta
 - Last modified: 2024-07-02T20:03Z
 - Summary: How to configure SAML SSO for Risk360 with Okta.
-
-html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"
 
 The Risk360 service supports identity provider (IdP)-initiated SAML authentication for admins. The admin can log in to the [Risk360 Admin Portal](https://help.zscaler.com/risk360/accessing-and-navigating-risk-360-admin-portal) directly from a single sign-on (SSO) provider's portal by clicking the Risk360 application icon. This guide illustrates how to configure SAML SSO with Okta for the Risk360 service.
 
@@ -2359,8 +4218,6 @@ Ensure the **Browser SSO** checkbox is selected, then click **Next**.
 - Last modified: 2024-06-06T22:46Z
 - Summary: How to save and activate changes in the Risk360 Admin Portal.
 
-html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"
-
 Propagating configuration changes throughout the Zscaler cloud is a two-step process:
 
 1. Make your configuration changes (e.g., adding, editing, or deleting admins), and save the changes on the local database.
@@ -2439,6 +4296,469 @@ The search provides auto-complete suggestions as you enter your search.
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/risk360/servicenow-webhook-configuration-guide-risk360","lastmod":"2026-10-27T07:15Z","nid":"1546780"} -->
+## ServiceNow Webhook Configuration Guide for Risk360
+
+- Source: https://help.zscaler.com/risk360/servicenow-webhook-configuration-guide-risk360
+- Product: Risk360
+- Path: Risk360 Help > Alerts > ServiceNow Webhook Configuration Guide for Risk360
+- Last modified: 2026-10-27T07:15Z
+- Summary: How to configure webhooks using ServiceNow with a ServiceNow Developer account.
+
+This guide provides information on configuring webhooks using ServiceNow for alerts in Risk360. This article provides a sample configuration that can be built on per user requirements. The following ServiceNow webhook sample configuration uses a ServiceNow developer configuration.
+
+To configure webhook using ServiceNow:
+
+1. Create a ServiceNow developer account at [https://developer.servicenow.com/](https://developer.servicenow.com/).
+2. Create a developer instance. See image. This instance automatically hibernates, so you must wake it every 24 hours. Also, the instance is reclaimed if you don’t use it for 10 days.
+3. In the **Filter Navigator**search window on the left sidebar, enter `rest`.
+4. Under **Scripted Web Services**, click **Scripted REST APIs**.
+5. Click **New** at the top of the page to create a new resource. See image.
+6. Enter the API name and click **Submit**. The API appears on the page.
+7. Click the API name to open it.
+8. At the bottom of the page, under the **Resources**tab, select **New**. See image.
+9. Based on the authentication type you want to configure the webhook, choose one of the following methods:
+  - Basic Authentication
+  - Token authentication
+10. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Risk360** > **Alerts** > **Webhooks** > **Add Webhook**.
+11. Complete the following fields:
+  1. **Name**: Enter the name of the webhook.
+  2. **Status**: Select **Enabled** or **Disabled** for the webhook.
+  3. **URL**: Enter the ServiceNow developer instance hostname concatenated with the API name from the Scripted REST APIs page in the ServiceNow instance (e.g., `https://dev91028.service-now.com/api/516508/alertsincident`).
+  4. **Authentication Type**: Select the authentication type for the webhook from Basic or Token.
+    - Basic
+    - Token
+12. Click **Save**. The webhook is successfully configured. Whenever an alert is triggered, a webhook notification is sent, thereby creating an entry in the ServiceNow Incident table.
+
+To view the webhook notification:
+
+1. Go to the ServiceNow instance.
+2. Enter `incidents` in the **Filter Navigator**search box on the left side of the page.
+3. Click **Incidents**. The Incidents page appears, showing the list of incidents (alerts). Click an incident to view more details about the alert.
+
+[Image: ServiceNow Developer Instance]
+
+[Image: Create a new ServiceNow API]
+
+[Image: Select to fill in the API name]
+
+1. Enter your preferred name and select **POST** as the http method.
+2. Check the authentication box.
+3. Paste the following script in the Script field and click **Submit**. See image. To use basic authentication for your webhook, you must create a non-admin user on ServiceNow so that admin credentials need not be shared.
+  - Script for Basic authentication
+4. Enter `Users` in the **Filter Navigator** search box on the left side of the page.
+5. Select **Users** under **Users and Groups**.
+6. Click **New** on the top bar to open a new user page.
+7. Enter the username and password for this user. See image.
+
+1. Enter your preferred name and select **POST** as the http method.
+2. Disable the authentication box.
+3. Paste the script under **Token Authentication** in the Script field and click **Submit**.
+  - Script for Token authentication
+4. Edit the token in your script to the one used for the webhook configuration in the Experience Center. The resource is populated on the **Scripted REST Service** page.
+
+```
+(function process( /*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+// implement resource here
+var reqData = request.body.dataString;
+var jData = new global.JSON().decode(reqData);
+var alertId = jData.alertId;
+var ruleName = jData.ruleName;
+if (ruleName.equalsIgnoreCase("test")) {
+// test webhook
+return;
+}
+var alertstatus = jData.status;
+var url = '[code]<a href="' + jData.url + '" target="_blank">View alert in Risk360</a>[/code]';
+var startTime = jData.startTime;
+var endTime = jData.endTime;
+var state;
+if (alertstatus == "STARTED" || alertstatus == "ONGOING")
+state = 2; // in progress
+else if (alertstatus == "ENDED_ON_RULE_DEL" || alertstatus == "ENDED_ON_RULE_MODIFY")
+state = 8; // cancelled
+else
+state = 6; // resolved
+var impact = 1;
+if (jData.severity == "High" || jData.severity == "Critical")
+impact = 1;
+else if (jData.severity == "Medium")
+impact = 2;
+else if (jData.severity == "Low")
+impact = 3;
+var gdt = new GlideDateTime();
+var criteria = jData.criteriaString;
+//based on type of alert cause
+var orgAlertCauses = [];
+var categoryAlertCauses = [];
+var factorgroupAlertCauses = [];
+var factorAlertCauses = [];
+// Manually iterate through the alert causes and categorize them
+for (var i = 0; i < jData.alert_causes.length; i++) {
+var cause = jData.alert_causes[i];
+if (cause.type === "Org") {
+var status;
+if (cause.prev < 0)
+prev = 0;
+if (cause.cur > cause.prev) {
+status = "Increase";
+} else if (cause.cur < cause.prev) {
+status = "Decrease";
+} else {
+status = "No Change";
+}
+orgAlertCauses.push({
+id: cause.id,
+status: status
+});
+} else if (cause.type === "Category") {
+var status;
+if (cause.prev < 0)
+prev = 0;
+if (cause.cur > cause.prev) {
+status = "Increase";
+} else if (cause.cur < cause.prev) {
+status = "Decrease";
+} else {
+status = "No Change";
+}
+categoryAlertCauses.push({
+id: cause.id,
+status: status
+});
+} else if (cause.type === "FactorGroup") {
+var status;
+if (cause.prev < 0)
+prev = 0;
+if (cause.cur > cause.prev) {
+status = "Increase";
+} else if (cause.cur < cause.prev) {
+status = "Decrease";
+} else {
+status = "No Change";
+}
+factorgroupAlertCauses.push({
+id: cause.id,
+status: status
+});
+} else if (cause.type === "Factor") {
+var status;
+if (cause.prev < 0)
+prev = 0;
+if (cause.cur > cause.prev) {
+status = "Increase";
+} else if (cause.cur < cause.prev) {
+status = "Decrease";
+} else {
+status = "No Change";
+}
+factorAlertCauses.push({
+id: cause.id,
+status: status
+});
+}
+}
+// Initialize a string to hold the output
+var output = "";
+var numbering = 1;
+// Build the output string dynamically for "Org" type
+if (orgAlertCauses.length > 0) {
+output += numbering + ". Organization Level Change\n";
+for (var j = 0; j < orgAlertCauses.length; j++) {
+output += "\t. " + orgAlertCauses[j].id + " (" + orgAlertCauses[j].status + ")\n";
+}
+numbering++;
+}
+// Build the output string dynamically for "Category" type
+if (categoryAlertCauses.length > 0) {
+output += "\n" + numbering + ". Category Level Change\n";
+for (var k = 0; k < categoryAlertCauses.length; k++) {
+output += "\t. " + categoryAlertCauses[k].id + " (" + categoryAlertCauses[k].status + ")\n";
+}
+numbering++;
+}
+if (factorgroupAlertCauses.length > 0) {
+output += "\n" + numbering + ". Factor Group Level Change\n";
+for (var l = 0; l < factorgroupAlertCauses.length; l++) {
+output += "\t. " + factorgroupAlertCauses[l].id + " (" + factorgroupAlertCauses[l].status + ")\n";
+}
+numbering++;
+}
+if (factorAlertCauses.length > 0) {
+output += "\n" + numbering + ". Factor Level Change\n";
+for (var m = 0; m < factorAlertCauses.length; m++) {
+output += "\t. " + factorAlertCauses[m].id + " (" + factorAlertCauses[m].status + ")\n";
+}
+}
+if (jData.custom_msg == undefined || jData.custom_msg === null) {
+jData.custom_msg = "";
+}
+var desc = "";
+desc = "Rule Name: " + ruleName + "\n\nCriteria: \n" + criteria + "\n\nAlert Cause:\n" + output + "\nCustom Message:\n" + jData.custom_msg;
+var gr = new GlideRecord('incident');
+gr.addQuery('short_description', 'CONTAINS', alertId);
+gr.query();
+if (gr.next()) {
+gr.state = state;
+gr.impact = impact;
+if (state == 6) {
+gr.close_code = "Alert resolved";
+} else if (state == 8) {
+gr.close_code = "Rule deleted or modified";
+}
+gr.close_notes = " ";
+var sd = gr.short_description;
+gr.short_description = "Risk360 Alert " + alertId;
+gr.description = desc;
+gr.work_notes = url;
+gdt.setValue(startTime * 1000);
+gr.work_start = gdt.getDisplayValue();
+if (alertstatus == "STARTED" || alertstatus == "ONGOING") {
+gr.work_end = "";
+} else {
+gdt.setValue(endTime * 1000);
+gr.work_end = gdt.getDisplayValue();
+}
+//gr.caller_id = e9f176e2db54101087f7478239961941;
+gr.update();
+} else {
+gr.newRecord();
+if (state == 2) // in progress
+state = 1; // new
+gr.state = state;
+gr.impact = impact;
+if (state == 6) {
+gr.close_code = "Alert resolved";
+} else if (state == 8) {
+gr.close_code = "Rule deleted or modified";
+}
+gr.close_notes = " ";
+gr.short_description = "Risk360 Alert " + alertId;
+gr.description = desc;
+gr.work_notes = url;
+gdt.setValue(startTime * 1000);
+gr.work_start = gdt.getDisplayValue();
+if (alertstatus == "STARTED" || alertstatus == "ONGOING") {
+gr.work_end = "";
+} else {
+gdt.setValue(endTime * 1000);
+gr.work_end = gdt.getDisplayValue();
+}
+//gr.caller_id = e9f176e2db54101087f7478239961941;
+var result = gr.insert();
+}
+})(request, response);
+```
+
+```
+(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+// implement resource here
+var headers = request.headers;
+var authHeader = request.getHeader('authorization');
+var token = authHeader.split(" ");
+if (token[1] != gs.getProperty("risk.360.token"))
+response.setError(new sn_ws_err.BadRequestError('Bad token'));
+var reqData = request.body.dataString;
+var jData = new global.JSON().decode(reqData);
+var alertId = jData.alertId;
+var ruleName = jData.ruleName;
+if (ruleName.equalsIgnoreCase("test")) {
+// test webhook
+return;
+}
+var alertstatus = jData.status;
+var url = '[code]<a href="' + jData.url + '" target="_blank">View alert in Risk360</a>[/code]';
+var startTime = jData.startTime;
+var endTime = jData.endTime;
+var state;
+if (alertstatus == "STARTED" || alertstatus == "ONGOING")
+state = 2; // in progress
+else if (alertstatus == "ENDED_ON_RULE_DEL" || alertstatus == "ENDED_ON_RULE_MODIFY")
+state = 8; // cancelled
+else
+state = 6; // resolved
+var impact = 1;
+if (jData.severity == "High" || jData.severity == "Critical")
+impact = 1;
+else if (jData.severity == "Medium")
+impact = 2;
+else if (jData.severity == "Low")
+impact = 3;
+var gdt = new GlideDateTime();
+var criteria = jData.criteriaString;
+//based on type of alert cause
+var orgAlertCauses = [];
+var categoryAlertCauses = [];
+var factorgroupAlertCauses = [];
+var factorAlertCauses = [];
+// Manually iterate through the alert causes and categorize them
+for (var i = 0; i < jData.alert_causes.length; i++) {
+var cause = jData.alert_causes[i];
+if (cause.type === "Org") {
+var status;
+if (cause.prev < 0)
+prev = 0;
+if (cause.cur > cause.prev) {
+status = "Increase";
+} else if (cause.cur < cause.prev) {
+status = "Decrease";
+} else {
+status = "No Change";
+}
+orgAlertCauses.push({
+id: cause.id,
+status: status
+});
+} else if (cause.type === "Category") {
+var status;
+if (cause.prev < 0)
+prev = 0;
+if (cause.cur > cause.prev) {
+status = "Increase";
+} else if (cause.cur < cause.prev) {
+status = "Decrease";
+} else {
+status = "No Change";
+}
+categoryAlertCauses.push({
+id: cause.id,
+status: status
+});
+} else if (cause.type === "FactorGroup") {
+var status;
+if (cause.prev < 0)
+prev = 0;
+if (cause.cur > cause.prev) {
+status = "Increase";
+} else if (cause.cur < cause.prev) {
+status = "Decrease";
+} else {
+status = "No Change";
+}
+factorgroupAlertCauses.push({
+id: cause.id,
+status: status
+});
+} else if (cause.type === "Factor") {
+var status;
+if (cause.prev < 0)
+prev = 0;
+if (cause.cur > cause.prev) {
+status = "Increase";
+} else if (cause.cur < cause.prev) {
+status = "Decrease";
+} else {
+status = "No Change";
+}
+factorAlertCauses.push({
+id: cause.id,
+status: status
+});
+}
+}
+// Initialize a string to hold the output
+var output = "";
+var numbering = 1;
+// Build the output string dynamically for "Org" type
+if (orgAlertCauses.length > 0) {
+output += numbering + ". Organization Level Change\n";
+for (var j = 0; j < orgAlertCauses.length; j++) {
+output += "\t. " + orgAlertCauses[j].id + " (" + orgAlertCauses[j].status + ")\n";
+}
+numbering++;
+}
+// Build the output string dynamically for "Category" type
+if (categoryAlertCauses.length > 0) {
+output += "\n" + numbering + ". Category Level Change\n";
+for (var k = 0; k < categoryAlertCauses.length; k++) {
+output += "\t. " + categoryAlertCauses[k].id + " (" + categoryAlertCauses[k].status + ")\n";
+}
+numbering++;
+}
+if (factorgroupAlertCauses.length > 0) {
+output += "\n" + numbering + ". Factor Group Level Change\n";
+for (var l = 0; l < factorgroupAlertCauses.length; l++) {
+output += "\t. " + factorgroupAlertCauses[l].id + " (" + factorgroupAlertCauses[l].status + ")\n";
+}
+numbering++;
+}
+if (factorAlertCauses.length > 0) {
+output += "\n" + numbering + ". Factor Level Change\n";
+for (var m = 0; m < factorAlertCauses.length; m++) {
+output += "\t. " + factorAlertCauses[m].id + " (" + factorAlertCauses[m].status + ")\n";
+}
+}
+if (jData.custom_msg == undefined || jData.custom_msg === null) {
+jData.custom_msg = "";
+}
+var desc = "";
+desc = "Rule Name: " + ruleName + "\n\nCriteria: \n" + criteria + "\n\nAlert Cause:\n" + output + "\nCustom Message:\n" + jData.custom_msg;
+var gr = new GlideRecord('incident');
+gr.addQuery('short_description', 'CONTAINS', alertId);
+gr.query();
+if (gr.next()) {
+gr.state = state;
+gr.impact = impact;
+if (state == 6) {
+gr.close_code = "Alert resolved";
+} else if (state == 8) {
+gr.close_code = "Rule deleted or modified";
+}
+gr.close_notes = " ";
+var sd = gr.short_description;
+gr.short_description = "Risk360 Alert " + alertId;
+gr.description = desc;
+gr.work_notes = url;
+gdt.setValue(startTime * 1000);
+gr.work_start = gdt.getDisplayValue();
+if (alertstatus == "STARTED" || alertstatus == "ONGOING") {
+gr.work_end = "";
+} else {
+gdt.setValue(endTime * 1000);
+gr.work_end = gdt.getDisplayValue();
+}
+//gr.caller_id = e9f176e2db54101087f7478239961941;
+gr.update();
+} else {
+gr.newRecord();
+if (state == 2) // in progress
+state = 1; // new
+gr.state = state;
+gr.impact = impact;
+if (state == 6) {
+gr.close_code = "Alert resolved";
+} else if (state == 8) {
+gr.close_code = "Rule deleted or modified";
+}
+gr.close_notes = " ";
+gr.short_description = "Risk360 Alert " + alertId;
+gr.description = desc;
+gr.work_notes = url;
+gdt.setValue(startTime * 1000);
+gr.work_start = gdt.getDisplayValue();
+if (alertstatus == "STARTED" || alertstatus == "ONGOING") {
+gr.work_end = "";
+} else {
+gdt.setValue(endTime * 1000);
+gr.work_end = gdt.getDisplayValue();
+}
+//gr.caller_id = e9f176e2db54101087f7478239961941;
+var result = gr.insert();
+}
+})(request, response);
+```
+
+[Image: Basic Authentication in ServiceNow]
+
+[Image: Create a Non-Admin User]
+
+Enter the **Username**and**Password** for the user in ServiceNow.
+
+Enter the same bearer token used in the script. A bearer token is a unique alphanumeric string used for authentication.
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/risk360/step-step-configuration-guide-risk360","lastmod":"2026-06-03T22:18Z","nid":"1532608"} -->
 ## Step-by-Step Configuration Guide for Risk360
 
@@ -2496,6 +4816,32 @@ The alert email shows the following details:
 - **Customer Message**: The custom message specified when the rule was configured.
 
 Click **View Alerts in Risk360** to view further details in the Risk360 Admin Portal.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/risk360/understanding-alert-email-risk360","lastmod":"2026-10-14T00:13Z","nid":"1546781"} -->
+## Understanding Alert Email for Risk360
+
+- Source: https://help.zscaler.com/risk360/understanding-alert-email-risk360
+- Product: Risk360
+- Path: Risk360 Help > Alerts > Understanding Alert Email for Risk360
+- Last modified: 2026-10-14T00:13Z
+- Summary: Information about the alert email sent for Risk360 alerts.
+
+Alert notifications are sent via email if this option is chosen when configuring the alert rule. To learn more, see [Configuring an Alert Rule](https://help.zscaler.com/risk360/configuring-alert-rule).
+
+The alert email shows the following details:
+
+- **Alert Rule Name**: The name of the alert rule. Click the name of the alert rule to view further details in the Admin Portal.
+- **Alert Severity**: The level of severity for this alert rule. The severity is set when the rule is configured.
+- **Alert Criteria**: These are the criteria selected when the alert rule was configured. If one or more alert criteria are met, then it is highlighted.
+- **Started On**: This indicates the alert start time.
+- **Ended On**: The alert end time. If the alert end time has not ended, then it indicates Ongoing.
+- **Alert Cause**: The activity that triggered the criteria in the rule.
+- **Customer Message**: The custom message specified when the rule was configured.
+
+Click **View Alerts in Risk360** to view further details in the Admin Portal.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -2634,16 +4980,502 @@ There are a variety of font sizes for the Help Browser. You can click the **Font
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/viewing-risk360-score-change-logs","lastmod":"2026-09-29T08:24Z","nid":"1538852"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/viewing-asset-level-risk","lastmod":"2026-11-16T09:00Z","nid":"1546768"} -->
+## Viewing Asset-Level Risk
+
+- Source: https://help.zscaler.com/risk360/viewing-asset-level-risk
+- Product: Risk360
+- Path: Risk360 Help > Dashboard & Analytics > Viewing Asset-Level Risk
+- Last modified: 2026-11-16T09:00Z
+- Summary: Information about assets and their risk score significance in your organization's overall risk.
+
+Asset-level risk (Analytics > Risk360 > Assets) aggregates and visualizes the total number of assets in your organization, highlights risky assets, and further provides drill-downs on these risky assets to understand what's driving the risk. In progression to Risk360's organizational-level risk score representation, and over 100 factors that can drill down to show specific users and locations at risk, asset-level risk helps view the risk score assigned at the asset level. It facilitates the monitoring and remediation of risky assets.
+
+Zscaler’s asset-level risk scoring model considers more than 65 indicators that influence the risk score. The model accounts for the fact that not all indicators are equal; each indicator variably contributes to the risk score based on the severity and frequency of the associated threat. Hence, these indicators are separated into three major categories:
+
+- Pre-infection Behavior
+- Post-infection Behavior
+- Suspicious Behavior
+
+## Assets Page Widgets
+
+- Overview
+- Distribution of Assets by Authentication Status
+- Authenticated Assets
+- Risky Asset Inventory
+
+View your assets in the following ways:
+
+- Risk Score
+- Location
+
+The pie chart shows the percentage split between the number of authenticated and unauthenticated assets. The total number of assets is displayed at the center of the pie chart.
+
+See image.
+
+The chart shows the types of assets available in your organization's traffic with their count. This data is for authenticated assets only.
+
+See image.
+
+The table shows the top 1,000 risky asset details. For each asset, you can view the following information:
+
+- **Asset ID**: The unique ID assigned to the asset by the Zscaler service.
+- **Private IP Address**: The IP address of the asset.
+- **Egress IP Address**: The client's gateway IP address that sends the local network traffic to other networks on the internet.
+- **Username**: The user responsible or owns the asset.
+- **Asset Type**: The type of asset (iOS, Android OS, etc.).
+- **Authentication Status**: Indicates whether the asset is authenticated or not.
+- **Risk Score**: The risk score computed for the asset.
+- **Last Seen**: The time and date when the last activity was observed on the asset.
+- **Location**: The city where the asset is located. Displays Road Warrior if the asset isn't tied to a location. Click an asset row to view additional details about the risky assets on the [Asset Details](https://help.zscaler.com/risk360/viewing-assets-risk) page. You can use the following operators for the table:
+  - Filter the data for specific Asset ID, Asset Type, or Location.
+  - Download the table data into a CSV file.
+  - Search for a specific asset using the asset ID.
+  - Use the arrows at the bottom of the table to go to the next page. You can also select the number of entries you want to view on a page.
+
+See image.
+
+The Location view shows all the assets in your organization spread across the globe. The map shows the country where the assets are located. Hover over the country to view the number of assets in them. The size of the bubble signifies the number of assets present, relative to other locations. The top-left of the section displays the number of assets with unknown locations.
+
+The **Top Risky Locations** section at the bottom-left displays the locations with the highest percentage of risky assets in descending order.
+
+See image.
+
+The Risk Score view displays a three-dimensional graph with the Risk Score, Asset Count, and Days. This helps you analyze the number of assets under each severity for a select date:
+
+- Each risk severity is highlighted with a unique color code:
+  - No Risk (0–1)
+  - Low (>1–25)
+  - Medium (>25–50)
+  - High (>50–75)
+  - Critical (>75–100)
+- Your organization's total number of assets is displayed at the top of the section.
+- You can view the data for specific severities using the severity checkboxes.
+- Hover over the severity dots in the graph to view the number of assets under specific severity for that day. This helps you view the number of assets under each severity for a particular date.
+- You can left-click, hold the mouse, and then move the graph to the position in which you want to view the data. Click **Reset Chart Position**to set the graph to its original position.
+- You can use your mouse scroll to increase or decrease the size of the graph.
+
+See image.
+
+[Image: Assets Page: Risk Score View]
+
+[Image: Location View]
+
+Pre-infection behavior indicators encompass a range of blocked actions that could lead to an asset infection, such as blocked malware, known and suspected malicious URLs, phishing sites, pages with browser exploits, and more. Some sample indicators for asset risk scoring include:
+
+- Malware blocked by Zscaler’s Advanced Threat Protection or inline Sandbox
+- Blocked known and suspected malicious URLs
+- Blocked websites with known and suspected phishing content
+- Blocked pages with known browser exploits
+- Blocked known and suspected adware and spyware
+- Blocked pages with a high PageRisk score
+- Quarantined pages
+- Blocked files with known vulnerabilities
+- Blocked emails containing viruses
+- Detected mobile app vulnerabilities
+
+Post-infection behavior indicators include a range of blocked actions that are attempted after an asset is infected. Some sample indicators for asset risk scoring include:
+
+- Botnet traffic
+- Command-and-control traffic
+
+Suspicious behavior indicators are similar to pre-infection indicators, with less severity and less guarantee of leading to infection. This includes policy violations, risky activities like browsing deny-listed URLs, DLP compliance violations, and anonymizing sites that could lead to an infected asset. Some sample indicators for asset risk scoring include:
+
+- URLs that are denylisted
+- DLP compliance violations
+- Pages with known dangerous ActiveX controls
+- Pages vulnerable to cross-site scripting attacks
+- Possible browser cookie theft
+- Internet Relay Chat (IRC) tunneling use
+- Anonymizing sites
+- Blocks or warnings from secure browsing about an outdated/disallowed component
+- Peer-to-peer (P2P) site denials
+- Webspam sites
+- Attempts to browse blocked URL categories
+- Mobile app issues that include denial of the mobile app, insecure user credentials, location information leaks, personally identifiable information (PII), information identifying the asset, or communication with unknown servers.
+- Tunnel blocks
+- Fake proxy authentication
+- SMTP (email) issues including rejected password-encrypted attachments, unscannable attachments, detected or suspected spam, rejected recipients, DLP blocks or quarantines, and blocked attachments.
+- IPS blocks of cryptomining & blockchain traffic
+- Reputation-based blocks of suspected adware/spyware sites
+- Disallowed use of a DNS-over-HTTPS site
+
+[Image: Authenticated Assets Section]
+
+[Image: Distribution of Assets by Authentication Status Section]
+
+[Image: Risky Asset Inventory Section]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/risk360/viewing-assets-risk","lastmod":"2026-10-13T23:46Z","nid":"1546769"} -->
+## Viewing an Asset's Risk
+
+- Source: https://help.zscaler.com/risk360/viewing-assets-risk
+- Product: Risk360
+- Path: Risk360 Help > Dashboard & Analytics > Viewing an Asset's Risk
+- Last modified: 2026-10-13T23:46Z
+- Summary: Information on analyzing risk for an asset in the Admin Portal.
+
+When you click an asset on the [Assets](https://help.zscaler.com/risk360/viewing-asset-level-risk) page (Analytics > Risk360 > Assets), you are redirected to the Asset Details page where you can view the asset's risk score, its risk score trend, location, events that contributed to the risk score change, metadata information, etc. Asset-level risk monitoring is vital in maintaining a healthy risk score and protecting your organization from various security incidents specific to the asset type, location, user, and other parameters that malicious actors can potentially target.
+
+## Asset Risk Widgets
+
+- Asset Risk Score
+- Asset Risk Score Trend
+- Asset Details
+- Asset Location
+- Events Contributing to Risk Score for Last 7 Days
+
+This section shows the Zscaler-computed risk score for the asset. The following severities appear for the score ranges:
+
+- Low (1–25)
+- Medium (26–50)
+- High (51–75)
+- Critical (76–100)
+
+See image.
+
+The graph shows the Zscaler-computed risk score trend. Hover over a point in the graph to view the risk score for that date.
+
+See image.
+
+This section shows the following metadata for the asset:
+
+- **Asset ID**: The unique ID assigned to the asset by the Zscaler service.
+- **Username**: The name of the user with whom the asset is associated.
+- **Private IP**: The IP address of the asset.
+- **Egress IP**: The gateway IP address that sends the local network traffic to other networks on the internet.
+- **Location**: The location ID assigned to the asset's workplace. Displays Road Warrior if the asset isn't tied to a location.
+- **Department**: The department to which the asset belongs.
+- **Asset Type**: The type of asset (iOS, Android OS, etc.).
+- **Last Seen**: The time and date when the last activity was observed on the asset.
+- **Authentication Status**: Indicates whether the asset is authenticated or not.
+- **Enrolled Device Type Version**: The Zscaler Client Connector version installed on the asset.
+- **Device Hostname**: The unique ID assigned to the asset to identify it on the internet.
+- **OS Type**: The asset's operating system.
+- **OS Version**: The operating system version information.
+
+See image.
+
+This section shows where the asset is located on the map. Hover over the asset to view the city and country information.
+
+See image.
+
+This section lists the top events observed within the last 7 days that have contributed to the risk score change of the asset. These events are listed in ascending order with the timestamp. For each event, you can view the:
+
+- Threat Category
+- Threat Name
+- URL Category
+- URL Name
+
+You can click the **Export**icon () to download the risky events to a CSV file and click **View All Events** to view all the risky events in a drawer.
+
+See image.
+
+[Image: Asset Risk Score]
+
+[Image: Asset Risk Score Trend]
+
+[Image: Asset Details]
+
+[Image: Asset Location]
+
+[Image: Events Contributing to Risk for Last 7 Days Section]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/risk360/viewing-financial-risk","lastmod":"2026-10-13T23:58Z","nid":"1546774"} -->
+## Viewing Financial Risk
+
+- Source: https://help.zscaler.com/risk360/viewing-financial-risk
+- Product: Risk360
+- Path: Risk360 Help > Financial Risk > Viewing Financial Risk
+- Last modified: 2026-10-13T23:58Z
+- Summary: Information on the financial factors affecting your organization financially in the Admin Portal.
+
+The Financial Risk page (Analytics > Risk360 > Financial Risk) gives visibility into your organization's potential financial loss exposure for your current risk score. You can also analyze the factors affecting financial loss exposure and view the loss curve over time to take appropriate actions to mitigate your organization's financial risks.
+
+## Filtering
+
+1. **Settings**: You can manage the financial risk calculation parameters. To learn more, see [Managing Financial Risk Settings](https://help.zscaler.com/risk360/managing-financial-risk-settings).
+2. Download the complete list of factors affecting the financial risk to a CSV file.
+
+## Financial Risk Page Widgets
+
+- Financial Summary
+- Loss Curve
+- Top 10 Financial Contributing Factors
+
+View our organization's risk score-based financial exposure and the exposure without Zscaler. The section also provides an estimate of how much of this financial risk exposure can be reduced by implementing the recommended actions from the Top 10 Financial Contributing Factors section.
+
+See image.
+
+The graph shows the loss estimate change over the last 6 months.
+
+See image.
+
+View the top 10 factors contributing to your organization's financial risk exposure. For each factor, you can see:
+
+- **Financial Exposure**: The financial loss estimate is in US dollars.
+- **Factor Name**: The name of the contributing factor affecting the risk exposure.
+- **Category**: The category the factor falls under.
+- **Your Score**: The total score assigned to the factor and your score based on the configuration (0 being a healthy score). The total score for a factor depends on its severity.
+- **Licensed?**: Whether you are subscribed to the required feature to implement the recommended action (**Y** for Yes and **N** for No).
+- **Recommended Actions**: The recommended action that needs implementation to reduce your financial risk exposure.
+
+Click on a financial contributing factor; you are redirected to the [Factors](https://help.zscaler.com/risk360/viewing-risk360-dashboard) page where you can see all the factors and analyze them.
+
+See image.
+
+[Image: Financial Summary Section]
+
+[Image: Loss Curve Section]
+
+[Image: Top 10 Financial Contributing Factors Section]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/risk360/viewing-risk-factors","lastmod":"2026-10-13T23:36Z","nid":"1546764"} -->
+## Viewing Risk Factors
+
+- Source: https://help.zscaler.com/risk360/viewing-risk-factors
+- Product: Risk360
+- Path: Risk360 Help > Dashboard & Analytics > Viewing Risk Factors
+- Last modified: 2026-10-13T23:36Z
+- Summary: Information about the factors affecting your risk score in the Admin Portal.
+
+The Factors page (Analytics > Risk360 > Factors) shows the list of contributing factors that are affecting your organization's risk score. The Risk360 service quantifies each factor according to its risk weight, which then adds to your overall organization risk score and also maps these factors to various renowned risk and security frameworks like MITRE, NIST, etc.
+
+## Contributing Factors to Organizational Risk Score
+
+From the top right of the page, you can select how you want to view the page. Based on your selection, the page updates to the following views:
+
+- Attack-Based
+- Entity-Based
+
+The attack view shows the factors in a single list.
+
+In this view, you can:
+
+1. Export the factors contributing to your organization's risk score into a CSV file. The downloaded file shows all the factors contributing to your organization's risk score, irrespective of any filter selected at the time of the download.
+2. Switch to the entity-based view (**Tree View**).
+3. View the category-based risk score for your organization.
+4. Search for a factor.
+5. View a list of all the contributing factors to your organization's risk score. For each factor, you can see:
+  - **Factor Name**: The name of the contributing factor affecting the risk score.
+  - **Category**: The category the factor falls under.
+  - **Your Score**: The score for the contributing factor. The total score for a factor depends on its severity (0 being a healthy score).
+  - **Last 30 Days**: The graph showing the last 30-day score trend for that factor.
+  - **Entities**: The entities affected by the factor.
+  - **Licensed?**: Whether you are subscribed to the required feature to implement the recommended action (**Y** for Yes and **N** for No).
+  - **Recommended Actions**: The recommended action proposed to attain a healthy risk score. Click on any of the columns (except Licensed?, Include, and Entities) to view more information about the factor in the drawer view:
+    - Drawer
+6. Disable this option to remove the factor from risk score computation by providing an explanation. By default, this option is enabled for all factors. You can exclude a factor if you have a compensating control over the factor or any other reason. Compensating controls are supplementary security measures that are implemented to protect against identified risks or threats (e.g., multi-factor authentication, firewalls, antivirus software). The changes made by the admin are captured in the [audit logs](https://help.zscaler.com/risk360/about-risk360-audit-logs) with the username and reason provided for the change. See image.
+
+[Image: Contributing Factors to Organizational Risk Score]
+
+The drawer consists of the following tabs:
+
+### Details
+
+On the Details tab, you can view the following information:
+
+- The name of the factor.
+- **Severity**: The severity of the factor.
+- **Recommended Actions**: The recommended action proposed to attain a healthy risk score.
+- **Description**: Detailed information about the factor, useful help article links, and a link that redirects you to the Zscaler service's admin portal that is responsible for the factor, if available.
+- **Related Recommendation Cards**: The related discovered problems and their recommendations.
+
+Each problem or factor affecting your organization's risk is visualized in the form of Cards on the Insights Page.
+
+[Image: The Drawer view for the factors in the Risk360 Portal]
+
+### Compliance
+
+On the Compliance tab, you can view a list of recognized cybersecurity frameworks and their control IDs mapped to the factor. Click on the control ID; you're redirected to the framework's website where the control IDs are explained in detail.
+
+[Image: Compliance tab in the Factors tab]
+
+The entity-based view shows the factors listed within their category.
+
+In this view, you can:
+
+1. Export the factors contributing to your organization's risk score into a CSV file. The downloaded file shows all the factors contributing to your organization's risk score, irrespective of any filter selected at the time of the download.
+2. Switch to the attack-based view (**List View**).
+3. Filter factors for specific entities by clicking the entity tiles. To deselect an entity, click on it again.
+4. View the contributing factors to your organization's risk score. For each factor, you can see:
+  - **Factor Name**: The name of the contributing factor affecting the risk score.
+  - **Recommended Actions**: The recommended action proposed to attain a healthy risk score.
+  - **Licensed?**: Whether you are subscribed to the required feature to implement the recommended action (**Y** for Yes and **N** for No).
+  - **Your Score**: The score for the contributing factor. The total score for a factor depends on its severity (0 being a healthy score).
+  - **Last 30 Days**: The graph shows the last 30-day score trend for the factor.
+  - **Include**: Whether the factor is enabled for risk score computation. Click on any of the columns (except Licensed? and Include) to view more information about the factor in the drawer view:
+    - Drawer
+5. Disable this option to remove the factor from risk score computation by providing an explanation. By default, this option is enabled for all factors. You can exclude a factor if you have a compensating control over the factor or any other reason. Compensating controls are supplementary security measures that are implemented to protect against identified risks or threats (e.g., multi-factor authentication, firewalls, antivirus software). The changes made by the admin are captured in the [audit logs](https://help.zscaler.com/risk360/about-risk360-audit-logs) with the username and reason provided for the change. See image.
+6. Show or hide the factors for a specific category.
+
+The drawer consists of the following tabs:
+
+### Details
+
+On the Details tab, you can view the following information:
+
+- The name of the factor.
+- **Severity**: The severity of the factor.
+- **Recommended Actions**: The recommended action proposed to attain a healthy risk score.
+- **Description**: Detailed information about the factor, useful help article links, and a link that redirects you to the Zscaler service's admin portal that is responsible for the factor, if available.
+- **Related Recommendation Cards**: The related discovered problems and their recommendations.
+
+[Image: The Drawer view for the factors in the Risk360 Portal]
+
+### Compliance
+
+On the Compliance tab, you can view a list of recognized cybersecurity frameworks and their control IDs mapped to the factor. Click on the control ID; you're redirected to the framework's website where the control IDs are explained in detail.
+
+[Image: Compliance tab in the drawer]
+
+[Image: Factor Override Note WIndow]
+
+[Image: Factor Override Note WIndow]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/risk360/viewing-risk-insights","lastmod":"2026-10-13T23:38Z","nid":"1546765"} -->
+## Viewing Risk Insights
+
+- Source: https://help.zscaler.com/risk360/viewing-risk-insights
+- Product: Risk360
+- Path: Risk360 Help > Dashboard & Analytics > Viewing Risk Insights
+- Last modified: 2026-10-13T23:38Z
+- Summary: Information on Risk360 Insights, the different types of problems causing higher risk scores and further analyze them with interactive widgets.
+
+The Insights page (Analytics > Risk360 > Insights) gives visibility into your organization's current risks and vulnerabilities. The page keeps updating in real time with the latest risks and recommendations discovered within your Zscaler environment.
+
+## Viewing Insights
+
+- View the category-based risk score for your organization at the top of the page.
+- View a list of all problems discovered by the Risk360 service. For each problem, you can see the following information:
+  - The problem title, its category, and the day it was generated.
+  - **Problem**: The statement explaining the problem.
+  - **Recommendation**: The recommendation to remediate the problem.
+  - **Trend**: The section shows the problem trend (if applicable).
+- Analyze the problem further using the Explore link. To learn more, see [Exploring Risk Problems](https://help.zscaler.com/risk360/exploring-risk-problems).
+
+See image.
+
+[Image: Inisghts page showing problem cards]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/risk360/viewing-risk360-dashboard","lastmod":"2026-10-13T23:32Z","nid":"1546763"} -->
+## Viewing the Risk360 Dashboard
+
+- Source: https://help.zscaler.com/risk360/viewing-risk360-dashboard
+- Product: Risk360
+- Path: Risk360 Help > Dashboard & Analytics > Viewing the Risk360 Dashboard
+- Last modified: 2026-10-13T23:32Z
+- Summary: Information on the Risk360 dashboard and widgets accessible within the Admin Portal.
+
+The Risk360 Dashboard (Analytics > Risk360) gives visibility and insight into your organization's risk score, contributed by various underlying factors such as exposed servers, recent malware outbreaks, segmentation posture, and data uploads to risky applications. Zscaler's architecture quantifies these events across 4 major categories, such as exposure of attack surfaces, asset compromise, lateral propagation, and sensitive data loss. You can study how your organization's risk score has changed over time and compare your score against industry peers. Different risk factors bear different weights on the score. For example, an active infection is more severe than a blocked access attempt to a blocked destination.
+
+## Dashboard Widgets
+
+- Organization Risk Score
+- Risk Score Trend
+- Risk Event by Location
+- Contributing Factors by Entity
+- Top 10 Factors
+- High Impact Recommendations
+
+The section shows the Zscaler-computed risk score for your organization and the industry peer average risk score. Your organization's risk score is an average risk score across 4 categories, i.e., External Attack Surface, Compromise, Lateral Propagation, and Data Loss. You can study how the risk score has changed over time and compare your score against your industry peers. The following severities appear for the score ranges:
+
+- Low (0–25)
+- Medium (26–50)
+- High (51–75)
+- Critical (76–100)
+
+Hover over the dollar symbol to view the financial risk estimates. You can click **View Details**to further analyze it; you are redirected to the [Financial Risk](https://help.zscaler.com/risk360/viewing-financial-risk) page.
+
+See image.
+
+The graph shows the Zscaler-computed and industry peer average risk score trend for the last 90 days. Hover over a point in the graph to view the risk score for that date. You can select to view the risk trend for a specific risk score type by using the checkboxes at the bottom of the graph.
+
+See image.
+
+Click **Key Events** to view significant events that contributed to your risk score in an enlarged view.
+
+- Enlarged View
+
+The map shows a category-based number of risky events from geolocation coordinates derived by looking at the client or server IP. As geo-IP lookups are only possible for a subset of overall risky events, the location visualizations represent a small fraction of overall risky events, but the map view allows you to visualize the geospatial distribution of risky events wherever possible. Hover over a location to view the number of risky events across each category. Use the mouse to drag within the maps or zoom in (+) and out (-). The bottom left of the section shows the top risky locations with the percentage of risky events in descending order.
+
+See image.
+
+This section shows the total number of contributing factors from each entity. The circle chart shows the segregation across each category affected by these factors:
+
+- **Workforce**: The factors contributing to the risk score due to risky user activity.
+- **3rd Parties**: The factors contributing to the risk score due to activities by 3rd-party users (e.g., contract workers).
+- **Applications**: The factors contributing to the risk score due to the usage of unsanctioned or less secure SaaS applications.
+- **Assets**: The factors contributing to the risk score due to exposed organizational assets.
+
+Hover over the circle chart to view the number of factors from each category and the percentage contribution to the total number of factors in that entity. You can click **View All**to further analyze it; you are redirected to the[Factors](https://help.zscaler.com/risk360//viewing-risk-factors) page.
+
+See image.
+
+View top 10 factors contributing to your organization's risk score. For each factor, you can view the following information:
+
+- **Category**: The category the factor falls under.
+- **Factor Name**: The name of the contributing factor affecting the risk score.
+- **Your Score**: The score for the contributing factor. The total score for a factor depends on its severity (0 being a healthy score).
+- **Last 30 Days**: The graph showing the last 30-day score trend for that factor.
+- **Entities**: The entities affected by the factor.
+- **Licensed?**: Whether you are subscribed to the required feature to implement the recommended action (**Y** for Yes and **N** for No).
+- **Recommended Actions**: The recommended action required to lower the risk score.
+
+You can click **View All**to further analyze it; you are redirected to the[Factors](https://help.zscaler.com/risk360//viewing-risk-factors) page.
+
+See image.
+
+The section shows top factors with high impact on your risk score and the recommendation to lower your organization's risk score. Each recommendation consists of the category name, the day it was discovered, the consequence of not implementing the recommendation, and the trend (if applicable). You can click **Explore**to further analyze a particular recommendation or click **View All** to view the list of all the recommended actions; you are redirected to the [Insights](https://help.zscaler.com/risk360/viewing-risk-insights) page.
+
+See image.
+
+The **Risk Score Trend** graph shows the top 10 events impacting the risk score. Hover over an event to view the change in the risk score because of the event and the list of contributing [factors](https://help.zscaler.com/risk360//viewing-risk-factors) within the event.
+
+The **Top 10 Events** section lists the top 10 events observed within the last 90 days. These events are numbered in the order of their occurrence. Click **View All Events** to go to the [Score Change Log](https://help.zscaler.com/risk360/viewing-risk360-score-change-logs) page, where you can view *all* the events that contributed to the risk score change in detail.
+
+See image.
+
+[Image: Enlarged-View]
+
+[Image: Organization Risk Score Section]
+
+[Image: Risk Score Trend Section]
+
+[Image: Risk Events by Location Section]
+
+[Image: Contributing Factors by Entity Section]
+
+[Image: Top 10 Factors Section]
+
+[Image: High Impact Recommendations Section]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/risk360/viewing-risk360-score-change-logs","lastmod":"2026-10-20T12:58Z","nid":"1538852"} -->
 ## Viewing the Risk360 Score Change Logs
 
 - Source: https://help.zscaler.com/risk360/viewing-risk360-score-change-logs
 - Product: Risk360
 - Path: Risk360 Help > Logs > Viewing the Risk360 Score Change Logs
-- Last modified: 2026-09-29T08:24Z
+- Last modified: 2026-10-20T12:58Z
 - Summary: Information regarding risk score change logs within the Risk360 service.
-
-[Watch a video about Score Change Logs in Risk360.](https://fast.wistia.net/embed/iframe/pajjdp57lb)
 
 The Score Change Log page (Data Explorer > Risk360 > Score Change Log) records the risk score change logs across categories and factors. You can monitor risk score changes and review the action or event that resulted in a risk score change.
 
@@ -2673,16 +5505,14 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/risk360/what-risk360","lastmod":"2026-03-24T10:09Z","nid":"1452526"} -->
+<!-- ZS-ARTICLE {"url":"/risk360/what-risk360","lastmod":"2026-10-29T15:47Z","nid":"1452526"} -->
 ## What Is Risk360?
 
 - Source: https://help.zscaler.com/risk360/what-risk360
 - Product: Risk360
 - Path: Risk360 Help > What Is Risk360?
-- Last modified: 2026-03-24T10:09Z
+- Last modified: 2026-10-29T15:47Z
 - Summary: Introductory information on Risk360.
-
-[Watch a video about Risk360](https://fast.wistia.net/embed/iframe/hf2l0lww5w).
 
 Zscaler requests you read through the Risk360 service disclaimer before using the service. To learn more, see [Product Output Disclaimer](https://help.zscaler.com/legal/product-output-disclaimer).
 
@@ -2894,2379 +5724,6 @@ The Tickets page includes system views with predefined filter selections, provid
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-apache-kafka-outegration","lastmod":"2026-09-24T14:19Z","nid":"1540205"} -->
-## Configuring the Apache Kafka Outegration
-
-- Source: https://help.zscaler.com/uvm/configuring-apache-kafka-outegration
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring the Apache Kafka Outegration
-- Last modified: 2026-09-24T14:19Z
-- Summary: How to configure the Apache Kafka outegration to dispatch tickets.
-
-The Apache Kafka outegration is used to publish entity data from the Zscaler Security Operations (SecOps) platform applications (e.g., UVM) to an external Kafka topic, ensuring a secure and reliable data flow.
-
-This article is a step-by-step guide to configuring the Kafka outegration.
-
-## Prerequisites
-
-Before configuring the outegration, make sure you have met the following prerequisites:
-
-- Create a Kafka topic.
-- Configure mTLS for authentication.
-- Configure the isolation level.
-- Enable ACL rules.
-- Configure the port in Internet & SaaS (ZIA).
-
-A Kafka topic must be previously created and configured for each outegration.
-
-Authentication is handled via Mutual TLS (mTLS), where the SecOps platform and Kafka broker verify each other's certificates. To set up mTLS authentication, ensure that you retrieve the following to enter them in the corresponding fields during the outegration setup:
-
-- Client Private Key: Generate an RSA-2048 private key (size must be exactly 2048 bits) or ECDSA (size can be 256, 384, and 521 bits) in PEM format. This key can be optionally encrypted.
-- Key Password: Obtain the password to decrypt the private key. This is required only if the generated client private key is encrypted.
-- Client Certificate Chain: Create the complete certificate chain (client certificate followed by any intermediate Certificate Authorities) in PEM format.
-- Broker CA Certificate: Obtain the Kafka broker's Certificate Authority (CA) certificate in PEM format. This is necessary if your broker uses a private CA.
-
-To learn more, refer to the [Kafka documentation](https://docs.confluent.io/platform/current/kafka/configure-mds/mutual-tls-auth-rbac.html).
-
-Kafka outegration ensures exactly-once behavior by publishing via transactions. For consistent behavior, the isolation level must be explicitly configured with `isolation.level=read_committed`. Failure to set this property potentially results in consumers reading messages from rolled-back transactions, which can compromise data integrity.
-
-Ensure that the Kafka cluster allows the transaction ID `zscaler-producer-transactional` in the ACL rules.
-
-```
-ACL Rules:
-kafka-acls.sh --bootstrap-server <your-broker-address>:<port> --add \
-     --allow-principal 'User:provider-test-client' \
-     --operation WRITE --operation DESCRIBE \
-     --transactional-id 'zscaler-producer-transactional'
-
-kafka-acls.sh --bootstrap-server <your-broker-address>:<port> --add \
-   --allow-principal 'User:provider-test-client' \
-   --operation IDEMPOTENT_WRITE \
-   --cluster
-```
-
-In Internet & SaaS network configuration, port 9094 is the only authorized port open to all IP addresses for Kafka traffic. To request the opening of any new or additional ports, contact Zscaler Support.
-
-## Configuring the Kafka Outegration
-
-To configure the Kafka outegration, complete the following steps:
-
-- Step 1: Authenticate the Kafka Connection (Connect)
-- Step 2: Configure the Outegration Visibility and Behavior (Settings)
-- Step 3: Map the Outegration Fields (Mapping)
-
-To establish a secure connection with the Kafka cluster, you need to authenticate with the security certificates you previously generated.
-
-1. In the SecOps platform, go to **Configure** > **Outegrations**. See image.
-2. Click **Create** and select **Kafka**. The **Connect**step appears.
-3. In the **Details** section: See image.
-  1. **Display Name**: Enter a name for the outegration.
-  2. **Active**: Enable to activate the Kafka outegration.
-  3. **Bootstrap Servers**: Enter the bootstrap endpoint in `host:port` format (e.g., `kafka-broker1:9092`, `kafka-broker2:9092`).
-  4. **Topic**: Enter the name of the Kafka topic for publishing ticket details.
-  5. **Authentication**: Select an existing authentication ID, or click **Create New** to set up a new authentication and enter the required parameters you retrieved earlier into the corresponding fields. See image.
-4. Click **Test** in the bottom-right corner of the page to verify the connection.
-5. After the connection is verified, click **Next**to proceed to the **Settings**step.
-
-[Image: List of outegrations]
-
-[Image: Kafka outegration setup details]
-
-[Image: Kafka outegration authentication setup]
-
-In the Settings step of the outegration setup wizard, configure Kafka outegration's visibility and behavior within the SecOps platform. In this step, you'll set the SecOps entity that triggers the Kafka dispatch (e.g., ticket, policy violation).
-
-To configure the outegration's visibility and behavior, in the **Advanced Settings** section, from the **Create Kafka item from**drop-down menu, select the entity that you want to configure the outegration for.
-
-See image.
-
-[Image: Advanced Settings options]
-
-In the Mapping step, configure the field mapping between your SecOps ticket fields and Kafka record value fields.
-
-The main objective of the mapping process is to map source fields with their corresponding Kafka record value fields. To do this, specify the source field on the left and the Kafka record value field on the right.
-
-### Creating a New Mapping
-
-To create a new mapping from a SecOps ticket to Kafka:
-
-1. Configure the source field value (left):
-  1. Click**Mapping**.
-  2. Click **Add value** on the left. See image.
-  3. The **Field Editor** appears. In the **Field Editor**, select one of the following methods to configure the value of the field:
-    - Field (Dictionary)
-    - Expression
-2. Enter a value in the Kafka field (right). See image.
-
-Repeatthe mapping process for any Kafka field you want to map.
-
-You can also set a SecOps ticket field as mandatory by selecting the **Set as Mandatory**checkbox in the Column Menu to the right of the mapping. Some fields can be set as mandatory by default.
-
-See image.
-
-Setting a field as mandatory guarantees that critical fields (e.g., Ticket Assignee) are always populated before a ticket is dispatched. Attempts to dispatch a ticket without a value in a mandatory field will trigger an error message.
-
-### Previewing the Ticket to Kafka Mapping
-
-After completing the field mappings from SecOps ticket to Kafka record value fields dispatch mapping, preview the mapping to review the configuration. This helps ensure that ticket dispatch is behaving as expected and that the Kafka record fields are populated correctly.
-
-To preview the mapping, click **Preview**on the bottom right of the data mapping fields. The Mapping Preview window appears. In the left of the Mapping Preview window, tickets in your account are listed and organized by ticket ID. You can select, filter, or search for tickets and preview the mapping to their corresponding Kafka record value fields. You can also open the actual ticket in a new tab for a more in-depth review.
-
-See image.
-
-For use cases that require more advanced configuration, you can use the Expression Editor to configure the field value to be mapped to the target field.
-
-[Image: Expression Editor]
-
-[Image: Mapping fields to populate on the right]
-
-[Image: Mapping fields to populate on the left]
-
-The field dictionary allows you to create mappings between specific values from the field on the right and values of the field on the left.
-
-Kafka outegration does not support the dictionary feature.
-
-See image.
-
-[Image: Create mappings between specific values from the field on the right and values from the field on the left]
-
-[Image: Mapping Preview details]
-
-[Image: Select the Set as Mandatory checkbox to set a SecOps ticket field as mandatory]
-
-When the outegration setup is complete, you can begin dispatching SecOps alerts and events to Kafka. To learn more, see [Creating & Managing Third-Party Tickets](https://help.zscaler.com/uvm/creating-managing-third-party-tickets).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-apiiro-connector","lastmod":"2026-07-05T07:06Z","nid":"1528251"} -->
-## Configuring the Apiiro Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-apiiro-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Apiiro Connector
-- Last modified: 2026-07-05T07:06Z
-- Summary: How to configure the Apiiro connector, including setting up authentication and data retrieval filters and specifications.
-
-Apiiro helps security and development teams gain visibility into their software supply chain and application architecture by discovering all application components such as APIs, services, dependencies, and sensitive data, and mapping the application attack surface to remediate critical risks before releasing code or applications to the cloud.
-
-There are three Apiiro streams. Select those that are based on your Apiiro feature plan and use cases:
-
-- Apiiro SCA: Retrieves vulnerabilities related to open-source and third-party components in the application code.
-- Apiiro Secrets: Retrieves vulnerabilities that expose access to sensitive application data.
-- Apiiro Terraform Misconfiguration: Retrieves vulnerabilities specifically related to misconfigurations in Terraform Infrastructure as Code (IaC) deployments.
-
-To learn more, see [Zscaler UVM and Apiiro Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-apiiro-deployment-guide).
-
-## Prerequisites
-
-The Apiiro source authentication configuration requires an API token.
-
-To generate an Apiiro API token:
-
-1. In the Apiiro platform, go to **Settings**> **General**> **Access Tokens**.
-2. Click **Create Token**.
-3. Enter a name for the token.
-4. Under **Define scopes and permissions**, select either **Read**or **Full Control**.
-5. Click **Save**.
-6. Copy the generated token to be used in the connector setup process. Save the token securely as you cannot copy or view it later.
-
-## Configuring the Connector
-
-To create the Apiiro data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Apiiro data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Risk Level
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Apiiro Authentication** window appears.
-2. In the **Apiiro Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Risk Level allows you to filter the retrieved findings based on their severity. The available risk levels are are selected by default and include Low, Medium, High, Critical, Ignored, Accepted, and AutoIgnored. Your selection determines the scope of the ingested data.
-
-The Risk Level drop-down menu is applicable in the following streams:
-
-- Apiiro SCA
-- Apiiro Terraform Misconfiguration
-
-[Image: Apiiro Tiles]
-
-[Image: Apiiro Authentication Window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-aqua-security-connector","lastmod":"2026-03-04T00:27Z","nid":"1534333"} -->
-## Configuring the Aqua Security Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-aqua-security-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Aqua Security Connector
-- Last modified: 2026-03-04T00:27Z
-- Summary: How to configure the Aqua Security connector, including setting up authentication and data retrieval filters and specifications.
-
-The Aqua Security connector is in limited availability. To learn more, contact Zscaler Support.
-
-Aqua Security offers cybersecurity solutions for containerized applications and cloud-native environments. It supports teams using Docker, Kubernetes, serverless functions, and other cloud-native technologies by providing advanced tools for vulnerability management, runtime protection, and compliance monitoring.
-
-There are 7 Aqua Security streams. Select those that are based on your Aqua Security feature plan and use cases:
-
-- Aqua Security - CWPP Functions Vulnerabilities: Retrieves vulnerability data for functions managed in the Aqua Security platform.
-- Aqua Security - CWPP Hosts Vulnerabilities: Retrieves vulnerability data for host entities, including metadata and security-relevant attributes.
-- Aqua Security - CWPP Images Vulnerabilities: Retrieves vulnerability data for container images analyzed by Aqua Security.
-- Aqua Security Containers: Retrieves information about running containers monitored by Aqua Security.
-- Aqua Security CSPM: Retrieves cloud misconfigurations and security alerts related to compliance violations and risks.
-- Aqua Security Hosts: Retrieves metadata and relevant details about hosts managed in Aqua Security.
-- Aqua Security Images: Retrieves metadata and security insights for container images analyzed by Aqua Security.
-
-## Prerequisites
-
-To configure the Aqua Security connector, you need the source authentication configuration. Choose one of the following authentication types and retrieve the required parameters for it:
-
-- API Key Domain Secret Key
-- URL Username Password
-
-If you require a gateway connection for setting up the Aqua Security connector, submit a support ticket to request the configuration of your gateway. To learn more, see [Configuring the Zscaler SecOps Platform Gateway](https://help.zscaler.com/uvm/configuring-zscaler-secops-platform-gateway).
-
-## Configuring the Connector
-
-To create the Aqua Security data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Aqua Security data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Fetch data from the past selected days
-- (Optional) Include Custom Fields
-- Gateway
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-Use this authentication type to connect using an API key.
-
-The following parameters are required:
-
-- API Key and Secret Key
-- Domain
-
-Use this authentication type to connect using an Aqua Security username and password.
-
-The following parameters are required:
-
-- Username and Password
-- URL
-
-To generate an API key and secret key:
-
-1. In the Aqua Security portal, go to **Account Management**> **Settings**> **API Keys**. See image.
-2. Click **Generate Key**. The **Generate API Keys**window appears.
-3. In the **Generate API Keys**window: See image. The**API Key generated**window appears and displays the generated API key and secret key. See image.
-  1. **Description**: Enter a description for the API key.
-  2. **IP Address(es)**: (Optional) Enter the list of the [Zscaler SecOps allowed IP addresses](https://help.zscaler.com/uvm/zscaler-secops-public-ip-addresses) to restrict the use of this key to API requests originating from the specified IP addresses.
-  3. **Role(s)**: Select **OOTB API Keys Viewer** and **OOTB Application Scope Viewer**or higher, or custom roles with equivalent access.
-  4. **Expiration**: (Optional) Enter an expiration date for the API key. If you do not set an expiration date for the key, the expiration date defaults to one year from the created date. Make sure to refresh the key when it expires.
-  5. Click **Generate**.
-4. Copy the generated API key and secret key to be used in the connector setup process. Save the secret securely as you cannot copy or view it later.
-
-The base URL for accessing your Aqua Security instance (e.g., `https://``<Your Aqua Security Instance>``.com`, `https://``<Your Aqua Unique ID >``.cloud.aquasec.com`).
-
-The username and password associated with an Aqua Security user carrying the OOTB Application Scope Viewer role or higher, or a custom role with equivalent access.
-
-The base URL for accessing your Aqua Security instance (e.g., `https://``<Your Aqua Security Instance>``.com`, `https://``<Your Aqua Unique ID >``.cloud.aquasec.com`).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Aqua Security Authentication** window appears.
-2. In the **Aqua Security Authentication** window, select an authentication type and enter the information from the Prerequisites section.
-  - API Key Domain Secret Key See image.
-  - URL Username Password See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Enter the number of days that you want to retrieve data for during each run. For example, enter `30` to fetch data from the past 30 days. By default, the connector retrieves data from the last 7 days. Selecting a larger date range might lead to longer processing times or potential timeouts.
-
-This field is available in the following streams:
-
-- Aqua Security - CWPP Functions Vulnerabilities
-- Aqua Security - CWPP Hosts Vulnerabilities
-- Aqua Security - CWPP Images Vulnerabilities
-
-Enter Aqua Security custom fields to include in the scope of the ingested data. Use the field system names provided by Aqua Security (e.g., `aqua_id`, `aqua_severity`). Press `Enter` after each field name entry to add it to the list.
-
-The added custom fields appear in the drop-down menu, where you can select or deselect them as needed.
-
-This field is available in the following streams:
-
-- Aqua Security - CWPP Functions Vulnerabilities
-- Aqua Security - CWPP Hosts Vulnerabilities
-- Aqua Security - CWPP Images Vulnerabilities
-
-If a gateway is required for the connection, use the drop-down menu to select the gateway you configured.
-
-The Gateway drop-down menu only displays gateways that have been previously configured.
-
-[Image: Aqua Security Account Management Settings API Keys Page]
-
-[Image: Aqua Security Generate API Keys Window]
-
-[Image: Aqua Security API Key generated window]
-
-[Image: Aqua Security connector tiles]
-
-[Image: Aqua Security Authentication window with API Key Domain Secret Key Authentication Type]
-
-[Image: Aqua Security Authentication window with URL Username Password Authentication Type]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-armis-connector","lastmod":"2026-07-05T07:06Z","nid":"1528391"} -->
-## Configuring the Armis Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-armis-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Armis Connector
-- Last modified: 2026-07-05T07:06Z
-- Summary: How to configure the Armis connector, including setting up authentication and data retrieval filters and specifications.
-
-Armis provides context about an organization’s assets (i.e., owner, location, dependencies, and vulnerabilities) and continuously analyzes their behavior to identify both operational and cyber risks to protect them against cyberattacks.
-
-There are three Armis streams. Select those that are based on your Armis feature plan and use cases:
-
-- Armis CVE: Retrieves vulnerability data related to devices, including matched device details.
-- Armis Devices: Retrieves information about discovered devices, including their attributes and states.
-- Armis Reports: Retrieves data from specific reports in Armis using a Report ID.
-
-The Reports stream serves as an additional method for retrieving device and vulnerability data, using preconfigured reports within Armis.
-
-To learn more, see [Zscaler and Armis Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-armis-deployment-guide).
-
-## Prerequisites
-
-To configure the Armis connector, you need the source authentication configuration. The following parameters are required:
-
-- API Key
-- Tenant
-
-## Configuring the Connector
-
-To create the Armis data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Armis data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Report ID
-- Days to Fetch
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-## Roles and Permissions
-
-The API token must be associated with a user that carries the appropriate permissions as detailed in the following table:
-
-| **Stream** | **Permissions** |
-| --- | --- |
-| Armis CVE | `Vulnerability > Read` |
-| Armis Devices | `Device > Read` |
-| Armis Reports | `Report > Read` |
-
-The API token must be associated with a user carrying the appropriate roles and permissions.
-
-To create the API Token:
-
-1. In the Armis portal, go to **Settings** > **API Management**. See image.
-2. If an API secret key doesn’t already exist, click **Create**. See image.
-3. Click **Show**to view the API secret key. See image.
-4. In the**API Secret Key** window, click **Copy**. See image.
-
-**[Image: Armis Settings API Management Page]**
-
-[Image: API Management Create API Secret Key]
-
-[Image: API Management Show API Secret Key]
-
-[Image: API Secret Key Window Copy Secret Key]
-
-In the **Tenant** field, enter your specific Armis instance, which can be found in your management console URL, in the format `https://``<Tenant>``.armis.com`
-
-For example, if your URL is `https://acme.armis.com`, then your tenant is `acme`.
-
-See image.
-
-[Image: Sample URL using Acme as the tenant]
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Armis Authentication** window appears.
-2. In the **Armis Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-In the **Report ID** field, enter the ID of the report you want to include in the scope of the ingested data.
-
-This field is applicable in the Armis Reports stream.
-
-In the **Days to Fetch** field, enter the number of days to retrieve devices seen during that time frame. For example, entering 30 returns assets that were seen within the last 30 days.
-
-This field is applicable in the Armis Devices stream.
-
-[Image: Armis Authentication Window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-attackforge-connector","lastmod":"2026-07-03T07:06Z","nid":"1528246"} -->
-## Configuring the AttackForge Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-attackforge-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the AttackForge Connector
-- Last modified: 2026-07-03T07:06Z
-- Summary: How to configure the AttackForge connector, including setting up authentication and data retrieval filters and specifications.
-
-AttackForge is a collaborative platform designed to manage penetration testing projects. It provides centralized tools for testers, developers, and stakeholders to track vulnerabilities, share findings, and resolve security issues in real time while improving overall productivity.
-
-The AttackForge connector retrieves vulnerability data accessible to the user associated with the API key.
-
-## Prerequisites
-
-The AttackForge source authentication configuration requires an API key. To enable the API, an administrator must grant the user access to RESTful API methods.
-
-To generate the API key in the AttackForge portal, go to Profile > Settings > Secrets. The API key inherits the access permissions of the user who created it and is restricted to the data they are allowed to access within the AttackForge platform. Verify that the access permissions align with your specific requirements before generating the key. To learn more, refer to the [AttackForge documentation](https://support.attackforge.com/attackforge-enterprise/getting-started/manage-user#user-key).
-
-## Configuring the Connector
-
-To create the AttackForge data source in the Security Operations Platform (SecOps Platform):
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the AttackForge data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Host
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **AttackForge Authentication** window appears.
-2. In the **AttackForge Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-The host is the domain where your AttackForge instance is hosted, typically represented as the subdomain and domain in your URL (e.g., `acme.attackforge.com`). Enter the complete domain name without including `http://` or `https://`.
-
-[Image: AttackForge connector tile]
-
-[Image: AttackForge Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-aws-connector","lastmod":"2026-07-05T07:06Z","nid":"1531013"} -->
-## Configuring the AWS Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-aws-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the AWS Connector
-- Last modified: 2026-07-05T07:06Z
-- Summary: How to configure the Amazon Web Services (AWS) connector, including setting up authentication and data retrieval filters and specifications.
-
-The Amazon Web Services (AWS) connector can ingest data relating to your organization's findings and resources collected by and stored on your AWS services.
-
-There are 10 AWS streams. Select those that are based on your AWS feature plan and use cases:
-
-- AWS Accounts: Retrieves metadata about AWS accounts, including ID, ARN, email, name, status, joined method (e.g, created or invited), joined timestamp, and tags.
-- AWS EC2: Retrieves metadata about EC2 instances, including ID, type, public IP address, security groups, and configuration details.
-- AWS ECR: Retrieves metadata about Elastic Container Registries (ECR), such as registry ID, image tags, and region name.
-- AWS ECR Findings: Retrieves metadata about security vulnerabilities and findings related to container images stored in ECR.
-- AWS EKS Clusters API: Retrieves metadata about Elastic Kubernetes Service (EKS) clusters, including name, ARN, endpoint, role ARN, status, tags, and region name.
-- AWS Inspector Findings: Retrieves metadata about security vulnerabilities and findings identified by AWS Inspector for organizational resources.
-- AWS Network: Retrieves metadata about AWS networking components, such as VPCs, subnets, and security configurations.
-- AWS RDS: Retrieves metadata about Relational Database Service (RDS) database clusters, including ID, engine, status, endpoint, security groups, availability zone, subnet group, public accessibility, tags, and region name.
-- AWS S3 Buckets: Retrieves metadata about S3 buckets, including name, creation date, and region name.
-- AWS Security Hub API: Retrieves metadata about security findings and insights from AWS Security Hub across connected organizational resources.
-
-AWS resources are mapped as assets, including accounts.
-
-To learn more, see [Zscaler and AWS Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-aws-deployment-guide).
-
-## Prerequisites
-
-To configure the AWS connector, you need the source authentication configuration. The following parameters are required:
-
-- Secret Key
-- Role ARN - Single Account
-- Role ARN - Multiple Accounts
-
-## Configuring the Connector
-
-To create the AWS data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the AWS data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Include the Following Network Data
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-This authentication method uses an AWS access key and secret key to fetch data from a single AWS account. This method cannot be used for the AWS Accounts stream.
-
-The following parameters are required:
-
-- Access Key and Secret Key
-- Region Names
-
-This authentication method uses a single role ARN that allows you to fetch data from a single account or, if you are an admin with the appropriate access, from all organizational accounts.
-
-The role ARN permissions are required for each AWS stream when using a single role ARN account. Determine the required permissions set to be used when generating your role ARN. To learn more, see [Zscaler and AWS Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-aws-deployment-guide).
-
-The following parameters are required:
-
-- Region Names
-- Role ARN and External ID
-
-This authentication method uses Role ARNs to allow you to fetch data from multiple accounts.
-
-The role ARN permissions are required for each AWS stream when using multiple role ARN accounts. Determine the required permissions set to be used when generating your role ARNs. To learn more, see [Zscaler and AWS Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-aws-deployment-guide).
-
-The following parameters are required:
-
-- Region Names
-- Role ARNs List
-
-Optionally, you can add the External ID parameter.
-
-To securely and efficiently retrieve data from multiple AWS accounts, create an AWS StackSet. This allows you to deploy and manage AWS CloudFormation stacks across multiple AWS accounts and regions from a single account.
-
-Ensure that you are signed in to an organization or management account. To create an AWS StackSet:
-
-- Create a CloudFormation file.
-- Create a StackSet.
-- Create stack instances.
-- List all the accounts in the organization.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **AWS Authentication** window appears.
-2. In the **AWS Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Set the Include the Following Network Data drop-down menu filters and specifications. Select the data types to include in the ingestion scope. When selecting network data, add the relevant permissions to your permissions list in the CloudFormation file. To retrieve network data from all accounts, ensure that you attach the permissions to the root/organization account.
-
-This menu is available in the AWS Network stream.
-
-[Image: The AWS Accounts, AWS EC2, AWS ECR, AWS ECR Findings, AWS EKS Clusters API, AWS Inspector Findings, AWS Network, AWS RDS, AWS S3 Buckets, and AWS Security Hub API tiles]
-
-[Image: The AWS Authentication window displaying the Name, Authentication Type, Aws Role ARN, External ID, and Region Name in the SecOps platform]
-
-To create an AWS access key and secret key:
-
-1. Log in to the AWS IAM console.
-2. On the **Console Home** page, from the top right, select your username.
-3. From the drop-down menu, select **Security credentials**.
-4. On the **My security credentials** page, in the **Access keys** section, click **Create access key**. If you already have two access keys, **Create access key** is deactivated. You must delete an access key before you can create a new one.
-5. On the **Create access key** page, configure the following:
-  1. On the **Access key best practices & alternatives** page, select **Other** and then select **Next**.
-  2. On the **Set description tag - optional** page, optionally enter a description tag value for the access key. This adds a tag key-value pair to your IAM user, which can help you identify and update access keys later.
-6. Click **Create access key**.
-7. On the **Retrieve access keys** page, select either **Show to reveal the value of your user's secret access key** or **Download .csv file**. Save the secret access key. It is not displayed again after you leave this page.
-8. Select **Done**.
-
-Enter the region of the AWS service you are retrieving data from.
-
-Enter the region of the AWS service you are retrieving data from.
-
-The external ID is the optional unique identifier generated when creating a role ARN. It is used as an additional security measure when accessing your account. To learn more, see [Zscaler and AWS Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-aws-deployment-guide).
-
-To create a CloudFormation file:
-
-1. Generate a UUID.
-2. Copy and save the content of the [CloudFormation JSON file](https://avalor-platform-public-prod.s3.amazonaws.com/static/media/avalor-aws-standard.json) locally as `zscaler-aws-connector.json`.
-
-When connecting the AWS Network stream, you can retrieve any of the data types from the table by adding the relevant permissions to your permissions list in the CloudFormation file. To retrieve network data from all accounts, ensure that you attach the permissions to the root/organization account.
-
-| **Data Type** | **Permission Required** |
-| --- | --- |
-| Internet Gateway | ec2:DescribeInternetGateways |
-| Nat Gateway | ec2:DescribeNatGateways |
-| Load Balancer | elasticloadbalancing:DescribeLoadBalancers |
-| VPC CIDR | ec2:DescribeVpcs |
-| VPC Subnets | ec2:DescribeSubnets |
-| Addresses | ec2:DescribeAddresses |
-| Network Interfaces | ec2:DescribeNetworkInterfaces |
-
-Before you run the command:
-
-- Ensure that the updated `zscaler-aws-connector.json` [file](https://avalor-platform-public-prod.s3.amazonaws.com/static/media/avalor-aws-standard.json) is located in your present working directory (i.e., the directory you are running the command in).
-- Replace `<Generated UUID>` with the UUID you previously created.
-
-To create a StackSet:
-
-1. Run the following command: `aws cloudformation create-stack-set \ --stack-set-name ZscalerStackIntegration \ --template-body file://zscaler-aws-connector.json \ --capabilities CAPABILITY_NAMED_IAM \ --permission-model SERVICE_MANAGED \ --parameters ParameterKey=ExternalId,ParameterValue=<Generated UUID> \ --auto-deployment Enabled=true,RetainStacksOnAccountRemoval=false`
-2. To confirm that your StackSet was created, run the `aws cloudformation list-stack-sets` command. Your new StackSet is listed in the results.
-
-Before you run the command:
-
-- Replace `<organization-root-ID>` with your organization root ID to deploy to all accounts in your organization.
-- Replace `<region-name>` with one region to specify where the stack instance is created. Specifying a region is required as CloudFormation operates within a regional context. The specified region (e.g., us-east-1) does not limit the scope of IAM resources. They remain global and available in all regions.
-
-To create stack instances, run the following command:
-
-```
-aws cloudformation create-stack-instances \
---stack-set-name ZscalerStackIntegration \
---deployment-targets OrganizationalUnitIds='["
-<organization-root-ID>
-"]' \
---regions '["
-<region-name>
-"]'
-```
-
-Before you run the command:
-
-- Ensure that the updated `zscaler-list-account-cf.json` [file](https://avalor-platform-public-prod.s3.amazonaws.com/static/media/avalor-aws-standard.json) is located in your present working directory (i.e., the directory you are running the command in).
-- Replace `<Generated UUID>` with the UUID you previously created.
-
-To list all accounts in the organization:
-
-1. In the organization or management account, copy and save the [CloudFormation JSON file](https://avalor-platform-public-prod.s3.amazonaws.com/static/media/avalor-aws-standard.json) content locally as `zscaler-list-account-cf.json`.
-2. To create a new stack, run the following command: `aws cloudformation create-stack \ --stack-name zscaler-list-account-stack \ --template-body file://zscaler-list-account-cf.json \ --capabilities CAPABILITY_NAMED_IAM \ --parameters ParameterKey=ExternalId,ParameterValue=<Generated UUID>`
-
-You can assume the roles in each account within the organization from your code.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-axonius-connector","lastmod":"2026-07-31T07:06Z","nid":"1528216"} -->
-## Configuring the Axonius Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-axonius-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Axonius Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the Axonius connector, including setting up authentication and data retrieval filters and specifications.
-
-Axonius is a cybersecurity and asset management platform that provides organizations with complete visibility and control over their IT assets, including devices, users, cloud services, and SaaS applications.
-
-The Axonius connector retrieves asset inventory data, including device details, custom fields, and associated metadata.
-
-## Prerequisites
-
-To configure the Axonius connector, you need the source authentication configuration. The following parameters are required:
-
-- API Key and API Secret
-- URL
-
-## Configuring the Connector
-
-To create the Axonius data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Axonius data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Number of days to fetch (Optional)
-- Custom Fields (Optional)
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-You can retrieve API credentials using a user account or a service account. A service account is used only for API purposes. To learn more, refer to the [Axonius documentation](https://docs.axonius.com/docs/manage-service-accounts).
-
-To retrieve an API key, the user's assigned role must have API access enabled.
-
-### Enabling API Access
-
-To enable API access:
-
-1. In the Axonius portal, go to the **All Pages** page.
-2. Click the **Settings** icon in the top-right corner and select **System Settings**.
-3. Click the **Manage Roles** tab.
-4. Select the role assigned to the user you want to enable access for.
-5. In the **API Access**section, select the **API access enabled**checkbox. See image.
-6. Click **Save**.
-
-To learn more, refer to the [Axonius documentation](https://docs.axonius.com/docs/manage-roles).
-
-### Retrieving the API Key and Secret
-
-To retrieve the API key and API secret:
-
-1. In the Axonius portal, click the **Profile**menu and select **User Settings**.
-2. Click the **API Key** tab.
-3. Copy the API key and API secret. See image. Save the API key and API secret securely as you cannot copy or view it later.
-
-In the URL field, enter the Machine URL, which serves as the base URL for the API and follows the format: `https://``<Machine URL>``/api/`. For example, in the URL `https://10.20.0.111/api/`, the expected input for the URL is `10.20.0.111`.
-
-[Image: Axonius API Access Enabled]
-
-[Image: Axonius Reset API Key and API Secret]
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Axonius Authentication** window appears.
-2. In the **Axonius Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Enter the number of days that you want to retrieve data for during each run. For example, enter `30` to fetch data from the past 30 days. By default, the connector retrieves all data.
-
-Enter Axonius custom fields to include in the scope of the ingested data. Press `Enter` after each field name entry to add it to the list. The added custom fields appear in the drop-down menu, where you can select or deselect them as needed. To learn more, refer to the [Axonius documentation](https://docs.axonius.com/docs/managing-custom-fields).
-
-[Image: Axonius connector tile]
-
-[Image: Axonius Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-azure-blob-connector","lastmod":"2026-08-18T01:38Z","nid":"1530972"} -->
-## Configuring the Azure Blob Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-azure-blob-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Azure Blob Connector
-- Last modified: 2026-08-18T01:38Z
-- Summary: How to configure the Azure Blob connector, including setting up authentication and data retrieval filters and specifications.
-
-Azure Blob Storage is a cloud-based object storage solution provided by Microsoft Azure, allowing users to store and serve large amounts of unstructured data.
-
-The Azure Blob connector is used for uploading files from your Azure storage to the Zscaler Security Operations (SecOps) platform, such as scan results, compliance reports, or any other security-related data stored in your Azure Blob containers. Files in unsupported formats are not processed by the Azure Blob connector.
-
-## Prerequisites
-
-To configure the Azure Blob connector, you need to configure the appropriate roles and permissions. You also need the source authentication configuration, which is your storage account connection string. The following parameters are required:
-
-- Retrieving the Storage Account Connection String
-- Assigning Permissions
-- Enabling Network Access
-
-## Configuring the Connector
-
-To create the Azure Blob data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Azure Blob data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Requested Containers List
-- Requested Tags
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
-
-To retrieve the storage account connection string, see [Zscaler UVM and Microsoft Services Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-services-deployment-guide).
-
-To assign the required permissions to the user associated with the connection string:
-
-1. Log in to the Microsoft Azure portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `Storage accounts`. From the drop-down menu, select **Storage accounts**.
-3. On the **Storage accounts** page, select the name of your storage account from the table.
-4. From the left-side navigation, select **Access Control (IAM)**.
-5. Click **Add** > **Add role assignment**.
-6. From the drop-down role menu, select a role with the required permissions (i.e., the built-in **Storage Blob Data Reader** role). The **Storage Blob Data Reader** role is a built-in Azure Blob role that covers the necessary permissions to access and read data from a storage account.
-7. In the **Assign access to** section, choose the relevant entity type (i.e., **User, group, or service principal**) and select the desired entity.
-8. Click **Save**.
-
-The user or service principal associated with the connection string must have the following Azure RBAC permissions:
-
-- Blob service operation - List Containers: `Microsoft.Storage/storageAccounts/blobServices/containers/read`. Ensure that the role is scoped to the storage account or above.To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/rest/api/storageservices/list-containers2?tabs=microsoft-entra-id).
-- Blob service operation - List Blobs: `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read`. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/rest/api/storageservices/list-blobs?tabs=microsoft-entra-id).
-
-To ensure successful connectivity, enable network access to your Azure Blob Storage account. You can allow access from all networks or restrict it to specific IP addresses. To enable network access:
-
-1. Log in to the Microsoft Azure portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `Storage accounts`. From the drop-down menu, select **Storage accounts**.
-3. On the **Storage accounts** page, select the name of your storage account from the table.
-4. From the left-side navigation, select **Security + networking** > **Networking**.
-5. On the **Firewalls and virtual networks** tab, in the **Public network access** section, configure your preferred access:
-  - If **Enabled from all networks** is selected, no further action is required.
-  - To restrict access to specific IP addresses, select **Enabled from selected virtual networks and IP addresses**. Add the following IP addresses to the allowed range:
-    | **Region** | **IP Addresses** |
-    | --- | --- |
-    | US | 3.137.47.190/32; 3.15.110.62/32; 3.129.232.141/32 |
-    | EU | Refer to the [Zscaler Config](https://config.zscaler.com/zscalertwo.net/hubs). |
-
-These IP addresses must be added to allow the Zscaler service to connect to your Azure Blob Storage account.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Azure Blob Authentication** window appears.
-2. In the **Azure Blob Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-The requested containers list is a list of containers in the Azure Blob Storage account. You can specify a list of containers in this account from which you want to retrieve data, which limits the scope of data retrieval. If the containers are specified, only blobs from the mentioned containers are retrieved. If no containers are specified, data is retrieved from all containers in the storage account.
-
-The requested tags are a list of user-defined tags in the format key : value. You can specify a list of user-defined tags to filter the blobs retrieved from Azure Blob Storage account containers. To limit the scope of data to those including specified tags, add tags in the format key : value, where the value can be empty. If the tags are specified, only blobs that include at least one of the listed tags are retrieved.
-
-[Image: The Azure Blob tile]
-
-[Image: The Azure Blob Authentication window displaying the Name and Azure Blob Storage Account Connection fields in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-azure-cloud-assets-connector","lastmod":"2026-08-18T01:46Z","nid":"1533909"} -->
-## Configuring the Azure Cloud Assets Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-azure-cloud-assets-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Azure Cloud Assets Connector
-- Last modified: 2026-08-18T01:46Z
-- Summary: How to configure the Azure Cloud Assets connector, including setting up authentication and data retrieval filters and specifications.
-
-Azure Cloud is a cloud computing platform that enables organizations to build, deploy, and manage cloud-based applications with scalable infrastructure and integrated services.
-
-The Azure Cloud Assets connector retrieves comprehensive asset information across Azure subscriptions, including metadata, configurations, and properties of resources for centralized insights and management.
-
-This connector retrieves cloud data only.
-
-For Microsoft Defender for Cloud Findings, see [Configuring the Microsoft Defender for Cloud Findings Connector](https://help.zscaler.com/uvm/configuring-microsoft-defender-cloud-connectors). For Microsoft Defender for Endpoints, see [Configuring the Microsoft Defender for Endpoints Connector](https://help.zscaler.com/uvm/configuring-microsoft-defender-endpoints-connectors).
-
-## Prerequisites
-
-To configure the Azure Cloud Assets connector, you need to configure the appropriate roles and permissions. You also need the source authentication configuration. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal).
-
-The following parameters are required:
-
-- Application (client) ID and Directory (tenant) ID
-- Client Secret
-
-### Roles and Permissions
-
-On the application API permission tab, assign the permissions to the application.
-
-- View instructions.
-
-The Application (client) ID and the Directory (tenant) ID are located on the Overview tab of an application.
-
-To create a new application:
-
-1. Log in to the Microsoft Azure portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `App registrations`. From the drop-down menu, select **App registrations**.
-3. On the **App registrations** page, click **New registration**.
-  - **Name**: Enter a name for the application.
-  - **Support account types**: Select **Accounts in this organizational directory only**.
-  - **Redirect URI (optional)**: Optionally configure these settings.
-4. Click **Register** to create the application. The application **Overview** section appears.
-5. In the **Overview** section, copy the generated **Application (client) ID** and the **Directory (tenant) ID**.
-
-On the application **Certificates & secrets** tab, generate and copy a client secret for the application.
-
-To generate a client secret:
-
-1. Log in to the Microsoft Azure portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `App registrations`. From the drop-down menu, select **App registrations**.
-3. On the **App registrations** page, select your app registration.
-4. From the left-side navigation, from the **Manage** drop-down menu, select **Certificates & secrets**.
-5. Click **New client secret**.
-  - Optionally, enter a description.
-  - Enter an expiration date.
-6. Click **Add**.
-7. Copy the client secret value. Save the client secret value. The client secret is not displayed again after you leave this page.
-
-1. Log in to the Microsoft Azure Portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `App registrations`. From the drop-down menu, select **App registrations**.
-3. On the **App registrations** page, select your app registration.
-4. In your app registration, in the left-side navigation, from the **Manage** drop-down menu, select **API permissions**.
-5. In the **Configured permissions** section, click **Add a permission**.
-  1. Go to the **Microsoft APIs** tab.
-  2. Select **Microsoft Graph**.
-  3. Select **Application permissions**.
-  4. Add the **PrivilegedAccess.Read.AzureResources** permission.
-  5. Click **Add permissions**.
-  6. If admin consent is required for these permissions, select **Grant admin consent**.
-  7. Click **Yes** to confirm the action.
-
-## Configuring the Connector
-
-To create the Azure Cloud Assets data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Azure Cloud Assets data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Specific Subscription IDs
-- All Subscription IDs in org
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Microsoft Defender for Cloud Authentication** window appears.
-2. In the **Microsoft Defender for Cloud Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-[Image: Azure Cloud - Assets Tile]
-
-Enter the subscription IDs from which you want to retrieve data.
-
-In the subscriptions service, retrieve the subscription ID for the relevant subscriptions and configure the role assignment.
-
-To retrieve your subscription ID:
-
-1. Log in to the Microsoft Azure Portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `Subscriptions`. From the drop-down menu, select **Subscriptions**.
-3. On the **Subscriptions** page, select the subscription you want to use.
-4. On the **Overview** tab, copy the **Subscription ID**. See image. You can enter multiple subscription IDs in the platform.
-
-To assign the Reader role to a single subscription:
-
-1. Log in to the Microsoft Azure Portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `Subscriptions`. From the drop-down menu, select **Subscriptions**.
-3. On the **Subscriptions** page, from the left-side navigation, select **Access control (IAM)**.
-4. On the **Access control (IAM)** tab, click **Add** > **Add role assignment** to configure the following: To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
-  1. On the **Role** tab, select the **Reader** role.
-  2. On the **Members** tab, select **User, group, or service principal**.
-  3. Click **+ Select members** and select the application you registered previously.
-  4. On the **Assignment type** tab, set the assignment duration.
-  5. On the **Review + assign** tab, review the assignment and click **Review + assign**.
-
-Data is retrieved from all subscriptions in your organization. If you have multiple subscriptions, you can organize them into a single management group to set access control in bulk.
-
-To assign the Reader role to multiple subscriptions:
-
-1. Log in to the Microsoft Azure Portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `Management groups`. From the drop-down menu, select **Management groups**.
-3. On the **Management groups** page, click **Create** to configure the following:
-  - **Management group ID**: The directory unique identifier that is used to submit commands on this management group. You cannot edit this ID after creation.
-  - **Management group display name**: (Optional) The name displayed in the Azure portal.
-4. Click **Submit**.
-5. On the **Management groups** page, click the name of the management group you created.
-6. Click **Add subscription**. The **Add subscription** window appears.
-7. In the **Add subscription** window, select the subscription you want to add to the management group.
-8. Click **Save**.
-9. Select the name of the subscription group you added.
-10. On the subscription group page, from the left-side navigation, click **Access control (IAM)**.
-11. Click **Add**> **Add role assignment** to configure the following:
-  - On the **Role** tab, select the **Reader** role.
-  - On the **Members** tab, select **User, group, or service principal**.
-  - Click **+ Select members** and select the application you registered previously.
-  - Click **Select members**, and then select the application you registered previously.
-  - On the **Review + assign** tab, review the assignment and click **Review + assign**.
-
-To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview).
-
-[Image: Copying the Subscription ID on the Subscriptions page of the Microsoft Azure portal]
-
-[Image: Microsoft Defender for Cloud Authentication Window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-azure-devops-outegration","lastmod":"2026-08-16T00:47Z","nid":"1532592"} -->
-## Configuring Azure DevOps Outegration
-
-- Source: https://help.zscaler.com/uvm/configuring-azure-devops-outegration
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring Azure DevOps Outegration
-- Last modified: 2026-08-16T00:47Z
-- Summary: How to configure the Azure DevOps outegration to dispatch tickets.
-
-The Azure DevOps outegration is used to dispatch tickets from the Zscaler Security Operations (SecOps) platform applications (e.g., UVM) to your Azure DevOps project, enabling you to track and assign tickets to a specific team for analysis and remediation.
-
-This article is a step-by-step guide to configuring the Azure DevOps work management outegration.
-
-Each Azure DevOps ticket type (e.g., Bug, Task, Feature) requires a separate outegration configuration.
-
-## Prerequisites
-
-Before configuring the outegration, ensure that you complete the authentication and retrieve the Client ID, Client Secret, Tenant ID, organization name, and project name.
-
-- Authentication Workflow
-
-1. Log in to the [Azure portal.](https://portal.azure.com/#home)
-2. Go to **App registrations**. See image.
-3. Create a new application. The **Overview**page appears when the application is created. If you have already registered an application, then proceed to create the client secret.
-  1. On the **Register an application** page, enter a name for the application.
-  2. Select **Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant)**.
-  3. Click **Register**. See image.
-4. Copy and save the **Application (client) ID** and **Directory (tenant) ID**. See image.
-5. In the left-side navigation, go to **Manage**> **Authentication**.
-6. Click **Add a Platform**and select **Web**.
-7. Under **Configure Web**, enter `https://app.avalor.io/oauth` as the application's redirect URI. See image.
-8. Click **Configure**.
-9. In the left-side navigation, go to **Manage**> **API Permissions**.
-10. Click **Add a permission**and add the following permissions:
-  - Azure DevOps: vso.project_manage
-  - Azure DevOps: vso.work_write
-  - Microsoft Graph: offline_access
-  - Microsoft Graph: User.Read
-11. In the left-side navigation, go to **Manage**> **Certificates & Secrets**.
-12. Create a new client secret, select an expiration time, and save the value. See image.
-13. Enter all the retrieved credentials (client ID, tenant ID, and client secret) in the **Authentication**section on the Create Azure DevOps Outegration page. A unique**Authentication ID**is generated when the authentication is successful. See image.
-14. On the Azure DevOps dashboard, copy your organization's name displayed at the top of the left-side navigation.
-15. On the **Projects** tab, copy the project name. See image.
-
-[Image: Details to add a client secret]
-
-[Image: Organization and project names in the Azure DevOps portal]
-
-[Image: The unique authentication ID generated]
-
-[Image: App Registration option in Azure portal]
-
-[Image: Application ID and Directory ID details]
-
-[Image: Redirect URI on Configure Web page]
-
-[Image: The page to register a new application]
-
-## Configuring the Azure DevOps Outegration
-
-To configure the Azure DevOps outegration, complete the following steps:
-
-- Step 1: Authenticate the Azure DevOps Connection (Connect)
-- Step 2: Configure the Outegration Visibility and Behavior (Settings)
-- Step 3: Map the Outegration Fields (Mapping)
-- Step 4: Configure the Azure DevOps Webhook
-
-To establish a secure connection with the Azure DevOps project, you need to authenticate with the client ID, tenant ID, and client secret you previously saved.
-
-1. In the SecOps platform, go to **Configure** > **Outegrations**. See image.
-2. Click **Create** and select **Azure DevOps**.
-3. In the **Details** section: See image.
-  1. **Display Name**: Enter a name for your outegration from the Azure DevOps dashboard.
-  2. **Organization**: Enter the name of your organization from the Azure DevOps dashboard.
-  3. **Project**: Enter the name of the project.
-  4. **Authentication**: Select an existing authentication ID, or click **Create New** to set up a new authentication and enter the required parameters you retrieved earlier into the corresponding fields. See image.
-  5. (Optional) **Refresh Token** and **Access Token**: Enter the values if required.
-4. Click **Test** in the bottom-right corner of the page to verify the connection. If the credentials are invalid, an error message is displayed along with the remediation steps to resolve the issue.
-5. After the connection is verified, click **Next**to proceed to the **Settings**step.
-
-[Image: List of outegrations]
-
-[Image: Azure DevOps outegration setup details]
-
-[Image: Azure DevOps outegration authentication setup]
-
-In this step, you need to set the SecOps entity that triggers the Azure DevOps ticket dispatch, the Azure DevOps ticket type that the SecOps ticket should be dispatched to, and when the Create Azure DevOps Ticket button should appear in the application. The Create Azure DevOps Ticket button allows users with access to SecOps tickets to dispatch these tickets to an Azure DevOps project directly from the SecOps ticket drawer or from the SecOps tickets page.
-
-1. In the **Advanced Settings** section:
-  1. **Create Azure DevOps item from**:Select the entity that you want to configure the outegration for. This selection affects the view you configure in the <Entity> **View**step (e.g., selecting Ticket displays the Tickets View setting). Other entity types might be visible depending on the apps enabled in your account. See image.
-    - **UVM**: Select **Ticket**.
-    - **AEM**: Select **Policy Violation** or **Violation Ticket**.
-  2. **Work Item Type**:Select the work item. The schema associated with the selected work item is retrieved from your Azure DevOps project and made available for mapping in the Mapping step. See image.
-2. In the <Entity> **View** section, select how the SecOps ticket should display the **Create Azure DevOps**button. This setting can be modified at any time. See image. The **Create****Azure DevOps****Ticket**button appears at two locations:
-  - **Always**: Select to display the button on all tickets, allowing users to dispatch all tickets to an Azure DevOps issue.
-  - **Never**: Select to hide the button in all tickets. This is useful during the outegrationsetup process to hide the button from users while still keeping the outegration active.
-  - **For specific tickets**: Display the button for specific tickets. For example, if your organization uses multiple ticketing systems, you can display the button only to users who work with Azure DevOps, while excluding those using other ticketing systems (e.g., ServiceNow).
-  - In the individual entity drawer (e.g., in the [UVM ticket drawer](https://help.zscaler.com/uvm/managing-tickets-uvm), in the [AEM violation ticket drawer](https://help.zscaler.com/uvm/managing-violation-tickets-aem)). See image.
-  - On the entity page in the relevant application (e.g., on the [Tickets page](https://help.zscaler.com/uvm/about-tickets-operational-view-uvm) in UVM, on the [Violation Tickets page](https://help.zscaler.com/uvm/about-violation-tickets-operational-view-aem) in AEM). See image.
-3. Click **Map**to proceed to the **Mapping** step.
-
-[Image: Advanced Settings options]
-
-[Image: List of work item types]
-
-[Image: Tickets View details]
-
-[Image: Create Azure DevOps Ticket button in a ticket]
-
-[Image: Create Azure DevOps button on the Tickets page]
-
-Map the SecOps and Azure DevOps tickets to enable exchange of data.
-
-The objective of the mapping process is to map SecOps ticket fields (left) to Azure DevOps fields (right). To map values to fields, configure values on the left to populate the fields selected on the right.
-
-See image.
-
-There are three mapping components:
-
-- Tickets initially dispatched to Azure DevOps: Map SecOps ticket fields (left) to Azure DevOps fields (right) for the initial dispatch of a ticket to an Azure DevOps issue. You can also add an attachment to your Azure DevOps issue. Commonly mapped fields include Summary, Description, Assignee, Priority, Due Date, and Status.
-- (Optional) Sync from ticket to Azure DevOps: Map SecOps ticket fields (left) to Azure DevOps fields (right) for syncing ticket updates to Azure DevOps, including configuring comments and adding an attachment to your Azure DevOps ticket. Commonly mapped fields include Status and Due Date.
-- (Optional) Sync from Azure DevOps to ticket: Map Azure DevOps fields (left) to SecOps ticket fields (right) for syncing Azure DevOps updates to tickets. This step also requires setting up an Azure DevOps webhook. Commonly mapped fields include Ticket Status and Ticket SLA.
-
-The initial Azure DevOps outegration mapping includes preconfigured default mappings for each part, based on common use cases and industry best practices. These defaults can be modified and customized as needed.
-
-### Creating a New Mapping
-
-To create a new mapping from a SecOps ticket to an Azure Devops ticket:
-
-1. Select a field (right): See image.
-  1. Click**Mapping**.
-  2. Select a field on the right. The field's schema details open on the right of the page. The schema lists the Azure DevOps fields that can be used for mapping. This is the list of fields configured in your Azure DevOps project for the Work Item Type selected in the Settings step (e.g., Bug). See image. The following details are specified for fields, when available:
-    - Required
-    - Input Type
-    - Available Options
-2. Configure the field value (left):
-  1. Click **Add value** on the left. The **Field Editor** appears.
-  2. In the **Field Editor**, select one of the following methods to configure the value of the field:
-    - Field (Dictionary)
-    - Smart Text
-    - Script
-
-Repeatthe mapping process for all required Azure DevOps fields and for any other fields you want to map.
-
-In addition to the mapping of fields on the right to fields on the left, you can perform a set of actions when setting up the Azure DevOps outegration mapping, each relevant to a specific part of the mapping.
-
-- Set a ticket field as mandatory.
-- Add attachments to the ticket dispatch.
-- Configure comments synchronization.
-
-### Mapping Ticket Title to Summary
-
-To illustrate the mapping process, consider the mapping of the required Azure DevOps Summary field. The final result of the mapping process should show the Summary field on the right, and the Ticket Title field on the left.
-
-[Image: Mapping ticket title to summary]
-
-To map the Ticket Title field to the Summary field:
-
-1. Select **Summary**as the Azure DevOps field on the right. See image. Selecting the Azure DevOps Summary field opens the field's details in the schema. The schema specifies that the field is required and thus must be mapped before the outegration can be saved, and that the field expects a TEXT input type. Therefore, the field for which a value is being configured must also be of TEXT type. See image.
-2. Select the **Ticket Title**field on the left: See image.
-  1. Click**Add Value**.
-  2. Under the **Field** tab, select the **Ticket Title** field, which is the equivalent to the Azure DevOps **Summary**field.
-
-### Previewing the Ticket to Azure DevOps Mapping
-
-After completing the SecOps ticket to Azure DevOps dispatch mapping, preview the mapping to review the configuration. This helps ensure that ticket dispatch is behaving as expected and that the Azure DevOps issue fields are populated correctly.
-
-To preview the mapping, click **Preview**on the bottom right of the ticket initially dispatched to Azure DevOps section. The Mapping Preview window appears. On the left of the Mapping Preview window, there is a sample of the tickets in your account, organized by ticket ID. You can select, filter, or search tickets and preview the mapping to their corresponding Azure DevOps issue. You can also open the actual ticket in a new tab for a more in-depth review.
-
-See image.
-
-### Common Mapping Examples
-
-These mapping examples highlight commonly used field configurations in your outegration. While some might be preconfigured by default, Zscaler recommends reviewing and customizing them to ensure they align with your workflow.
-
-- Ticket to Azure DevOps Description
-- Ticket SLA to Azure DevOps Due Date Sync
-- Azure DevOps to Ticket Status Sync
-
-[Image: Mapping fields to populate on the right]
-
-[Image: Outegration schema field options]
-
-The Required attribute is TRUE if a field is required by Azure DevOps. If a field is not required, the attribute is not displayed. A required Azure DevOps field is also indicated by a red asterisk (*) on the Azure DevOps field in the first mapping step.
-
-Required Azure DevOps fields must be mapped before saving the outegration.
-
-The Input Type specifies the data type of the Azure DevOps field, such as TEXT (e.g., Summary), DATE (e.g., Due Date), or NUMBER (e.g., Risk Score). This indicates the format that the selected source field must match to successfully map to the Azure DevOps field.
-
-For Azure DevOps fields with fixed values, the Available Options column displays the available values. For example, if the Azure DevOps field Priority is configured to include the following fixed values—High, Low, Medium, Lowest, Highest—the corresponding values in the Ticket Severity field can be mapped to these values.
-
-[Image: Data Mapping details]
-
-[Image: Field details in the schema]
-
-Select a field on the left to populate the field on the right.
-
-The field dictionary allows you to create mappings between specific values from the field on the right and values of the field on the left. To use the dictionary, you must first select a field on the right and a field to populate it with on the left.
-
-For example, if your Azure DevOps Priority field includes the following fixed values—Highest, High, Medium, Low, Lowest—you can use the dictionary to map the corresponding Ticket Severity values to each of the Priority field values.
-
-See image.
-
-[Image: Create mappings between specific values from the field on the right and values from the field on the left]
-
-Configure the field value using free text, or create a template using a combination of free text and selected fields. This allows you to dynamically insert specific field values (e.g., Ticket SLA, Ticket Assignee, or Asset Name) into customized free text sentences or paragraphs.
-
-To add a Smart Text field, enclose it in double curly brackets (e.g., `{{Ticket Assignee}}`). The field's display name automatically translates to its system name.
-
-This option is commonly used to configure the value of fields like Ticket Title and Ticket Description.
-
-See image.
-
-[Image: Adding a Smart Text field]
-
-For use cases that require more advanced configuration than either of the previous two methods, you can use Python scripts to configure the field value to be mapped to the target field.
-
-[Image: Define the Ticket Title field using the Field Editor]
-
-When dispatching tickets to Azure DevOps, map the Azure DevOps Description field with a summary of the Ticket content to provide remediation teams with a brief overview of the ticket.
-
-To configure the Ticket to Azure DevOps Description mapping:
-
-1. Click**Mapping**.
-2. Select**Description** as the field on theright.
-3. Click **Add Value** on the left. The **Field Editor** appears.
-4. In the **Field Editor**, select **Smart Text**.
-5. Enter a ticket description, including dynamic fields (e.g., `{{SLA}}`).
-
-Tickets dispatched to Azure DevOps will now include the configured description.
-
-In the Ticket to Azure DevOps sync, map the Azure DevOps Due Date field to keep timelines in sync with Ticket SLA changes.
-
-To configure the Ticket SLA to Azure Devops Due Date mapping:
-
-1. Click**Mapping**.
-2. Select**Due Date** as the field on the right.
-3. Click**Add Value** on the left. The **Field Editor** appears.
-4. In the **Field Editor**, select **Field**, and select **Ticket SLA** as the field on the left.
-
-Ticket SLA changes will now automatically update Azure DevOps issue due dates.
-
-In the Azure DevOps to Ticket sync, map the Ticket Status field to ensure it's updated when remediation teams change the Azure DevOps Issue Status.
-
-To configure the Azure DevOps to Ticket Status mapping:
-
-1. Click**Mapping**.
-2. Select**Ticket Status** as the field on the right.
-3. Click**Add Value** on the left. The **Field Editor** appears.
-4. In the **Field Editor**, select **Field**, and select **Status** as the field on the left. Use the dictionary to map your Azure DevOps **Status** types to **Ticket Status** types.
-
-Azure DevOps issue Status changes will now automatically update the Ticket Status.
-
-[Image: Mapping Preview details]
-
-You can set a SecOps ticket field as mandatory by selecting the **Set as Mandatory**checkbox in the Column Menu to the right of the mapping. Some fields can be set as mandatory by default.
-
-See image.
-
-Setting a field as mandatory guarantees that critical fields (e.g., Ticket Assignee) are always populated before a ticket is dispatched, so Azure DevOps tickets are always actionable for your remediation teams. Attempts to dispatch a ticket without a value in a mandatory field will trigger an error message.
-
-Required fields are defined by your Azure DevOps schema, whereas mandatory fields are for SecOps ticket dispatch.
-
-[Image: Select the Set as Mandatory checkbox to set a SecOps ticket field as mandatory]
-
-You can create a file attachment that summarizes your ticket content and set the trigger to automatically add it to your Azure DevOps issue. Adding an attachment to your Azure DevOps issue simplifies the review and management of findings dispatched from a ticket.
-
-You can configure file attachments in two of the mapping steps:
-
-- Initial ticket dispatch See image.
-- Sync from ticket to Azure DevOps See image.
-
-When configured in the ticket to the Azure DevOps sync section, the attachment is included in the Azure DevOps issue alongside existing attachments as a downloadable file in the selected format.
-
-Use the **File Format** drop-down menu on the top left of the attachment page to select from the available formats (**CSV**, **PDF**, **JSONL**, **Excel**).
-
-See image.
-
-To provide your Azure DevOps remediation teams with a comprehensive view of the findings in the ticket, consider including the following fields in your attachment:
-
-- Finding Severity
-- Finding Title
-- Finding CVE
-- Component Name
-- Asset Name
-- Asset Operating System
-- Finding Optimal Fix
-- Finding Description
-- Finding Sources
-
-[Image: Field details of the ticket dispatched to Azure DevOps]
-
-[Image: Sync update details]
-
-[Image: List of file formats to add an attachment]
-
-In the Ticket to Azure DevOps sync step, you can configure how ticket comments are synchronized with Azure DevOps issue comments. To configure comments, click **Comment Sync**.
-
-See image.
-
-#### Sync Comments
-
-Enable **Sync Comments**to automatically push comments from the ticket's Comments tab to the corresponding Azure DevOps issue.
-
-See image.
-
-#### Trigger Comments
-
-Enable **Sync Trigger Comments**and set conditions to trigger a comment when specific fields are modified. Syncing trigger comments is useful when you want to be notified of important changes to tickets without updating the corresponding Azure DevOps issue. For example, you can configure a trigger to post a comment in Azure DevOps when the Ticket Severity changes from Medium to Critical.
-
-See image.
-
-To add a trigger condition:
-
-1. Select the field you want to monitor (e.g., **Severity**).
-2. Set the value change that should trigger the comment:
-  - **From**: Select the original value.
-  - **To**: Select the updated value.
-
-When the specified change occurs in the ticket, a comment is automatically created and added to the Azure DevOps issue. The following is an example of a trigger comment:
-
-```
-Linked UVM ticket updated:
-Ticket severity changed from: MEDIUM to: CRITICAL
-<URL to ticket>
-```
-
-[Image: Sync ticket comments to Azure DevOps issue comments]
-
-[Image: Enable ticket comments to push to Azure DevOps issue]
-
-[Image: Enable to trigger comments when fields are modified]
-
-[Image: Azure DevOps Mapping]
-
-The Azure DevOps outegration webhook enables automatic syncing of Azure DevOps issue updates (e.g., Status or SLA changes) to their corresponding tickets, reducing the need for manual changes. This step is required when configuring the Azure DevOps to Ticket mapping to keep issues and tickets in sync. To learn more, see [Configuring the Azure Outegration Webhook.](https://help.zscaler.com/uvm/configuring-azure-devops-outegration-webhook)
-
-See image.
-
-An Azure DevOps webhook is only needed to sync updates from Azure DevOps to the ticket. It is not required for the initial ticket dispatch or for syncing updates from the ticket to Azure DevOps.
-
-[Image: Sync update details]
-
-When the outegration setup is complete, you can begin dispatching SecOps tickets using the Create Azure DevOps Ticket button that appears in the Create Ticket menu within individual tickets, as well as in the Create Issue menu in the Tickets View. To learn more, see [Creating & Managing Third-Party Tickets](https://help.zscaler.com/uvm/creating-managing-third-party-tickets).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-azure-devops-outegration-webhook","lastmod":"2026-08-16T00:48Z","nid":"1532593"} -->
-## Configuring the Azure DevOps Outegration Webhook
-
-- Source: https://help.zscaler.com/uvm/configuring-azure-devops-outegration-webhook
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring the Azure DevOps Outegration Webhook
-- Last modified: 2026-08-16T00:48Z
-- Summary: How to configure the Azure DevOps outegration webhook for automatic syncing of tickets.
-
-The Azure DevOps outegration webhook enables automatic syncing of Azure DevOps ticket updates such as Status or SLA changes to their corresponding Zscaler SecOps tickets, reducing the need for manual changes. This step is required when configuring the Azure DevOps to SecOps ticket mapping to keep the tickets in the two systems in sync. To learn more, see [Configuring the Azure DevOps Outegration.](https://help.zscaler.com/uvm/configuring-azure-devops-outegration)
-
-See image.
-
-## Configuring the Azure DevOps Webhook
-
-To set up your Azure DevOps webhook:
-
-1. Log in to the [Azure Portal.](https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?redirect_uri=https%3A%2F%2Fportal.azure.com%2Fsignin%2Findex%2F&response_type=code%20id_token&scope=https%3A%2F%2Fmanagement.core.windows.net%2F%2Fuser_impersonation%20openid%20email%20profile&state=OpenIdConnect.AuthenticationProperties%3DZVjiwziwkqMm09ulCtjcFHak_lElmz1-GR3JLeWLxQsF7QjBNKvv9QvLEFH2HcEndSvxqwH8TYIz05Rs-KLkXn5DBfmJfiZ9aE2z3zu7Op006IlpU9ju4tkaKXkLjVtymohcjPOPwTCbV0AO-wSe_IcmX-SWqpR8VrT9TqiH-dKSpSt3Ors_jAkH4T7FhpT-_mDwOdyu6j1x8jas38xjKGG__EjqIp_1RCpWSEvyj4W2WsNVmo4WJHF201lUOCruzvvvkLQWVlJgCNeSPAED_sNLW0UgWO6h18vBbJAT1zaiGvOs98n5J279Fr2jEe3ubIBwpaPdljHfGmjY_3bAHUNZ1-9_Yj1mho1-kuG6Db6arWKhCzvWGeYfiM5_8dBI6io5UiU12LzaXKm8BnkFsfZ5TkLknok2_a0CCDsjB5Io_KV9PkOoCWUwmjg0Glsk-pQc9kTdIdhT_xZE4O4c4NLUlpHVyFfIDBjFOWENYUs&response_mode=form_post&nonce=638943031944613686.MDNjY2Q4MDUtMDU1OC00ZTdkLWI2NjAtMzRkNGEyOTgwMTRjNzU1ZGVkOGEtNzljYy00YWFiLWEwNWYtZWE2ZDQzMDA4MTNm&client_id=c44b4083-3bb0-49c1-b47d-974e53cbdf3c&site_id=501430&instance_aware=true&client-request-id=4632ec44-3590-4f2c-97ca-ccbf3b65c19a&x-client-SKU=ID_NET472&x-client-ver=8.3.0.0)
-2. Go to **Organization**>**Projects** and select a project. The project page appears. See image.
-3. Click **Project Settings** in the bottom-left corner. The **Project details**page appears. See image.
-4. In the left-side navigation, go to **General**> **Service Hooks**.
-5. Click **Create subscription**. The **Service**page appears.
-6. On the **Service**page, select **Web Hooks**.
-7. Click **Next**. The **Trigger**page appears.
-8. Select an event to trigger and configure filters. Select the options based on the work item that you are configuring the outegration for. See image.
-9. Click **Next**. The **Action**page appears.
-10. For **URL,**enter `https://webhook.avalor.io/integration/{avalor-account-id}/azure_DevOps`. See image.
-11. Click **Test**.
-12. Click **Finish**if the test is successful.
-
-After your webhook is set up, configured triggers for field updates in your Azure DevOps outegration mapping automatically sync changes made to Azure DevOps tickets with their corresponding SecOps tickets.
-
-[Image: Shows the details on sync changes made from Azure DevOps to Zscaler SecOps ticket]
-
-[Image: Shows the projects in the Azure DevOps portal]
-
-[Image: Select the event to trigger and configure the filters]
-
-[Image: Select and configure the action to perform on the Action page]
-
-[Image: Shows the project settings page in the Azure DevOps portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-bitsight-connector","lastmod":"2026-07-05T07:06Z","nid":"1541011"} -->
-## Configuring the Bitsight Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-bitsight-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Bitsight Connector
-- Last modified: 2026-07-05T07:06Z
-- Summary: How to configure the Bitsight connector, including setting up authentication and data retrieval filters and specifications.
-
-Bitsight helps organizations quantify their cyber risk, measure the impact of their security efforts, and benchmark their performance against peers.
-
-There are two Bitsight streams. Select those that are based on your Bitsight feature plan and use cases:
-
-- Bitsight Findings: Retrieves enriched observation data related to risk types that impact a company's rating, such as compromised systems, diligence, and user behavior. To learn more, refer to the [Bitsight documentation](https://help.bitsighttech.com/hc/en-us/articles/360022913734-GET-Finding-Details).
-- Bitsight Observations: Retrieves granular observation-level data, such as risk categories, compromised systems, or user behavior, similar to the forensic view in Bitsight reports. To learn more, refer to the [Bitsight documentation](https://help.bitsighttech.com/hc/en-us/articles/360016546433-GET-Detailed-Company-Observations).
-
-To learn more, see [Zscaler UVM and Bitsight Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-bitsight-deployment-guide).
-
-## Prerequisites
-
-The Bitsight source authentication configuration requires an API token. The token must be associated with a user account that has read access to the relevant Bitsight data you want to ingest. The Bitsight connector can also authenticate with a Company API token. You must be an admin or VRM admin user to generate Company API tokens. To learn more, refer to the [Bitsight documentation](https://help.bitsighttech.com/hc/en-us/articles/115014888388-API-Token-Management).
-
-To generate a Bitsight API token:
-
-1. In the Bitsight portal, go to **Settings**> **Account**.
-2. Scroll down to the **API Token**section, and click **Generate New Token**. The generated token inherits the access permissions associated with the user creating it. Ensure that the privileges of the user creating the token align with the streams being configured to enable successful data retrieval.
-3. Copy the generated token to be used in the connector setup process. Save the token securely as you cannot copy or view it later.
-
-## Configuring the Connector
-
-To create the Bitsight data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Bitsight data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Grades
-- Companies
-- Number of days to fetch
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Bitsight Authentication** window appears.
-2. In the **Bitsight Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Select the finding grades to include in the scope of the retrieved data (e.g., good, fair, warn, bad, neutral). By default, all grades are retrieved if none are specified.
-
-Enter the name of each company you want to retrieve data for. Leave this field empty to retrieve data from the parent company. Press `Enter` after each entry to add it to the list.
-
-Enter the number of days that you want to retrieve data for during each run. This value sets the lookback period (in days) from the current date. For example, enter `30` to fetch data from the past 30 days. If left empty, all available data is retrieved.
-
-This field is available in the Bitsight Observations stream.
-
-[Image: Bitsight connector tiles]
-
-[Image: Bitsight Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-black-duck-sca-connector","lastmod":"2026-07-31T07:06Z","nid":"1528221"} -->
-## Configuring the Black Duck SCA Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-black-duck-sca-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Black Duck SCA Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the Black Duck SCA connector, including setting up authentication and data retrieval filters and specifications.
-
-Black Duck helps security and development teams identify and mitigate open source-related risks across application portfolios.
-
-The Black Duck SCA connector retrieves discovered open-source component details (e.g., name, version, origin and identifier, and package URL), associated license information, and vulnerability findings with remediation metadata (e.g., CVE and BDSA IDs, descriptions, severity and scores, and published or updated timestamps).
-
-## Prerequisites
-
-To configure the Black Duck SCA connector, you need the source authentication configuration. The following parameters are required:
-
-- Token
-- URL
-
-## Configuring the Connector
-
-To create the Black Duck SCA data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Black Duck SCA data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Required Versions
-- Pull Fixes
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-You must be an admin user to generate an access token in the Black Duck portal.
-
-To generate a Black Duck access token:
-
-1. In the Black Duck portal, go to **Admin** > **User Management**.
-2. Create or edit the user you want to use for the API source.
-  - The user should have the **Global Code Scanner** role and be a member of the relevant project.
-  - In the project, the user should have the **Project Code Scanner** project role.
-3. Save the user.
-4. Log out of the Black Duck platform, and then log in to the Black Duck platform using the new or edited user.
-5. From the user menu on the top navigation bar, select **My Access Tokens**.
-6. Click **Create New Token**. The **Create Token**window appears.
-7. In the **Create Token** window: See image. The API token is displayed.
-  1. **Name**: Enter a name for the token.
-  2. **Description**: (Optional) Enter a description for the token.
-  3. **Scope**: Select an access option (**Read Access Only** is sufficient).
-  4. Click **Create**.
-8. Copy the generated token to be used in the connector setup process. Save the token securely as you cannot copy or view it later.
-
-Enter the Base URL of your Black Duck instance (e.g., `https://``<Your Black Duck Instance>``.blackduck.synopsys.com`).
-
-[Image: The Create Token page in the Black Duck platform]
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Black Duck Authentication** window appears.
-2. In the **Black Duck Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Specify the project versions for data retrieval. Press `Enter` after each entry to add it to the list. Data is fetched only for the versions listed using the `{version_link}/vulnerable-bom-components` endpoint. Projects without these versions are excluded from the scope of data collection.
-
-When no versions are specified, the connector retrieves data from the canonical version of each project, which is the default version defined in Black Duck.
-
-Select this checkbox to include vulnerability fixes in the scope of the ingested data. When selected, data on available fixes or remediation strategies for vulnerabilities found in the specified project versions is retrieved.
-
-[Image: Black Duck SCA tile]
-
-[Image: Black Duck Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-burp-suite-issues-connector","lastmod":"2026-07-05T07:06Z","nid":"1527731"} -->
-## Configuring the Burp Suite Issues Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-burp-suite-issues-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Burp Suite Issues Connector
-- Last modified: 2026-07-05T07:06Z
-- Summary: How to configure the Burp Suite Issues connector, including setting up authentication and data retrieval filters and specifications.
-
-Burp Suite is a web application security testing toolkit for proxying, scanning, and intrusion testing.
-
-The Burp Suite Issues connector retrieves Burp Suite sites, scans, and issues data.
-
-The Burp Suite Issues connector is in limited availability. To learn more, contact Zscaler Support.
-
-## Prerequisites
-
-To configure the Burp Suite Issues connector, you need the source authentication configuration. The following parameters are required:
-
-- API Key
-- URL
-
-## Configuring the Connector
-
-To create the Burp Suite Issues data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Burp Suite Issues data source, enter the authentication information in the source setup Retrieval section.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Burp Suite Authentication** window appears.
-2. In the **Burp Suite Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To generate a Burp Suite API key, you need to create an API user in Burp SuiteEnterprise Edition. The API key is automatically generated at the end of the user creation procedure. To create a Burp Suite API user, you must be a Burp Suite Enterprise Edition administrator.
-
-To create an API user:
-
-1. Log in to Burp Suite Enterprise Edition as an administrator.
-2. Click **Team** > **Add a new user**.
-3. Enter a name and username for the API user (e.g., `Zscaler API User`).
-4. Enter an email address. You can enter the email address of the admin user.
-5. From the **Choose a login type** drop-down menu, select **API key**.
-6. Assign the user to the following groups and roles: Make sure that the assigned groups have the necessary permissions for the user to make API calls.
-  - **Scan viewer****Role**: The API user must be a member of the Scan viewer group or a group that uses the Scan viewer role.
-  - The API user must be assigned an additional role (custom role or the **Sites maintainer**role) that includes the following permissions:
-    - **View sites**
-    - **View site details**
-7. Click **Save**.
-8. When prompted, click **Copy API key**. Save the API key securely as you cannot copy or view it later.
-
-The Burp Suite API URL is generated along with the API key when creating the API user. The expected format is `https://<Server IP>:<Port>`. For example, `https://20.65.782.40:8334/`.
-
-If you click **Copy API link**, remove the URL path after the port number.
-
-[Image: Burp Suite Issues tile]<
-
-[Image: Burp Suite Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-claroty-xdome-healthcare-connector","lastmod":"2026-06-29T07:06Z","nid":"1539976"} -->
-## Configuring the Claroty xDome for Healthcare Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-claroty-xdome-healthcare-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Claroty xDome for Healthcare Connector
-- Last modified: 2026-06-29T07:06Z
-- Summary: How to configure the Claroty xDome for Healthcare connector, including setting up authentication and data retrieval filters and specifications.
-
-Claroty xDome for Healthcare (formerly Medigate) is a modular, SaaS-powered industrial cybersecurity platform that provides real-time visibility, vulnerability management, and threat detection to protect healthcare organizations' medical devices, networks, and systems from cyber threats.
-
-There are two Claroty xDome for Healthcare streams. Select those that are based on your Claroty xDome for Healthcare feature plan and use cases:
-
-- **Claroty xDome Healthcare - Assets**: Retrieves device information, including network and device details, vulnerabilities, and risk scores, as well as visibility and security posture data such as last seen and scan times, end-of-life status, and authentication user lists.
-- **Claroty xDome Healthcare - Vulnerabilities:** Retrieves vulnerability data including severity scores, affected products and devices, exploitability data, and recommendations for remediation, as well as vulnerability status and assignment details.
-
-The Claroty xDome for Healthcare connector is in limited availability. To learn more, contact Zscaler Support.
-
-## Prerequisites
-
-The Claroty xDome for Healthcare source authentication configuration requires an API token. To retrieve a token for the Claroty xDome connector, you must first create an API user and then generate a token for that user. Creating an API user requires admin privileges. The API user must carry at least read permissions for the sites that you want the API to access.
-
-### Creating an API User
-
-To create an API user:
-
-1. Log in to the Claroty portal as an admin.
-2. In the top navigation bar, click **Settings**, then select **System Settings**.
-3. In the left-side navigation, click **User Management**. A list of the users in the account appears.
-4. Click**Add User**. See image. The **Create User**window appears.
-5. In the **Create User**window: See image.
-  1. **User Type**: Select **API User**.
-  2. **User Info**: Enter a username and title.
-  3. **Permissions**: Make sure to assign at least read permissions for the sites that you want the API to access.
-  4. Click **Create User**.
-
-You are redirected to the User Management page, where you can generate a token for the user you created.
-
-### Generating a Token
-
-To generate a token:
-
-1. Hover over the **Status** column, and click **Generate Token.** See image. The **Generate API token**window appears, displaying the API token.
-2. Copy the generated token. See image. Save the token securely as you cannot copy or view it later.
-
-## Configuring the Connector
-
-To create the Claroty xDome for Healthcare data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Claroty xDome for Healthcare data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- URL Region
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Claroty Authentication** window appears.
-2. In the **Claroty Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-From the drop-down menu, select the region of your Claroty xDome instance. This is determined by the geographic region where your Claroty xDome platform is hosted (e.g., US, Europe, Canada, or Australia).
-
-[Image: Add User on the User Management page]
-
-[Image: Create User window]
-
-[Image: Generate Token on the User Management page]
-
-[Image: Generate API token dialog]
-
-[Image: Claroty xDome connector tiles]
-
-[Image: Claroty xDome Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-code42-connector","lastmod":"2026-07-31T07:06Z","nid":"1527681"} -->
-## Configuring the Code42 Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-code42-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Code42 Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the Code42 connector, including setting up authentication and data retrieval filters and specifications.
-
-Code42 is a cloud-native data security platform that provides real-time visibility, detection, and response capabilities to help organizations protect sensitive data from insider threats and data leaks.
-
-The Code42 connector retrieves alerts from configured alert rules, including details on alert destinations and alert actors.
-
-## Prerequisites
-
-The Code42 source authentication configuration requires a client ID, client secret, and URL (i.e., a Code42 API client). To create API clients, you must be assigned the Customer Cloud Admin role. To learn more, refer to the [Mimecast documentation](https://mimecastsupport.zendesk.com/hc/en-us/articles/42665971063059-API-clients#h_01HTZPCPPSPC94S81VPJS71YHM).
-
-To create an API client:
-
-1. In the Code42 console, go to **Administration** > **Integrations** > **API Clients**.
-2. Click **Create new API client**. The **Create new API client** window appears.
-3. In the **Create new API client** window: See image. The generated client ID, client secret, and base URL are displayed.
-  1. **Client name**: Enter a name for the API credentials.
-  2. **Description:**(Optional) Enter a description.
-  3. **API Permissions**: For **Alerts**, select the **Read**checkbox.
-  4. Click**Save**.
-4. Copy the client ID, secret, and base URL to be used in the connector setup process. Save the secret securely as you cannot copy or view it later.
-5. Click**Done**.
-
-## Configuring the Connector
-
-To create the Code42 data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Code42 data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Days to fetch
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-[Image: The Create new API client window in the Code42 console]
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Code42 Authentication** window appears.
-2. In the **Code42 Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Enter the number of days that you want to retrieve data for during each run. This value sets the lookback period (in days) from the current date. For example, enter `30` to fetch data from the past 30 days.
-
-[Image: Code42 tile]
-
-[Image: Code42 Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-crowdstrike-connector","lastmod":"2026-08-18T01:47Z","nid":"1530822"} -->
-## Configuring the CrowdStrike Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-crowdstrike-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the CrowdStrike Connector
-- Last modified: 2026-08-18T01:47Z
-- Summary: How to configure the CrowdStrike connector, including setting up authentication and data retrieval filters and specifications.
-
-CrowdStrike is a cybersecurity platform that communicates and shares information with other security tools and platforms, enhancing threat detection and response capabilities.
-
-There are 5 CrowdStrike streams. Select those that are based on your CrowdStrike feature plan and use cases:
-
-- CrowdStrike Vulnerabilities: Retrieves vulnerabilities, which includes IDs, severity levels, affected systems, and descriptions to facilitate risk assessment across the environment.
-- CrowdStrike Managed Hosts: Retrieves devices managed by CrowdStrike (i.e., endpoints running the Falcon sensor).
-- CrowdStrike Environmental Assets: Retrieves assets in your environment, which includes those unsupported and unmanaged by CrowdStrike.
-- CrowdStrike Incidents: Retrieves security incidents, which includes incident IDs, timestamps, status, severity, descriptions, affected resources, and other details related to the incident's lifecycle and context.
-- CrowdStrike Alerts: Retrieves security alerts, which include activity IDs, timestamps, alert descriptions, affected resources, source account information, location, and severity.
-
-CrowdStrike Incidents and CrowdStrike Alerts data is used to enrich Vulnerabilities and Assets data.
-
-For the CrowdStrike CSPM connector, see [Configuring the CrowdStrike CSPM Connector](https://help.zscaler.com/uvm/configuring-crowdstrike-cspm-connectors). For the CrowdStrike Identity Protection connector, see [Configuring the CrowdStrike Identity Protection Connector](https://help.zscaler.com/uvm/configuring-crowdstrike-identity-protection-connectors).
-
-To learn more, see [Zscaler and CrowdStrike Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-crowdstrike-deployment-guide).
-
-## Prerequisites
-
-To configure the CrowdStrike connector, you need the source authentication configuration. The following parameters are required:
-
-- Client ID
-- Client Secret
-
-To create the API keys, you need to have a Falcon Administrator role. To learn more, see [Zscaler and CrowdStrike Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-crowdstrike-deployment-guide).
-
-## Configuring the Connector
-
-To create the CrowdStrike data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the CrowdStrike data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Assets Types
-- (Optional) CrowdStrike cloud region
-- Number of days to fetch
-- Product
-- (Optional) Split Finding by Apps
-- CVE Severity
-- (Optional) Fetch vulnerabilities from the past selected days
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **CrowdStrike Authentication** window appears.
-2. In the **CrowdStrike Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-The Assets Types drop-down menu allows you to select the asset types to include in the scope of the ingested data.
-
-- Hosts: A traditional computing device (e.g., desktop computer, laptop, or server).
-- IoT: Internet-connected devices that are not traditional computers (e.g., cameras or printers).
-
-By default, both Hosts and IoT devices are retrieved. If you only have Hosts, select Hosts to filter the results.
-
-This menu is available in the CrowdStrike Managed Hosts stream.
-
-The CrowdStrike cloud region drop-down menu allows you to specify your CrowdStrike cloud region and corresponding base URL. The available CrowdStrike cloud regions and their corresponding base URLs are listed in the following table. If left unselected, the default region is US1. `https://api.crowdstrike.com` also supports the US2 and EU1 regions.
-
-| **Region** | **Base URL** |
-| --- | --- |
-| US1 | `https://api.crowdstrike.com` |
-| US2 | `https://api.us-2.crowdstrike.com` |
-| EU1 | `https://api.eu-1.crowdstrike.com` |
-| USGOV1 | `https://api.laggar.gcw.crowdstrike.com` |
-| USGOV2 | `https://api.us-gov-2.crowdstrike.mil` |
-
-If you cannot see all the scopes outlined in the cloud region table when creating the API keys, you might not have access to the relevant CrowdStrike module. The available scopes are determined by the products your organization is subscribed to and the cloud region where your account is hosted. Only scopes corresponding to your subscribed products and cloud region are visible. This discrepancy suggests that the connector you are attempting to set up might not be compatible with your current CrowdStrike configuration.
-
-This menu is available in the CrowdStrike Managed Hosts stream.
-
-The Number of days to fetch field allows you to choose the number of days you want to retrieve on each run.
-
-This field is available in the CrowdStrike Incidents and CrowdStrike Alerts streams.
-
-The Product drop-down menu includes EPP, IDP, Mobile, XDR, Overwatch, and CWPP. The default is All Products.
-
-This menu is available in the CrowdStrike Alerts stream.
-
-The Split Finding by Apps checkbox allows you to separate records containing more than one app into individual entries.
-
-This checkbox is available in the CrowdStrike Vulnerabilities stream.
-
-The CVE Severity drop-down menu allows you to select the severity level of vulnerabilities to include in the scope of the ingested data.
-
-This menu is available in the CrowdStrike Vulnerabilities stream.
-
-The Fetch vulnerabilities from the past selected days field allows you to adjust the number of days for which you want to retrieve vulnerabilities on each run.
-
-This field is available in the CrowdStrike Vulnerabilities stream.
-
-[Image: The CrowdStrike - Incidents, CrowdStrike - Managed Hosts, CrowdStrike - Environment Assets, CrowdStrike Vulnerabilities, and CrowdStrike Alerts tiles]
-
-[Image: The CrowdStrike Authentication window displaying the Name, Client Id, and Client Secret fields in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-crowdstrike-cspm-connector","lastmod":"2026-07-05T07:06Z","nid":"1530835"} -->
-## Configuring the CrowdStrike CSPM Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-crowdstrike-cspm-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the CrowdStrike CSPM Connector
-- Last modified: 2026-07-05T07:06Z
-- Summary: How to configure the CrowdStrike CSPM connector, including setting up authentication and data retrieval filters and specifications.
-
-CrowdStrike is a cybersecurity platform that communicates and shares information with other security tools and platforms, enhancing threat detection and response capabilities. CrowdStrike cloud security posture management (CSPM) provides visibility into your cloud security and strengthens your compliance posture.
-
-There are two available CrowdStrike CSPM streams. Select those that are based on your CrowdStrike CSPM feature plan and use cases:
-
-- CrowdStrike CSPM Indicators of Misconfiguration (IOM): Flags suspicious or unauthorized usage patterns within monitored systems or networks.
-- CrowdStrike CSPM Indicators of Attack (IOA): Flags potential signs of active threats or malicious activities detected by CrowdStrike.
-
-For the CrowdStrike connector, see [Configuring the CrowdStrike Connector](https://help.zscaler.com/uvm/configuring-crowdstrike-connectors). For the CrowdStrike Identity Protection connector, see [Configuring the CrowdStrike Identity Protection Connector](https://help.zscaler.com/uvm/configuring-crowdstrike-identity-protection-connectors).
-
-To learn more, see [Zscaler and CrowdStrike Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-crowdstrike-deployment-guide).
-
-## Prerequisites
-
-To configure the CrowdStrike CSPM connector, you need the source authentication configuration. To create the client ID and client secret, you need to have a Falcon Administrator role. The following parameters are required:
-
-- Client ID and Client Secret
-
-To generate the CrowdStrike client ID and secret key:
-
-1. Log in to the CrowdStrike console.
-2. Select the **Menu** icon from the top-left navigation.
-3. Go to **Support and resources** > **API clients and keys**.
-4. On the **OAuth2 API clients** page, click **Create API client**.
-5. In the **Create API client** window: See image.
-  - **Client Name**: Enter a name.
-  - **Description**: Enter a description.
-  - In the **Scope** table, select the **Read** checkbox for **CSPM Registration**.
-6. Click **Create**.
-7. Save the client ID and client secret securely. The client secret is unavailable after you close the window.
-
-## Configuring the Connector
-
-To create the CrowdStrike CSPM data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the CrowdStrike CSPM data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Cloud Provider
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **CrowdStrike Authentication** window appears.
-2. In the **CrowdStrike Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Set the Cloud Provider drop-down menu filters and specifications. Select the cloud provider (i.e., AWS, Azure, or GCP) that you configured CrowdStrike CSPM to scan and monitor for security posture.
-
-[Image: The CrowdStrike CSPM - IOM and CrowdStrike CSPM - IOA tiles]
-
-[Image: The CrowdStrike Authentication window displaying the Name, Client Id, and Client Secret fields in the SecOps platform]
-
-[Image: The Add new API client window in the CrowdStrike platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-crowdstrike-identity-protection-connector","lastmod":"2026-08-18T01:49Z","nid":"1530837"} -->
-## Configuring the CrowdStrike Identity Protection Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-crowdstrike-identity-protection-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the CrowdStrike Identity Protection Connector
-- Last modified: 2026-08-18T01:49Z
-- Summary: How to configure the CrowdStrike Identity Protection connector, including setting up authentication and data retrieval filters and specifications.
-
-CrowdStrike is a cybersecurity platform that communicates and shares information with other security tools and platforms, enhancing threat detection and response capabilities. CrowdStrike Identity Protection provides identity threat detection and response (ITDR) and endpoint security.
-
-There are two CrowdStrike Identity Protection streams. Select those that are based on your CrowdStrike Identity Protection feature plan and use cases:
-
-- CrowdStrike Identity Protection Security Assessment: Retrieves security risk details, including factors, likelihood, severity, recommendations, and overall assessment scores for risk evaluation.
-- CrowdStrike Identity Protection Domain Users: Retrieves user data, including display names, risk scores, admin status, and archival status for identity protection insights.
-
-For the CrowdStrike connector, see [Configuring the CrowdStrike Connector](https://help.zscaler.com/uvm/configuring-crowdstrike-connectors). For the CrowdStrike CSPM connector, see [Configuring the CrowdStrike CSPM Connector](https://help.zscaler.com/uvm/configuring-crowdstrike-cspm-connectors).
-
-To learn more, see [Zscaler and CrowdStrike Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-crowdstrike-deployment-guide).
-
-## Prerequisites
-
-To configure the CrowdStrike Identity Protection connector, you need the source authentication configuration. To create the client ID and client secret, you need to have a Falcon Administrator role. The following parameters are required:
-
-- Client ID and Client Secret
-
-To generate the CrowdStrike client ID and secret key:
-
-1. Log in to the CrowdStrike console.
-2. Go to **Menu** > **Support and Resources** > **API clients and keys**.
-3. On the **API clients and keys** page, on the **OAuth2 API clients** tab, click **Create API client**.
-4. In the **Create API client** window: See image.
-  - **Client Name**: Enter a name.
-  - **Description**: Enter a description.
-  - In the **Scope** table, set the following permissions:
-    - **Identity Protection Assessment**: Select the **Read** checkbox.
-    - **Identity Protection GraphQL**: Select the **Write** checkbox.
-    - **Identity Protection Entities**: Select the **Read** checkbox. This is for domain users.
-5. Click **Create**.
-6. Save the client ID and client secret securely. The client secret is unavailable after you close the window.
-
-## Configuring the Connector
-
-To create the CrowdStrike Identity Protection data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the CrowdStrike Identity Protection data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Fetch Only Active Directory Domains
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **CrowdStrike Authentication** window appears.
-2. In the **CrowdStrike Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Set the Fetch Only Active Directory Domains checkbox filters and specifications.
-
-This checkbox is available in the CrowdStrike Identity Protection Security Assessment stream.
-
-[Image: The CrowdStrike Identity Protection - Security Assessment and CrowdStrike Identity Protection - Domain Users tiles]
-
-[Image: The CrowdStrike Authentication window displaying the Name, Client Id, and Client Secret fields in the SecOps platform]
-
-[Image: The Create API client window accessed from the API clients and keys page in the CrowdStrike console]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-cycognito-connector","lastmod":"2026-07-05T07:06Z","nid":"1527666"} -->
-## Configuring the CyCognito Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-cycognito-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the CyCognito Connector
-- Last modified: 2026-07-05T07:06Z
-- Summary: How to configure the CyCognito connector, including setting up authentication and data retrieval filters and specifications.
-
-CyCognito is an exposure management platform that reduces risk by discovering, testing, and prioritizing security issues.
-
-There are two CyCognito streams. Select those that are based on your CyCognito feature plan and use cases:
-
-- CyCognito Issues: Retrieves a detailed and actionable overview of security issues across your enterprise's digital assets.
-- CyCognito Assets: Retrieves a comprehensive view of your enterprise's digital assets.
-
-The CyCognito connector is in limited availability. To learn more, contact Zscaler Support.
-
-## Prerequisites
-
-To configure the CyCognito connector, you need the source authentication configuration. The following parameters are required:
-
-- API Key
-- URL
-
-## Configuring the Connector
-
-To create the CyCognito data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the CyCognito data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Assets Type
-- Asset Status (Optional)
-- Issues Status (Optional)
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-You must be an admin or anIT user to create a CyCognito API key.
-
-To create an API key:
-
-1. In the CyCognito portal, go to **Workflow & Integration**> **API Key Management**. See image.
-2. Click the **Add API key**icon. See image. The **Generate new API key**window appears.
-3. In the **Generate new API key**window: See image.
-  1. **Key name**: Enter name for the API key.
-  2. **Key access**: Select **Read only.**
-  3. **Set expiration**: (Optional) Enable and set an expiration date for the API key. If an expiration date is set on the API key, make sure to refresh the key when it expires to ensure continuous connectivity.
-  4. Click **Create**.
-4. Copy the generated API key. Save the API key securely as you cannot copy or view it later.
-
-The base URL of your CyCognito instance prefixed with `api`.
-
-Examples include:
-
-- `https://api.cycognito.com`
-- `https://api.platform.cycognito.com`
-- `https://api.us-platform.cycognito.com`
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **CyCognito Authentication** window appears.
-2. In the **CyCognito Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Select the type of assets that you want to include in the scope of the ingested data. Asset types include IP addresses, domains, certificates, web applications, and IP address ranges.
-
-This filter is available in the CyCognito Assets stream.
-
-Select the asset statuses you want to include in the scope of the ingested data. If left empty, the connector defaults to retrieving only assets with a new status. Available statuses are:
-
-- New: Recently discovered by CyCognito and not yet seen in a previous scan.
-- Changed: The asset has been modified, or its properties have changed since the last scan.
-- Normal: The asset is known, active, and unchanged since the last scan.
-- Removed: The asset is no longer detected on your attack surface (inactive or decommissioned).
-
-This filter is available in the CyCognito Assets stream.
-
-Select the issue statuses that you want to include in the scope of the ingested data. If left empty, the connector defaults to retrieving only issues with a new status. Available statuses are New, Normal, Issue-Removed, Asset-Removed, and Asset-Not-Alive.
-
-This drop-down menu is available in the CyCognito Issues stream.
-
-**[Image: API Key Management option in the CyCognito portal]**
-
-[Image: API Key Management page]
-
-**[Image: Generate new API key window]**
-
-[Image: CyCognito connector tiles]
-
-[Image: CyCognito Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-cyera-connector","lastmod":"2026-07-03T07:06Z","nid":"1541015"} -->
-## Configuring the Cyera Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-cyera-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Cyera Connector
-- Last modified: 2026-07-03T07:06Z
-- Summary: How to configure the Cyera connector, including setting up authentication and data retrieval filters and specifications.
-
-Cyera is a Data Security Posture Management (DSPM) tool that uses native APIs to discover, classify, and secure sensitive data across IaaS, PaaS, SaaS, and on-premises environments.
-
-There are two Cyera streams. Select those that are based on your Cyera feature plan and use cases:
-
-- Cyera Assets: Retrieves metadata and security details for assets and data stores, including sensitivity levels, ownership, and security measures.
-- Cyera Issues: Retrieves security and compliance issues related to data misconfigurations and vulnerabilities across assets. It includes risk levels, remediation advice, and issue statuses.
-
-## Prerequisites
-
-The Cyera source authentication configuration requires a client ID and client secret. To configure this integration, you must have:
-
-- A Cyera Admin role.
-- An active Cyera DSPM license.
-
-To generate a client ID and client secret:
-
-1. Log in to the Cyera portal.
-2. In the left-side navigation, click **Integrations**.
-3. Select **Zscaler**to view the integration details.
-4. In the **API Token Generator**section, review the prepopulated **Token Description**.
-5. From the **Token Expiration**drop-down menu, select a duration (e.g., **1 day**, **7 days**, **30 days**, **90 days**, or **365 days**). Make sure to refresh the token when it expires to ensure continuous connectivity.
-6. Click **Generate Token**.
-7. Copy the generated client ID and client secret, or click **Download CSV**to download both values. Save the client ID and client secret securely as you cannot copy or view them later.
-
-## Configuring the Connector
-
-To create the Cyera data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Cyera data source, select an authentication in the source setup Retrieval section.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Cyera Authentication** window appears.
-2. In the **Cyera Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-[Image: Cyera connector tiles]
-
-[Image: Cyera Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-datto-connector","lastmod":"2026-07-03T07:06Z","nid":"1538697"} -->
-## Configuring the Datto Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-datto-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Datto Connector
-- Last modified: 2026-07-03T07:06Z
-- Summary: How to configure the Datto connector, including setting up authentication and data retrieval filters and specifications.
-
-Datto is a secure cloud-based Remote Monitoring and Management (RMM) platform that monitors devices such as servers, VMs, ESXi, PCs, laptops, and network devices in real time, alerting on issues and flagging potential problems.
-
-There are two Datto streams. Select those that are based on your Datto feature plan and use cases:
-
-- Datto Alerts: Retrieves a list of open alerts in your Datto account, including alert ID, alert type, severity, affected device and site, timestamp, and muted status, with an option to include muted open alerts.
-- Datto Devices: Retrieves an inventory of devices in your Datto account, including device ID, hostname, site, device type, online or offline status, operating system details, IP address, and last check-in time.
-
-The Datto connector is in limited availability. To learn more, contact Zscaler Support.
-
-## Prerequisites
-
-The Datto source authentication configuration requires an API key and an API secret. Before you begin configuration, make sure you have met the following prerequisites:
-
-- You are an administrator, or you have permissions to access Setup and manage Global Settings and Users.
-- API access is enabled for the Datto RMM account.
-
-### Enabling API Access
-
-To enable API access:
-
-1. In the Datto platform, go to **Setup**> **Global Settings**> **Access Control**.
-2. Select **Enable API Access**. See image.
-
-### Creating an API Key and Secret
-
-To create an API token for a specific user:
-
-1. In the Datto platform, go to **Setup** > **Users**.
-2. Select the user you want the generated API key and API secret to be associated with.
-3. Click **Generate API Keys**. The **API key** and **API Secret Key** are displayed.
-4. Copy the generated API key and API secret to be used in the connector setup process. See image. Save the secret securely as you cannot copy or view it later.
-5. Click **Save User**.
-
-To learn more, refer to the [Datto documentation](https://rmm.datto.com/help/en/Content/2SETUP/APIv2.htm).
-
-## Configuring the Connector
-
-To create the Datto data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Datto data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Include Muted Alerts (Optional)
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Datto Authentication** window appears.
-2. In the **Datto Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-By default, only unmuted open alerts are retrieved. Select this checkbox to include muted open alerts in the data retrieved.
-
-This filter is available in the Datto Devices stream.
-
-[Image: Selecting the Enable API access checkbox on the Access Control page of the Datto plaform]
-
-[Image: Copying the Datto API key and API secret]
-
-[Image: Datto connector tiles]
-
-[Image: Datto Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-digital-shadows-connector","lastmod":"2026-07-31T07:06Z","nid":"1528181"} -->
-## Configuring the Digital Shadows Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-digital-shadows-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Digital Shadows Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the Digital Shadows connector, including setting up authentication and data retrieval filters and specifications.
-
-Digital Shadows SearchLight is a digital risk protection platform that monitors criminal forums, chat platforms, and code-sharing sites across the open, deep, and dark web. It aims to secure an organization's business and reputation by identifying and mitigating threats related to cybersecurity, data exposure, and brand risks.
-
-There are two Digital Shadows streams. Select those that are based on your Digital Shadows feature plan and use cases:
-
-- Digital Shadows: Retrieves triage item events, triage item details (e.g., title, severity, status, and source identifiers), and the associated alert and or incident records with their key metadata and descriptions.
-- Digital Shadows Assets: Retrieves asset events and detailed asset records for assets such as domains and IP addresses, including asset type, value, status, created and updated timestamps, and archive state.
-
-## Prerequisites
-
-To configure the Digital Shadows connector, you need the source authentication configuration. The following parameters are required:
-
-- API Key and API Secret
-- Account ID
-
-## Configuring the Connector
-
-To create the Digital Shadows data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Digital Shadows data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Days to Fetch
-- Finding Type
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To enable and retrieve your API credentials and Account ID, contact your Digital Shadows representative. You need a user with the Managing of API Accounts permission to be granted an API key.
-
-When API access is enabled, go to Key words > Account > SearchLight Account ID to find your account ID on the API documentation page.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Digital Shadows Authentication** window appears.
-2. In the **Digital Shadows Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Enter the number of days that you want the connector to retrieve data for during each run. For example, enter `7` to fetch data from the past 7 days. By default, the connector retrieves data from the last 30 days. Selecting a larger date range can lead to longer processing times or potential timeouts.
-
-Select the finding types that you want the connector to retrieve during each run (Alerts, Incidents, or both). By default, the connector retrieves Alerts.
-
-This field is available in the Digital Shadows stream.
-
-[Image: Digital Shadow connector tiles]
-
-[Image: Digital Shadow Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
 <!-- ZS-ARTICLE {"url":"/uvm/configuring-discovery-settings","lastmod":"2026-05-22T07:06Z","nid":"1538686"} -->
 ## Configuring Discovery Settings
 
@@ -5367,1326 +5824,117 @@ After scanning is completed, you can view the ingested assets on the [Assets](ht
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-dragos-connector","lastmod":"2026-03-31T07:06Z","nid":"1535061"} -->
-## Configuring the Dragos Connector
+<!-- ZS-ARTICLE {"url":"/uvm/configuring-exception-settings","lastmod":"2026-11-25T06:51Z","nid":"1527626"} -->
+## Configuring Exception Settings
 
-- Source: https://help.zscaler.com/uvm/configuring-dragos-connector
+- Source: https://help.zscaler.com/uvm/configuring-exception-settings
 - Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Dragos Connector
-- Last modified: 2026-03-31T07:06Z
-- Summary: How to configure the Dragos connector, including setting up authentication and data retrieval filters and specifications.
+- Path: Unified Vulnerability Management (UVM) Help > Settings for UVM > Configuring Exception Settings
+- Last modified: 2026-11-25T06:51Z
+- Summary: How to manage exception settings in Unified Vulnerability Management (UVM).
 
-The Dragos connector is in limited availability. To learn more, contact Zscaler Support.
+You can set up and manage exception requests in Unified Vulnerability Management (UVM). Users with access to exception settings can enable and customize the exception request process in the account. To learn more about exceptions, see [Understanding Exceptions Requests](https://help.zscaler.com/uvm/understanding-exception-requests).
 
-Dragos specializes in cybersecurity for Industrial Control Systems (ICS) and Operational Technology (OT), providing advanced threat detection, vulnerability management, and incident response solutions to protect critical infrastructure sectors.
+For access to exceptions settings, your assigned role must include the Read and Edit permissions under the Vulnerabilities App > Exception Settings resource. To learn more, see [Creating Custom Roles](https://help.zscaler.com/unified/creating-custom-roles) and [Managing User Roles](https://help.zscaler.com/unified/managing-user-roles). To learn more about assigning exception reviewers, see [Reviewing Exception Requests](https://help.zscaler.com/uvm/reviewing-exception-requests).
 
-There are two Dragos streams. Select those that are based on your Dragos feature plan and use cases:
+To set up exception requests, complete the following steps:
 
-- Dragos Assets: Retrieves asset information from the Dragos API, including asset metadata such as ID, name, type, criticality, Purdue level, firmware, OS details, and site information.
-- Dragos Vulnerabilities: Retrieves vulnerability data associated with OT assets, including CVEs, CVSS scores, severity levels, mitigations, remediations, operating systems, and impacted software packages. Each vulnerability record is linked with its associated assets for easy mapping.
+- Configuring the Exception Request
+- Assigning Reviewers
+- Configuring Email Notifications
 
-## Prerequisites
-
-To configure the Dragos connector, you need the source authentication configuration. Choose one of the following authentication types and retrieve the required parameters for it:
-
-- API Key API Secret URL
-- URL Username Password
-
-## Configuring the Connector
-
-To create the Dragos data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Dragos data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Severity (Optional)
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-Use this authentication type to connect using an API key.
-
-The following parameters are required:
-
-- API Key and API Secret
-- URL
-
-Use this authentication type to connect using a Dragos username and password.
-
-The following parameters are required:
-
-- Username and Password
-- URL
-
-You must be an admin user to generate API keys in the Dragos portal.
-
-To generate an API key and API secret:
-
-1. In the Dragos portal, go to **Admin**> **Users**.
-2. Select the user you want the generated API key and API secret to be associated with. The selected user must have the **asset:read** and **vulnerability:read** permissions to ensure access to the Dragos data you want to ingest.
-3. Select the **Authentication**tab.
-4. Under the **API Keys**section, click **Add New API Key**. The **Generate New API Key** section appears.
-5. In the **Generate New API Key** section: See image. A dialog window appears and displays the generated API key (i.e., the API key ID) and the API secret.
-  1. Enter a name for the API key.
-  2. Click **Generate Key**.
-6. Copy the generated API key and API secret to be used in the connector setup process. Save the secret securely as you cannot copy or view it later.
-
-The base URL for accessing your Dragos instance (e.g., `https://``<Your Dragos Instance>``.dragos.cloud.com`).
-
-The username and password associated with a Dragos user with the **asset:read**and **vulnerability:read**permissions to ensure access to the Dragos data you want to ingest.
-
-The base URL for accessing your Dragos instance (e.g., `https://``<Your Dragos Instance>``.dragos.cloud.com`).
-
-[Image: Dragos Generate New API Key window]
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Dragos Authentication** window appears.
-2. In the **Dragos Authentication** window, select an authentication type and enter the information from the Prerequisites section.
-  - API Key API Secret URL See image.
-  - URL Username Password See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-By default, the connector retrieves vulnerabilities of all severity levels. Use the Severity drop-down menu to specify which levels to include in the scope of the ingested data (e.g., Critical, High, Medium).
-
-This drop-down menu is available in the Vulnerabilities stream.
-
-[Image: Dragos connector tiles]
-
-[Image: Dragos Authentication window with API Key API Secret URL Authentication Type]
-
-[Image: Dragos Authentication window with URL Username Password Authentication Type]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-endor-labs-connector","lastmod":"2026-03-06T06:06Z","nid":"1534051"} -->
-## Configuring the Endor Labs Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-endor-labs-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Endor Labs Connector
-- Last modified: 2026-03-06T06:06Z
-- Summary: How to configure the Endor Labs connector, including setting up authentication and data retrieval filters and specifications.
-
-The Endor Labs connector is in limited availability. To learn more, contact Zscaler Support.
-
-Endor Labs provides solutions for managing software security challenges in open-source and AI-generated code, and offers tools to identify and resolve vulnerabilities effectively.
-
-There are 5 Endor Labs streams. Select those that are based on your Endor Labs feature plan and use cases:
-
-- Endor Labs - Containers: Retrieves container-related findings, including vulnerabilities in container images, dependency metadata, namespace details, and associated project information.
-- Endor Labs - SAST: Retrieves Static Application Security Testing (SAST) findings, including unique IDs, impacted code components, vulnerability metadata, and namespace associations.
-- Endor Labs - SCA Findings: Retrieves Software Composition Analysis (SCA) findings, including vulnerable dependencies, their associated projects, and metadata for impacted components.
-- Endor Labs - Secrets: Retrieves findings related to exposed secrets, including unique IDs, secret types (e.g., API keys, tokens), metadata for impacted resources, and associated project details.
-- Endor Labs - Vulnerabilities: Retrieves all vulnerability types, and includes detailed metadata like unique IDs, updated timestamps, severity levels, impacted components, and remediation suggestions.
-
-The Query API is used for the Containers, SAST, SCA Findings, and Secrets streams, as it is optimized for handling large data volumes and supports namespace traversal, allowing data retrieval from parent namespaces and their child namespaces in a single operation. In contrast, the REST API is used for the Vulnerabilities stream which is optimal for smaller datasets that don't require namespace traversal, making it suitable for direct and efficient retrieval of vulnerability information.
-
-## Prerequisites
-
-The source authentication configuration requires the API key and API secret parameters.
-
-To generate the Endor Labs API key and API secret from the Endor Labs portal:
-
-1. In the left-side navigation, go to **Access Control**.
-2. Select **API Keys**.
-3. Click **Generate API Key**. By default, API keys are scoped to the current namespace and its child namespaces. You can modify this scope after creation if needed. To learn more, refer to the [Endor Labs documentation](https://docs.endorlabs.com/administration/api-keys/).
-4. Enter the following details:
-  1. **Name**: Enter a name for the API key, identifying its purpose or user.
-  2. **Permission Level**: Select the **Read-only**role or higher. The Read-only role grants view access, without the permissions to modify or create resources. To learn more, refer to the [Endor Labs documentation](https://docs.endorlabs.com/administration/access-endorlabs/authorization-roles/). The API key and API secret must carry the Read-only role or higher.
-5. Select an expiration date for the API key, ranging from 30 to 90 days.
-6. Click **Generate API Key**.
-7. Click **Copy API Key & Secret**. Save the API key and API secret. They are not available again after you leave this page.
-
-You can also generate the API key and API secret through an API. If you don't have permissions to create API credentials, contact your Endor Labs admin. To learn more, refer to the [Endor Labs documentation](https://docs.endorlabs.com/administration/api-keys/).
-
-## Configuring the Connector
-
-To create the Endor Labs data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Endor Labs data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Namespace field
-- Use Zscaler namespace traversal checkbox
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Endor Labs Authentication** window appears.
-2. In the **Endor Labs Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Enter the Endor Labs parent namespaces (e.g., `acme`) or the specific child namespaces (e.g., `acme.dev.app`) to retrieve findings from. You can enter multiple namespaces, separated by commas.
-
-The Use Zscaler namespace traversal checkbox controls whether Zscaler retrieves data from child namespaces of the specified namespaces during data retrieval.
-
-- When selected, data is retrieved from the specified namespaces and all their child namespaces.
-- When unselected, data is only retrieved from the specified namespaces, excluding their child namespaces.
-
-To retrieve data from your tenant namespace and all its child namespaces, specify the tenant namespace in the **Namespace**field and select the **Use Zscaler namespace traversal**checkbox.
-
-This checkbox is available in the following streams:
-
-- Endor Labs - Containers
-- Endor Labs - SAST
-- Endor Labs - SCA Findings
-- Endor Labs - Secrets
-
-[Image: Endor Labs connector tiles]
-
-[Image: Endor Labs Authentication Window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-flexera-assets-connector","lastmod":"2026-07-31T07:06Z","nid":"1528196"} -->
-## Configuring the Flexera Assets Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-flexera-assets-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Flexera Assets Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the Flexera Assets connector, including setting up authentication and data retrieval filters and specifications.
-
-Flexera allows enterprises to gain visibility and control of IT assets, which reduces ongoing software costs and maintains continuous license compliance.
-
-The Flexera Assets connector retrieves detailed hardware, lifecycle, and ownership information for each asset in your organization, including unique identifiers (e.g., asset ID, computer ID, and asset tags) and specific hardware details (e.g., manufacturer, model number, and serial number).
-
-## Prerequisites
-
-The Flexera Assets source authentication configuration requires an API token.
-
-To generate a Flexera token:
-
-1. Log in to one of the following URLs based on the server location of your account:
-  - **North American**: Log in to `app.flexera.com`.
-  - **Europe (EU)**: Log in to `app.flexera.eu`.
-  - **APAC**: Log in to `app.flexera.au`.
-2. From the top right of the page, click the **Profile**menu.
-3. Select **User Settings**. See image.
-4. From the left-side navigation, click **API Credentials**, then click **Create API Refresh Token**. See image. The **New API Refresh Token**window appears, displaying the generated refresh token.
-5. Click **Copy** to copy the refresh token. See image. Save the refresh token securely as you cannot copy or view it later.
-
-## Configuring the Connector
-
-To create the Flexera Assets data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Flexera Assets data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Zone
-- Organization ID
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Flexera Authentication** window appears.
-2. In the **Flexera Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Select one of the three available zones (i.e., US, EU, or APAC) from the drop-down menu according to the zone in which your user and tenant are provisioned. To learn more, refer to the [Flexera documentation](https://developer.flexera.com/#organization-ids).
-
-Enter the unique ID assigned to your Flexera organization.
-
-To retrieve your organization ID:
-
-1. Log in to the Flexera platform based on your server location.
-2. Identify and copy the numeric identifier found at the end of the URL. For example, an organization in the NAM zone follows the format `https://app.flexera.com/orgs/<org ID>/`. So if your URL is [`https://app.flexera.com/orgs/30408/`](https://app.flexera.com/orgs/30408/), then the organization ID is 30408.
+After customizing the settings, select **Enable to allow exception request submissions for UVM tickets**at the top of the page to activate the **Request Exception**button in the UVM ticket drawers.
 
 See image.
 
-[Image: Selecting User Settings in the Flexera platform]
-
-[Image: Selecting API Credentials > Create API Refresh Token in the Flexera platform]
-
-[Image: Copying the refresh token on the New API Refresh Token page of the Flexera platform]
-
-**[Image: The organization ID found in the URL of the Flexera platform]**
-
-[Image: Flexera Assets connector tile]
-
-[Image: Flexera Assets Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-freshservice-connector","lastmod":"2026-07-31T07:06Z","nid":"1528286"} -->
-## Configuring the Freshservice Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-freshservice-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Freshservice Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the Freshservice connector, including setting up authentication and data retrieval filters and specifications.
-
-Freshservice is a cloud-based IT service management (ITSM) and enterprise service management (ESM) solution designed to help organizations modernize their IT operations and employee service delivery.
-
-The Freshservice connector retrieves ticket ID, details about the individual or team requesting the service, status of the ticket (i.e., open, closed, in progress), priority, assignee, and any other relevant metadata associated with the service request such as tags, labels, or custom fields.
-
-## Prerequisites
-
-The Freshservice source authentication configuration requires an API key.
-
-To generate a Freshservice API key:
-
-1. Log in to your Freshservice Support Portal as an administrator.
-2. In the top-right corner of the page, click the **Profile**menu and select **Profile settings**.
-3. Copyyour API key.
-
-See image.
-
-To learn more, refer to the [Freshservice documentation](https://support.freshservice.com/support/solutions/articles/50000000306-where-do-i-find-my-api-key-).
-
-## Configuring the Connector
-
-To create the Freshservice data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Freshservice data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Domain Name
-- Start Date
-- Query Parameters (Optional)
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Freshservice Authentication** window appears.
-2. In the **Freshservice Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Enter your Freshservice domain name (e.g., `yourdomain.freshservice.com`). You can find this in your Freshservice URL when you are logged in to your Freshservice account. Ensure that you include the `.freshservice.com` suffix, but exclude the `https://` prefix and any trailing slashes.
-
-Enter the timestamp in `YYYY-MM-DDTHH:MM:SSZ` format for when the connector should begin ingesting data. Any data created or updated before this timestamp is not ingested.
-
-The query parameters field allows you to apply granular filters to the data retrieved from Freshservice. Enter a comma-separated list of key-value pairs in the format `param1=val1,param2=val2` (e.g., `type=Service Request,include=stats`) to refine the data ingestion scope based on specific attributes or metadata.
-
-[Image: Freshservice Your API Key]
-
-[Image: Freshservice connector tile]
-
-[Image: Freshservice Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-freshservice-outegration","lastmod":"2026-08-16T00:49Z","nid":"1528076"} -->
-## Configuring the Freshservice Outegration
-
-- Source: https://help.zscaler.com/uvm/configuring-freshservice-outegration
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring the Freshservice Outegration
-- Last modified: 2026-08-16T00:49Z
-- Summary: How to configure the Freshservice outegration for disptaching SecOps tickets to the Freshservice work management system.
-
-The Freshservice outegration is used to dispatch tickets from Zscaler Security Operations (SecOps) platform applications (e.g., UVM) to your Freshservice tickets, creating a Freshservice ticket that can then be tracked, assigned, and managed by your remediation teams working with Freshservice.
-
-This article is a step-by-step guide to setting up the Freshservice work management outegration. The process involves setting up authentication, outegration visibility in the platform, outegration mapping, and when relevant, configuring a Freshservice webhook to enable bidirectional synchronization.
-
-## Prerequisites
-
-Retrieve the required authentication parameters and enter them in the corresponding fields during the Connect step of the outegration setup wizard.
-
-- API Key
-- Domain
-
-## Configuring the Freshservice Outegration
-
-To configure the Freshservice outegration, complete the following steps:
-
-- Step 1: Authenticate the Freshservice Connection (Connect)
-- Step 2: Configure the Outegration Visibility and Behavior (Settings)
-- Step 3: Map the Outegration Fields (Mapping)
-- (Optional) Step 4: Configure the Freshservice Webhook
-
-To authenticate the Freshservice outegration, you need to provide a Freshservice API key.
-
-To retrieve the Freshservice API key:
-
-1. In the Freshservice portal, click the **Profile**menu on the top right of the page.
-2. Click **Profile settings**. See image.
-3. Copy the API key that appears under the **Delegate Approvals**section. See image.
-
-[Image: Freshservice Profile Settings]
-
-[Image: API key in the Freshservice portal]
-
-Make sure you have the domain of your Freshservice tenant (e.g., `acme.Freshservice.com`).
-
-The first step in setting up your Freshservice outegration is to authenticate using valid credentials to establish a secure connection with your Freshservice instance. With the required parameters retrieved in the prerequisites, you can begin the Freshservice outegration setup in the SecOps platform.
-
-To create the outegration:
-
-1. In the SecOps platform, go to **Configure** > **Outegrations**. See image.
-2. Click **Create**, then select **Freshservice**. The **Connect** step appears. See image.
-3. In the **Details** section:
-  1. **Display Name**: Enter a name for the outegration.
-  2. **Active**: Enable to activate the Freshservice outegration.
-  3. **Domain**: Enter the domain of your Freshservice tenant.
-  4. **Authentication**: Select an existing authentication, or click **Create New** to set up a new authentication, and enter the required parameters you retrieved earlier into the corresponding fields. To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications).
-4. Click **Test** in the bottom-right corner of the screen to verify the connection. Invalid credentials trigger error messages to assist with troubleshooting connectivity issues.
-5. After the test passes, click **Next**to advance to the **Settings**step.
-
-[Image: The Outegrations page in the Zscaler SecOps platform]
-
-[Image: Edit Freshservice Outegration page]
-
-In the Settings step of the outegration setup wizard, configure your Freshservice outegration's visibility and behavior within the relevant application in the SecOps platform (e.g., UVM, AEM). In this step, you'll set the SecOps entity that triggers the Freshservice ticket dispatch (e.g., ticket, violation ticket) and when the Create Freshservice Ticket button should appear in the application. The Create Freshservice Ticket button allows end users with access to SecOps tickets to dispatch these tickets to Freshservice directly from the SecOps ticket drawer or from the SecOps tickets page.
-
-To configure the outegration's visibility and behavior:
-
-1. In the **Advanced Settings** section, for **Create Freshservice item from**, select the entity that you want to configure the outegration for. This selection affects the view you'll configure in the <Entity> **View**step (e.g., selecting Ticket displays the Tickets View setting). Other entity types might be visible depending on the apps enabled in your account. See image.
-  - **UVM**: Select **Ticket**.
-  - **AEM**: Select **Violation Ticket**.
-2. In the <Entity> **View** section, select how the SecOps ticket should display the **Create Freshservice Ticket**button. This setting can be modified at any time. See image.
-  - **Always**: Select to display the button in all tickets, allowing users to dispatch tickets to a Freshservice ticket without exception.
-  - **Never**: Select to hide the button in all tickets. This is useful during the outegrationsetup process to hide the button from users while still keeping the outegration active.
-  - **For specific tickets**: Define custom conditions to control when the button is displayed, allowing you to target specific tickets. For example, if your organization uses multiple ticketing systems, you can grant access to the button only to users who work with Freshservice, while excluding those who use other ticketing systems (e.g., Jira).
-3. Click **Map**to advance to the **Mapping** step.
-
-The **Create Freshservice Ticket**button appears in two locations:
-
-- In the individual entity drawer (e.g., in the [UVM ticket drawer](https://help.zscaler.com/uvm/viewing-managing-tickets-uvm), in the [AEM violation ticket drawer](https://help.zscaler.com/aem/viewing-violation-tickets-aem)). See image.
-- On the entity page in the relevant application (e.g., on the [Tickets page](https://help.zscaler.com/uvm/about-tickets-operational-view-uvm) in UVM, on the [Violation Tickets page](https://help.zscaler.com/uvm/about-violation-tickets-operational-view-aem) in AEM). See image.
-
-[Image: Select an entity from the Create Freshservice Item drop-down menu]
-
-[Image: Tickets View setting]
-
-[Image: Create Freshservice Ticket Button in Ticket]
-
-[Image: Create Freshservice Ticket Button on Tickets Page]
-
-The third step in setting up your Freshservice outegration is configuring the field mapping between your SecOps tickets and Freshservice tickets. This defines how data is exchanged and synchronized between the two systems upon initial dispatch and subsequent updates. The SecOps platform's unique mapping capabilities allow for flexible mapping of any custom field or logic to any field in your Freshservice fields, facilitating highly customized workflows that align with your organization's requirements.
-
-The main objective of the mapping process is to map values to fields. To map values to fields, configure values on the left to populate the fields selected on the right.
-
-See image.
-
-There are three mapping components:
-
-- Tickets initially dispatched to Freshservice: Map SecOps ticket fields (left) to Freshservice fields (right) for the initial dispatch of a ticket to a Freshservice ticket. You can also add an attachment to your Freshservice ticket. Commonly mapped fields include priority, email, status, subject, and description.
-- (Optional) Sync from ticket to Freshservice: Map SecOps ticket fields (left) to Freshservice fields (right) for syncing ticket updates to Freshservice, including configuring comments and adding an attachment to your Freshservice ticket. Commonly mapped fields include status and due by.
-- (Optional) Sync from Freshservice to ticket: Map Freshservice fields (left) to SecOps ticket fields (right) for syncing Freshservice updates to SecOps tickets. This step also requires setting up a [Freshservice webhook](https://help.zscaler.com/uvm/configuring-freshservice-outegration#step4-freshservice-webhook). Commonly mapped fields include Ticket Status and Ticket SLA.
-
-### Creating a New Mapping
-
-In each of the three mapping components, you'll need to select a field on the right, and then configure the corresponding field value on the left.
-
-To create a new mapping:
-
-1. Select a field (right):
-  1. Click**Mapping**.
-  2. Select a field on the right. See image. The field's schema details open on the right of the page. The schema lists available Freshservice fields to be used during mapping. This is the list of fields configured for tickets in your Freshservice account. See image. The following details are specified for fields, when available:
-    - Input Type
-    - Available Options
-2. Configure the field value (left):
-  1. Click **Add Value** on the left. See image. The editor dialog appears.
-  2. In the editor dialog, select one of the following methods to configure the value of the field:
-    - Field (Dictionary)
-    - Smart Text
-    - Script
-
-Repeatthe mapping process for all Freshservice fields that you want to map.
-
-In addition to the mapping of fields on the right to fields on the left, you can perform a set of actions when setting up the Freshservice outegration mapping, each relevant to a specific part of the mapping.
-
-- Set a ticket field as mandatory.
-- Add attachments to the ticket dispatch.
-- Configure comments synchronization.
-
-### Mapping Ticket Title to Subject
-
-To illustrate the mapping process, consider the mapping of the Freshservice subject field. The final result of the mapping process should show the subject field on the right, and the Ticket Title field on the left.
-
-[Image: Ticket Title to Subject Mapping]
-
-To map the Ticket Title field to the subject field:
-
-1. Select **subject**as the Freshservice field on the right. See image. Selecting the Freshservice subject field opens the field's details in the schema. The schema specifies that the field expects a TEXT input type. Therefore, the field for which a value is being configured must also be of TEXT type. See image.
-2. Select the **Ticket Title**field on the left: See image.
-  1. Click**Add Value**.
-  2. Choose the **Field** method.
-  3. From the drop-down menu, select the **Ticket Title**field, which corresponds to the Freshservice **subject**field.
-
-### Previewing the Ticket to Freshservice Mapping
-
-After completing the SecOps ticket to Freshservice dispatch mapping, you can preview the mapping to review the configuration. This helps ensure that SecOps ticket dispatch is behaving as expected and that the Freshservice ticket fields are populated correctly.
-
-To preview the mapping, click **Preview**on the bottom right of the ticket initially dispatched to the Freshservice section. The Mapping Preview window appears. In the left pane, the SecOps tickets in your account are listed and organized by ticket ID. You can select, filter, or search tickets and preview the mapping to their corresponding Freshservice ticket. You can also open the actual SecOps ticket in a new tab for a more in-depth review.
-
-See image.
-
-### Common Mapping Examples
-
-These mapping examples highlight commonly used field configurations in your outegration. While some might be preconfigured by default, Zscaler recommends reviewing and customizing them to ensure they align with your workflow.
-
-- Ticket to Freshservice Description
-- Ticket SLA to Freshservice Due By Sync
-
-[Image: Freshservice Outegration Mapping]
-
-[Image: Freshservice Priority Field]
-
-[Image: Freshservice Outegration Schema]
-
-[Image: Click Add Value to configure the left field]
-
-The Input Type specifies the data type of the Freshservice field, such as TEXT (e.g., description), DATE (e.g., due by), or NUMBER (e.g., status). This indicates the format that the selected source field must match in order to successfully map to the Freshservice field.
-
-For Freshservice fields with fixed values, the Available Options column displays the available values. For example, if the Freshservice field status is configured to include the following fixed values—Scheduled, Closed, Resolved, Pending, Open—the corresponding values in the Ticket Status field can be mapped to these values.
-
-[Image: Freshservice Outegration Mapping the Subject Field]
-
-[Image: Freshservice Outegration Subject Field Schema]
-
-In the **Field Editor**dialog, select a field from the drop-down menu to populate the field you chose on the right.
-
-#### Dictionary
-
-The field dictionary allows you to create mappings between specific values from the field on the right and values of the field on the left. To enable the dictionary, make sure you have a field selected on the right, and then select a field from the drop-down menu on the left.
-
-For example, if your Freshservice priority field includes the following fixed values—Urgent, High, Medium, Low—you can use the dictionary to map the corresponding Ticket Severity values to each of the Freshservice priority field values.
-
-See image.
-
-[Image: Freshservice Outegration Ticket Severity to Priority Dictionary Mapping]
-
-Configure the field value using free text, or create a template using a combination of free text and selected fields. This allows you to dynamically insert specific field values (e.g., Ticket SLA, Ticket Assignee, or Asset Name) into customized free text sentences or paragraphs.
-
-To add a Smart Text field, enclose it in double curly brackets (e.g., `{{Ticket Assignee}}`). The field's display name automatically translates to its system name.
-
-This option is commonly used to configure the value of fields like Ticket Title and Ticket Description.
-
-See image.
-
-[Image: Freshservice Outegration Description Field Smart Text Mapping]
-
-For use cases that require more advanced configuration than either of the previous two methods, you can use Python scripts to configure the source field value to be mapped to the target field.
-
-[Image: Mapping the Ticket Title field to the Freshservice subject field]
-
-When dispatching tickets to Freshservice, map the Freshservice Description field with a summary of the Ticket content to provide remediation teams with a brief overview of the ticket.
-
-To configure the Ticket to Freshservice Description mapping:
-
-1. Click**Mapping**.
-2. Select**Description** as the field on the right.
-3. Click **Add Value** on the left. The editor dialog appears.
-4. In the editor dialog, select **Smart Text**.
-5. Enter a ticket description, including dynamic fields (e.g., `{{SLA}}`).
-
-Tickets dispatched to Freshservice will now include the configured description.
-
-In the Ticket to Freshservice sync, map the Freshservice Due By field to keep timelines in sync with Ticket SLA changes.
-
-To configure the Ticket SLA to Freshservice Due By mapping:
-
-1. Click**Mapping**.
-2. Select**Due Date** as the field on the right.
-3. Click**Add Value** on the left. The editor dialog appears.
-4. In the editor dialog, select **Field**, and select **Ticket SLA** as the field on the left.
-
-Ticket SLA changes will now automatically update Freshservice ticket due dates.
-
-[Image: Freshservice Outegration Mapping Preview]
-
-You can set a SecOps ticket field as mandatory, by selecting the **Set as Mandatory**checkbox in the Column Menu to the right of the mapping.
-
-See image.
-
-Setting a field as mandatory guarantees that critical fields (e.g., Ticket Assignee) are always populated before a ticket is dispatched to Freshservice, so Freshservice tickets are always actionable for your remediation teams. Attempts to dispatch a ticket without a value in a mandatory field will trigger an error message.
-
-[Image: Freshservice Outegration Set As Mandatory]
-
-You can create a file attachment that summarizes your ticket content and set the trigger to automatically add it to your Freshservice ticket. Adding an attachment to your Freshservice ticket simplifies the review and management of findings dispatched from a ticket.
-
-You can configure file attachments in two of the mapping steps:
-
-- Initial ticket dispatch See image.
-- Sync from Ticket to Freshservice See image.
-
-When configured in the Ticket to Freshservice sync section, the attachment is included in the Freshservice ticket alongside existing attachments as a downloadable file in the selected format.
-
-Use the **File Format** drop-down menu on the top left of the attachment page to select from the available formats (**CSV**, **PDF**, **JSONL**, **Excel**).
-
-See image.
-
-To provide your Freshservice remediation teams with a comprehensive view of the findings in the ticket, consider including the following fields in your attachment:
-
-- Finding Severity
-- Finding Title
-- Finding CVE
-- Component Name
-- Asset Name
-- Asset Operating System
-- Finding Optimal Fix
-- Finding Description
-- Finding Sources
-
-[Image: Freshservice Outegration Initial Dispatch Attachment]
-
-[Image: Freshservice Outegration Sync Attachment]
-
-[Image: Select a file format from the File Format drop-down menu]
-
-In the Ticket to Freshservice sync step, you can configure how ticket comments are synchronized with Freshservice ticket notes. To configure comments, click **Comment Sync**.
-
-See image.
-
-#### Sync Comments
-
-Enable **Sync Comments**to automatically push comments from the ticket's Comments tab to the corresponding Freshservice ticket.
-
-See image.
-
-#### Trigger Comments
-
-Enable **Sync Trigger Comments**and set conditions to trigger a comment when specific fields are modified. Syncing trigger comments is useful when you want to be notified of important changes to tickets without updating the corresponding Freshservice ticket. For example, you can configure a trigger to post a comment in Freshservice when the Ticket Severity changes from Medium to Critical.
-
-See image.
-
-To add a trigger condition:
-
-1. Select the field you want to monitor (e.g., **Severity**).
-2. Set the value change that should trigger the comment:
-  - **From**: Select the original value.
-  - **To**: Select the updated value.
-
-When the specified change occurs in the ticket, a comment is automatically created and added to the Freshservice ticket. The following is an example of a trigger comment:
-
-```
-Linked UVM ticket updated:
-Ticket severity changed from: MEDIUM to: CRITICAL
-<URL to ticket>
-```
-
-[Image: Freshservice Outegration Comments Sync Button]
-
-[Image: Freshservice Outegration Sync Comments]
-
-[Image: Freshservice Outegration Sync Trigger Comments]
-
-The Freshservice outegration webhook enables automatic syncing of Freshservice ticket updates (e.g., Status or SLA changes) to their corresponding SecOps tickets, reducing the need for manual changes. This step is required when configuring the Freshservice to SecOps ticket mapping to keep the tickets in the two systems in sync. To learn more, see [Configuring the Freshservice Outgeration Webhook](https://help.zscaler.com/uvm/configuring-freshservice-outegration-webhook).
-
-A Freshservice webhook is only needed to sync updates from Freshservice to the ticket. It is not required for the initial ticket dispatch or for syncing updates from the ticket to Freshservice.
-
-When the outegration setup is complete, you can begin dispatching SecOps tickets using the Create Freshservice Ticket button that appears in the Create Ticket menu within individual tickets, as well as in the Create Issue menu in the Tickets View. To learn more, see [Creating & Managing Third Party Tickets](https://help.zscaler.com/uvm/creating-managing-third-party-tickets).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-freshservice-outegration-webhook","lastmod":"2026-08-16T00:50Z","nid":"1533938"} -->
-## Configuring the Freshservice Outegration Webhook
-
-- Source: https://help.zscaler.com/uvm/configuring-freshservice-outegration-webhook
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring the Freshservice Outegration Webhook
-- Last modified: 2026-08-16T00:50Z
-- Summary: How to configure the Freshservice outegration webhook for bidirectional sync when setting up the Freshservice outegration.
-
-The Freshservice outegration workflow webhook enables automatic syncing of Freshservice ticket updates such as Status or SLA changes to their corresponding tickets, reducing the need for manual changes. This step is required when configuring the Freshservice to ticket mapping to keep Freshservice tickets and SecOps tickets in sync. To learn more, see [Configuring the Freshservice Outegration](https://help.zscaler.com/uvm/configuring-freshservice-outegration).
-
-See image.
-
-To set up your Freshservice workflow webhook:
-
-1. In the Freshservice portal, go to **Admin** > **Workflow Automator**. See image.
-2. From the **New Automator** drop-down menu, select **Ticket**. See image. The**New Ticket Automator**window appears.
-3. In the **New Ticket Automator** window: See image.
-  1. **Title**: Enter a title for the workflow webhook.
-  2. **Description**: (Optional) Enter a description of the workflow webhook.
-4. Click **Create**. The **Event**drawer appears.
-5. In the **Event**drawer: See image.
-  1. Select **Ticket is**,and then select **updated**.
-  2. Click **Add New Event**.
-  3. Select **Ticket is**,and then select **deleted**.
-  4. Update the title to **Ticket is updated/deleted**.
-  5. Click **Done**.
-6. Drag the **Action**icon into the diagram to add an action to the workflow. See image. The **Action**drawer appears.
-7. In the **Action**drawer:
-  1. Enter or select **Trigger Webhook**in the field.
-  2. **Request Typ**e: Select **POST**.
-  3. **Callback URL**: Paste the following URL into the field: `https://webhook.avalor.io/integration/``<Account ID>``/Freshservice`. Replace `<Account ID>` with your account ID.
-  4. **Credentials**: Leave the drop-down menu empty.
-  5. **Encoding**: Make sure **JSON**and **Simple**are selected.
-  6. **Content**: Select the following fields:
-    - Ticket ID
-    - Ticket ID (numeric)
-    - Subject
-    - Description
-    - Group
-    - Priority
-    - Urgency
-    - Impact
-    - Status
-  7. Click **Done**. See image.
-8. Click **Activate** on the top right of the **Workflow Automator**page. See image.
-
-After your webhook is set up, configured triggers for field updates in your Freshservice outegration mapping automatically sync changes made to Freshservice tickets with their corresponding SecOps tickets.
-
-[Image: Freshservice Webhook Sync]
-
-[Image: Freshservice Webhook Workflow Automator]
-
-[Image: Freshservice Webhook New Automator Menu]
-
-[Image: Freshservice Webhook New Ticket Automator]
-
-[Image: Freshservice Webhook Event Drawer]
-
-[Image: Freshservice Workflow Automator Drag an Action]
-
-[Image: Freshservice Webhook Action Drawer]
-
-[Image: Freshservice Webhook Activate]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-github-advanced-security-connector","lastmod":"2026-04-11T07:06Z","nid":"1532016"} -->
-## Configuring the GitHub Advanced Security Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-github-advanced-security-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the GitHub Advanced Security Connector
-- Last modified: 2026-04-11T07:06Z
-- Summary: How to configure the GitHub Advanced Security connector, including setting up authentication and data retrieval filters and specifications.
-
-The GitHub Advanced Security connector is in limited availability. To learn more, contact Zscaler Support.
-
-GitHub Advanced Security (GHAS) is a set of security features that helps organizations detect and remediate risks in their repositories, including code vulnerabilities and exposed secrets. It provides organization-level visibility into security findings generated by code scanning and secret scanning across GitHub repositories.
-
-There are two available GitHub Advanced Security streams. Select those that are in scope based on your GitHub Advanced Security licenses and use cases:
-
-- GitHub Advanced Security - Code Scanning: Retrieves code scanning data from GitHub repositories, including security vulnerabilities, misconfigurations, and potential exploits in codebases.
-- GitHub Advanced Security - Secret Scanning: Retrieves secret scanning data from GitHub repositories, including exposed sensitive information such as API keys, credentials, and tokens in both public and private repositories.
-
-For the GitHub Repositories connector, see [Configuring the GitHub Repositories Connector](https://help.zscaler.com/uvm/configuring-github-repositories-connector).
-
-## Prerequisites
-
-To configure the GitHub Advanced Security connector, you need the source authentication configuration. The following parameters are required:
-
-- Token
-- Organization
-
-The authenticated user must be an owner or security manager for the GitHub organization.
-
-To generate a Personal Access Token (PAT) for GitHub Advanced Security APIs, select one of the following options:
-
-### Fine-Grained PAT (Recommended)
-
-To generate a fine-grained PAT:
-
-1. In the GitHub platform, go to **Settings**> **Developer settings**> **Personal access tokens**.
-2. In the left-side navigation, click **Fine-grained tokens**.
-3. Click **Generate new token**. The**New fine-grained personal access token**page appears.
-4. On the **New fine-grained personal access token**page: See image. The **Fine-grained personal access tokens**page appears displaying the access token.
-  1. **Token name**: Enter a name for the token.
-  2. **Description**: (Optional) Enter a description for the token.
-  3. **Resource owner**: Select the organization.
-  4. **Expiration**: Set an expiration date for the token. Make sure to refresh the key when it expires.
-  5. **Repository access**: Select **All repositories**or specify the required repositories.
-  6. **Permissions**: Click **Add permissions**, and select the following permissions: The minimum required access level setting is **Read-only**, which appears automatically for the selected permission. Click the drop-down menu to change the access level setting.
-    - **Code scanning alerts**
-    - **Secret scanning alerts**
-    - **Security events**
-  7. Click **Generate token**.
-5. Copy the generated token to be used in the connector setup process. Save the token securely. It is not available again after you leave this page.
-
-### Tokens (Classic)
-
-To generate a token:
-
-1. In the GitHub platform, go to **Settings** > **Developer settings** > **Personal access tokens**.
-2. In the left-side navigation, click **Tokens (classic)**.
-3. Click **Generate new token**.
-4. Select **Generate new token (classic)**. The **New personal access token (classic)**page appears.
-5. On the **New personal access token (classic)** page: See image. The **Personal access tokens (classic)**page appears displaying the access token.
-  1. **Note**: (Optional) Describe the purpose of the access token.
-  2. **Expiration**: Set an expiration date for the token. Make sure to refresh the key when it expires.
-  3. **Select scopes**: Select the following permissions:
-    1. Under **repo**, select the **security_events**checkbox.
-    2. Under **admin:org**, select the **read:org**checkbox.
-  4. Click **Generate token**.
-6. Copy the generated token to be used in the connector setup process. Save the token securely. It is not available again after you leave this page.
-
-An organization is a shared account that allows multiple users to collaborate across repositories and projects.
-
-Enter the GitHub organization name (login) that owns the repositories you want to retrieve GitHub Advanced Security alerts from.
-
-You can find your organization name in one of the following locations:
-
-- In your organization URL (e.g., `https://github.com/``<Your Organization Name>`). For example, if your organization URL is `https://github.com/acme-security`, enter `acme-security`.
-- In your GitHub account, click the **Profile**menu and then click **Organizations**.
-
-The connector retrieves alerts at the organization level for the organization you specify. To access organization-level code scanning and secret scanning data, the Personal Access Token (PAT) must belong to a user who is an Organization Owner or assigned as a Security Manager in that organization.
-
-To learn more, refer to the [GitHub documentation](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/about-organizations).
-
-[Image: GitHub Advanced Security New fine-grained personal access token page]
-
-[Image: GitHub Advanced Security New personal access token (classic) page]
-
-## Configuring the Connector
-
-To create the GitHub Advanced Security data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the GitHub Advanced Security data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- State
-- Severity
-- Resolution
-- Secret Types
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **GitHub Advanced Security Authentication** window appears.
-2. In the **GitHub Advanced Security Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Use the State filter to limit the scope of the ingested data to specific alert states. If no filter is applied, all data is retrieved.
-
-This filter is available in:
-
-- GitHub Advanced Security - Code Scanning: Available states to filter by include Open, Closed, Dismissed, or Fixed.
-- GitHub Advanced Security - Secret Scanning: Available states to filter by include Open or Resolved.
-
-Use the Severity filter to limit the scope of the ingested code scanning alerts by severity. From the drop-down menu, you can select Critical, High, Medium, Low, Warning, Note, or Error. If no filter is applied, alerts of all severities are retrieved.
-
-This filter is available in the GitHub Advanced Security - Code Scanning stream.
-
-Use the Resolution filter to filter secret scanning alerts by resolution. From the drop-down menu, you can select False Positive, Won’t Fix, Revoked, Pattern Edited, Pattern Deleted, or Used In Tests. If no filter is applied, all data is retrieved.
-
-This filter is available in the GitHub Advanced Security - Secret Scanning stream.
-
-Use the Secret Types filter to configure the types of secrets to retrieve in the scope of the ingested data. By default, the connector retrieves alerts for default secret types. You can select one of the following options based on your organization's requirements:
-
-- Default: Includes only the default secret types.
-- Generic: Includes only generic secret types (e.g., ec_private_key, mysql_connection_string).
-- Both default and generic: Includes both default and generic secret types.
-
-If no option is selected, the connector only retrieves alerts for Default secret types.
-
-To learn more about supported secret types, refer to the [GitHub documentation](https://docs.github.com/en/code-security/reference/secret-security/supported-secret-scanning-patterns#supported-secrets).
-
-This filter is available in the GitHub Advanced Security - Secret Scanning stream.
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-[Image: GitHub Advanced Security connector tiles]
-
-[Image: Github Advanced Security Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-github-repositories-connector","lastmod":"2026-08-29T07:06Z","nid":"1538516"} -->
-## Configuring the GitHub Repositories Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-github-repositories-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the GitHub Repositories Connector
-- Last modified: 2026-08-29T07:06Z
-- Summary: How to configure the GitHub Repositories connector, including setting up authentication and data retrieval filters and specifications.
-
-GitHub Repositories is GitHub's core workspace for hosting and managing code projects. It helps teams collaborate by tracking changes, reviewing work through pull requests, managing issues, and controlling access and workflows.
-
-The GitHub Repositories connector retrieves repository metadata (e.g., name, owner and organization, visibility, URL, and timestamps) for the specified repositories and organizations. It can also enrich each repository record with custom properties when enabled.
-
-The GitHub Repositories connector is in limited availability. To learn more, contact Zscaler Support.
-
-For the GitHub Advanced Security connector, see [Configuring the GitHub Advanced Security Connector](https://help.zscaler.com/uvm/configuring-github-advanced-security-connector).
-
-## Prerequisites
-
-To configure the GitHub Repositories connector, you need the source authentication configuration. Choose one of the following authentication types and retrieve the required parameters for it:
-
-- Personal Token Authentication
-- GitHub App Token
-
-Use this option to authenticate the connector using a fine-grained personal access token (PAT) associated with a GitHub user. This is a quick way to get started, but access is tied to the user account and the token must be rotated when it expires.
-
-To generate a fine-grained Personal Access Token (PAT):
-
-1. In the GitHub platform, go to **Settings**> **Developer settings**> **Personal access tokens**.
-2. In the left-side navigation, click **Fine-grained tokens**.
-3. Click **Generate new token**. The**New fine-grained personal access token**page appears.
-4. On the **New fine-grained personal access token**page: See image. The **Fine-grained personal access tokens**page appears displaying the access token.
-  1. **Token name**: Enter a name for the token.
-  2. **Description**: (Optional) Enter a description for the token.
-  3. **Resource owner**: Select the organization.
-  4. **Expiration**: Set an expiration date for the token. Make sure to refresh the key when it expires.
-  5. **Repository access**: Select **All repositories**or specify the required repositories.
-  6. **Permissions**: Click **Add permissions**, and select **Metadata**. The minimum required access level setting is **Read-only**, which appears automatically for the selected permission. Click the drop-down menu to change the access level setting.
-  7. Click **Generate token**.
-5. Copy the generated token to be used in the connector setup process. Save the token securely. It is not available again after you leave this page.
-
-To learn more, refer to the [GitHub documentation](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token).
-
-[Image: GitHub Advanced Security New fine-grained personal access token page]
-
-Use this option to authenticate the connector using a GitHub App installation access token (recommended for organization-managed access and better control than user PATs).
-
-The App Token authentication method requires creating a GitHub app to retrieve the App ID, Installation ID, private key (PEM), and organization you want to ingest data for.
-
-### GitHub App ID, Installation ID, and PEM
-
-To configure GitHub App authentication:
-
-1. In the GitHub platform, click the **Profile**menu.
-2. Go to the app settings in one of the following ways:
-  - For an app owned by a personal account, click **Settings**.
-  - For an app owned by an organization:
-    1. Click **Organizations**.
-    2. To the right of the organization, click **Settings**.
-3. In the left-side navigation, click **Developer Settings**.
-4. In the left-side navigation, click **GitHub Apps**.
-5. Click **New GitHub App**. The **Create GitHub App**page appears.
-6. On the **Create GitHub App**page: See image.
-  1. **GitHub App name**: Enter a name for the app.
-  2. **Write**: (Optional) Enter a short description of the app.
-  3. **Homepage URL**: Enter any valid URL (required by GitHub; not used by the connector).
-  4. **Callback URL**: (Optional) Leave blank. This is only needed for OAuth-based user authorization, which is not supported.
-  5. **Expire user authorization tokens**: (Optional) Deselect this option. This is only required for OAuth-based user authorization, which is not supported.
-  6. **Request user authorization (OAuth) during installation**: (Optional) Leave as default. This is only required for OAuth-based user authorization, which is not supported.
-  7. **Enable Device Flow**: (Optional) Leave as default. This is only required for OAuth-based user authorization, which is not supported.
-  8. **Setup URL**: (Optional) Leave as default. This is only required for OAuth-based user authorization, which is not supported.
-  9. **Redirect on update**: (Optional) Leave as default. This is only required for OAuth-based user authorization, which is not supported.
-  10. **Webhook**: (Optional) Deselect the **Active**checkbox to disable the webhook.
-  11. **Permissions**: Select at least **Repository permissions**> **Metadata** > **Read-only**. If you scope the app to specific repositories, ensure access includes the required repositories.
-  12. **Where can this GitHub App be installed?**: Select **Only on this account**.
-  13. Click **Create GitHub App**.
-7. On the app's settings (**General**) page, collect the required parameters:
-  1. Copy the **App ID**.
-  2. Under **Private keys**, click**Generate a private key**, then download and save the `.pem` file. Save the PEM file securely as you cannot copy or view it later.
-8. Install the app and collect the Installation ID:
-  1. In the left-side navigation, click **Install App**.
-  2. Click **Install**next to the target organization and complete the installation (choose **All repositories**or **Only select repositories**, as needed).
-  3. Under **Install App**, click **Configure**for the installation you created, then copy the number from the URL: `.../settings/installations/``<Installation ID>`.
-
-To learn more, refer to the [GitHub documentation](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app).
-
-### Organization
-
-The GitHub Organization value can be found in the following locations:
-
-- In the GitHub platform, click the **Profile**menu and select **Organizations**, then open the target organization.
-- In your browser URL address, copy the organization login/slug from the URL: `https://github.com/``<Organization>`.
-
-Use the App ID, Installation ID, private key (PEM), and organization when creating the GitHub authentication in the connector.
-
-[Image: Create GitHub App page]
-
-## Configuring the Connector
-
-To create the GitHub Repositories data source in the Security Operations Platform (SecOps Platform):
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the GitHub Repositories data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Start Date
-- Repositories
-- Branch (Optional)
-- Fetch Custom Properties (Optional)
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **GitHub Authentication** window appears.
-2. In the **GitHub Authentication** window, select an authentication type and enter the information from the Prerequisites section.
-  - Personal Token Authentication See image.
-  - GitHub App Token See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Enter the date and time that the connector starts syncing repository data. Use the format `YYYY-MM-DDT:hh:mm:ssZ` (e.g., `2025-08-15T00:00:00Z`). Only repository records with `updated_at` on or after this time are synced.
-
-Enter a space-delimited list of repository selectors to sync (e.g., `org/repo1 org/repo2`). To sync all repositories in an organization, use `org/*`. You can also combine specific repositories and organizations in the same list (e.g., `org1/repo1 org1/repo2 org2/*`).
-
-Enter the branch name that the connector should use for the specified repositories. You can find the branch name in GitHub by opening the repository and checking the branch selector above the file list (it also shows the default branch).
-
-Select the Fetch Custom Properties checkbox to include repository custom properties configured in your GitHub organization in the scope of the ingested data (in addition to standard repository metadata). Use this option to add business context to repositories, such as data classification (Public/Internal/Confidential) or service owner (team name).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-[Image: GitHub Advanced Security connector tiles]
-
-[Image: GitHub Personal Token Authentication window]
-
-[Image: GitHub App Token Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-google-cloud-platform-connector","lastmod":"2026-07-03T07:06Z","nid":"1541016"} -->
-## Configuring the Google Cloud Platform Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-google-cloud-platform-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Google Cloud Platform Connector
-- Last modified: 2026-07-03T07:06Z
-- Summary: How to configure the Google Cloud Platform connector, including setting up authentication and data retrieval filters and specifications.
-
-Google Cloud Platform (GCP) is Google's cloud services platform for running and managing applications and infrastructure. GCP provides services that maintain a centralized inventory of cloud resource metadata (Cloud Asset Inventory), aggregate and prioritize security findings such as misconfigurations (Security Command Center), and analyze container images and artifacts for metadata and vulnerabilities (Container Analysis/Artifact Analysis).
-
-There are three GCP streams. Select those that are based on your GCP feature plan and use cases:
-
-- Google Cloud Platform Assets: Retrieves an inventory of GCP assets and cloud resource metadata, including projects, compute instances, storage buckets, Kubernetes clusters, resource type, resource name or ID, project, and location. Supported assets include:
-  - storage.googleapis.com/Bucket
-  - artifactregistry.googleapis.com/Repository
-  - artifactregistry.googleapis.com/DockerImage
-  - compute.googleapis.com/Instance
-  - container.googleapis.com/Cluster
-- Google Cloud Platform Misconfigurations: Retrieves findings related to misconfigurations and compliance risks in your GCP environment, including severity, affected resource, finding state, and recommendation when available.
-- Google Cloud Platform Vulnerabilities: Retrieves vulnerability occurrences for resources, including vulnerabilities identified in container images and related artifacts, with vulnerability ID such as a CVE, severity, affected package, and image identifier.
-
-The GCP connector is in limited availability. To learn more, contact Zscaler Support.
-
-For the Google Sheets stream, see [Configuring the Google Sheets Connector](https://help.zscaler.com/uvm/google-sheets).
-
-## Prerequisites
-
-To configure the GCP connector, you need the source authentication configuration. The following parameters are required:
-
-- Enable the required APIs.
-- Retrieve the service account JSON key.
-
-## Configuring the Connector
-
-To create the GCP data source in the SecOps platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the GCP data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Pull data only for service account project (Optional)
-- Filter project with sys prefix (Optional)
-- Admin Email to Impersonate
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To allow the Zscaler Security Operations (SecOps) platform to access your Google Cloud assets via API, ensure that the Cloud Asset API is enabled.
-
-To enable the API in your project:
-
-1. Log in to the Google Cloud console.
-2. From the left-side navigation, go to **APIs & Services**> **Library**. See image.
-3. In the **Search for APIs and Services**search box, enter the relevant API, then select it: See image.
-  - For Google Cloud Platform Assets: Enable **Cloud Asset API**.
-  - For Google Cloud Platform Misconfigurations: Enable **Security Command Center API**.
-  - For Google Cloud Platform Vulnerabilities: Enable **Container Analysis API**.
-
-To create the service account and generate the JSON key:
-
-1. Log in to the Google Cloud console.
-2. From the project drop-down menu, select your project.
-3. From the left-side navigation, select **IAM & Admin**> **Service Accounts**. See image.
-4. On the **Service accounts**page, click **Create service account**. See image.
-5. On the **Create service account**page, configure the following:
-  1. On the **Create service account**tab: See image.
-    1. **Service account name**: Enter a name for the service account.
-    2. **Service account ID**: An account ID is automatically generated based on the service account name. You can keep the generated ID or edit it.
-    3. **Service account description**: Enter a description for the service account.
-    4. Click **Create and continue**.
-  2. On the**Permissions (optional)**tab, do one of the following: See image.
-    - Assign the service account the **Viewer**role from the **Basic**category.
-    - Assign the specific roles for the streams you plan to configure:
-      - For the Google Cloud Platform Assets stream: Assign the **Cloud Asset Viewer**role, or a custom role that includes **cloudasset.assets.listResource**.
-      - For the Google Cloud Platform Misconfigurations stream: Assign a role that includes **securitycenter.findings.list**(e.g., **Security Center Admin Viewer**or **Security Center Findings Viewer**).
-      - For the Google Cloud Platform Vulnerabilities stream: Assign the**Container Analysis Occurrences Viewer**role, or a custom role that includes **containeranalysis.occurrences.list**. For the most comprehensive setup, Zscaler recommends assigning either the **Viewer**role, or all three stream-specific roles. This ensures that the connector's internal health checks and connection validation succeed, even if you only plan to enable a subset of the available data streams.
-  3. On the **Principals with access (optional)**tab, grant access to users or groups, then click **Done**.
-6. On the **Service accounts**page, select the service account you created.
-7. On the **Keys**tab, from the **Add Key**drop-down menu, select **Create new key**.
-8. Select **JSON**and click **Create**. A JSON file is downloaded. See image.
-
-To learn more, refer to the [Google Cloud documentation](https://docs.cloud.google.com/iam/docs/service-accounts-create).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Google Cloud Platform Authentication** window appears.
-2. In the **Google Cloud Platform Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Select this checkbox to restrict the connector's scope to the specific Google Cloud project where the service account resides. Use this if your service account has inherited permissions from an organization or folder level, but you want to limit data ingestion and permission validation to this single project only. Leaving this unselected allows the connector to discover and ingest data from all projects across your GCP hierarchy that the service account has access to.
-
-Select this checkbox to exclude Google-managed system projects, which are automatically created for services like cloud functions and typically have IDs starting with `sys-`. This filter ensures that your security findings and asset inventory focus exclusively on your active user-managed infrastructure, which reduces noise and optimizes ingestion performance by ignoring background system resources.
-
-Leave this field empty, as the GCP connector does not require an admin email to impersonate for authentication.
-
-[Image: APIs & Services Library]
-
-[Image: Search for APIs & Services search box]
-
-[Image: GCP IAM & Admin Service Accounts]
-
-[Image: GCP Create service account]
-
-[Image: Create service account tab]
-
-[Image: Permissions (optional) tab]
-
-[Image: Create private key]
-
-[Image: Google Cloud Platform connector tiles]
-
-[Image: Google Cloud Platform Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-google-cloud-storage-outegration","lastmod":"2026-08-16T00:37Z","nid":"1541146"} -->
-## Configuring Google Cloud Storage Outegration
-
-- Source: https://help.zscaler.com/uvm/configuring-google-cloud-storage-outegration
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring Google Cloud Storage Outegration
-- Last modified: 2026-08-16T00:37Z
-- Summary: How to configure Google Cloud Storage outegration in the Zscaler SecOps platform.
-
-The Google Cloud Platform (GCP) Storage outegration is used as a report delivery method to dispatch files from the Zscaler Security Operations (SecOps) platform applications (e.g., UVM) to your Google Cloud Storage bucket.
-
-This article is a step-by-step guide to configuring Google Cloud Storage as a storage outegration.
-
-## Prerequisites
-
-Before you configure the outegration, ensure the following requirements are met:
-
-- Service Account
-- Service Account Permissions
-- JSON Keys
-- Google Cloud Storage Bucket Name
-- Google Cloud Storage Bucket's Project ID
-
-To retrieve the Google Cloud Storage bucket's Project ID, use the Google Cloud console, the command line, or the Storage API. To learn more, refer to the [Google Cloud documentation](https://docs.cloud.google.com/storage/docs/bucket-metadata).
-
-To retrieve the Google Cloud Storage's bucket name from the Google Cloud console, go to the Cloud Storage Buckets page and view the list of available buckets for your project. To learn more, refer to the [Google Cloud documentation](https://docs.cloud.google.com/storage/docs/listing-buckets).
-
-Create a new service account or select an existing one dedicated to report delivery in the Google Cloud console. To learn more, refer to the [Google Cloud documentation](https://docs.cloud.google.com/iam/docs/service-accounts-create).
-
-To grant the service account the permission to write objects to a Google Cloud Storage bucket, you need to assign it the Storage Object Creator role and Storage Legacy Bucket Reader role for that specific bucket. To learn more, refer to the [Google Cloud documentation](https://docs.cloud.google.com/storage/docs/access-control/iam-roles).
-
-If the service account requires write access across multiple buckets within a single project, assign the role at the project level.
-
-To generate a JSON key file, go to the Service Accounts page in the Google Cloud console. To learn more, refer to the [Google Cloud documentation](https://docs.cloud.google.com/iam/docs/keys-create-delete#iam-service-account-keys-create-console).
-
-## Creating a Google Cloud Storage Outegration
-
-To configure the Google Cloud Storage outegration:
-
-1. In the SecOps platform, go to **Configure**> **Outegrations**. See image.
-2. Click **Create**and select **GCP Storage**.
-3. In the **Details**section: See image.
-  1. **Display Name**: Enter a name for your outegration.
-  2. **Bucket**: Enter the name of the Google Cloud Storage bucket where report files are to be delivered.
-  3. **Project ID**: Enter the unique identifier of the GCP project associated with the Google Cloud Storage bucket.
-  4. **Path**: (Optional) Enter the folder path to organize and separate the reports within the Google Cloud Storage bucket.
-  5. **Authentication**: Select an existing authentication ID, or click **Create New** to set up a new authentication, and enter parameters from the Prerequisites section. See image.
-4. Click **Test**in the bottom-right corner of the page to verify the connection. If the credentials are invalid, an error message is displayed along with the remediation steps to resolve the issue.
-5. After the connection is verified, click **Finish**.
-
-When the outegration setup is complete, you can begin using the GCP Storage outegration as a delivery method for your reports.
-
-[Image: Create an outegration]
-
-[Image: Create a GCP storage outegration]
-
-[Image: Create a Google Cloud platform authentication]
-
-## Using Google Cloud Storage in Report Export
-
-After you create a Google Cloud Storage outegration, the outegration name appears in each report's Delivery Method drop-down menu. To learn more, see [Scheduling Reports to Export](https://help.zscaler.com/uvm/scheduling-reports-export).
-
-See image.
-
-[Image: Select GCP Storage outegration]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-google-sheets-connector","lastmod":"2026-07-31T07:06Z","nid":"1527656"} -->
-## Configuring the Google Sheets Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-google-sheets-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Google Sheets Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the Google Sheets connector, including setting up authentication and data retrieval filters and specifications.
-
-The Google Sheets connector allows you to upload files from your Google Sheets to the Zscaler Security Operations (SecOps) platform.
-
-The Google Sheets connector retrieves data from a specified Google Sheets spreadsheet (Spreadsheet ID) and can optionally filter by specific sheets within the spreadsheet.
-
-## Prerequisites
-
-To configure the Google Sheets connector, you need the source authentication configuration. The following parameters are required.
-
-- Enable the API.
-- Generate the required parameters.
-
-## Configuring the Connector
-
-To create the Google Sheets data source in the SecOps platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Google Sheets data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Spreadsheet ID
-- Sheets (Optional)
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To allow the SecOps platform to access your Google Sheets via API, ensure that your Google Sheets API is enabled.
-
-To enable the API for your project:
-
-1. Log in to the Google Cloud console.
-2. From the left-side navigation, click **APIs & Services** > **Library**. See image.
-3. Search for and select **Google Sheets API**. See image.
-4. Click **Enable**.
-
-To learn more, refer to the [Google Cloud documentation](https://support.google.com/googleapi/answer/6158841?hl=en).
-
-The following parameters are required for authenticating the Google Sheets connector:
-
-- Client ID and Client Secret
-- Refresh Token
-
-To generate a client ID and client secret:
-
-1. Log in to the Google Cloud console.
-2. From the left-side navigation, click **APIs & Services** > **Credentials**. See image.
-3. From the **Create credentials**drop-down menu, select **OAuth client ID**. See image. The **Create OAuth client ID**page appears.
-4. On the **Create OAuth client ID** page: See image. The **OAuth client created**window appears, displaying the generated client ID and client secret.
-  1. **Application type**: Select **Web application**.
-  2. **Name**: Enter a name for the authentication credentials.
-  3. In the **Authorized Redirect URIs** section, click **Add URI**and enter `https://developers.google.com/oauthplayground`.
-  4. Click **Create**.
-5. Copy the client ID and client secret. See image.
-
-To retrieve the refresh token:
-
-1. Go to the [OAuth 2.0 Playground](https://developers.google.com/oauthplayground/).
-2. Click the **OAuth 2.0 Configuration**icon. The **OAuth 2.0 configuration**window appears. See image.
-3. In the **OAuth 2.0 configuration**window: See image.
-  1. Select the **Use your own OAuth credentials** checkbox.
-  2. Enter the obtained **Client ID** and **Client Secret** values.
-  3. Click **Close**.
-4. From the left-side navigation, in the **Step 1** section, select **Google Sheets API v4**, select all the scopes, and click **Authorize APIs**. See image.
-5. When prompted, select your Gmail account and click **Allow**. See image.
-6. In the **Step 2** section, click **Exchange authorization code for tokens**, enter the authorization code, and click **Exchange authorization code for tokens** to generate and display the access token and refresh token. See image.
-7. Copy and save the refresh token. See image.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Google Sheets Authentication** window appears.
-2. In the **Google Sheets Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Enter the spreadsheet ID located in the spreadsheet URL. The spreadsheet ID can be found in the URL of the Google Sheets spreadsheet you want to ingest, between `d/` and `/edit`.
-
-For example, if the URL is `https://docs.google.com/spreadsheets/d/8J31VsFnlj_9hSfWHAJKCBN5aF3J0lVh9opFewIUaKJs/edit`, the spreadsheet ID is `8J31VsFnlj_9hSfWHAJKCBN5aF3J0lVh9opFewIUaKJs`.
-
-See image.
-
-You can filter the specific sheets in the spreadsheet that you want to ingest. To retrieve data from specific sheets, enter a comma-separated list of sheet names in the field. If the field is left empty, data is retrieved from all sheets in the spreadsheet.
-
-[Image: The Google Sheets tile]
-
-[Image: Google Sheets Authentication window]
-
-[Image: Google Sheets APIs & Services Library]
-
-[Image: Google Sheets API]
-
-[Image: Google Sheets APIs & Services Credentials]
-
-[Image: Create Credentials OAuth client ID]
-
-[Image: Google Sheets Create OAuth ID page]
-
-[Image: Google Sheets Client created dialog]
-
-[Image: Google Sheets OAuth 2.0 configuration window]
-
-[Image: Google Sheets Use your own OAuth credentials]
-
-[Image: Google Sheets Step 1 Select & authorize APIs]
-
-[Image: Google Sheets Allow]
-
-[Image: Google Sheets Step 2 Exchange authorization code for tokens]
-
-[Image: Google Sheets Refresh Token]
-
-[Image: Google Sheets ID in URL]
+You can configure the fields in the Request Exception window to capture the necessary information when a requester submits an exception request for an extended service level agreement (SLA). This window appears when you click Request Exception in a relevant ticket drawer.
+
+To configure the Request Exception window:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Vulnerabilities**.
+2. In the left-side navigation, go to **Settings** > **Exceptions**.
+3. Click **Exceptions Settings**. The **Exceptions**page appears.
+4. In the **Request Form Fields** section, the **Exception Reason** and **Exception Requested SLA** fields are mandatory and cannot be removed.
+  - Customize the Exception Reason field.
+  - Add a new field to the Request Exception window.
+5. (Optional) Hover over the field and select the **Required Field**checkbox. This ensures the field must be complete to submit the request exception.
+6. (Optional) Drag and drop fields using the **Drag**icon to reorder how the fields will appear in the window.
+7. Save the settings in one of the following ways:
+  - Click **Save**. The exception settings will apply the next time data is ingested into your account.
+  - In the **Save**drop-down menu, click **Save & Run**to save the settings and immediately apply them in your account.
+
+1. Go to **Configure**> **Data Model**.
+2. Under the **Entity/Field** column, click **Exception**.
+3. Under **Exception**, click **Reason**. The **Reason** drawer opens.
+4. In the **Reason**drawer, click the **Manual Updates**tab.
+5. In the **Content Validation**section, adjust the values as needed. See image.
+6. Click **Save**.
+
+1. Click **Add Field**. A drop-down menu appears.
+2. Select a field from the drop-down menu. If the field you need is not listed in the drop-down menu, you can create a custom field on the [Data Model](https://help.zscaler.com/unified/about-data-model-management) page. If you don't have access to the Data Model page, contact your admin.
+
+If you integrate with a third-party exception management system, Zscaler recommends mirroring the required exception fields to maintain consistency and avoid potential errors or misalignments.
+
+[Image: Content Validation on the Data Model Management page]
+
+You can configure assignment rules to automatically assign new exception request submissions to designated reviewers based on shared attributes.
+
+An assignment rule consists of two parts:
+
+- **IF condition**: Defines a filter that determines which requests the rule applies to. The IF condition can be configured as structured conditions or as an expression.
+- **Set Reviewer as**: Specifies the value to populate the Reviewer field with when the request meets the IF conditions.
+
+The reviewer assignment ruleset includes a default fallback rule with no conditional logic that applies when no other rule conditions are met. This ensures that there is always a default method for populating the Reviewer field. By default, no value is set in the default rule, which leaves the Reviewer field empty. You can edit this rule to adjust the default value, but it cannot be removed or deleted.
+
+To create an assignment rule:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Vulnerabilities**.
+2. In the left-side navigation, go to **Settings** > **Exceptions**.
+3. Click **Exceptions Settings**. The **Exceptions**page appears.
+4. In the **Reviewer Assignment Rules**section, click **Add Rule**. The **Create Unification Rule** drawer opens.
+5. In the **Create Unification Rule**drawer:
+  1. **Name**: Enter a name for the rule.
+  2. **IF**: Define the rule condition that determines which request the rule should apply to. For advanced filtering, click **Expression**. Supported functions, operators, and references, along with examples, are displayed when clicking the Expression text box.
+    1. Select a field that the condition should be based on. Available fields include Exception fields and all fields with a relation to Exceptions.
+    2. Select an operator (e.g., **Equals**, **Contains**). Available operators vary depending on the field type, indicated by the [icon](https://help.zscaler.com/unified/attribute-reconciliation-default-functions) next to field name.
+    3. Enter the value that the rule should apply to. Exception Reviewer conditions are not case sensitive.
+    4. (Optional) Use **AND**/**OR** logic to define compound rules:
+      - **AND**populates the field only if the field meets all conditions in the rule.
+      - **OR**populates the field if the field meets any of the conditions in the rule.
+  3. **Set Reviewer as**: Select a method to set the value to populate the Reviewer field if the request meets the rule's conditions.
+    - **By User**: Select a user from the drop-down menu. The available users in the drop-down menu that you can set as exception reviewers are users assigned the **Audit**permission under the **Vulnerabilities**> **Exceptions Operational View** resource. To learn more, see [Creating Custom Roles](https://help.zscaler.com/unified/creating-custom-roles). Additionally, the current account must be set as the user's **Main Account**for them to appear in the drop-down menu. To verify or update this setting, click the **Profile** menu in the top navigation bar, go to **Account Settings** > **User Management**, click a user, and verify the **Main Account**field. To learn more, see [Creating & Managing Users](https://help.zscaler.com/unified/creating-managing-users).
+    - **Empty**: Select this method to prevent automatic reviewer assignment for requests that meet the rule's conditions, effectively leaving the Reviewer field unassigned.
+6. Click **Add**to save the rule.
+7. Save the settings in one of the following ways:
+  - Click **Save**. The exception settings will apply the next time data is ingested into your account.
+  - In the **Save**drop-down menu, click **Save & Run**to save the settings and immediately apply them in your account.
+
+You can configure email notifications to alert reviewers when new exception requests are submitted. This helps reviewers stay informed, enabling them to review and process exception requests efficiently and in a timely manner. Configuring email notifications ensures that exception requests are properly routed and processed through your organization's workflow.
+
+To configure email notifications for new exception requests:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Vulnerabilities**.
+2. In the left-side navigation, go to **Settings** > **Exceptions**.
+3. Click **Exceptions Settings**. The **Exceptions**page appears.
+4. Enable **Email Notifications**, and select an option:
+  - **Notify all reviewers of new exception requests**: Select if all reviewers are equally responsible for reviewing requests. An email is sent to all reviewers in the account.
+  - **Notify assigned reviewer of new exception requests**: Select when you have assignment rules configured and you want to ensure that the designated reviewer is notified directly. An email is only sent to the reviewer assigned to review the request. If no reviewer is assigned to the exception, no email is sent.
+5. Save the settings in one of the following ways:
+  - Click **Save**. The exception settings will apply the next time data is ingested into your account.
+  - In the **Save**drop-down menu, click **Save & Run**to save the settings and immediately apply them in your account.
+
+When the email notification is sent for a single request submission, the email includes:
+
+- **Ticket ID**: The unique identifier for the ticket associated with the exception request.
+- **Ticket Title**: The title of the ticket associated with the exception request.
+- **Requester**: The user who submitted the exception request.
+- **Reason**: The reason for the exception request, as specified by the requester.
+- **Current SLA**: The current SLA for the ticket.
+- **Requested SLA**: The requested SLA extension for the ticket.
+
+When the email notification is sent for multiple request submissions, the email includes a link to the Exceptions drawer filtered by the new exception requests.
+
+[Image: Enable exceptions from the Exceptions page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -6771,2788 +6019,6 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-halo-assets-connector","lastmod":"2026-07-31T07:06Z","nid":"1528031"} -->
-## Configuring the Halo Assets Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-halo-assets-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Halo Assets Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the Halo Assets connector, including setting up authentication and data retrieval filters and specifications.
-
-HaloITSM helps organizations track and manage IT assets throughout their lifecycle, integrating with other IT service management processes.
-
-The Halo Assets connector retrieves asset data, including detailed asset records, optional site and asset group information, and Change Advisory Board (CAB) owner names.
-
-The Halo Assets connector is in limited availability. To learn more, contact Zscaler Support.
-
-## Prerequisites
-
-To configure the Halo Assets connector, you need the source authentication configuration. The following parameters are required:
-
-- Roles and Permissions
-- Client ID and Client Secret
-- Tenant
-
-To obtain the required parameters, you first need to create a Halo application and assign it the appropriate permissions, as outlined in the client ID and client secret section. This process requires HaloITSM administratorprivileges.
-
-When setting up the application, you must associate it with an agent or user. The selected user, whether it is yours or a dedicated user created for this purpose, must have access to all asset fields within their permissions.
-
-You can verify this in the agent's profile. Go to Configuration > Teams & Agents > Agents > Permissions.
-
-See image.
-
-Ensure that you sign in to the HaloITSM console as a HaloITSM administrator.
-
-To generate the client ID and client secret:
-
-1. From the left-side navigation, go to **Configuration** > **Integrations**.
-2. Click **HaloITSM API**. See image.
-3. In the **Applications** section, click **View Applications**. See image.
-4. From the top right, click **New**. See image.
-5. On the **Details** tab: See image.
-  1. **Application Name**: Enter a name for the application.
-  2. **Active**: Ensure that the checkbox is selected.
-  3. **Authentication Method**: Select **Client ID and Secret (Services)**. This automatically generates your client ID and client secret.
-  4. **Login Type**: Select **Agent**.
-  5. **Agent to log in as**: Select your admin user as the agent to which the application is associated. If you select a different user, ensure that the user you select has the relevant access, as this can affect access control.
-6. Copy the client ID and client secret. Save the client ID and client secret securely as you cannot copy or view them later. If you save the application before copying the client ID and client secret, you must regenerate the client secret and copy it. The client ID remains unchanged.
-7. On the **Permissions**tab, select the **read:assets** checkbox. See image.
-8. Click **Save**.
-
-Your tenant is the unique subdomain which can be found in your HaloITSM Console URL (e.g., `https://<tenant>.haloitsm.com/home`)
-
-For example, if your URL is `https://acme.haloitsm.com/home`, your tenant is `acme`.
-
-See image.
-
-Your tenant also be found in your HaloITSM console in **Configuration** > **Integrations** > **HaloITSM API**.
-
-See image.
-
-## Configuring the Connector
-
-To create the Halo Assets data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Halo Assets data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Include Site Information (Optional)
-- Include Asset Group Information (Optional)
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Halo Assets Authentication** window appears.
-2. In the **Halo Assets Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Select this checkbox to include site-specific metadata for each asset, such as the site name, client association, physical address, time zone, and primary contact information.
-
-Select this checkbox to include asset group metadata for each asset, such as the group name, internal notes, active status, and categorization details.
-
-**[Image: Configuration HaloITSM API]**
-
-**[Image: Viewing applications in the Halo console]**
-
-[Image: Creating a new application in the Halo console]
-
-[Image: Add an Application Details tab]
-
-[Image: Selecting the read:assets permission checkbox in the Halo console]
-
-[Image: Your tentant in the URL of the Halo console]
-
-[Image: Your tenant in the Halo console]
-
-[Image: The Halo Assets tile]
-
-[Image: Halo Assets Authentication window]
-
-[Image: Allow use of all Asset fields in the Halo console]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-hcl-bigfix-computers-connector","lastmod":"2026-03-18T07:06Z","nid":"1534400"} -->
-## Configuring the HCL BigFix Computers Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-hcl-bigfix-computers-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the HCL BigFix Computers Connector
-- Last modified: 2026-03-18T07:06Z
-- Summary: How to configure the HCL BigFix - Computers connector, including setting up authentication and data retrieval filters and specifications.
-
-The HCL BigFix - Computers connector is in limited availability. To learn more, contact Zscaler Support.
-
-HCL BigFix is an endpoint management tool that enables organizations to monitor, manage, and secure devices across their environments. It provides capabilities for patch management, software distribution, compliance enforcement, and real-time visibility into endpoint configurations and statuses.
-
-The HCL BigFix - Computers connector retrieves lists of computers along with their core properties, such as computer IDs, names, operating systems, last reported times, system statuses, and IP addresses.
-
-## Prerequisites
-
-The HCL BigFix - Computers source authentication configuration requires basic authentication credentials (i.e., a HCL BigFix username and password), associated with a Console Operator account. The account must have the following permissions configured:
-
-- Console Operator status with Web Reports/REST APIaccess enabled.
-- Can Submit Queries permission set to Yes to allow API access to retrieve data from the HCL BigFix server.
-- Custom Content permission set to Yes for creating and managing custom content where necessary.
-- View All Computers permission to enable visibility and access to all endpoints required for data retrieval.
-- Can Read permissions across all relevant HCL BigFix sites and computer properties necessary for the scope of the integration.
-
-These permissions can either be configured directly in the operator's role or assigned as explicit permissions. If the Console Operator is not being managed via WebUI, ensure that the user account is properly configured during creation by assigning the required sites, computer assignments, and roles. To learn more, refer to the [HCL BigFix documentation](https://help.hcl-software.com/bigfix/11.0/platform/Platform/Console/c_adding_local_operators.html).
-
-## Configuring the Connector
-
-To create the HCL BigFix - Computers data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the HCL BigFix - Computers data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Server
-- Port
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **HCL BigFix Authentication** window appears.
-2. In the **HCL BigFix Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Enter the HCL BigFix server hostname or IP address for the system managing the endpoints. For example, the server hostname might be formatted as `bigfix.``<Your Organization Name>``.com`, or you can use an IP address like `192.168.1.100`.
-
-If you are unsure about the correct hostname or IP address, contact your HCL BigFix administrator.
-
-Enter the HCL BigFix REST API port. The default port for REST API communication is `52311`. If your deployment uses a custom port, enter the custom port.
-
-If you are unsure about the correct port, contact your HCL BigFix administrator.
-
-[Image: HCL BigFix Computers connector tile]
-
-[Image: HCL BigFix Authentication Window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-horizon3-ai-connector","lastmod":"2026-07-06T07:06Z","nid":"1541018"} -->
-## Configuring the Horizon3.ai Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-horizon3-ai-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Horizon3.ai Connector
-- Last modified: 2026-07-06T07:06Z
-- Summary: How to configure the Horizon3.ai connector, including setting up authentication and data retrieval filters and specifications.
-
-Horizon3.ai provides an autonomous penetration testing solution that helps organizations find, fix, and verify their exploitable attack surfaces.
-
-There are three Horizon3.ai streams. Select those that are based on your Horizon3.ai feature plan and use cases:
-
-- Horizon3 Assets: Retrieves discovered asset (host) details from Horizon3.ai penetration tests, including host identifiers and inventory, and risk context such as IP addresses, hostnames, operating system, score, severity, and weakness counts.
-- Horizon3 Flat Impacts: Retrieves flat impact results identified in Horizon3.ai penetration tests (impact edges), including impact type, impact title, score, and severity, and associates impacts per referenced host when applicable.
-- Horizon3 Weaknesses Evidence: Retrieves weaknesses and their supporting evidence from Horizon3.ai penetration tests by fetching a pre-signed Weaknesses Evidence CSV URL and ingesting the CSV rows. The Horizon3 Weaknesses Evidence stream is in limited availability. To learn more, contact Zscaler Support.
-
-To learn more, see [Zscaler UVM and Horizon3.ai Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-horizon3-ai-deployment-guide).
-
-## Prerequisites
-
-The Horizon3.ai source authentication configuration requires an API key.
-
-To create an API key:
-
-1. In the Horizon3.ai platform, click the **Profile**menu in the top right, and select **Settings**. See image. The **Account Settings**page appears.
-2. Click the **My Settings**tab. See image.
-3. From the left-side navigation, select **API Keys**.
-4. Click **Generate API Key**. See image. The **Generate API Key**window appears.
-5. From the **Permission Level**drop-down menu, select **Read-Only**.
-6. Click **Generate**.
-7. Copy the generated API key. See image. Save the API key securely as you cannot copy or view it later.
-
-## Configuring the Connector
-
-To create the Horizon3.ai data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Horizon3.ai data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Choose Pentest
-- Choose Pentest Types
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Horizon3 Authentication** window appears.
-2. In the **Horizon3 Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-To learn more, see [Zscaler UVM and Horizon3.ai Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-horizon3-ai-deployment-guide).
-
-Select whether the connector should retrieve data from only the latest completed penetration test, or from all available penetration tests in your Horizon3 account.
-
-Select which penetration test types the connector retrieves data from. By default, all types are selected. Available options include Internal pentest, External asset discovery, External pentest, Network Enumeration, AD Password Audit, Phishing, AWS pentest, and K8s pentest.
-
-[Image: Horizon3 Profile Menu Settings]
-
-[Image: Horizon3 My Settings tab]
-
-[Image: Horizon3 Generate API Key]
-
-[Image: Horizon3 Copy API Key]
-
-[Image: Horizon3 connector tiles]
-
-[Image: Horizon3 Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-invicti-connector","lastmod":"2026-07-31T07:06Z","nid":"1528291"} -->
-## Configuring the Invicti Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-invicti-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Invicti Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the Invicti connector, including setting up authentication and data retrieval filters and specifications.
-
-Invicti is a Dynamic Application Security Testing (DAST) tool for DevOps and DevSecOps teams to secure the applications that run their organizations.
-
-The Invicti connector retrieves vulnerability data, including severity levels, CVSS scores, remediation guidance, and website group information.
-
-## Prerequisites
-
-The Invicti source authentication configuration requires a user ID and an API token.
-
-To retrieve your user ID and API token:
-
-1. In the Invicti platform, click the **Profile** menu on the top right of the page, and select **API Settings**.
-2. Enter the password for the account, and click **Submit**. This does not apply if you use single sign-on (SSO).
-3. Your user ID and API token are displayed.
-4. Copy your user ID and API token. See image.
-
-## Configuring the Connector
-
-To create the Invicti data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Invicti data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Strip HTML from data (Optional)
-- Enrich Vulnerability Content (Optional)
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Invicti Authentication** window appears.
-2. In the **Invicti Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-By default, the connector ingests raw HTML content. This is recommended if you require the original formatting for detailed parsing later.
-
-Select this checkbox to remove raw HTML tags from vulnerability data fields (e.g., Details, Description, and Remediation Steps). When selected, the connector parses and cleans HTML tags to provide plain-text responses.
-
-By default, the connector ingests only basic issue details.
-
-Select this checkbox to retrieve further vulnerability data for each issue. When selected, the connector fetches detailed content, including the specific technical request sent by the Invicti scanner and the response received.
-
-[Image: API Settings page in the Invicti platform]
-
-[Image: Invicti connector tile]
-
-[Image: Invicti Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-ionix-connector","lastmod":"2026-03-04T06:06Z","nid":"1534111"} -->
-## Configuring the Ionix Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-ionix-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Ionix Connector
-- Last modified: 2026-03-04T06:06Z
-- Summary: How to configure the Ionix connector, including setting up authentication and data retrieval filters and specifications.
-
-The Ionix connector is in limited availability. To learn more, contact Zscaler Support.
-
-Ionix provides external attack surface visibility, offering insights into digital supply chain risks and actionable remediation data to help teams identify, validate, and resolve vulnerabilities efficiently.
-
-There are two Ionix streams. Select those that are based on your Ionix feature plan and use cases:
-
-- Ionix Assets: Retrieves all organizational assets from Ionix, which represent individual resources or entities being monitored. It includes metadata such as asset ID, asset type, and asset status.
-- Ionix Findings: Retrieves detailed remediation action items, including vulnerabilities, assigned assets, and CVE-level details. Each record can be exploded to multiple CVE entries for granular tracking.
-
-## Prerequisites
-
-The Ionix source authentication configuration requires an API key (i.e., an Ionix token).
-
-To generate an Ionix API token:
-
-1. In the [IONIX portal](https://portal.ionix.io/login/?next_path=/pages/dashboard&_gl=1*1sfv0z3*_gcl_au*MTg3OTc5Mzk1NC4xNzY1Njk3NTIz*_ga*MTAyODg2OTExNC4xNzY1Njk3NTI0*_ga_DK5L2QDV0P*czE3NjU3MDU0MjYkbzIkZzEkdDE3NjU3MDU0NTQkajMyJGwwJGgw), go to **Settings**> **API**. See image.
-2. At the top right of the page, enter a name for the token and set an expiration date. See image.
-3. Click **Create Token**. A dialog window appears displaying the generated token. The generated token inherits the access permissions associated with the user creating it. Ensure that the privileges of the user creating the token align with the streams being configured (Assets or Findings) to enable successful data retrieval.
-4. Copy the generated token to be used in the connector setup process. See image. Save the token securely as you cannot copy or view it later.
-5. Click **Done**.
-
-## Configuring the Connector
-
-To create the Ionix data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Ionix data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Include Closed Vulnerabilities checkbox
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Ionix Authentication** window appears.
-2. In the **Ionix Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-By default, only vulnerabilities marked as Open are retrieved. Select the Include Closed Vulnerabilities checkbox to include Closed vulnerabilities in the scope of the ingested data.
-
-This checkbox is available in the Findings stream.
-
-[Image: Ionix Portal Settings API]
-
-[Image: Ionix Portal API Token Name and Expiration]
-
-[Image: Copy Token Dialog Window]
-
-[Image: Ionix connector tiles]
-
-[Image: Ionix Authentication Window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-jfrog-xray-connector","lastmod":"2026-07-31T07:06Z","nid":"1528401"} -->
-## Configuring the JFrog XRay Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-jfrog-xray-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the JFrog XRay Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the JFrog XRay connector, including setting up authentication and data retrieval filters and specifications.
-
-JFrog Xray is a universal software composition analysis (SCA) solution that integrates with JFrog Artifactory and identifies vulnerabilities on open source and license compliance violations.
-
-The JFrog Xray connector retrieves vulnerability data from Artifactory and Xray, including vulnerability details, affected components, and associated security metadata.
-
-## Prerequisites
-
-To configure the JFrog Xray connector, you need the source authentication configuration. The following parameters are required:
-
-- Username and Password
-- URL
-
-## Configuring the Connector
-
-To create the JFrog Xray data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the JFrog XRay data source, enter the authentication information in the source setup Retrieval section:
-
-1. In the **Authentication** section, click **Create New**. The **JFrog Xray Authentication** window appears.
-2. In the **JFrog Xray Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-The username and password (or API key) for a JFrog service account (v3.80 or later). The account must be assigned the Manage Watches and Manage Reports roles.
-
-To maintain a least-privileged security posture, you can disable the UI Access and Can Update Profile options for this user.
-
-The base URL of your JFrog Artifactory or Xray instance (e.g., `https://<Instance Name>.jfrog.io`), without any trailing slashes or subpages.
-
-You can retrieve the URL from the browser address bar while logged in to your JFrog deployment.
-
-[Image: JFrog XRay connector tile]
-
-[Image: JFrog XRay Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-jira-issues-connector","lastmod":"2026-09-20T07:06Z","nid":"1541622"} -->
-## Configuring the Jira Issues Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-jira-issues-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Jira Issues Connector
-- Last modified: 2026-09-20T07:06Z
-- Summary: How to configure the Jira Issues connector, including setting up authentication and data retrieval filters and specifications.
-
-Jira enables organizations to handle complex workflows and manage their work.
-
-The Jira Issues stream retrieves standard issue and custom fields.
-
-## Prerequisites
-
-To configure the Jira Issues connector, you need the source authentication configuration. The following parameters are required:
-
-- API Key
-- Domain
-- Email
-- Verify SSL
-
-## Configuring the Connector
-
-To create the Jira data source in the Security Operations Platform:
-
-1. In the SecOps Platform Admin Portal, go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Jira data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Project
-- JQL
-- Retrieve All Fields (Including Custom)
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-The Jira API key field, which is a secret. To learn more about generating an API token for your account, refer to the [Atlassian documentation](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/).
-
-The domain of your Jira account (e.g., `yourcompany.atlassian.net`). It must follow the pattern `^a-zA-Z0-9._-*\.atlassian\.net$.`.
-
-The user email of your Jira account.
-
-Select the Verify SSL checkbox to allow the configuration of a root CA certificate to trust during the SSL negotiation in the CA certificate field.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Jira Issues Authentication** window appears.
-2. In the **Jira Issues Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-A comma-separated list of Jira project keys to replicate data from. If left empty, the connector fetches issues from all projects accessible to the user.
-
-The condition to filter the issues by (e.g., `status = complete, priority != highest`). If left empty, the connector retrieves all issues not filtered by a JQL condition.
-
-Select the checkbox to retrieve all fields, including any custom fields configured in your Jira instance. If enabled, data volume might increase. If you do not select the checkbox, the connector retrieves a standard set of issue fields.
-
-[Image: The Jira Issues connector tile]
-
-[Image: The Jira Issues Authentication window in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-jira-outegration","lastmod":"2026-08-18T02:06Z","nid":"1527961"} -->
-## Configuring the Jira Outegration
-
-- Source: https://help.zscaler.com/uvm/configuring-jira-outegration
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring the Jira Outegration
-- Last modified: 2026-08-18T02:06Z
-- Summary: How to configure the Jira outegration for disptaching tickets to the Jira Data Center or Jira Cloud work management systems.
-
-The Jira outegration is used to dispatch tickets from the Zscaler Security Operations (SecOps) platform applications (e.g., UVM) to your Jira project, creating a Jira issue that can then be tracked, assigned, and managed by your remediation teams working with Jira.
-
-This article is a step-by-step guide to setting up the Jira work management outegration. The process involves setting up authentication, outegration visibility in the platform, outegration mapping, and when relevant, configuring a Jira webhook to enable bidirectional synchronization.
-
-Each Jira issue type (e.g., Bug, Task, Feature) requires a separate outegration configuration.
-
-## Prerequisites
-
-Before getting started, identify the Jira platform your organization uses: Jira Cloud or Jira Data Center. While the setup process for both Jira outegrations is mostly similar, Jira Data Center users must first set up a gateway and then proceed to follow the standard Jira outegration setup process. To learn more, see [Configuring the Agentic Security Operations Platform Gateway](https://help.zscaler.com/unified/configuring-security-operations-platform-gateway).
-
-Retrieve the required authentication parameters based on your Jira deployment type (i.e., Jira Cloud or Jira Data Center), and enter them in the corresponding fields during the Connect step of the outegration setup wizard.
-
-- Jira Cloud
-- Jira Data Center
-
-## Creating the Jira Outegration
-
-To configure the Jira outegration, complete the following steps:
-
-- Step 1: Authenticate the Jira Connection (Connect)
-- Step 2: Configure the Outegration Visibility and Behavior (Settings)
-- Step 3: Map the Outegration Fields (Mapping)
-- Step 4: Configure the Jira Webhook
-
-Obtain the following required parameters for the Jira Cloud outegration:
-
-- Jira Organization Domain
-- Project Key
-- Choose one of the following authentication methods and retrieve the necessary parameters:
-  - Email Password Domain
-  - API Key Domain
-
-The Jira organization domain is the unique domain that identifies your organization's Jira instance, in the format `<Domain Name>``.atlassian.net`. For example, if your Jira Cloud URL is `https://``acme``.atlassian.net`, then your Jira organization domain is `acme.atlassian.net`.
-
-See image.
-
-Your Jira project key is the shortened version of the Jira project name that you want the platform to dispatch tickets to.
-
-Your project key can be found in the following locations:
-
-- All Projects list:The Key column displays the project key for each of your projects.
-- Jira Issue ID Prefix:The project key is often used as a prefix for issue IDs (e.g., `PROJ-123`).
-- Project URL:The project key is included in the URL of your project, after `/projects/`. For example, the project key in the URL `https://acme.atlassian.net/projects/PROJ/summary` is `PROJ`.
-
-For the Email Password Domain authentication method, you’ll need to provide the email and password (API Token) associated with a Jira user account. This account is used to authenticate with Jira and will be displayed as the issue reporter in Jira by default, unless an alternative reporter is specified in the Jira mapping.
-
-For the API Key Domain authentication method, you’ll need to provide the Jira API key that was generated using a Jira user account. To learn more, refer to the [Jira Atlassian documentation](https://support.atlassian.com/statuspage/docs/create-and-manage-api-keys/).
-
-To generate an API key:
-
-1. Log in to your Jira instance using an admin account.
-2. Click your avatar in the bottom left of the management interface.
-3. Click**API info**.
-4. Click **Create key**.
-5. Enter a key name that clearly indicates its association with the SecOps platform application (e.g., UVM, AEM).
-6. Click**Confirm**.
-7. Copy and securely save the key to be used in the Connect step.
-
-Before proceeding, make sure a Zscaler Gateway has been configured. To learn more, see [Configuring the Agentic Security Operations Platform Gateway](https://help.zscaler.com/unified/configuring-security-operations-platform-gateway).
-
-Obtain the following required parameters for the Jira Data Center outegration:
-
-- Jira Organization Domain
-- Project Key
-- Choose one of the following authentication methods and retrieve the necessary parameters:
-  - Email Password Domain
-  - API Key Domain
-- Gateway
-
-The Jira organization domain is the unique domain that identifies your organization's Jira instance, typically the domain name or host name of your Jira server. For example, if your Jira Data Center URL is `https://jira.acme.com`, your Jira organization domain is `jira.acme.com`.
-
-See image.
-
-The domain for Jira Data Center can vary depending on how your Jira instance is configured and hosted.
-
-Your Jira project key is the shortened version of the Jira project name that you want the platform to dispatch tickets to.
-
-Your project key can be found in the following locations:
-
-- All Projects list:The Key column displays the project key for each of your projects.
-- Jira Issue ID Prefix:The project key is often used as a prefix for issue IDs (e.g., `PROJ-123`).
-- Project URL:The project key is included in the URL of your project, after `/projects/`. For example, the project key in the URL `https://acme.atlassian.net/projects/PROJ/summary` is `PROJ`.
-
-For the Email Password Domain authentication method, you’ll need to provide the email and password (API Token) associated with the Jira admin account. This account is used to authenticate with Jira and will be displayed as the issue reporter in Jira by default, unless an alternative reporter is specified in the Jira mapping.
-
-For the API Key Domain authentication method, you’ll need to provide the Jira API key that was generated using a Jira admin account. To learn more, refer to the [Jira Atlassian documentation](https://support.atlassian.com/statuspage/docs/create-and-manage-api-keys/).
-
-To generate an API key:
-
-1. Log in to your Jira account as an admin.
-2. Click your avatar in the bottom left of the management interface.
-3. Click**API info**.
-4. Click **Create key**.
-5. Enter a key name that clearly indicates its association with the SecOps platform application (e.g., UVM, AEM).
-6. Click**Confirm**.
-7. Copy and securely save the key to be used in the Connect step.
-
-Jira Data Center users must first set up a gateway and then proceed to follow the standard Jira outegration setup process. To learn more, see [Configuring the Zscaler Gateway](https://help.zscaler.com/uvm/configuring-zscaler-gateway).
-
-If you already have a gateway configured, select the gateway from the drop-down menu.
-
-The first step in setting up your Jira outegration is to authenticate using valid credentials to establish a secure connection with your Jira project. With the required parameters retrieved in the prerequisites, you can begin the Jira outegration setup in the SecOps platform.
-
-To create an outegration:
-
-1. In the SecOps platform, go to **Configure** > **Outegrations**. See image.
-2. Click **Create**, then select either **Jira Cloud** or **Jira Data Center**, depending on your organization's Jira deployment. The **Connect** step appears. See image.
-3. In the **Details** section:
-  1. **Display Name**: Enter a name for your outegration.
-  2. **Active**: Enable to activate the Jira outegration.
-  3. **Project Key**: Enter the key of the Jira project where the tickets should be created.
-  4. **Authentication**: Select an existing authentication, or click **Create New** to set up a new authentication and enter the required parameters you retrieved earlier into the corresponding fields. To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications).
-4. Click **Test** in the bottom-right corner of the page to verify the connection. Invalid credentials trigger error messages to assist with troubleshooting connectivity issues.
-5. After the test passes, click **Next**to advance to the **Settings**step.
-
-[Image: create jira cloud outegration page connect step]
-
-In the Settings step of the outegration setup wizard, configure your Jira outegration's visibility and behavior within the relevant application in the SecOps platform (e.g., UVM, AEM). In this step, you'll set the SecOps entity that triggers the Jira issue dispatch (e.g., ticket, violation ticket), the Jira Issue Type that the SecOps ticket should be dispatched to, and when the Create Jira Ticket button should appear in the application. The Create Jira Ticket button allows end users with access to SecOps tickets to dispatch these tickets to a Jira project directly from the SecOps ticket drawer or from the SecOps tickets page.
-
-To configure the outegration's visibility and behavior:
-
-1. In the **Advanced Settings** section:
-  1. **Create Jira item from**:Select the entity that you want to configure the outegration for. This selection affects the view you'll configure in the <Entity> **View**step (e.g., selecting Ticket displays the Tickets View setting). Other entity types might be visible depending on the apps enabled in your account. See image.
-    - **UVM**: Select **Ticket**.
-    - **AEM**: Select **Violation Ticket**.
-  2. **Issue Type**:Select the Jira issue type that the ticket should be dispatched to (e.g., **Task**, **Bug**). The schema associated with the selected issue type will be retrieved from your Jira project and made available for mapping in the Mapping step. See image.
-2. In the <Entity> **View** section, select how the SecOps ticket should display the **Create Jira Ticket** button. This setting can be modified at any time. See image.
-  - **Always**: Select to display the button in all tickets, allowing users to dispatch tickets to a Jira issue without exception.
-  - **Never**: Select to hide the button in all tickets. This is useful during the outegrationsetup process to hide the button from users while still keeping the outegration active.
-  - **For specific tickets**: Define custom conditions to control when the button is displayed, allowing you to target specific tickets. For example, if your organization uses multiple ticketing systems, you can grant access to the button only to users who work with Jira, while excluding those who use other ticketing systems (e.g., ServiceNow).
-3. Click **Map**to advance to the **Mapping** step.
-
-The **Create Jira Ticket**button appears in two locations:
-
-- In the individual entity drawer (e.g., in the [UVM ticket drawer](https://help.zscaler.com/uvm/managing-tickets-uvm), in the [AEM violation ticket drawer](https://help.zscaler.com/uvm/managing-violation-tickets-aem)). See image.
-- On the entity page in the relevant application (e.g., on the [Tickets page](https://help.zscaler.com/uvm/about-tickets-operational-view-uvm) in UVM, on the [Violation Tickets page](https://help.zscaler.com/uvm/about-violation-tickets-operational-view-aem) in AEM). See image.
-
-The third step in setting up your Jira outegration is configuring the field mapping between your SecOps tickets and Jira issues. This defines how data is exchanged and synchronized between the two systems upon initial dispatch and subsequent updates. The SecOps platform's unique mapping capabilities allow for flexible mapping of any custom field or logic to any field in your Jira projects, facilitating highly customized workflows that align with your organization's requirements.
-
-The main objective of the mapping process is to map values to fields. To map values to fields, configure values on the left to populate the fields selected on the right.
-
-See image.
-
-There are three mapping components:
-
-- Tickets initially dispatched to Jira: Map SecOps ticket fields (left) to Jira fields (right) for the initial dispatch of a ticket to a Jira issue. You can also add an attachment to your Jira issue. Commonly mapped fields include Summary, Description, Assignee, Priority, Due Date, and Status.
-- (Optional) Sync from ticket to Jira: Map SecOps ticket fields (left) to Jira fields (right) for syncing ticket updates to Jira, including configuring comments and adding an attachment to your Jira issue. Commonly mapped fields include Status and Due Date.
-- (Optional) Sync from Jira to ticket: Map Jira fields (left) to SecOps ticket fields (right) for syncing Jira updates to tickets. This step also requires setting up a Jira webhook. Commonly mapped fields include Ticket Status and Ticket SLA.
-
-The initial Jira outegration mapping includes preconfigured default mappings for each part, based on common use cases and industry best practices. These defaults can be modified and customized as needed.
-
-### Creating a New Mapping
-
-In each of the three mapping components, you’ll need to select a field on the right, and then configure the corresponding field value on the left.
-
-To create a new mapping:
-
-1. Select a field (right):
-  1. Click**Mapping**.
-  2. Select a field on the right. The field's schema details open on the right of the page. The schema lists available Jira fields to be used during mapping. This is the list of fields configured in your Jira project for the Issue Type selected in the Settings step (e.g., Bug). See image. The following details are specified for fields, when available:
-    - Required
-    - Input Type
-    - Available Options
-2. Configure the field value (left):
-  1. Click **Add value** on the left. The **Field Editor** appears.
-  2. In the **Field Editor**, select one of the following methods to configure the value of the field:
-    - Field (Dictionary)
-    - Smart Text
-    - Script
-
-Repeatthe mapping process for all required Jira fields and for any other fields you want to map.
-
-In addition to the mapping of fields on the right to fields on the left, you can perform a set of actions when setting up the Jira outegration mapping, each relevant to a specific part of the mapping.
-
-- Set a ticket field as mandatory.
-- Add attachments to the ticket dispatch.
-- Configure comments synchronization.
-
-### Mapping Ticket Title to Summary
-
-To illustrate the mapping process, consider the mapping of the required Jira Summary field. The final result of the mapping process should show the Summary field on the right, and the Ticket Title field on the left.
-
-To map the Ticket Title field to the Summary field:
-
-1. Select **Summary**as the Jira field on the right. See image. Selecting the Jira Summary field opens the field's details in the schema. The schema specifies that the field is required and thus must be mapped before the outegration can be saved, and that the field expects a TEXT input type. Therefore, the field for which a value is being configured must also be of TEXT type. See image.
-2. Select the **Ticket Title**field on the left: See image.
-  1. Click**Add Value**.
-  2. Under the **Field** tab, select the **Ticket Title** field, which is the equivalent to the Jira **Summary**field.
-
-### Previewing the Ticket to Jira Mapping
-
-After completing the SecOps ticket to Jira dispatch mapping, preview the mapping to review the configuration. This helps ensure that SecOps ticket dispatch is behaving as expected and that the Jira issue fields are populated correctly.
-
-To preview the mapping, click **Preview**on the bottom right of the ticket initially dispatched to Jira section. The Mapping Preview window appears. On the left of the Mapping Preview window, there is a sample of the SecOps tickets in your account, organized by ticket ID. You can select, filter, or search tickets and preview the mapping to their corresponding Jira issue. You can also open the actual SecOps ticket in a new tab for a more in-depth review.
-
-See image.
-
-### Common Mapping Examples
-
-These mapping examples highlight commonly used field configurations in your outegration. While some might be preconfigured by default, Zscaler recommends reviewing and customizing them to ensure they align with your workflow.
-
-- Ticket to Jira Description
-- Ticket SLA to Jira Due Date Sync
-- Jira to Ticket Status Sync
-
-The Required attribute is TRUE if a field is required by Jira. If a field is not required, the attribute is not displayed. A required Jira field is also indicated by a red asterisk (*) on the Jira field in the first mapping step.
-
-Required Jira fields must be mapped before saving the outegration.
-
-The Input Type specifies the data type of the Jira field, such as TEXT (e.g., Summary), DATE (e.g., Due Date), or NUMBER (e.g., Risk Score). This indicates the format that the selected source field must match in order to successfully map to the Jira field.
-
-For Jira fields with fixed values, the Available Options column displays the available values. For example, if the Jira field Priority is configured to include the following fixed values—High, Low, Medium, Lowest, Highest—the corresponding values in the Ticket Severity field can be mapped to these values.
-
-Select a field on the left to populate the field on the right.
-
-#### Dictionary
-
-The field dictionary allows you to create mappings between specific values from the field on the right and values of the field on the left. To use the dictionary, you must first select a field on the right and a field to populate it with on the left.
-
-For example, if your JiraPriority field includes the following fixed values—Highest, High, Medium, Low, Lowest—you can use the dictionary to map the corresponding Ticket Severity values to each of the Priority field values.
-
-See image.
-
-Configure the field value using free text, or create a template using a combination of free text and selected fields. This allows you to dynamically insert specific field values (e.g., Ticket SLA, Ticket Assignee, or Asset Name) into customized free text sentences or paragraphs.
-
-To add a Smart Text field, enclose it in double curly brackets (e.g., `{{Ticket Assignee}}`). The field's display name automatically translates to its system name.
-
-This option is commonly used to configure the value of fields like Ticket Title and Ticket Description.
-
-See image.
-
-For use cases that require more advanced configuration than either of the two methods above, you can use Python scripts to configure the field value to be mapped to the target field.
-
-When dispatching tickets to Jira, map the Jira Description field with a summary of the Ticket content to provide remediation teams with a brief overview of the ticket.
-
-To configure the Ticket to Jira Description mapping:
-
-1. Click**Mapping**.
-2. Select**Description** as the field on theright.
-3. Click **Add Value** on the left. The **Field Editor** appears.
-4. In the **Field Editor**, select **Smart Text**.
-5. Enter a ticket description, including dynamic fields (e.g., `{{SLA}}`).
-
-Tickets dispatched to Jira will now include the configured description.
-
-In the Ticket to Jira sync, map the Jira Due Date field to keep timelines in sync with Ticket SLA changes.
-
-To configure the Ticket SLA to Jira Due Date mapping:
-
-1. Click**Mapping**.
-2. Select**Due Date** as the field on the right.
-3. Click**Add Value** on the left. The **Field Editor** appears.
-4. In the **Field Editor**, select **Field**, and select **Ticket SLA** as the field on the left.
-
-Ticket SLA changes will now automatically update Jira issue due dates.
-
-In the Jira to Ticket sync, map the Ticket Status field to ensure it's updated when remediation teams change the Jira Issue Status.
-
-To configure the Jira to Ticket Status mapping:
-
-1. Click**Mapping**.
-2. Select**Ticket Status** as the field on the right.
-3. Click**Add Value** on the left. The **Field Editor** appears.
-4. In the **Field Editor**, select **Field**, and select **Status** as the field on the left. Use the **Dictionary** to map your Jira**Status** types to **Ticket Status** types.
-
-Jira issue Status changes will now automatically update the Ticket Status.
-
-You can set a SecOps ticket field as mandatory, by selecting the Set as Mandatorycheckbox in the Column Menu to the right of the mapping. Some fields can be set as mandatory by default.
-
-See image.
-
-Setting a field as mandatory guarantees that critical fields (e.g., Ticket Assignee) are always populated before a ticket is dispatched to Jira, so Jira issues are always actionable for your remediation teams. Attempts to dispatch a ticket without a value in a mandatory field will trigger an error message.
-
-Required fields are defined by your Jira schema, whereas Mandatory fields are mandatory for SecOps ticket dispatch.
-
-You can create a file attachment that summarizes your ticket content and set the trigger to automatically add it to your Jira issue. Adding an attachment to your Jira issue simplifies the review and management of findings dispatched from a ticket.
-
-You can configure file attachments in two of the mapping steps:
-
-- Initial ticket dispatch See image.
-- Sync from Ticket to Jira See image.
-
-When configured in the Ticket to Jira sync section, the attachment is included in the Jira issue alongside existing attachments as a downloadable file in the selected format.
-
-Use the **File Format** drop-down menu on the top left of the attachment page to select from the available formats (**CSV**, **PDF**, **JSONL**, **Excel**).
-
-See image.
-
-To provide your Jira remediation teams with a comprehensive view of the findings in the ticket, consider including the following fields in your attachment:
-
-- Recommended Attachment Fields
-
-- Finding Severity
-- Finding Title
-- Finding CVE
-- Component Name
-- Asset Name
-- Asset Operating System
-- Finding Optimal Fix
-- Finding Description
-- Finding Sources
-
-In the Ticket to Jira sync step, you can configure how ticket comments are synchronized with Jira issue comments. To configure comments, click **Comment Sync**.
-
-See image.
-
-### Sync Comments
-
-Enable **Sync Comments**to automatically push comments from the ticket's Comments tab to the corresponding Jira issue.
-
-See image.
-
-### Trigger Comments
-
-Enable **Sync Trigger Comments**and set conditions to trigger a comment when specific fields are modified. Syncing trigger comments is useful when you want to be notified of important changes to tickets without updating the corresponding Jira issue. For example, you can configure a trigger to post a comment in Jira when the Ticket Severity changes from Medium to Critical.
-
-See image.
-
-To add a trigger condition:
-
-1. Select the field you want to monitor (e.g., **Severity**).
-2. Set the value change that should trigger the comment:
-  - **From**: Select the original value.
-  - **To**: Select the updated value.
-
-When the specified change occurs in the ticket, a comment is automatically created and added to the Jira issue. The following is an example of a trigger comment:
-
-```
-Linked UVM ticket updated:
-Ticket severity changed from: MEDIUM to: CRITICAL
-<URL to ticket>
-```
-
-[Image: jira outegration mapping]
-
-The Jira outegration webhook enables automatic syncing of Jira issue updates (e.g., Status or SLA changes) to their corresponding SecOps tickets, reducing the need for manual changes. This step is required when configuring the Jira to Ticket mapping to keep issues and tickets in sync. To learn more, see [Configuring the Jira Outegration Webhook](https://help.zscaler.com/uvm/configuring-jira-outegration-webhook).
-
-See image.
-
-A Jira webhook is only needed to sync updates from Jira to the ticket. It is not required for the initial ticket dispatch or for syncing updates from the ticket to Jira.
-
-When the outegration setup is complete, you can begin dispatching SecOps tickets using the Create Jira Ticket button that appears in the Create Ticket menu within individual tickets, as well as in the Create Issue menu in the Tickets View. To learn more, see [Creating & Managing Third-Party Tickets](https://help.zscaler.com/uvm/creating-managing-third-party-tickets).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-jira-outegration-webhook","lastmod":"2026-08-18T02:07Z","nid":"1527986"} -->
-## Configuring the Jira Outegration Webhook
-
-- Source: https://help.zscaler.com/uvm/configuring-jira-outegration-webhook
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring the Jira Outegration Webhook
-- Last modified: 2026-08-18T02:07Z
-- Summary: How to configure the Jira outegration webhook for bidirectional sync when setting up the Jira outegration.
-
-The Jira outegration webhook enables automatic syncing of Jira issue updates such as Status or SLA changes to their corresponding tickets, reducing the need for manual changes. This step is required when configuring the Jira to ticket mapping to keep issues and tickets in sync. To learn more, see [Configuring the Jira Outegration](https://help.zscaler.com/uvm/configuring-jira-outegration).
-
-See image.
-
-This article provides instructions for setting the Jira webhook and applies to both Jira Cloud and Jira Data Center. To learn more, refer to the [Atlassian documentation](https://developer.atlassian.com/server/jira/platform/webhooks/#registering-a-webhook).
-
-To set up your Jira webhook:
-
-1. Log in to your Jira console as a user with the **Administer Jira**global permission. To learn more, refer to the [Atlassian documentation](https://support.atlassian.com/jira-cloud-administration/docs/manage-global-permissions/).
-2. Go to **Settings** > **System**. See image.
-3. Select the **Webhooks** tab.
-4. Click **Create a WebHook**. See image.
-5. In the dialog window:
-  1. **Name**: Enter a name for the webhook.
-  2. **Status**: Select **Enabled**.
-  3. **URL**: Paste the following URL into the field: `https://webhook.avalor.io/integration/``<Account ID>``/jira`. Replace `<Account ID>` with your account ID. See image.
-  4. In the **Issue related event**s section:
-    1. **Filter**: Configure a filter to send updates from the relevant project only. The filter format is `project =``<Your Project Key>`.
-    2. **Issue**: Select the **updated** and **deleted** checkboxes. See image.
-6. Click **Create**.
-
-After your webhook is set up, configured triggers for field updates in your Jira outegration mapping automatically sync changes made to Jira issues with their corresponding tickets.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-lacework-connector","lastmod":"2026-07-31T07:06Z","nid":"1528256"} -->
-## Configuring the Lacework Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-lacework-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Lacework Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the Lacework connector, including setting up authentication and data retrieval filters and specifications.
-
-Lacework is a cloud security tool that detects threats, vulnerabilities, misconfigurations, and unusual activity in your cloud environments. Lacework learns how your environment is supposed to run and tells you when it deviates.
-
-The Lacework connector retrieves vulnerability findings, including CVE details (e.g., severity, CVSS scores, and reference links), affected assets (e.g., images, hosts, and packages), risk scores, and fix information.
-
-## Prerequisites
-
-To configure the Lacework connector, you need the source authentication configuration. The following parameters are required:
-
-- API Key and API Secret
-- Account ID
-
-## Configuring the Connector
-
-To create the Lacework data source in the SecOps platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Lacework data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Number of days to fetch (Optional)
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-You can generate an API key and secret from either a user with an admin role or a user with write permission for API keys. You can also set up a service user specifically for the Zscaler Security Operations (SecOps) platform source setup.
-
-### Setting Up a Service Account
-
-To create a service user, you need organization administrative privileges.
-
-To set up a service account:
-
-1. Log in to the Lacework console.
-2. Go to **Settings** > **Access control** > **Users**.
-3. Click **Add New**.
-4. In the user type section, select **Service User**.
-5. Enter a name for the user, and optionally add a description.
-6. Click **Next**, then click **Next** again.
-7. In the user group section, click **Account Admin**.
-8. Click **Save**.
-
-### Creating an API Key
-
-To create an API key:
-
-1. Log in to the Lacework console.
-2. Go to **Settings** > **API Keys**.
-3. Select a user option:
-  - For a human user, select the **User API Keys** tab.
-  - For a service user, select **Service user API Keys**.
-4. Click **Add New**.
-5. Enter a name for the user, and optionally add a description.
-6. For service users, enable **Assign this to a service user** and select the service user from the list.
-7. Click **Save**.
-8. After the API key is created, click the ellipsis icon and download the JSON file.
-9. Open the JSON file and copy the key ID, secret, and account name values. Save the values securely as you cannot copy or view them later.
-
-To learn more, refer to the [Lacework documentation](https://docs-lacework.netlify.app/console/api-access-keys).
-
-In the Account ID field, enter your Lacework account name (subaccount).
-
-You can find your account ID in the following locations:
-
-- In your Lacework console URL `https://``<Account ID>``.lacework.net`, enter only `<Account ID>`.
-- In the downloaded API key JSON, copy the value for account.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Lacework Authentication** window appears.
-2. In the **Lacework Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-In the Number of days to fetch field, enter the number of days of data you want the connector to retrieve during each run. For example, enter `3` to fetch data from the past 3 days.
-
-[Image: Lacework connector tile]
-
-[Image: Lacework Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-legit-security-connector","lastmod":"2026-07-31T07:06Z","nid":"1528361"} -->
-## Configuring the Legit Security Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-legit-security-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Legit Security Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the Legit connector, including setting up authentication and data retrieval filters and specifications.
-
-Legit Security protects your software supply chain and oversees application security from code to cloud. It enables secure software releases through automatic detection and resolution of security concerns.
-
-There are two Legit Security streams. Select those that are based on your Legit Security feature plan and use cases:
-
-- Legit: Retrieves all issue types except incidents, including each issue's source, integration, issue metadata, issue type, and full issue payload details.
-- Legit Incidents: Retrieves security incidents, including each incident's source, integration, incident metadata, and full payload details.
-
-## Prerequisites
-
-To configure the Legit Security connector, you need the source authentication configuration. The following parameters are required:
-
-- Token
-- Tenant ID
-
-## Configuring the Connector
-
-To create the Legit Security data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Legit Security data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Exclude Snyk Issues (Optional)
-- Sources
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To generate a token:
-
-1. In the Legit Security console, go to **Settings** > **API**.
-2. Select **Read** > **Generate Token**.
-3. Copy the generated token. Save the token securely as you cannot copy or view it later.
-
-Enter your Legit Security tenant name (the subdomain used to access Legit Security), located in your Legit Security URL: `https://``<Tenant>``.legitsecurity.co`. For example, if your Legit Security URL is `https://acme.legitsecurity.co`, your tenant ID is `acme`.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Legit Authentication** window appears.
-2. In the **Legit Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Select this checkbox to exclude Snyk-related issues from retrieval. When enabled, the connector filters out issues with the type `SnykIssue` or `ScaIssue` from the scope of the ingested data.
-
-Use this filter to control which Legit Security sources (scanners/integrations) the connector retrieves data from. Select All to retrieve issues or incidents from all available sources, or select Specific to retrieve data only from selected sources. When you select Specific, a drop-down menu appears. By default, the Legit and Checkov sources are selected. To include additional sources, enter the source name and press `Enter` after each entry.
-
-[Image: Legit connector tiles]
-
-[Image: Legit Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-mandiant-asm-connector","lastmod":"2026-03-18T07:06Z","nid":"1535181"} -->
-## Configuring the Mandiant ASM Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-mandiant-asm-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Mandiant ASM Connector
-- Last modified: 2026-03-18T07:06Z
-- Summary: How to configure the Mandiant ASM connector, including setting up authentication and data retrieval filters and specifications.
-
-The Mandiant ASM connector is in limited availability. To learn more, contact Zscaler Support.
-
-Mandiant Attack Surface Management (ASM) is a cloud-based security solution designed to help organizations identify, manage, and secure their external attack surface. It provides visibility into all internet-facing components—including domains, IP addresses, hostnames, certificates, and applications—that could be exposed to attackers.
-
-There are two Mandiant ASM streams. Select those that are based on your Mandiant ASM feature plan and use cases:
-
-- Mandiant ASM Entities: Retrieves all exposed assets within the organization's external attack surface, including domains, subdomains, IP addresses, hostnames, URLs, and associated Secure Sockets Layer/Transport Layer Security (SSL/TLS) certificates.
-- Mandiant ASM Issues: Retrieves detailed issues, such as misconfigurations, open ports, vulnerabilities with severity levels, and SSL/TLS-related weaknesses, along with their statuses and remediation recommendations.
-
-## Prerequisites
-
-The Mandiant ASM source authentication configuration requires an API key.
-
-To generate a Mandiant ASM API key:
-
-1. In the Mandiant ASM portal, go to **Account Settings**.
-2. In the left-side navigation, click **API Keys**.
-3. Click **Generate New Key**to create a new API key. See image.
-4. Copy the generated token to be used in the connector setup process. Save the API key securely. It is not available again after you leave this page.
-
-## Configuring the Connector
-
-To create the Mandiant ASM data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Mandiant ASM data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Select Retrieval Option
-- Issues Status
-- Minimum Severity
-- Entity Types
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Mandiant ASM Authentication** window appears.
-2. In the **Mandiant ASM Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Set the **Select Retrieval Option**to determine which Mandiant ASM projects are included in the scope of the ingested data.
-
-- **Specify Selected Projects**: Select to retrieve data from specific projects only. When this option is selected, the **Project IDs**field appears for input. Enter the comma-separated list of project IDs (e.g., id1, id2, id3) to pull data from.
-- **Pull Data from All Projects**: Retrieve data across all available projects in the Mandiant ASM platform.
-
-This configuration is available in the following streams:
-
-- Mandiant ASM Entities
-- Mandiant ASM Issues
-
-From the **Issues Status**drop-down menu, select the statuses of issues to include in the scope of the ingested data (e.g., **Open**, **Closed**). The complete list of issue statuses is retrieved via the API and reflects the issue statuses in your Mandiant ASM environment.
-
-This drop-down menu is available in the Mandiant ASM Issues stream.
-
-From the **Minimum Severity**drop-down menu, select the lowest severity level to include in the scope of the ingested data. The connector ingests findings at the selected severity level and all higher levels. Available severity levels to select include **Critical**, **High**, **Medium**, **Low**, and **Informational**. For example, selecting **Medium**retrieves issues classified as **Medium**, **High**, and **Critical**.
-
-This drop-down menu is available in the Mandiant ASM Issues stream.
-
-From the **Entity Types**drop-down menu, select the entity types to include in the scope of ingested data (e.g., **ApiEndpoint**, **AppEndpoint**, **Domain**, **IpAddress**). The complete list of entity types is retrieved via the API and reflects all the supported types in your Mandiant ASM environment.
-
-This drop-down menu is available in the following streams:
-
-- Mandiant ASM Entities
-- Mandiant ASM Issues
-
-[Image: Mandiant ASM API Generate New Key]
-
-[Image: Mandiant ASM connector tiles]
-
-[Image: Mandiant ASM Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-microsoft-defender-cloud-findings-connector","lastmod":"2026-08-18T01:50Z","nid":"1531041"} -->
-## Configuring the Microsoft Defender for Cloud Findings Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-microsoft-defender-cloud-findings-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Microsoft Defender for Cloud Findings Connector
-- Last modified: 2026-08-18T01:50Z
-- Summary: How to configure the Microsoft Defender for Cloud connector, including setting up authentication and data retrieval filters and specifications.
-
-Microsoft Defender for Cloud is a cloud-native application protection platform (CNAPP) that safeguards cloud-based applications from cyber threats through unified security management, breach prevention, and workload protection.
-
-The Microsoft Defender for Cloud Findings connector retrieves security findings for cloud assets, providing details on vulnerabilities, compliance issues, and recommended remediations.
-
-This connector retrieves cloud data only.
-
-For Azure Cloud Assets, see [Configuring the Azure Cloud Assets Connector](https://help.zscaler.com/uvm/configuring-azure-cloud-assets-connector). For Microsoft Defender for Endpoints, see [Configuring the Microsoft Defender for Endpoints Connector](https://help.zscaler.com/uvm/configuring-microsoft-defender-endpoints-connectors).
-
-To learn more, see [Zscaler and Microsoft Defender for Cloud Apps Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-defender-cloud-apps-deployment-guide).
-
-## Prerequisites
-
-To configure the Microsoft Defender for Cloud Findings connector, you need to configure the appropriate roles and permissions. You also need the source authentication configuration. The following parameters are required:
-
-- Application (client) ID and Directory (tenant) ID
-- Client Secret
-
-To enable Microsoft Defender for Cloud for your Azure subscriptions, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/defender-for-cloud/connect-azure-subscription#enable-defender-for-cloud-on-your-azure-subscription).
-
-### Roles and Permissions
-
-On the application API permission tab, assign the permissions to the application.
-
-- View instructions.
-
-The Application (client) ID and the Directory (tenant) ID are located on the Overview tab of an application.
-
-To create a new application:
-
-1. Log in to the Microsoft Azure portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `App registrations`. From the drop-down menu, select **App registrations**.
-3. On the **App registrations** page, click **New registration**.
-  - **Name**: Enter a name for the application.
-  - **Support account types**: Select **Accounts in this organizational directory only**.
-  - **Redirect URI (optional)**: Optionally configure these settings.
-4. Click **Register** to create the application. The application **Overview** section appears.
-5. In the **Overview** section, copy the generated **Application (client) ID** and the **Directory (tenant) ID**.
-
-On the application **Certificates & secrets** tab, generate and copy a client secret for the application.
-
-To generate a client secret:
-
-1. Log in to the Microsoft Azure portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `App registrations`. From the drop-down menu, select **App registrations**.
-3. On the **App registrations** page, select your app registration.
-4. From the left-side navigation, from the **Manage** drop-down menu, select **Certificates & secrets**.
-5. Click **New client secret**.
-  - Optionally, enter a description.
-  - Enter an expiration date.
-6. Click **Add**.
-7. Copy the client secret value. Save the client secret value. The client secret is not displayed again after you leave this page.
-
-1. Log in to the Microsoft Azure Portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `App registrations`. From the drop-down menu, select **App registrations**.
-3. On the **App registrations** page, select your app registration.
-4. In your app registration, in the left-side navigation, from the **Manage** drop-down menu, select **API permissions**.
-5. In the **Configured permissions** section, click **Add a permission**.
-  1. Go to the **Microsoft APIs** tab.
-  2. Select **Microsoft Graph**.
-  3. Select **Application permissions**.
-  4. Add the **PrivilegedAccess.Read.AzureResources** permission.
-  5. Click **Add permissions**.
-  6. If admin consent is required for these permissions, select **Grant admin consent**.
-  7. Click **Yes** to confirm the action.
-
-## Configuring the Connector
-
-To create the Microsoft Defender for Cloud Findings data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Microsoft Defender for Cloud Findings data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Specific Subscription IDs
-- All Subscription IDs in org
-- Findings Types drop-down menu
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Microsoft Defender for Cloud Authentication** window appears.
-2. In the **Microsoft Defender for Cloud Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-[Image: Microsoft Defender for Cloud - Findings Tile]
-
-Enter the subscription IDs from which you want to retrieve data.
-
-In the subscriptions service, retrieve the subscription ID for the relevant subscriptions and configure the role assignment.
-
-To retrieve your subscription ID:
-
-1. Log in to the Microsoft Azure Portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `Subscriptions`. From the drop-down menu, select **Subscriptions**.
-3. On the **Subscriptions** page, select the subscription you want to use.
-4. On the **Overview** tab, copy the **Subscription ID**. See image. You can enter multiple subscription IDs in the platform.
-
-To assign the Reader role to a single subscription:
-
-1. Log in to the Microsoft Azure Portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `Subscriptions`. From the drop-down menu, select **Subscriptions**.
-3. On the **Subscriptions** page, from the left-side navigation, select **Access control (IAM)**.
-4. On the **Access control (IAM)** tab, click **Add** > **Add role assignment** to configure the following: To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
-  1. On the **Role** tab, select the **Reader** role.
-  2. On the **Members** tab, select **User, group, or service principal**.
-  3. Click **+ Select members** and select the application you registered previously.
-  4. On the **Assignment type** tab, set the assignment duration.
-  5. On the **Review + assign** tab, review the assignment and click **Review + assign**.
-
-Data is retrieved from all subscriptions in your organization. If you have multiple subscriptions, you can organize them into a single management group to set access control in bulk.
-
-To assign the Reader role to multiple subscriptions:
-
-1. Log in to the Microsoft Azure Portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `Management groups`. From the drop-down menu, select **Management groups**.
-3. On the **Management groups** page, click **Create** to configure the following:
-  - **Management group ID**: The directory unique identifier that is used to submit commands on this management group. You cannot edit this ID after creation.
-  - **Management group display name**: (Optional) The name displayed in the Azure portal.
-4. Click **Submit**.
-5. On the **Management groups** page, click the name of the management group you created.
-6. Click **Add subscription**. The **Add subscription** window appears.
-7. In the **Add subscription** window, select the subscription you want to add to the management group.
-8. Click **Save**.
-9. Select the name of the subscription group you added.
-10. On the subscription group page, from the left-side navigation, click **Access control (IAM)**.
-11. Click **Add**> **Add role assignment** to configure the following:
-  - On the **Role** tab, select the **Reader** role.
-  - On the **Members** tab, select **User, group, or service principal**.
-  - Click **+ Select members** and select the application you registered previously.
-  - Click **Select members**, and then select the application you registered previously.
-  - On the **Review + assign** tab, review the assignment and click **Review + assign**.
-
-To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview).
-
-Select the finding type that you want to include in the scope of data ingestion (i.e., CVEs, Misconfigurations, or both).
-
-[Image: Copying the Subscription ID on the Subscriptions page of the Microsoft Azure portal]
-
-[Image: Microsoft Defender for Cloud Authentication Window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-microsoft-defender-endpoint-connector","lastmod":"2026-08-18T01:52Z","nid":"1530975"} -->
-## Configuring the Microsoft Defender for Endpoint Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-microsoft-defender-endpoint-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Microsoft Defender for Endpoint Connector
-- Last modified: 2026-08-18T01:52Z
-- Summary: How to configure the Microsoft Defender for Endpoint connector, including setting up authentication and data retrieval filters and specifications.
-
-Microsoft Defender for Endpoint is an enterprise-grade endpoint security platform that helps detect, prevent, investigate, and respond to advanced cyber threats. It provides integrated threat protection across devices using behavioral monitoring, automated analysis, and real-time security insights.
-
-There are 5 Microsoft Defender for Endpoint streams. Select those that are based on your Microsoft Defender for Endpoint feature plan and use cases:
-
-- Microsoft Defender for Endpoint Assets: Retrieves device information, including device details such as ID and owner, operating system, and network information.
-- Microsoft Defender for Endpoint Vulnerabilities: Retrieves a list of all the vulnerabilities affecting the organization per machine and software.
-- Microsoft Defender for Endpoint Software Vulnerabilities by Machine: Retrieves detailed software vulnerabilities for individual machines across all platforms and environments.
-- Microsoft Defender for Endpoint Alerts: Retrieves security alerts, including details about the alert, impacted resources, severity, detection source, recommendations, and timestamps for incidents or vulnerabilities.
-- Microsoft Defender for Endpoint Incidents: Retrieves security incidents, including incident details, affected resources, severity, status, related alerts, and timelines.
-
-These streams retrieve endpoint data only.
-
-For organizations managing large volumes of data, vulnerabilities can also be retrieved using Microsoft's Export API. This method delivers the same data as the Vulnerabilities stream but in a file-based format designed for efficient bulk retrieval. To request access to the Export API, contact your Zscaler Account team or Zscaler Support. To learn more about the Export API, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-software-vulnerabilities).
-
-For the Microsoft Defender for Cloud connector, see [Configuring the Microsoft Defender for Cloud Connectors](https://help.zscaler.com/uvm/configuring-microsoft-defender-cloud-connectors).
-
-To learn more, see [Zscaler and Microsoft Defender Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-defender-deployment-guide).
-
-## Prerequisites
-
-To configure the Microsoft Defender for Endpoint connector, you need to configure the appropriate roles and permissions. You also need the source authentication configuration. The following parameters are required:
-
-- Application (client) ID and Directory (tenant) ID
-- Client Secret
-- URL
-- Assign the app permissions
-
-## Configuring the Connector
-
-To create the Microsoft Defender for Endpoint data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Microsoft Defender for Endpoint data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Severity
-- Ignore Resolved Incidents
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
-
-In the Microsoft Azure portal, complete the app registration process. To learn more, see [Zscaler and Microsoft Defender Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-defender-deployment-guide).
-
-To learn more, see [Zscaler UVM and Microsoft Services Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-services-deployment-guide).
-
-To learn more, see [Zscaler UVM and Microsoft Services Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-services-deployment-guide).
-
-On the API permission tab of the app registration process, select the appropriate permissions for the Microsoft Defender for Endpoint stream you want to set up:
-
-1. Log in to the Microsoft Azure portal.
-2. On the home page, in the **Search resources, services, and docs (G+/) field**, enter `App registrations`. From the drop-down menu, select **App registrations**.
-3. On the **App registrations** page, select your app registration.
-4. From the left-side navigation, from the **Manage** drop-down menu, select **API permissions**.
-5. On the **API permissions** page, select **Add a permission**.
-6. In the panel, select the **APIs my organization uses** tab.
-7. Depending on the stream you are connecting to, search for the following relevant API:
-  - Incidents stream: Select the Microsoft Threat Protection API.
-  - For all other streams (i.e., Vulnerabilities, Alerts, Assets, or Software Vulnerabilities by Machine): Select the WindowsDefenderATP API.
-8. Select either **Application** or **Delegated**. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview).
-9. Add the permissions per stream:
-  - Assets
-  - Vulnerabilities
-  - Software Vulnerabilities by Machine
-  - Alerts
-  - Incidents
-10. Click **Grant consent** for each permission you add.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Microsoft Defender for Endpoint Authentication** window appears.
-2. In the **Microsoft Defender for Endpoint Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-You can filter the ingested data by severity.
-
-This field is available in the Microsoft Defender for Endpoint Vulnerabilities stream.
-
-You can filter out resolved incidents.
-
-This checkbox is available in the Microsoft Defender for Endpoint Incidents stream.
-
-[Image: The Microsoft Defender for Endpoints tiles]
-
-[Image: The Microsoft Defender for Endpoint Authentication window displaying the Name, Client Id, Client Secret, Tenant Id, and Url fields in the SecOps platform]
-
-To learn more, see [Zscaler UVM and Microsoft Services Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-services-deployment-guide).
-
-To learn more, see [Zscaler UVM and Microsoft Services Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-services-deployment-guide).
-
-Select the WindowsDefenderATP API and add the following permissions:
-
-| **Permission Type** | **Permission** | **Permission Display Name** |
-| --- | --- | --- |
-| Application | Machine.Read.All | 'Read all machine profiles' |
-| Application | Machine.ReadWrite.All | 'Read and write all machine information' |
-| Delegated (work or school account) | Machine.Read | 'Read machine information' |
-| Delegated (work or school account) | Machine.ReadWrite | 'Read and write machine information' |
-
-To learn more, see [Zscaler UVM and Microsoft Services Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-services-deployment-guide).
-
-Select the Microsoft Threat Protection API and add the following permissions:
-
-| **Permission Type** | **Permission** | **Permission Display Name** |
-| --- | --- | --- |
-| Application | Incidents.Read.All | 'Read all incidents' |
-| Application | Incident.ReadWrite.All | 'Read and write all incidents' |
-| Delegated (work or school account) | Incident.Read | 'Read incidents' |
-| Delegated (work or school account) | Incident.ReadWrite | 'Read and write incidents' |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-microsoft-entra-id-connector","lastmod":"2026-08-18T01:53Z","nid":"1532685"} -->
-## Configuring the Microsoft Entra ID Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-microsoft-entra-id-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Microsoft Entra ID Connector
-- Last modified: 2026-08-18T01:53Z
-- Summary: How to configure the Microsoft Entra ID connector, including setting up authentication and data retrieval filters and specifications.
-
-The Microsoft Entra ID connector is in limited availability. To learn more, contact Zscaler Support.
-
-The Microsoft Entra ID connector integrates with your Microsoft Entra ID tenant to retrieve crucial identity and device data. This enables you to gain comprehensive visibility into user activities, group memberships, and device states, facilitating enhanced threat detection, compliance monitoring, and incident response within your cloud environments.
-
-There are 4 Entra ID streams. Select those that are based on your Entra ID feature plan and use cases:
-
-- Entra ID - Administrative Units: Retrieves all administrative units (e.g., name and description) and the members assigned to each unit.
-- Entra ID - Applications: Retrieves all applications registered in your Entra ID tenant (e.g., display name and app ID) and the owners for each application.
-- Entra ID - Devices: Retrieves all registered devices (e.g., device ID, name, OS, compliance and management fields) and the registered owners for each device.
-- Entra ID - Users & Groups: Retrieves a list of all Entra ID users (core profile attributes) and the groups each user is a member of.
-
-## Prerequisites
-
-To configure the Entra ID connector, you need the source authentication configuration. The following parameters are required:
-
-- Client ID
-- Client Secret
-- Tenant ID
-
-To allow the connector to retrieve the data, apply the following Microsoft Graph API permissions to the Entra ID application registration:
-
-| Stream | Permission Type | Permission | Permission Display Name |
-| --- | --- | --- | --- |
-| Entra ID - Administrative Units | Application | AdministrativeUnit.Read.All | 'Read all administrative units' |
-| Entra ID - Applications | Application | Application.Read.All | 'Read all applications' |
-| Entra ID - Devices | Application | Device.Read.All | 'Read all devices' |
-| Entra ID - Users & Groups | Application | User.Read.All | 'Read all users' full profiles' |
-| Application | Group.Read.All | 'Read all groups' |  |
-
-## Configuring the Connector
-
-To create the Entra ID data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Entra ID data source, enter the authentication information in the source setup Retrieval section:
-
-1. In the **Authentication** section, click **Create New**. The **Microsoft Entra ID Authentication** window appears.
-2. In the **Microsoft Entra ID Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
-
-You can locate the client ID on the Overview page. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/healthcare-apis/register-application).
-
-You can create a client secret on the App registrations > Certificates & secrets page. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
-
-You can locate the tenant ID on the Properties tab of the Overview page. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/fundamentals/how-to-find-tenant).
-
-[Image: Microsoft Entra ID connector tiles]
-
-[Image: The Microsoft Entra ID Authentication window displaying the Name, Client Id, Client Secret, and Tenant Id fields in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-microsoft-intune-assets-connector","lastmod":"2026-03-26T12:22Z","nid":"1530992"} -->
-## Configuring the Microsoft Intune Assets Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-microsoft-intune-assets-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Microsoft Intune Assets Connector
-- Last modified: 2026-03-26T12:22Z
-- Summary: How to configure the Microsoft Intune Assets connector, including setting up authentication and data retrieval filters and specifications.
-
-Microsoft Intune is a cloud-based endpoint management solution. It manages user access to organizational resources and simplifies app and device management across your devices, including mobile devices, desktop computers, and virtual endpoints.
-
-This stream retrieves Microsoft Intune devices that are mapped to assets in the system.
-
-For the Microsoft Intune Audit Events connector, see [Configuring the Microsoft Intune Audit Events Connector](https://help.zscaler.com/uvm/configuring-microsoft-intune-audit-events-connector).
-
-## Prerequisites
-
-Before getting started, ensure that your tenant has an active Microsoft Intune subscription. If it does not, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/licenses-assign) to activate it.
-
-If you already have a SecOps app for API, assign the application roles. This does not apply to the SAML application. To set up the Microsoft Intune Assets connector:
-
-- Register an application
-- Declare roles for an application
-- Assign app roles
-
-To configure the Microsoft Intune Assets connector, you need the source authentication configuration. The following parameters are required:
-
-- Directory (tenant) ID and Application (client) ID
-- Client Secret
-
-## Configuring the Connector
-
-To create the Microsoft Intune Assets data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Microsoft Intune Assets data source, enter the Authentication information in the source setup Retrieval section. To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Microsoft Intune Authentication** window appears.
-2. In the **Microsoft Intune Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-## Troubleshooting and FAQs
-
-If you are still getting an authorization error after following the steps, assign the role app permissions through the Microsoft APIs tab.
-
-- View instructions.
-
-1. Log in to the Microsoft Azure portal.
-2. On the home page, in the **Search resources, services, and docs (G+/)** field, enter `App registrations`. From the drop-down menu, select **App registrations**.
-3. On the **App registrations** page, select your app registration.
-4. From the left-side navigation, from the **Manage** drop-down menu, select **API permissions**.
-5. On the **API permissions** tab, click **Add a permission**.
-  - On the **Microsoft APIs** tab, click the **Microsoft Graph** tile.
-  - Select **Application permissions**.
-  - Select **DeviceManagementManagedDevices.Read.All**.
-6. Click **Add permissions**.
-7. To grant admin consent, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps#grant-admin-consent).
-
-After completing the steps, rerun the connector in the platform. Hover over the Microsoft Intune Assets data source and click **Process Now**.
-
-After the registration process is complete, the Microsoft Azure portal displays the app registration **Overview** page. From the **Overview** page, save the **Application (client) ID** and **Directory (tenant) ID**.
-
-To add a client secret, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app#add-a-client-secret). When you are asked to select an expiration date, select **24 months**.
-
-Save the client secret value. The client secret is not displayed again after you leave this page.
-
-[Image: The Microsoft Intune Assets tile]
-
-[Image: The Microsoft Intune Authentication window displaying the Name, Client Id, Client Secret, and Tenant ID fields in the SecOps platform]
-
-Before you create a new app role, ensure that you sign in to the Microsoft Entra admin center as a Cloud Application Administrator or greater admin role. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator).
-
-To learn more, see [Zscaler UVM and Microsoft Services Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-services-deployment-guide).
-
-To declare roles for an application, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps#declare-roles-for-an-application).
-
-In the **Create app role** window, configure the following:
-
-- **Display name**: Enter a name.
-- **Allowed member types**: Select **Applications**.
-- **Value**: Enter `DeviceManagementManagedDevices.Read.All`.
-- **Description**: Enter a description.
-- **Do you want to enable this app role?**: Select the checkbox.
-
-To assign app roles to applications, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps#assign-app-roles-to-applications).
-
-- For step 6, if your application is not found on the **My APIs** tab, it might be located on the **APIs my organization uses** tab.
-- For step 7, select the **Avalor - read devices** role.
-
-To grant admin consent, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps#grant-admin-consent).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-microsoft-intune-audit-events-connector","lastmod":"2026-03-26T12:22Z","nid":"1531006"} -->
-## Configuring the Microsoft Intune Audit Events Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-microsoft-intune-audit-events-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Microsoft Intune Audit Events Connector
-- Last modified: 2026-03-26T12:22Z
-- Summary: How to configure the Microsoft Intune Audit Events connector, including setting up authentication and data retrieval filters and specifications.
-
-Microsoft Intune is a cloud-based endpoint management solution. It manages user access to organizational resources and simplifies app and device management across your devices, including mobile devices, desktop computers, and virtual endpoints.
-
-For Microsoft Intune Assets, see [Configuring the Microsoft Intune Assets Connector](https://help.zscaler.com/uvm/configuring-microsoft-intune-assets-connector).
-
-## Prerequisites
-
-To set up the Microsoft Intune Audit Events connector, you must register an application in Microsoft Intune. During the setup process, you can retrieve the required parameters. The Microsoft Graph API for Intune requires an active Intune feature plan for the tenant. If you already have a SecOps application for API, you can assign the application roles. This does not apply to the SAML application.
-
-- Register an application
-- Declare roles for an application
-- Assign application roles
-
-To configure the Microsoft Intune Audit Events connector, you need the source authentication configuration. The following parameters are required:
-
-- Directory (tenant) ID and Application (client) ID
-- Client Secret
-
-## Configuring the Connector
-
-To create the Microsoft Intune Audit Events data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Microsoft Intune Audit Events data source, enter the Authentication information in the source setup Retrieval section. To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Microsoft Intune Authentication** window appears.
-2. In the **Microsoft Intune Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-After the registration process is complete, the Microsoft Azure portal displays the application registration **Overview** page. From the **Overview** page, save the **Application (client) ID** and **Directory (tenant) ID**.
-
-To learn more, see [Zscaler UVM and Microsoft Services Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-services-deployment-guide).
-
-[Image: The Microsoft Intune Audit Events tile]
-
-[Image: The Microsoft Intune Authentication window displaying the Name, Client Id, Client Secret, and Tenant Id fields]
-
-To learn more, see [Zscaler UVM and Microsoft Services Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-services-deployment-guide).
-
-To declare roles for an application, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps#declare-roles-for-an-application). To learn more, see [Zscaler UVM and Microsoft Services Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-services-deployment-guide).
-
-To assign app roles to applications, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps#assign-app-roles-to-applications). For the Permissions step, select the `intune read` role.
-
-To grant admin consent, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps#grant-admin-consent).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-netbox-connector","lastmod":"2026-07-31T07:06Z","nid":"1528006"} -->
-## Configuring the NetBox Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-netbox-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the NetBox Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the NetBox connector, including setting up authentication and data retrieval filters and specifications.
-
-NetBox is an infrastructure resource modeling (IRM) platform that supports network automation and management, including IP address management (IPAM), device inventory, and virtual machine and cluster management.
-
-There are three NetBox streams. Select those that are based on your NetBox feature plan and use cases:
-
-- NetBox Devices: Retrieves a detailed inventory of physical and virtual network devices, including hardware types, roles, installation sites, and current operational status.
-- NetBox IP Addresses: Retrieves IPAM data, including networks, VRFs, VLANs, assignment status, and associations with specific devices.
-- NetBox Virtual Machines: Retrieves detailed virtualized infrastructure data, including virtual machine configurations, cluster associations, and resource allocations like CPU and memory.
-
-## Prerequisites
-
-To configure the NetBox connector, you need the source authentication configuration. The following parameters are required:
-
-- Roles and Permissions
-- API Token
-- Netbox URL
-
-## Configuring the Connector
-
-To create the NetBox data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the NetBox data source, enter the authentication information in the source setup Retrieval section.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **NetBox Authentication** window appears.
-2. In the **NetBox Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-The user account associated with the API token must carry at least the permissions listed in the following table. While any NetBox user with the ability to generate an API token carries these permissions by default, admins can create a dedicated user to manage the token with more granular control.
-
-The following table outlines the minimally required permissions needed for the user with which the API token is associated:
-
-| **Stream** | **Permissions** |
-| --- | --- |
-| NetBox Devices | `DCIM > Device` |
-| NetBox IP Addresses | `IPAM > IP Address` |
-| NetBox Virtual Machines | `Virtualization > Virtual Machine` |
-
-You must be a NetBox admin to create an API token.
-
-To create an API token:
-
-1. In the NetBox platform, select one of the following: The **Tokens**page appears.
-  - Click the **Profile**menu on the top right, and click **API Tokens**. See image.
-  - From the left-side navigation, go to **Admin** > **API Tokens**. See image.
-2. On the **Tokens** page, click **Add**. The **Add a new token**page appears.
-3. On the**Add a new token**page: See image.
-  1. **User**: If you created a dedicated user with restricted permissions, select the user. If you did not create a dedicated user with restricted permissions, leave your user selected. When selecting a user, make sure the selected user carries at least the minimally required permissions for the data streams you plan to ingest.
-  2. **Write enabled**: Deselect the checkbox.
-  3. **Expires**: (Optional) Enter an expiration date for the token. If an expiration date is set, make sure to refresh the key when it expires to ensure continuous connectivity.
-  4. **Description**: (Optional) Enter a description.
-  5. **Allowed IPs**: (Optional) Enter the list of the [Zscaler SecOps allowed IP addresses](https://help.zscaler.com/uvm/zscaler-secops-public-ip-addresses) to restrict the use of this key to API requests originating from the specified IP addresses.
-4. Click **Create**.
-
-The NetBox URL is your specific NetBox instance which can be found in your management console URL in the format `https://``<Your Instance>``.cloud.netboxapp.com`. For example, `https://acme78.cloud.netboxapp.com`.
-
-See image.
-
-[Image: NetBox tiles]
-
-[Image: NetBox Profile menu API Tokens]
-
-[Image: NetBox left-side navigation API Tokens]
-
-[Image: NetBox Create an API Token]
-
-[Image: The NetBox URL in the NetBox platform]
-
-[Image: NetBox Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-prisma-cloud-connector","lastmod":"2026-03-26T12:25Z","nid":"1531035"} -->
-## Configuring the Prisma Cloud Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-prisma-cloud-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Prisma Cloud Connector
-- Last modified: 2026-03-26T12:25Z
-- Summary: How to configure the Prisma Cloud connector, including setting up authentication and data retrieval filters and specifications.
-
-Prisma Cloud is a cloud-native application protection platform (CNAPP) supplying security and compliance coverage for infrastructure, workloads, and applications across the entire cloud-native technology stack throughout the development lifecycle.
-
-There are two Prisma Cloud streams. Select those that are based on your Prisma Cloud feature plan and use cases:
-
-- Container Issues: Retrieves container scan compliance reports.
-- All Findings: Retrieves deployed scan vulnerability reports.
-
-For the Prisma Cloud CSPM connector, see [Configuring the Prisma Cloud CSPM Connector](https://help.zscaler.com/uvm/configuring-prisma-cloud-cspm-connector).
-
-## Prerequisites
-
-To configure the Prisma Cloud connector, you need the source authentication configuration. The following parameters are required:
-
-- Access Key and Secret Key
-- Server URL
-
-## Configuring the Connector
-
-To create the Prisma Cloud data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources.' See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Prisma Cloud data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Scan Types
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-By default, only system admins can create access keys and secret keys. However, system admins can add users that have permissions to create keys.
-
-To create a user:
-
-1. Log in to the Prisma Cloud platform as a system admin.
-2. Go to **Settings** > **Access Control** > **Roles** > **Add** > **Role**.
-3. Create a new reader role with the following configurations:
-  - **Permission Group**: Select **Account Group Read Only**.
-  - **Account Group**: Select the account groups for scanning.
-4. Click**View Permissions** and select **On-prem/Other cloud providers**.
-5. In the **Access Control** section, go to **Users** > **Add a new user**.
-  - Enter a name for your user.
-  - In the **Assign Roles and Default role** section, select the role you created.
-6. To enable the user to create access keys and secret keys later, select the **Allow user to create API Access Keys** checkbox.
-
-To create the access key and secret key:
-
-1. Log in to the Prisma Cloud platform.
-2. Go to **Settings** > **Manage** > **Access Control** > **Access Keys**.
-3. From the top-right menu, go to **Add** > **Access Key**. If the option to add a new key is unavailable, create a user with the proper permissions.
-4. Enter a name for your key.
-5. Set the key expiration date: If you do not select **Enable Expiration**, the key never expires. If **Enable Expiration** is selected, but no expiration date is specified, the key expires within a month.
-  1. Select **Enable Expiration**.
-  2. Specify the expiration date and time.
-6. Click **Save** to create the key. You can either copy the key or download it as a CSV file. You do not have access to the key after you close the window.
-
-To retrieve the server URL:
-
-1. Log in to the Prisma Cloud platform.
-2. Go to **Runtime Security** > **Manage** > **System**.
-3. Select the **Utilities** tab.
-4. The **Server URL** appears in the **Path to Console** section. When entering the **Server URL** for authentication, use the following format: `https://``<region>``.cloud.twistlock.com/``<customer>`. If authentication with the copied URL fails, append `/api/v1` to the end of the URL and try again.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Prisma Authentication** window appears.
-2. In the **Prisma Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Set the Scan Types filters and specifications (i.e., **Images**, **CI Images**, **Registry**, **Host**, and **Serverless Function**).
-
-This menu is available in the Prisma Cloud All Findings stream.
-
-[Image: The Prisma Cloud - Container Issues and Prisma Cloud - All Findings tiles]
-
-[Image: The Prism Authentication window displaying the Name, Access Key, Secret Key, and Server Url fields in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-prisma-cloud-cspm-connector","lastmod":"2026-03-26T12:25Z","nid":"1531040"} -->
-## Configuring the Prisma Cloud CSPM Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-prisma-cloud-cspm-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Prisma Cloud CSPM Connector
-- Last modified: 2026-03-26T12:25Z
-- Summary: How to configure the Prisma Cloud CSPM connector, including setting up authentication and data retrieval filters and specifications.
-
-Prisma Cloud is a cloud-native application protection platform (CNAPP) supplying security and compliance coverage for infrastructure, workloads, and applications across the entire cloud-native technology stack throughout the development lifecycle.
-
-The Prisma Cloud CSPM connector retrieves vulnerabilities and asset data on cloud resources.
-
-For the Prisma Cloud connector, see [Configuring the Prisma Cloud Connector](https://help.zscaler.com/uvm/configuring-prisma-cloud-connectors).
-
-## Prerequisites
-
-To configure the Prisma Cloud CSPM connector, you need the source authentication configuration. The following parameters are required:
-
-- Access Key and Secret Key
-- Server URL
-
-## Configuring the Connector
-
-To create the Prisma Cloud CSPM data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Prisma Cloud CSPM data source, enter the Authentication information in the source setup Retrieval section. To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Prisma Authentication** window appears.
-2. In the **Prisma Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-By default, only system admins can create access keys and secret keys. However, system admins can add users that have permissions to create keys.
-
-To create a user:
-
-1. Log in to the Prisma Cloud platform as a system admin.
-2. Go to **Settings** > **Access Control** > **Roles** > **Add** > **Role**.
-3. Create a new reader role with the following configurations:
-  - **Permission Group**: Select **Account Group Read Only**.
-  - **Account Group**: Select the account groups for scanning.
-4. Click**View Permissions** and select **On-prem/Other cloud providers**.
-5. In the **Access Control** section, go to **Users** > **Add a new user**.
-  - Enter a name for your user.
-  - In the **Assign Roles and Default role** section, select the role you created.
-6. To enable the user to create access keys and secret keys later, select the **Allow user to create API Access Keys** checkbox.
-
-To create the access key and secret key:
-
-1. Log in to the Prisma Cloud platform.
-2. Go to **Settings** > **Manage** > **Access Control** > **Access Keys**.
-3. From the top-right menu, go to **Add** > **Access Key**. If the option to add a new key is unavailable, create a user with the proper permissions.
-4. Enter a name for your key.
-5. Set the key expiration date: If you do not select **Enable Expiration**, the key never expires. If **Enable Expiration** is selected, but no expiration date is specified, the key expires within a month.
-  1. Select **Enable Expiration**.
-  2. Specify the expiration date and time.
-6. Click **Save** to create the key. You can either copy the key or download it as a CSV file. You do not have access to the key after you close the window.
-
-Your Prisma Cloud CSPM admin console URL varies according to the cluster in which your tenant is deployed. The correct URL is in your fulfillment email from Prisma Cloud CSPM. After you retrieve your admin console URL, convert it to the matching API URL. To learn more, refer to the [Prisma Cloud documentation](https://pan.dev/prisma-cloud/api/cspm/api-urls/).
-
-[Image: The Prisma Cloud CSPM tile]
-
-[Image: The Prisma Authentication window displaying the Name, Access Key, Secret Key, and Server Url fields in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-qualys-vmdr-pc-connector","lastmod":"2026-07-05T07:06Z","nid":"1530768"} -->
-## Configuring the Qualys VMDR & PC Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-qualys-vmdr-pc-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Qualys VMDR & PC Connector
-- Last modified: 2026-07-05T07:06Z
-- Summary: How to configure the Qualys VMDR & PC connector, including setting up authentication and data retrieval filters and specifications.
-
-Qualys Vulnerability Management, Detection, and Response (VMDR) and Policy Compliance (PC) modules are cloud-based solutions that detect vulnerabilities on all networked assets, including servers, network devices, peripherals, and workstations.
-
-There are three Qualys VMDR & PC streams. Select those that are based on your Qualys VMDR & PC feature plan and use cases:
-
-- Qualys Assets: Retrieves hosts data, including IP addresses, DNS names, serial numbers, operating systems, and tags.
-- Qualys Vulnerabilities: Retrieves vulnerabilities from the vulnerabilities and potential vulnerabilities categories.
-- Qualys Policy Compliance: Retrieves compliance posture info records, which includes the compliance posture ID.
-
-These streams integrate with the Qualys VMDR & PC modules.
-
-For the Qualys WAS connector, see [Configuring the Qualys WAS Connector](https://help.zscaler.com/uvm/configuring-qualys-was-connectors).
-
-To learn more, see [Zscaler UVM and Qualys Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-qualys-deployment-guide).
-
-## Prerequisites
-
-To configure the Qualys VMDR & PC connector, you need to configure the appropriate roles and permissions. You also need the source authentication configuration. The following parameters are required:
-
-- Platform URL
-- Username and Password
-
-## Configuring the Connector
-
-To create the Qualys VMDR & PC data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Qualys VMDR & PC data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Show ARF Data
-- Exclude Kernel Related Vulnerabilities
-- Exclude Service Related Vulnerabilities
-- Exclude Config Related Vulnerabilities
-- Vulnerability Status
-- Vulnerability Severity
-- Filter Out Superseded QIDs
-- Enable port-level granularity
-- Retrieve Information Gathered Findings (higher volume)
-- Asset tag set to exclude
-- Asset tag set to include
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-## Troubleshooting and FAQs
-
-If you created a user and assigned the specified permissions, but your connector fails, ensure that you have completed the user activation process. This includes logging into the Qualys console using the new user's credentials.
-
-Your username includes your platform identifier. For example, in the username format `quays_ab1`, the underscore is the platform identifier for the US1 platform.
-
-For a list of identifiers and their matching platform URL, refer to the [Qualys documentation](https://www.qualys.com/platform-identification/).
-
-- For Qualys Assets and Qualys Vulnerabilities, use the API server URL.
-- For Qualys Policy Compliance, use the API gateway URL.
-
-To learn more, see [Zscaler UVM and Qualys Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-qualys-deployment-guide).
-
-Your Qualys user credentials grant access to your Qualys data. The user credentials you provide must have a set of permissions for the connection to be successful.
-
-Ensure that you grant the following access permissions to the user:
-
-- For Qualys Vulnerabilities and Qualys Assets, select the **Manage VM module** checkbox.
-- For Qualys Policy Compliance, select the **Manage PC module** checkbox.
-
-To learn more, refer to the [Qualys documentation](https://docs.qualys.com/en/vm/latest/user_accounts/admin_ui.htm).
-
-Zscaler recommends that you create a new user with the Scanner role for this purpose. Alternatively, you can use an existing user or create a custom role, as long as they have the proper permissions. To learn more about creating a user, refer to the [Qualys documentation](https://docs.qualys.com/en/cloudview/latest/users/create_user.htm).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Qualys Authentication** window appears.
-2. In the **Qualys Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Select this checkbox to exclude vulnerabilities found on inactive kernels.
-
-This checkbox is available in the Qualys Vulnerabilities stream.
-
-Select this checkbox to exclude vulnerabilities found on inactive ports and services.
-
-This checkbox is available in the Qualys Vulnerabilities stream.
-
-Select this checkbox to exclude vulnerabilities that are not exploitable due to the host configuration.
-
-This checkbox is available in the Qualys Vulnerabilities stream.
-
-Select this checkbox to include Asset Reporting Format (ARF) data in your vulnerability reports or detection results.
-
-This checkbox is available in the Qualys Vulnerabilities stream.
-
-Select the vulnerability status types from the Vulnerability Status drop-down menu to include in the scope of your data retrieval (i.e., New, Active, Re-Opened, or Fixed). To learn more, see [Zscaler UVM and Qualys Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-qualys-deployment-guide).
-
-This menu is available in the Qualys Vulnerabilities stream.
-
-From the drop-down menu, select a severity level. Qualys classifies vulnerability severities from 1 to 5 based on the potential impact of the vulnerability and the difficulty of exploitation.
-
-- 1: The vulnerability is minimal, or very low. This includes information gathering (e.g., service banners or open ports).
-- 2: The vulnerability is medium, such as limited sensitive information disclosure. This includes low risk vulnerabilities (e.g., weak SSL ciphers or directory listing).
-- 3: The vulnerability is high, such as unauthorized access to specific data or services. This includes serious vulnerabilities (e.g., default passwords or CSRF).
-- 4: The vulnerability is critical, such as full system compromise or significant data theft. This includes very serious vulnerabilities (e.g., Remote Code Execution or SQL Injection).
-- 5: The vulnerability is urgent, such as immediate total system takeover likely being actively exploited in the wild. This includes the highest risk vulnerabilities (e.g., "Wormable" exploits like EternalBlue).
-
-This drop-down menu is available in the Qualys Vulnerabilities stream.
-
-Select this checkbox to have the latest security updates supersede previous security updates. This is common with Microsoft Windows OS patches.
-
-This checkbox is available in the Qualys Vulnerabilities stream.
-
-If the vulnerability is recorded on more than one port, only the first port with the vulnerability is processed. Select this checkbox to save all ports with the same vulnerability in the data.
-
-This checkbox is available in the Qualys Vulnerabilities stream.
-
-Select this checkbox to allow the retrieval of information-gathered findings.
-
-This checkbox is available in the Qualys Vulnerabilities stream.
-
-You can enter custom asset tag names in the Asset tag set to exclude field to exclude specific groups of assets from the scope of your data retrieval. Separate multiple values with commas.
-
-When using this filter, you must also specify the scope of assets to be retrieved in the include filter.
-
-This field is available in the Qualys Vulnerabilities and Qualys Assets streams.
-
-You can enter custom asset tag names in the Asset tag set to include field to include specific groups of assets from the scope of your data retrieval. Separate multiple values with commas.
-
-When using this filter, you must also specify the scope of assets to be retrieved in the exclude filter.
-
-This field is available in the Qualys Vulnerabilities and Qualys Assets streams.
-
-[Image: The Qualys Assets, Qualys Vulnerabilities, and Qualys Policy Compliance tiles in the SecOps platform]
-
-[Image: The Qualys Authentication window displaying the Name, User Name, Password, and Url fields in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-qualys-was-connector","lastmod":"2026-03-26T12:25Z","nid":"1530818"} -->
-## Configuring the Qualys WAS Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-qualys-was-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Qualys WAS Connector
-- Last modified: 2026-03-26T12:25Z
-- Summary: How to configure the Qualys WAS connector, including setting up authentication and data retrieval filters and specifications.
-
-Qualys Web Application Scanning (WAS) is an automated web application scanner that uses fault injection tests to identify vulnerabilities by injecting specially crafted inputs and analyzing application responses.
-
-There are two available Qualys WAS streams. Select those that are based on your Qualys WAS feature plan and use cases:
-
-- Qualys Assets: Retrieves the list of web applications within the user's scope.
-- Qualys Vulnerabilities: Retrieves a list of findings, including vulnerabilities, sensitive content, and gathered information associated with web applications within the user's scope.
-
-These connectors integrate with the Qualys WAS module.
-
-For Qualys VMDR & PC, see [Configuring the Qualys VMDR & PC Connector](https://help.zscaler.com/uvm/configuring-qualys-vmdr-pc-connectors).
-
-## Prerequisites
-
-To configure the Qualys WAS connector, you need to configure the appropriate roles and permissions. You also need the source authentication configuration. The following parameters are required:
-
-- Username and Password
-- Platform URL
-
-## Configuring the Connector
-
-To create the Qualys WAS data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Qualys WAS data source, enter the Authentication information in the source setup Retrieval section. To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Qualys Authentication** window appears.
-2. In the **Qualys Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-## Troubleshooting and FAQs
-
-If you created a user and assigned the specified permissions, but your connector fails, ensure that you have completed the user activation process. This includes logging into the Qualys console using the new user's credentials.
-
-You need the email and password for a Qualys user with access to the Qualys WAS module.
-
-To create an API reader user:
-
-1. In Qualys WAS, go to **Administration** > **User Management**.
-2. From the **Create User** drop-down menu, select **Create Reader User**. The **New Reader User** window appears.
-3. In the **New Reader User** window, configure the following:
-  - On the **General Information** and **Locale** tabs, enter your information as required.
-  - On the **User Role** tab, enter the following information:
-    - **User Role**: From the drop-down menu, select **Reader**.
-    - **Allow access to**: Select the **API** checkbox.
-    - **Business Unit**: Select your information as required.
-  - On the **Asset Groups** tab, select the relevant asset groups you want to retrieve. Only assets from the selected asset groups are ingested into the platform.
-  - On the **Permissions** tab, select the **Manage VM module** and **Manage web applications** checkboxes.
-  - On the **Options** and **Security** tabs, enter your information as required.
-4. Click **Save**.
-
-After you create the user, edit the user and grant it full access to the WAS module.
-
-If you created a new user for this connector, activate the user's account by completing the user registration process. This includes checking the email associated with the new user account for a message titled `Registration - Start Now`. Follow the instructions in this email, which guides you through the activation process and provides the login information, including the platform URL and login credentials.
-
-The activation process includes logging in to the Qualys console.
-
-Your username includes your platform identifier. For example, in the username format `quays_ab1`, the underscore is the platform identifier for the US1 platform.
-
-For a list of identifiers and their matching platform URL, refer to the [Qualys documentation](https://www.qualys.com/platform-identification/).
-
-[Image: The Qualys WAS Assets and Qualys WAS Vulnerabilities connector tiles]
-
-[Image: The Qualys Authentication window displaying the Name, User Name, Password, and Url fields in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-quokka-connector","lastmod":"2026-04-07T07:06Z","nid":"1534082"} -->
-## Configuring the Quokka Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-quokka-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Quokka Connector
-- Last modified: 2026-04-07T07:06Z
-- Summary: How to configure the Quokka connector, including setting up authentication and data retrieval filters and specifications.
-
-Quokka is a mobile security and privacy solution. The Quokka stream retrieves findings data.
-
-## Prerequisites
-
-To configure the Quokka connector, you need the source authentication configuration. The API key parameter is required. To enable and generate the API key:
-
-- Enable the API Key
-- Generate the API Key
-
-1. Log in to the Quokka platform as an admin.
-2. From the upper right of the page, click the account name and go to the account settings page.
-3. Select **Group Admin**.
-4. Create a new user, or click the user you want to edit.
-5. In the **API Key** section, click **Enable**. See image.
-6. Assign the following permissions to the user: See image.
-  - View Analyzed Apps
-  - View Reports
-  - View Shared Apps
-  - Change API Key
-  - Android Analysis
-  - iOS Analysis
-  - GDPR Report
-  - OWASP Report
-  - NIAP Report
-  - SBOM Report
-7. Save the user.
-
-From the user settings page, you can generate an API key as a group admin. If you are not an admin:
-
-1. Log in to the Quokka platform.
-2. From the upper right of the page, click the account name and go to the account settings page.
-3. On the **Security** tab, click **Generate New API Key** or use the existing key.
-
-See image.
-
-## Configuring the Connector
-
-To create the Quokka data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Quokka data source, enter the Authentication information:
-
-1. In the **Authentication** section, click **Create New**. The **Quokka Authentication** window appears.
-2. In the **Quokka Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-[Image: Quokka connector tile]
-
-[Image: The Quokka Authentication window accessed from the Configure > Sources pages of the SecOps platform]
-
-[Image: Enabling the API key in the Quokka platform]
-
-[Image: Selecting permissions to assign to the user in the Quokka platform]
-
-[Image: Generating a new API key in the Quokka platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-rapid7-insightvm-connector","lastmod":"2026-07-05T07:06Z","nid":"1530820"} -->
-## Configuring the Rapid7 InsightVM Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-rapid7-insightvm-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Rapid7 InsightVM Connector
-- Last modified: 2026-07-05T07:06Z
-- Summary: How to configure the Rapid7 InsightVM connector, including setting up authentication and data retrieval filters and specifications.
-
-Rapid7 InsightVM is a vulnerability management solution that scans modern environments, aggregates data from multiple sources, and prioritizes remediation to strengthen security programs.
-
-There are three Rapid7 InsightVM streams. Select those that are based on your Rapid7 InsightVM feature plan and use cases:
-
-- Rapid7 InsightVM Vulnerabilities: Retrieves all vulnerabilities found on the assets to which you have access.
-- Rapid7 InsightVM Assets: Retrieves all assets to which you have access.
-- Rapid7 InsightVM Policy Compliance: Retrieves policy compliance data. The Rapid7 InsightVM Policy Compliance stream is in limited availability. To learn more, contact Zscaler Support.
-
-To learn more, see [Zscaler and Rapid7 Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-rapid7-deployment-guide).
-
-## Prerequisites
-
-To configure the Rapid7 InsightVM connector, you need the source authentication configuration. The following parameters are required:
-
-- API Key
-- Region
-
-## Configuring the Connector
-
-To create the Rapid7 InsightVM data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Rapid7 InsightVM data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Filter By Severity
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To retrieve vulnerability and asset data from Rapid7 InsightVM, a platform admin with at least View Only (Shared) privileges and View Site Asset Data and View Group Asset Data permissions must generate an API key. To learn more, refer to the [Rapid7 documentation](https://docs.rapid7.com/insightvm/managing-users-and-authentication/).
-
-These permissions should be automatically set for platform admins.
-
-This API key is associated with a user that has the appropriate permissions. Any user can generate a user key. A user key inherits your account permissions, so the API key inherits the access and permissions of the user who created it.
-
-To create a user:
-
-1. Log in to the Rapid7 platform.
-2. Go to **Administration** > **User Management** > **Users**. See image.
-3. Click **Create New User**. See image. The **Create User** page appears.
-4. On the **Create User** page, configure the following:
-  1. In the **User Details** section:
-    - **Email Address**: Rapid7 requires a valid email address which the admin can access. The admin can use an email alias associated with their existing email address.
-    - **First Name**: Enter a first name for the user.
-    - **Last Name**: Enter a last name for the user.
-    - **Timezone**: This field is automatically set to **UTC**. See image.
-  2. In the **Platform Administrator Privileges** section, select the **Create this user as a Platform Administrator** checkbox. See image.
-5. Click **Create User**.
-6. On the **Users** page, in the **Users** table, click the user name of the user you created. See image.
-7. On the user name page, in the **Individual Privileges** section, click **Manage Individual Privileges** to configure the following: See image.
-  - **InsightVM**: Select the **InsightVM** checkbox.
-  - **Roles**: From the drop-down menu, select the **View Only (Shared)** role.
-8. Click **Save Individual Privileges**.
-
-Sign in with this user to generate the API key.
-
-To learn more, see [Zscaler and Rapid7 Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-rapid7-deployment-guide).
-
-This is the region code for the cloud storage region that your organization is provisioned for in Rapid7. You can access your region from the URL of the Rapid7 InsightVM solution, which contains the region as a prefix. For example, the URL `us.idr.insight.rapid7.com` means that your data region is `us`. The region code is typically two letters and sometimes a number (e.g., `us`, `us1`, `eu`).
-
-See image.
-
-To learn more, see [Zscaler and Rapid7 Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-rapid7-deployment-guide).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Rapid7 InsightVM Authentication** window appears.
-2. In the **Rapid7 InsightVM Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Set the Filter By Severity drop-down menu filters and specifications. This menu allows you to select the severity level of vulnerabilities to include in the scope of the ingested data (i.e., Critical, Low, Severe, Informational, None, Moderate).
-
-This menu is available in the Rapid7 InsightVM Vulnerabilities stream.
-
-[Image: The Rapid7 InsightVM tiles]
-
-[Image: The Rapid7 InsightVM Authentication window displaying the Name, Api Key, and Region in the SecOps platform]
-
-[Image: The region code located in the URL of the Rapid7 platform home page]
-
-[Image: Selecting Users from the User Management drop-down menu in the Administration section of the Rapid7 platform]
-
-[Image: Selecting Create New User on the Users page of the Rapid7 platform]
-
-[Image: The User Details section of the Create User page in the Rapid7 platform]
-
-[Image: Selecting Create this user as a Platform Administrator in the Platform Administrator Privileges section of the Create User page of the Rapid7 platform]
-
-[Image: Selecting the User Name from the Users table in the Rapid7 platform]
-
-[Image: Assigning the InsightVM and View Only (Shared) role to the user in the Rapid7 platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-runzero-assets-connector","lastmod":"2026-04-07T07:06Z","nid":"1534107"} -->
-## Configuring the runZero Assets Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-runzero-assets-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the runZero Assets Connector
-- Last modified: 2026-04-07T07:06Z
-- Summary: How to configure the runZero Assets connector, including setting up authentication and data retrieval filters and specifications.
-
-runZero is a Cyber Asset Attack Surface Management (CAASM) platform designed to provide security teams with comprehensive, unified visibility to proactively manage risk and exposure.
-
-The runZero Assets stream retrieves the `Get/export/org/assets.jsonl` call and the Asset schema.
-
-For the runZero Vulnerabilities stream, see [Configuring the runZero Vulnerabilities Connector](https://help.zscaler.com/uvm/configuring-runzero-vulnerabilities-connector).
-
-## Prerequisites
-
-To configure the runZero Assets connector, you need the source authentication configuration. The following parameters are required:
-
-- Client ID and Client Secret
-- Organization ID
-
-## Configuring the Connector
-
-To create the runZero Assets data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the runzero Assets data source, enter the authentication information in the source setup Retrieval section:
-
-1. In the **Authentication** section, click **Create New**. The **Run Zero Authentication** window appears.
-2. In the **Run Zero Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To retrieve the client ID and client secret:
-
-1. Log in to the runZero platform.
-2. From the left-side navigation, click the **Account** tab.
-3. Go to **API Clients**.
-4. Click **Register New API Client**.
-5. After the registration process is complete, copy your client ID and client secret.
-
-You can retrieve a list of all organization IDs for your runZero account from the runZero API. To retrieve your organization ID:
-
-1. Log in to the runZero platform.
-2. Go to the runZero Swagger API documentation.
-3. Click **Authorize** and enter your client ID and secret in the **oauthDefaults (OAuth2, clientCredentials)** section.
-4. Click **Authorize** to make the authentication call and receive an API bearer token.
-5. In the GET /account/orgs API documentation section, click **Try it out**.
-6. Click **Execute**. See image.
-7. Identify the response and organization ID to use.
-
-[Image: runZero Assets connector tile]
-
-[Image: The Run Zero Authentication window accessed from Configure > Sources in the SecOps platform]
-
-[Image: Clicking Execute in the runZero Swagger API documentation]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-runzero-vulnerabilities-connector","lastmod":"2026-04-07T07:06Z","nid":"1534108"} -->
-## Configuring the runZero Vulnerabilities Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-runzero-vulnerabilities-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the runZero Vulnerabilities Connector
-- Last modified: 2026-04-07T07:06Z
-- Summary: How to configure the runZero Vulnerabilities connector, including setting up authentication and data retrieval filters and specifications.
-
-runZero is a Cyber Asset Attack Surface Management (CAASM) platform designed to provide security teams with comprehensive, unified visibility to proactively manage risk and exposure.
-
-The runZero Vulnerabilities stream retrieves the `Get/export/org/vulnerabilities.jsonl` call.
-
-For the runZero Assets stream, see [Configuring the runZero Assets Connector](https://help.zscaler.com/uvm/runzero-vulnerabilities).
-
-## Prerequisites
-
-To configure the runZero Vulnerabilities connector, you need the source authentication configuration. The following parameters are required:
-
-- Client ID and Client Secret
-- Organization ID
-
-## Configuring the Connector
-
-To create the runZero Vulnerabilities data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the runZero Vulnerabilities data source, enter the authentication information in the source setup Retrieval section:
-
-1. In the **Authentication** section, click **Create New**. The **Run Zero Vulnerabilities Authentication** window appears.
-2. In the **Run Zero Vulnerabilities Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To retrieve the client ID and client secret:
-
-1. Log in to the runZero platform.
-2. From the left-side navigation, click the **Account** tab.
-3. Go to **API Clients**.
-4. Click **Register New API Client**.
-5. After the registration process is complete, copy your client ID and client secret.
-
-You can retrieve a list of all organization IDs for your runZero account from the runZero API. To retrieve your organization ID:
-
-1. Log in to the runZero platform.
-2. Go to the runZero Swagger API documentation.
-3. Click **Authorize** and enter your client ID and secret in the **oauthDefaults (OAuth2, clientCredentials)** section.
-4. Click **Authorize** to make the authentication call and receive an API bearer token.
-5. In the GET /account/orgs API documentation section, click **Try it out**.
-6. Click **Execute**. See image.
-7. Identify the response and organization ID to use.
-
-[Image: runZero Vulnerabilities connector tile]
-
-[Image: The Run Zero Authentication window accessed from Configure > Sources in the SecOps platform]
-
-[Image: Clicking Execute in the runZero Swagger API documentation]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-securityscorecard-alerts-connector","lastmod":"2026-04-07T07:06Z","nid":"1534149"} -->
-## Configuring the SecurityScorecard Alerts Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-securityscorecard-alerts-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the SecurityScorecard Alerts Connector
-- Last modified: 2026-04-07T07:06Z
-- Summary: How to configure the SecurityScorecard Alerts connector, including setting up authentication and data retrieval filters and specifications.
-
-SecurityScorecard is an information security company that rates cybersecurity postures of companies via scored analysis of cyber threat intelligence signals for third-party management and IT risk management. To learn more, see [Zscaler UVM and SecurityScorecard Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-securityscorecard-deployment-guide).
-
-For the SecurityScorecard stream, see [Configuring the SecurityScorecard Connector](https://help.zscaler.com/uvm/configuring-securityscorecard-connector).
-
-## Prerequisites
-
-To configure the SecurityScorecard Alerts connector, you need the source authentication configuration. To learn more, see [Zscaler UVM and SecurityScorecard Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-securityscorecard-deployment-guide).
-
-## Configuring the Connector
-
-To create the SecurityScorecard Alerts data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the SecurityScorecard Alerts data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Username
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Security Scorecard Authentication** window appears.
-2. In the **Security Scorecard Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-In the field, enter the username that receives the relevant notifications.
-
-[Image: The Security Scorecard Alerts tile in the SecOps platform]
-
-[Image: The Security Scorecard Authentication window in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-securityscorecard-connector","lastmod":"2026-07-05T07:06Z","nid":"1534114"} -->
-## Configuring the SecurityScorecard Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-securityscorecard-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the SecurityScorecard Connector
-- Last modified: 2026-07-05T07:06Z
-- Summary: How to configure the SecurityScorecard connector, including setting up authentication and data retrieval filters and specifications.
-
-SecurityScorecard is an information security company that rates the cybersecurity postures of companies via scored analysis of cyber threat intelligence signals for third-party management and IT risk management.
-
-For the SecurityScorecard Alerts stream, see [Configuring the SecurityScorecard Alerts Connector](https://help.zscaler.com/uvm/configuring-securityscorecard-alerts-connector).
-
-To learn more, see [Zscaler UVM and SecurityScorecard Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-securityscorecard-deployment-guide).
-
-## Prerequisites
-
-To configure the SecurityScorecard connector, you need the source authentication configuration.
-
-## Configuring the Connector
-
-To create the SecurityScorecard data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the SecurityScorecard data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Identifier
-- Category
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Security Scorecard Authentication** window appears.
-2. In the **Security Scorecard Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-To learn more, see [Zscaler UVM and SecurityScorecard Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-securityscorecard-deployment-guide).
-
-To learn more, see [Zscaler UVM and SecurityScorecard Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-securityscorecard-deployment-guide).
-
-[Image: The Security Scorecard tile in the SecOps platform]
-
-[Image: The Security Scorecard Authentication window in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-sentinelone-connector","lastmod":"2026-08-18T01:54Z","nid":"1528041"} -->
-## Configuring the SentinelOne Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-sentinelone-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the SentinelOne Connector
-- Last modified: 2026-08-18T01:54Z
-- Summary: How to configure the SentinelOne connector, including setting up authentication and data retrieval filters and specifications.
-
-SentinelOne provides a range of products and services through its Singularity XDR platform, offering comprehensive protection against cyber threats such as malware, ransomware, and advanced persistent threats (APTs).
-
-There are 6 SentinelOne streams. Select those that are based on your SentinelOne feature plan and use cases:
-
-- SentinelOne Threats: Retrieves threat-related data flagged as a threat in the Management Console's Threats section when SentinelOne agents detect suspicious or malicious activity.
-- SentinelOne Vulnerabilities: Retrieves vulnerability information from SentinelOne application data.
-- SentinelOne Assets: Retrieves different types of assets based on configuration, including endpoints such as managed devices, cloud assets, and unmanaged devices discovered on the network.
-- SentinelOne Alerts: Retrieves security alerts from the SentinelOne Singularity platform, allowing for centralized security monitoring, threat analysis, and incident response in the Zscaler Security Operations (SecOps) platform.
-- SentinelOne Agents: Retrieves detailed information about the SentinelOne agents installed on endpoints across the organization, providing visibility into agent status, version, network information, and OS details.
-- SentinelOne CNS Findings: Retrieves vulnerabilities and cloud/IT misconfigurations configured in the SentinelOne Singularity platform's Extended Security Posture Management (xSPM) module.
-
-The SentinelOne Assets, SentinelOne Alerts, and SentinelOne CNS Findings streams are in limited availability. To learn more, contact Zscaler Support.
-
-To learn more, see [Zscaler and SentinelOne Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-sentinelone-deployment-guide).
-
-## Prerequisites
-
-To configure the SentinelOne connector, you need the source authentication configuration. The following parameters are required:
-
-- Token
-- Server URL
-
-## Configuring the Connector
-
-To create the SentinelOne data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the SentinelOne data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Alert Type
-- Asset Type
-- Findings Type
-- Severity
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
-
-To learn more, see [Zscaler and SentinelOne Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-sentinelone-deployment-guide).
-
-To learn more, see [Zscaler and SentinelOne Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-sentinelone-deployment-guide).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **SentinelOne Authentication** window appears.
-2. In the **SentinelOne Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Select the scope of alerts to retrieve. EDR alerts originate from managed endpoints. XDR alerts extend beyond the endpoint, including detections from cloud workloads, identity providers, and other integrated security tools. If neither are selected, both types are ingested.
-
-This menu is available in the SentinelOne Alerts stream.
-
-Select the asset types to retrieve. Endpoint (managed devices) is included by default. Network Discovery (unmanaged network assets) and Cloud require active SentinelOne module subscriptions.
-
-This menu is available in the SentinelOne Assets stream.
-
-Select the types of security findings to retrieve. If none are selected, both vulnerabilities and misconfigurations are ingested.
-
-This menu is available in the SentinelOne CNS Findings stream.
-
-Select the findings to filter by severity level. This information is only applicable to misconfiguration findings. If none are selected, all severities are ingested.
-
-This menu is available in the SentinelOne CNS Findings stream.
-
-[Image: The SentinelOne tiles in the SecOps platform]
-
-[Image: The SentinelOne Authentication window in the SecOps platform]
-
-SentinelOne provides a range of products and services through its Singularity XDR platform, offering comprehensive protection against cyber threats such as malware, ransomware, and advanced persistent threats (APTs).
-
-There are 6 SentinelOne streams. Select those that are based on your SentinelOne feature plan and use cases:
-
-- SentinelOne Threats: Retrieves threat-related data flagged as a threat in the Management Console's Threats section when SentinelOne agents detect suspicious or malicious activity.
-- SentinelOne Vulnerabilities: Retrieves vulnerability information from SentinelOne application data.
-- SentinelOne Assets: Retrieves different types of assets based on configuration, including endpoints such as managed devices, cloud assets, and unmanaged devices discovered on the network.
-- SentinelOne Alerts: Retrieves security alerts from the SentinelOne Singularity platform, allowing for centralized security monitoring, threat analysis, and incident response in the Zscaler Security Operations (SecOps) platform.
-- SentinelOne Agents: Retrieves detailed information about the SentinelOne agents installed on endpoints across the organization, providing visibility into agent status, version, network information, and OS details.
-- SentinelOne CNS Findings: Retrieves vulnerabilities and cloud/IT misconfigurations configured in the SentinelOne Singularity platform's Extended Security Posture Management (xSPM) module.
-
-The SentinelOne Assets, SentinelOne Alerts, and SentinelOne CNS Findings streams are in Limited Availability (LA). To learn more, contact Zscaler Support.
-
-## Prerequisites
-
-To configure the SentinelOne connector, you need the source authentication configuration. The following parameters are required:
-
-- Token
-- Server URL
-
-## Configuring the Connector
-
-To create the SentinelOne data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the SentinelOne data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Alert Type
-- Asset Type
-- Findings Type
-- Severity
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To learn more, see [Zscaler and SentinelOne Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-sentinelone-deployment-guide).
-
-To learn more, see [Zscaler and SentinelOne Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-sentinelone-deployment-guide).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **SentinelOne Authentication** window appears.
-2. In the **SentinelOne Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Select the scope of alerts to retrieve. EDR alerts originate from managed endpoints. XDR alerts extend beyond the endpoint, including detections from cloud workloads, identity providers, and other integrated security tools. If neither are selected, both types are ingested.
-
-This menu is available in the SentinelOne Alerts stream.
-
-Select the asset types to retrieve. Endpoint (managed devices) is included by default. Network Discovery (unmanaged network assets) and Cloud require active SentinelOne module subscriptions.
-
-This menu is available in the SentinelOne Assets stream.
-
-Select the types of security findings to retrieve. If none are selected, both vulnerabilities and misconfigurations are ingested.
-
-This menu is available in the SentinelOne CNS Findings stream.
-
-Select the findings to filter by severity level. This information is only applicable to misconfiguration findings. If none are selected, all severities are ingested.
-
-This menu is available in the SentinelOne CNS Findings stream.
-
-[Image: The SentinelOne tiles in the SecOps platform]
-
-[Image: The SentinelOne Authentication window in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
 <!-- ZS-ARTICLE {"url":"/uvm/configuring-service-level-agreement-settings","lastmod":"2026-08-31T02:42Z","nid":"1534129"} -->
 ## Configuring Service Level Agreement Settings
 
@@ -9571,7 +6037,7 @@ See image.
 
 To configure SLA settings:
 
-1. In the SecOps Platform Admin Portal, click **Vulnerabilities** in the top navigation bar.
+1. In the Agentic SecOps Platform Admin Portal, click **Vulnerabilities** in the top navigation bar.
 2. In the left-side navigation, go to **Settings** > **Severity & SLA**. See image.
 3. Click **SLA Settings**. The **SLA Settings** page appears. If SLA is configured in the Data Model, you'll be prompted to unlink and override to configure the settings on the SLA Settings page.
 4. On the **SLA Settings** page, configure the setup in the following sections:
@@ -9650,1100 +6116,6 @@ The new rule appears in the Custom SLA Rules list and takes precedence over Defa
 [Image: SLA Settings Critical Default Rule Drawer]
 
 [Image: SLA Settings Custom Rule Crown Jewel Assets Example]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-servicenow-cmdb-outegration","lastmod":"2026-08-16T01:01Z","nid":"1534007"} -->
-## Configuring ServiceNow CMDB Outegration
-
-- Source: https://help.zscaler.com/uvm/configuring-servicenow-cmdb-outegration
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring ServiceNow CMDB Outegration
-- Last modified: 2026-08-16T01:01Z
-- Summary: How to configure ServiceNow CMDB outegration.
-
-The ServiceNow CMDB outegration enables updates to CMDB records, such as adding missing assets, and maintaining an accurate and up-to-date CMDB. This is critical for improving operational efficiency, and strengthening policy compliance and audit readiness.
-
-This article is a step-by-step guide to configuring the ServiceNow CMDB outegration.
-
-## Prerequisites
-
-Before configuring the outegration, make sure you have met the following prerequisites:
-
-- Configure the ServiceNow Assets Connector. To learn more, see [Configuring the ServiceNow Connectors.](https://help.zscaler.com/uvm/configuring-servicenow-connectors)
-- Ensure that you retrieve the authentication parameters based on the selected authentication method to enter them in the corresponding fields during the outegration setup:
-  - OAuth 2.0
-  - User Name Password Client ID Client Secret
-  - Basic Authentication (Username and Password)
-  - JWT OAuth2
-
-## Configuring the ServiceNow CMDB Outegration
-
-To configure the ServiceNow CMDB outegration, complete the following steps:
-
-- Step 1: Authenticate the ServiceNow CMDB Connection (Connect)
-- Step 2: Configure the Outegration Visibility and Behavior (Settings)
-- Step 3: Map the Outegration Fields (Mapping)
-
-Obtain the following parameters:
-
-- Instance Name
-- Client ID and Client Secret
-- Refresh Token and Access Token
-
-The ServiceNow CMDB instance name is the name of the hosted ServiceNow instance found in the URL in the format `https://``<Instance Name>``.service-now.com`. For example, if your URL is `https://``acme``.service-now.com/`, then the instance name is `acme`.
-
-If the ServiceNow CMDB instance is not hosted on the ServiceNow domain, the instance name is the full domain name.
-
-To obtain the client ID and client secret:
-
-1. Log in to ServiceNow and access the relevant instance as an admin user.
-2. Go to **System OAuth**> **Application Registry**.
-3. Click **New**to create a new application registry.
-4. On the interceptor page, click **Create an OAuth API endpoint for external clients**. The **Application Registries** window appears.
-5. In the **Application Registries** window: See image.
-  1. **Name**: Enter a name for the platform using the OAuth endpoint.
-  2. **Client ID**:The ID is automatically generated by the instance. Copy this value and save it.
-  3. **Client Secret**:The client secret is generated by the instance after you submit the form.
-  4. **Refresh Token Lifespan**: Enter8,640,000 seconds (100 days). The value can be increased.
-  5. **Access Token Lifespan**: Enter1,800 seconds (30 minutes). The value can be increased.
-6. Click **Submit**. The client secret is generated and displayed within the created record.
-
-To generate the refresh token for the ServiceNow CMDB outregation, make a curl request to the ServiceNow OAuth token endpoint.
-
-To make the curl request, prepare the OAuth 2.0 credentials by inserting the following details:
-
-- `<Instance Name>`: Enter the retrieved instance name.
-- `grant_type`: Set to `password`.
-- `<Client ID>`: The client ID of your OAuth application.
-- `<Client Secret>`: The client secret of your OAuth application.
-- `<Username>`: Your ServiceNow user account name that authorizes the access token request.
-- `<Password>`: The password for the ServiceNow user account that authorizes the access token request.
-
-To generate the refresh token, launch your terminal or an API platform (e.g., Postman) and run the following command:
-
-```
-curl --location 'https://
-<Instance Name>
-.service-now.com/oauth_token.do' \
---header 'Content-Type: application/x-www-form-urlencoded' \
---data-urlencode 'grant_type=
-password
-' \
---data-urlencode 'client_id=
-<Client ID>
-' \
---data-urlencode 'client_secret=
-<Client Secret>
-' \
---data-urlencode 'username=
-<Username>
-' \
---data-urlencode 'password=
-<Password>
-'
-```
-
-The curl request returns an access token and a refresh token.
-
-Enter the refresh token in the mandatory **Refresh Token** field in the outegration authentication step. The access token is optional, and is automatically generated if left blank.
-
-[Image: Generate the client ID and client secret]
-
-Obtain the following parameters for the **Username Password Client ID Client Secret**authentication method:
-
-- Instance Name
-- Username and Password
-- Client ID and Client Secret
-
-The ServiceNow CMDB instance name is the name of the hosted ServiceNow instance found in the URL in the format `https://``<Instance Name>``.service-now.com`. For example, if your URL is `https://``acme``.service-now.com/`, then the instance name is `acme`.
-
-The email and password associated with a ServiceNow`Security Admin`user and permissions to access the relevant table. To learn more, refer to the [ServiceNow documentation](https://docs.servicenow.com/bundle/utah-platform-administration/page/administer/roles/reference/r_BaseSystemRoles.html).
-
-For the username password client credentials authentication method, you need to provide ServiceNow client credentials that were generated using a ServiceNow admin account.
-
-1. Log in to ServiceNow and access the required instance as an admin user.
-2. Go to **System OAuth**> **Application Registry**.
-3. Click **New**.
-4. On the interceptor page, click **Create an OAuth API endpoint for external clients**. The **Application Registries** window appears.
-5. In the **Application Registries** window: See image.
-  1. **Name**: Enter a name for the platform using the OAuth endpoint.
-  2. **Client ID**: The ID is automatically generated by the instance. Copy this value and save it.
-  3. **Client Secret**: The client secret is generated by the instance after you submit the form.
-  4. **Refresh Token Lifespan**: Enter 8,640,000 seconds (100 days). The value can be increased.
-  5. **Access Token Lifespan**: Enter 1,800 seconds (30 minutes). The value can be increased.
-6. Click **Submit**.
-
-[Image: Generate the client ID and client secret]
-
-- Instance Name
-- Username and Password
-
-The ServiceNow CMDB instance name is the name of the hosted ServiceNow instance found in the URL in the format `https://``<Instance Name>``.service-now.com`. For example, if your URL is `https://``acme``.service-now.com/`, then the instance name is `acme`.
-
-The email and password associated with a ServiceNow user with the `ITIL` role or higher and permissions to access the relevant table. To learn more, refer to the [ServiceNow documentation](https://docs.servicenow.com/bundle/utah-platform-administration/page/administer/roles/reference/r_BaseSystemRoles.html).
-
-- Instance Name
-- Client ID and Client Secret
-- Key ID
-- Subject
-
-To learn more, refer to the [ServiceNow documentation](https://www.servicenow.com/docs/bundle/yokohama-platform-security/page/administer/security/task/create-jwt-endpoint.html).
-
-### Adding a Certificate in JWT OAuth2
-
-When authenticating using the JWT OAuth2 method, a dialog window appears containing a certificate after entering the parameters and successfully creating the authentication.
-
-See image.
-
-To complete the authentication process:
-
-1. Copy the certificate from the dialog window that appears.
-2. In the ServiceNow portal, go to **System Definition**> **Certificates**.
-3. Click **New**.
-4. Enter a name, and enter the certificate in the **PEM Certificate** field.
-5. Click **Submit**.
-6. Link the certificate in the **Application Registry**by updating the **Verifier Map**field to reference the new entry in `Sys_certificate`.
-7. Click **Test**in the bottom-right corner of the page to verify the connection. Invalid credentials trigger error messages to assist with troubleshooting connectivity issues.
-8. After the test passes, click **Next**to advance to the **Settings**step.
-
-The ServiceNow CMDB instance name is the name of the hosted ServiceNow instance found in the URL in the format `https://``<Instance Name>``.service-now.com`. For example, if your URL is `https://``acme``.service-now.com/`, then the instance name is `acme`.
-
-For the JWT OAuth2 authentication method, you'll need to provide ServiceNow client credentials that were generated using a ServiceNow admin account.
-
-1. Log in to ServiceNow and access the required instance as an admin user.
-2. Go to **System OAuth**> **Application Registry**.
-3. Click **New**.
-4. On the interceptor page, click **Create an OAuth JWT API endpoint for external clients**. The **New Record** window appears.
-5. In the **New Record** window: See image.
-  1. **Name:** Enter a name for the platform using the OAuth JWT API endpoint.
-  2. **Client ID**: The ID is automatically generated by the instance. Copy this value and save it.
-  3. **Client Secret**:The ID is automatically generated by the instance after you submit the form.
-  4. **User Field**: The field in the User (`sys_user`) table that the system uses to match the value of the subject claim in the JWT is set to **Email**by default.
-  5. **Access Token Lifespan**: The value is set to1,800 seconds (30 minutes) by default. The value can be increased.
-  6. **Clock skew**: The value is set to 300 seconds (5 minutes) by default. The value can be increased.
-6. Click **Submit**.
-
-[Image: Client credentials that were generated using a ServiceNow admin account]
-
-For the JWT auth method, you'll need to provide a Key ID (Kid), which is generated when creating a new verifier map.
-
-See image.
-
-[Image: Key ID generated when creating a verifier map]
-
-The JWT OAuth2 authentication method requires the subject (`sub`) field for authenticating with ServiceNow. This value is used to identify the user in the `sys_user` table. If the User field in the JWT authentication profile is left as the default (i.e., **Email**), the Subject must match the user's email address. If the User field was changed (e.g., to `user_name`), the Subject must instead match the value in that specified field.
-
-To establish a secure connection with the ServiceNow CMDB instance, you need to authenticate with the parameters you previously saved.
-
-1. In the Zscaler Security Operations (SecOps), go to **Configure** > **Outegrations**. See image.
-2. Click **Create** and select **ServiceNow CMDB**.
-3. In the **Details** section:
-  1. **Display Name**: Enter a name for your outegration.
-  2. **Active**: Enable to activate the ServiceNow outegration.
-  3. **Instance Name**: Enter the name of the hosted ServiceNow CMDB instance where the asset details should be added. If the ServiceNow CMDB instance is not hosted on the ServiceNow domain, the instance name is the full domain name.
-  4. **Authentication**: Select an existing authentication ID, or click **Create New** to set up a new authentication, and enter the required parameters you retrieved earlier into the corresponding fields. See image.
-4. Click **Test**in the bottom-right corner of the page to verify the connection. If the credentials are invalid, an error message is displayed along with the remediation steps to resolve the issue. See image.
-5. After the connection is verified, click **Next**to proceed to the **Settings**step.
-
-[Image: Outegrations page in the SecOps platform]
-
-[Image: Authentication details for ServiceNow outegration setup]
-
-[Image: ServiceNow CMDB outegration details]
-
-[Image: JWT OAuth2 certificate created]
-
-In this step, you need to set the CMDB entity for which you want to configure the outegration, the ServiceNow CMDB Table where the asset details will be dispatched to, and when the Create ServiceNow Ticket button should appear in the violation ticket.
-
-1. In the **Advanced Settings** section:
-  1. **Create ServiceNow CMDB item from**: By default,**Violation Ticket** is selected.
-  2. **Table**:Select the ServiceNow CMDB table that the asset should be dispatched to. The schema associated with the selected table will be retrieved from your ServiceNow CMDB table and made available for mapping in the Mapping step. Each ServiceNow CMDB Table Type (e.g., CMDB CI Server) requires a separate outegration configuration. See image.
-2. In the **Violation Ticket View**section, select how the violation ticket should display the **ServiceNow CMDB**button. Select **For specific violation ticket**to define the custom conditions that control when the button is displayed, allowing you to target specific violation tickets. See image.
-  - **Field Name**: Select**Violation Ticket** Type.
-  - **Field Value**: Select **CMDB Hygiene**.
-3. Click **Map**to advance to the **Mapping** step.
-
-The **ServiceNow CMDB**button appears in the relevant violation ticket.
-
-See image.
-
-[Image: ServiceNow CMDB button in the violation ticket]
-
-[Image: ServiceNow CMDB table that the assets data should be dispatched to]
-
-[Image: Violation Ticket View selection]
-
-The objective of the mapping process is to map SecOps fields (left) to ServiceNow CMDB fields (right). To map values to fields, configure values on the left to populate the fields selected on the right.
-
-See image.
-
-### Creating a New Mapping
-
-To create a new mapping from SecOps to ServiceNow CMDB:
-
-1. Select a field (right): See image.
-  1. Click**Mapping**.
-  2. Select a field on the right. The field's schema details open on the right of the page. The schema lists the ServiceNow CMDB fields that can be used for mapping. See image. The following details are specified for fields, when available:
-    - Required
-    - Input Type
-    - Available Options
-2. Configure the field value (left):
-  1. Click **Add value** on the left. The **Field Editor** appears.
-  2. In the **Field Editor**, select one of the following methods to configure the value of the field:
-    - Field (Dictionary)
-    - Expression
-
-Repeatthe mapping process for all required ServiceNow CMDB fields and for any other fields you want to map. Ensure that fields that you want to add are up to date.
-
-To preview the mapping, click **Preview**on the bottom right of the ticket initially dispatched to the ServiceNow CMDB section. The Mapping Preview window appears. On the left of the Mapping Preview window, there is a sample of the assets in your account, organized by asset ID. You can select, filter, or search the assets and preview the mapping. You can also open the asset details in a new tab for a more in-depth review.
-
-[Image: Mapping fields to populate on the right]
-
-[Image: Outegration schema field options]
-
-The Required attribute is TRUE if a field is required by ServiceNow CMDB. If a field is not required, the attribute is not displayed. A required ServiceNow CMDB field is also indicated by a red asterisk (*) on the ServiceNow CMDB field in the first mapping step.
-
-Required ServiceNow CMDB fields must be mapped before saving the outegration.
-
-The Input Type specifies the data type of the ServiceNow CMDB field, such as TEXT (e.g., Attested), DATE (e.g., Start Date), or NUMBER (e.g., Attestation Score). This indicates the format that the selected source field must match to successfully map to the ServiceNow CMDB field.
-
-For ServiceNow CMDB fields with fixed values, the Available Options column displays the available values. For example, if the ServiceNow CMDB field Attestation Status is configured to include the following fixed values—Attested, Not Yet Reviewed, Rejected—the corresponding values in the field can be mapped to these values.
-
-Select a field on the left to populate the field on the right.
-
-The field dictionary allows you to create mappings between specific values from the field on the right and values of the field on the left. To use the dictionary, you must first select a field on the right and a field to populate it with on the left.
-
-See image.
-
-[Image: Create mappings between specific values from the field on the right and values from the field on the left]
-
-For use cases that require more advanced configuration, you can use the Expression Editor to configure the field value to be mapped to the target field.
-
-[Image: Expression Editor]
-
-[Image: ServiceNow CMDB data mapping]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-servicenow-connector","lastmod":"2026-08-03T14:33Z","nid":"1530840"} -->
-## Configuring the ServiceNow Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-servicenow-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the ServiceNow Connector
-- Last modified: 2026-08-03T14:33Z
-- Summary: How to configure the ServiceNow connector, including setting up authentication and data retrieval filters and specifications.
-
-ServiceNow is used to set up systems that define, manage, automate, and structure IT services for companies.
-
-There are three ServiceNow connector streams. To learn more, see [Zscaler and ServiceNow Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-servicenow-deployment-guide).
-
-This article covers the ServiceNow Assets and the ServiceNow Users streams. For the ServiceNow Generic stream, see [Configuring ServiceNow Generic Connectors](https://help.zscaler.com/uvm/configuring-servicenow-generic-connector).
-
-## Prerequisites
-
-To configure the ServiceNow connector, you need the source authentication configuration. Select an authentication method and retrieve the required parameters:
-
-- OAuth 2.0
-- User Name Password Client Id Client Secret
-- Basic Authentication (Username and Password)
-- Jwt OAuth2
-
-Obtain the following required parameters for the OAuth 2.0 authentication method:
-
-- Instance Name
-- Client ID and Client Secret
-- Refresh Access Token
-- Verify SSL
-
-The ServiceNow instance name is the name of the hosted ServiceNow instance found in the URL in the format `https://``<Instance Name>``.service-now.com`. For example, if your URL is `https://``acme``.service-now.com/`, then the instance name is `acme`.
-
-Provide the ServiceNow client credentials that were generated using a ServiceNow admin account.
-
-To learn more about creating a client ID and client secret, see [Zscaler and ServiceNow Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-servicenow-deployment-guide).
-
-To learn more about generating the refresh token for your ServiceNow source, see [Zscaler and ServiceNow Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-servicenow-deployment-guide).
-
-Select the Verify SSL checkbox to allow the configuration of a root certificate authority (CA) certificate to trust during the SSL negotiation in the CA certificate field.
-
-Obtain the following required parameters for the Username Password Client Id Client Secret authentication method:
-
-- Instance Name
-- Username and Password
-- Client ID and Client Secret
-- Verify SSL
-
-The ServiceNow instance name is the name of the hosted ServiceNow instance found in the URL in the format `https://``<Instance Name>``.service-now.com`. For example, if your URL is `https://``acme``.service-now.com/`, then the instance name is `acme`.
-
-The email and password associated with a ServiceNowSecurity Adminuser and permissions to access the relevant table. To learn more, refer to the [ServiceNow documentation](https://docs.servicenow.com/bundle/utah-platform-administration/page/administer/roles/reference/r_BaseSystemRoles.html).
-
-Provide ServiceNow client credentials that were generated using a ServiceNow admin account.
-
-To learn more about creating a client ID and client secret, see [Zscaler and ServiceNow Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-servicenow-deployment-guide).
-
-Select the Verify SSL checkbox to allow the configuration of a root certificate authority (CA) certificate to trust during the SSL negotiation in the CA certificate field.
-
-Obtain the following required parameters for the Basic Authentication method:
-
-- Instance Name
-- Username and Password
-- Verify SSL
-
-The ServiceNow instance name is the name of the hosted ServiceNow instance found in the URL in the format `https://``<Instance Name>``.service-now.com`. For example, if your URL is `https://``acme``.service-now.com/`, then the instance name is `acme`.
-
-The email and password associated with a ServiceNow user with the ITIL role or higher and permissions to access the relevant table. To learn more, refer to the [ServiceNow documentation](https://docs.servicenow.com/bundle/utah-platform-administration/page/administer/roles/reference/r_BaseSystemRoles.html).
-
-Select the Verify SSL checkbox to allow the configuration of a root certificate authority (CA) certificate to trust during the SSL negotiation in the CA certificate field.
-
-Obtain the following required parameters for the Jwt OAuth2 authentication method:
-
-- Instance Name
-- Client ID and Client Secret
-- Key ID
-- Subject
-- Verify SSL
-
-To learn more, refer to the [ServiceNow documentation](https://www.servicenow.com/docs/bundle/yokohama-platform-security/page/administer/security/task/create-jwt-endpoint.html).
-
-The ServiceNow instance name is the name of the hosted ServiceNow instance found in the URL in the format `https://``<Instance Name>``.service-now.com`. For example, if your URL is `https://``acme``.service-now.com/`, then the instance name is `acme`.
-
-Provide ServiceNow client credentials that were generated using a ServiceNow admin account.
-
-To learn more about creating a client ID and client secret, see [Zscaler and ServiceNow Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-servicenow-deployment-guide).
-
-Provide a Key ID, or Kid, which is generated when you create a new verifier map.
-
-See image.
-
-[Image: snow jwt key id]
-
-The Jwt OAuth2 authentication method requires the subject (`sub`) field for authenticating with ServiceNow. This value is used to identify the user in the `sys_user` table. If the User field in the JWT authentication profile is left as the default (i.e., email), the Subject must match the user's email address. If the User field was changed (e.g., to `user_name`), the Subject must instead match the value in that specified field.
-
-Select the Verify SSL checkbox to allow the configuration of a root certificate authority (CA) certificate to trust during the SSL negotiation in the CA certificate field.
-
-## Configuring the Connector
-
-To create the ServiceNow data source in the Security Operations Platform:
-
-1. In the SecOps Platform Admin Portal, go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the ServiceNow data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Instance Name
-- Application data
-- Include User's Related Group
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-## Troubleshooting and FAQs
-
-The following table provides troubleshooting guidance and answers to frequently asked questions to help address common issues:
-
-| **Potential Cause** | **Troubleshooting Action** |
-| --- | --- |
-| I selected the Business Application Data checkbox, but I am not seeing my business applications. | Check whether ServiceNow Service Mapping is enabled in your organization. If it is, you might need to select the Business Services (Discovered) Data checkbox in addition to the Business Application Data checkbox and rerun the source. To learn more about Service Mapping, refer to the [ServiceNow documentation](https://www.servicenow.com/docs/bundle/xanadu-it-operations-management/page/product/service-mapping/task/view-unified-map-sm-workspace.html). |
-| The Business Application Data checkbox retrieved my business applications, but some of the expected applications are missing. | Consider selecting the Applications Data checkbox. |
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **ServiceNow Authentication** window appears.
-2. In the **ServiceNow Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-[Image: The ServiceNow - Assets and ServiceNow - Users tiles]
-
-[Image: The Service Now Authentication window displaying the Name, Authentication Type, Client Id, Client Secret, Refresh Token, Access Token, and Tenant Id in the SecOps platform]
-
-The Instance Name field is the name of the hosted ServiceNow instance. It is found in the URL in the format (e.g., `https://[instance-name].service-now.com`). For example, if your URL is `https://acme.service-now.com/`, then the instance name is `acme`.
-
-Application data checkboxes retrieve related application data for each asset. There are 4 checkboxes and fields for each selected asset, and they are prefixed with their corresponding table name (e.g., `cmdb_ci_appl.sys_id`). The available checkboxes are:
-
-- Include Related Applications Data
-- Include Related Application Services (Discovered) Data
-- Include Related Business Applications Data
-- Include Related IT Services Data
-
-The application data checkboxes are available in the ServiceNow Assets stream.
-
-To effectively retrieve application data, determine whether your organization uses ServiceNow Service Mapping. If Service Mapping is not configured, you can select any of the 4 checkboxes to retrieve the available data types. If Service Mapping is configured, you can only retrieve one of the following data types:
-
-- Related Applications data
-- Related Application Services data
-
-When Service Mapping is configured, you can retrieve Related Business Applications data only in conjunction with Related Application Services data. In this case, the Application Services and Business Applications data are dependent. If your configuration is not supported, contact Zscaler Support to discuss potential solutions.
-
-The Include User's Related Group checkbox retrieves the related group for each of the users retrieved.
-
-This checkbox is available in the ServiceNow Users stream.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-servicenow-generic-connector","lastmod":"2026-08-03T14:39Z","nid":"1534356"} -->
-## Configuring the ServiceNow Generic Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-servicenow-generic-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the ServiceNow Generic Connector
-- Last modified: 2026-08-03T14:39Z
-- Summary: How to configure the ServiceNow Generic connector, including setting up authentication and data retrieval filters and specifications.
-
-ServiceNow is used to set up systems that define, manage, automate, and structure IT services for companies.
-
-There are three ServiceNow connector streams. To learn more, see [Zscaler and ServiceNow Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-servicenow-deployment-guide).
-
-This article covers the ServiceNow Generic stream. For the ServiceNow Assets and the ServiceNow Users streams, see [Configuring the ServiceNow Connector](https://help.zscaler.com/uvm/configuring-servicenow-connectors).
-
-## Prerequisites
-
-To configure the ServiceNow Generic connector, you need the source authentication configuration. Select an authentication method and retrieve the required parameters:
-
-- OAuth 2.0
-- User Name Password Client Id Client Secret
-- Basic Authentication (Username and Password)
-- Jwt OAuth2
-
-Obtain the following required parameters for the OAuth 2.0 authentication method:
-
-- Client ID and Client Secret
-- Refresh Token and Access Token
-- Tenant ID
-- Verify SSL
-
-Provide the ServiceNow client credentials that were generated using a ServiceNow admin account.
-
-To learn more about creating a client ID and client secret, see [Zscaler and ServiceNow Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-servicenow-deployment-guide).
-
-To learn more about generating the refresh token and access token for your ServiceNow source, see [Zscaler and ServiceNow Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-servicenow-deployment-guide).
-
-The ServiceNow tenant ID.
-
-Select the Verify SSL checkbox to allow the configuration of a root certificate authority (CA) certificate to trust during the SSL negotiation in the CA certificate field.
-
-Obtain the following required parameters for the Username Password Client Id Client Secret authentication method:
-
-- Username and Password
-- Client ID and Client Secret
-- Verify SSL
-
-The email and password associated with a ServiceNowSecurity Adminuser and permissions to access the relevant table. To learn more, refer to the [ServiceNow documentation](https://docs.servicenow.com/bundle/utah-platform-administration/page/administer/roles/reference/r_BaseSystemRoles.html).
-
-Provide ServiceNow client credentials that were generated using a ServiceNow admin account.
-
-To learn more about creating a client ID and client secret, see [Zscaler and ServiceNow Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-servicenow-deployment-guide).
-
-Select the Verify SSL checkbox to allow the configuration of a root certificate authority (CA) certificate to trust during the SSL negotiation in the CA certificate field.
-
-Obtain the following required parameters for the Basic Authentication method:
-
-- Username and Password
-- Verify SSL
-
-The email and password associated with a ServiceNow user with the ITIL role or higher and permissions to access the relevant table. To learn more, refer to the [ServiceNow documentation](https://docs.servicenow.com/bundle/utah-platform-administration/page/administer/roles/reference/r_BaseSystemRoles.html).
-
-Select the Verify SSL checkbox to allow the configuration of a root certificate authority (CA) certificate to trust during the SSL negotiation in the CA certificate field.
-
-Obtain the following required parameters for the Jwt OAuth2 authentication method:
-
-- Client ID and Client Secret
-- Key ID
-- Subject
-- Verify SSL
-
-To learn more, refer to the [ServiceNow documentation](https://www.servicenow.com/docs/bundle/yokohama-platform-security/page/administer/security/task/create-jwt-endpoint.html).
-
-Provide ServiceNow client credentials that were generated using a ServiceNow admin account.
-
-To learn more about creating a client ID and client secret, see [Zscaler and ServiceNow Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-servicenow-deployment-guide).
-
-Provide a Key ID, or Kid, which is generated when you create a new verifier map.
-
-See image.
-
-[Image: snow jwt key id]
-
-This value is used to identify the user in the `sys_user` table. If the User field in the JWT authentication profile is left as the default, the subject must match the user's email address. If the User field has changed, the Subject must instead match the value in that specified field.
-
-Select the Verify SSL checkbox to allow the configuration of a root certificate authority (CA) certificate to trust during the SSL negotiation in the CA certificate field.
-
-## Configuring the Connector
-
-To create the ServiceNow Generic data source in the Security Operations Platform:
-
-1. In the SecOps Platform Admin Portal, go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the ServiceNow Generic data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Instance Name
-- Table Name
-- Query
-- Fields Params
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Service Now Authentication** window appears.
-2. In the **Service Now Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-The Instance Name field is the name of the hosted ServiceNow instance. It is found in the URL in the format (e.g., `https://[instance-name].service-now.com`). For example, if your URL is `https://acme.service-now.com/`, then the instance name is `acme`.
-
-The name of the table you want to retrieve from ServiceNow.
-
-The query determines whether the search is limited to domains the user is configured to access. Enter `true` to include the record even if it is in a domain that the ServiceNow user is not configured to access. Enter `false` to exclude the record if it is in a domain that the ServiceNow user is not configured to access.
-
-The list of fields retrieved from the table.
-
-[Image: The Service Now Generic tile in the SecOps platform]
-
-[Image: The ServiceNow Authentication window in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-servicenow-outegration","lastmod":"2026-08-18T02:08Z","nid":"1528026"} -->
-## Configuring the ServiceNow Outegration
-
-- Source: https://help.zscaler.com/uvm/configuring-servicenow-outegration
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring the ServiceNow Outegration
-- Last modified: 2026-08-18T02:08Z
-- Summary: How to configure the ServiceNow outegration for disptaching SecOps tickets to the ServiceNow work management system.
-
-The ServiceNow outegration is used to dispatch tickets from the Zscaler Security Operations (SecOps) platform applications (e.g., UVM) to your ServiceNow tables, creating a ServiceNow ticket that can then be tracked, assigned, and managed by your remediation teams working with ServiceNow.
-
-This article is a step-by-step guide to setting up the ServiceNow work management outegration. The process involves setting up authentication, outegration visibility in the platform, outegration mapping, and when relevant, configuring a ServiceNow webhook to enable bidirectional synchronization.
-
-Each ServiceNow Table Type (e.g., Remediation Task, Incident) requires a separate outegration configuration.
-
-## Prerequisites
-
-Retrieve the required authentication parameters based on your selected authentication method (e.g., Username and Password, OAuth 2.0), and enter them in the corresponding fields during the Connect step of the outegration setup wizard.
-
-- OAuth 2.0
-- User Name Password Client ID Client Secret
-- Basic Authentication (Username and Password)
-- Jwt OAuth2
-
-## Creating the ServiceNow Outegration
-
-To configure the ServiceNow outegration, complete the following steps:
-
-- Step 1: Authenticate the ServiceNow Connection (Connect)
-- Step 2: Configure the Outegration Visibility and Behavior (Settings)
-- Step 3: Map the Outegration Fields (Mapping)
-- (Optional) Step 4: Configure the ServiceNow Webhook
-
-Obtain the following required parameters for the OAuth 2.0 authentication:
-
-- Instance Name
-- Client ID and Client Secret
-- Refresh Token and Access Token
-
-The ServiceNow instance name is the name of the hosted ServiceNow instance found in the URL in the format `https://``<Instance Name>``.service-now.com`. For example, if your URL is `https://``acme``.service-now.com/`, then the instance name is `acme`.
-
-For the OAuth 2.0 authentication method, you'll need to provide ServiceNow client credentials that were generated using a ServiceNow admin account.
-
-To create a client ID and client secret:
-
-1. Log in to ServiceNow as an admin user.
-2. In the relevant instance, go to **System OAuth**> **Application Registry**.
-3. Click **New**.
-4. On the interceptor page, click **Create an OAuth API endpoint for external clients**. The **Application Registries** window appears.
-5. In the **Application Registries** window: See image.
-  1. **Name**: Enter a name that identifies the platform.
-  2. **Client ID**:Automatically generated by the instance.
-  3. **Client Secret**:Automatically generated by the instance after you submit the form.
-  4. **Refresh Token Lifespan**: Enter8,640,000 seconds (100 days). This can be increased.
-  5. **Access Token Lifespan**: Enter1,800 seconds (30 minutes). This can be increased.
-6. Click **Submit**.
-
-Generating the refresh token for your ServiceNow outegration involves making a curl request to the ServiceNow OAuth token endpoint. To make the curl request, insert the following OAuth 2.0 credentials into the command:
-
-- `<Instance Name>`: Enter the instance name previously retrieved (e.g., `acme`).
-- `grant_type`: Set to `password`.
-- `<Client ID>`: The client ID of your OAuth application previously generated.
-- `<Client Secret>`: The client secret of your OAuth application previously generated.
-- `<Username>`: Your ServiceNow user account name that authorizes the access token request.
-- `<Password>`: The password for the ServiceNow user account that authorizes the access token request.
-
-To generate the refresh token, launch your terminal or an API platform (e.g., Postman) and run the following command:
-
-```
-curl --location 'https://
-<Instance Name>
-.service-now.com/oauth_token.do' \
---header 'Content-Type: application/x-www-form-urlencoded' \
---data-urlencode 'grant_type=
-password
-' \
---data-urlencode 'client_id=
-<Client ID>
-' \
---data-urlencode 'client_secret=
-<Client Secret>
-' \
---data-urlencode 'username=
-<Username>
-' \
---data-urlencode 'password=
-<Password>
-'
-```
-
-The curl request returns an access token and a refresh token. Make sure to enter the refresh token in the mandatory Refresh Token field in the outegration authentication. The access token is optional, and is automatically generated if left blank.
-
-Obtain the following required parameters for the username password client ID client secret authentication method:
-
-- Instance Name
-- Username and Password
-- Client ID and Client Secret
-
-The ServiceNow instance name is the name of the hosted ServiceNow instance found in the URL in the format `https://``<Instance Name>``.service-now.com`. For example, if your URL is `https://``acme``.service-now.com/`, then the instance name is `acme`.
-
-The email and password associated with a ServiceNow`Security Admin`user and permissions to access the relevant table. To learn more, refer to the [ServiceNow documentation](https://docs.servicenow.com/bundle/utah-platform-administration/page/administer/roles/reference/r_BaseSystemRoles.html).
-
-For the username password client credentials authentication method, you'll need to provide ServiceNow client credentials that were generated using a ServiceNow admin account.
-
-To create client ID and client secret:
-
-1. Log in to ServiceNow with an admin user.
-2. In the relevant instance, go to **System OAuth**> **Application Registry**.
-3. Click **New**.
-4. On the interceptor page, click **Create an OAuth API endpoint for external clients**. The **Application Registries** window appears.
-5. In the **Application Registries** window: See image.
-  1. **Name:** Enter a name that identifies the platform.
-  2. **Client ID**:Automatically generated by the instance.
-  3. **Client Secret**:Automatically generated by the instance after you submit the form.
-  4. **Refresh Token Lifespan**: Enter8,640,000 seconds (100 days). This can be increased.
-  5. **Access Token Lifespan**: Enter1,800 seconds (30 minutes). This can be increased.
-6. Click **Submit**.
-
-Obtain the following required parameters for the basic authentication method (i.e., username and password):
-
-- Instance Name
-- Username and Password
-
-The ServiceNow instance name is the name of the hosted ServiceNow instance found in the URL in the format `https://``<Instance Name>``.service-now.com`. For example, if your URL is `https://``acme``.service-now.com/`, then the instance name is `acme`.
-
-The email and password associated with a ServiceNow user with the ITIL role or higher and permissions to access the relevant table. To learn more, refer to the [ServiceNow documentation](https://docs.servicenow.com/bundle/utah-platform-administration/page/administer/roles/reference/r_BaseSystemRoles.html).
-
-Obtain the following required parameters for the Jwt OAuth 2 authentication method:
-
-- Instance Name
-- Client ID and Client Secret
-- Key ID
-- Subject
-
-To learn more, refer to the [ServiceNow documentation](https://www.servicenow.com/docs/bundle/yokohama-platform-security/page/administer/security/task/create-jwt-endpoint.html).
-
-The ServiceNow instance name is the name of the hosted ServiceNow instance found in the URL in the format `https://``<Instance Name>``.service-now.com`. For example, if your URL is `https://``acme``.service-now.com/`, then the instance name is `acme`.
-
-For the Jwt OAuth2 authentication method, you'll need to provide ServiceNow client credentials that were generated using a ServiceNow admin account.
-
-To create client ID and client secret:
-
-1. Log in to ServiceNow with an admin user.
-2. In the relevant instance, go to **System OAuth**> **Application Registry**.
-3. Click **New**.
-4. On the interceptor page, click **Create an OAuth JWT API endpoint for external clients**. The **New Record** window appears.
-5. In the **New Record** window: See image.
-  1. **Name:** Enter a name that identifies the platform.
-  2. **Client ID**:Automatically generated by the instance.
-  3. **Client Secret**:Automatically generated by the instance after you submit the form.
-  4. **User field**: The field in the User (sys_user) table that the system uses to match the value of the subject claim in the JWT. By default, set to **Email**.
-  5. **Access Token Lifespan**: By default, set to1,800 seconds (30 minutes). This can be increased.
-  6. **Clock skew**: By default, set to 300 seconds (5 minutes). This can be increased.
-6. Click **Submit**.
-
-[Image: creating the snow jwt oauth2 client credentials form]
-
-For the JWT auth method, you'll need to provide a Key ID (or KID), which is generated when creating a new verifier map.
-
-See image.
-
-[Image: snow jwt key id]
-
-The Jwt OAuth2 authentication method requires the subject (`sub`) field for authenticating with ServiceNow. This value is used to identify the user in the `sys_user` table. If the User field in the JWT authentication profile is left as the default (i.e., email), the Subject must match the user's email address. If the User field was changed (e.g., to `user_name`), the Subject must instead match the value in that specified field.
-
-The first step in setting up your ServiceNow outegration is to authenticate using valid credentials to establish a secure connection with your ServiceNow instance. With the required parameters retrieved in the prerequisites, you can begin the ServiceNow outegration setup in the SecOps platform.
-
-To create an outegration:
-
-1. In the SecOps platform, go to **Configure** > **Outegrations**. See image.
-2. Click **Create**, then select **ServiceNow**. The **Connect** step appears. See image.
-3. In the **Details** section:
-  1. **Display Name**: Enter a name for your outegration.
-  2. **Active**: Enable to activate the ServiceNow outegration.
-  3. **Instance Name**: Enter the name of the hosted ServiceNow instance where the tickets should be created.
-  4. **Authentication**: Select an existing authentication, or click **Create New** to set up a new authentication, and enter the required parameters you retrieved earlier into the corresponding fields. To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications).
-4. Click **Test** in the bottom-right corner of the screen to verify the connection. Invalid credentials trigger error messages to assist with troubleshooting connectivity issues.
-5. After the test passes, click **Next**to advance to the **Settings**step.
-
-### Adding a Certificate in Jwt OAuth2
-
-When authenticating using the Jwt OAuth2 method, a dialog window appears containing a certificate after entering the parameters and successfully creating the authentication.
-
-See image.
-
-To complete the authentication process:
-
-1. Copy the certificate from the window.
-2. In the ServiceNow portal, go to **System Definition**> **Certificates**.
-3. Click **New**.
-4. Fill in the entry details, and paste the certificate in the **PEM Certificate**field.
-5. Click **Submit**.
-6. Link the certificate in the **Application Registry**by updating the **Verifier Map**field to reference the new entry in `Sys_certificate`.
-7. Click **Test**in the bottom-right corner of the page to verify the connection. Invalid credentials trigger error messages to assist with troubleshooting connectivity issues.
-8. After the test passes, click **Next**to advance to the **Settings**step.
-
-[Image: snow outegration connect step]
-
-[Image: jwt oauth 2 certificate]
-
-In the Settings step of the outegration setup wizard, configure your ServiceNow outegration's visibility and behavior within the relevant application in the SecOps platform (e.g., UVM, AEM). In this step, you'll set the SecOps entity that triggers the ServiceNow ticket dispatch (e.g., ticket, violation ticket), the ServiceNow table that the SecOps ticket should be dispatched to, and when the Create ServiceNow Ticket button should appear in the application. The Create ServiceNow Ticket button allows end users with access to SecOps tickets to dispatch these tickets to a ServiceNow table directly from the SecOps ticket drawer or from the SecOps tickets page.
-
-To configure the outegration's visibility and behavior:
-
-1. In the **Advanced Settings** section:
-  1. **Create ServiceNow item from**:Select the entity that you want to configure the outegration for. This selection affects the view you'll configure in the <Entity> **View**step (e.g., selecting Ticket displays the Tickets View setting). Other entity types might be visible depending on the apps enabled in your account. See image.
-    - **UVM**: Select **Ticket**.
-    - **AEM**: Select **Violation Ticket**.
-  2. **Table**:Select the ServiceNow table that the SecOps ticket should be dispatched to. The schema associated with the selected table will be retrieved from your ServiceNow table and made available for mapping in the Mapping step. See image.
-2. In the <Entity> **View** section, select how the SecOps ticket should display the **Create ServiceNow Ticket**button. This setting can be modified at any time. See image.
-  - **Always**: Select to display the button in all tickets, allowing users to dispatch tickets to a ServiceNow ticket without exception.
-  - **Never**: Select to hide the button in all tickets. This is useful during the outegrationsetup process to hide the button from users while still keeping the outegration active.
-  - **For specific tickets**: Define custom conditions to control when the button is displayed, allowing you to target specific tickets. For example, if your organization uses multiple ticketing systems, you can grant access to the button only to users who work with ServiceNow, while excluding those who use other ticketing systems (e.g., Jira).
-3. Click **Map**to advance to the **Mapping** step.
-
-The **Create ServiceNow Ticket**button appears in two locations:
-
-- In the individual entity drawer (e.g., in the [UVM ticket drawer](https://help.zscaler.com/uvm/managing-tickets-uvm), in the [AEM violation ticket drawer](https://help.zscaler.com/uvm/managing-violation-tickets-aem)). See image.
-- On the entity page in the relevant application (e.g., on the [Tickets page](https://help.zscaler.com/uvm/about-tickets-operational-view-uvm) in UVM, on the [Violation Tickets page](https://help.zscaler.com/uvm/about-violation-tickets-operational-view-aem) in AEM). See image.
-
-The third step in setting up your ServiceNow outegration is configuring the field mapping between your SecOps tickets and ServiceNow tickets. This defines how data is exchanged and synchronized between the two systems upon initial dispatch and subsequent updates. The SecOps platform's unique mapping capabilities allow for flexible mapping of any custom field or logic to any field in your ServiceNow tables, facilitating highly customized workflows that align with your organization's requirements.
-
-The main objective of the mapping process is to map values to fields. To map values to fields, configure values on the left to populate the fields selected on the right.
-
-See image.
-
-There are three mapping components:
-
-- Tickets initially dispatched to ServiceNow: Map SecOps ticket fields (left) to ServiceNow fields (right) for the initial dispatch of a ticket to a ServiceNow ticket. You can also add an attachment to your ServiceNow ticket. Commonly mapped fields include Short Description, Description, Assignment Group, Priority, Due Date, and Status.
-- (Optional) Sync from ticket to ServiceNow: Map SecOps ticket fields (left) to ServiceNow fields (right) for syncing ticket updates to ServiceNow, including configuring comments and adding an attachment to your ServiceNow ticket. Commonly mapped fields include Status and Due Date.
-- (Optional) Sync from ServiceNow to ticket: Map ServiceNow fields (left) to SecOps ticket fields (right) for syncing ServiceNow updates to SecOps tickets. This step also requires setting up a [ServiceNow webhook](https://help.zscaler.com/uvm/configuring-servicenow-outegration-webhook). Commonly mapped fields include Ticket Status and Ticket SLA.
-
-The initial ServiceNow outegration mapping includes preconfigured default mappings for each part, based on common use cases and industry best practices. These defaults can be modified and customized as needed.
-
-### Creating a New Mapping
-
-In each of the three mapping components, you'll need to select a field on the right, and then configure the corresponding field value on the left.
-
-To create a new mapping:
-
-1. Select a field (right):
-  1. Click**Mapping**.
-  2. Select a field on the right. The field's schema details open on the right of the page. The schema lists available ServiceNow fields to be used during mapping. This is the list of fields configured in your ServiceNow table for the Table selected in the Settings step (e.g., Task). See image. The following details are specified for fields, when available:
-    - Required
-    - Input Type
-    - Available Options
-2. Configure the field value (left):
-  1. Click **Add value** on the left. The **Field Editor** appears.
-  2. In the **Field Editor**, select one of the following methods to configure the value of the field:
-    - Field (Dictionary)
-    - Smart Text
-    - Script
-
-Repeatthe mapping process for all required ServiceNow fields and for any other fields you want to map.
-
-In addition to the mapping of fields on the right to fields on the left, you can perform a set of actions when setting up the ServiceNow outegration mapping, each relevant to a specific part of the mapping.
-
-- Set a ticket field as mandatory.
-- Add attachments to the ticket dispatch.
-- Configure comments synchronization.
-
-### Mapping Ticket Title to Short Description
-
-To illustrate the mapping process, consider the mapping of the required ServiceNow Short Description field. The final result of the mapping process should show the Short Description field on the right, and the Ticket Title field on the left.
-
-To map the Ticket Title field to the Short Description field:
-
-1. Select **Short Description**as the ServiceNow field on the right. See image. Selecting the ServiceNow Short Description field opens the field's details in the schema. The schema specifies that the field is required and thus must be mapped before the outegration can be saved, and that the field expects a TEXT input type. Therefore, the field for which a value is being configured must also be of TEXT type. See image.
-2. Select the **Ticket Title**field on the left: See image.
-  1. Click**Add Value**.
-  2. Under the **Field** tab, select the **Ticket Title** field, which is the equivalent to the ServiceNow **Short Description**field.
-
-### Previewing the Ticket to ServiceNow Mapping
-
-After completing the SecOps ticket to ServiceNow dispatch mapping, preview the mapping to review the configuration. This helps ensure that SecOps ticket dispatch is behaving as expected and that the ServiceNow ticket fields are populated correctly.
-
-To preview the mapping, click **Preview**on the bottom right of the ticket initially dispatched to ServiceNow section. The Mapping Preview window appears. On the left of the Mapping Preview window, there is a sample of the SecOps tickets in your account, organized by ticket ID. You can select, filter, or search tickets and preview the mapping to their corresponding ServiceNow ticket. You can also open the actual SecOps ticket in a new tab for a more in-depth review.
-
-See image.
-
-### Common Mapping Examples
-
-These mapping examples highlight commonly used field configurations in your outegration. While some might be preconfigured by default, Zscaler recommends reviewing and customizing them to ensure they align with your workflow.
-
-- Ticket to ServiceNow Description
-- Ticket SLA to ServiceNow Due Date Sync
-
-[Image: snow outegration mapping right left]
-
-The Required attribute is TRUE if a field is required by ServiceNow. If a field is not required, the attribute is not displayed. A required ServiceNow field is also indicated by a red asterisk (*) on the ServiceNow field in the first mapping step.
-
-Required ServiceNow fields must be mapped before saving the outegration.
-
-The Input Type specifies the data type of the ServiceNow field, such as TEXT (e.g., Short Description), DATE (e.g., Due Date), or NUMBER (e.g., Reassignment Count). This indicates the format that the selected source field must match in order to successfully map to the ServiceNow field.
-
-For ServiceNow fields with fixed values, the Available Options column displays the available values. For example, if the ServiceNow field Priority is configured to include the following fixed values—1 - Critical, 2 - High, 3 - Moderate, 4 - Low, None—the corresponding values in the Ticket Severity field can be mapped to these values.
-
-Select a field on the left to populate the field on the right.
-
-#### Dictionary
-
-The field dictionary allows you to create mappings between specific values from the field on the right and values of the field on the left. To use the dictionary, you must first select a field on the right and then a field to populate it with on the left.
-
-For example, if your ServiceNowPriority field includes the following fixed values—1 - Critical, 2 - High, 3 - Moderate, 4 - Low, None—you can use the dictionary to map the corresponding Ticket Severity values to each of the Priority field values.
-
-See image.
-
-Configure the field value using free text, or create a template using a combination of free text and selected fields. This allows you to dynamically insert specific field values (e.g., Ticket SLA, Ticket Assignee, or Asset Name) into customized free text sentences or paragraphs.
-
-To add a Smart Text field, enclose it in double curly brackets (e.g., `{{Ticket Assignee}}`.) The field's display name automatically translates to its system name.
-
-This option is commonly used to configure the value of fields like Ticket Title and Ticket Description.
-
-See image.
-
-For use cases that require more advanced configuration than either of the two methods above, you can use Python scripts to configure the source field value to be mapped to the target field.
-
-When dispatching tickets to ServiceNow, map the ServiceNow Description field with a summary of the Ticket content to provide remediation teams with a brief overview of the ticket.
-
-To configure the Ticket to ServiceNow Description mapping:
-
-1. Click**Mapping**.
-2. Select**Description** as the field on the right.
-3. Click **Add Value** on the left. The **Field Editor** appears.
-4. In the **Field Editor**, select **Smart Text**.
-5. Enter a ticket description, including dynamic fields (e.g., `{{SLA}}`).
-
-Tickets dispatched to ServiceNow will now include the configured description.
-
-In the Ticket to ServiceNow sync, map the ServiceNow Due Date field to keep timelines in sync with Ticket SLA changes.
-
-To configure the Ticket SLA to ServiceNow Due Date mapping:
-
-1. Click**Mapping**.
-2. Select**Due Date** as the field on the right.
-3. Click**Add Value** on the left. The **Field Editor** appears.
-4. In the **Field Editor**, select **Field**, and select **Ticket SLA** as the field on the left.
-
-Ticket SLA changes will now automatically update ServiceNow ticket due dates.
-
-You can set a SecOps ticket field as mandatory, by selecting the Set as Mandatorycheckbox in the Column Menu to the right of the mapping. Some fields can be set as mandatory by default.
-
-See image.
-
-Setting a field as mandatory guarantees that critical fields (e.g., Ticket Assignee) are always populated before a ticket is dispatched to ServiceNow, so ServiceNow tickets are always actionable for your remediation teams. Attempts to dispatch a ticket without a value in a mandatory field will trigger an error message.
-
-Required fields are defined by your ServiceNow schema, whereas Mandatory fields are mandatory for SecOps ticket dispatch.
-
-You can create a file attachment that summarizes your ticket content and set the trigger to automatically add it to your ServiceNow ticket. Adding an attachment to your ServiceNow ticket simplifies the review and management of findings dispatched from a ticket.
-
-You can configure file attachments in two of the mapping steps:
-
-- Initial ticket dispatch See image.
-- Sync from Ticket to ServiceNow See image.
-
-When configured in the Ticket to ServiceNow sync section, the attachment is included in the ServiceNow ticket alongside existing attachments as a downloadable file in the selected format.
-
-Use the **File Format** drop-down menu on the top left of the attachment page to select from the available formats (**CSV**, **PDF**, **JSONL**, **Excel**).
-
-See image.
-
-To provide your ServiceNow remediation teams with a comprehensive view of the findings in the ticket, consider including the following fields in your attachment:
-
-- Recommended Attachment Fields
-
-- Finding Severity
-- Finding Title
-- Finding CVE
-- Component Name
-- Asset Name
-- Asset Operating System
-- Finding Optimal Fix
-- Finding Description
-- Finding Sources
-
-In the Ticket to ServiceNow sync step, you can configure how ticket comments are synchronized with ServiceNow ticket comments. To configure comments, click **Comment Sync**.
-
-See image.
-
-### Sync Comments
-
-Enable **Sync Comments**to automatically push comments from the ticket's Comments tab to the corresponding ServiceNow ticket.
-
-See image.
-
-### Trigger Comments
-
-Enable **Sync Trigger Comments**and set conditions to trigger a comment when specific fields are modified. Syncing trigger comments is useful when you want to be notified of important changes to tickets without updating the corresponding ServiceNow ticket. For example, you can configure a trigger to post a comment in ServiceNow when the Ticket Severity changes from Medium to Critical.
-
-See image.
-
-To add a trigger condition:
-
-1. Select the field you want to monitor (e.g., **Severity**).
-2. Set the value change that should trigger the comment:
-  1. **From**: Select the original value.
-  2. **To**: Select the updated value.
-
-When the specified change occurs in the ticket, a comment is automatically created and added to the ServiceNow ticket. The following is an example of a trigger comment:
-
-```
-Linked UVM ticket updated:
-Ticket severity changed from: MEDIUM to: CRITICAL
-<URL to ticket>
-```
-
-The ServiceNow outegration webhook enables automatic syncing of ServiceNow ticket updates (e.g., Status or SLA changes) to their corresponding SecOps tickets, reducing the need for manual changes. This step is required when configuring the ServiceNow to SecOps ticket mapping to keep the tickets in the two systems in sync. To learn more, see [Configuring the ServiceNow Outgeration Webhook](https://help.zscaler.com/uvm/configuring-servicenow-outegration-webhook).
-
-A ServiceNow webhook is only needed to sync updates from ServiceNow to the ticket. It is not required for the initial ticket dispatch or for syncing updates from the ticket to ServiceNow.
-
-When the outegration setup is complete, you can begin dispatching SecOps tickets using the Create ServiceNow Ticket button that appears in the Create Ticket menu within individual tickets, as well as in the Create Issue menu in the Tickets View. To learn more, see [Creating & Managing Third Party Tickets](https://help.zscaler.com/uvm/creating-managing-third-party-tickets).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-servicenow-outegration-webhook","lastmod":"2026-08-18T02:09Z","nid":"1528051"} -->
-## Configuring the ServiceNow Outegration Webhook
-
-- Source: https://help.zscaler.com/uvm/configuring-servicenow-outegration-webhook
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring the ServiceNow Outegration Webhook
-- Last modified: 2026-08-18T02:09Z
-- Summary: How to configure the ServiceNow outegration webhook for bidirectional sync when setting up the ServiceNow outegration.
-
-The ServiceNow outegration webhook enables automatic syncing of ServiceNow ticket updates such as Status or SLA changes to their corresponding SecOps tickets, reducing the need for manual changes. This step is required when configuring the ServiceNow to SecOps ticket mapping to keep the tickets in the two systems in sync. To learn more, see [Configuring the ServiceNow Outegration](https://help.zscaler.com/uvm/configuring-servicenow-outegration).
-
-See image.
-
-## Prerequisite
-
-To set up the ServiceNow webhook, you need Zscaler API token credentials (i.e., Client ID and Client Secret) and your account ID. To obtain these, submit a support ticket in the SecOps platform requesting the necessary credentials.
-
-## Configuring the ServiceNow Webhook
-
-To set up your ServiceNow webhook:
-
-1. In the ServiceNow console, go to **Activity Subscription**>**Business Rules**. See image.
-2. Click **New**. The **Business Rule** page appears.
-3. On the **Business Rule** page:
-  1. **Name**: Enter a namefor the business rule.
-  2. **Table**: From the drop-down menu, select one of the following ServiceNow tables to trigger the platform on update:
-    - For the **Incidents** table, select **Incident [incident]**.
-    - For the **Requests** table, select **Requested Item [sc_req_item]**.
-    - For the **Exceptions** table, select **Policy Exception [sn_compliance_policy_exception]**.
-    - For any other table, select the relevant table name based on your use case.
-  3. Select the **Advanced** checkbox. See image.
-  4. On the **When to run**tab: See image.
-    - From the **When** drop-down menu, select **after**.
-    - Select the **Update** and **Delete** checkboxes.
-  5. On the **Advanced**tab, copy and paste the following script: Make the following changes to the script:
-    - See script.
-    - In the `getAvalorJWT()` function, replace the `<Client ID>`and`<Client Secret>` variables that appear in red.
-    - In the `sendWebhookRequest()` function, replace the `<Account ID>` variable that appears in red. You can find your Account ID in your platform URL, or contact Zscaler Support for assistance.
-4. Click **Submit**.
-
-After your webhook is set up, configured triggers for field updates in your ServiceNow outegration mapping automatically sync changes made to ServiceNow tickets with their corresponding SecOps tickets.
-
-```
-function getAvalorJWT(){
-   var url='
-https://auth.us01.app.avalor.io/oauth2/token
-';
-var restMessage = new sn_ws.RESTMessageV2();
-   restMessage.setEndpoint(url);
-   restMessage.setHttpMethod('POST');
-   restMessage.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-   restMessage.setRequestHeader('Accept', 'application/json');
-   var payload = "grant_type=
-client_credentials
-&client_id=
-<Client ID>
-&client_secret=
-<Client Secret>
-";
-   restMessage.setRequestBody(payload);
-   var response = restMessage.execute();
-   var responseBody = response.getBody();
-   var statusCode = response.getStatusCode();
-   if (statusCode !== 200) {
-       gs.error('Failed to get access. Status code: ' + statusCode + ', Response body: ' + responseBody);
-   }
-   var jsonResponse = JSON.parse(responseBody);
-   return jsonResponse.access_token;
-}
-function sendWebhookRequest(sysId, displayKey, changedFields, isDeleted) {
-   var jwt = getAvalorJWT();
-   var url = 'https://webhook.avalor.io/integration/inbound/
-<Account ID>
-/servicenow';
-   var restMessage = new sn_ws.RESTMessageV2();
-   var payload = {};
-   payload.sysId = sysId;
-   payload.displayKey = displayKey;
-   payload.changedFields = changedFields;
-   payload.isDeleted = isDeleted;
-   restMessage.setEndpoint(url);
-   restMessage.setHttpMethod('POST');
-   restMessage.setRequestHeader('Content-Type', 'application/json');
-   restMessage.setRequestHeader('Authorization', 'Bearer ' + jwt);
-   restMessage.setRequestBody(JSON.stringify(payload));
-   var response = restMessage.execute();
-   var responseBody = response.getBody();
-   var statusCode = response.getStatusCode();
-   if (statusCode !== 200) {
-       gs.error('Failed to send webhook request. Status code: ' + statusCode + ', Response body: ' + responseBody);
-   }
-}
-(function executeRule(current, previous /*null when async*/ ) {
-   if (current.operation() === 'delete') {
-       sendWebhookRequest(current.sys_id.getDisplayValue(), current.number.getDisplayValue(), {}, true);
-   }
-   if (current.operation() === 'update') {
-       var changedFields = {};
-       var fieldNames = current.getFields().toArray().map(function(field) {
-           return field.getName();
-       });
-       fieldNames.forEach(function(fieldName) {
-           if (current.getValue(fieldName) != previous.getValue(fieldName)) {
-               changedFields[fieldName] = current.getDisplayValue(fieldName);
-           }
-       });
-       sendWebhookRequest(current.getValue('sys_id'), current.getValue('number'), changedFields, false);
-   }
-})(current, previous);
-```
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -10901,652 +6273,6 @@ To use the score simulator:
 3. Click **Calculate Score**.
 
 [Image: risk and mitigating factors 170 to 40]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-sftp-connector","lastmod":"2026-04-07T07:06Z","nid":"1534172"} -->
-## Configuring the SFTP Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-sftp-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the SFTP Connector
-- Last modified: 2026-04-07T07:06Z
-- Summary: How to configure the SFTP connector, including setting up authentication and data retrieval filters and specifications.
-
-The SFTP stream allows you to retrieve your files from any remote server that supports SFTP.
-
-## Prerequisites
-
-To configure the SFTP connector, you need the source authentication configuration. The following parameters are required:
-
-- Username
-- Password
-- Host
-
-## Configuring the Connector
-
-To create the SFTP data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the SFTP data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Files Type
-- Folder Path
-- Start Date
-- Files Pattern (Regex)
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-A valid username associated with the host server.
-
-A valid password associated with the user account on the host server.
-
-The hostname or IP address associated with the host server.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Sftp Authentication** window appears.
-2. In the **Sftp Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-From the drop-down menu, select CSV or JSON format.
-
-In the field, enter the path to the specific folder you want to retrieve. If left empty, all relevant files are retrieved. For example, entering `reports/2023` only retrieves files from that specific folder. Files from the `reports/2024` or personnel folders are not retrieved.
-
-Enter a start date for the data retrieval in the `YYYY-MM-DDT00:00:00Z` format.
-
-Enter the files that the connector filters to monitor or ingest data.
-
-[Image: The SFTP tile in the SecOps platform]
-
-[Image: The SFTP Authentication window in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-snyk-connector","lastmod":"2026-08-18T01:55Z","nid":"1530957"} -->
-## Configuring the Snyk Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-snyk-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Snyk Connector
-- Last modified: 2026-08-18T01:55Z
-- Summary: How to configure the Snyk connector, including setting up authentication and data retrieval filters and specifications.
-
-Snyk is a platform that helps developers find and fix vulnerabilities in open-source libraries and containers integrated into their workflows.
-
-There are two available Snyk streams. To learn more, see [Zscaler UVM and Snyk Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-snyk-deployment-guide).
-
-## Prerequisites
-
-To configure the Snyk connector, you need the source authentication configuration. The following parameters are required:
-
-- API Token
-- Org ID
-
-## Configuring the Connector
-
-To create the Snyk data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Snyk data source, enter the Authentication information in the source setup Retrieval section. To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Snyk Authentication** window appears.
-2. In the **Snyk Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
-
-To learn more, see [Zscaler UVM and Snyk Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-snyk-deployment-guide).
-
-To learn more, see [Zscaler UVM and Snyk Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-snyk-deployment-guide).
-
-[Image: The Snyk SAST and Snyk tiles]
-
-[Image: The Snyk Authentication window displaying the Name, Token, and Org Id fields in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-tanium-connector","lastmod":"2026-04-07T07:06Z","nid":"1534182"} -->
-## Configuring the Tanium Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-tanium-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Tanium Connector
-- Last modified: 2026-04-07T07:06Z
-- Summary: How to configure the Tanium connector, including setting up authentication and data retrieval filters and specifications.
-
-Tanium helps you secure your endpoint devices with the Converged Endpoint Management (XEM) platform.
-
-To learn more, see [Zscaler and Tanium Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-tanium-deployment-guide).
-
-## Prerequisites
-
-To configure the Tanium connector, you need the source authentication configuration. The following parameters are required:
-
-- API Key
-- Domain
-- Roles and Permissions
-
-## Configuring the Connector
-
-To create the Tanium data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Tanium data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Sensors
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To learn more, see [Zscaler and Tanium Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-tanium-deployment-guide).
-
-To learn more, see [Zscaler and Tanium Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-tanium-deployment-guide).
-
-To learn more, see [Zscaler and Tanium Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-uvm-and-tanium-deployment-guide).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Tanium Authentication** window appears.
-2. In the **Tanium Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-In the field, optionally enter the sensor names. A sensor is a script that runs on endpoints to gather specific data in response to a Tanium question. To add multiple sensors, press `Enter` after each entry. To learn more, refer to the [Tanium documentation](https://help.tanium.com/bundle/ug_console_onprem/page/platform_user/authoring_sensors.html).
-
-[Image: The Tanium tiles in the SecOps platform]
-
-[Image: The Tanium Authentication window in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-teams-outegration","lastmod":"2026-10-04T07:06Z","nid":"1528061"} -->
-## Configuring the Teams Outegration
-
-- Source: https://help.zscaler.com/uvm/configuring-teams-outegration
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring the Teams Outegration
-- Last modified: 2026-10-04T07:06Z
-- Summary: How to configure the Microsoft Teams outegration in the Agentic Security Operations Platform.
-
-The Microsoft Teams outegration is used to send exposure and remediation notifications into Teams, enabling collaboration and efficiency between security and IT teams.
-
-This article explains how to set up the Teams outegration. The process involves setting up authentication and outegration visibility in the platform.
-
-## Prerequisites
-
-Before you configure the outegration, make sure you have the following parameters:
-
-- Client ID, Client Secret, and Tenant ID
-- Group ID and Channel ID
-
-## Creating a Microsoft Teams Outegration
-
-To configure the Microsoft Teams outegration:
-
-- Step 1: Authenticate the Teams Connection
-- Step 2: Configure Settings and Mapping
-
-1. In the Agentic SecOps Platform Admin Portal, go to **Configure** > **Outegrations**. See image.
-2. Click **Create**. The **Connect a New Outegration** page appears.
-3. On the **Connect a New Outegration** page, select **Teams**. The **Create Teams Outegration** page appears. See image.
-4. In the **Details** section: See image.
-  1. **Display Name**: Enter a name for the outegration.
-  2. **Active**: Enable or disable to use the outegration in automation workflows.
-  3. **Group ID**: Enter the group ID you retrieved from the Prerequisites section.
-  4. **Channel ID**: Enter the channel ID you retrieved from the Prerequisites section.
-  5. **Authentication**: Select an authentication source. If no authentication sources are available, click **Create New**. In the **Teams Authentication** window, enter the parameters you retrieved from the Prerequisites section. After the authentication is successful, the Authentication section shows a unique **Authentication ID**.
-5. **Click Test** to verify the connection.
-6. After the connection is verified, click **Next** to proceed to the **Settings** step.
-
-In the Settings step, configure your Teams outegration's visibility and behavior within Unified Vulnerability Management (UVM).
-
-In the Mapping step, configure the field mapping between your SecOps tickets and Teams account. This defines how data is exchanged and synchronized between the two systems upon initial dispatch and subsequent updates. The SecOps Platform's unique mapping capabilities allow for flexible mapping of any custom field or logic to any field in your Teams account, facilitating highly customized workflows that align with your organization's requirements.
-
-To retrieve the client ID and tenant ID:
-
-1. Sign in to the [Azure portal](https://portal.azure.com/).
-2. In the Azure portal, under **Azure Resources**, select **App registrations**.
-3. Click **New registration**, or select an existing registration.
-  - If you are creating a new registration, configure the following:
-    - **Name**: Enter a name for your app.
-    - **Supported account types**: Select **Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant)**.
-    - **Redirect URI (optional)**: Enter `https://app.avalor.io/oauth`.
-  - If you are using an existing registration, in the **Redirect URIs** section, in **Platform configurations**, select **Web** and enter `https://app.avalor.io/oauth` in the field. See image.
-4. In the application properties, locate the **Application (client) ID** and **Directory (tenant) ID**. Copy and save these values. See image.
-5. In the left-side navigation, go to **API Permissions**.
-6. Add the following permissions:
-  - `Microsoft Graph → Delegated permissions → ChannelMessage → ChannelMessage.Send`
-  - `Microsoft Graph → Delegated permissions → OpenId permissions → offline_access`
-  - `Microsoft Graph → Delegated permissions → Channel → Channel.ReadBasic.All`
-7. In the left-side navigation, go to **Certificates & Secrets**.
-8. Create a new client secret, select the expiration time, and save the value.
-9. In the left-side navigation, go to **Authentication** and authenticate Teams.
-10. Click **Save Authentication**.
-11. When the window appears, click **Accept**.
-
-To retrieve the group ID and channel ID:
-
-1. In the Teams application, open the channel that you want to integrate.
-2. Click the **More channel options** menu. See image.
-3. Select **Get link to channel**. The channel link containing the group ID and channel ID is generated. For example, in `https://teams.microsoft.com/l/channel/19%3A7mtmyDCaMAD1h1tFFlWACNkFhW_m3ga7_4GnTobaOVU1%40thread.tacv2/General?groupId=02ce587c-6d8b-4e69-87bd-8dfe827cadeb&tenantId=7a59ef4d-8896-44eb-aeb2-305ce132a3b6`, the channel ID is `19%3A7mtmyDCaMAD1h1tFFlWACNkFhW_m3ga7_4GnTobaOVU1%40thread.tacv2` and the group ID is `02ce587c-6d8b-4e69-87bd-8dfe827cadeb`.
-
-[Image: The Outegrations page]
-
-[Image: Selecting Teams on the Connect a New Outegration page]
-
-[Image: The Details page when configuring a Teams outegration]
-
-[Image: Copying and saving the Application (client) ID and Directory (tenant) ID]
-
-[Image: Entering https://app.avalor.io/oauth in the Redirect URIs section]
-
-[Image: Selecting More channel options]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-tenable-nessus-connector","lastmod":"2026-07-31T07:06Z","nid":"1528381"} -->
-## Configuring the Tenable Nessus Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-tenable-nessus-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Tenable Nessus Connector
-- Last modified: 2026-07-31T07:06Z
-- Summary: How to configure the Tenable Nessus connector, including setting up authentication and data retrieval filters and specifications.
-
-Tenable Nessus scans for security vulnerabilities in devices, applications, operating systems, cloud services, and other network resources.
-
-The Tenable Nessus connector retrieves vulnerability findings, including CVE identifiers, severity, vulnerability details, plugin information, and affected asset information. Each record represents a vulnerability finding on a specific asset. If a finding includes multiple CVEs, the connector creates a separate record for each CVE.
-
-## Prerequisites
-
-The Tenable Nessus source authentication configuration requires an API key. An API key consists of an access key and a secret key. The user account associated with the API key must have the following roles and permissions to retrieve vulnerability data:
-
-- User Role: Basic [16] or higher.
-- Access Control: Can View for the specific asset objects being exported. Administrator [64] users can export data without explicit Can View access control permissions.
-
-To learn more, see the [Tenable documentation](https://developer.tenable.com/docs/access-control).
-
-To create an API key:
-
-1. Log in to Tenable Nessus.
-2. From the top navigation bar, click **Settings**. You are redirected to the **About**page.
-3. From the left-side navigation, click**My Account.**
-4. Select the **API Keys** tab.
-5. Click **Generate**. A window appears, confirming your selection to generate a new API key.
-6. Click **Generate** again.
-7. Copy the generated API key. Save the API key securely as you cannot copy or view it later.
-
-## Configuring the Connector
-
-To create the Tenable Nessus data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Tenable Nessus data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Number of days to fetch (Optional)
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Nessus Authentication** window appears.
-2. In the **Nessus Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Enter the number of days to retrieve data for during each run. For example, enter `7` to fetch data from the past 7 days. By default, the connector retrieves data from the last day if no value is specified.
-
-[Image: Nessus connector tile]
-
-[Image: Nessus Authentication window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-tenable-outegration","lastmod":"2026-04-11T07:06Z","nid":"1535317"} -->
-## Configuring the Tenable Outegration
-
-- Source: https://help.zscaler.com/uvm/configuring-tenable-outegration
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Outegration Configuration Guides > Configuring the Tenable Outegration
-- Last modified: 2026-04-11T07:06Z
-- Summary: How to configure the Tenable Vulnerability Management outegration for triggering Tenable Vulnerability Management scans on SecOps assets to update their vulnerability data.
-
-The Tenable scanner outegration allows you to [trigger on-demand scans](https://help.zscaler.com/uvm/triggering-asset-scans-uvm) for specific assets directly from the Zscaler Security Operations (SecOps) platform. This enables you to refresh vulnerability findings immediately after a remediation is applied, ensuring your asset data reflects the most up-to-date status without waiting for the next scheduled ingestion.
-
-Both Tenable Vulnerability Management (formerly Tenable.io) for cloud-based scanning and Tenable Security Center for on-premises scanning are supported.
-
-This article explains how to set up the Tenable Vulnerability Management scanner outegration and the Tenable Security Center scanner outegration. The process involves setting up authentication, outegration visibility in the platform, and outegration mapping.
-
-The Tenable scanner outegration is currently supported only for the Zscaler Unified Vulnerability Management (UVM) app.
-
-## Prerequisites
-
-Before getting started, identify your Tenable deployment type (Tenable Vulnerability Management or Tenable Security Center) and ensure that the corresponding data source is configured.
-
-For access to the Tenable outegration, your assigned role must include the Create and Edit permissions under the Vulnerabilities App - Asset Outegrations resource. To learn more, see [Creating Custom Roles](https://help.zscaler.com/uvm/creating-custom-roles) and [Managing User Roles](https://help.zscaler.com/uvm/managing-user-roles).
-See image.
-
-### Configuring the Data Source
-
-The scanner outegration can only trigger scans on assets that are already managed in the platform. You must have the corresponding data source configured and actively ingesting assets.
-
-- For Tenable Vulnerability Management: Ensure the Tenable Vulnerability Management connector is configured and active. To learn more, see [Configuring the Tenable Vulnerability Management Connector](https://help.zscaler.com/uvm/configuring-tenable-vulnerability-management-connector).
-- For Tenable Security Center: Ensure the Tenable Security Center connector is configured and active. To learn more, see [Configuring the Tenable Security Center Connector](https://help.zscaler.com/uvm/configuring-tenable-security-center-connector).
-
-### Retrieving the Authentication Parameters
-
-Retrieve the required authentication parameters based on your Tenable deployment type, and enter them in the corresponding fields during the Connect step of the outegration setup wizard.
-
-You can reuse the authentication credentials from your Tenable source connector for this outegration. However, while the source connector requires only View permissions, the scanner outegration requires Scan permissions. Ensure the associated Tenable user has the necessary access to create and launch scans.
-
-- Tenable Vulnerability Management
-- Tenable Security Center
-
-Obtain an access key and secret key associated with a Tenable Vulnerability Management user account. This user must have permissions to create and launch scans on the target assets. To learn more, see [Configuring the Tenable Vulnerability Management Connector](https://help.zscaler.com/uvm/configuring-tenable-vulnerability-management-connector).
-
-Obtain the following required parameters for the Tenable Security Center outegration:
-
-- URL
-- Access Key and Secret Key
-- Gateway
-
-The base URL of your Tenable Security Center instance (e.g., `https://tenable.acme.com`).
-
-The API keys associated with a Tenable Security Center user account. This user must have permissions to create and launch scans. To learn more, see [Configuring the Tenable Security Center Connector](https://help.zscaler.com/uvm/configuring-tenable-security-center-connector).
-
-If you require a gateway connection for setting up the Tenable Security Center outegration, submit a support ticket to request the configuration of your gateway. To learn more, see [Configuring the Zscaler SecOps Platform Gateway](https://help.zscaler.com/uvm/configuring-zscaler-secops-platform-gateway).
-
-## Creating the Tenable Outegration
-
-To configure the Tenable outegration, complete the following steps:
-
-- Step 1: Authenticate the Connection (Connect)
-- Step 2: Configure Scan Behavior (Settings)
-- Step 3: Map the Outegration Fields (Mapping)
-
-The first step in setting up your Tenable outegration is to authenticate using valid credentials to establish a secure connection with your Tenable instance. With the required parameters retrieved in the prerequisites, you can begin the outegration setup in the SecOps platform.
-
-To create an outegration:
-
-1. In the SecOps platform, go to **Configure**> **Outegrations**.
-2. Click **Create**, then search for and select the **Tenable Vulnerability Management**or **Tenable Security Center**tile, depending on your organization's deployment. See image. The **Connect**step appears.
-3. In the **Details**section: See image.
-  1. **Display Name**: Enter a name for your outegration.
-  2. **Active**: Enable to activate the outegration.
-  3. **Authentication**: Select an existing authentication profile, or click **Create New**to set up a new authentication and enter the required parameters you retrieved earlier into the corresponding fields.
-  4. **Skip SSL**: (Tenable Security Center only) Select to skip SSL certificate validation. This is generally recommended only for testing environments.
-  5. **Gateway**:(Tenable Security Center only) If you have a Zscaler gateway configured for this connection, select it from the drop-down menu.
-4. Click **Test**in the bottom-right corner of the page to verify the connection. Invalid credentials trigger error messages to assist with troubleshooting connectivity issues.
-5. After the test passes, click **Next**to advance to the **Settings**step.
-
-In the Settings step of the outegration setup wizard, configure how the scanner behaves when an on-demand scan is triggered. The available fields vary based on your Tenable deployment type.
-
-- Tenable Vulnerability Management
-- Tenable Security Center
-
-Click **Map**to advance to the Mapping step.
-
-For the Tenable Vulnerability Management settings, configure the following:
-
-- **Scan Name**: (Optional) Enter a custom name for scans triggered by this outegration. If left blank, a system default name is used.
-- **Max Number of Parallel Scans**: Select the maximum number of scans allowed to run concurrently (the default is set to 1). Limiting parallel scans helps prevent API rate limiting or performance impacts on your scanner.
-- **Scan Template**: Select the Tenable scan template to use (e.g., **Basic Network Scan**). This list is dynamically populated from your connected Tenable instance.
-- **Folder Name**: (Optional) Enter the name of the folder in Tenable where the scan will be listed. If left blank, the scan is placed in the main folder.
-
-See image.
-
-For the Tenable Security Center settings, configure the following:
-
-- **Scan Name**: (Optional) Enter a custom name for scans triggered by this outegration.
-- **Max Number of Parallel Scans**: Select the maximum number of scans allowed to run concurrently (the default is set to 1). Limiting parallel scans helps prevent API rate limiting or performance impacts on your scanner.
-- **Scan Policy**: Select the scan policy to use. This list is dynamically populated from your connected Tenable instance.
-- **Repository**: Select the repository where scan results should be stored.
-- **Proxy DNS**: (Optional) Enable if a DNS proxy is required for the connection.
-
-The third step in setting up your Tenable outegration is verifying the field mapping between the SecOps platform and the Tenable scanner. This defines how asset data from the SecOps platform is translated into a scan request for Tenable. Specifically, it determines which identifier (e.g., IP address, Hostname) the platform sends to Tenable to ensure the correct assets are targeted for the scan. The main objective of the mapping process is to ensure Tenable receives the correct address format to locate and scan the selected assets.
-
-The Tenable outegration includes a default mapping designed to work for most network environments. The default mapping assumes that IP addresses are the most reliable way to target assets for vulnerability scanning. When you trigger a scan on a set of assets in the SecOps platform, the platform extracts the IP addresses of those assets and passes them to Tenable as a list of targets.
-
-Review the default mapping configuration and ensure the asset identifiers (e.g., IP Address) are correctly mapped to the target field in Tenable.
-
-While the default mapping uses IP addresses, you can customize this if your environment requires scanning by a different field (e.g., you can configure the mapping to use tags for organizing and targeting assets instead of relying solely on IP addresses).
-
-When the mapping is verified, click **Finish**to complete the setup.
-
-See image.
-
-When the outegration is configured, you can launch targeted scans directly from assets in the SecOps platform. This allows you to immediately update specific assets after applying patches or remediation. To learn more, see [Triggering Asset Scans in UVM](https://help.zscaler.com/uvm/triggering-asset-scans-uvm).
-
-[Image: Asset Outegration Create and Edit permissions in the Vulnerabilities App]
-
-[Image: Create button on the Outegrations page]
-
-[Image: Details section on the Connect step]
-
-[Image: Tenable outegration Settings page]
-
-[Image: Tenable outegration default mapping]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-tenable-security-center-connector","lastmod":"2026-07-05T07:06Z","nid":"1528201"} -->
-## Configuring the Tenable Security Center Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-tenable-security-center-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Tenable Security Center Connector
-- Last modified: 2026-07-05T07:06Z
-- Summary: How to configure the Tenable Security Center connector, including setting up authentication and data retrieval filters and specifications.
-
-Tenable Security Center provides a comprehensive and integrated view of enterprise security posture and allows you to accurately identify, investigate, and prioritize vulnerabilities.
-
-There are two Tenable Security Center streams. Select those that are based on your Tenable Security Center feature plan and use cases:
-
-- Tenable Security Center Vulnerabilities: Retrieves vulnerabilities across the scanned assets broken down by CVE.
-- Tenable Security Center Assets: Retrieves data related to assets scanned by Tenable (e.g., endpoints, servers, network devices, and web app)
-
-For Tenable Vulnerability Management, see [Configuring the Tenable Vulnerability Management Connector](https://help.zscaler.com/uvm/configuring-tenable-vulnerability-management-connectors).
-
-To learn more, see [Zscaler UVM and Tenable Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-tenable-deployment-guide).
-
-## Prerequisites
-
-To configure the Tenable Security Center connector, you need the source authentication configuration. The following parameters are required:
-
-- URL
-- Access Key
-- Secret Key
-
-## Configuring the Connector
-
-To create the Tenable Security Center data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Tenable Security Center data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Severity Category
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-The URL is the Tenable Security Center server URL and is required as part of the authentication.
-
-The access key is an API key associated with a user account with the required permissions. To learn more, refer to the [Tenable documentation](https://docs.tenable.com/security-center/Content/EnableAPIKeys.htm).
-
-After enabling API key authentication, you can generate the API access key and secret key. To learn more, see [Zscaler UVM and Tenable Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-tenable-deployment-guide).
-
-You cannot view API secret keys after the initial generation. If you lose your existing secret key, you must generate new API keys. To learn more, refer to the [Tenable documentation](https://docs.tenable.com/security-center/Content/GenerateAPIKey.htm).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Tenable Security Center Authentication** window appears.
-2. In the **Tenable Security Center Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Set the Severity Category drop-down menu filters and specifications. This menu allows the user to select the severity level of vulnerabilities to include in the scope of the ingested data.
-
-This menu is available in the Tenable Security Center Vulnerabilities stream.
-
-[Image: The Tenable Security Center Assets and Tenable Security Center Vulnerabilities tiles]
-
-[Image: The Tenable Security Center Authentication window displaying the Name, Access Key, Secret Key, and Url in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-tenable-vulnerability-management-connector","lastmod":"2026-07-05T07:06Z","nid":"1528341"} -->
-## Configuring the Tenable Vulnerability Management Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-tenable-vulnerability-management-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Tenable Vulnerability Management Connector
-- Last modified: 2026-07-05T07:06Z
-- Summary: How to configure the Tenable VM connector, including setting up authentication and data retrieval filters and specifications.
-
-Tenable Vulnerability Management automatically discovers and assesses a user's environment for vulnerabilities, misconfigurations, and other cybersecurity issues.
-
-There are three Tenable Vulnerability Management streams. Select those that are based on your Tenable Vulnerability Management feature plan and use cases:
-
-- Tenable Vulnerability Management - Vulnerabilities: Retrieves vulnerabilities across the scanned assets broken down by CVE.
-- Tenable Vulnerability Management - Issues: Retrieves vulnerabilities with no associated CVEs.
-- Tenable Vulnerability Management - Assets: Retrieves data related to assets scanned by Tenable (e.g., endpoints, servers, network devices, or web apps).
-
-The Issues and Vulnerabilities streams are identical, but the Issues stream does not include CVE information.
-
-For the Tenable Security Center connector, see [Configuring the Tenable Security Center Connector](https://help.zscaler.com/uvm/configuring-tenable-security-center-connector).
-
-To learn more, see [Zscaler UVM and Tenable Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-tenable-deployment-guide).
-
-## Prerequisites
-
-To configure the Tenable Vulnerability Management connector, you need the source authentication configuration. The access key and secret key parameters are required.
-
-To generate an access key and secret key, create a user with the necessary permissions and generate the keys within that user account:
-
-- Create a user.
-- Generate the keys.
-
-To create a user with the necessary permissions:
-
-1. Log in to the Tenable platform.
-2. Go to **Settings**>**Access Control**.
-3. On the **Users** tab, click **Create User**. The **Create User** window appears.
-4. In the **Create User** window:
-  - **General**: Enter the primary user details.
-  - **User Groups**: This field can be left empty.
-  - **Permissions**:This field can be left empty. The user is assigned at least **Can View** privileges for **All Assets**.
-    - **Role**: Select **Basic User** from the drop-down menu. To learn more, refer to the [Tenable documentation](https://docs.tenable.com/vulnerability-management/Content/Settings/access-control/TenableRolePrivileges.htm?_gl=1*1a7sb4v*_gcl_au*MTA5NTE4OTIzNC4xNzI2MzkwNTk2*_ga*NzYzOTc1NjYuMTcyNjM4OTc5NQ..*_ga_HSJ1XWV6ND*MTcyODM5OTc0NC4yLjEuMTcyODQwMDc4OS4zMC4wLjQzODIxNjY1Ng..). See image.
-    - **API Key**: Enable to allow the user to authenticate through an API key.
-    - **Username/Password**:Enable to allow the user to authenticate with a username and password. See image.
-5. Click **Save**.
-6. On the **Permissions**tab, click**Create Permission**. The **Create Permission** window appears.
-7. In the **Create Permission** window: See image.
-  - **Permission Name**:Enter a name for the permission.
-  - **Users**: This field can be left empty.
-  - **Groups**: This field can be left empty.
-  - **Permissions**: Select **Can View**.
-  - **Objects**: Select **All Assets**.
-8. Click **Save**.
-
-To learn more, see [Zscaler UVM and Tenable Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-tenable-deployment-guide).
-
-## Configuring the Connector
-
-To create the Tenable Vulnerability Management data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Tenable Vulnerability Management data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Split findings by Output
-- Include Info-Level Severity Data
-- Fetch vulnerabilities from the past selected days
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-## Troubleshooting and FAQs
-
-The number of findings in Tenable does not match the data displayed in the SecOps platform because the discrepancy in vulnerability counts between Tenable and the SecOps platform stems from differences in vulnerability processing and aggregation. Tenable reports vulnerabilities at the plugin level, which includes a group of related CVEs. The SecOps platform decomposes each Tenable plugin into its constituent CVEs.
-
-For example, consider this [Tenable plugin](https://www.tenable.com/plugins/nessus/141937). In Tenable, this plugin is treated as a single vulnerability. In the SecOps platform, it splits the plugin into the 48 distinct CVEs that comprise it. These 48 findings are then aggregated into a single ticket.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Tenable Vulnerability Management Authentication** window appears.
-2. In the **Tenable Vulnerability Management Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-The Split findings by Output checkbox splits raw data records based on the output field, so that each resulting record contains a unique output.
-
-This checkbox is available in the Tenable Vulnerability Management - Vulnerabilities and Tenable Vulnerability Management - Issues streams.
-
-The Include Info-Level Severity Data checkbox allows you to include vulnerabilities with info-level severity in your data, which are otherwise automatically filtered out.
-
-This checkbox is available in the Tenable Vulnerability Management - Vulnerabilities and Tenable Vulnerability Management - Issues streams.
-
-The Fetch vulnerabilities from the past selected days field allows you to retrieve vulnerabilities that were last found by the vendor in the past input number of days. By default, data is retrieved from the past 30 days.
-
-This field is available in the Tenable Vulnerability Management - Vulnerabilities and Tenable Vulnerability Management - Issues streams.
-
-[Image: The Tenable Vulnerability Management tiles in the SecOps platform]
-
-[Image: The Tenable Vulnerability Management Authentication window in the SecOps platform]
-
-[Image: Selecting Basic User in the Tenable platform]
-
-[Image: Enabling the API Key and Username/Password permissions in the Tenable platform]
-
-[Image: The Create Permission window in the Tenable platform]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -11735,828 +6461,6 @@ To configure automated rules for creating third-party work management items and 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-veracode-connector","lastmod":"2026-04-25T07:06Z","nid":"1534185"} -->
-## Configuring the Veracode Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-veracode-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Veracode Connector
-- Last modified: 2026-04-25T07:06Z
-- Summary: How to configure the Veracode connector, including setting up authentication and data retrieval filters and specifications.
-
-Veracode provides visibility into application threats by continuously finding flaws and vulnerabilities at every stage of the software development lifecycle.
-
-The Veracode connector gathers information about open and mitigated findings associated with applications and development sandboxes.
-
-There are three Veracode streams. Select those that are based on your Veracode feature plan and use cases:
-
-- Veracode: Retrieves Static Analysis, Dynamic Analysis, Manual Penetration Testing, and Software Composition Analysis (SCA) findings.
-- Veracode SCA: Retrieves SCA findings. This stream does not combine SCA findings with other finding types.
-- Veracode Applications: Retrieves a paginated list of applications from Veracode. The Veracode Applications stream is in limited availability. To learn more, contact Zscaler Support.
-
-## Prerequisites
-
-To configure the Veracode connector, you need the source authentication configuration. The API key and API secret parameters are required. The API key allows you to improve security and session management. The API credentials consist of the API key and API secret.
-
-- API Credentials
-- API Service Account
-
-To generate API credentials:
-
-1. Log in to the Veracode platform.
-2. From the user account drop-down menu, select **API Credentials**.
-3. Click **Generate API Credentials**. Save the ID and secret key securely. They are not displayed again after you exit the window.
-
-To learn more, refer to the [Veracode documentation](https://docs.veracode.com/r/c_api_credentials3).
-
-Veracode also requires HMAC authentication, which is performed in the Zscaler Security Operations (SecOps) platform. It does not require any actions in the Veracode platform. To learn more, refer to the [Veracode documentation](https://docs.veracode.com/r/c_enabling_hmac).
-
-To set up the Veracode API, you must have an API service account with the Results API role or a user account with the Reviewer or Security Lead role. To learn more, refer to the [Veracode documentation](https://docs.veracode.com/r/c_API_roles_details) and the [Veracode documentation](https://docs.veracode.com/r/c_role_permissions).
-
-You must create a new user to create an API service account. You cannot change an existing user account to an API service account. To create a new user:
-
-1. Log in to the Veracode platform.
-2. From the top right, click the gear icon and select **Admin**.
-3. On the **Users** tab, click **Add New User**.
-4. Enter a first and last name.
-5. Select the **Non-Human User** checkbox.
-6. Provide a valid email address. Veracode sends notifications about error messages, password expiration, and other automated success and error messages to this email.
-7. Optionally, define the IP address range restrictions for the user. To learn more, refer to the [Veracode documentation](https://docs.veracode.com/r/admin_ip).
-8. In the **User Roles** section, select the APIs you want the API service account to access. You must select the **Results API** role.
-9. Click **Save** to create and enable the user. You receive an activation email.
-
-To learn more, refer to the [Veracode documentation](https://docs.veracode.com/r/c_video_create_and_manage_api_users).
-
-## Configuring the Connector
-
-To create the Veracode data source in the SecOps platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Veracode data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Severities
-- Statuses
-- Scan Types
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Veracode Authentication** window appears.
-2. In the **Veracode Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-Select one or more severity levels to choose which vulnerabilities you want to ingest.
-
-This menu is available in the Veracode stream.
-
-Select the lifecycle status of the vulnerabilities you want to retrieve from Veracode (i.e., Open or Closed).
-
-This menu is available in the Veracode stream.
-
-Select one or more security scan methods to retrieve findings:
-
-- Static Analysis (SAST): The findings identified by analyzing application source code for security vulnerabilities without running the code.
-- Dynamic Analysis (DAST): The findings identified by analyzing an application to detect vulnerabilities that appear while it is running.
-- Manual Analysis: The findings identified through penetration testing or other manual security assessments.
-- Software Composition Analysis (SCA): The findings related to vulnerabilities found in third-party and open-source components used within your applications.
-
-This menu is available in the Veracode stream.
-
-[Image: The Veracode tiles in the SecOps platform]
-
-[Image: The Veracode Authentication window in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-wiz-connector","lastmod":"2026-08-24T10:31Z","nid":"1530953"} -->
-## Configuring the Wiz Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-wiz-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Wiz Connector
-- Last modified: 2026-08-24T10:31Z
-- Summary: How to configure the Wiz connector, including setting up authentication and data retrieval filters and specifications.
-
-Wiz analyzes all layers of the cloud stack to identify high-risk attack vectors to be prioritized and fixed.
-
-There are three Wiz streams. Select those that are based on your Wiz feature plan and use cases. The following is one of the available streams:
-
-- Wiz Assets: Retrieves detailed information about cloud resources, with optional enrichment for exposed resources data.
-- Wiz Issues: Retrieves details on active security threats (e.g., vulnerabilities, misconfigurations, or exposed secrets) including severity, affected resources, and remediation recommendations for each identified threat.
-- Wiz Configuration Findings: Retrieves details on configurations by identifying misconfigurations, compliance status, and potential vulnerabilities across various cloud resources.
-
-To learn more, see [Zscaler UVM and Wiz Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-wiz-deployment-guide).
-
-## Prerequisites
-
-Before you configure the Wiz connector, make sure the following prerequisites are met:
-
-- Retrieve the source authentication configuration parameters.
-- Ensure the proper roles and permissions are set.
-
-For the Wiz Assets stream, the value supplied in the Client ID field must carry at least the following permissions:
-
-- `read:resources`
-- `read:network_exposure` (if the Network Exposure Info checkbox is selected)
-
-To learn more about permissions for the other Wiz streams, see [Zscaler UVM and Wiz Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-wiz-deployment-guide).
-
-## Configuring the Connector
-
-To create the Wiz data source in the Security Operations Platform (SecOps Platform):
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Wiz data source, enter the following information in the source setup Retrieval section:
-
-- Authentication
-- Project ID
-- Asset Type
-- Fetch configuration findings from the past selected days
-- Finding Status
-- Finding Severity
-- Issue Type
-- Issue Severity
-- Issue Status
-- Retrieve detailed data (larger volume)
-- (Optional) Include Network Exposure Info
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/uvm/creating-data-sources).
-
-## Troubleshooting and FAQs
-
-The Wiz Issues stream might return fewer results than expected, or miss data due to a 50,000 row limit on full report runs enforced by Wiz. If your dataset exceeds this threshold, only the first 50,000 rows are included in the export. The export is the data exported from Wiz to the SecOps Platform. The remainder is omitted. For larger datasets, use incremental exports, which support up to 500,000 rows to ensure full data coverage.
-
-To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **Wiz Authentication** window appears.
-2. In the **Wiz Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-To retrieve all projects, you must have global permissions granted in Wiz; otherwise, the report generation fails.
-
-To retrieve the project ID, see [Zscaler UVM and Wiz Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-wiz-deployment-guide).
-
-Use the Asset Type drop-down menu filter to limit vulnerability findings to specific asset categories.
-
-This field is available in the following streams:
-
-- Wiz Vulnerability Findings: Filters findings by asset type (e.g., Virtual Machine, Container, Container Image, Serverless). Only findings related to the selected asset type are retrieved.
-- Wiz Assets: Filters cloud resources based on Entity Types normalized by Wiz (e.g., Virtual Machine, Database, Container, Load Balancer).
-
-If no filter is applied, all available asset types are included.
-
-Enter the number of days to retrieve configuration findings that were first analyzed within that timeframe. For example, enter `30` to return configuration findings that were first analyzed within the last 30 days.
-
-This field is available in the Wiz Configuration Findings stream.
-
-Select the statuses to include in the scope of the ingested data (i.e., Open, In Progress, Resolved, Rejected).
-
-This menu is available in the Wiz Configuration Findings stream.
-
-Select the severity level of vulnerabilities to include in the scope of the ingested data (i.e., Critical, Low, Severe, Informational, None, Moderate).
-
-This menu is available in the Wiz Configuration Findings stream.
-
-Select the types of issues to include in the scope of the ingested data (i.e., Toxic Combination, Threat Detection, Cloud Configuration).
-
-This menu is available in the Wiz Issues stream.
-
-Select the issue severity levels to include in the scope of the ingested data (i.e., Critical, High, Medium, Low, Informational).
-
-This menu is available in the Wiz Issues stream.
-
-Select the status you want to include in the scope of the ingested data (i.e., Open, In Progress, Resolved, Rejected, or All Statuses).
-
-This menu is available in the Wiz Issues stream.
-
-Select the checkbox to retrieve additional metadata for each Wiz issue, resulting in large data ingestion volumes.
-
-This checkbox is available in the Wiz Issues stream.
-
-Select thecheckbox to add enrichment for exposed resources data. This data provides insights into which resources are exposed, how they are exposed (e.g., to the public internet, cross-account access, custom IP ranges), and details like IP ranges, ports, and protocols.
-
-This checkbox is available in the Wiz Assets stream.
-
-[Image: The Wiz - Vulnerability Findings, Wiz - Issues, and Wiz - Configuration Findings tiles]
-
-[Image: The Wiz Authentication window displaying the Name, Client Id, Client Secret, Url, and Token Url fields in the SecOps platform]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-zia-devices-and-users-connector","lastmod":"2026-08-18T02:00Z","nid":"1530878"} -->
-## Configuring the ZIA Devices and Users Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-zia-devices-and-users-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the ZIA Devices and Users Connector
-- Last modified: 2026-08-18T02:00Z
-- Summary: How to configure the ZIA Devices and Users connector, including setting up authentication and data retrieval filters and specifications.
-
-Zscaler Internet Access (ZIA) is a cloud-based security platform that provides secure internet access for users, protecting organizations from various online threats by enforcing security policies, filtering content, and ensuring secure connections to public applications and services on the internet.
-
-The ZIA Devices and Users connector retrieves information about devices and their owners from ZIA.
-
-In the ZIA Admin Portal, you can view the lists of devices and users, along with their associated group and department details:
-
-- To view devices, go to Administration > Device Management > Devices. To learn more, see [About Devices](https://help.zscaler.com/zia/about-devices).
-- To view users, go to Administration > User Management > Users. To learn more, see [About Users](https://help.zscaler.com/zia/about-users).
-
-## Prerequisites
-
-To configure the ZIA Devices and Users connector, you need the source authentication configuration. The following parameters are required:
-
-- Username
-- Password
-- API Key
-- Company ID
-- Cloud Name
-
-## Configuring the Connector
-
-To create the ZIA Devices and Users data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the ZIA Devices and Users data source, enter the Authentication information in the source setup Retrieval section. To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **ZIA Authentication** window appears.
-2. In the **ZIA Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
-
-## Troubleshooting and FAQs
-
-If you entered all the required parameters with the appropriate permissions, but are still encountering an error when attempting to save the connector, you might need to enable **Password Based Login** for the user whose credentials you are entering into the system. To enable password-based login:
-
-1. Log in to the ZIA Admin Portal as a super admin.
-2. Go to **Administration** > **Administration Management**.
-3. On the **Administrators** tab, click the **Edit** icon next to the user that you want to configure the credentials for to authenticate the connector.
-4. In the **Edit Administrator** window, select the **Password Based Login** checkbox.
-
-The username associated with a ZIA admin account.
-
-The password associated with a ZIA admin account.
-
-Before getting started, ensure that your organization has an API subscription and an API key enabled. If you do not have a valid subscription, contact Zscaler Support.
-
-To locate your API key:
-
-1. Log in to the ZIA Admin Portal.
-2. Go to **Administration** > **Cloud Service API Security**. See image.
-3. On the **Cloud Service API Key** tab, view the key. See image.
-
-An organization can only have one API key. If you already have an API key, creating a new API key is not possible. To create a new API key, delete the existing API key.
-
-### Roles and Permissions
-
-To successfully use the ZIA Devices and Users connector and ensure that all the relevant data is retrieved successfully, the admin who configures the connector must have the proper permissions and scope. To learn more, see [Adding Admin Roles](https://help.zscaler.com/zia/adding-admin-roles).
-
-Configure the following permissions for the admin who creates the API key:
-
-- All permissions: When possible, set to **View Only**.
-- **User Names**: Set to **Visible**.
-- **Device Information**: Set to **Visible**.
-- **Workflow Access**: Set to **None**.
-
-The user providing the credentials (i.e., username and password) for the configuration must be an admin with access to all functional scopes.
-
-To retrieve the company ID:
-
-1. Log in to the ZIA Admin Portal.
-2. Go to **Administration** > **Company Profile**. See image.
-3. On the **Organization** tab, in the **General Information** section, view the company ID. See image.
-
-Your cloud name is located in the URL that the admin uses to log in to the Zscaler service. For example, if your organization logs into admin.zscalerbeta.net, then your organization's cloud name is zscalerbeta.net. To learn more, see [What Is My Cloud Name for ZIA?](https://help.zscaler.com/zia/what-my-cloud-name-zia)
-
-[Image: The Zscaler cloud name located in the URL of the portal]
-
-[Image: The ZIA Devices and Users tile]
-
-[Image: The ZIA Authentication window displaying the Name, User Name, Password, Api Key, Company Id, and Cloud Name fields in the SecOps platform]
-
-[Image: Navigating to the Company Profile page in the ZIA Admin Portal]
-
-[Image: Viewing the Company ID on the Organization tab of the Company Profile page of the ZIA Admin Portal]
-
-[Image: Navigating to the Cloud Service API Security page in the ZIA Admin Portal]
-
-[Image: Viewing the API Key under Key in the table on the Cloud Service API Key tab of the Cloud Service API Security page of the ZIA Admin Portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-zscaler-advanced-detection-connector","lastmod":"2026-09-17T11:46Z","nid":"1543059"} -->
-## Configuring the Zscaler Advanced Detection Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-zscaler-advanced-detection-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Zscaler Advanced Detection Connector
-- Last modified: 2026-09-17T11:46Z
-- Summary: How to configure the Zscaler Advanced Detection connector.
-
-Zscaler Advanced Detections uses expert-driven Internet & SaaS (ZIA) detections to find behavioral patterns that match adversarial techniques within your Zscaler-specific threats. When an attacker infiltrates your security environment, Zscaler Advanced Detection analyzes the raw telemetry — not just alerts — using two primary classes of analytics:
-
-- **Indicators of compromise**: Every piece of telemetry is tested to determine if it matches a compromise indicator that we've seen or heard adversaries use. These are brittle and often short-lived analytics, but if an adversary is foolish enough to reuse infrastructure or tools, they are easy to catch.
-- **Behavioral detectors**: These analytics identify sequences of system activity that match techniques used by adversaries. These could be as simple as command and control, exfiltration, or a highly complex chain of behavior over a long period of time. We map every detector to MITRE ATT&CK® techniques so you can quantify your detection coverage.
-
-Zscaler's focused approach to security data has a direct influence on how and why we create our Zscaler Advanced Detections' security analytics, known as detectors. These detectors surface high-confidence atomic data points from Internet & SaaS telemetry that correlate into high-fidelity incidents. This helps detect the following Zscaler-specific threats earlier and stop them faster:
-
-- Unmanaged devices
-- Insider threats
-- Encrypted threats
-- "Living off the land" attacks
-- AI-driven and multi-stage attacks
-
-When a threat is detected, Zscaler Advanced Detections publishes an incident on the **Incidents** page with one source labeled `Zscaler Advanced Detections`. To learn more, see [About Incidents](https://help.zscaler.com/soc-workbench/about-incidents).
-
-See image.
-
-[Image: Zscaler Advanced Detections incident example]
-
-## Prerequisites
-
-To configure the Zscaler Advanced Detections connector, ensure you have active Internet & SaaS and Agentic SOC subscriptions. To learn more, see [Viewing Subscriptions](https://help.zscaler.com/unified/viewing-subscriptions).
-
-## Configuring the Connector
-
-To create the Zscaler Advanced Detections data source in the Security Operations Platform (SecOps Platform):
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**. The **Create New Data Source**page appears.
-3. On the **Create New Data Source**page, search for and select the Zscaler Advanced Detections connector tile from the available data sources. See image. [Image: Zscaler Advanced Detections tile]
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
-
-Your Zscaler Account team sets up the Zscaler Advanced Detections connector on your behalf. You do not need to configure or adjust your user roles for Agentic SOC.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/configuring-zscaler-client-connector-devices-connector","lastmod":"2026-08-18T01:58Z","nid":"1530862"} -->
-## Configuring the Zscaler Client Connector Devices Connector
-
-- Source: https://help.zscaler.com/uvm/configuring-zscaler-client-connector-devices-connector
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Configuring the Zscaler Client Connector Devices Connector
-- Last modified: 2026-08-18T01:58Z
-- Summary: How to configure the Zscaler Client Connector Devices connector, including setting up authentication and data retrieval filters and specifications.
-
-Zscaler Client Connector is an application deployed on an end user device that automatically forwards all user traffic through the Zscaler Zero Trust Exchange (ZTE) to enforce policy and access controls while improving performance.
-
-The Zscaler Client Connector Devices connector retrieves data on assets in your organization, including which Zscaler products are installed on which assets.
-
-## Prerequisites
-
-To configure the Zscaler Client Connector Devices connector, you need the source authentication configuration. The following parameters are required:
-
-- Client ID and Secret Key
-- Cloud Name
-
-## Configuring the Connector
-
-To create the Zscaler Client Connector Devices data source in the Zscaler Security Operations (SecOps) platform:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select the connector tile from the available data sources. See image.
-
-### Configuring Retrieval Filters and Specifications
-
-After you create the Zscaler Client Connector Devices data source, enter the Authentication information in the source setup Retrieval section. To configure authentication:
-
-1. In the **Authentication** section, click **Create New**. The **ZCC Authentication** window appears.
-2. In the **ZCC Authentication** window, enter the information from the Prerequisites section. See image.
-3. Click **Create**.
-
-To learn more, see [Configuring Authentications](https://help.zscaler.com/uvm/configuring-authentications) and [Managing Authentications](https://help.zscaler.com/uvm/managing-authentications).
-
-For complete configuration instructions, see [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
-
-Before getting started, you must enable the API for your organization to obtain access to the Zscaler Client Connector API by contacting Zscaler Support. To create an API token, the admin must be assigned a role with full access to the public API resource in the Zscaler Client Connector Portal (Administration > Administration Management > Role Management).
-
-See image.
-
-To retrieve the API key and secret key:
-
-1. Log in to the Zscaler Client Connector Portal.
-2. Go to **Administration** > **Public API**.
-3. Click **Add API Key**.
-4. In the **Add API Key** window:
-  - **Name**: Enter a name for the API key. The name must be alphanumeric, cannot contain spaces, and has a maximum of 50 characters.
-  - **Status**: By default, **Enabled** is selected. If disabled, the key is unavailable to use.
-  - **Role**: Select **Read** access for the key.
-  - **Session Validity Interval (In Seconds)**: Enter the amount of time the key is available to use. The recommended session length is at least 43,200 seconds, which is equal to 12 hours. See image.
-5. Click **Save** to generate the client ID and client secret.
-6. Copy the client secret and close the **Add API Key** window. See image. Store the client secret securely because it is only available when creating an API key. It is not available after you close the window.
-7. On the **Public API** page, copy the **Client ID**. See image.
-
-Your cloud name is located in the URL that the admin uses to log in to the Zscaler service. For example, if your organization logs into admin.zscalerbeta.net, then your organization's cloud name is zscalerbeta.net. To learn more, see [What Is My Cloud Name for ZIA?](https://help.zscaler.com/zia/what-my-cloud-name-zia)
-
-[Image: The Zscaler cloud name in the URL of your Zscaler portal]
-
-[Image: The ZCC Devices tile]
-
-[Image: The ZCC Authentication window displaying the Name, Api Key, Domain, and Secret Key fields in the SecOps platform]
-
-[Image: The Add API Key window in the Zscaler Client Connector Portal]
-
-[Image: Selecting Full for Public API access in the Zscaler Client Connector Portal]
-
-[Image: Copying the client secret in the Add API Key window of the Zscaler Client Connector Portal]
-
-[Image: Copying the client ID on the Public API page of the Zscaler Client Connector Portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/connecting-anysource","lastmod":"2026-08-16T01:14Z","nid":"1528226"} -->
-## Connecting AnySource
-
-- Source: https://help.zscaler.com/uvm/connecting-anysource
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Connecting AnySource
-- Last modified: 2026-08-16T01:14Z
-- Summary: How to connect and set up an AnySource data connector, including uploading files manually, or using AWS S3, GCP, webhook, and an uploading file API.
-
-When [creating a data source](https://help.zscaler.com/unified/creating-data-sources) to ingest data into the platform, you can either use a dedicated vendor connector, or you can use the AnySource connector. The AnySource connector allows you to upload files directly to the platform. Uploaded files are stored in their original format and can be mapped to the platform's data model. Each source maintains a consistent field mapping, so all files uploaded to a given source should match the structure of the original file (e.g., headers, file type).
-
-To set up the AnySource connector:
-
-1. Go to **Configure** > **Sources**.
-2. Click **Create**.
-3. Search for and select **AnySource** from the tiles.
-4. On the **Create AnySource Source** page, in the **Retrieval** section, select a file upload method:
-
-- Upload File
-- AWS S3
-- GCP
-- Webhook
-- Upload File API
-
-To complete the AnySource connector setup, including Remediation Detection Settings and Suppression Rules, see [Creating Data Sources](https://help.zscaler.com/unified/creating-data-sources).
-
-Manually upload a file by dragging and dropping it into the designated area, or selecting it from your local folders. The following file formats are supported for upload: JSON, JSONL, CSV, XLSX, ZIP, XML, ZST, ZSTD.
-
-After your file is uploaded, the **Parser Type**drop-down menu appears.
-
-See image.
-
-In most cases, Zscaler recommends selecting **Auto**to automatically detect the file type and parse it accordingly.
-
-If you require more granular control over how the file is parsed, or if the Auto parser does not correctly identify the file type, you can manually select the appropriate Parser Type based on your file's format.
-
-The following parser types are available:
-
-- JSONL
-- JSON
-- CSV
-- Excel
-- XML
-- PYTHON_STREAM
-
-## File Size Limit
-
-Uploaded files must not exceed 50 MB. If your file is larger than this limit, consider the following options:
-
-- Compress the file using one of the supported formats (i.e., ZIP, GZIP, or ZSTD) to reduce its size to within the 50 MB limit.
-- Use a file storage service (e.g., AWS S3) to upload the file. This method is recommended for files that cannot be compressed to meet the 50 MB size requirement.
-
-[Image: anysource upload file method parser type dropdown]
-
-No additional configuration is required.
-
-You can enter a Root Json Path to access specific data elements. The Root Json Path uses JSONPath expressions. To learn more, refer to the [Overview of JSONPath Expressions](https://www.rfc-editor.org/rfc/rfc9535#name-overview-of-jsonpath-expres).
-
-To configure the CSV parser, you must enter the **Delimiter**(e.g., comma, period, pipe) used in the file.
-
-You can also enter a **Quote Character**, which can be any character. The double quote (") is the standard and most commonly used in CSV files.
-
-To configure the Excel parser, enter the **Sheet Name**from which the data should be extracted. You can enter the exact name of the sheet, or you can use a wildcard (i.e., an asterisk `*`) to dynamically select the sheet name.
-
-Using only the wildcard extracts the first sheet from the Excel file. You can combine the wildcard with a pattern to extract sheets with a recurring name format. For example, entering `pen_test*` retrieves the first sheet that begins with `pen_test`, regardless of any characters that follow.
-
-Select the **Use first sheet as default**checkbox to return the first sheet if the specified sheet name is not found. If this option is left unchecked and the specified sheet does not exist, an error occurs and no data is retrieved.
-
-You can enter the Root XPath to access specific elements within the XML structure. To learn more, refer to the [XPath Syntax guide](https://www.w3schools.com/xml/xpath_syntax.asp).
-
-The PYTHON_STREAM parser allows you to configure custom data manipulations and parsing logic necessary for accurately and optimally mapping data.
-
-A common use case is exploding a single row in the ingested data into multiple rows in the transformed data. For example, you can explode a single row that contains multiple CVEs in a column into separate rows of CVEs that can then be mapped to individual findings.
-
-The following functions are available:
-
-- `parse_to_json()`: The primary function where you must implement your custom parsing logic. It is mandatory to define all parsing and output logic within this function for the parser to function correctly.
-- `AvalorInputStream()`: Provides access to the uploaded file via the PYTHON_STREAM parser. This function supports two key methods for reading file content:
-  - `read()`: Reads the entire content of the uploaded file in a single operation and returns it as a single string.
-  - `readline()`: Reads a single line from the uploaded file and returns it as a string.
-- `output_writer.write(json_formatted_string)`: A method used to write rows of data into the platform using the PYTHON_STREAM parser. Accepts a JSON-formatted string as its input.
-
-The following is an example script for parsing files using the PYTHON_STREAM parser:
-
-```
-import json
-def parse_to_json():
-   # Open input stream for reading
-   with AvalorInputStream() as inputstream:
-       line = inputstream.readline()  # Read the first line
-       while line:
-           # Assume each line contains a JSON array of CVEs
-           cve_list = json.loads(line.strip())  # Parse JSON array
-           
-           # Write each CVE back to output, one at a time, as a JSON string
-           for cve in cve_list:
-               output_writer.write(json.dumps(cve))  # Write as JSON without 
-newline
-           
-           line = inputstream.readline()  # Read the next line
-```
-
-The platform supports integration with your AWS S3 buckets to automatically extract data as new files are added. When a file is uploaded to a designated bucket, the platform is notified and retrieves the file for processing. To learn more, see [Connecting AnySource Using AWS S3](https://help.zscaler.com/uvm/connecting-anysource-using-aws-s3).
-
-The platform supports integration with your GCP Cloud Storage buckets to automatically extract data as new files are added. When a file is uploaded to a designated bucket, the platform is notified and retrieves the file for processing.
-
-To use a webhook for retrieving data, select the **Push**option from the **Method**drop-down menu. This is a REST API call that receives the data as part of the body. Each source has its own unique webhook ID that is part of the URL.
-
-See image.
-
-The following is an example API call, including the payload:
-
-```
-curl --location 'https://webhook.avalor.io/inlinedata/
-<Account ID>
-/
-<Unique Webhook ID>
-' \
---header 'Content-Type: text/plain' \
---data-raw '[{
-"field1": false,
-"field2": "text",
-"field3": [
-"item1",
-"item2"
-]
-}]'
-```
-
-## File Size Limit
-
-Uploaded files must not exceed 6 MB. If your file is larger than this limit, consider the following options:
-
-- Compress the file using one of the supported formats (i.e., ZIP, GZIP, or ZSTD) to reduce its size to within the 6 MB limit.
-- Use a file storage service (e.g., AWS S3) to upload the file. This method is recommended for files that cannot be compressed to meet the 6 MB size requirement.
-
-The Upload File API allows you to programmatically upload a file to an AnySource data source instance via API.
-
-## Prerequisites
-
-The Upload File API method uses token-based authentication using client credentials. To authenticate API requests, you must first obtain client credentials (client ID and client secret) from your platform representative or the SecOps platform support team.
-
-## File Size Limit
-
-Uploaded files must not exceed 50 MB. If your file is larger than this limit, consider the following options:
-
-- Compress the file using one of the supported formats (i.e., ZIP, GZIP, or ZSTD) to reduce its size to within the 50 MB limit.
-- Use a file storage service (e.g., AWS S3) to upload the file. This method is recommended for files that cannot be compressed to meet the 50 MB size requirement.
-
-## Using the API
-
-To make an API call, you must first generate a token, which is then used to authenticate the request.
-
-### Generating a Token
-
-Using your client ID and client secret, access the `oauth2/token` endpoint to generate a token. The token is valid for one hour only.
-
-Replace the following details in the command below:
-
-- `<URL>`
-  - For **US**: `https://auth.us01.app.avalor.io/oauth2/token`
-  - For **EU**: `https://auth.eu.app.avalor.io/oauth2/token`
-- `<Client ID>`: Your client ID
-- `<Client Secret>`: Your client secret
-
-```
-curl --location '
-<URL>
-' \
---header 'accept: application/json' \
---header 'content-type: application/x-www-form-urlencoded' \
---data-urlencode 'grant_type=
-Client Credentials
-' \
---data-urlencode 'client_id=
-<Client ID>
-' \
---data-urlencode 'client_secret=
-<Client Secret>
-'
-```
-
-### Making the API Request
-
-The following is an example API call, including the payload:
-
-```
-curl --request POST \
---url 'https://api.region.app.avalor.io/api/webserver/data-source-instance/upload?processDsiId=
-<Data Source Instance ID>
-' \
---header 'accountid:
-<Account ID>
-' \
---header 'authorization:
-<Token>
-' \
---header 'content-type: multipart/form-data' \
---form 'multipartFile=@
-<File Name>
-'
-```
-
-## Fields to Include in the AnySource File
-
-When ingesting data through the AnySource connector, it's important to include specific fields to enable effective data unification (i.e., entity resolution and data normalization) within the platform's unified data model. To learn more, see [What Is Data Unification?](https://help.zscaler.com/unified/what-data-unification)
-
-Unlike vendor-specific API connectors (e.g., CrowdStrike Managed Hosts, ServiceNow Assets), which automatically extract the necessary fields based on predefined integration logic, the AnySource connector requires you to explicitly determine which fields to include. For example, when uploading a data file manually, you can choose to include the appropriate fields directly in the file. In other cases, such as using the Upload File API, field selection is typically handled through the parsing logic you define.
-
-### Best Practices for Field Selection
-
-To ensure ingested data is usable in downstream processes (e.g., normalization, enrichment, correlation, and analytics), follow these best practices when selecting fields:
-
-- Include core identifiers: Always export key attributes for each entity to support correlation across data sources (e.g., ID or unique key, name or title, and timestamps like first seen and last seen).
-- Add contextual data: Supplement core fields with additional attributes that provide business, operational, or technical context (e.g., asset type, operating system, business unit, owner, location, or tags).
-
-When possible, export a detailed version of the data to facilitate more accurate mapping and merging across different sources.
-
-The ingestion layer is designed to support a wide variety of file formats and structural variations, so preprocessing (e.g., data cleaning, reformatting) is generally not required, as the system can interpret and normalize diverse input structures during parsing.
-
-### Recommended Fields (by Entity Type)
-
-Each entity type (e.g., assets, vulnerabilities) has its own set of core recommended fields. The following examples are the key fields typically associated with assets and vulnerabilities.
-
-#### Assets
-
-| **Attribute** | **Description** |
-| --- | --- |
-| Asset Name/Hostname | The name or hostname of the asset |
-| Asset Type | The type of asset (e.g., server, workstation) |
-| External or Internal IP Address | The IP addresses associated with the asset |
-| Operating System | The operating system running on the asset |
-| Asset Owner | The individual or department responsible for the asset |
-| Location | The physical or logical location of the asset |
-| Asset Status | The status of the asset (e.g., active, decommissioned) |
-| Asset Tags | The asset tags, if available. Tags can contain valuable business information. |
-| Software Installed | A list of installed software and software versions |
-| Asset Criticality | The importance of the asset to the organization (e.g., critical, non-critical) |
-
-#### Findings
-
-| **Attribute** | **Description** |
-| --- | --- |
-| Vulnerability Name/ID | The name or unique identifier for the vulnerability |
-| Severity Score/CVSS/Scanner Score | The severity score assigned to the vulnerability, including the numerical score (8.1) and the category (High) |
-| Description | A detailed description of the vulnerability and impact |
-| Affected Asset | Information about the asset or system with the vulnerability |
-| CVE | The CVE identifier, if available |
-| Threat Intel Information | Threat intel parameters provided by the vendor |
-| Tags | Vulnerability tags, if available. Tags can contain valuable business information. |
-| Timestamps | The First Seen and Last Seen fields that state when the vulnerability was first and last discovered or reported |
-| Recommendations/Fix | Recommended actions for vulnerability remediation |
-| Affected Component | Information about the affected component (i.e. Java, Windows), if available |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/connecting-anysource-using-aws-s3","lastmod":"2026-08-16T01:12Z","nid":"1528386"} -->
-## Connecting AnySource Using AWS S3
-
-- Source: https://help.zscaler.com/uvm/connecting-anysource-using-aws-s3
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Data Sources & Outegration Configuration Guides > Source Configuration Guides > Connecting AnySource Using AWS S3
-- Last modified: 2026-08-16T01:12Z
-- Summary: How to connect and set up an AnySource connector using the AWS S3 method.
-
-The Zscaler Security Operations (SecOps) platform can integrate with your AWS S3 buckets to automatically extract data. When a new file is added to the bucket, an alert is triggered and the file is retrieved.
-
-## Setting Up an S3 Integration
-
-Configuring an integration with your S3 data is a three-step process.
-
-- 1. Create a role that Zscaler can use to pull data.
-- 2. Create an SQS queue for the SecOps platform to subscribe to.
-- 3. Configure your bucket to send new object notifications to the SQS queue.
-
-1. Generate a unique identifier that will be used by Zscaler's service to assume the role. You can use this [UUID Generator](https://www.uuidgenerator.net).
-2. Run the SecOps platform's Cloud Formation Role Stack. You can either:
-  - [Follow the AWS instructions](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?stackName=AvalorStackIntegration&templateURL=https%3A%2F%2Favalor-platform-prod.s3.amazonaws.com/static/media/avalor-aws-standard.json).
-  - Use the following command: `aws cloudformation create-stack \ --region <Region> \ --stack-name AvalorStackIntegration \ --capabilities CAPABILITY_NAMED_IAM \ --template-url https://avalor-platform-public-prod.s3.amazonaws.com/static/media/avalor-aws-standard.json \ --parameters ParameterKey=ExternalId, ParameterValue=<Generated UUID>`
-    - Replace `<Region>` with the region of the AWS service you're retrieving data from.
-    - Replace `<Generated UUID>` with the UUID you created.
-    - The `template-url` script provides permissions for AWS. If you're connecting to AnySource only, you can edit the script to modify or remove unnecessary permissions.
-      - Permissions
-
-After running the command, the RoleARNID value appears under the stack's Output tab.
-
-{
-"Action": [
-"ec2:DescribeInstances", 
-"ecr:ListImages", 
-"ecr:DescribeImages",
-"ecr:DescribeRepositories",
-"ecr:DescribeImageScanFindings",
-"rds:DescribeDBInstances",
-"eks:ListClusters",
-"eks:DescribeCluster",
-"s3:ListAllMyBuckets",
-"inspector2:ListFindings",
-"securityhub:GetFindings"
-],
-"Effect": "Allow",
-"Resource": "*"
-},
-
-1. Create an SQS queue with the access policy as described in the [AWS documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ways-to-add-notification-config-to-bucket.html#step1-create-sqs-queue-for-notification).
-2. Name the queue `avalor-s3-event-forwarder`.
-3. Copy and save the Queue ARN, to be used in the next step.
-
-Make sure to send the Queue URL to your Zscaler Account team representative to complete the configuration process.
-
-### KMS Encryption (Optional)
-
-If your organization uses KMS encryption, add the following to the key policy:
-
-```
-- Sid: Allow Role to use the key
-              Effect: Allow
-              Principal:
-                AWS: !GetAtt AvalorRole.Arn
-              Action:
-             - "kms:Decrypt"
-             - "kms:GenerateDataKey*"
-              Resource: "*"
-```
-
-The final step is configuring an event notification from the S3 buckets where the data is generated for the SQS Queue. To complete the process, refer to the [AWS documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-event-notifications.html).
-
-When configuring the bucket:
-
-1. In step 6, select **All object create events**under **Event Type**.
-2. In step 7, select **SQS Queue** as the Destination, then enter **SQS queue ARN**. Paste the ARN obtained from the previous step.
-3. Click **Save Changes**.
-
-Repeat these steps for every bucket that you want to ingest data from.
-
-## Data Source Setup
-
-After you finish setting up your S3 integration, send the following details to your Zscaler Account team representative to use in setting up the data source.
-
-- AWS account ID
-- Region
-- Bucket
-- Role ARN
-- (Optional) Path
-- (Optional) External ID: The external ID is the unique identifier you create when creating a role for Zscaler. It is an additional security measure that can be used when accessing your account. While using an External ID is considered best practice, it is not mandatory.
-- (Optional) File pattern (regex)
-
-### Path and File Pattern Fields
-
-You can use the Path and File pattern fields to manage which files are retrieved to the source. This is useful if you have a main bucket for all Zscaler files but want to divide the files into different sources. The Path and File pattern fields can be used separately or together to fit your use case.
-
-#### Path
-
-The Path field is useful when you have subfolders in your main bucket, and each folder contains files that should be associated with a different source in the platform. For example, if one folder holds logs from the production environment and another from the test environment, you can enter the specific path when setting up the source to ensure that only files from that path are uploaded to the source.
-
-#### File
-
-The File pattern field also allows better control over the files uploaded to a specific source. For example, by entering a `*.jsonl` pattern, the platform will only retrieve files with a .jsonl extension in that particular source. The file pattern should be entered in a regex format.
-<!-- /ZS-ARTICLE -->
-
----
-
 <!-- ZS-ARTICLE {"url":"/uvm/exporting-reports-discovery-profiles","lastmod":"2026-05-17T07:06Z","nid":"1538692"} -->
 ## Exporting Reports for Discovery Profiles
 
@@ -12625,120 +6529,6 @@ To delete multiple discovery profiles:
 3. In the confirmation window that appears, click **Continue**.
 
 [Image: Editing EASM discovery profile]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/uvm/managing-exception-settings","lastmod":"2026-07-09T00:27Z","nid":"1527626"} -->
-## Managing Exception Settings
-
-- Source: https://help.zscaler.com/uvm/managing-exception-settings
-- Product: Unified Vulnerability Management (UVM)
-- Path: Unified Vulnerability Management (UVM) Help > Settings for UVM > Managing Exception Settings
-- Last modified: 2026-07-09T00:27Z
-- Summary: How to manage exception setting in the Unified Vulnerability Management (UVM) app of the SecOps Platform.
-
-You can set up and manage exception requests within your Unified Vulnerability Management (UVM) application. Users with access to exception settings can enable and customize the exception request process in the account. To learn more about exceptions, see [Understanding Exceptions Requests](https://help.zscaler.com/uvm/understanding-exception-requests).
-
-For access to exceptions settings, your assigned role must include the Read and Edit permissions under the Vulnerabilities App > Exception Settings resource. To learn more, see [Creating Custom Roles](https://help.zscaler.com/uvm/creating-custom-roles) and [Managing User Roles](https://help.zscaler.com/uvm/managing-user-roles). To learn more about assigning exception reviewers, see [Reviewing Exception Requests](https://help.zscaler.com/uvm/reviewing-exception-requests).
-
-The exception settings process involves the following steps:
-
-- Configuring the Exception Request Form
-- Assigning Reviewers
-- Configuring Email Notifications
-
-After customizing the settings, select **Enable to allow exception request submissions for UVM tickets**at the top of the page to activate the **Request Exception**button in the UVM tickets drawer.
-
-See image.
-
-Configure the Exception Request form to capture the necessary information from requesters when they submit an exception request for an extended service level agreement (SLA). This form is displayed when the requester clicks the Exception Request button in the relevant ticket drawer.
-
-The following fields are mandatory and cannot be removed from the form:
-
-- **Requested SLA**: The requested SLA date extension for the ticket.
-- **Reason**: The reason the requester is submitting the request. The Reason field is populated by the values configured in the field's content validation on the Data Model page. To customize the reason values:
-  1. Go to **Configure**> **Data Model**.
-  2. Under **Exception**, select the **Reason**field. The **Reason**drawer appears.
-  3. In the **Reason**drawer, click the **Manual Updates**tab.
-  4. In the **Content Validation**section, adjust the values as needed. See image.
-  5. Click **Save**.
-
-You can add fields to the exception form to capture relevant information for your organization's exception request process.
-
-If you integrate with a third-party exception management system, Zscaler recommends mirroring the required fields in the exception form to maintain consistency and avoid potential errors or misalignments.
-
-To configure the exceptions form:
-
-1. In the **Vulnerabilities**app, go to **Settings**> **Exceptions**.
-2. Click **Exceptions Settings**. The **Exceptions**page appears.
-3. In the **Request Form Fields**section, click **Add Field**. A drop-down menu appears.
-4. Select a field from the drop-down menu. If the field you need is not listed in the drop-down menu, you can create a custom field on the Data Model page. If you don't have access to the Data Model page, contact your admin.
-5. (Optional) Hover over the field and select the **Required Field**checkbox. This ensures the field is populated during form submission.
-6. (Optional) Drag and drop fields using the **Drag**icon to reorder their appearance in the form.
-7. Save the settings in one of the following ways:
-  - Click **Save**. The exception settings will apply the next time data is ingested into your account.
-  - In the **Save**drop-down menu, click **Save & Run**to save the settings and immediately apply them in your account.
-
-[Image: Content Validation on the Data Model Management page]
-
-Configure assignment rules to automatically assign new exception request submissions to designated reviewers based on shared attributes.
-
-An assignment rule consists of two parts:
-
-- IF Condition: Defines a filter that determines which requests the rule applies to. The IF condition can be configured as structured Conditions or as an Expression.
-- Set Reviewer as: Specifies the value to populate the Reviewer field with when the request meets the IF conditions.
-
-The reviewer assignment ruleset includes a default fallback rule with no conditional logic that applies when no other rule conditions are met. This ensures that there is always a default method for populating the Reviewer field. By default, no value is set in the default rule, which leaves the Reviewer field empty. You can edit this rule to adjust the default value, but it cannot be removed or deleted.
-
-To create an assignment rule:
-
-1. In the **Vulnerabilities**app, go to **Settings**> **Exceptions**.
-2. Click **Exceptions Settings**. The **Exceptions**page appears.
-3. In the **Reviewer Assignment Rules**section, click **Add Rule**. The **Create Unification Rule** drawer appears.
-4. In the **Create Unification Rule**drawer:
-  1. **Name**: Enter a name for the rule.
-  2. **IF**: Define the rule condition that determines which request the rule should apply to. For advanced filtering, click **Expression**in the top-right corner. Supported functions, operators, and references, along with examples, are displayed when clicking the Expression text box.
-    1. Select a field that the condition should be based on. Available fields include Exception fields and all fields with a relation to Exceptions.
-    2. Select an operator (e.g., **Equals**, **Contains**). Available operators vary depending on the field type, indicated to the left of the field name.
-    3. Enter the value that the rule should apply to. Exception Reviewer conditions are not case sensitive.
-    4. (Optional) Use **AND**/**OR** logic to define compound rules:
-      - **AND**populates the field only if the field meets all conditions in the rule.
-      - **OR**populates the field if the field meets any of the conditions in the rule.
-  3. **Set Reviewer as**: Select a method to set the value to populate the Reviewer field if the request meets the rule's conditions.
-    - **By User**: Select a user from the drop-down menu. The available users in the drop-down menu that you can set as exception reviewers are users assigned the **Audit**permission under the **Vulnerabilities**> **Exceptions Operational View** resource. To learn more, see [Creating Custom Roles](https://help.zscaler.com/uvm/creating-custom-roles).
-    - **Empty**: Select this method to prevent automatic reviewer assignment for requests that meet the rule's conditions, effectively leaving the **Reviewer**field unassigned.
-5. Click **Add**to save the rule.
-6. Save the settings in one of the following ways:
-  - Click **Save**. The exception settings will apply the next time data is ingested into your account.
-  - In the **Save**drop-down menu, click **Save & Run**to save the settings and immediately apply them in your account.
-
-Configure email notifications to alert reviewers when new exception requests are submitted. This helps reviewers stay informed, enabling them to review and process exception requests efficiently and in a timely manner. Configuring email notifications ensures that exception requests are properly routed and processed through your organization's workflow.
-
-To configure email notifications for new exception requests:
-
-1. In the **Vulnerabilities**app, go to **Settings**> **Exceptions**.
-2. Click **Exceptions Settings**. The **Exceptions**page appears.
-3. Enable **Email Notifications**.
-4. Select an option:
-  - **Notify assigned reviewer of new exception requests**: Select when you have assignment rules configured and you want to ensure that the designated reviewer is notified directly. An email is sent only to the reviewer assigned to review the request. If no reviewer is assigned to the exception, no email is sent.
-  - **Notify all reviewers of new exception requests**: Select if all reviewers are equally responsible for reviewing requests. An email is sent to all reviewers in the account.
-5. Save the settings in one of the following ways:
-  - Click **Save**. The exception settings will apply the next time data is ingested into your account.
-  - In the **Save**drop-down menu, click **Save & Run**to save the settings and immediately apply them in your account.
-
-When the notification is sent for a single request submission, the email includes:
-
-- **Ticket ID**: The unique identifier for the ticket associated with the exception request.
-- **Ticket Title**: The title of the ticket associated with the exception request.
-- **Requester**: The user who submitted the exception request.
-- **Reason**: The reason for the exception request, as specified by the requester.
-- **Current SLA**: The current SLA for the ticket.
-- **Requested SLA**: The requested SLA extension for the ticket.
-
-When the notification is sent for multiple request submissions, the email includes a link to the Exceptions drawer filtered by the new exception requests.
-
-[Image: Enable exceptions from the Exceptions page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -13162,13 +6952,13 @@ To apply changes to multiple tickets at the same time:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/release-upgrade-summary-2025","lastmod":"2026-07-22T10:45Z","nid":"1532348"} -->
+<!-- ZS-ARTICLE {"url":"/uvm/release-upgrade-summary-2025","lastmod":"2026-12-19T07:45Z","nid":"1532348"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/uvm/release-upgrade-summary-2025
 - Product: Unified Vulnerability Management (UVM)
 - Path: Unified Vulnerability Management (UVM) Help > Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-07-22T10:45Z
+- Last modified: 2026-12-19T07:45Z
 - Summary: Unified Vulnerability Management (UVM) Release Upgrade Summary for service updates deployed in 2025.
 
 This article provides a summary of all new features and enhancements for Unified Vulnerability Management (UVM).
@@ -13176,13 +6966,13 @@ This article provides a summary of all new features and enhancements for Unified
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/release-upgrade-summary-2026","lastmod":"2026-09-22T08:05Z","nid":"1534299"} -->
+<!-- ZS-ARTICLE {"url":"/uvm/release-upgrade-summary-2026","lastmod":"2026-12-22T03:34Z","nid":"1534299"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/uvm/release-upgrade-summary-2026
 - Product: Unified Vulnerability Management (UVM)
 - Path: Unified Vulnerability Management (UVM) Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-09-22T08:05Z
+- Last modified: 2026-12-22T03:34Z
 - Summary: Unified Vulnerability Management (UVM) Release Upgrade Summary for commercial service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Unified Vulnerability Management (UVM).
@@ -13216,7 +7006,7 @@ After you request an exception for a ticket, manual split and merge actions are 
 
 To create an exception request:
 
-1. In the SecOps Platform Admin Portal, go to **Vulnerabilities** > **Tickets**.
+1. In the Agentic SecOps Platform Admin Portal, go to **Vulnerabilities** > **Tickets**.
 2. In the table, click the ticket for which you want to request an exception. The **Ticket**drawer appears.
 3. On the **Details** tab, click **Request Exception**. See image. The **Request Exception**dialog window appears.
 4. In the **Request Exception**dialog window:
@@ -13935,30 +7725,31 @@ On the **Finding Evidence** tab, you can view:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/viewing-managing-assets-uvm","lastmod":"2026-09-16T10:27Z","nid":"1531065"} -->
+<!-- ZS-ARTICLE {"url":"/uvm/viewing-managing-assets-uvm","lastmod":"2026-11-18T01:47Z","nid":"1531065"} -->
 ## Viewing & Managing Assets in UVM
 
 - Source: https://help.zscaler.com/uvm/viewing-managing-assets-uvm
 - Product: Unified Vulnerability Management (UVM)
 - Path: Unified Vulnerability Management (UVM) Help > Remediate for UVM > Viewing & Managing Assets in UVM
-- Last modified: 2026-09-16T10:27Z
+- Last modified: 2026-11-18T01:47Z
 - Summary: How to view and manage asset details in the Unified Vulnerability Management (UVM) application in the SecOps Platform.
 
-A Unified Vulnerability Management (UVM) asset represents a single asset in your environment, unified (i.e., merged) and enriched with information from multiple sources. Selecting an asset on the Assets page opens its drawer, where you can view detailed information and perform multiple actions for the asset. To learn more, see [About Assets in UVM](https://help.zscaler.com/uvm/about-assets-operational-view-uvm).
+A Unified Vulnerability Management (UVM) asset represents a single asset in your environment, unified (i.e., merged) and enriched with information from multiple sources. Selecting an asset on the Assets page opens its drawer, where you can view detailed information and perform multiple actions for the asset. To learn more, see [About Assets in UVM](https://help.zscaler.com/uvm/about-assets-uvm).
 
-The actions you can perform in the asset drawer depend on your user role in the UVM app. To learn more, see [Understanding System Roles](https://help.zscaler.com/uvm/understanding-system-roles) and [Creating Custom Roles](https://help.zscaler.com/uvm/creating-custom-roles).
+The actions you can perform in the asset drawer depend on your user role in UVM. To learn more, see [Understanding System Roles](https://help.zscaler.com/unified/understanding-system-roles) and [Creating Custom Roles](https://help.zscaler.com/unified/creating-custom-roles).
 
-The asset drawer can be configured by admins and might look different in your account. The information provided in this article refers to the default asset drawer settings. To learn more, see [Configuring Entity Drawers in UVM](https://help.zscaler.com/uvm/configuring-ticket-ui-vulnerabilities-app).
+The asset drawer can be configured by admins and might look different in your account. The information provided in this article refers to the default asset drawer settings. To learn more, see [Configuring Entity Drawers](https://help.zscaler.com/unified/configuring-entity-drawers).
 
 To view the asset drawer:
 
-1. Go to **Vulnerabilities**> **Assets**. See image.
-2. Optionally, you can [apply filters](https://help.zscaler.com/uvm/using-filters) to refine the data and display the assets you want to view. To view the assets discovered by Zscaler's [External Attack Surface Management (EASM) capabilities](https://help.zscaler.com/uvm/understanding-zscaler-easm-capabilities), click the **Sources** filter and select **EASM Assets**. Available Asset Types
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Vulnerabilities**.
+2. In the left-side navigation, click **Assets**. See image. You can [apply filters](https://help.zscaler.com/unified/using-filters) to refine the data and display the assets you want to view. To view the assets discovered by Zscaler's [External Attack Surface Management (EASM) capabilities](https://help.zscaler.com/uvm/understanding-zscaler-easm-capabilities), click the **Sources** filter and select **EASM Assets**. Available Asset Types
 3. Click the asset you want to view. See image. A drawer appears with the following details and tabs:
   - Top Panel
   - Details
   - Asset Merging
   - Findings
+  - Child Resources
   - Tickets
 4. Click **Apply Changes** after making changes to the asset, or close the drawer.
 
@@ -13990,26 +7781,24 @@ On the **Asset Merging**tab, you can view the original source records that the a
 Additionally, you can perform the following actions:
 
 - Apply filters to adjust the displayed assets by relevant attributes (e.g., filtering the original source records owner ID or first seen date).
-- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/uvm/managing-table-columns).
+- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/unified/managing-table-columns).
 - Click the **Export as CSV**icon to export the list of assets that the current asset was merged from as a CSV file.
 
-On the **Findings**tab, you can explore the findings that were detected on the asset.
-
-To view the finding's details (e.g., descriptions and [score calculation logic](https://help.zscaler.com/uvm/configuring-severity-score-formulas)), you can either expand the finding or drill down to the finding drawer.
+On the **Findings**tab, you can explore the findings that were detected on the asset. To view the finding's details (e.g., descriptions and [score calculation logic](https://help.zscaler.com/uvm/configuring-severity-score-formulas)), you can either expand the finding or drill down to the finding drawer.
 
 Additionally, you can perform the following actions:
 
 - Apply filters to adjust the displayed findings by relevant attributes and to explore the asset's risk portfolio (e.g., filtering the findings by a particular state, title, or severity score).
-- To update key finding details, select the findings and click **Update**. The fields available to update include fields that were enabled for manual override in Configure > Data Model.
+- To update key finding details, select the findings and click **Update**. The fields available to update include fields that were enabled for manual override on the [Data Model](https://help.zscaler.com/unified/about-data-model-management) page.
 - Click the**Export as CSV**icon to export findings on the asset to a CSV file.
-- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/uvm/managing-table-columns).
+- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/unified/managing-table-columns).
 
 On the **Tickets**tab, you can view all tickets related to the asset and a summary of their details, sources, status, and remediation percentage.
 
 Additionally, you can perform the following actions:
 
 - Apply filters to adjust the displayed tickets by relevant attributes (e.g., filtering the tickets by type, title, or severity score).
-- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/uvm/managing-table-columns).
+- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/unified/managing-table-columns).
 
 Clicking a ticket opens its drawer. To return to the asset drawer, click the asset name in the top-left corner of the ticket drawer.
 
@@ -14018,6 +7807,16 @@ Clicking a ticket opens its drawer. To return to the asset drawer, click the ass
 - **Edge Server**: Includes IP addresses.
 - **Git Repository**: Includes GitHub repositories.
 
+On the **Child Resources** tab, you can view the resources associated with the selected asset. This helps you understand the relationships between cloud resources and investigate related assets. For example, a virtual machine can have associated network interfaces and disks. You can view these child resources and use available filters to find specific resources.
+
+Additionally, you can perform the following actions:
+
+- Apply filters to adjust the displayed assets by relevant attributes (e.g., filtering the asset by child asset name).
+- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/unified/managing-table-columns).
+- Click the **Export as CSV**icon to export the list of child assets as a CSV file.
+- Select and update the child asset.
+- Click the **Drilldown**icon for a child asset to view the parent asset information.
+
 [Image: The Assets page in UVM]
 
 [Image: The Assets drawer showing details]
@@ -14025,25 +7824,26 @@ Clicking a ticket opens its drawer. To return to the asset drawer, click the ass
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/uvm/viewing-managing-tickets-uvm","lastmod":"2026-07-15T21:06Z","nid":"1531052"} -->
+<!-- ZS-ARTICLE {"url":"/uvm/viewing-managing-tickets-uvm","lastmod":"2026-12-03T09:11Z","nid":"1531052"} -->
 ## Viewing & Managing Tickets in UVM
 
 - Source: https://help.zscaler.com/uvm/viewing-managing-tickets-uvm
 - Product: Unified Vulnerability Management (UVM)
 - Path: Unified Vulnerability Management (UVM) Help > Remediate for UVM > Viewing & Managing Tickets in UVM
-- Last modified: 2026-07-15T21:06Z
+- Last modified: 2026-12-03T09:11Z
 - Summary: How to view and manage ticket details in the Unified Vulnerability Management (UVM) application in the SecOps Platform.
 
 Unified Vulnerability Management (UVM) tickets aggregate related findings into a single work item that can be fixed as one task. Selecting a ticket on the Tickets page opens its drawer, where you can view detailed information and perform multiple actions for the ticket. To learn more, see [About Tickets](https://help.zscaler.com/uvm/about-tickets-operational-view).
 
 The actions you can perform in the ticket drawer depend on your user role in the UVM app. To learn more, see [Understanding System Roles](https://help.zscaler.com/uvm/understanding-system-roles) and [Creating Custom Roles](https://help.zscaler.com/uvm/creating-custom-roles).
 
-The ticket drawer can be configured by admins and might look different in your account. The information provided in this article refers to the default ticket drawer settings. To learn more, see [Configuring Entity Drawers in UVM](https://help.zscaler.com/uvm/configuring-ticket-ui-vulnerabilities-app).
+The ticket drawer can be configured by admins and might look different in your account. The information provided in this article refers to the default ticket drawer settings. To learn more, see [Configuring Entity Drawers](https://help.zscaler.com/unified/configuring-entity-drawers).
 
 To view the ticket drawer:
 
-1. Go to **Vulnerabilities**> **Tickets**. See image.
-2. Click the ticket you want to view. See image. A drawer appears with the following details and tabs:
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), go to **Vulnerabilities**.
+2. In the left-side navigation, click **Tickets**. See image.
+3. Click the ticket you want to view. See image. A drawer appears with the following details and tabs:
   - Top Panel
   - Details
   - Findings
@@ -14052,12 +7852,8 @@ To view the ticket drawer:
   - Related Tickets
   - Comments
   - Activity
-3. Dispatch the ticket to the external work management systems (e.g., Jira) configured in your account's outegrations. To learn more, see [Creating Outegrations](https://help.zscaler.com/uvm/creating-outegrations) and [Creating & Managing Third Party Tickets](https://help.zscaler.com/uvm/creating-managing-third-party-tickets).
-4. Click **Apply Changes** after making changes to the ticket.
-
-[Image: The Tickets page in UVM]
-
-[Image: Ticket drawer with details]
+4. Dispatch the ticket to the external work management systems (e.g., Jira) configured in your account's outegrations. To learn more, see [Creating Outegrations](https://help.zscaler.com/uvm/creating-outegrations) and [Creating & Managing Third Party Tickets](https://help.zscaler.com/uvm/creating-managing-third-party-tickets).
+5. Click **Apply Changes** after making changes to the ticket.
 
 In the top panel of the ticket drawer, you can view:
 
@@ -14077,18 +7873,15 @@ Additionally, you can perform the following actions:
 
 On the **Details**tab, you can view:
 
+- **Regenerate AI Summary icon**: Click the **Regenerate AI Summary**icon to generate an AI summary of the ticket, affected assets, and identity finding details. To enable this icon in your tenant, you must enable [AI Capabilities](https://help.zscaler.com/unified/managing-ai-capabilities-agentic-secops-platform) from the Account Settings page.
+- **Request Exception**: Click **Request Exception** to submit an exception for the ticket. To learn more, see [Requesting Exceptions](https://help.zscaler.com/uvm/requesting-exceptions). See image.
+- **Attachment icon**: Click the **Attachment**icon to add an attachment. Supported formats include CSV and XSLX.
 - **Sources**: The sources that the findings in the ticket were detected on.
-- **Assignee**: The agent or team responsible for handling the ticket.
+- **Assignee**: The agent or team responsible for handling the ticket. Click the field to enter a new assignee.
 - **SLA**: The service level agreement (SLA) date that the ticket needs to be remediated by.
 - **Risk Mass**: The ticket's cumulative risk exposure, calculated by summing the severity scores of active findings for each severity level (i.e., Critical, High, Medium, Low), and rounding the result. This indicator can be used to prioritize tickets with similar risk profiles.
 - **Grouping Details**: Specifies the grouping rule and the ruleset that grouped the findings into the ticket. This can be used when investigating whether your account's grouping logic needs to be adjusted. To learn more, see [Configuring Grouping Rules](https://help.zscaler.com/uvm/configuring-grouping-rules).
-- **Exceptions**: The details of all exception requests to extend the ticket's SLA date that were submitted for the ticket. To learn more, see [Understanding Exception Requests](https://help.zscaler.com/uvm/understanding-exception-requests).
-
-Additionally, you can perform the following actions:
-
-- If the ticket isn't assigned, or if the ticket is incorrectly assigned, you can manually update the ticket assignee.
-- To add attachments to your ticket, click the **Attachment**icon, and select the files you want to attach. Supported formats include CSV and XSLX.
-- To request an exception for the ticket to extend its SLA date, click **Request Exception**. To learn more, see [Requesting Exceptions](https://help.zscaler.com/uvm/requesting-exceptions).
+- **Exception Requests**: The details of all exception requests to extend the ticket's SLA date that were submitted for the ticket. To learn more, see [Understanding Exception Requests](https://help.zscaler.com/uvm/understanding-exception-requests).
 
 On the **Findings**tab, you can explore the findings that the ticket contains, aggregated based on the grouping rules configured in the account. For example, you can view and filter findings by the asset that they were discovered on. To learn more, see [Configuring Grouping Rules](https://help.zscaler.com/uvm/configuring-grouping-rules).
 
@@ -14097,21 +7890,21 @@ To view the finding's details (e.g., descriptions and [score calculation logic](
 Additionally, you can perform the following actions:
 
 - Apply filters to adjust the displayed findings by relevant attributes (e.g., filtering the findings in the ticket by a particular asset).
-- Select the findings that you want to split into a new ticket, and click **Split into a New Ticket**. Splitting findings from a ticket into a new ticket can be used when you need to focus on a specific subset of findings, such as launching a targeted remediation campaign, requesting an SLA extension, assigning findings to different teams, or resolving cases where automatic grouping has incorrectly combined unrelated findings. To learn more, see [Manually Splitting Findings into New Tickets](https://help.zscaler.com/uvm/manually-splitting-findings-new-ticket).
-- To update key finding details, select the findings and click **Update**. The fields available to update include fields that were enabled for manual override in Configure > Data Model.
+- Select the findings that you want to split into a new ticket, and click **Split Into a New Ticket**. Splitting findings from a ticket into a new ticket can be used when you need to focus on a specific subset of findings, such as launching a targeted remediation campaign, requesting an SLA extension, assigning findings to different teams, or resolving cases where automatic grouping has incorrectly combined unrelated findings. To learn more, see [Manually Splitting Findings into New Tickets](https://help.zscaler.com/uvm/manually-splitting-findings-new-ticket).
+- To update key finding details, select the findings and click **Update**. The fields available to update include fields that were enabled for manual override on the [Data Model Management](https://help.zscaler.com/unified/about-data-model-management) page.
 - To export the findings in the ticket as a CSV file, click the **Export as CSV**icon.
-- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/uvm/managing-table-columns).
+- To adjust the displayed columns and their sorting settings, click the**Manage Table Columns** icon. To learn more, see [Managing Table Columns](https://help.zscaler.com/uvm/managing-table-columns).
 
 On the **Assets**tab, you can explore the list of assets on which the findings in the ticket were detected. For example, you can analyze the number of findings on each of the assets in the ticket and the percentage that are remediated.
 
-To view the asset's details in the asset drawer, hover over the asset and click **Drill to Asset Page**on the right.
+To view the asset's details in the asset drawer, hover over the asset and click the **Drill to Asset Page**icon.
 
 Additionally, you can perform the following actions:
 
 - Apply filters to adjust the displayed assets to focus on those relevant to your current task.
-- To update asset details, select the assets and click **Update**. The fields available to update include fields that were enabled for manual override in Configure > Data Model.
+- To update asset details, select the assets and click **Update**. The fields available to update include fields that were enabled for manual override on the [Data Model Management](https://help.zscaler.com/unified/about-data-model-management) page.
 - To export the assets in the ticket as a CSV file, click the **Export as CSV**icon.
-- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/uvm/managing-table-columns).
+- To adjust the displayed columns and their sorting settings, click the**Manage Table Columns** icon. To learn more, see [Managing Table Columns](https://help.zscaler.com/uvm/managing-table-columns).
 
 On the **Fixes**tab, you can view the recommended fixes for the findings in the ticket. This tab is displayed depending on factors such as ticket type or available remediation insights in data sources.
 
@@ -14125,7 +7918,7 @@ You can group the fixes to optimize potential remediation strategies, to help yo
 
 To group fixes:
 
-1. Click the **Settings**icon. The **Select your preferred table view** dialog window appears.
+1. Click the **Settings**icon. The **Select your preferred table view** window appears.
 2. Select a **Group By**option (e.g., **Component**, **Fix**, **Asset**).
 3. Click **Apply**.
 
@@ -14146,6 +7939,12 @@ You can filter the feed by:
 - **Manual**: Manual changes that were made to the ticket (e.g., manually assigning the ticket, or [splitting findings from the ticket](https://help.zscaler.com/uvm/manually-splitting-findings-new-ticket)).
 - **Outegrations Actions**: Changes performed on the ticket as a result of a two-way sync with a third-party ticket (e.g., creating a Jira issue, updating the ticket's status based on a linked ServiceNow ticket).
 - **System Actions**: Automatic actions performed by the system (e.g., newly discovered findings added to the ticket).
+
+[Image: The Tickets page in UVM]
+
+[Image: Ticket drawer with details]
+
+[Image: Request Exception window]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -14159,9 +7958,9 @@ You can filter the feed by:
 - Last modified: 2026-08-31T02:36Z
 - Summary: How to view and interpret the Overview dashboard in UVM.
 
-The Overview dashboard provides a comprehensive view of your Unified Vulnerability Management (UVM) findings from ingestion to remediation. The dashboard demonstrates the data deduplication, normalization, and prioritization capabilities in the Security Operations Platform (SecOps Platform), allowing you to view how fragmented data points are transformed into a streamlined set of prioritized work items.
+The Overview dashboard provides a comprehensive view of your Unified Vulnerability Management (UVM) findings from ingestion to remediation. The dashboard demonstrates the data deduplication, normalization, and prioritization capabilities in the Agentic Security Operations Platform (SecOps Platform), allowing you to view how fragmented data points are transformed into a streamlined set of prioritized work items.
 
-To access the dashboard in the SecOps Platform Admin Portal, go to **Vulnerabilities** > **Overview**.
+To access the dashboard in the Agentic SecOps Platform Admin Portal, go to **Vulnerabilities** > **Overview**.
 
 The dashboard initially displays a recent snapshot of your data while it loads the most current data.
 

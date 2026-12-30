@@ -1,8 +1,457 @@
 # Zscaler Help — ZIA — Internet & SaaS (part 4)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-10-05 09:38 UTC
-Articles in this file: 118
+Generated: 2026-12-28 10:19 UTC
+Articles in this file: 103
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/configuring-endpoint-dlp-policy-rules","lastmod":"2026-12-14T06:31Z","nid":"1463231"} -->
+## Configuring Endpoint DLP Policy Rules
+
+- Source: https://help.zscaler.com/zia/configuring-endpoint-dlp-policy-rules
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Configuring Endpoint DLP Policy Rules
+- Last modified: 2026-12-14T06:31Z
+- Summary: How to configure an Endpoint Data Loss Prevention (DLP) policy using Endpoint Data Loss Prevention (DLP) to prevent data loss on endpoints.
+
+You can use Zscaler Endpoint Data Loss Prevention (DLP) to detect data, allow or block activities, require end users to confirm activities, protect files saved to removable storage devices, and notify your organization's auditor when a user's activity on an endpoint triggers an Endpoint DLP rule. If your organization uses a Zscaler Incident Receiver, the service can forward information about end user activities that trigger a DLP policy to your Incident Receiver via secure Internet Content Adaptation Protocol (ICAP). However, Zscaler does not take ICAP responses from your Incident Receiver; instead, the service only monitors or blocks content according to the policy you configure, then forwards information about activities so that your organization can take necessary remediation steps.
+
+The Zscaler DLP engines support files up to 100 MB. The maximum size also applies to files extracted from archive files.
+
+To configure an Endpoint DLP policy rule:
+
+- [1. Configure DLP dictionaries and engines, if necessary.](https://help.zscaler.com/zia/about-dlp-dictionaries) Use DLP dictionaries and engines as they are or modify them to suit your needs. You can also create custom dictionaries or engines. Skip this step if you don't want to modify or create custom DLP dictionaries and engines.
+- [2. Configure DLP notification templates](https://help.zscaler.com/zia/configuring-dlp-notification-templates) if you want to send email notifications to your organization's auditor when your users' activities violate Endpoint DLP policy rules.
+- [3. (Optional) Configure a Zscaler Incident Receiver](https://help.zscaler.com/zia/about-zscaler-incident-receiver) to forward information about content that triggers an Endpoint DLP policy rule to your Incident Receiver via secure Internet Content Adaptation Protocol (ICAP). Zscaler does not take ICAP responses from your Incident Receiver; instead, the service only monitors or blocks content according to the policy you configure, then forwards information about activities so that your organization can take necessary remediation steps.
+- [4. (Optional) Configure DLP Cloud-to-Cloud Incident Forwarding](https://help.zscaler.com/zia/policies/data-loss-prevention/dlp-incident-receiver/cloud-cloud-incident-forwarding) to send metadata and evidence about transactions that violate a DLP policy rule directly to your public cloud storage without deploying appliances.
+- 5. Define your policy rules.
+- 6. (Optional) Define exception rules.
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **Endpoint DLP** > **Endpoint DLP Web**. The **Endpoint Data Loss Prevention** page appears.
+2. Click **Add Rule**.
+3. On the **Add Rule** page, you can configure the following sections:
+  - Criteria
+  - Actions
+  - Details
+  - DLP Incident Receiver
+  - Notification
+4. Save and [activate the change.](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console)
+
+For example, if an endpoint policy rule using predefined Zscaler DLP engines is configured as shown in the following image, the Zscaler service encrypts all PDF files that:
+
+- Contain medical information
+- Are any size
+- Are being saved by any user to removable storage devices
+
+See image.
+
+The Zscaler service doesn't send an email notification regarding the policy violation to an auditor or forward information to an incident receiver. End users receive the default notification configured for the Removable Storage channel.
+
+In the **Criteria**section, when you click **Add Criteria**, you see individual rule conditions (e.g., **Users**, **Groups**) under each category.
+
+See image.
+
+Some conditions contain preconfigured values (e.g., **File Type** and **DLP Engines**) and others require manual value specification (e.g., **Minimum Data Size (KB)**).
+
+- Criteria with Preconfigured Values
+- Criteria Requiring Manual Value Specification
+
+You can configure individual conditions within each of the following categories:
+
+- Who is accessing
+- Where is it being accessed
+- What is being accessed
+
+See image.
+
+To remove an individual condition from the rule, click the **Delete** icon. You can expand or collapse individual criteria tiles as needed.
+
+In the **Actions** section:
+
+- In the **Action** drop-down menu, select the action the Zscaler service must apply when messages trigger the rule:
+  - **Allow**: The service allows and logs the activity.
+  - **Block**: The service blocks and logs the activity. The **Block** action behaves slightly differently depending on the rule channel: **Removable Storage** and **Network Share**: If a user saves a file directly to a destination without a detectable source path (e.g., a user in Microsoft Word uses **Save As** to save the file), the Zscaler service doesn't block the operation, as that would lose the copy of the file being exfiltrated. Instead, the Zscaler service creates a placeholder file and notifies the user that the original file is located in one of the following **Lost & Found** locations:**Windows**: `/ProgramData/Zscaler/ZDP/User Files/<username>/Lost and Found/`; **macOS**: `/Library/Application Support/Zscaler/ZDP/User Files/<username>/Lost and Found/`; **Personal Cloud Storage**: If a user tries to save a file that triggers a policy with a **Block** action to a personal cloud storage service, the Zscaler service saves a placeholder file in one of the same **Lost & Found** locations listed above. In this case, however, the placeholder file ensures that the Zscaler service doesn't repeatedly block attempts by the personal cloud storage service to sync the original file.
+  - **Confirm**: The user can either justify the activity to continue, or cancel the activity altogether; in both cases, the Zscaler service logs the activity accordingly. Admins can choose to display a default template or a custom template. To learn more, see [Configuring User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates). The **Confirm** action is supported only for the **Removable Storage**, **Network Share**, **Printing**, and **Personal Cloud Storage** channels. If you select the **Confirm** action when the **Channel** is **Printing**, end users on macOS receive a prompt to justify the activity, but they can't cancel the action. Instead, the Zscaler service monitors and reports the activity.
+  - **Protect**: This option appears only when the **Channel** is **Removable Storage**. When this setting is enabled, the Zscaler service applies encryption only to affected files, not to the removable storage device itself. After it is encrypted, the file can only be decrypted by members of the same organization who are running Endpoint DLP on their device.
+
+- This functionality is designed to keep files that contain sensitive data within organizational boundaries, while allowing the use of removable storage devices. It is designed specifically for short-term file transfers and should not be used to encrypt files for long-term backup.
+- The encryption applied by the Zscaler service does not require additional key management because the encryption key is unique to each organization.
+- When a file that contains sensitive data is saved to a removable storage device, the Zscaler service saves only a separate encrypted (`.zenc`) file on the removable storage device. The Zscaler service does not alter the original file or file path.
+- Users who receive the encrypted file via a removable storage device must right-click the file and select **Decrypt** to use the Zscaler service to decrypt the file. The Zscaler service saves and automatically opens the decrypted file in the following directory:
+  - **Windows**: `/ProgramData/Zscaler/ZDP/Decrypted Files/<username>/`
+  - **macOS**: `/Library/Application Support/Zscaler/ZDP/Decrypted Files/<username>/`
+- If a file that contains sensitive data is saved to a removable storage device but does not have an original source path (i.e., the file is cut and pasted onto the removable storage device), then the Zscaler service saves the `.zenc` file to the removable storage device and saves a copy of the decrypted file in the following directory:
+  - **Windows**: `/ProgramData/Zscaler/ZDP/User Files/<username>/Lost and Found/`
+  - **macOS**: `/Library/Application Support/Zscaler/ZDP/User Files/<username>/Lost and Found/`
+
+See image.
+
+In the **Details**section, provide general information about the rule:
+
+- **Rule Name**: Enter a unique name for the DLP rule or use the default name.
+- **Channel**: Select whether the rule applies to **Printing**, **Removable Storage**, **Network Share**, **Personal Cloud Storage**, **Application File Access**, or **Clipboard**.
+  - To learn more, see [About DLP & Endpoint Resources](https://help.zscaler.com/zia/about-dlp-endpoint-resources).
+  - To access the **Application File Access** and **Clipboard** features, contact your Zscaler Account team.
+- **Printers**: This field appears only when the **Channel** is **Printing**. Select one or more printers from the drop-down menu, then click **Done**. You can also search for printers.
+- **Printer Tag**: This field appears only when the **Channel** is **Printing**. Select one or more network printers from the drop-down menu, then click **Done**. You can also search for printer tags.
+- **Removable Storage Devices**: This field appears only when the **Channel** is **Removable Storage**. Select one or more removable storage device tags from the drop-down menu, then click **Done**. You can also search for removable storage devices.
+- **Removable Storage Device Tags**: This field appears only when the **Channel** is **Removable Storage**. Select one or more removable storage devices from the drop-down menu, then click **Done**. You can also search for removable storage device tags.
+- **Network Shares**: This field appears only when the **Channel** is **Network Share**. Select one or more network shares from the drop-down menu, then click **Done**. You can also search for network shares.
+- **Network Share Tags**: This field appears only when the **Channel** is **Network Share**. Select one or more network shares from the drop-down menu, then click **Done**. You can also search for network share tags.
+- **Personal Clouds**: This field appears only when the **Channel** is **Personal Cloud Storage**. Select one or more personal cloud accounts from the drop-down menu, then click **Done**.
+
+iCloud is supported only for macOS.
+
+- **Applications**: This field appears only when the **Channel** is **Application File Access**. Select up to 8 applications from the drop-down menu, then click **Done**. If you select **Application File Access** as the **Channel** for your rule, you must specify an application or an application tag for the policy rule.
+- **Application Tags**: This field appears only when the **Channel** is **Application File Access**. Select up to 8 application tags from the drop-down menu, then click **Done**. If you select **Application File Access** as the **Channel** for your rule, you must specify an application or an application tag for the policy rule.
+
+The Zscaler service enforces Application File Access rules when users open files that contain sensitive information. However, the service doesn't monitor activity the application takes after opening the file (e.g., sending, transferring, etc.). Zscaler recommends that you do not use an Application File Access rule with browsers or email clients, as the service can't distinguish some necessary destinations and blocks legitimate transactions.
+
+- **Destination Application**: This field appears only when the **Channel** is **Clipboard**. Select up to 8 destination applications from the drop-down menu, then click **Done**. This setting monitors for sensitive content pasted from users' clipboards into the specified applications. If you select **Any**, the Zscaler service applies the rule to all destination applications.
+- **Destination Application Tags**: This field appears only when the **Channel** is **Clipboard**. Select up to 8 destination application tags from the drop-down menu, then click **Done**. This setting monitors for sensitive content pasted from users' clipboards into the applications in the selected application tag. If you select **Any**, the Zscaler service applies the rule to all destination application tags.
+- **Description**: (Optional) Click **Add Description** and enter additional notes or information about the rule in the text field. You can adjust this field's size as needed, depending on your content length. The description cannot exceed 10,240 characters.
+- **Rule Label**: (Optional) Click **Add Rule Label** and select a [label](https://help.zscaler.com/zia/about-rule-labels) from the drop-down menu. You can also search for rule labels.
+- **Rule Order**: All parent rules are evaluated. If multiple rules match, the rule with the most restrictive action and highest rule order is applied. Exception rule evaluation stops at the first match, and an exception replaces a parent rule upon match. To modify the rule order:
+  1. Click **Edit**.
+  2. In the **Edit Rule Order** drawer that appears, enter the required rule order under **Current Rule**. You can review the existing rules shown in the drawer and modify your current rule order. You can also adjust the number of rules displayed per page and navigate through the next and previous pages.
+  3. Click **Apply**.
+- **Rule Status**:An enabled rule is actively enforced. A disabled rule is not actively enforced but does not lose its place in the rule order; the service skips it and moves to the next rule.
+- **Severity**: Select the severity of the violation from the drop-down menu (i.e., **High**, **Medium**, **Low**, or **Information**).
+
+See Image.
+
+(Optional) In the **DLP Incident Receiver** section:
+
+- **Zscaler Incident Receiver**: Select the applicable Zscaler Incident Receiver from the **Zscaler Incident Receiver**drop-down menu. You must configure your [Zscaler Incident Receivers](https://help.zscaler.com/zia/configuring-zscaler-incident-receiver) to complete this step.
+- **Cloud-to-Cloud Forwarding**: Select the applicable **Tenant** and **Cloud-to-Cloud Forwarding Configuration** from the drop-down menus. You must configure [Cloud-to-Cloud Forwarding](https://help.zscaler.com/zia/policies/data-loss-prevention/dlp-incident-receiver/cloud-cloud-incident-forwarding) to complete this step.
+
+(Optional) Configure an email notification for the rule. If you do not select an auditor and notification template, a notification is not sent for this rule.
+
+- **Email Auditor Type**: Select whether the auditor is from a **Hosted** database or **External**to your organization.
+  - Select the **Auditor**:
+    - **Email Auditor**: If the auditor is from a hosted database, select or search for the auditor.
+    - **Auditor Email Address**: If the auditor is external, enter the auditor’s email address.
+- **Email Notification Template**: Select a [notification template](https://help.zscaler.com/zia/configuring-dlp-notification-templates) from the drop-down menu.
+- Configure the end user notification (EUN) for the rule. The type of EUN messages that appear on the endpoint depends on the **Action** configured for the rule.
+  - **End User Notification**: Select **Show** to show an EUN message on endpoints when a user's activity triggers the Endpoint DLP policy rule, or select **Hide** if you don't want an EUN message to appear.
+  - **Notification Message**: Select **Default** to use the default EUN message configured for the channel, or select a custom EUN message from the drop-down menu. You can also search for custom messages or click the **Add** icon to add a new custom message.
+
+To learn about configuring custom messages for the **Allow**, **Block**, and **Protect** actions, see [Configuring EUNs for Endpoint DLP](https://help.zscaler.com/zia/configuring-euns-endpoint-dlp). To learn about configuring custom messages for the **Confirm** action, see [Configuring User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates).
+
+See image.
+
+For conditions with preconfigured values, a multi-select window with a search bar appears. You can select values by selecting the checkbox for individual items or by clicking **Select All**. After selecting the values, click outside the window to close it.
+
+To clear selected items, click the field to open the multi-select window, then use the **Remove** icon displayed for individual entries. To remove all selected values, click **Remove All**.
+
+See image.
+
+For conditions without preconfigured values, manually enter the value in the field, then click **Add**. To add multiple entries, enter each value and click **Add** or press `Enter`.
+
+You can also perform the following actions:
+
+- Remove items by clicking the **Delete** icon for individual entries or by using the **Remove All** option.
+- The entries are paginated, and you can select the number of items to display per page.
+- You can specify the page number to view, or use the **Next** and **Previous** icons to navigate through different pages.
+
+See image.
+
+In the **Who is accessing** section:
+
+- **Users**: You can specify how the Endpoint DLP rule applies to your [users](https://help.zscaler.com/zia/about-users). You can also search for users.
+- **Groups**:You can specify how the Endpoint DLP rule applies to your [groups](https://help.zscaler.com/zia/about-groups). You can also search for groups.
+- **Departments**:You can specify how the DLP rule applies to your [departments](https://help.zscaler.com/zia/about-departments). You can also search for departments.
+
+The DLP policy applies OR logic to the **Users**, **Groups**, and **Departments**fields when inspecting your organization’s traffic. In order for the DLP rule to trigger, the Zscaler service must detect at least one of the rule’s selected users, groups, or departments.
+
+- **User Risk Profile**: Select the user risk score levels to which the rule applies. Selecting no value ignores this criterion in the policy evaluation. You can also search for user risk profiles. Users are assigned a risk score based on their browsing activities. A range of risk scores is grouped as a risk score level. By default, the following user risk score levels are available:
+  - **Low**: Level with user risk scores ranging from 0 to 29
+  - **Medium**: Level with user risk scores ranging from 30 to 59
+  - **High**: Level with user risk scores ranging from 60 to 79
+  - **Critical**: Level with user risk scores ranging from 80 to 100
+
+In the **Where is it being accessed**section:
+
+- **Devices**: From the drop-down menu, select one or more devices that the rule applies to. To include all devices, select **Any**. You can also search for devices.
+- **Device Groups**: From the drop-down menu, select one or more device groups that the rule applies to. To include all device groups, select **Any**. You can also search for device groups.
+- **Device Trust Level**: Select the necessary device trust levels (**High Trust**, **Medium Trust**, **Low Trust**, or **Unknown**). The trust levels assigned to the devices are based on your [posture configurations](https://help.zscaler.com/zscaler-client-connector/adding-internet-saas-posture-profiles) in the Zscaler Admin Console. You can also search for device trust levels.
+
+In the **What is being accessed**section:
+
+- **Content Matching**: Choose **Select DLP Engines** to select up to 4 engines. You can also search for DLP engines. If you select **None**, then the Zscaler service doesn't use DLP engines to scan the content; instead, the service functions as a filter, only flagging content based on the criteria you specify.
+- **DLP Engines**: Select a DLP Engine from the drop-down menu.
+- **File Type**: From the drop-down menu, choose Zscaler-defined file types or [custom file types](https://help.zscaler.com/zia/configuring-custom-file-types) you have configured for the rule. The list of available file types changes based on whether you're using DLP engines for content inspection. You can create Endpoint DLP policy rules that apply only to content being sent via specific file types. Zscaler DLP engines can scan files of up to 100 MB. For an archived file, the size of individual files when decompressed can also be a maximum of 100 MB. You can also search for file types. The **File Type** option is supported only when using Microsoft Office applications or Adobe Reader on Windows endpoints.; Zscaler-defined file types are considered before custom file types, and custom file types inside archives are not detected.
+- **Minimum Data Size (KB)**: Enter the minimum size requirement that data must meet before the DLP rule applies, up to 500,000 KB. The default minimum data size, 0 KB, means there is no minimum data size requirement.
+
+[Image: Selecting values for fields with predefined values in an Endpoint DLP rule]
+
+[Image: Specifying a field value manually in an Endpoint DLP rule rule]
+
+[Image: List of criteria grouped into categories in an Endpoint DLP Rule]
+
+[Image: Selecting criteria and building a ruleset for matching traffic in an Endpoint DLP rule]
+
+[Image: Specifying details about an Endpoint DLP rule]
+
+[Image: Endpoint DLP rule Actions section]
+
+[Image: Enabling or disabling notification for an Endpoint DLP rule and selecting Notification message]
+
+[Image: Screenshot of an Endpoint Policy rule using predefined Zscaler DLP engines]
+
+1. Go to **Data Security** > **Endpoint DLP** > **Endpoint DLP Web**. The **Endpoint Data Loss Prevention** page appears.
+2. Find an existing rule in the list, then click the **Add Exception Rule**icon. The **Edit Rule** page appears.
+3. On the **Edit Rule** page, you can configure the following sections:
+  - Criteria
+  - Actions
+  - Details
+  - DLP Incident Receiver
+  - Notification
+4. Save and [activate the change.](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console)
+
+For example, if an endpoint policy exception rule using predefined Zscaler DLP engines is configured as shown in the following image, the Zscaler service encrypts all PDF files that:
+
+- Contain medical information
+- Are any size
+- Are being saved to removable storage devices by members of the HR Department
+
+See image.
+
+The Zscaler service doesn't send an email notification regarding the policy violation to an auditor or forward information to an incident receiver. End users receive the default notification configured for the Removable Storage channel.
+
+In the **Criteria**section, when you click **Add Criteria**, you see individual rule conditions (e.g., **Users**, **Groups**) under each category.
+
+See image.
+
+Some conditions contain preconfigured values (e.g., **File Type** and **DLP Engines**) and others require manual value specification (e.g., **Minimum Data Size (KB)**).
+
+- Criteria with Preconfigured Values
+- Criteria Requiring Manual Value Specification
+
+You can configure individual conditions within each of the following categories:
+
+- Who is accessing
+- Where is it being accessed
+- What is being accessed
+
+See image.
+
+To remove an individual condition from the rule, click the **Delete** icon. You can expand or collapse individual criteria tiles as needed.
+
+In the **Actions** section:
+
+- In the **Action** drop-down menu, select the action the Zscaler service must apply when messages trigger the rule:
+  - **Allow**: The service allows and logs the activity.
+  - **Block**: The service blocks and logs the activity. The **Block** action behaves slightly differently depending on the rule channel: **Removable Storage** and **Network Share**: If a user saves a file directly to a destination without a detectable source path (e.g., a user in Microsoft Word uses **Save As** to save the file), the Zscaler service doesn't block the operation, as that would lose the copy of the file being exfiltrated. Instead, the Zscaler service creates a placeholder file and notifies the user that the original file is located in one of the following **Lost & Found** locations:**Windows**: `/ProgramData/Zscaler/ZDP/User Files/<username>/Lost and Found/`; **macOS**: `/Library/Application Support/Zscaler/ZDP/User Files/<username>/Lost and Found/`; **Personal Cloud Storage**: If a user tries to save a file that triggers a policy with a **Block** action to a personal cloud storage service, the Zscaler service saves a placeholder file in one of the same **Lost & Found** locations listed above. In this case, however, the placeholder file ensures that the Zscaler service doesn't repeatedly block attempts by the personal cloud storage service to sync the original file.
+  - **Confirm**: The user can either justify the activity to continue, or cancel the activity altogether; in both cases, the Zscaler service logs the activity accordingly. Admins can choose to display a default template or a custom template. To learn more, see [Configuring User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates). The **Confirm** action is supported only for the **Removable Storage**, **Network Share**, **Printing**, and **Personal Cloud Storage** channels. If you select the **Confirm** action when the **Channel** is **Printing**, end users on macOS receive a prompt to justify the activity, but they can't cancel the action. Instead, the Zscaler service monitors and reports the activity.
+  - **Protect**: This option appears only when the **Channel** is **Removable Storage**. When this setting is enabled, the Zscaler service applies encryption only to affected files, not to the removable storage device itself. After it is encrypted, the file can only be decrypted by members of the same organization who are running Endpoint DLP on their device.
+
+- This functionality is designed to keep files that contain sensitive data within organizational boundaries, while allowing the use of removable storage devices. It is designed specifically for short-term file transfers and should not be used to encrypt files for long-term backup.
+- The encryption applied by the Zscaler service does not require additional key management because the encryption key is unique to each organization.
+- When a file that contains sensitive data is saved to a removable storage device, the Zscaler service saves only a separate encrypted (`.zenc`) file on the removable storage device. The Zscaler service does not alter the original file or file path.
+- Users who receive the encrypted file via a removable storage device must right-click the file and select **Decrypt** to use the Zscaler service to decrypt the file. The Zscaler service saves and automatically opens the decrypted file in the following directory:
+  - **Windows**: `/ProgramData/Zscaler/ZDP/Decrypted Files/<username>/`
+  - **macOS**: `/Library/Application Support/Zscaler/ZDP/Decrypted Files/<username>/`
+- If a file that contains sensitive data is saved to a removable storage device but does not have an original source path (i.e., the file is cut and pasted onto the removable storage device), then the Zscaler service saves the `.zenc` file to the removable storage device and saves a copy of the decrypted file in the following directory:
+  - **Windows**: `/ProgramData/Zscaler/ZDP/User Files/<username>/Lost and Found/`
+  - **macOS**: `/Library/Application Support/Zscaler/ZDP/User Files/<username>/Lost and Found/`
+
+See image.
+
+In the **Details**section, provide general information about the rule:
+
+- **Rule Name**: Enter a unique name for the DLP rule or use the default name.
+- **Channel**: This field is inherited from the parent rule and cannot be changed. Depending on the channel of the parent rule, you can update the following settings:
+  - **Printers**: This field appears only when the **Channel** is **Printing**. Select one or more printers from the drop-down menu, then click **Done**. You can also search for printers.
+  - **Printer Tag**: This field appears only when the **Channel** is **Printing**. Select one or more network printers from the drop-down menu, then click **Done**. You can also search for printer tags.
+  - **Removable Storage Devices**: This field appears only when the **Channel** is **Removable Storage**. Select one or more removable storage device tags from the drop-down menu, then click **Done**. You can also search for removable storage devices.
+  - **Removable Storage Device Tags**: This field appears only when the **Channel** is **Removable Storage**. Select one or more removable storage devices from the drop-down menu, then click **Done**. You can also search for removable storage device tags.
+  - **Network Shares**: This field appears only when the **Channel** is **Network Share**. Select one or more network shares from the drop-down menu, then click **Done**. You can also search for network shares.
+  - **Network Share Tags**: This field appears only when the **Channel** is **Network Share**. Select one or more network shares from the drop-down menu, then click **Done**. You can also search for network share tags.
+  - **Personal Clouds**: This field appears only when the **Channel** is **Personal Cloud Storage**. Select one or more personal cloud accounts from the drop-down menu, then click **Done**. iCloud is supported only for macOS.
+  - **Applications**: This field appears only when the **Channel** is **Application File Access**. Select up to 8 applications from the drop-down menu, then click **Done**. If you select **Application File Access** as the **Channel** for your rule, you must specify an application or an application tag for the policy rule.
+  - **Application Tags**: This field appears only when the **Channel** is **Application File Access**. Select up to 8 application tags from the drop-down menu, then click **Done**. If you select **Application File Access** as the **Channel** for your rule, you must specify an application or an application tag for the policy rule. The Zscaler service enforces Application File Access rules when users open files that contain sensitive information. However, the service doesn't monitor activity the application takes after opening the file (e.g., sending, transferring, etc.). Zscaler recommends that you do not use an Application File Access rule with browsers or email clients, as the service can't distinguish some necessary destinations and blocks legitimate transactions.
+  - **Destination Application**: This field appears only when the **Channel** is **Clipboard**. Select up to 8 destination applications from the drop-down menu, then click **Done**. This setting monitors for sensitive content pasted from users' clipboards into the specified applications. If you select **Any**, the Zscaler service applies the rule to all destination applications.
+  - **Destination Application Tags**: This field appears only when the **Channel** is **Clipboard**. Select up to 8 destination application tags from the drop-down menu, then click **Done**. This setting monitors for sensitive content pasted from users' clipboards into the applications in the selected application tag. If you select **Any**, the Zscaler service applies the rule to all destination application tags.
+- **Description**: (Optional) Click **Add Description** and enter additional notes or information about the rule in the text field. You can adjust this field's size as needed, depending on your content length. The description cannot exceed 10,240 characters.
+- **Rule Label**: (Optional) Click **Add Rule Label** and select a [label](https://help.zscaler.com/zia/about-rule-labels) from the drop-down menu. You can also search for rule labels.
+- **Rule Order**: All parent rules are evaluated. If multiple rules match, the rule with the most restrictive action and highest rule order is applied. Exception rule evaluation stops at the first match, and an exception replaces a parent rule upon match. To modify the rule order:
+  1. Click **Edit**.
+  2. In the **Edit Rule Order** drawer that appears, enter the required rule order under **Current Rule**. You can review the existing rules shown in the drawer and modify your current rule order. You can also adjust the number of rules displayed per page and navigate through the next and previous pages.
+  3. Click **Apply**.
+- **Rule Status**:An enabled rule is actively enforced. A disabled rule is not actively enforced but does not lose its place in the rule order; the service skips it and moves to the next rule.
+- **Severity**: Select the severity of the violation from the drop-down menu (i.e., **High**, **Medium**, **Low**, or **Information**).
+
+See Image.
+
+(Optional) In the **DLP Incident Receiver** section:
+
+- **Zscaler Incident Receiver**: Select the applicable Zscaler Incident Receiver from the **Zscaler Incident Receiver**drop-down menu. You must configure your [Zscaler Incident Receivers](https://help.zscaler.com/zia/configuring-zscaler-incident-receiver) to complete this step.
+- **Cloud-to-Cloud Forwarding**: Select the applicable **Tenant** and **Cloud-to-Cloud Forwarding Configuration** from the drop-down menus. You must configure [Cloud-to-Cloud Forwarding](https://help.zscaler.com/zia/policies/data-loss-prevention/dlp-incident-receiver/cloud-cloud-incident-forwarding) to complete this step.
+
+(Optional) Configure an email notification for the rule. If you do not select an auditor and notification template, a notification is not sent for this rule.
+
+- **Email Auditor Type**: Select whether the auditor is from a **Hosted** database or **External**to your organization.
+  - Select the **Auditor**:
+    - **Email Auditor**: If the auditor is from a hosted database, select or search for the auditor.
+    - **Auditor Email Address**: If the auditor is external, enter the auditor’s email address.
+- **Email Notification Template**: Select a [notification template](https://help.zscaler.com/zia/configuring-dlp-notification-templates) from the drop-down menu.
+- Configure the end user notification (EUN) for the rule. The type of EUN messages that appear on the endpoint depends on the **Action** configured for the rule.
+  - **End User Notification**: Select **Show** to show an EUN message on endpoints when a user's activity triggers the Endpoint DLP policy rule, or select **Hide** if you don't want an EUN message to appear.
+  - **Notification Message**: Select **Default** to use the default EUN message configured for the channel, or select a custom EUN message from the drop-down menu. You can also search for custom messages or click the **Add** icon to add a new custom message.
+
+To learn about configuring custom messages for the **Allow**, **Block**, and **Protect** actions, see [Configuring EUNs for Endpoint DLP](https://help.zscaler.com/zia/configuring-euns-endpoint-dlp). To learn about configuring custom messages for the **Confirm** action, see [Configuring User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates).
+
+See image.
+
+For conditions with preconfigured values, a multi-select window with a search bar appears. You can select values by selecting the checkbox for individual items or by clicking **Select All**. After selecting the values, click outside the window to close it.
+
+To clear selected items, click the field to open the multi-select window, then use the **Remove** icon displayed for individual entries. To remove all selected values, click **Remove All**.
+
+See image.
+
+For conditions without preconfigured values, manually enter the value in the field, then click **Add**. To add multiple entries, enter each value and click **Add** or press `Enter`.
+
+You can also perform the following actions:
+
+- Remove items by clicking the **Delete** icon for individual entries or by using the **Remove All** option.
+- The entries are paginated, and you can select the number of items to display per page.
+- You can specify the page number to view, or use the **Next** and **Previous** icons to navigate through different pages.
+
+See image.
+
+In the **Who is accessing** section:
+
+- **Users**: You can specify how the Endpoint DLP rule applies to your [users](https://help.zscaler.com/zia/about-users). You can also search for users.
+- **Groups**:You can specify how the Endpoint DLP rule applies to your [groups](https://help.zscaler.com/zia/about-groups). You can also search for groups.
+- **Departments**:You can specify how the DLP rule applies to your [departments](https://help.zscaler.com/zia/about-departments). You can also search for departments.
+
+The DLP policy applies OR logic to the **Users**, **Groups**, and **Departments**fields when inspecting your organization’s traffic. In order for the DLP rule to trigger, the Zscaler service must detect at least one of the rule’s selected users, groups, or departments.
+
+- **User Risk Profile**: Select the user risk score levels to which the rule applies. Selecting no value ignores this criterion in the policy evaluation. You can also search for user risk profiles. Users are assigned a risk score based on their browsing activities. A range of risk scores is grouped as a risk score level. By default, the following user risk score levels are available:
+  - **Low**: Level with user risk scores ranging from 0 to 29
+  - **Medium**: Level with user risk scores ranging from 30 to 59
+  - **High**: Level with user risk scores ranging from 60 to 79
+  - **Critical**: Level with user risk scores ranging from 80 to 100
+
+In the **Where is it being accessed**section:
+
+- **Devices**: From the drop-down menu, select one or more devices that the rule applies to. To include all devices, select **Any**. You can also search for devices.
+- **Device Groups**: From the drop-down menu, select one or more device groups that the rule applies to. To include all device groups, select **Any**. You can also search for device groups.
+- **Device Trust Level**: Select the necessary device trust levels (**High Trust**, **Medium Trust**, **Low Trust**, or **Unknown**). The trust levels assigned to the devices are based on your [posture configurations](https://help.zscaler.com/zscaler-client-connector/adding-internet-saas-posture-profiles) in the Zscaler Admin Console. You can also search for device trust levels.
+
+In the **What is being accessed**section:
+
+- **Content Matching**: Choose **Select DLP Engines** to select up to 4 engines. You can also search for DLP engines. If you select **None**, then the Zscaler service doesn't use DLP engines to scan the content; instead, the service functions as a filter, only flagging content based on the criteria you specify.
+- **DLP Engines**: Select a DLP Engine from the drop-down menu.
+- **File Type**: From the drop-down menu, choose Zscaler-defined file types or [custom file types](https://help.zscaler.com/zia/configuring-custom-file-types) you have configured for the rule. The list of available file types changes based on whether you're using DLP engines for content inspection. You can create Endpoint DLP policy rules that apply only to content being sent via specific file types. Zscaler DLP engines can scan files of up to 100 MB. For an archived file, the size of individual files when decompressed can also be a maximum of 100 MB. You can also search for file types. The **File Type** option is supported only when using Microsoft Office applications or Adobe Reader on Windows endpoints.; Zscaler-defined file types are considered before custom file types, and custom file types inside archives are not detected.
+- **Minimum Data Size (KB)**: Enter the minimum size requirement that data must meet before the DLP rule applies, up to 500,000 KB. The default minimum data size, 0 KB, means there is no minimum data size requirement.
+
+[Image: Selecting values for fields with predefined values in an Endpoint DLP rule]
+
+[Image: Specifying a field value manually in an Endpoint DLP rule rule]
+
+[Image: List of criteria grouped into categories in an Endpoint DLP Rule]
+
+[Image: Selecting criteria and building a ruleset for matching traffic in an Endpoint DLP rule]
+
+[Image: Specifying details about an Endpoint DLP rule]
+
+[Image: Endpoint DLP rule Actions section]
+
+[Image: Enabling or disabling notification for an Endpoint DLP rule and selecting Notification message]
+
+[Image: Screenshot of an Endpoint Policy exception rule using predefined Zscaler DLP engines]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/configuring-euns-cloud-app-control","lastmod":"2026-09-15T12:36Z","nid":"1486501"} -->
+## Configuring EUNs for Cloud App Control
+
+- Source: https://help.zscaler.com/zia/configuring-euns-cloud-app-control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Configuring EUNs for Cloud App Control
+- Last modified: 2026-09-15T12:36Z
+- Summary: How to customize notification messages for Zscaler Client Connector-based EUNs triggered by Cloud App Control policy in the Zscaler Admin Console.
+
+You can customize the Zscaler Client Connector-based notifications displayed to end users when a [Cloud App Control policy](https://help.zscaler.com/zia/about-cloud-app-control) is triggered by their activity. For example, if your policy blocks users from interacting with or uploading files to AI and ML applications, you can display a notification to users explaining the policy violation when the block occurs. The end user notifications (EUN) are supported only for Block rules under specific conditions where application access is allowed, but certain interactions with the application are blocked (for example, viewing a social networking site is allowed, but posting content is blocked).
+
+These EUNs are triggered by Zscaler service based on your policy configuration and are delivered by Zscaler Client Connector installed on users' endpoints. The Zscaler service provides a default notification for the Cloud App Control policy. You can also create custom messages and associate distinct notifications with individual Cloud App Control rules based on context. To learn more, see [About Zscaler Client Connector-Based End User Notifications](https://help.zscaler.com/zia/about-zscaler-client-connector-based-end-user-notifications).
+
+To create a custom notification message:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
+2. Select the **Client Connector** tab.
+3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
+4. In the **Add Custom Message** drawer: See image.
+  1. Under **General**:
+    - **Name**: Enter a unique name for the custom message.
+    - **Channel**: Select **Cloud Application**.
+  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. A preconfigured message appears for the **Block** policy action in the selected language. In the **Block** field, you can customize the notification message that appears when an end user's activity triggers a Cloud App Control rule and the service blocks the activity. The EUN is supported only for Block rules of the Cloud App Control policy under specific conditions. To learn more, see [Adding Rules to the Cloud App Control Policy](https://help.zscaler.com/zia/adding-rules-cloud-app-control-policy). You can embed links in the message content by using the following format: `__url[Link text | example.com]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When the preconfigured message is modified, a **Reset All** option that allows you to restore the original message appears.
+  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
+    - **Destination**: Include the destination IP address or domain name that triggered the rule.
+    - **Rule Name**: Include the name of the triggered rule.
+    - **App Activity**: Include the user activity performed in the cloud application that triggered the rule.
+    - **URL**: Include the URL that triggered the rule.
+    - **App Category**: Include the cloud application's category that triggered the rule.
+  4. Under **Preview**, you can view your configured notification message. You can view the full notification by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+You can edit custom notification messages, but the **Channel** field cannot be modified.
+
+After customizing the notification message, you must enable the EUN for a [Cloud App Control rule](https://help.zscaler.com/zia/adding-rules-cloud-app-control-policy) and associate the appropriate notification message. To learn more, see the [Step-by-Step Configuration Guide for Zscaler Client Connector-Based EUNs](https://help.zscaler.com/zia/step-step-configuration-guide-zscaler-client-connector-based-euns).
+
+[Image: Custom Zscaler Client Connector-based EUN for Cloud Application]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/configuring-euns-dns-control","lastmod":"2026-09-15T12:38Z","nid":"1532833"} -->
+## Configuring EUNs for DNS Control
+
+- Source: https://help.zscaler.com/zia/configuring-euns-dns-control
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > End User Notifications (EUNs) > Zscaler Client Connector EUNs > Configuring EUNs for DNS Control
+- Last modified: 2026-09-15T12:38Z
+- Summary: How to customize notification messages for Zscaler Client Connector-based EUNs triggered by the DNS Control policy in the Zscaler Admin Console.
+
+When network traffic from your users' devices is blocked by the [DNS Control policy](https://help.zscaler.com/zia/configuring-dns-control-policy) or a DNS redirect is performed, the Zscaler service can notify users of the policy action through Zscaler Client Connector installed on users' endpoints. The Zscaler service provides a default notification message that can be readily associated with policy rules. Additionally, you can create custom messages and associate distinct notification messages with individual DNS Control rules, depending on your requirements. To learn more, see [About Zscaler Client Connector-Based End User Notifications](https://help.zscaler.com/zia/about-zscaler-client-connector-based-end-user-notifications).
+
+- This feature configuration requires Advanced DNS which is provided by the Advanced Firewall.
+- The EUN is supported on Windows devices running Zscaler Client Connector version 4.8 or later over Z-Tunnel 2.0. You must also have configured the required settings in Zscaler Client Connector in the Zscaler Admin Console to display these EUNs for DNS Control. To learn more, see [Configuring Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles).
+
+To add a custom notification message:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **End User Notifications**.
+2. Select the **Client Connector** tab.
+3. Click **Add Custom Message**. The **Add Custom Message** drawer appears.
+4. In the **Add Custom Message** drawer: See image.
+  1. Under **General**:
+    - **Name**: Enter a unique name for the custom message.
+    - **Channel**: Select **DNS**.
+  2. Under **Message**, select the language in which you want to customize the notification message from the drop-down menu. Preconfigured messages appear for supported policy actions in the selected language. You can customize this message for each policy action as needed: You can embed links in the message content by using the following format: `__url[``Link text``|``example.com``]` (note the double underscore at the beginning). For example, `__url[Learn more | https://acme.com/policy]`. You can also introduce line breaks in the message content by using the `//n` character. When you modify one or more preconfigured messages, a **Reset All** option appears. Clicking this option restores the original messages for all available actions.
+    - **Block**: Customize the notification message that appears when the service blocks the user activity. The **Block** message applies to both **Block** and **Block with Response Code** actions of the DNS Control policy.
+    - **Redirect Response**: Customize the notification message that appears when a DNS redirect is performed.
+  3. Under **Additional Information**, select the matched rule details that you want to display in the notification:
+    - **Request Category**: The URL category of the DNS request.
+    - **Response Category**: The URL category of the DNS response.
+    - **Resolved IP**: The IP address to which the DNS request was resolved.
+    - **DNS Tunnel**: DNS tunnels and network applications identified in the DNS traffic.
+    - **Requested Domain**: The domain name for which DNS resolution was requested.
+    - **Server IP**: The DNS server IP address.
+    - **Protocol**: The protocol used by the DNS request.
+    - **Resolved IP-Based Country**: The country where the destination server is located.
+  4. Under **Preview**, you can view your configured notification messages by clicking the respective message tabs. You can view the full message by clicking **Show more**. The notification preview also includes the customization made under [Settings](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns), which are general settings applicable to all Zscaler Client Connector-based EUNs.
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+You can edit custom notification messages, but the **Channel** field cannot be modified.
+
+After customizing the notification message, you must enable the EUN for a [DNS Control rule](https://help.zscaler.com/zia/configuring-dns-control-policy) and associate an appropriate notification message. To learn more, see the [Step-by-Step Configuration Guide for Zscaler Client Connector-Based EUNs](https://help.zscaler.com/zia/step-step-configuration-guide-zscaler-client-connector-based-euns).
+
+[Image: Add custom message for DNS channel of Zscaler Client Connector EUN]
+<!-- /ZS-ARTICLE -->
 
 ---
 
@@ -249,18 +698,18 @@ After customizing the notification message, you must enable the EUN for an [IPS 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-extranet","lastmod":"2026-10-01T07:41Z","nid":"1508701"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-extranet","lastmod":"2026-12-03T14:39Z","nid":"1508701"} -->
 ## Configuring an Extranet
 
 - Source: https://help.zscaler.com/zia/configuring-extranet
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Extranet > Configuring an Extranet
-- Last modified: 2026-10-01T07:41Z
+- Last modified: 2026-12-03T14:39Z
 - Summary: How to configure an extranet in the Zscaler Admin Console.
 
 [Extranet resources](https://help.zscaler.com/zia/about-extranet) are created in the Zscaler Admin Console and assigned to locations to give organizations and their partners access to each other's applications. To learn more, see [Understanding Extranet Application Support](https://help.zscaler.com/zia/understanding-extranet-application-support).
 
-To configure an extranet in the Zscaler Admin Console:
+To configure an extranet:
 
 - 1. Create an extranet.
 - 2. Configure VPN credentials.
@@ -272,21 +721,27 @@ After you have configured extranet resources and locations in the Zscaler Admin 
 
 Extranet Application Support does not support NULL encryption for IPSec IKE Phase 2 configuration. Zscaler recommends using the AES-GCM-based encryption algorithm instead.
 
-1. Go to **[variable:private-access]]**>**B2B Exchange**>**Extranet**.
-2. Click **Add Extranet**.
-3. In the **Add Extranet**window: See image.
-  - **Name**: Enter a name for the extranet.
-  - **Description**: (Optional) Enter a description for the extranet.
-  - Add a **Traffic Selector**.You can add more than one:
-    - **Default**: Enable this to designate a traffic selector as the default. You must select a default traffic selector.
-    - **Name**: Enter a name for the traffic selector.
-    - **IP Address Start**: Enter the starting address of the range for the traffic selector.
-    - **IP Address End**: Enter the ending address of the range for the traffic selector. The value must be greater than the starting address. The range of the traffic selector must include a minimum of 20 IP addresses.
-  - Add a **DNS Server**. You can add more than one:
-    - **Default**: Enable this to designate a DNS server as the default. You must select a default DNS server.
-    - **Name**: Enter a name for the DNS Server.
-    - **DNS Server 1**: Enter the IP address of the DNS server 1.
-    - **DNS Server 2**: Enter the IP address of the DNS server 2.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access**>**B2B Exchange**>**Extranet**.
+2. Click **Add Extranet**. The Add Extranet page appears.
+3. On the **Add Extranet page**:
+  1. **Name**: Enter a name for the extranet.
+  2. **Description**: (Optional) Enter a description for the extranet.
+  3. Add a traffic selector: You can add multiple traffic selectors, but only one can be selected as the default.
+    1. In the **Traffic Selector**section, click **Add**. See image. The **Add Traffic Selector**drawer appears.
+    2. In the **Add Traffic Selector**drawer: See image.
+      1. **Default**: Select the checkbox to designate a traffic selector as the default. You must select a default traffic selector.
+      2. **Name**: Enter a name for the traffic selector.
+      3. **IP Address Start**: Enter the starting address of the range for the traffic selector.
+      4. **IP Address End**: Enter the ending address of the range for the traffic selector. The value must be greater than the starting address. The range of the traffic selector must include a minimum of 20 IP addresses.
+    3. Click **Save**.
+  4. Add a DNS server: You can add multiple DNS servers, but only one can be selected as the default.
+    1. In the **DNS Server**section, click **Add**. See image. The **Add DNS Server**drawer appears.
+    2. In the **Add DNS Server**drawer: See image.
+      1. **Default:**Select the checkbox to designate a DNS server as the default. You must select a default DNS server.
+      2. **Name:**Enter a name for the DNS server.
+      3. **DNS Server 1:**Enter the IP address of the DNS server 1.
+      4. **DNS Server 2:**Enter the IP address of the DNS server 2.
+    3. Click **Save**.
 4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
 Extranet locations must have a VPN credential assigned to them. If you do not already have any VPN credentials created, see [Adding VPN Credentials](https://help.zscaler.com/zia/adding-vpn-credentials).
@@ -299,7 +754,7 @@ To assign an extranet to a location:
 2. [Add a new location](https://help.zscaler.com/zia/configuring-locations) or edit an existing one.
 3. For **Location Type**, select **Extranet**from the drop-down menu. The **Extranet**section appears.
 4. In the **Extranet**section, select the **Extranet Resource** that you would like to use for the location. See image.
-5. Select a **Traffic Selector**and **DNS Server**from the drop-down menu, or use the defaults.
+5. Select a **Traffic Selector**and **DNS Server**from the drop-down menus, or use the defaults.
 6. In the **Addressing**section: See image.
   - **Static IP Addresses and GRE Tunnels**: Choose the IP addresses of your local gateway. Do not choose a shared public IP address for a specific tenant’s location. The static IP addresses that appear in the drop-down menu are provisioned for your organization. To learn more, see [Self-Provisioning of Static IP Addresses](https://help.zscaler.com/zia/self-provisioning-static-ip-addresses). If you want Zscaler to provision your static IP addresses, submit them to Zscaler Support to be properly added to the menu. If the Zscaler Client Connector traffic does not match any of the IP addresses listed here, the location is tagged as "Road Warrior" in the logs.
   - **VPN Credentials**: Select the appropriate VPN credentialfor the extranet you are using.
@@ -308,27 +763,27 @@ To assign an extranet to a location:
   - **Enable IPS Control**: Because firewall control is enabled, select to enable the service's [IPS Control](https://help.zscaler.com/zia/about-ips-control).
 8. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console). After a location is assigned to an extranet, it is automatically added to a dynamic location group for the assigned extranet resource. The Zscaler service creates one if a dynamic location group for the extranet does not already exist.
 
-[Image: The Add Extranet window showing the Traffic Selector and DNS Server sections]
+[Image: The Traffic Selector section showing the Add option]
 
-[Image: The Extranet section for an extranet location]
+[Image: The DNS Server section showing the Add option]
 
-[Image: The Addressing Section for an extranet location showing Static IP Addresses & GRE Tunnels and VPN Credentials]
+[Image: Options available in the Add Traffic Selector drawer]
 
-[Image: The Gateway Options section with Enforce Firewall Control and Enable IPS Control for an extranet location]
+[Image: Options available in the Add DNS Server drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-file-type-control-policy","lastmod":"2026-09-24T10:45Z","nid":"1398726"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-file-type-control-policy","lastmod":"2026-11-03T13:03Z","nid":"1398726"} -->
 ## Configuring the File Type Control Policy
 
 - Source: https://help.zscaler.com/zia/configuring-file-type-control-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > File Type Control > Configuring the File Type Control Policy
-- Last modified: 2026-09-24T10:45Z
+- Last modified: 2026-11-03T13:03Z
 - Summary: How to configure the Zscaler File Type Control policy by adding rules to restrict the upload and download of various types of files.
 
-[Watch a video about File Type Control.](https://fast.wistia.net/embed/iframe/dy3uxxv8k2)
+[Watch a video about File Type Control including configuring a File Type Control rule.](https://fast.wistia.net/embed/iframe/dy3uxxv8k2)
 
 File Type Control policies enable you to create rules to restrict the upload and download of various types of files. You can capture and store traffic blocked through this policy as PCAP files. To learn more, see [About Traffic Capture Settings](https://help.zscaler.com/zia/about-traffic-capture-settings). You can also use the [recommended File Type Control policy](https://help.zscaler.com/zia/recommended-file-type-control-policy) for guidance when configuring File Type Control policies.
 
@@ -348,46 +803,45 @@ To configure the File Type Control policy:
   - Criteria
   - Actions
   - Details
+  - Rule Expiration
 4. Save and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
-Click **Add Criteria**to view the drop-down menu and see the rule condition categories in gray (e.g., **Who**, **Where**,& **When**) and the individual rule conditions (e.g., **Users**) under each category.
+In the Criteria section, when you click**Add Criteria**, you see the rule condition categories in gray (e.g., Who) and the individual rule conditions (e.g., Users) under each category.
 
 See image.
 
+After you click on the various conditions, you notice that some conditions contain preconfigured values (e.g., File Types) and others require manual value specification (e.g., Minimum File Size (KB)).
+
+- Criteria with Preconfigured Values
+- Criteria Requiring Manual Value Specification
+
 Refer to the following condition categories for details on configuring their individual conditions:
 
-- **What**:
-  - **File Types**:(Required) Select file types to which you want to apply the rule. You can also select **Undetectable File** under **Other** to apply the rule to unknown file types. For unknown file types, the service checks for the file type in the file header using true file type detection. If the file is still unknown, the service performs MIME type checks and tags as an unknown file type for any that fall outside of well-defined MIME types for common apps. You can select any number of file types and also search for file types. You can also select [custom file types](https://help.zscaler.com/zia/configuring-custom-file-types) you have previously configured. Zscaler-defined file types are considered before custom file types and custom file types inside archives are not detected.
-  - **Protocols**: Select the protocols to which the rule applies.
-    - **FTP over HTTP**: Files from FTP over HTTP websites. (Requires Firewall subscription.)
-    - **HTTP**: Files from HTTP websites.
-    - **HTTPS**: Files from HTTP websites encrypted by TLS/SSL.**Native FTP**: Files from native FTP servers. (Requires Firewall subscription.)
-  - **Minimum/Maximum File Size**: Enter a number value between 0 and 409,600 (KB) to apply a minimum and a maximum file size limit. Entering no value ignores the criteria in the policy evaluation.
-- **Active Content, Unscannable File, Password-Protected File**:
-  - **Active Content**: Enable the toggle button to apply the rule to files with active content. This criterion is applicable only to Microsoft Word, Microsoft Excel, Microsoft PowerPoint, and PDF file formats. The**File Types** field must be set to one of the supported file formats in order to configure this criterion.
-  - **Unscannable Files**: Enable the toggle button to apply the rule only to files that the Zscaler service is unable to scan. This might occur if the file is in an unrecognized file format, excessive size, corrupted, or recursively compressed. After enabling the **Unscannable Files** option, the corresponding file type policy only applies to those files that Zscaler is unable to scan. The policy is not applied to any other file types.
-  - **Password-Protected File**: Enable the toggle button to apply the rule only to files with password protection. When enabled, only the file types that are password-protected are available. This criterion is applicable only to 7-Zip, RAR, Zip, Zipx, Password-Protected Microsoft Office Documents, Password-Protected/Encrypted Files, and PDF file types. If the toggle is not enabled, any files that are in the drop-down menu are not explicitly password-protected or encrypted.
-- **Who**:
-  - **Users**:Select **Select All**to apply the rule to all users, or select the checkbox next to the user you want to add. To remove a user, re-select the user, or to remove all users, select **Remove All**.
-  - **Groups**:Select **Select All**to apply the rule to all groups, or select the checkbox next to the group you want to add. To remove a group, re-select the user, or to remove all groups, select **Remove All**.
-  - **Departments**:Select**Select All** to apply the rule to all departments, or select the checkbox next to a department. Any rule that applies to unauthenticated traffic must apply to all **Groups**and **Departments**. So, if you have chosen to apply this rule to unauthenticated traffic for either **Users** or **Departments**, select **Any**from the drop-down menus for **Groups** and **Departments**.
-- **Where**:
-  - **URL Categories**: Select the [URL categories](https://help.zscaler.com/zia/about-url-categories) to which you want to apply the rule. The service applies the rule when users upload to or download files from sites in the selected categories. Select **Any**to apply the rule to all categories, or select any number of categories. You can also search for URL categories, or add a [custom category](https://help.zscaler.com/zia/configuring-custom-url-categories). You can also select [custom TLD categories](https://help.zscaler.com/zia/about-tld-categories) from this field.
-  - **Cloud Applications**: Select any number of [cloud applications or cloud application classes](https://help.zscaler.com/zia/about-cloud-app-control). Selecting no value ignores the criterion in the policy evaluation.
-- **Location**:
-  - **Locations**:Select **Any** to apply the rule to all [locations](https://help.zscaler.com/zia/about-locations), or select up to 32 locations. Contact Zscaler Support to increase the limit of **Users**, **Groups**, **Departments**, or **Locations**.
-  - **Location Groups**: Select **Any** to apply the rule to all [location groups](https://help.zscaler.com/zia/about-location-groups), or select up to 32 location groups. You can also search for a location group.
-- **Devices**:
-  - **Devices**: Select the [devices](https://help.zscaler.com/zia/about-devices) for which you want to apply the rule. You can also search for a device. Selecting no value ignores the criterion in the policy evaluation.
-  - **Device Groups**: Select the [device groups](https://help.zscaler.com/zia/about-device-groups) for which you want to apply the rule. For Zscaler Client Connector traffic, select the appropriate group based on the device platform. Select **Cloud Browser Isolation** or **No Client Connector** to apply the rule to isolation traffic or to traffic that is not tunneled through Zscaler Client Connector, respectively. You can also search for a device group. Selecting no value ignores the criterion in the policy evaluation. The **Cloud Browser Isolation** group is available only if Zero Trust Browser (formerly Isolation) is enabled for your organization.
-- **When**:
-  - **Time**: Select **Always** to apply this rule to all [time intervals](https://help.zscaler.com/zia/defining-time-intervals), or select up to two time intervals.
-- **Risk**:
-  - **Device Trust Level**: Select the device trust level values (**High Trust**, **Medium Trust**, **Low Trust**, or **Unknown**) to which the rule applies. While the **High Trust**, **Medium Trust**, or **Low Trust** evaluation is applicable only to Zscaler Client Connector traffic, **Unknown** evaluation applies to all traffic. Selecting no value ignores the criterion in the policy evaluation. The trust levels assigned to the devices are based on your [posture configurations](https://help.zscaler.com/zscaler-client-connector/adding-internet-saas-posture-profiles) in the Zscaler Admin Console.
+- What
+- Who
+- Where
+- Location
+- Devices
+- When
+- Risk
 
 See image.
 
 To remove an individual condition from the rule, click the **Delete** icon. You can expand or collapse individual criteria tiles as needed.
+
+For conditions with preconfigured values, a multi-select window with a search bar appears. You can select values by selecting the checkbox for individual items or by clicking Select All. After selecting the values, click outside the window to close it.
+
+To clear selected items, click the field to open the multi-select window, then use the Remove icon displayed for individual entries. To remove all selected values, click Remove All.
+
+See image.
+
+[Image: Select preconfigured values]
+
+For conditions without preconfigured values, manually enter the value in the field.
+
+See image.
+
+[Image: Enter manual values]
 
 In the **Actions** section, select the action to apply when the rule conditions are met:
 
@@ -396,6 +850,39 @@ In the **Actions** section, select the action to apply when the rule conditions 
 - **Browser Notification Template**: (Optional) Select a browser-based EUN message from the drop-down menu to display the message in the browser when the user activity triggers the File Type Control Policy rule. This field appears when the application access is set to either **Caution** or **Block**.
 
 See image.
+
+**File Types**:(Required) Select file types to which you want to apply the rule. You can also select **Undetectable File** under **Other** to apply the rule to unknown file types. For unknown file types, the service checks for the file type in the file header using true file type detection. If the file is still unknown, the service performs MIME type checks and tags as an unknown file type for any that fall outside of well-defined MIME types for common apps. You can select any number of file types and also search for file types. You can also select [custom file types](https://help.zscaler.com/zia/configuring-custom-file-types) you have previously configured.
+
+- Zscaler-defined file types are considered before custom file types and custom file types inside archives are not detected.
+- **Protocols**: Select the protocols to which the rule applies.
+  - **FTP over HTTP**: Files from FTP over HTTP websites. (Requires Firewall subscription.)
+  - **HTTP**: Files from HTTP websites.
+  - **HTTPS**: Files from HTTP websites encrypted by TLS/SSL.**Native FTP**: Files from native FTP servers. (Requires Firewall subscription.)
+- **Minimum/Maximum File Size**: Enter a number value between 0 and 409,600 (KB) to apply a minimum and a maximum file size limit. Entering no value ignores the criteria in the policy evaluation.
+- **Active Content, Unscannable File, Password-Protected File**:
+  - **Active Content**: Enable the toggle button to apply the rule to files with active content. This criterion is applicable only to Microsoft Word, Microsoft Excel, Microsoft PowerPoint, and PDF file formats. The**File Types** field must be set to one of the supported file formats in order to configure this criterion.
+  - **Unscannable Files**: Enable the toggle button to apply the rule only to files that the Zscaler service is unable to scan. This might occur if the file is in an unrecognized file format, excessive size, corrupted, or recursively compressed. After enabling the **Unscannable Files** option, the corresponding file type policy only applies to those files that Zscaler is unable to scan. The policy is not applied to any other file types.
+  - **Password-Protected File**: Enable the toggle button to apply the rule only to files with password protection. When enabled, only the file types that are password-protected are available. This criterion is applicable only to 7-Zip, RAR, Zip, Zipx, Password-Protected Microsoft Office Documents, Password-Protected/Encrypted Files, and PDF file types. If the toggle is not enabled, any files that are in the drop-down menu are not explicitly password-protected or encrypted.
+
+- **Users**:Select **Select All**to apply the rule to all users, or select the checkbox next to the user you want to add. To remove a user, re-select the user, or to remove all users, select **Remove All**.
+- **Groups**:Select **Select All**to apply the rule to all groups, or select the checkbox next to the group you want to add. To remove a group, re-select the user, or to remove all groups, select **Remove All**.
+- **Departments**:Select**Select All** to apply the rule to all departments, or select the checkbox next to a department. Any rule that applies to unauthenticated traffic must apply to all **Groups**and **Departments**. So, if you have chosen to apply this rule to unauthenticated traffic for either **Users** or **Departments**, select **Any**from the drop-down menus for **Groups** and **Departments**.
+
+- **URL Categories**: Select the [URL categories](https://help.zscaler.com/zia/about-url-categories) to which you want to apply the rule. The service applies the rule when users upload to or download files from sites in the selected categories. Select **Any**to apply the rule to all categories, or select any number of categories. You can also search for URL categories, or add a [custom category](https://help.zscaler.com/zia/configuring-custom-url-categories). You can also select [custom TLD categories](https://help.zscaler.com/zia/about-tld-categories) from this field.
+- **Cloud Applications**: Select any number of [cloud applications or cloud application classes](https://help.zscaler.com/zia/about-cloud-app-control). Selecting no value ignores the criterion in the policy evaluation.
+- **ZPA Application Segment**: Select a [ZPA application segment](https://help.zscaler.com/zpa/about-applications).
+
+- **Location Groups**: Select **Any** to apply the rule to all [location groups](https://help.zscaler.com/zia/about-location-groups), or select up to 32 location groups. You can also search for a location group.
+- **Locations**:Select **Any** to apply the rule to all [locations](https://help.zscaler.com/zia/about-locations), or select up to 32 locations. Contact Zscaler Support to increase the limit of **Users**, **Groups**, **Departments**, or **Locations**.
+
+- **Device Groups**: Select the [device groups](https://help.zscaler.com/zia/about-device-groups) for which you want to apply the rule. For Zscaler Client Connector traffic, select the appropriate group based on the device platform. Select **Cloud Browser Isolation** or **No Client Connector** to apply the rule to isolation traffic or to traffic that is not tunneled through Zscaler Client Connector, respectively. You can also search for a device group. Selecting no value ignores the criterion in the policy evaluation. The **Cloud Browser Isolation** group is available only if Zero Trust Browser (formerly Isolation) is enabled for your organization.
+- **Devices**: Select the [devices](https://help.zscaler.com/zia/about-devices) for which you want to apply the rule. You can also search for a device. Selecting no value ignores the criterion in the policy evaluation.
+
+**Time**: Select **Always** to apply this rule to all [time intervals](https://help.zscaler.com/zia/defining-time-intervals), or select up to two time intervals.
+
+**Device Trust Level**: Select the device trust level values (**High Trust**, **Medium Trust**, **Low Trust**, or **Unknown**) to which the rule applies. While the **High Trust**, **Medium Trust**, or **Low Trust** evaluation is applicable only to Zscaler Client Connector traffic, **Unknown** evaluation applies to all traffic. Selecting no value ignores the criterion in the policy evaluation.
+
+The trust levels assigned to the devices are based on your [posture configurations](https://help.zscaler.com/zscaler-client-connector/adding-internet-saas-posture-profiles) in the Zscaler Admin Console.
 
 In the **Details** section, provide general information about the rule:
 
@@ -406,14 +893,20 @@ In the **Details** section, provide general information about the rule:
   1. Click **Edit**.
   2. In the **Edit Rule Order** drawer that appears, enter the required rule order under **Current Rule**. You can review the existing rules shown in the drawer and modify your current rule order. You can also adjust the number of rules displayed per page and navigate through the next and previous pages.
   3. Click **Apply**.
-- **Rule Expiration**: (Optional) **Enable**to set a date and time to automatically stop enforcing this rule when the expiration is reached. The rule retains its place in the rule order but is not evaluated after it expires.
+- **Admin Rank**: The assigned [admin rank](https://help.zscaler.com/zia/about-admin-rank) for the rule. This is visible only if admin ranking is enabled in the [Advanced Settings](https://help.zscaler.com/zia/about-advanced-settings#admin-ranking). By default, the admin ranking is disabled. To use this feature, you must enable Admin Rank in Policies > Common Configuration > Advanced > Advanced Settings. To learn more, see [Configuring Advanced Settings](https://help.zscaler.com/zia/configuring-advanced-settings).
 - **Rule Status**:By default, the status is **Disabled**. You need to enable the rule to activate and enforce it on your traffic. Disabled rules can have a rule order assigned. During evaluation, the service skips the disabled rules and moves to the successive ones.
+
+See image.
+
+**Rule Expiration**: (Optional) **Enable**to set a date and time to automatically stop enforcing this rule when the expiration is reached. The rule retains its place in the rule order but is not evaluated after it expires.
 
 See image.
 
 [Image: Configure Actions for File Type Control Policy Rules]
 
 [Image: Configure Details for File Type Control Policy]
+
+[Image: Enable Rule Expiration]
 
 [Image: Select Criteria to add to File Type Control Policy]
 
@@ -422,16 +915,14 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-firewall-filtering-policy","lastmod":"2026-09-23T03:19Z","nid":"1399876"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-firewall-filtering-policy","lastmod":"2026-10-27T09:41Z","nid":"1399876"} -->
 ## Configuring the Firewall Filtering Policy
 
 - Source: https://help.zscaler.com/zia/configuring-firewall-filtering-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Control > Firewall Filtering > Configuring the Firewall Filtering Policy
-- Last modified: 2026-09-23T03:19Z
+- Last modified: 2026-10-27T09:41Z
 - Summary: How to configure the Firewall Filtering policy using rule conditions and action to allow or block specific types of traffic.
-
-[Watch a video about Firewall Control, including how to configure the Firewall Filtering policy](https://fast.wistia.net/embed/iframe/aauzes6y9s) (shows legacy UI).
 
 You can add rules to the Firewall Filtering policy to allow or block specific types of traffic from your network to the internet based on the configured rule conditions. The Firewall Filtering policy has a [default rule](https://help.zscaler.com/zia/modifying-default-firewall-filtering-rule), which ensures that any traffic that is not explicitly allowed to or from the internet is blocked. In addition to the default rule, the policy includes a few [predefined, built-in rules](https://help.zscaler.com/zia/about-predefined-firewall-filtering-rules) that can be activated as needed.
 
@@ -636,16 +1127,14 @@ To apply this rule only to remote user traffic, select **Road Warrior** for **Lo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-firewall-policies","lastmod":"2026-08-31T23:31Z","nid":"1399871"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-firewall-policies","lastmod":"2026-10-21T11:23Z","nid":"1399871"} -->
 ## Configuring Firewall Policies
 
 - Source: https://help.zscaler.com/zia/configuring-firewall-policies
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Configuring Firewall Policies
-- Last modified: 2026-08-31T23:31Z
+- Last modified: 2026-10-21T11:23Z
 - Summary: How to configure Zscaler Firewall policies, configure resources that policies reference, define rules for each policy, and enable the firewall per location.
-
-[Watch a video about Firewall Policies](https://fast.wistia.net/embed/iframe/67lc77bxsf) (shows legacy UI).
 
 Configuring Firewall policies requires configuring the following policies as applicable: Firewall Filtering, NAT Control, and DNS Control policies. For FTP Control settings within Firewall, see [Understanding FTP Control](https://help.zscaler.com/zia/understanding-ftp-control).
 
@@ -676,13 +1165,13 @@ To configure Firewall policies:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-forwarding-control-policy","lastmod":"2026-09-28T12:41Z","nid":"1401406"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-forwarding-control-policy","lastmod":"2026-12-02T06:13Z","nid":"1401406"} -->
 ## Configuring Forwarding Control Policy
 
 - Source: https://help.zscaler.com/zia/configuring-forwarding-control-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Configuring Forwarding Control Policy
-- Last modified: 2026-09-28T12:41Z
+- Last modified: 2026-12-02T06:13Z
 - Summary: How to configure a Forwarding policy for scenarios such as third-party proxy chaining and source IP anchoring.
 
 Zscaler uses forwarding control policies to forward selective Zscaler traffic to specific endpoints. You can configure your Forwarding policy with appropriate rules to forward your web traffic to specific destinations directly, through a third-party proxy service, or through a Zscaler-assigned dedicated IP address or GeoIP address. You can also configure rules to forward application traffic to a Private Access (ZPA) App Connector via Private Access gateways.
@@ -737,7 +1226,7 @@ To configure a Forwarding rule for third-party proxy chaining:
   - c. Actions
 4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-portal).
 
-IIn the **Criteria**section, when you click **Add Criteria**, you see the rule condition categories in gray (e.g., Source) and the individual rule conditions (e.g., Source IPv4 Groups) under each category.
+In the **Criteria**section, when you click **Add Criteria**, you see the rule condition categories in gray (e.g., Source) and the individual rule conditions (e.g., Source IPv4 Groups) under each category.
 
 See image.
 
@@ -1035,7 +1524,7 @@ See image.
 
 After configuring the rule criteria, configure the gateway:
 
-- **Forward to Gateway**: Choose the appropriate dedicated IP gateway. Select **Default** gateway to allow the Zscaler service to automatically choose the optimal data center based on your location. To configure a dedicated IP gateway, see [Configuring Dedicated IP Gateways](https://help.zscaler.com/zia/configuring-dedicated-ip-gateways).
+- **Forward to Gateway**: Choose the appropriate dedicated IP gateway. Select **Default** gateway to allow the Zscaler service to automatically choose the optimal service location based on your location. To configure a dedicated IP gateway, see [Configuring Dedicated IP Gateways](https://help.zscaler.com/zia/configuring-dedicated-ip-gateways).
 
 See image.
 
@@ -1048,8 +1537,6 @@ Contact Zscaler Support to increase the default limit for **Locations**.
 - **Device Groups**: Select the [device groups](https://help.zscaler.com/zia/about-device-groups) to which the rule applies. For Zscaler Client Connector traffic, select the appropriate group based on the device platform. Select **Cloud Browser Isolation**, **IoT**, or**No Client Connector** to apply the rule to isolation traffic, IoT traffic, or traffic that is not tunneled through Zscaler Client Connector, respectively. The**Cloud Browser Isolation** and**IoT** groups are available only if Zero Trust Browser (formerly Isolation) and IoT discovery are enabled for your organization.
 
 If you do not select specific values for any of these fields, the field is set to **Any** by default, and the criterion is ignored during policy evaluation.
-
-<li> <p> <strong>Device Groups</strong>: Select the <a href="/zia/about-device-groups" target="_blank">device groups</a> to which the rule applies. For Zscaler Client Connector traffic, select the appropriate group based on the device platform. Select <strong>Cloud Browser Isolation</strong>, <strong>IoT</strong>, or <strong>No Client Connector</strong> to apply the rule to Isolation traffic, IoT traffic, or traffic that is not tunneled through Zscaler Client Connector, respectively. You can also search for a device group. Selecting no value ignores this criterion in the policy evaluation. </p> <p class="note"> The <strong>Cloud Browser Isolation</strong> and <strong>IoT</strong> groups are available only if Isolation and IoT discovery are enabled for your organization. </p> </li>
 
 Contact Zscaler Support to increase the default limit for **Users**, **Groups**, or **Departments**.
 
@@ -1086,7 +1573,7 @@ If you do not select specific network services, the field remains set to **Any**
 
 You can use Forwarding policies to configure appropriate rules to forward traffic using Zscaler GeoIP address that is mapped to the location from where the traffic originates.
 
-Some applications allow access only if the traffic originates from specific countries where Zscaler's data center might not be present. In such cases, organizations can use the GeoIP Forwarding policies to forward traffic with a source IP address that is mapped to the originating country. To learn more about GeoIP, see [Understanding Geolocalization IP](https://help.zscaler.com/zia/understanding-geolocalization-ip).
+Some applications allow access only if the traffic originates from specific countries where Zscaler's service location might not be present. In such cases, organizations can use the GeoIP Forwarding policies to forward traffic with a source IP address that is mapped to the originating country. To learn more about GeoIP, see [Understanding Geolocalization IP](https://help.zscaler.com/zia/understanding-geolocalization-ip) and [Understanding Dedicated Geolocalized IP](https://help.zscaler.com/zia/understanding-dedicated-geolocalized-ip).
 
 To configure a Forwarding rule for dedicated IP:
 
@@ -1156,6 +1643,8 @@ After configuring the rule criteria, configure the gateway:
 - **Forward with Geo IP**: This field is selected as **Auto** by default. The Zscaler service automatically forwards the traffic with a source IP address mapped to the country from where the traffic originates.
 
 See image.
+
+If your organization has a dedicated geo IP address provisioned for the country, then the Zscaler service uses the dedicated geo IP address as the egress source IP address. To learn more, see [Understanding Dedicated Geolocalized IP](https://help.zscaler.com/zia/understanding-dedicated-geolocalized-ip).
 
 Contact Zscaler Support to increase the default limit for **Locations**.
 
@@ -1231,16 +1720,16 @@ If you do not select specific network services, the field remains set to **Any**
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-ftp-control-policy","lastmod":"2026-09-30T09:13Z","nid":"1400596"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-ftp-control-policy","lastmod":"2026-11-09T11:03Z","nid":"1400596"} -->
 ## Configuring the FTP Control Policy
 
 - Source: https://help.zscaler.com/zia/configuring-ftp-control-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Firewall > FTP Control > Configuring the FTP Control Policy
-- Last modified: 2026-09-30T09:13Z
+- Last modified: 2026-11-09T11:03Z
 - Summary: How to configure the FTP Control and Malware Protection policy for FTP traffic.
 
-[Watch a video about FTP Control Policy.](https://fast.wistia.net/embed/iframe/slkgryvr00)
+[Watch a video about FTP Control Policy including how to configure FTP Control.](https://fast.wistia.net/embed/iframe/slkgryvr00)
 
 You can configure the [FTP Control](https://help.zscaler.com/zia/understanding-ftp-control) policy to allow access to specific sites. With [Malware Protection](https://help.zscaler.com/zia/configuring-malware-protection-policy), you can also scan FTP over HTTP traffic and FTP traffic in real time.
 
@@ -1317,18 +1806,18 @@ To configure a proxy gateway for the third-party proxy service:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-gmail-zscaler-outbound-email-dlp","lastmod":"2026-06-09T10:53Z","nid":"1514391"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-gmail-zscaler-outbound-email-dlp","lastmod":"2026-10-29T12:27Z","nid":"1514391"} -->
 ## Configuring Gmail for Zscaler Outbound Email DLP
 
 - Source: https://help.zscaler.com/zia/configuring-gmail-zscaler-outbound-email-dlp
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Outbound Email Data Loss Prevention > Configuring Gmail for Zscaler Outbound Email DLP
-- Last modified: 2026-06-09T10:53Z
+- Last modified: 2026-10-29T12:27Z
 - Summary: Information on how to configure Gmail for Zscaler Outbound Email Data Loss Prevention (DLP).
 
 Zscaler Outbound Email Data Loss Prevention (DLP) allows you to establish a connection between your Gmail server and Zscaler's cutting-edge Data Loss Prevention (DLP) tools to prevent the exfiltration of sensitive data in outbound emails sent to external domains. To do so, you must configure routing to allow bidirectional communication between your Gmail server and the Zscaler smart host, and you must configure compliance rules to determine how mail flows from your Gmail server to the Zscaler service, and vice versa.
 
-This article explains how to configure your Gmail server to use a Zscaler smart host for a basic use case. To learn more about configuring your Gmail server for other use cases, refer to the [Google technical documentation](https://support.google.com/a/topic/9202). To learn about configuring your Microsoft Exchange server for Outbound email DLP, see [Configuring Microsoft Exchange for Zscaler Outbound Email DLP](https://help.zscaler.com/zia/configuring-microsoft-exchange-zscaler-outbound-email-dlp).
+This article explains how to configure your Gmail server to use a Zscaler smart host for a basic use case. To learn more about configuring your Gmail server for other use cases, refer to the [Google technical documentation](https://support.google.com/a/topic/9202). To learn about configuring your Microsoft Exchange server for Outbound email DLP, see [Configuring Microsoft Exchange for Zscaler Outbound Email DLP](https://help.zscaler.com/zia/configuring-microsoft-exchange-zscaler-outbound-email-dlp). To learn about configuring your SEG for Outbound email DLP, see [Configuring SEGs for Zscaler Outbound Email DLP](https://help.zscaler.com/zia/configuring-segs-zscaler-outbound-email-dlp).
 
 Configuration changes in the Google Admin console can sometimes take up to 24 hours to propagate across Google Services before reaching your users. To learn more, refer to the [Google technical documentation](https://support.google.com/a/answer/7514107?hl=en).
 
@@ -1610,13 +2099,13 @@ For more information about getting started on the Zscaler service, see [Getting 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-gre-tunnels","lastmod":"2026-09-23T05:13Z","nid":"1399096"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-gre-tunnels","lastmod":"2026-12-02T06:13Z","nid":"1399096"} -->
 ## Configuring GRE Tunnels
 
 - Source: https://help.zscaler.com/zia/configuring-gre-tunnels
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > GRE > Configuring GRE Tunnels
-- Last modified: 2026-09-23T05:13Z
+- Last modified: 2026-12-02T06:13Z
 - Summary: How to configure GRE tunnels from the corporate network to the Zscaler service.
 
 The following diagram is an example GRE tunnel configuration.
@@ -1632,7 +2121,7 @@ To configure GRE tunnels from your corporate network to the Zscaler service:
 
 Go to Data Explorer > Internet & SaaS > Tunnel Insightsto see data, as well as monitor the health and status of your configured GRE tunnels. To learn more, see [About Insights](https://help.zscaler.com/zia/about-insights) and [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
 
-- Zscaler recommends configuring two separate GRE tunnels to two Public Service Edges for Internet & SaaS (ZIA) that are each located in a different data center for high availability. If the primary GRE tunnel or an intermediate connection goes down, all traffic is then rerouted through the backup GRE tunnel to the secondary Public Service Edge. Ensure that if the primary tunnel goes down, the router detects it and changes the routing table or routing instance so that the secondary tunnel is used for traffic forwarding and vice versa.
+- Zscaler recommends configuring two separate GRE tunnels to two Public Service Edges for Internet & SaaS (ZIA) that are each located in a different service location for high availability. If the primary GRE tunnel or an intermediate connection goes down, all traffic is then rerouted through the backup GRE tunnel to the secondary Public Service Edge. Ensure that if the primary tunnel goes down, the router detects it and changes the routing table or routing instance so that the secondary tunnel is used for traffic forwarding and vice versa.
 - Use the GRE tunnel to forward internet traffic to the service. If supported, use policy-based routing (PBR) to ensure that only internet-bound traffic is sent through the GRE tunnel. PBR is a mechanism that enables a router to determine where to forward packets based on configured policies. When you configure a GRE tunnel, you can use PBR to ensure that only internet-bound traffic is sent through the tunnel. A policy typically includes match criteria and the action that the router takes on the traffic. Match criteria can include the source and destination IP addresses and ports, and the protocol, such as HTTP or HTTPS. The action specifies the nexthop of the packets. When a packet arrives at a router with PBR enabled, it determines if the packet matches a configured policy and then routes it accordingly. PBR enables packets to take different paths based on the match criteria.
 - If supported, enable GRE keepalives in the primary and secondary tunnels. When you configure a GRE tunnel to the service, enable GRE keepalives so the traffic can switch from the primary to the secondary tunnel in the event of a failure. Additionally, ensure that the settings are neither too aggressive nor too slow in detecting when the tunnel is down. If your router does not support GRE keepalives, you can configure ICMP probes instead.
 - For Cisco routers, you can use IPSLAs to monitor the tunnels. You can set a threshold so the traffic can switch from the primary to the secondary tunnel when the threshold is exceeded. For Juniper routers, you can use real-time performance monitoring (RPM) to monitor the VPNs.
@@ -1687,7 +2176,7 @@ For redundancy reasons, Zscaler recommends configuring multiple GRE tunnels to Z
 - Internet-routable public IP addresses outside the GRE tunnels
 - Internal range IP addresses (i.e., RFC1918 private IP addresses) inside the GRE tunnels
 
-The static IP address that you assigned to your location is the public source IP address for both the GRE tunnels. Zscaler assigns a /29 subnet for the GRE tunnels. You need to split it into two /30 subnets. For the first /30 subnet, assign the first host IP address to your location and the second host IP address to the Zscaler data center. This process should be repeated with the second /30 subnet on the other GRE tunnel.
+The static IP address that you assigned to your location is the public source IP address for both the GRE tunnels. Zscaler assigns a /29 subnet for the GRE tunnels. You need to split it into two /30 subnets. For the first /30 subnet, assign the first host IP address to your location and the second host IP address to the Zscaler service location. This process should be repeated with the second /30 subnet on the other GRE tunnel.
 
 To learn more about the configuration instructions, refer to the help documentation for your router or firewall.
 
@@ -1699,18 +2188,18 @@ For sample configurations, see the following articles:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-hosted-user-database","lastmod":"2026-09-30T19:01Z","nid":"1399551"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-hosted-user-database","lastmod":"2026-12-08T13:52Z","nid":"1399551"} -->
 ## Configuring the Hosted User Database
 
 - Source: https://help.zscaler.com/zia/configuring-hosted-user-database
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Configuring the Hosted User Database
-- Last modified: 2026-09-30T19:01Z
+- Last modified: 2026-12-08T13:52Z
 - Summary: How to configure the Hosted User Database in the Zscaler Admin Console.
 
 With this [provisioning method](https://help.zscaler.com/zia/choosing-provisioning-and-authentication-methods), you can upload user information to the Zscaler database by simply adding the information manually in the Zscaler Admin Console, importing the information from a CSV (Comma-Separated Value) file, or using the [Zscaler Authentication Bridge (ZAB)](https://help.zscaler.com/zia/about-zscaler-authentication-bridge). There is no limit to the number of users that an organization can store in the database.
 
-When users are added directly to the Zscaler database, password-based authentication is the default authentication method. The passwords are uploaded with the username, group, and department information, and they are stored in the database in an encrypted format. You can define the complexity of passwords and configure expiry periods. For additional security, you can require users to enter a password that is different from their corporate password.
+When users are added directly to the Zscaler database, password-based authentication is the default authentication method. The passwords are uploaded with the username, group, and department information, and they are stored in the database in an encrypted format. You can define the complexity of passwords and configure expiration periods. For additional security, you can require users to enter a password that is different from their corporate password.
 
 The Zscaler Central Authority (CA) authenticates users according to the method configured for the organization. With password-based authentication, the CA displays the password request form to the user after it receives the request with the username from the Public Service Edge for Internet & SaaS (ZIA). After the user submits the password, the CA matches it with the password in the database. It authenticates the user when it finds a match.
 
@@ -1718,25 +2207,21 @@ The Zscaler Central Authority (CA) authenticates users according to the method c
 
 To configure the Hosted User Database as your provisioning method:
 
-- 1. Enable Enforce Authentication for the Location
-- 2. Configure the Hosted User Database
-- 3. Add Users, Groups, and Departments in Database
+- 1. Enable Enforce Authentication for the location.
+- 2. Configure the Zscaler-hosted user database.
+- 3. Add users, groups, and departments to the database.
 
 ## Troubleshooting
 
-If a hosted user is unable to authenticate, go to **Administration**>**Legacy Admin Management**>**Internet & SaaS**> **Internet & SaaS Users** and verify the user's **User ID** and **Password**. The user might have entered an incorrect password, so try resetting it.
+If a hosted user is unable to authenticate, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Internet & SaaS Authentication**> **Internet & SaaS Users** and verify the user's **User ID** and **Password**. The user might have entered an incorrect password, so try resetting it.
 
-To enable authentication for a location:
-
-1. Go to **Infrastructure**>**Location Management**>**Legacy Locations**.
-2. Click the **Edit** icon next to the location. The **Edit Location** window appears.
-3. In the **Edit Location** window, enable **Enforce Authentication**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Location Management**>**Legacy Locations**.
+2. Click the **Edit** icon for the location. The **Edit Location** window appears.
+3. In the **Edit Location** window, enable **Enforce Authentication**. See image.
 4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
-To configure the Zscaler Hosted User Database:
-
-1. Go to **Administration**>**Internet & SaaS Authentication**>**Internet Authentication Settings**>**Default Settings**.
-2. In the **Authentication Profile**section:
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Internet & SaaS Authentication**>**Internet Authentication Settings**.
+2. On the **Default Settings**tab, in the **Authentication Profile**section:
   - **Directory Type**: Choose **Hosted DB**.
   - **Authentication Frequency**: Choose how often users are required to authenticate to the Zscaler service. If you select **Custom**, specify 1 to 180 days.
   - **Authentication Type**: Choose **Form-Based**.
@@ -1745,27 +2230,27 @@ To configure the Zscaler Hosted User Database:
     - **None**: Have no restriction on the strength or complexity of the passwords. This is the default.
     - **Medium**: Require users to set passwords that are at least eight characters long and contain at least one non-alphabetic character. Only ASCII characters are allowed.
     - **Strong**: Require users to set passwords that are at least eight characters long and contain at least one digit, one capital letter, and one special character. Only ASCII characters are allowed.
-  - **Password Expiry**: Choose the duration after which users must change their passwords. The default is **Never**.
+  - **Password Expiration**: Choose the duration after which users must change their passwords. The default is **Never**.
 3. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
-To add users, groups, and departments in the Zscaler database:
-
-1. Go to **Administration**>**Legacy Admin Management**>**Internet & SaaS**>**Internet & SaaS Users**.
-2. In the **Users** tab, you can:
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Internet & SaaS Authentication**> **Internet & SaaS Users**.
+2. On the **Users** tab, you can:
   - [Manually add each user along with their group and department](https://help.zscaler.com/zia/adding-user-account)
   - [Import a CSV file with user information](https://help.zscaler.com/zia/importing-user-information-csv-file)
   - [Use the Zscaler Authentication Bridge (ZAB) to import user information](https://help.zscaler.com/zia/about-zscaler-authentication-bridge)
+
+[Image: Option to enforce authentication for a location]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-icap-server-mtls-certificate","lastmod":"2026-09-24T13:53Z","nid":"1402431"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-icap-server-mtls-certificate","lastmod":"2026-10-21T13:28Z","nid":"1402431"} -->
 ## Configuring the ICAP Server with the MTLS CA Certificate
 
 - Source: https://help.zscaler.com/zia/configuring-icap-server-mtls-certificate
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Incident Receiver > Configuring the ICAP Server with the MTLS CA Certificate
-- Last modified: 2026-09-24T13:53Z
+- Last modified: 2026-10-21T13:28Z
 - Summary: How to configure the ICAP Server with the Mutual Transport Layer Security (MTLS) Certificate Authority (CA) Certificate.
 
 ICAP servers can be configured for mutual client authentication using the Mutual Transport Layer Security (MTLS) Certificate Authority (CA) Certificate that you can download from the Zscaler Admin Console.
@@ -1773,7 +2258,7 @@ ICAP servers can be configured for mutual client authentication using the Mutual
 To configure the ICAP server with the MTLS Certificate:
 
 1. Go to **Data Security**> **Common Resources**> **DLP Incident Receiver**.
-2. On the **ICAP Settings**page, click the **Download MTLS CA Certificate** icon to download the root CA certificate.
+2. On the **ICAP Settings**tab, click the **Download MTLS CA Certificate** icon to download the root CA certificate.
 3. If client certification verification is required for additional security of ICAP traffic, then configure your ICAP server or SSL tunnel in front of the ICAP server to use the root CA certificate that you downloaded to verify the Zscaler client certificate when the ICAP connection is initiated from the Zscaler cloud.
 
 This root CA certificate is not a server certificate used for the SSL server.
@@ -1789,18 +2274,18 @@ It is also recommended that you create a minimal set of root CA certificates for
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-index-tool-amazon-web-services","lastmod":"2026-10-04T07:06Z","nid":"1443226"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-index-tool-amazon-web-services","lastmod":"2026-12-27T06:06Z","nid":"1443226"} -->
 ## Configuring the Index Tool with Amazon Web Services
 
 - Source: https://help.zscaler.com/zia/configuring-index-tool-amazon-web-services
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Index Tool > Configuring the Index Tool with Amazon Web Services
-- Last modified: 2026-10-04T07:06Z
+- Last modified: 2026-12-27T06:06Z
 - Summary: Instructions on how to install, configure, and access the Zscaler Index Tool virtual machine for Data Loss Prevention (DLP), which is used to create index templates that can be applied to custom DLP dictionaries and engines for the Zscaler service.
 
 Before you can create index templates for DLP dictionaries (i.e.,[Exact Data Match (EDM)](https://help.zscaler.com/zia/about-exact-data-match) and [Indexed Document Match (IDM)](https://help.zscaler.com/zia/about-indexed-document-match) templates), you must configure the virtual machine (VM) image for the Index Tool with Amazon Web Services (AWS), Azure, or VMware.
 
-To learn more about the VMware Index Tool, see [Configuring the Index Tool for Azure VMs](https://help.zscaler.com/zia/configuring-index-tool-azure-vms) and [Configuring the Index Tool with VMware](https://help.zscaler.com/zia/configuring-index-tool).
+To learn more, see [Configuring the Index Tool with Azure](https://help.zscaler.com/zia/configuring-index-tool-azure-vms) and [Configuring the Index Tool with VMware](https://help.zscaler.com/zia/configuring-index-tool).
 
 Since the Index Tool provides access to highly sensitive information, ensure that everyone who has access to it is authorized and authenticated.
 
@@ -1890,7 +2375,7 @@ Make note of the AMI ID and name that was shared with your account. You need thi
   12. Log in to the VM as user `zsroot` with the key pair using the following command: `ssh -i <Pvt_key> zsroot@<VM_IP>`
   13. After logging in, change the zs-root password: After the password is changed, you need to log in to `zsroot` again using the new password.
     1. Enter the SSH command `passwd linux` to the IP address of the VM instance.
-    2. Enter the following command to change the password: `sudo zap change-password`
+    2. Enter the following command to change the password: `sudo zadp change-password`
     3. Enter a new root password.
     4. Re-enter the new root password. See image.
 7. Return to the Zscaler Admin Console, and go to **Data Security**> **Common Resources**> **Index Tool**.
@@ -1909,7 +2394,7 @@ Make note of the AMI ID and name that was shared with your account. You need thi
   1. Enter the following command to install the server certificate: `sudo zadp install-server-cert`
   2. Enter the full path to the PEM-formatted certificate file.
   3. Enter the following command to restart the Index Tool service: `sudo zadp restart`
-11. Go to https://<IP Address of the Index Tool VM> to access the Index Tool. After the Index Tool service has started, you can log in with your Zscaler Admin Console login credentials and create Index Templates to use when creating DLP dictionaries. To learn more, see [Creating an Exact Data Match Template](https://help.zscaler.com/zia/creating-exact-data-match-template) and [Creating an Indexed Document Match Template](https://help.zscaler.com/zia/creating-indexed-document-match-template).
+11. Go to https://<IP Address of the Index Tool VM> to access the Index Tool. After the Index Tool service has started, you can log in with your Zscaler Admin Console login credentials and create Index Templates to use when creating DLP dictionaries. To learn more, see [Creating an Exact Data Match Template](https://help.zscaler.com/zia/creating-exact-data-match-template) and [Creating an Indexed Document Match Template](https://help.zscaler.com/zia/creating-indexed-document-match-template). The Index Tool supports a maximum of 16 fields per index template. If more than 16 are defined, the tool returns an error and indexing fails.
 
 If you successfully configured the Index Tool, the service automatically downloads the latest install package before it starts. To manually update the service:
 
@@ -2033,13 +2518,13 @@ sudo zadp start
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-index-tool-azure-vms","lastmod":"2026-10-04T07:06Z","nid":"1467486"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-index-tool-azure-vms","lastmod":"2026-12-27T06:06Z","nid":"1467486"} -->
 ## Configuring the Index Tool with Azure
 
 - Source: https://help.zscaler.com/zia/configuring-index-tool-azure-vms
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Index Tool > Configuring the Index Tool with Azure
-- Last modified: 2026-10-04T07:06Z
+- Last modified: 2026-12-27T06:06Z
 - Summary: Instructions on how to install, configure, and access the Zscaler Index Tool VM in Azure. The Index Tool is used to create index templates that can be applied to custom Data Loss Prevention (DLP) dictionaries and engines for the Zscaler service.
 
 To create index templates for DLP dictionaries (i.e., [Exact Data Match (EDM)](https://help.zscaler.com/zia/about-exact-data-match) and [Indexed Document Match (IDM)](https://help.zscaler.com/zia/about-indexed-document-match) templates), you must configure the virtual machine (VM) image for the Index Tool with Azure, Amazon Web Services (AWS), or VMware.
@@ -2414,13 +2899,13 @@ sudo zadp start
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-index-tool-vmware","lastmod":"2026-10-04T07:06Z","nid":"1400651"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-index-tool-vmware","lastmod":"2026-12-27T06:06Z","nid":"1400651"} -->
 ## Configuring the Index Tool with VMware
 
 - Source: https://help.zscaler.com/zia/configuring-index-tool-vmware
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Index Tool > Configuring the Index Tool with VMware
-- Last modified: 2026-10-04T07:06Z
+- Last modified: 2026-12-27T06:06Z
 - Summary: Instructions on how to install, configure, and access the Zscaler Index Tool virtual machine for Data Loss Prevention (DLP), which is used to create index templates that can be applied to custom DLP dictionaries and engines for the Zscaler service.
 
 New or clean deployment of Index Tool requires VM image running on Zscaler OS version 24.
@@ -2436,8 +2921,8 @@ Since the Index Tool provides access to highly sensitive information, ensure tha
 To deploy a Zscaler Index Tool VM with VMware:
 
 - 1. Ensure that you meet all the requirements.
-- 2. Download the Index Tool VM
-- 3. Configure the Index Tool VM
+- 2. Download the Index Tool VM.
+- 3. Configure the Index Tool VM.
 
 ## Updating and Customizing a Deployed Index Tool VM
 
@@ -2446,7 +2931,6 @@ With your Index Tool VM running, you can update and customize the VM based on yo
 - Update the Index Tool VM
 - Run the Index Tool VM in Explicit Proxy Mode
 - Configure the Index Tool Service to Run without Elevated Privileges
-- Enable Remote Access for Zscaler Support
 
 ## Index Tool VM Commands
 
@@ -2482,12 +2966,15 @@ To deploy the Zscaler Index Tool on VMware:
 
 Before you configure the Index Tool VM, you must download it.
 
-If your index templates include less than 300 million records, you can download the Index Tool VM image from the Zscaler Admin Console. To download the Index Tool VM:
+If your index templates include less than 300 million records, you can download the Index Tool VM image from the Zscaler Admin Console.
 
-1. Go to **Data Security**> **Common Resources**> **Index Tool**.
+To download the Index Tool VM:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security**> **Common Resources**> **Index Tool**.
 2. Click **Download Index Tool**. See image.
 3. Open the downloaded index tool and verify the MD5 matches the VM image: If the values do not match, re-download the image or contact Zscaler Support.
-  - Official MD5 for `/sc/adp/vm/adp_client.ova`: f6793ec81fa7bcb3cd128ce37ced6fa9
+  - Official MD5 for `adp_client.ova`: eef80bab9beccaf3575ca8e124a9e4a8
+  - SHA checksum for `adp`: 44906aa3987545cc2d44db50abc18d303138422d3a4a4cf4117515b27ab3f
     - Linux: `md5sum /path/to/adp_client.ova`
     - macOS: `md5 /path/to/adp_client.ova`
     - Windows (PowerShell): `certutil -hashfile C:\path\to\adp_client.ova MD5`
@@ -2511,7 +2998,7 @@ To configure the Index Tool VM:
 The VM restarts the network and checks the connection.
 See image.
 
-1. Go back to the Zscaler Admin Console, and go to **Data Security**> **Common Resources**> **Index Tool**.
+1. Go back to the Zscaler Admin Console, and from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security**> **Common Resources**> **Index Tool**.
 2. Locate the [Index Tool Configuration](https://help.zscaler.com/zia/about-index-tool) you added previously, and under the **SSL Certificate** column, click **Download**. See image.
 3. Copy over the SSL client certificate.zip file to the VM and install it:
   1. In this example, we're using scp to copy over the file: `scp <SSL_certificate_zip_filename> zsroot@<vm_ip>:~/`For example: `scp EdmClientCertificate.zip zsroo@10.66.108.100:~/`
@@ -2592,30 +3079,6 @@ sudo zadp stop
 sudo zadp start
 ```
 
-An admin can request remote assistance and allow Zscaler Support to log in to an Index Tool without having to open a firewall connection for inbound traffic. This feature is disabled by default and must be enabled explicitly for the duration that remote support assistance is required.
-
-- To enable Zscaler Support to access your Index Tool:
-
-```
-sudo zadp support-access-start
-```
-
-This creates a long-lived SSH tunnel to the Zscaler cloud and sets up remote port forwarding. Zscaler Support can then use this tunnel to log in to your Index Tool.
-
-- To disable Zscaler Support access to your Index Tool:
-
-```
-sudo zadp support-access-stop
-```
-
-This brings down the long-lived SSH tunnel to the Zscaler cloud and all the remote connections.
-
-- To check the status of the Zscaler Support access to your Index Tool:
-
-```
-sudo zadp support-access-status
-```
-
 [Image: Download Index Tool]
 
 [Image: The Download link for the Index Tool SSL Certificate]
@@ -2671,16 +3134,16 @@ For more information about getting started on the Zscaler service, see [Getting 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-ips-control-policy","lastmod":"2026-09-29T03:34Z","nid":"1400971"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-ips-control-policy","lastmod":"2026-10-30T15:29Z","nid":"1400971"} -->
 ## Configuring the IPS Control Policy
 
 - Source: https://help.zscaler.com/zia/configuring-ips-control-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Firewall > IPS Control > Configuring the IPS Control Policy
-- Last modified: 2026-09-29T03:34Z
+- Last modified: 2026-10-30T15:29Z
 - Summary: Information on how to configure the IPS Control policy in the Zscaler Admin Console to leverage Zscaler's Intrustion Prevention System (IPS).
 
-[Watch a video about how to configure an IPS Control policy rule.](https://fast.wistia.net/embed/iframe/tnxy9sv0ks)
+[Watch a video about IPS Control policy rules as well as how to configure them.](https://fast.wistia.net/embed/iframe/tnxy9sv0ks)
 
 Zscaler's Intrusion Prevention System (IPS) uses signature-based detection to monitor and protect your network traffic from malicious activities. With IPS Control, you can configure rules that are matched against your traffic to enforce condition-based actions to allow or block the traffic in real time. You can capture and store traffic allowed or blocked by this policy as PCAP files. To learn more, see [About Traffic Capture Settings](https://help.zscaler.com/zia/about-traffic-capture).
 
@@ -2860,13 +3323,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-ipsec-vpn-tunnel","lastmod":"2026-09-30T10:20Z","nid":"1399026"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-ipsec-vpn-tunnel","lastmod":"2026-10-12T05:41Z","nid":"1399026"} -->
 ## Configuring an IPSec VPN Tunnel
 
 - Source: https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > IPSec > Configuring an IPSec VPN Tunnel
-- Last modified: 2026-09-30T10:20Z
+- Last modified: 2026-10-12T05:41Z
 - Summary: How to configure an IPSec VPN tunnel between the gateway of your corporate network and Public Service Edge for Internet & SaaS (ZIA).
 
 You can configure an IPSec VPN tunnel between the gateway of your corporate network and a Public Service Edge for Internet & SaaS (ZIA). Zscaler recommends configuring two separate VPNs to two different Public Service Edges for high availability. If the primary IPSec VPN tunnel or if an intermediate connection goes down, all traffic is then rerouted through the backup IPSec VPN tunnel to the backup Public Service Edge.
@@ -2915,18 +3378,18 @@ Check Point doesn't support Layer 7 health checks on third-party vendors.
 
 ## Troubleshooting
 
-You can go to Data Explorer > Internet & SaaS > Tunnel Insights to see data as well as monitor the health and status of your configured IPSec VPN tunnels. To learn more, see [About Insights](https://help.zscaler.com/zia/about-insights) and [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
+From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), you can go to Data Explorer > Internet & SaaS > Tunnel Insights to see data as well as monitor the health and status of your configured IPSec VPN tunnels. To learn more, see [About Insights](https://help.zscaler.com/zia/about-insights) and [About Insights Logs](https://help.zscaler.com/zia/about-insights-logs).
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-ipv6-settings","lastmod":"2026-09-15T12:44Z","nid":"1409596"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-ipv6-settings","lastmod":"2026-12-02T06:15Z","nid":"1409596"} -->
 ## Configuring IPv6 Settings
 
 - Source: https://help.zscaler.com/zia/configuring-ipv6-settings
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > IPv6 > Configuring IPv6 Settings
-- Last modified: 2026-09-15T12:44Z
+- Last modified: 2026-12-02T06:15Z
 - Summary: Configuring IPv6 settings to support security policies for IPv6 traffic
 
 To have IPv6 support provisioned for your organization, contact Zscaler Support. When IPv6 support is provisioned, IPv6-related configurations are made available for Internet & SaaS (ZIA) and Zscaler Client Connector in the Zscaler Admin Console.
@@ -2959,7 +3422,7 @@ See image.
 
 Zscaler Client Connector over Z-Tunnel 2.0 might allow IPv6 traffic to the destination by bypassing the Zscaler service in the following cases:
 
-- Zscaler Client Connector connects to a Zscaler data center that does not support IPv6 yet.
+- Zscaler Client Connector connects to a Zscaler service location that does not support IPv6 yet.
 - IPv6 support has been disabled in the Zscaler Admin Console for your organization or the location where the user device is placed.
 
 To prevent IPv6 traffic from bypassing the Zscaler service in these scenarios, you need to configure Zscaler Client Connector to drop IPv6 packets [forwarding profiles](https://help.zscaler.com/zscaler-client-connector/about-forwarding-profiles) in Zscaler Client Connector. To learn more, see [Configuring Forwarding Profiles for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector).
@@ -3048,7 +3511,7 @@ You can send IPv6 traffic within an IPv4 GRE tunnel without any additional confi
 
 Configure IPv6 traffic selectors for both IKEv1 and IKEv2 on your edge router or firewall to tunnel IPv6 traffic. To learn more, see [Configuring an IPSec VPN Tunnel](https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel).
 
-When using Zscaler Client Connector, you must ensure that your users' IPv6 traffic is forwarded only to data centers in the IPv6-enabled subcloud managed by Zscaler. You can do this by configuring a custom PAC file and using it with your [App Profile](https://help.zscaler.com/zscaler-client-connector/about-zscaler-client-connector-app-profiles) in Zscaler Client Connector. The PAC file can also be customized to forward the traffic to the nearest IPv6 data centers.
+When using Zscaler Client Connector, you must ensure that your users' IPv6 traffic is forwarded only to service locations in the IPv6-enabled subcloud managed by Zscaler. You can do this by configuring a custom PAC file and using it with your [App Profile](https://help.zscaler.com/zscaler-client-connector/about-zscaler-client-connector-app-profiles) in Zscaler Client Connector. The PAC file can also be customized to forward the traffic to the nearest IPv6 service locations.
 
 Use the following gateway variable to specify the subcloud in the PAC file: `${GATEWAY.``<Subcloud>``.``<Zscaler cloud>``}`, where you must replace:
 
@@ -3082,23 +3545,21 @@ Configure the `${Gateway_Host}` variable, which is a Zscaler-specific variable, 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-large-files-bandwidth-class","lastmod":"2026-09-07T22:42Z","nid":"1398941"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-large-files-bandwidth-class","lastmod":"2026-10-28T08:48Z","nid":"1398941"} -->
 ## Configuring the Large Files Bandwidth Class
 
 - Source: https://help.zscaler.com/zia/configuring-large-files-bandwidth-class
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Bandwidth Control & Classes > Configuring the Large Files Bandwidth Class
-- Last modified: 2026-09-07T22:42Z
+- Last modified: 2026-10-28T08:48Z
 - Summary: How to configure the Large Files tab in the Bandwidth Classes page in the ZIA Admin Portal.
-
-[Watch a video about Bandwidth Classes, including the Large Files bandwidth class](https://fast.wistia.net/embed/iframe/jjpc536mhm) (shows legacy UI).
 
 The Large Files page allows you to configure the minimum file size for bandwidth classes. The service enforces bandwidth throttling when users attempt to download or upload files that are equal to or greater than the specified file size. To learn more, see [About Bandwidth Classes](https://help.zscaler.com/zia/about-bandwidth-classes).
 
 To specify the minimum file size:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** > **Resources**> **Bandwidth Classes**.
-2. Go to the **Large Files** tab.
+2. Select the **Large Files** tab.
 3. Click **Edit** to set the minimum file size. See image The **Edit** drawer appears.
 4. In the **Edit**drawer, for the **Large Files** section, select a minimum file size from the drop-down menu. See image.
 5. Click **Save**and [activate the changes](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
@@ -3110,27 +3571,27 @@ To specify the minimum file size:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-location-without-static-public-ip-address","lastmod":"2026-09-14T21:06Z","nid":"1399231"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-location-without-static-public-ip-address","lastmod":"2026-10-29T21:06Z","nid":"1399231"} -->
 ## Configuring a Location Without a Static Public IP Address
 
 - Source: https://help.zscaler.com/zia/configuring-location-without-static-public-ip-address
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Location Management > Configuring a Location Without a Static Public IP Address
-- Last modified: 2026-09-14T21:06Z
+- Last modified: 2026-10-29T21:06Z
 - Summary: Configuring a location in the Zscaler Admin Console without a static public IP address, by subscribing to a dedicated proxy port or configuring an IPSec VPN tunnel.
 
-The most common way to define a location in the Zscaler Admin Console is by specifying a static public IP address. But if your organization does not have a static public IP address, you can still define a location by either subscribing to a [dedicated proxy port](https://help.zscaler.com/zia/what-dedicated-proxy-port) or by configuring an [IPSec VPN tunnel](https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel) to forward internet traffic to the Zscaler service and specifying an FQDN for the VPN credentials.
+The most common way to define a location in the Zscaler Admin Console is by specifying a static public IP address. But if your organization does not have a static public IP address, you can still define a location by either subscribing to a [dedicated proxy port](https://help.zscaler.com/zia/configuring-dedicated-proxy-ports) or by configuring an [IPSec VPN tunnel](https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel) to forward internet traffic to the Zscaler service and specifying an FQDN for the VPN credentials.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-locations","lastmod":"2026-09-29T19:11Z","nid":"1399246"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-locations","lastmod":"2026-12-02T06:13Z","nid":"1399246"} -->
 ## Configuring Locations
 
 - Source: https://help.zscaler.com/zia/configuring-locations
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Location Management > Configuring Locations
-- Last modified: 2026-09-29T19:11Z
+- Last modified: 2026-12-02T06:13Z
 - Summary: How to add location or sublocation information to the Zscaler Admin Console. Locations and sublocations identify the various networks from which an organization sends its internet traffic to the Zscaler service.
 
 This article describes how to add a single location. You can add up to 32K locations. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations). You can also use a CSV file to import multiple locations and sublocations. To learn more, see [Configuring Multiple Locations and Sublocations](https://help.zscaler.com/zia/configuring-multiple-locations-and-sublocations).
@@ -3144,7 +3605,6 @@ To add a location:
   - **Country**: Select the location's country.
   - **City/State/Province**: Enter the location's city, state, or province, if applicable.
   - **Time Zone**: Select the location's time zone. When you specify the location in a policy, the service applies the policy according to the location's time zone. For example, if a [Cloud App Control policy](https://help.zscaler.com/zia/about-cloud-app-control) blocks posting to Facebook between 8:00 AM and 5:00 PM, and the rule is applied to locations in Spain and California, users at each location are blocked during their respective daytime hours.
-  - **City Geolocation**: Enter the city name for geolocation on the map. This field displays the value in the <City>, <State>, <Country> (<GeoID>) format. For example, Albany, Western Australia, Australia (2077963).
   - **Manual Location Groups**: Search for and select the [manual location group](https://help.zscaler.com/zia/about-location-groups) names. The location is added to the manual groups you selected. Otherwise, leave the selection as **None**.
   - **Dynamic Location Groups**: This field shows the [dynamic location groups](https://help.zscaler.com/zia/about-location-groups) that the location belongs to. A predefined dynamic location group corresponding to the location type selection is automatically populated, and this field is not editable.
   - **Exclude from Manual Location Groups**: Enable or disable the switch. If enabled, the location cannot be added to manual location groups. The location is also removed from any manual groups it's already assigned to. If disabled, the location can be added to any manual groups.
@@ -3161,19 +3621,19 @@ To add a location:
   - **Static IP Addresses and GRE Tunnels**: Choose the IP addresses of your local gateway. Ensure that you do not choose a shared public IP address for a specific tenant's location. The static IP addresses that appear in the drop-down menu are the addresses that are provisioned for your organization. To learn more, see [Self-Provisioning of Static IP Addresses](https://help.zscaler.com/zia/self-provisioning-static-ip-addresses). If you want Zscaler to provision your static IP addresses, submit them to Zscaler Support so that they can be properly added to the menu. If the Zscaler Client Connector traffic does not match any of the IP addresses listed here, the location is tagged as Road Warrior in the logs.
   - **Proxy Ports**: Search for and choose your organization's [subscribed ports](https://help.zscaler.com/zia/configuring-dedicated-proxy-ports) for the location.
   - **VPN Credentials**: If you are configuring an [IPSec VPN tunnel](https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel) to forward traffic to the Zscaler service, search for and choose IP addresses or FQDNs for the location.
-  - The **GRE Tunnel Information** is displayed for the selected IP address if a GRE tunnel exists for it. You can also export this information. For each local gateway IP address, you can see the following information:
+  - The **GRE Tunnel Information** is displayed for the selected IP address if a GRE tunnel exists for it. You can also export this information. For each local gateway IP address, you can see the following information: A location can have both an IPSec VPN credential and a GRE tunnel associated with it, and they operate independently. VPN credentials apply only to IPSec tunnels, not GRE tunnels. Therefore, adding or changing a VPN credential for an existing location does not affect its GRE tunnel, provided the GRE configuration remains unchanged. You can verify this in Tunnel Insights by checking the GRE tunnel status and traffic before and after the credential change. If GRE data appears stale or is missing, troubleshoot it as a separate issue.
     - **Tunnel Source IP**: The static IP address of the GRE tunnel.
-    - **Primary Destination**: The primary data center VIP of the GRE tunnel.
-    - **Secondary Destination**: The secondary data center VIP of the GRE tunnel.
+    - **Primary Destination**: The primary service location VIP of the GRE tunnel.
+    - **Secondary Destination**: The secondary service location VIP of the GRE tunnel.
     - **Primary Destination Internal Range**: The primary destination internal GRE IP range.
     - **Secondary Destination Internal Range**: The secondary destination internal GRE IP range.
-  - **Virtual ZEN (VZEN)s**: Search for and select your organization's [Virtual Service Edges](https://help.zscaler.com/zia/about-virtual-service-edge) for the location.
-  - **Virtual ZEN (VZEN) Clusters**: Search for and select your organization's [Virtual Service Edge clusters](https://help.zscaler.com/zia/about-virtual-service-edge-clusters) for the location.
+  - **Virtual ZENs**: Search for and select your organization's [Virtual Service Edges](https://help.zscaler.com/zia/about-virtual-service-edge) for the location.
+  - **Virtual ZEN Clusters**: Search for and select your organization's [Virtual Service Edge clusters](https://help.zscaler.com/zia/about-virtual-service-edge-clusters) for the location.
 5. In the **Gateway Options** section:
   - **Use XFF from Client Request**:Enable this option if this location uses proxy chaining to forward traffic to the Zscaler service, and you want the service to discover the client RFC 1918 IP address from the X-Forwarded-For (XFF) headers that your on-premises proxy server inserts in outbound HTTP requests. The XFF header identifies the client IP address, which can be leveraged by the service to identify the client’s sublocation. Using the XFF headers, the service can apply the appropriate sublocation policy to the transaction, and if **Enable IP Surrogate** is turned on for the location or sublocation, the appropriate user policy is applied to the transaction. When the service forwards the traffic to its destination, it removes the original XFF header and replaces it with an XFF header that contains the IP address of the client gateway (the organization’s public IP address), ensuring that an organization's internal IP addresses are never exposed externally.
   - **Enforce Authentication**:Enable to require users from this location to authenticate to the service. To learn more, see [About Provisioning and Authenticating Users](https://help.zscaler.com/zia/provisioning-and-authenticating-users).
   - **Enable Caution**: If you disabled **Enforce Authentication**, you can enable this feature and set the Caution Interval to be greater than one minute to display a caution notification to unauthenticated users. To learn more, see [Configuring Browser-Based Global End User Notifications](https://help.zscaler.com/zia/configuring-end-user-notifications). If you enable this feature, you must use one of the following methods to forward traffic to the service:
-    - A [GRE](https://help.zscaler.com/zia/configuring-gre-tunnels) or [IPSec](https://help.zscaler.com/zia/how-do-i-configure-ipsec-vpn-tunnels) tunnel without NAT
+    - A [GRE](https://help.zscaler.com/zia/configuring-gre-tunnels) or [IPSec](https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel) tunnel without NAT
     - Forward [proxy chaining](https://help.zscaler.com/zia/configuring-proxy-chaining) with the **Enable XFF Forwarding** option turned on for the location
   - **Enable AUP**: If you disabled **Enforce Authentication**, you can enable this feature to display an Acceptable Use Policy (AUP) for unauthenticated traffic and require users to accept it. If you enable this feature: You can customize the AUP notification message on the Global EUN Configuration page. To learn more, see [Configuring Browser-Based Global End User Notifications](https://help.zscaler.com/zia/configuring-browser-based-global-end-user-notifications). See image.
     - In **Custom AUP Frequency (Days)** specify, in days, how frequently the AUP is displayed to users.
@@ -3189,21 +3649,18 @@ To add a location:
       - If you enabled **Enforce Surrogate IP for Known Browsers**, in **Refresh Time for re-validation of Surrogacy**,specify the length of time that the Zscaler service can use IP address-to-user mapping for authenticating users sending traffic from known browsers. After the defined period of time elapses, the service refreshes and revalidates the existing IP-to-user mapping so that it can continue to use the mapping for authenticating users on browsers. The refresh time for the revalidation of IP surrogacy must be shorter than the DHCP lease time, otherwise, the wrong user policies might be applied. Also, Zscaler recommends setting the **Refresh Time for re-validation of Surrogacy** to a time period shorter than what you specified for **Idle Time to Disassociation**.
       - If you enabled **Enforce Surrogate IP for Known Browsers**, in **Supported Authentication Methods**, select either **Cookie** or **Cookie and Proxy**. Selecting **Cookie and Proxy** prevents additional authentication challenges to traffic using both cookie and non-cookie-based authentication methods after the initial challenge. If **Cookie** is selected, all other methods are required to authenticate after each request. If you selected **Enable Basic Authentication**, you must select **Cookie and Proxy** for IP surrogacy to work.
   - **Enable Proxy JWT Authentication**: If you enabled **Enforce Authentication**, select this option to enforce JSON Web Token (JWT) authentication on all workload traffic explicitly forwarded from the location and its associated dedicated ports. To learn more, see [Understanding JWT Authentication](https://help.zscaler.com/zia/understanding-jwt-authentication). JWT authenticationis not supported for the **Extranet**and **IoT Traffic**location types.
-  - **Enable Kerberos Authentication**: If you enabled **Enforce Authentication**, you can enable this feature to enforce Kerberos authentication on all web traffic explicitly forwarded from the location and its associated dedicated ports. To learn more, see [Deploying Kerberos Authentication](https://help.zscaler.com/zia/how-do-i-deploy-kerberos).
+  - **Enable Kerberos Authentication**: If you enabled **Enforce Authentication**, you can enable this feature to enforce Kerberos authentication on all web traffic explicitly forwarded from the location and its associated dedicated ports. To learn more, see [Deploying Kerberos Authentication](https://help.zscaler.com/zia/deploying-kerberos-authentication).
   - **Enforce Firewall Control**: Select to enable the service's [firewall controls](https://help.zscaler.com/zia/about-firewall-control). See image.
     - **Enable IPS Control**: If you enabled **Enforce Firewall Control**, select to enable the service's [IPS controls](https://help.zscaler.com/zia/about-ips-control).
-  - **Enable IoT Discovery**: Enable to discover IoT/OT devices, servers, and unmanaged devices (e.g., personal user devices) at this location. **Enforce IoT Policy Control**: Enable to enforce [URL Filtering](https://help.zscaler.com/zia/about-url-filtering) and [Cloud App Control](https://help.zscaler.com/zia/about-cloud-app-control) policy rules for unauthenticated traffic from IoT devices at this location. This option appears only when the **Enable IoT Discovery**option is enabled. See image. The **Enable IoT Discovery** and **Enforce IoT Policy Control** options are available only if the IoT discovery and IoT policy control features are enabled for your organization, respectively.
-  - **Enable IPv6**: Enable this option to allow IPv6 traffic for the location. **DNS64 Prefix**: (Optional) If you enabled IPv6, select a DNS64 prefix for the IPv6 addresses. To learn more, see [About DNS64 Prefix](https://help.zscaler.com/zia/about-dns64-prefix). See image. If you add a sublocation to the location with this option enabled, the service automatically creates new sublocations called [other and other6](https://help.zscaler.com/zia/understanding-sublocations#Image) for this location. All the existing policy rules referring to the parent location now refer to the other sublocation. You need to manually configure rules to apply to traffic from the sublocation created.
+  - **Enable IPv6**: Enable this option to allow IPv6 traffic for the location. **DNS64 Prefix**: (Optional) If you enabled IPv6, select a DNS64 prefix for the IPv6 addresses. To learn more, see [About the DNS64 Prefix](https://help.zscaler.com/zia/about-dns64-prefix). See image. If you add a sublocation to the location with this option enabled, the service automatically creates new sublocations called [other and other6](https://help.zscaler.com/zia/understanding-sublocations#Image) for this location. All the existing policy rules referring to the parent location now refer to the other sublocation. You need to manually configure rules to apply to traffic from the sublocation created.
 6. In the **Bandwidth Control** section, you can enforce [bandwidth controls](https://help.zscaler.com/zia/about-bandwidth-control) for the location. If enabled, specify the maximum bandwidth limits for **Download (Mbps)** and **Upload (Mbps)**. All [sublocations](https://help.zscaler.com/zia/understanding-sublocations) share the bandwidth limits assigned to this location. However, you can [override this behavior](https://help.zscaler.com/zia/configuring-sublocations#subloc-bwcontrols) to assign a fixed bandwidth to a sublocation. See image. If the location is enforcing bandwidth controls, and you have configured sublocations, this section displays **Shared Bandwidth** information in the **Edit Location** window. The shared bandwidth download/upload limit displayed is the location's bandwidth plus all sublocations that have **Use Location Bandwidth** enabled. It also displays **Override Bandwidth** information if any sublocations are overriding the parent location and using a fixed bandwidth. See image. If you disable **Enforce Bandwidth Control**for a location, it also disables **Enforce Bandwidth Control** for all the sublocations configured for the location. However, you can still select **Enable** for the sublocations and then specify the maximum bandwidth limits for Download (Mbps) and Upload (Mbps).
 7. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
 [Image: Providing a name, location group, time zone, and other settings for a location within the  Zscaler Admin Console]
 
-[Image: Providing a name, location group, time zone, and other settings for a location within the Zscaler Admin Console]
+[Image: The addressing section of the Add Location page]
 
 [Image: Add Locations window with Gateway Options section]
-
-[Image: Screenshot of ZIA Gateway Options in the Add Location Window]
 
 [Image: Screenshot of Add Location window with IPv6 enabled]
 
@@ -3211,20 +3668,20 @@ To add a location:
 
 [Image: Add Locations window with Enable AUP setting]
 
-[Image: Add Location window within the Admin Portal]
+[Image: Add Location window within the Zscaler Admin Console]
 
-[Image: Add Location window within the Admin Portal]
+[Image: Add Location window within the Zscaler Admin Console]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-malware-protection-policy","lastmod":"2026-09-29T15:13Z","nid":"1398731"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-malware-protection-policy","lastmod":"2026-11-04T15:31Z","nid":"1398731"} -->
 ## Configuring the Malware Protection Policy
 
 - Source: https://help.zscaler.com/zia/configuring-malware-protection-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Malware Protection > Configuring the Malware Protection Policy
-- Last modified: 2026-09-29T15:13Z
+- Last modified: 2026-11-04T15:31Z
 - Summary: How to configure the Malware Protection policy, which uses Zscaler technologies to detect and block malicious software.
 
 [Click to watch a video about Malware Protection, including how to configure the security exceptions.](https://fast.wistia.net/embed/iframe/w4dg2hzlv1)
@@ -3258,7 +3715,7 @@ Zscaler offers FTP traffic inspection as part of the FTP Control policy. To lear
 - **Adware**: **Allow** or **Block** malicious files that automatically render advertisements and install adware.
 - **Spyware**: **Allow** or **Block** malicious files that covertly gather information about a user or an organization.
 
-If your organization has enabled Traffic Capture, the **Capture** option appears when **Allow** or **Block** is selected. Captured traffic is stored in PCAP files for later analysis. To enable Traffic Capture for this policy, see [Configuring Traffic Capture Settings](https://help.zscaler.com/zia/configuring-traffic-capture).
+If your organization has enabled Traffic Capture, the **Capture** option appears when **Allow** or **Block** is selected. Captured traffic is stored in PCAP files for later analysis. To enable Traffic Capture for this policy, see [Configuring Traffic Capture Settings](https://help.zscaler.com/zia/configuring-traffic-capture-settings).
 
 See image.
 
@@ -3270,13 +3727,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-manual-location-groups","lastmod":"2026-09-29T05:54Z","nid":"1400546"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-manual-location-groups","lastmod":"2026-10-29T21:06Z","nid":"1400546"} -->
 ## Configuring Manual Location Groups
 
 - Source: https://help.zscaler.com/zia/configuring-manual-location-groups
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Location Management > Configuring Manual Location Groups
-- Last modified: 2026-09-29T05:54Z
+- Last modified: 2026-10-29T21:06Z
 - Summary: How to add, edit, and delete manual location groups within the Zscaler Admin Console.
 
 This article describes how to create a [manual location group](https://help.zscaler.com/zia/about-location-groups) and how to add your locations and sublocations to a manual group. You can add up to 256 groups, inclusive of manual and dynamic location groups. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
@@ -3293,9 +3750,10 @@ The **Add Manual Group** window appears.
 1. In the **Add Manual Group** window, on the **Group Information**tab: See image.
   - **Name**: Enter a name for the location group.
   - **Description**: (Optional) Enter a description of the location group.
-  - **Extranet Location Type**: Select this if you want to create a group of extranet locations. To learn more, see [About Extranet](https://help.zscaler.com/zia/about-extranet). **Extranet Resource**: Select the extranet that has the locations you want to add to the group. After you select an extranet, you can only add locations to the group that are assigned to the extranet you selected.
+  - **Extranet Location Type**: Select this if you want to create a group of extranet locations. To learn more, see [About Extranet](https://help.zscaler.com/zia/about-extranet).
+  - **Extranet Resource**: Select the extranet that has the locations you want to add to the group. After you select an extranet, you can only add locations to the group that are assigned to the extranet you selected.
 2. Click **Next**.
-3. On the **Select Locations** tab: Select the checkboxes for the locations or sublocations you want to assign to the manual group. You can assign a location to the group independently of its sublocations and a sublocation independently of its parent location. You can add up to 32K locations and sublocations to a group. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations). See image. To narrow down the list of locations and sublocations, click the **Apply Filter**icon ([Image: The Apply Filter icon]). Click **Add Filter**and then select a location attribute from the drop-down menu. When you configure the attribute, the list automatically updates to show relevant locations and sublocations. You can add multiple attributes to narrow down the list even further. To remove a filter, click the **Remove icon** ([Image: The Remove icon]). See image. You can also search for specific locations or sublocations by entering the name, group name, IP address, proxy port, VPN credential name, Internet & SaaS Virtual Service Edge name, or cluster name.
+3. On the **Select Locations** tab: Select the checkboxes for the locations or sublocations you want to assign to the manual group. You can assign a location to the group independently of its sublocations and a sublocation independently of its parent location. You can add up to 32K locations and sublocations to a group. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations). See image. To narrow down the list of locations and sublocations, click the **Apply Filter**icon ([Image: The Apply Filter icon]). Click **Add Filter**and then select a location attribute from the drop-down menu. When you configure the attribute, the list automatically updates to show relevant locations and sublocations. You can add multiple attributes to narrow down the list even further. To remove a filter, click the **Remove icon** ([Image: The Remove icon]). See image. You can also search for specific locations or sublocations by entering the name, group name, IP address, proxy port, VPN credential name, Virtual Service Edge for Internet & SaaS (ZIA) name, or cluster name.
 4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
 ## Editing or Deleting a Manual Location Group
@@ -3304,7 +3762,7 @@ To edit or delete a manual location group:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Location Management > Location Groups**.
 2. Locate the location group in the table and click **Edit**. The **Edit Manual Group** window appears.
-3. In the **Edit Manual Group** window, on the **Group Information** tab, modify the **Name,** **Description**or **Extranet Location Type**. To update the list of locations or sublocations assigned to the group, click **Next**. If you want to remove the group, click **Delete**. See image.
+3. In the **Edit Manual Group** window, on the **Group Information** tab, modify the **Name**, **Description**,or **Extranet Location Type**. To update the list of locations or sublocations assigned to the group, click **Next**. If you want to remove the group, click **Delete**. See image.
 4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
 [Image: Image of the Add Manual Group window]
@@ -3318,18 +3776,18 @@ To edit or delete a manual location group:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-microsoft-exchange-zscaler-outbound-email-dlp","lastmod":"2026-10-04T07:06Z","nid":"1492736"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-microsoft-exchange-zscaler-outbound-email-dlp","lastmod":"2026-12-27T06:06Z","nid":"1492736"} -->
 ## Configuring Microsoft Exchange for Zscaler Outbound Email DLP
 
 - Source: https://help.zscaler.com/zia/configuring-microsoft-exchange-zscaler-outbound-email-dlp
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Outbound Email Data Loss Prevention > Configuring Microsoft Exchange for Zscaler Outbound Email DLP
-- Last modified: 2026-10-04T07:06Z
+- Last modified: 2026-12-27T06:06Z
 - Summary: Information on how to configure Microsoft Excchange for Zscaler Outbound Email Data Loss Prevention (DLP).
 
 Zscaler Outbound Email Data Loss Prevention (DLP) allows you to establish a connection between your Exchange server and Zscaler's cutting-edge Data Loss Prevention (DLP) tools to prevent the exfiltration of sensitive data in outbound emails sent to external domains. To do so, you must configure connectors to allow bidirectional communication between your Exchange server and the Zscaler smart host, and you must configure mail flow rules (also known as transport rules) to determine how mail flows from your Exchange server to the Zscaler service, and vice versa.
 
-This article explains how to configure your Exchange server to use a Zscaler smart host for a basic use case. To learn more about configuring your Exchange server for other use cases, refer to the [Microsoft technical documentation](https://learn.microsoft.com/en-us/exchange/mail-flow/mail-flow). To learn about configuring your Gmail server for Outbound email DLP, see [Configuring Gmail for Zscaler Outbound Email DLP](https://help.zscaler.com/zia/configuring-gmail-zscaler-outbound-email-dlp).
+This article explains how to configure your Exchange server to use a Zscaler smart host for a basic use case. To learn more about configuring your Exchange server for other use cases, refer to the [Microsoft technical documentation](https://learn.microsoft.com/en-us/exchange/mail-flow/mail-flow). To learn about configuring the Zscaler Data Security Add-in for Outlook, see [Configuring the Zscaler Data Security Add-in for Outlook](https://help.zscaler.com/zia/configuring-zscaler-data-security-add-outlook). To learn about configuring your Gmail server for Outbound email DLP, see [Configuring Gmail for Zscaler Outbound Email DLP](https://help.zscaler.com/zia/configuring-gmail-zscaler-outbound-email-dlp). To learn about configuring your SEG for Outbound email DLP, see [Configuring SEGs for Zscaler Outbound Email DLP](https://help.zscaler.com/zia/configuring-segs-zscaler-outbound-email-dlp).
 
 To configure the Exchange server to use a Zscaler smart host:
 
@@ -3414,16 +3872,22 @@ To configure a mail flow rule to forward email to the Zscaler service:
 2. In the left-side navigation, go to **Mail flow > Rules**. See image. The **Rules** page appears.
 3. On the **Rules** page, click **Add a rule > Create a new rule**. The **New transport rule** panel opens on the **Set rule conditions** page.
 4. On the **Set rule conditions** page:
-  - **Name**: Enter a name for the transport rule.
-  - **Apply this rule if**: Select **The recipient** in the first drop-down menu, then **is external/internal** from the second drop-down menu. In the **select recipient location** drawer that opens, select **Outside the organization** from the drop-down menu, then click **Save**. See image.
-  - **Do the following**: Select **Redirect the message to**, then select **The following connector** from the second drop-down menu. In the **select connector** drawer that opens, select the send connector you created earlier, then click **Save**. See image.
-  - Click the **Add** icon to add a condition to set a header for the Zscaler smart host you configured. This condition helps the Zscaler smart host identify the mail it receives from your Exchange server.
+  1. **Name**: Enter a name for the transport rule.
+  2. **Apply this rule if**:
+    1. Select **The recipient** in the first drop-down menu, then **is external/internal** from the second drop-down menu. The **select recipient location** drawer opens.
+    2. In the **select recipient location** drawer, select **Outside the organization** from the drop-down menu. See image.
+    3. Click **Add condition**. The **And** section appears.
+    4. In the **And**section, in the drop-down menu, select **The sender**, then select **domain is**. The **specify domain** drawer opens.
+    5. In the field on the **specify domain** drawer, enter a domain listed on the [Organization profile](https://help.zscaler.com/unified/configuring-organization-profile) for your company, then click **Add**. Repeat this step for each domain listed in your Organization profile.
+    6. Click **Save**. See image.
+  3. **Do the following**: Select **Redirect the message to**, then select **The following connector** from the second drop-down menu. In the **select connector** drawer that opens, select the send connector you created earlier, then click **Save**. See image.
+  4. Click the **Add** icon to add a condition to set a header for the Zscaler smart host you configured. This condition helps the Zscaler smart host identify the mail it receives from your Exchange server.
     1. In the **And** drop-down menu, select **Modify the message properties**, then in the **Select one** drop-down menu, select **set a message header**.
     2. Click the first instance of **Enter text**. See image. The **message header** drawer appears.
     3. For the **message header** value, enter `X-Zscaler-TenantId`, then click **Save**. See image.
     4. Click the second instance of **Enter text**. See image. The **message header** drawer appears.
     5. For the **message header** value, paste the **Key for Transport Rules** value from the Zscaler Admin Console. You copied the **Key for Transport Rules** value when you [configured the email tenant](https://help.zscaler.com/zia/adding-email-tenants#copied-values-for-exchange) in the Zscaler Admin Console. You can also find the value on the [Edit Email Tenant page](https://help.zscaler.com/zia/editing-email-tenants#copied-values-for-exchange) in the Zscaler Admin Console. See image.
-  - **Except if**: To ensure that mail flow rules are configured correctly and that already-inspected email is not returned to the Zscaler smart host for inspection, you need to add an exception that includes the default Allow and Block Zscaler header values. To add the exception:
+  5. **Except if**: To ensure that mail flow rules are configured correctly and that already-inspected email is not returned to the Zscaler smart host for inspection, you need to add an exception that includes the default Allow and Block Zscaler header values. To add the exception:
     1. In the **Except if** drop-down menu, select **The message headers...**, then select **includes any of these words**.
     2. Click **Enter text** to specify the name for the header. See image. The **specify header name** drawer appears.
     3. For the **specify header name** value, enter `X-Zscaler-Block`, then click **Save**.
@@ -3442,6 +3906,8 @@ To configure a mail flow rule to forward email to the Zscaler service:
 [Image: The Except if condition drop-down menu for mail flow rules in the Microsoft Exchange Admin Center]
 
 [Image: The Rules menu option in the Microsoft Exchange Admin Center]
+
+[Image: The specify domain drawer in the Microsoft Exchange Admin Center]
 
 [Image: The select recipient location drawer in the Microsoft Exchange Admin Center]
 
@@ -3589,13 +4055,13 @@ To learn how this policy fits into the overall order of policy enforcement, see 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-mobile-malware-protection-policy","lastmod":"2026-09-29T15:23Z","nid":"1458446"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-mobile-malware-protection-policy","lastmod":"2026-10-09T14:08Z","nid":"1458446"} -->
 ## Configuring the Mobile Malware Protection Policy
 
 - Source: https://help.zscaler.com/zia/configuring-mobile-malware-protection-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Mobile Security > Mobile Malware Protection > Configuring the Mobile Malware Protection Policy
-- Last modified: 2026-09-29T15:23Z
+- Last modified: 2026-10-09T14:08Z
 - Summary: How to configure the Mobile Malware Protection policy to block users from downloading potentially malicious apps.
 
 The Mobile Malware Protection policy allows you to block users from downloading apps that are potentially malicious or that can cause data leakage. To learn more, see [Understanding Mobile Malware Protection](https://help.zscaler.com/zia/understanding-mobile-malware-protection).
@@ -3675,13 +4141,13 @@ For more information about getting started on the Zscaler service, see [Getting 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-multiple-locations-and-sublocations","lastmod":"2026-09-29T05:43Z","nid":"1399276"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-multiple-locations-and-sublocations","lastmod":"2026-10-29T21:06Z","nid":"1399276"} -->
 ## Configuring Multiple Locations and Sublocations
 
 - Source: https://help.zscaler.com/zia/configuring-multiple-locations-and-sublocations
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Location Management > Configuring Multiple Locations and Sublocations
-- Last modified: 2026-09-29T05:43Z
+- Last modified: 2026-10-29T21:06Z
 - Summary: How to configure and manage multiple locations and sublocations for the Zscaler service by importing a CSV file into the Zscaler Admin Console.
 
 To add or delete multiple locations in the Zscaler Admin Console, you can import a CSV file. You can also use a CSV file to add or delete the following features to existing locations:
@@ -3698,7 +4164,7 @@ In the Zscaler Admin Console, you can download a sample file which shows the cor
 To download the sample file:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Location Management**>**Legacy Locations**.
-2. Click **Sample Import CSV File**. You can click **Download CSV**to download a CSV file that displays your currently configured locations, but you cannot use this file for adding and deleting additional locations or location features. You must create a new CSV file. [Image: The Download CSV and Sample Import CSV File options on the Locations page of the Zscaler Internet Access (ZIA) Admin Portal]
+2. Click **Sample Import CSV File**. You can click **Download CSV**to download a CSV file that displays your currently configured locations, but you cannot use this file for adding and deleting additional locations or location features. You must create a new CSV file. [Image: The Download CSV and Sample Import CSV File options on the Locations page of the Zscaler Admin Console]
 
 The information below details how to correctly format your CSV file when adding and deleting locations, or adding and deleting features for existing locations. If you try to import a CSV file that does not use the correct format, an error message appears. To learn more, see [Importing Location and Sublocation Information from a CSV File](https://help.zscaler.com/zia/importing-locations-using-a-csv).
 
@@ -4199,16 +4665,14 @@ You can create a maximum of 126 network application groups and add up to 8,000 n
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-network-service-groups","lastmod":"2026-09-11T02:06Z","nid":"1399976"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-network-service-groups","lastmod":"2026-10-21T14:23Z","nid":"1399976"} -->
 ## Configuring Network Service Groups
 
 - Source: https://help.zscaler.com/zia/configuring-network-service-groups
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > Configuring Network Service Groups
-- Last modified: 2026-09-11T02:06Z
+- Last modified: 2026-10-21T14:23Z
 - Summary: How to create network service groups in the Zscaler Admin Console.
-
-[Watch a video about Network Services, including how to add a network service group](https://fast.wistia.net/embed/iframe/fa5a6c5wtm) (shows legacy UI).
 
 To create a network services group:
 
@@ -4227,16 +4691,14 @@ You can create a maximum of 121 network service groups and add up to 8,000 netwo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-network-services","lastmod":"2026-09-10T06:40Z","nid":"1400131"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-network-services","lastmod":"2026-10-21T14:23Z","nid":"1400131"} -->
 ## Configuring Network Services
 
 - Source: https://help.zscaler.com/zia/configuring-network-services
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > Configuring Network Services
-- Last modified: 2026-09-10T06:40Z
+- Last modified: 2026-10-21T14:23Z
 - Summary: How to add a custom network service in the Zscaler Admin Console to use them in Firewall, DNS and NAT policies.
-
-[Watch a video about Network Services, including how to add a network service](https://fast.wistia.net/embed/iframe/fa5a6c5wtm) (shows legacy UI).
 
 A custom network service is defined as a combination of protocols and ports used at the source and destination. Custom network services allow you to define your own protocol and port combinations so you can apply precise Firewall, DNS, and NAT policies to non-standard or specialized traffic that is not covered by predefined services. For example, you can create custom services that include custom ports for HTTP, HTTPS, DNS, FTP, RTSP, and PPTP for additional control over how these applications are handled in your policies.
 
@@ -4276,20 +4738,20 @@ To add a custom network service:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-one-time-token-or-one-time-link","lastmod":"2026-09-30T19:04Z","nid":"1399626"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-one-time-token-or-one-time-link","lastmod":"2026-12-08T14:03Z","nid":"1399626"} -->
 ## Configuring a One-Time Token or One-Time Link
 
 - Source: https://help.zscaler.com/zia/configuring-one-time-token-or-one-time-link
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Configuring a One-Time Token or One-Time Link
-- Last modified: 2026-09-30T19:04Z
+- Last modified: 2026-12-08T14:03Z
 - Summary: How to configure one-time token or one-time link as a temporary authentication method.
 
 You can configure the Zscaler service to email users a link or temporary password that they can use to log in to the service once. This is useful when creating new users or resetting forgotten passwords. The service allows a user to request a new temporary password only once every 24 hours. Both the unique link and unique password are valid for 24 hours.
 
 The Zscaler Central Authority (CA) authenticates users according to the method configured for the organization. When a one-time token is used for authentication, after a user enters the temporary password and successfully logs in to the service, the user is required to enter a new password. The CA stores this password and sets the gateway cookie.
 
-You can use this feature when users are hosted by the service or synchronized from a directory server, as long as the service has the users' valid email addresses. When you enable authentication through a one-time token for users synchronized from a directory server, the passwords are stored in the Zscaler database and not in the directory server. Therefore when users log in to the service and try to authenticate, the service matches their password with the one in its database, not the password in the directory server.
+You can use this feature when users are hosted by the service or synchronized from a directory server, as long as the service has the users' valid email addresses. When you enable authentication through a one-time token for users synchronized from a directory server, the passwords are stored in the Zscaler database and not in the directory server. Therefore, when users log in to the service and try to authenticate, the service matches their password with the one in its database, not the password in the directory server.
 
 This feature doesn't apply to users with Zscaler Client Connector.
 
@@ -4301,13 +4763,13 @@ Ensure that the [user](https://help.zscaler.com/authentication-service/adding-us
 
 To configure a one-time token or one-time link as a temporary authentication method:
 
-1. Go to **Administration**>**Internet & SaaS Authentication**>**Internet Authentication Settings**>**Default Settings**.
-2. Under**Temporary Authentication**, choose one of the following options:
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Internet & SaaS Authentication**>**Internet Authentication Settings**.
+2. On the **Default Settings** tab, under**Temporary Authentication**, choose one of the following options: See image.
   - **One-Time Token**: Sends the user a temporary password to log in.
   - **One-Time Link**: Sends the user a temporary hyperlink to log in.
 3. Click **Save**.
-4. Under **Temporary Authentication**, click **Send Authentication Email**. The **Send Authentication Email** window appears.
-5. In the **Send Authentication Email** window:
+4. Under **Temporary Authentication**, click **Send Authentication Email**. See image. The **Send Authentication Email** window appears.
+5. In the **Send Authentication Email** window: See image.
   - **Send To**: Choose whether the Zscaler service sends the authentication email to users or groups.
   - **Users**: Select the users to which the service sends the authentication email.
   - **Groups**: Select the groups to which the service sends the authentication email.
@@ -4331,17 +4793,23 @@ To log in with a one-time token:
 The Zscaler service sends an email with the one-time link.
 
 To log in with a one-time link, click the link in the email to log in to the Zscaler service.
+
+[Image: Options for temporary authentication]
+
+[Image: Option to send the authentication email once a temporary authentication type is selected]
+
+[Image: Send Authentication Email window]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-outbound-email-policy-rules","lastmod":"2026-09-28T08:43Z","nid":"1492701"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-outbound-email-policy-rules","lastmod":"2026-12-18T07:19Z","nid":"1492701"} -->
 ## Configuring Outbound Email Policy Rules
 
 - Source: https://help.zscaler.com/zia/configuring-outbound-email-policy-rules
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Outbound Email Data Loss Prevention > Configuring Outbound Email Policy Rules
-- Last modified: 2026-09-28T08:43Z
+- Last modified: 2026-12-18T07:19Z
 - Summary: How to configure an outbound email policy using the Zscaler service to prevent data loss in outbound emails sent to external domains.
 
 You can use Zscaler Outbound Email Policy to detect data, allow or block activities, and add custom headers when content in an email sent to an external domain triggers an outbound email policy rule. You can also create exception rules, which are child rules that allow you to exclude specific users or groups in your organization that must perform tasks as part of a necessary workflow that might otherwise violate outbound email policy.
@@ -4363,6 +4831,7 @@ To configure an Outbound Email Policy rule:
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security**> **Email DLP** > **Outbound Email Controls**.
 2. Click **Add Rule**. The **Add Rule**page appears.
 3. On the **Add Rule** page, you can configure the following sections:
+  - Evaluation Scope
   - Email Tenants
   - Criteria
   - Action
@@ -4378,6 +4847,15 @@ For example, if an outbound email policy rule using predefined Zscaler DLP engin
 - Are sent by HR Department members
 
 See image.
+
+For **Evaluation Mode**, select the evaluation scope for the rule:
+
+- **Outlook Add-in**: Select this option if you want users to receive real-time feedback on policy violations in Outlook before sending messages to external domains. To learn more, see [Configuring the Zscaler Data Security Add-in for Outlook](https://help.zscaler.com/zia/configuring-zscaler-data-security-add-in-outlook).
+- **SMTP Smarthost**: Select this option to have the Exchange server route outbound emails sent to external domains to the Zscaler smart host via SMTP. To learn more, see [Configuring Microsoft Exchange for Zscaler Outbound Email DLP](https://help.zscaler.com/zia/configuring-microsoft-exchange-zscaler-outbound-email-dlp).
+
+See image.
+
+[Image: Configure Evaluation Scope details]
 
 In the **Email Tenants** drop-down menu, select up to 8 email tenants from the drop-down menu. You can also search for email tenants.
 
@@ -4470,13 +4948,17 @@ Contact Zscaler Support to increase the limit of **Users**, **Groups**, or **Dep
   - **High**: Level with user risk scores ranging from 60 to 79
   - **Critical**: Level with user risk scores ranging from 80 to 100
 
-If you do not select specific values for any of these fields, the field is set to **Any** by default, and the criterion is ignored during policy evaluation.
-
 In the **What** section:
 
-- **Content Matching**: Choose **Select DLP Engines** to select up to 4 DLP engines for content inspection on this rule. When you choose **Select DLP Engines**, the **DLP Engines** drop-down menu is available. Select **None** to use the Zscaler service as a filter, only flagging content based on the criteria you specify. Selecting **None**means that DLP Engines are not used to inspect content.
-- **Content Locations**: Specify the where the Zscaler service should look for sensitive data (i.e., **Email Attachments, Email Body,** or **Email Subject**).
+- **Content Matching**: Select **Select DLP Engines** to select up to 4 engines. You can also search for DLP engines. If you select **None**, then the Zscaler service doesn't use DLP engines to scan the content; instead, the service functions as a filter, only flagging content based on the criteria you specify.
+- **Match Only**: When you enable this option, the Zscaler service takes action on message content only when it contains sensitive data that exclusively matches the engines selected for the rule. When you disable this option, the Zscaler service takes action on message content based on the engines associated with the rule, but it can also consider additional content that matches engines in other rules so that more or less restrictive policies can take effect. For example, if you create a rule that uses the PCI and HIPAA [predefined DLP engines](https://help.zscaler.com/zia/understanding-dlp-engines), and you enable **Match Only**, then the rule triggers only when message content matches those two engines. In this scenario, the rule does not trigger for message content that matches the following engines: This option is available only when you choose **Select DLP Engines** as the **Content Matching**option. To learn more, see [DLP Policy Configuration Example: Match Only](https://help.zscaler.com/zia/dlp-policy-configuration-example-match-only).
+  - PCI + HIPAA + GLBA
+  - PCI
+  - HIPAA
+  - Any other DLP engine
+- **Content Locations**: Specify the where the Zscaler service should look for sensitive data (i.e., **Email Attachments, Email Body, Email Headers**, or **Email Subject**).
 - **File Type**: From the drop-down menu, choose the file types for the rule. The list of available file types changes based on whether you're using DLP engines for content inspection. You can create policy rules that apply only to content being sent via specific file types. Zscaler DLP engines can scan files of up to 100 MB. For an archived file, the size of individual files when decompressed can also be a maximum of 100 MB.
+  - **Password-Protected/Encrypted**: This option is available only when you select **None** for **Content Matching**. Enable this option to apply the rule only to files with password protection. When enabled, only the file types that are password-protected are available in the drop-down menu. This criterion is applicable only to 7-Zip, RAR, Zip, Zipx, Password-Protected Microsoft Office Documents, Password-Protected/Encrypted Files, and PDF file types. If you select **All** and do not enable this option, the rule applies to all files that you select in the drop-down menu.
 - **Minimum Data Size (KB)**: Enter the minimum size requirement that data must meet before the policy rule applies. The default minimum data size, 0 KB, means there is no minimum data size requirement.
 - **Personal Email Detection**: When you enable this option, the rule detects when end users attempt to send sensitive data to their personal email address. The Zscaler service matches the user’s organizational name with recipient names on external email domains (e.g., Gmail or Yahoo) to ensure that the rule is enforced only when the recipient is the sender’s personal email address. This setting helps minimize disruption to legitimate external communications and prevent data exfiltration to users' personal email accounts.
 
@@ -4484,6 +4966,9 @@ In the **Recipient** section:
 
 - **Email Recipient Domain Profiles**: Select up to 8 [domain profiles](https://help.zscaler.com/zia/about-email-profiles) to which this rule applies. You can also search for domain profiles. When you configure the **Email Recipient Domain Profiles**option, the **Email Recipient Profiles** option isn't available.
 - **Email Recipient Profiles**: Select up to 8 [recipient profiles](https://help.zscaler.com/zia/about-email-profiles) to which this rule applies. You can also search for recipient profiles. When you configure the **Email Recipient Profiles**option, the **Email Recipient Domain Profiles** option isn't available.
+- **Recipient Scope and Threshold**: This option is available only when you select **Outlook Add-in** as the **Evaluation Mode**. Specify the following options:
+  - **Recipient Scope**: Select the message fields (i.e., **BCC**, **CC**, **TO**) that are limited by the number you specify in the **Recipients Threshold Value** field.
+  - **Recipients Threshold Value**: Specify the minimum number of recipients for each of the message fields selected in the **Recipient Scope** drop-down menu that trigger the rule. You can specify up to 255 recipients.
 
 In the **When**section, in the **Time**drop-down menu, select **Always** to apply this rule to all [time intervals](https://help.zscaler.com/zia/about-time-intervals), or select up to two time intervals. You can also search for a time interval.
 
@@ -4510,6 +4995,7 @@ To define an exception rule:
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security**> **Email DLP** > **Outbound Email Controls**.
 2. Click **Add Rule**. The **Add Rule**page appears.
 3. On the **Add Rule** page, you can configure the following sections:
+  - Evaluation Scope
   - Email Tenants
   - Criteria
   - Action
@@ -4525,6 +5011,15 @@ For example, if an outbound email policy exception rule using predefined Zscaler
 - Are sent by the HR Director
 
 See image.
+
+For **Evaluation Mode**, select the evaluation scope for the rule:
+
+- **Outlook Add-in**: Select this option if you want users to receive real-time feedback on policy violations in Outlook before sending messages to external domains. To learn more, see [Configuring the Zscaler Data Security Add-in for Outlook](https://help.zscaler.com/zia/configuring-zscaler-data-security-add-in-outlook).
+- **SMTP Smarthost**: Select this option to have the Exchange server route outbound emails sent to external domains to the Zscaler smart host via SMTP. To learn more, see [Configuring Microsoft Exchange for Zscaler Outbound Email DLP](https://help.zscaler.com/zia/configuring-microsoft-exchange-zscaler-outbound-email-dlp).
+
+See image.
+
+[Image: Configure Evaluation Scope details]
 
 In the **Email Tenants** drop-down menu, select up to 8 email tenants from the drop-down menu. You can also search for email tenants.
 
@@ -4617,13 +5112,17 @@ Contact Zscaler Support to increase the limit of **Users**, **Groups**, or **Dep
   - **High**: Level with user risk scores ranging from 60 to 79
   - **Critical**: Level with user risk scores ranging from 80 to 100
 
-If you do not select specific values for any of these fields, the field is set to **Any** by default, and the criterion is ignored during policy evaluation.
-
 In the **What** section:
 
 - **Content Matching**: Choose **Select DLP Engines** to select up to 4 DLP engines for content inspection on this rule. When you choose **Select DLP Engines**, the **DLP Engines** drop-down menu is available. Select **None** to use the Zscaler service as a filter, only flagging content based on the criteria you specify. Selecting **None**means that DLP Engines are not used to inspect content.
-- **Content Locations**: Specify the where the Zscaler service should look for sensitive data (i.e., **Email Attachments, Email Body,** or **Email Subject**).
+- **Match Only**: When you enable this option, the Zscaler service takes action on message content only when it contains sensitive data that exclusively matches the engines selected for the rule. When you disable this option, the Zscaler service takes action on message content based on the engines associated with the rule, but it can also consider additional content that matches engines in other rules so that more or less restrictive policies can take effect. For example, if you create a rule that uses the PCI and HIPAA [predefined DLP engines](https://help.zscaler.com/zia/understanding-dlp-engines), and you enable **Match Only**, then the rule triggers only when message content matches those two engines. In this scenario, the rule does not trigger for message content that matches the following engines: This option is available only when you choose **Select DLP Engines** as the **Content Matching**option. To learn more, see [DLP Policy Configuration Example: Match Only](https://help.zscaler.com/zia/dlp-policy-configuration-example-match-only).
+  - PCI + HIPAA + GLBA
+  - PCI
+  - HIPAA
+  - Any other DLP engine
+- **Content Locations**: Specify the where the Zscaler service should look for sensitive data (i.e., **Email Attachments, Email Body,** **Email Headers**, or **Email Subject**).
 - **File Type**: From the drop-down menu, choose the file types for the rule. The list of available file types changes based on whether you're using DLP engines for content inspection. You can create policy rules that apply only to content being sent via specific file types. Zscaler DLP engines can scan files of up to 100 MB. For an archived file, the size of individual files when decompressed can also be a maximum of 100 MB.
+  - **Password-Protected/Encrypted**: This option is available only when you select **None** for **Content Matching**. Enable this option to apply the rule only to files with password protection. When enabled, only the file types that are password-protected are available in the drop-down menu. This criterion is applicable only to 7-Zip, RAR, Zip, Zipx, Password-Protected Microsoft Office Documents, Password-Protected/Encrypted Files, and PDF file types. If you select **All** and do not enable this option, the rule applies to all files that you select in the drop-down menu.
 - **Minimum Data Size (KB)**: Enter the minimum size requirement that data must meet before the policy rule applies. The default minimum data size, 0 KB, means there is no minimum data size requirement.
 - **Personal Email Detection**: When you enable this option, the rule detects when end users attempt to send sensitive data to their personal email address. The Zscaler service matches the user’s organizational name with recipient names on external email domains (e.g., Gmail or Yahoo) to ensure that the rule is enforced only when the recipient is the sender’s personal email address. This setting helps minimize disruption to legitimate external communications and prevent data exfiltration to users' personal email accounts.
 
@@ -4631,6 +5130,9 @@ In the **Recipient** section:
 
 - **Email Recipient Domain Profiles**: Select up to 8 [domain profiles](https://help.zscaler.com/zia/about-email-profiles) to which this rule applies. You can also search for domain profiles. When you configure the **Email Recipient Domain Profiles**option, the **Email Recipient Profiles** option isn't available.
 - **Email Recipient Profiles**: Select up to 8 [recipient profiles](https://help.zscaler.com/zia/about-email-profiles) to which this rule applies. You can also search for recipient profiles. When you configure the **Email Recipient Profiles**option, the **Email Recipient Domain Profiles** option isn't available.
+- **Recipient Scope and Threshold**: This option is available only when you select **Outlook Add-in** as the **Evaluation Mode**. Specify the following options:
+  - **Recipient Scope**: Select the message fields (i.e., **BCC**, **CC**, **TO**) that are limited by the number you specify in the **Recipients Threshold Value** field.
+  - **Recipients Threshold Value**: Specify the minimum number of recipients for each of the message fields selected in the **Recipient Scope** drop-down menu that trigger the rule. You can specify up to 255 recipients.
 
 In the **When**section, in the **Time**drop-down menu, select **Always** to apply this rule to all [time intervals](https://help.zscaler.com/zia/about-time-intervals), or select up to two time intervals. You can also search for a time interval.
 
@@ -4653,13 +5155,73 @@ In the **When**section, in the **Time**drop-down menu, select **Always** to appl
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-patient-0-alert","lastmod":"2026-05-29T07:06Z","nid":"1400816"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-ownership-transfer-user-offboarding","lastmod":"2026-12-04T08:29Z","nid":"1547997"} -->
+## Configuring Ownership Transfer with User Offboarding
+
+- Source: https://help.zscaler.com/zia/configuring-ownership-transfer-user-offboarding
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Configuring Ownership Transfer with User Offboarding
+- Last modified: 2026-12-04T08:29Z
+- Summary: Information on how to configure ownership transfer for departed employees with User Offboarding.
+
+User Offboarding allows you to manage access or transfer ownership of documents belonging to an employee when they leave.
+
+To configure ownership transfer:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security > DSPM > Workflows**.
+2. Click **User Offboarding.** See image. The **User Offboarding** page appears.
+3. On the **User Offboarding** page, click **Transfer Ownership** and choose one of the following from the drop-down menu:
+  - Schedule Job
+  - Manual Transfer
+4. Click **Save**.
+
+[Image: The User Offboarding tile on the SaaS Workflows page]
+
+On the **Schedule Transfer** page, configure the following under **Transfer Details**to transfer ownership or modify file access:
+
+- **Application**: Select the name of the application where the documents reside.
+- **Department (optional)**: Select the department to which the deactivated employee belonged to.
+- **Frequency**: Select the frequency of the transfer.
+- **File Access Type**: Select the type of files to include in the transfer: **Shared**or **Private**. Currently, both file types are included due to a Google Drive limitation.
+- **Action**: Select the action you want to apply to the documents from the drop-down menu:
+  - **Remove internal collaborators and transfer ownership**: Removes the internal collaborators and transfers the ownership to the manager.
+  - **Remove external collaborators and transfer ownership**: Removes the external collaborators and transfers the ownership to the manager.
+  - **Remove all collaborators and transfer ownership**: Removes all collaborators and transfers the ownership to the manager.
+  - **Transfer Ownership**: Transfers the ownership to the manager.
+  - **Remove all sharing and transfer ownership**: Removes all sharing and transfers the ownership to the manager.
+- **Auditor Email ID**: Enter the email ID of the auditor or administrator to receive notifications of the scheduled job's status.
+
+See image.
+
+[Image: Configure the fields on the Schedule Transfer page]
+
+On the **Manual Transfer Ownership** page:
+
+1. Select a user or multiple users from the list of deactivated accounts. See image.
+2. Select an action to apply to the documents belonging to the selected users: See image.
+  - **Remove internal collaborators and transfer ownership**: Removes the internal collaborators and transfers the ownership to the manager.
+  - **Remove external collaborators and transfer ownership**: Removes the external collaborators and transfers the ownership to the manager.
+  - **Remove all collaborators and transfer ownership**: Removes all collaborators and transfers the ownership to the manager.
+  - **Transfer Ownership**: Transfers the ownership to the manager.
+  - **Remove all sharing and transfer ownership**: Removes all sharing and transfers the ownership to the manager.
+3. In the confirmation window that appears, enter `CONFIRM` to apply the selected action. See image.
+
+[Image: Select users for manual ownership transfer]
+
+[Image: Confirm the ownership transfer]
+
+[Image: Select actions for manual ownership transfer]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/configuring-patient-0-alert","lastmod":"2026-10-30T01:10Z","nid":"1400816"} -->
 ## Configuring the Patient 0 Alert
 
 - Source: https://help.zscaler.com/zia/configuring-patient-0-alert
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Sandbox > Configuring the Patient 0 Alert
-- Last modified: 2026-05-29T07:06Z
+- Last modified: 2026-10-30T01:10Z
 - Summary: How to configure the Patient 0 alert and receive emails about Sandbox patient 0 events.
 
 You must have Advanced Sandbox to configure patient 0 alerts.
@@ -4673,12 +5235,10 @@ A patient 0 event occurs when a user downloads an unknown file that is scanned a
 
 ## Configuring the Patient 0 Alert
 
-[Watch a video about Alerts, including how to configure them](https://fast.wistia.net/embed/iframe/9to9j2rhzn) (shows legacy UI)
-
 To configure the patient 0 alert:
 
-- 1. Add the Patient 0 Alert
-- 2. Subscribe to the Patient 0 Alert
+- 1. Add the patient 0 alert.
+- 2. Subscribe to the patient 0 alert.
 
 ## About the Sandbox Patient 0 Events Widget
 
@@ -4700,29 +5260,25 @@ If you hover over an event, you can see the following information:
 See image.
 
 - **File Information**: Displays the following information about the malicious file.
-  - **File Type**: The type of file (EXE, DLL, PDF, etc.).
+  - **File Type**: The type of file (EXE, DLL, PDF).
   - **File Size**: The total bytes of the file.
   - **MD5**: The MD5 hash of the file.
 - **Users Affected**: Lists the users affected by the malicious file and their location.
 
-To add the Patient 0 alert:
-
-1. Go to **Administration**>**Alerts**>**Platform Alerts**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Alerts**>**Internet & SaaS**.
 2. On the **Define Alerts** tab, click **Add Alert Definition**.
 
 See image.
 
-The **Add Alert Definition** window appears.
+The **Add Alert Definition** drawer opens.
 
-1. In the **Add Alert Definition**window, do the following:
-
-See image.
+1. In the **Add Alert Definition**drawer, do the following:
 
 - **Status**: Ensure it's **Enabled**.
 - **Alert Name**: Choose **Patient 0**.
 - **Comments**: (Optional) Enter any comments about the event. The comments cannot exceed 10,240 characters.
 
-The Zscaler Admin Console automatically populates the following fields for the Patient 0 alert. You can't modify any of these fields.
+The Zscaler Admin Console automatically populates the following fields for the patient 0 alert. You can't modify any of these fields.
 
 - **Alert ID**: This field is blank. The service automatically assigns an ID after you create the alert.
 - **Alert Class**: Set to **Patient 0**. The patient 0 alert class includes an unknown file that’s been permitted to download, but found to be malicious through behavioral analysis.
@@ -4733,14 +5289,16 @@ The Zscaler Admin Console automatically populates the following fields for the P
 
 1. Click **Save**.
 
+See image.
+
 After adding the patient 0 alert, you must add a patient 0 alert subscription to receive emails about the events.
 
 To subscribe to patient 0 alerts:
 
-1. On the Alerts page, click the **Publish Alerts** tab.
-2. Click **Add Alert Subscription** to add a new email recipient. If your email is already listed, click the **Edit** icon.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Alerts**>**Internet & SaaS**.
+2. Select the **Publish Alerts** tab and click **Add Alert Subscription**to add a new email recipient. If your email is already listed, click the **Edit** icon.
 
-The **Add**/**Edit Alert Subscription** window appears.
+The **Add**/**Edit Alert Subscription** drawer opens.
 
 1. Under **Patient 0 Alerts**, enable **Critical**.
 
@@ -4761,13 +5319,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-policies-for-unauthenticated-traffic","lastmod":"2026-09-20T23:50Z","nid":"1398691"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-policies-for-unauthenticated-traffic","lastmod":"2026-11-19T10:42Z","nid":"1398691"} -->
 ## Configuring Policies for Unauthenticated Traffic
 
 - Source: https://help.zscaler.com/zia/configuring-policies-for-unauthenticated-traffic
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Configuring Policies for Unauthenticated Traffic
-- Last modified: 2026-09-20T23:50Z
+- Last modified: 2026-11-19T10:42Z
 - Summary: For policies where users and departments are specified, Zscaler enables specifying which rules the service applies to unauthenticated traffic.
 
 There might be scenarios in which the Zscaler service does not identify the user sending traffic to the service. For example, the service does not authenticate user traffic to URLs or cloud apps you have selected to [exempt from authentication](https://help.zscaler.com/zia/exempting-urls-cloud-apps-authentication). In another example, the service might not authenticate user traffic because it is encrypted and [SSL/TLS Inspection](https://help.zscaler.com/zia/deploying-ssl-inspection)is not enabled.
@@ -4787,27 +5345,28 @@ When the feature is enabled in Advanced Settings, you can specify whether the po
 To configure a policy for unauthenticated traffic:
 
 1. Enable the Policy for Unauthenticated Traffic feature in Advanced Settings:
-  1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Internet Access** **> Setting >** **Advanced Settings**.
+  1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** >**Setting**> **Advanced Settings**.
   2. Under **Policy for Unauthenticated Traffic**, turn on **Enable Policy for Unauthenticated Traffic**. See image.
   3. Click**Save**.
 2. When selecting criteria for policy rules, you can choose to apply a rule only to specific types of unauthenticated traffic, or to all unauthenticated traffic. This option is available for all policies where you can specify users and departments in the criteria.
   - To apply a rule to specific types of traffic:
-    1. Go to the applicable policy. For example, **Internet Access > Policy > URL Filtering Policy**.
+    1. Go to the applicable policy. For example, **Internet Access**>**Policy**>**URL Filtering**.
     2. In the **Users**drop-down menu, select any users from the following user categories:
       - **General Users**: The users to which you want the rule to apply.
       - **Special Users**: The users you can select the types of unauthenticated traffic for and also apply the rule to. The types of unauthenticated traffic are: The following image is for a rule under the URL Filtering policy. See image.
-        - **Unauthenticated User Agent**:User traffic that cannot be authenticated because the user agent cannot be authenticated by the configured authentication method.
-        - **Unsupported Method**: User traffic that cannot be authenticated because of HTTP methods that are not normally supported, such as FIND or PROPBIND.
+        - **Authentication Bypass URL**: User traffic to URLs or cloud apps you have exempted from authentication. HTTP requests that do not support cookie-based authentication, such as CONNECT and OPTIONS, are logged in this category.
+        - **Fallback User**: User traffic from Source IP Anchoring-enabled organizations that cannot be authenticated because the Zscaler service can't verify the user or device against your organization. This can happen during brief service or upgrade transitions and is most common for users connected via Zscaler Tunnel (Z-Tunnel) 1.0.
+        - **Miscellaneous Unauthenticated Transactions**:User traffic that cannot be authenticated due to miscellaneous issues.
         - **Unauthenticated Protocol**: User traffic that cannot be authenticated by the configured authentication method (for example, un-decrypted HTTPS traffic).
         - **Unauthenticated Proxy Port User**: User traffic that is coming from port 9480. Public Service Edges accept web requests on ports 80, 443, 9400, 9480, and 9443. Any traffic generated from a known gateway location and destined to Public Service Edges with the proxy port of 9480 bypass authentication.
-        - **Miscellaneous Unauthenticated Transactions**:User traffic that cannot be authenticated due to miscellaneous issues.
-        - **Authentication Bypass URL**: User traffic to URLs or cloud apps you have exempted from authentication. HTTP requests that do not support cookie-based authentication, such as CONNECT and OPTIONS, are logged in this category.
+        - **Unauthenticated User Agent**:User traffic that cannot be authenticated because the user agent cannot be authenticated by the configured authentication method.
         - **Unknown Kerberos User**: User traffic that cannot be authenticated because it comes from an unknown Kerberos user.
+        - **Unsupported Method**: User traffic that cannot be authenticated because of HTTP methods that are not normally supported, such as FIND or PROPBIND.
     3. If you have chosen to apply this rule to unauthenticated traffic for either **Users** or **Departments**, don't select a groupfrom the **Groups** drop-down menu. If you don't select a value for a criterion, the system ignores it in the policy evaluation.
     4. After specifying other criteria for the rule as necessary, click **Save**and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
   - To apply a rule to all unauthenticated traffic:
-    1. Go to the applicable policy. For example, Internet**Access > Policy > URL Filtering Policy > URL Filtering**or**Internet Access > Policy > URL Filtering Policy**.
-    2. In the **Departments** drop-down menu, select any departments from the following department categories: You can choose a combination of regular departments with the **Unauthenticated Transactions**selected. The following image is about a rule under the URL Filtering policy. See image.
+    1. Go to the applicable policy. For example, Internet**Access**>**Policy**>**URL Filtering Policy**>**URL Filtering**or**Internet Access**>**Policy**>**URL Filtering Policy**.
+    2. In the **Departments** drop-down menu, select any departments from the following department categories: You can choose a combination of regular departments with the **Unauthenticated Transactions**selected.
       - **Regular Departments**: The departments to which you want the rule to apply.
       - **Special Departments**: The departments for which you can select **Unauthenticated Transactions** if you want the rule to also apply to any unauthenticated traffic.
     3. If you have chosen to apply this rule to unauthenticated traffic for either **Users** or **Departments**, don't select a groupfrom the **Groups** drop-down menus. If you don't select a value for a criterion, the system ignores it in the policy evaluation.
@@ -4815,9 +5374,7 @@ To configure a policy for unauthenticated traffic:
 
 [Image: The Enable Policy for Unauthenticated Traffic toggle is enabled.]
 
-[Image: Creating a URL Filtering rule for General Users.]
-
-[Image: Applying a Zscaler URL Filtering policy rule to all unauthenticated traffic]
+[Image: Creating a URL Filtering rule for General Users]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -4957,26 +5514,29 @@ cache_peer_access atl1.sme.zscaler.net deny all
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-quarantine-tombstone-notification-templates","lastmod":"2026-09-28T12:30Z","nid":"1452711"} -->
-## Configuring Quarantine Tombstone Notification Templates
+<!-- ZS-ARTICLE {"url":"/zia/configuring-quarantine-tombstone-templates","lastmod":"2026-11-05T08:23Z","nid":"1452711"} -->
+## Configuring Quarantine Tombstone Templates
 
-- Source: https://help.zscaler.com/zia/configuring-quarantine-tombstone-notification-templates
+- Source: https://help.zscaler.com/zia/configuring-quarantine-tombstone-templates
 - Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Notification Templates > Configuring Quarantine Tombstone Notification Templates
-- Last modified: 2026-09-28T12:30Z
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Notification Templates > Configuring Quarantine Tombstone Templates
+- Last modified: 2026-11-05T08:23Z
 - Summary: How to configure quarantine tombstone notification templates within the Zscaler Admin Console.
 
 You can create templates for the tombstone file created when a file is quarantined, which is configured through the SaaS Security API Quarantine policy rules. To learn more, see [About SaaS Security API Malware Detection](https://help.zscaler.com/zia/6.1/about-saas-security-api-malware-detection) and [Configuring the SaaS Security API Malware Detection Policy](https://help.zscaler.com/zia/6.1/configuring-saas-security-api-malware-detection-policy).
 
-To add a quarantine tombstone notification template:
+To add a tombstone file template for end user notifications:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **End User Notification** > **Tombstone Template**.
-2. Click **Add Tombstone File Template**.
-3. Under **Name**, enter a name for the template. See image.
-4. Under **Description**, enter the text you want the tombstone file to contain.
-5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+2. On the **Tombstone Templates (Quarantine)** page,click **Add Tombstone File Template**. See image. The **Add Tombstone File Template** drawer appears.
+3. In the **Add Tombstone File Template** drawer: See image.
+  - **Name**: Enter a name for the template.
+  - **Description**: Enter the text you want the tombstone file to contain.
+4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
-[Image: Add Tombstone File Template window]
+[Image: The Add Tombstone File Template button on the Tombstone Templates page]
+
+[Image: Add Tombstone File Template drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -5009,16 +5569,14 @@ For example scenarios of role-based administration, see [Role-Based Administrati
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-saas-security-scan-schedules","lastmod":"2026-09-28T11:18Z","nid":"1401466"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-saas-security-scan-schedules","lastmod":"2026-10-21T15:08Z","nid":"1401466"} -->
 ## Configuring SaaS Security Scan Schedules
 
 - Source: https://help.zscaler.com/zia/configuring-saas-security-scan-schedules
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Data at Rest Scanning Policies > Configuring SaaS Security Scan Schedules
-- Last modified: 2026-09-28T11:18Z
+- Last modified: 2026-10-21T15:08Z
 - Summary: How to configure Zscaler SaaS Security scan schedules.
-
-[Watch a video about Scan Configuration](https://fast.wistia.net/embed/iframe/3of852jyfl) (shows legacy UI).
 
 Before scheduling a scan, you must configure the SaaS Security Data at Rest Scanning [Data Loss Prevention (DLP)](https://help.zscaler.com/zia/about-saas-security-api-dlp) and [Malware Detection](https://help.zscaler.com/zia/about-saas-security-api-malware-detection) policies because the scan uses these policies during inspection.
 
@@ -5195,13 +5753,13 @@ For more information about getting started on the Zscaler service, see [Getting 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-saml","lastmod":"2026-07-13T21:06Z","nid":"1399676"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-saml","lastmod":"2026-12-14T14:29Z","nid":"1399676"} -->
 ## Configuring SAML
 
 - Source: https://help.zscaler.com/zia/configuring-saml
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Configuring SAML
-- Last modified: 2026-07-13T21:06Z
+- Last modified: 2026-12-14T14:29Z
 - Summary: How to configure the Zscaler service as the service provider and use SAML SSO for provisioning and authenticating users.
 
 You can configure the Zscaler service as the service provider (SP) and use Security Assertion Markup Language (SAML) Single Sign-On (SSO) for provisioning and authenticating users. To learn more about SAML, see [Understanding SAML](https://help.zscaler.com/zia/understanding-saml).
@@ -5212,7 +5770,7 @@ Ensure you do the following before configuring the Zscaler service for SAML:
 
 - Obtain the SAML SSL certificate from your identity provider (IdP). You upload this certificate to the Zscaler Admin Console when you configure the service to use SAML.
 - Export the XML metadata from your IdP. You use information from the metadata when you configure the service to use SAML.
-- If you are using [PAC files](https://help.zscaler.com/zia/using-default-pac-files-forward-traffic-internet-saas) to forward traffic to the Zscaler service, add the redirected URL to the authentication exemption list in the PAC files. Otherwise, the authentication fails. This is due to the browser trying to reach the authentication URL via the Zscaler service and the current user isn't yet authorized to use the service, so the request never passes through the Internet & SaaS (ZIA) Public Service Edge.
+- If you are using [PAC files](https://help.zscaler.com/zia/using-default-pac-files-forward-traffic-internet-saas) to forward traffic to the Zscaler service, add the redirected URL to the authentication exemption list in the PAC files. Otherwise, the authentication fails. This is due to the browser trying to reach the authentication URL via the Zscaler service and the current user isn't yet authorized to use the service, so the request never passes through the Internet Access (ZIA) Public Service Edge.
 - If you are transparently forwarding traffic to the Zscaler service, you must exempt the SAML IdP traffic from the [GRE](https://help.zscaler.com/zia/configuring-gre-tunnels) or [IPSec](https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel) tunnel. You can do this by adding a route at the gateway router to forward the traffic directly to the internet.
 
 ## Configuring SAML
@@ -5227,8 +5785,6 @@ To configure SAML:
 
 If any errors occur, see [Troubleshooting SAML](https://help.zscaler.com/zia/troubleshooting-saml) to troubleshoot browser settings and SAML error codes.
 
-Follow the relevant configuration guides to configure the Zscaler service as the SP for your IdP:
-
 - [Active Directory Federation Services 3.0](https://help.zscaler.com/zia/saml-configuration-guide-adfs-3.0)
 - [Active Directory Federation Services 2.0](https://help.zscaler.com/zia/saml-configuration-guide-adfs-2.0)
 - [Microsoft Entra ID (formerly Azure Active Directory)](https://help.zscaler.com/zia/saml-scim-configuration-guide-microsoft-entra-id)
@@ -5238,9 +5794,7 @@ Follow the relevant configuration guides to configure the Zscaler service as the
 - [OneLogin](https://help.zscaler.com/zia/saml-configuration-guide-onelogin)
 - [PingFederate](https://help.zscaler.com/zia/saml-scim-configuration-guide-pingfederate)
 
-To configure the Zscaler service as the SP for SAML:
-
-1. Go to **Administration** > **Identity** > **Internet & SaaS** > **Internet Authentication Settings** > **Default Settings**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Identity** > **Internet & SaaS** > **Internet Authentication Settings** > **Default Settings**.
 2. Under **Authentication Frequency**,choose how often users are required to authenticate to the Zscaler service. To learn more, see [About Authentication Default Settings](https://help.zscaler.com/zia/about-authentication-default-settings). If you select **Custom**, the following field appears:
   - **Custom Authentication Frequency (days)**: Specify 1 to 180 days.
 3. Under**Authentication Type**, choose **SAML**. See image.
@@ -5251,43 +5805,43 @@ To configure the Zscaler service as the SP for SAML:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-sandbox-advanced-policy-settings","lastmod":"2026-08-20T12:31Z","nid":"1403036"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-sandbox-advanced-policy-settings","lastmod":"2026-10-29T08:54Z","nid":"1403036"} -->
 ## Configuring Sandbox Advanced Policy Settings
 
 - Source: https://help.zscaler.com/zia/configuring-sandbox-advanced-policy-settings
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Sandbox > Configuring Sandbox Advanced Policy Settings
-- Last modified: 2026-08-20T12:31Z
-- Summary: Add custom file hashes in Zscaler Sandbox  Advanced Policy Settings.
+- Last modified: 2026-10-29T08:54Z
+- Summary: Configuring the Sandbox Advanced Policy Settings.
 
 [Watch a video about Configuring Sandbox Policy Rules including Advanced Policy Settings.](https://fast.wistia.net/embed/iframe/0syhugivt0)
 
-On the Advanced Policy Settings page for the [Sandbox policy](https://help.zscaler.com/zia/about-sandbox), you can add custom MD5 hash values to the Denylist for your organization to block specific files that are applicable to Zscaler Sandbox analysis. You can also add custom MD5 hash values to the Allowlist to allow specific files access.
+On the Advanced Policy Settings page for the [Sandbox policy](https://help.zscaler.com/zia/about-sandbox), you can add custom MD5 hash values to the denylist for your organization to block specific files that are applicable to Zscaler Sandbox analysis. You can also add custom MD5 hash values to the allowlist to allow specific files access.
 
 ## Configuring the Allowlist
 
-To add a custom MD5 hash to the Allowlist:
+To add a custom MD5 hash to the allowlist:
 
-1. Go to **Policies** > **Cybersecurity** > **Inline Security** > **Sandbox** > **Advanced Policy Settings**.
-2. For **Allow List**, paste or enter your custom MD5 hash value and click **Add**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Cyberthreat Protection**> **Policy** >**Sandbox Behavioral Analysis**.
+2. On the **Advanced Policy Settings tab**, for **Allow List**, paste or enter your custom MD5 hash value and click **Add**. See image.
 3. (Optional) To add a comment to a URL, enter two forward slashes (//) after each URL entry. Separate each entry by pressing `Shift+Enter`.
 4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
 ## Configuring the Denylist
 
-To add a custom MD5 hash to the Denylist:
+To add a custom MD5 hash to the denylist:
 
-1. Go to **Policies** > **Cybersecurity** > **Inline Security** > **Sandbox** > **Advanced Policy Settings**.
-2. Under **Deny List**, paste or enter your custom MD5 hash value and click **Add**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Cyberthreat Protection**> **Policy** >**Sandbox Behavioral Analysis**.
+2. On the **Advanced Policy Settings tab**, for **Deny List**, paste or enter your custom MD5 hash value and click **Add**. See image.
 3. (Optional) To add a comment to a URL, enter two forward slashes (//) after each URL entry. Separate each entry by pressing `Shift+Enter`.
 4. Click **Save**and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
 ## Removing Items
 
-To remove a custom MD5 hash from the Allowlist or Denylist:
+To remove a custom MD5 hash from the allowlist or denylist:
 
-1. Go to **Policies** > **Cybersecurity** > **Inline Security** > **Sandbox** > **Advanced Policy Settings**.
-2. Click the **Delete** icon next to the specific value. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Cyberthreat Protection**> **Policy** >**Sandbox Behavioral Analysis**.
+2. On the **Advanced Policy Settings tab**, click the **Delete** icon next to the specific value. See image.
 3. Click **Remove All**to delete all the custom file MD5 hashes from the list.
 4. Click **Save**and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
@@ -5300,13 +5854,13 @@ To remove a custom MD5 hash from the Allowlist or Denylist:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-sandbox-policy","lastmod":"2026-08-20T12:22Z","nid":"1399811"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-sandbox-policy","lastmod":"2026-12-21T11:30Z","nid":"1399811"} -->
 ## Configuring the Sandbox Policy
 
 - Source: https://help.zscaler.com/zia/configuring-sandbox-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Sandbox > Configuring the Sandbox Policy
-- Last modified: 2026-08-20T12:22Z
+- Last modified: 2026-12-21T11:30Z
 - Summary: Information on how to configure rules for the Zscaler Sandbox policy in the Zscaler Admin Console.
 
 If you have Advanced Sandbox, you can add rules to the Sandbox policy. You can configure different rules in your Sandbox policy to apply to different sets of users or locations. Due to the wide range of risk tolerance and performance expectations, configuring the Sandbox policy might vary significantly. To learn more, see the recommended Sandbox policy.
@@ -5330,7 +5884,7 @@ Before adding rules to the Sandbox policy, ensure that you have configured the f
 
 To add a Sandbox rule:
 
-1. Go to **Policies**>**Cybersecurity**>**Inline Security**>**Sandbox**> **Sandbox Policy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Cyberthreat Protection**>**Policy**>**Sandbox Behavioral Analysis**>**Sandbox Policy**.
 2. Click **Add Rule**. The **Add Rule** page appears.
 3. On the **Add Rule** page, configure the following sections: See image.
   - Criteria
@@ -5373,6 +5927,7 @@ To remove an individual condition from the rule, click the **Delete** icon. You 
     - Roshal Archive (`.rar`)
     - Zip Archive File (`.zip`)
     - ZIP with Suspicious Script File (`.js`, `.vbs`, `svg`, `.ps1`, `.hta`, `.cmd`, `.lnk`)
+    - DMG (`.dmg`) macOS DMG files are only supported if you have the Advanced Detections package for Advanced Sandbox. To learn more about Advanced Sandbox and the Advanced Detections package, contact your Zscaler Account team.
   - **Executable**
     - Microsoft Software Installer (`.msi`)
     - Visual Basic Script (`.vbs`)
@@ -5444,13 +5999,13 @@ In the **Details**section:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-scim","lastmod":"2026-07-13T21:06Z","nid":"1400831"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-scim","lastmod":"2026-11-13T20:06Z","nid":"1400831"} -->
 ## Configuring SCIM
 
 - Source: https://help.zscaler.com/zia/configuring-scim
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > SAML & SCIM > Configuring SCIM
-- Last modified: 2026-07-13T21:06Z
+- Last modified: 2026-11-13T20:06Z
 - Summary: How to enable SCIM-Based Provisioning in the Zscaler Admin Console.
 
 This article covers how to enable [System for Cross-domain Identity Management (SCIM) provisioning](https://help.zscaler.com/zia/choosing-provisioning-authentication-methods#SCIM) in the Zscaler Admin Console. If you wish to use SCIM for provisioning, you must also use [SAML](https://help.zscaler.com/zia/understanding-saml) for authentication and obtain and implement a SCIM client.
@@ -5463,7 +6018,7 @@ Before configuring SCIM, ensure you have [added an IdP](https://help.zscaler.com
 
 To configure SCIM:
 
-1. Go to **Administration** > **Identity** > **Internet & SaaS** > **Internet Authentication Settings** > **Identity Providers**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Internet & SaaS Authentication** > **Internet Authentication Settings** > **Identity Providers**.
 2. Click the **Edit** icon for the identity provider (IdP) you want to enable SCIM provisioning for.
 
 The **Edit IdP** window appears.
@@ -5493,138 +6048,37 @@ The old SCIM Base URL marked as **(Deprecated)** will be removed in the future.
 
 See image.
 
-1. Click **Save** to exit the window.
-2. Click **Save**and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+1. Click **Save**and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
 [Image: Screenshot of the Provisioning Options section in the Edit IdP window.]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-sdwan-integration","lastmod":"2026-08-29T07:06Z","nid":"1400586"} -->
-## Managing SD-WAN Partner Keys
-
-- Source: https://help.zscaler.com/zia/configuring-sdwan-integration
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Partner Integrations > Managing SD-WAN Partner Keys
-- Last modified: 2026-08-29T07:06Z
-- Summary: How to configure an SD-WAN partner integration for the Zscaler service.
-
-On the Partner Integrations page (Infrastructure > Internet & SaaS > Traffic Forwarding > Partner Integrations: SDWAN), you can view information regarding your organization's SD-WAN partner keys. For the partner key, you can see:
-
-- **Partner Name**: The name of the partner.
-- **Key**: The partner key string.
-- **Last Modified By**: Admin that last modified the partner key
-- **Last Modified On**: The date and time the partner key was last modified.
-
-[Image: SD-WAN Tab]
-
-You can also perform the following tasks for your SD-WAN partner keys:
-
-- Add a New Partner Key
-- Edit the Partner Key
-- Regenerate the Partner Key
-- Delete the Partner Key
-
-After you have added a [new partner key](https://help.zscaler.com/zia/configuring-sdwan-integration#AddNewKey), make sure that you provide the following information to your SD-WAN partner:
-
-- Their SD-WAN partner API client credentials
-- The partner key
-
-If you have [edited](https://help.zscaler.com/zia/configuring-sdwan-integration#EditNewKey), [regenerated](https://help.zscaler.com/zia/configuring-sdwan-integration#RegenerateKey), or [deleted](https://help.zscaler.com/zia/configuring-sdwan-integration#DeleteKey) the partner key, make sure that you have informed your partner of the change.
-
-To learn more, see [Understanding Partner Integrations](https://help.zscaler.com/zia/understanding-partner-integrations).
-
-Before adding a new partner key, make sure that you have completed the following prerequisites:
-
-- Configure a [SD-WAN partner API role](https://help.zscaler.com/zia/adding-sd-wan-partner-api-roles) with SD-WAN partner access enabled.
-- Configure a [SD-WAN partner API client](https://help.zscaler.com/zia/adding-sd-wan-partner-api-clients) for the SD-WAN partner, and make sure to apply the proper partner role.
-- Review your configured [locations](https://help.zscaler.com/zia/about-locations) and [VPN credentials](https://help.zscaler.com/zia/about-vpn-credentials) and assign the proper partner to manage them. The partner's name should be displayed in the **Managed By** column for the location or VPN credential.
-
-Your organization can only have one partner key per SD-WAN partner. You must delete the existing key before you can add a new key.
-
-To add a new partner key:
-
-1. Go to **Infrastructure**>**Internet & SaaS**>**Traffic Forwarding**>**Partner Integrations: SDWAN**.
-2. On the **SD-WAN**tab, click **Add Partner Key**. The **Add Partner Key** window appears.
-3. In the **Add Partner Key** window, select one of the following partners from the **Name**drop-down menu. You can also search for the partner name.
-  - Cisco Viptela
-  - VMware SD-WAN
-  - Citrix SD-WAN
-  - CloudGenix
-  - HPE Aruba
-  - ngena
-  - Riverbed SteelConnect
-  - Silver Peak
-  - VMware VeloCloud
-  - Nile Secure
-
-For VMware SD-WAN, you must also enter an SSO URL. After adding a URL, you can click the VMware SD-WAN link to go the VMware SD-WAN portal via the Location Management page.
-
-See image.
-
-1. Click **Generate**.
-
-The new partner key is immediately valid and displayed on the **Partner Integrations** page. Send the new partner key and the SD-WAN partner API client credentials to your SD-WAN partner.
-
-1. Go to **Infrastructure**>**Internet & SaaS**>**Traffic Forwarding**>**Partner Integrations: SDWAN**.
-2. On the **SD-WAN** tab, locate the partner name in the table and click the **Edit** icon.
-
-The **Edit Partner Key** window appears.
-
-1. In the **Edit Partner Key** window, enter the **New Partner Key**. The new key must meet the following requirements: See image.
-  - The new key must be alphanumeric (A-Z, a-z, 0-9) and exactly 12 characters in length.
-  - The new key cannot be the same as the **Current Partner Key**.
-2. Click **Confirm**.
-
-After confirmation, the old partner key is immediately invalidated. Send the new partner key to your SD-WAN partner.
-
-1. Go to **Infrastructure**>**Internet & SaaS**>**Traffic Forwarding**>**Partner Integrations: SDWAN**.
-2. On the **SD-WAN**tab, locate the partner name in the table and click the **Regenerate**icon.
-3. In the confirmation window that appears, click **Ok**.
-
-After confirmation, a random partner key string is immediately generated and the old string is invalidated. Send the new partner key to your SD-WAN partner.
-
-1. Go to **Infrastructure**>**Internet & SaaS**>**Traffic Forwarding**>**Partner Integrations: SDWAN**.
-2. On the **SD-WAN**tab, locate the partner name in the table and click the **Delete** icon.
-3. In the confirmation window that appears, click **Ok**.
-
-After confirmation, the partner key is immediately removed and invalidated. Inform your SD-WAN partner, if necessary.
-
-[Image: Add Partner Key Window]
-
-[Image: Edit Partner Key window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/configuring-security-exceptions-advanced-threat-protection-policy","lastmod":"2026-07-02T05:00Z","nid":"1398746"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-security-exceptions-advanced-threat-protection-policy","lastmod":"2026-10-28T09:44Z","nid":"1398746"} -->
 ## Configuring Security Exceptions for the Advanced Threat Protection Policy
 
 - Source: https://help.zscaler.com/zia/configuring-security-exceptions-advanced-threat-protection-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Advanced Threat Protection > Configuring Security Exceptions for the Advanced Threat Protection Policy
-- Last modified: 2026-07-02T05:00Z
-- Summary: How to configure security exceptions for the Zscaler Internet Access (ZIA) Advanced Threat Protection policy, including placing URLs on the allowlist.
-
-[Watch a video about Advanced Threat Protection, including about Security Exceptions](https://fast.wistia.net/embed/iframe/yjfr7hxv4g) (shows legacy UI).
+- Last modified: 2026-10-28T09:44Z
+- Summary: How to configure security exceptions for the Advanced Threat Protection policy, including placing URLs on the allowlist.
 
 To configure security exceptions for the Advanced Threat Protection policy:
 
-1. Go to **Policies** >**Cybersecurity** >**Inline Security**> **Advanced Threat Protection**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Cyberthreat Protection**> **Policy** > **Advanced Threat Protection**.
 2. Click the **Security Exceptions** tab.
-3. In **Do Not Scan Content from these URLs**, enter the URLs you want to allowlist for ATP, or URLs you don't want to inspect for ATP, and click **Add Items**. You can enter up to 1,024 URLs by pressing `Enter` after each entry. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations). For guidance on entering URLs, see the [URL format guidelines](https://help.zscaler.com/unified/url-format-guidelines). For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove the first 25K items from the list (**Remove 25K Items**) or only items from a specific page (**Remove Page**). If you select **Remove 25K Items**or **Remove Page**, a confirmation window appears.
+3. In **Do Not Scan Content from these URLs**, enter the URLs you want to allowlist for ATP, or URLs you don't want to inspect for ATP, and click **Add**. You can enter up to 1,024 URLs by pressing `Enter` after each entry. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations). For guidance on entering URLs, see the [URL format guidelines](https://help.zscaler.com/unified/url-format-guidelines). For item lists, you can view up to 500 items on a page; filter the list by searching for a word, phrase, or number contained in an item; and remove the first 25K items from the list (**Remove 25K Items**) or only items from a specific page (**Remove Page**). If you select **Remove 25K Items**or **Remove Page**, a confirmation window appears.
 
-This allowlist also applies to the [Malware Protection](https://help.zscaler.com/zia/about-malware-protection) and [Sandbox](https://help.zscaler.com/zia/about-sandbox) policies. If you want to allowlist URLs and files completely, you must also configure the [URL Filtering](https://help.zscaler.com/zia/about-url-filtering), [File Type Control](https://help.zscaler.com/zia/about-file-type-control), and [IPS Control](https://help.zscaler.com/zia/about-ips-control) policies. To learn more, see [Adding URLs to the Allowlist](https://help.zscaler.com/zia/adding-urls-allowlist).
+This allowlist also applies to the [Malware Protection](https://help.zscaler.com/zia/configuring-malware-protection-policy) and [Sandbox](https://help.zscaler.com/zia/about-sandbox) policies. If you want to allowlist URLs and files completely, you must also configure the [URL Filtering](https://help.zscaler.com/zia/about-url-filtering), [File Type Control](https://help.zscaler.com/zia/about-file-type-control-policy), and [IPS Control](https://help.zscaler.com/zia/about-ips-control) policies. To learn more, see [Adding URLs to the Allowlist](https://help.zscaler.com/zia/adding-urls-allowlist).
 
 See image.
 
-1. Click **Add Items**.
-2. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+1. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
 To remove a previously configured security exception:
 
-1. Go to **Policy** >**Cybersecurity** >**Inline Security**> **Advanced Threat Protection**.
+1. Go to **Cyberthreat Protection**> **Policy**> **Advanced Threat Protection**.
 2. Click the **Security Exceptions** tab.
 3. Click the **Delete**icon next to the exception you want to remove. You can remove all configured security exceptions by selecting **Remove All**. See image.
 4. Click **Save**.
@@ -5636,13 +6090,13 @@ To remove a previously configured security exception:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-security-exceptions-malware-protection-policy","lastmod":"2026-09-29T15:14Z","nid":"1398736"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-security-exceptions-malware-protection-policy","lastmod":"2026-10-09T13:40Z","nid":"1398736"} -->
 ## Configuring Security Exceptions for the Malware Protection Policy
 
 - Source: https://help.zscaler.com/zia/configuring-security-exceptions-malware-protection-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Malware Protection > Configuring Security Exceptions for the Malware Protection Policy
-- Last modified: 2026-09-29T15:14Z
+- Last modified: 2026-10-09T13:40Z
 - Summary: How to configure security exceptions for the Malware Protection policy, including placing URLs on an allowlist and controlling unscannable or password-protected files.
 
 [Click to watch a video about Malware Protection, including how to configure the security exceptions.](https://fast.wistia.net/embed/iframe/w4dg2hzlv1)
@@ -5676,13 +6130,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-segs-zscaler-outbound-email-dlp","lastmod":"2026-08-21T06:40Z","nid":"1542202"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-segs-zscaler-outbound-email-dlp","lastmod":"2026-10-09T07:06Z","nid":"1542202"} -->
 ## Configuring SEGs for Zscaler Outbound Email DLP
 
 - Source: https://help.zscaler.com/zia/configuring-segs-zscaler-outbound-email-dlp
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Outbound Email Data Loss Prevention > Configuring SEGs for Zscaler Outbound Email DLP
-- Last modified: 2026-08-21T06:40Z
+- Last modified: 2026-10-09T07:06Z
 - Summary: Information on how to configure your Secure Email Gateway (SEG) for Zscaler Outbound Email Data Loss Prevention (DLP).
 
 This article provides a basic overview for configuring your Secure Email Gateway (SEG) to use Zscaler Outbound Email Data Loss Prevention (DLP) for scanning outbound messages to detect and prevent sensitive data exfiltration over email. Although there are many SEG options available, the basic configuration process and workflow is the same across products.
@@ -5741,25 +6195,25 @@ To ensure that your SEG is properly configured to use Zscaler Outbound Email DLP
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-sensitive-information-settings","lastmod":"2026-05-27T03:01Z","nid":"1533857"} -->
-## Configuring Sensitive Information Settings
+<!-- ZS-ARTICLE {"url":"/zia/configuring-sensitive-information-indexed-documents-match-idm-settings","lastmod":"2026-12-07T22:29Z","nid":"1547088"} -->
+## Configuring Sensitive Information: Indexed Documents Match (IDM) Settings
 
-- Source: https://help.zscaler.com/zia/configuring-sensitive-information-settings
+- Source: https://help.zscaler.com/zia/configuring-sensitive-information-indexed-documents-match-idm-settings
 - Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Configuring Sensitive Information Settings
-- Last modified: 2026-05-27T03:01Z
-- Summary: This article provides information about configuring and assigning templates to users on the Sensitive Information Settings page in the ZIA Admin Portal.
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > Configuring Sensitive Information: Indexed Documents Match (IDM) Settings
+- Last modified: 2026-12-07T22:29Z
+- Summary: Information about configuring and assigning templates to users on the Sensitive Information Settings page in Endpoint Data Scan.
 
-On the Sensitive Information Settings page, (Endpoint Data Scan > Sensitive Information), you can configure an Indexed Document Match (IDM) template and assign it to users who handle sensitive data and are allowed to index these documents.
+On the Indexed Document Match Settings page, (Data Security > Endpoint DLP > Endpoint Data Scan > Sensitive Information > Indexed Document Match > Settings), you can configure an Indexed Document Match (IDM) template and assign it to users who handle sensitive data and are allowed to index these documents.
 
 To configure a template and assign it to a user, do the following:
 
 - 1. Add an IDM template.
 - 2. Assign a template to a user.
 
-[Image: On the Sensitive Information Settings Page, you can add templates and assign users templates.]
+[Image: On the Sensitive Information Settings Page, you can add templates and assign users templates]
 
-To enable the changes, you must [activate the change](https://help.zscaler.com/zia/activating-device-control-policy-rules-configuration-changes). You can edit or delete any template or user that you added.
+To enable the changes, you must [activate the change](https://help.zscaler.com/legacy-zia/activating-device-control-policy-rules-configuration-changes). You can edit or delete any template or user that you added.
 
 ## How the IDM Process Works
 
@@ -5792,47 +6246,106 @@ The IDM process is broken down as follows:
 3. In the **Assign Templates** field, select the configured templates from the drop-down menu.
 4. Click **Add**. The user is assigned the template that you selected.
 
-[Image: The IDM template allows you to customize templates by mapping the template to DLP Engines.]
+[Image: The IDM template allows you to customize templates by mapping the template to DLP Engines]
 
-[Image: Add Users in the Settings of the Sensitive Information page allows you to assign templates to selected users.]
+[Image: Add Users in the Settings of the Sensitive Information page allows you to assign templates to selected users]
 
-[Image: To index a file, right-click and select the Index Document option for a file.]
+[Image: To index a file, right-click and select the Index Document option for a file]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-settings-user-confirmation-notification-templates","lastmod":"2026-09-21T21:18Z","nid":"1492911"} -->
-## Configuring Settings for User Confirmation Notification Templates
+<!-- ZS-ARTICLE {"url":"/zia/configuring-settings-dlp-user-confirmation-templates","lastmod":"2026-11-05T08:46Z","nid":"1492911"} -->
+## Configuring Settings for DLP User Confirmation Templates
 
-- Source: https://help.zscaler.com/zia/configuring-settings-user-confirmation-notification-templates
+- Source: https://help.zscaler.com/zia/configuring-settings-dlp-user-confirmation-templates
 - Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Configuring Settings for User Confirmation Notification Templates
-- Last modified: 2026-09-21T21:18Z
-- Summary: How to configure global settings for user confirmation notification templates within the Zscaler Admin Console.
+- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > Notification Templates > Configuring Settings for DLP User Confirmation Templates
+- Last modified: 2026-11-05T08:46Z
+- Summary: How to configure global settings for Data Loss Prevention (DLP) user confirmation templates within the Zscaler Admin Console.
 
-When user activity triggers an Endpoint Data Loss Prevention (DLP) or Inline Web DLP rule that uses a Confirm action, the Zscaler service sends the default confirmation message based on the channel assigned to the rule (i.e., Network Share, Personal Cloud Storage, Printing, Removable Storage, and Inline Web DLP). To learn more, see [Configuring User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates).
+When user activity triggers an Endpoint Data Loss Prevention (DLP) or Inline Web DLP rule that uses a Confirm action, the Zscaler service sends the default confirmation message based on the channel assigned to the rule (i.e., Network Share, Personal Cloud Storage, Printing, Removable Storage, and Inline Web DLP). To learn more, see [Configuring DLP User Confirmation Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates).
 
 Each default message uses different text and can be configured to use one of the languages supported by the Zscaler service. Additionally, you can configure global settings so that messages use your company name and logo and appear on-screen for a specified amount of time.
 
 For rules that are configured with an action other than Confirm (i.e., Allow, Block, or Protect), the Zscaler service provides a set of EUN messages that are customized separately. To learn more, see [Configuring EUNs for Endpoint DLP](https://help.zscaler.com/zia/configuring-euns-endpoint-dlp) and [Configuring EUNs for Inline Web DLP](https://help.zscaler.com/zia/configuring-euns-inline-web-dlp).
 
-To learn more, see [Configuring Settings for User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-settings-user-confirmation-notification-templates), [Configuring Endpoint DLP Policy Rules](https://help.zscaler.com/zia/configuring-endpoint-dlp-policy-rules), [Configuring DLP Policy Rules with Content Inspection](https://help.zscaler.com/zia/configuring-dlp-policy-rules-content-inspection), [Configuring DLP Policy Rules without Content Inspection](https://help.zscaler.com/zia/configuring-dlp-policy-rules-without-content-inspection), and [Configuring DLP Policy Rules with Evaluate All Rules Mode Enabled](https://help.zscaler.com/zia/configuring-dlp-policy-rules-evaluate-all-rules-mode-enabled).
+To learn more, see [Configuring DLP User Confirmation Templates](https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates), [Configuring Endpoint DLP Policy Rules](https://help.zscaler.com/zia/configuring-endpoint-dlp-policy-rules), [Configuring DLP Policy Rules with Content Inspection](https://help.zscaler.com/zia/configuring-dlp-policy-rules-content-inspection), [Configuring DLP Policy Rules without Content Inspection](https://help.zscaler.com/zia/configuring-dlp-policy-rules-without-content-inspection), and [Configuring DLP Policy Rules with Evaluate All Rules Mode Enabled](https://help.zscaler.com/zia/configuring-dlp-policy-rules-evaluate-all-rules-mode-enabled).
 
-To configure global settings for user confirmation notification templates:
+To configure global settings for DLP user confirmation templates:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Administration > End User Notification > Data Protection User Confirmation**.
-2. Click **Settings**, located in the top-right corner of the page. The **Settings** window appears. See image.
-3. Configure the following **General Details**:
-  - **Company Name**: Add a company name that appears on each user confirmation message. By default, the messages use Zscaler as the company name.
-  - **Company Logo**: Click **Upload** to upload a company logo that appears at the top of each user confirmation message. The logo must be a PNG file that is 10 KB or smaller. By default, the messages use the Zscaler company logo.
-4. Configure the following **Duration** settings:
-  - **Endpoint DLP**: Select the amount of time messages remain on screen (**5 minutes**, **10 minutes**, or **30 minutes**).
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration > End User Notification > Data Protection User Confirmation**.
+2. Click **Settings**, located in the top-right corner of the page. The **Settings** drawer appears.
+3. In the **Settings** drawer, configure the following details: See image. The **General Details** settings are shared with Zscaler Client Connector EUN **General Details** settings. To learn more, see [Configuring Settings for Zscaler Client Connector-Based EUNs](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns).
+  - General Details:
+    - **Company Name**: Add a company name that appears on each user confirmation message. By default, the messages use Zscaler as the company name.
+    - **Company Logo**: (Optional) Click **Upload** to upload a company logo that appears at the top of each user confirmation message. The logo must be a PNG file that is 10 KB or smaller. By default, the messages use the Zscaler company logo.
+  - Duration:
+    - **Endpoint DLP**: Select the amount of time messages remain on screen (**5 minutes**, **10 minutes**, or **30 minutes**).
+4. Click **Save** and [activate](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console) the change.
 
-The **General Details** settings are shared with Zscaler Client Connector EUN **General Details** settings. To learn more, see [Configuring Settings for Zscaler Client Connector-Based EUNs](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns).
+[Image: The Settings drawer used to configure global settings for DLP user confirmation templates]
+<!-- /ZS-ARTICLE -->
 
-1. Click **Save** and [activate](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console) the change.
+---
 
-[Image: The Settings window used to configure global settings for user confirmation notification templates]
+<!-- ZS-ARTICLE {"url":"/zia/configuring-settings-traffic-capture-policy","lastmod":"2026-12-23T12:18Z","nid":"1546874"} -->
+## Configuring Settings for the Traffic Capture Policy
+
+- Source: https://help.zscaler.com/zia/configuring-settings-traffic-capture-policy
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Traffic Capture > Configuring Settings for the Traffic Capture Policy
+- Last modified: 2026-12-23T12:18Z
+- Summary: Information on configuring the settings needed to use the Traffic Capture policy in the Zscaler Admin Console.
+
+With Zscaler Traffic Capture Advanced, you can capture traffic as PCAPNG files with the Traffic Capture policy. Before configuring the Traffic Capture policy, you must enable Traffic Capture and configure a cloud storage destination.
+
+## Cloud Storage Permissions
+
+When configuring a cloud storage destination for Traffic Capture, the Zscaler service requires the storage container to have the proper permissions. Certain permissions are only necessary when testing the connection between the Zscaler service and the cloud storage container; these permissions should be removed after the connection has been tested and established. The following table lists the necessary container permissions for testing the connection and subsequent uploading of capture data:
+
+| **Cloud Storage Provider** | **Permissions Needed for Test Connection** | **Permissions Needed for Traffic Capture** |
+| --- | --- | --- |
+| AWS S3 | `s3:PutObject`; `s3:GetObject` | `s3:PutObject` |
+| Microsoft Azure | Blob write and read data actions | Blob write data actions |
+| Google Cloud | `storage.objects.create`; `storage.objects.get` | `storage.objects.create` |
+
+## Configuring Traffic Capture Advanced Settings
+
+To configure the settings for the Traffic Capture policy:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access**>**Traffic Capture**>**Advanced Settings**.
+2. Click **Settings**. The **Settings**drawer appears.
+3. In the **Settings**drawer: Click **Save**. See image.
+  - **Status**: Select to enable Traffic Capture Advanced.
+  - **Obfuscate:**Choose to obfuscate information in Traffic Capture policy data**:**
+    - **Users**: Choose whether the names of users in created PCAPNG files are **Visible** or **Obfuscated**.
+    - **Devices**: Choose whether device information in created PCAPNG files is **Visible** or **Obfuscated**.
+4. In the **Cloud Destinations**section, click **Add Destination**, and select one of the following: Select **Use Default Storage** to set the cloud storage destination as the default for your organization.
+  - **AWS S3 Storage**: If AWS S3 is your chosen cloud destination, provide the following information in the **Add AWS S3 Storage**drawer: See image.
+    - **Storage Name**: Enter a name for your cloud storage destination.
+    - **AWS Access ID**: Enter the ID associated with your organization's S3 bucket.
+    - **AWS Secret Key**: Enter the password associated with your organization's S3 bucket.
+    - **S3 Folder URL**: Enter the URL associated with your organization's S3 bucket. The Zscaler service does not support custom or directory-style bucket URLs that include non-standard prefixes, additional subdomains (e.g., s3express), or unconventional naming patterns (such as double dashes). You must use a general purpose S3 bucket URL following the standard format: `https://<``bucket-name``>.s3.<``region``>.amazonaws.com/<``path``>`.
+  - **Azure Storage**: If Azure is your chosen cloud destination, provide the following information in the **Add Azure Storage**drawer: See image.
+    - **Storage Name**: Enter a name for your cloud storage destination.
+    - **Account Name**: Enter the name of your Azure storage account.
+    - **Storage Name**: Enter the name of your configured Azure Blob storage container.
+    - **Tenant ID**: Enter the Tenant ID associated with your organization's Azure cloud storage destination.
+    - **Client ID**: Enter the Client ID associated with your organization's Azure cloud storage destination.
+    - **Client Secret**: Enter the Client Secret associated with your organization's Azure cloud storage destination.
+  - **Google Cloud**: If Google is your chosen cloud destination, provide the following information in the **Add Azure Storage**drawer: See image.
+    - **Bucket Name**: Enter your Google Cloud bucket name.
+    - **JSON Credentials**: Drag and drop the file containing the JSON credentials for the bucket, or paste the information into the field.
+5. Click **Test Connection and Save**to verify and save the cloud destination configuration, then [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+[Image: The Settings drawer on the Traffic Capture tab]
+
+[Image: Configuration settings for AWS S3 cloud storage]
+
+[Image: Configuration settings for Azure cloud storage]
+
+[Image: Configuration settings for Google cloud storage]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -5888,27 +6401,68 @@ To learn how to customize the fields specific to individual Zscaler Client Conne
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-single-sign-index-tool","lastmod":"2026-09-24T11:25Z","nid":"1530810"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-share-file-externally-settings","lastmod":"2026-12-07T22:47Z","nid":"1547092"} -->
+## Configuring Share File Externally Settings
+
+- Source: https://help.zscaler.com/zia/configuring-share-file-externally-settings
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Endpoint Data Loss Prevention > Endpoint Data Scan > Sensitive Information > Configuring Share File Externally Settings
+- Last modified: 2026-12-07T22:47Z
+- Summary: Information about configuring and assigning users on the Share Files Externally Settings page in Endpoint Data Scan and how share files externally works as a whole.
+
+On the [Share Files Externally](https://help.zscaler.com/zia/about-endpoint-data-scan-sensitive-information-share-files-externally) Settings page, (Data Security > Endpoint DLP > Endpoint Data Scan > Sensitive Information > Share Files Externally > Settings), you can configure the domain and assign users who are permitted to share files externally.
+
+To configure a domain and assign users:
+
+- 1. Add Domains.
+- 2. Assign Users.
+
+To enable the changes, you must [activate the change](https://help.zscaler.com/zia/activating-device-control-policy-rules-configuration-changes). You can edit or delete any template or user that you added.
+
+[Image: On the Share Files Externally Settings Page, you can add domains and assign users who can share files externally]
+
+1. On the **Domains**tab, click **Add Domains**. The **Add Domains** drawer appears.
+2. Select from one of the following options: See image.
+  - **None**: To prevent files from being shared with any external domains.
+  - **Specific Domains:**To restrict file sharing to a predefined list of authorized domains.
+  - **Any Domain:**To allow all files to be shared with all external domains without restriction.
+3. Click **Update**. The domain is listed in the table.
+
+1. On the **Users** tab, click **Assign** **Users**. The **Assign User**drawer appears.
+2. Select from one of the following options: See image.
+  - **None**: To prevent all internal users from sharing files externally.
+  - **Specific Users:**To grant external file sharing permission only to a defined list of users, groups, or departments.
+  - **Any User:**To allow all files to be shared within your organization to share files externally.
+3. Click **Update**. The user is listed in the table.
+
+[Image: Configure specific domains to either allow or restrict users from sharing files externally]
+
+[Image: Add Users in the Settings of the Share Files Externally Page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/configuring-single-sign-index-tool","lastmod":"2026-11-06T06:12Z","nid":"1530810"} -->
 ## Configuring Single Sign-On for the Index Tool
 
 - Source: https://help.zscaler.com/zia/configuring-single-sign-index-tool
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Index Tool > Configuring Single Sign-On for the Index Tool
-- Last modified: 2026-09-24T11:25Z
+- Last modified: 2026-11-06T06:12Z
 - Summary: Information on how to configure single sign-on (SSO) for the Zscaler Index Tool.
 
 Instead of logging in to the [Index Tool](https://help.zscaler.com/zia/about-index-tool) with a username and password, you can configure single sign-on (SSO) to the Index Tool through your identity provider (IdP).
 
 To configure SSO for the Index Tool:
 
-1. Configure the Index Tool SSO integration in your IdP's admin console: To learn more, refer to the documentation for your IdP. Usernames selected for SSO to the Index Tool in your IdP's admin console must match the usernames of those admins on the Zscaler service.
+1. Configure the Index Tool SSO integration in your IdP's admin console: To learn more, refer to the documentation for your IdP. Usernames selected for SSO in the Index Tool in your IdP's admin console must match the usernames of those admins on the Zscaler service.
   - Okta
   - Microsoft Entra ID
-2. After you finish integrating the Index Tool in your IdP's admin console, log in to the Zscaler Admin Console.
-3. Go to **Data Security**> **Common Resources**> **Index Tool**.
-4. Click the **Edit**icon for the Index Tool configuration that you are enabling SSO for or click **Add Index Tool Configuration**if you are creating a new one.
-5. Click **Enabled**for **Enable Single Sign-On**. See image.
-6. In the **SSO Configurations**section: See image.
+2. After you finish integrating the Index Tool into your IdP's admin console, log in to the Zscaler Admin Console.
+3. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security**> **Common Resources**> **Index Tool**.
+4. Click the **Edit**icon for the Index Tool configuration for which you are enabling SSO or click **Add Index Tool Configuration**if you are creating a new one. The **Edit the Index Tool Configuration** drawer appears.
+5. In the **Edit the Index Tool Configuration** drawer, for the **Enable Single Sign-On** field, click **Enabled**. The **SSO Configurations**section appears.
+6. In the **SSO Configurations**section, do the following: See image.
   - **IDP URL**: Enter the IdP SSO URL that you copied during the Index Tool integration.
   - **Issuer**: Enter `<Index Tool URL>``/ssoLogin`. This value is case-sensitive. Ensure that you enter it correctly.
   - **SSO Certificate**: Upload the certificate that you downloaded during the Index Tool integration.
@@ -5954,8 +6508,8 @@ To configure SSO for the Index Tool:
   - **Relay State**: Leave this field blank.
   - **Logout URL**: Leave this field blank.
 11. Click **Save** and exit the window.
-12. In the **SAML Certificates**section, download **Certificate (Base64)**. You need this certificate file when you configure SSO for the Index Tool in the Zscaler Admin Console]. See image.
-13. In section four, copy the **Login URL**. You need it when you configure SSO for the Index Tool in the Zscaler Admin Console. See image.
+12. In the **SAML Certificates**section, download **Certificate (Base64)**. You need this certificate file when you configure SSO for the Index Tool in the Zscaler Admin Console. See image.
+13. In section 4, copy the **Login URL**. You need it when you configure SSO for the Index Tool in the Zscaler Admin Console. See image.
 14. Copy the **Microsoft Entra Identifier** to have the Zscaler service verify the IdP. See image.
 15. In the left-side navigation for the Index Tool enterprise application, go to **Users and groups**. See image.
 16. On the **Users and groups**page, click **Add user/group**. See image.
@@ -6011,57 +6565,18 @@ To configure SSO for the Index Tool:
 
 [Image: Confirm the username for the assigned user]
 
-[Image: View of the option to enable SSO for the Index Tool]
-
-[Image: View of the configuration fields for the Index Tool SSO configuration]
+[Image: The configuration fields for the Index Tool SSO configuration]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-smart-browser-isolation-policy","lastmod":"2026-09-25T04:17Z","nid":"1402926"} -->
-## Configuring Smart Browser Isolation Policy
-
-- Source: https://help.zscaler.com/zia/configuring-smart-browser-isolation-policy
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Secure Browsing > Configuring Smart Browser Isolation Policy
-- Last modified: 2026-09-25T04:17Z
-- Summary: Information on how to configure the Smart Browser Isolation policy in the Zscaler Admin Console.
-
-You can configure a Smart Browser Isolation policy that automatically isolates potentially malicious web content using the AI/ML models. This policy identifies suspicious websites and decrypts them using SSL/TLS Inspection and presents the users with a rendition of the actual websites in a remote browser using [Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/what-is-zero-trust-browser) (formerly Isolation).
-
-Enable the **Inspect Inbound Traffic** and **Inspect Outbound Traffic** toggles on the **Malware Protection** page (**Cyberthreat Protection** > **Policy** > **Malware Protection** > **Malware Policy**) for the Smart Browser Isolation policy to work.
-
-To configure the Smart Browser Isolation policy:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to**Zero Trust Browser**> **Browser Isolation Internet Access** >**Smart Isolation**. The **Smart Isolation** page appears.
-2. On the **Smart Isolation** page:
-  1. Click **Edit**.
-  2. You can configure the following sections: See image.
-    - Smart Browser Isolate
-    - Cloud Browser Isolate
-3. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-**Enable AI/ML based Smart Browser Isolation**: Enable this option to protect users from suspicious websites hosting malicious active content using AI/ML models, which continually identify suspicious domains. Enabling this option automatically creates an editable SSL/TLS Inspection rule to decrypt suspicious websites. When this feature is enabled, the following options appear:
-
-- **Users**: Select the users to which the policy applies. You can select up to 32 users. If you select no values, policy evaluation ignores this criterion.
-- **Groups**: Select the groups to which the policy applies. You can select up to 32 groups. If you select no values, policy evaluation ignores this criterion. Contact Zscaler Support to increase the limit of **Users** or **Groups**.
-
-**Browser Isolation Profile**: You can choose the isolation profile to which the policy applies.
-
-Ensure to [create isolation profiles](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas) for your organization in the Zscaler Admin Console for them to be available in this field.
-
-[Image: Smart Isolate page showing the Smart Browser Isolate and Cloud Browser Isolation sections]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/configuring-software-protection-intermediate-ca-certificate","lastmod":"2026-09-25T05:03Z","nid":"1402641"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-software-protection-intermediate-ca-certificate","lastmod":"2026-11-01T22:01Z","nid":"1402641"} -->
 ## Configuring Software Protection Intermediate CA Certificate
 
 - Source: https://help.zscaler.com/zia/configuring-software-protection-intermediate-ca-certificate
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > SSL/TLS Inspection > Configuring Software Protection Intermediate CA Certificate
-- Last modified: 2026-09-25T05:03Z
+- Last modified: 2026-11-01T22:01Z
 - Summary: How to configure or add an intermediate CA certificate from the Zscaler Admin Console for Zscaler traffic.
 
 Zscaler allows you to create two software intermediate CA certificates with the enabled status that can be used for SSL/TLS Inspection.
@@ -6075,6 +6590,7 @@ To configure a Software Protection certificate for your organization during SSL/
   - **Protection Type**: This field is set to **Software Protection** by default.
   - **Region**: This field is set to **Global** by default.
   - **Status**: Enable or disable the certificate.
+  - **Key Type**: Select the key size from the drop-down menu. The key size can be **RSA 2048** or **EC P-256**. The EC P-256 option is available if Custom Certificate Compliance is enabled for your organization.
   - **Description**: Additional notes or information about the certificate.
 4. In the **Generate Key Pair** section: See image.
   1. Click **Download Public Key** at the bottom to download your public key pair for the intermediate certificate.
@@ -6087,7 +6603,7 @@ To configure a Software Protection certificate for your organization during SSL/
   - **Town/City:**Enter the name of your town/city.
   - **Province, Region, County, or State:**Enter the province, region, county, or state where your organization is located.
   - **Country:**Enter the country where your organization is located.
-  - **Key Size:**The key size is set to 2048 by default.
+  - **Key Size:**The key type and size are set according to your selection in Step 3 under **Key Type**. You cannot edit key type and size in this step.
   - **Signature Algorithm:**The signature algorithm is set to SHA-256 by default.
   - **Path Length Constraint:**Select the path length constraint for the software intermediate certificate. This field can either be set to **0** or **1**.
   - Click **Generate and** **Save** **New** **CSR**. The CSR certificate is generated.
@@ -6200,9 +6716,9 @@ To configure Source IP Anchoring for Microsoft 365 Conditional Access:
 3. Configure the following items in the Zscaler Admin Console:
   1. [Configure the Private Access gateway for the Office 365 application segment](https://help.zscaler.com/zia/configuring-zpa-gateway). Ensure that you select the server group that you created for the Office 365 application segment. See image.
   2. [Configure forwarding policies to forward the Office 365 application traffic to Private Access](https://help.zscaler.com/zia/configuring-forwarding-policies#source-ip-anchoring).
-    1. Under the **Forwarding Rule** section, select **ZPA** as the **Forwarding Method**. <p> <a class="image-icon" href="#fwd-method">See image.</a> </p>
+    1. Under the **Forwarding Rule** section, select **ZPA** as the **Forwarding Method**.
     2. Under the **General** tab, select the required trust criteria, such as location, users etc.
-    3. Under the **Destination** tab, select the Office 365 application segment that you created in the Zscaler Admin Console from the **Application Segment** drop-down menu. <p> <a class="image-icon" href="#fwd-gw">See image.</a> </p>
+    3. Under the **Destination** tab, select the Office 365 application segment that you created in the Zscaler Admin Console from the **Application Segment** drop-down menu.
     4. Select the Private Access gateway that you created in the previous step from the **Forward to ZPA Gateway** drop-down menu.
   3. Configure Source IP Anchoring for the Office 365 application traffic by enabling appropriate preconfigured DNS filtering rules from the **Policies** > **Access Control** > **Firewall** > **DNS Control** page: Ensure that these DNS rules are the top rules (i.e., Rule 1 and Rule 2) to configure Source IP Anchoring. The DNS rules are associated with the respective preconfigured [IP pools](https://help.zscaler.com/zia/about-ip-pool). Any change in the IP pool is reflected in the **Action** column of the respective DNS rule when the rule is enabled.
     1. For location users, enable the **ZPA Resolver for Locations** rule.
@@ -6219,16 +6735,14 @@ To configure Source IP Anchoring for Microsoft 365 Conditional Access:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-source-ip-groups","lastmod":"2026-09-15T21:16Z","nid":"1399946"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-source-ip-groups","lastmod":"2026-10-21T10:47Z","nid":"1399946"} -->
 ## Configuring Source IP Groups
 
 - Source: https://help.zscaler.com/zia/configuring-source-ip-groups
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Firewall > Firewall Policy Resources > Configuring Source IP Groups
-- Last modified: 2026-09-15T21:16Z
+- Last modified: 2026-10-21T10:47Z
 - Summary: How to group together IP addresses into source IP groups that can be used in various policies in Internet & SaaS (ZIA).
-
-[Watch a video about IP and FQDN Groups, including how to add a source IP group](https://fast.wistia.net/embed/iframe/t9xati8hoh) (shows legacy UI).
 
 You can create custom source IPv4 groups by including individual, subnet, or range of IP addresses.
 
@@ -6253,13 +6767,13 @@ To create a custom group for source IPv4 addresses:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-ssltls-inspection-policy","lastmod":"2026-09-29T12:42Z","nid":"1401851"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-ssltls-inspection-policy","lastmod":"2026-10-21T21:36Z","nid":"1401851"} -->
 ## Configuring SSL/TLS Inspection Policy
 
 - Source: https://help.zscaler.com/zia/configuring-ssltls-inspection-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > SSL/TLS Inspection > Configuring SSL/TLS Inspection Policy
-- Last modified: 2026-09-29T12:42Z
+- Last modified: 2026-10-21T21:36Z
 - Summary: How to configure or add an SSL/TLS Inspection rule from the Zscaler Admin Console for Zscaler traffic.
 
 You can configure Secure Sockets Layer (SSL)/Transport Layer Security (TLS) Inspection policies to perform scanning of the SSL/TLS traffic based on the source and destination of the traffic. Using these policies, you can simplify the deployment and ongoing operations of SSL/TLS Inspection and address the compliance and operational environmental requirements. To learn more, see [About SSL/TLS Inspection Policy](https://help.zscaler.com/zia/about-ssltls-inspection-policy).
@@ -6272,8 +6786,8 @@ Source IP Groups (`AND`) [URL Categories (`OR`) Cloud Applications (`OR`) Destin
 
 To configure an SSL/TLS Inspection rule:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Internet Access**> **Policy** > **SSL/TLS Inspection**.
-2. Click **Add Rule**. The**Add Rule** page appears. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access**> **Policy** > **SSL/TLS Inspection**.
+2. Click **Add Rule**. The**Add Rule** page appears.
 3. On the **Add Rule** page, you can configure the following sections:
   - Criteria
   - Actions
@@ -6290,29 +6804,56 @@ In the **Details** section, provide general information about the rule:
 
 See image.
 
-In the **Criteria** section, click **Add Criteria**and define the criteria:
+In the Criteria section, when you click the **Add Criteria** drop-down menu, you see the rule condition categories in gray (e.g., Who) and the individual rule conditions (e.g., Users, Groups & Departments) under each category.
 
-- **Source IP Groups**:Select any number of [source IP groups](https://help.zscaler.com/zia/about-source-ip-groups). You can also search for source IP groups or click the **Add** icon to add a new [source IP group](https://help.zscaler.com/zia/configuring-source-ip-groups). Selecting no value ignores the criterion in the policy evaluation.
+See image.
+
+The conditions contain preconfigured values (e.g., Users, Groups & Departments). A multi-select window with a search bar appears. You can select values by selecting the checkbox for individual items or by clicking **Select All**. After selecting the values, click outside the window to close it. To clear selected items, click the field to open the multi-select window, then use the Remove icon displayed for individual entries. To remove all selected values, click **Remove All**.
+
+See image.
+
+Refer to the following condition categories for details on configuring their individual conditions:
+
+- Where
+- Who
+- Destination
+- Devices
+- Endpoint Applications
+- Others
+
+You can expand or collapse all the criteria using the **Expand All** or **Collapse All** button, respectively.
+
+See image.
+
+Contact Zscaler Support to increase the limit of **Locations**.
+
+- **Locations**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select up to 32 [locations](https://help.zscaler.com/zia/about-locations). Selecting no value ignores the criterion in the policy evaluation.
+- **Location Groups**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select up to 32 [location groups](https://help.zscaler.com/zia/about-location-groups). Selecting no value ignores the criterion in the policy evaluation.
+
+Contact Zscaler Support to increase the limit of **Users**, **Groups**, **Departments**.
+
+- **Users**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select up to 32 general and/or special users. Select **General Users** for all authenticated users and **Special Users** for all [unauthenticated users](https://help.zscaler.com/zia/configuring-policies-for-unauthenticated-traffic). Selecting no value ignores the criterion in the policy evaluation.
+- **Groups**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select up to 32 [groups](https://help.zscaler.com/authentication-service/about-user-groups). Selecting no value ignores the criterion in the policy evaluation.
+- **Departments**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select up to 32 departments. If you've enabled the [unauthenticated users policy](https://help.zscaler.com/zia/configuring-policies-for-unauthenticated-traffic), you can select **Special Departments** for unauthenticated traffic. Selecting no value ignores the criterion in the policy evaluation.
+
 - **URL Categories**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select any number of [URL super categories or categories](https://help.zscaler.com/zia/about-url-categories). Selecting no value ignores the criterion in the policy evaluation.
 - **Cloud Applications**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select any number of [cloud applications or cloud application classes](https://help.zscaler.com/zia/about-cloud-app-control). Selecting no value ignores the criterion in the policy evaluation.
 - **Destination Groups**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select any number of [destination groups](https://help.zscaler.com/zia/about-destination-ip-groups). Selecting no value ignores the criterion in the policy evaluation. The supported group types are IP, FQDN, and Wildcard FQDN. The countries and custom categories configured in the destination groups are ignored. During policy evaluation, IP address-based destination groups in the rule criteria are ignored if an SNI value is present in HTTPS requests.
 - **Forwarding Gateways**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select any number of [gateways](https://help.zscaler.com/zia/about-gateways-proxies) configured for third-party proxies. Selecting no value ignores the criterion in the policy evaluation.
-- **ZPA Application Segment**:Select up to 255 [Private Access (ZPA) application segments](https://help.zscaler.com/zpa/configuring-defined-application-segments). Selecting no value ignores the criterion in the policy evaluation. The list displays only those Private Access application segments that have the **Source IP Anchor** option enabled.
-- **Locations**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select up to 32 [locations](https://help.zscaler.com/zia/about-locations). Selecting no value ignores the criterion in the policy evaluation.
-- **Location Groups**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select up to 32 [location groups](https://help.zscaler.com/zia/about-location-groups). Selecting no value ignores the criterion in the policy evaluation.
-- **Users**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select up to 32 general and/or special users. Select **General Users** for all authenticated users and **Special Users** for all [unauthenticated users](https://help.zscaler.com/zia/configuring-policies-for-unauthenticated-traffic). Selecting no value ignores the criterion in the policy evaluation.
-- **Groups**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select up to 32 [groups](https://help.zscaler.com/authentication-service/about-user-groups). Selecting no value ignores the criterion in the policy evaluation.
-- **Departments**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select up to 32 departments. If you've enabled the [unauthenticated users policy](https://help.zscaler.com/zia/configuring-policies-for-unauthenticated-traffic), you can select **Special Departments** for unauthenticated traffic. Selecting no value ignores the criterion in the policy evaluation. Contact Zscaler Support to increase the limit of **Users**, **Groups**, **Departments**, or **Locations**.
+
 - **Devices**: Select the [devices](https://help.zscaler.com/zia/about-devices) for which you want to apply the rule. Selecting no value ignores the criterion in the policy evaluation.
 - **Device Groups**: &amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select the [device group](https://help.zscaler.com/zia/about-device-groups) for which you want to apply the rule. For Zscaler Client Connector traffic, select the appropriate group based on the device platform. Select **Cloud Browser Isolation**, **IoT**, or **No Client Connector** to apply the rule to isolation traffic, IoT traffic, or to traffic that is not tunneled through Zscaler Client Connector, respectively. Selecting no value ignores the criterion in the policy evaluation. Zscaler provides the [Unauthorized Traffic Bypass for IoT Classifications](https://help.zscaler.com/zia/about-ssltls-inspection-policy#unauthorized-traffic) predefined rule for the SSL/TLS Inspection policy. The **Cloud Browser Isolation** and **IoT** device groups are available if the Zero Trust Browser (formerly Isolation) and IoT features, respectively, are enabled for your organization.
+- **Workload Groups**: Select up to 8 [workload groups](https://help.zscaler.com/zia/about-workload-groups) for which you want to apply the rule. Selecting no value ignores the criterion in the policy evaluation.
 - **Remote Users with Kerberos**:Select **Yes** to apply this policy to remote users using Kerberos authentication. This criterion applies only to remote user traffic with Kerberos authentication, which is forwarded via PAC files and not via Zscaler Client Connector. Selecting no value ignores the criterion in the policy evaluation.
-- **Device Trust Level**: Select the device trust level values (**High Trust**, **Medium Trust**, **Low Trust**, or **Unknown**) to which the rule applies. While the **High Trust**, **Medium Trust**, or **Low Trust** evaluation is applicable only to Zscaler Client Connector traffic, **Unknown** evaluation applies to all traffic. Selecting no value ignores the criterion in the policy evaluation. The trust levels assigned to the devices are based on your [posture configurations](https://help.zscaler.com/zscaler-client-connector/adding-internet-saas-posture-profiles) in the Zscaler Admin Console.
-- **User Agent**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select any number of user agents. This criterion applies only to SSL/TLS traffic forwarded in explicit proxy mode (PAC or PAC over tunnel) and not to traffic forwarded via a transparent proxy (tunnel) or Z-Tunnel 1.0 due to lack of user agent context. Selecting no value ignores the criterion in the policy evaluation.
+
 - **Endpoint Applications**: Select up to 1,024 endpoint applications to which you want to apply the rule. This criterion applies to SSL/TLS traffic originating from the chosen applications.
 - **Endpoint Application Tags**: Select up to 100 endpoint application tags to which you want to apply the rule. This criterion applies to SSL/TLS traffic originating from the applications defined within the selected tags.
-- **Endpoint Application Risk Level**: Select the endpoint application risk level(s) (**High Trust**, **Medium Trust**, **Low Trust**, or **Unknown**) to which the rule applies. Dynamic policy enforcement currently supports only Windows endpoints using Zscaler Client Connector version 4.8 or later.
 
-See image.
+- **Source IP Groups**:Select any number of [source IP groups](https://help.zscaler.com/zia/about-source-ip-groups). You can also search for source IP groups or click the **Add** icon to add a new [source IP group](https://help.zscaler.com/zia/configuring-source-ip-groups). Selecting no value ignores the criterion in the policy evaluation.
+- **ZPA Application Segment**:Select up to 255 [Private Access (ZPA) application segments](https://help.zscaler.com/zpa/configuring-defined-application-segments). Selecting no value ignores the criterion in the policy evaluation. The list displays only those Private Access application segments that have the **Source IP Anchor** option enabled.
+- **Device Trust Level**: Select the device trust level values (**High Trust**, **Medium Trust**, **Low Trust**, or **Unknown**) to which the rule applies. While the **High Trust**, **Medium Trust**, or **Low Trust** evaluation is applicable only to Zscaler Client Connector traffic, **Unknown** evaluation applies to all traffic. Selecting no value ignores the criterion in the policy evaluation. The trust levels assigned to the devices are based on your [posture configurations](https://help.zscaler.com/zscaler-client-connector/adding-internet-saas-posture-profiles) in the Zscaler Admin Console.
+- **User Agent**:&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; Select any number of user agents. This criterion applies only to SSL/TLS traffic forwarded in explicit proxy mode (PAC or PAC over tunnel) and not to traffic forwarded via a transparent proxy (tunnel) or Z-Tunnel 1.0 due to lack of user agent context. Selecting no value ignores the criterion in the policy evaluation.
+- **Endpoint Application Risk Level**: Select the endpoint application risk level(s) (**High Trust**, **Medium Trust**, **Low Trust**, or **Unknown**) to which the rule applies. Dynamic policy enforcement currently supports only Windows endpoints using Zscaler Client Connector version 4.8 or later.
 
 In the **Actions** section, choose the appropriate action (**Inspect**, **Do Not Inspect**, or **Block**) for the SSL/TLS traffic that matches the defined criteria:
 
@@ -6365,21 +6906,23 @@ See image.
 
 [Image: Action-Block Section]
 
-[Image: Add Rule Page]
+[Image: Criteria Section]
+
+[Image: Criteria section on the SSL/TLS Inspection Rule page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-sublocations","lastmod":"2026-09-29T05:32Z","nid":"1401036"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-sublocations","lastmod":"2026-10-26T21:25Z","nid":"1401036"} -->
 ## Configuring Sublocations
 
 - Source: https://help.zscaler.com/zia/configuring-sublocations
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Location Management > Configuring Sublocations
-- Last modified: 2026-09-29T05:32Z
+- Last modified: 2026-10-26T21:25Z
 - Summary: How to add and configure sublocations in the Zscaler Admin Console.
 
-This article describes how to add a single sublocation. You can add up to 2,000 sublocations per location. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations). You can also use a CSV file to import multiple locations and sublocations. To learn more, see [Configuring Multiple Locations and Sublocations](https://help.zscaler.com/zia/configuring-multiple-locations-and-sublocations).
+This article describes how to add a single sublocation. You can add up to 16K sublocations per location. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations). You can also use a CSV file to import multiple locations and sublocations. To learn more, see [Configuring Multiple Locations and Sublocations](https://help.zscaler.com/zia/configuring-multiple-locations-and-sublocations).
 
 To add a sublocation:
 
@@ -6387,12 +6930,11 @@ To add a sublocation:
 2. On the **Locations**page, find the location you want to add a sublocation to, and click the **Edit**icon. The **Edit Location** window appears.
 3. In the **Edit Location** window, select the **Use XFF from Client Request** option if this location uses proxy chaining to forward traffic to the Zscaler service, and you want the service to discover the client RFC 1918 IP address from the X-Forwarded-For (XFF) headers that your on-premises proxy server inserts in outbound HTTP requests. The XFF header identifies the client's IP address, which can be leveraged by the service to identify the client's sublocation. Using the XFF headers, the service can apply the appropriate sublocation policy to the transaction, and if **Enable IP Surrogate** is turned on for the location or sublocation, the appropriate user policy is applied to the transaction. When the service forwards the traffic to its destination, it removes the original XFF header and replaces it with an XFF header that contains the IP address of the client gateway (the organization's public IP address), ensuring that an organization's internal IP addresses are never exposed externally.
 4. Go back to the **Locations**page and click the **Add Sublocation**icon for the location. See image. The **Add Sublocation** window appears.
-5. In the **Add Sublocation** window, in the **Location** section: In the **Addressing** section: To configure sublocations with the **VPC**, **Namespace**, and **Account** scope types, the [workload discovery service](https://help.zscaler.com/cloud-branch-connector/configuring-workload-discovery-workloads-amazon-web-services) must be enabled for the tenant. However, it is not required for configuring the **VPC Endpoint** scope type. To learn more, see [Using Sublocation Scopes to Group Cloud Connector Workloads in Amazon Web Services](https://help.zscaler.com/cloud-branch-connector/using-sublocation-scopes-group-cloud-connector-workloads-amazon-web). See image. In the **Gateway Options** section: In the **Bandwidth Control** section, you can enforce [bandwidth controls](https://help.zscaler.com/zia/about-bandwidth-control) for the sublocation: When **Use Location Bandwidth** or **Disable** is selected, any unused bandwidth returns to the parent location's bandwidth. You can also view the amount of **Shared Bandwidth** available. The shared bandwidth download/upload limit displayed is the parent location's bandwidth plus all sublocations that have **Use Location Bandwidth** enabled. See image.
+5. In the **Add Sublocation** window, in the **Location** section: In the **Addressing** section: To configure sublocations with the **VPC**, **Namespace**, and **Account** scope types, the [workload discovery service](https://help.zscaler.com/cloud-branch-connector/configuring-workload-discovery-workloads-amazon-web-services) must be enabled for the tenant. However, it is not required for configuring the **VPC Endpoint** scope type. To learn more, see [Using Sublocation Scopes to Group Cloud Connector Workloads in Amazon Web Services](https://help.zscaler.com/cloud-branch-connector/using-sublocation-scopes-group-cloud-connector-workloads-amazon-web). See image. In the **Gateway Options** section:
   - **Name**: Enter a name for the sublocation. To learn more, see [Naming Locations & Sublocations](https://help.zscaler.com/zia/about-locations#naming-locations-sublocations).
   - **Country**: Select the sublocation's country.
   - **City/State/Province**: Enter the sublocation's state or province, if applicable.
   - **Time Zone**: Select the sublocation's time zone.
-  - **City Geolocation**: Enter the city name for geolocation on the map. This field displays the values in the <City>, <State>, <Country> (<GeoID>) format. For example, Albany, Western Australia, Australia (2077963).
   - **Manual Location Groups**: Search for and select the [manual location group](https://help.zscaler.com/zia/about-location-groups) names. The sublocation is added to the manual groups you selected. Otherwise, leave the selection as **None**.
   - **Dynamic Location Groups**: This field shows the [dynamic location groups](https://help.zscaler.com/zia/about-location-groups) that the sublocation belongs to. A predefined dynamic location group is automatically populated corresponding to the selected location type. This field is not editable. For example, the **Workload Traffic Group** is automatically selected for the location type, **Workload traffic type**.
   - **Exclude from Manual Location Groups**: Enable or disable the switch. If enabled, the sublocation cannot be added to manual location groups. The sublocation is also removed from any manual groups it's already assigned to. If disabled, the location can be added to any manual groups.
@@ -6433,16 +6975,16 @@ To add a sublocation:
       - If you enabled **Enforce Surrogate IP for Known Browsers**, in **Refresh Time for re-validation of Surrogacy**,specify the length of time that the Zscaler service can use IP address-to-user mapping for authenticating users sending traffic from known browsers. After the defined period of time elapses, the service refreshes and revalidates the existing IP-to-user mapping so that it can continue to use the mapping for authenticating users on browsers. The refresh time for the revalidation of IP surrogacy must be shorter than the DHCP lease time; otherwise, the wrong user policies might be applied. Also, Zscaler recommends setting the **Refresh Time for re-validation of Surrogacy** to a time period shorter than what you specified for **Idle Time to Disassociation**.
       - If you enabled **Enforce Surrogate IP for Known Browsers**, in **Supported Authentication Methods**, select either **Cookie** or **Cookie and Proxy**. Selecting **Cookie and Proxy** prevents additional authentication challenges to traffic using both cookie- and non-cookie-based authentication methods after the initial challenge. If **Cookie** is selected, all other methods are required to authenticate after each request.
   - **Enable Kerberos Authentication**: If you enabled **Enforce Authentication**, you can enable this feature to enforce Kerberos authentication on all web traffic explicitly forwarded from the location and its associated dedicated ports. To learn more, see [Deploying Kerberos Authentication](https://help.zscaler.com/zia/deploying-kerberos-authentication).
-  - **Enforce Firewall Control**:Select to enable the service's [firewall controls](https://help.zscaler.com/zia/about-firewall-control).
+  - **Enforce Firewall Control**:Select to enable the service's [firewall controls](https://help.zscaler.com/zia/about-firewall-control). See image.
     - **Enable IPS Control**: If you enabled **Enforce Firewall Control**, select to enable the service's [IPS controls](https://help.zscaler.com/zia/about-ips-control).
-  - **Enable IoT Discovery**: Enable to discover IoT/OT devices, servers, and unmanaged devices (e.g., personal user devices) at this location. See image. The **Enable IoT Discovery** and **Enforce IoT Policy Control** options are available only if IoT discovery and IoT policy control, respectively, are enabled for your organization.
-    - **Enforce IoT Policy Control**: Enable to enforce [URL Filtering](https://help.zscaler.com/zia/about-url-filtering) and [Cloud App Control](https://help.zscaler.com/zia/about-cloud-app-control) policy rules for unauthenticated traffic from IoT devices at this location. The **Enforce IoT Policy Control** option appears when the **Enable IoT Discovery** option is enabled.
+
+1. In the **Bandwidth Control** section, you can enforce [bandwidth controls](https://help.zscaler.com/zia/about-bandwidth-control) for the sublocation: When **Use Location Bandwidth** or **Disable** is selected, any unused bandwidth returns to the parent location's bandwidth. You can also view the amount of **Shared Bandwidth** available. The shared bandwidth download/upload limit displayed is the parent location's bandwidth plus all sublocations that have **Use Location Bandwidth** enabled. See image.
   - If you have [bandwidth control disabled on the parent location](https://help.zscaler.com/zia/configuring-locations#EnforceBandwidthControl), you can still select **Enable** for the sublocation and then specify the maximum bandwidth limits for **Download (Mbps)** and **Upload (Mbps)**.
   - If you have [bandwidth control enabled on the parent location](https://help.zscaler.com/zia/configuring-locations#EnforceBandwidthControl), you can:
     - Select **Use Location Bandwidth** to enable the sublocation and use the download and upload maximum bandwidth limits as specified for the parent location.
     - Select **Override**to enable the sublocation and then specify the maximum bandwidth limits for **Download (Mbps)** and **Upload (Mbps)**. This bandwidth is dedicated to the sublocation and not shared with others.
     - Select **Disable**to exempt traffic from any Bandwidth Management policies. Sublocations with this option can only use up to a maximum of available **Shared Bandwidth** at any given time.
-6. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+2. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
 
 The following caveats apply to basic authentication:
 
@@ -6455,7 +6997,7 @@ The following caveats apply to basic authentication:
 
 For the `authenticatedSession` API endpoint, admin user credentials and an API key are required. For the `users` API endpoint, you can get the user IDs using the browser developer tool on the **User Management** page.
 
-After the user's enrollment, their credentials are used for basic proxy authentication.
+After the user's enrollment, their credentials are used for basic proxy authentication. Internet & SaaS
 
 Here is an example of basic proxy authentication:
 
@@ -6471,7 +7013,7 @@ The user credentials are transferred in clear text when using basic authenticati
 
 [Image: Locations page with Add Sublocation icon]
 
-[Image: ZIA Gateway Options for a sublocation in the Add Sublocation Window]
+[Image: Internet & SaaS Gateway Options for a sublocation in the Add Sublocation Window]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -6562,68 +7104,142 @@ To configure a proxy:
 
 [Image: The Add Proxy drawer for configuring third-party proxies]
 
-You can use Forwarding policies to configure appropriate rules for traffic that needs to be forwarded to a third-party proxy service of your choice.
+You can use Forwarding policies to configure appropriate rules for traffic that needs to be forwarded to a third-party proxy service of your choice. To learn more, see [Understanding Third-Party Proxy Chaining](https://help.zscaler.com/zia/understanding-third-party-proxy-chaining).
 
 To configure a Forwarding rule for third-party proxy chaining:
 
-1. Go to **Infrastructure**>**Internet & SaaS** >**Network Policies**> **Forwarding Control Policy**.
-2. Click **Add Forwarding Rule**. The **Add Forwarding Rule** window appears.
-3. In the **Add Forwarding Rule** window, configure the following rule attributes:
-  - **Rule Order**: Enter the order of the rule. Policy rules are evaluated in ascending numerical order (Rule 1 before Rule 2, and so on), and the rule order reflects this rule's place in the order. You can change the value based on your requirements. However, if you've enabled [Admin Rank](https://help.zscaler.com/zia/about-admin-rank), your assigned admin rank determines the rule order values you can select.
-  - **Rule Name**: Enter a user-friendly name for the rule. Forwarding Control automatically creates a rule name, which you can change. The maximum length is 31 characters.
-  - **Rule Status**: Enable this option to enforce the rule actively. Disabling this option does not actively enforce the rule and the service skips it and moves to the next rule. However, the rule does not lose its place in the rule order.
-  - **Rule Label**: Select a rule label to associate with the rule. To learn more, see [About Rule Labels](https://help.zscaler.com/zia/about-rule-labels).
-  - **Forwarding Method**: Select the forwarding method to be used for this rule. Choose **Proxy Chaining** to forward the traffic to a third-party proxy service. If you select **Direct**, Zscaler forwards the traffic directly to the destination server using the Zscaler service IP address.
-4. Under the following tabs, configure the appropriate rule attributes:
-  - General
-  - Services
-  - Applications
-  - Source
-  - Destination
-5. From the **Forward to Proxy Gateway** drop-down menu, choose the appropriate proxy gateway. To configure a proxy gateway, see [Configuring Gateways for Proxies](https://help.zscaler.com/zia/configuring-gateways-proxies).
-6. **Description**: (Optional) Enter a description of the rule.
-7. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access**>**Policy**>**Forwarding Control**.
+2. Click **Add Rule**. The**Add Forwarding Rule** page appears.
+3. On the **Add Forwarding Rule** page, configure the following sections:
+  - a. Forwarding Rule
+  - b. Criteria
+  - c. Actions
+4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-portal).
 
-- **Location/Sublocation**: Select **Any** to apply the rule to all locations, or select up to 32 locations. You can also search for a location or click the **Add** icon to add a new location. To apply this rule to unauthenticated traffic, the rule must apply to all locations. The rules configured for the Road Warrior location apply to Z-Tunnel 1.0 and PAC only when the **Enable Firewall for Z-Tunnel 1.0 and PAC Road Warriors** option is enabled in [Advanced Settings](https://help.zscaler.com/zia/about-advanced-settings#firewall-remote-users).
-  - If you want to use the IP address mentioned in the XFF header, use this option instead of the **Source IPs Groups** option under the **Source** criteria because the sublocation is used to detect the source IP addresses based on the XFF header.
+In the **Criteria**section, when you click **Add Criteria**, you see the rule condition categories in gray (e.g., Source) and the individual rule conditions (e.g., Source IPv4 Groups) under each category.
+
+See image.
+
+After you click on the various conditions, you notice that some conditions contain preconfigured values (e.g., Users and Locations) and others require manual value specification (e.g., IP Addresses).
+
+- Criteria with Preconfigured Values
+- Criteria Requiring Manual Value Specification
+
+Refer to the following condition categories for details on configuring their individual conditions:
+
+- Who
+- Where
+- Services
+- Applications
+- Source
+- Destination
+
+See image.
+
+To remove an individual condition from the rule, click the **Delete** icon. You can expand or collapse individual criteria tiles as needed.
+
+For conditions with preconfigured values, a multi-select window with a search bar appears. You can select values by selecting the checkbox for individual items or by clicking **Select All**. After selecting the values, click outside the window to close it.
+
+To clear selected items, click the field to open the multi-select window, then use the **Remove** icon displayed for individual entries. To remove all selected values, click **Remove All**.
+
+See image.
+
+For conditions without preconfigured values, manually enter the value in the field, then click **Add**. To add multiple entries, enter each value and click **Add** or press `Enter`.
+
+You can also perform the following actions:
+
+- Remove items by clicking the **Delete** icon for individual entries or by using the **Remove All** option.
+- The entries are paginated, and you can select the number of items to display per page.
+- You can specify the page number to view, or use the **Next** and **Previous** icons to navigate through different pages.
+
+See image.
+
+In the **Forwarding Rule** section, provide general information about the rule:
+
+- **Rule Name**: A system-generated rule name is automatically populated, and the name can be edited. The name cannot exceed 63 characters.
+- **Description**: (Optional) Click **Add Description** and enter additional notes or information about the rule in the text field. You can adjust this field's size as needed, depending on your content length. The description cannot exceed 10,240 characters.
+- **Rule Label**: (Optional) Click **Add Rule Label** and select a [label](https://help.zscaler.com/zia/about-rule-labels) from the drop-down menu.
+- **Rule Order**: A rule order is automatically assigned and displayed. It determines the rule's position in the ascending order of evaluation used for all rules within the policy. You can modify the rule order, but if you've enabled [Admin Rank](https://help.zscaler.com/zia/about-admin-rank), your assigned admin rank determines the rule order values you can select. To modify the rule order: See image.
+  1. Click **Edit**.
+  2. In the **Edit Rule Order** drawer that appears, enter the required rule order under **Current Rule**. You can review the existing rules shown in the drawer and modify your current rule order. You can also adjust the number of rules displayed per page and navigate through the next and previous pages.
+  3. Select **Apply**.
+- **Admin Rank**: Click **Edit** and select an admin rank 0 to 7 (0 is the highest rank) from the drop-down menu. This option appears if you enable [Admin Ranking](https://help.zscaler.com/zia/about-admin-rank) on the [Advanced Settings](https://help.zscaler.com/zia/configuring-advanced-settings) page. Your assigned admin rank determines the values you can select (e.g., you cannot select a rank higher than your own). The rule's admin rank determines the value you can select for rule order, so that a rule with a higher admin rank always precedes a rule with a lower admin rank.
+- **Rule Status**:By default, the status is **Disabled**. You need to enable the rule to activate and enforce it on your traffic. Disabled rules can have a rule order assigned. During evaluation, the service skips the disabled rules and moves to the successive ones.
+- **Forwarding Method**: From the drop-down menu, choose **Proxy Chaining** to forward the traffic to a third-party proxy service. Select **Direct** to directly forward the traffic to the destination server using the Zscaler service IP address.
+
+See image.
+
+After configuring the rule criteria, configure the gateway:
+
+- **Forward to Gateway**: Choose the appropriate proxy gateway. To configure a proxy gateway, see [Configuring Gateways for Proxies](https://help.zscaler.com/zia/configuring-gateways-proxies).
+
+See image.
+
+Contact Zscaler Support to increase the default limit for **Users**, **Groups**, or **Departments**.
+
+- **Users**: Select up to 32 organization users to which the rule applies.
+- **Groups**: Select up to 32 user groups to which this rule applies.
+- **Departments**: Select up to 32 departments to which the rule applies.
+
+If you do not select specific values for any of these fields, the field is set to **Any** by default, and the criterion is ignored during policy evaluation.
+
+If you've enabled the policy for unauthenticated users under[Advanced Settings](https://help.zscaler.com/zia/about-advanced-settings) and want to apply this rule to unauthenticated traffic, you can do so by making selections accordingly in the **Users**and **Departments**fields. To learn more, see [Configuring Policies for Unauthenticated Traffic](https://help.zscaler.com/zia/configuring-policies-for-unauthenticated-traffic).
+
+Contact Zscaler Support to increase the default limit for **Locations**.
+
+- **Locations**: Select up to 32 locations to which the rule applies. To apply this rule to unauthenticated traffic, the rule must apply to all locations. The rules configured for the Road Warrior location apply to Z-Tunnel 1.0 and PAC only when the **Enable Firewall for Z-Tunnel 1.0 and PAC Road Warriors** option is enabled in [Advanced Settings](https://help.zscaler.com/zia/about-advanced-settings#firewall-remote-users).
+  - If you want to use the IP address mentioned in the XFF header, use this option instead of the **Source IPs Groups** option under the **Source IP** criteria because the sublocation is used to detect the source IP addresses based on the XFF header.
   - If you want to apply this rule only to remote users’ traffic, select **Road Warrior** from the **Locations** field. Rules configured for locations other than **Road Warrior** also apply to remote user traffic from those locations.
-- **Location Groups**: Select **Any** to apply the rule to all location groups, or select up to 32 location groups.
-- **Users**: Select **Any** to apply the rule to all users, select **General Users** to apply the rule to all authenticated users, or select **Special Users** to apply the rule to all unauthenticated user policies. You can also manually select up to 32 general or special users. You can search for users or click the **Add** icon to add a new user.
-- **Groups**: Select **Any** to apply the rule to all groups, or select up to 32 groups. You can search for groups or click the **Add** icon to add a new group.
-- **Departments**: Select **Any** to apply the rule to all departments, or select up to 32 departments. If you've enabled the unauthenticated user policy, you can select **Special Departments** to apply this rule to all unauthenticated transactions. You can search for departments or click the **Add** icon to add a new department. Contact Zscaler Support to increase the limit of **Users**, **Groups**, **Departments**, or **Locations**.
-- **Device Groups**: Select the [device groups](https://help.zscaler.com/zia/about-device-groups) to which the rule applies. For Zscaler Client Connector traffic, select the appropriate group based on the device platform. Select **Cloud Browser Isolation**, **IoT**, or**No Client Connector** to apply the rule to Isolation traffic, IoT traffic, or traffic that is not tunneled through Zscaler Client Connector, respectively. You can also search for a device group. Selecting no value ignores this criterion in the policy evaluation. The**Cloud Browser Isolation** and**IoT** groups are available only if Zero Trust Browser and IoT Discovery are enabled for your organization.
+- **Location Groups**: Select up to 32 [location groups](https://help.zscaler.com/zia/about-location-groups) to which the rule applies.
+- **Device Groups**: Select the [device groups](https://help.zscaler.com/zia/about-device-groups) to which the rule applies. For Zscaler Client Connector traffic, select the appropriate group based on the device platform. Select **Cloud Browser Isolation**, **IoT**, or**No Client Connector** to apply the rule to isolation traffic, IoT traffic, or traffic that is not tunneled through Zscaler Client Connector, respectively. The**Cloud Browser Isolation** and**IoT** groups are available only if Zero Trust Browser (formerly Isolation) and IoT discovery are enabled for your organization.
 
-- **Network Service**: Select **Any** to apply the rule to all network services or select specific network services. The Zscaler Firewall has predefined services, and you can configure up to 832 additional custom services.
-- **Network Service Group**: Select any number of predefined or custom network service groups to which the rule applies.
+If you do not select specific values for any of these fields, the field is set to **Any** by default, and the criterion is ignored during policy evaluation.
 
-- **Application Service Groups**: Select any number of application service groups to which the rule applies.
+- **Network Service Groups:** Select the [network service groups](https://help.zscaler.com/zia/configuring-network-service-groups) to which the rule applies.
+- **Network Services:**Select the [network services](https://help.zscaler.com/zia/about-network-services) to which the rule applies. By default, this field is set to **Any**. The Zscaler Firewall has predefined services, and you can configure up to 832 additional custom services.
 
-- **Source IPv4 Groups**: Select the [source IPv4 groups](https://help.zscaler.com/zia/about-source-ip-groups) that you want to control with this rule. You can also add a new Source IPv4 Group by clicking the **Add**icon.
+- **Application Service Groups**: Select any number of [application service groups](https://help.zscaler.com/zia/about-application-service-groups) to which the rule applies. The service provides predefined and custom application services.
+
+- **Source IPv4 Groups**: Select the [source IPv4 groups](https://help.zscaler.com/zia/about-source-ip-groups) that you want to control with this rule.
 - **Source IPv6 Groups**: To control source IPv6 addresses with this rule, select the **All IPv6** group, which is the default source IPv6 group for all IPv6 addresses. Custom source IPv6 groups are not currently supported. To learn more, see [About Source IP Groups](https://help.zscaler.com/zia/about-source-ip-groups).
 - **IP Addresses**: Enter the source IP address (IPv4 only) in any of the following formats: Specifying individual, subnet, or range of IPv6 addresses is not currently supported.
   - An individual address, such as 192.0.2.1
   - A subnet, such as 192.0.2.0/24
-  - An address range, such as 192.0.2.1–192.0.2.5
+  - An address range, such as 192.0.2.1 - 192.0.2.5
 
-- **URL Category**: To identify destinations based on the domain's URL category, select any number of categories. You can also select [custom TLD categories](https://help.zscaler.com/zia/about-tld-categories) from this field.
+- **Destination IPv4 Groups**: Select the [destination IPv4 groups](https://help.zscaler.com/zia/how-do-i-configure-destination-ip-groups) that you want to control with this rule.
+- **Destination IPv6 Groups**: To control destination IPv6 addresses with this rule, select the **All IPv6** Group, which is the default destination IPv6 group for all IPv6 addresses. Custom destination IPv6 groups are not currently supported. To learn more, see [About Destination IP Groups](https://help.zscaler.com/zia/about-destination-ip-groups).
 - **Destination IP Address/Wildcard FQDN**: Enter IP addresses (IPv4 only) or FQDNs, if the domain has multiple destination IP addresses or if its IP addresses might change. You can also enter wildcard FQDNs using an asterisk (*) as the wildcard character. For guidelines on configuring wildcard FQDNs, see [Configuring Destination IP Groups](https://help.zscaler.com/zia/configuring-destination-ip-groups). For IP addresses, you can enter individual IP addresses (IPv4 only), subnets, or address ranges. You can specify IP addresses in any of the following formats: If you are adding multiple items, press `Enter` after each entry. Specifying individual, subnet, or range of IPv6 addresses is not currently supported.; Forwarding rules based on Wildcard FQDNs require DNS requests from clients to be forwarded to the Zscaler service to evaluate criteria match. To learn how DNS resolution is handled by the Zscaler service, see [Handling DNS Resolution for Various Traffic Forwarding Methods](https://help.zscaler.com/zia/handling-dns-resolution-various-traffic-forwarding-methods).
   - An individual address, such as 192.0.2.1
   - A subnet, such as 192.0.2.0/24
-  - An address range, such as 192.0.2.1–192.0.2.5
-- **Destination IPv4 Groups**: Select the[destination IPv4 groups](https://help.zscaler.com/zia/configuring-destination-ip-groups) that you want to control with this rule. You can also add a new Destination IPv4 Group by clicking the **Add**icon.
-- **Destination IPv6 Groups**: To control destination IPv6 addresses with this rule, select the **All IPv6** Group, which is the default destination IPv6 group for all IPv6 addresses. Custom destination IPv6 groups are not currently supported. To learn more, see [About Destination IP Groups](https://help.zscaler.com/zia/about-destination-ip-groups).
+  - An address range, such as 192.0.2.1 - 192.0.2.5
 - **Destination Country**: To identify destinations based on the location of a server, select **Any** to apply the rule to all countries or select the countries to which you want to control traffic.
+- **URL Category**: To identify destinations based on the domain's URL category, select any number of categories. You can also select [custom TLD categories](https://help.zscaler.com/zia/about-tld-categories) from this field.
+
+[Image: List of criteria grouped into categories in Forwarding Control rule]
+
+[Image: Specifying a field value manually in a Forwarding Control rule]
+
+[Image: Selecting values for fields with predefined values in a Forwarding Control rule]
+
+[Image: Selecting criteria and building a ruleset for matching traffic in Forwarding Control rule]
+
+[Image: Specifying details about the Forwarding Control rule, including name, description, rule order, rank, status, and label]
+
+[Image: The Actions section to select the appropriate gateway for the Forwarding Rule]
+
+[Image: Editing the rule order for a Forwarding Control rule]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-tld-categories","lastmod":"2026-04-22T07:12Z","nid":"1401176"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-tld-categories","lastmod":"2026-10-28T02:54Z","nid":"1401176"} -->
 ## Configuring TLD Categories
 
 - Source: https://help.zscaler.com/zia/configuring-tld-categories
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > URL Filtering > Configuring TLD Categories
-- Last modified: 2026-04-22T07:12Z
+- Last modified: 2026-10-28T02:54Z
 - Summary: How to create and configure top-level domain (TLD) categories within Zscaler Admin Console.
 
 Create TLD categories to control top-level domains (TLDs). You can select TLD categories in the following policies:
@@ -6635,13 +7251,13 @@ Create TLD categories to control top-level domains (TLDs). You can select TLD ca
 - [Sandbox](https://help.zscaler.com/zia/configuring-sandbox-policy)
 - [DLP Policy with Content Inspection](https://help.zscaler.com/zia/configuring-dlp-policy-rules-content-inspection)
 - [DLP Policy without Content Inspection](https://help.zscaler.com/zia/configuring-dlp-policy-rules-without-content-inspection)
-- [Forwarding Control](https://help.zscaler.com/zia/configuring-forwarding-policy)
-- [SSL/TLS Inspection](https://help.zscaler.com/zia/configuring-ssl-inspection-policy)
+- [Forwarding Control](https://help.zscaler.com/zia/configuring-forwarding-control-policy)
+- [SSL/TLS Inspection](https://help.zscaler.com/zia/configuring-ssltls-inspection-policy)
 - [URL Filtering](https://help.zscaler.com/zia/about-url-filtering)
 
 To add a TLD category:
 
-1. Go to **Policies** > **Access Control** > **Internet & SaaS** > **URL Categories**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** > **Resources** > **URL Categories**.
 2. Click the **TLD Categories** tab.
 3. Click **Add TLD Category**. The **Add TLD Category**window appears.
 4. In the **Add TLD Category**window:
@@ -6670,16 +7286,65 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-traffic-capture-policy","lastmod":"2026-09-30T16:17Z","nid":"1532182"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-traffic-capture-essentials","lastmod":"2026-12-23T12:19Z","nid":"1463531"} -->
+## Configuring Traffic Capture Essentials
+
+- Source: https://help.zscaler.com/zia/configuring-traffic-capture-essentials
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Traffic Capture > Configuring Traffic Capture Essentials
+- Last modified: 2026-12-23T12:19Z
+- Summary: Information on configuring Traffic Capture Essentials in the Zscaler Admin Console.
+
+You can configure the Zscaler service to capture traffic that matches policy criteria, content scan signatures, or any other detection logic for later analysis. Zscaler offers multiple ways to capture network traffic. With Zscaler [Traffic Capture Essentials](https://help.zscaler.com/zia/about-settings-traffic-capture-essentials), you can capture traffic as PCAP files for supported actions with Internet & SaaS (ZIA) policies. Your organization must have an S3 bucket configured to store capture data for Traffic Capture Essentials. To learn more about Amazon S3, refer to the [Amazon S3 documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html). Your Amazon S3 bucket configuration must have the appropriate permissions to ensure that capture files are uploaded and ingested properly. For an example, see page 23 of the [Zscaler and Vectra Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-vectra-deployment-guide).
+
+If your organization has Traffic Capture Advanced, you can capture traffic as PCAPNG files with the Traffic Capture policy. To learn more, see [About Traffic Capture Policy](https://help.zscaler.com/zia/about-traffic-capture-policy) and [Configuring Settings for the Traffic Capture Policy](https://help.zscaler.com/zia/configuring-settings-traffic-capture-policy).
+
+When configuring your S3 bucket, Zscaler recommends using dual-stack storage endpoints for all cloud destinations.
+
+To configure Traffic Capture Essentials:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access**>**Traffic Capture**>**Essential Settings**.
+2. Click **Edit**.
+3. On the **Edit**page: See image.
+  - Click **Enable Traffic Capture Essential**to enable configuration for Traffic Capture Essentials.
+  - In the **AWS S3 Settings** section: After you have entered the information, click **Test Connection**to verify the status of the connection.
+    - **AWS Access ID**: Enter the ID associated with your organization's S3 bucket.
+    - **AWS Secret Key**: Enter the password associated with your organization's S3 bucket.
+    - **S3 Folder URL**: Enter the URL associated with your organization's S3 bucket. The Zscaler service does not support custom or directory-style bucket URLs that include non-standard prefixes, additional subdomains (e.g., s3express), or unconventional naming patterns (such as double dashes). You must use a general purpose S3 bucket URL following the standard format: `https://<``bucket-name``>.s3.<``region``>.amazonaws.com/<``path``>`.
+    - **HTTP Header**:(Optional) Enter a string to add metadata to the Amazon S3 REST request: For example, you can use HTTP headers to include the information necessary for configuring server-side encryption with customer-provided keys (SSE-C).
+      - **Key**: The case-sensitive name of the HTTP header.
+      - **Value**: The parameters for the HTTP header.
+  - (Optional) in the **Per Occurrence Limits** section, set limits or use the defaults:
+    - **Storage Limit**: The maximum amount of data to be kept in the file when a policy configured for Traffic Capture Essentials triggers.
+    - **Sampling**: The percentage of traffic that is sampled for capturing when Traffic Capture Essentials is triggered.
+  - (Optional) In the **Obfuscate**section, choose to obfuscate information in Traffic Capture Essentials data:
+    - **Usernames**: Choose whether usernames in created PCAP files are **Visible** or **Obfuscated**.
+    - **Devices**: Choose whether device information in created PCAP files is **Visible** or **Obfuscated**.
+4. Click **Save**and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+5. For the following policies that allow Traffic Capture Essentials, you can enable the **Capture**option:
+  - [Advanced Threat Protection](https://help.zscaler.com/zia/configuring-advanced-threat-protection-policy)
+  - [File Type Control](https://help.zscaler.com/zia/configuring-file-type-control-policy)
+  - [Firewall Filtering](https://help.zscaler.com/zia/configuring-firewall-filtering-policy)
+  - [DNS Filtering](https://help.zscaler.com/zia/configuring-dns-control-policy)
+  - [IPS Control](https://help.zscaler.com/zia/configuring-ips-control-policy)
+  - [Malware Protection](https://help.zscaler.com/zia/configuring-malware-protection-policy)
+  - [URL Filtering](https://help.zscaler.com/zia/configuring-url-filtering-policy)
+
+[Image: Configuration settings for Traffic Capture Essentials]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/configuring-traffic-capture-policy","lastmod":"2026-12-23T12:16Z","nid":"1532182"} -->
 ## Configuring the Traffic Capture Policy
 
 - Source: https://help.zscaler.com/zia/configuring-traffic-capture-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Traffic Capture > Configuring the Traffic Capture Policy
-- Last modified: 2026-09-30T16:17Z
+- Last modified: 2026-12-23T12:16Z
 - Summary: Information on how to create and configure the Traffic Capture policy. This enables you to capture and store traffic in PCAPNG files.
 
-You can add rules to the Traffic Capture policy to capture matching traffic and forward it for storage. To learn more, see [About Traffic Capture Policy](https://help.zscaler.com/zia/about-traffic-capture-policy).
+With Zscaler Traffic Capture Advanced, you can add rules to the Traffic Capture policy to capture matching traffic and forward it for storage. To learn more, see [About Traffic Capture Policy](https://help.zscaler.com/zia/about-traffic-capture-policy).
 
 ## Policy Execution
 
@@ -6687,7 +7352,8 @@ There is a series of logical operators between the criteria in Traffic Capture p
 
 The tabs trigger based on the following relationships:
 
-- **Who, Where, & When**: [(Users `OR` Groups `OR` Departments) `AND` (Locations `OR` Location Groups) `AND` Time `AND` (Devices `OR` Device Groups)]
+- **Who, Where, & When**: [(Users `OR` Groups `OR` Departments) `AND` (Locations `OR` Location Groups) `AND` Time]
+- **Devices**: (Devices `OR` Device Groups `OR` Workload Groups)
 - **Services**: (Network Service Groups `OR` Network Services)
 - **Applications**: [(Network Application Groups `OR` Network Applications) `AND` (Application Service Groups)]
 - **Source IP**: (Source IPv4 Groups `OR` Source IPv6 Groups `OR` IP Addresses `OR` Countries)
@@ -6699,9 +7365,7 @@ In addition to the logical operators between criteria, the relationship between 
 
 ## Prerequisites
 
-Traffic Capture must be enabled on the Traffic Capture Settings page. You must also connect an Amazon S3 storage bucket. Firewall must be enabled for any locations you want to configure Traffic Capture policy rules for. To learn more, see [Configuring Traffic Capture Settings](https://help.zscaler.com/zia/configuring-traffic-capture-settings).
-
-When configuring your S3 bucket, Zscaler recommends using dual-stack storage endpoints for all cloud destinations. To learn more, refer to the [Amazon S3 documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html).
+Before configuring rules for the Traffic Capture policy, you must enable Traffic Capture and configure a cloud storage destination. To learn more, see [Configuring Settings for the Traffic Capture Policy](https://help.zscaler.com/zia/configuring-settings-traffic-capture-policy).
 
 Before adding or modifying rules for the Traffic Capture policy, ensure that you have configured any resources that the policies reference. These resources include:
 
@@ -6717,7 +7381,7 @@ Before adding or modifying rules for the Traffic Capture policy, ensure that you
 
 To add a Traffic Capture rule:
 
-1. Go to **Internet Access**>**Traffic Capture**>**Traffic Capture Policy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access**>**Traffic Capture**>**Advanced Policy**.
 2. Click **Add Rule**. The **Add Rule** page appears.
 3. On the **Add Rule** page, configure the following sections: See image.
   - Criteria
@@ -6729,7 +7393,7 @@ In the **Criteria**section, when you click **Add Criteria**, you see the rule co
 
 See image.
 
-After you click on the various conditions, you notice that some conditions contain preconfigured values (e.g., users and locations) and others require manual value specification (e.g., IP addresses).
+After you click the various conditions, you notice that some conditions contain preconfigured values (e.g., users and locations) and others require manual value specification (e.g., IP addresses).
 
 - Criteria with Preconfigured Values
 - Criteria Requiring Manual Value Specification
@@ -6752,7 +7416,7 @@ To remove an individual condition from the rule, click the **Delete** icon. You 
 - **Departments**: Select up to 32 [departments](https://help.zscaler.com/zia/about-departments) from the drop-down menu. Selecting no departments sets the field to **Any**, which applies the rule to all departments. If you enabled [Policy for Unauthenticated Traffic](https://help.zscaler.com/zia/configuring-policies-for-unauthenticated-traffic) on the Advanced Settings page, you can select **Unauthenticated Transactions**.
 
 - Contact Zscaler Support to increase the limit of **Users**, **Groups**, or **Departments**.
-- Any rule that applies to [unauthenticated traffic](https://help.zscaler.com/zia/how-do-i-configure-policy-unauthenticated-traffic) must apply to all groups and departments. So, if you have chosen to apply this rule to unauthenticated traffic for either **Users** or **Departments**, select **Any**for **Groups** and **Departments**.
+- Any rule that applies to [unauthenticated traffic](https://help.zscaler.com/zia/configuring-policies-for-unauthenticated-traffic) must apply to all groups and departments. So, if you have chosen to apply this rule to unauthenticated traffic for either **Users** or **Departments**, select **Any**for **Groups** and **Departments**.
 
 - **Locations**: Select up to 32 [locations](https://help.zscaler.com/zia/about-locations) from the drop-down menu. Selecting no locations sets the field to **Any**, which applies the rule to all locations. Contact Zscaler Support to increase the limit of locations.
 - **Location Groups**: Select up to 32 [location groups](https://help.zscaler.com/zia/about-location-groups) from the drop-down menu. Selecting no location groups sets the field to **Any**, which applies the rule to all location groups.
@@ -6780,7 +7444,7 @@ To remove an individual condition from the rule, click the **Delete** icon. You 
 
 - **Destination IPv4 Groups**:Select the [destination IPv4 groups](https://help.zscaler.com/zia/about-destination-ip-groups) that you want to control with this rule. Selecting no groups sets the field to **None**, which ignores this criterion during policy evaluation.
 - **Destination IPv6 Groups**: To control destination IPv6 addresses with this rule, select the **All IPv6** Group, which is the default destination IPv6 group for all IPv6 addresses. Custom destination IPv6 groups are currently not supported. To learn more, see [About Destination IP Groups](https://help.zscaler.com/zia/about-destination-ip-groups).
-- **Destination Addresses**: Enter addresses (IPv4 only) in any of the following formats: Specifying individual, subnet, or range of IPv6 addresses is currently not supported. You can also add FQDNs for applications with multiple or frequently changing IPv4 addresses. Wildcard FQDNs are also supported with an asterisk (*) as the wildcard character. For guidelines to configure wildcard FQDNs, see [Configuring Destination IP Groups](https://help.zscaler.com/zia/configuring-destination-ip-groups). When the [rule is activated](https://help.zscaler.com/zia/saving-and-activating-changes-admin-portal), FQDNs are resolved to their corresponding IP addresses and stored by the Zscaler service. To obtain the IP address of a domain, DNS queries are made until no new IP addresses are returned in two consecutive DNS responses. The resolved IP addresses are then stored for a period of twice the Time to Live (TTL) value in the DNS record. As both FQDN and IP address values are available for a destination, this criterion applies to the web as well as non-web traffic examined by the Zscaler service. The Zscaler service employs an IP address match when evaluating non-web traffic using this criterion, whereas the web traffic evaluation relies on an FQDN match against the hostname in the HTTP/FTP header or Server Name Indication (SNI) for HTTPS. To evaluate wildcard FQDNs against non-web traffic, Zscaler requires the IP address to which the FQDN resolves. Hence, for non-web traffic, the Zscaler service should be aware of the preceding DNS request/response. To ensure this, forward *all* of your DNS traffic to the Zscaler service if you intend to configure wildcard FQDNs in policies. Additionally, a subscription or Internet & SaaS edition with DNS Control is required. This functionality is included in Advanced Firewall and DNS Control and [Internet & SaaS editions](https://www.zscaler.com/pricing-and-plans). To learn how DNS resolution is handled by the Zscaler service, see [Handling DNS Resolution for Various Traffic Forwarding Methods](https://help.zscaler.com/zia/handling-dns-resolution-various-traffic-forwarding-methods). Wildcard FQDN match against web traffic (HTTP and TLS/SNI) can function without meeting these conditions. If a rule blocks traffic solely based on the destination, removing destination IP addresses or FQDNs from the rule should be done cautiously as that might result in the rule blocking all traffic without requiring any criteria match.
+- **IP Address or Wildcard FQDN**: Enter addresses (IPv4 only) in any of the following formats: Specifying individual, subnet, or range of IPv6 addresses is currently not supported. You can also add FQDNs for applications with multiple or frequently changing IPv4 addresses. Wildcard FQDNs are also supported with an asterisk (*) as the wildcard character. For guidelines to configure wildcard FQDNs, see [Configuring Destination IP Groups](https://help.zscaler.com/zia/configuring-destination-ip-groups). When the [rule is activated](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console), FQDNs are resolved to their corresponding IP addresses and stored by the Zscaler service. To obtain the IP address of a domain, DNS queries are made until no new IP addresses are returned in two consecutive DNS responses. The resolved IP addresses are then stored for a period of twice the Time to Live (TTL) value in the DNS record. As both FQDN and IP address values are available for a destination, this criterion applies to the web as well as non-web traffic examined by the Zscaler service. The Zscaler service employs an IP address match when evaluating non-web traffic using this criterion, whereas the web traffic evaluation relies on an FQDN match against the hostname in the HTTP/FTP header or Server Name Indication (SNI) for HTTPS. To evaluate wildcard FQDNs against non-web traffic, Zscaler requires the IP address to which the FQDN resolves. Hence, for non-web traffic, the Zscaler service should be aware of the preceding DNS request/response. To ensure this, forward *all* of your DNS traffic to the Zscaler service if you intend to configure wildcard FQDNs in policies. Additionally, a subscription or Internet & SaaS edition with DNS Control is required. This functionality is included in Advanced Firewall and DNS Control and [Internet & SaaS editions](https://www.zscaler.com/pricing-and-plans). To learn how DNS resolution is handled by the Zscaler service, see [Handling DNS Resolution for Various Traffic Forwarding Methods](https://help.zscaler.com/zia/handling-dns-resolution-various-traffic-forwarding-methods). Wildcard FQDN match against web traffic (HTTP and TLS/SNI) can function without meeting these conditions. If a rule blocks traffic solely based on the destination, removing destination IP addresses or FQDNs from the rule should be done cautiously as that might result in the rule blocking all traffic without requiring any criteria match.
   - An individual address (e.g., 192.0.2.1)
   - A subnet (e.g., 192.0.2.0/24)
   - An address range (e.g., 192.0.2.1 - 192.0.2.5)
@@ -6795,7 +7459,7 @@ In the **Actions** section, select the action to apply when the rule conditions 
 In the **Details**section:
 
 - **Rule Name**: Enter a unique name for the Traffic Capture rule, or use the default name.
-- **Add Rule Label**: (Optional) Click to Select a rule label and associate it with the rule. To learn more, see [About Rule Labels](https://help.zscaler.com/zia/about-rule-labels).
+- **Add Rule Label**: (Optional) Click to select a rule label and associate it with the rule. To learn more, see [About Rule Labels](https://help.zscaler.com/zia/about-rule-labels).
 - **Add Description**: (Optional) Click to enter additional notes or information. The description cannot exceed 10,240 characters.
 - **Rule Order**: Click **Edit**to adjust the rule order. Policy rules are evaluated in ascending numerical order (Rule 1 before Rule 2, and so on), and the rule order reflects this rule's place in the order. You can change the value, but if you enabled [Admin Rank](https://help.zscaler.com/zia/understanding-admin-rank), your assigned admin rank determines the rule order values you can select.
 - **Admin Rank**: If your organization has enabled [Admin Rank](https://help.zscaler.com/zia/understanding-admin-rank), click **Edit**to select an admin rank for the rule. You cannot select a rank that is higher than your own. The rule's Admin Rank determines the value you can select in the rule order, so that a rule with a higher admin rank always precedes a rule with a lower admin rank.
@@ -6810,12 +7474,14 @@ To see the impact of the logical relationship between criteria, consider a rule 
   - Locations = San Jose
   - Location Groups = Any
   - Time = Always
-  - Device = Left blank
+- **Devices**
+  - Devices = Left blank
   - Device Groups = Left blank
+  - Workload Groups = Left blank
 - **Services**
   - Network Service Groups = None
   - Network Services = Any
-- **Applications**
+- **Network Applications**
   - Network Applications = None
   - Network Application Groups = None
   - Application Service Groups = None
@@ -6870,72 +7536,22 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-traffic-capture-settings","lastmod":"2026-09-30T15:59Z","nid":"1463531"} -->
-## Configuring Traffic Capture Settings
-
-- Source: https://help.zscaler.com/zia/configuring-traffic-capture-settings
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Traffic Capture > Configuring Traffic Capture Settings
-- Last modified: 2026-09-30T15:59Z
-- Summary: Information on configuring Traffic Capture settings in the Zscaler Admin Console.
-
-The Zscaler service can be configured to capture traffic that matches a policy criteria, content scan signature, or any other detection logic for later analysis. Zscaler offers multiple ways to capture network traffic. With Zscaler Traffic Capture Essentials, you can capture traffic as PCAP files for supported actions with Internet & SaaS (ZIA) policies. With Traffic Capture for Network Detection and Response (NDR), you can capture traffic as PCAPNG files with the Traffic Capture policy (Infrastructure > Internet & SaaS > Traffic Capture > Traffic Capture Policy). To learn more, see [Configuring the Traffic Capture Policy](https://help.zscaler.com/zia/configuring-traffic-capture-policy). To learn more about Traffic Capture, see [About Traffic Capture Settings](https://help.zscaler.com/zia/about-traffic-capture). Captured traffic is stored in an Amazon S3 bucket. Your organization must have an S3 bucket configured to store capture data for all Traffic Capture methods. To learn more about Amazon S3, refer to the [Amazon S3 documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html). Your Amazon S3 bucket configuration must have the appropriate permissions to ensure that capture files are uploaded and ingested properly. For an example, see page 23 of the [Zscaler and Vectra Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-vectra-deployment-guide).
-
-When configuring your S3 bucket, Zscaler recommends using dual-stack storage endpoints for all cloud destinations.
-
-To configure the Traffic Capture settings:
-
-1. Go to **Internet Access > Traffic Capture > Traffic Capture Settings**.
-2. Click **Enable Traffic Capture**. This enables both Traffic Capture Essentials and Traffic Capture for NDR.
-3. In the **AWS S3 Settings** section: See image. After you have entered the information, you can click **Test Connection**to verify the status of the connection.
-  - **AWS Access ID**: Enter the ID associated with your organization's S3 bucket.
-  - **AWS Secret Key**: Enter the password associated with your organization's S3 bucket.
-  - **S3 Folder URL**: Enter the URL associated with your organization's S3 bucket. The Zscaler service does not support custom or directory-style bucket URLs that include non-standard prefixes, additional subdomains (e.g., s3express), or unconventional naming patterns (such as double dashes). You must use a general purpose S3 bucket URL following the standard format `https://<``bucket-name``>.s3.<``region``>.amazonaws.com/<``path``>`.
-  - **HTTP Headers**:(Optional) Enter a string to add metadata to the Amazon S3 REST request: For example, you can use HTTP headers to include the information necessary for configuring server-side encryption with customer-provided keys (SSE-C).
-    - **Key**: The case-sensitive name of the HTTP header.
-    - **Value**: The parameters for the HTTP header.
-4. (Optional) Set limits or use the defaults for Traffic Capture Essentials in the **Per Occurrence Limits** section: See image.
-  - **Storage Limit**: The maximum amount of data to be kept in the file when a policy configured for Traffic Capture Essentials triggers.
-  - **Sampling**: The percentage of traffic that is sampled for capturing when Traffic Capture Essentials is triggered.
-5. (Optional) in the **Obfuscate**section, choose to obfuscate information in Traffic Capture for NDR data: See image.
-  1. **User Names**: Choose whether usernames in created PCAPNG files are **Visible** or **Obfuscated**.
-  2. **Devices**: Choose whether device information in created PCAPNG files is **Visible** or **Obfuscated**.
-6. Click **Save**.
-7. For the following policies that allow Traffic Capture Essentials, you can enable the **Capture**option:
-  - [Advanced Threat Protection](https://help.zscaler.com/zia/configuring-advanced-threat-protection-policy)
-  - [File Type Control](https://help.zscaler.com/zia/configuring-file-type-control-policy)
-  - [Firewall Filtering](https://help.zscaler.com/zia/configuring-firewall-filtering-policy)
-  - [DNS Filtering](https://help.zscaler.com/zia/configuring-dns-control-policy)
-  - [IPS Control](https://help.zscaler.com/zia/configuring-ips-control-policy)
-  - [Malware Protection](https://help.zscaler.com/zia/configuring-malware-protection-policy)
-  - [URL Filtering](https://help.zscaler.com/zia/configuring-url-filtering-policy)
-8. Click **Save**and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-[Image: The AWS S3 Settings show Amazon S3 bucket information]
-
-[Image: The Per Occurrence Limits section is where you can set limits for event-based Traffic Capture]
-
-[Image: Choose whether User Names and Devices are Visible or Obfuscated in captured traffic]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/configuring-url-filtering-policy","lastmod":"2026-09-17T05:33Z","nid":"1399426"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-url-filtering-policy","lastmod":"2026-11-16T21:41Z","nid":"1399426"} -->
 ## Configuring the URL Filtering Policy
 
 - Source: https://help.zscaler.com/zia/configuring-url-filtering-policy
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > URL Filtering > Configuring the URL Filtering Policy
-- Last modified: 2026-09-17T05:33Z
+- Last modified: 2026-11-16T21:41Z
 - Summary: How to create and configure the URL Filtering policy in the Zscaler Admin Console. With URL Filtering policies, you can limit your exposure to liability by managing access to web content based on a site's categorization.
 
-[Watch a video about URL Filtering Policy, including how to configure policy rules](https://fast.wistia.net/embed/iframe/jqu9x18c3e) (shows legacy UI).
+[Watch a video about URL Filtering Policy, including how to configure policy rules.](https://fast.wistia.net/embed/iframe/cc9z48peqy)
 
-You can add a new URL Filtering rule from the beginning or copy an existing rule and change its settings. There is also a [recommended URL Filtering policy](https://help.zscaler.com/zia/recommended-url-cloud-app-control-policy). You can capture and store traffic blocked through this policy as PCAP files. To learn more, see [About Traffic Capture Settings](https://help.zscaler.com/zia/about-traffic-capture).
+You can add a new URL Filtering rule from the beginning or copy an existing rule and change its settings. There is also a [recommended URL Filtering policy](https://help.zscaler.com/zia/recommended-url-cloud-app-control-policy). You can capture and store traffic blocked through this policy as PCAP files. To learn more, see [About Traffic Capture Essentials](https://help.zscaler.com/zia/about-traffic-capture-essentials).
 
 By default, the Cloud App Control policy takes precedence over the URL Filtering policy. If a user requests a cloud app that you explicitly allow with Cloud App Control policy, the service only applies the Cloud App Control policy and not the URL Filtering policy. For example, if you have a Cloud App Control policy rule that allows viewing Facebook, but a URL Filtering policy rule that blocks www.facebook.com, a user is still allowed to view Facebook. This is because, by default, the service does not apply the URL Filtering policy if a Cloud App Control policy rule allows the transaction.
 
-However, this behavior changes if you enable Allow Cascading to URL Filtering in [Advanced Settings](https://help.zscaler.com/zia/about-advanced-settings). If you do, the service applies the URL Filtering policy even if it applies a Cloud App Control policy rule allowing the transaction. Therefore, in the preceding example, with cascading enabled, the service applies the URL Filtering policy and blocks the user from Facebook. If the example changed so that you had a Cloud Control Policy rule that blocked Facebook, while URL Filtering allowed it, Facebook is blocked even if Allow Cascading to URL Filtering was enabled. If a user requests a Cloud App for which you have not configured a Cloud App Control policy rule (for example, the user requests ebay.com, and you don't have a Cloud App Control rule for ebay.com), the service still evaluates and applies the URL Filtering policy. To learn more about how this policy fits into the overall order of policy enforcement, see [About Policy Enforcement](https://help.zscaler.com/zia/about-policy-enforcement).
+However, this behavior changes if you enable Allow Cascading to URL Filtering in [Advanced Settings](https://help.zscaler.com/zia/configuring-advanced-settings). If you do, the service applies the URL Filtering policy even if it applies a Cloud App Control policy rule allowing the transaction. Therefore, in the preceding example, with cascading enabled, the service applies the URL Filtering policy and blocks the user from Facebook. If the example changed so that you had a Cloud App Control policy rule that blocked Facebook, while URL Filtering allowed it, Facebook is blocked even if Allow Cascading to URL Filtering was enabled. If a user requests a Cloud App for which you have not configured a Cloud App Control policy rule (for example, the user requests ebay.com, and you don't have a Cloud App Control rule for ebay.com), the service still evaluates and applies the URL Filtering policy. To learn more about how this policy fits into the overall order of policy enforcement, see [Understanding Policy Enforcement](https://help.zscaler.com/zia/understanding-policy-enforcement).
 
 Non-English characters are not supported in URL Filtering, except those from the ISO/IEC 8859-1 character set.
 
@@ -6956,9 +7572,9 @@ See image.
 
 To add a URL Filtering rule:
 
-1. Go to**Policies**>**Access Control**> **Internet & SaaS**> **URL Filtering**.
-2. Click **Add Rule**. You can also copy an existing rule by clicking the **Duplicate**icon. The **Add URL Filtering Rule** page appears. <p> <a class="image-icon" href="#add-url-filtering">See image.</a> </p>
-3. On the **Add URL Filtering Rule**page, you can configure the following sections:
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to**Internet Access**>**Policy**> **URL Filtering**.
+2. Click **Add Rule**. You can also copy an existing rule by clicking the **Duplicate**icon. The **Add Rule** page appears.
+3. On the **Add Rule**page, you can configure the following sections:
   - Criteria
   - Actions
   - URL Filtering Rule
@@ -6978,17 +7594,17 @@ See image.
 
 Select this to allow access to all sites in the selected [URL categories](https://help.zscaler.com/zia/about-url-categories).
 
-- **Daily Bandwidth Quota (MB)**: (Optional) The daily bandwidth limit allowed for uploading or downloading data, or both, from the [URL categories](https://help.zscaler.com/zia/about-url-categories) before the websites are blocked. To enforce the quota on specific users, groups, or departments, Zscaler recommends that IP surrogacy is used to aid in identification. To learn more, see [About Surrogate IP](https://help.zscaler.com/zia/what-surrogate-ip). In addition, if you have different policies for different groups, Zscaler recommends that you create a catchall “any” user policy with a higher limit. This catchall policy should only apply to unidentified users (do not use “any” user to define “all remaining groups or departments”). This is helpful if you encounter a scenario where there are a high number of unidentified users as the users have a higher combined limit, facilitating continuity of service. If a user comes from a [known location](https://help.zscaler.com/zia/about-locations), the quota is reset at midnight based on the location time zone; for remote users, the quota is reset based on the organization's time zone. The minimum value you can enter is 10 MB and the maximum value is 100,000 MB.
+- **Daily Bandwidth Quota (MB)**: (Optional) The daily bandwidth limit allowed for uploading or downloading data, or both, from the [URL categories](https://help.zscaler.com/zia/about-url-categories) before the websites are blocked. To enforce the quota on specific users, groups, or departments, Zscaler recommends that IP surrogacy is used to aid in identification. To learn more, see [Understanding Surrogate IP](https://help.zscaler.com/zia/understanding-surrogate-ip). In addition, if you have different policies for different groups, Zscaler recommends that you create a catchall “any” user policy with a higher limit. This catchall policy should only apply to unidentified users (do not use “any” user to define “all remaining groups or departments”). This is helpful if you encounter a scenario where there are a high number of unidentified users as the users have a higher combined limit, facilitating continuity of service. If a user comes from a [known location](https://help.zscaler.com/zia/about-locations), the quota is reset at midnight based on the location time zone; for remote users, the quota is reset based on the organization's time zone. The minimum value you can enter is 10 MB and the maximum value is 100,000 MB.
 - **Daily Time Quota (min)**: (Optional) The daily time limit allowed for uploading or downloading data, or both, from the [URL categories](https://help.zscaler.com/zia/about-url-categories) before the websites are blocked. The session idle times are ignored. The minimum value you can enter is 15 minutes and the maximum value is 600 minutes.
-- **ICAP Receiver**: Select an ICAP Receiver to forward the inbound and outbound traffic (e.g., client request and server response) of all sites in the selected URL categories to the ICAP Receiver. To learn more, see [About ICAP Receivers](https://help.zscaler.com/zia/about-icap-receivers). This action is available only if ICAP Receivers is enabled for your organization.
+- **ICAP Receiver**: Select an ICAP Receiver to forward the inbound and outbound traffic (e.g., client request and server response) of all sites in the selected URL categories to the ICAP Receiver. To learn more, see [About ICAP Receivers for URL Filtering](https://help.zscaler.com/zia/about-icap-receivers-url-filtering). This action is available only if ICAP Receivers is enabled for your organization.
 - **HTTP Header Insertion Profile**: Appears only when you select **Allow**. Select up to 16 [HTTP header insertion profiles](https://help.zscaler.com/zia/about-http-header-insertion-profile) for which you want to apply the rule. You can also search for a profile. Selecting no value ignores this criterion in the policy evaluation. If the rule is triggered and action is set to **Allow**, then the headers from the selected profiles are inserted.; The HTTP custom header insertion works only for custom URL categories.
 
 Select to display an EUN that cautions users before allowing them access to the site. When you select this value, the service can either display the default EUN or redirect users to an EUN that is hosted on the site you specify in the **Redirect URL** field.
 
 - You can select this action for only one of the following request methods: **CONNECT**, **GET**, or **HEAD**.
-  - **Daily Bandwidth Quota (MB)**: (Optional) The daily bandwidth limit allowed for uploading or downloading data, or both, from the [URL categories](https://help.zscaler.com/zia/about-url-categories) before the websites are blocked. To enforce the quota on specific users, groups, or departments, Zscaler recommends that IP surrogacy is used to aid in identification. To learn more, see [About Surrogate IP](https://help.zscaler.com/zia/what-surrogate-ip). In addition, if you have different policies for different groups, Zscaler recommends that you create a catchall “any” user policy with a higher limit. This catchall policy should only apply to unidentified users (do not use “any” user to define “all remaining groups or departments”). This is helpful if you encounter a scenario where there are a high number of unidentified users as the users have a higher combined limit, facilitating continuity of service. If a user comes from a [known location](https://help.zscaler.com/zia/about-locations), the quota is reset at midnight based on the location time zone; for remote users, the quota is reset based on the organization's time zone. The minimum value you can enter is 10 MB and the maximum value is 100,000 MB.
+  - **Daily Bandwidth Quota (MB)**: (Optional) The daily bandwidth limit allowed for uploading or downloading data, or both, from the [URL categories](https://help.zscaler.com/zia/about-url-categories) before the websites are blocked. To enforce the quota on specific users, groups, or departments, Zscaler recommends that IP surrogacy is used to aid in identification. To learn more, see [Understanding Surrogate IP](https://help.zscaler.com/zia/understanding-surrogate-ip). In addition, if you have different policies for different groups, Zscaler recommends that you create a catchall “any” user policy with a higher limit. This catchall policy should only apply to unidentified users (do not use “any” user to define “all remaining groups or departments”). This is helpful if you encounter a scenario where there are a high number of unidentified users as the users have a higher combined limit, facilitating continuity of service. If a user comes from a [known location](https://help.zscaler.com/zia/about-locations), the quota is reset at midnight based on the location time zone; for remote users, the quota is reset based on the organization's time zone. The minimum value you can enter is 10 MB and the maximum value is 100,000 MB.
   - **Daily Time Quota (MB)**: (Optional) The daily time limit allowed for uploading or downloading data, or both, from the [URL categories](https://help.zscaler.com/zia/about-url-categories) before the websites are blocked. The session idle times are ignored. The minimum value you can enter is 15 minutes and the maximum value is 600 minutes.
-  - **ICAP Receiver**: Select an ICAP Receiver to forward the inbound and outbound traffic (e.g., client request and server response) of all sites in the selected URL categories to the ICAP Receiver. To learn more, see [About ICAP Receivers](https://help.zscaler.com/zia/about-icap-receivers). This action is available only if ICAP Receivers is enabled for your organization.
+  - **ICAP Receiver**: Select an ICAP Receiver to forward the inbound and outbound traffic (e.g., client request and server response) of all sites in the selected URL categories to the ICAP Receiver. To learn more, see [About ICAP Receivers for URL Filtering](https://help.zscaler.com/zia/about-icap-receivers-url-filtering). This action is available only if ICAP Receivers is enabled for your organization.
   - **Redirect URL**:(Optional) Leave the field blank to display the service's default [notification](https://help.zscaler.com/zia/configuring-browser-based-global-end-user-notifications). If you want to redirect users to a site that hosts a custom notification, enter the site URL. The URL requires the schema (for example, https://redirect.company.com/redirectpage.cgi) and can be HTTP or HTTPS. During the redirection, all query parameters are sent to the external site to enable notification customization.
 
 Select to block access to all sites in the selected URL categories.
@@ -6996,23 +7612,23 @@ Select to block access to all sites in the selected URL categories.
 - The **Allow Override** option is available when you select **Block** as the action. Enabling this option allows specific [users](https://help.zscaler.com/zia/adding-users) or [groups](https://help.zscaler.com/zia/adding-groups) to access a blocked site, providing controlled user-specific access to restricted content while still maintaining the overall security policy. By default, traffic matching the Allow Override rule is permitted without any restrictions if SSL/TLS Inspection is disabled and the **Show End User Notifications** option is disabled in the SSL/TLS Inspection rule for the corresponding traffic.
   - **Override Users**:Select **Any** to allow the override to all users, or select up to 4 users. You can search for users or click the **Add**icon to add a new user. You cannot select users if you want to select override groups.
   - **Override Groups**:Select **Any** to allow the override to all groups, or you can select up to 8 groups. You can search for groups or click the **Add**icon to add a new group. You cannot select groups if you want to select override users.
-- If you enable this option, the EUN provides the users with a link to access the blocked page. The users are then prompted to enter their single sign-on credentials or hosted database credentials based on the [Enable Identity-Based Block Override](https://help.zscaler.com/zia/configuring-advanced-url-policy-settings#Enable-block-override) settings. The authenticated users are allowed to access the blocked page only during their current browser session. They must reauthenticate if they try to access it through another browser session.
+- If you enable this option, the EUN provides the users with a link to access the blocked page. The users are then prompted to enter their single sign-on credentials or hosted database credentials based on the [Enable Identity-Based Block Override](https://help.zscaler.com/zia/configuring-advanced-policy-settings#Enable-block-override) settings. The authenticated users are allowed to access the blocked page only during their current browser session. They must reauthenticate if they try to access it through another browser session.
   - **Redirect URL**:(Optional) If you choose not to allow an override, the service blocks access and displays a notification. The service can either display the default EUN or redirect users to an EUN that is hosted on the site you specify in the **Redirect URL** field. Leave the field blank to display the service’s default [notification](https://help.zscaler.com/zia/configuring-browser-based-global-end-user-notifications). If you want to redirect users to a site that hosts a custom notification, enter the site URL. The URL requires the schema (for example, https://redirect.company.com/redirectpage.cgi) and can be HTTP or HTTPS. During the redirection, all query parameters are sent to the external site to enable notification customization.
-  - **Capture**: Appears when you select **Block** while Traffic Capture is enabled. Enable this option to capture and store traffic in PCAP files. To learn more, see [Configuring Traffic Capture Settings](https://help.zscaler.com/zia/configuring-traffic-capture).
+  - **Capture**: Appears when you select **Block** while Traffic Capture is enabled. Enable this option to capture and store traffic in PCAP files. To learn more, see [Configuring Traffic Capture Essentials](https://help.zscaler.com/zia/configuring-traffic-capture-essentials).
 
 Select to isolate all the traffic that matches the URL Filtering rule through a remote browser. To learn more, see [What Is Zero Trust Browser?](https://help.zscaler.com/zero-trust-browser/what-is-zero-trust-browser)
 
 This action is available only if Zero Trust Browser is enabled for your organization.
 
-- **Isolation Profile**: Appears when you select **Isolate**. You can choose the isolation profiles to which the rule applies. Ensure to [create isolation profiles](https://help.zscaler.com/zia/creating-isolation-profile-cloud-browser-isolation) for your organization.
-- **Daily Bandwidth Quota (MB)**: (Optional) The daily bandwidth limit allowed for uploading or downloading data, or both, from the [URL categories](https://help.zscaler.com/zia/about-url-categories) before the websites are blocked. To enforce the quota on specific users, groups, or departments, Zscaler recommends that IP surrogacy is used to aid in identification. To learn more, see [About Surrogate IP](https://help.zscaler.com/zia/what-surrogate-ip). In addition, if you have different policies for different groups, Zscaler recommends that you create a catchall “any” user policy with a higher limit. This catchall policy should only apply to unidentified users (do not use “any” user to define “all remaining groups or departments”). This is helpful if you encounter a scenario where there are a high number of unidentified users as the users have a higher combined limit, facilitating continuity of service. If a user comes from a [known location](https://help.zscaler.com/zia/about-locations), the quota is reset at midnight based on the location time zone; for remote users, the quota is reset based on the organization's time zone. The minimum value you can enter is 10 MB and the maximum value is 100,000 MB.
+- **Isolation Profile**: Appears when you select **Isolate**. You can choose the isolation profiles to which the rule applies. Ensure to [create isolation profiles](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-internet-and-saas) for your organization.
+- **Daily Bandwidth Quota (MB)**: (Optional) The daily bandwidth limit allowed for uploading or downloading data, or both, from the [URL categories](https://help.zscaler.com/zia/about-url-categories) before the websites are blocked. To enforce the quota on specific users, groups, or departments, Zscaler recommends that IP surrogacy is used to aid in identification. To learn more, see [Understanding Surrogate IP](https://help.zscaler.com/zia/understanding-surrogate-ip). In addition, if you have different policies for different groups, Zscaler recommends that you create a catchall “any” user policy with a higher limit. This catchall policy should only apply to unidentified users (do not use “any” user to define “all remaining groups or departments”). This is helpful if you encounter a scenario where there are a high number of unidentified users as the users have a higher combined limit, facilitating continuity of service. If a user comes from a [known location](https://help.zscaler.com/zia/about-locations), the quota is reset at midnight based on the location time zone; for remote users, the quota is reset based on the organization's time zone. The minimum value you can enter is 10 MB and the maximum value is 100,000 MB.
 - **Daily Time Quota (min)**: (Optional) The daily time limit allowed for uploading or downloading data, or both, from the [URL categories](https://help.zscaler.com/zia/about-url-categories) before the websites are blocked. The session idle times are ignored. The minimum value you can enter is 15 minutes and the maximum value is 600 minutes.
-- **ICAP Receiver**: Select an ICAP Receiver to forward the inbound and outbound traffic (e.g., client request and server response) of all sites in the selected URL categories to the ICAP Receiver. To learn more, see [About ICAP Receivers](https://help.zscaler.com/zia/about-icap-receivers). This action is available only if ICAP Receivers is enabled for your organization.
+- **ICAP Receiver**: Select an ICAP Receiver to forward the inbound and outbound traffic (e.g., client request and server response) of all sites in the selected URL categories to the ICAP Receiver. To learn more, see [About ICAP Receivers for URL Filtering](https://help.zscaler.com/zia/about-icap-receivers-url-filtering). This action is available only if ICAP Receivers is enabled for your organization.
 
 Select to provide conditional access to the URL to all sites in the selected [URL categories](https://help.zscaler.com/zia/about-url-categories).
 
-- **Conditional Access**: Allows access to the selected URL categories by enforcing step-up authentication. Step-up authentication enforces stronger authentication and only provides access to sites when the authentication satisfies the additional authentication levels. In the **Authentication** **Level** field, select an authentication level from the drop-down menu. The authentication levels must be configured in the Zscaler Admin Console before configuring a URL filtering policy in the Zscaler Admin Console to select this option. When you try to access websites that require additional authentication, Zscaler Client Connector displays a pop-up notification prompting you to verify your access. To learn more, see [Understanding Step-Up Authentication](https://help.zscaler.com/zidentity/understanding-step-up-authentication). This option is available only if your organization is provisioned with Authentication Service for end users and the [traffic forwarding method](https://help.zscaler.com/zia/choosing-traffic-forwarding-methods) is Zscaler Client Connector. However, if your traffic is routed via a Private Service Edge or Virtual Service Edge, conditional access is not supported and the user access to the URL category is blocked with a notification from the browser. Conditional access doesn't apply to [isolation](https://help.zscaler.com/zero-trust-browser/what-is-zero-trust-browser) traffic. To enable this feature, you can raise a provisioning support ticket.
-- **Daily Bandwidth Quota (MB)**: (Optional) The daily bandwidth limit allowed for uploading or downloading data, or both, from the [URL categories](https://help.zscaler.com/zia/about-url-categories) before the websites are blocked. To enforce the quota on specific users, groups, or departments, Zscaler recommends that IP surrogacy is used to aid in identification. To learn more, see [About Surrogate IP](https://help.zscaler.com/zia/what-surrogate-ip). In addition, if you have different policies for different groups, Zscaler recommends that you create a catchall “any” user policy with a higher limit. This catchall policy should only apply to unidentified users (do not use “any” user to define “all remaining groups or departments”). This is helpful if you encounter a scenario where there are a high number of unidentified users as the users have a higher combined limit, facilitating continuity of service. If a user comes from a [known location](https://help.zscaler.com/zia/about-locations), the quota is reset at midnight based on the location time zone; for remote users, the quota is reset based on the organization's time zone. The minimum value you can enter is 10 MB and the maximum value is 100,000 MB.
+- **Conditional Access**: Allows access to the selected URL categories by enforcing step-up authentication. Step-up authentication enforces stronger authentication and only provides access to sites when the authentication satisfies the additional authentication levels. In the **Authentication** **Level** field, select an authentication level from the drop-down menu. The authentication levels must be configured in the Zscaler Admin Console before configuring a URL filtering policy in the Zscaler Admin Console to select this option. When you try to access websites that require additional authentication, Zscaler Client Connector displays a pop-up notification prompting you to verify your access. To learn more, see [Understanding Step-Up Authentication](https://help.zscaler.com/authentication-service/understanding-step-up-authentication). This option is available only if your organization is provisioned with Authentication Service for end users and the [traffic forwarding method](https://help.zscaler.com/zia/choosing-traffic-forwarding-methods) is Zscaler Client Connector. However, if your traffic is routed via a Private Service Edge or Virtual Service Edge, conditional access is not supported and the user access to the URL category is blocked with a notification from the browser. Conditional access doesn't apply to [isolation](https://help.zscaler.com/zero-trust-browser/what-is-zero-trust-browser) traffic. To enable this feature, you can raise a provisioning support ticket.
+- **Daily Bandwidth Quota (MB)**: (Optional) The daily bandwidth limit allowed for uploading or downloading data, or both, from the [URL categories](https://help.zscaler.com/zia/about-url-categories) before the websites are blocked. To enforce the quota on specific users, groups, or departments, Zscaler recommends that IP surrogacy is used to aid in identification. To learn more, see [Understanding Surrogate IP](https://help.zscaler.com/zia/understanding-surrogate-ip). In addition, if you have different policies for different groups, Zscaler recommends that you create a catchall “any” user policy with a higher limit. This catchall policy should only apply to unidentified users (do not use “any” user to define “all remaining groups or departments”). This is helpful if you encounter a scenario where there are a high number of unidentified users as the users have a higher combined limit, facilitating continuity of service. If a user comes from a [known location](https://help.zscaler.com/zia/about-locations), the quota is reset at midnight based on the location time zone; for remote users, the quota is reset based on the organization's time zone. The minimum value you can enter is 10 MB and the maximum value is 100,000 MB.
 - **Daily Time Quota (min)**: (Optional) The daily time limit allowed for uploading or downloading data, or both, from the [URL categories](https://help.zscaler.com/zia/about-url-categories) before the websites are blocked. The session idle times are ignored. The minimum value you can enter is 15 minutes and the maximum value is 600 minutes.
 
 In the **Criteria** section, when you click the **Add Criteria**drop-downmenu, you see the rule condition categories in gray (e.g., Who) and the individual rule conditions (e.g., Users, Groups & Departments) under each category.
@@ -7038,10 +7654,10 @@ See image.
 
 Contact Zscaler Support to increase the limit of **Users**, **Groups**, or **Departments**.
 
-- **Users**:Select up to 32 general or special [users](https://help.zscaler.com/zia/adding-user-account) or both. Select **General Users** for all authenticated users and **Special Users** for all unauthenticated users if you've enabled the [Policy for Unauthenticated Traffic](https://help.zscaler.com/zia/configuring-policies-for-unauthenticated-traffic). Selecting no value ignores this criterion in the policy evaluation.
+- **Users**:Select up to 32 general or special [users](https://help.zscaler.com/zia/adding-users) or both. Select **General Users** for all authenticated users and **Special Users** for all unauthenticated users if you've enabled the [Policy for Unauthenticated Traffic](https://help.zscaler.com/zia/configuring-policies-for-unauthenticated-traffic). Selecting no value ignores this criterion in the policy evaluation.
 - **Groups**: Select up to 32 [groups](https://help.zscaler.com/zia/adding-groups). Selecting no value ignores this criterion in the policy evaluation. (Optional) Click **Add More Groups** to add another **Groups**field to the criteria. You can add up to three **Groups** fields, and they are connected with a logical `AND` operator. This allows you to create rules that are triggered when they match the selected groups in all the **Groups** fields. For example, a block rule is created with the Admins, Super Admins, and Executive Admins groups being selected in the three **Groups**fields. If the admins belong to all the groups (i.e., Admins, Super Admins, and Executive Admins), only then is access to the admins blocked. See image.
 - **Departments**:Selectup to 32 [departments](https://help.zscaler.com/zia/adding-departments). If you've enabled the [Policy for Unauthenticated Traffic](https://help.zscaler.com/zia/configuring-policies-for-unauthenticated-traffic), you can select Special Departments to apply this rule to all unauthenticated transactions. Selecting no value ignores this criterion in the policy evaluation. Any rule that applies to [unauthenticated traffic](https://help.zscaler.com/zia/configuring-policies-for-unauthenticated-traffic) also applies to the groups and users that are selected. So, if you have chosen to apply this rule to unauthenticated traffic for the following fields: **Users**: Either **Departments**, **Groups**, or both are ignored in the policy evaluation if there isn't any specific selection in the respective fields.; **Departments**: Either **Users**, **Groups**, or both are ignored in the policy evaluation if there isn't any specific selection in the respective fields.
-- **User Risk Profile**: Select the user risk score levels to which the rule applies. Selecting no value ignores the criterion in the policy evaluation. Users are assigned a risk score based on their browsing activities. A range of risk scores is grouped as a risk score level. By default, the following user risk score levels are available: Contact Zscaler Support to customize the user risk score range of these levels for your organization.
+- **User Risk Profile**: Select the user risk score levels to which the rule applies. Selecting no value ignores the criterion in the policy evaluation. Users are assigned a risk score based on their browsing activities. A range of risk scores is grouped as a risk score level. By default, the following user risk score levels are available:
   - **Low**: Level with user risk scores ranging from 0 to 29
   - **Medium**: Level with user risk scores ranging from 30 to 59
   - **High**: Level with user risk scores ranging from 60 to 79
@@ -7053,7 +7669,7 @@ Contact Zscaler Support to increase the limit of **Locations**.
 - **Location Groups**: Select up to 32 [location groups](https://help.zscaler.com/zia/about-location-groups). Selecting no value ignores this criterion in the policy evaluation. If the values selected for **Locations** are not part of the selected **Location Groups**, then the rule triggers when either the **Locations** value or the **Location Groups** value matches. For example, if you select **London** for **Locations** and **USA** for **Location Groups**, then the rule triggers when either it matches **London** for **Locations** or **USA** for **Location Groups**.
 - **Locations**: Select up to 32 [locations](https://help.zscaler.com/zia/about-locations). Selecting no value ignores the criterion in the policy evaluation.
 
-**Time**: Select **Always** to apply this rule to all [time intervals](https://help.zscaler.com/zia/how-do-i-define-time-intervals), or select up to two time intervals.
+**Time**: Select **Always** to apply this rule to all [time intervals](https://help.zscaler.com/zia/defining-time-intervals), or select up to two time intervals.
 
 - **Request Methods**:Select the required HTTP request methods for which you want to apply the rule. The following HTTP request methods are available: This criterion is mandatory, and you must select a value for it.
   - **OPTIONS**: Requests for information about communication options for the specified resource.
@@ -7101,8 +7717,8 @@ In the **URL Filtering Rule** section, provide general information about the rul
 
 - **Rule Name**: Enter a unique name for the rule or use the default name.
 - **Add Rule Label**: (Optional) Select a rule label to associate it with the rule. To learn more, see [About Rule Labels](https://help.zscaler.com/zia/about-rule-labels).
-- **Edit Rule Order**: Policy rules are evaluated in ascending numerical order (Rule 1 before Rule 2, and so on), and the rule order reflects this rule's place in the order. You can change the value, but if you've enabled [Admin Rank](https://help.zscaler.com/zia/what-admin-rank), your assigned admin rank determines the rule order values you can select. The evaluation of the policy rules stops at the first match.
-- **Edit Admin Rank**: Enter a value from 0 to 7 (0 is the highest rank). Your assigned [admin rank](https://help.zscaler.com/zia/what-admin-rank) determines the values you can select. You cannot select a rank that is higher than your own. The rule's admin rank determines the value you can select in the rule order, so that a rule with a higher admin rank always precedes a rule with a lower admin rank.
+- **Edit Rule Order**: Policy rules are evaluated in ascending numerical order (Rule 1 before Rule 2, and so on), and the rule order reflects this rule's place in the order. You can change the value, but if you've enabled [Admin Rank](https://help.zscaler.com/zia/understanding-admin-rank), your assigned admin rank determines the rule order values you can select. The evaluation of the policy rules stops at the first match.
+- **Edit Admin Rank**: Enter a value from 0 to 7 (0 is the highest rank). Your assigned [admin rank](https://help.zscaler.com/zia/understanding-admin-rank) determines the values you can select. You cannot select a rank that is higher than your own. The rule's admin rank determines the value you can select in the rule order, so that a rule with a higher admin rank always precedes a rule with a lower admin rank.
 - **Rule Status**: An enabled rule is actively enforced. A disabled rule is not actively enforced but does not lose its place in the rule order. The service skips it and moves to the next rule.
 - **Description**:(Optional) Click **Add Description**and enter additional notes or information. The description cannot exceed 10,240 characters.
 
@@ -7131,8 +7747,6 @@ See image.
 
 [Image: Add URL Filtering Rule window with flexible logical operators]
 
-<div class="subc"> <a class="ck-anchor" id="add-url-filtering"></a><img src="/downloads/zia/policies/url-filtering/configuring-url-filtering-policy/Add-URL-Filtering-Page.png" data-entity-uuid="0" data-entity-type="image" alt="Add URL Filtering Rule window " title="Add URL Filtering Rule window " width="1590" height="862"> </div>
-
 [Image: URL Filtering Rule Attributes]
 
 [Image: Criteria Section]
@@ -7146,78 +7760,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-user-confirmation-notification-templates","lastmod":"2026-09-21T21:15Z","nid":"1492906"} -->
-## Configuring User Confirmation Notification Templates
-
-- Source: https://help.zscaler.com/zia/configuring-user-confirmation-notification-templates
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Configuring User Confirmation Notification Templates
-- Last modified: 2026-09-21T21:15Z
-- Summary: How to configure user confirmation notification templates within the Zscaler Admin Console.
-
-When user activity triggers a rule that uses a Confirm action, the Zscaler service sends the default confirmation message based on the channel assigned to the rule (i.e., Network Share, Personal Cloud Storage, Printing, Removable Storage, and Inline Web DLP). The default message for each channel provides users with a standardized set of options to justify the activity that triggered the rule. Those options cannot be configured, but you can customize the language that begins each user confirmation message. Additionally, you can configure the messages to use your company name and logo.
-
-To learn more, see [Configuring Settings for User Confirmation Notification Templates](https://help.zscaler.com/zia/configuring-settings-user-confirmation-notification-templates), [Configuring Endpoint DLP Policy Rules](https://help.zscaler.com/zia/configuring-endpoint-dlp-policy-rules), [Configuring DLP Policy Rules with Content Inspection](https://help.zscaler.com/zia/configuring-dlp-policy-rules-content-inspection), [Configuring DLP Policy Rules without Content Inspection](https://help.zscaler.com/zia/configuring-dlp-policy-rules-without-content-inspection), and [Configuring DLP Policy Rules with Evaluate All Rules Mode Enabled](https://help.zscaler.com/zia/configuring-dlp-policy-rules-evaluate-all-rules-mode-enabled).
-
-For rules that are configured with an action other than Confirm (i.e., Allow, Block, or Protect), the Zscaler service provides a set of EUN messages that are customized separately. To learn more, see [Configuring EUNs for Endpoint DLP](https://help.zscaler.com/zia/configuring-euns-endpoint-dlp) and [Configuring EUNs for Inline Web DLP](https://help.zscaler.com/zia/configuring-euns-inline-web-dlp).
-
-- Add a Custom User Confirmation Notification Template
-- Customize the User Confirmation Message
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Administration > End User Notification > Data Protection User Confirmation**.
-2. Click **Add Custom Message**. The **Add Custom Message** window appears.
-3. In the **Add Custom Message** window, in the **Notification Details** section:
-  1. **Name**: Enter the name for the custom message.
-  2. **Channel**: Select a channel to which the custom message applies from the drop-down menu.
-4. In the **Message** section: If the endpoint OS is set to one of the supported languages, then the confirmation message appears in that language on the endpoint. If the endpoint OS is set to an unsupported language, then the confirmation message appears in English. See image.
-  1. Select a language from the drop-down menu to show the introductory text for the message in that language.
-    - Supported languages
-  2. Update the introductory text as needed. Only the introductory text can be edited. You can embed links in the message content by using the following format: __url[Link text | example.com]. For example, __url[Learn more | https://acme.com/policy]. You can also introduce line breaks in the message content by using the //n character.
-  3. Preview the confirmation message in the **Preview** section. The introductory text appears in the selected language; the options remain in English in the **Preview**but appears in the correct language on endpoints.
-5. Click **Save** and [activate](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console) the change.
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Administration > End User Notification > Data Protection User Confirmation**
-2. Locate the user confirmation template in the table and click the **Edit**icon.
-3. In the **Message** section:
-  1. Select a language from the drop-down menu to show the introductory text for the message in that language.
-    - Supported languages
-  2. Update the introductory text as needed. Only the introductory text can be edited. You can embed links in the message content by using the following format: __url[Link text | example.com]. For example, __url[Learn more | https://acme.com/policy]. You can also introduce line breaks in the message content by using the //n character.
-  3. Preview the confirmation message in the **Preview** section. The introductory text appears in the selected language; the options remain in English in the **Preview**but appears in the correct language on endpoints.
-
-If the endpoint OS is set to one of the supported languages, then the confirmation message appears in that language on the endpoint. If the endpoint OS is set to an unsupported language, then the confirmation message appears in English.
-
-See image.
-
-1. Click **Save** and [activate](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console) the change.
-
-- English (Default)
-- Chinese (Traditional)
-- French
-- German
-- Japanese
-- Spanish
-
-- English (Default)
-- Chinese (Traditional)
-- French
-- German
-- Japanese
-- Spanish
-
-[Image: Add Custom Message to Endpoint DLP Rule]
-
-[Image: Endpoint DLP Edit Custom Message Window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-clusters-internet-saas","lastmod":"2026-07-31T09:56Z","nid":"1398861"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-clusters-internet-saas","lastmod":"2026-12-23T20:06Z","nid":"1398861"} -->
 ## Configuring Virtual Service Edge Clusters for Internet & SaaS
 
 - Source: https://help.zscaler.com/zia/configuring-virtual-service-edge-clusters-internet-saas
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Configuring Virtual Service Edge Clusters for Internet & SaaS
-- Last modified: 2026-07-31T09:56Z
+- Last modified: 2026-12-23T20:06Z
 - Summary: Information on how to configure Virtual Service Edge clusters for Internet & SaaS (ZIA) so that your organization can forward internet traffic to them.
 
 You can deploy Virtual Service Edges for Internet & SaaS (ZIA) in a cluster or in standalone mode. Zscaler recommends deploying Virtual Service Edges in clusters to achieve redundancy and update software seamlessly during scheduled update cycles. To learn more about deploying Virtual Service Edges in standalone mode, see [Adding Virtual Service Edge Instances](https://help.zscaler.com/zia/adding-virtual-service-edge-instances).
@@ -7230,7 +7779,7 @@ Ensure that you meet all the following requirements:
 
 - A Virtual Service Edge cluster must contain at least two Virtual Service Edge instances to provide n+1 redundancy for production. It can contain a maximum of 16 Virtual Service Edge instances. You need a subscription license count for each Virtual Service Edge in a cluster. Additionally, ensure that all Virtual Service Edges in a cluster have the Large subscription type.
 - Virtual Service Edges require only outbound connections to the Zscaler cloud. Configure your firewall to allow the necessary outbound connections. To view the firewall requirements, go to config.zscaler.com/<Zscaler Cloud Name>/fcr. You can find the name of your cloud in the [Account Settings](https://help.zscaler.com/unified/customizing-your-account-settings) menu. For example, if your organization's Zscaler cloud name is zscalertwo.net. In this case, you should go to config.zscaler.com/zscalertwo.net/fcr. To learn more about Zscaler cloud names, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
-- Verify that your licensing is appropriate to your needs. Go to Administration > Account Management > Subscriptions, and look for the Virtual Service Edges, noting the server count.
+- Verify that your licensing is appropriate to your needs. Go to **Administration** > **Subscriptions** > **Internet & SaaS**, and look for the Virtual Service Edges, noting the server count.
 - To improve the connections per second for SSL-inspected traffic, Virtual Service Edges support a Cavium NITROX SSL card. A single card cannot be shared across multiple Virtual Service Edges in a single VMware host, meaning that one card is required for each large Virtual Service Edge in a cluster. To learn more about the Cavium NITROX card model, see [About Virtual Service Edges](https://help.zscaler.com/zia/about-virtual-service-edges#specifications-sizing).
 - Virtual Machine specs for a Virtual Service Edge cluster:
   - **Hypervisor**: VMware ESX/ESXi v5.0 and later.
@@ -7282,7 +7831,7 @@ Add a location and bind the Virtual Service Edge cluster (or standalone Virtual 
 
 To bind a Virtual Service Edge or a Virtual Service Edge cluster to a location:
 
-1. Go to **Infrastructure**>**Locations**> **Legacy Locations**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Location Management**> **Legacy Locations**.
 2. Click **Add Location** or click the **Edit** icon for an existing location. The **Add Location** or **Edit Location** window appears.
 3. In the **Add Location** or **Edit Location** window, do one of the following: To learn more about the other fields, see [Configuring Locations](https://help.zscaler.com/zia/configuring-locations).
   - **Virtual Service Edges**: Select the standalone Virtual Service Edge you want to bind to the location.
@@ -7295,7 +7844,7 @@ Zscaler performs ICMP and HTTP monitoring from the LB to the Virtual Service Edg
 
 To create a Firewall Filtering rule:
 
-1. Go to **Policies** > **Access Control** > **Firewall** > **Firewall Filtering Policy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** > **Policy** > **Firewall Control** > **Firewall Filtering Policy**.
 2. Click **Add Firewall Filtering Rule**. The **Add Firewall Filtering Rule**window appears.
 3. In **Add Firewall Filtering Rule**window, click the **Source IP** tab.
 4. In **IP Addresses**, add the following IP address for your Virtual Service Edges:
@@ -7444,13 +7993,13 @@ To verify the connections:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-amazon-web-services","lastmod":"2026-07-31T10:22Z","nid":"1402336"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-amazon-web-services","lastmod":"2026-12-23T20:06Z","nid":"1402336"} -->
 ## Configuring Virtual Service Edge for Internet & SaaS: Amazon Web Services
 
 - Source: https://help.zscaler.com/zia/configuring-virtual-service-edge-internet-saas-amazon-web-services
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Configuring Virtual Service Edge for Internet & SaaS: Amazon Web Services
-- Last modified: 2026-07-31T10:22Z
+- Last modified: 2026-12-23T20:06Z
 - Summary: Information on how to configure Virtual Service Edge for Internet & SaaS (ZIA) Amazon Web Services.
 
 Zscaler supports standalone Virtual Service Edge for Internet & SaaS (ZIA) for production deployments on Amazon Web Services (AWS). An organization can deploy the Virtual Service Edge instance on an EC2 Instance, on AWS.
@@ -7721,19 +8270,17 @@ To configure the Virtual Service Edge on the VM:
 [Image: AWS VM Instances]
 
 [Image: SSH Terminal Login to zsroot User]
-
-<div class="subc"> <p> <a id="enable-ntpd" name="enable-ntpd" target="_blank"></a><img alt="Screenshot of the Sample Output of VZEN Enable NTPD" data-entity-type="image" data-entity-uuid="0" src="/downloads/zia/documentation-knowledgebase/traffic-forwarding/zscaler-enforcement-nodes/virtual-service-edge/configuring-virtual-service-edge-google-cloud-platform/GCP-Sample-Output-VZEN-Enable-NTPD.png" title="Sample Output of VZEN Enable NTPD Command" /> </p> </div>
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-amazon-web-services-gwlb","lastmod":"2026-07-31T11:33Z","nid":"1467091"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-amazon-web-services-gwlb","lastmod":"2026-12-23T20:06Z","nid":"1467091"} -->
 ## Configuring Virtual Service Edge for Internet & SaaS: Amazon Web Services with GWLB
 
 - Source: https://help.zscaler.com/zia/configuring-virtual-service-edge-internet-saas-amazon-web-services-gwlb
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Configuring Virtual Service Edge for Internet & SaaS: Amazon Web Services with GWLB
-- Last modified: 2026-07-31T11:33Z
+- Last modified: 2026-12-23T20:06Z
 - Summary: Information on how to configure Virtual Service Edge for Internet & SaaS: Amazon Web Services with GWLB.
 
 Zscaler supports standalone Virtual Service Edge for Internet & SaaS (ZIA) for production deployments on Amazon Web Services (AWS) with Gateway Load Balancer (GWLB). An organization can deploy the Virtual Service Edge instance on an EC2 Instance, on AWS with GWLB.
@@ -7781,7 +8328,7 @@ To test the traffic:
   5. In the **Route table ID** field, enter the route table ID of the route table created in the preceding step.
   6. Click **Save**.
 5. Send the traffic from the EC2 Instance.
-6. In the Zscaler Admin Console, go to **Logs** > **Insights** > **Web Insights** > **Logs**, and retrieve the logs for the last 15 minutes to verify logs for test traffic are present.
+6. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Internet & SaaS** > **Web Insights** > **Logs**, and retrieve the logs for the last 15 minutes to verify logs for test traffic are present.
 
 After you have verified your deployment, if you face any issues with Virtual Service Edge, you can [troubleshoot Virtual Service Edge](https://help.zscaler.com/zia/troubleshooting-virtual-zens).
 
@@ -8160,13 +8707,13 @@ To add a service port to both the Virtual Service Edges:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-google-cloud-platform","lastmod":"2026-07-31T11:38Z","nid":"1415181"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-google-cloud-platform","lastmod":"2026-12-23T20:06Z","nid":"1415181"} -->
 ## Configuring Virtual Service Edge for Internet & SaaS: Google Cloud Platform
 
 - Source: https://help.zscaler.com/zia/configuring-virtual-service-edge-internet-saas-google-cloud-platform
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Configuring Virtual Service Edge for Internet & SaaS: Google Cloud Platform
-- Last modified: 2026-07-31T11:38Z
+- Last modified: 2026-12-23T20:06Z
 - Summary: Information on how to configure Virtual Service Edge for Internet & SaaS (ZIA): Google Cloud Platform.
 
 Zscaler supports stand-alone Virtual Service Edge for Internet & SaaS (ZIA) for production deployments on the Google Cloud Platform (GCP).
@@ -8196,12 +8743,12 @@ To test and log the traffic:
 3. Configure the browser proxy as **NIC0:9443**.
 4. In the Zscaler Admin Console, configure a [URL Filtering](https://help.zscaler.com/zia/configuring-url-filtering-policy) rule and a [Firewall Filtering](https://help.zscaler.com/zia/configuring-firewall-filtering-policy) policy rule to block/allow traffic. For example, configure a URL Filtering rule to block URLs belonging to the **Social Networking** category and a Firewall Filtering policy rule to block the San Jose location.
 5. Make a request to any domain and verify that the traffic is redirected to the Zscaler Admin Console.
-6. Go to **Logs** > **Insights** > **Web Insights** > **Logs**, and retrieve the logs for the last 15 minutes to verify logs for test traffic are present. For example, logs blocking traffic destined for www.facebook.com belonging to the **Social Networking** category and traffic destined for www.domainsanjose.com, a San Jose-based domain, are present.
+6. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer** > **Internet & SaaS** > **Web Insights** > **Logs**, and retrieve the logs for the last 15 minutes to verify logs for test traffic are present. For example, logs blocking traffic destined for www.facebook.com belonging to the **Social Networking** category and traffic destined for www.domainsanjose.com, a San Jose-based domain, are present.
 
 You need the following to deploy Virtual Service Edge on GCP:
 
 - Virtual Service Edges only require outbound connections to the Zscaler cloud. Configure your firewall to allow the necessary outbound connections. To view the firewall requirements, go to config.zscaler.com/<Zscaler Cloud Name>/fcr. You can find the <Zscaler Cloud Name> in the [Account Settings](https://help.zscaler.com/unified/customizing-your-account-settings) menu. For example, if your organization's Zscaler cloud name is zscalertwo.net, go to config.zscaler.com/zscalertwo.net/fcr. To learn more about Zscaler cloud names, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
-- Verify that your license is appropriate to your needs. Go to Administration > Account Management > Subscriptions and look for the Virtual Service Edges, noting the server count.
+- Verify that your license is appropriate to your needs. Go to **Administration** > **Subscriptions** > **Internet & SaaS**, and look for the Virtual Service Edges, noting the server count.
 - Virtual machine (VM) specs for a Virtual Service Edge:
   - **CPUs**: 4 CPU cores
   - **Recommended Instances Type**: n2-highmem-8
@@ -8313,8 +8860,6 @@ To configure the Virtual Service Edge on the GCP console:
   11. Specify which authentication protocol the Virtual Service Edge can use to authenticate the SNMP user. Enter either MD5 or SHA1.
   12. Specify the encryption method the Virtual Service Edge can use to authenticate the SNMP user. Enter either DES or AES.
 
-<ol start="10" style="list-style-type:lower-alpha"> <li> (Optional) Configure custom NTP servers. <ol start="1" style="list-style-type: lower-roman;"> <li> On the GCP console, click the <strong>Connect to Serial Console</strong> or use SSH to connect to the management IP address. </li> <li> Run the following command: </li> </ol> </li> </ol> <pre class="rteindent2"> vzen enable-ntpd</pre> <p class="rteindent2"> This command prompts you to enter the custom NTP servers. After adding the NTP servers, you are prompted to start NTPD immediately. </p> <p class="rteindent2"> <a class="image-icon" href="#enable-ntpd">Sample output of this command.</a> </p> <p class="note rteindent2"> You can remove the configured NTP servers using the <code>vzen disable-ntpd </code> command. </p>
-
 [Image: Sample Output of Virtual Service Edge Connectivity to CA]
 
 [Image: Sample Output of Virtual Service Edge troubleshoot connection]
@@ -8347,24 +8892,323 @@ To deploy GCP ILB:
 
 [Image: Sample Output of GCP ILB Configuration Using CLI]
 
-<div class="subc"> <p> <a id="enable-ntpd" name="enable-ntpd" target="_blank"></a><img alt="Screenshot of the Sample Output of VZEN Enable NTPD" data-entity-type="image" data-entity-uuid="0" src="/downloads/zia/documentation-knowledgebase/traffic-forwarding/zscaler-enforcement-nodes/virtual-service-edge/configuring-virtual-service-edge-google-cloud-platform/GCP-Sample-Output-VZEN-Enable-NTPD.png" title="Sample Output of VZEN Enable NTPD Command" /> </p> </div>
-
-<div class="subc"> <p> <a id="Image3" name="Image3"><img alt="Screenshot of Mark devices for passthrough window on vSphere highlighting Cavium NITROX card" data-entity-type="image" data-entity-uuid="0" src="/downloads/zia/documentation-knowledgebase/forwarding-your-traffic/zscaler-enforcement-nodes-zens/virtual-zens/how-do-i-configure-vzen-clusters/vsphere_cavium_nitrox_screenshot.png" title="vSphere Cavium NITROX Screenshot" /></a> </p> </div> <div class="subc"> <p> <a id="Image4" name="Image4"><img alt="Screenshot of vZEN Virtual Machine Properties window highlighting Add button " data-entity-type="image" data-entity-uuid="0" src="/downloads/zia/documentation-knowledgebase/forwarding-your-traffic/zscaler-enforcement-nodes-zens/virtual-zens/how-do-i-configure-vzen-clusters/vzen_vm_properties_window.png" title="VZEN VM Properties Window" /></a> </p> </div> <div class="subc"> <p> <a id="Image5" name="Image5"><img alt="Screenshot of Add Hardware window highlighting PCI Device option" data-entity-type="image" data-entity-uuid="0" src="/downloads/zia/documentation-knowledgebase/forwarding-your-traffic/zscaler-enforcement-nodes-zens/virtual-zens/how-do-i-configure-vzen-clusters/pci_device_vsphere_screenshot.png" title="PCI Device vSphere Screenshot" /></a> </p> </div> <div class="subc"> <p> <a id="Image6" name="Image6"><img alt="Screenshot of Add Hardware window highlighting Cavium NITROX card connection option from drop-down menu" data-entity-type="image" data-entity-uuid="0" src="/downloads/zia/documentation-knowledgebase/forwarding-your-traffic/zscaler-enforcement-nodes-zens/virtual-zens/how-do-i-configure-vzen-clusters/cavium_nitrox_connection_option_screenshot.png" title="Cavium NITROX Connection Option Screenshot" /></a> </p> </div> <div class="subc"> <p> <a id="Image7" name="Image7"><img alt="Screenshot of Add Hardware window showing finalized Hardware type and PCI/PCIe Device" data-entity-type="image" data-entity-uuid="0" src="/downloads/zia/documentation-knowledgebase/forwarding-your-traffic/zscaler-enforcement-nodes-zens/virtual-zens/how-do-i-configure-vzen-clusters/cavium_nitrox_hardware_screenshot.png" title="Cavium NITROX Hardware Screenshot" /></a> </p> </div> <div class="subc"> <p> <a id="Image8" name="Image8"><img alt="Screenshot of Virtual Machines Property window highlighting the new added hardware" data-entity-type="image" data-entity-uuid="0" src="/downloads/zia/documentation-knowledgebase/forwarding-your-traffic/zscaler-enforcement-nodes-zens/virtual-zens/how-do-i-configure-vzen-clusters/vm_properties_cavium_screenshot.png" title="VM Properties Cavium Screenshot" /></a> </p> </div>
-
-<ol start="10" style="list-style-type:lower-alpha"> <li> If you installed the Cavium NITROX card in your server, do the following: <span style="color:#f1c40f;">&lt;This step may be removed based on QA's feedback.&gt;</span> <ol start="1" style="list-style-type:lower-roman"> <li> On the vSphere client, click the <strong>Configuration </strong>tab. </li> <li> Click <strong>Edit...</strong><br /> In the <strong>Mark devices for passthrough</strong> window, select the Cavium NITROX card.<br /> <a class="image-icon" href="#Image3">See image.</a> </li> <li> Select Virtual Service Edge. Ensure that the Virtual Service Edge is powered off. Then click <strong>Edit</strong><strong> virtual machine settings</strong>. In the <strong>Virtual Machine Properties</strong> window, click <strong>Add...</strong><br /> <a class="image-icon" href="#Image4">See image.</a> </li> <li> Select <strong>PCI Device</strong>, then click <strong>Next</strong>.<br /> <a class="image-icon" href="#Image5">See image.</a> </li> <li> Select the Cavium NITROX card from the drop-down menu, then click <strong>Next</strong>.<br /> <a class="image-icon" href="#Image6">See image.</a> </li> <li> Click <strong>Finish</strong> to add the Cavium NITROX card.<br /> <a class="image-icon" href="#Image7">See image.</a> </li> <li> Click <strong>OK</strong> to finish the setup.<br /> <a class="image-icon" href="#Image8">See image.</a> </li> <li> Run the following command to configure the card: </li> </ol> </li> </ol>
-
 [Image: Serial Console window]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-microsoft-azure","lastmod":"2026-07-31T10:19Z","nid":"1401636"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-kvm","lastmod":"2026-12-13T21:58Z","nid":"1547343"} -->
+## Configuring Virtual Service Edge for Internet & SaaS: KVM
+
+- Source: https://help.zscaler.com/zia/configuring-virtual-service-edge-internet-saas-kvm
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Configuring Virtual Service Edge for Internet & SaaS: KVM
+- Last modified: 2026-12-13T21:58Z
+- Summary: Information on configuring Virtual Service Edges for Internet & SaaS with KVM-based hypervisors.
+
+You can deploy Virtual Service Edges for Internet & SaaS (ZIA) on KVM-based hypervisors in a cluster or in standalone mode. Zscaler recommends deploying Virtual Service Edges in clusters to achieve redundancy and update software seamlessly during scheduled update cycles. To learn more about deploying Virtual Service Edges in standalone mode, see [Adding Virtual Service Edge Instances for Internet & SaaS](https://help.zscaler.com/zia/adding-virtual-service-edge-instances-internet-saas).
+
+Zscaler does not recommend using external load balancers (LBs). However, if your organization must use an external LB, see [Using an External Load Balancer with Virtual Service Edges Clusters for Internet & SaaS](https://help.zscaler.com/zia/using-external-load-balancer-virtual-service-edge-clusters-internet-saas).
+
+## Supported KVM Platforms
+
+The Virtual Service Edge KVM image is a QEMU copy-on-write (QCOW2) disk image that uses virtualized input/output (VirtIO) network drivers. Zscaler currently supports the following platforms:
+
+- Red Hat OpenShift Virtualization
+- Proxmox Virtual Environment (VE)
+
+## Requirements
+
+Ensure that you meet all the following requirements:
+
+- General requirements
+- Network interfaces
+- Prerequisites for Red Hat OpenShift Virtualization
+- Prerequisites for Proxmox VE
+
+## Configuring a Virtual Service Edge on KVM
+
+You can configure Virtual Service Edges on KVM in both cluster and standalone mode. Zscaler recommends deploying Virtual Service Edges in clusters.
+
+If you are configuring a Virtual Service Edge cluster, you must create at least two Virtual Service Edge instances and download their respective SSL certificates. Each Virtual Service Edge VM requires a unique SSL certificate, which you can download from the Zscaler Admin Console.
+
+To configure a Virtual Service Edge cluster on KVM:
+
+- [1. Add the Virtual Service Edge instances](https://help.zscaler.com/zia/adding-virtual-service-edge-instances).
+- [2. Download the Virtual Service Edge certificates](https://help.zscaler.com/zia/downloading-virtual-service-edge-certificates).
+- [3. Download the Virtual Service Edge VM file for KVM](https://help.zscaler.com/zia/downloading-virtual-service-edge-vm). The download is a .tgz archive that contains the QCOW2 disk image (zos42vzen.qcow2) and a README.
+- 4. Create a VM on KVM-based platforms.
+- [5. Add the Virtual Service Edge cluster](https://help.zscaler.com/zia/adding-virtual-service-edge-clusters). This is not required for a standalone Virtual Service Edge.
+- 6. Bind the Virtual Service Edge cluster to a location.
+- 7. Create a Firewall Filtering rule to bypass Virtual Service Edge IP addresses.
+- 8. Configure the Virtual Service Edge VM.
+- 9. (Optional) Schedule Virtual Service Edge cluster updates.
+- 10. (Optional) Enable Virtual Service Edge communication with the Zscaler cloud on port 443.
+
+## Testing the Configuration
+
+To test the configuration for a Virtual Service Edge:
+
+1. Open the VM console or use SSH to connect to the management IP address.
+2. Run the following command: sudo vzen statusThe output should show that the Virtual Service Edge service and LB are running. On a standalone Virtual Service Edge, the LB service is not installed.
+3. Run the following command: sudo vzen troubleshoot connection | grep 9422The output should show an established connection.
+4. (Optional) Run the following command to check outbound reachability from the management and service interfaces to the Zscaler cloud: `sudo vzen test-firewall`The output must show the management interface detected as `vtnet0` and the service interface as `vtnet1`, and each reachability test should report `ok`.
+
+After you configure a Virtual Service Edge cluster, you can then forward your internet traffic to it using one of the mechanisms described in [Forwarding Traffic to Virtual Service Edges](https://help.zscaler.com/zia/forwarding-traffic-virtual-service-edges). To learn more about monitoring the Virtual Service Edge cluster, including how to monitor Virtual Service Edge health, see [Monitoring Virtual Service Edge Clusters](https://help.zscaler.com/zia/monitoring-virtual-service-edge-clusters).
+
+Create a VM using one of the following KVM-based platforms:
+
+- Red Hat OpenShift Virtualization
+- Proxmox VE
+
+To create the VM on the Red Hat OpenShift Virtualization with the OpenShift CLI:
+
+1. Extract the QCOW2 image from the downloaded archive by running the following command: `tar -xzvf <vse-kvm-image>.tgz`
+2. Log in to the cluster and select the target project by running the following command: `oc login --token=<token> --server=https://api.<cluster-domain>:6443 oc project <namespace>`
+3. Upload the QCOW2 image to a new PVC and use your cluster's storage class to request at least 520 GB by running the following command: `virtctl image-upload pvc <pvc-name> \ --size=520Gi \ --image-path=./zos42vzen.qcow2 \ --storage-class=<storage-class> \ -n <namespace>`The upload is about 1.6 GB compressed and expands to a 501 GB virtual disk. Run the upload from a host with a fast connection to the cluster. If the upload takes longer than your login token lifetime, it fails partway and must be restarted.
+4. Create the NetworkAttachmentDefinition and the instance type if they do not already exist by running the following command: `oc apply -f <nad.yaml> oc apply -f <instancetype.yaml>`See the examples of NetworkAttachmentDefinition and instance type to create them.
+5. Update the VM manifest with the target namespace, VM name, PVC name, NetworkAttachmentDefinition, node name (for node-local storage), and a q35 machine type supported by the cluster. Keep the interfaces in management, service, and LB in order. Include the `lb` interface only for a cluster node.
+6. Apply the manifest and verify the VM, the VM instance, and the PVC: `oc apply -f <vm-manifest.yaml> oc get vm,vmi,pvc -n <namespace>`The VM must show the status as **Running** and the PVC must show **Bound**. If the VM uses `runStrategy: Halted`, start it with the following command: `virtctl start <vm-name> -n <namespace>.`
+
+Open the Red Hat OpenShift Virtualization VM console from your KVM platform.
+
+To open the Red Hat OpenShift Virtualization VM console:
+
+1. In the OpenShift web console, go to **Virtualization** > **VirtualMachines**.
+2. Select the VM.
+3. Click the **Console** tab.
+
+Alternatively, run the following command:
+
+```
+virtctl console <vm-name> -n <namespace>
+```
+
+To create the VM on the Proxmox VE with the Proxmox CLI:
+
+1. Copy the archive you downloaded to the Proxmox node.
+2. Log in to the node and extract the QCOW2 image by running the following command: `scp <vse-kvm-image>.tgz root@<node-ip>:/var/tmp/ ssh root@<node-ip> mkdir -p /var/tmp/vse && tar -xzvf /var/tmp/<vse-kvm-image>.tgz -C /var/tmp/vse`
+3. Create the VM and import the QCOW2 image as its SCSI disk by running the following command: `qm create <vm-id> --name <vm-name> \ --cores 4 --memory 49152 \ --scsihw virtio-scsi-single \ --scsi0 <storage>:0,import-from=/var/tmp/vse/zos42vzen.qcow2 \ --boot order=scsi0 \ --net0 virtio,bridge=<bridge>,tag=<vlan-id> \ --net1 virtio,bridge=<bridge>,tag=<vlan-id> \ --net2 virtio,bridge=<bridge>,tag=<vlan-id>`Use a free VM ID (`pvesh get /cluster/nextid` returns the next one). If you are deploying a cluster, keep the `--net2` line. For a standalone Virtual Service Edge, remove the `--net2` line and add `\` at the end of the `--net1` line. If a standalone VM (with two interfaces) already exists, you can add the third interface by running the following command: `qm set <vm-id> --net2 virtio,bridge=<bridge>,tag=<vlan-id>`The new interface appears as `vtnet2` without restarting the VM, and the image expands to a 501 GB virtual disk during import, which takes several minutes.
+4. Start the VM and verify its status: `qm start <vm-id> qm status <vm-id>`The VM must show the status as **running**.
+5. Remove the downloaded files by running the following command: `rm -rf /var/tmp/vse /var/tmp/<vse-kvm-image>.tgz`
+
+Open the Proxmox VE VM console from your KVM platform.
+
+To open the VM console from the Proxmox web UI:
+
+1. From the Proxmox web UI, select the VM.
+2. Click **Console**. The login prompt appears in a minute or two after the VM starts.
+
+Add a location and bind the Virtual Service Edge cluster to it so your organization can enable features such as authentication, firewall, SSL inspection, and location-level policies. The service associates the traffic that it receives on the Virtual Service Edge with its location and applies the features and policies configured for the location.
+
+To bind a Virtual Service Edge cluster to a location:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Location Management**> **Legacy Locations**.
+2. Click **Add Location** or click the **Edit** icon for an existing location. The **Add Location** or **Edit Location** window appears.
+3. In the **Addressing**section of the **Add Location** or **Edit Location** window, select the Virtual Service Edge cluster you want to bind to the location. See image. To learn more about the other fields, see [Configuring Locations](https://help.zscaler.com/zia/configuring-locations).
+4. Click **Save**.
+
+[Image: Virtual Service Edge Clusters highlighted in the Add or Edit location window]
+
+The Zscaler service performs ICMP and HTTP monitoring from the LB to the Virtual Service Edge to monitor the health of the Virtual Service Edge and ensure that traffic is distributed appropriately. For health probes to work, you must create a Firewall Filtering rule to allow all Virtual Service Edge proxy, LB, and cluster IP addresses.
+
+To create a Firewall Filtering rule:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** > **Policy** > **Firewall Control** > **Firewall Filtering Policy**.
+2. Click **Add Rule**. The **Add Rule**page appears.
+3. On the **Add Rule**page, select **IP Addresses**from the **Add Criteria**menu.
+4. In the **IP Addresses**field, add the following IP addresses for your Virtual Service Edges: These are the IP addresses you created in the step [Add the Virtual Service Edge Cluster](https://help.zscaler.com/zia/adding-virtual-service-edge-clusters). To learn more about the other fields, see [Configuring Firewall Filtering Policy](https://help.zscaler.com/zia/configuring-firewall-filtering-policy).
+  - Proxy IP address
+  - LB IP address
+  - Cluster IP address
+5. For **Network Traffic**, select **Allow**.
+6. Click **Save** and [activate the change](https://help.zscaler.com/zia/saving-and-activating-changes-admin-portal).
+
+To configure the Virtual Service Edge VM:
+
+1. On the console, log in to the FreeBSD command prompt with the following credentials: After you log in with the default credentials, you are prompted to change the default password.
+  - Username: `zsroot`
+  - Password: `zsroot`
+2. Change the default password: Direct root login is not permitted. Administrators must use the sudo utility to run a command with higher privileges.
+  1. **New Password**: Enter a new password that meets your organization's password standards.
+  2. **Retype New Password**: Re-enter the new password.
+3. (Optional) If you want the Zscaler service to enforce password complexity for the password you set, run the following command: `sudo vzen enforce-password-complexity`The current password expires after running this command. A valid password contains a mix of upper- and lowercase letters, numbers, and other characters. You can use a 24-character password with characters from at least three of these categories, or a 16-character password containing characters from all the categories. Characters that form a common pattern are discarded by the check. If you use a passphrase, use at least 4 words to form a phrase that is 32 to 40 characters long and contains enough different characters.
+4. Run the following command to configure the network: sudo vzen configure-network
+5. Specify the following information: You can verify that the information has been configured properly by running the following command: `sudo vzen dump-config`
+  - Address of the DNS server (e.g., 10.84.0.100) used for name resolution of Zscaler cloud domains and also for domain names in the proxy traffic.
+  - Management interface IP with CIDR netmask. You use the management IP address (e.g., 10.84.0.110/24) for SSH or FTP.
+  - Default gateway IP address (e.g., 10.84.0.200).
+  - Hostname of the Virtual Service Edge
+6. Install the SSL certificates of the Virtual Service Edge instances in the cluster. These are the certificates that you [downloaded from the Zscaler Admin Console](https://help.zscaler.com/zia/downloading-virtual-service-edge-certificates). A Virtual Service Edge uses the certificate to authenticate itself to the Zscaler service. When you configure a Virtual Service Edge cluster, ensure that you upload the correct certificate for each Virtual Service Edge instance. To install the SSL certificate:
+  1. Go to the SSL certificate that you downloaded from the Zscaler Admin Console and use SCP, FTP, or SFTP to upload it to the management IP address of the Virtual Service Edge.
+  2. Go to the console or use SSH to connect to the management IP address of the Virtual Service Edge instance.
+  3. Run the following command to install the SSL certificate: sudo vzen install-cert <cert-bundle.zip>Replace the parameter in red with your certificate file name (e.g., `VZenCertificate-<Virtual Service Edge Name>.zip`) if you are in the path of the file. If not, use the absolute file path (e.g., `sudo vzen install-cert /tmp/VZenCertificate-<Virtual Service Edge Name>.zip`).
+  4. (Optional) if you want to use an SNMP management system to monitor the Virtual Service Edge cluster, [enable SNMP for Virtual Service Edge](https://help.zscaler.com/zia/monitoring-virtual-service-edge-clusters#snmp-vse) and configure SNMP parameters. Virtual Service Edges support SNMPv3 only.
+    1. Run the following command: sudo vzen snmp-admin-configure
+    2. Enter a username for the SNMPv3 management system that sends queries to the Virtual Service Edge. The Virtual Service Edge accepts queries from this username only.
+    3. Enter a password that the Virtual Service Edge uses to authenticate the SNMP management system.
+    4. Specify which authentication protocol the Virtual Service Edge can use to authenticate the SNMP user. Enter either `MD5` or `SHA1`.
+    5. Specify the encryption method the Virtual Service Edge can use to authenticate the SNMP user. Enter either `DES` or `AES`.
+    6. Run the following command: sudo vzen snmp-trap-configure
+    7. When asked which traps you want to configure, enter `v3 traps`.
+    8. Enter the IP address of the SNMP trap management system to which the Virtual Service Edge sends traps.
+    9. Enter a user name for the SNMP management system.
+    10. Enter a password that the Virtual Service Edge uses to authenticate the SNMP management system.
+    11. Specify which authentication protocol the Virtual Service Edge can use to authenticate the SNMP user. Enter either `MD5` or `SHA1`.
+    12. Specify the encryption method the Virtual Service Edge can use to authenticate the SNMP user. Enter either `DES` or `AES`.
+7. Download the Virtual Service Edge build and start the Virtual Service Edge. Run the following command to download the Virtual Service Edge build: sudo vzen download-buildThe initial build is around 1 GB, so it might take a while depending on your internet connection. The downloaded build is automatically installed. The Virtual Service Edge automatically starts after the installation is complete.
+
+The Zscaler service updates Virtual Service Edges regularly to ensure the latest software updates are available. You can schedule the updates to begin at a time no later than 24 hours after the start of the maintenance window for the cloud that the Virtual Service Edge is a part of.
+
+By design, Virtual Service Edges in a cluster are updated consecutively, so there is no downtime.
+
+However, to provide flexibility in the update times by up to 24 hours, run the following command on each node of the Virtual Service Edge cluster:
+
+```
+sudo vzen delay-upgrade
+HH
+:
+MM
+```
+
+`HH``:``MM` is in the UTC 24-hour format.
+
+For example, the following command runs the update at 13:00 UTC:
+
+```
+sudo vzen delay-upgrade 13:00
+```
+
+In a Virtual Service Edge cluster, it is recommended that there is a minimum difference of one hour between the delay-upgrade times configured in the nodes of the cluster. In the preceding example, if node 1 of the cluster has been configured with a delay-upgrade at 13:00, then configure node 2 of the cluster with a delay-upgrade time of either 12:00 or 14:00. This ensures that there is minimal downtime during the cluster upgrade process.
+
+If you are using Virtual Service Edges in standalone mode with an external LB instead of clustering, you can minimize downtime by splitting your Virtual Service Edges into two logic groups. Configure the first group of Virtual Service Edges to update at X hours and the second group at X+1 hour. For example, if you configure the first group of Virtual Service Edges at 00:00, the second group should be at least an hour after (i.e., 1:00).
+
+If you want to establish Virtual Service Edge communication with the Zscaler cloud on port 443 instead of ports 9422, 9431, and 9442, enable the standard port.
+
+You can check cloud configuration requirements by going to `https://config.zscaler.com/``<Zscaler Cloud Name>``/zia-v-sedge`. To learn your Zscaler cloud name, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names). For example, if your cloud is `zscaler.net`, go to `https://config.zscaler.com/zscaler.net/zia-v-sedge`.
+
+To enable the standard port:
+
+1. Open the VM console or use SSH to connect to the management IP address.
+2. Run the following command: sudo vzen enable-stdport
+3. Enter one of the following `subcmd`:
+  - `ca`: Enables a Virtual Service Edge to authenticate and retrieve policy on port 443.
+  - `cds`: Enables a Virtual Service Edge to download the Virtual Service Edge network configuration on port 443.
+  - `smsm`: Enables a Virtual Service Edge to transmit logs to Zscaler nanolog for analytics on port 443.
+  - `all`: Enables a Virtual Service Edge to authenticate and retrieve policy, download the Virtual Service Edge network configuration, and transmit logs to Zscaler nanolog for analytics on port 443.
+4. Restart the Virtual Service Edge using the following command: sudo vzen restart
+
+You must update your firewall configuration to allow outbound connections from the Virtual Service Edge only on port 443 (replacing 9422, 9431, and 9442). The other outbound connection requirements remain the same.
+
+To disable the standard port:
+
+1. Open the VM console or use SSH to connect to the management IP address.
+2. Run the following command on Virtual Service Edge: vzen disable-stdport
+3. Enter one of the following `subcmd`:
+  - `ca`: Prevents the Virtual Service Edge from authenticating and retrieving policy on port 443.
+  - `cds`: Prevents the Virtual Service Edge from downloading the Virtual Service Edge network configuration on port 443.
+  - `smsm`: Prevents the Virtual Service Edge from transmitting logs to Zscaler nanolog for analytics on port 443.
+  - `all`: Prevents the Virtual Service Edge from authenticating and retrieving policy, downloading the Virtual Service Edge network configuration, and transmitting logs to Zscaler nanolog for analytics on port 443.
+4. Restart the Virtual Service Edge using the following command: sudo vzen restart
+
+To verify the connections:
+
+1. Open the VM console or use SSH to connect to the management IP address.
+2. Run the following command to check Virtual Service Edge or LB connection on port 443: vzen troubleshoot connectionIf the standard port is enabled, a stable Virtual Service Edge or LB connection exists.
+3. Run the following command to check Virtual Service Edge connectivity to the Zscaler cloud service on port 443: cmd :: sockstat | grep smcdsc
+
+- A Virtual Service Edge cluster must contain at least two Virtual Service Edge instances to provide n+1 redundancy for production. It can contain a maximum of 16 Virtual Service Edge instances. You need a subscription license count for each Virtual Service Edge in a cluster.
+- Virtual Service Edges require only outbound connections to the Zscaler cloud. Configure your firewall to allow the necessary outbound connections. To view the firewall requirements, go to `config.zscaler.com/<``Zscaler Cloud Name``>/fcr`. You can find the name of your cloud in the [Account Settings](https://help.zscaler.com/unified/customizing-your-account-settings). For example, if your organization's Internet & SaaS cloud name is `zscalertwo.net`, you enter `config.zscaler.com/``zscalertwo.net``/fcr`. To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+- Verify that your licensing is appropriate to your needs. Go to **Administration** > **Subscriptions** > **Internet & SaaS** and look for the Virtual Service Edges, noting the server count.
+- Virtual machine (VM) specs for the supported KVM platforms:
+  - **Hypervisor**: KVM-based hypervisor. See Supported KVM Platforms.
+  - **CPUs**: 4 CPU cores. Each CPU core independently handles a portion of the traffic for the Virtual Service Edge.
+  - **Minimum Required RAM**: 48 GB for standalone and nodes of a cluster. Scanning large files without adversely impacting performance requires more memory on the Virtual Service Edges. To scan large files and maintain the performance of Virtual Service Edges, you can deploy them with 64 GB RAM (in standalone or cluster mode). If you expand memory to 64 GB, the system automatically inserts a section into the configuration files to enable a third antivirus (AV) process. After the expansion, starting the Virtual Service Edges spawns the third AV process on each instance.
+  - **Disk**: 501 GB (thin provisioned). Zscaler recommends using SSDs.
+  - **Disk Bus**: Small Computer System Interface (SCSI).
+  - **NIC Driver**: VirtIO (presented as `vtnet` inside the VM).
+  - **Network Interfaces**: 2 interfaces for standalone (one for management and one for the Virtual Service Edge) and 3 interfaces for cluster (one for management, one for the Virtual Service Edge, and one for the LB).
+
+Interfaces are named inside the VM in the order they are listed in the following table. A standalone Virtual Service Edge uses the first two interfaces. A Virtual Service Edge that is part of a cluster also needs the third (LB) interface.
+
+| Interface | Purpose | Standalone | Cluster |
+| --- | --- | --- | --- |
+| vtnet0 | Management (management IP address, default gateway, hostname) | Required | Required |
+| vtnet1 | Virtual Service Edge service traffic (proxy IP address) | Required | Required |
+| vtnet2 | Load balancing (LB IP address and cluster IP address) | Not Required | Required |
+
+- All network devices must use VirtIO as the model, with the same bridge and VLAN tag.
+- Do not use Intel E1000 or other emulated drivers.
+
+These interfaces should be on the same VLAN. This VLAN should be accessible by user traffic and have outbound access to the internet. The required IP addresses are listed in the following table.
+
+| IP Address | Purpose | Requirements |
+| --- | --- | --- |
+| Management IP address | This is used to make an SSH connection to the Virtual Service Edge VM for management. It is also used to download Virtual Service Edge builds from the Zscaler cloud. | The management IP address must be accessible via SSH by the Virtual Service Edge administrator during installation, and it requires outbound access to the internet. Configure these settings in the Virtual Service Edge CLI. |
+| Proxy IP address | This is used for the following: Outbound data connection (proxied traffic); Outbound control connection to the Zscaler cloud; Health monitoring by the LB; In a standalone Virtual Service Edge, listening for user traffic | It must be in the same subnet as the LB and cluster IP addresses. This address is used when creating a Virtual Service Edge instance in the Zscaler Admin Console. |
+| LB IP address | This is used to make an outbound control connection to the Zscaler cloud, as well as to receive initial requests from users. | It must be in the same subnet as the proxy and cluster IP addresses. It is not required for a standalone Virtual Service Edge. |
+| Cluster IP address | In a Virtual Service Edge cluster, it provides fault tolerance and is used to listen for user traffic. This interface does not explicitly get an IP address. | It must be in the same VLAN as the proxy and LB IP addresses. It is not required for a standalone Virtual Service Edge. |
+
+Virtual Service Edges support IPv6 traffic if it's only forwarded via IPSec or GRE tunnels. Contact Zscaler Support to enable and configure IPv6 for your organization.
+
+- Red Hat OpenShift with the OpenShift Virtualization operator installed.
+- The `oc` and `virtctl` CLI tools installed and logged in to the cluster.
+- The Multus CNI enabled (included by default with OpenShift Virtualization) for attaching secondary network interfaces.
+- A NetworkAttachmentDefinition configured using OVN-Kubernetes (localnet topology) or an equivalent secondary network, providing L2 access to the VLAN carrying Virtual Service Edge traffic.
+- A storage class with enough capacity for a 520 GB PersistentVolumeClaim (PVC) per Virtual Service Edge.
+- A secondary network with the following setting for the Virtual Service Edge interfaces:
+  - **Interface binding**: Attach all the Virtual Service Edge interfaces to the secondary network with the **bridge** binding. Do not use the pod network or **masquerade** binding, because the Virtual Service Edge needs addresses directly on the physical VLAN.
+  - **Dedicated network**: Create and use a dedicated NetworkAttachmentDefinition (using its own VLAN) for the Virtual Service Edge interfaces instead of sharing the VLAN with general workloads.
+  - **Cluster deployments**: Virtual Service Edges use CARP (multicast address 224.0.0.18) for high availability between cluster nodes. Ensure that multicast traffic is allowed on the secondary network.
+  - **IP addressing**: If Dynamic Host Configuration Protocol (DHCP) is not available on the VLAN, configure the Virtual Service Edge network with static addresses.
+- A VM manifest with the following settings:
+  - **Machine Type**: q35 (e.g., pc-q35-rhel9.8.0)
+  - **Instance Type**: 4 vCPUs, 48 GB of memory (64 GB of memory if you need to scan large files)
+  - **Disk Bus**: SCSI KubeVirt defaults to virtio-blk.
+  - **NIC Model**: VirtIO This is presented as `vtnet0`, `vtnet1`, `vtnet2`.
+  - **NIC Binding**: bridge Attach it to a Multus NetworkAttachmentDefinition.
+  - **PVC Size**: A minimum of 520 GB The Containerized Data Importer (CDI) checks the PVC size against the 501 GB virtual disk size and rejects smaller claims. In Filesystem volume mode, CDI adds filesystem overhead, so the bound PVC is larger than requested.
+- Attach the network interface in the following order: The interface order determines the `vtnet` assignment inside the VM. All interfaces must use **virtIO** as the NIC model and **bridge** binding. Do not use e1000 or other emulated drivers.
+  | Interface Name | vtnet Assignment | Purpose | Deployment |
+  | --- | --- | --- | --- |
+  | mgmt | vtnet0 | Management (IP address, default gateway, hostname) | Standalone and cluster |
+  | service | vtnet1 | Virtual Service Edge service traffic (proxy IP address) | Standalone and cluster |
+  | lb | vtnet2 | Load balancing | Cluster only |
+- Schedule the VM on the node where its PVC is located by using a `nodeSelector`. Otherwise, OpenShift attempts a slow cross-node disk copy.
+- With node-local LVM Storage (LVMS), PVCs use the `ReadWriteOnce` access mode and reside on a single node.
+- Live migration requires shared storage with the `ReadWriteMany` access mode, such as OpenShift Data Foundation. VMs using node-local storage cannot be live-migrated and must remain on the host node that stores their disks.
+- Each Virtual Service Edge requires a dedicated PVC, because a PVC referenced directly in a VM specification can only be used by one VM at a time.
+- Configure the NetworkAttachmentDefinition. The following NetworkAttachmentDefinition example uses an OVN-Kubernetes localnet secondary network mapped to a physical network on the nodes: `apiVersion: k8s.cni.cncf.io/v1 kind: NetworkAttachmentDefinition metadata: name: vse-network namespace: <namespace> spec: config: | { "cniVersion": "0.3.1", "name": "vse-network", "type": "ovn-k8s-cni-overlay", "topology": "localnet", "physicalNetworkName": "<physical-network-name>", "netAttachDefName": "<namespace>/vse-network", "mtu": 1500 }`Your cluster administrator might already have a suitable NetworkAttachmentDefinition. Make sure to set `physicalNetworkName` to the bridge mapping configured on your nodes, and add `vlanID` if the VLAN is tagged.
+- Configure the instance type. The following is an example of instance type: `apiVersion: instancetype.kubevirt.io/v1beta1 kind: VirtualMachineInstancetype metadata: name: vse-instancetype namespace: <namespace> spec: cpu: guest: 4 memory: guest: 48Gi`
+- Configure the VM manifest. The following VM manifest example defines a standalone Virtual Service Edge with two interfaces: `apiVersion: kubevirt.io/v1 kind: VirtualMachine metadata: name: vse-1 namespace: <namespace> spec: instancetype: kind: VirtualMachineInstancetype name: vse-instancetype runStrategy: RerunOnFailure template: spec: domain: machine: type: pc-q35-rhel9.8.0 devices: disks: - name: rootdisk bootOrder: 1 disk: bus: scsi interfaces: - name: mgmt # vtnet0 model: virtio bridge: {} - name: service # vtnet1 model: virtio bridge: {} # - name: lb # vtnet2, cluster only # model: virtio # bridge: {} networks: - name: mgmt multus: networkName: <namespace>/vse-network - name: service multus: networkName: <namespace>/vse-network # - name: lb # multus: # networkName: <namespace>/vse-network nodeSelector: # required with node-local storage (LVMS) kubernetes.io/hostname: <node-name> volumes: - name: rootdisk persistentVolumeClaim: claimName: <pvc-name>`For a cluster node, uncomment the `lb` interface and network. Replace `<namespace>/vse-network` with the name of your NetworkAttachmentDefinition, `<pvc-name>` with the PVC containing the Virtual Service Edge KVM image, and `<node-name>` with the node that holds the PVC. Remove the `nodeSelector` if you use shared storage.
+
+- Proxmox VE with `root` SSH or shell access to the node that runs the Virtual Service Edge.
+- A Linux bridge (e.g., `vmbr0`) on the physical network that carries the Virtual Service Edge VLAN.
+- A storage (e.g., `local-zfs`) with enough capacity for a 501 GB thin-provisioned disk per Virtual Service Edge.
+- A bridge and VLAN with the following settings for the Virtual Service Edge interfaces:
+  - **Bridge networking**: Attach all Virtual Service Edge interfaces directly to the Linux bridge. Do not use NAT or masquerade, because the Virtual Service Edge needs addresses directly on the physical VLAN.
+  - **Dedicated VLAN**: Use a dedicated VLAN for Virtual Service Edge interfaces instead of sharing it with general workloads. Set the VLAN with `tag=<vlan-id>` on each network device.
+  - **Cluster deployments**: Virtual Service Edges use CARP (multicast address 224.0.0.18) for high availability between cluster nodes. Ensure that multicast traffic is allowed on the VLAN.
+  - **IP addressing**: If Dynamic Host Configuration Protocol (DHCP) is not available on the VLAN, configure the Virtual Service Edge network with static addresses.
+- A VM manifest with the following settings:
+  - **CPU and Memory**: 4 vCPUs, 48 GB of memory (64 GB of memory if you need to scan large files)
+  - **SCSI Controller**: VirtIO SCSI single
+  - **Disk Bus**: SCSI (`scsi0`) Import the QCOW2 image as `scsi0` and boot from it.
+  - **NIC Model**: VirtIO This is presented as `vtnet0`, `vtnet1`, `vtnet2`.
+  - **Display**: Default The Virtual Service Edge console runs on the Video Graphics Array (VGA) display. Do not set the display to Serial terminal (`serial0`). If you do so, the console stays blank.
+- With node-local `local-zfs`, the VM disk resides on one node. Create the VM on the node where it should run. Migrating it later copies the full disk between nodes.
+- Each Virtual Service Edge needs its own disk. You can import the same QCOW2 image into multiple VMs, and each import creates a separate disk.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-microsoft-azure","lastmod":"2026-12-23T20:06Z","nid":"1401636"} -->
 ## Configuring Virtual Service Edge for Internet & SaaS: Microsoft Azure
 
 - Source: https://help.zscaler.com/zia/configuring-virtual-service-edge-internet-saas-microsoft-azure
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Configuring Virtual Service Edge for Internet & SaaS: Microsoft Azure
-- Last modified: 2026-07-31T10:19Z
+- Last modified: 2026-12-23T20:06Z
 - Summary: Information on how to configure Virtual Service Edge for Internet & SaaS (ZIA): Microsoft Azure.
 
 Zscaler supports standalone Virtual Service Edge for Internet & SaaS (ZIA) for production deployments on Microsoft Azure.
@@ -8524,7 +9368,7 @@ To create a VM instance using the Virtual Service Edge Terraform modules method,
 
 To add a Virtual Service Edge instance:
 
-1. Go to **Infrastructure**> **Internet & SaaS** > **Traffic Forwarding** > **Virtual Service Edges**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**> **Internet & SaaS** > **Virtual Service Edges**.
 2. Click **Add Virtual Service Edge**. The **Add Virtual Service Edge** window appears.
 3. In the **Add Virtual Service Edge** window:
   - **Name**: Enter a name for the Virtual Service Edge.
@@ -8536,7 +9380,7 @@ To add a Virtual Service Edge instance:
   - **Default Gateway**: Enter the IP address of the default gateway to the internet.
   - **Load Balancer IP Address**: Appears only when **Cluster** is selected as the deployment mode. Enter the IP address of the load balancer.
   - **Deployment Mode**: Select either **Cluster**or **Standalone**if you have the VMware ESXi platform. Otherwise, select only **Standalone**. If clustering fault tolerance is required, ensure to have an external load balancer for **Standalone** deployment.
-  - **IPSec Local Termination**: Enable this option to terminate IPSec traffic from the client at the Virtual Service Edge node. By default, this option is disabled. If you select the deployment mode as **Cluster**, this option becomes read-only and displays the actual status of IPSec Local Termination of the Virtual Service Edge in the cluster. If you want to change the IPSec Local Termination status of the Virtual Service Edge in a cluster, you can do it from the **Infrastructure**> **Internet & SaaS** > **Traffic Forwarding** > **Virtual Service Edges** > **Virtual Service Edge Clusters** page. To learn more, see [Adding Virtual Service Edge Clusters](https://help.zscaler.com/zia/adding-virtual-service-edge-clusters). See image.
+  - **IPSec Local Termination**: Enable this option to terminate IPSec traffic from the client at the Virtual Service Edge node. By default, this option is disabled. If you select the deployment mode as **Cluster**, this option becomes read-only and displays the actual status of IPSec Local Termination of the Virtual Service Edge in the cluster. If you want to change the IPSec Local Termination status of the Virtual Service Edge in a cluster, you can do it from the **Infrastructure**> **Internet & SaaS** > **Virtual Service Edges** > **Virtual Service Edge Clusters** page. To learn more, see [Adding Virtual Service Edge Clusters](https://help.zscaler.com/zia/adding-virtual-service-edge-clusters). See image.
   - **Zscaler Initiated On-Demand Support Tunnel**: Enable this option to allow Zscaler to establish a support tunnel whenever required. This option is disabled by default. If this option is enabled, you cannot establish a support tunnel from the Zscaler Admin Console. Also, the **Establish Support Tunnel** option is grayed out.
   - **Establish Support Tunnel**: Enable this option to allow the service to establish a support tunnel for Zscaler Support to access the Virtual Service Edge. This option is disabled by default. This option is available only when the **Zscaler Initiated On-Demand Support Tunnel** is disabled.
   - **Virtual Service Edge ID**: You can see the Virtual Service Edge ID used by Zscaler to identify and access the Virtual Service Edge using the established support tunnel. See image.
@@ -8552,7 +9396,7 @@ Azure reserves five IP addresses within each subnet. These are x.x.x.0-x.x.x.3 a
 
 To download a Virtual Service Edge certificate:
 
-1. Go to **Infrastructure**> **Internet & SaaS** > **Traffic Forwarding** > **Virtual Service Edges**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**> **Internet & SaaS** > **Virtual Service Edges**.
 2. In the**SSL Certificate** column, click **Download** for the [Virtual Service Edge that you added](https://help.zscaler.com/zia/adding-virtual-service-edge-instances) previously, and then save the certificate. See image.
 
 If you're downloading multiple certificates, you might want to change the certificate name so that you can differentiate between them. For example, if the Virtual Service Edge instances in a cluster are called VSE1 and VSE2, you can rename the certificate's ZIP files to VSE1.zip and VSE2.zip.
@@ -8700,7 +9544,7 @@ Zscaler performs ICMP and HTTP monitoring from the Azure LB to the Virtual Servi
 
 To create a Firewall filtering rule to bypass Azure LB IP addresses:
 
-1. Go to **Policies**>**Access Control**>**Firewall**>**Firewall Filtering Policy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** > **Policy** > **Firewall Control** > **Firewall Filtering Policy**.
 2. Click **Add Firewall Filtering Rule**. The **Add Firewall Filtering Rule**window appears.
 3. In the **Source IP** tab, under **IP Addresses** add the following IP addresses from Azure:
   - Proxy IP address
@@ -8827,13 +9671,13 @@ To create availability sets in your Azure account:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-microsoft-hyper-v","lastmod":"2026-07-31T11:28Z","nid":"1403321"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-microsoft-hyper-v","lastmod":"2026-12-23T20:06Z","nid":"1403321"} -->
 ## Configuring Virtual Service Edge for Internet & SaaS: Microsoft Hyper-V
 
 - Source: https://help.zscaler.com/zia/configuring-virtual-service-edge-internet-saas-microsoft-hyper-v
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Configuring Virtual Service Edge for Internet & SaaS: Microsoft Hyper-V
-- Last modified: 2026-07-31T11:28Z
+- Last modified: 2026-12-23T20:06Z
 - Summary: Information on how to configure Virtual Service Edge for Internet & SaaS (ZIA): Microsoft Hyper-V
 
 Zscaler supports standalone Virtual Service Edge for Internet & SaaS (ZIA) for production deployments on Microsoft Hyper-V.
@@ -8844,7 +9688,7 @@ Ensure that you meet all the following requirements:
 
 - A Virtual Service Edge cluster must contain at least two Virtual Service Edge instances in order to provide n+1 redundancy for production. It can contain a maximum of 16 Virtual Service Edge instances. You need a subscription license count for each Virtual Service Edge in a cluster.
 - Virtual Service Edges only require outbound connections to the Zscaler cloud. Configure your firewall to allow the necessary outbound connections. To view the firewall requirements, go to config.zscaler.com/<Zscaler Cloud Name>/fcr. You can find the <Zscaler Cloud Name> in the [Account Settings](https://help.zscaler.com/unified/customizing-your-account-settings) menu. For example, if your organization's Zscaler cloud name is zscalertwo.net. In this case, you should go to config.zscaler.com/zscalertwo.net/fcr. To learn more about Zscaler cloud names, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
-- Verify that your license is appropriate to your needs. Go to Administration > Account Management > Subscriptions, and look for the Virtual Service Edges, noting the server count.
+- Verify that your license is appropriate to your needs. Go to **Administration** > **Subscriptions** > **Internet & SaaS**, and look for the Virtual Service Edges, noting the server count.
 - Virtual machine (VM) specs for a Virtual Service Edge cluster:
   - **Hypervisor**: Windows Server 2019 with Hyper-V feature enabled
     - The Promiscuous Mode option must be enabled using the Microsoft NDIS capture on the Virtual Switch. Zscaler load balancers and Virtual Service Edges use the Common Address Redundancy Protocol (CARP) to process traffic across multiple Virtual Service Edge instances. In order to support this, enabling promiscuous mode on your Windows Server is required. Run the following PowerShell commands to enable the Promiscuous Mode: `PS C:\Users\Administrator> $extension=VMSystemswitchextensionportfeature -FeatureID 776e0ba7-94a1-41c8-8f28-951f524251b5 PS C:\Users\Administrator> $extension.SettingData.MonitorMode=2 PS C:\Users\Administrator> Add-VMSwitchExtensionPortFeature -ExternalPort -SwitchName <vSwitch-name> -VMSwitchExtensionFeature $extension`You must run these commands as an administrator.
@@ -8888,7 +9732,7 @@ After you configure a Virtual Service Edge cluster, you can then forward your in
 
 To download the Hyper-V VM file for each Virtual Service Edge in a cluster:
 
-1. Go to **Infrastructure**> **Internet & SaaS** > **Traffic Forwarding** > **Virtual Service Edges**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**> **Internet & SaaS** > **Virtual Service Edges**.
 2. Click **Download VM**and select **Hyper-V VHDX file**.
 
 If the Hyper-V VM file fails to download, contact Zscaler Support for the image.
@@ -8901,7 +9745,7 @@ Add a location and bind the Virtual Service Edge cluster (or standalone Virtual 
 
 To bind a Virtual Service Edge or a Virtual Service Edge cluster to a location:
 
-1. Go to **Infrastructure**>**Locations**> **Legacy Locations**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Location Management**> **Legacy Locations**.
 2. Click **Add Location** or click the **Edit** icon for an existing location. The **Add Location** or **Edit Location** window appears.
 3. In the **Add Location** or **Edit Location** window, do one of the following: To learn more about the other fields, see [Configuring Locations](https://help.zscaler.com/zia/configuring-locations).
   - **Virtual Service Edges**: Select the standalone Virtual Service Edge you want to bind to the location.
@@ -8914,7 +9758,7 @@ Zscaler performs ICMP and HTTP monitoring from the Load Balancer (LB) to the Vir
 
 To create a Firewall Filtering rule:
 
-1. Go to **Policies** > **Access Control** > **Firewall** > **Firewall Filtering Policy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** > **Policy** > **Firewall Control** > **Firewall Filtering Policy**.
 2. Click **Add Firewall Filtering Rule**. The **Add Firewall Filtering Rule**window appears.
 3. In the**Add Firewall Filtering Rule**window, click the **Source IP** tab.
 4. In **IP Addresses**, add the following IP addresses for your Virtual Service Edges:
@@ -8998,87 +9842,229 @@ To configure the Virtual Service Edge on the Hyper-V manager:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-ntp-server-synchronization","lastmod":"2026-05-05T21:06Z","nid":"1401161"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-ntp-server-synchronization","lastmod":"2026-12-23T20:06Z","nid":"1401161"} -->
 ## Configuring Virtual Service Edge for Internet & SaaS and NTP Server Synchronization
 
 - Source: https://help.zscaler.com/zia/configuring-virtual-service-edge-internet-saas-ntp-server-synchronization
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Configuring Virtual Service Edge for Internet & SaaS and NTP Server Synchronization
-- Last modified: 2026-05-05T21:06Z
+- Last modified: 2026-12-23T20:06Z
 - Summary: Information on how to synchronize the Virtual Service Edge for Internet & SaaS (ZIA) and cloud times.
 
-[Virtual Service Edges](https://help.zscaler.com/zia/about-virtual-service-edges) for Internet & SaaS (ZIA) are extremely sensitive to the virtual machine (VM) and cloud times being in sync. By default, the VM synchronizes the time with public NTP servers (e.g., `pool.ntp.org`). However, if you have a local NTP server, you can configure the Virtual Service Edge to synchronize time with it.
+[Virtual Service Edges](https://help.zscaler.com/zia/about-virtual-service-edges) for Internet & SaaS (ZIA) are extremely sensitive to the virtual machine (VM) and cloud times being in sync. By default, the Virtual Service Edges synchronize their time with public NTP servers (`pool.ntp.org`) when the Virtual Service Edge services start. However, if you have a local NTP server, you can configure the Virtual Service Edges to synchronize time with it.
 
-## Custom Configuration of NTP Servers Using CLI
+You can enable the NTP daemon (`ntpd`) to synchronize its time, using your local NTP servers or `pool.ntp.org`, with the following command:
 
-To custom configure NTP servers using CLI:
+```
+vzen ntp-manager
+```
 
-1. Log in to the Virtual Service Edge.
-2. Run the following command: `sudo vzen enable-ntpd`This command prompts you to enter the custom NTP servers. After adding the NTP servers, you are prompted to restart NTPD immediately. Zscaler recommends you enter `y` to restart NTPD immediately. The Virtual Service Edge and NTP service are restarted in this process. Ensure that your organization is prepared for the services to shut down momentarily before restarting. Sample output of this command. You can stop the configured NTP servers using the `vzen disable-ntpd`command.
+- The commands `vzen enable-ntpd`, `vzen disable-ntpd`, and `vzen modify-ntpd-servers` are deprecated and replaced by `vzen ntp-manager`.
+- Modifying the NTP configuration causes the Virtual Service Edge services to stop and restart. This restart takes several minutes longer than a standard restart due to NTP synchronization. Ensure that you apply NTP changes during a maintenance window and that the Virtual Service Edge management interface can reach your NTP servers over UDP port 123.
 
-## Modify Custom NTP Servers Using CLI
+## Configuring NTP Servers
 
-You can either add or remove custom NTP servers from the configuration file using CLI. Using CLI to add or remove custom NTP servers prevents configuration files from being corrupted because of syntax errors, and it avoids duplicate entries of the servers in the configuration file.
+For the first-time deployment, configure the Virtual Service Edge to use either your local NTP servers or the public servers.
 
-### Adding Custom NTP Servers Using CLI
-
-To add custom NTP servers using CLI:
-
-1. Log in to the Virtual Service Edge.
-2. Run the following command: `sudo vzen modify-ntpd-servers`This command prompts you to enter either `add` or `remove`.
-3. Enter `add`. This prompts you to enter the custom NTP server addresses. If an NTP server address has already been entered or exists in the configuration file, then this command skips the duplicate entry.
-4. After you enter the NTP server addresses, enter `q` to quit the addition of the NTP servers. After you quit adding the NTP servers, you are prompted to start NTPD immediately. Zscaler recommends you enter `y` to restart NTPD immediately. The Virtual Service Edge and NTP service are restarted in this process. Ensure that your organization is prepared for the services to shut down momentarily before restarting. Sample output of this command.
-
-### Removing Custom NTP Servers Using CLI
-
-To remove custom NTP servers using CLI:
+To configure the Virtual Service Edge to use your local NTP servers:
 
 1. Log in to the Virtual Service Edge.
-2. Run the following command: `sudo vzen modify-ntpd-servers`This command prompts you to enter either `add` or `remove`.
-3. Enter `remove`. This command lists the current NTP servers in the configuration file and prompts you to enter the index associated with an NTP server that you want to remove. After you remove the NTP server, the updated list of current NTP servers appears.
-4. After you remove the NTP servers, enter `q` to quit the removal of the NTP servers. After you quit removing the NTP servers, you are prompted to start NTPD immediately. Zscaler recommends you enter `y` to restart NTPD immediately. The Virtual Service Edge and NTP service are restarted in this process. Ensure that your organization is prepared for the services to shut down momentarily before restarting. Sample output of this command.
+2. Run the following command with your NTP server IPv4 addresses or hostnames that resolve to a single address, separated by commas: `sudo vzen ntp-manager --enable --servers <ip1,ip2,ip3,...>`After you enter the NTP server addresses, you are prompted to apply the changes immediately. See image.
+3. Apply the changes immediately by entering `y`. Zscaler recommends applying the changes immediately.
 
-## Synchronizing Times
+Alternatively, you can configure the public servers (`pool.ntp.org`).
 
-You can synchronize times using one of the following methods:
+To configure the Virtual Service Edge to use public servers:
 
-- Create a Cron Job
-- Edit the /etc/hosts File
+1. Log in to the Virtual Service Edge.
+2. Run the following command: `sudo vzen ntp-manager --enable`See image.
+3. Press `Enter` at the server prompt.
+4. Apply the changes immediately by entering `y`. Zscaler recommends applying the changes immediately.
 
-Adding alternate NTP servers to the `/etc/ntp.conf` file is not supported. However, you can modify the `/etc/hosts` file as described in the [Edit the /etc/hosts File](https://help.zscaler.com/zia/configuring-virtual-service-edge-internet-saas-ntp-server-synchronization#hosts-file) section.
+- Your servers are the preferred time sources. The public servers (`pool.ntp.org`) are kept as a fallback.
+- For Virtual Service Edges deployed on VMware ESXi, ensure that the ESXi host's clock is synchronized with NTP and that the **Synchronize guest time with host** option is disabled in the VM's **VMware Tools** settings.
 
-To create a cron job to synchronize the time from the configured local NTP servers:
+### Checking NTP Server Status
 
-1. Run the following as root: `crontab -e`
-2. Add the following line: `*/10 * * * * ntpdate` `<ntp-server-name>` Replace <ntp-server-name> with your local NTP server's FQDN or IP address.
-3. Save and exit. This time-synchronization command will run every 10 minutes.
+To check the NTP server status, run the following command:
 
-To make pool.ntp.org hostnames resolve to your local NTP server IP address by manipulating the /etc/hosts file:
+```
+sudo vzen ntp-manager --status
+```
 
-1. Open the `/etc/hosts` file.
-2. Add up to 4 NTP servers by adding the following lines:
-  - `<ntp-server-IP-address1>``0.pool.ntp.org`
-  - `<ntp-server-IP-address2>``1.pool.ntp.org`
-  - `<ntp-server-IP-address3>``2.pool.ntp.org`
-  - `<ntp-server-IP-address4>``3.pool.ntp.org`
-3. Save your changes.
+See image.
 
-[Image: Screenshot of the Sample Output of VZEN Enable NTPD]
+The output shows whether `ntpd` is running and its time is synchronized, and lists your configured servers.
 
-[Image: Outcome of Adding NTP Servers Using the CLI Command]
+Synchronization can take a few minutes after the first start.
 
-[Image: Outcome of Removing NTP Servers Using the CLI Command]
+### Modifying NTP Servers
+
+You can perform the following operations on NTP servers:
+
+- Add
+- Remove
+- Replace
+
+### Disabling NTP
+
+Zscaler doesn't recommend disabling NTP.
+
+To disable NTP:
+
+1. Run the following command: `sudo vzen ntp-manager --disable`After disabling NTP, you are prompted to apply the changes immediately. See image.
+2. Apply the changes immediately by entering `y`.
+
+Disabling NTP stops the `ntpd`, and the Virtual Service Edges synchronize their time with public servers (`pool.ntp.org`) when services start. If the Virtual Service Edges cannot reach the public servers, their time might drift. The configured server list is preserved, allowing you to re-enable NTP later.
+
+### Command Summary
+
+| Command | Description |
+| --- | --- |
+| `sudo vzen ntp-manager` | Shows interactive menu |
+| `sudo vzen ntp-manager --enable --servers <ip1,ip2,ip3,...>` | Enables NTP with your organization's NTP servers |
+| `sudo vzen ntp-manager --enable` | Enables NTP with the public servers (`pool.ntp.org`) |
+| `sudo vzen ntp-manager --disable` | Disables NTP |
+| `sudo vzen ntp-manager --status` | Shows current NTP status |
+| `sudo vzen ntp-manager --validate` | Checks the node before making changes |
+
+## Updating an Existing NTP Configuration
+
+If you configured NTP on an existing deployment, standardize the NTP configuration on all the Virtual Service Edges with `vzen ntp-manager`.
+
+To see the steps that apply to your node, run the following command:
+
+```
+sudo vzen ntp-manager --validate
+```
+
+See image.
+
+If the validation fails, follow the steps shown in the output or contact Zscaler Support.
+
+### Standardizing the NTP Configuration
+
+Standardize the NTP configuration on all the Virtual Service Edges if NTP is configured on an existing deployment, based on the following scenarios:
+
+- Configured or Modified Custom NTP Servers Using CLI
+- Created a Cron Job
+- Edited the /etc/hosts File
+
+## Verifying NTP Configuration
+
+Run the following command:
+
+```
+sudo vzen ntp-manager --status
+```
+
+Make sure you see the following:
+
+- `ntpd process`: Running
+- `ntpstat`: Synchronized to NTP server
+- `Configured servers`: Lists your servers
+
+If you used the `vzen enable-ntpd` command to configure custom NTP servers or the `vzen modify-ntpd-servers` command to modify custom NTP servers, re-enable NTP with your NTP servers.
+
+The `vzen ntp-manager` command replaces the `vzen enable-ntpd` and `vzen modify-ntpd-servers` commands.
+
+To re-enable NTP with your NTP servers:
+
+1. Run the following command and note your NTP servers: `sudo vzen ntp-manager --status`Ignore the `pool.ntp.org` entries.
+2. Run the following command with your NTP server IPv4 addresses or hostnames that resolve to a single address, separated by commas: `sudo vzen ntp-manager --enable --servers <ip1,ip2,ip3,...>`After you enter the NTP server addresses, you are prompted to apply the changes immediately.
+3. Apply the changes immediately by entering `y`.
+
+If you created a cron job, remove the NTP setting from cron and re-enable NTP with your NTP servers.
+
+1. Run the following command: `sudo crontab -e`
+2. Delete only the line `*/10 * * * * ntpdate <ntp-server-name>`.
+3. Save and exit.
+4. Run the following command with your NTP server IPv4 addresses or hostnames that resolve to a single address, separated by commas: `sudo vzen ntp-manager --enable --servers <ip1,ip2,ip3,...>`After you enter the NTP server addresses, you are prompted to apply the changes immediately.
+5. Apply the changes immediately by entering `y`.
+
+If you edited the `/etc/hosts` file, your `/etc/hosts` entries continue to work with `ntpd`.
+
+To configure your NTP servers directly:
+
+1. Run the following command with your NTP server IPv4 addresses or hostnames that resolve to a single address, separated by commas: `sudo vzen ntp-manager --enable --servers <ip1,ip2,ip3,...>`After you enter the NTP server addresses, you are prompted to apply the changes immediately.
+2. Apply the changes immediately by entering `y`.
+
+Optionally, if the Virtual Service Edges can reach the public servers (`pool.ntp.org`), you can remove the `pool.ntp.org` entries from `/etc/hosts` file.
+
+To add NTP servers:
+
+1. Run the following command: `sudo vzen ntp-manager`See image. This prompts you to enter a number between 1 and 5.
+  - `1` - `Enable ntpd`
+  - `2` - `Disable ntpd`
+  - `3` - `Manage NTP servers`
+  - `4` - `Show status`
+  - `5` - `Exist`
+2. Enter `3` (`Manage NTP Servers`). This prompts you to enter one of the following to modify servers in ntp.conf:
+  - `add`
+  - `remove`
+  - `replace`
+3. Enter `add`. This prompts you to confirm adding NTP servers.
+4. Enter `y`.
+
+To remove NTP servers:
+
+1. Run the following command: `sudo vzen ntp-manager`This prompts you to enter a number between 1 and 5.
+  - `1` - `Enable ntpd`
+  - `2` - `Disable ntpd`
+  - `3` - `Manage NTP servers`
+  - `4` - `Show status`
+  - `5` - `Exist`
+2. Enter `3` (`Manage NTP Servers`). This prompts you to enter one of the following to modify servers in ntp.conf:
+  - `add`
+  - `remove`
+  - `replace`
+3. Enter `remove`. This prompts you to confirm removing NTP servers.
+4. Enter `y`.
+
+To replace NTP servers:
+
+1. Run the following command: `sudo vzen ntp-manager`This prompts you to enter a number between 1 and 5.
+  - `1` - `Enable ntpd`
+  - `2` - `Disable ntpd`
+  - `3` - `Manage NTP servers`
+  - `4` - `Show status`
+  - `5` - `Exist`
+2. Enter `3` (`Manage NTP Servers`). This prompts you to enter one of the following to modify servers in ntp.conf:
+  - `add`
+  - `remove`
+  - `replace`
+3. Enter `replace`.
+4. This prompts you to confirm replacing NTP servers.
+5. Enter `y`.
+
+To replace the whole list in one step, run the following command and enter `y` to apply:
+
+```
+sudo vzen ntp-manager --enable --servers <ip1,ip2,ip3,...>
+```
+
+[Image: Output of the sudo vzen ntp-manager --enable --servers <ip1,ip2,ip3,...> command - to add your local NTP servers]
+
+[Image: Output of the sudo vzen ntp-manager --enable command - to add public NTP servers]
+
+[Image: Output of the sudo vzen ntp-manager --status command - to see the NTP server status]
+
+[Image: Output of the sudo vzen ntp-manager command - to see the interactive menu]
+
+[Image: Output of the sudo vzen ntp-manager --disable command - to disable NTP]
+
+[Image: Output of the sudo vzen ntp-manager --validate command - to validate NTP]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-nutanix","lastmod":"2026-08-12T07:47Z","nid":"1541987"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-virtual-service-edge-internet-saas-nutanix","lastmod":"2026-10-20T21:06Z","nid":"1541987"} -->
 ## Configuring Virtual Service Edge for Internet & SaaS: Nutanix
 
 - Source: https://help.zscaler.com/zia/configuring-virtual-service-edge-internet-saas-nutanix
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Configuring Virtual Service Edge for Internet & SaaS: Nutanix
-- Last modified: 2026-08-12T07:47Z
+- Last modified: 2026-10-20T21:06Z
 - Summary: Information on configuring Virtual Service Edges for Internet & SaaS with Nutanix.
 
 You can deploy Virtual Service Edges for Internet & SaaS (ZIA) in a cluster or in standalone mode with Nutanix. Zscaler recommends deploying Virtual Service Edges in clusters to achieve redundancy and update software seamlessly during scheduled update cycles. To learn more about deploying Virtual Service Edges in standalone mode, see [Adding Virtual Service Edge Instances for Internet & SaaS](https://help.zscaler.com/zia/adding-virtual-service-edge-instances-internet-saas).
@@ -9091,7 +10077,7 @@ Ensure that you meet all the following requirements:
 
 - A Virtual Service Edge cluster must contain at least two Virtual Service Edge instances to provide n+1 redundancy for production. It can contain a maximum of 16 Virtual Service Edge instances. You need a subscription license count for each Virtual Service Edge in a cluster.
 - Virtual Service Edges require only outbound connections to the Zscaler cloud. Configure your firewall to allow the necessary outbound connections. To view the firewall requirements, go to `config.zscaler.com/<``Zscaler Cloud Name``>/fcr`. You can find the name of your cloud in the [Account Settings](https://help.zscaler.com/unified/customizing-your-account-settings). For example, if your organization's Internet & SaaS cloud name is `zscalertwo.net`, you enter `config.zscaler.com/``zscalertwo.net``/fcr`. To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
-- Verify that your licensing is appropriate to your needs. Go to **Administration** > **Account Management**> **Subscriptions** and look for the Virtual Service Edges noting the server count.
+- Verify that your licensing is appropriate to your needs. Go to **Administration** > **Subscriptions** > **Internet & SaaS** and look for the Virtual Service Edges noting the server count.
 - Virtual machine (VM) specs for a Virtual Service Edge cluster:
   - **Hypervisor**: Nutanix AHV (AOS 6.x and later; verified on AOS 7.3).
   - **Promiscuous Mode**: No equivalent toggle is needed on AHV. Open vSwitch (OVS) floods broadcast, unknown-unicast, and multicast traffic to all VM ports in the same L2 domain by default, so CARP advertisements (multicast 224.0.0.18) reach every Public Service Edge instance automatically.
@@ -9179,7 +10165,7 @@ Add a location and bind the Virtual Service Edge cluster to it, so your organiza
 
 To bind a Virtual Service Edge cluster to a location:
 
-1. Go to **Infrastructure**>**Locations**>**Legacy Locations**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Location Management**> **Legacy Locations**.
 2. Click **Add Location** or click the **Edit** icon for an existing location. The **Add Location** or **Edit Location** window appears.
 3. In the **Addressing**section of the **Add Location** or **Edit Location** window, select the Virtual Service Edge cluster you want to bind to the location. See image. To learn more about the other fields, see [Configuring Locations](https://help.zscaler.com/zia/configuring-locations).
 4. Click **Save**.
@@ -9188,7 +10174,7 @@ The Zscaler service performs ICMP and HTTP monitoring from the LB to the Virtual
 
 To create a Firewall Filtering rule:
 
-1. Go to **Policies**> **Access Control** > **Firewall**> **Firewall Filtering Policy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** > **Policy** > **Firewall Control** > **Firewall Filtering Policy**.
 2. Click **Add Rule**. The **Add Rule**page appears.
 3. On the **Add Rule**page, select **IP Addresses**from the **Add Criteria**menu.
 4. In the **IP Addresses**field, add the following IP addresses for your Virtual Service Edges:
@@ -9326,23 +10312,21 @@ To verify the connections:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-voip-applications-bandwidth-class","lastmod":"2026-09-07T22:41Z","nid":"1398951"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-voip-applications-bandwidth-class","lastmod":"2026-10-28T08:48Z","nid":"1398951"} -->
 ## Configuring the VoIP Applications Bandwidth Class
 
 - Source: https://help.zscaler.com/zia/configuring-voip-applications-bandwidth-class
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Bandwidth Control & Classes > Configuring the VoIP Applications Bandwidth Class
-- Last modified: 2026-09-07T22:41Z
+- Last modified: 2026-10-28T08:48Z
 - Summary: How to configure the VoIP Applications tab in the Bandwidth Classes page in the ZIA Admin Portal.
-
-[Watch a video about Bandwidth Classes, including about the VoIP Applications bandwidth class](https://fast.wistia.net/embed/iframe/jjpc536mhm) (shows legacy UI).
 
 The VoIP Applications page allows you to enable or disable Voice over Internet Protocol (VoIP) applications. When configuring, it displays a list of VoIP applications that can be included in this class. To learn more, see [About Bandwidth Classes](https://help.zscaler.com/zia/about-bandwidth-classes).
 
 To manage applications that belong to this class:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access** > **Resources**> **Bandwidth Classes**.
-2. Go to the **VoIP Applications** tab.
+2. Select the **VoIP Applications** tab.
 3. Click **Edit** to enable or disable VoIP applications. See image The **Edit** drawer appears.
 4. In the **Edit**drawer, for the **VoIP Applications** section, enable or disable applications as necessary. See image.
 5. Click **Save** and [activate the changes](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
@@ -9354,23 +10338,21 @@ To manage applications that belong to this class:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-web-conferencing-applications-bandwidth-class","lastmod":"2026-09-07T22:40Z","nid":"1398946"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-web-conferencing-applications-bandwidth-class","lastmod":"2026-10-28T08:48Z","nid":"1398946"} -->
 ## Configuring the Web Conferencing Applications Bandwidth Class
 
 - Source: https://help.zscaler.com/zia/configuring-web-conferencing-applications-bandwidth-class
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Bandwidth Control & Classes > Configuring the Web Conferencing Applications Bandwidth Class
-- Last modified: 2026-09-07T22:40Z
+- Last modified: 2026-10-28T08:48Z
 - Summary: How to configure the Web Conferencing Applications tab in the Bandwidth Classes page in the ZIA Admin Portal.
-
-[Watch a video about Bandwidth Classes, including about the Web Conferencing Applications bandwidth class](https://fast.wistia.net/embed/iframe/jjpc536mhm) (shows legacy UI).
 
 The Web Conferencing Applications page allows you to enable or disable web conferencing applications. When configuring, it displays a list of web conferencing applications that can be included in this class. To learn more, see [About Bandwidth Classes](https://help.zscaler.com/zia/about-bandwidth-classes).
 
 To manage applications that belong to this class:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access**> **Resources** > **Bandwidth** **Classes**.
-2. Go to the**Web Conferencing Applications**tab.
+2. Select the**Web Conferencing Applications**tab.
 3. Click **Edit** to enable or disable web conferencing applications. See image The **Edit** drawer appears.
 4. In the **Edit**drawer, for the **Web Conferencing Applications** section, enable or disable applications as necessary. See image.
 5. Click **Save** and [activate the changes](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
@@ -9382,13 +10364,13 @@ To manage applications that belong to this class:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-widgets","lastmod":"2026-08-31T09:48Z","nid":"1399466"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-widgets","lastmod":"2026-12-08T23:01Z","nid":"1399466"} -->
 ## Configuring Widgets
 
 - Source: https://help.zscaler.com/zia/configuring-widgets
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Configuring Widgets
-- Last modified: 2026-08-31T09:48Z
+- Last modified: 2026-12-08T23:01Z
 - Summary: Information on widgets and how they present data in dashboards and reports in the Zscaler Admin Console.
 
 [Dashboards](https://help.zscaler.com/zia/about-dashboards) and [reports](https://help.zscaler.com/zia/about-interactive-reports) contain widgets that present data in interactive charts.
@@ -9429,6 +10411,8 @@ There are some guidelines on using charts:
 - On a dashboard or report, administrators can resize widgets that contain a table, a bar chart, or a line chart. Widgets with pie charts can't be resized.
 - Data in charts are aggregated based on the local time of the administrator, except for trend charts. For example, data for Current Day will be summarized from 12:00 AM to 11:59 PM local time for the administrator viewing the report.
 - Bar charts and tables support the ability to view the top 5, 10, 25, 50 or 100 items. The menu that lists these options (Top 5, Top 10, Top 25, Top 50, and Top 100) appears when you view a bar chart or table in Logs > Insights > Web Insights.
+
+[Image: Widget Chart Types in Edit Widget window]
 
 ## Adding Widgets
 
@@ -9554,18 +10538,100 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-zscaler-identity-proxy-cloud-apps","lastmod":"2026-06-17T08:23Z","nid":"1399331"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-zscaler-data-security-add-outlook","lastmod":"2026-12-22T06:06Z","nid":"1546879"} -->
+## Configuring the Zscaler Data Security Add-in for Outlook
+
+- Source: https://help.zscaler.com/zia/configuring-zscaler-data-security-add-outlook
+- Product: Internet & SaaS (ZIA)
+- Path: Internet & SaaS (ZIA) Help > Policies > Outbound Email Data Loss Prevention > Configuring the Zscaler Data Security Add-in for Outlook
+- Last modified: 2026-12-22T06:06Z
+- Summary: Information on how to configure the Zscaler Data Security Add-in for Outlook for your organization.
+
+To enable this feature for your organization, contact Zscaler Support.
+
+Employees are often either unaware of what constitutes sensitive information according to company policy or else they might accidentally commit policy violations as they do their day-to-day work. The Zscaler Data Security Add-in for Outlook (aka Zscaler Outlook Add-in) provides a turnkey solution that gives users real-time, contextual guidance as they compose messages within the Outlook app. The guidance users receive ensures that email content and attachments are thoroughly evaluated before messages ever leave an endpoint, eliminating surprises and maintaining a seamless and secure communication workflow.
+
+This article provides an end-to-end overview of the steps necessary to configure and deploy the Zscaler Outlook Add-In across your organization.
+
+## Prerequisities
+
+Make sure the following prerequisites are met before starting the configuration process:
+
+- Contact Zscaler Support to enable the Zscaler Outlook Add-in in your tenant. After Zscaler Support enables the add-in for your organization, you receive a link to the XML manifest file to use when configuring the Exchange server, and an installation file for configuring Zscaler Client Connector with the specific Zscaler Endpoint DLP version necessary to enable the add-in on endpoints.
+- Exchange Online as the email provider
+- Endpoints running Microsoft Windows 11 or later
+- Endpoints running the Outlook Web App or New Outlook for Windows
+
+## Configuring the Zscaler Outlook Add-In
+
+- 1. Upload the manifest file to the Exchange server.
+- 2. Add the Zscaler Outlook Add-in as an email tenant.
+- 3. Install a supported version of Data Protection in Client Connector.
+- 4. Configure Outbound Email Policy rules to use the Outlook Email Add-in.
+- 5. Use the Zscaler Outlook Add-in to compose email messages.
+
+1. Sign in to the [Microsoft 365 admin center](https://admin.cloud.microsoft/#/homepage).
+2. In the left-side navigation, go to **Settings**>**Integrated Apps**. See image. The **Integrated apps**page appears.
+3. On the **Integrated apps**page, click **Upload custom apps**. See image. The **Upload Apps to deploy** drawer opens.
+4. In the **Upload Apps to deploy** drawer, in the **App type** drop-down menu, select **Office Add-in**.
+5. In the **Choose how to upload app** section, select **Provide link to manifest file** and add the URL previously provided by Zscaler Support, then click **Validate**. See image. You receive a confirmation message after Exchange uploads and validates the manifest file.
+6. Click **Next**. The **Add users** page appears.
+7. On the **Add users** page, in the **Assign Users** section, select the users to assign to the add-in, then click **Next**. See image.
+
+To minimize interruptions in your production environment, Zscaler recommends using a phased rollout and limiting your initial implementation to a small group for testing.
+
+The **Accept permissions requests** page opens.
+
+1. On the **Accept permissions requests** page, review the **App capabilities**, then click **Next**. The **Review and finish deployment** page opens. See image. The **Deployment completed page** opens after the deployment completes, and you receive a confirmation message that the add-in can take up to 72 hours to be available in Outlook. See image.
+
+If you selected **Just me** as the user option on the **Add users** page, or if you selected only a small number of users (i.e., 4-5 users), the add-in should be available for testing in less than an hour.
+
+1. Click **Done**. You return to the **Integrated apps** page, and the **Zscaler Outlook Add-in** appears in the list.
+
+[Image: Selecting Integrated apps in the Microsoft 365 admin center]
+
+[Image: Clicking Upload custom apps in the Microsoft 365 admin center]
+
+[Image: Providing a link to the manifest file in the Microsoft 365 admin center]
+
+[Image: Adding users for the add-in in the Microsoft 365 admin center]
+
+[Image: Reviewing deployment details in the Microsoft 365 admin center]
+
+[Image: Deployment completed screen in the Microsoft 365 admin center]
+
+Configure an Exchange tenant to use the Outlook Email Add-in. To learn more, see [Adding Email Tenants](https://help.zscaler.com/zia/adding-email-tenants).
+
+In Zscaler Client Connector, ensure that you have deployed the version of Endpoint DLP provided by Zscaler Support to endpoints across your organization. To learn more, see [Configuring Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#data-protection).
+
+Configure Outbound Email Policy rules that use Outlook Add-in as the Evaluation Mode, and then apply them to the Exchange tenant you created earlier. To learn more, see [Configuring Outbound Email Policy Rules](https://help.zscaler.com/zia/configuring-outbound-email-policy-rules).
+
+1. Open the Outlook app. When you compose an email, the Zscaler Outlook Add-in appears in the Outlook Ribbon. See image.
+2. (Optional) Click the Zscaler Outlook Add-in button to see information about the add-in. See image.
+3. Compose email content that is immediately compared against your organization’s Outbound Email DLP policy. In this example, a user receives the following message when the message subject contains "Company Confidential", which is a violation of company policy. See image.
+4. (Optional) Click **View Details** to see more information about why the email was blocked. See image.
+
+[Image: Zscaler Outlook Add-in in the Outlook ribbon]
+
+[Image: General information about the Zscaler Outlook Add-in in the Outlook app]
+
+[Image: Policy violation message from the Zscaler Outlook Add-in in the Outlook app]
+
+[Image: Details about a blocked message from the Zscaler Outlook Add-in in the Outlook app]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zia/configuring-zscaler-identity-proxy-cloud-apps","lastmod":"2026-12-08T13:02Z","nid":"1399331"} -->
 ## Configuring the Zscaler Identity Proxy for Cloud Apps
 
 - Source: https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Identity Proxy Settings > Configuring the Zscaler Identity Proxy for Cloud Apps
-- Last modified: 2026-06-17T08:23Z
+- Last modified: 2026-12-08T13:02Z
 - Summary: How to configure the Zscaler Identity Proxy for cloud apps in the Zscaler Admin Console and the cloud app portal.
 
-[Watch a video about Internet & SaaS (ZIA) Identity Proxy](https://fast.wistia.net/embed/iframe/iwyp1wajur) (shows legacy UI).
-
-The Zscaler Identity Proxy forces users to access cloud applications through Zscaler. You can configure Zscaler as an identity provider (IdP) for the following cloud apps:
+The Zscaler Identity Proxy forces users to access cloud applications through the Zscaler service. You can configure the Zscaler service as an identity provider (IdP) for the following cloud apps:
 
 - Box
 - Google Apps
@@ -9580,7 +10646,7 @@ When users try to access the cloud apps using their corporate accounts, but with
 
 To configure Identity Proxy settings for cloud applications in the Zscaler Admin Console, see [the](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[first step under](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[Configur](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[ing th](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[e](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[Zscaler](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[Se](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[rv](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[i](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[ce a](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[s a](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[n](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[I](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[d](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[P](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings)[Proxy](https://help.zscaler.com/zia/configuring-zscaler-identity-proxy-cloud-apps#configure-identity-proxy-settings).
 
-Zscaler provides secure access to SaaS applications from unmanaged endpoints to ensure users can access SaaS applications securely, with all the defined Internet & SaaS policies being applied and transactions being logged.
+Zscaler provides secure access to SaaS applications from unmanaged endpoints to ensure users can access SaaS applications securely, with all the defined Internet & SaaS (ZIA) policies being applied and transactions being logged.
 
 The following diagram shows how the authentication process works when the Zscaler service is set up as the IdP for the cloud apps. The cloud app used in this example is Salesforce:
 
@@ -9589,7 +10655,7 @@ The following diagram shows how the authentication process works when the Zscale
 3. When the end user tries to authenticate to the SaaS application, the user is redirected to the Zscaler ID proxy. The ID proxy component then authenticates the user against the customer's IdP to ascertain the identity of the user.
 4. If the customer's IdP indicates the authentication request is originating from an unmanaged endpoint (based on the device identity attribute) and if the original request was not made via the Public Service Edge for Internet & SaaS, the ID proxy evaluates how the traffic is handled based on the action configured in the identity proxy configuration.
 5. If the **Action** is set to**Block**: Traffic is blocked, ensuring that the user is unable to access the SaaS application from an unmanaged device.
-6. If the **Action** is set to**Browser Isolate**: User is redirected to Zero Trust Browser.
+6. If the **Action** is set to**Browser Isolate**: User is redirected to [Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/what-is-zero-trust-browser).
 7. Zero Trust Browser then makes a request to a SaaS application via the Service Edge.
 8. Zero Trust Browser is always proxied to send the traffic via the Service Edge for Internet & SaaS. All the traffic from Zero Trust Browser is enforced by the policies defined and all the transactions from Zero Trust Browser are logged.
 
@@ -9620,11 +10686,11 @@ To configure the Zscaler service as an IdP Proxy:
 
 After the Zscaler service is configured as the IdP Proxy, users of the specified cloud app are redirected to Zscaler Identity Proxy for authentication.
 
-1. Go to**Administration**> **Identity** > **Internet & SaaS**>**Identity Proxy Settings**. The **Identity Proxy Settings** page displays the settings for the cloud apps.
+1. Go to**Administration**> **Internet & SaaS Authentication**>**Internet Identity Proxy**. The **Identity Proxy Settings** page displays the settings for the cloud apps.
 2. Click **Download** to download the Zscaler certificate for the cloud app that you are configuring.
 3. Copy the**Identity Proxy URL** and the **Issuer Entity ID** for the cloud app that you are configuring. Click the values to expand the URL. See image.
 
-[Image: Screenshot highlighting the Identity Proxy URL and Issuer Entity ID for a cloud app on the Identity Proxy Settings page.]
+[Image: The Identity Proxy URL and Issuer Entity ID for a cloud app on the Identity Proxy Settings page.]
 
 Ensure that you have the following from the Zscaler Admin Console for the cloud app:
 
@@ -9658,7 +10724,7 @@ Complete the following in the request form:
   - **Attribute for Groups**: Provide the group attribute if you are using Groups and have added a Group Identifier Name in the Zscaler Admin Console.
 - **Priority**: Set the priority according to your requirement.
 - **Box Subdomain**: Enter the Box subdomain of your company.
-- **Attachments**: Attach the public certificate that you downloaded from the Zscaler Admin Console. If you've selected **Other with Metadata**as your IdP, attach the Metadata file downloaded from the Zscaler Admin Console as well.
+- **Attachments**: Attach the public certificate that you downloaded from the Zscaler Admin Console. If you selected **Other with Metadata**as your IdP, attach the Metadata file downloaded from the Zscaler Admin Console as well.
 
 See image.
 
@@ -9888,7 +10954,7 @@ To set up SSO with ShareFile:
 
 [Image: Screenshot of SSO Optional Settings for ShareFile IdP Configuration]
 
-1. Go to**Administration**> **Identity** > **Internet & SaaS** >**Identity Proxy Settings**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to**Administration**> **Internet & SaaS Authentication > Internet Identity Proxy**.
 2. Click **Add Cloud Application** to add a new cloud app instance. You can also click the **Edit**icon to edit a cloud app instance that is already configured. Click **Add Cloud Application** to add a new cloud app instance. To edit a cloud app instance that is already configured, click the **Edit** icon. You can select **Other Cloud Apps** for other cloud apps that support standard SAML-based authentication.
 3. In the **Add Cloud Application**/**Edit Cloud Application** window, do the following:
   - **Name**: Enter a name for the cloud app instance.
@@ -9905,9 +10971,9 @@ To set up SSO with ShareFile:
     - **Remove Domain Name**: Deletes the domain part of the user name in the response and passes only the user ID.
   - **Pass-on Group Details**: Enable to send all group information of the user in the response. For GitHub, select **Disable** because groups are not supported on GitHub.
   - **Group Identifier Name**: Enter the group attribute name.
-  - **Managed Device Detection**: One of the following options appears based on whether your account is Authentication Service-enabled or not:
-    - (With Authentication Service)**Is Device Managed Attribute True**: Enable to identify the user devices as managed devices if their traffic is proxied via Zscaler and matches the configured **Is Device Managed** attributes sent by the Authentication Service. This option is grayed out if the **Is Device Managed** attributes are not configured in the Authentication Service. To configure or edit the attribute in the Authentication Service, see [Adding SAML Identity Providers](https://help.zscaler.com/authentication-service/adding-saml-identity-providers).
-    - (Without Authentication Service)**Device Trust Attribute Matches the Configured Value**: Enable to identify the user devices as managed devices if their traffic is proxied via Zscaler and matches the configured device trust attributes in your default IdP. Ensure that your default IdP configuration specifies the **Device Trust Attribute** and **Device Trust Attribute Value** fields to allow the Internet & SaaS service to identify your managed devices; otherwise, this option is grayed out.
+  - **Managed Device Detection**: One of the following options appears based on what version of Authentication Service your organization uses:
+    - (With Authentication Service for Admins and Users)**Is Device Managed Attribute True**: Enable to identify user devices as managed devices if their traffic is proxied via Zscaler and matches the configured **Is Device Managed** attributes sent by Authentication Service. See image.
+    - (With Authentication Service for Admins only)**Device Trust Attribute Matches the Configured Value**: Enable to identify user devices as managed devices if their traffic is proxied via Zscaler and matches the configured device trust attributes in your default IdP. Ensure that your default IdP configuration specifies the **Device Trust Attribute** and **Device Trust Attribute Value** fields to allow the Internet & SaaS service to identify your managed devices; otherwise, this option is grayed out. See image. The Zscaler service only uses the device trust attribute from the default IdP. If you attempt to configure the device trust attribute with an IdP not selected as the default, the configuration does not work.
       - **Device Trust Attribute**: Displays the SAML trust attribute configured on your IdP. This field can't be edited. To configure or edit the trust attribute, see [Adding Identity Providers](https://help.zscaler.com/zia/adding-identity-providers).
       - **Device Trust Attribute Value**: Displays the SAML trust attribute value configured on your IdP for managed devices. This field can't be edited. To configure or edit the trust attribute value, see [Adding Identity Providers](https://help.zscaler.com/zia/adding-identity-providers).
   - **Action**: Choose one of the following actions for when unmanaged devices try to access the cloud app:
@@ -9915,6 +10981,10 @@ To set up SSO with ShareFile:
       - **Isolation Profile**: &amp;amp;amp;amp;amp;amp;lt;!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--&amp;amp;amp;amp;amp;amp;gt; Select the isolation profile from the list if you chose the **Browser Isolation** action. This list includes the isolation profiles that you created for your organization.
     - **Block**: Blocks access to the cloud app from an unmanaged device.
 4. Click**Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+
+[Image: The Manage Device Setting section when your organization uses Authentication Service for Admins and Users]
+
+[Image: The Manage Device Setting section when your organization uses Authentication Service for Admins only]
 
 [Image: Screenshot of Salesforce SAML SIngle Sign-On Settings page]
 
@@ -9927,13 +10997,13 @@ To set up SSO with ShareFile:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-zscaler-incident-receiver","lastmod":"2026-09-24T11:34Z","nid":"1401726"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-zscaler-incident-receiver","lastmod":"2026-12-17T19:58Z","nid":"1401726"} -->
 ## Configuring the Zscaler Incident Receiver for On-Premises VMs
 
 - Source: https://help.zscaler.com/zia/configuring-zscaler-incident-receiver
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Incident Receiver > Configuring the Zscaler Incident Receiver for On-Premises VMs
-- Last modified: 2026-09-24T11:34Z
+- Last modified: 2026-12-17T19:58Z
 - Summary: How to configure the Zscaler Incident Receiver virtual machine (VM) for on-premises VMs.
 
 New or clean deployment of a Zscaler Incident Receiver requires a virtual machine (VM) image running on Zscaler OS version 24.
@@ -9958,7 +11028,6 @@ With your Incident Receiver VM running, you can update and customize the VM base
 - Run the Incident Receiver VM in Explicit Proxy Mode
 - Run the Incident Receiver VM With Mutual Transport Security Enabled
 - Configuring the Zscaler Incident Receiver VM to Allow Multiple SFTP Connections
-- Enabling Remote Access for Zscaler Support
 - Upgrade SSH Key to ED25519
 - Install a New Server Certificate
 
@@ -10004,11 +11073,12 @@ Before you configure the Zscaler Incident Receiver VM, you must download it.
 
 To download the VM:
 
-1. In the Zscaler Admin Console, go to **Data Security**> **Common Resources**> **DLP Incident Receiver**.
-2. Click the **Zscaler Incident Receiver** tab.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security**> **Common Resources**> **DLP Incident Receiver**.
+2. Select the **Zscaler Incident Receiver** tab.
 3. Click **Download Zscaler Incident Receiver**. See image.
 4. Download and verify the MD5 of the VM image. If the values do not match, re-download the image or contact Zscaler Support.
-  - Official MD5 for `/sc/adp/vm/adp_client.ova`: f6793ec81fa7bcb3cd128ce37ced6fa9
+  - Official MD5 for `zirsvr_client.ova`: ddb3be9c2d09d25cb267f282d93c5f59
+  - SHA checksum for `zirsvr`: a64d9d047330fc376dc702ed0f66001e0324723be49185106c645235758d5eab
     - Linux: `md5sum /path/to/adp_client.ova`
     - macOS: `md5 /path/to/adp_client.ova`
     - Windows (PowerShell): `certutil -hashfile C:\path\to\adp_client.ova MD5`
@@ -10221,7 +11291,7 @@ You can use the Mutual Transport Layer Security (MTLS) method to support client 
 To run the Incident Receiver VM with mutual transport security enabled:
 
 1. Log in to the VM as user `zsroot.`
-2. Enable MTLS by updating the `icap_mtls_enabled` parameter to 1 (`icap_mtls_enabled=1`). By default, this parameter is disabled.
+2. Enable MTLS by updating the `icap_mtls_enabled` parameter to 1 (`icap_mtls_enabled=1)`, in the path, `/sc/conf/sc.conf`, within `zirsvr`. By default, this parameter is disabled.
 3. Enter the following command to restart the Zscaler Incident Receiver service:
 
 ```
@@ -10242,30 +11312,6 @@ scp sudo zirsvr restart
 - If changing this setting does not solve the problem of the Zscaler Incident Receiver internal queue filling up, you might also need to increase the specifications on your SFTP server to ensure faster throughput, or you might need to configure multiple Incident Receivers with load balancing.
 - If you need assistance enabling this setting in your environment, contact Zscaler Support.
 
-An admin can request remote assistance and allow Zscaler Support to log in to an Incident Receiver without having to open a firewall connection for inbound traffic. This feature is disabled by default and must be enabled explicitly for the duration that remote support assistance is required.
-
-- To enable Zscaler Support to access your Incident Receiver:
-
-```
-sudo zirsvr support-access-start
-```
-
-This command creates a long-lived SSH tunnel to the Zscaler cloud and sets up remote port forwarding. Zscaler Support can then use this tunnel to log in to your Incident Receiver.
-
-- To disable Zscaler Support access to your Incident Receiver:
-
-```
-sudo zirsvr support-access-stop
-```
-
-This command brings down the long-lived SSH tunnel to the Zscaler cloud and all the remote connections.
-
-- To check the status of the Zscaler Support access to your Incident Receiver:
-
-```
-sudo zirsvr support-access-status
-```
-
 If your organization requires you to update your SSH key, upgrade to the ED25519 key. To upgrade:
 
 1. Run the following command: `sudo zirsvr troubleshoot`If you see the following warning, you must update your SSH key: `Checking SFTP server connection External SFTP server is configured as ... SFTP server is setup correctly, connection, read, and write are all successful. However, disk quota is not checked. Warning: SFTP is configured with older key type "rsa", consider upgrading it to newer keytype "ed25519" using command "sudo zirsvr update-sshkey". If your SFTP server is a Windows based server, please read SFTP server's Admin Guide.`You can do a snapshot of your VM before executing the following command.
@@ -10277,13 +11323,13 @@ If your organization requires you to update your SSH key, upgrade to the ED25519
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-zscaler-incident-receiver-azure-vms","lastmod":"2026-09-24T13:38Z","nid":"1455536"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-zscaler-incident-receiver-azure-vms","lastmod":"2026-11-04T20:06Z","nid":"1455536"} -->
 ## Configuring the Zscaler Incident Receiver for Azure VMs
 
 - Source: https://help.zscaler.com/zia/configuring-zscaler-incident-receiver-azure-vms
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Incident Receiver > Configuring the Zscaler Incident Receiver for Azure VMs
-- Last modified: 2026-09-24T13:38Z
+- Last modified: 2026-11-04T20:06Z
 - Summary: How to configure the Zscaler Incident Receiver virtual machine (VM) on Azure VMs.
 
 Before you can use a [Zscaler Incident Receiver](https://help.zscaler.com/zia/about-zscaler-incident-receiver), you must configure the virtual machine (VM) image for the Incident Receiver on an Azure VM, an Amazon Web Services (AWS) EC2 instance, or an on-premises VM. To learn more, see [Configuring the Zscaler Incident Receiver for Amazon Web Services EC2 VMs](https://help.zscaler.com/zia/configuring-zscaler-incident-receiver-for-ec2) and [Configuring the Zscaler Incident Receiver for On-Premises VMs](https://help.zscaler.com/zia/configuring-zscaler-incident-receiver).
@@ -10612,8 +11658,9 @@ See image.
 See image.
 
 1. Re-enter the new root password.
-2. In the Zscaler Admin Console, go to **Data Security**> **Common Resources**> **DLP Incident Receiver**. Then select the **Zscaler Incident Receiver** tab.
-3. Locate the Zscaler Incident Receiver you added previously. In the**Certificate**column, click **Download**.
+2. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security**> **Common Resources**> **DLP Incident Receiver**.
+3. Select the **Zscaler Incident Receiver** tab.
+4. Locate the Zscaler Incident Receiver you added previously. In the**Certificate**column, click **Download**.
 
 See image.
 
@@ -10823,13 +11870,13 @@ If your organization requires you to update your SSH key, upgrade to the ED25519
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/configuring-zscaler-incident-receiver-for-ec2","lastmod":"2026-09-24T13:37Z","nid":"1449896"} -->
+<!-- ZS-ARTICLE {"url":"/zia/configuring-zscaler-incident-receiver-for-ec2","lastmod":"2026-10-22T14:16Z","nid":"1449896"} -->
 ## Configuring the Zscaler Incident Receiver for Amazon Web Services EC2 VMs
 
 - Source: https://help.zscaler.com/zia/configuring-zscaler-incident-receiver-for-ec2
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Incident Receiver > Configuring the Zscaler Incident Receiver for Amazon Web Services EC2 VMs
-- Last modified: 2026-09-24T13:37Z
+- Last modified: 2026-10-22T14:16Z
 - Summary: How to configure the Zscaler Incident Receiver virtual machine (VM) on Amazon Web Services (AWS) EC2 VMs.
 
 Before you can use a [Zscaler Incident Receiver](https://help.zscaler.com/zia/about-zscaler-incident-receiver), you must configure the VM image for the Incident Receiver on an Amazon Web Services (AWS) EC2 instance, an Azure VM, or an on-premises VM.
@@ -10904,7 +11951,7 @@ Zscaler recommends using a static IP address to ensure that the IP address does 
 - For Zscaler Incident Receiver to check your network connectivity and get access to and from your IP address, your firewalls must be enabled for the appropriate location. To understand the needed access requirements, see [DLP Incident Receiver Connections](https://config.zscaler.com/zscaler.net/dlp-incident-receiver).
 - You must allow a direct IP-based connection to the Zscaler Hub IPs so the Incident Receiver can connect to the IP directly. To learn more, see [Zscaler Hub IP Addresses](https://config.zscaler.com/zscaler.net/hubs).
 
-1. Log in to the AWS Management console.
+1. Log in to the AWS Management Console.
 2. Click the **Services** icon. The Services navigation menu is displayed.
 3. Go to **Compute > EC2**. The **EC2 Management Console** appears, displaying the **EC2 Dashboard**.
 4. Open a new tab and perform the following steps:
@@ -11041,7 +12088,7 @@ See image.
 See image.
 
 1. Re-enter the new root password.
-2. In the Zscaler Admin Console, go to **Data Security**> **Common Resources**> **DLP Incident Receiver**.
+2. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security**> **Common Resources**> **DLP Incident Receiver**.
 3. Locate the Zscaler Incident Receiver you added previously, and under the**Certificate**column click **Download**.
 
 See image.
@@ -11392,13 +12439,13 @@ Additional consent steps are required for the revocation and banning of applicat
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/connecting-your-platforms-advanced-sspm","lastmod":"2026-08-12T22:39Z","nid":"1517116"} -->
+<!-- ZS-ARTICLE {"url":"/zia/connecting-your-platforms-advanced-sspm","lastmod":"2026-12-11T00:11Z","nid":"1517116"} -->
 ## Connecting Your Platforms to Advanced SSPM
 
 - Source: https://help.zscaler.com/zia/connecting-your-platforms-advanced-sspm
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > SaaS Security > Posture Management > Posture Management - Advanced > Connecting Your Platforms to Advanced SSPM
-- Last modified: 2026-08-12T22:39Z
+- Last modified: 2026-12-11T00:11Z
 - Summary: How to connect your platforms to Advanced SSPM.
 
 You can connect your platforms to Zscaler [Advanced SaaS Security Posture Management (SSPM)](https://help.zscaler.com/zia/what-advanced-posture-management) to continuously monitor and correct Software as a Service (SaaS) security posture and ensure regulatory compliance is maintained across the organization.
@@ -11407,12 +12454,15 @@ Connecting your platform to Advanced SSPM is dependent on your license. If you h
 
 You can connect the following API-based platforms to Advanced SSPM:
 
+- [Adobe Acrobat Sign](https://help.zscaler.com/zia/integrating-adobe-acrobat-sign)
 - [Airtable](https://help.zscaler.com/zia/integrating-airtable)
 - [Bitwarden](https://help.zscaler.com/zia/integrating-bitwarden)
 - [Databricks](https://help.zscaler.com/zia/integrating-databricks)
+- [Kintone](https://help.zscaler.com/zia/integrating-kintone)
 - [Lucid](https://help.zscaler.com/zia/integrating-lucid)
 - [OneLogin](https://help.zscaler.com/zia/integrating-onelogin)
 - [OpenAI](https://help.zscaler.com/zia/integrating-openai)
+- [PingOne](https://help.zscaler.com/zia/integrating-ping-one)
 - [Sentry](https://help.zscaler.com/zia/integrating-sentry)
 - [Smartsheet](https://help.zscaler.com/zia/integrating-smartsheet)
 - [Zendesk](https://help.zscaler.com/zia/integrating-zendesk)
@@ -11424,13 +12474,13 @@ After a connection is achieved, it might take a while to pull and ingest all rel
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/creating-copying-report","lastmod":"2026-09-28T08:56Z","nid":"1399576"} -->
+<!-- ZS-ARTICLE {"url":"/zia/creating-copying-report","lastmod":"2026-12-03T07:50Z","nid":"1399576"} -->
 ## Creating or Copying a Report
 
 - Source: https://help.zscaler.com/zia/creating-copying-report
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Dashboard & Analytics > Reports > Creating or Copying a Report
-- Last modified: 2026-09-28T08:56Z
+- Last modified: 2026-12-03T07:50Z
 - Summary: How to copy or create a report in the Interactive Reports page in the Zscaler Admin Console.
 
 An organization can create up to 500 custom reports shared across all administrators. Depending on your organization's subscriptions, you can create reports that provide information about web, mobile traffic, or a combination of both. Each report can display up to 20 [widgets](https://help.zscaler.com/zia/about-widgets).
@@ -11484,7 +12534,7 @@ When you create a report, it’s added to the **Custom Reports** tab. You can do
 
 ## Copying a Standard Report
 
-To copy a standard report, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Analytics** > **Reports** > **Interactive Reports**and do one of the following:
+To copy a standard report, go to **Analytics** > **Reports** > **Interactive Reports**and do one of the following:
 
 - Click **New Report**> **Copy from existing**,and select the report you want to copy.
 
@@ -11538,104 +12588,99 @@ When you copy a report, it’s added to the **Custom Reports** tab. You can do t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/creating-exact-data-match-template","lastmod":"2026-10-04T07:06Z","nid":"1400656"} -->
+<!-- ZS-ARTICLE {"url":"/zia/creating-exact-data-match-template","lastmod":"2026-12-27T06:06Z","nid":"1400656"} -->
 ## Creating an Exact Data Match Template
 
 - Source: https://help.zscaler.com/zia/creating-exact-data-match-template
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Exact Data Match > Creating an Exact Data Match Template
-- Last modified: 2026-10-04T07:06Z
+- Last modified: 2026-12-27T06:06Z
 - Summary: How to create, modify, or delete an Exact Data Match index template using the Zscaler Index Tool for Data Loss Prevention (DLP).
 
-[Watch a video on Exact Data Match](https://fast.wistia.net/embed/iframe/5jnzyl383a) (shows legacy UI).
-
-Using the [Index Tool](https://help.zscaler.com/zia/about-index-tool) you can create, modify, or delete an Exact Data Match (EDM) index template.
+Using the [Index Tool,](https://help.zscaler.com/zia/about-index-tool) you can create, modify, or delete an Exact Data Match (EDM) index template.
 
 ## Creating an EDM Template
 
 To create a new EDM template:
 
 1. Go to https://<IP Address of the Index Tool VM> to access the Index Tool. Log in to the Index Tool with your Zscaler Admin Console login credentials. See image.
-2. In the **Exact Data Match Templates** dashboard (Data Security > Common resources > Index Templates), click **Create New Template**.
+2. In the Index Tool, go to the **Exact Data Match Templates** dashboard and click **Create New Template**.
 3. In the **New Exact Data Match Template** window:
-  1. Type in a **Template Name**. After the template is saved, this name appears in **Data Security**> **Common Resources**> **Data Classification > Index Templates** within the Zscaler Admin Console.
+  1. Enter a **Template Name**. After the template is saved, this name appears in **Data Security**> **Common Resources**> **Index Templates** > **Exact Data Match**within the Zscaler Admin Console.
   2. Drag and drop a comma-separated values (.csv) file into the window or click **Browse**to select a file.
   3. Click **Next**. See image.
 4. Define the fields you want to include in the template:
-  1. From the drop-down menu, select a **DATA TYPE** for the field.
+  1. From the drop-down menu, select a **DATA TYPE** for the field. Be sure to select the type that best matches your data. For example, a field named SSN with sample data from the United States in the format of 123-45-6789 might need the **Social Security Number (US)** type applied, not **Numeric**. Also, for all data types, the Index Tool removes leading and trailing spaces in the data after you submit it. The following data types and formats are supported:
+    - Aadhaar Card Number (India)
+    - ABA Bank Routing Number
+    - Alphabetical
+    - Alphanumeric
+    - Citizen Service Numbers (Netherlands)
+    - Company Number (Japan)
+    - CNPJ Number (Brazil)
+    - Credit Card Numbers
+    - Date
+    - Email Address
+    - Identity Card Number (China)
+    - Identity Card Number (Malaysia)
+    - Identity Card Number (Poland)
+    - Identity Card Number (Thailand)
+    - Individual Taxpayer Registry ID (Brazil)
+    - Medicare Number (Australia)
+    - Multi-Alphanumeric Identity
+    - Multiple Alphanumeric
+    - Multi-Word Alphabetical
+    - MyNumber (Japan)
+    - National Document ID (Uruguay)
+    - National Economic Registry Number (Poland)
+    - National Health Service Number (UK)
+    - National Identification Card Number (Taiwan)
+    - National Identification Number (Bulgaria)
+    - National Identification Number (Chile)
+    - National Identification Number (France)
+    - National Identification Number (Peru)
+    - National Identification Number (Spain)
+    - National Insurance Number (UK)
+    - National Provider Identifier (US)
+    - National Registry Identity Card (Singapore)
+    - Numeric
+    - Passport Number (Australia)
+    - Resident Registration Number (Korea)
+    - Social Insurance Number (Canada)
+    - Social Security Number (Austria)
+    - Social Security Number (Spain)
+    - Social Security Number (Switzerland)
+    - Social Security Number (US)
+    - Standardized Bank Code (Mexico)
+    - Tax File Number (Australia)
+    - Tax Identification Number (Austria)
+    - Tax Identification Number (Belgium)
+    - Tax Identification Number (Denmark)
+    - Tax Identification Number (France)
+    - Tax Identification Number (Germany)
+    - Tax Identification Number (Greece)
+    - Tax Identification Number (Hungary)
+    - Tax Identification Number (Indonesia)
+    - Tax Identification Number (Luxembourg)
+    - Tax Identification Number (New Zealand)
+    - Tax Identification Number (Peru)
+    - Tax Identification Number (Poland)
+    - Tax Identification Number (Portugal)
+    - Tax Identification Number (Spain)
+    - Tax Identification Number (Sweden)
+    - Tax Identification Number (US)
+    - Unique Master Citizen Number
+  2. Select the **INCLUDE FIELD IN TEMPLATE** checkbox.
+  3. Select the **PRIMARY FIELD** checkbox for the field that you want to designate as the primary criteria for data matching. You must select at least one primary field, and no more than two. Also, the primary field must be unique for the selected data type. You can configure EDM to function without primary or secondary fields. To learn more, see [Configuring DLP Advanced Settings](https://help.zscaler.com/zia/configuring-dlp-advanced-settings).
+  4. Click **Submit.** See image.
 
-Be sure to select the type that best matches your data. For example, a field named SSN with sample data from the United States in the format of 123-45-6789 might need the **Social Security Number (US)** type applied, not **Numeric**. Also, for all data types, the Index Tool removes leading and trailing spaces in the data after you submit.
+You are redirected back to the **Exact Data Match Templates** dashboard, and the tool processes the template. If the template was created properly, **Completed** is shown in the **Status** column. If the template was not created properly, then an**Error** is shown.
 
-The following data types and formats are supported:
+Click the template row to view the **Template Details** page. If an error occurs, details about the error are displayed. Be sure to read the **Error Detail**, which includes a **Recommended Action**, while troubleshooting the issue.
 
-- Aadhaar Card Number (India)
-- ABA Bank Routing Number
-- Alphabetical
-- Alphanumeric
-- Citizen Service Numbers (Netherlands)
-- Company Number (Japan)
-- CNPJ Number (Brazil)
-- Credit Card Numbers
-- Date
-- Email Address
-- Identity Card Number (China)
-- Identity Card Number (Malaysia)
-- Identity Card Number (Poland)
-- Identity Card Number (Thailand)
-- Individual Taxpayer Registry ID (Brazil)
-- Medicare Number (Australia)
-- Multi-Alphanumeric Identity
-- Multiple Alphanumeric
-- Multi-Word Alphabetical
-- MyNumber (Japan)
-- National Document ID (Uruguay)
-- National Economic Registry Number (Poland)
-- National Health Service Number (UK)
-- National Identification Card Number (Taiwan)
-- National Identification Number (Bulgaria)
-- National Identification Number (Chile)
-- National Identification Number (France)
-- National Identification Number (Peru)
-- National Identification Number (Spain)
-- National Insurance Number (UK)
-- National Provider Identifier (US)
-- National Registry Identity Card (Singapore)
-- Numeric
-- Passport Number (Australia)
-- Resident Registration Number (Korea)
-- Social Insurance Number (Canada)
-- Social Security Number (Austria)
-- Social Security Number (Spain)
-- Social Security Number (Switzerland)
-- Social Security Number (US)
-- Standardized Bank Code (Mexico)
-- Tax File Number (Australia)
-- Tax Identification Number (Austria)
-- Tax Identification Number (Belgium)
-- Tax Identification Number (Denmark)
-- Tax Identification Number (France)
-- Tax Identification Number (Germany)
-- Tax Identification Number (Greece)
-- Tax Identification Number (Hungary)
-- Tax Identification Number (Indonesia)
-- Tax Identification Number (Luxembourg)
-- Tax Identification Number (New Zealand)
-- Tax Identification Number (Peru)
-- Tax Identification Number (Poland)
-- Tax Identification Number (Portugal)
-- Tax Identification Number (Spain)
-- Tax Identification Number (Sweden)
-- Tax Identification Number (US)
-- Unique Master Citizen Number
+See image.
 
-1. Select the **INCLUDE FIELD IN TEMPLATE** checkbox.
-2. Select the **PRIMARY FIELD** checkbox for the field that you want to designate as the primary criteria for data matching.
-
-You must select at least one primary field, and no more than two. Also, the primary field must be unique for the selected data type.
-
-You can configure EDM to function without primary or secondary fields. To learn more, see [Configuring DLP Advanced Settings](https://help.zscaler.com/zia/configuring-dlp-advanced-settings).
-
-1. Click **Submit.** See image.
+When an EDM template is created, it appears on the [Exact Data Match Index Templates](https://help.zscaler.com/zia/about-exact-data-match) page of the Zscaler Admin Console, where you can view the template's details or delete it. You cannot change the template name after creation. Also, after creation, you cannot update the included fields or the selected primary fields within the template. In order to make these modifications, you must create a new template.
 
 | **Supported Format** | **Examples** |
 | --- | --- |
@@ -11851,7 +12896,7 @@ You can configure EDM to function without primary or secondary fields. To learn 
 | **Supported Format** | **Examples** |
 | --- | --- |
 | A German-issued tax identification number (DETIN) is an 11-digit ID begininning with a 10-digit number (0–9) followed by a checksum. | 65929 970 489; 65 929 970 480 |
-| With popular format check: a 10-digit number (0–9) followed by a checksum (NNNNNNNNNNC) or NN-NNN-NNN-NNC. Delimiters can include hyphens, slashes, spaces, or periods. If the number is not in the popular format, it's not supported. | 3023217600053; 65-929-970-489; 86-095742-719 |
+| With a popular format check: a 10-digit number (0–9) followed by a checksum (NNNNNNNNNNC) or NN-NNN-NNN-NNC. Delimiters can include hyphens, slashes, spaces, or periods. If the number is not in the popular format, it's not supported. | 3023217600053; 65-929-970-489; 86-095742-719 |
 
 | **Supported Format** | **Examples** |
 | --- | --- |
@@ -11908,30 +12953,17 @@ You can configure EDM to function without primary or secondary fields. To learn 
 | The Unique Master Citizen number is a 13-digit number using the format of DDMMYYYRRBBBK, where: DD: day of birth; MM: month of birth; YYY: last three digits of the year of birth; RR: political region of birth; BBB: unique number of the particular RR; K: checksum | 0407 9894 04655; 04.0798-940 4655; 04 -07/ .989 404...-655 |
 | With popular format check: A 13-digit number using the format DDMMYYYRRBBBK. No delimiters are supported. If the number is not in the popular format, it's not supported. | 0407989404655 |
 
-You are redirected back to the **Exact Data Match Templates** dashboard, and the tool processes the template. If the template was created properly, **Completed** is shown in the **Status** column. If the template was not created properly, then**Error** is shown.
-
-Click the template row to view the **Template Details** page. If an error occurred, details about the error are displayed. Be sure to read the **Error Detail**, which includes a **Recommended Action**, while troubleshooting the issue.
-See image.
-
-When an EDM template is created, it appears on the [Index Templates](https://help.zscaler.com/zia/about-exact-data-match) page of the Zscaler Admin Console, where you can view the template's details or delete it. You cannot change the template name after creation. Also, after creation, you cannot update the included fields or the selected primary fields within the template. In order to make these modifications, you must create a new template.
-
 ## Submitting New EDM Template Data
 
 To submit new data for an EDM template:
 
 1. Log in to the Index Tool.
 2. In the **Exact Data Match Templates** dashboard, locate the template you want to modify.
-3. In the **Actions**column:
+3. In the **Actions**column: The selected included fields and primary fields you originally selected for the template are not updated. You must create a new template to modify fields.
   - If you need to resubmit data for a template that was processed successfully (i.e., has a **Completed**status), click the **Submit New Data** icon. The data types, included fields, and primary fields you originally selected for the template are not updated. You must create a new template to modify the data types and selected fields.
-  - If you need to resubmit data for a template that did not process successfully (i.e., has an **Error**status), click the **Submit New Data** icon or click the **Edit Template** icon. The ability to edit a template only becomes available if there was an error when you originally submitted the data. If you edit a template, you are able to modify the data types and selected fields to resolve the issue. See image.
-
-You can also click the template row and, in the **Template Detail** page that appears, click **Submit New Data** or **Edit Template** (if available).
-See image.
-
-The selected included fields and primary fields you originally selected for the template are not updated. You must create a new template to modify fields.
-
-1. In the **Upload File** window that appears, drag and drop the .csv file into the window or click**Browse** to select the file.
-2. Click **Submit**.
+  - If you need to resubmit data for a template that did not process successfully (i.e., has an **Error**status), click the **Submit New Data** icon or click the **Edit Template** icon. The ability to edit a template only becomes available if there was an error when you originally submitted the data. If you edit a template, you are able to modify the data types and selected fields to resolve the issue. See image. You can also click the template row and, in the **Template Detail** page that appears, click **Submit New Data** or **Edit Template** (if available). See image.
+4. In the **Upload File** window that appears, drag and drop the .csv file into the window or click**Browse** to select the file.
+5. Click **Submit**.
 
 ## Scheduling Updates for an EDM
 
@@ -11942,48 +12974,35 @@ To schedule regular updates for your EDM Template:
 1. Log in to the Index Tool.
 2. In the**Exact Data Match Templates** dashboard, locate the template you want to schedule updates for.
 3. Perform one of the following actions:
-
-- In the **Actions** column, click the **Schedule** icon. See image.
-- Click the template row. The **Template Detail** page appears. In this window, click **Create Schedule**. See image.
-
-1. In the **Schedule Template Update** window, select the following:
+  - In the **Actions** column, click the **Schedule** icon. See image.
+  - Click the template row. The **Template Detail** page appears. In this window, click **Create Schedule**. See image.
+4. In the **Schedule Template Update** window, select the following:
   1. **File Path**: The file path is automatically populated with the location that you uploaded your file to. Ensure that the file is still at this location.
   2. **Status**: Select whether to **Enable** or **Disable** your schedule
   3. **Repeat**: Choose if the update repeats **Monthly**, **Weekly**, or **Daily**.
-  4. **Every**: If you selected **Monthly** or **Weekly**, choose when in the selected period the update repeats. For example, if you selected **Weekly**, you can choose to have the update happen every Friday.
-
-If you select **Monthly**, index updates are converted to and trigger in UTC. It is possible that after being converted, your update might occur between the 29th and 31st UTC. If a month doesn't contain the converted date, that update is skipped.
-
-For example, if you schedule your update to occur on the 28th of every month at 5:00 PM PST, it does not trigger in February since the UTC time is already 1:00 AM February 29 and that date does not exist (excluding leap years). If you schedule your update to occur on the first of every month at 8:00 AM IST, it also does not happen every month. As the UTC time is 3:00 AM on the 31st, it does not occur in February, April, June, September, or November.
-
-Zscaler recommends you schedule your monthly updates to occur between the 2nd and the 27th.
-
-1. **At**: Choose what time the scheduled update happens on.
-2. **Time Zone**: Select the time zone your update happens in.
-3. **Update Now**: Select to immediately update the template. See image.
-4. Click **Save**.
+  4. **Every**: If you selected **Monthly** or **Weekly**, choose when in the selected period the update repeats. For example, if you selected **Weekly**, you can choose to have the update happen every Friday. If you select **Monthly**, index updates are converted to a trigger in UTC. It is possible that after being converted, your update might occur between the 29th and 31st UTC. If a month doesn't contain the converted date, that update is skipped. For example, if you schedule your update to occur on the 28th of every month at 5:00 PM PST, it does not trigger in February since the UTC time is already 1:00 AM February 29th and that date does not exist (excluding leap years). If you schedule your update to occur on the first of every month at 8:00 AM IST, it also does not happen every month. As the UTC time is 3:00 AM on the 31st, it does not occur in February, April, June, September, or November. Therefore, Zscaler recommends you schedule your monthly updates to occur between the 2nd and the 27th.
+  5. **At**: Choose what time the scheduled update happens on.
+  6. **Time Zone**: Select the time zone your update happens in.
+  7. **Update Now**: Select to immediately update the template. See image.
+5. Click **Save**.
 
 To edit your schedule:
 
 1. Log in to the Index Tool.
 2. In the **Exact Data Match Templates** dashboard, locate the template whose schedule you want to edit.
 3. Perform one of the following actions:
-
-- In the**Actions** column, click the **Schedule** icon. The **Schedule Index Update** window appears.
-- Click the template row. The **Template Detail** page appears. Click**Edit Schedule**. The **Schedule Index Update** window appears.
-
-1. Make your desired changes and click **Save**.
+  - In the**Actions** column, click the **Schedule** icon. The **Schedule Index Update** window appears.
+  - Click the template row. The **Template Detail** page appears. Click**Edit Schedule**. The **Schedule Index Update** window appears.
+4. Make your desired changes and click **Save**.
 
 To delete your schedule:
 
 1. Log in to the Index Tool.
 2. In the **Exact Data Match Templates** dashboard, locate the template whose schedule you want to delete.
 3. Perform one of the following actions:
-
-- In the **Actions** column, click the **Schedule** icon. The **Schedule Index Update** window appears.
-- Click the template row. The **Template Detail** page appears. Click **Edit Schedule**. The **Schedule Index Update** window appears.
-
-1. In the **Schedule Index Update** window, click **Delete** in the lower right-hand corner.
+  - In the **Actions** column, click the **Schedule** icon. The **Schedule Index Update** window appears.
+  - Click the template row. The **Template Detail** page appears. Click **Edit Schedule**. The **Schedule Index Update** window appears.
+4. In the **Schedule Index Update** window, click **Delete** in the lower right-hand corner.
 
 To temporarily disable your schedule, set the status to **Disable**.
 
@@ -11991,22 +13010,18 @@ To temporarily disable your schedule, set the status to **Disable**.
 
 To delete an EDM template, do one of the following sets of steps:
 
-- Delete from the **Exact Data Match Templates** dashboard
+- Delete from the **Exact Data Match Templates** dashboard within the Index Tool:
+  1. Log in to the Index Tool.
+  2. In the **Exact Data Match Templates** dashboard, locate the template you want to remove.
+  3. In the **Actions** column, click the **Delete** icon. You can also click the template row and, on the **Template Details** page, click **Delete Template**.
+  4. In the confirmation window that appears, click **Delete**.
+- Delete from the **Exact Data Match**tab dashboard within the Zscaler Admin Console:
+  1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to**Data Security**> **Common Resources**> **Index Templates**> **Exact Data Match**.
+  2. Locate the template you want to remove and click the **Delete** icon. The **Delete Exact Data Match** window appears.
+  3. In the **Delete Exact Data Match** window, enter `Confirm` in the text box to proceed. See image.
+  4. Click **Delete**.
 
-1. Log in to the Index Tool.
-2. In the **Exact Data Match Templates** dashboard, locate the template you want to remove.
-3. In the **Actions** column, click the **Delete** icon.
-
-You can also click the template row and, on the **Template Details** page, click **Delete Template**.
-
-1. In the confirmation window that appears, click **Delete**.
-
-- Delete from the **Index Templates**dashboard
-
-1. Go to**Policies**>**Data Protection**> **Common Resources**> **Index Templates**.
-2. Locate the template you want to remove and click the **View** icon.
-3. In the **View Template** window, click **Delete**. See image.
-4. In the confirmation window that appears, click **Confirm**.
+[Image: The Delete Exact Data Match window displaying the text box to enter the confirmation message]
 
 **[Image: Log in to the Zscaler Index Tool]**
 
@@ -12016,56 +13031,48 @@ You can also click the template row and, on the **Template Details** page, click
 
 **[Image: New Exact Data Match Template page within the Index Tool]**
 
-**[Image: View Template window for Index template]**
-
 [Image: Example Data match with and without errors]
 
-**[Image: Submit New Data or Edit Templates]**
+**[Image: Submit New Data and Edit Template buttons for the template]**
 
-[Image: Select the Schedule icon in the Actions column]
+[Image: Selecting the Schedule icon in the Actions column]
 
-[Image: Screenshot showing the Create Schedule button view]
+[Image: The Create Schedule button with the template details]
 
-[Image: Screenshot of the Schedule Template Update window]
+[Image: The Schedule Template Update window]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/creating-indexed-document-match-template","lastmod":"2026-09-24T14:11Z","nid":"1402026"} -->
+<!-- ZS-ARTICLE {"url":"/zia/creating-indexed-document-match-template","lastmod":"2026-11-22T06:16Z","nid":"1402026"} -->
 ## Creating an Indexed Document Match Template
 
 - Source: https://help.zscaler.com/zia/creating-indexed-document-match-template
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Indexed Document Match > Creating an Indexed Document Match Template
-- Last modified: 2026-09-24T14:11Z
+- Last modified: 2026-11-22T06:16Z
 - Summary: How to create, modify, or delete an Indexed Document Match index template using the Index Tool for Data Loss Prevention (DLP).
 
 [Watch a video on Indexed Document Matching](https://fast.wistia.net/embed/iframe/5jnzyl383a)(shows legacy UI).
 
-Using the Index Tool, you can create, modify, or delete an Indexed Document Match (IDM) index template.
-
-You can create up to 512 IDM templates for your organization. The largest file you can upload to an IDM template is 100 MB. You can index up to 100 GB of files for your organization.
+Using the Index Tool, you can create, modify, or delete an Indexed Document Match (IDM) index template. You can create up to 512 IDM templates for your organization. The largest file you can upload to an IDM template is 100 MB and you can index up to 100 GB of files for your organization.
 
 ## Creating an IDM Template
 
 You can create manual or scheduled IDM templates:
 
-- Manual IDM Templates: A manual IDM template allows you to manually upload your organization’s critical documents.
-- Scheduled IDM Templates: A scheduled IDM template allows you to set up an SSH connection and schedule updates between the template and your organization’s storage server for the critical documents.
+- **Manual IDM Templates**: A manual IDM template allows you to manually upload your organization’s critical documents.
+- **Scheduled IDM Templates**: A scheduled IDM template allows you to set up an SSH connection and schedule updates between the template and your organization’s storage server for the critical documents.
 
 To create an IDM template:
 
-1. Go to https://<IP Address of the Index Tool VM> to access the Index Tool. Log in to the Index Tool with your Zscaler Admin Console login credentials.
+1. Go to https://<IP Address of the Index Tool VM> to access the Index Tool. Log in to the Index Tool with your Zscaler Admin Console login credentials. See image.
+2. Click **Indexed Document Match Templates**.
+3. In the **Indexed Document Match Templates** dashboard, click **Create New Template** and then click one of the following templates:
+  - Manual IDM Template
+  - Scheduled IDM Template
 
-See image.
-
-1. Click **Indexed Document Match Templates**.
-2. In the **Indexed Document Match Templates** dashboard, click **Create New Template** and then click one of the following templates:
-
-- Manual IDM Template
-- Scheduled IDM Template
-
-After saving the template, you are redirected to the **Indexed Document Match Template** dashboard, and the tool processes the template. If the template was created properly, **Completed** is shown in the **Status** column. If the template was created, but the documents are not indexed yet, then **Created** is shown. If the template was not created properly, then **Error** is shown.
+After saving the template, you are redirected to the **Indexed Document Match Template** dashboard, and the tool processes the template. If the template was created properly, **Completed** is shown in the **Status** column. If the template was created, but the documents are not indexed yet, then **Created** is shown. If the template was not created properly, then an **Error** is shown.
 
 When an IDM template is created, it appears on the [Indexed Document Match](https://help.zscaler.com/zia/about-indexed-document-match) page of the Zscaler Admin Console (Data Security > Common Resources > Index Templates > Indexed Document Match), where you can view the template’s details or delete it. You cannot change the template name after creation. To change the name, you must create a new template.
 
@@ -12080,70 +13087,48 @@ See image.
 To modify a manual IDM template:
 
 1. Log in to the Index Tool.
-2. In the **Indexed Document Match Templates** dashboard, locate the manual template you want to modify.
-
-In the **Template Name** column, you can click the **Search** icon to search for a specific template.
-
-1. In the **Actions** column, click the **Edit** icon.
-
-See image.
-
-1. In the **Manual Indexed Document Match Template**:
+2. In the **Indexed Document Match Templates** dashboard, locate the manual template you want to modify. In the **Template Name** column, you can click the **Search** icon to search for a specific template.
+3. In the **Actions** column, click the **Edit** icon. See image.
+4. In the **Manual Indexed Document Match Template**: In the **File Name** column, you can click the **Search** icon to search for a specific file.
   - If you need to submit a new document for the template, click **Upload File**. In the window that appears, drag and drop the file into the window or click **Browse** to select the file.
   - If you need to delete a document from the template, locate the document in the table and click the **Delete** icon.
-
-In the **File Name** column, you can click the **Search** icon to search for a specific file.
-
-1. Click **Save**.
+5. Click **Save**.
 
 ## Deleting an IDM Template
 
-To delete a manual or scheduled IDM template:
+To delete a manual or scheduled IDM template, do one of the following sets of steps:
 
-1. Log in to the Index Tool.
-2. In the **Indexed Document Match Templates** dashboard, locate the template you want to remove.
-
-In the **Template Name** column, you can click the **Search** icon to search for a specific template.
-
-1. In the **Actions** column, click the **Delete** icon.
-2. In the confirmation window that appears, click **Delete**.
-
-You can also delete the IDM template from the Zscaler Admin Console:
-
-1. Go to **Policies**> **Data Protection**> **Common Resources**>**Index Templates**.
-2. In the **Indexed Document Match** tab, locate the template you want to remove.
-3. Click the **Delete** icon.
-
-See image.
-
-1. In the confirmation window that appears, click **OK**.
+- Delete from the **Indexed Document Match Templates**dashboard within the Index Tool:
+  - Log in to the Index Tool.
+  - In the **Indexed Document Match Templates** dashboard, locate the template you want to remove. In the **Template Name** column, you can click the **Search** icon to search for a specific template.
+  - In the **Actions** column, click the **Delete** icon.
+  - In the confirmation window that appears, click **Delete**.
+- Delete from the **Indexed Document Match**tab within the Zscaler Admin Console:
+  1. Go to**Data Security**> **Common Resources**> **Index Templates** > **Indexed Document Match**.
+  2. Locate the template you want to remove and click the **Delete** icon. The **Delete Indexed Document Match** window appears.
+  3. In the **Delete Indexed Document Match** window, enter `Confirm` in the text box to proceed. See image.
+  4. Click **Delete**.
 
 When you first create a new manual IDM template, you can only upload one file. When you save the template, you can edit the template to add more files.
 
 In the **Manual Indexed Document Match Template** window:
 
-1. Enter a **Template Name**. After the template is saved, this name appears in the [Indexed Document Match](https://help.zscaler.com/zia/about-indexed-document-match) page in the Zscaler Admin Console. You can view your templates by going to **Data Security** > **Common Resources** > **Index Templates** > **Indexed Document Match** in the Zscaler Admin Console.
-2. Click **Upload File**.
-
-The **Select File** window appears.
-
-1. In the **Select File** window, drag and drop a file into the window or click **Choose File** to select a file.
-2. Click **Upload**.
-3. Click **Save**.
+1. Enter a **Template Name**. After the template is saved, this name appears on the [Indexed Document Match](https://help.zscaler.com/zia/about-indexed-document-match) page in the Zscaler Admin Console. To view your templates, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **Common Resources** > **Index Templates** > **Indexed Document Match**.
+2. Click **Upload File**. The **Select File** window appears.
+3. In the **Select File** window, drag and drop a file into the window or click **Choose File** to select a file.
+4. Click **Upload**.
+5. Click **Save**.
 
 When you create a scheduled IDM template, you must set up an SSH connection between the template and your organization’s document server. You must then schedule regular updates between the template and server.
 
 In the **Scheduled Indexed Document Match Template** window:
 
-1. Under **General**:
-  1. Enter a **Template Name**. After the template is saved, this name appears in the [Indexed Document Match](https://help.zscaler.com/zia/about-indexed-document-match) page in the Zscaler Admin Console. You can view your templates by going to **Data Security** > **Common Resources** > **Index Templates** > **Indexed Document Match** in the Zscaler Admin Console.
+1. Under **General**: See image.
+  1. Enter a **Template Name**. After the template is saved, this name appears on the [Indexed Document Match](https://help.zscaler.com/zia/about-indexed-document-match) page in the Zscaler Admin Console. To view your templates, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **Common Resources** > **Index Templates** > **Indexed Document Match**.
   2. For **Host**, enter the IP address or domain for the document server.
   3. Specify the **Port** for the document server.
   4. Specify the **File Path** for the directory where the documents are located in the document server.
-
-See image.
-
-1. Under **SSH Configuration**:
+2. Under **SSH Configuration**: See image.
   1. Click **Download** to download the SSH key.
   2. Copy the username. Use this username to create a user in your document server.
   3. Go to your document server and complete the following steps:
@@ -12151,20 +13136,16 @@ See image.
     2. Add the downloaded SSH key to the user’s trusted keys.
     3. Ensure that the user has read access to the directory in the specified file path.
   4. Click **Verify** in the template to verify the SSH setup configuration. You cannot save the template until the setup is configured properly and verified.
-
-See image.
-
-1. Under **Schedule**:
-  1. **Repeat**: Choose if the update will repeat **Monthly**, **Weekly**, or **Daily**.
-  2. **Every**: If you selected **Monthly** or **Weekly**, choose when in the selected period the update will repeat. For example, if you selected Weekly, you can choose to have the update happen every Friday.
-  3. **Time**: Select what time the schedule update will happen on.
-  4. **Time Zone**: Select the time zone your update will happen in.
+3. Under **Schedule**: See image.
+  1. **Repeat**: Choose if the update should repeat **Monthly**, **Weekly**, or **Daily**.
+  2. **Every**: If you selected **Monthly** or **Weekly**, choose when in the selected period the update should repeat. For example, if you selected Weekly, you can choose to have the update happen every Friday.
+  3. **Time**: Select what time the schedule update should happen.
+  4. **Time Zone**: Select the time zone your update should happen.
   5. **Update Now**: Select to immediately update the template.
+4. (Optional) Enter a **Description** for the template.
+5. Click **Save**.
 
-See image.
-
-1. (Optional) Enter a **Description** for the template.
-2. Click **Save**.
+[Image: The Delete Indexed Document Match window displaying the text for entering the confirmation message]
 
 [Image: Logging in to the Zscaler Index Tool]
 
@@ -12177,19 +13158,17 @@ See image.
 [Image: The Calendar icon for rescheduling updates for a scheduled IDM template]
 
 [Image: The Edit icon for updating manual IDM templates]
-
-[Image: Deleting an Indexed Document Match template]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zia/creating-scheduled-backup-configuration","lastmod":"2026-09-30T08:04Z","nid":"1401821"} -->
+<!-- ZS-ARTICLE {"url":"/zia/creating-scheduled-backup-configuration","lastmod":"2026-12-18T05:57Z","nid":"1401821"} -->
 ## Creating Scheduled Backup Configuration
 
 - Source: https://help.zscaler.com/zia/creating-scheduled-backup-configuration
 - Product: Internet & SaaS (ZIA)
 - Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Backup & Restore > Creating Scheduled Backup Configuration
-- Last modified: 2026-09-30T08:04Z
+- Last modified: 2026-12-18T05:57Z
 - Summary: Information related to creating a scheduled backup configuration to back up policies and configuration settings in a fixed interval.
 
 [Watch a video about Backup & Restore including configuring a Scheduled Backup.](https://fast.wistia.net/embed/iframe/t0q87g3oly)
@@ -12200,19 +13179,21 @@ To access this feature, contact your Zscaler Account team.
 
 To create a scheduled backup configuration:
 
-1. Go to **Administration**> **Backup & Restore**>**Internet & SaaS**>**Backup Configuration**.
-2. Click the **Backup Configuration**tab.
-3. Select the **Enable Scheduled Backups** option.
-4. Enter a name in the **Restore Point Prefix Name** field.
-5. In the **Schedule**section, do the following:
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Backup and Restore**>**Internet & SaaS**.
+2. Select the **Backup Configuration**tab and click **Edit**. See image. The **Backup Configuration**drawer appears.
+3. In the **General**section, do the following:
+  - **Enable Scheduled Backups**: Enable this option.
+  - **Restore Point Prefix Name**: Enter a restore point prefix name.
+4. In the **Schedule**section, do the following:
   - **Frequency**: Select either **Weekly** or **Monthly**.
-    - **Date**: Select the date on which you want the restore point to be created. This field appears when the **Frequency** is selected as **Monthly**.
-    - **Day**: Select the day of the week when you want the restore point to be created. This field appears when the **Frequency** is selected as **Weekly**.
+  - **Day**: Select the day of the week when you want the restore point to be created. This field appears when the **Frequency** is selected as **Weekly**.
   - **Restore Point Creation Time**: Select the time at which you want the restore point to be created.
   - **Time Zone**: Select the time zone in which the scheduled backup configuration should be valid.
-6. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
+5. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console). See image.
 
 [Image: Backup Configuration page where you can schedule a backup configuration]
+
+[Image: Click Edit on Backup Configuration tab]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -12500,1492 +13481,4 @@ The Zscaler Reference Architecture series delivers best practices based on real-
 Secure Internet and SaaS Access (ZIA) data protection gives you the tools to identify and control cloud applications and limit sharing of sensitive data delivered in the cloud. All your traffic passes through the Zscaler Zero Trust Exchange where ZIA Public Service Edges inspect traffic in real time, applying multiple technologies to inspect and enforce policy. Zscaler inspects all traffic, including all TLS/SSL encrypted sessions.
 
 [Data Protection with Secure Internet and SaaS Access (ZIA): Reference Architecture Guide](https://help.zscaler.com/downloads/zia/reference-architecture/data-protection-secure-internet-and-saas-access/Data-Protection-with-Secure-Internet-and-SaaS-Access-ZIA-Reference-Architecture.pdf) [Download PDF](https://help.zscaler.com/downloads/zia/reference-architecture/data-protection-secure-internet-and-saas-access/Data-Protection-with-Secure-Internet-and-SaaS-Access-ZIA-Reference-Architecture.pdf)
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/dedicated-ip-using-customer-owned-ip-addresses","lastmod":"2026-06-24T03:49Z","nid":"1534000"} -->
-## Dedicated IP Using Customer-Owned IP Addresses
-
-- Source: https://help.zscaler.com/zia/dedicated-ip-using-customer-owned-ip-addresses
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Forwarding Control > Dedicated IP > Zscaler-Managed Dedicated IP > Dedicated IP Using Customer-Owned IP Addresses
-- Last modified: 2026-06-24T03:49Z
-- Summary: Bringing customer-owned IP addresses to the Zscaler's network for dedicated IP services.
-
-[Zscaler's dedicated IP service](https://help.zscaler.com/zia/understanding-zscaler-managed-dedicated-ip) provides organizations with dedicated IP addresses and also allows you to bring your own IP address range (i.e., Bring Your Own IP or BYOIP) into the Zscaler cloud.
-
-## Prerequisites
-
-To integrate BYOIP with Zscaler's dedicated IP service:
-
-- You require at least one /24 subnet for each Zscaler data center where you need dedicated IP addresses to be provisioned.
-- You must subscribe to the Zscaler dedicated IP service, which provisions dedicated IP addresses at a single Zscaler data center. These IPs can either be Zscaler-owned or customer-owned.
-- Customer-owned IP addresses must be verified using cryptographic Route Origin Authorization (ROA) for integration into Zscaler's dedicated IP service.
-- The IP address prefix must be registered with your Regional Internet Registry (RIR), which manages the allocation of numbered resources like IP addresses, and associated with an Autonomous System Number (ASN).
-
-## Integrating Customer-Owned IP Address
-
-The following section explains the steps and process of verifying and securing your IP addresses with Zscaler to ensure successful deployment:
-
-1. Create an ROA. When creating an ROA, the ROA object must be the same prefix length that is announced from a data center. For example, if you announce 200.100.100.0/24 from data center 1, a corresponding ROA object must be created for 200.100.100.0/24.
-  1. Create a Route Origin Authorization (ROA) object in your RIR which contains your prefix and a Zscaler ASN. A ROA proves you own the IP address and that you authorize Zscaler to announce your prefix via a Zscaler ASN.
-  2. Zscaler operates three Autonomous Systems (ASes), one in each of the following regions. Use one of these Autonomous System Numbers (ASN) depending upon which region the BYOIP is deployed:
-    - **APAC**: AS53813
-    - **Americas**: AS22616
-    - **EMEA**: AS62044
-2. Generate a self-signed certificate.
-  1. Create a self-signed `x.509` certificate (standard format of digital certificates used to verify entities in online communications) which creates a public and private certificate. This is used to sign the Zscaler BYOIP message and to ensure the authenticity of the message. For example, on Linux, use the following commands: openssl genrsa -out private.key 2048openssl req -new -x509 -key private.key -days 365 | tr -d '\n' > publickey.cer
-  2. When generated, attach the public certificate to your netblock where the BYOIP prefix is allocated, in the comment or remarks section of your RIR: Ensure that there are no spaces or carriage returns when pasting the message into the comments or remarks section.
-    - **ARIN**: Edit the comments of the prefix record
-    - **RIPE**: Edit the remarks of the inetnum record
-    - **APNIC**: Edit the remarks of the inetnum record
-3. Create and sign the Zscaler BYOIP message.
-  1. For Zscaler to authenticate your IP addresses and advertise the routes, create a Zscaler BYOIP message with the following format: `<version>|<prefix>|<mesg_expire_date>` This is an example of a Zscaler BYOIP message: `1|200.100.100.0/24|20251231` In this example:
-    - The version is 1
-    - The BYOIP prefix is 200.100.100.0/24
-    - The message expiration date is 20251231, formatted as `<yyyy><mm><dd>` Zscaler recommends setting the expiration date at least one month ahead of creating the message as it allows appropriate time to validate and provision the IP addresses.
-  2. Sign the Zscaler BYOIP message with the private certificate that you created. For example, on Linux, use the following command: echo "1|200.100.100.0/24|20251231" | tr -d '\n' | openssl dgst -sha256 -sigopt rsa_padding_mode:pss -sigopt rsa_pss_saltlen:-1 -sign private.key -keyform PEM | openssl base64 | tr -- '+=/' '-_~' | tr -d '\n' > my-signed-prefix-signature
-4. Submit a Zscaler Support ticket.
-  1. After signing your BYOIP message, submit a [Zscaler Support ticket](https://help.zscaler.com/contact-support) with the following information:
-    - The list of Zscaler data centers where the IP prefixes need to be advertised. You need a minimum of one /24 address prefix for each Zscaler data center.
-    - The Zscaler BYOIP text message and signed message.
-  2. After submitting the ticket, the Zscaler Support team validates the authenticity of the routes, advertises the routes from the requested data centers, and provisions the IP addresses from the prefix to your Zscaler tenant.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/defining-exact-data-match-fields-custom-dlp-dictionaries","lastmod":"2026-09-24T10:27Z","nid":"1400736"} -->
-## Defining Exact Data Match Fields for Custom DLP Dictionaries
-
-- Source: https://help.zscaler.com/zia/defining-exact-data-match-fields-custom-dlp-dictionaries
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Exact Data Match > Defining Exact Data Match Fields for Custom DLP Dictionaries
-- Last modified: 2026-09-24T10:27Z
-- Summary: How to add Exact Data Match index templates and fields to custom DLP dictionaries within the Zscaler Admin Console.
-
-You can add Exact Data Match (EDM) index templates and fields to custom DLP dictionaries that represent content you want to protect in your organization. To learn more, see [Adding Custom DLP Dictionaries](https://help.zscaler.com/zia/adding-custom-dlp-dictionary).
-
-Before you can add EDM fields to a custom dictionary, you must create and submit an EDM index template that defines your data. To learn more, see [Creating an Exact Data Match Template](https://help.zscaler.com/zia/creating-exact-data-match-template).
-
-You can configure EDM to function without primary or secondary fields, without primary keys, or to scan for popular formats. To learn more, see [Configuring DLP Advanced Settings](https://help.zscaler.com/zia/configuring-dlp-advanced-settings).
-
-To add Exact Data Match templates and fields:
-
-1. Go to **Data Security**> **Common Resources**>**Dictionaries & Engines**.
-2. On the **DLP Dictionaries** tab, click **Add DLP Dictionary** or click the **Edit**icon for an existing dictionary.
-
-The **Add/Edit DLP Dictionary**window appears.
-
-1. In the **Add/Edit DLP Dictionary** window:
-  1. From the **Data Template** drop-down menu select the EDM template you want to use for the dictionary.
-
-See image.
-
-1. Select a **Primary Field** you want the dictionary to match against when scanning content.
-
-See image.
-
-1. Select any **Secondary Fields** you want the dictionary to match against when scanning content, if the dictionary detects a valid match for the Primary Field.
-
-See image.
-
-The drop-down menu lists all of the other data fields that were defined for the EDM template. If more than one Primary Field was defined, but was not selected in the previous step, it will appear as a Secondary Field option.
-
-See image.
-
-1. Select one of the following options for the **Secondary Match On** drop-down menu: See image.
-  - **None**: The dictionary only needs to match against the Primary Field, no Secondary Fields will be validated
-  - **Match at Least 1 from Secondary Fields**: The dictionary needs to match against the Primary Field and at least one Secondary Field
-  - **Match at Least 2 from Secondary Fields**: The dictionary needs to match against the Primary Field and at least two Secondary Fields
-  - **All Fields**: The dictionary needs to match against the Primary Fields and all Secondary Fields
-2. (Optional) If you want to apply fields from another EDM template to this dictionary, click **Add Template** and repeat steps a through e.
-3. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-[Image: The Data Template field for Zscaler DLP dictionaries]
-
-[Image: The Primary Field for Zscaler DLP dictionaries]
-
-[Image: The Secondary Fields for Zscaler DLP dictionaries]
-
-[Image: The Secondary Fields menu for Zscaler DLP dictionaries]
-
-[Image: The Secondary Match On menu for Zscaler DLP dictionaries]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/defining-idm-match-accuracy-custom-dlp-dictionaries","lastmod":"2026-09-24T10:34Z","nid":"1402031"} -->
-## Defining IDM Match Accuracy for Custom DLP Dictionaries
-
-- Source: https://help.zscaler.com/zia/defining-idm-match-accuracy-custom-dlp-dictionaries
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Indexed Document Match > Defining IDM Match Accuracy for Custom DLP Dictionaries
-- Last modified: 2026-09-24T10:34Z
-- Summary: How to add Indexed Document Match (IDM) index templates and define match accuracy to custom Data Loss Prevention (DLP) dictionaries within the Zscaler Admin Console.
-
-You can add Indexed Document Match (IDM) templates to custom Data Loss Prevention (DLP) dictionaries that represent critical documents that you want to protect in your organization. When adding an IDM template, you must also choose the match accuracy level for the template in the dictionary. To learn more, see [Creating an Indexed Document Match Template](https://help.zscaler.com/zia/creating-indexed-document-match-template) and [Adding Custom DLP Dictionaries](https://help.zscaler.com/zia/adding-custom-dlp-dictionary).
-
-To add an IDM template:
-
-1. Go to **Data Security**> **Common Resources**>**Dictionaries & Engines**.
-2. On the **DLP Dictionaries** tab, click **Add DLP Dictionary** or click the **Edit** icon for an existing dictionary.
-
-The **Add/Edit DLP Dictionary** window appears.
-
-1. In the **Add/Edit DLP Dictionary** window:
-  1. From **Dictionary Type**, choose **Indexed Document Match**.
-  2. Select **Yes** for the **Exclude 100% Match** option if you do not want Zscaler to trigger the dictionary for documents that are a 100% match of already-indexed documents.
-  3. From the **Index Template**, select the IDM templates you want to use for the dictionary.
-  4. Choose the **Match Accuracy** for the IDM templates you selected. This is the level of accuracy (i.e., the percentage of similarity) that a user-uploaded document must meet to count as a match for an indexed document.
-    - **Low**: Zscaler detects a low-accuracy match when one of the following occurs:
-      - A user-uploaded document matches at least 25% of an indexed document.
-      - An indexed document matches at least 50% of a user-uploaded document.
-    - **Medium**: Zscaler detects a medium-accuracy match when one of the following occurs:
-      - A user-uploaded document matches at least 50% of an indexed document.
-      - An indexed document matches at least 75% of a user-uploaded document.
-    - **High**: Zscaler detects a high-accuracy match when a user-uploaded document matches at least 75% of an indexed document.
-
-[Image: Defining the Match Accuracy for selected Indexed Document Match templates]
-
-1. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/defining-microsoft-information-protection-labels-custom-dlp-dictionaries","lastmod":"2026-09-24T11:08Z","nid":"1402401"} -->
-## Defining Microsoft Information Protection Labels for Custom DLP Dictionaries
-
-- Source: https://help.zscaler.com/zia/defining-microsoft-information-protection-labels-custom-dlp-dictionaries
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Defining Microsoft Information Protection Labels for Custom DLP Dictionaries
-- Last modified: 2026-09-24T11:08Z
-- Summary: How to define Microsoft Information Protection (MIP) labels for custom Data Loss Prevention (DLP).
-
-You can add Microsoft Information Protection (MIP) labels to custom Data Loss Prevention (DLP). To learn more, see [Adding Custom DLP Dictionaries](https://help.zscaler.com/zia/adding-custom-dlp-dictionary).
-
-Before you can add MIP labels to a custom dictionary, you must add a MIP account in the Zscaler Admin Console and retrieve the MIP labels from Microsoft to the MIP account. To learn more, see [Adding a MIP Account](https://help.zscaler.com/zia/adding-mip-account) and [Retrieving MIP Labels from Microsoft to the MIP Account](https://help.zscaler.com/zia/retrieving-mip-labels-microsoft-zscaler).
-
-To define MIP labels for custom DLP dictionaries:
-
-1. Go to **Data Security**> **Common Resources**>**Dictionaries & Engines**.
-2. On the **DLP Dictionaries** tab, click **Add DLP Dictionary** or click the **Edit** icon next to an existing Microsoft Information Protection type dictionary.
-
-The **Add DLP Dictionary**or **Edit DLP Dictionary** window appears.
-
-1. In the **Add DLP Dictionary**or **Edit DLP Dictionary** window, in the **Dictionary Type** field, select **Microsoft Information Protection (MIP)**. In the **Edit DLP Dictionary** window, the **Dictionary Type** is displayed as **Microsoft Information Protection (MIP)** and cannot be changed.
-2. In the **Match On** table, select the labels you want to use for the dictionary. A maximum of 256 labels can be selected for each custom dictionary. You can't select deleted labels, which appear with a strikethrough line. Any labels that are deleted on Azure display with a strikethrough line in this window.
-
-See image.
-
-1. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-[Image: Selecting MIP Labels on the Add DLP Dictionary window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/defining-patterns-custom-dictionaries","lastmod":"2026-09-24T10:56Z","nid":"1400056"} -->
-## Defining Patterns for Custom DLP Dictionaries
-
-- Source: https://help.zscaler.com/zia/defining-patterns-custom-dictionaries
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Defining Patterns for Custom DLP Dictionaries
-- Last modified: 2026-09-24T10:56Z
-- Summary: How to define patterns for custom Data Loss Prevention (DLP) dictionaries, including syntax requirements and POSIX ERE information, in the Zscaler Admin Console.
-
-You can use alphanumeric patterns to configure custom dictionaries that match a wide variety of data types. For example, you can define patterns to detect data like phone numbers, driver's license numbers, or credit card numbers for specific issuers (a number of sample patterns are provided in this article). To learn more, see [Adding Custom DLP Dictionaries](https://help.zscaler.com/zia/adding-custom-dlp-dictionary).
-
-General guidelines for patterns are as follows:
-
-- A dictionary can contain up to 8 patterns.
-- Each pattern can have a maximum of 256 bytes.
-- You can use tokens (`?i` and `?-i`) for case-insensitive matches.
-
-## Syntax Requirements for Patterns
-
-- Metacharacters Supported by Zscaler
-- Shorthand Character Classes Supported by Zscaler
-- Nested Repeats
-- Base Tokens
-- Sample Patterns
-- Lookaround Constructs
-
-## Adding Patterns
-
-To add patterns:
-
-1. Go to **Data Security**> **Common Resources** > **Dictionaries & Engines**.
-2. On the **DLP Dictionaries** tab, click **Add DLP Dictionary** or click the **Edit**icon for an existing dictionary.
-
-The **Add** **DLP Dictionary**or **Edit DLP Dictionary**window appears.
-
-1. In the **Add DLP Dictionary**or **Edit DLP Dictionary** window:
-  1. In the **Dictionary Type** drop-down menu, select **Patterns & Phrases**.
-  2. Enter the **Pattern** you want the dictionary to match. To learn more, see the guidelines and syntax requirements for patterns.
-  3. Choose the **Action** the dictionary takes upon detecting valid matches:
-    - **Count All**: The dictionary counts all matches of the pattern, including identical patterns, toward the match count. For example, you create a dictionary with a pattern for US phone numbers and choose **Count All**. When the dictionary scans content containing three instances of the same exact US phone number, it counts all three instances as three matches.
-    - **Count Unique**: The dictionary counts each unique match of the pattern toward the match count only once, regardless of how many times it appears in the content. For example, you create a dictionary with a pattern for US phone numbers and choose Count Unique. When the dictionary scans content containing three instances of the same exact US phone number, it counts all three instances as one match.
-2. To add another pattern, click **Add Pattern**. See image.
-3. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-[Image: Adding a Pattern in a custom DLP Dictionary]
-
-| Metacharacter (POSIX ERE) | Definition | Supported by Zscaler? |
-| --- | --- | --- |
-| . | Matches any single character | Supported |
-| [] | Matches a single character from those given between the brackets, matches character ranges (e.g., [a–z]) | Supported |
-| [^ ] | Matches a single character not from those given between ^ and ] | Supported |
-| ^ | Matches the starting position within the string | Supported |
-| $ | Matches the ending position within the string | Supported |
-| () | Defines a capture group | Capture groups are not supported. Parentheses can be used for bounding subexpressions. |
-| \*n* | References a capture group | Not Supported |
-| * | Repeats the preceding element 0 or more times | Supported |
-| {*m*,*n*} | Matches the preceding element at least *m* times and not more than *n* times. Requires *m* is less than or equal to *n*. | Zscaler recommends specifying a range as small as possible with *m* and *n*. Additionally, you should use the *{m,n}* construct to quantify the most specific preceding characters (e.g., *[a-z]{3,5}* instead of *.{3,100}*. If you provide a range that is too wide, the pattern might not be accepted. |
-| ? | Repeats the preceding element 0 or 1 times | Supported |
-| + | Repeats the preceding element 1 or more times | Supported |
-| \| | Matches either the expression before or the expression after the operator (e.g., "abc\|def" matches "abc" or "def") | Supported |
-
-| Character class | Definition | Supported by Zscaler? |
-| --- | --- | --- |
-| \d | Matches any single character that is a digit (i.e., [0–9]) | Supported |
-| \D | Matches any single character that is a non-digit | Supported |
-| \s | Matches any single horizontal whitespace character across a single line (i.e., a space " " or tab) | Supported |
-| \S | Matches any single non-whitespace character | Supported |
-| \w | Matches any single word character (i.e., ASCII characters [a–zA–Z0–9_]) | Supported |
-| \W | Matches any single non-word character | Supported |
-| \b | Matches any single word boundary | Supported |
-
-A repeat of an expression containing a repeat (*, +, ?, or {*m*,*n*}) is supported. Examples of repeated elements are in red text below:
-
-| Syntax with Nested Repeats | Syntax without Nested Repeats |
-| --- | --- |
-| \d-[A-Z]{2}?X *- Matches "5-X" or "5-GAX"* | \d-([A-Z][A-Z])?X |
-| (\d{3}-){1,2}\d{4} *- Matches "555-555-5555" or "555-5555"* \d{3}-(\d{3}-)?\d{4} | \d{3}-(\d\d\d-)?\d{4} |
-
-Your patterns are no longer required to begin with a simple sequence of alphabetic and numeric characters of a known length called the "base token". A base token ends with an expression that is non-alphanumeric (e.g., ";"), or with the end of the pattern.
-
-The following are examples of patterns with and without base tokens:
-
-Example - US phone numbers:
-
-- *Without a base token*:(1-)?\d{3}-\d{3}-\d{4} *- Starts with an optional expression (in**red**).*
-- *Without a base token:**(CA)**-\d{6} - Starts with grouping (in**red**).*
-- *With a base token:*:
-  - 1-\d{3}-\d{3}-\d{4} *- Starts with a single-number token (in**red**).*
-  - \d{3}-\d{3}-\d{4} *- Starts with a three-number token (in**red**).*
-
-Example - IPv4 Address in dotted-quad notation:
-
-- *Without a Base Token*: [0-9.]{7,15} - *Mix of numeric characters and punctuation (in**red**).*
-- *With a Base Token*: \d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3} - *Starts with 1-3 numeric characters (in**red**).*
-
-- Australian Business Number (ABN)
-- California Driver's License Number
-- Credit Card Numbers for Specific Issuers (for example, Wells Fargo VISA)
-- Hong Kong Identity Card (HKID)
-- IPv4 Address (CIDR notation)
-- Tokens for case-insensitive pattern matching
-- SWIFT Code
-- Unicode Characters
-- United States Phone Numbers
-
-```
-\d{2} \d{3} \d{3} \d{3}
-                or
-                [0-9]{2} [0-9]{3} [0-9]{3} [0-9]{3}
-                     
-                matches:
-                12 333 444 555
-```
-
-```
-[A-Z]\d{7}
-                    or
-                    [A-Z]\d{7}
-                        
-                    matches:
-                    A1234567
-                    X7654321
-```
-
-```
-4147[- ]?18\d{2}[ -]?\d{4}[ -]?\d{4}
-                    
-                    matches:
-                    4147180011112222
-                    4147-1800-1111-2222
-                    4147 1800 1111 2222
-```
-
-```
-[A-Z]{1,2}\d{6}[0-9A]
-                    
-                    matches:
-                    A1234567
-                    BF1234567
-                    N123456A
-                    ZX123456A
-```
-
-```
-\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(\/(\d|[1-2]\d|3[0-2]))?
-                        
-                    matches:
-                    192.168.100.0
-                    192.168.100.0/24
-```
-
-```
-/foo-(?i)BaR-(?-i)bAZ/
-                        
-                    matches:
-                    BaR (case-insensitive) 
-                    bAZ (case-sensitive)
-                    foo-BAR-bAZ
-                
-                    doesn't match:
-                    foo-BAR-baz
-```
-
-```
-[A-Z]{6}[A-Z0-9]{2,5}
-                    
-                    matches:
-                    CALCUS6L
-                    BCLFUS66
-                    BIMIUS33
-                    BBVAUS33GCI
-```
-
-```
-(财务|税务)部门
-                        
-                    matches:
-                    财务部门
-                                                                                        税务部门
-```
-
-```
-\d{2,4}年\d{1,2}月\d{1,2}日
-                        
-                    matches:
-                    2023年01月30日
-                    23年1月30日
-```
-
-```
-[2-9]\d{2}[-. ]\d{4}
-                        
-                    matches:
-                    555-1212
-                    555.1212
-                                                                                        555 1212
-```
-
-```
-[2-9]\d{2}\)?[-. ][2-9]\d{2}[-. ]\d{4}
-                        
-                    matches:
-                    (415) 555-1212 *
-                    415-555-1212
-                    415 555 1212
-                    415.555.1212
-                        
-                    (* matches a substring)
-```
-
-For custom dictionaries that use patterns with lookaround constructs (also known as zero-length assertions), you must:
-
-- Select **Match Any Patterns and Any Phrases** as the **Match Type**.
-- Configure at least one phrase.
-
-Consider the following examples:
-
-- Sample regex with lookaround constructs
-- Custom dictionary using sample regex
-
-In the examples, the regex uses lookaround constructs to detect passwords that:
-
-- Start and end with word boundaries
-- Are 8 to 30 bytes long
-- Contain at least one uppercase character, one lowercase character, one digit, and one special character (i.e., `#@!`)
-
-To learn more, see [Adding Custom DLP Dictionaries](https://help.zscaler.com/zia/adding-custom-dlp-dictionary).
-
-```
-\b(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[#@!])[A-Za-z\d#@!]{8,30}\b
-```
-
-[Image: Sample custom DLP dictionary with regex using lookaround constructs]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/defining-phrases-custom-dictionaries","lastmod":"2026-09-24T10:58Z","nid":"1400061"} -->
-## Defining Phrases for Custom DLP Dictionaries
-
-- Source: https://help.zscaler.com/zia/defining-phrases-custom-dictionaries
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Data Loss Prevention > DLP Dictionaries & Engines > Defining Phrases for Custom DLP Dictionaries
-- Last modified: 2026-09-24T10:58Z
-- Summary: How to define phrases for custom Data Loss Prevention (DLP) in the Zscaler Admin Console.
-
-You can add phrases to your custom Data Loss Prevention (DLP) dictionaries that represent content you want to protect for your organization. To learn more, see [Adding Custom DLP Dictionaries](https://help.zscaler.com/zia/adding-custom-dlp-dictionary).
-
-General guidelines for phrases include the following:
-
-- A dictionary can contain up to 512 phrases.
-- Each phrase can contain a minimum of 3 bytes and a maximum of 128 bytes.
-- Dictionary phrase-matching is not case-sensitive and ignores punctuation.
-- You can place quotes around phrases to specify that the dictionary only detects phrases that exactly match the phrase in the order given within the quotes.
-- To enable matching of Unicode phrases when they are adjacent to other characters with no delimiters in between, check the Unicode checkbox. To learn more, see [Adding Custom DLP Dictionaries](https://help.zscaler.com/zia/adding-custom-dlp-dictionary).
-
-The Zscaler service uses fuzzy matching techniques to ensure that phrases do not go undetected by dictionaries because of capitalization or spacing discrepancies and the existence of noise words (e.g., spurious words or HTML tags) between words. For example, the configured phrase “security service” would match the text “security <b>service</b>”.
-
-Sometimes this fuzzy matching results in matching phrases from an irrelevant context and can cause false positives. In such cases, quotes or double quotes can be placed around the words of a phrase to disable fuzzy matching and match only the phrase within the quotes. Zscaler then ignores the different types of whitespace between the words. For example, “security service” matches “security-service,” “security,service,” and other such unrelated phrases.
-
-## Adding Phrases
-
-To add phrases:
-
-1. Go to **Data Security**>**Common Resources** >**Dictionaries & Engines**.
-2. On the **DLP Dictionaries** tab, click**Add DLP Dictionary** or click the **Edit**icon for an existing dictionary.
-
-The **Add DLP Dictionary**or **Edit DLP Dictionary** window appears.
-
-1. In the **Add DLP Dictionary**or **Edit DLP Dictionary** window:
-  1. In the **Dictionary Type** drop-down menu, select **Patterns & Phrases**.
-  2. Enter a **Phrase**you want the dictionary to match when scanning content. You must enter phrases one at a time (i.e., one phrase per line). To learn more, see the preceding general guidelines for phrases.
-  3. Choose the **Action** the dictionary takes upon detecting valid matches:
-
-- **Count All**: The dictionary counts all matches of the phrase, including identical phrases, toward the match count. For example, you create a dictionary with the phrase “Confidential Information” and choose **Count All**. When the dictionary scans content containing three instances of the phrase “Confidential Information,” it counts all three instances as three matches.
-- **Count Unique**: The dictionary counts each unique match of the phrase towards the match count only once, regardless of how many times it appears in the content. For example, you create a dictionary with the phrase “Confidential Information” and choose **Count Unique**. When the dictionary scans content containing three instances of the phrase “Confidential Information,” it counts all three instances as one match.
-
-1. Click the **Add Phrase** icon to add additional lines and the **Delete** icon to remove them. See image.
-2. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-[Image: Adding phrases for Zscaler custom DLP dictionaries]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/defining-time-intervals","lastmod":"2026-09-21T01:31Z","nid":"1399161"} -->
-## Defining Time Intervals
-
-- Source: https://help.zscaler.com/zia/defining-time-intervals
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Defining Time Intervals
-- Last modified: 2026-09-21T01:31Z
-- Summary: How to define time intervals for use in policies in the Zscaler Admin Console.
-
-[Watch a video about Time Intervals](https://fast.wistia.net/embed/iframe/5216rd7peb) (shows legacy UI).
-
-You can define time intervals for use in policies. For example, if you want to block users from accessing shopping sites from 8:00 AM to 5:00 PM on weekdays, you can create a time interval called Weekdays that includes Monday through Friday from 8:00 AM to 5:00 PM.
-
-Time intervals use the time zone of the locations that you select for the policy rule. To learn more, see [About Time Intervals](https://help.zscaler.com/zia/about-time-intervals).
-
-To define time intervals:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Internet Access**> **Resources**> **Time Intervals**.
-2. Click **Add**. See image. The **Add Time Interval**drawer appears.
-3. In the **Add Time Interval** drawer: See image.
-  - **Name**: Enter a name to identify the time interval.
-  - **Every Day**: To choose all days of the week, enable this option. If you disable this option, you can choose which days of the week apply to the time interval.
-  - **All Day**: To choose all day as the time period, enable this option. If you disable this option, you can choose the time period that applies to the time interval. Only one time period can be set at a time.
-4. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-[Image: Showing how to add a time interval on the time intervals page]
-
-[Image: Add Time Interval drawer]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deleting-root-certificates","lastmod":"2026-04-01T09:38Z","nid":"1450036"} -->
-## Deleting Root Certificates
-
-- Source: https://help.zscaler.com/zia/deleting-root-certificates
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > Certificates > Deleting Root Certificates
-- Last modified: 2026-04-01T09:38Z
-- Summary: Information on how to delete a custom root certificate on the Root Certificates page in the Zscaler Admin Console.
-
-You can delete all custom root certificates except the default Zscaler Root Certificate. Also, if a root certificate is associated with an isolation profile, you cannot delete it. You must first disable the certificate from the isolation profile before deleting it.
-
-To delete a root certificate:
-
-1. Go to **Infrastructure** > **Internet & SaaS** > **Network Policies** > **Root Certificates**.
-2. Click the **Edit** icon next to the certificate. See image. The **Edit Root Certificate** window appears.
-3. In the **Edit Root Certificate** window:
-  1. Click **Delete**. If the certificate is the default certificate or is associated with an isolation profile, the delete button is grayed out. See image.
-  2. A warning message appears to confirm that you want to delete the certificate. Click **Confirm**. See image.
-
-[Image: ZIA Root Certificates page in the  Zscaler Admin Console]
-
-[Image: The Edit Root Certificate window with Delete button]
-
-[Image: A warning message appears to confirm that you would like to delete the certificate]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deleting-users","lastmod":"2026-10-01T14:37Z","nid":"1400606"} -->
-## Deleting Users
-
-- Source: https://help.zscaler.com/zia/deleting-users
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > User Management > Users > Deleting Users
-- Last modified: 2026-10-01T14:37Z
-- Summary: How to delete a user account in the ZIA Admin Portal.
-
-[Watch a video about User Management](https://fast.wistia.net/embed/iframe/65aszz5npz) (shows Legacy UI).
-
-The Zscaler service provides a number of ways to provision Internet & SaaS users, [groups](https://help.zscaler.com/zia/about-groups), and [departments](https://help.zscaler.com/zia/about-departments) as described in [About Provisioning and Authentication Methods](https://help.zscaler.com/zia/choosing-provisioning-and-authentication-methods). This article describes how to delete individual user accounts on the Internet & SaaS Users page in the Zscaler Admin Console.
-
-To delete a user:
-
-1. Go to **Administration**>**Legacy Admin Management**>**Internet & SaaS Users**>**Users**.
-2. Click the **Edit**icon for the user you want to delete.
-
-The **Edit User** window appears.
-
-1. In the **Edit User** window, click **Delete**.
-2. Click**Confirm**and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-When you create an admin with an entitlement to the Internet & SaaS service, a corresponding user is also created. The Delete option is not available for these user entries. To delete such user entries, you must delete the corresponding admin accounts.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deploying-basic-authentication","lastmod":"2026-09-30T19:16Z","nid":"1498521"} -->
-## Deploying Basic Authentication
-
-- Source: https://help.zscaler.com/zia/deploying-basic-authentication
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Basic Authentication > Deploying Basic Authentication
-- Last modified: 2026-09-30T19:16Z
-- Summary: How to deploy Basic authentication for Internet & SaaS user enrollment and traffic authentication.
-
-This article provides instructions on deploying Basic authentication for your organization.
-
-Basic authentication can be deployed for the following workflows:
-
-- User Enrollment
-- Authenticating Traffic
-
-To deploy Basic authentication for user enrollment:
-
-1. On the Authentication Default Settings page (**Administration**>**Internet & SaaS Authentication**>**Internet Authentication Settings**>**Default Settings**), ensure that the **Hosted DB**is selected for **User Repository Type** and **Form-Based**is selected for **Authentication Type**.
-2. [Create and activate a user in the Zscaler Admin Console.](https://help.zscaler.com/zia/adding-users)
-3. Use the following API POST command to enroll users: `POST /users/<userId>/enroll Payload: { "authMethods" : ["BASIC"], "password" : "<password>" }`Enter the `<userId>` and `<password>` for the configured user. See the [Internet & SaaS (ZIA) API documentation](https://help.zscaler.com/zia/user-management) for more information.
-4. [Save and activate your changes](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console). This computes an HA1 value and propagates it across the Zscaler service.
-
-To deploy Basic authentication for traffic:
-
-1. On the Authentication Default Settings page (**Administration**>**Internet & SaaS Authentication**>**Internet Authentication Settings**>**Default Settings**), ensure that **Hosted DB**is selected for **User Repository Type** and **Form-Based**is selected for **Authentication Type**.
-2. [Configure a location](https://help.zscaler.com/zia/configuring-locations) using your desired forwarding proxy method. Make sure to select **Enforce Authentication**and **Enable Basic Authentication**. If you enable **Enforce Surrogate IP for Known Browsers**, you must select **Cookie and Proxy**for **Supported Authentication Methods** for IP surrogacy to work.
-3. [Save and activate your changes](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deploying-kerberos-authentication","lastmod":"2026-08-20T07:10Z","nid":"1399566"} -->
-## Deploying Kerberos Authentication
-
-- Source: https://help.zscaler.com/zia/deploying-kerberos-authentication
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Kerberos Authentication > Deploying Kerberos Authentication
-- Last modified: 2026-08-20T07:10Z
-- Summary: Information on deploying Kerberos authentication for your organization.
-
-This article provides step-by-step instructions for deploying Kerberos authentication for your organization. To learn more about using Kerberos for your organization, see [About Kerberos Authentication](https://help.zscaler.com/zia/about-kerberos-authentication).
-
-## Requirements
-
-Before deploying Kerberos authentication, see:
-
-- [Kerberos Requirements](https://help.zscaler.com/zia/about-kerberos-authentication#kerberos-requirements)
-- [Kerberos Deployment Guidelines](https://help.zscaler.com/zia/kerberos-deployment-guidelines)
-
-## Deploying Kerberos Authentication
-
-To deploy Kerberos authentication:
-
-- 1. Verify the Kerberos Realm Name Is a Zscaler Registered Domain
-- 2. Provision Users on the Zscaler Service
-- 3. Configure Your Outbound Firewall
-- 4. Configure Kerberos in the ZIA Admin Portal
-- 5. (Optional) Enable Kerberos for a Location
-- 6. Configure the Trust Relationship on the Organization's Server
-- 7. Use PAC files to Forward Traffic to the Zscaler Service
-
-## Troubleshooting
-
-To troubleshoot your Kerberos configuration, see [Troubleshooting Kerberos](https://help.zscaler.com/zia/troubleshooting-kerberos) and [ZIA Public Service Edge Error Codes for Kerberos](https://help.zscaler.com/zia/zen-error-codes-kerberos).
-
-To verify that your Kerberos realm name is a registered domain on the Zscaler service:
-
-1. Go to **Administration**>**Company Profile**.
-2. In the **Organization** tab, verify that the realm name matches one of the domains in the **Domains**field. See image.
-
-[Image: Screenshot of the Domains fields in the Company Profile]
-
-Provision users on the Zscaler service. You can provision users with one of the following options:
-
-- [Manually adding users to the Zscaler Hosted User Database](https://help.zscaler.com/zia/adding-user-account)
-- [Importing users to the Zscaler Hosted User Database](https://help.zscaler.com/zia/importing-user-information-csv-file)
-- [Synchronizing user data from an Active Directory or LDAP server](https://help.zscaler.com/zia/synchronizing-users-directory-server)
-
-The sAMAccountName@Windows- Domain is sent as the Kerberos identifier. You might need to change the user login attribute in your synchronization settings to map to the sAMAccountName.
-
-Configure your outbound firewall to allow the necessary connections. To view the Zscaler Central Authority and ZIA Public Service Edge IP addresses, log in to the ZIA Admin Portal and go to **Help**>**Cloud Configuration Requirements**.
-
-| Source | Destination | Destination Port | Description |
-| --- | --- | --- | --- |
-| Client Workstation | Central Authority IP Addresses | TCP 88 or UDP 88 | Enables the client to authenticate against the Zscaler domain KDC. The choice of TCP or UDP is determined by the client. Some clients fall back to the other protocol if either port is blocked, but this is not guaranteed. |
-| Client Workstation | Public Service Edge IP Address Ranges | TCP 8800 (The default Kerberos authentication port on Public Service Edges.) | Enables the client to send traffic to the global Kerberos authentication port on the Public Service Edge. Not required if Kerberos is enabled on a location. Enabling Kerberos on a location automatically enforces Kerberos authentication, so you can send traffic to the default proxy ports, such as port 80. |
-
-Configure Kerberos as an authentication mechanism to generate the domain trust password that is used to establish the trust relationship between the Zscaler domain and your organization's domain. This password is required when you configure the trust relationship.
-
-1. Go to **Administration**>**Authentication Settings**.
-2. Select **Enable Kerberos**to use Kerberos authentication. You can use Kerberos authentication in addition to other authentication methods. The **Domain Trust Password** field appears. See image.
-3. Under **Domain Trust Password**, click **Generate New Password**.
-
-The **Alert** window appears.
-
-1. In the **Alert** window, click **OK**. The password appears obfuscated.
-2. Click **Reveal Password**.
-3. Copy the password. You need it when you establish the cross-realm trust between your organization's domain and the Zscaler domain.
-4. Click **Conceal Password**.
-5. Save and [activate the change](https://help.zscaler.com/zia/saving-and-activating-changes-admin-portal).
-
-[Image: Screenshot of the obfuscated domain trust password in Authentication Settings]
-
-Optionally enable Kerberos for a location. Only do this task if you want the service to enforce Kerberos authentication on *all* web traffic explicitly forwarded from the location and its associated dedicated ports. Skip this task, if you want to use Kerberos for specific users and another authentication mechanism for all other users in the location.
-
-To enable Kerberos authentication for all users in a location:
-
-1. Go to **Administration** > **Locations**.
-2. Click the **Edit** icon for the location.
-3. Enable **Enforce Authentication**.
-4. Enable **Enable Kerberos Authentication**. See image.
-5. Click **Save** and [activate the change](https://help.zscaler.com/zia/saving-and-activating-changes-admin-portal).
-
-[Image: Screenshot of the Enforce Authentication and Enable Kerberos Authentication toggles]
-
-Configure the trust relationship on the organization's server. See the configuration guide for your server:
-
-- [Configuration Example: Trust Relationship on Windows 2012 Server and GPO Push](https://help.zscaler.com/zia/kerberos-configuration-example-trust-relationship-windows-server-2012-and-gpo-push)
-- [Configuration Example: Trust Relationship on Linux Server](https://help.zscaler.com/zia/kerberos-configuration-example-trust-relationship-linux-server).
-
-To use Kerberos as an authentication mechanism, your organization's users must configure their browsers to use PAC files to forward their traffic to the Zscaler service, even if their location has established an IPSec or VPN tunnel to forward traffic to the service.
-
-To use the default Zscaler PAC file for Kerberos, see [Using the Default Zscaler Kerberos PAC File](https://help.zscaler.com/zia/how-do-i-use-zscaler-kerberos-default-pac-file).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deploying-kerberos-virtual-service-edges-internet-saas","lastmod":"2026-05-05T21:06Z","nid":"1400371"} -->
-## Deploying Kerberos: Virtual Service Edges for Internet & SaaS
-
-- Source: https://help.zscaler.com/zia/deploying-kerberos-virtual-service-edges-internet-saas
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Virtual Service Edge > Deploying Kerberos: Virtual Service Edges for Internet & SaaS
-- Last modified: 2026-05-05T21:06Z
-- Summary: Information on how to deploy Virtual Service Edges for Internet & SaaS (ZIA) using Kerberos authentication for the Zscaler service.
-
-Zscaler supports authentication using Kerberos, an industry-standard security protocol. To learn more about Kerberos benefits, features, and limitations, see [About Kerberos Authentication](https://help.zscaler.com/zia/about-kerberos-authentication). Before deploying Kerberos for Virtual Service Edge for Internet & SaaS (ZIA), see [Kerberos Requirements](https://help.zscaler.com/zia/about-kerberos-authentication#kerberos-requirements), [Kerberos Deployment Guidelines](https://help.zscaler.com/zia/kerberos-deployment-guidelines), and [Deploying Kerberos](https://help.zscaler.com/zia/how-do-i-deploy-kerberos).
-
-To deploy Kerberos authentication for a Virtual Service Edge:
-
-1. Go to **Administration**> **Identity** > **Internet & SaaS** >**Internet Authentication Settings**.
-2. On the **Default Settings** page, under **Kerberos Authentication**, select **Enable Kerberos**. You must enable Kerberos in order for the **Enable Kerberos** option to appear within the **Edit Location** window.
-3. Click **Save**.
-4. Use the following hostname format for a forward proxy or Kerberos PAC file entry:
-  - Forward Proxy
-  - Kerberos PAC File
-5. Go to **Infrastructure** > **Locations**> **Legacy Locations**.
-6. On the **Locations** page, click the **Edit** icon for the location you want to use Kerberos authentication. The **Edit Location** window appears.
-7. In the **Edit Location** window: To learn more, see [Configuring Locations](https://help.zscaler.com/zia/configuring-locations). If Kerberos is enabled only in Authentication Settings and not in the Virtual Service Edge location configuration, all forward proxy traffic landing on ports 80/9443/DPPC-Port using the hostname format `vzen-``<Cluster IP Address>``-``<Company ID>``.gateway.``<Cloud Name>``.net` will do normal authentication, except port 8800. If the Virtual Service Edge location has Kerberos enabled, then all ports will use Kerberos authentication. The Virtual Service Edge redirects traffic to gateway authentication for ports 8800 and 8443 if Kerberos is enabled for the location. You can avoid bypassing Kerberos authentication for these ports by adding the following parameter to the `vzen_custom.conf` file: [SME] spnego_krb_noport_bypass=1 [-end-of-SME-]The following caveats apply to this configuration:
-  1. Select **Enforce Authentication**.
-  2. Select **Enable Kerberos Authentication**.
-  - If Kerberos is enabled for a location with the `spnego_krb_noport_bypass=1` parameter set in the `vzen_custom.conf` file, then all the ports that the Virtual Service Edge is listening on, enforce Kerberos authentication.
-  - The pauth_port (8080) enforces digest authentication irrespective of the `spnego_krb_noport_bypass=1` parameter set in the `vzen_custom.conf` file or either Kerberos or digest authentication being enabled for the location.
-  - The Kerberos port (8800) enforces Kerberos authentication irrespective of the `spnego_krb_noport_bypass=1` parameter set in the `vzen_custom.conf` file or Kerberos authentication being enabled for the location.
-8. Click **Save** and [activate the change](https://help.zscaler.com/unified/saving-and-activating-changes-admin-console).
-
-The hostname format depends on the [deployment mode](https://help.zscaler.com/zia/adding-virtual-service-edge-instances-internet-saas#deployment-mode) of the Virtual Service Edge:
-
-- For cluster deployment mode, use the [cluster IP address](https://help.zscaler.com/zia/adding-virtual-service-edge-clusters#cluster-ip-address):
-
-```
-vzen-
-<Cluster IP Address>
--
-<Company ID>
-.gateway.
-<Cloud Name>
-.net
-```
-
-For example:
-
-```
-vzen-10-66-63-22-370255.gateway.zscalertwo.net
-```
-
-- For standalone deployment mode, use the [proxy IP address](https://help.zscaler.com/zia/adding-virtual-service-edge-instances#proxy-ip-address) of the Virtual Service Edge instance:
-
-```
-vzen-
-<Proxy IP Address>
--
-<
-Company ID>
-.gateway.
-<Cloud Name>
-.net
-```
-
-For example:
-
-```
-vzen-10-66-63-21-370255.gateway.zscalertwo.net
-```
-
-Use the following hostname format for the Kerberos PAC file:
-
-```
-return "PROXY vzen-10-66-63-22-370255.gateway.
-<Cloud Name>
-.net:80; DIRECT";}
-```
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deploying-managing-zscaler-client-connector-zia","lastmod":"2026-06-16T15:01Z","nid":"1401761"} -->
-## Deploying and Managing Zscaler Client Connector for Internet & SaaS
-
-- Source: https://help.zscaler.com/zia/deploying-managing-zscaler-client-connector-zia
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Mobile Security > Zscaler Client Connector Deployment > Deploying and Managing Zscaler Client Connector for Internet & SaaS
-- Last modified: 2026-06-16T15:01Z
-- Summary: Information on how to properly deploy and manage Zscaler Client Connector for the Internet & SaaS service.
-
-To properly deploy and manage Zscaler Client Connector for the Internet & SaaS (ZIA) service, you must complete the following tasks in the Zscaler Admin Console:
-
-- Step 1: Manage Admin Access to the Zscaler Client Connector Portal
-- Step 2: Provision and Authenticate Users
-
-Optionally, you can complete the following tasks when deploying or managing Zscaler Client Connector for Internet & SaaS:
-
-- Configure SSL/TLS Inspection
-- Create Groups
-- Create and Host PAC Files
-
-Manage admin access to the Zscaler Client Connector Portal using role-based administration. To learn more, see [Adding Admin Roles](https://help.zscaler.com/zia/adding-admin-roles).
-
-To use the Zscaler service, you must have an authentication mechanism configured and users provisioned on the Internet & SaaS service. To learn more, see [Understanding User Provisioning and Authentication](https://help.zscaler.com/zia/understanding-provisioning-authenticating-users).
-
-If you do not have an authentication mechanism installed, you must use the Zscaler Client Connector Portal as your [identity provider (IdP)](https://help.zscaler.com/zia/about-identity-providers) to provision and authenticate users. To learn more, see [Using the Zscaler Admin Console as an Identity Provider](https://help.zscaler.com/zscaler-client-connector/using-zscaler-admin-console-identity-provider).
-
-In order to enable [SSL/TLS Inspection](https://help.zscaler.com/zia/understanding-ssltls-inspection) for Zscaler Client Connector, you must first enable the feature in the Zscaler Admin Console for each relevant platform. To learn more, see [Configuring SSL Inspection for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-ssl-inspection-zscaler-client-connector).
-
-For Zscaler Client Connector, you can apply certain policies or settings to specific user groups. To learn more, see [About User Groups](https://help.zscaler.com/authentication-service/about-user-groups).
-
-You can use PAC files in the [Zscaler Client Connector profiles](https://help.zscaler.com/zscaler-client-connector/about-zscaler-client-connector-app-profiles) and [forwarding profiles](https://help.zscaler.com/zscaler-client-connector/about-forwarding-profiles) to determine how to direct your organization’s traffic.
-
-To create custom PAC files for these profiles, Zscaler highly recommends that you use the Zscaler Admin Console default PAC file and customize it as necessary. After you create a custom PAC file, you can [host it in the Zscaler Admin Console](https://help.zscaler.com/zia/about-hosted-pac-files).
-
-To learn more, see [Best Practices for Using PAC Files with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/best-practices-using-pac-files-zscaler-client-connector) and [Writing a PAC File](https://help.zscaler.com/zia/writing-pac-file).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deploying-nss-virtual-appliances","lastmod":"2026-04-20T11:41Z","nid":"1400031"} -->
-## Deploying NSS Virtual Appliances
-
-- Source: https://help.zscaler.com/zia/deploying-nss-virtual-appliances
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Nanolog Streaming Service > NSS Deployment Guides > Deploying NSS Virtual Appliances
-- Last modified: 2026-04-20T11:41Z
-- Summary: How to deploy NSS virtual appliances in the Zscaler Admin Console.
-
-New or clean deployment of Nanolog Streaming Service (NSS) requires VM image running on ZscalerOS version 42.
-
-Depending on your platform, the Zscaler service needs to compute the appropriate resources for your NSS virtual appliance.
-
-The NSS buffers the logs for at least one hour. If a security information and event management (SIEM) system goes offline for maintenance or if the connection between the NSS and the SIEM is disrupted, the NSS buffers the logs and sends them when the connection is re-established. The amount of memory required to buffer the logs is incorporated into the VM spec computation. The buffer size increases proportionally to the amount of RAM allocated to the NSS.
-
-To deploy your NSS virtual appliance, see the deployment guide for your platform:
-
-- [NSS Deployment Guide for Amazon Web Services](https://help.zscaler.com/zia/nss-deployment-guide-aws)
-- [NSS Deployment Guide for Google Cloud Platform](https://help.zscaler.com/zia/nss-deployment-guide-google-cloud-platform)
-- [NSS Deployment Guide for Hyper-V](https://help.zscaler.com/zia/nss-deployment-guide-hyper-v)
-- [NSS Deployment Guide for Microsoft Azure](https://help.zscaler.com/zia/nss-deployment-guide-azure)
-- [NSS Deployment Guide for Nutanix](https://help.zscaler.com/zia/nss-deployment-guide-nutanix)
-- [NSS Deployment Guide for VMware vSphere](https://help.zscaler.com/zia/nss-deployment-guide-vsphere)
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deploying-private-service-edge-internet-saas","lastmod":"2026-09-30T21:06Z","nid":"1401241"} -->
-## Deploying Private Service Edge for Internet & SaaS
-
-- Source: https://help.zscaler.com/zia/deploying-private-service-edge-internet-saas
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Traffic Forwarding > Service Edges > Private Service Edge > Deploying Private Service Edge for Internet & SaaS
-- Last modified: 2026-09-30T21:06Z
-- Summary: Requirements and configuration information for properly deploying Private Service Edge for Internet & SaaS in the Zscaler cloud.
-
-A Private Service Edge for Internet & SaaS (ZIA) is part of the Zscaler cloud. It communicates with other nodes in the cloud, such as the Zscaler Central Authority (CA), for user authentication and policy updates, and the cloud routers and Nanolog clusters for logging and reporting. To learn more, see [Understanding Private Service Edge for Internet & SaaS](https://help.zscaler.com/zia/understanding-private-service-edge-internet-saas).
-
-To deploy a Private Service Edge:
-
-1. Review the following deployment methods and determine the best one for your environment: For all design review questions and architecture considerations, contact your Zscaler Sales representative, who assists in choosing the appropriate Private Service Edge deployment option depending on your environment and requirements.
-  - Deploy inside the DMZ
-  - Deploy outside the Corporate Firewall
-  - Deploy behind the Network Firewall
-2. Ensure that you provide Zscaler with the necessary [network and IP address requirements](https://help.zscaler.com/zia/understanding-private-service-edge-internet-saas#network-ip-address).
-3. After you receive the Private Service Edges from Zscaler, [install them](https://help.zscaler.com/zia/installing-private-service-edge-internet-saas).
-4. Configure the network as follows: Contact your network equipment provider for best practices and network configuration if required.
-  - If the Private Service Edges are deployed in the DMZ of your organization, inside your internal network or behind any network device that might filter or otherwise interfere with communication to and from the Zscaler service, configure all relevant network devices to allow the necessary traffic per the firewall rules posted on config.zscaler.com/<zscaler cloud name>/fcr.
-  - For Direct Server Return (DSR) load balancing to function correctly, enable Gratuitous ARP (GARP) on the network switches directly connected to the Private Service Edges.
-  - Set the switch ports connecting to the Private Service Edges or load balancers (LBs) to Access mode so that traffic between the Private Service Edges and LB NIC ports is not VLAN tagged. The Private Service Edges and LBs do not support VLAN tagging.
-  - Disable Link Level Discovery Protocol (LLDP) on the network switch ports connected to the Private Service Edges.
-  - Most switches offer a Layer 2 flow control option or feature. Disable this feature on all switch ports serving the Internet & SaaS Private Infrastructure VLANs. Internet & SaaS has its own Layer 4 flow control feature embedded in the TCP stack.
-5. Zscaler Operations provisions the Private Service Edges and inform your organization after the Private Service Edges are operational. Zscaler Operations are responsible for the ongoing maintenance of the Private Service Edges. To learn more, see [Hardware Usage Terms](https://help.zscaler.com/product-usage-terms/hardware-usage-terms-policy).
-6. Test the deployment:
-  - If authentication is enabled for your location, browse to an external site and verify that the Zscaler service requests your credentials before it allows access to the internet.
-  - Ensure that your policies are enforced. Verify that the service blocks access to a site due to policy.
-  - View and check the logs using the [dashboard](https://help.zscaler.com/zia/about-dashboards) in the Zscaler Admin Console.
-  - If you have a Digital Experience (ZDX) subscription, check whether you can see your ZIA Private Service Edges' health information on the [ZIA PSE Health Dashboard](https://help.zscaler.com/zdx/monitoring-zia-private-service-edge-dashboard) page.
-7. (Optional) If your organization uses PAC files to forward traffic to the Zscaler service, edit the PAC files and ensure that the variables that point to the Private Service Edges specify the subcloud that Zscaler configured for your organization. To learn more, see [Using PAC Files: Private Service Edge for Internet & SaaS Deployments](https://help.zscaler.com/zia/using-pac-files-private-service-edge-internet-saas-deployments). Also, if applicable, ensure that your [firewall allows the devices from your internal network to reach the Zscaler PAC servers](https://help.zscaler.com/zia/firewall-configuration-requirements-private-service-edge-internet-saas-deployments).
-8. (Optional) If your organization uses GRE tunnels to forward traffic to the Zscaler service, follow the standard procedure for [Self-Provisioning of GRE Tunnels](https://help.zscaler.com/zia/self-provisioning-gre-tunnels). Private Service Edge VIP addresses are available for selection on the GRE Tunnels page in the Zscaler Admin Console. Self-provisioning of GRE tunnels towards Private Service Edge clusters is only supported for clusters deployed on public IP space (i.e., a non-NAT environment). If you need to build a GRE tunnel toward a Private Service Edge cluster deployed within a NAT environment, submit a support ticket from your Zscaler Admin Console.
-
-This deployment method requires configuration changes to your firewall to allow Zscaler cloud communications. These changes can impact firewall performance because internet traffic is sent through the firewall to the Private Service Edge in the DMZ, and then through the firewall again to the internet. This might lead to port or session table exhaustion.
-
-[Image: Diagram of Service Edges for Internet & SaaS in the DMZ.]
-
-The following requirements must be met for this deployment method:
-
-- Configure the firewall to allow the Private Service Edges to communicate with the other nodes in the Zscaler cloud and allow Zscaler Operations to maintain and monitor the Private Service Edges. This deployment also requires ongoing maintenance as the Zscaler cloud expands. To learn more, see [Firewall Configuration Requirements: Private Service Edge for Internet & SaaS Deployments](https://help.zscaler.com/zia/firewall-configuration-requirements-private-service-edge-internet-saas-deployments).
-- For redundancy, configure a backup tunnel to Private Service Edges at another data center or to a Public Service Edges for Internet & SaaS.
-- Assign multiple public IP addresses per Private Service Edge. To learn more, see [Network and IP Address Requirements](https://help.zscaler.com/zia/understanding-private-service-edge-internet-saas#network-ip-address).
-
-Zscaler highly recommends that you send your HTTP/HTTPS traffic through a GRE or IPSec tunnel from your firewall to the Private Service Edges. The primary incentive is to group all outbound internet traffic inside a tunnel to remediate and avoid potential port or session table exhaustion on the firewall. This arrangement does not require configuration changes to your firewall to accommodate the communication requirements of the Private Service Edge.
-
-If you use PAC files to forward your traffic to the Private Service Edges, see [Using PAC Files: Private Service Edge for Internet & SaaS Deployments](https://help.zscaler.com/zia/using-pac-files-private-service-edge-internet-saas-deployments).
-
-[Image: Diagram of Service Edges for Internet & SaaS outside the Firewall]
-
-The following requirements must be met for this deployment method:
-
-- Configure GRE or IPSec VPN tunnels to the Private Service Edges. To learn more, see [Understanding Generic Routing Encapsulation (GRE)](https://help.zscaler.com/zia/understanding-generic-routing-encapsulation-gre) and [Understanding IPSec VPNs](https://help.zscaler.com/zia/understanding-ipsec-vpns).
-  - Send only HTTP/HTTPS traffic to the Private Service Edges. Send all other traffic directly to the internet.
-  - Send un-NATed traffic through the tunnels for visibility into user traffic.
-- For redundancy, configure backup tunnels to Private Service Edges at another data center or to a Public Service Edges.
-- Assign multiple public IP addresses per Private Service Edge. To learn more, see [Network and IP Address Requirements](https://help.zscaler.com/zia/understanding-private-service-edge-internet-saas#network-ip-address).
-
-You might decide to install the Private Service Edges behind the corporate firewall. This deployment option also requires configuration changes to the firewall.
-
-[Image: Diagram of Service Edge behind firewall]
-
-The following requirements must be met for this deployment method:
-
-- Configure the firewall to allow the Private Service Edges to communicate with the other nodes in the Zscaler cloud and allow Zscaler Operations to maintain and monitor the Private Service Edges. This deployment also requires ongoing maintenance as the Zscaler cloud expands. To learn more, see [Firewall Configuration Requirements: Private Service Edge for Internet & SaaS Deployments](https://help.zscaler.com/zia/firewall-configuration-requirements-for-private-service-edge-deployments).
-- For redundancy, configure a backup tunnel to Private Service Edges at another data center or to a Public Service Edge.
-- Assign multiple public IP addresses and multiple RFC 1918 IP addresses per Private Service Edge, along with 1:1 static NAT on your organization's NAT devices. To learn more, see [Network and IP Address Requirements](https://help.zscaler.com/zia/understanding-private-service-edge-internet-saas#network-ip-address).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deploying-ssltls-inspection","lastmod":"2026-02-12T22:59Z","nid":"1398696"} -->
-## Deploying SSL/TLS Inspection
-
-- Source: https://help.zscaler.com/zia/deploying-ssltls-inspection
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > SSL/TLS Inspection > Deploying SSL/TLS Inspection
-- Last modified: 2026-02-12T22:59Z
-- Summary: Information on how to deploy SSL/TLS Inspection for your organization.
-
-To deploy SSL/TLS Inspection:
-
-- 1. Review Best Practices for SSL/TLS Inspection
-- [2. Choose the CA and Configure the Appropriate Root Certificate](https://help.zscaler.com/zia/choosing-ca-certificate-ssltls-inspection)
-- [3. Install the Certificate to an Application-Specific Trusted Store](https://help.zscaler.com/zia/adding-custom-certificate-application-specific-trusted-store)
-- [4. Configure the SSL/TLS Inspection Policy](https://help.zscaler.com/zia/configuring-ssltls-inspection-policy)
-
-Before deploying SSL/TLS Inspection for your organization, consider the following best practices:
-
-- Enable SSL/TLS Inspection on a small location or test lab before enabling it on all locations in your organization to understand how this feature works.
-- If you are using the Zscaler intermediate certificate, ensure that the Zscaler root certificate is distributed to all users and that it is installed in their browsers before enabling SSL/TLS in a location.
-- You might also update your end user [notification](https://help.zscaler.com/zia/about-acceptable-use-policy-and-end-user-notifications) to inform users of your organization's SSL/TLS Inspection policy.
-- When you define SSL/TLS Inspection policy, you can create a list of URLs/[URL categories](https://help.zscaler.com/zia/about-url-categories) and cloud apps/[cloud app categories](https://help.zscaler.com/zia/cloud-app-categories) for which SSL/TLS transactions are not to be decrypted.
-- Start by enabling SSL/TLS Inspection for risky URL categories only, such as Privacy Risk and Legal Liability categories. Include all other categories in the list of URL categories for which SSL/TLS transactions are not to be decrypted. Then, when your organization is ready, enable SSL/TLS Inspection for all URL categories except Finance and Health, to allay privacy concerns within the organization.
-- The list of URL categories and cloud apps for which SSL/TLS transactions are not decrypted does not apply to remote users who configure their browsers or[PAC files](https://help.zscaler.com/zia/what-pac-file)to send traffic to port 9443. To use this feature, your organization must subscribe to a dedicated proxy port.
-- Ensure to update the global bypass list to bypass TLS sessions using Client Certificate Authentication. Zscaler does not support the decryption of mutually authenticated TLS sessions.
-
-Mutual TLS authentication, or two-way TLS, is a digital security protocol where both the client and the server verify each other's identities before initiating communication. This protocol enhances security by ensuring that the data is shared only between authenticated and trusted entities. This reduces the risk of impersonation or man-in-the-middle attacks.
-
-In this authentication process, the client and server exchange digital certificates, essentially digital IDs issued by trusted authorities known as Certificate Authorities (CAs). The certificates contain public keys and other identifying information that helps verify the identity of the entities involved in the communication.
-
-In general, client certificate authentication is part of the mutual TLS authentication process. It is a step where the server asks the client to present its digital certificate for validation. The server allows the client to access its resources when the certificate is valid and trusted. It provides an additional layer of security compared to standard TLS, where only the server is authenticated.
-
-- Firefox browsers do not accept SSL/TLS certificates installed in Internet Explorer browsers. You must [install SSL/TLS certificates on Firefox browsers](https://help.zscaler.com/zia/deploying-zscaler-certificate-mozilla-firefox-browsers) separately if your organization allows Firefox browsers. Google Chrome, however, uses the same certificate store as Microsoft Edge.
-- Certain client applications, like Dropbox, use a technique called [certificate pinning](https://help.zscaler.com/zia/public-key-pinning-and-zscaler), where the client application is hard coded to accept only one specific client certificate. Apps that use certificate pinning might not work with SSL/TLS Inspection. They should be included in the list of URL categories for which SSL/TLS transactions will not be decrypted.
-- Enable user authentication as well, to allow the service to apply user policies.
-- To learn how SSL/TLS Inspection impacts what policies are enforced by the service, see [About Policy Enforcement](https://help.zscaler.com/zia/about-policy-enforcement).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deploying-zscaler-authentication-bridge","lastmod":"2026-09-30T19:26Z","nid":"1399636"} -->
-## Deploying a Zscaler Authentication Bridge
-
-- Source: https://help.zscaler.com/zia/deploying-zscaler-authentication-bridge
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Authentication & Administration > User Management & Authentication Settings > Zscaler Authentication Bridge > Deploying a Zscaler Authentication Bridge
-- Last modified: 2026-09-30T19:26Z
-- Summary: How to deploy a Zscaler Authentication Bridge (ZAB).
-
-The Zscaler Authentication Bridge (ZAB) is a virtual machine (VM) that you can use to [provision and authenticate users](https://help.zscaler.com/zia/about-provisioning-authenticating-users). To learn more, see [About the Zscaler Authentication Bridge](https://help.zscaler.com/zia/about-zscaler-authentication-bridge).
-
-If you're subscribed to multiple ZABs, only one ZAB can synchronize your users. For example, you can deploy two ZABs, and the Zscaler service automatically uses the healthy one to sync users. If you also want to use the ZAB for authentication, ensure the configured ZAB URL can address both ZABs. During deployment, you can create a DNS entry for the ZAB. The user is redirected to the URL during the password authentication phase. You can implement a round-robin DNS or put the ZABs behind a load balancer to achieve an active deployment.
-
-New or clean deployment of ZAB requires VM image running on Zscaler OS version 24.
-
-## Requirements
-
-Ensure you have the following to deploy the ZAB:
-
-- Hypervisor VMware ESX/ESXi version 6.0 and later.
-- A VM with:
-  - 2 GB of RAM minimum. This increases with the number of users.
-  - 64-bit Xeon CPU. Two cores assigned to the VM.
-  - 1 network interface with a static IP address. This IP address is used for control and data connections to the Zscaler cloud and to connect to the directory server. Your administrator can also use it to make an SSH connection to the VM.
-- A ZAB subscription.
-- [Super admin](https://help.zscaler.com/zia/adding-super-admin-role) access for the Zscaler Admin Console.
-- Log in information for your directory server.
-
-## Prerequisites
-
-Ensure your outbound firewall is configured to allow the necessary connections. The ZAB requires outbound connections to the Zscaler service. To view the firewall requirements, go to:
-
-```
-https://config.zscaler.com/
-<Zscaler Cloud Name>
-/zab
-```
-
-The <Zscaler Cloud> depends on the URL you use to log in to the Zscaler service. For example, if you log in to admin.zscalerbeta.net, then go to https://config.zscaler.com/zscalerbeta.net/zab. To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/zia/what-my-cloud-name-zia).
-
-## Deploying a ZAB
-
-Only [super admins](https://help.zscaler.com/zia/adding-super-admin-role) can deploy a ZAB.
-
-To deploy a ZAB:
-
-- 1. Verify the ZAB subscription.
-- [2. Add the ZAB using the Zscaler Admin Console.](https://help.zscaler.com/zia/adding-zscaler-authentication-bridge)
-- [3. Download the ZAB virtual machine (VM).](https://help.zscaler.com/zia/downloading-zscaler-authentication-bridge-vm)
-- 4. Download the ZAB SSL certificate.
-- 5. Configure the ZAB network settings.
-- 6. Install the ZAB client SSL certificate.
-- 7. Install the server SSL certificate.
-- 8. Install and start the ZAB software.
-- 9. (Optional) Configure nested groups on the ZAB.
-- 10. Configure the user synchronization settings.
-- 11. (Optional) Configure the local NTP server to synchronize time with the ZAB.
-
-## Troubleshooting
-
-You can use the following commands to troubleshoot your ZAB configuration:
-
-- Enter the following command to view a ​​list of the ZAB commands:
-
-```
-zab -h
-```
-
-- Enter the following command to run a script to test access to the outbound firewall:
-
-```
-zab test-firewall
-```
-
-- Enter the following command to collect all the relevant ZAB log files and configuration files. You can then compress the files into a ZIP file and send it to Zscaler Support for troubleshooting.
-
-```
-zab collect-diagnostics
-```
-
-- Enter the following command to allow Zscaler Support remote access to examine and diagnose configuration errors. This feature is disabled by default.
-
-```
-zab enable-remote-debugging
-```
-
-- Enter the following command to allow Zscaler Support remote access to log in to your ZAB via SSH. An interactive shell is useful when additional troubleshooting assistance is required. This feature is disabled by default.
-
-```
-zab support-access-start
-```
-
-To verify your organization's ZAB subscription:
-
-1. Go to **Administration**>**Subscription**> **Internet & SaaS**.
-2. Verify that your organization is subscribed to **Zscaler Auth Bridge**. See image.
-
-[Image: Screenshot of the ZAB subscription on the Subscriptions page]
-
-The ZAB uses an SSL certificate to authenticate itself to the Zscaler service.
-
-To download the ZAB SSL certificate:
-
-1. Go to **Administration**>**Internet & SaaS Authentication**>**Internet Authentication Settings**> **Authentication Bridges**.
-2. In the **SSL Certificate** column of the ZAB, click **Download**. See image.
-
-[Image: Screenshot of the Download button for the authentication bridge]
-
-To configure the network settings of the ZAB:
-
-1. On the ZAB, log in with the following default credentials:
-  - **Username**: zsroot
-  - **Password**: zsroot See image.
-2. Switch to a superuser, by entering the following command:
-
-```
-sudo su -
-```
-
-1. Enter the password. In this example, it's `zsroot`. See image.
-2. Enter the following command to configure the ZAB network settings:
-
-```
-zab configure
-```
-
-1. Enter the the following information for the network settings:
-
-- Name server IP address
-- ZAB IP address and netmask See image.
-
-1. Enter the following command to verify your configuration:
-
-```
-zab dump-config
-```
-
-See image.
-
-Zscaler strongly recommends that you change the default password by entering the following command
-
-```
-passwd
-<Username>
-```
-
-For example, if you're using the default username, enter `passwd zsroot`.
-See image.
-
-[Image: Screenshot logging in to the ZAB VM console]
-
-[Image: Screenshot changing the password in the ZAB VM console]
-
-[Image: Screenshot switching to a superuser in the ZAB VM console]
-
-[Image: Screenshot of the ZAB configuration in the ZAB VM console]
-
-[Image: Screenshot of the zab dump-config command in the ZAB VM console]
-
-Install the ZAB SSL certificate you downloaded from the Zscaler Admin Console in [4. Download the ZAB SSL Certificate](https://help.zscaler.com/zia/how-do-i-deploy-zscaler-authentication-bridge#downloadzabssl). The certificate authenticates the ZAB to the Zscaler service.
-
-To install the ZAB SSL certificate:
-
-1. Copy the client certificate securely to the ZAB VM. Zscaler recommends that you use SCP or SFTP instead of FTP.
-2. On the ZAB, enter the following command to install the ZAB:
-
-```
-zab install-client-cert ZabCert.zip
-```
-
-See image.
-
-1. Enter the following command to verify that the ZAB is associated with the Zscaler cloud and your organization:
-
-```
-zab dump-config
-```
-
-See image.
-
-[Image: Screenshot of the zab install-client-cert ZabCert.zip command in the ZAB VM console]
-
-[Image: Screenshot of the zab dump-config command in the ZAB VM console]
-
-In order for the ZAB to authenticate a user against the AD, it needs to present the user with an authentication form, where the user enters their credentials to be validated against the AD. To be able to serve the form over a webpage, the ZAB has an HTTPS server component running on it.
-
-You can either install your own certificate signed by a trusted Certificate Authority or install a self-signed certificate. A server certificate from an issuing authority must be used if you're using the ZAB for user authentication. This prevents the user from seeing a server certificate warning in the browser. However, if you're using ZAB only to provision users but not to authenticate them, you can allow the system to generate a self-signed certificate.
-
-Configure one of the following options:
-
-- Install A Certificate Signed by a Trusted Certificate Authority
-- Install a Self-Signed Certificate
-
-To install a certificate signed by a trusted Certificate Authority:
-
-1. Copy the server certificate and the private key on to the ZAB.
-2. Copy the full path of the certificate and the private key.
-3. Enter the following command:
-
-```
-zab install-server-cert
-```
-
-1. Enter the full path of the server certificate in PEM format.
-2. Enter the full path of the server private key.
-3. (Optional) Enter a passphrase to decrypt the private key. There are no restrictions for the passphrase.
-4. Enter `y` when it asks if you have a separate host CA certificate file.
-5. Enter the full path of the host CA certificate in PEM format.
-
-```
-root@ZAB:/usr/home/zsroot/servercerts # zab install-server-cert
-Please enter full path of the server certificate in PEM format (Empty to generate self-signed cert): /var/test_servercert.pem
-Please enter full path of the server key in PEM format: /usr/home/zsroot/servercerts/zscaler.encrypted.key
-Please enter passphrase for decrypting the server key:
-REPEAT: Please enter passphrase for decrypting the server key:
-Validating pass_phrase with /usr/home/zsroot/servercerts/zscaler.encrypted.key...
-Pass phrase works!
-Do you have a separate host CA certificate file? <y/n> : [y]: y
-Please enter complete path of the host CA certificate file:/usr/home/zsroot/servercerts/chain.pem
-Copying files to /sc/conf...
-Finished server certificate installation.
-```
-
-To install a self-signed certificate:
-
-1. Enter the command:
-
-```
-zab install-server-cert
-```
-
-See image.
-
-1. Click **Enter** on your keyboard.
-2. Under **Self signed certificate generation**, enter your domain name.
-3. Enter a passphrase for generating the certificate. There are no restrictions for the passphrase. See image.
-
-[Image: Screenshot of the command to generate server certificate]
-
-[Image: Screenshot of the commands issued to generate a self signed certificate]
-
-To install and start the ZAB software:
-
-1. Enter the following command to install and update the ZAB software:
-
-```
-zab update-now
-```
-
-See image.
-
-1. Enter the following command to start the ZAB:
-
-```
-zab start
-```
-
-See image.
-
-1. Enter the following command to enable ZAB automatic startup:
-
-```
-zab enable-autostart
-```
-
-See image.
-
-1. Enter the following command to display the process running:
-
-```
-zab status
-```
-
-See image.
-
-1. Enter the following command to verify the ZAB is making outbound connections:
-
-```
-sockstat -4
-```
-
-See image.
-
-[Image: Screenshot of the zab update-now command in the ZAB VM console]
-
-[Image: Screenshot of the zab start command in the ZAB VM console]
-
-[Image: Screenshot of the zab enable-autostart command in the ZAB VM console]
-
-[Image: Screenshot of the zab status command in the ZAB VM console]
-
-[Image: Screenshot of the sockstat -4 command in the ZAB VM console]
-
-Nesting groups is adding a group as a member of another group in order to consolidate member accounts and reduce replicated traffic. Enabling nested groups on the ZAB allows the Zscaler service to flatten and sync user group membership for nested groups.
-
-To enable nested groups on the ZAB:
-
-1. Enter the following command to enable nested groups:
-
-```
-zab enable-nested-groups
-```
-
-See image.
-
-1. Restart the ZAB
-
-To disable nested groups on the ZAB:
-
-1. Enter the following command to disable nested groups:
-
-```
-zab disable-nested-groups
-```
-
-See image.
-
-1. Restarts the ZAB
-
-[Image: Screenshot of the ZAB CLI commands for enabling nested groups.]
-
-[Image: Screenshot of the ZAB CLI commands for disabling nested groups.]
-
-After you configure the ZAB, you must use the Zscaler Authentication Wizard to synchronize users with the ZAB. You optionally can configure the service to use the ZAB for authentication as well. To learn more about the steps in the Authentication Wizard, see [Synchronizing User Data with an Active Directory or OpenLDAP](https://help.zscaler.com/zia/synchronizing-user-data-active-directory-openldap#setupwizard).
-
-To configure the Zscaler to synchronize users with the ZAB:
-
-1. In the Zscaler Admin Console, go to **Administration**>**Internet & SaaS Authentication**>**Internet Authentication Settings**>**Default Settings**.
-2. In the **Authentication Profile** tab, under **Directory Type**, choose **Active Directory**.
-
-See image.
-
-1. Click **Authentication Wizard**.
-
-See image.
-
-1. In **Directory Server**:
-  1. **Authentication Agent Hosting**: Choose **Enterprise**.
-  2. **Directory Server IP Address**: Enter the IP address of the directory server that the ZAB connects to.
-  3. **Authentication Agent Address**: Enter the ZAB URL if your organization is using the ZAB for user authentication. If your organization is using another authentication mechanism (e.g., SAML or OpenLDAP), then you can enter any IP address.
-  4. Click **Next**.
-
-See image.
-
-1. In **Authentication**:
-  1. **Use Anonymous Authentication**: Enable if the directory server allows anonymous access. Ensure that this option is also enabled on your directory server.
-  2. **Bind DN**: Enter the DN of any user account to query the directory server. The user doesn't have to be an administrator.
-  3. **Bind Password**: Enter the password of the entered user account.
-  4. Click **Next**.
-
-See image.
-
-1. In **Detected Settings**:
-  1. **Base DN**: The Zscaler service connects to the directory server and automatically populates this field.
-  2. **Pagination**: Choose **Auto (Recommended)**.
-  3. Click **Next**.
-
-See image.
-
-1. In **Lookup & Attributes**:
-  1. **Lookup Parameters**: Choose **Auto**.
-  2. **Lookup User Entry**: Enter an email address, login name, DN, or LDAP attribute., and click **Look Up User**. The Zscaler service queries the directory server for the user entry and attributes.
-  3. **Lookup Results**: Displays the user's attributes that were retrieved from the directory server. The Zscaler service uses this information to populate the **Attributes Field** section below.
-  4. Click **Next**.
-
-See image.
-
-1. In **Synchronization**, click **Start Synchronization** to start synchronizing the Zscaler service with the directory server. The wizard displays the synchronization status and results. Click **Next**.
-
-See image.
-
-1. In **Authentication Parameters**:
-  1. **Test User Login**: Enter a test user's login ID.
-  2. **Test User Password**: Enter a test user's password.
-  3. **Check Authentication**: Click to verify the user's credentials, and ensure the information was synchronized correctly.
-  4. Click **Next**.
-
-See image.
-
-1. In **Review**, click **Finish**.
-
-[Image: Screenshot highlighting the Active Directory option under the Directory Type.]
-
-[Image: Screenshot highlighting the Authentication Wizard option for Active Directory.]
-
-[Image: Screenshot of the configured Directory Server step in the Authentication Wizard.]
-
-[Image: Screenshot of the configured Authentication step in the Authentication Wizard.]
-
-[Image: Screenshot of the configured Detected Settings step in the Authentication Wizard.]
-
-[Image: Screenshot of the configured Lookup & Attributes step in the Authentication Wizard.]
-
-[Image: Screenshot of the configured Synchronization step in the Authentication Wizard.]
-
-[Image: Screenshot of the configured Authentication Parameters step in the Authentication Wizard.]
-
-Optionally, if you have a local NTP server, you can configure the ZAB to synchronize time with the server.
-
-To configure the ZAB to synchronize time with the NTP server:
-
-1. On the ZAB, enter the following command:
-
-```
-crontab -e
-```
-
-1. Add the following line with your local NTP server name:
-
-```
-*/10 * * * * ntpdate
-<NTP Server Name>
-```
-
-1. Save and exit.
-
-The time synchronization command runs every 10 minutes.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deploying-zscaler-internet-access-china","lastmod":"2023-10-31T09:47Z","nid":"1414841"} -->
-## Deploying Zscaler Internet Access in China
-
-- Source: https://help.zscaler.com/zia/deploying-zscaler-internet-access-china
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Reference Architecture > Deploying Zscaler Internet Access in China
-- Last modified: 2023-10-31T09:47Z
-- Summary: The Deploying Zscaler Internet Access (ZIA) in China reference architecture guide that steers you through the architecture process, and provides technical deep dives into specific platform functionality and integrations.
-
-The Zscaler Reference Architecture series delivers best practices based on real-world deployments. The recommendations in this series were developed by Zscaler's transformation experts from across the company. This guide will steer you through the architecture process and provide technical deep dives into specific platform functionality and integrations. The Zscaler Reference Architecture series is designed to be modular, so this guide will show you how to configure a different aspect of the platform in order to allow you meet your specific policy goals.
-
-Accessing the internet from China is a well-known issue for many organizations. Where in most of the world you can expect consistent and unregulated access, China is unique in its complexity as both the technical and regulatory environments change rapidly. To successfully operate within this environment requires a new approach to network operations. To help you navigate this difficult environment, Zscaler has developed solutions with service providers inside of China. Zscaler's partnership includes deploying ZIA Public Service Edge data centers within China, and ZIA Private Service Edge devices within the service providers themselves.
-
-[Deploying Zscaler Internet Access in China](https://help.zscaler.com/downloads/zia/reference-architecture/deploying-zscaler-internet-access-china/Deploying-Zscaler-Internet-Access-in-China-Reference-Architecture.pdf) [Download PDF](https://help.zscaler.com/downloads/zia/reference-architecture/deploying-zscaler-internet-access-china/Deploying-Zscaler-Internet-Access-in-China-Reference-Architecture.pdf)
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/deployment-scenarios-ssltls-inspection","lastmod":"2026-09-25T04:55Z","nid":"1401941"} -->
-## Deployment Scenarios for SSL/TLS Inspection
-
-- Source: https://help.zscaler.com/zia/deployment-scenarios-ssltls-inspection
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > SSL/TLS Inspection > Deployment Scenarios for SSL/TLS Inspection
-- Last modified: 2026-09-25T04:55Z
-- Summary: Information on various deployment scenarios for SSL/TLS Inspection using the Zscaler Admin Console.
-
-Zscaler's SSL/TLS Inspection can be deployed in different scenarios. The following scenarios show how the service applies SSL/TLS Inspection based on traffic source and whether authentication or other features are enabled.
-
-- HTTPS Traffic from Known Locations
-- HTTPS Traffic from Remote Users
-
-Be aware of whether you protect HTTPS traffic by deploying SSL/TLS Inspection or by blocking specific HTTPS traffic. The Zscaler Admin Console must first identify the host in an HTTPS request through an explicit or transparent [proxy mode](https://help.zscaler.com/zia/what-proxy-mode).
-
-The Zscaler service supports TLS 1.0, 1.1, and 1.2. When SSL/TLS Inspection is enabled, the service inspects all SSL/TLS sessions, regardless of version.
-
-When an organization’s traffic is forwarded from a known location (an internet gateway configured in the Zscaler Admin Console), the Zscaler service applies [URL Filtering](https://help.zscaler.com/zia/about-url-filtering) and [Cloud App Control](https://help.zscaler.com/zia/about-cloud-app-control) policies as described in the following list, depending on whether user authentication is enabled.
-
-- **Authentication Enabled**: Zscaler recommends this configuration because it enables the service to enforce granular URL and Cloud App Control policies at the user level.
-- **Authentication Disabled**: The service applies location-based URL and Cloud App Control policies. It cannot apply any user or group policies because authentication is disabled. Ensure that the appropriate location is specified in the Location setting of the URL and Cloud App Control policies.
-
-There are some extra steps needed when dealing with remote users, or users from an unknown location. The following are some options:
-
-## Zscaler Client Connector
-
-The recommended option is to install and use Zscaler Client Connector on the client machines of your remote users.
-
-## Dedicated Proxy Port
-
-If your organization has subscribed to a dedicated port and has gateway locations created using the dedicated port, your organization’s users might forward traffic to Zscaler on said port.
-
-Whether SSL/TLS traffic should be inspected or not is something that can be defined by the location configuration. As the port is unique to the organization, it would be used as an identifier to apply your organization's SSL/TLS and authentication bypasses.
-
-However, if the first transaction from a user is from an unregistered IP and is an HTTPS request, the identity of the user is unknown and to accept the traffic the transaction needs to be authenticated. This is to ensure Zscaler is not used as an open proxy by unauthorized users.
-
-If the organization has Show Notifications enabled under Internet Access > Policy > SSL/TLS Inspection in the Zscaler Admin Console, then the transaction is intercepted and checked for a valid authentication cookie. If the cookie is not present, the user is redirected for authentication. After authentication, the traffic is accepted by Zscaler and appropriate policies applied.
-
-The user would need to have appropriate root certificates installed on the user’s browsers to avoid certificate warnings.
-
-If the organization has Show Notifications disabled, then the transaction is dropped. The user would need to access an HTTP page and provide a valid authentication cookie or go through the authentication process before accessing the HTTPS page.
-
-## TCP Port 9443
-
-Users can connect to Public Service Edges for Internet & SaaS (ZIA) on port 9443 and all HTTPS connections are subject to SSL/TLS Inspection. The drawback of this method is that the capability to bypass certain traffic based on URLs and URL categories from SSL/TLS scanning and authentication is lost.
-
-Users should also have the appropriate SSL/TLS certificate installed. If it is not installed and a user forwards traffic to port 9443, the browser displays certificate warnings.
-
-## TCP Port 80/443/9400/9480
-
-Remote users might forward traffic to Zscaler on ports 80/443/9400 and 9480. However, there are a few issues to be aware of:
-
-- SSL/TLS traffic is not intercepted and policies are not implemented on SSL/TLS traffic.
-- If the first transaction from an unregistered IP address and is on HTTPS, the transaction is blocked. The user would need to access an HTTP page and provide a valid authentication cookie or go through the authentication process before accessing the HTTPS page.
-- SSL/TLS and authentication bypass are not applied.
-
-## TCP Port 8800
-
-Remote users might use port 8800 to forward traffic to Zscaler, and Public Service Edges attempt to authenticate the user using the Kerberos method of authentication. The organization might choose to inspect HTTPS traffic by enabling Enable SSL/TLS Inspection for Remote Users with Kerberos under Internet Access > Policy > SSL/TLS Inspection.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zia/detecting-and-controlling-dns-tunnels","lastmod":"2026-05-25T21:06Z","nid":"1400861"} -->
-## Detecting and Controlling DNS Tunnels
-
-- Source: https://help.zscaler.com/zia/detecting-and-controlling-dns-tunnels
-- Product: Internet & SaaS (ZIA)
-- Path: Internet & SaaS (ZIA) Help > Policies > Firewall > DNS Control > Detecting and Controlling DNS Tunnels
-- Last modified: 2026-05-25T21:06Z
-- Summary: Information on the Zscaler service's tunneling detection techniques.
-
-The Zscaler service can detect DNS tunneling occurring in your network by using sophisticated machine learning techniques. You can [create granular rules](https://help.zscaler.com/zia/configuring-dns-control-policy) to control DNS tunnels as part of your [DNS Control](https://help.zscaler.com/zia/about-dns-control) policy. You can also analyze and visualize your DNS tunnels and network applications. The service logs all detected DNS tunnels and network apps in [DNS Insights](https://help.zscaler.com/zia/about-insights). You can also view the most commonly encountered tunnels and apps in the DNS Overview [dashboard](https://help.zscaler.com/zia/about-dashboards).
-
-## DNS Tunnels
-
-DNS tunneling is commonly used to circumvent security. Tunneling can be used for benign reasons. For example, an antivirus update done by endpoint software. However, it is also used for more malicious purposes, such as evading captive portals.
-
-To create a DNS tunnel, a user sets up a tunnel client that sends out a request on port 53 to a DNS tunnel server. The DNS tunnel server can use this newly created tunnel to compromise the TXT field of the DNS response message. These payloads can introduce a variety of security hazards which are often not detected due to the trusted character of DNS traffic. If malicious DNS tunneling goes unobserved it creates significant risk, with companies leaving themselves open to data exfiltration, command and control activity, as well as other hazards.
-
-[Image: Diagram showing basic tunneling process]
-
-## How Zscaler DNS Tunneling Detection Works
-
-The Zscaler service enables you to detect and control DNS tunneling occurring in your networks. The service provides a DNS proxy. You can use this proxy as a firewall to DNS traffic. All traffic that goes through this proxy is logged by the service. The Zscaler analytics system then fetches these logs, processes them, and sends them to the DNS tunneling detection engine. The detection engine uses advanced machine learning techniques to compute a risk score to classify domains. When the engine detects a tunnel hostname, the information is propagated to all [Public Service Edges for Internet & SaaS (ZIA)](https://help.zscaler.com/zia/about-public-service-edges-internet-saas). The proxy server then acts according to your policy configuration.
-
-[Image: Diagram demonstrating how Zscaler's tunneling detection works]
-
-The service places any tunnels it detects into one of three categories:
-
-- **Commonly Allowed DNS Tunnels**: This contains tunnels that use DNS tunneling for productive reasons. It is mostly composed of traffic from security services.
-- **Commonly Blocked DNS Tunnels**: This contains tunnels that are malicious, can cause a loss of productivity, or can cause a loss of data.
-- **Unknown DNS Tunnels**: This contains tunnels that are not yet classified.
-
-### DNS Applications
-
-There are 4 additional categories that you can control alongside the DNS tunnels:
-
-- **Network Service**: This contains different network protocols, such as TCP and UDP.
-- **Social Networking**: This contains popular websites with social networking components, such as Facebook and LinkedIn.
-- **Web**: This contains widely used websites, such as Amazon and CNN.
-- **Web Search**: This contains popular search engines, such as Google and Bing.
-
-These categories give administrators the flexibility to control any of these items at the DNS level.
-
-From these categories, users can either select the whole category or individual items to make up a DNS Application Group. To learn more, see [About DNS Application Groups](https://help.zscaler.com/zia/about-dns-application-groups).
 <!-- /ZS-ARTICLE -->

@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — ZPA — Private Access (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-09-28 10:07 UTC
-Posts in this file: 316
+Generated: 2026-12-28 12:16 UTC
+Posts in this file: 328
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -1875,6 +1875,233 @@ No environment file found
 Associated Tags
 
 automation
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Article Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Articles/aSmPJ00000GfY7l0AF/zero-trust-branch","lastmod":"2026-12-07T16:11:55.000Z","id":"aSmPJ00000GfY7l0AF"} -->
+## Zero Trust Branch
+
+- Source: https://community.zscaler.com/s/Articles/aSmPJ00000GfY7l0AF/zero-trust-branch
+- Type: Article
+- Last activity: 2026-12-07T16:11:55.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Article Details
+
+Zero Trust Branch
+
+Shubham Pandey
+
+(Employee) posted an Article
+
+Edited 11h ago
+
+Zero Trust Branch
+
+What's New in 8.3.0
+
+Smarter routing, OT visibility, and self-service ops — all in one release.
+
+Key Highlights
+
+Dragos Integration — OT meets Zero Trust
+
+(New)
+
+End-to-end integration with the Dragos Platform. OT asset discovery, network monitoring, and threat detection now live inside your Zero Trust Branch console — no bolt-on tools, no manual asset spreadsheets.
+
+Why it matters: If you run manufacturing floors, utilities, or industrial sites, your security team finally gets the OT context they've been stitching together manually.
+
+Learn More
+
+Private Service Edge (PSE) — keep branch traffic local
+
+(Preview)
+
+Zero Trust Branch now supports routing Private Access traffic to a configured Private Service Edge — giving administrators the option to direct branch ZPA traffic to their own PSE brokers instead of the default Public Service Edge.
+
+Why it matters: Latency-sensitive branch apps get the performance boost without changing your security posture.
+
+Learn More
+
+Self-Service Appliance Onboarding
+
+(New)
+
+Claim, edit, and release hardware directly from the portal. No factory pipeline wait. No tickets.
+
+Why it matters: Branch provisioning is now on your timeline, not ours.
+
+Learn More
+
+Zero Trust SD-WAN
+
+Policy-Based NAT
+
+(New)
+
+SNAT or No NAT per PBR rule on WAN egress — overrides site-level MASQUERADE when you need precision.
+
+Learn More
+
+BGP/OSPF Route Sharing over Routed Tunnel
+
+(New)
+
+UI toggle to advertise learned routes over routed tunnels without leaking into the main table. Unblocks multi-hop datacenter topologies.
+
+Learn More
+
+Path Selection for DTLS Overlay Tunnels
+
+(New)
+
+Pick primary + secondary WAN interfaces for ZIA-DTLS next-hop in forwarding policies.
+
+Learn More
+
+Custom Synthetic IP for ZPA
+
+(New)
+
+Define your own synthetic IP ranges (/16, CGNAT or RFC1918) instead of default allocation.
+
+Learn More
+
+Device Segmentation
+
+Asset Discovery & Logminer Scalability
+
+(Enhanced)
+
+Significantly better performance and reliability at enterprise-scale log and asset processing.
+
+Learn More
+
+Platform
+
+Centralized SNMP Access Control
+
+(Enhanced)
+
+WAN-side polling is blocked by default. SNMP is restricted to in-band, OOB, and LAN management interfaces.
+
+Learn More
+
+Expanded SNMPv3 Protocols
+
+(Enhanced)
+
+SHA-2 family auth (SHA-224→512) + AES-192/256 privacy encryption.
+
+Learn More
+
+Simultaneous DHCP Relay & Server
+
+(New)
+
+Both methods are active on the same gateway across separate VLANs. No more choosing.
+
+Learn More
+
+Site-Level Admin RBAC
+
+(New)
+
+Granular, site-scoped permissions via Authentication Service for multi-tenant deployments.
+
+Learn More
+
+Usability
+
+Health360 Adoption Insights
+
+(New)
+
+With Zero Trust Branch — administrators now get visibility into adoption and usage trends directly alongside existing monitoring dashboards.
+
+Learn More
+
+Multi-Cloud Support
+
+(New)
+
+Multiple ZIA, ZPA, and a ZTB tenant under one Auth Service account. One identity layer, many tenants.
+
+Learn More
+
+Add Locations to Existing Sites
+
+(New)
+
+Internet & SaaS and Private Access locations can now be added to sites after creation — no redeployment required
+
+Learn More
+
+Associated Tags
+
+No tags associated with this post!!
 
 Do you like what
 
@@ -4170,6 +4397,127 @@ Access the SIPA-configured public application (e.g., by navigating to https://ip
 Confirm that the displayed public IP address is the consistent, anchored source IP provided by the ZPA App Connector, which should be distinct from the default ZIA egress IP. This confirms that traffic for the specified application is now being routed from ZIA, through ZPA, and out via the App Connector, providing the desired fixed source IP.
 
 For dynamic testing, you can also modify the ZPA SIPA Application Segment to include another public domain (e.g., ping.eu) and verify that accessing this new domain also results in the anchored IP.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000kin0AA/edu100-workshop-available-sessions-lineup-skill-breakdown","lastmod":"2026-12-22T22:03:46.000Z","id":"aSnPJ0000000kin0AA"} -->
+## Last Edited: 4h ago
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000kin0AA/edu100-workshop-available-sessions-lineup-skill-breakdown
+- Type: Blog
+- Last activity: 2026-12-22T22:03:46.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Training Portfolio
+
+Alejandro Knudsen
+
+(Employee) posted a Blog
+
+Created: 12/22/2026
+
+Last Edited: 4h ago
+
+EDU-100 Workshop: Available Sessions Lineup & Skill Breakdown
+
+If you are looking to build operational confidence and validate your skills across the Zscaler Zero Trust Exchange, the Introduction to Zscaler Zero Trust Exchange (EDU-100) Workshop sessions for December are officially open for registration.
+
+While theoretical knowledge is vital, day-one administrative momentum comes from knowing how components connect in live workflows. EDU-100 bridges that gap by pairing architectural instruction with hands-on practice in an active read-write tenant lab environment.
+
+What You Will Build in EDU-100
+
+The workshop focuses on establishing task-based competency across four core platform pillars:
+
+Zscaler Client Connector (ZCC): Endpoint forwarding and traffic steering fundamentals.
+
+Zscaler Internet Access (ZIA): Baseline cloud security policies and inspection workflows.
+
+Zscaler Private Access (ZPA): Zero Trust application segmentation and granular access rules.
+
+Zscaler Digital Experience (ZDX): End-to-end user monitoring and experience troubleshooting.
+
+Delivery Format
+
+Two Live Interactive Webinars: 4 hours each (8 hours total instruction).
+
+Active Read-Write Tenant Lab: Configure authentic platform policies, test connectivity, and troubleshoot rules in a live, pre-configured Zscaler tenant environment—no local infrastructure provisioning required.
+
+Reserve Your Seat
+
+Customers
+
+Partners
+
+Live workshop seats are limited to maintain an interactive environment with instructor Q&A.
+
+Have questions about the course flow or prerequisites? Drop a comment below!
 
 Associated Tags
 
@@ -8288,6 +8636,1522 @@ Setup Time: 0.761733 seconds
 The Mtunnel ID is confirmed in the ZPA portal logs, validating a successful session through ZPA.
 
 When the same FQDN is present in both the VPN Gateway Bypass list and a ZPA application segment, ZPA takes precedence. Although ZCC initially processes the domain as a bypass hostname from the App Profile, it subsequently identifies the domain as a ZPA application. From that point, ZCC assigns a synthetic IP, establishes a micro-tunnel, and routes the session through ZPA. The presence of the domain in the App Profile's VPN Gateway Bypass list does not override the ZPA application segment configuration.
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006oJt0AI/prerequisites-for-automated-zpa-app-connector-updates","lastmod":"2026-10-22T11:17:48.000Z","id":"aSoPJ0000006oJt0AI"} -->
+## Prerequisites for Automated ZPA App Connector Updates
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006oJt0AI/prerequisites-for-automated-zpa-app-connector-updates
+- Type: Guide
+- Last activity: 2026-10-22T11:17:48.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+5h ago
+
+Prerequisites for Automated ZPA App Connector Updates
+
+Note:
+
+Special thanks to
+
+Pahulpreet Singh
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+___________________________________________________________________________________________________
+
+Introduction
+
+Fully Managed Zscaler Private Access™ (ZPA™) App Connectors help reduce manual lifecycle management by allowing Zscaler to manage critical App Connector upgrades and patching. When the feature is enabled and the required prerequisites are met, Zscaler automatically updates the App Connector software, the embedded Manager component, and supported operating system patches.
+
+This guide describes the prerequisites for using the Fully Managed ZPA App Connector update feature.
+
+Understanding Fully Managed App Connector Updates
+
+Fully Managed ZPA App Connectors are designed to help administrators keep App Connectors current without frequent manual intervention. This functionality helps ensure that App Connectors continue to run supported software versions and receive required maintenance updates.
+
+When Fully Managed functionality is enabled, Zscaler can automatically manage the following updates.
+
+Updating the App Connector Version
+
+Zscaler automatically upgrades the App Connector software to the latest recommended default version. This helps keep the App Connector on a supported and optimized software version.
+
+Updating the Manager Version
+
+Zscaler automatically updates the embedded Manager component within the App Connector. This helps maintain compatibility with the ZPA platform and keeps the required management functionality current.
+
+Applying Operating System Patches
+
+Zscaler automatically applies operating system (OS) patches to the underlying OS. This helps maintain the security and stability of the App Connector by applying required OS-level updates.
+
+Meeting Deployment Image Requirements
+
+To use Fully Managed App Connector functionality, the App Connector must be deployed using the supported Zscaler-provided image or container for the applicable platform.
+
+Deployment Platform
+
+Required Image Specification
+
+AWS
+
+Zscaler-provided RHEL 9 image
+
+Azure
+
+Zscaler-provided RHEL 9 image
+
+EXXi Host
+
+Zscaler-provided RHEL 9 image
+
+Docker
+
+Zscaler-provided image or container
+
+Kubernetes (K8s)
+
+Zscaler-provided image or container
+
+Note
+
+: Custom or self-built OS images don’t support Fully Managed functionality. Automated patching depends on the configuration included in the Zscaler-provided Red Hat Enterprise Linux (RHEL) 9 base image or the Zscaler-provided container image. If an App Connector is deployed using a custom image, Zscaler can’t automatically manage OS patching and related maintenance tasks for that App Connector.
+
+Meeting the Minimum Manager Version Requirement
+
+The ZPA environment must be running the required minimum Manager version to support Fully Managed App Connectors.
+
+Component
+
+Minimum Required Version
+
+Manager version
+
+25.46.3 or higher
+
+This guide applies to customer deployments that use Fully Managed ZPA App Connectors. The information also applies to Private Service Edges (PSEs).
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006pz70AA/how-to-configure-azure-private-link-domains-for-private-access-zpa","lastmod":"2026-11-02T07:01:56.000Z","id":"aSoPJ0000006pz70AA"} -->
+## How to configure Azure Private Link domains for Private Access (ZPA)
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006pz70AA/how-to-configure-azure-private-link-domains-for-private-access-zpa
+- Type: Guide
+- Last activity: 2026-11-02T07:01:56.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+Edited 6h ago
+
+How to configure Azure Private Link domains for Private Access (ZPA)
+
+Note:
+
+Special thanks to
+
+Sejal Kumari
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This guide explains how to configure Azure Private Link domains for Zscaler Private Access (ZPA). Private link domains help ZPA identify and route traffic to private applications hosted behind private link services, such as Azure Private Link.
+
+When private link domains are enabled, ZPA evaluates the canonical name (CNAME) records returned during Domain Name System (DNS) resolution. If the CNAME matches a configured private link domain, ZPA routes the traffic by using the private link destination domain.
+
+Requirements
+
+Before you configure private link domains, make sure you have the following:
+
+Zscaler Client Connector (ZCC) version 4.9 or later
+
+A working ZPA deployment with App Connectors
+
+A DNS server that returns a CNAME for the application domain
+
+The user device and App Connector configured to use the same DNS server
+
+Administrator access to the ZPA Admin Portal
+
+Solution
+
+Installating BIND9
+
+Run the following commands on the DNS server:
+
+sudo apt update
+
+sudo apt install -y bind9 bind9-utils dnsutils
+
+Configuring Resolver Options
+
+Configure BIND9 to listen for DNS queries and forward unresolved queries to public DNS resolvers.
+
+sudo tee /etc/bind/named.conf.options >/dev/null <<'EOF'
+
+options {
+
+directory "/var/cache/bind";
+
+listen-on { any; };
+
+listen-on-v6 { any; };
+
+allow-query { any; };
+
+recursion yes;
+
+allow-recursion { any; };
+
+forwarders {
+
+1.1.1.1;
+
+8.8.8.8;
+
+};
+
+dnssec-validation yes;
+
+};
+
+EOF
+
+Creating the DNS Zone
+
+Create the zone file for test.local and add the CNAME record for abc.test.local.
+
+sudo mkdir -p /etc/bind/zones
+
+sudo tee /etc/bind/zones/db.test.local >/dev/null <<'EOF'
+
+$TTL 86400
+
+@   IN SOA ns1.test.local. admin.test.local. (
+
+20260904
+
+3600
+
+900
+
+604800
+
+86400
+
+IN NS  ns1.test.local.
+
+ns1 IN A   10.0.0.10
+
+abc IN CNAME
+
+www.crazy4.com
+
+EOF
+
+Declaring the DNS Zone
+
+Add the zone to the BIND9 local configuration.
+
+sudo tee -a /etc/bind/named.conf.local >/dev/null <<'EOF'
+
+zone "test.local" {
+
+type master;
+
+file "/etc/bind/zones/db.test.local";
+
+allow-update { none; };
+
+};
+
+EOF
+
+Validating and Starting BIND9
+
+Validate the zone and BIND9 configuration. Then, start or reload the BIND9 service.
+
+sudo named-checkzone test.local /etc/bind/zones/db.test.local
+
+sudo named-checkconf
+
+sudo systemctl enable --now bind9 || sudo systemctl reload bind9
+
+Testing CNAME Resolution
+
+Use dig to confirm that abc.test.local returns the expected CNAME.
+
+dig @127.0.0.1 abc.test.local CNAME +short
+
+dig @127.0.0.1 abc.test.local
+
+The response should show that abc.test.local resolves to the configured CNAME, such as
+
+www.crazy4.com
+
+Configuring the User Device and App Connector DNS
+
+Make sure the user device and the App Connector use the same DNS server. This is required so both components receive the same DNS response and CNAME chain.
+
+On a Linux host, run the following commands to point the active network interface to the local DNS server:
+
+IFACE=$(ip route | awk '/default/ {print $5; exit}')
+
+sudo resolvectl dns $IFACE 127.0.0.1
+
+sudo resolvectl flush-caches
+
+Note
+
+: In production, use the IP address of the DNS server that hosts the private zone instead of 127.0.0.1, unless the DNS service is running locally on the host.
+
+Configuring DNS for the Application Domain
+
+Create a DNS Server where the application would resolve to a CNAME.
+
+Ensure your machine and the App Connector are using the same DNS:
+
+Nslookup response for the domain:
+
+In this example:
+
+Application domain: abc.test.local
+
+CNAME:
+
+www.moon.com
+
+DNS zone: test.local
+
+DNS server IP address: 10.0.0.10
+
+Add the main domain under Private Link Domains.
+
+Path: Private Application > Application Segments > 3 dot on the right > Private Link Domains
+
+Next, create an application segment that has the CNAM of the application:
+
+Now, when the user accesses the application (abc.test.local) on the browser, the logs on the ZPA Portal shows as
+
+www.moon.com
+
+When Private Link Domains are configured, ZPA uses the CNAME chain returned by DNS to determine whether the requested application is backed by a private link endpoint. If there is a match, ZPA routes the traffic using the private link destination domain. This enables accurate policy enforcement and proper routing for applications hosted behind Azure Private Link.
+
+Please reach out to us in the comments if you have any questions
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006ufR0AQ/how-to-configure-fqdntoip-policy-evaluation-per-application-segment-in-zpa","lastmod":"2026-11-13T06:22:23.000Z","id":"aSoPJ0000006ufR0AQ"} -->
+## How to configure FQDN-to-IP Policy Evaluation per Application Segment in ZPA
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006ufR0AQ/how-to-configure-fqdntoip-policy-evaluation-per-application-segment-in-zpa
+- Type: Guide
+- Last activity: 2026-11-13T06:22:23.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+November 13, 2026 at 6:22 AM
+
+How to configure FQDN-to-IP Policy Evaluation per Application Segment in ZPA
+
+Note:
+
+Special thanks to
+
+Ankit Jain
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This guide explains how to configure fully qualified domain name (FQDN)-to-IP Policy Evaluation for Private Access (ZPA) application segments. This capability lets administrators apply a second access-policy evaluation based on the server IP address resolved during a connection to an FQDN-based application.
+
+Use FQDN-to-IP Policy Evaluation when you need more specific access control for applications that users reach through a domain name, such as wildcard domains or applications reached through canonical name (CNAME) records.
+
+Requirements
+
+The capability must be available for tenant. If not contact your Zscaler representative or Support.
+
+You must have permission to edit application segments and access policies.
+
+Create an IP-based application segment for the server IP address or range, and configure the applicable access policy for it.
+
+Configuration
+
+In the ZPA Admin Portal, open the FQDN-based application segment you want to configure.
+
+Enable FQDN-to-IP Policy Evaluation for that application segment and save your changes.
+
+Create an IP-based application segment for the server IP address or IP range that the FQDN can resolve to.
+
+Configure an access policy for the IP-based application segment with the required action, such as allow or deny.
+
+How policy evaluation works
+
+When a user accesses the FQDN-based application:
+
+ZPA evaluates the access policy against the matching FQDN-based application segment. If access is denied at this stage, the connection is rejected.
+
+If the initial evaluation permits access and the per-segment setting is enabled, the server resolves the FQDN to an IP address during connection setup.
+
+ZPA performs a second access-policy evaluation using the resolved server IP address. If the IP address matches an IP-based application segment, the policy for that segment is evaluated.
+
+If no IP-based application segment matches the resolved address, the initial FQDN-based access decision is retained.
+
+Use cases
+
+Support VPN migration by allowing access to a wildcard domain while applying a more restrictive policy to specific server IP addresses.
+
+Restrict access to specific applications reached through CNAME records that otherwise match a wildcard domain.
+
+Important considerations
+
+Enable the setting only on application segments that require the additional IP-based policy evaluation.
+
+Ensure the IP-based application segment and its access policy cover the server IP addresses that may be returned by DNS. If DNS returns an address that does not match an IP-based segment, the initial FQDN-based decision is retained.
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006yKr0AI/secure-saas-access-for-3rd-party-or-unmanaged-devices-through-zero-trust-browser","lastmod":"2026-11-30T11:25:25.000Z","id":"aSoPJ0000006yKr0AI"} -->
+## Secure SaaS Access for 3rd Party or Unmanaged Devices Through Zero Trust Browser
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006yKr0AI/secure-saas-access-for-3rd-party-or-unmanaged-devices-through-zero-trust-browser
+- Type: Guide
+- Last activity: 2026-11-30T11:25:25.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+17h ago
+
+Secure SaaS Access for 3rd Party or Unmanaged Devices Through Zero Trust Browser
+
+Note:
+
+Special thanks to
+
+Ankit Jain
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This guide describes how to let third-party or unmanaged devices access software-as-a-service (SaaS) applications through Zscaler Internet Access (ZIA), while sending SaaS authentication traffic through Zscaler Private Access (ZPA) app connectors. This design allows identity provider (IdP) authentication traffic to egress from the customer’s public IP addresses, which can help meet IdP conditional access or IP allow-listing requirements.
+
+Prerequisites
+
+ZPA with Browser Access and Isolation enabled
+
+IdP that supports conditional access/IP allow-listing (Entra ID/Okta, etc.).
+
+ZPA App Connector deployed
+
+Solution
+
+Create ZPA Isolation Profile and enable ZIA forwarding
+
+In Experience Center: Zero Trust Browser > Browser Isolation Private Apps > Isolation Profiles > Add.
+
+Define the SaaS as a Browser Access application
+
+Create an Application Segment for the SaaS and enable Browser Access.
+
+Use a placeholder FQDN in a domain you own (e.g., salesforce.customer.com) that transforms to the true SaaS FQDN.
+
+Define the IDP as an Application Segment in ZPA
+
+Create an Application Segment for the IDP (Do not enable Browser Access for this), but keep it "Disabled" to avoid any issues with existing ZCC/ZPA user where IDP traffic is currently not going via ZPA.
+
+Create Client Forwarding Policy to control when IDP goes via ZPA
+
+Things to keep in mind here
+
+Create client forwarding policy to only send IDP traffic via ZPA if it is initiated from Isolation (Cloud Browser)
+
+If the IDP traffic is initiated from ZCC then you or your customer might not want to send that via ZPA
+
+Client Forwarding Policy
+
+Send IDP traffic via ZPA when coming from Isolation. In the Experience Center, Private access > Steering > Client forwarding policy > Add Rule with rule action as only forward allowed application
+
+Enable the IDP App Segment
+
+After you have configured the Client Forwarding Policy to only send traffic via ZPA if it initiated from "Cloud Browser" and not from ZCC, then enable the IDP app segment that we disabled earlier.
+
+Isolation and Access policies in ZPA
+
+Isolation Policy: Isolate the SaaS application segment and attach the Step 1 Isolation Profile.
+
+Access Policy: Allow access to the SaaS BA app for client types Web Browser/Cloud Browser as applicable (at minimum allow Cloud Browser for unmanaged access).
+
+Access Policy: Allow access to IDP app segment for client type "Cloud Browser"
+
+Create ZPA User Portal 2.0
+
+In Experience Center: Zero Trust Browser >Clientless Portal > User Portal: create portal (select Zscaler Managed Cert.
+
+Portal Links: add the Browser Access application URL so users can launch via ZT Browser. This step is required for the BA apps to be auto available on Enterprise Browser home page.
+
+IdP Conditional Access
+
+Configure IdP policy to allow access when source IP = your ZPA App Connector's Public IP(s) and to allow managed devices by posture; block all other sources. Exclude ZIA/ZPA themselves from app targets so users can authenticate to the Zscaler services from any IP/device as required.
+
+Validate end-to-end
+
+From an unmanaged device, open the Enterprise Browser, authenticate to ZPA and then launch the SaaS tile; verify isolated session and that ZPA logs show IDP traffic egresses via App Connector's IP.
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006zAT0AY/how-to-import-bulk-applications-to-zpa-app-segments-using-the-swagger-api","lastmod":"2026-12-04T04:07:56.000Z","id":"aSoPJ0000006zAT0AY"} -->
+## How to Import Bulk Applications to ZPA App Segments Using the Swagger API
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006zAT0AY/how-to-import-bulk-applications-to-zpa-app-segments-using-the-swagger-api
+- Type: Guide
+- Last activity: 2026-12-04T04:07:56.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+Edited December 4, 2026 at 4:07 AM
+
+How to Import Bulk Applications to ZPA App Segments Using the Swagger API
+
+Note:
+
+Special thanks to
+
+Aman
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This article explains how to add multiple fully qualified domain names (FQDNs) or domains to an existing Zscaler Private Access (ZPA) App Segment using the Swagger API.
+
+To update an App Segment, first retrieve the full App Segment configuration with a GET request. Then, add the new domains to the
+
+domainNames
+
+array and submit the complete updated JSON object with a PUT request.
+
+Note
+
+: Do not send only a partial
+
+domainNames
+
+payload. A partial request body can overwrite the existing App Segment configuration.
+
+Prerequisites
+
+Before you begin, make sure you have:
+
+Access to the Zscaler Experience Center.
+
+Administrator permissions to create or view legacy API credentials.
+
+Access to the ZPA tenant where the App Segment is configured.
+
+The ZPA tenant ID, also referred to as the customer ID.
+
+The App Segment ID for the App Segment you want to update.
+
+The list of FQDNs or domains you want to add.
+
+Solution
+
+Firstly, visit the Swagger API link:
+
+http://config.private.zscaler.com/
+
+Visit Zscaler Experience Center and search for API Key. Later Navigate to Administration > API > Legacy API
+
+Add an API Key to get Client ID and Client Secret. Paste this Client ID and Client Secret in the Swagger API Portal to login.
+
+Getting the Customer ID from Experience Centre
+
+Go to Administration
+
+Click on Private Access tenant
+
+Copy the ZPA Tenant ID displayed on the screen
+
+Getting the App Segment ID
+
+In Swagger API Portal, under application-controller.
+
+Run
+
+GET /mgmtconfig/v1/admin/customers/{customerId}/application
+
+(set your customerId) to list segments and identify the target App Segment ID.
+
+After entering the customerId in GET request , click on Execute.
+
+This will get the request body containing all the App Segments, copy the Application Segment ID of the required App Segments where you want to add the Applications.
+
+Getting the Full App Segment JSON
+
+Next, run
+
+GET /mgmtconfig/v1/admin/customers/{customerId}/application/{applicationId}
+
+to fetch the full JSON of that Application segment.
+
+Enter the Customer ID and the Application Segment ID. After entering these details, click on execute. Copy the response body to edit.
+
+Adding Domains to the JSON Body
+
+In the copied JSON, update the
+
+domainNames
+
+array to include the new FQDNs and keep the existing ones. Do not send a partial body for
+
+domainNames
+
+, as that can overwrite existing entries. Use the full object returned by GET as your base.
+
+In our example, the highlighted domains ("
+
+httpforever.com
+
+" and "
+
+snitch.com
+
+") were already there in the JSON Body:
+
+"modifiedTime": "1790236432",
+
+"creationTime": "1767936442",
+
+"modifiedBy": "72059939090071734",
+
+"id": "72059939090071665",
+
+"domainNames": [
+
+httpforever.com
+
+",
+
+snitch.com
+
+],
+
+"name": "AppProt_Lab",
+
+"serverGroups": [
+
+"id": "72059939090071664",
+
+"modifiedTime": "1767936442",
+
+"creationTime": "1767936442",
+
+"modifiedBy": "72059939090071587",
+
+"name": "AppProt_Lab",
+
+"enabled": true,
+
+"configSpace": "DEFAULT",
+
+"weight": "0",
+
+"passive": false,
+
+"extranetEnabled": false,
+
+"dynamicDiscovery": true
+
+],
+
+"enabled": true,
+
+"passiveHealthEnabled": true,
+
+"tcpPortRanges": [
+
+"80",
+
+"130",
+
+"145",
+
+"145"
+
+],
+
+"udpPortRanges": [
+
+"150",
+
+"150"
+
+],
+
+"tcpPortRange": [
+
+"from": "80",
+
+"to": "80"
+
+},
+
+"from": "130",
+
+"to": "130"
+
+},
+
+"from": "145",
+
+"to": "145"
+
+],
+
+"udpPortRange": [
+
+"from": "150",
+
+"to": "150"
+
+],
+
+"doubleEncrypt": false,
+
+"configSpace": "DEFAULT",
+
+"bypassType": "NEVER",
+
+"healthCheckType": "DEFAULT",
+
+"icmpAccessType": "NONE",
+
+"stickyEntity": "USER",
+
+"stickyGroup": "DOMAIN",
+
+"isCnameEnabled": true,
+
+"inspectionApps": [
+
+"id": "72059939090071666",
+
+"name": "
+
+httpforever.com
+
+",
+
+"enabled": true,
+
+"applicationPort": "80",
+
+"applicationProtocol": "HTTP",
+
+"domain": "
+
+httpforever.com
+
+",
+
+"appId": "72059939090071665",
+
+"trustUntrustedCert": false
+
+],
+
+"ipAnchored": false,
+
+"bypassOnReauth": false,
+
+"inspectTrafficWithZia": false,
+
+"healthReporting": "ON_ACCESS",
+
+"useInDrMode": false,
+
+"tcpKeepAlive": "0",
+
+"selectConnectorCloseToApp": false,
+
+"matchStyle": "EXCLUSIVE",
+
+"isIncompleteDRConfig": false,
+
+"adpEnabled": false,
+
+"autoAppProtectEnabled": false,
+
+"hbrEnabled": false,
+
+"apiProtectionEnabled": false,
+
+"fqdnDnsCheck": false,
+
+"weightedLoadBalancing": false,
+
+"extranetEnabled": false,
+
+"policyStyle": "NONE",
+
+"readOnly": false,
+
+"zscalerManaged": false,
+
+"microtenantName": "Default",
+
+"segmentGroupId": "72059939090071663",
+
+"segmentGroupName": "AppProt_Lab"
+
+Later we add two more domains ("
+
+traderjoes.com
+
+" and "
+
+formula1.com
+
+") to the example JSON Body. Here's the updated JSON Body:
+
+"modifiedTime": "1790236432",
+
+"creationTime": "1767936442",
+
+"modifiedBy": "72059939090071734",
+
+"id": "72059939090071665",
+
+"domainNames": [
+
+httpforever.com
+
+",
+
+snitch.com
+
+",
+
+traderjoes.com
+
+",
+
+formula1.com
+
+],
+
+"name": "AppProt_Lab",
+
+"serverGroups": [
+
+"id": "72059939090071664",
+
+"modifiedTime": "1767936442",
+
+"creationTime": "1767936442",
+
+"modifiedBy": "72059939090071587",
+
+"name": "AppProt_Lab",
+
+"enabled": true,
+
+"configSpace": "DEFAULT",
+
+"weight": "0",
+
+"passive": false,
+
+"extranetEnabled": false,
+
+"dynamicDiscovery": true
+
+],
+
+"enabled": true,
+
+"passiveHealthEnabled": true,
+
+"tcpPortRanges": [
+
+"80",
+
+"130",
+
+"145",
+
+"145"
+
+],
+
+"udpPortRanges": [
+
+"150",
+
+"150"
+
+],
+
+"tcpPortRange": [
+
+"from": "80",
+
+"to": "80"
+
+},
+
+"from": "130",
+
+"to": "130"
+
+},
+
+"from": "145",
+
+"to": "145"
+
+],
+
+"udpPortRange": [
+
+"from": "150",
+
+"to": "150"
+
+],
+
+"doubleEncrypt": false,
+
+"configSpace": "DEFAULT",
+
+"bypassType": "NEVER",
+
+"healthCheckType": "DEFAULT",
+
+"icmpAccessType": "NONE",
+
+"stickyEntity": "USER",
+
+"stickyGroup": "DOMAIN",
+
+"isCnameEnabled": true,
+
+"inspectionApps": [
+
+"id": "72059939090071666",
+
+"name": "
+
+httpforever.com
+
+",
+
+"enabled": true,
+
+"applicationPort": "80",
+
+"applicationProtocol": "HTTP",
+
+"domain": "
+
+httpforever.com
+
+",
+
+"appId": "72059939090071665",
+
+"trustUntrustedCert": false
+
+],
+
+"ipAnchored": false,
+
+"bypassOnReauth": false,
+
+"inspectTrafficWithZia": false,
+
+"healthReporting": "ON_ACCESS",
+
+"useInDrMode": false,
+
+"tcpKeepAlive": "0",
+
+"selectConnectorCloseToApp": false,
+
+"matchStyle": "EXCLUSIVE",
+
+"isIncompleteDRConfig": false,
+
+"adpEnabled": false,
+
+"autoAppProtectEnabled": false,
+
+"hbrEnabled": false,
+
+"apiProtectionEnabled": false,
+
+"fqdnDnsCheck": false,
+
+"weightedLoadBalancing": false,
+
+"extranetEnabled": false,
+
+"policyStyle": "NONE",
+
+"readOnly": false,
+
+"zscalerManaged": false,
+
+"microtenantName": "Default",
+
+"segmentGroupId": "72059939090071663",
+
+"segmentGroupName": "AppProt_Lab"
+
+Updating the App Segment
+
+In the Swagger API Portal, run
+
+PUT /mgmtconfig/v1/admin/customers/{customerId}/application/{applicationid}
+
+Paste the full edited JSON (including
+
+domainNames
+
+applicationGroupId
+
+segment
+
+group
+
+serverGroups
+
+ports
+
+, etc.) and execute.
+
+After the execution, you should be able to see them added in the App Segment as shown in the example below:
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006zFJ0AY/performing-a-penetration-testassessment-for-zpa-or-zscaler-products","lastmod":"2026-12-04T10:16:38.000Z","id":"aSoPJ0000006zFJ0AY"} -->
+## Performing a Penetration Test/assessment for ZPA or Zscaler Products
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006zFJ0AY/performing-a-penetration-testassessment-for-zpa-or-zscaler-products
+- Type: Guide
+- Last activity: 2026-12-04T10:16:38.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+20h ago
+
+Performing a Penetration Test/assessment for ZPA or Zscaler Products
+
+Note:
+
+Special thanks to
+
+Emmanuel Quiros Vargas
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This guide explains how to request authorization for penetration testing of internal applications protected by Zscaler Private Access (ZPA) or other Zscaler products. Customers must work with their Zscaler Account team before performing testing that may involve Zscaler services or infrastructure.
+
+Penetration testing can help validate the security posture of your environment. However, testing that interacts with Zscaler infrastructure, ZPA components, or other Zscaler-managed services must be reviewed and approved before it begins.
+
+Solution
+
+To request approval for a penetration test, contact your Zscaler Account team.
+
+Your Account team will guide you through the authorization process and help confirm the required details, such as:
+
+The Zscaler products included in the assessment.
+
+The applications, sites, or services in scope.
+
+The planned test dates and duration.
+
+The source IP addresses or testing locations.
+
+The testing methods or tools to be used.
+
+Any restrictions or controls required by Zscaler policy.
+
+Do not begin testing against Zscaler infrastructure, ZPA components, or Zscaler-managed services until you receive formal approval.
+
+Note
+
+: Zscaler Support cannot approve penetration testing requests. Your Zscaler Account team must guide the approval process. This process is distinct from typical support engagements, which are focused on resolving operational issues.
 
 Please reach out to us in the comments if you have any questions.
 
@@ -65536,4 +67400,722 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 ZPA Usage report for 60 days and 90 days
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000014UtEX0A0/does-a-zpa-posture-profile-change-generate-a-new-user-status-log","lastmod":"2026-10-21T22:07:55.000Z","id":"0D5PJ000014UtEX0A0"} -->
+## Does a ZPA posture profile change generate a new User Status log?
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000014UtEX0A0/does-a-zpa-posture-profile-change-generate-a-new-user-status-log
+- Type: Q&A
+- Last activity: 2026-10-21T22:07:55.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZPA - Posture
+
+burt42
+
+(Prospect) asked a question
+
+Edited 2h ago
+
+Does a ZPA posture profile change generate a new User Status log?
+
+I’m looking at a project to stream ZPA User Status logs to a syslog receiver using the Log Streaming Service (LSS). At user authentication, I gather that the log includes "SessionStatus: "ZPN_STATUS_AUTHENTICATED"" and posture profile results in "PosturesHit" and "PosturesMiss", for example:
+
+"PosturesHit": "Domain-Joined,Disk-Encrypted,AV-Running",
+
+"PosturesMiss": "OS-Version-Compliant",
+
+If a device remains connected but its posture profile results change, for example, an antivirus profile moves from "PosturesHit" to "PosturesMiss", does ZPA generate another User Status log?
+
+If it does, does the new log retain "SessionStatus: "ZPN_STATUS_AUTHENTICATED"" and contain the current posture results? Or is there a separate status or event type for a posture update? For example:
+
+"PosturesHit": "Domain-Joined,Disk-Encrypted",
+
+"PosturesMiss": "OS-Version-Compliant,AV-Running",
+
+I’d also be interested to know what triggers the new log, and whether posture results are sent as a complete current list or only as changes.
+
+I apologise I do not have an actual Zscaler instance, nor do I use it - I am trying to work out whether this is a viable way of using info from ZPA as identity in a wider design.
+
+Thank you!
+
+ZPA - Posture
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+11/18/2021
+
+at
+
+04:45 PM
+
+Posture checks on Chromebooks
+
+ZPA - Posture
+
+mags
+
+6 Views
+
+0 Likes
+
+6 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Does a ZPA posture profile change generate a new User Status log?
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000014hEbb0AE/anyone-using-the-zscaler-mcp-server-sharing-my-lab-setup-and-a-question","lastmod":"2026-10-20T16:22:14.000Z","id":"0D5PJ000014hEbb0AE"} -->
+## Anyone using the Zscaler MCP Server ? Sharing my lab setup and a question
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000014hEbb0AE/anyone-using-the-zscaler-mcp-server-sharing-my-lab-setup-and-a-question
+- Type: Q&A
+- Last activity: 2026-10-20T16:22:14.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+skywalker
+
+(Partner) asked a question
+
+Edited 1h ago
+
+Anyone using the Zscaler MCP Server ? Sharing my lab setup and a question
+
+Hi all,
+
+I recently set up the Zscaler MCP Server (github.com/zscaler/zscaler-mcp-server) in my lab and got it working with ZIA, ZPA and ZDX. It lets an AI assistant like Claude query your Zscaler config in plain language, for example “List my ZPA application segments”. Since the project is still in public preview, I kept it to a lab tenant.
+
+How it fits together
+
+The AI client (I used Claude Code on the same Linux VM- i used Arch linux ) decides which tool to call.
+
+The MCP server exposes the Zscaler tools and makes the actual API calls.
+
+ZIdentity OneAPI issues one token that works across ZIA, ZPA and ZDX.
+
+It’s read-only by default. Write tools need both a global switch and an explicit allowlist, and deletes always ask for a separate confirmation.
+
+A few things that tripped me up, in case it helps someone
+
+Pin Python when installing:
+
+uv tool install --python 3.12 zscaler-mcp
+
+. Without it, uv picked a very new Python and failed building a dependency.
+
+Vanity domain is only the short name
+
+from your ZIdentity login URL (e.g.
+
+acme
+
+, not
+
+acme.zslogin.net
+
+).
+
+ZSCALER_CUSTOMER_ID is the ZPA tenant ID.
+
+ZIA doesn’t need one in the config.
+
+ZPA worked but ZIA failed:
+
+the API client in ZIdentity showed “No scopes available” for ZIA. Creating an API role in the ZIA portal, activating, and assigning it to the API client fixed it.
+
+Once it was running, a simple “list my ZPA segments” also flagged a few things worth cleaning up, like a disabled segment, a test segment with a very wide port range and a likely duplicate.
+
+My question:
+
+For those who have enabled write tools, how are you handling ZIA activation? In my lab, Claude Code blocked the activation call by default, so I’m activating from the portal after reviewing the pending changes. Is anyone letting the agent activate changes itself, and if so, what guardrails are you using?
+
+Thanks!
+
+Associated Tags
+
+api
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+10/17/2024
+
+at
+
+06:58 AM
+
+Misspelled  "Zscaler" Footer in Communication Emails
+
+ozanogur
+
+286
+
+286 Views
+
+3 Likes
+
+1 Comment
+
+1/28/2025
+
+at
+
+09:23 AM
+
+Direct certain countries to different SE for a URL
+
+danbro185
+
+572
+
+572 Views
+
+1 Like
+
+5 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Anyone using the Zscaler MCP Server ? Sharing my lab setup and a question
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000014hPF10AM/access-denied-when-opening-application-segments-in-the-new-experience-center","lastmod":"2026-10-20T16:21:36.000Z","id":"0D5PJ000014hPF10AM"} -->
+## “Access Denied” when opening Application Segments in the new Experience Center
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000014hPF10AM/access-denied-when-opening-application-segments-in-the-new-experience-center
+- Type: Q&A
+- Last activity: 2026-10-20T16:21:36.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZPA - Admin Portal
+
+skywalker
+
+(Partner) asked a question
+
+Edited 1h ago
+
+“Access Denied” when opening Application Segments in the new Experience Center
+
+Hi all,
+
+Since moving to the new consolidated Experience Center, I’m getting an
+
+Access Denied
+
+page when I click on
+
+Application Segments
+
+under Private Access. attached is the error
+
+What I’m seeing
+
+The Application Segments menu item disappears or opens straight into this Access Denied page.
+
+Other parts of the console load normally.
+
+I’m logged in as an admin with full access, so I don’t expect a permission issue on my side.
+
+i tried different browsers  and incognito or clearing cache didnt make a difference
+
+Zscaler Support has told me this is a known issue that several customers are currently hitting, so it doesn’t appear to be a misconfiguration on our tenant.
+
+Is anyone else seeing this after the move to the Experience Center
+
+ZPA - Admin Portal
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/5/2024
+
+at
+
+12:52 PM
+
+Agent version report
+
+ZPA - Admin Portal
+
+Chandram81
+
+399
+
+399 Views
+
+0 Likes
+
+3 Comments
+
+1/24/2025
+
+at
+
+11:09 AM
+
+App connector Enrollment issue
+
+ZPA - Admin Portal
+
+Vinod Ola
+
+413
+
+413 Views
+
+0 Likes
+
+3 Comments
+
+8/26/2025
+
+at
+
+09:00 AM
+
+Short name on ZPA on Macs don't work
+
+ZPA - Admin Portal
+
+Diode
+
+474
+
+474 Views
+
+0 Likes
+
+3 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+“Access Denied” when opening Application Segments in the new Experience Center
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ0000155msD0AQ/zscaler-mcp-server-keeps-returning-error-executing-tool","lastmod":"2026-10-26T14:11:20.000Z","id":"0D5PJ0000155msD0AQ"} -->
+## Zscaler MCP Server keeps returning “Error executing tool”
+
+- Source: https://community.zscaler.com/s/question/0D5PJ0000155msD0AQ/zscaler-mcp-server-keeps-returning-error-executing-tool
+- Type: Q&A
+- Last activity: 2026-10-26T14:11:20.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+skywalker
+
+(Partner) asked a question
+
+Edited 17h ago
+
+Zscaler MCP Server keeps returning “Error executing tool”
+
+Hi all,
+
+When I set up the Zscaler MCP Server in my lab, every call came back with the same generic message, for example “Error executing tool zpa_list_application_segments”. Behind that one message there were actually three different problems. Here’s the order of checks that got me to the cause each time, in case it saves someone a few hours.
+
+Step 1: Is the server connected at all?
+
+In Claude Code, run
+
+/mcp
+
+, or from the shell:
+
+claude mcp list
+
+Connected:
+
+the client can start the server, so move on to step 2.
+
+Failed or missing:
+
+the problem is the launch command. Run that command by hand and read the error.
+
+Common causes here are a relative path to the .env file, an unpinned Python version, or the scope:
+
+claude mcp add
+
+defaults to project scope, so the server only exists when you start
+
+claude
+
+in that folder. Adding
+
+-s user
+
+makes it available everywhere.
+
+Step 2: Look at the real error
+
+In Claude Code, press
+
+Ctrl+O
+
+to expand the tool call. The expanded view sometimes shows the underlying message, such as a 401 or 403, which is far more useful than “Error executing tool”.
+
+Step 3: Test one product at a time
+
+This was the most useful step for me. Ask two simple read questions in different products:
+
+“List my ZIA rule labels”
+
+“List my ZPA application segments”
+
+Then:
+
+Both fail:
+
+the login itself is broken (client ID, secret or vanity domain). For me, it was a vanity domain that contained two values instead of just the short name.
+
+Only ZPA fails:
+
+usually the wrong ZSCALER_CUSTOMER_ID (it must be the ZPA tenant ID), or no ZPA role on the API client.
+
+Only ZIA fails:
+
+check the API client in ZIdentity. Mine showed “No scopes available” under ZIA, which meant I first had to create an API role in the ZIA portal.
+
+Only ZDX or another product fails:
+
+no role selected for that product on the API client.
+
+Step 4: Test the credentials outside the MCP server
+
+curl -s -X POST "https://<vanity>.zslogin.net/oauth2/v1/token" \
+
+-d grant_type=client_credentials -d client_id=<id> \
+
+-d client_secret=<secret> -d audience=https://api.zscaler.com
+
+A token comes back, but the server still fails: the values in your .env differ from what you typed. Look for quotes, extra spaces or two values on one line.
+
+invalid_client
+
+: wrong ID or secret.
+
+Nothing comes back: wrong vanity domain, or the machine can’t reach
+
+zslogin.net
+
+Step 5: Reload after every fix
+
+The server reads .env when it starts. After editing it, run
+
+/mcp
+
+and reconnect (or exit Claude Code and start it again). I lost time more than once thinking a correct fix hadn’t worked, simply because I hadn’t reloaded.
+
+One thing I liked:
+
+while troubleshooting, Claude tried to read my .env file to investigate, and Claude Code’s auto mode blocked it as credential exploration, even with the secrets masked. I checked the file myself instead with
+
+sed 's/=.*/=<hidden>/' .env
+
+, which shows only the variable names. I’d recommend keeping it that way rather than giving the AI access to your secrets.
+
+Quick summary
+
+/mcp
+
+: is it connected?
+
+Ctrl+O: what’s the real error?
+
+One product at a time: which layer is broken?
+
+curl token test: are the credentials valid?
+
+Reconnect after every change.
+
+My question:
+
+Is there a good way to get more detailed error output from the server when it runs over stdio inside Claude Code? “Error executing tool” hides a lot, and I mostly found the causes by elimination. Does anyone run it with debug logging enabled, and where do you read those logs?
+
+Thanks!
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+10/17/2024
+
+at
+
+06:58 AM
+
+Misspelled  "Zscaler" Footer in Communication Emails
+
+ozanogur
+
+296
+
+296 Views
+
+3 Likes
+
+1 Comment
+
+1/28/2025
+
+at
+
+09:23 AM
+
+Direct certain countries to different SE for a URL
+
+danbro185
+
+587
+
+587 Views
+
+1 Like
+
+5 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Zscaler MCP Server keeps returning “Error executing tool”
 <!-- /ZS-POST -->

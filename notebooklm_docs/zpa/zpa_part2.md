@@ -1,26 +1,638 @@
 # Zscaler Help — ZPA — Private Access (part 2)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-10-05 09:38 UTC
-Articles in this file: 215
+Generated: 2026-12-28 10:19 UTC
+Articles in this file: 190
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-administrator-roles","lastmod":"2026-09-28T11:21Z","nid":"1484001"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-access-policies-global-rules-and-policy-groups","lastmod":"2026-12-01T20:06Z","nid":"1546215"} -->
+## Configuring Access Policies for Global Rules and Policy Groups
+
+- Source: https://help.zscaler.com/zpa/configuring-access-policies-global-rules-and-policy-groups
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Policies > Access Policy > Configuring Access Policies for Global Rules and Policy Groups
+- Last modified: 2026-12-01T20:06Z
+- Summary: How to configure access policies for global rules and policy groups within the Zscaler Admin Console.
+
+This feature is in limited availability. To learn more, contact Zscaler Support.
+
+Global rules define access policies that apply across all policy groups. You can create global rules to enforce organization-wide access requirements before policy group rules are evaluated. For a complete list of ranges and limitations for access policy rules, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
+
+- Configure an Access Policy for Global Rules
+- Configure an Access Policy for Policy Groups
+
+To configure an access policy for global rules:
+
+1. Go to **Private Access**>**Policy**> **Access Policy**>**Global Rules**.
+2. Click **Add Global Rule**.
+3. On the **Add Global Rule**page:
+  1. For **Action**, select one of the following options: By default, Private Access (ZPA) blocks access to [applications](https://help.zscaler.com/zpa/about-applications) and [segment groups](https://help.zscaler.com/zpa/about-segment-groups) for users until you configure policy rules that explicitly allow access. So, you only need to configure policy rules to block access for specific circumstances or to require approval. For example, if you want to allow access to all applications in your organization for most users but block access for some users, you can configure one policy rule that blocks access for those specific users while another rule allows access to all other users. Private Access uses a first-match principle when evaluating policies, so for this scenario, you must list the block rule before the allow rule. To learn more, see [Policy Evaluation Order](https://help.zscaler.com/zpa/about-access-and-application-group-policies#policy-evaluation-order). For more on use cases that call for policy rules that block access, see [Access Policy Configuration Examples](https://help.zscaler.com/zpa/policy-configuration-examples).
+    - **Allow Access**: Allows access to applications.
+    - **Block Access**: Blocks access to applications.
+    - **Conditional Access**: Allows access to sensitive resources for step-up authentication, and is only an option if you are subscribed to Authentication Service. Step-up authentication enforces stronger authentication and only provides access to applications when the authentication matches the additional authentication levels. The **Allow with Privileged Approval**checkbox is only an option if you have Privileged Remote Access (PRA) and is primarily targeted for PRA-enabled application segments. Contact Zscaler Support for more information. Click the **Step-Up Authentication Level**checkbox to select an authentication level from the drop-down menu. The authentication levels must be configured in the Zscaler Admin Console. If a user is not at the defined authentication level, they are prompted to reinforce their authentication level. If the authentication level matches, then the user can access their resources. If you try to access an application that requires additional authentication, Zscaler Client Connector displays a pop-up notification prompting you to verify your access. To learn more, see [Verifying Access to Applications](https://help.zscaler.com/zscaler-client-connector/verifying-access-applications) and [Understanding Step-Up Authentication](https://help.zscaler.com/zidentity/understanding-step-up-authentication).
+  2. For **Details**:
+    - **Rule Name**: Enter a global rule name. The name cannot contain special characters, except for periods (.), hyphens (-), and underscores ( _ ).
+    - **Add Description**: (Optional) Enter a description.
+    - **Rule Status**: Enable or disable the rule.
+  3. For **Traffic Steering**, from the **Connector Selection Method**drop-down menu: Select **All App Connector groups for the application** or **Specific App Connector or Server groups for the application**. **Extranet Resources** appears in these options if your organization has the Extranet Application Support feature enabled.
+    - **Connector Type**: If you select **Specific App Connector or Server groups for the application**, choose a connector option:
+      - Select**App Connector**,and then choose which App Connector groups, server groups, or a mixture of both you want the access policy to use. The maximum limit of selected App Connector groups is 48. If **All App Connector groups for the application** is selected and there are more than 48 configured for your organization, then only 48 App Connector groups are used. This limit applies to newly created or edited policy rules after March 4, 2024.
+      - Select **Extranet**, and then choose a partner, location group, and/or location you want the access policy to use. There is a maximum of 10 location groups and 50 locations per policy for extranet. Additionally, some features in application segments are not available for extranet. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-application-segments).
+  4. For **Criteria**, click **Add Criteria**to add any of the available criteria types. View the criteria.
+4. Click **Add Global Rule**. See image.
+
+[Image: Add Global Rule page]
+
+To configure an access policy for policy groups:
+
+1. Go to **Private Access**>**Policy**> **Access Policy**>**Policy Groups**.
+2. Click **Add Policy Group**.
+3. On the **Add Policy Group**page:
+  1. For **Details**:
+    - **Policy Group Name**: Enter a policy group name. The name cannot contain special characters, except for periods (.), hyphens (-), and underscores ( _ ).
+    - **Add Description**: (Optional) Enter a description.
+  2. For **Criteria**, click **Add Criteria** to add any of the available criteria types. View the criteria.
+4. Click **Add Policy Group**. See image.
+
+[Image: Add Policy Group page]
+
+The drop-down menu only displays criteria that are not already in use by the rule, except for Client Connector Posture Profile condition sets. You can add up to 10 condition sets.
+
+Nested criteria sets and the **and not** and **or not** operators are supported only for SAML Attributes and Client Connector Posture Profiles.
+
+**Who**:
+
+- Adaptive Access Profiles
+- External IAM IdPs
+- User and Session Attributes
+
+**What**:
+
+- Applications
+- Branch Connector Groups
+- Chrome Enterprise Browser
+- Client Connector Posture Profiles
+- Client Connector Trusted Networks
+- Client Types
+- Cloud Connector Groups
+- Federated Applications
+- Machine Groups
+- Platforms
+- Risk Scores
+- Workload Tag Groups
+
+**Where**:
+
+- Country Codes
+- Extranet Location
+- Locations
+
+The Boolean logic used between **Criteria** is always displayed. For example, when a user requests access to an application, the policy rule is evaluated to check if an application segment OR its segment group are present AND whether any of the SAML attributes are applicable to the user making the request before it grants or denies access. You can always view the **Rule Action** and **Criteria** as well as the applied Boolean logic on the [Access Policy page](https://help.zscaler.com/zpa/about-accesspolicy).
+
+The drop-down menu only displays criteria that are not already in use by the rule, except for Client Connector Posture Profile condition sets. You can add up to 10 condition sets.
+
+Nested criteria sets and the **and not** and **or not** operators are supported only for SAML Attributes and Client Connector Posture Profiles.
+
+**Who**:
+
+- Adaptive Access Profiles
+- External IAM IdPs
+- User and Session Attributes
+
+**What**:
+
+- Applications
+- Branch Connector Groups
+- Chrome Enterprise Browser
+- Client Connector Posture Profiles
+- Client Connector Trusted Networks
+- Client Types
+- Cloud Connector Groups
+- Federated Applications
+- Machine Groups
+- Platforms
+- Risk Scores
+- Workload Tag Groups
+
+**Where**:
+
+- Country Codes
+- Extranet Location
+- Locations
+
+The Boolean logic used between **Criteria** is always displayed. For example, when a user requests access to an application, the policy rule is evaluated to check if an application segment OR its segment group are present AND whether any of the SAML attributes are applicable to the user making the request before it grants or denies access. You can always view the **Rule Action** and **Criteria** as well as the applied Boolean logic on the [Access Policy page](https://help.zscaler.com/zpa/about-accesspolicy).
+
+Choose the adaptive access profiles to which the rule applies. There is no limit to the number you can select. Click **More Profiles** to include additional profiles.
+
+If you added multiple profiles within a rule, Private Access uses an OR Boolean operator between them by default. However, you can toggle this to an AND operator by clicking on it.
+
+See image.
+
+The Adaptive Access Profiles criteria cannot be configured with the Branch Connector Groups, Cloud Connector Groups, Locations, and Machine Groups criteria. Additionally, the Adaptive Access Profile criteria is only supported with the Client Connector, Client Connector Partner, Cloud Browser, or Web Browser client types.
+
+To use External IAM IdP, select the IdP from the drop-down menu. You can search for a specific IAM IdP, click **Select All** to apply the IdPs listed, click **Remove All** to remove all selections, or click the **Delete**icon to the right of a selected IdP to remove it from your list. There is no limit to the number you can select. Click **Cancel**to exit the drop-down menu.
+
+This criteria is the external IdP attribute configured in Authentication Service and is only supported for IdPs created in Authentication Service.
+
+Choose the application segments and segment groups to which this rule applies:
+
+- **Application Segments**: Choose the [application segments](https://help.zscaler.com/zpa/listpgm1/about-applications), and click **Done**. You can search for a specific application segment, click **Select All** to apply all applications segments, or click the **Delete** icon to the right to remove selections. The [application segments you've configured](https://help.zscaler.com/zpa/listpgm1/configuring-application-segments) appear in the menu. There is no limit to the number you can select. If you added multiple application segments to the policy rule, an OR Boolean operator is used between them. There are limits to the number of application segments applied to a rule. For a complete list of ranges and limitations for Access Policy rules, see [Ranges & Limitations](https://help.zscaler.com/zpa/listpgm1/ranges-limitations#Policies).
+- **Segment Groups**: Choose the [segment groups](https://help.zscaler.com/zpa/listpgm1/about-segment-groups), and click **Done**. You can search for a specific segment group, click **Select All** to apply all segment groups, or click the **Delete** icon to the right to remove selections. The [segment groups you've configured](https://help.zscaler.com/zpa/listpgm1/configuring-segment-groups) appear in the menu. There is no limit to the number you can select. If you added multiple segment groups to the policy rule, an OR Boolean is used operator between them.
+
+Select a partner and application federated by the partner to which the policy applies:
+
+- **Partner**: Select a partner from the drop-down menu.
+- **Applications Federated by Partner**: Select one or more applications federated by the partner from the drop-down menu. You can search for a specific federated application, click **Select All** to apply all federated applications, or click **Remove All** to remove all selections.
+
+The following criteria are supported when using Federated Applications:
+
+- Client Type: The supported client type is Client Connector.
+- Client Connector Posture Profiles
+- Client Connector Trusted Networks
+- Country Codes
+- Locations
+- Machine Groups
+- Platforms
+- Risk Scores
+- SAML and SCIM Attributes
+- Trusted Networks
+
+Choose the Branch Connector groups to which the rule applies. You can search for a specific Branch Connector group, click **Select All** to apply all Branch Connector groups, or click **Remove All** to remove all selections.
+
+The Branch Connector Groups criteria cannot be used with the Adaptive Access Profiles criteria.
+
+Enable **Chrome Enterprise Browser** to verify that users are accessing private applications via the Chrome Enterprise browser. Make sure you have configured [Chrome Enterprise Browser Connector settings](https://help.zscaler.com/zpa/configuring-chrome-enterprise-browser-connector-settings) to allow the Chrome Enterprise browser to integrate with Private Access. When enabled, you can also select a [configured Chrome posture profile](https://help.zscaler.com/zpa/about-chrome-posture-profiles) to evaluate criteria for access to private applications.
+
+Choose the condition sets to which the rule applies. You can add up to 10 Client Connector Posture Profile condition sets to the rule. Click **Add Criteria Set** to include additional sets.
+
+Each condition set can contain multiple posture profiles to enforce on a user's device. For each profile, select one of the following:
+
+- **VERIFIED**: Zscaler Client Connector verified the user's device against the criteria specified in the posture profile.
+- **VERIFICATION FAILED**: Zscaler Client Connector was unable to verify the user's device against the criteria specified in the posture profile.
+
+Make sure you have [configured the posture profiles](https://help.zscaler.com/zscaler-client-connector/configuring-device-posture-profiles) within the Zscaler Client Connector Portal. The posture profiles you configure in the Zscaler Client Connector Portal appear in the drop-down menu, where you can search for a specific profile.
+
+If you added multiple posture profile condition sets to the policy rule, an AND Boolean operator is used between them. Private Access evaluates each posture profile condition set individually.
+
+See image.
+
+If you added multiple posture profiles within a posture profile condition set:
+
+1. Click **More Posture Profiles** to add multiple posture profiles, if necessary.
+2. Select the logical operator between the posture profiles:
+  - **and**: The user must match both attribute conditions.
+  - **or**: The user can match either attribute condition.
+  - **and not**: The user must match the preceding condition and must not match this attribute condition.
+  - **or not**: The user matches if they meet the preceding condition or do not meet this attribute condition.
+3. Click **Add Criteria Set** to configure nested criteria sets, if necessary:
+  1. Select the logical operator (**and**, **or**, **and not**, or **or not**) that defines how the nested set evaluates relative to the preceding criteria set.
+  2. Add one or more posture profiles and verification selections within the nested set. You can repeat this process to add multiple nested criteria sets.
+
+See image.
+
+Choose the trusted networks to which the rule applies, and click **Done**. You can search for a specific trusted network, click **Select All**to have the rule apply to all trusted networks, or click the **Delete** icon to the right to remove selections. The trusted networks you've configured appear in the menu. There is no limit to the number you can select.
+
+A [forwarding profile](https://help.zscaler.com/zscaler-client-connector/about-forwarding-profiles) tells Zscaler Client Connector how to treat traffic from your users' systems in different network environments for Private Access. When a user connects to a network, Zscaler Client Connector checks to determine what type of network the user is connected to.
+
+If you added multiple trusted networks to the policy rule, an OR Boolean operator is used between them.
+
+Make sure you have [configured your Trusted Network Criteria](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector) within the Zscaler Client Connector Portal. The trusted networks you configure in the Zscaler Client Connector Portal appear in the drop-down menu.
+
+Choose the client types to which the rule applies, and click **Done**. You can search for a specific client type, click **Select All** to apply all client types, or click the **Delete** icon to the right to remove selections. The valid client types are:
+
+- **Client Connector**: To learn more, see [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector)
+- **Client Connector Partner**: To learn more, see [About Partner Devices](https://help.zscaler.com/client-connector/about-partner-devices).
+- **Cloud Browser**: To learn more, see [What Is Isolation?](https://help.zscaler.com/isolation/what-is-isolation)
+- **Cloud Connector**: To learn more, see [About Cloud Connectors](https://help.zscaler.com/zpa/listpgm1/about-cloud-connectors).
+- **Branch Connector**: To learn more, see [About Branch Connectors](https://help.zscaler.com/zpa/listpgm1/about-branch-connectors).
+- **Machine Tunnel**: To learn more, see [About Machine Tunnels](https://help.zscaler.com/zscaler-client-connector/about-machine-tunnels). Access policies can be configured with posture profile criteria for the client type machine tunnel if your end user device has Zscaler Client Connector version 3.9 or later installed.
+- **Web Browser**: To learn more, see [About Browser Access](https://help.zscaler.com/zpa/listpgm1/about-BrowserAccess).
+- **ZIA Service Edge**: To learn more, see [Understanding Source IP Anchoring](https://help.zscaler.com/zia/about-source-ip-anchoring).
+
+If you added multiple client types to the policy rule, an OR Boolean operator is used between them.
+
+Rules using the **Web Browser** or **ZIA Service Edge** client types additionally can't use posture profiles or trusted networks criteria. The posture profiles or trusted networks criteria only work with **Client Connector**. Additionally, rules using the Adaptive Access Profile criteria are only supported with the **Client Connector**, **Client Connector Partner**, **Cloud Browser**, or **Web Browser** client types.
+
+The Cloud Connector Group criteria type cannot be configured with the SAML and SCIM Attributes or Adaptive Access Profiles criteria.
+
+Choose the Cloud Connector groups to which the policy applies, and click **Done**. You can search for a specific Cloud Connector group, click **Select All** to apply all Cloud Connector groups, or click the **Delete** icon to the right to remove selections. The [Cloud Connector groups you've configured](https://help.zscaler.com/zpa/listpgm1/about-cloud-connector-groups) appear in the menu. There is no limit to the number you can select.
+
+If you've added multiple Cloud Connector groups to the policy rule, an AND Boolean operator is used between them.
+
+Choose the extranet resource, extranet locations, and extranet location groups to which the policy rule applies. Extranet resources leverage the Internet & SaaS (ZIA) cloud for partner onboarding, IPSec, and location management. Extranet resources can be designated in Private Access when [configuring server groups](https://help.zscaler.com/zpa/configuring-server-groups) and [application segments](https://help.zscaler.com/zpa/configuring-defined-application-segments). To learn more, see [About Extranet](https://help.zscaler.com/zia/about-extranet) and [Understanding Extranet Application Support](https://help.zscaler.com/zia/understanding-extranet-application-support).
+
+To use Extranet Location criteria:
+
+1. Select a resource from the **Extranet Resource** drop-down menu. You can search for a specific extranet resource, or click the **Delete**icon to the right of a selected resource to remove it.
+2. Select a location from the **Extranet Locations** drop-down menu. This field is only visible after an extranet resource is selected. You can search for a specific extranet location, click **Select All** to apply all selections, click **Remove All** to remove all selections, or click the **Delete**icon to the right of a selected location to remove it from the list of selected locations.
+3. Select a group from the **Extranet Location Groups** drop-down menu. This field is only visible after an extranet resource is selected. You can search for a specific extranet group, click **Select All** to apply all selections, click **Remove All** to remove all selections, or click the **Delete** icon to the right of a selected group to remove it from the list of selected groups.
+
+The **Extranet Location** criteria is not visible if you are within a [Microtenant](https://help.zscaler.com/zpa/about-microtenants).
+
+See image.
+
+[Image: Using the Extranet Location Criteria when Configuring an Access Policy]
+
+Choose the Branch Connector, Cloud Connector, or other locations and sub-locations to which the rule applies. You can search for a specific Branch Connector, Cloud Connector, or other location, click **Select All** to apply all locations and sub-locations, or click **Remove All** to remove all selections.
+
+Locations and sub-locations are displayed in the following format:
+
+- Location without a sub-location: [Image: Location without a sub-location]
+- Location with a sub-location: [Image: Location with Sub-location]
+
+Location types include:
+
+- **BC**- Branch Connector
+- **CC**- Cloud Connector
+- **NONE**- Locations other than Branch Connector or Cloud Connector. NONE location types are also used in [Source IP Anchoring configurations](https://help.zscaler.com/zia/understanding-source-ip-anchoring), where traffic is routed from these locations to Private Access.
+
+The Locations criteria cannot be configured with the Adaptive Access Profiles criteria.
+
+Choose the countries to which this rule applies. You can search for a specific country, click **Select All** to apply the countries listed, click **Remove All** to remove all selections, or click the **Delete** icon to the right of a selected country to remove it from your list. There is no limit to the number you can select. Click **Cancel** to exit the Country Code menu.
+
+The Country Codes criteria type is not supported in [Browser Access](https://help.zscaler.com/zpa/listpgm1/about-browser-access) or [Privileged Remote Access Applications](https://help.zscaler.com/zpa/listpgm1/about-privileged-remote-access-applications).
+
+Choose the Machine groups to which this rule applies, and click **Done**. You can search for a specific Machine group, click **Select All** to apply all groups, or click the **Delete** icon to the right to remove selections. The [Machine groups you've configured](https://help.zscaler.com/zpa/listpgm1/about-machine-groups) appear in the menu. There is no limit to the number you can select.
+
+If a Machine group is selected, **Machine Tunnel** as a client type is also required. Additionally, the Machine Groups criteria cannot be configured with the Adaptive Access Profiles criteria.
+
+Choose the platforms to which the rule applies and click **Save**. This allows you to control which applications are designated to which devices. The valid platform types are:
+
+- Windows
+- macOS
+- Linux
+- iOS
+- Android
+
+If you added multiple platforms to the policy rule, Private Access uses an OR Boolean operator between them.
+
+Select one or more risk scores and click **Save**. Click **Select All** to apply all the risk scores listed, or **Remove All** to remove all selections. Click **Cancel**to exit the Risk Scores menu.
+
+- If you are subscribed to Authentication Service and have this feature enabled for your tenant, the **SAML and SCIM Attributes** criteria is replaced with **Session and User Attributes**. To learn more, see [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
+- The SAML and SCIM Attributes criteria type cannot be configured with the Cloud Connector Group criteria type.
+
+To use SAML or SCIM criteria:
+
+1. Click **Select IdP** and choose the identity provider (IdP) configuration you want to include in the policy rule. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/listpgm1/about-idp/new#IdP_BothSSO). If you need to include multiple IdPs in the policy rule, click **Select IdP** again.
+2. Click **Add SAML Attributes**, **Add SCIM User Attributes,** or **Add SCIM Group Attributes** to add the criteria to which this rule applies: These criteria appear under **SAML and SCIM Attributes** > **<IdP Name>**, where **<IdP Name>** is the name of the IdP configuration you selected in step a. See image.
+  - SAML Attributes or Session Attributes
+  - SCIM Attributes or User Attributes
+  - SCIM Groups
+
+To process SAML and SCIM criteria in a rule, you must enable the **SAML Attributes for Policy** setting for SAML and the **SCIM Attributes and Groups for Policy** setting for SCIM when configuring an IdP. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/listpgm1/configuring-idp-single-sign).
+
+If you selected multiple IdPs for the policy rule, Private Access uses an **OR** Boolean operator between them by default. However, you can toggle this operator by clicking on it to select a different logical operator (**and**, **or**, **and not**, or **or not**) between the IdPs.
+
+See image.
+
+If the corresponding [IdP setting](https://help.zscaler.com/zpa/listpgm1/configuring-idp-single-sign) (**SAML Attributes for Policy**) is disabled for SAML, but the policy rule has criteria for SAML attributes, Private Access evaluates the rule differently depending on the Boolean operator between the criteria:
+
+- **or**: Private Access skips evaluating the criteria for SAML attributes, but continues to evaluate the criteria for SCIM attributes and SCIM groups.
+- **or not**: Private Access skips evaluating the criteria for SAML attributes, but continues to evaluate the criteria for SCIM attributes and SCIM groups.
+- **and**: Private Access does not evaluate this policy rule. You must remove the criteria under SAML Attributes for Private Access to process the policy rule.
+- **and not**: Private Access does not evaluate this policy rule. You must remove the criteria under SAML Attributes for Private Access to process the policy rule.
+
+If the corresponding [IdP setting](https://help.zscaler.com/zpa/listpgm1/configuring-idp-single-sign) (**SCIM Attributes and Groups for Policy**) is disabled for SCIM, but the policy rule has criteria for SCIM attributes or SCIM groups, Private Access evaluates the rule differently depending on the Boolean operator between the criteria:
+
+- **or**: Private Access skips evaluating the criteria for SCIM attributes and SCIM groups, but continues to evaluate the criteria for SAML attributes.
+- **or not**: Private Access skips evaluating the criteria for SCIM attributes and SCIM groups, but continues to evaluate the criteria for SAML attributes.
+- **and**: Private Access does not evaluate this policy rule. You must remove the criteria for SCIM attributes and SCIM groups for Private Access to process the policy rule.
+- **and not**: Private Access does not evaluate this policy rule. You must remove the criteria for SCIM attributes and SCIM groups for Private Access to process the policy rule.
+
+If you selected multiple IdPs for the policy rule, Private Access uses an **OR** Boolean operator between them by default. However, you can toggle this operator by clicking on it to select a different logical operator (**and**, **or**, **and not**, or **or not**) between the IdPs.
+
+See image.
+
+If your [IdP configuration for SSO](https://help.zscaler.com/zpa/listpgm1/about-idp/new#IdP_BothSSO) includes SAML attributes or SCIM attributes from multiple IdPs, Zscaler recommends that you do not use the AND Boolean operator between policy rules.
+
+By default, the policy rule for **SAML Attributes** is set to **Any SAML Attribute**. Keep this if you want to apply the rule action to any user (i.e., the rule applies to all users, groups, departments, etc.).
+
+Alternatively, choose a specific [SAML attribute](https://help.zscaler.com/zpa/listpgm1/about-samlattributes) from the drop-down menu if you want to apply the rule action to specific users, groups, departments, etc.:
+
+1. You can search for a specific attribute, select a listed attribute, or click the **Delete** icon to the right to remove selections.
+2. After you make a selection, enter the SAML attribute value (i.e., the users to whom the rule applies) in the text field that appears.
+3. Click **More SAML Attributes** to add multiple attributes, if necessary.
+4. Select the logical operator between the attributes:
+  - **and**: The user must match both attribute conditions.
+  - **or**: The user can match either attribute condition.
+  - **and not**: The user must match the preceding condition and must not match this attribute condition.
+  - **or not**: The user matches if they meet the preceding condition or do not meet this attribute condition.
+5. Click **Add Criteria Set** to configure nested criteria sets, if necessary:
+  1. Select the logical operator (**and**, **or**, **and not**, or **or not**) that defines how the nested set evaluates relative to the preceding criteria set.
+  2. Add one or more attributes and values within the nested set. You can repeat this process to add multiple nested criteria sets.
+
+If you are subscribed to Authentication Service and have this feature enabled for your tenant, the **SAML Attributes** option is replaced with **Session Attributes**. The user attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
+
+Choose a specific SCIM attribute from the drop-down menu to apply the rule action to specific users, groups, departments, etc:
+
+1. You can search for a specific attribute, select a listed attribute, or click the **Delete** icon to the right to remove selections.
+2. After you make a selection, enter the SCIM attribute value (i.e., the users to whom the rule applies) in the text field that appears.
+3. Click **More SCIM User Attributes** to add multiple attributes, if necessary.
+4. Select the logical operator between the attributes:
+  - **and**: The user must match both attribute conditions.
+  - **or**: The user can match either attribute condition.
+  - **and not**: The user must match the preceding condition and must not match this attribute condition.
+  - **or not**: The user matches if they meet the preceding condition or do not meet this attribute condition.
+5. Click **Add Criteria Set** to configure nested criteria sets, if necessary:
+  1. Select the logical operator (**and**, **or**, **and not**, or **or not**) that defines how the nested set evaluates relative to the preceding criteria set.
+  2. Add one or more attributes and values within the nested set. You can repeat this process to add multiple nested criteria sets.
+
+If you are subscribed to Authentication Service and have this feature enabled for your tenant, the **SCIM Attributes** option is replaced with **User Attributes**. The group attributes are populated from the Authentication Service Admin Portal and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/zslogin/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/zslogin/what-zslogin)
+
+Choose a specific SCIM group from the drop-down menu to apply the rule action to a specific group:
+
+1. You can search for a specific group, select a listed group, or click the **Delete** icon to the right to remove selections.
+2. Click **More SCIM Group Attributes** to add multiple groups, if necessary.
+3. Select the logical operator between the attributes:
+  - **and**: The user must match both attribute conditions.
+  - **or**: The user can match either attribute condition.
+  - **and not**: The user must match the preceding condition and must not match this attribute condition.
+  - **or not**: The user matches if they meet the preceding condition or do not meet this attribute condition.
+4. Click **Add Criteria Set** to configure nested criteria sets, if necessary:
+  1. Select the logical operator (**and**, **or**, **and not**, or **or not**) that defines how the nested set evaluates relative to the preceding criteria set.
+  2. Add one or more attributes and values within the nested set. You can repeat this process to add multiple nested criteria sets.
+
+This feature is in limited availability. Contact Zscaler Support to learn more.
+
+Choose a specific workload group from the drop-down menu to apply the rule action to. To learn more, see [About Workload Groups](https://help.zscaler.com/zia/about-workload-groups).
+
+If Workload Group is selected, Cloud Connector as a client type is required.
+
+[Image: IdP criteria in SAML and SCIM Attributes]
+
+[Image: Add Access Policy window with SAML Attributes setting]
+
+[Image: Add Access Policy window with SAML Attributes setting]
+
+[Image: Add Access Policy window with Posture Profile Condition Set Boolean]
+
+[Image: Add Access Policy window with Posture Profiles setting]
+
+[Image: The OR Boolean operator between Adaptive Aceess Profile criteria in the Add Access Rules window]
+
+Choose the adaptive access profiles to which the rule applies. There is no limit to the number you can select. Click **More Profiles** to include additional profiles.
+
+If you added multiple profiles within a rule, Private Access uses an OR Boolean operator between them by default. However, you can toggle this to an AND operator by clicking on it.
+
+See image.
+
+The Adaptive Access Profiles criteria cannot be configured with the Branch Connector Groups, Cloud Connector Groups, Locations, and Machine Groups criteria. Additionally, the Adaptive Access Profile criteria is only supported with the Client Connector, Client Connector Partner, Cloud Browser, or Web Browser client types.
+
+To use External IAM IdP, select the IdP from the drop-down menu. You can search for a specific IAM IdP, click **Select All** to apply the IdPs listed, click **Remove All** to remove all selections, or click the **Delete**icon to the right of a selected IdP to remove it from your list. There is no limit to the number you can select. Click **Cancel**to exit the drop-down menu.
+
+This criteria is the external IdP attribute configured in Authentication Service and is only supported for IdPs created in Authentication Service.
+
+Choose the application segments and segment groups to which this rule applies:
+
+- **Application Segments**: Choose the [application segments](https://help.zscaler.com/zpa/listpgm1/about-applications), and click **Done**. You can search for a specific application segment, click **Select All** to apply all applications segments, or click the **Delete** icon to the right to remove selections. The [application segments you've configured](https://help.zscaler.com/zpa/listpgm1/configuring-application-segments) appear in the menu. There is no limit to the number you can select. If you added multiple application segments to the policy rule, an OR Boolean operator is used between them. There are limits to the number of application segments applied to a rule. For a complete list of ranges and limitations for Access Policy rules, see [Ranges & Limitations](https://help.zscaler.com/zpa/listpgm1/ranges-limitations#Policies).
+- **Segment Groups**: Choose the [segment groups](https://help.zscaler.com/zpa/listpgm1/about-segment-groups), and click **Done**. You can search for a specific segment group, click **Select All** to apply all segment groups, or click the **Delete** icon to the right to remove selections. The [segment groups you've configured](https://help.zscaler.com/zpa/listpgm1/configuring-segment-groups) appear in the menu. There is no limit to the number you can select. If you added multiple segment groups to the policy rule, an OR Boolean operator is used between them.
+
+Select a partner and application federated by the partner to which the policy applies:
+
+- **Partner**: Select a partner from the drop-down menu.
+- **Applications Federated by Partner:** Select one or more applications federated by the partner from the drop-down menu. You can search for a specific federated application, click **Select All** to apply all federated applications, or click **Remove All** to remove all selections.
+
+The following criteria are supported when using Federated Applications:
+
+- Client Type: The supported client type is Client Connector.
+- Client Connector Posture Profiles
+- Client Connector Trusted Networks
+- Country Codes
+- Locations
+- Machine Groups
+- Platforms
+- Risk Scores
+- SAML and SCIM Attributes
+- Trusted Networks
+
+Choose the Branch Connector groups to which the rule applies. You can search for a specific Branch Connector group, click **Select All** to apply all Branch Connector groups, or click **Remove All** to remove all selections.
+
+The Branch Connector Groups criteria cannot be used with the Adaptive Access Profiles criteria.
+
+Enable **Chrome Enterprise Browser** to verify that users are accessing private applications via the Chrome Enterprise browser. Make sure you have configured [Chrome Enterprise Browser Connector settings](https://help.zscaler.com/zpa/configuring-chrome-enterprise-browser-connector-settings) to allow the Chrome Enterprise browser to integrate with Private Access. When enabled, you can also select a [configured Chrome posture profile](https://help.zscaler.com/zpa/about-chrome-posture-profiles) to evaluate criteria for access to private applications.
+
+Choose the condition sets to which the rule applies. You can add up to 10 Client Connector Posture Profile condition sets to the rule. Click **Add Criteria Set** to include additional sets.
+
+Each condition set can contain multiple posture profiles to enforce on a user's device. For each profile, select one of the following:
+
+- **VERIFIED**: Zscaler Client Connector verified the user's device against the criteria specified in the posture profile.
+- **VERIFICATION FAILED**: Zscaler Client Connector was unable to verify the user's device against the criteria specified in the posture profile.
+
+Make sure you have [configured the posture profiles](https://help.zscaler.com/zscaler-client-connector/configuring-device-posture-profiles) within the Zscaler Client Connector Portal. The posture profiles you configure in the Zscaler Client Connector Portal appear in the drop-down menu, where you can search for a specific profile.
+
+If you added multiple posture profile condition sets to the policy rule, an AND Boolean operator is used between them. Private Access evaluates each posture profile condition set individually.
+
+See image.
+
+If you added multiple posture profiles within a posture profile condition set:
+
+1. Click **More Posture Profiles** to add multiple posture profiles, if necessary.
+2. Select the logical operator between the posture profiles:
+  - **and**: The user must match both attribute conditions.
+  - **or**: The user can match either attribute condition.
+  - **and not**: The user must match the preceding condition and must not match this attribute condition.
+  - **or not**: The user matches if they meet the preceding condition or do not meet this attribute condition.
+3. Click **Add Criteria Set** to configure nested criteria sets, if necessary:
+  1. Select the logical operator (**and**, **or**, **and not**, or **or not**) that defines how the nested set evaluates relative to the preceding criteria set.
+  2. Add one or more posture profiles and verification selections within the nested set. You can repeat this process to add multiple nested criteria sets.
+
+See image.
+
+Choose the trusted networks to which the rule applies, and click **Done**. You can search for a specific trusted network, click **Select All**to have the rule apply to all trusted networks, or click the **Delete** icon to the right to remove selections. The trusted networks you've configured appear in the menu. There is no limit to the number you can select.
+
+A [forwarding profile](https://help.zscaler.com/zscaler-client-connector/about-forwarding-profiles) tells Zscaler Client Connector how to treat traffic from your users' systems in different network environments for Private Access. When a user connects to a network, Zscaler Client Connector checks to determine what type of network the user is connected to.
+
+If you added multiple trusted networks to the policy rule, an OR Boolean operator is used between them.
+
+Make sure you have [configured your Trusted Network Criteria](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector) within the Zscaler Client Connector Portal. The trusted networks you configure in the Zscaler Client Connector Portal appear in the drop-down menu.
+
+Choose the client types to which the rule applies, and click **Done**. You can search for a specific client type, click **Select All** to apply all client types, or click the **Delete** icon to the right to remove selections. The valid client types are:
+
+- **Client Connector**: To learn more, see [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector)
+- **Client Connector Partner**: To learn more, see [About Partner Devices](https://help.zscaler.com/client-connector/about-partner-devices).
+- **Cloud Browser**: To learn more, see [What Is Isolation?](https://help.zscaler.com/isolation/what-is-isolation)
+- **Cloud Connector**: To learn more, see [About Cloud Connectors](https://help.zscaler.com/zpa/listpgm1/about-cloud-connectors).
+- **Branch Connector**: To learn more, see [About Branch Connectors](https://help.zscaler.com/zpa/listpgm1/about-branch-connectors).
+- **Machine Tunnel**: To learn more, see [About Machine Tunnels](https://help.zscaler.com/zscaler-client-connector/about-machine-tunnels). Access policies can be configured with posture profile criteria for the client type machine tunnel if your end user device has Zscaler Client Connector version 3.9 or later installed.
+- **Web Browser**: To learn more, see [About Browser Access](https://help.zscaler.com/zpa/listpgm1/about-BrowserAccess).
+- **ZIA Service Edge**: To learn more, see [Understanding Source IP Anchoring](https://help.zscaler.com/zia/about-source-ip-anchoring).
+
+If you added multiple client types to the policy rule, an OR Boolean operator is used between them.
+
+Rules using the **Web Browser** or **ZIA Service Edge** client types additionally can't use posture profiles or trusted networks criteria. The posture profiles or trusted networks criteria only work with **Client Connector**. Additionally, rules using the Adaptive Access Profile criteria are only supported with the **Client Connector**, **Client Connector Partner**, **Cloud Browser**, or **Web Browser** client types.
+
+The Cloud Connector Group criteria type cannot be configured with the SAML and SCIM Attributes or Adaptive Access Profiles criteria.
+
+Choose the Cloud Connector groups to which the policy applies, and click **Done**. You can search for a specific Cloud Connector group, click **Select All** to apply all Cloud Connector groups, or click the **Delete** icon to the right to remove selections. The [Cloud Connector groups you've configured](https://help.zscaler.com/zpa/listpgm1/about-cloud-connector-groups) appear in the menu. There is no limit to the number you can select.
+
+If you've added multiple Cloud Connector groups to the policy rule, an AND Boolean operator is used between them.
+
+Choose the extranet resource, extranet locations, and extranet location groups to which the policy rule applies. Extranet resources leverage the Internet & SaaS (ZIA) cloud for partner onboarding, IPSec, and location management. Extranet resources can be designated in Private Access when [configuring server groups](https://help.zscaler.com/zpa/configuring-server-groups) and [application segments](https://help.zscaler.com/zpa/configuring-defined-application-segments). To learn more, see [About Extranet](https://help.zscaler.com/zia/about-extranet) and [Understanding Extranet Application Support](https://help.zscaler.com/zia/understanding-extranet-application-support).
+
+To use Extranet Location criteria:
+
+1. Select a resource from the **Extranet Resource** drop-down menu. You can search for a specific extranet resource, or click the **Delete**icon to the right of a selected resource to remove it.
+2. Select a location from the **Extranet Locations** drop-down menu. This field is only visible after an extranet resource is selected. You can search for a specific extranet location, click **Select All** to apply all selections, click **Remove All** to remove all selections, or click the **Delete**icon to the right of a selected location to remove it from the list of selected locations.
+3. Select a group from the **Extranet Location Groups** drop-down menu. This field is only visible after an extranet resource is selected. You can search for a specific extranet group, click **Select All** to apply all selections, click **Remove All** to remove all selections, or click the **Delete** icon to the right of a selected group to remove it from the list of selected groups.
+
+The **Extranet Location** criteria is not visible if you are within a [Microtenant](https://help.zscaler.com/zpa/about-microtenants).
+
+See image.
+
+[Image: Using the Extranet Location Criteria when Configuring an Access Policy]
+
+Choose the Branch Connector, Cloud Connector, or other locations and sub-locations to which the rule applies. You can search for a specific Branch Connector, Cloud Connector, or other location, click **Select All** to apply all locations and sub-locations, or click **Remove All** to remove all selections.
+
+Locations and sub-locations are displayed in the following format:
+
+- Location without a sub-location: [Image: Location without a sub-location]
+- Location with a sub-location: [Image: Location with Sub-location]
+
+Location types include:
+
+- **BC**- Branch Connector
+- **CC**- Cloud Connector
+- **NONE**- Locations other than Branch Connector or Cloud Connector. NONE location types are also used in [Source IP Anchoring configurations](https://help.zscaler.com/zia/understanding-source-ip-anchoring), where traffic is routed from these locations to Private Access.
+
+The Locations criteria cannot be configured with the Adaptive Access Profiles criteria.
+
+Choose the countries to which this rule applies. You can search for a specific country, click **Select All** to apply the countries listed, click **Remove All** to remove all selections, or click the **Delete** icon to the right of a selected country to remove it from your list. There is no limit to the number you can select. Click **Cancel** to exit the Country Code menu.
+
+The Country Codes criteria type is not supported in [Browser Access](https://help.zscaler.com/zpa/listpgm1/about-browser-access) or [Privileged Remote Access Applications](https://help.zscaler.com/zpa/listpgm1/about-privileged-remote-access-applications).
+
+Choose the Machine groups to which this rule applies, and click **Done**. You can search for a specific Machine group, click **Select All** to apply all groups, or click the **Delete** icon to the right to remove selections. The [Machine groups you've configured](https://help.zscaler.com/zpa/listpgm1/about-machine-groups) appear in the menu. There is no limit to the number you can select.
+
+If a Machine group is selected, **Machine Tunnel** as a client type is also required. Additionally, the Machine Groups criteria cannot be configured with the Adaptive Access Profiles criteria.
+
+Choose the platforms to which the rule applies and click **Save**. This allows you to control which applications are designated to which devices. The valid platform types are:
+
+- Windows
+- macOS
+- Linux
+- iOS
+- Android
+
+If you added multiple platforms to the policy rule, an OR Boolean operator is used between them.
+
+Select one or more risk scores and click **Save**. Click **Select All** to apply all the risk scores listed, or **Remove All** to remove all selections. Click **Cancel**to exit the Risk Scores menu.
+
+- If you are subscribed to Authentication Service and have this feature enabled for your tenant, the **SAML and SCIM Attributes** criteria is replaced with **Session and User Attributes**. To learn more, see [What Is Authentication Service?](https://help.zscaler.com/zslogin/what-zslogin)
+- The SAML and SCIM Attributes criteria type cannot be configured with the Cloud Connector Group criteria type.
+
+To use SAML or SCIM criteria:
+
+1. Click **Select IdP** and choose the identity provider (IdP) configuration you want to include in the policy rule. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/listpgm1/about-idp/new#IdP_BothSSO). If you need to include multiple IdPs in the policy rule, click **Select IdP** again.
+2. Click **Add SAML Attributes**, **Add SCIM User Attributes,** or **Add SCIM Group Attributes** to add the criteria to which this rule applies: These criteria appear under **SAML and SCIM Attributes** > **<IdP Name>**, where **<IdP Name>** is the name of the IdP configuration you selected in step a. See image.
+  - SAML Attributes or Session Attributes
+  - SCIM Attributes or User Attributes
+  - SCIM Groups
+
+To process SAML and SCIM criteria in a rule, you must enable the **SAML Attributes for Policy** setting for SAML and the **SCIM Attributes and Groups for Policy** setting for SCIM when configuring an IdP. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/listpgm1/configuring-idp-single-sign).
+
+If you added multiple attributes or groups to the policy rule, an OR Boolean operator is used between them by default. For example, if you selected **First Name** and **Last Name**, the policy rule is only applied to users with the specified **First Name** OR **Last Name** for that IdP. However, you can toggle this to an AND operator by clicking on it.
+
+See image.
+
+If the corresponding [IdP setting](https://help.zscaler.com/zpa/listpgm1/configuring-idp-single-sign) (**SAML Attributes for Policy**) is disabled for SAML, but the policy rule has criteria for SAML attributes, Private Access evaluates the rule differently depending on the Boolean operator between the criteria:
+
+- **or**: Private Access skips evaluating the criteria for SAML attributes, but continues to evaluate the criteria for SCIM attributes and SCIM groups.
+- **and**: Private Access does not evaluate this policy rule. You must remove the criteria under SAML Attributes for Private Access to process the policy rule.
+
+If the corresponding [IdP setting](https://help.zscaler.com/zpa/listpgm1/configuring-idp-single-sign) (**SCIM Attributes and Groups for Policy**) is disabled for SCIM, but the policy rule has criteria for SCIM attributes or SCIM groups, Private Access evaluates the rule differently depending on the Boolean operator between the criteria:
+
+- **or**: Private Access skips evaluating the criteria for SCIM attributes and SCIM groups, but continues to evaluate the criteria for SAML attributes.
+- **and**: Private Access does not evaluate this policy rule. You must remove the criteria for SCIM attributes and SCIM groups for Private Access to process the policy rule.
+
+If you selected multiple IdPs for the policy rule, Private Access uses an OR Boolean operator between them by default. For example, you can select one IdP that includes **First Name** OR **Last Name** and another IdP that includes Any SAML Attribute. In this case, the policy rule applies to a user authenticating from the first IdP if they have the specified **First Name** OR **Last Name** *or* it applies to any user authenticating from the second IdP. However, you can toggle this to an AND operator by clicking on it.
+
+See image.
+
+If your [IdP configuration for SSO](https://help.zscaler.com/zpa/listpgm1/about-idp/new#IdP_BothSSO) includes SAML attributes or SCIM attributes from multiple IdPs, Zscaler recommends that you do not use the AND Boolean operator between policy rules.
+
+By default, the policy rule for **SAML Attributes** is set to **Any SAML Attribute**. Keep this if you want to apply the rule action to any user (i.e., the rule applies to all users, groups, departments, etc.).
+
+Alternatively, choose a specific [SAML attribute](https://help.zscaler.com/zpa/listpgm1/about-samlattributes) from the drop-down menu if you want to apply the rule action to specific users, groups, departments, etc.:
+
+1. You can search for a specific attribute, select a listed attribute, or click the **Delete** icon to the right to remove selections.
+2. After you make a selection, enter the SAML attribute value (i.e., the users to whom the rule applies) in the text field that appears.
+3. Click **Add SAML Attributes** to add multiple attributes, if necessary.
+4. Select the logical operator between the attributes:
+  - **and**: The user must match both attribute conditions.
+  - **or**: The user can match either attribute condition.
+  - **and not**: The user must match the preceding condition and must not match this attribute condition.
+  - **or not**: The user matches if they meet the preceding condition or do not meet this attribute condition.
+5. Click **Add Criteria Set** to configure nested criteria sets, if necessary:
+  1. Select the logical operator (**and**, **or**, **and not**, or **or not**) that defines how the nested set evaluates relative to the preceding criteria set.
+  2. Add one or more attributes and values within the nested set. You can repeat this process to add multiple nested criteria sets.
+
+If you are subscribed to Authentication Service and have this feature enabled for your tenant, the **SAML Attributes** option is replaced with **Session Attributes**. The user attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
+
+Choose a specific SCIM attribute from the drop-down menu to apply the rule action to specific users, groups, departments, etc:
+
+1. You can search for a specific attribute, select a listed attribute, or click the **Delete** icon to the right to remove selections.
+2. After you make a selection, enter the SCIM attribute value (i.e., the users to whom the rule applies) in the text field that appears.
+3. Click **More SCIM User Attributes** to add multiple attributes, if necessary.
+4. Select the logical operator between the attributes:
+  - **and**: The user must match both attribute conditions.
+  - **or**: The user can match either attribute condition.
+  - **and not**: The user must match the preceding condition and must not match this attribute condition.
+  - **or not**: The user matches if they meet the preceding condition or do not meet this attribute condition.
+5. Click **Add Criteria Set** to configure nested criteria sets, if necessary:
+  1. Select the logical operator (**and**, **or**, **and not**, or **or not**) that defines how the nested set evaluates relative to the preceding criteria set.
+  2. Add one or more attributes and values within the nested set. You can repeat this process to add multiple nested criteria sets.
+
+If you are subscribed to Authentication Service and have this feature enabled for your tenant, the **SCIM Attributes** option is replaced with **User Attributes**. The group attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
+
+Choose a specific SCIM group from the drop-down menu to apply the rule action to a specific group:
+
+1. You can search for a specific group, select a listed group, or click the **Delete** icon to the right to remove selections.
+2. Click **More SCIM Group Attributes** to add multiple groups, if necessary.
+3. Select the logical operator between the attributes:
+  - **and**: The user must match both attribute conditions.
+  - **or**: The user can match either attribute condition.
+  - **and not**: The user must match the preceding condition and must not match this attribute condition.
+  - **or not**: The user matches if they meet the preceding condition or do not meet this attribute condition.
+4. Click **Add Criteria Set** to configure nested criteria sets, if necessary:
+  1. Select the logical operator (**and**, **or**, **and not**, or **or not**) that defines how the nested set evaluates relative to the preceding criteria set.
+  2. Add one or more attributes and values within the nested set. You can repeat this process to add multiple nested criteria sets.
+
+This feature is in limited availability. Contact Zscaler Support to learn more.
+
+Choose a specific workload group from the drop-down menu to apply the rule action to. To learn more, see [About Workload Groups](https://help.zscaler.com/zia/about-workload-groups).
+
+If Workload Group is selected, Cloud Connector as a client type is required.
+
+[Image: IdP criteria in SAML and SCIM Attributes]
+
+[Image: Add Access Policy window with SAML Attributes setting]
+
+[Image: Add Access Policy window with SAML Attributes setting]
+
+[Image: Add Access Policy window with Posture Profile Condition Set Boolean]
+
+[Image: Add Access Policy window with Posture Profiles setting]
+
+[Image: The OR Boolean operator between Adaptive Aceess Profile criteria in the Add Access Rules window]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-administrator-roles","lastmod":"2026-12-22T13:46Z","nid":"1484001"} -->
 ## Configuring Administrator Roles
 
 - Source: https://help.zscaler.com/zpa/configuring-administrator-roles
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Admins and Roles > Configuring Administrator Roles
-- Last modified: 2026-09-28T11:21Z
+- Last modified: 2026-12-22T13:46Z
 - Summary: How to add and configure a new admin role within the Zscaler Admin Console.
 
 This article describes how to add a new admin role. For a complete list of ranges and limits for roles, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
 
 The following conditions apply:
 
-- If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Private Access are managed on a different [Role Management page](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
-- If an admin does not have permission to access a page within the Zscaler Admin Console, it is still listed within the left-side navigation menu, but it is not accessible. If an admin has **Read Only** access, they can still attempt to add or edit, but an error message is displayed when they try to save.
+- If your organization uses Unified Role-Based Access Control (RBAC), administrator roles for Private Access (ZPA) are managed on a different [Role Management page](https://help.zscaler.com/unified/about-role-management). Unified RBAC is a feature in limited availability. To access Unified RBAC, contact your Zscaler Account team.
+- If an admin does not have permission to access a page within the Zscaler Admin Console, it is still listed within the left-side navigation menu, but it is not accessible. If an admin has Read Only access, they can still attempt to add or edit, but an error message is displayed when they try to save.
 - For Authentication Service-enabled tenants, admin roles must be assigned in the Zscaler Admin Console. To learn more, see [About Administrative Entitlements](https://help.zscaler.com/authentication-service/about-administrative-entitlements).
 - Onlyaccess to [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector) is supported.
 
@@ -28,36 +640,41 @@ The following conditions apply:
 
 To add a new admin role:
 
-1. Go to **Administration**> **Role Management**> **Private Access**.
-2. Click **Add**. The **Add Role** drawer appears. See image.
-3. In the **Add Role** drawer: A user is always granted the highest level of access control as defined for their role. For example, if a user is assigned a role that permits **Full** access to **Configuration - Policy** and **Read Only** access to **Policies - Policy**, then **Full** access is granted to the user for **Policies**. You can click on each section to expand it, or click **Expand All**. The default selections under each enabled feature are recommended by Zscaler. If you make changes, click **Reset** within a section to revert it to the default. You can also click **Reset All** at the top of the **Access Control** area to revert all sections to their defaults. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Role Management**> **Private Access**.
+2. Click **Add**. The **Add Role** drawer opens. See image.
+3. In the **Add Role** drawer: A user is always granted the highest level of access control as defined for their role. For example, if a user is assigned a role that permits **Full** access to **Configuration - Policy** and **Read Only** access to **Policies - Policy**, then **Full** access is granted to the user for **Policies**. You can click on each section to expand it, or click **Expand All**. The default selections under each enabled feature are recommended by Zscaler. If you make changes, click the **Reset** icon ([Image: The Reset Icon]) within a section to revert it to the default. You can also click **Reset All** at the top of the **Access Control** area to revert all sections to their defaults.
   - **Name**: Enter a name for the role. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
   - **Description**: (Optional) Enter a description for the role.
   - Under **Access** **Control**, click **Enable** for the features that this role must have access to. If the role does not have access to a feature, then the functionality for the feature does not appear in the Zscaler Admin Console for any admin assigned to this role. You can only create a role that has an equal or lower level of access control than your own. Choose from the following features:
     - Administration Control
     - API Key Management
     - App Connector Management
+    - App Shield Management
     - Authentication
+    - Branch Connector Management
+    - Browser Isolation
     - Business Continuity Management
     - B2B Exchange
     - Certificate Management
     - Client Connector Portal
-    - Client Sessions
+    - Client Session Management
     - Cloud Connector Management
     - Company Information
     - Configuration
     - Dashboard
     - Diagnostics
-    - Log Streaming
+    - Executive Insights App
+    - Log Stream Management
     - Machine Management
     - Notification Management
-    - Policies
+    - Policy Management
     - Private Service Edge Management
+    - Privileged Credential Management
     - Privileged Remote Access
     - Privileged Sessions
-    - Security Management
     - SCIM Management
-    - VPN (For Legacy Apps)
+    - Security Management
+    - VPN (for Legacy Apps)
 4. Click **Save**.
 
 ## Editing an Admin Role
@@ -65,12 +682,11 @@ To add a new admin role:
 To edit an admin role:
 
 1. Go to **Administration**> **Role Management**> **Private Access**.
-2. Locate the role you want to edit, and click the **Edit**icon. The **Edit Role**drawer appears.
+2. Locate the role you want to edit, and click the **Edit**icon. The **Edit Role**drawer opens.
 3. In the**Edit Role**drawer, modify fields as necessary. See image.
 4. Click **Save**.
 
-It can take up to two minutes for updates to the permissions for existing roles to take effect. If the permissions for a custom role are missing, you must edit the custom role and save the new permissions. A warning icon appears next to the permission group that indicates when permissions are missing. When you expand the group, a warning icon also appears next to the missing permissions. 
-See image.
+It can take up to two minutes for updates to the permissions for existing roles to take effect. If the permissions for a custom role are missing, you must edit the custom role and save the new permissions. A warning icon appears next to the permission group that indicates when permissions are missing. When you expand the group, a warning icon also appears next to the missing permissions.
 
 ## Deleting an Admin Role
 
@@ -78,298 +694,231 @@ To delete an admin role:
 
 1. Go to **Administration**> **Role Management**> **Private Access**.
 2. Locate the role you want to delete, and click the **Delete** icon.
-3. In the confirmation window that appears, click **Delete**.
+3. In the confirmation window that appears, follow the instructions and click **Delete**.
 
 [Image: Adding a custom admin role]
 
-[Image: Editing a custom admin role]
+[Image: Adding a custom admin role]
 
-Enable to allow admins **Read Only** access to the **Dashboard**.
+Enable to allow admins **Read Only** access to the [Private Access dashboards](https://help.zscaler.com/zpa/dashboard-diagnostics).
 
 Enable to allow admins **Full**or **Read Only** access to the following **Diagnostics** functionality:
 
-- Data Explorer >Private Access >**Diagnostics**
-- Data Explorer >Private Access > **Support Information**
-- Data Explorer >Private Access >**Live Logs**
+- [Diagnostics](https://help.zscaler.com/zpa/dashboard-diagnostics)
+- [Support Information](https://help.zscaler.com/zpa/accessing-and-viewing-support-information)
+- [Live Logs](https://help.zscaler.com/zpa/accessing-live-logs)
 
 Enable to allow admins **Full** or **Read Only** access to the following **Cloud Connector Management** functionality:
 
-- **Certificates** This includes access to both Certificates (Private Access > Resources > Clientless Certificates) and Enrollment Certificates (Private Access > Private Infrastructure > Enrollment Certificates).
-- Private Access > Private Infrastructure > **Cloud Connectors**
-- Private Access > Private Infrastructure > **Cloud Connector Groups**
+- [Certificates](https://help.zscaler.com/zpa/certificate-management)
+- [Cloud Connectors](https://help.zscaler.com/zpa/about-cloud-connectors)
+- [Cloud Connector Groups](https://help.zscaler.com/zpa/about-cloud-connector-groups)
 
 Enable to allow admins **Full** or **Read Only** access to the following **Configuration** functionality:
 
-- Private Access > Private Applications > **Application Segments**
-- Private Access > Private Infrastructure > **App Connector Groups**
-- **Certificates** This includes access to both Certificates (Private Access > Resources > Clientless Certificates) and Enrollment Certificates (Private Access > Private Infrastructure > Enrollment Certificates).
-- Private Access > Private Applications > Application Segments > **Client Hostname Validation**
-- Private Access > Private Infrastructure > **Enrollment Certificates**
-- Private Access > Private Applications > Application Segments/Segment Groups > **DNS Search Domains**
-- Administration > Private Access Authentication > **Machine Groups**
-- **Policies** This includes access to Access Policy (Private Access > Policy > Access Policy), Client Forwarding Policy (Private Access > Steering > Client Forwarding Policy), and Timeout Policy (Private Access > Policy > Timeout Policy).
-- Administration > Private Access Authentication > **SAML Attributes**
-- Private Access > Private Applications > **Segment Groups**
-- Private Access > Steering > **Server Groups**
-- Private Access > Steering > **Servers**
-- Private Access > Private Infrastructure > **Private Service Edge Groups**
+- [Application Segments](https://help.zscaler.com/zpa/about-applications)
+- [App Connector Groups](https://help.zscaler.com/zpa/about-connector-groups)
+- [Certificates](https://help.zscaler.com/zpa/certificate-management)
+- [Client Hostname Validation](https://help.zscaler.com/zpa/validating-client-hostname)
+- [Enrollment Certificates](https://help.zscaler.com/zpa/about-enrollment-certificates)
+- [DNS Search Domains](https://help.zscaler.com/zpa/adding-dns-search-domains)
+- [Machine Groups](https://help.zscaler.com/zpa/about-machine-groups)
+- [Policies](https://help.zscaler.com/zpa/policies)
+- [SAML Attributes](https://help.zscaler.com/zpa/about-saml-attributes)
+- [Segment Groups](https://help.zscaler.com/zpa/about-segment-groups)
+- [Server Groups](https://help.zscaler.com/zpa/about-server-groups)
+- [Servers](https://help.zscaler.com/zpa/about-servers)
+- [Private Service Edge Groups](https://help.zscaler.com/zpa/about-private-service-edge-groups)
 
 Enable to allow admins **Full** or **Read Only** access to the following **Policy Management** functionality:
 
-- Private Access > Private Infrastructure > **App Connector Groups**
-- Private Access > Private Applications > **Application Segments**
-- Private Access > Private Infrastructure > **Branch Connector Groups**
-- Private Access > Private Infrastructure >**Branch Connectors**
-- Private Access > Private App Protection > Browser Protection Policy > Settings > **Browser Protection Profile**
-- Private Access > Private Infrastructure > **Cloud Connector Groups**
-- Administration > Private Access Authentication > **IdP Configuration**
-- Administration > Private Access Authentication > **Machine Groups**
-- **Policies** This includes access to Access Policy (Private Access > Policy > Access Policy), Client Forwarding Policy (Private Access > Steering > Client Forwarding Policy), and Timeout Policy (Private Access > Policy > Timeout Policy).
-- Infrastructure > Private Access > Component > **Private Service Edge Group**
-- Private Access > Private App Protection >**Protection Profiles**
-- Administration > Private Access Authentication > **SAML Attributes**
-- Administration > Private Access Authentication > **SCIM Attributes**
-- Administration > Private Access Authentication > **SCIM Groups**
-- Administration > Private Access Authentication > **SCIM Users**
-- Private Access > Private Applications > **Segment Groups**
-- Private Access > Steering > **Server Groups**
+- [App Connector Groups](https://help.zscaler.com/zpa/about-connector-groups)
+- [Application Segments](https://help.zscaler.com/zpa/about-applications)
+- [Branch Connector Groups](https://help.zscaler.com/zpa/about-branch-connectors)
+- [Browser Protection Policy Settings](https://help.zscaler.com/zpa/about-browser-protection-policy)
+- [Cloud Connector Groups](https://help.zscaler.com/zpa/about-cloud-connector-groups)
+- [Extranet Resource](https://help.zscaler.com/zia/about-extranet)
+- [IdP Configuration](https://help.zscaler.com/zpa/about-idp-configuration)
+- [Isolation Profiles](https://help.zscaler.com/zero-trust-browser/about-isolation-profiles-private-access)
+- [Location Groups](https://help.zscaler.com/zia/about-location-groups)
+- [Machine Groups](https://help.zscaler.com/zpa/about-machine-groups)
+- [Policies](https://help.zscaler.com/zpa/policies)
+- [Private Service Edge Group](https://help.zscaler.com/zpa/about-private-service-edge-groups)
+- [Protection Profiles](https://help.zscaler.com/zpa/about-appprotection-profiles)
+- [SAML Attributes](https://help.zscaler.com/zpa/about-saml-attributes)
+- [SCIM Attributes](https://help.zscaler.com/zpa/about-scim)
+- [SCIM Groups](https://help.zscaler.com/zpa/about-scim-groups)
+- [SCIM Users](https://help.zscaler.com/zpa/about-scim-users)
+- [Segment Groups](https://help.zscaler.com/zpa/about-segment-groups)
+- [Server Groups](https://help.zscaler.com/zpa/about-server-groups)
+- [Workload Groups](https://help.zscaler.com/zia/about-workload-groups)
+- [Zero Trust Branch](https://help.zscaler.com/zero-trust-branch)
 
-Enable to allow admins **Full** or **Read Only** access to **API Keys**.
+Enable to allow admins **Full** or **Read Only** access to [API keys](https://help.zscaler.com/zpa/about-api-key-management).
 
 Enable to allow admins **Full** or **Read Only** access to the following **Authentication** functionality:
 
-- Administration > Identity > Private Access > Settings > **CORS and SameSite**
-- Administration > Identity > Private Access > **Emergency Access**
-- Administration > Identity > Private Access > **Emergency Access Users**
-- Administration > Private Access Authentication > **IdP Configuration** This includes access to Enforce SSO Login for Administrators on the Settings page (Administration > Private Access Authentication > Settings > Enforce SSO Login for Administrators) and SAML and SCIM authentication. To learn more about SCIM authentication settings, see SCIM Management.
-- Help icon > Tools & Resources > **Remote Assistance**
-- Administration > Private Access Authentication > **SAML Attributes**
-- Administration > Private Access Authentication > **Settings**
+- [CORS Request, SameSite Cookie Attribute, and Settings](https://help.zscaler.com/zpa/editing-authentication-settings)
+- [Emergency Access](https://help.zscaler.com/zpa/configuring-emergency-access)
+- [Emergency Access Users](https://help.zscaler.com/zpa/about-emergency-access-users)
+- [IdP Configuration](https://help.zscaler.com/zpa/about-idp-configuration) This includes access to SAML and SCIM authentication. To learn more about SCIM authentication settings, see SCIM Management.
+- [Remote Assistance](https://help.zscaler.com/unified/enabling-remote-assistance)
+- [SAML Attributes](https://help.zscaler.com/zpa/about-saml-attributes)
 
 Enable to allow admins **Full**or **Read Only** access to **Business Continuity Management**functionality:
 
-- Infrastructure > Business Continuity >**Business Continuity Settings**
-- **Certificates** This includes access to both Certificates (Private Access > Resources > Clientless Certificates) and Enrollment Certificates (Private Access > Private Infrastructure > Enrollment Certificates).
-- Infrastructure > Business Continuity > Private Cloud Controller Groups > Version Profile > **Customer Version Profile**
-- Infrastructure > Business Continuity > **Private Cloud Controller Groups**
-- Infrastructure > Business Continuity > **Private Cloud Controller Provisioning Keys**
-- Infrastructure > Business Continuity > **Private Cloud Controllers**
-- Infrastructure > Business Continuity > **Private Clouds**
+- [Business Continuity Settings](https://help.zscaler.com/zpa/configuring-business-continuity-settings)
+- [Certificates](https://help.zscaler.com/zpa/certificate-management)
+- [Customer Version Profile](https://help.zscaler.com/zpa/configuring-version-profile)
+- [Private Cloud Controller Groups](https://help.zscaler.com/zpa/about-private-cloud-controller-groups)
+- [Private Cloud Controller Provisioning Keys](https://help.zscaler.com/zpa/about-private-cloud-controller-provisioning-keys)
+- [Private Cloud Controllers](https://help.zscaler.com/zpa/about-private-cloud-controllers)
+- [Private Clouds](https://help.zscaler.com/zpa/about-private-clouds)
 
 Enable to allow admins **Full**or **Read Only**access to the following **B2B Exchange** functionality:
 
-- Private Access > Private Applications > Application Segments > **Federate Application**
-- Private Access > B2B Exchange > Federation > **Federated Partners**
+- [Federate Application](https://help.zscaler.com/zpa/federating-defined-application-segments)
+- [Federated Partners](https://help.zscaler.com/zpa/about-federated-partners)
 
 Enable to allow admins **Full** or **Read Only** access to **Client Sessions**.
 
 Enable to allow admins **Full** or **Read Only** access to the following **App Connector Management** functionality:
 
-- Private Access > Private Infrastructure > **App Connector Groups**
-- Private Access > Private Infrastructure > **App Connector Provisioning Keys**
-- Private Access > Private Infrastructure > **App Connectors**
-- **Certificates** This includes access to both Certificates (Private Access > Resources > Clientless Certificates) and Enrollment Certificates (Private Access > Private Infrastructure > Enrollment Certificates).
-- Private Access > Private Infrastructure > App Connector Groups > Version Profile > **Customer Version Profile**
+- [App Connector Groups](https://help.zscaler.com/zpa/about-connector-groups)
+- [App Connector Provisioning Keys](https://help.zscaler.com/zpa/about-connector-provisioning-keys)
+- [App Connectors](https://help.zscaler.com/zpa/about-connectors)
+- [Certificates](https://help.zscaler.com/zpa/certificate-management)
+- [Customer Version Profile](https://help.zscaler.com/zpa/configuring-version-profile)
 
 Enable to allow admins **Full** or **Read Only** access to the following **Security Management**functionality:
 
-- Private Access > Private App Protection > **Protection Controls**
-- Private Access > Private App Protection > **Protection Profiles**
-- Private Access > Private App Protection >Protection Controls **> ThreatLabZ Controls**
+- [Protection Controls](https://help.zscaler.com/zpa/about-appprotection-controls)
+- [Protection Profiles](https://help.zscaler.com/zpa/about-appprotection-profiles)
+- [ThreatLabZ Controls](https://help.zscaler.com/zpa/about-threatlabz-controls)
 
 Enable to allow admins **Full** or **Read Only** access to the following **Log Streaming** functionality:
 
-- Data Explorer > Log Streaming > **App Connector Groups**
-- Private Access > Private Applications > **Application Segments**
-- Data Explorer > Log Streaming > **Log Receivers**
-- Administration > Private Access Authentication > **SAML Attributes**
-- Private Access > Private Applications > **Segment Groups**
+- [App Connector Groups](https://help.zscaler.com/zpa/about-connector-groups)
+- [Application Segments](https://help.zscaler.com/zpa/about-applications)
+- [Log Receivers](https://help.zscaler.com/zpa/configuring-log-receiver)
+- [SAML Attributes](https://help.zscaler.com/zpa/about-saml-attributes)
+- [Segment Groups](https://help.zscaler.com/zpa/about-segment-groups)
 
 Enable to allow admins **Full** or **Read Only** access to the following **Machine Management** functionality:
 
-- **Certificates** This includes access to both Certificates (Private Access > Resources > Clientless Certificates) and Enrollment Certificates (Private Access > Private Infrastructure > Enrollment Certificates).
-- Administration > Private Access Authentication > **Machine Groups**
-- Administration > Private Access Authentication > **Machine Provisioning Keys**
+- [Certificates](https://help.zscaler.com/zpa/certificate-management)
+- [Machine Groups](https://help.zscaler.com/zpa/about-machine-groups)
+- [Machine Provisioning Keys](https://help.zscaler.com/zpa/about-machine-provisioning-keys)
 
 Enable to allow **Full** or **Read Only**access to the following **Notification** **Management** functionality:
 
-- Administration > Admin Management > Role Based Access Control > Private Access > **Administrators**
-- Private Access > Private Infrastructure > **App Connectors**
-- Private Access > Private Infrastructure > **Cloud Connectors**
-- Data Explorer > Private Access > Private Diagnostics > Log Type > **Events**
-- Administration > Alerts > Private Access > **Notifications**
-- Private Access > Private Infrastructure > **Private Service Edges**
+- Administrators
+- [App Connectors](https://help.zscaler.com/zpa/about-connectors)
+- [Cloud Connectors](https://help.zscaler.com/zpa/about-cloud-connectors)
+- [Events](https://help.zscaler.com/zpa/viewing-and-managing-events-diagnostics)
+- [Notifications](https://help.zscaler.com/zpa/about-notifications)
+- [Private Cloud Controller](https://help.zscaler.com/zpa/about-private-cloud-controllers)
+- [Private Cloud Controller Group](https://help.zscaler.com/zpa/about-private-cloud-controller-groups)
+- [Private Service Edges](https://help.zscaler.com/zpa/about-private-service-edges)
 
 Enable to allow admins **Full** or **Read Only** access to the following **Administration** functionality:
 
-- Administration > Admin Management > Role Based Access Control > Private Access > **Administrators**
-- Data Explorer > Audit Logs > Private Access > **Audit Logs**
-- Private Access > Resources > **Client Connector IP Assignment**
-- Infrastructure > Business Continuity > **Disaster Recovery**
-- Private Access > B2B Exchange > **Microtenants**
-- Administration > Role Management > Private Access > **Roles** Access to **Roles** is always **Read Only**.
-- Zero Trust Browser > Clientless Portal > Portal Acceptable Use Policy > **User Portal AUP**
-- Zero Trust Browser > Privileged Remote Access > Sandbox Integration > **Zscaler Cloud Sandbox**
+- Administrators
+- [Audit Logs](https://help.zscaler.com/zpa/about-audit-logs)
+- [Disaster Recovery](https://help.zscaler.com/zpa/understanding-disaster-recovery)
+- [IP Ranges](https://help.zscaler.com/zpa/about-ip-ranges)
+- [Microtenants](https://help.zscaler.com/zpa/about-microtenants)
+- [Roles](https://help.zscaler.com/zpa/about-private-access-roles) Access to **Roles** is always **Read Only**.
+- [User Portal Acceptable Use Policy (AUP)](https://help.zscaler.com/zpa/configuring-user-portal-acceptable-use-policy)
+- [Zscaler Cloud Sandbox](https://help.zscaler.com/zpa/about-integrations)
 
-Enable to allow admins **Full** or **Read Only** access to the **Company**profile.
+Enable to allow admins **Full** or **Read Only** access to the [companyprofile](https://help.zscaler.com/zpa/configuring-company-profile) functionality.
 
-Enable to allow admins **Full** or **Read Only** access to **Certificates**.
+Enable to allow admins **Full** or **Read Only** access to [certificates](https://help.zscaler.com/zpa/certificate-management).
 
-This includes access to both Certificates (Private Access > Resources > Clientless Certificates) and Enrollment Certificates (Private Access > Private Infrastructure > Enrollment Certificates).
+Enable to allow admins **Full** or **Read Only** access to the following **SCIM Management**functionality.
 
-Enable to allow admins **Full** or **Read Only** access to following **SCIM Management**functionality.
-
-- Administration > Private Access Authentication > **IdP Configuration** This includes access to Enforce SSO Login for Administrators on the Settings page (Administration > Private Access Authentication > Settings > Enforce SSO Login for Administrators) and SAML and SCIM authentication. To learn more about SAML authentication settings, see Authentication.
-- Administration > Private Access Authentication > **SCIM Attributes**
-- Administration > Private Access Authentication > **SCIM Groups**
-- Administration > Private Access Authentication > **SCIM Users**
+- [IdP Configuration](https://help.zscaler.com/zpa/about-idp-configuration) This includes access to SAML and SCIM authentication. To learn more about SAML authentication settings, see Authentication.
+- [SCIM Attributes](https://help.zscaler.com/zpa/about-scim)
+- [SCIM Groups](https://help.zscaler.com/zpa/about-scim-groups)
+- [SCIM Sync Logs](https://help.zscaler.com/zpa/about-scim-sync-logs)
+- [SCIM Users](https://help.zscaler.com/zpa/about-scim-users)
 
 Enable to allow admins **Full** or **Read Only** access to the following **Private Service Edge Management** functionality:
 
-- **Certificates** This includes access to both Certificates (Private Access > Resources > Clientless Certificates) and Enrollment Certificates (Private Access > Private Infrastructure > Enrollment Certificates).
-- Private Access > Private Infrastructure > **Private Service Edge Groups**
-- Private Access > Private Infrastructure > **Private Service Edge Provisioning Keys**
-- Private Access > Private Infrastructure > **Private Service Edges**
+- [Certificates](https://help.zscaler.com/zpa/certificate-management)
+- [Customer Version Profile](https://help.zscaler.com/zpa/configuring-version-profile)
+- Private Broker User code verification
+- [Private Service Edge Groups](https://help.zscaler.com/zpa/about-private-service-edge-groups)
+- [Private Service Edge Provisioning Keys](https://help.zscaler.com/zpa/about-service-edge-provisioning-keys)
+- [Private Service Edges](https://help.zscaler.com/zpa/about-private-service-edges)
 
-Enable to allow admins **Full** access to **Zscaler Client Connector Portal**.
+Enable to allow admins **Full** access to Zscaler Client Connector portions of Private Access.
 
 Enable to allow admins **Full**or **Read Only** access to the following **Privileged Remote Access** functionality:
 
-- Private Access > Private Applications > **Application Segments**
-- **Certificates** This includes access to both Certificates (Private Access > Resources > Clientless Certificates) and Enrollment Certificates (Private Access > Private Infrastructure > Enrollment Certificates).
-- Zero Trust Browser > Privileged Remote Access >**Privileged Approvals**
-- Zero Trust Browser > Privileged Remote Access > **Privileged Consoles**
-- Zero Trust Browser > Credentials Management > **Privileged Credential**
-- Zero Trust Browser > Credentials Management >**Credential Pools**
-- Zero Trust Browser > Clientless Portal > **Privileged Portals**
+- [Application Segments](https://help.zscaler.com/zpa/about-applications)
+- [Certificates](https://help.zscaler.com/zpa/certificate-management)
+- [Privileged Approvals](https://help.zscaler.com/zpa/about-privileged-approvals)
+- [Privileged Consoles](https://help.zscaler.com/zpa/about-privileged-consoles)
+- [Privileged Credential](https://help.zscaler.com/zpa/about-privileged-managed-credentials)
+- [Credential Pools](https://help.zscaler.com/zpa/about-privileged-credential-pools)
+- [Privileged Portals](https://help.zscaler.com/zpa/about-privileged-portals)
 
-Enable to allow admins **Full** or **Read Only** access to the following **Privileged Sessions** functionality:
+Enable to allow admins **Full** or **Read Only** access to the [privileged session](https://help.zscaler.com/zpa/accessing-privileged-sessions)functionality.
 
-- Data Explorer > Privileged Remote Access > **Recordings**
-- Data Explorer > Privileged Remote Access > Live Sessions > **Session Proctoring**
+Enable to allow **Full**or **Read Only** access to the following **VPN (for Legacy Apps)** functionality:
 
-Enable to allow **Full**or **Read Only** access to the following **VPN (For Legacy Apps)** functionality:
+- [Certificates](https://help.zscaler.com/zpa/certificate-management)
+- [Customer Version Profile](https://help.zscaler.com/zpa/configuring-version-profile)
+- [External Routers](https://help.zscaler.com/zpa/about-external-routers)
+- [Network Connector Groups](https://help.zscaler.com/zpa/about-network-connector-groups)
+- [Network Connector Provisioning Keys](https://help.zscaler.com/zpa/about-network-connector-provisioning-keys)
+- [Network Connectors](https://help.zscaler.com/zpa/about-network-connectors)
+- [Network Segments](https://help.zscaler.com/zpa/about-network-segments)
+- NP Assistant user code verification
+- [VPN Access Policy](https://help.zscaler.com/zpa/about-vpn-access-policy)
+- [VPN Connected Users](https://help.zscaler.com/zpa/about-vpn-connected-users)
+- [VPN Service Edges](https://help.zscaler.com/zpa/about-vpn-service-edges)
+- [VPN Support Information](https://help.zscaler.com/zpa/about-vpn-support-information)
 
-- **Certificates** This includes access to both Certificates (Private Access > Resources > Clientless Certificates) and Enrollment Certificates (Private Access > Private Infrastructure > Enrollment Certificates).
-- Private Access > VPN (For Legacy Apps) > Network Connector Groups > Version Profile > **Customer Version Profiles**
-- Private Access > VPN (For Legacy Apps) > **Network Connector Groups**
-- Private Access > VPN (For Legacy Apps) > **Network Connector Provisioning Keys**
-- Private Access > VPN (For Legacy Apps) > **Network Connectors**
-- Private Access > VPN (For Legacy Apps) > **Network Segments**
-- Private Access > VPN (For Legacy Apps) > **Connected Users**
-- Private Access > VPN (For Legacy Apps) >**External Routers**
-- Private Access > VPN (For Legacy Apps) > **VPN Support Information**
-- Private Access > VPN (For Legacy Apps) > **VPN Service Edges**
+Enable to allow **Full** or **Read Only** access to the [Autonomous Application Shield](https://help.zscaler.com/zpa/about-autonomous-application-shield) functionality.
 
-[Image: Reverting changes back to the Zscaler recommended settings]
+Enable to allow **Full** or **Read Only** access to the following Zero Trust Browser functionality:
 
-[Image: Viewing an error next to the permission group]
+- [Isolation Banners](https://help.zscaler.com/zero-trust-browser/about-isolation-banner-notifications-private-access)
+- [Isolation Certificates](https://help.zscaler.com/zero-trust-browser/about-root-certificates-zero-trust-browser-private-access)
+- [Isolation Profiles](https://help.zscaler.com/zero-trust-browser/about-isolation-profiles-private-access)
+
+Enable to allow **Full** or **Read Only** access to the following executive insights app functionality:
+
+- Device Management
+- User Management
+
+Enable to allow **Full** or **Read Only** access to the following Zero Trust Branch functionality:
+
+- [Branch Connector Groups](https://help.zscaler.com/zpa/about-branch-connector-groups)
+- [Certificates](https://help.zscaler.com/zpa/certificate-management)
+- [Zero Trust Branch](https://help.zscaler.com/zpa/about-branch-connectors)
+
+Enable to allow **Full** or **Read Only** access to the following privileged credential functionality:
+
+- [Credential Class](https://help.zscaler.com/zpa/about-credential-classes)
+- [Credential Discovery](https://help.zscaler.com/zpa/about-discovered-credentials)
+- [Credential Provider](https://help.zscaler.com/zpa/about-credential-providers)
+- [Privileged Credential](https://help.zscaler.com/zpa/about-privileged-managed-credentials)
+- [Privileged Credential Pool](https://help.zscaler.com/zpa/about-privileged-credential-pools)
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-agent-groups","lastmod":"2026-10-02T21:06Z","nid":"1531956"} -->
-## Configuring Agent Groups
-
-- Source: https://help.zscaler.com/zpa/configuring-agent-groups
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Agent Management > Agent Groups > Configuring Agent Groups
-- Last modified: 2026-10-02T21:06Z
-- Summary: How to configure agent groups for Microsegmentation in the Zscaler Admin Console.
-
-Agents in Microsegmentation are installed on servers' workloads, such as virtual machines, bare metal servers, or Kubernetes clusters. You can install agents using most configuration management tools that accommodate Windows `.msi` files or Linux `.deb` and `.rpm` files. Agent groups allow admins to group together different agents to organize them depending on different local machines they are deployed to.
-
-Use the following procedures to configure an agent group based on type:
-
-- Configuring VM Agent Groups
-- Configuring Kubernetes Cluster Agent Groups
-
-Admins can [edit](https://help.zscaler.com/zpa/editing-agent-groups) and [delete](https://help.zscaler.com/zpa/deleting-agent-groups) agent groups as needed.
-
-You must place agents in the same group based on the upgrade plan and location. For the upgrade plan, agents in the same agent group inherit the same upgrade plan, including version profile, upgrade schedule, upgrade order (serial or parallel), and upgrade failure behavior (halt or skip). For agents deployed in on-premises data center environments, you must provide the admin-supplied region, virtual private cloud (VPC), and Subnet IDs. These attributes are inherited by all agents in the group.
-
-To configure a VM agent group:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**> **Microsegmentation** >**Agent Groups**.
-2. Click **Add Agent Group**. See image. The **Add Agent Group** wizard appears.
-3. In the **General Information** section, configure the following, then click **Next**:
-  1. **Type**: Select **Virtual Machines**.
-  2. **Name**: Enter a name for the agent group.
-  3. **Admin Status**: Enable or disable this setting. If disabled, the agents within the agent group receive configuration updates from the backend but do not send any logs. Additionally, if the admin status is disabled, policies are not enforced.
-  4. **Policy Status**: Enable or disable this setting. If enabled, the agent group can be used in policy configuration. To enable this feature for your organization, contact Zscaler Support.
-  5. **Description**: (Optional) Enter a description. The limit is 2,500 characters.
-  6. **Cloud**: Select the cloud for the agent group: **AWS**, **Azure**, **GCP**, or **On Premises**.
-    - If you select **Azure**, you must provide the **VNET ID** and **Subnet ID**.
-    - If you select **On Premises**, you must provide the **VPC ID**, **Subnet ID**, and **Region**.
-  7. **Tamper Protection**: (Optional) Enable this setting to prevent or detect unauthorized attempts at agent management. To learn more, see [Understanding Anti-Tamper Protection](https://help.zscaler.com/zpa/understanding-anti-tamper-protection-microsegmentation). To enable this feature for your organization, contact Zscaler Support.
-  8. **Agent Age Out**: (Optional) Select **Automatically remove inactive agents**, then enter the amount of time before the agents time out: **Days**, **Hours**, or **Minutes**. Zscaler recommends an age out time of at least 30 days. If the age out time is less than 30 days, you are prompted to confirm this setting before creating the agent group. See image.
-  9. Expand **Agent software updates** and configure the following: See image.
-    1. **Version Profile**: The **Default** version profile is selected by default. Optionally, select **Latest** or **Custom**.
-      - If you select **Latest**, the latest version profile is selected.
-      - If you select **Custom**, select the **Custom Version Profile**.
-    2. **Auto Update**: Select **Enabled**or **Disabled**. If you select **Enabled**, configure the upgrade schedule for agents in the agent group:
-      1. **Upgrade schedule**: Select the day of the week, time zone, start time of the upgrade, and the upgrade window. For example, if you start the upgrade at 8:00 AM and set the upgrade window to 12 hours, then the final agent upgrade required for the group starts no later than 8:00 PM.
-      2. **Update Sequence**: Select **Serial** or **Parallel**.
-        - If you select **Serial**, agents are upgraded one at a time.
-        - If you select **Parallel**, the system automatically upgrades agents in one or more batches. The batch size is automatically calculated depending on the total agent count in the group. For smaller agent groups, the first batch could include all agents, so users might notice all agents are being upgraded.
-      3. **In case of upgrade failure**: Select one of the following:
-        - If you select **Halt next agent upgrade**, two potential behaviors can happen:
-          - If selected with the **Serial** upgrade sequence, then the upgrade process is immediately paused and the agent group is marked as Failed.
-          - If selected with the **Parallel** upgrade sequence, then the current batch of agents continues upgrading until they return to their respective status. However, the next agent batch is not started, and the agent groups are marked as Failed.
-        - If you select **Skip to next agent**, the system continues to upgrade the next agent, and the agent group's status is marked as Incomplete.
-4. In the **Provisioning Key**section, configure the following, then click**Next**: See image.
-  - **Name**: Enter the provisioning key name.
-  - **Maximum Reuse of Key**: Enter a number from 1 to 1000 for how many times the provisioning key can be reused.
-  - **Signing Certificate**: Select a signing certificate.
-5. In the **Review**section, verify your agent group configuration, then click **Save**. The agent group is created successfully.
-6. In the **Review Documentation**section, review documentation for downloading and installing the agent manager, then click **Done**.
-
-The agent group appears in the list of agent groups.
-
-To configure a Kubernetes Cluster agent group:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**>**Agent Groups**.
-2. Click **Add Agent Group**. See image. The **Add Agent Group** wizard appears.
-3. In the **General Information** section, configure the following, then click **Next**:
-  1. **Type**: Select **Kubernetes Cluster**.
-  2. **Name**: Enter a name for the agent group.
-  3. **Admin Status**: Enable or disable this setting. If disabled, the agents within the agent group receive configuration updates from the backend but do not send any logs. Additionally, if the admin status is disabled, policies are not enforced.
-  4. **Description**: (Optional) Enter a description. The limit is 2,500 characters.
-  5. **Agent Age Out**: Enter the amount of time before the agents time out: **Days**, **Hours**, or **Minutes**. Zscaler recommends an age out time of at least 7 days. If the age out time is less than 7 days, you are prompted to confirm this setting before creating the agent group.
-  6. **Kubernetes platform**: (Optional) Select **EKS**, **GKE**, or **AKS**. If you select **AKS**, you must provide the **VNET ID** and **Subnet ID**. See image.
-4. In the **Provisioning Key**section, configure the following, then click**Next**: See image.
-  - **Name**: Enter the provisioning key name.
-  - **Maximum Reuse of Key**: Enter a number from 1 to 1000 for how many times the provisioning key can be reused.
-  - **Signing Certificate**: Select a signing certificate.
-5. In the **Review**section, verify your agent group configuration, then click **Save**. The agent group is created successfully.
-6. In the **Review Documentation**section, review documentation for downloading and installing the Helm chart, then click **Done**.
-
-The agent group appears in the list of agent groups.
-
-[Image: Add Agent Group button]
-
-[Image: Add a VM agent group in the Agent Group wizard]
-
-[Image: Configure the version profile for the VM agent group]
-
-[Image: Add provisioning key for a VM agent group]
-
-[Image: Add Agent Group button]
-
-[Image: Add a Kubernetes Cluster agent group]
-
-[Image: Add a provisioning key for Kubernetes Cluster agent group]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-ai-powered-recommendations","lastmod":"2026-09-15T11:16Z","nid":"1485171"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-ai-powered-recommendations","lastmod":"2026-12-02T06:40Z","nid":"1485171"} -->
 ## Configuring AI-Powered Recommendations
 
 - Source: https://help.zscaler.com/zpa/configuring-ai-powered-recommendations
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Application Segments > Configuring AI-Powered Recommendations
-- Last modified: 2026-09-15T11:16Z
+- Last modified: 2026-12-02T06:40Z
 - Summary: How to configure recommended application segments within the Zscaler Admin Console.
 
 AI-powered recommendations for application segments provide you with helpful configuration options and additional application segment opportunities for your consideration. When you find an AI-powered recommendation that you want as a defined application segment, you can [merge it with an existing defined application](https://help.zscaler.com/zpa/merging-ai-powered-recommendations), or you can add the AI-powered recommendation on its own. You can configure the requirements for AI-powered recommendations on the [Application Segments Settings](https://help.zscaler.com/zpa/configuring-ai-powered-recommendations-settings) page. This article provides steps to configure an AI-powered recommendation to become a defined application segment and move it to the Defined Application Segments page.
@@ -529,7 +1078,7 @@ See image.
 
 [Image: Add Segment Group]
 
-You must identify the server groups in your enterprise data center that host the applications you've defined.
+You must identify the server groups in your enterprise service location that host the applications you've defined.
 
 On the **Server Groups** tab, choose one of the following options to configure the server group accordingly, or select **Skip** if you want to enable client-to-client remote assistance. To learn more, see [Validating a Client Hostname](https://help.zscaler.com/zpa/validating-client-hostname).
 
@@ -549,7 +1098,7 @@ See image.
   2. **Description**: (Optional) Enter a description for the server group.
   3. **Status**: Make sure that the server group is enabled.
   4. **Dynamic Server Discovery**: If enabled, Private Access automatically discovers the appropriate servers for applications as users request the applications. If disabled, you must manually add defined servers to the server group.
-  5. **App Connector Groups**: Choose the App Connector groups with access to the enterprise data center containing the application servers, and click **Done**. You can search for a specific group, or click **Clear Selection** to remove any selections. App Connector groups must be associated with applications that the App Connectors can access (i.e., only assign App Connectors to applications that the App Connector is capable of reaching). Private Access selects the closest App Connector given the location of the user and the App Connector-to-application latency.
+  5. **App Connector Groups**: Choose the App Connector groups with access to the enterprise service location containing the application servers, and click **Done**. You can search for a specific group, or click **Clear Selection** to remove any selections. App Connector groups must be associated with applications that the App Connectors can access (i.e., only assign App Connectors to applications that the App Connector is capable of reaching). Private Access selects the closest App Connector given the location of the user and the App Connector-to-application latency.
 2. Click **Next**.
 
 [Image: Add Server Group]
@@ -604,13 +1153,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-ai-powered-recommendations-settings","lastmod":"2026-09-15T11:19Z","nid":"1485176"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-ai-powered-recommendations-settings","lastmod":"2026-12-21T09:49Z","nid":"1485176"} -->
 ## Configuring AI-Powered Recommendations Settings
 
 - Source: https://help.zscaler.com/zpa/configuring-ai-powered-recommendations-settings
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Application Segments > Configuring AI-Powered Recommendations Settings
-- Last modified: 2026-09-15T11:19Z
+- Last modified: 2026-12-21T09:49Z
 - Summary: How to configure options for AI-Powered recommendations for application segments and access the Settings page in the Zscaler Admin Console.
 
 You can control what kinds of recommendations you see on the AI-Powered Recommendations page from the Settings drawer. Enter wildcards, subnets, and defined application segments that you don't want to include to stop receiving recommendations related to those specific configurations. You can also select the SCIM or SAML attribute to display for recommended users on the AI-Powered Recommendations page. You can exclude specific FQDNs or IP address ranges from application segment recommendations, or remove specific application segments even if they are defined as wildcards from application segment recommendations.
@@ -626,24 +1175,22 @@ To configure settings for the AI-Powered Recommendations page:
   - **Define Criteria for Recommendations**: From the **Criteria** drop-down menu, select one of the following options to generate recommended users: You must enable [SCIM Sync](https://help.zscaler.com/zpa/enabling-scim-identity-management) to display SCIM criteria (i.e., **SCIM Attribute** or **SCIM Group**).
     - **SCIM Group**: Recommended users are based on the SCIM groups associated with the user.
     - **SCIM Attribute**: Recommended users are displayed based on the selected SCIM attribute.
-    - **SAML Attribute**: Recommended users are are displayed based on the selected SAML attribute (e.g., **Department**).
+    - **SAML Attribute**: Recommended users are displayed based on the selected SAML attribute (e.g., **Department**).
 4. Click **Save**.
 
-[Image: Customize your AI-Powered recommendations]
+[Image: AI Recommendations Settings]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-app-connector-groups","lastmod":"2026-09-30T15:58Z","nid":"1538699"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-app-connector-groups","lastmod":"2026-12-04T13:03Z","nid":"1538699"} -->
 ## Configuring App Connector Groups
 
 - Source: https://help.zscaler.com/zpa/configuring-app-connector-groups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > App Connector Management > App Connector Groups > Configuring App Connector Groups
-- Last modified: 2026-09-30T15:58Z
+- Last modified: 2026-12-04T13:03Z
 - Summary: How to add and configure a new App Connector group within the Zscaler Admin Console.
-
-[Watch a video about App Connector Groups.](https://fast.wistia.net/embed/iframe/zbtq82bmh0)
 
 Within the Zscaler Admin Console, you can create App Connector groups and configure software updates.
 
@@ -662,7 +1209,7 @@ To add a new App Connector group:
     - **IPv6**:Select if the App Connectors assigned to the App Connector group should perform DNS resolution checks for applications using only IPv6. Select the **IPv6** option only if you have end-to-end IPv6 support. If you want to use IPv6, make sure your App Connectors are set up for IPv6. To learn more, see [App Connector Deployment Prerequisites](https://help.zscaler.com/zpa/connector-deployment-prerequisites#PlatformPrereqs) and [Configuring IPv6](https://help.zscaler.com/zpa/configuring-ipv6).
     - **IPv4 and IPv6**: Select if both interfaces can perform resolution checks for applications. The App Connector must have the corresponding interface or interfaces enabled for the DNS resolution checks to work, and the servers hosting your applications must support the selected interface or interfaces. This setting is selected by default.
   - **TCP Quick Acknowledgement**: Enable the App Connector group to perform TCP Quick Ack for applications. TCP Quick Acknowledgement is used to improve performance of applications that use specific protocols (e.g., Server Message Block Protocol).
-  - **Disaster Recovery**: Enable to designate the App Connector group for disaster recovery. App Connector groups that are designated for disaster recovery bypass the Private Access cloud to ensure Business Continuity in the event of a disaster scenario. The App Connector group designated for disaster recovery must be associated with a server group that serves an application segment designated for disaster recovery. Disaster recovery is disabled by default. To learn more, see [Understanding Disaster Recovery](https://help.zscaler.com/zpa/understanding-disaster-recovery) and [About Disaster Recovery App Connector Groups](https://help.zscaler.com/zpa/about-disaster-recovery-app-connector-groups). Disaster Recovery is triggered when you upload the DNS TXT records to the DNS server for the disaster recovery domain name. To learn more, see [Creating DNS TXT Records](https://help.zscaler.com/zpa/creating-dns-txt-records).
+  - **Disaster Recovery**: Enable to designate the App Connector group for disaster recovery. App Connector groups that are designated for disaster recovery bypass the Private Access cloud to ensure Business Continuity in the event of a disaster scenario. The App Connector group designated for disaster recovery must be associated with a server group that serves an application segment designated for disaster recovery. Disaster recovery is disabled by default. To learn more, see [Understanding Disaster Recovery](https://help.zscaler.com/zpa/understanding-disaster-recovery) and [About Disaster Recovery App Connector Groups](https://help.zscaler.com/zpa/about-disaster-recovery-app-connector-groups). Disaster Recovery mode is triggered when you upload the DNS TXT records to the DNS server for the disaster recovery domain name. To learn more, see [Creating DNS TXT Records](https://help.zscaler.com/zpa/creating-dns-txt-records).
   - **Disable AppProtection**: Select **Yes** to disable AppProtection for the App Connector group. By default, **No** is selected, meaning that AppProtection is enabled for the new App Connector group. If enabled, the App Connector group with its associated App Connectors and applications can be inspected and managed via AppProtection profiles. To learn more, see [About AppProtection Profiles](https://help.zscaler.com/zpa/about-appprotection-profiles). The**Disable AppProtection** option is only displayed if your account has this feature enabled.
 
 - **App Connector Allow List**: Enter the IP address or subnet of a deployed App Connector group to allow the App Connector group on a specific IP address. This feature is used to add a layer of security to the App Connector enrollment process, in addition to the provisioning key and signing certificate. Both IPv4 and IPv6 IP addresses are supported. If the App Connector group is deployed in a subnet, then the subnet prefix notation can be used. For example, if the App Connector groups are deployed on 10.80.1.18 and 10.80.1.19, then the IP address can be defined as 10.80.1.0/24. You can search for a specific IP address or subnet, click the **Edit** icon to edit an IP address or subnet, click the **Delete** icon to delete an IP address or subnet, or click **Remove All** to remove all IP addresses or subnets.
@@ -872,13 +1419,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-appprotection-policies","lastmod":"2026-09-23T10:46Z","nid":"1484931"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-appprotection-policies","lastmod":"2026-12-01T20:06Z","nid":"1484931"} -->
 ## Configuring AppProtection Policies
 
 - Source: https://help.zscaler.com/zpa/configuring-appprotection-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > AppProtection for Private Application Traffic Policy > Configuring AppProtection Policies
-- Last modified: 2026-09-23T10:46Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to configure an AppProtection policy rule within the Zscaler Admin Console.
 
 AppProtection policy rules enable you to implement AppProtection control. For a complete list of ranges and limitations for AppProtection policy rules, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
@@ -1191,74 +1738,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-appzones","lastmod":"2026-09-08T07:20Z","nid":"1531942"} -->
-## Configuring AppZones
-
-- Source: https://help.zscaler.com/zpa/configuring-appzones
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Resource Management > AppZones > Configuring AppZones
-- Last modified: 2026-09-08T07:20Z
-- Summary: How to configure AppZones for Microsegmentation in the Zscaler Admin Console.
-
-AppZones in Microsegmentation are applications grouped together into `zones` based on the applications' topology and their underlying network connectivity with each other. Admins can use AppZones to segment resources that use these applications to track usage. The AppZone page gives insight into your organization's complete list of AppZone data. It allows you to monitor and analyze the data for all configured AppZones in your organization.
-
-The following factors impact AppZone definition:
-
-- Network Address Translation (NAT) boundary: The presence of NAT gateways or internal load balancers between applications. All application workloads within an AppZone are assumed to be within a common NAT boundary.
-- Policy blast radius: Applications that interact with each other and inherit common policies must be in the same AppZone.
-
-Admins can configure, [edit](https://help.zscaler.com/zpa/editing-appzones), and [delete](https://help.zscaler.com/zpa/deleting-appzones) AppZones as needed.
-
-To configure an AppZone:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**> **Microsegmentation** > **App Zones**.
-2. Click **Add AppZone**. The **Add AppZone** dialog appears.
-3. In the **Add AppZone** dialog: See image.
-  1. **Name**: Enter a name for the new AppZone.
-  2. **Description**: (Optional) Enter a description.
-  3. **Region**: Select at least one region from the drop-down menu to which the AppZone applies. All resources that belong to the selected regions become members of the AppZone.
-  4. (Optional) Select or deselect the **Include all VPCs/VNETs for selected regions** checkbox. If selected, all virtual private clouds or virtual networks in the region apply to this AppZone. It is selected by default. If you deselect it, a new drop-down menu appears to select specific VPCs or VNETs from the regions. The **Include existing and all new subnets added to selected VPCs/VNETs** checkbox also appears. If selected, all resources that are deployed on selected subnets are members of the AppZone. A given resource must belong to only one AppZone. If the AppZone definition has overlapping regions either for VPCs or VNETs or subnets, this results in the mapping of resources to all related AppZones and all related data is highlighted on the Resources page.
-4. Click **Save**.
-
-Your new AppZone appears in the list of AppZones.
-
-[Image: The view of a new AppZone configuration.]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-authentication-settings","lastmod":"2026-09-18T14:35Z","nid":"1484026"} -->
-## Configuring Authentication Settings
-
-- Source: https://help.zscaler.com/zpa/configuring-authentication-settings
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Authentication > Settings > Configuring Authentication Settings
-- Last modified: 2026-09-18T14:35Z
-- Summary: How to configure authentication settings, such as remote assistance, admin login single sign-on (SSO) enforcement, etc. within the Zscaler Admin Console.
-
-To configure authentication settings for Private Access (ZPA):
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Private Access Authentication**>**Settings**.
-2. On the **Settings** page: [Image: Accessing the authentication Settings page]
-  - **Enforce SSO Login for Admins**: Enable to force Private Access admins to log into the Zscaler Admin Console using single sign-on (SSO) only. If you enable this setting, you must also [enable admin SSO](https://help.zscaler.com/zpa/configuring-idp-single-sign) in an IdP configuration. When enabled, admins can't log in locally. They need to select **Single Sign-On Using IdP** on the [Zscaler Admin Console's Sign In page](https://help.zscaler.com/unified/signing-zscaler-admin-console) or log into their IdP directly to sign in. If this setting is enabled, the default admin account that was initially created for your organization by Zscaler (i.e., zpaadmin@<your organization's domain>.com or admin@<your organization's domain>.com) can still log in locally.
-  - **CORS Request:** Enable to allow CORS (cross-origin resource sharing) to request access to selected resources from a different origin, other than its own. The browser receives a response from the server and compares the Access-Control-Allow-Origin with the requesting website's origin, permitting access to the response if they match. By default, this is set to **Disabled**.
-  - **SameSite Cookie Attribute**: Enable to set the SameSite cookie attribute for application domain cookies and authentication domain cookies to **None**for all Browser Access applications. By default, this is set to **Disabled**.
-  - **Admin Portal Session Timeout (In Minutes)**: This specifies how long admins can be inactive on the Zscaler Admin Console before they are logged out. The default value is 30 minutes, but you can enter any time interval from 5 to 600 minutes. A confirmation window appears 5 minutes before an admin is logged out, asking if they want to extend their session.
-  - **Primary Authentication Domain**: The primary domain your organization uses for authentication. Contact Zscaler Support to update this field. During authentication, the domain suffix in the NameID must match this domain or the domains listed in **Secondary Authentication Domains**.
-  - **Secondary Authentication Domains**: These are other domains owned by your organization, but not configured as the primary authentication domain. Contact Zscaler Support to update this field. During authentication, the domain suffix in the NameID must match the additional domains listed here or the **Primary Authentication Domain**. The primary and secondary authentication domains have no relationship to application domains, but they can overlap.
-  - **Max Age for Authentication with Private Service Edge**: This specifies the duration that the user's authentication is extended when the Private Service Edge for Private Access cannot communicate to the Private Access cloud during a customer's network outage. This allows users to connect to Private Service Edges and access applications for the specified duration since the last time you authenticated. The maximum allowed limit for the duration is 7 days. You can select the duration as **Minutes**, **Hours**, **Days**, or **Weeks**from the drop-down menu. By default, this is set to **0 Days**. This feature and its procedures are in limited availability. To learn more, contact Zscaler Support.
-3. Click **Save**.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-border-gateway-protocol-network-connectors","lastmod":"2026-09-21T09:43Z","nid":"1530874"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-border-gateway-protocol-network-connectors","lastmod":"2026-12-02T06:41Z","nid":"1530874"} -->
 ## Configuring Border Gateway Protocols for Network Connectors
 
 - Source: https://help.zscaler.com/zpa/configuring-border-gateway-protocol-network-connectors
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Management > Network Connectors > Configuring Border Gateway Protocols for Network Connectors
-- Last modified: 2026-09-21T09:43Z
+- Last modified: 2026-12-02T06:41Z
 - Summary: How to configure a Border Gateway Protocol (BGP) for a Network Connector in the Zscaler Admin Console.
 
 Border Gateway Protocol (BGP) ensures high availability and fault tolerance by providing alternate paths to reach applications during Network Connector node failures and Network Connector to VPN Service Edge path or link failures. If a failure occurs in a Network Connector, the VPN Service Edges use BGP to automatically reroute traffic to another Network Connector within the same Network Connector group for the specific IP address subnet or FQDN, to ensure continuous communication between the client and server.
@@ -1273,7 +1759,7 @@ To configure global BGP settings for Network Connectors:
 2. On the**BGP Configuration** page:
   - **Local AS Number**: Enter the local autonomous system number used by the router for bidirectional traffic for Network Connectors. The value of the Local AS Number must be different for VPN Service Edges and Network Connectors.
   - **Session Failure Detection**: Select one of the following options to detect connection loss: You must use the same session failure detection method for VPN Service Edges and Network Connectors for proper routing.
-    - **BGP Timers**: Enable to send keepalive messages between peers (VPN Service Edges, Network Connectors, and data centers) to determine if a path or link failure has occurred. BGP sends empty BGP keepalive messages over the TCP connection between two peers to ensure that the TCP session remains active. From the **Keepalive, HoldTimer** drop-down menu, select how frequently keepalive messages are sent to peers (keepalive) and the number of seconds to wait for the keepalive messages to be received by peers before determining that the peer is down (holdtimer). See image.
+    - **BGP Timers**: Enable to send keepalive messages between peers (VPN Service Edges, Network Connectors, and service locations) to determine if a path or link failure has occurred. BGP sends empty BGP keepalive messages over the TCP connection between two peers to ensure that the TCP session remains active. From the **Keepalive, HoldTimer** drop-down menu, select how frequently keepalive messages are sent to peers (keepalive) and the number of seconds to wait for the keepalive messages to be received by peers before determining that the peer is down (holdtimer). See image.
     - **BFD**: Enable to send packets between peers (VPN Service Edges and Network Connectors) to determine if a path or link failure has occurred. BFD is the fastest method for detecting failures between two systems by sending small BFD control packets between two peers. BFD sends the packets between peers in milliseconds compared to the seconds or minutes needed for BGP to exchange keepalive messages. From the **RX Interval, TX Interval, Detect Multiplier** drop-down menu, select the number of milliseconds that should elapse before receiving a packet (RX interval), transmitting a packet (TX interval), and how many consecutive BFD packets can be dropped before determining that the peer is down (detect multiplier). See image.
 3. Click **Save**.
 
@@ -1284,13 +1770,13 @@ To configure global BGP settings for Network Connectors:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-border-gateway-protocol-vpn-service-edges","lastmod":"2026-09-21T09:36Z","nid":"1530872"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-border-gateway-protocol-vpn-service-edges","lastmod":"2026-12-02T06:41Z","nid":"1530872"} -->
 ## Configuring Border Gateway Protocols for VPN Service Edges
 
 - Source: https://help.zscaler.com/zpa/configuring-border-gateway-protocol-vpn-service-edges
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Configuration > Configuring Border Gateway Protocols for VPN Service Edges
-- Last modified: 2026-09-21T09:36Z
+- Last modified: 2026-12-02T06:41Z
 - Summary: How to configure a Border Gateway Protocol (BGP) for a VPN Service Edges in the Zscaler Admin Console.
 
 Border Gateway Protocol (BGP) ensures high availability and fault tolerance by providing alternate paths to reach applications during Network Connector node failures and Network Connector to VPN Service Edge path or link failures. If a failure occurs in a Network Connector, VPN Service Edges use BGP to automatically reroute traffic to another Network Connector within the same Network Connector group for the specific IP address subnet or FQDN to ensure continuous communication between the client and server.
@@ -1303,7 +1789,7 @@ To configure BGP for VPN Service Edges:
 2. On the**BGP Configuration** page:
   - **Local AS Number**: Enter the local autonomous system number used by the router for bidirectional traffic for VPN Service Edges. The value of the Local AS Number must be different for VPN Service Edges and Network Connectors.
   - **Session Failure Detection**: Select one of the following options to detect connection loss: You must use the same session failure detection method for VPN Service Edges and Network Connectors for proper routing.
-    - **BGP Timers**: Enable to send keepalive messages between peers (VPN Service Edges, Network Connectors, and data centers) to determine if a path or link failure has occurred. BGP sends empty BGP keepalive messages over the TCP connection between two peers to ensure that the TCP session remains active. From the **Keepalive, HoldTimer** drop-down menu, select how frequently keepalive messages are sent to peers (keepalive) and the number of seconds to wait for the keepalive messages to be received by peers before determining that the peer is down (holdtimer). See image.
+    - **BGP Timers**: Enable to send keepalive messages between peers (VPN Service Edges, Network Connectors, and service locations) to determine if a path or link failure has occurred. BGP sends empty BGP keepalive messages over the TCP connection between two peers to ensure that the TCP session remains active. From the **Keepalive, HoldTimer** drop-down menu, select how frequently keepalive messages are sent to peers (keepalive) and the number of seconds to wait for the keepalive messages to be received by peers before determining that the peer is down (holdtimer). See image.
     - **BFD**: Enable to send packets between peers (VPN Service Edges and Network Connectors) to determine if a path or link failure has occurred. BFD is the fastest method for detecting failures between two systems by sending small BFD control packets between two peers. BFD sends the packets between peers in milliseconds compared to the seconds or minutes needed for BGP to exchange keepalive messages. From the **RX Interval, TX Interval, Detect Multiplier** drop-down menu, select the number of milliseconds that should elapse before receiving a packet (RX interval), transmitting a packet (TX interval), and how many consecutive BFD packets can be dropped before determining that the peer is down (detect multiplier). See image.
 3. Click **Save**.
 
@@ -1314,13 +1800,13 @@ To configure BGP for VPN Service Edges:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-browser-protection-policies","lastmod":"2026-09-23T10:46Z","nid":"1485641"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-browser-protection-policies","lastmod":"2026-12-01T20:06Z","nid":"1485641"} -->
 ## Configuring Browser Protection Policies
 
 - Source: https://help.zscaler.com/zpa/configuring-browser-protection-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > AppProtection for Private Application Traffic Policy > Configuring Browser Protection Policies
-- Last modified: 2026-09-23T10:46Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to configure a Browser Protection policy rule within the Zscaler Admin Console.
 
 The Browser Protection policy rules enable you to implement Browser Protection control.
@@ -1347,6 +1833,7 @@ The **Add Rule** window appears.
 - Applications
 - Client Types
 - SAML and SCIM Attributes or Session and User Attributes
+- External IAM IdPs
 - User Portals
 
 The Boolean logic used between Criteria is always displayed. For example, when a user requests access to an application, the policy rule is evaluated to check if an application segment, its segment group, OR user portals are present AND whether any of the SAML attributes are applicable to the user making the request before it grants or denies access. You can always view the Rule Action and Criteria as well as the applied Boolean logic on the Browser Protection Policy page.
@@ -1370,6 +1857,10 @@ If you selected the **Applications** criteria option, you cannot also select the
 The **Web Browser** client type is required for isolation policy rules, and it is the only client type available. It is preselected for the rule. To learn more, [About Browser Access](https://help.zscaler.com/zpa/about-browser-access).
 
 Rules using the **Web Browser** client type can not also use the **Client Connector Posture Profiles**, **Client Connector Trusted Networks**, and the **Machine Groups** criteria.
+
+To use External IAM IdP, select the IdP from the drop-down menu. You can search for a specific IAM IdP, click **Select All Displayed** to apply the IdPs listed, click **Clear All** to remove all selections, or click the **Delete**icon to the right of a selected IdP to remove it from your list. There is no limit to the number you can select. Click **Cancel**to exit the drop-down menu.
+
+This criteria is the external IdP attribute configured in Authentication Service and is only supported for IdPs created in Authentication Service.
 
 To use SAML or SCIM Criteria:
 
@@ -1493,13 +1984,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-business-business-federation","lastmod":"2026-09-09T14:00Z","nid":"1540797"} -->
-## Configuring Business-to-Business Federation
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-business-business-federation","lastmod":"2026-10-20T14:38Z","nid":"1540797"} -->
+## Configuring Business-to-Business (B2B) Federation
 
 - Source: https://help.zscaler.com/zpa/configuring-business-business-federation
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > B2B Exchange > Configuring Business-to-Business Federation
-- Last modified: 2026-09-09T14:00Z
+- Path: Private Access (ZPA) Help > B2B Exchange > Configuring Business-to-Business (B2B) Federation
+- Last modified: 2026-10-20T14:38Z
 - Summary: How to configure Business-to-Business Federation within the Zscaler Admin Console.
 
 [Business-to-Business (B2B) Federation](https://help.zscaler.com/zpa/understanding-business-business-federation) for Private Access (ZPA) enables sharing of private applications between partners without requiring additional network infrastructure (i.e., IPSec and Multiprotocol Label Switching), App Connectors, or multiple logins. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
@@ -1514,42 +2005,46 @@ To configure B2B Federation, complete the following steps:
 
 After the B2B Federation process is completed, both partners can take the role of host partner or guest partner, depending on who owns the application.
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to the [Federated Partners](https://help.zscaler.com/zpa/about-federated-partners) (**Private Access**> **B2B Exchange** > **Federation**> **Federated Partners**) or [Pending Requests](https://help.zscaler.com/zpa/about-pending-requests-partners) (**Private Access**> **B2B Federation** > **Federation**> **Pending Requests**) page.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to one of the following pages:
+  - [Federated Partners](https://help.zscaler.com/zpa/about-federated-partners) (**Private Access**> **B2B Exchange** > **Federation**> **Federated Partners**)
+  - [Pending Requests](https://help.zscaler.com/zpa/about-pending-requests-partners) (**Private Access**> **B2B Federation** > **Federation**> **Pending Requests**)
 2. Click **Add Partner**. The **Add Partner** drawer opens.
 3. In the **Add Partner**drawer: See image.
-  - **Generate Access Token**: Ensure this option is selected.
-  - **My Tenant**: The business partner that is generating the access token.
-  - **Notes**: (Optional) Enter notes for communication between the host and guest partner admins.
-  - **Token Validity (In Hours)**: Select an hour value that the access token is valid for (e.g., **24**).
-  - **Access Token**: Click **Generate** to generate the access token that is used to establish trust between two partners. After the token appears, click the **Copy** icon to copy it. The access token is valid for the time specified in the **Token Validity (In Hours)** field and is only visible once.
+  1. **Generate Access Token**: Ensure this option is selected.
+  2. **My Tenant**: The business partner that is generating the access token.
+  3. **Notes**: (Optional) Enter notes for communication between the host and guest partner admins.
+  4. **Token Validity (In Hours)**: Select an hour value that the access token is valid for (e.g., **24**).
+  5. **Access Token**: Click **Generate** to generate the access token that is used to establish trust between two partners. After the token appears, click the **Copy** icon to copy it. The access token is valid for the time specified in the **Token Validity (In Hours)** field and is only visible once.
 4. After the access token is generated, the pending request appears on the [Pending Requests](https://help.zscaler.com/zpa/about-pending-requests-partners) page.
 5. Share the access token with the B2B partner.
 
 [Image: Generating an access token in the Add Partner window]
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to the [Federated Partners](https://help.zscaler.com/zpa/about-federated-partners) (**Private Access**> **B2B Exchange** > **Federation**> **Federated Partners**) or [Pending Requests](https://help.zscaler.com/zpa/about-pending-requests-partners) (**Private Access**> **B2B Federation** > **Federation**> **Pending Requests**) page.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to one of the following pages:
+  - [Federated Partners](https://help.zscaler.com/zpa/about-federated-partners) (**Private Access**> **B2B Exchange** > **Federation**> **Federated Partners**)
+  - [Pending Requests](https://help.zscaler.com/zpa/about-pending-requests-partners) (**Private Access**> **B2B Federation** > **Federation**> **Pending Requests**)
 2. Click **Add Partner**. The **Add Partner** drawer opens.
 3. In the **Add Partner**drawer, click **Verify Access Token**and paste the access token into the field. See image.
 4. Click **Verify**. A notification appears to indicate if the token is valid or invalid.
-5. After the token has been validated, click **Send Approval Request**. A request will be sent to the B2B partner admin, and the pending request appears on the [Pending Requests](https://help.zscaler.com/zpa/about-pending-requests-partners) page.
+5. After the token has been validated, click **Send Approval Request**. A request is sent to the B2B partner admin, and the pending request appears on the [Pending Requests](https://help.zscaler.com/zpa/about-pending-requests-partners) page.
 
 An access token can only be used once, and is invalid if used or expired. Separate tokens are required for each partner.
 
 [Image: Verifying an access token in the Add Partner window]
 
-1. As the B2B partner admin, go to the [Pending Requests](https://help.zscaler.com/zpa/about-pending-requests-partners) (**Private Access**> **B2B Federation** > **Federation**> **Pending Requests**) page.
+1. As the B2B partner admin, go to the [Pending Requests](https://help.zscaler.com/zpa/about-pending-requests-partners) page (**Private Access**> **B2B Federation** > **Federation**> **Pending Requests**).
 2. Locate the pending request, and click **Approve**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-business-continuity-settings","lastmod":"2026-09-17T09:57Z","nid":"1507016"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-business-continuity-settings","lastmod":"2026-10-13T11:28Z","nid":"1507016"} -->
 ## Configuring Business Continuity Settings
 
 - Source: https://help.zscaler.com/zpa/configuring-business-continuity-settings
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Configuring Business Continuity Settings
-- Last modified: 2026-09-17T09:57Z
+- Last modified: 2026-10-13T11:28Z
 - Summary: How to configure Business Continuity settings in the Zscaler Admin Console.
 
 Business Continuity provides access to your applications during Private Access (ZPA)-related cloud outages or Internet Service Provider (ISP) outages. Configuring the Business Continuity settings in Private Access is the first step in enabling Business Continuity for your organization. To learn more about additional prerequisites and an overview of the feature, see [Understanding Business Continuity](https://help.zscaler.com/zpa/understanding-business-continuity).
@@ -1683,13 +2178,13 @@ In this scenario, you would define the following two application segments:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-chrome-enterprise-browser-connector-settings","lastmod":"2026-10-02T21:06Z","nid":"1526401"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-chrome-enterprise-browser-connector-settings","lastmod":"2026-11-25T20:06Z","nid":"1526401"} -->
 ## Configuring Chrome Enterprise Browser Connector Settings
 
 - Source: https://help.zscaler.com/zpa/configuring-chrome-enterprise-browser-connector-settings
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Configuring Chrome Enterprise Browser Connector Settings
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to configure Chrome Enterprise Browser Connector settings.
 
 Within the Zscaler Admin Console, you can configure Chrome Enterprise Browser Connector settings to allow Private Access (ZPA) to create access policies to verify if a user is accessing private applications via the Chrome Enterprise browser.
@@ -1746,13 +2241,13 @@ To learn more, refer to the [Chrome Enterprise documentation](https://support.go
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-chrome-posture-profiles","lastmod":"2026-10-02T21:06Z","nid":"1529371"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-chrome-posture-profiles","lastmod":"2026-11-25T20:06Z","nid":"1529371"} -->
 ## Configuring Chrome Posture Profiles
 
 - Source: https://help.zscaler.com/zpa/configuring-chrome-posture-profiles
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Configuring Chrome Posture Profiles
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to configure Chrome posture profiles.
 
 Chrome posture profiles are device posture profiles configured specifically for devices that use the Chrome Enterprise browser. They are a set of criteria that are evaluated on the device depending on the configured posture type.
@@ -1785,51 +2280,45 @@ After saving the Chrome posture profile, you can begin [configuring access polic
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-client-client-connectivity","lastmod":"2026-06-09T11:45Z","nid":"1485196"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-client-client-connectivity","lastmod":"2026-12-23T09:47Z","nid":"1485196"} -->
 ## Configuring Client-to-Client Connectivity
 
 - Source: https://help.zscaler.com/zpa/configuring-client-client-connectivity
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Peer-to-Peer Connectivity > Configuring Client-to-Client Connectivity
-- Last modified: 2026-06-09T11:45Z
+- Last modified: 2026-12-23T09:47Z
 - Summary: How to configure client-to-client connectivity within the Zscaler Admin Console.
 
-[Client-to-client connectivity](https://help.zscaler.com/zpa/understanding-client-client-connectivity) allows an admin to connect to an end user's Windows, Mac, or Linux device to troubleshoot or provide remote assistance. To use this feature in Private Access (ZPA), complete the following steps.
+[Client-to-client connectivity](https://help.zscaler.com/zpa/understanding-client-client-connectivity) allows an admin to connect to an end user's Windows, Mac, or Linux device to troubleshoot or provide remote assistance.
 
-To enable client-to-client connectivity:
+To enable client-to-client connectivity in Private Access (ZPA):
 
-1. Zscaler recommends that the destination Windows devices you are using for this feature are Active Directory (AD) domain-joined. However, client-to-client connectivity can work if you have Windows or Linux-based hybrid-joined or Azure cloud-joined devices. In this case, it is your organization's responsibility to ensure completeness and uniqueness of the destination device's FQDNs (e.g., on a Windows machine, make sure that the DNS primary suffix field is entered and valid).
+1. Zscaler recommends that the destination Windows devices you are using for this feature are Active Directory (AD) domain-joined. However, client-to-client connectivity can work if you have Windows- or Linux-based hybrid-joined or Azure cloud-joined devices. In this case, it is your organization's responsibility to ensure completeness and uniqueness of the destination device's FQDNs (e.g., on a Windows machine, make sure that the DNS primary suffix field is entered and valid).
 
-Mac devices must be domain-joined. End users' Mac machines must be running Zscaler Client Connector versions 3.7 or later.
+Mac devices must be domain-joined. End users' Mac machines must be running Zscaler Client Connector version 3.7 or later.
 
-1. Ensure the destination Windows device is running Zscaler Client Connector 3.9.0.169 or later. Zscaler Client Connector on the destination machine must have a machine tunnel deployed, or the destination machine must be logged in to Private Access in the Zscaler Client Connector. This ensures the connection to Private Access for the destination machine without the original local user of the destination that is logging into Windows. To learn more, see [Configuring an App Update in the Zscaler Client Connector App Store](https://help.zscaler.com/zscaler-client-connector/configuring-app-update-zscaler-client-connector-app-store).
+1. Ensure that the destination Windows device is running Zscaler Client Connector version 3.9.0.169 or later. Zscaler Client Connector on the destination machine must have a machine tunnel deployed, or the destination machine must be logged in to Private Access in Zscaler Client Connector. This ensures the connection to Private Access for the destination machine without the original local user of the destination that is logging in to Windows. To learn more, see [Configuring an App Update in the Zscaler Client Connector App Store](https://help.zscaler.com/zscaler-client-connector/configuring-app-update-zscaler-client-connector-app-store).
 2. On the endpoints, set Zscaler Client Connector to collect machine hostname information. To learn more, see [Configuring Zscaler Client Connector to Collect Hostnames](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-collect-hostnames).
-3. Include a regular expression in Client Hostname Validation that matches the hostname of the Windows device you are remotely accessing. For example, enter the regular expression `desktop-[a-zA-Z0-9]{5}-AC\.example\.com` to enable a client-to-client connection to devices joined with fully qualified domain names (FQDNs) matching this regular expression (e.g., `desktop-10B38-AC.example.com`). To learn more, see [Validating a Client Hostname](https://help.zscaler.com/zpa/validating-client-hostname).
+3. Include a regular expression in Client Hostname Validation that matches the hostname of the Windows device you are remotely accessing. For example, enter the regular expression `desktop-[a-zA-Z0-9]{5}-AC\.example\.com` to enable a client-to-client connection to devices joined with FQDNs matching this regular expression (e.g., `desktop-10B38-AC.example.com`). To learn more, see [Validating a Client Hostname](https://help.zscaler.com/zpa/validating-client-hostname).
 
-If you have the same namespace for both your applications and workstations, Zscaler recommends creating different application segments for client-based remote assistance and for application access, with separate FQDNs or wildcard subdomains if possible. To successfully enable remote assistance, the client-based remote assistance application segment must match the regular expression defined in step 5.
-
-See image.
-
-1. When creating or editing application segments for client-to-client connectivity, the configured Windows hostnames (either FQDNs or wildcard domains) in the application segment must match the regular expression used to validate a client hostname. For example, the FQDN `desktop-10B38-AC.example.com` in the application segment matches the regular expression `desktop-[a-zA-Z0-9]{5}-AC\.example\.com`. If you use a wildcard domain such as `*.example.com` in the application segment and a more specific regular expression in the hostname validation, only devices with hostnames matching both the wildcard domain and the hostname validation regular expression are enabled for remote assistance. To learn more, see [Configuring Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments) or [Editing Application Segments](https://help.zscaler.com/zpa/editing-application-segments).
+If you have the same namespace for both your applications and workstations, Zscaler recommends creating different application segments for client-based remote assistance and for application access, with separate FQDNs or wildcard subdomains if possible. To successfully enable remote assistance, the client-based remote assistance application segment must match the regular expression defined in the next step.
 
 See image.
+
+1. When creating or editing application segments for client-to-client connectivity, the configured Windows hostnames (either FQDNs or wildcard domains) in the application segment must match the regular expression used to validate a client hostname. For example, the FQDN `desktop-10B38-AC.example.com` in the application segment matches the regular expression `desktop-[a-zA-Z0-9]{5}-AC\.example\.com`. If you use a wildcard domain such as `*.example.com` in the application segment and a more specific regular expression in the hostname validation, only devices with hostnames matching both the wildcard domain and the hostname validation regular expression are enabled for remote assistance. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments) or [Editing Application Segments](https://help.zscaler.com/zpa/editing-application-segments).
 
 It is not necessary to select a server group because it is not required to have an App Connector assigned for client-to-client connectivity.
 
-See image.
-
 1. Create or update an existing access policy to control who can connect to existing remote users. Use additional criteria in your access policy if you want stricter access control. To learn more, see [Configuring Access Policies](https://help.zscaler.com/zpa/configuring-access-policies) or [Editing Access Policies](https://help.zscaler.com/zpa/editing-access-policies).
 
-If access policies haven't been created or updated for client-to-client connectivity, then any user in their organization can use this feature to connect to any endpoints enrolled in this feature within their organization.
+If access policies haven't been created or updated for client-to-client connectivity, then any user in the organization can use this feature to connect to any endpoints enrolled in this feature within the organization.
 
-See image.
-
-1. The local endpoint (host-based firewall) must allow access from the localhost using the interface IP address (e.g., 192.168.1.100) from the ports or protocols that you expect to be available via client-to-client access.
+1. The local endpoint (host-based firewall) must allow access from the local computer using the interface IP address (e.g., 192.168.1.100) from the ports or protocols that you expect to be available via client-to-client access.
 2. Verify that the hostname is correct for the Zscaler Client Connector user you will be remotely accessing.
 
 See image.
 
-For Microsoft Remote Assistance (MSRA), the following changes must be made in the invitation file by either the destination user or the source user:
+For Windows Remote Assistance, the following changes must be made in the invitation file by either the destination user or the source user:
 
 1. Remove the LHTICKET attribute.
 2. Replace the IP address for the RCTICKET value with the registered hostname in Private Access. The following example is an RCTICKET value with the registered hostname:
@@ -1841,7 +2330,7 @@ desktop@safemarch.com
 :54606;100.64.0.2:54607,*,wmLNc8PLK1/q4ypjbU9+4PLWONEe6TKayN0ISF79EXdW+41xqXATVZDwGAQJcbrf…
 ```
 
-To enable RDP Shadowing on the end user's machine locally or via Group Policy Editor (GPO):
+To enable RDP shadowing on the end user's machine locally or via Group Policy Editor (GPO):
 
 1. Go to the Remote Desktop Settings (Settings > System Settings > Remote Desktop).
 2. Select **Enable Remote Desktop**. The account must have local administrator permissions.
@@ -1871,28 +2360,22 @@ See image.
 2. On the **Windows Defender Firewall with Advanced Security** page, go to **Inbound Rules** and enable the following Windows Defender Firewall rules to allow the incoming Remote Shadow Connection:
   1. Right-click **File and Printer Sharing (SMB-In)** and select **Enable Rule**.
   2. Right-click **Remote Desktop - Shadow (TCP-In)** and select **Enable Rule**.
-3. Determine the target user's session ID by executing the `query session` command via Command Prompt or Powershell.
-4. Using the session ID from step 6 and the hostname or IP address of the target user, execute the following command via Command Prompt or Powershell to remotely connect to the target user’s session:
+3. Determine the target user's session ID by running the `query session` command via Command Prompt or PowerShell.
+4. Using the session ID from step 6 and the hostname or IP address of the target user, execute the following command via Command Prompt or PowerShell to remotely connect to the target user's session:
 
 ```
 mstsc /shadow:<Session ID> /v:<Hostname or IP>
 ```
 
-You should now be able to connect to the remote endpoint via RDP, MSRA, or psexec. After making the connection, if the client-to-client connection is enabled successfully, the log data in the User Activity Log shows the Access Type as **Client to Client**. To learn more, see [Accessing User Activity Diagnostics](https://help.zscaler.com/zpa/accessing-user-activity-diagnostics#filters).
+You should be able to connect to the remote endpoint via RDP, MSRA, or psexec. After making the connection, if the client-to-client connection is enabled successfully, the log data in the User Activity Log shows the Access Type as **Client to Client**. To learn more, see [Accessing User Activity Diagnostics](https://help.zscaler.com/zpa/accessing-user-activity-diagnostics#filters).
 
 See image.
 
 [Image: Editing the regular expression for client-based remote assistance]
 
-[Image: Editing an application segment for client-based remote assistance]
-
-[Image: Server Group tab in the Add Application Segment window]
-
-[Image: Adding an access policy for client-based remote assistance]
-
 [Image: Zscaler Client Connector window]
 
-[Image: Access Type Client to Client highlighted in the expanded view of log data in User Activity Logs]
+[Image: Access Type Client to Client in the expanded view of log data in User Activity Logs]
 
 [Image: Enabling Remote Desktop in Windows]
 
@@ -1905,13 +2388,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-client-forwarding-policies","lastmod":"2026-09-23T10:42Z","nid":"1484381"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-client-forwarding-policies","lastmod":"2026-12-04T20:06Z","nid":"1484381"} -->
 ## Configuring Client Forwarding Policies
 
 - Source: https://help.zscaler.com/zpa/configuring-client-forwarding-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > Client Forwarding Policy > Configuring Client Forwarding Policies
-- Last modified: 2026-09-23T10:42Z
+- Last modified: 2026-12-04T20:06Z
 - Summary: How to configure a client forwarding policy rule within the Zscaler Admin Console.
 
 Client forwarding policy rules enable you to define when application requests are forwarded to Private Access (ZPA) from Zscaler Client Connector. For a complete list of ranges and limits for client forwarding policy rules, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
@@ -1920,28 +2403,18 @@ For application segments, the Bypass setting takes precedence over any new clien
 
 To configure a client forwarding policy rule:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access**>**Steering**>**Client Forwarding Policy**
-2. Click **Add Rule**.
-
-The **Add Rule** window appears.
-
-1. In the**Add Rule**window: Proper configuration for Source IP Anchoring in Private Access requires the following Client Forwarding Policies for domain-based and IP address-based applications: For IP address-based applications, select the **Only Forward Allowed Applications** rule action for Source IP Anchoring segment groups.; For domain-based applications, configure the following rules: Rule 1: Enable the **Bypass ZPA** rule action for both **Segment Groups** and **Client Types** > **Client Connector**.; Rule 2: Enable the **Forward to ZPA** rule action for both **Segment Groups** and **Client Types** >**ZIA Service Edge**.See [Understanding Source IP Anchoring Direct](https://help.zscaler.com/zpa/understanding-source-ip-anchoring-direct) for Client Forwarding Policy rules during a Source IP Anchoring Direct event.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access**>**Steering**>**Client Forwarding Policy**.
+2. Click **Add Rule**. The **Add Rule** page appears.
+3. In the**Add Rule**page: Proper configuration for Source IP Anchoring in Private Access requires the following Client Forwarding Policies for domain-based and IP address-based applications: For IP address-based applications, select the **Only Forward Allowed Applications** rule action for Source IP Anchoring segment groups.; For domain-based applications, configure the following rules: Rule 1: Enable the **Bypass ZPA** rule action for both **Segment Groups** and **Client Types** > **Client Connector**.; Rule 2: Enable the **Forward to ZPA** rule action for both **Segment Groups** and **Client Types** >**ZIA Service Edge**.See [Understanding Source IP Anchoring Direct](https://help.zscaler.com/zpa/understanding-source-ip-anchoring-direct) for Client Forwarding Policy rules during a Source IP Anchoring Direct event. See image.
   - **Name**: Enter a client forwarding policy name. The name cannot contain special characters, except for periods (.), hyphens (-), and underscores ( _ ).
   - **Description**:(Optional) Enter a description.
-  - For **Action**, under **Rule Action**, select one of the following options:
-
-- **Bypass ZPA**: If selected, applications are marked and bypassed for Private Access, and Zscaler Client Connector does not send application requests to Private Access. This setting is the equivalent of selecting **Always** for the **Bypass** setting within an application segment. To learn more, see [Configuring Application Segments](https://help.zscaler.com/zpa/about-application/onboard#tab1).
-
-The Bypass Private Access action is not port specific. When selected, applications are marked and bypassed for Private Access on all ports.
-
-- **Only Forward Allowed Applications**: If you only want Zscaler Client Connector to learn about and forward traffic for applications that a user is allowed to access, select this action. The list of applications that the user has access to is determined by the access policy. To learn more, see [About Access Policy](https://help.zscaler.com/zpa/about-access-policies). When Zscaler Client Connector sets up a connection to Private Access, the service determines the list of applications that a user is allowed to access and only downloads this list to Zscaler Client Connector for forwarding traffic to Private Access. For other applications that are not present on the list, Zscaler Client Connector forwards requests for them on the local network. So, requests for these applications are not logged in Private Access.
-- **Forward to ZPA**: If selected, Zscaler Client Connector forwards application requests to Private Access. This includes requests to applications that the user is not authorized to access. This is selected by default.
-
-If you have multiple client forwarding policies with both **Bypass ZPA** and **Forward to ZPA** rules for a given domain with different ports, the **Bypass ZPA** rule action takes precedence.
-
-- For **Criteria**, click **Add Criteria** to add one of the available criteria types. View the criteria. The Boolean logic used between **Criteria** is always displayed. For example, when a user requests access to an application, the policy rule is evaluated to check if an application segment OR its segment group are present AND whether any of the SAML attributes are applicable to the user making the request before it grants or denies access. You can always view the **Rule Action** and **Criteria** as well as the applied Boolean logic on the [Client Forwarding Policy page](https://help.zscaler.com/zpa/about-client-forwarding-policy).
-
-1. Click **Add Rule**.
+  - For **Action**, in the dropdown, select one of the following options:
+    - **Bypass ZPA**: If selected, applications are marked and bypassed for Private Access, and Zscaler Client Connector does not send application requests to Private Access. This setting is the equivalent of selecting **Always** for the **Bypass** setting within an application segment. To learn more, see [Configuring Application Segments](https://help.zscaler.com/zpa/about-application/onboard#tab1). The Bypass Private Access action is not port specific. When selected, applications are marked and bypassed for Private Access on all ports.
+    - **Only Forward Allowed Applications**: If you only want Zscaler Client Connector to learn about and forward traffic for applications that a user is allowed to access, select this action. The list of applications that the user has access to is determined by the access policy. To learn more, see [About Access Policy](https://help.zscaler.com/zpa/about-access-policies). When Zscaler Client Connector sets up a connection to Private Access, the service determines the list of applications that a user is allowed to access and only downloads this list to Zscaler Client Connector for forwarding traffic to Private Access. For other applications that are not present on the list, Zscaler Client Connector forwards requests for them on the local network. So, requests for these applications are not logged in Private Access. If a client forwarding policy is set to **Only Forward Allowed Applications** for a specific FQDN application segment (e.g., `**abc.example.com**`) with an access policy set to **Block**, and a wildcard application segment (e.g., `*.example.com`) with an access policy set to **Allow** also exists, Zscaler Client Connector still forwards traffic for `abc.example.com` to the Private Service Edge because it matches the wildcard domain. The Private Service Edge then blocks the request based on the more specific FQDN application segment's block policy.
+    - **Forward to ZPA**: If selected, Zscaler Client Connector forwards application requests to Private Access. This includes requests to applications that the user is not authorized to access. This is selected by default.
+    - If you have multiple client forwarding policies with both **Bypass ZPA** and **Forward to ZPA** rules for a given domain with different ports, the **Bypass ZPA** rule action takes precedence.
+  - For **Criteria**, click **Add Criteria** to add one of the available criteria types. View the criteria. The Boolean logic used between **Criteria** is always displayed. For example, when a user requests access to an application, the policy rule is evaluated to check if an application segment OR its segment group are present AND whether any of the SAML attributes are applicable to the user making the request before it grants or denies access. You can always view the **Rule Action** and **Criteria** as well as the applied Boolean logic on the [Client Forwarding Policy page](https://help.zscaler.com/zpa/about-client-forwarding-policy).
+4. Click **Add Rule**.
 
 [Image: Add Rule window]
 
@@ -1949,6 +2422,7 @@ The drop-down menu only displays criteria that are not already in use by the rul
 
 - **Who**:
   - SAML and SCIM Attributes
+  - External IAM IdPs
 - **What**:
   - Applications
   - Branch Connector Groups
@@ -1961,19 +2435,16 @@ The drop-down menu only displays criteria that are not already in use by the rul
 
 Choose the application segments and segment groups to which this rule applies:
 
-- **Application Segments**: Choose the [application segments](https://help.zscaler.com/zpa/about-applications), and click **Done**. You can search for a specific application segment, click **Select All** to apply all applications segments, or click **Clear Selection** to remove all selections. The [application segments you've configured](https://help.zscaler.com/zpa/configuring-application-segments) appear in the menu. There is no limit to the number you can select.
+- **Application Segments**: Choose the [application segments](https://help.zscaler.com/zpa/listpgm1/about-applications), and click **Done**. You can search for a specific application segment, click **Select All** to apply all applications segments, or click the **Delete** icon to the right to remove selections. The [application segments you've configured](https://help.zscaler.com/zpa/listpgm1/configuring-application-segments) appear in the menu. There is no limit to the number you can select. If you added multiple application segments to the policy rule, an OR Boolean operator is used between them. There are limits to the number of application segments applied to a rule. For a complete list of ranges and limitations for Access Policy rules, see [Ranges & Limitations](https://help.zscaler.com/zpa/listpgm1/ranges-limitations#Policies).
+- **Segment Groups**: Choose the [segment groups](https://help.zscaler.com/zpa/listpgm1/about-segment-groups), and click **Done**. You can search for a specific segment group, click **Select All** to apply all segment groups, or click the **Delete** icon to the right to remove selections. The [segment groups you've configured](https://help.zscaler.com/zpa/listpgm1/configuring-segment-groups) appear in the menu. There is no limit to the number you can select. If you added multiple segment groups to the policy rule, an OR Boolean is used operator between them.
 
-If you added multiple application segments to the policy rule, Private Access uses an OR Boolean operator between them.
+Choose the Branch Connector groups to which the rule applies. You can search for a specific Branch Connector group, click **Select All** to apply all Branch Connector groups, or click **Remove All** to remove all selections.
 
-There are limits to the number of application segments applied to a rule. For a complete list of ranges and limitations for Client Forwarding Policy rules, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
+To use External IAM IdP, select the IdP from the drop-down menu. You can search for a specific IAM IdP, click **Select All Displayed** to apply the IdPs listed, click **Clear All** to remove all selections, or click the **Delete**icon to the right of a selected IdP to remove it from your list. There is no limit to the number you can select. Click **Cancel**to exit the drop-down menu.
 
-- **Segment Groups**: Choose the [segment groups](https://help.zscaler.com/zpa/about-segment-groups), and click **Done**. You can search for a specific segment group, click **Select All** to apply all segment groups, or click **Clear Selection** to remove all selections. The [segment groups you've configured](https://help.zscaler.com/zpa/configuring-segment-groups) appear in the menu. There is no limit to the number you can select.
+This criteria is the external IdP attribute configured in Authentication Service and is only supported for IdPs created in Authentication Service.
 
-If you added multiple segment groups to the policy rule, Private Access uses an OR Boolean operator between them.
-
-Choose the Branch Connector groups to which the rule applies. You can search for a specific Branch Connector group, click **Select All Displayed** to apply all Branch Connector groups, or click **Clear All** to remove all selections.
-
-Choose the condition sets to which the rule applies. You can add up to 10 **Client Connector Posture Profile** condition sets to the rule. Click **Add Criteria** to include additional sets.
+Choose the condition sets to which the rule applies. You can add up to 10 Client Connector Posture Profile condition sets to the rule. Click **Add Criteria Set** to include additional sets.
 
 Each condition set can contain multiple posture profiles to enforce on a user’s device. For each profile, select one of the following options:
 
@@ -1990,7 +2461,7 @@ If you added multiple posture profiles within a posture profile condition set, P
 
 See image.
 
-Choose the trusted networks to which the rule applies, and click **Done**. You can search for a specific trusted network, click **Select All** to apply to all trusted networks, or click **Clear Selection** to remove all selections. The trusted networks you've configured appear in the menu. There is no limit to the number you can select.
+Choose the trusted networks to which the rule applies. You can search for a specific trusted network, click **Select All**to have the rule apply to all trusted networks, or click **Remove All** to remove all selections. The trusted networks you've configured appear in the menu. There is no limit to the number you can select.
 
 Your users must be running Zscaler Client Connector version 2.1.0 to apply this criteria to your policy rule.
 
@@ -1998,7 +2469,7 @@ If you added multiple trusted networks to the policy rule, Private Access uses a
 
 Make sure you have [configured your Trusted Network Criteria](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector) within the Zscaler Client Connector Portal. The trusted networks you configure in the Zscaler Client Connector Portal appear in the drop-down menu.
 
-Choose the client types to which the rule applies, and click Done. You can search for a specific client type, click **Select All** to apply all client types, or click **Clear Selection** to remove all selections. The valid client types are:
+Choose the client types to which the rule applies, and click **Done**. You can search for a specific client type, click **Select All** to apply all client types, or click the **Delete** icon to the right to remove selections. The valid client types are:
 
 - **Branch Connector**: To learn more, see [About Branch Connectors](https://help.zscaler.com/zpa/about-branch-connectors).
 - **Client Connector**: To learn more, see [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector)
@@ -2013,7 +2484,7 @@ Rules using the **Web Browser** or **ZIA Service Edge** client types can not als
 
 The Cloud Connector Group criteria type cannot be configured with the SAML and SCIM Attributes criteria type.
 
-Choose the Cloud Connector groups to which the policy applies, and click **Done**. You can search for a specific Cloud Connector group, click **Select All** to apply all Cloud Connector groups, or click **Clear Selection**to remove all selections. The [Cloud Connector groups you've configured](https://help.zscaler.com/zpa/about-cloud-connector-groups) appear in the menu. There is no limit to the number you can select.
+Choose the Cloud Connector groups to which the policy applies, and click **Done**. You can search for a specific Cloud Connector group, click **Select All** to apply all Cloud Connector groups, or click the **Delete** icon to the right to remove selections. The [Cloud Connector groups you've configured](https://help.zscaler.com/zpa/listpgm1/about-cloud-connector-groups) appear in the menu. There is no limit to the number you can select.
 
 If you've added multiple Cloud Connector groups to the policy rule, Private Access uses an AND Boolean operator between them.
 
@@ -2036,8 +2507,8 @@ If you added multiple platforms to the policy rule, Private Access uses an OR Bo
 
 To use SAML or SCIM Criteria:
 
-1. Click **Select IdP** and choose the IdP configuration you want to include in the policy rule. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/about-idp/new#IdP_BothSSO). If you need to include multiple IdPs in the policy rule, click **Select IdP** again.
-2. Click **Select SAML and SCIM Criteria** to add the criteria to which this rule applies:
+1. Click **Select IdP** and choose the identity provider (IdP) configuration you want to include in the policy rule. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/listpgm1/about-idp/new#IdP_BothSSO). If you need to include multiple IdPs in the policy rule, click **Select IdP** again.
+2. Click **Add SAML Attributes**, **Add SCIM User Attributes,** or **Add SCIM Group Attributes** to add the criteria to which this rule applies:
 
 - SAML Attributes or User Attributes
 - SCIM Attributes or Group Attributes
@@ -2047,23 +2518,23 @@ These criteria appear under **SAML and SCIM Attributes** > **<IdP Name>**, where
 
 See image.
 
-For Private Access to process SAML and SCIM criteria in a rule, you must enable the **SAML Attributes for Policy** setting for SAML and the **SCIM Attributes and Groups for Policy** setting for SCIM when configuring an IdP. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/configuring-idp-single-sign).
+To process SAML and SCIM criteria in a rule, you must enable the **SAML Attributes for Policy** setting for SAML and the **SCIM Attributes and Groups for Policy** setting for SCIM when configuring an IdP. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/listpgm1/configuring-idp-single-sign).
 
-If you added multiple attributes or groups to the policy rule, Private Access uses an OR Boolean operator between them by default. For example, if you selected First Name and Last Name, the policy rule only applies to users with the specified First Name OR Last Name for that IdP. However, you can toggle this to an AND operator by clicking on it.
+If you added multiple attributes or groups to the policy rule, Private Access uses an OR Boolean operator between them by default. For example, if you selected **First Name** and **Last Name**, the policy rule is only applied to users with the specified **First Name** OR **Last Name** for that IdP. However, you can toggle this to an AND operator by clicking on it.
 
 See image.
 
 If the corresponding [IdP setting](https://help.zscaler.com/zpa/configuring-idp-single-sign) (**SAML Attributes for Policy**) is disabled for SAML, but the policy rule has criteria for SAML attributes, Private Access evaluates the rule differently depending on the Boolean operator between the criteria:
 
-- OR: Private Access skips evaluating the criteria for SAML attributes, but continues to evaluate the criteria for SCIM attributes and SCIM groups.
-- AND: Private Access does not evaluate this policy rule. You must remove the criteria under SAML Attributes for Private Access to process the policy rule.
+- **or**: Private Access skips evaluating the criteria for SAML attributes, but continues to evaluate the criteria for SCIM attributes and SCIM groups.
+- **and**: Private Access does not evaluate this policy rule. You must remove the criteria under SAML Attributes for Private Access to process the policy rule.
 
 If the corresponding [IdP setting](https://help.zscaler.com/zpa/configuring-idp-single-sign) (**SCIM Attributes and Groups for Policy**) is disabled for SCIM, but the policy rule has criteria for SCIM attributes or SCIM groups, Private Access evaluates the rule differently depending on the Boolean operator between the criteria:
 
-- OR: Private Access skips evaluating the criteria for SCIM attributes and SCIM groups, but continues to evaluate the criteria for SAML attributes.
-- AND: Private Access does not evaluate this policy rule. You must remove the criteria for SCIM attributes and SCIM groups for Private Access to process the policy rule.
+- **or**: Private Access skips evaluating the criteria for SCIM attributes and SCIM groups, but continues to evaluate the criteria for SAML attributes.
+- **and**: Private Access does not evaluate this policy rule. You must remove the criteria for SCIM attributes and SCIM groups for Private Access to process the policy rule.
 
-If you selected multiple IdPs for the policy rule, Private Access uses an OR Boolean operator between them by default. For example, you can select one IdP that includes First Name OR Last Name and another IdP that includes Any SAML Attribute. In this case, the policy rule applies to a user authenticating from the first IdP if they have the specified First Name OR Last Name *or* it applies to any user authenticating from the second IdP. However, you can toggle this to an AND operator by clicking on it.
+If you selected multiple IdPs for the policy rule, Private Access uses an OR Boolean operator between them by default. For example, you can select one IdP that includes **First Name** OR **Last Name** and another IdP that includes Any SAML Attribute. In this case, the policy rule applies to a user authenticating from the first IdP if they have the specified **First Name** OR **Last Name** *or* it applies to any user authenticating from the second IdP. However, you can toggle this to an AND operator by clicking on it.
 
 See image.
 
@@ -2073,34 +2544,34 @@ By default, the policy rule for **SAML Attributes** is set to **Any SAML attribu
 
 Alternatively, choose a specific [SAML attribute](https://help.zscaler.com/zpa/about-samlattributes) from the drop-down menu if you want to apply the rule action to specific users, groups, departments, etc.:
 
-1. You can search for a specific attribute, select a listed attribute, or click **Clear Selection** to remove all selected attributes.
+1. You can search for a specific attribute, select a listed attribute, or click the **Delete** icon to the right to remove selections.
 2. After you make a selection, enter the SAML attribute value (i.e., the users to whom the rule applies) in the text field that appears.
-3. Click **Add More** to add multiple attributes, if necessary.
+3. Click **More SAML Attributes** to add multiple attributes, if necessary.
 
 If you are subscribed to Authentication Service for users, the **SAML Attributes** option is replaced with **Session Attributes**. The user attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
 
 Choose a specific SCIM attribute from the drop-down menu to apply the rule action to specific users, groups, departments, etc.:
 
-1. You can search for a specific attribute, select a listed attribute, or click **Clear Selection** to remove all selected attributes.
+1. You can search for a specific attribute, select a listed attribute, or click the **Delete** icon to the right to remove selections.
 2. After you make a selection, enter the SCIM attribute value (i.e., the users to whom the rule applies) in the text field that appears.
-3. Click **Add More** to add multiple attributes, if necessary.
+3. Click **More SCIM User Attributes** to add multiple attributes, if necessary.
 
 If you are subscribed to Authentication Service for users, the **SCIM Attributes** option is replaced with **User Attributes**. The group attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
 
 Choose a specific SCIM group from the drop-down menu to apply the rule action to a specific group:
 
-1. You can search for a specific group, select a listed group, or click **Clear Selection** to remove all selected groups.
-2. Click **Add More** to add multiple groups, if necessary.
+1. You can search for a specific group, select a listed group, or click the **Delete** icon to the right to remove selections.
+2. Click **More SCIM Group Attributes** to add multiple groups, if necessary.
 
 [Image: View identity provider, criteria, attribute]
 
-[Image: Add Client Forwarding Policy window with SAML Attributes setting]
+[Image: Add Isolation Policy window with SAML Attributes setting]
 
-[Image: Add Client Forwarding Policy window with SAML Attributes setting]
+[Image: Add Isolation Policy window with SAML Attributes setting]
 
-[Image: Add Client Forwarding Policy window with Posture Profile Condition Set Boolean]
+[Image: Add Access Policy window with Posture Profile Condition Set Boolean]
 
-[Image: Add Client Forwarding Policy window with Posture Profiles setting]
+[Image: Add Access Policy window with Posture Profile Condition Set Boolean]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -2142,27 +2613,25 @@ For security purposes, Zscaler recommends rotating Microsoft Azure and Google Cl
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-company-profile","lastmod":"2026-09-16T14:04Z","nid":"1483476"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-company-profile","lastmod":"2026-12-14T20:06Z","nid":"1483476"} -->
 ## Configuring the Company Profile
 
 - Source: https://help.zscaler.com/zpa/configuring-company-profile
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Configuring the Company Profile
-- Last modified: 2026-09-16T14:04Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to configure your organization's profile within the Zscaler Admin Console.
 
 To configure your organization's profile for Private Access (ZPA):
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Private Access Tenant**.
-2. On the **Company**page:
-  - **Logo**: Click **Upload File** to upload your organization's logo. You can upload any valid image file type that is 300x150 pixels or smaller. Your organization's logo is shown in the user portal and Privileged Remote Access (PRA) Portal. To learn more, see [About User Portals](https://help.zscaler.com/zpa/about-user-portals) and [Accessing a Privileged Remote Access Portal](https://help.zscaler.com/zpa/accessing-privileged-remote-access-portal).
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Administration** > **Private Access Tenant**.
+2. Click **Edit**.
+3. On the **Edit**page: [Image: Configuring the Company Profile]
+  - **Logo**: Click the field to upload your organization's logo. You can upload any valid image file type that is 300x150 pixels or smaller. Your organization's logo is shown in the user portal and Privileged Remote Access (PRA) Portal. To learn more, see [About User Portals](https://help.zscaler.com/zpa/about-user-portals) and [Accessing a Privileged Remote Access Portal](https://help.zscaler.com/zpa/accessing-privileged-remote-access-portal).
   - **Name**: Enter the name of your organization. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
-  - **ZPA tenant ID**: The ID for your organization’s Private Access tenant. This field cannot be edited.
-  - **Favicon**: Click **Upload File** to upload your organization's favicon. You can upload an image with a valid image file type that is 32x32 pixels or smaller. After the favicon is successfully uploaded, it appears on the page. The favicon appears as the icon on a user portal browser tab, the PRA Portal browser tab, and privileged console browser tabs.
-
-[Image: Configuring the Company Profile]
-
-1. Click **Save**.
+  - **ZPA tenant ID**: The ID for your organization's Private Access tenant. This field cannot be edited.
+  - **Favicon**: Click the field to upload your organization's favicon. You can upload an image with a valid image file type that is 32x32 pixels or smaller. After the favicon is successfully uploaded, it appears on the page. The favicon appears as the icon on a user portal browser tab, the PRA Portal browser tab, and privileged console browser tabs.
+4. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -2195,51 +2664,51 @@ To add a new App Connector:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-consoles-policies","lastmod":"2026-09-23T10:48Z","nid":"1485541"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-consoles-policies","lastmod":"2026-11-13T09:28Z","nid":"1485541"} -->
 ## Configuring Consoles Policies
 
 - Source: https://help.zscaler.com/zpa/configuring-consoles-policies
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Policies > Privileged Remote Access Policy > Configuring Consoles Policies
-- Last modified: 2026-09-23T10:48Z
+- Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Remote Access Policy > Configuring Consoles Policies
+- Last modified: 2026-11-13T09:28Z
 - Summary: How to configure a Consoles policy rule within the Zscaler Admin Console.
 
-After you have created a [privileged portal](https://help.zscaler.com/zpa/about-privileged-portals) and the [privileged console](https://help.zscaler.com/zpa/about-privileged-consoles) that this policy rule applies to, and if you have set up the parameters for the [Zscaler Internet Access (ZIA) Sandbox integration](https://help.zscaler.com/zpa/about-integrations) (optional), you need to create a [consoles policy](https://help.zscaler.com/zpa/about-consoles-policy). The privileged consoles that you choose to assign a consoles policy rule can be set to inspect and upload files with or without inspection, download files, copy and paste to and from a privileged console, record privileged sessions, and provide monitor and control capabilities for live privileged sessions. If the consoles policy is changed while a live privileged session is in progress, the changes aren't reflected until a new live privileged session is started.
+After you create a [privileged portal](https://help.zscaler.com/zpa/about-privileged-portals) and the [privileged console](https://help.zscaler.com/zpa/about-privileged-consoles) that this policy rule applies to, and if you have set up the parameters for the [Internet & SaaS (ZIA) Sandbox integration](https://help.zscaler.com/zpa/about-integrations) (optional), you need to create a [consoles policy](https://help.zscaler.com/zpa/about-consoles-policy). The privileged consoles that you choose to assign a consoles policy rule can be set to inspect and upload files with or without inspection, download files, copy and paste to and from a privileged console, record privileged sessions, and provide monitor and control capabilities for live privileged sessions. If the consoles policy is changed while a live privileged session is in progress, the changes aren't reflected until a new live privileged session is started.
 
 To learn more about PRA, see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
-
-If you select the Inspect option, then the files are inspected inline with the uploading process.
 
 To configure a consoles policy rule:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Privileged Remote Access**>**Consoles Policy**.
 2. Click **Add Rule**.
 
-The **Add Rule** window appears.
+The **Add Rule** page appears.
 
-1. In the **Add Rule** window:
+1. One the **Add Rule** page:
 
-- **Rule Name**: Enter a consoles policy name. The name cannot contain special characters, except for periods (.), hyphens (-), and underscores ( _ ).
+- **Rule Name**: Enter a name for the consoles policy. The name cannot contain special characters, except for periods (.), hyphens (-), and underscores ( _ ).
 - **Description**: (Optional) Enter a description.
 - For **Console Configuration**:
-  - **File Uploads**: Enable to allow uploads. Select **Inspect** to inspect uploaded files. Enable to allow uploads. By default, this field is disabled. You can only select the Inspect option if the Internet & SaaS (ZIA) integration was successful.
-  - **File Downloads**: Enable to allow downloads. By default, this field is disabled. If you are creating a consoles policy with a VNC-enabled privileged console and want to enable **File Uploads** or **File Downloads**, the target system needs to have SSH enabled on port 22 and must use the same credentials as used for logging into VNC. If you are creating a consoles policy with a VNC-enabled privileged console that has SFTP disabled and you are attempting to enable **File Uploads** or **File Downloads**, the connection fails when the end user attempts to connect.
-  - **Clipboard Copy**: Enable to allow the copy action from a privileged console. By default, this field is disabled.
-  - **Clipboard Paste**: Enable to allow the paste action into a privileged console. By default, this field is disabled.
-  - **Record Sessions**: Enable to record a Privileged Remote Access (PRA) privileged session. By default, this field is disabled. Privileged session recording captures the screen outputs. The File Transfer and Clipboard transfers are not recorded during a privileged session recording to prevent leakage of sensitive information like passwords.
-  - **Share Sessions Mode**: Select **Control** to allow other users to be invited to a privileged session, and to transfer mouse and keyboard control to them. Select **Monitor** to allow permitted users, such as administrators, to join live privileged sessions. By default, this field is disabled.
-  - **Join Sessions Mode**: Enable to join a Privileged Remote Access (PRA) privileged session. By default, this field is disabled.
+  - **File Uploads**: Enable to allow uploads. Select **Inspect** to inspect uploaded files. By default, this setting is disabled. You can only select **Inspect**if the Internet & SaaS (ZIA) integration was successful. If you select **Inspect**, then the files are inspected inline with the uploading process.
+  - **File Downloads**: Enable to allow downloads. By default, this setting is disabled. If you are creating a consoles policy with a VNC-enabled or RealVNC-enabled privileged console and want to enable **File Uploads** or **File Downloads**, the target system needs to have SSH enabled on port 22 and must use the same credentials as used for logging into VNC or RealVNC. If you are creating a consoles policy with a VNC-enabled or RealVNC-enabled privileged console that has SFTP disabled and you are attempting to enable **File Uploads** or **File Downloads**, the connection fails when the end user attempts to connect.
+  - **Clipboard Copy**: Enable to allow the copy action from a privileged console. By default, this setting is disabled.
+  - **Clipboard Paste**: Enable to allow the paste action into a privileged console. By default, this setting is disabled.
+  - **Record Sessions**: Enable to record a Privileged Remote Access (PRA) privileged session. By default, this setting is disabled. Privileged session recording captures the screen outputs. The File Transfer and Clipboard transfers are not recorded during a privileged session recording to prevent leakage of sensitive information like passwords.
+  - **Share Sessions**: Select **Control Sessions** to allow other users to be invited to a privileged session, and to transfer mouse and keyboard control to them. Select **Monitor Sessions** to allow permitted users, such as administrators, to join live privileged sessions. By default, this setting is disabled.
+  - **Join Sessions**: Enable to join a PRA privileged session. By default, this setting is disabled.
 - For **Criteria**, click **Add Criteria** to add any of the available criteria types. The drop-down menu only displays criteria that are not already in use by the rule.
   - Applications
   - SAML and SCIM Attributes or Session and User Attributes
 
-1. Click **Save**.
+See image.
+
+1. Click **Add Rule**.
 
 [Image: Add Rule window]
 
-Choose the application segments and segment groups to which this rule applies:
+Choose the [application segments](https://help.zscaler.com/zpa/about-applications) and [segment groups](https://help.zscaler.com/zpa/about-segment-groups) to which this rule applies:
 
-- **Application Segments**: Choose the [application segments](https://help.zscaler.com/zpa/about-applications), and click **Done**. You can search for a specific application segment, click **Select All** to apply all applications segments, or click **Clear Selection** to remove all selections. The [application segments you've configured](https://help.zscaler.com/zpa/configuring-application-segments) appear in the menu. There is no limit to the number you can select.
+- **Application Segments**: The [application segments you've configured](https://help.zscaler.com/zpa/configuring-defined-application-segments) appear in the menu. There is no limit to the number you can select. You can search for a specific application segment, click **Select All** to apply all applications segments, or click **Remove All** to remove all selections.
 
 If you are within a [Microtenant](https://help.zscaler.com/zpa/about-microtenants), you see application segments that are inherited, shared, or created in the Microtenant. If there are policies associated with the inherited application in the Default Microtenant, then that policy takes precedence over the policy configured for the same application in the Microtenant when policies are being evaluated.
 
@@ -2247,7 +2716,7 @@ If you added multiple application segments to the policy rule, Private Access (Z
 
 There are limits to the number of application segments applied to a rule. For a complete list of ranges and limitations for consoles policy rules, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
 
-- **Segment Groups**: Choose the [segment groups](https://help.zscaler.com/zpa/about-segment-groups), and click **Done**. You can search for a specific segment group, click **Select All** to apply all segment groups, or click **Clear Selection** to remove all selections. The [segment groups you've configured](https://help.zscaler.com/zpa/configuring-segment-groups) appear in the menu. There is no limit to the number you can select.
+- **Segment Groups**: The [segment groups you've configured](https://help.zscaler.com/zpa/configuring-segment-groups) appear in the menu. There is no limit to the number you can select. You can search for a specific segment group, click **Select All** to apply all segment groups, or click **Remove All** to remove all selections.
 
 If you added multiple segment groups to the policy rule, Private Access uses an OR Boolean operator between them.
 
@@ -2255,12 +2724,12 @@ If you are subscribed to Authentication Service for users, the **SAML and SCIM A
 
 To use SAML or SCIM Criteria:
 
-1. Click **Select IdP** and choose the identity provider (IdP) configuration you want to include in the policy rule. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/about-idp/new#IdP_BothSSO). If you need to include multiple IdPs in the policy rule, click **Select IdP** again.
-2. Click **Select SAML and SCIM Criteria** to add the criteria to which this rule applies:
+1. Click the **Select IdP** drop-down menu and choose the identity provider (IdP) configuration you want to include in the policy rule. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/about-idp/new#IdP_BothSSO). If you need to include multiple IdPs in the policy rule, click the drop-down menu again.
+2. Click an option to add the criteria to which this rule applies:
 
-- SAML Attributes or Session Attributes
-- SCIM Attributes or User Attributes
-- SCIM Groups
+- Add SAML Attributes or Session Attributes
+- Add SCIM Attributes or User Attributes
+- Add SCIM Group Attributes
 
 These criteria appear under **SAML and SCIM Attributes** > **<IdP Name>**, where **<IdP Name>** is the name of the IdP configuration you previously selected.
 
@@ -2268,7 +2737,7 @@ See image.
 
 For Private Access to process SAML and SCIM criteria in a rule, you must enable the **SAML Attributes for Policy** setting for SAML and the **SCIM Attributes and Groups for Policy** setting for SCIM when configuring an IdP. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/configuring-idp-single-sign).
 
-If you added multiple attributes or groups to the policy rule, Private Access uses an OR Boolean operator between them by default. For example, if you selected FirstName and LastName, the policy rule is only applied to users with the specified FirstName OR LastName for that IdP. However, you can toggle this to an AND operator by clicking on it.
+If you added multiple attributes or groups to the policy rule, Private Access uses an **or**Boolean operator between them by default. You can toggle this to an **and**operator by clicking the operator.
 
 See image.
 
@@ -2282,7 +2751,7 @@ If the corresponding [IdP setting](https://help.zscaler.com/zpa/configuring-idp-
 - OR: Private Access skips evaluating the criteria for SCIM attributes and SCIM groups, but continues to evaluate the criteria for SAML attributes.
 - AND: Private Access does not evaluate this policy rule. You must remove the criteria for SCIM attributes and SCIM groups for Private Access to process the policy rule.
 
-If you selected multiple IdPs for the policy rule, Private Access uses an OR Boolean operator between them by default. For example, you can select one IdP that includes FirstName OR LastName and another IdP that includes Any SAML Attribute. In this case, the policy rule applies to a user authenticating from the first IdP if they have the specified FirstName OR LastName, or it applies to any user authenticating from the second IdP. However, you can toggle this to an AND operator by clicking on it.
+If you selected multiple IdPs for the policy rule, Private Access uses an **or**Boolean operator between them by default. You can toggle this to an **and**operator by clicking the operator.
 
 See image.
 
@@ -2294,7 +2763,7 @@ Alternatively, choose a specific [SAML attribute](https://help.zscaler.com/zpa/a
 
 1. You can search for a specific attribute, select a listed attribute, or click **Clear Selection** to remove all selected attributes.
 2. After you make a selection, enter the SAML attribute value (i.e., the users to whom the rule applies) in the text field that appears.
-3. Click **Add More** to add multiple attributes, if necessary.
+3. Click **More SAML Attributes** to add multiple attributes, if necessary.
 
 If you are subscribed to Authentication Service for users, the **SAML Attributes** option is replaced with **Session Attributes**. The user attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
 
@@ -2302,14 +2771,14 @@ Choose a specific SCIM attribute from the drop-down menu to apply the rule actio
 
 1. You can search for a specific attribute, select a listed attribute, or click **Clear Selection** to remove all selected attributes.
 2. After you make a selection, enter the SCIM attribute value (i.e., the users to whom the rule applies) in the text field that appears.
-3. Click **Add More** to add multiple attributes, if necessary.
+3. Click **More SCIM Attributes** to add multiple attributes, if necessary.
 
 If you are subscribed to Authentication Service for users, the **SCIM Attributes** option is replaced with **User Attributes**. The group attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
 
 Choose a specific SCIM group from the drop-down menu to apply the rule action to a specific group:
 
 1. You can search for a specific group, select a listed group, or click **Clear Selection** to remove all selected groups.
-2. Click **Add More** to add multiple groups, if necessary.
+2. Click **More SCIM Group Attributes** to add multiple groups, if necessary.
 
 [Image: View identity provider, criteria, attribute]
 
@@ -2320,18 +2789,18 @@ Choose a specific SCIM group from the drop-down menu to apply the rule action to
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-credential-classes","lastmod":"2026-08-17T11:20Z","nid":"1541078"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-credential-classes","lastmod":"2026-10-23T08:56Z","nid":"1541078"} -->
 ## Configuring Credential Classes
 
 - Source: https://help.zscaler.com/zpa/configuring-credential-classes
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Credentials > Configuring Credential Classes
-- Last modified: 2026-08-17T11:20Z
+- Last modified: 2026-10-23T08:56Z
 - Summary: How to configure credential classes in the Zscaler Admin Console.
 
 To add a credential class:
 
-1. Go to **Policies** > **Access Control** > **Clientless** > **Credential Classes**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Credentials Management**>**Credential Classes.**
 2. Click **Add**.
 
 The **Add Credential Class**drawer opens.
@@ -2346,23 +2815,25 @@ See image.
 
 1. Click **Save**.
 
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
 [Image: Adding a credential class from the Credential Classes page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-credential-providers","lastmod":"2026-08-17T11:31Z","nid":"1541048"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-credential-providers","lastmod":"2026-10-23T09:15Z","nid":"1541048"} -->
 ## Configuring Credential Providers
 
 - Source: https://help.zscaler.com/zpa/configuring-credential-providers
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Credentials > Configuring Credential Providers
-- Last modified: 2026-08-17T11:31Z
+- Last modified: 2026-10-23T09:15Z
 - Summary: How to configure credential providers in the Zscaler Admin Console.
 
 To add a credential provider:
 
-1. Go to **Policies** > **Access Control** > **Clientless** > **Credential Providers**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser > Credentials Management**>**Credential Providers**.
 2. Click **Add**.
 
 The **Add Credential Provider** drawer opens.
@@ -2377,6 +2848,8 @@ The **Add Credential Provider** drawer opens.
 See image.
 
 1. Click **Save**.
+
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
 
 [Image: Adding a credential provider from the Credential Providers page]
 <!-- /ZS-ARTICLE -->
@@ -2525,41 +2998,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-default-microsegmentation-policy","lastmod":"2026-09-09T14:25Z","nid":"1531965"} -->
-## Configuring the Default Microsegmentation Policy
-
-- Source: https://help.zscaler.com/zpa/configuring-default-microsegmentation-policy
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Policy > Configuring the Default Microsegmentation Policy
-- Last modified: 2026-09-09T14:25Z
-- Summary: How to configure the default Microsegmentation policy.
-
-To create [Microsegmentation policies](https://help.zscaler.com/zpa/about-microsegmentation-policies) for yourself as an admin, you must first enable each of the [policy enforcement settings](https://help.zscaler.com/zpa/enabling-microsegmentation-policy-settings) as well as configure the default policy rule. This rule is what the system defaults to if other policies don’t apply to the traffic observed. The scope of this policy acts as a catch-all for the entirety of your organization's traffic.
-
-## Prerequisites
-
-Enable policy enforcement for your organization. To learn more, see [Enabling Microsegmentation Policy Settings](https://help.zscaler.com/zpa/enabling-microsegmentation-policy-settings).
-
-## Enabling Policy Settings to Configure the Default Policy Rule
-
-To enable and configure the default Microsegmentation policy:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** > **Policy** **Settings**.
-2. Select **Enable** for **Policy Enforcement**.
-3. Select **Allow** for **Default Resource Policy Rule**. See image.
-
-[Image: Enable policy pettings to configure the default resource policy rule]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-defined-application-segments","lastmod":"2026-09-22T08:27Z","nid":"1483606"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-defined-application-segments","lastmod":"2026-12-17T06:56Z","nid":"1483606"} -->
 ## Configuring Defined Application Segments
 
 - Source: https://help.zscaler.com/zpa/configuring-defined-application-segments
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Application Segments > Configuring Defined Application Segments
-- Last modified: 2026-09-22T08:27Z
+- Last modified: 2026-12-17T06:56Z
 - Summary: How to configure defined application segments and manage applications within the Zscaler Admin Console.
 
 When defining a new application within an application segment, you can:
@@ -2703,7 +3148,7 @@ Client-based remote assistance is only available for end users connecting to Pri
 1. Click **Add More** to add more domains or IP addresses for each application you want to define. When two or more application segments cover the same destination address, Zscaler Client Connector attempts to match traffic to the more granular application segment. If there is no match in this application segment, Zscaler Client Connector bypasses Private Access and sends traffic directly. To learn more, see [About Application Access](https://help.zscaler.com/zpa/about-application-access).
 
 1. **Default Port Ranges**: Enter the port ranges to set as the default for the application segment.
-2. **TCP Keepalive**: Enables the App Connector to periodically send TCP keepalives to an application server when a user has accessed that server on a TCP port. This setting is disabled by default. To learn more, see [Networking Deployed Software Components](https://help.zscaler.com/zpa/networking-deployed-software-components).
+2. **TCP Keepalive**: Enables the App Connector to periodically send TCP keepalives to an application server when a user has accessed that server on a TCP port. This setting is disabled by default. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
 3. **TCP Port Ranges**: Enter the TCP port ranges that can be used to access the application. For example, if you want to specify the port range 80 to 90, for **From...** enter `80`, and for **To...**, enter `90`. If you only want to specify one port, you can enter the same number (e.g., `80`) for **From...** and **To...**. If you selected **Browser Access** for any application, the port range must include the port specified. Click **Add More** to add more TCP port ranges.
 4. **UDP Port Ranges**: Enter the UDP port ranges that can be used to access the application.
 
@@ -2726,7 +3171,9 @@ Zscaler recommends excluding DNS traffic (port 53) from TCP and UDP port ranges.
   - The [IP](https://help.zscaler.com/zpa/about-user-activity-diagnostics#connector) data appears and the Internal Status Code on the [User Activity Diagnostics page](https://help.zscaler.com/zpa/about-user-activity-diagnostics#time) shows as successful (e.g., BRK_MT_TERMINATED) after the App Connector is selected, even though it is unreachable. This can occur if the App Connector is set up to provide on access or no [health reporting](https://help.zscaler.com/zpa/understanding-health-reporting), as health reporting does not work well with ICMP.
   - If an application is blocked based on an [access policy](https://help.zscaler.com/zpa/about-access-policy), Zscaler Client Connector creates a new Microtunnel request for every ICMP echo request.
   - ICMP does not work with Double Encryption, so you might not want to enable Double Encryption for application segments where you enabled ICMP.
-4. **Bypass during Reauthentication**: Choose whether application access during reauthentication bypasses Private Access (**Enabled**) or not (**Disabled**). For example, if your IdP is configured to do multi-factor authentication (MFA) for off-premises users, enabling this option redirects the user to the IdP via the internet where the IdP prompts the user for MFA. For on-premises users, enabling this option redirects the user to the IdP via the internet where the IdP prompts them for MFA. This feature requires Zscaler Client Connector version 4.3 or later for Windows, macOS, and iOS.
+4. **Adaptive Traffic Steering**: Enable to automatically redirect traffic in the event of regional disruptions or fiber cuts affecting long-distance internet paths. This failover mechanism helps prevent service disruptions and maintains high availability by routing traffic to healthy resources. To learn more, see [Understanding Adaptive Traffic Steering](https://help.zscaler.com/zpa/understanding-adaptive-traffic-steering). Adaptive Traffic Steering is only available for organizations that have Business Continuity configured. To learn more, see [Understanding Business Continuity](https://help.zscaler.com/zpa/understanding-business-continuity).
+5. **Bypass during Reauthentication**: Choose whether application access during reauthentication bypasses Private Access (**Enabled**) or not (**Disabled**). For example, if your IdP is configured to do multi-factor authentication (MFA) for off-premises users, enabling this option redirects the user to the IdP via the internet where the IdP prompts the user for MFA. For on-premises users, enabling this option redirects the user to the IdP via the internet where the IdP prompts them for MFA. This feature requires Zscaler Client Connector version 4.3 or later for Windows, macOS, and iOS.
+6. **FQDN-to-IP Policy Evaluation**: Enable to force all Microtunnels (M-Tunnels) to undergo dual evaluation—first for the FQDN, and then for the resolved IP address. When the evaluation is complete, the most relevant policy is applied. If disabled, the second evaluation for the resolved IP address is not performed. This setting is disabled by default. This feature is available with the Segmentation add-on. To learn more, contact your Zscaler Account team. Enabling this option can have a slight impact on performance due to M-Tunnels undergoing a dual evaluation, and might result in longer access times for applications.
 
 See image.
 
@@ -2739,9 +3186,11 @@ Add metadata to resources to define keys and values with [Tag Management](https:
 See image.
 
 1. **Health Reporting**: Choose whether the App Connector reports the health status of all applications within an application segment continuously (**Continuous**), while a user is accessing it (**On Access**), or not at all (**None**). The default setting is **On Access**. If you are creating the segment for an extranet application, select **None**. You can see the status of the application on the [Health dashboard](https://help.zscaler.com/zpa/about-dashboard/health). To learn more, see [Understanding Health Reporting](https://help.zscaler.com/zpa/understanding-health-reporting). You can't choose **Continuous** health reporting for applications configured with more than 10 ports or if any of the applications in the application segment are defined with only a wildcard (e.g., *). Additionally, if an application has client hostname validation enabled to facilitate client-to-client remote assistance, then the application is not shown on the Health Dashboard. To learn more, see [Validating a Client Hostname](https://help.zscaler.com/zpa/validating-client-hostname).
-2. **App Connector Selection Method**: Choose **Closer to Application** if you prefer the App Connector is closest to the application to be selected. By default, Private Access chooses the App Connector as closest to the user (**Closer to User**). After you make a selection, Private Access selects an App Connector that has the shortest round-trip time towards the requested application. This setting supports only TCP applications. The limit for the number of targets that check the health of the defined applications at the App Connector is 6,000. If this limit is exceeded, then the **Health Reporting** of the application is set to **None**, and a random selection of App Connectors is chosen. If Health Reporting is set to **None**, the **App Connector Selection Method** feature cannot be enabled and an error message appears.
+2. **App Connector Selection Method**: Choose **Closer to Application** if you prefer the App Connector is closest to the application to be selected. By default, Private Access chooses the App Connector as closest to the user (**Closer to User**). After you make a selection, Private Access selects an App Connector that has the shortest round-trip time towards the requested application. This setting supports TCP and UDP applications. The limit for the number of targets that check the health of the defined applications at the App Connector is 6,000. If this limit is exceeded, then the **Health Reporting** of the application is set to **None**, and a random selection of App Connectors is chosen. If Health Reporting is set to **None**, the **App Connector Selection Method** feature cannot be enabled and an error message appears. To enable **Closer to Application**for UDP, contact Zscaler Support.
 3. **Client Connector can receive CNAME**: Choose whether App Connectors resolve CNAME records. This setting is enabled by default, and Zscaler Client Connector receives CNAME DNS records from the App Connector. Disabling means App Connectors do not send CNAME DNS records. This setting is not applicable for Browser Access applications, and Private Access functions as if the option is disabled. If Zscaler Client Connector is on a macOS or an iOS device and the application needs to be accessed by CNAME, it is best to disable this setting.
 4. **Multimatch**: Enable to configure inclusive policies that allow an application request to match multiple application segments. To learn more, see [Using Application Segment Multimatch](https://help.zscaler.com/zpa/using-app-segment-multimatch). Multimatch is not supported for applications that have Source IP Anchoring enabled. If Multimatch is enabled, Health Reporting on an app segment can only be set to **On Access** or **None**. To learn more about limitations, see [Using Application Segment Multimatch](https://help.zscaler.com/zpa/using-app-segment-multimatch).
+5. **Sticky Cache Identifier**: Choose the primary identifier that the sticky cache uses to direct application traffic to a specific App Connector. Select **User** to maintain stickiness per user, or select **Device** to maintain stickiness per device.
+6. **Sticky Cache Destination Grouping**: Choose how the sticky cache groups application destinations when maintaining stickiness. Select **Domain** to maintain stickiness for all application segments within the same domain, or select **Application Segment** to maintain stickiness separately for each application segment. By default, the system maintains stickiness for application segments based on the user at the domain level.
 
 See image.
 
@@ -2751,9 +3200,9 @@ See image.
 
 [Image: Applications section for Define Applications in the Add Application Segment window within the Zscaler Admin Console]
 
-[Image: Client Connector Access section for Define Applications in the Add Application Segment window within the Zscaler Admin Console]
+[Image: Additional Configuration settings]
 
-[Image: Enable or disable the following options.]
+[Image: Common Configuration in Defined Application Segments]
 
 You must identify the segment group to which this application segment belongs. Placing the application segment in a segment group allows you to configure user [access policies](https://help.zscaler.com/zpa/about-policies) based on that group.
 
@@ -2778,7 +3227,7 @@ See image.
 
 [Image: Create a segment group section]
 
-You must identify the server groups in your enterprise data center that host the applications you've defined.
+You must identify the server groups in your enterprise service location that host the applications you've defined.
 
 On the **Server Groups** tab, choose one of the following options to configure the server group accordingly, or select **Skip** if you want to enable client-to-client remote assistance. To learn more, see [Validating a Client Hostname](https://help.zscaler.com/zpa/validating-client-hostname).
 
@@ -2800,7 +3249,7 @@ See image.
   3. **Status**:Make sure that the server group is enabled.
   4. **Dynamic Server Discovery**: If enabled, Private Access automatically discovers the appropriate servers for applications as users request the applications. If disabled, you must manually add defined servers to the server group.
   5. **Connector Type:**Choose one of the following options:
-    - **App Connector**: Select to use an App Connector to connect to applications that are available on your network. From the **App Connector Groups** drop-down menu, choose the groups that have access to the data center or virtual private cloud (VPC) that contains the servers in the server group. You can search for a specific group, click the **Delete** icon next to a selection to remove it, or click **Clear All** to remove all selections.
+    - **App Connector**: Select to use an App Connector to connect to applications that are available on your network. From the **App Connector Groups** drop-down menu, choose the groups that have access to the service location or virtual private cloud (VPC) that contains the servers in the server group. You can search for a specific group, click the **Delete** icon next to a selection to remove it, or click **Clear All** to remove all selections.
     - **Extranet**: Select to use Private Access to connect to an application at a partner site or offshore development center that is not directly available on your organization's network. To learn more, see [About Extranet](https://help.zscaler.com/zia/about-extranet). From the **Extranet Resource** drop-down menu, select a partner outside your organization that was configured in Internet & SaaS to connect to the application. You can choose only one partner per server group. Make sure that you set extranet options at the tenant level as Microtenants aren't supported. After you select an extranet resource, the following drop-down menus appear:
       - **Extranet Location Groups:**Choose a location group if your organization created extranet location groups in Internet & SaaS. The location group represents the set of all the IPSec tunnels that can reach the application at partner locations. You can expand the location group to view all locations associated with that group. If you want to include all those locations, you do not need to select an option for **Extranet Locations**. If you want to select a subset of those locations, you can select those in **Extranet Locations**.
       - **Extranet Locations:**Choose the locations that can reach the application at a partner site using an IPSec tunnel.
@@ -2868,21 +3317,20 @@ If you do not need to make any policy changes, click **Cancel**.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-diagnostics-settings","lastmod":"2026-09-28T08:30Z","nid":"1532456"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-diagnostics-settings","lastmod":"2026-12-17T08:02Z","nid":"1532456"} -->
 ## Configuring Diagnostics Settings
 
 - Source: https://help.zscaler.com/zpa/configuring-diagnostics-settings
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Configuring Diagnostics Settings
-- Last modified: 2026-09-28T08:30Z
+- Last modified: 2026-12-17T08:02Z
 - Summary: How to configure the diagnostics settings in the Zscaler Admin Console.
 
 To configure settings for diagnostics pages in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Explorer> Private Access > Private Diagnostics**.
-2. Click the **Settings** icon. The **Settings** drawer appears.
-3. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
-4. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
+1. Click the **Settings** icon. The **Settings** drawer opens.
+2. In the **Settings** drawer, select the default filter operator (i.e., **Equals** or **Contains**) from thedrop-down menu. The **Default Filter Operator** is set to **Equals** by default. See image.
+3. Click **Save** to apply your changes. The selected filter operator is saved for future sessions.
 
 [Image: Viewing the Settings drawer in the diagnostics pages]
 <!-- /ZS-ARTICLE -->
@@ -2986,22 +3434,24 @@ Disaster Recovery Mode is turned off when the DNS time to live (TTL) expires. Zs
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-discovered-credentials","lastmod":"2026-09-18T07:06Z","nid":"1541032"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-discovered-credentials","lastmod":"2026-10-23T08:17Z","nid":"1541032"} -->
 ## Configuring Discovered Credentials
 
 - Source: https://help.zscaler.com/zpa/configuring-discovered-credentials
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Credentials > Configuring Discovered Credentials
-- Last modified: 2026-09-18T07:06Z
+- Last modified: 2026-10-23T08:17Z
 - Summary: How to configure discover credentials in the Zscaler Admin Console.
 
 You can add discovery filters to privileged credentials to hone the credential results, sync external identity sources (e.g., Active Directory (AD) or Entra ID) to discover credentials in real time, and review the existing discovery filters.
+
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
 
 ## Adding a Discovery Filter
 
 To add a discovery filter:
 
-1. Go to **Policies** > **Access Control** > **Clientless** > **Privileged Credentials**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Credentials Management**>**Privileged Credentials**>**Discovered.**
 
 You can add a discovery filter from the [Managed](https://help.zscaler.com/zpa/about-privileged-managed-credentials), [Discovered](https://help.zscaler.com/zpa/about-discovered-credentials), or [Ignored](https://help.zscaler.com/zpa/about-ignored-credentials) tab.
 
@@ -3050,13 +3500,13 @@ In the Discover Credentials drawer, you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-emergency-access","lastmod":"2026-09-18T15:29Z","nid":"1485701"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-emergency-access","lastmod":"2026-11-08T06:06Z","nid":"1485701"} -->
 ## Configuring Emergency Access
 
 - Source: https://help.zscaler.com/zpa/configuring-emergency-access
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Emergency Access Authentication > Configuring Emergency Access
-- Last modified: 2026-09-18T15:29Z
+- Last modified: 2026-11-08T06:06Z
 - Summary: How to configure emergency access within the Zscaler Admin Console.
 
 This feature and its procedures are in limited availability. Contact Zscaler Support to enable this feature for your organization.
@@ -3141,13 +3591,13 @@ It is the organization's responsibility to implement customization, branding, em
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-external-routers","lastmod":"2026-09-21T09:48Z","nid":"1534092"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-external-routers","lastmod":"2026-10-08T13:39Z","nid":"1534092"} -->
 ## Configuring External Routers
 
 - Source: https://help.zscaler.com/zpa/configuring-external-routers
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Management > External Routers > Configuring External Routers
-- Last modified: 2026-09-21T09:48Z
+- Last modified: 2026-10-08T13:39Z
 - Summary: How to add and configure a new external router within the Zscaler Admin Console.
 
 You can add [external routers](https://help.zscaler.com/zpa/about-external-routers) that are used in the Border Gateway Protocol (BGP) session for Network Connectors. You can add up to 64 routers.
@@ -3168,25 +3618,28 @@ To add an external router:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-idp-attribute-objects","lastmod":"2026-10-02T09:17Z","nid":"1546234"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-idp-attribute-objects","lastmod":"2026-11-30T20:06Z","nid":"1546234"} -->
 ## Configuring IdP Attribute Objects
 
 - Source: https://help.zscaler.com/zpa/configuring-idp-attribute-objects
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Access Policy > Configuring IdP Attribute Objects
-- Last modified: 2026-10-02T09:17Z
+- Last modified: 2026-11-30T20:06Z
 - Summary: How to configure an IdP attribute object.
 
-You can use an IdP attribute object to save and reuse identity-based criteria from your Identity Provider (IdP). By creating an object for your identity rules, you can apply those rules across multiple policies. To learn more about VPN access policies, see [Configuring VPN Access Policies](https://help.zscaler.com/zpa/configuring-vpn-access-policies).
+You can use an IdP attribute object to save and reuse identity-based criteria from your identity provider (IdP). By creating an object for your identity rules, you can apply those rules across multiple policies. To learn more about VPN access policies, see [Configuring VPN Access Policies](https://help.zscaler.com/zpa/configuring-vpn-access-policies).
 
 To configure an IdP attribute object:
 
 1. Go to **Private Access**>**VPN (for Legacy Apps)**>**VPN Access Policy IdP Address**.
 2. Click **Add Rule**. The **Add IdP Attribute Object**page appears.
-3. On the **Add IdP Attribute Object** page:
-  - **Select IdP**: Create granular access rules based on user identity information provided by your IdP. You can build rules that rely on a single attribute or multiple attributes from the same IdP, or you use a combination of attributes spanning different IdPs.
-  - **Name**: Enter a name for the IdP attribute object.
-  - **Description**: Enter a description. See image.
+3. On the **Add IdP Attribute Object** page: See image.
+  1. **Select IdP**: Select identity providers to create access rules and choose one of the following:
+    - ​​​​​​​**Add SAML Attributes**: Click **Any SAML Attribute** if you want to allow logs for any user to be streamed (i.e., the policy applies to any users, groups, departments, etc.). By default, the policy is set to **Any SAML attribute from an IdP**. Click a specific [SAML attribute](https://help.zscaler.com/zpa/about-saml-attributes) if you want to allow logs for only specific users, groups, departments, etc. to be streamed. You can also search for a specific group. After you make a selection, enter the SAML attribute value (i.e., the users to whom the policy applies) in the text field that appears. Click **More SAML Attributes** to add multiple attributes, if necessary.
+    - **Add SCIM Attributes**: From the drop-down menu, select the SCIM attribute you want to be streamed. You can also search for a specific SCIM attribute. After you select the SCIM attribute, select the SCIM user. Click **More SCIM Attributes** to add multiple SCIM attributes, if necessary.
+    - **Add SCIM Group** **Attributes**: From the drop-down menu, select the SCIM group you want to be streamed. You can also search for a specific SCIM group. Click **More SCIM Group Attributes** to add multiple SCIM groups, if necessary.
+  2. **Name**: Enter a name for the IdP attribute object.
+  3. **Description**: (Optional) Enter a description.
 4. Click **Save**.
 
 [Image: Adding an IdP attribute object]
@@ -3357,13 +3810,38 @@ https://adminsamlsp.private.zscaler.com/auth/v2/login?domain=mockcompany.com&sso
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-ipv6","lastmod":"2026-09-24T21:06Z","nid":"1485421"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-ip-address-objects","lastmod":"2026-11-30T20:06Z","nid":"1533892"} -->
+## Configuring IP Address Objects
+
+- Source: https://help.zscaler.com/zpa/configuring-ip-address-objects
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Access Policy > Configuring IP Address Objects
+- Last modified: 2026-11-30T20:06Z
+- Summary: How to configure IP address objects.
+
+You can use an IP address object to group and manage static IP addresses and subnets under a single name. To learn more about IP address objects, see [About IP Address Objects](https://help.zscaler.com/zpa/about-ip-address-object).
+
+To configure an IP address object:
+
+1. Go to **Private Access**>**VPN (for Legacy Apps)**>**VPN Access Policy IP Address**.
+2. Click **Add Rule**. The **Add IP Address Object**page appears.
+3. On the **Add IP Address Object** page: See image.
+  1. **IP Address**: Enter an IP address, and click **Add**. A maximum of 64 IP addresses or IP subnets is allowed. You can also click **Import LAN/Client Subnets**to define destinations from a predefined list.
+  2. **Name**: Enter a name for the IP address object.
+4. Click **Save**.
+
+[Image: Add an IP address object]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-ipv6","lastmod":"2026-12-22T09:40Z","nid":"1485421"} -->
 ## Configuring IPv6
 
 - Source: https://help.zscaler.com/zpa/configuring-ipv6
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Configuring IPv6
-- Last modified: 2026-09-24T21:06Z
+- Last modified: 2026-12-22T09:40Z
 - Summary: Information on internet protocol support in Private Access (ZPA).
 
 Internet Protocol version 4 (IPv4) and Internet Protocol version 6 (IPv6) are Internet Protocols (IPs) used to route traffic between systems on a network. Private Access (ZPA) supports IPv4 for TCP-, UDP-, and ICMP-based connections, and supports IPv6 for only TCP-based applications.
@@ -3385,198 +3863,13 @@ An IPv6 endpoint through Zscaler Client Connector to access an IPv4 application 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-isolation-policies","lastmod":"2026-09-23T10:44Z","nid":"1484886"} -->
-## Configuring Isolation Policies
-
-- Source: https://help.zscaler.com/zpa/configuring-isolation-policies
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Policies > Isolation Policy > Configuring Isolation Policies
-- Last modified: 2026-09-23T10:44Z
-- Summary: How to configure an isolation policy rule for Zero Trust Browser within the Private Access.
-
-Isolation policy rules allow you to implement controls based on [isolation profiles](https://help.zscaler.com/zero-trust-browser/creating-isolation-profiles-for-private-access). For a complete list of ranges and limitations for isolation policy rules, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
-
-To configure an access policy rule:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Browser Isolation Private Access**>**Isolation Policy**.
-2. Click **Add Rule**.
-
-The **Add Rule** window appears.
-
-1. In the **Add Rule** window:
-  - For **Action**:
-    - **Rule Action**: Select **Allow Isolation** or **Bypass Isolation**.
-    - **Isolation Profile**: Select an isolation profile for the rule to use for allowing isolation. This field is required for creating an isolation policy that has the **Rule Action** set to **Allow Isolation**.
-  - For **Details**:
-    - **Name**: Enter an isolation policy name. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
-    - **Description**: (Optional) Enter a description.
-
-- For **Criteria**, click **Add Criteria** to add any of the available criteria types. View the criteria.
-
-1. Click **Add Rule**.
-
-[Image: Add Rule window]
-
-The **Client Connector Posture Profiles**, **Client Connector Trusted Networks**, and the **Machine Groups** criteria may appear in the drop-down menu, but they are not supported with **Web Browser** client type, which is required for isolation policies.
-
-- **Who**:
-  - SAML and SCIM Attributes
-- **What**:
-  - Applications
-  - Chrome Enterprise Browser
-  - Client Connector Posture Profiles
-  - Client Connector Trusted Networks
-  - Client Types
-  - Cloud Connector Groups
-  - Machine Groups
-  - Platforms
-
-Choose the application segments and segment groups to which this rule applies:
-
-- **Application Segments**: Choose the [application segments](https://help.zscaler.com/zpa/about-applications), and click **Done**. You can search for a specific application segment, click **Select All** to apply all applications segments, or click **Clear Selection** to remove all selections. The [application segments you've configured](https://help.zscaler.com/zpa/configuring-application-segments) appear in the menu. There is no limit to the number you can select.
-
-If you added multiple application segments to the policy rule, ZPA uses an OR Boolean operator between them.
-
-- **Segment Groups**: Choose the [segment groups](https://help.zscaler.com/zpa/about-segment-groups), and click **Done**. You can search for a specific segment group, click **Select All** to apply all segment groups, or click **Clear Selection** to remove all selections. The [segment groups you've configured](https://help.zscaler.com/zpa/configuring-segment-groups) appear in the menu. There is no limit to the number you can select.
-
-If you added multiple segment groups to the policy rule, ZPA uses an OR Boolean operator between them.
-
-Enable **Chrome Enterprise Browser** to verify that users are accessing private applications via the Chrome Enterprise browser. Make sure you have configured [Chrome Enterprise Browser Connector settings](https://help.zscaler.com/zpa/configuring-chrome-enterprise-browser-connector-settings) to allow the Chrome Enterprise browser to integrate with Private Access (ZPA). When enabled, you can also select a [configured Chrome posture profile](https://help.zscaler.com/zpa/about-chrome-posture-profiles) to evaluate criteria for access to private applications.
-
-Choose the condition sets to which the rule applies. You can add up to 10 **Client Connector Posture Profile** condition sets to the rule. Click **Add Criteria** to include additional sets.
-
-Each condition set can contain multiple posture profiles to enforce on a user’s device. For each profile, select one of the following:
-
-- **VERIFIED**: Zscaler Client Connector verified the user's device against the criteria specified in the posture profile.
-- **VERIFICATION FAILED**: Zscaler Client Connector was unable to verify the user's device against the criteria specified in the posture profile.
-
-Make sure you have [configured the posture profiles](https://help.zscaler.com/zscaler-client-connector/configuring-device-posture-profiles) within the Zscaler Client Connector Portal. The posture profiles you configure in the Zscaler Client Connector Portal appear in the drop-down menu, where you can search for a specific profile.
-
-If you added multiple posture profile condition sets to the policy rule, Private Access uses an AND Boolean operator between them. Private Access evaluates each posture profile condition set individually.
-
-See image.
-
-If you added multiple posture profiles within a posture profile condition set, Private Access uses an OR Boolean operator between them by default. However, you can toggle this to an AND operator by clicking on it.
-
-See image.
-
-When selecting client types from **Client Connector Posture Profiles**, you can select one client type. Private Access uses an OR Boolean operator to join them together.
-
-You must select a **Client Connector Posture Profile** prior to selecting a client type.
-
-The **Web Browser** client type is required for isolation policy rules, and it is the only client type available. It is preselected for the rule. To learn more, [About Browser Access](https://help.zscaler.com/zpa/about-browser-access).
-
-Rules using the **Web Browser** client type can not also use the **Client Connector Posture Profiles**, **Client Connector Trusted Networks**, and the **Machine Groups** criteria.
-
-The Cloud Connector Group criteria type cannot be configured with the SAML and SCIM Attributes criteria type.
-
-Choose the Cloud Connector groups to which the policy applies, and click **Done**. You can search for a specific Cloud Connector group, click **Select All** to apply all Cloud Connector groups, or click **Clear Selection**to remove all selections. The[Cloud Connector groups you've configured](https://help.zscaler.com/zpa/about-cloud-connector-groups) appear in the menu. There is no limit to the number you can select.
-
-If you've added multiple Cloud Connector groups to the policy rule, ZPA uses an AND Boolean operator between them.
-
-Choose the platforms to which the rule applies and click **Save**. This allows you to control which applications are designated to which devices. The valid platform types are:
-
-- Windows
-- macOS
-- Linux
-- iOS
-- Android
-
-If you added multiple platforms to the policy rule, ZPA uses an OR Boolean operator between them.
-
-- If you are subscribed to Authentication Service for users, the **SAML and SCIM Attributes** criteria is replaced with **Session and User Attributes**. To learn more, see [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
-- The SAML and SCIM Attributes criteria type cannot be configured with the Cloud Connector Group criteria type.
-
-To use SAML or SCIM Criteria:
-
-1. Click **Select IdP** and choose the identity provider (IdP) configuration you want to include in the policy rule. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/about-idp/new#IdP_BothSSO). If you need to include multiple IdPs in the policy rule, click **Select IdP** again.
-2. Click **Select SAML and SCIM Criteria** to add the criteria to which this rule applies:
-
-- SAML Attributes or Session Attributes
-- SCIM Attributes or User Attributes
-- SCIM Groups
-
-These criteria appear under **SAML and SCIM Attributes** > **<IdP Name>**, where **<IdP Name>** is name of the IdP configuration you selected in step a.
-
-See image.
-
-In order for ZPA to process SAML and SCIM criteria in a rule, you must enable the **SAML Attributes for Policy** setting for SAML and the **SCIM Attributes and Groups for Policy** setting for SCIM when configuring an IdP. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/configuring-idp-single-sign).
-
-If you added multiple attributes or groups to the policy rule, ZPA uses an OR Boolean operator between them by default. For example, if you selected FirstName and LastName, the policy rule only applies to users with the specified FirstName OR LastName for that IdP. However, you can toggle this to an AND operator by clicking on it.
-
-See image.
-
-If the corresponding [IdP setting](https://help.zscaler.com/zpa/configuring-idp-single-sign) (**SAML Attributes for Policy**) is disabled for SAML, but the policy rule has criteria for SAML attributes, ZPA evaluates the rule differently depending on the Boolean operator between the criteria:
-
-- OR: ZPA skips evaluating the criteria for SAML attributes, but continues to evaluate the criteria for SCIM attributes and SCIM groups.
-- AND: ZPA does not evaluate this policy rule. You must remove the criteria under SAML Attributes in order for ZPA to process the policy rule.
-
-If the corresponding [IdP setting](https://help.zscaler.com/zpa/configuring-idp-single-sign) (**SCIM Attributes and Groups for Policy**) is disabled for SCIM, but the policy rule has criteria for SCIM attributes or SCIM groups, ZPA evaluates the rule differently depending on the Boolean operator between the criteria:
-
-- OR: ZPA skips evaluating the criteria for SCIM attributes and SCIM groups, but continues to evaluate the criteria for SAML attributes.
-- AND: ZPA does not evaluate this policy rule. You must remove the criteria for SCIM attributes and SCIM groups in order for ZPA to process the policy rule.
-
-If you selected multiple IdPs for the policy rule, ZPA uses an OR Boolean operator between them by default. For example, you can select one IdP that includes FirstName OR LastName and another IdP that includes Any SAML Attribute. In this case, the policy rule applies to a user authenticating from the first IdP if they have the specified FirstName OR LastName *or* it applies to any user authenticating from the second IdP. However, you can toggle this to an AND operator by clicking on it.
-
-See image.
-
-If your [IdP configuration for SSO](https://help.zscaler.com/zpa/about-idp/new#IdP_BothSSO) includes SAML attributes or SCIM attributes from multiple IdPs, Zscaler recommends that you do not use the AND Boolean operator between policy rules.
-
-By default, the policy rule for **SAML Attributes** is set to **Any SAML attribute**. Keep this if you want to apply the rule action to any user (i.e., the rule applies to all users, groups, departments, etc.).
-
-Alternatively, choose a specific [SAML attribute](https://help.zscaler.com/zpa/about-saml-attributes) from the drop-down menu if you want to apply the rule action to specific users, groups, departments, etc.:
-
-1. You can search for a specific attribute, select a listed attribute, or click **Clear Selection** to remove all selected attributes.
-2. After you make a selection, enter the SAML attribute value (i.e., the users to whom the rule applies) in the text field that appears.
-3. Click **Add More** to add multiple attributes, if necessary.
-
-If you are subscribed to Authentication Service for users, the **SAML Attributes** option is replaced with **Session Attributes**. The user attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
-
-Choose a specific SCIM attribute from the drop-down menu to apply the rule action to specific users, groups, departments, etc:
-
-1. You can search for a specific attribute, select a listed attribute, or click **Clear Selection** to remove all selected attributes.
-2. After you make a selection, enter the SCIM attribute value (i.e., the users to whom the rule applies) in the text field that appears.
-3. Click **Add More** to add multiple attributes, if necessary.
-
-If you are subscribed to Authentication Service for users, the **SCIM Attributes** option is replaced with **User Attributes**. The group attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
-
-Choose a specific SCIM group from the drop-down menu to apply the rule action to a specific group:
-
-1. You can search for a specific group, select a listed group, or click **Clear Selection** to remove all selected groups.
-2. Click **Add More** to add multiple groups, if necessary.
-
-Choose the trusted networks to which the rule applies, and click **Done**. You can search for a specific trusted network, click **Select All**to have the rule apply to all trusted networks, or click **Clear Selection** to remove all selections. The trusted networks you've configured appear in the menu. There is no limit to the number you can select.
-
-A [forwarding profile](https://help.zscaler.com/zscaler-client-connector/about-forwarding-profiles) tells Zscaler Client Connector how to treat traffic from your users' systems in different network environments for Private Access. When a user connects to a network, Zscaler Client Connector checks to determine what type of network the user is connected to.
-
-If you added multiple trusted networks to the policy rule, Private Access uses an OR Boolean operator between them.
-
-Make sure you have [configured your Trusted Network Criteria](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector) within the Zscaler Client Connector Portal. The trusted networks you configure in the Zscaler Client Connector Portal appear in the drop-down menu.
-
-Choose the Machine groups to which this rule applies, and click **Done**. You can search for a specific Machine group, click **Select All** to apply all groups, or click **Clear Selection** to remove all selections. The [Machine groups you've configured](https://help.zscaler.com/zpa/about-machine-groups) appear in the menu. There is no limit to the number you can select.
-
-If a Machine group is selected, **Machine Tunnel** as a client type is also required.
-
-[Image: View identity provider, criteria, attribute]
-
-[Image: Add Isolation Policy window with SAML Attributes setting]
-
-[Image: Add Isolation Policy window with SAML Attributes setting]
-
-[Image: Add Access Policy window with Posture Profile Condition Set Boolean]
-
-[Image: Add Access Policy window with Posture Profile Condition Set Boolean]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-log-receiver","lastmod":"2026-09-21T09:57Z","nid":"1483946"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-log-receiver","lastmod":"2026-12-11T14:44Z","nid":"1483946"} -->
 ## Configuring a Log Receiver
 
 - Source: https://help.zscaler.com/zpa/configuring-log-receiver
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Log Streaming Service > Configuring a Log Receiver
-- Last modified: 2026-09-21T09:57Z
+- Last modified: 2026-12-11T14:44Z
 - Summary: How to add log receivers and configure log stream policies for the Private Access (ZPA) Log Streaming Service (LSS).
 
 A log receiver is a storage location that can receive information about App Connectors and users. Your App Connectors must be deployed prior to configuring a log receiver. To learn more, see the [App Connector Deployment Guides for Supported Platforms](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms).
@@ -3590,9 +3883,9 @@ To add a log receiver:
 1. Go to **Data Explorer**>**Log Streaming**> **Log Receivers**.
 2. Click **Add**.
 
-The **Add Log Receiver** window appears.
+The **Add** page appears.
 
-1. In the **Add Log Receiver** window, configure the following tabs:
+1. On the **Add**page, configure the following tabs:
   - Log Receiver
   - Log Stream
   - Review
@@ -3603,16 +3896,17 @@ The **Add Log Receiver** window appears.
   - **Domain or IP Address**: Enter the fully qualified domain name (FQDN) or IP address for the log receiver. If the FQDN or IP address of the log receiver overlaps with or is the same as the wildcard domain or IP subnet defined in an application segment, the [Bypass setting](https://help.zscaler.com/zpa/configuring-bypass-settings) configured for the application segment takes precedence. As a result, if the FQDN or IP address is bypassed for a user on a trusted network, the user's device cannot communicate with the log receiver. When creating a log receiver, the Zscaler service also creates an internal application segment with the same FQDN or IP address.
   - **TCP Port**: Enter the TCP port number used by the log receiver.
   - **TLS Encryption**: Enable to encrypt traffic between the App Connector and the log receiver using mutually authenticated TLS communication. To use this setting, the log receiver must support TLS communication. To learn more, see [About the Log Streaming Service](https://help.zscaler.com/zpa/about-log-streaming-service#tlsencryption). By default, this setting is disabled.
-  - **App Connector Groups**: Choose the App Connector groups that can forward logs to the receiver. You can search for a specific group, click **Select All Displayed** to apply all groups, click the **Delete**icon next to a selection to remove it, or click **Clear All**to remove all selections.
+  - **App Connector Groups**: Choose the App Connector groups that can forward logs to the receiver. You can search for a specific group, click **Select All**to apply all groups, click the **Delete**icon next to a selection to remove it, or click **Remove All**to remove all selections.
 2. Click **Next**.
 
 See image.
 
-[Image: Add Log Receiver window within the Zscaler Admin Console]
+[Image: Adding a log receiver]
 
 1. On the **Log Stream** tab:
   1. **Log Type:** Select an option from the drop-down menu:
     - **User Activity**: Information on end user requests to applications. To learn more, see [Understanding User Activity Log Fields](https://help.zscaler.com/zpa/understanding-user-activity-log-fields).
+    - **User Behavior Anomaly**: Information on user behavior anomaly detections, including high-level alerts and detailed metadata. To learn more, see [Understanding User Behavior Anomaly Log Fields](https://help.zscaler.com/zpa/understanding-user-behavior-anomaly-log-fields).
     - **User Status**: Information related to an end user's availability and connection to Private Access. To learn more, see [Understanding User Status Log Fields](https://help.zscaler.com/zpa/understanding-user-status-log-fields).
     - **App Connector Status**: Information related to an App Connector's availability and connection to Private Access. To learn more, see [Understanding App Connector Status Log Fields](https://help.zscaler.com/zpa/understanding-connector-status-log-fields).
     - **Private Service Edge Status**: Information related to a Private Service Edge's availability and connection to Private Access. To learn more, see [Understanding Private Service Edge Status Log Fields](https://help.zscaler.com/zpa/understanding-private-service-edge-status-log-fields).
@@ -3623,29 +3917,31 @@ See image.
     - **App Connector Metrics**: Information related to an App Connector's metrics. To learn more, see [Understanding App Connector Metrics Log Fields](https://help.zscaler.com/zpa/understanding-app-connector-metrics-log-fields).
     - **Private Service Edge Metrics**: Information related to a Private Service Edge's metrics. To learn more, see [Understanding Private Service Edge Metrics Log Fields](https://help.zscaler.com/zpa/understanding-private-service-edge-metrics-log-fields).
     - **Private Cloud Controller Metrics**: Information related to a Private Cloud Controller's metrics. To learn more, see [Understanding Private Cloud Controller Metrics Log Fields](https://help.zscaler.com/zpa/understanding-private-cloud-controller-status-log-fields).
-    - **User Status - VPN Service Edge (IP Address Reservation)**: Information related to a user status for VPN (ZPA Service Edge). To learn more, see [Understanding User Status - VPN Service Edge (IP Address Reservation) Log Fields](https://help.zscaler.com/zpa/understanding-user-status-vpn-service-edge-ip-address-reservation-log-fields).
+    - **User Status - VPN Service Edge (IP Address Reservation**): Information related to a user status for VPN (ZPA Service Edge). To learn more, see [Understanding User Status - VPN Service Edge (IP Address Reservation) Log Fields](https://help.zscaler.com/zpa/understanding-user-status-vpn-service-edge-ip-address-reservation-log-fields).
     - **User Status - VPN Service Edge**: Information related to a user status for VPN Service Edge. To learn more, see [Understanding User Status - VPN Service Edge Log Fields](https://help.zscaler.com/zpa/understanding-user-status-vpn-service-edge-log-fields).
     - **Traffic Flow - VPN**: Information related to VPN traffic flow metrics. To learn more, see [Understanding Traffic Flow for VPN (for Legacy Apps) Log Fields](https://help.zscaler.com/zpa/understanding-traffic-flow-vpn-legacy-apps-log-fields).
     - **Microsegmentation Flow Logs**: Information related to Microsegmentation flow logs. To learn more, see [Understanding Microsegmentation Flow Log Fields](https://help.zscaler.com/zpa/understanding-microsegmentation-flow-log-fields).
-    - **KRB Inspection Logs**: Information related to Kerberos inspection log activity in your organization. To learn more, see [Understanding KRB Inspection Log Fields](https://help.zscaler.com/zpa/understanding-krb-inspection-log-fields).
-    - **LDAP Inspection Logs**: Information related to LDAP inspection log activity in your organization. To learn more, see [Understanding LDAP Inspection Log Fields](https://help.zscaler.com/zpa/understanding-ldap-inspection-log-fields).
-    - **SMB Inspection Logs**: Information related to SMB inspection log activity in your organization. To learn more, see [Understanding SMB Inspection Log Fields](https://help.zscaler.com/zpa/understanding-smb-inspection-log-fields).
+    - **Kerberos**: Information related to Kerberos inspection log activity in your organization. To learn more, see [Understanding KRB Inspection Log Fields](https://help.zscaler.com/zpa/understanding-krb-inspection-log-fields).
+    - **LDAP**: Information related to LDAP inspection log activity in your organization. To learn more, see [Understanding LDAP Inspection Log Fields](https://help.zscaler.com/zpa/understanding-ldap-inspection-log-fields).
+    - **SMB**: Information related to SMB inspection log activity in your organization. To learn more, see [Understanding SMB Inspection Log Fields](https://help.zscaler.com/zpa/understanding-smb-inspection-log-fields).
     - **Business Continuity Event Log Fields**: Information related to Business Continuity Event log activity. To learn more, see [Understanding Business Continuity Event Log Fields](https://help.zscaler.com/zpa/understanding-business-continuity-event-log-fields).
   2. **Log Template**: Select an option from the drop-down menu:
     - **CSV**: The template uses a comma-separated values format.
     - **TSV**: The template uses a tab-separated values format.
     - **JSON**: The template uses a JavaScript Object Notation format.
-  3. **Microtenants**: Select one or more Microtenants from the drop-down menu to stream logs through the Default Microtenant LSS configuration. You can search for a specific Microtenant, click **Select All Displayed** to select all Microtenants, or click **Clear All** to remove all selections. If a Microtenant is disabled, then only audit logs are streamed to the log receiver. All Microtenants are selected by default if you are configuring a log receiver within the Default Microtenant.
-  4. **Log Stream Content**: The default content that is displayed changes based on the **Log Type** and **Log Template** you selected in previous steps. You can also edit the log stream content within the text field in order to capture specific fields and create a **Custom**log template. To learn more, see [Understanding the Log Stream Content Format](https://help.zscaler.com/zpa/understanding-log-stream-content-format). If you made changes to the log stream content, the **Restore Default Content** option appears, allowing you to revert to the default.
-  5. **Policy**: Define a streaming policyfor the log receiver. For example, you can create a policy where the receiver only captures logs for a specific segment group or a specific set of session status error codes. The criteria you can use is dependent upon the **Log Type** you select. If you define multiple criteria for the streaming policy, an OR Boolean operation is assumed between Application Segments and Segment Groups, and an AND operation is assumed between SAML Attributes, Application Segments or Segment Groups, Client Types, and Session Statuses. This means that SAML Attributes AND (Application Segments OR Segment Groups) AND Client Types AND Session Statuses logic is used for the policy. For example, if you specifiy a SAML attribute, an application segment, and a session status code, then LSS only streams information whenever that attribute's value and application segment appear in the log, and the specific status code does not appear.
-    - Under **SAML and SCIM Attributes** or **User and Group Attributes**, click **Select IdP** and choose the IdP configuration you want to include in the policy. The IdP must be configured for **User**SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/configuring-idp-single-sign). If you need to include multiple IdPs in the policy, click **Select IdP** again. Click **Select SAML and SCIM Attributes** to add the following attributes to the policy:
-      - ​​​​​​​**SAML Attributes**or **Session Attributes**: Click **Any SAML Attribute** if you want to allow logs for any user to be streamed (i.e., the policy applies to any users, groups, departments, etc.). By default, the policy is set to **Any SAML attribute from an IdP**. Click a specific [SAML attribute](https://help.zscaler.com/zpa/about-saml-attributes) if you want to allow logs for only specific users, groups, departments, etc. to be streamed. You can search for a specific group, click **Select All Displayed** to apply all groups, click the **Delete**icon next to a selection to remove it, or click **Clear All**to remove all selections. After you make a selection, enter the SAML attribute value (i.e., the users to whom the policy applies) in the text field that appears. Click **Add More** to add multiple attributes, if necessary.
-      - **SCIM Attributes** or **User Attributes**: Click **Select a SCIM attribute name** and select the SCIM attribute you want to be streamed. You can also search for a specific SCIM attribute. Click **Choose SCIM User** and select the SCIM User. Click **Add More** to add multiple SCIM attributes, if necessary.
-      - **SCIM Groups** **Attributes**or **Group Attributes**: Click **Select a SCIM group name** and select the SCIM group you want to be streamed. You can also search for a specific SCIM group. Click **Add More** to add multiple SCIM groups, if necessary. If you are subscribed to Authentication Service and have this feature enabled for your tenant, the **SAML and SCIM Attributes** option is replaced with **User and Group Attributes**. To learn more, see [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service) If you added multiple SAML attributes to the policy, an OR Boolean operator is used between them by default. For example, if you selected FirstName and LastName, the policy is only applied to users with the specified FirstName OR LastName for that IdP. However, you can toggle this to an AND operator by clicking on it. See image. If you selected multiple IdPs for the policy, an OR Boolean operator is used between them by default. For example, you can select one IdP that includes FirstName OR LastName, and another IdP that includes **Any SAML Attribute**. In this case, the policy applies to a user authenticating from the first IdP if they have the specified FirstName OR LastName, *or* it applies to any user authenticating from the second IdP. See image. If your [IdP configuration for SSO](https://help.zscaler.com/zpa/configuring-idp-single-sign#IdP_BothSSO) includes SAML attributes from multiple IdPs, Zscaler recommends that you do not use the AND Boolean operator.
-    - **Application Segments**: Choose the [application segments](https://help.zscaler.com/zpa/about-applications) you want to include from the drop-down menu. You can search for a specific application segment, click **Select All Displayed** to apply all application segments, click the **Delete**icon next to a selection to remove it, or click **Clear All**to remove all selections. If you don't make any selections, then the policy applies to any application segment. There are limits to the number of application segments applied to a rule. For a complete list of ranges and limitations for Log Receiver Policy rules, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
-    - **Segment Groups**: Choose the [segment groups](https://help.zscaler.com/zpa/about-applicationgroups) you want to include from the drop-down menu. You can search for a specific segment group, click **Select All Displayed** to apply all segment groups, click the **Delete**icon next to a selection to remove it, or click **Clear All**to remove all selections. If you don't make any selections, then the policy applies to any segment group.
-    - **Client Types**: Choose the client types (i.e., **Web Browser**, **Machine Tunnel**, **Cloud Connector**, **Client Connector for VDI**, **Client Connector**, **Extranet**, **ZPA LSS**, **ZIA Service Edge**, **Client Connector Partner**, and **Branch Connector**) you want to include from the drop-down menu. You can search for a specific client type, click **Select All Displayed** to apply all client types, click the **Delete**icon next to a selection to remove it, or click **Clear All**to remove all selections. To learn more, see [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector), [About Browser Access](https://help.zscaler.com/zpa/about-browser-access), [About Machine Tunnels](https://help.zscaler.com/zscaler-client-connector/about-machine-tunnels), [About Extranet](https://help.zscaler.com/zia/about-extranet), [About Cloud Connectors](https://help.zscaler.com/zpa/about-cloud-connectors), [About Branch Connectors](https://help.zscaler.com/zpa/about-branch-connectors), and [What Is Zscaler Client Connector for VDI?](https://help.zscaler.com/cloud-branch-connector/what-zscaler-client-connector-vdi) If you don’t make any selections, then the policy applies to any client type.
-    - **Connection: Status Code**: Choose the [session status codes](https://help.zscaler.com/zpa/zpa-session-status-codes) you want to exclude from the drop-down menu. You can search for a specific status code, click **Select All Displayed** to apply all status codes, click the **Delete**icon next to a selection to remove it, or click **Clear All**to remove all selections.If you don't make any selections, then the policy includes any status code. With the exception of session statuses, all of these fields require configuration to *include*the values. Session Statuses are configured to *exclude*values.
+    - **Custom**: This option appears when you edit the **Log Stream Content** field.
+  3. **Microtenants**: Select one or more Microtenants from the drop-down menu to stream logs through the Default Microtenant LSS configuration. You can search for a specific Microtenant, click **Select All**to select all Microtenants, or click **Remove All** to remove all selections. If a Microtenant is disabled, then only audit logs are streamed to the log receiver. All Microtenants are selected by default if you are configuring a log receiver within the Default Microtenant. Before contacting Zscaler Support to disable LSS support in Microtenants, ensure the following: All log receivers created within Microtenants are deleted.; All log receivers that are streaming logs for specific Microtenants are deleted.
+  4. **Log Stream Content**: The default content that is displayed changes based on the **Log Type** and **Log Template** you selected in previous steps. You can also edit the log stream content within the text field to capture specific fields and create a **Custom**log template. To learn more, see [Understanding the Log Stream Content Format](https://help.zscaler.com/zpa/understanding-log-stream-content-format). If you made changes to the log stream content, you can click **Restore Default Content** to revert to the default.
+  5. **Policy Criteria**: Define a streaming policyfor the log receiver. For example, you can create a policy where the receiver only captures logs for a specific segment group or a specific set of session status error codes. The criteria you can use is dependent upon the **Log Type** you select. Click **Add Criteria** to choose from the options. If you define multiple criteria for the streaming policy, an OR boolean operation is assumed between application segments and segment groups, and an AND operation is assumed between SAML attributes, application segments or segment groups, client types, and session statuses. This means that SAML attributes (application segments OR segment groups) AND client types AND session statuses logic is used for the policy. For example, if you specify a SAML attribute, an application segment, and a session status code, then LSS only streams information whenever that attribute's value and application segment appear in the log, and the specific status code does not appear.
+    - **SAML and SCIM Attributes** or **User and Group Attributes**: From the drop-down menu, select the IdP configuration you want to include in the policy. The IdP must be configured for **User**SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/configuring-idp-single-sign). If you need to include multiple IdPs in the policy, select from the drop-down menu. Click to add the following attributes to the policy:
+      - ​​​​​​​**Add SAML Attributes**or **Session Attributes**: Click **Any SAML Attribute** if you want to allow logs for any user to be streamed (i.e., the policy applies to any users, groups, departments, etc.). By default, the policy is set to **Any SAML attribute from an IdP**. Click a specific [SAML attribute](https://help.zscaler.com/zpa/about-saml-attributes) if you want to allow logs for only specific users, groups, departments, etc. to be streamed. You can also search for a specific group. After you make a selection, enter the SAML attribute value (i.e., the users to whom the policy applies) in the text field that appears. Click **More SAML Attributes** to add multiple attributes, if necessary.
+      - **Add SCIM Attributes** or **User Attributes**: From the drop-down menu, select the SCIM attribute you want to be streamed. You can also search for a specific SCIM attribute. After you select the SCIM attribute, select the SCIM user. Click **More SCIM Attributes** to add multiple SCIM attributes, if necessary.
+      - **Add SCIM Group** **Attributes**or **Group Attributes**: From the drop-down menu, select the SCIM group you want to be streamed. You can also search for a specific SCIM group. Click **More SCIM Group Attributes** to add multiple SCIM groups, if necessary. If you are subscribed to Authentication Service and have this feature enabled for your tenant, the **SAML and SCIM Attributes** option is replaced with **User and Group Attributes**. To learn more, see [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service) If you added multiple SAML attributes to the policy, an OR Boolean operator is used between them by default. For example, if you selected FirstName and LastName, the policy is only applied to users with the specified FirstName OR LastName for that IdP. However, you can toggle this to an AND operator by clicking on it. If you selected multiple IdPs for the policy, an OR Boolean operator is used between them by default. For example, you can select one IdP that includes FirstName OR LastName, and another IdP that includes **Any SAML Attribute**. In this case, the policy applies to a user authenticating from the first IdP if they have the specified FirstName OR LastName, *or* it applies to any user authenticating from the second IdP. See image. If your [IdP configuration for SSO](https://help.zscaler.com/zpa/configuring-idp-single-sign#IdP_BothSSO) includes SAML attributes from multiple IdPs, Zscaler recommends that you do not use the AND Boolean operator.
+    - **Applications**: Choose the [application segments](https://help.zscaler.com/zpa/about-applications) or the [segment groups](https://help.zscaler.com/zpa/about-segment-groups) you want to include in the criteria.
+      - **Add Application Segments**: Select one or more application segments from the drop-down menu. You can search for a specific application segment, click **Select All**to apply all application segments, click the **Delete**icon next to a selection to remove it, or click **Remove All**to remove all selections. If you don't make any selections, then the policy applies to any application segment. There are limits to the number of application segments applied to a rule. For a complete list of ranges and limitations for Log Receiver Policy rules, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
+      - **Add Segment Groups**: Select one or more segment groups from the drop-down menu. You can search for a specific segment group, click **Select All**to apply all application segments, click the **Delete**icon next to a selection to remove it, or click **Remove All**to remove all selections. If you don't make any selections, then the policy applies to any application segment.
+    - **Client Types**: Choose the client types (i.e., **Web Browser**, **Machine Tunnel**, **Cloud Connector**, **Client Connector for VDI**, **Client Connector**, **Extranet**, **ZPA LSS**, **ZIA Service Edge**, **Client Connector Partner**, and **Branch Connector**) you want to include from the drop-down menu. You can search for a specific client type, click **Select All**to apply all client types, click the **Delete**icon next to a selection to remove it, or click **Remove All**to remove all selections. To learn more, see [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector), [About Browser Access](https://help.zscaler.com/zpa/about-browser-access), [About Machine Tunnels](https://help.zscaler.com/zscaler-client-connector/about-machine-tunnels), [About Extranet](https://help.zscaler.com/zia/about-extranet), [About Cloud Connectors](https://help.zscaler.com/zpa/about-cloud-connectors), [About Branch Connectors](https://help.zscaler.com/zpa/about-branch-connectors), and [What Is Zscaler Client Connector for VDI?](https://help.zscaler.com/cloud-branch-connector/what-zscaler-client-connector-vdi) If you don't make any selections, then the policy applies to any client type.
+    - **Connection: Status Code**: Choose the [session status codes](https://help.zscaler.com/zpa/zpa-session-status-codes) you want to exclude from the drop-down menu. You can search for a specific status code, click **Select All**to apply all status codes, click the **Delete**icon next to a selection to remove it, or click **Remove All**to remove all selections. If you don't make any selections, then the policy includes any status code. With the exception of session statuses, all of these fields require configuration to *include*the values. Session statuses are configured to *exclude*values.
 
 When streaming a log, a Private Access LSS client is seen by the service as a user who is authenticating and sending requests to the log receiver. This user represents the LSS service, not an actual user. However, a User Status and User Activity log is generated corresponding to the Private Access LSS client.
 
@@ -3659,27 +3955,25 @@ In the streaming policy when **SAML Attributes** is set to **Any SAML Attribute*
 
 See image.
 
-[Image: Add Log Receiver window with Log Stream settings]
+[Image: Configuring the log stream]
 
-[Image: Add Log Receiver window with SAML and SCIM Attributes setting]
-
-[Image: Add Log Receiver window with SAML Attributes setting]
+[Image: Adding attributes to define policy criteria]
 
 On the **Review** tab, review your log receiver configuration, and click **Save**.
 See image.
 
-[Image: Add Log Receiver window with Review tab within the Zscaler Admin Console]
+[Image: Reviewing the log stream configuration]
 
 ## Copying a Log Receiver
 
 To copy a log receiver:
 
 1. Go to **Data Explorer**>**Log Streaming**> **Log Receivers**.
-2. In the table, locate the log receiver you want to copy and click the **Copy**icon.
+2. Locate the log receiver you want to copy, and click the **Copy**icon.
 
-The **Add Log Receiver** window appears.
+The **Duplicate** page appears.
 
-1. In the **Add Log Receiver** window, modify fields as necessary.
+1. On the **Duplicate** page, modify fields as necessary.
 2. Click **Save**.
 
 ## Editing a Log Reciever
@@ -3687,11 +3981,11 @@ The **Add Log Receiver** window appears.
 To edit a log receiver:
 
 1. Go to **Data Explorer**>**Log Streaming**> **Log Receivers**.
-2. In the table, locate the log receiver you want to modify and click the **Edit**icon.
+2. Locate the log receiver you want to edit, and click the **Edit**icon.
 
-The **Edit Log Receiver** window appears.
+The **Edit** page appears.
 
-1. In the **Edit Log Receiver** window, modify fields as necessary.
+1. On the **Edit** page, modify fields as necessary.
 2. Click **Save**.
 
 ## Deleting a Log Receiver
@@ -3699,19 +3993,19 @@ The **Edit Log Receiver** window appears.
 To delete a log receiver:
 
 1. Go to **Data Explorer**>**Log Streaming**> **Log Receivers**.
-2. In the table, locate the log receiver you want to delete and click the **Delete**icon.
-3. In the confirmation window that appears, click **Delete**.
+2. Locate the log receiver you want to delete, and click the **Delete**icon.
+3. In the confirmation window that appears, follow the instructions and click **Delete**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-machine-provisioning-keys","lastmod":"2026-09-25T12:43Z","nid":"1484691"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-machine-provisioning-keys","lastmod":"2026-12-22T20:06Z","nid":"1484691"} -->
 ## Configuring Machine Provisioning Keys
 
 - Source: https://help.zscaler.com/zpa/configuring-machine-provisioning-keys
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Machine Authentication > Configuring Machine Provisioning Keys
-- Last modified: 2026-09-25T12:43Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: How to configure a machine provisioning keys within the Zscaler Admin Console.
 
 You can add a machine provisioning key and select a corresponding machine group in the Zscaler Admin Console. The machine provisioning key is used to:
@@ -3740,94 +4034,39 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-microsegmentation-policies","lastmod":"2026-09-09T14:35Z","nid":"1531966"} -->
-## Configuring Microsegmentation Policies
-
-- Source: https://help.zscaler.com/zpa/configuring-microsegmentation-policies
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Policy > Configuring Microsegmentation Policies
-- Last modified: 2026-09-09T14:35Z
-- Summary: How to configure Microsegmentation policies.
-
-Admins can create Layer 3 and Layer 4 Microsegmentation enforcement policies to protect east-west traffic in both cloud and data center environments. Policies are applied between resource groups or between a resource group and any other [resource](https://help.zscaler.com/zpa/about-resources). Policies are evaluated from highest priority (lowest integer) to lowest priority (highest integer). No two policies can have the same priority.
-
-The default policy is a rule you must configure when first enabling policy enforcement for your organization. To learn more, see [Configuring a Default Microsegmentation Policy](https://help.zscaler.com/zpa/configuring-default-microsegmentation-policy).
-
-## Prerequisites
-
-Enable policy enforcement for your organization. To learn more, see [Enabling Microsegmentation Policy Settings](https://help.zscaler.com/zpa/enabling-microsegmentation-policy-settings).
-
-## Configuring a Microsegmentation Policy
-
-To configure a Microsegmentation policy:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** > **Policy** **Rules**.
-2. Click **Add Rule**. See image. The **Add Rule**wizard appears.
-3. In the **Add Rule** wizard:
-  1. In the **General Information** section: See image.
-    1. **Name**: Enter a name for the new policy.
-    2. **Description**: (Optional) Enter a description.
-    3. Click **Next**.
-  2. In the **Rule Order** section, enter a number to order the new rule in the list. The maximum number possible depends on how many existing rules there are in the list. See image.
-  3. In the **Rule Configuration** section:
-    1. **Action**: Select **Allow**, **Sim Block**, or **Block**.
-    2. **Source**: Select **ANY** to allow any sources that apply to the traffic found, or select up to 10 sources total. You cannot select ANY for **Source** if it is selected for **Destination**.
-    3. **Destination**: Select **ANY** to allow any destinations that apply to the traffic found, or select up to 10 destinations total. You cannot select ANY for **Destination** if it is selected for **Source**.
-    4. **Destination application port template**: Select from the drop-down menu applications that are in the Application Catalog. When you select an application, it appears in a table that displays the ports associated with it. To learn more, see [About the Application Catalog for Microsegmentation](https://help.zscaler.com/zpa/about-application-catalog-microsegmentation).
-    5. **Additional TCP Port Ranges**: Enter TCP port range information in the **From** and **To** fields. Click **Add TCP Port Range** to add up to 10 ranges, or enable the toggle **Include all TCP ports** to add all available TCP port ranges.
-    6. **Additional UDP Port Ranges**: Enter UDP port range information in the **From** and **To** fields. Click **Add UDP Port Range** to add up to 10 ranges, or enable the toggle **Include all UDP ports** to add all available TCP port ranges.
-    7. **Scope**: Select or deselect the checkbox to **Include all AppZones**. By default, it is already selected. If you deselect this option, a drop-down menu appears for you to choose which AppZones to include.
-    8. Click **Next**. See image.
-  4. In the **Review** section, review your configurations. Click the **Edit** icon to edit any of the fields, then click **Save**. See image.
-
-Your new policy rule appears in the list of rules on the [Resource Policies](https://help.zscaler.com/zpa/about-microsegmentation-policies) page.
-
-[Image: The Add Rule button on the Resource Policies page]
-
-[Image: The General Information section of the Add Rule wizard]
-
-[Image: The Rule Order section of the Add Rule wizard]
-
-[Image: The Rule Configuration section of the Add Rule wizard]
-
-[Image: The Review section of the Add Rule wizard]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-microtenants","lastmod":"2026-10-02T07:06Z","nid":"1485686"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-microtenants","lastmod":"2026-12-23T10:38Z","nid":"1485686"} -->
 ## Configuring Microtenants
 
 - Source: https://help.zscaler.com/zpa/configuring-microtenants
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Delegated Tenant Administration > Configuring Microtenants
-- Last modified: 2026-10-02T07:06Z
+- Last modified: 2026-12-23T10:38Z
 - Summary: How to add and configure a new Microtenant within the Zscaler Admin Console.
 
-Within the Zscaler Admin Console, you can add Microtenants. For a complete list of ranges and limitations for Microtenants, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
+You can add [Microtenants](https://help.zscaler.com/zpa/about-microtenants) in the Zscaler Admin Console. For a complete list of ranges and limitations for Microtenants, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
 
 To add a Microtenant:
 
-1. Go to **Private Access**> **B2B Exchange**> **Microtenants**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access**> **B2B Exchange**> **Microtenants**.
 2. Click **Add**.
 
-The **Add Microtenant** drawer appears.
+The **Add Microtenant** drawer opens.
 
 1. In the **Add Microtenant** drawer:
 
 - **Name**: Enter a name for the Microtenant. The name cannot contain special characters, with the exception of periods (.), hyphens (-) and underscores (_).
-- **Status**: Enable the Microtenant. By default, this is disabled. The following caveats apply to the status of a Microtenant Users mapped to Microtenants that are using Private Service Edges for Private Access (ZPA) reauthenticate when the Microtenant is disabled.; Users that are mapped to a Microtenant are reassigned to the Default Microtenant when the Microtenant is disabled.; Active sessions for the Microtenant are terminated when the Microtenant is disabled.
+- **Status**: Enable the Microtenant. By default, this is disabled. The following caveats apply to the status of a Microtenant: Users mapped to Microtenants that are using Private Service Edges for Private Access (ZPA) reauthenticate when the Microtenant is disabled.; Users that are mapped to a Microtenant are reassigned to the Default Microtenant when the Microtenant is disabled.; Active sessions for the Microtenant are terminated when the Microtenant is disabled.
 - **Description**: (Optional) Enter a description for the Microtenant.
-- **Privileged Approvals**: Enable to allow users who don’t have Authentication Domain-related access the ability to access the Microtenant within a privileged console. Users without the Authentication Domain access only have access to Microtenants and privileged consoles assigned to them. After you enable **Privileged Approvals** for a Microtenant, you need to [configure a privileged approval](https://help.zscaler.com/zpa/configuring-privileged-approvals) for that Microtenant to provide users without Authentication Domain access. By default, this is disabled. The Privileged Approvals drop-down menu is not visible if you are subscribed to Authentication Service and have this feature enabled for your tenant. To learn more, see [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
-- For **Criteria**:
-  - **Authentication Domain**: Select the available authentication domains from the drop-down menu. You can search for a specific authentication domain, click **Clear All** to remove all selections, or click the **Delete** icon ([Image: Delete icon in the Zscaler Private Access Admin Portal]) next to the selected authentication domain to remove it. End users that are authenticated to Private Access with the selected authentication domains are mapped to their relevant Microtenant. Private Access maps Microtenants that are at the top of the list first compared to Microtenants that are at the bottom of the list.
-  - **External IAM IdPs**: Select the unique, system-generated identifier used by the Identity and Access Management (IAM) system for the IdP. This criteria is the external IdP attribute configured in Service Edge and is only supported for IdPs created in Authentication Service.
-  - **SAML and SCIM Attributes**: To use SAML or SCIM criteria: If you add multiple attributes or groups to the Microtenant, an OR Boolean operator is used between them by default. For example, if you selected **First Name** and **Last Name**, the Microtenant is only applied to users with the specified **First Name** OR **Last Name** for that IdP. However, you can toggle this to an AND operator by clicking on it.
-    1. Click **Select IdP** and choose the identity provider (IdP) configuration you want to include in the Microtenant. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/configuring-idp-single-sign). If you need to include multiple IdPs in the Microtenant, click **Select IdP** again.
-    2. Click **Select a SAML or SCIM criteria** to add the criteria that apply to this Microtenant: These criteria appear under **SAML and SCIM Attributes** > **<IdP Name>**, where **<IdP Name>** is the name of the IdP configuration you selected in step a. SAML and SCIM attributes for Microtenants are in limited availability. Existing users must reauthenticate or reconnect to the Zscaler cloud in order to use this feature. To learn more, contact Zscaler Support.
-      - SAML Attributes or Session Attributes
-      - SCIM User Attributes or User Attributes
-      - SCIM Group Attributes
+- **Privileged Approvals**: Enable to allow users who don't have Authentication Domain-related access the ability to access the Microtenant within a [privileged console](https://help.zscaler.com/zpa/about-privileged-consoles). Users without the Authentication Domain access only have access to Microtenants and privileged consoles assigned to them. After you enable this setting for a Microtenant, you need to [configure a privileged approval](https://help.zscaler.com/zpa/configuring-privileged-approvals) for that Microtenant to provide users without Authentication Domain access. By default, this is disabled. The Privileged Approvals drop-down menu is not visible if you are subscribed to Authentication Service and have this feature enabled for your tenant. To learn more, see [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
+- For **Authentication Method**, choose one of the following options:
+  - **Authentication Domain**: Select the available authentication domains from the drop-down menu. You can search for a specific authentication domain, click **Select All**to select all authentication domains, click **Remove All** to remove all selections, or click the **Delete** icon ([Image: Delete icon in the Zscaler Private Access Admin Portal]) next to the selected authentication domain to remove it. End users that are authenticated to Private Access with the selected authentication domains are mapped to their relevant Microtenant. Private Access maps Microtenants that are at the top of the list first compared to Microtenants that are at the bottom of the list.
+  - **External IAM IdPs**: Select the unique, system-generated identifier used by the Identity and Access Management (IAM) system for the IdP. This criteria is the external IdP attribute configured in Authentication Service and is only supported for IdPs created in Authentication Service.
+  - **SAML and SCIM Attributes**: To use SAML or SCIM criteria: If you add multiple attributes or groups to the Microtenant, an OR Boolean operator is used between them by default. For example, if you selected **First Name** and **Last Name**, the Microtenant is only applied to users with the specified **First Name** OR **Last Name** for that IdP. However, you can toggle this to an AND operator by clicking it.
+    1. Click the **Select IdP** drop-down menu and choose the identity provider (IdP) configuration you want to include in the Microtenant. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/configuring-idp-single-sign). If you need to include multiple IdPs in the Microtenant, click the **Select IdP** drop-down menu again.
+    2. Click an option to add the criteria that apply to this Microtenant: These criteria appear under **SAML and SCIM Attributes** > **<IdP Name>**, where **<IdP Name>** is the name of the IdP configuration you selected in step a. SAML and SCIM attributes for Microtenants are in limited availability. Existing users must reauthenticate or reconnect to the Zscaler cloud to use this feature. To learn more, contact Zscaler Support.
+      - Add SAML Attributes or Session Attributes
+      - Add SCIM User Attributes or User Attributes
+      - Add SCIM Group Attributes or Groups
 
 If the corresponding [IdP setting](https://help.zscaler.com/zpa/configuring-idp-single-sign#Collapse2) (i.e., **SAML Attributes for Policy**) is disabled for SAML, but the policy rule has criteria for SAML attributes, the Microtenant is evaluated differently depending on the Boolean operator between the criteria:
 
@@ -3839,9 +4078,7 @@ If the corresponding [IdP setting](https://help.zscaler.com/zpa/configuring-idp-
 - OR: Private Access skips evaluating the criteria for SCIM attributes and SCIM groups, but continues to evaluate the criteria for SCIM attributes and SAML attributes.
 - AND: Private Access does not evaluate this Microtenant. You must remove the criteria for SCIM attributes and SCIM groups for Private Access to process the Microtenant.
 
-If you selected multiple IdPs for the Microtenant, Private Access uses an OR Boolean operator between them by default. For example, you can select one IdP that includes **First Name** or **Last Name**, and another IdP that includes **Any SAML Attribute**. In this case, the Microtenant applies to a user authenticating from the first IdP if they have the specified **First Name** or **Last Name**, *or* it applies to any user authenticating from the second IdP. However, you can toggle this to an AND operator by clicking on it.
-
-See image.
+If you selected multiple IdPs for the Microtenant, Private Access uses an OR Boolean operator between them by default. For example, you can select one IdP that includes **First Name** or **Last Name**, and another IdP that includes **Any SAML Attribute**. In this case, the Microtenant applies to a user authenticating from the first IdP if they have the specified **First Name** or **Last Name**, *or* it applies to any user authenticating from the second IdP. However, you can toggle this to an AND operator by clicking it.
 
 If your [IdP configuration for SSO](https://help.zscaler.com/zpa/configuring-idp-single-sign) includes SAML attributes or SCIM attributes from multiple IdPs, Zscaler recommends that you do not use the AND Boolean operator.
 
@@ -3850,19 +4087,19 @@ See image.
 1. Click **Save**.
 2. Copy the Admin ID and Password to your clipboard. You need it for authentication.
 
-The Admin ID and Password are only available when adding a Microtenant. They are not available to access in the Zscaler Admin Console after you close the window, so store them in a secure location.
+The Admin ID and Password are only available when adding a Microtenant. They are not available to access in the Zscaler Admin Console after you close the drawer, so store them in a secure location.
 
 1. Close the drawer.
 
-[Image: Viewing the Add Microtenant drawer]
+[Image: Add Microtenant drawer]
 
-After configuring a Microtenant, there can be situations where users from one Microtenant need to access one or more application segments from another Microtenant. Applications that are present in a Microtenant can be shared with other Microtenants. If an application is not shared with any other Microtenant, it can be moved to the default tenant. To learn more, see [Sharing Defined Application Segments](https://help.zscaler.com/zpa/sharing-defined-application-segments) and [Moving Resources from a Microtenant](https://help.zscaler.com/zpa/moving-resources-microtenant).
+After configuring a Microtenant, there can be situations where users from one Microtenant need to access one or more application segments from another Microtenant. Applications that are present in a Microtenant can be shared with other Microtenants. If an application is not shared with any other Microtenant, it can be moved to the Default Microtenant. To learn more, see [Sharing Defined Application Segments](https://help.zscaler.com/zpa/sharing-defined-application-segments) and [Moving Resources from a Microtenant](https://help.zscaler.com/zpa/moving-resources-microtenant).
 
 Choose a specific SAML attribute from the drop-down menu if you want to apply the Microtenant to specific users, groups, departments, etc.:
 
 1. You can search for a specific attribute, select a listed attribute, or click the **Delete**icon to remove the individual attributes.
 2. After you make a selection, enter the SAML attribute value (i.e., the users to whom the Microtenant applies) in the text field that appears.
-3. Click **Add More** to add multiple attributes, if necessary.
+3. Click **More SAML Attributes**to add multiple attributes, if necessary.
 
 If you are subscribed to Authentication Service and have this feature enabled for your tenant, the **SAML Attributes** option is replaced with **Session Attributes**. The user attributes are populated from the Zscaler Admin Console and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
 
@@ -3870,62 +4107,25 @@ Choose a specific SCIM attribute from the drop-down menu to apply the rule actio
 
 1. You can search for a specific attribute, select a listed attribute, or click the **Delete**icon to remove the individual attributes.
 2. After you make a selection, enter the SCIM attribute value (i.e., the users to whom the rule applies) in the text field that appears.
-3. Click **Add More** to add multiple attributes, if necessary.
+3. Click **More SCIM Attributes**to add multiple attributes, if necessary.
 
 If you are subscribed to Authentication Service and have this feature enabled for your tenant, the **SCIM Attributes** option is replaced with **User Attributes**. The group attributes are populated from the Zscaler Admin Console and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
 
 Choose a specific SCIM group from the drop-down menu to apply the Microtenant to a specific group:
 
 1. You can search for a specific group, select a listed group, or click the **Delete**icon to remove the individual groups.
-2. Click **Add More** to add multiple groups, if necessary.
-
-[Image: Adding multiple IdPs for SAML Attributes when configuring a Microtenant]
+2. Click **More** **SCIM Group Attributes**to add multiple groups, if necessary.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-namespaces","lastmod":"2026-09-04T06:40Z","nid":"1538743"} -->
-## Configuring Namespaces
-
-- Source: https://help.zscaler.com/zpa/configuring-namespaces
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Tag Management > Configuring Namespaces
-- Last modified: 2026-09-04T06:40Z
-- Summary: How to create a namespace for Microsegmentation.
-
-Namespaces are the areas in which tags for Microsegmentation are created. You can create your own custom namespaces or allow machine learning (ML) and cloud namespaces to be generated from your organization's data. You can [edit](https://help.zscaler.com/zpa/editing-namespaces) or [delete](https://help.zscaler.com/zpa/deleting-namespaces) custom namespaces at any time.
-
-## Prerequisites
-
-Enable policy enforcement for your organization. To learn more, see [Enabling Microsegmentation Policy Settings](https://help.zscaler.com/zpa/enabling-microsegmentation-policy-settings).
-
-## Configuring Custom Namespaces
-
-To configure a custom namespace for a tag:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** > **Tag Management**.
-2. Click the **+** icon to add a custom namespace. See image. The **Add Namespace** drawer opens.
-3. In the **Add Namespace** drawer:
-  1. **Name**: Enter a name for the custom namespace.
-  2. **Description**: (Optional) Add information to describe the namespace. See image.
-  3. Click **Save**.
-
-Your custom namespace appears in the list.
-
-[Image: A view of the Tags page.]
-
-[Image: A view of the Add Namespace window.]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-network-connector-groups","lastmod":"2026-09-21T09:45Z","nid":"1542667"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-network-connector-groups","lastmod":"2026-12-17T12:59Z","nid":"1542667"} -->
 ## Configuring Network Connector Groups
 
 - Source: https://help.zscaler.com/zpa/configuring-network-connector-groups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Management > Network Connector Groups > Configuring Network Connector Groups
-- Last modified: 2026-09-21T09:45Z
+- Last modified: 2026-12-17T12:59Z
 - Summary: How to add and configure a new Network Connector group in the Zscaler Admin Console.
 
 [Watch a video about Network Connector Groups.](https://fast.wistia.net/embed/iframe/dt7qtvdrqj)
@@ -3935,34 +4135,39 @@ You can create Network Connector groups and configure their software updates in 
 To add a Network Connector group:
 
 1. Go to **Private Access**>**VPN (for Legacy Apps)**>**Network Connector Groups**.
-2. Click **Add**. The **Add Network Connector Group**page appears.
-3. On the **Details**tab: See image.
-  - **Name**: Enter a name for the group. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
-  - **Status**: Make sure **Enabled** is selected to activate the group upon creation.
-  - **Description**: (Optional) Enter a description for the group.
-  - **Signing Certificate**: Select the certificate that Private Access (ZPA) uses to sign certificates it issues to the Network Connector. This certificate authenticates the connector to the Private Access cloud. To learn more, see [Understanding Certificates](https://help.zscaler.com/zpa/understanding-certificates).
-  - **Network Connector Location**: Enter the physical location where the Network Connectors in this group are deployed. The map displays the location you enter and automatically populates the **Latitude**, **Longitude**, and **Location Details** fields.
-4. Click the **Update Settings** tab.
-5. On the **Update Settings** tab: See image.
-  - **Persist Local Version Profile**: Enable if the Network Connector group should maintain its current software version, even if the global version profile is updated. By default, this is disabled.
-  - **Version Profile**: Inherited from customer-level configuration. To learn more, see [Configuring a Version Profile](https://help.zscaler.com/zpa/configuring-version-profile).
-  - **Network Connector Software Update Schedule**: Schedule the software update for the group by selecting the day of the week and start time. Zscaler recommends scheduling updates during off-peak hours.
-6. Click **Save**.
+2. Click **Add**. The **Add**page appears.
+3. On the **Add**page: See image.
+  1. **Name**: Enter a name for the group. The name cannot contain special characters, except for periods (.), hyphens (-), and underscores ( _ ).
+  2. **Status**: Make sure **Enabled** is selected to activate the group upon creation.
+  3. **Description**: (Optional) Enter a description for the group.
+  4. **Enrollment Certificate**: Select the certificate that Private Access (ZPA) uses to sign certificates it issues to the Network Connector. This certificate authenticates the connector to the Private Access cloud. To learn more, see [Understanding Certificates](https://help.zscaler.com/zpa/understanding-certificates).
+  5. **Persist Local Version Profile**: Select **Override**to have the Network Connector group maintain its current software version, even if the global version profile is updated. By default, the Network Connector group inherits the version profile.
+  6. **Network Connector Location**: Enter the physical location where the Network Connectors in this group are deployed. The map displays the location you enter and automatically populates the **Latitude**, **Longitude**, and **Location Details** fields.
+  7. **Version Profile**: Inherited from customer-level configuration. To learn more, see [Configuring a Version Profile](https://help.zscaler.com/zpa/configuring-version-profile).
+  8. **Software Update Schedule**: Schedule the software update for the group by selecting the day of the week and start time. Zscaler recommends scheduling updates during off-peak hours.
+  9. **Routing Configuration**: Select an option to define how routing is handled and advertised: Choosing an enabling BGP option displays the following options:
+    - **Local Advertise**: Select to advertise to the connected LAN segments to the VPN Service Edge.
+    - **Enable BGP**: Select to establish peering sessions and updates with other BGP devices.
+    - **Enable BGP with Local Advertise**: Select to enable BGP and advertise local LAN segments.
+    - **Enable BGP with Summary Route**: Select to enable BGP and advertise on an aggregated summary route.
+    - **External Routers**: Select the external BGP routers (e.g., your physical or virtual routers) that the Network Connectors in this Network Connector group establish BGP peering sessions with.
+    - **Keepalive**: Select the frequency at which BGP keepalive messages are sent. This ensures the BGP peering session remains active, and the peer is still reachable. If messages are not received within a specified hold time, the peering session is declared down.
+    - **Enable Multi-Hop**: Select this checkbox to allow the BGP session to be established between peers that are not directly connected (i.e., there are one or more routers between them).
+    - **Interface**: Select the network interface on the Network Connector to establish the BGP peering session with the external router.
+4. Click **Save**.
 
-[Image: Adding Network Connector Group in the details tab of the page]
-
-[Image: Adding Network Connector Group in the settings tab of the page]
+[Image: Adding a network connector group]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-network-connector-provisioning-keys","lastmod":"2026-09-21T09:45Z","nid":"1542668"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-network-connector-provisioning-keys","lastmod":"2026-10-08T13:36Z","nid":"1542668"} -->
 ## Configuring Network Connector Provisioning Keys
 
 - Source: https://help.zscaler.com/zpa/configuring-network-connector-provisioning-keys
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Management > Network Connector Provisioning Keys > Configuring Network Connector Provisioning Keys
-- Last modified: 2026-09-21T09:45Z
+- Last modified: 2026-10-08T13:36Z
 - Summary: How to add and configure a new Network Connector provisioning key in the Zscaler Admin Console.
 
 You can create and manage provisioning keys for your Network Connectors in the Zscaler Admin Console. These keys are used to enroll a Network Connector and associate it with the correct group.
@@ -3986,16 +4191,14 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-network-connectors","lastmod":"2026-09-21T09:42Z","nid":"1529069"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-network-connectors","lastmod":"2026-10-29T15:26Z","nid":"1529069"} -->
 ## Configuring Network Connectors
 
 - Source: https://help.zscaler.com/zpa/configuring-network-connectors
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Management > Network Connectors > Configuring Network Connectors
-- Last modified: 2026-09-21T09:42Z
+- Last modified: 2026-10-29T15:26Z
 - Summary: How to add and configure a new Network Connector in the Zscaler Admin Console.
-
-[Watch a video about Network Connectors.](https://fast.wistia.net/embed/iframe/oshtd63t0g)
 
 You can enroll a Network Connector by associating it with an [OAuth enrollment token](https://help.zscaler.com/zpa/understanding-oauth-enrollment). To use an OAuth enrollment token, you must first get the token from the Network Connector's virtual serial console before you begin. To learn more, see the [deployment guides for supported platforms](https://help.zscaler.com/zpa/network-connector-software-platform). For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
 
@@ -4014,51 +4217,51 @@ To add a Network Connector:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-network-segments","lastmod":"2026-09-21T09:39Z","nid":"1529079"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-network-segments","lastmod":"2026-11-10T11:49Z","nid":"1529079"} -->
 ## Configuring Network Segments
 
 - Source: https://help.zscaler.com/zpa/configuring-network-segments
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Configuration > Configuring Network Segments
-- Last modified: 2026-09-21T09:39Z
+- Last modified: 2026-11-10T11:49Z
 - Summary: How to configure and manage Network segments on the Network Segments page.
 
 You can create [Network segments](https://help.zscaler.com/zpa/about-network-segments) in the Zscaler Admin Console. For a complete list of ranges and limits, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
 
 To add a new Network segment:
 
-1. Go to **Private Access** >**VPN (for Legacy Apps)**>**Network Segments**.
+1. Go to**Private Access**>**VPN (for Legacy Apps)**>**Network Segments**.
 2. Click **Add**.
 
-The**Add** **Network Segment**drawer appears.
+The**Add** **Network Segment**drawer opens.
 
 1. In the **Add Network Segment** drawer: See image.
-  - **Name**: Enter a name for the Network segment.
-  - **Description**: (Optional) Enter a description for the Network segment.
-  - **Users Access Applications By**: Select one of the following options:
-    - **IP Address**: Select to associate an IP address or IP subnet with this Network segment.
-    - **FQDN**: Select to associate an FQDN with this Network segment.
-      - **FQDN**: Enter the FQDN to associate with this Network segment.
+  1. **Name**: Enter a name for the Network segment.
+  2. **Description**: (Optional) Enter a description for the Network segment.
+  3. **Users Access Application By**: Select one of the following options:
+    - **IP Address**: Select to associate an IP address or IP subnet with the Network segment.
+    - **FQDN**: Select to associate an FQDN with the Network segment.
+      - **FQDN**: Enter the FQDN to associate with the Network segment. To include all subdomains of a specific domain, use a wildcard character *****.
       - **Primary DNS Server**: Enter the primary DNS server that is used to resolve the configured FQDN.
       - **Secondary DNS Server**: (Optional) Enter the secondary DNS server that is used to resolve the configured FQDN. Matching DNS requests destined for the default adapter's secondary DNS server are routed by Zscaler Client Connector to the Network segment's configured secondary DNS server. See image.
-  - **LAN IP Address/Subnet**: Enter the IP address or IP subnet that you want to associate with this Network segment. You can enter multiple IP addresses or IP subnets in a Network segment.
-  - **Network Connector Group**: Select the Network Connector group you want to assign the Network segment to.
+  4. **LAN IP Address/Subnet**: Enter the IP address or IP subnet that you want to associate with the Network segment. You can enter multiple IP addresses or IP.
+  5. **Network Connector Group**: Select the Network Connector group you want to assign the Network segment to.
 2. Click **Save**.
 
-[Image: Adding a Network segment]
+[Image: Create a Network segment on the Network Segment page]
 
-[Image: Matching DNS info when adding a Network segment]
+[Image: Example of a primary and secondary DNS server]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-notifications","lastmod":"2026-10-02T13:21Z","nid":"1485441"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-notifications","lastmod":"2026-11-27T06:06Z","nid":"1485441"} -->
 ## Configuring Notifications
 
 - Source: https://help.zscaler.com/zpa/configuring-notifications
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Notification Management > Configuring Notifications
-- Last modified: 2026-10-02T13:21Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to add and configure a new notification within the Zscaler Admin Console.
 
 You can create notifications in the Zscaler Admin Console.
@@ -4067,7 +4270,7 @@ You can create notifications in the Zscaler Admin Console.
 
 To add a new notification:
 
-1. Go to **Administration**>**Alerts**> **Private Access**. The **Notifications** page appears.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Alerts**> **Private Access**. The **Notifications** page appears.
 2. Click **Add**.
 
 The **Add Notification**page appears.
@@ -4082,7 +4285,7 @@ The **Add Notification**page appears.
 On the **General Information**tab:
 
 1. **Name**: Enter the name of the notification.
-2. **Status**: Select the status of the notification (i.e., **Enabled** or **Disabled**). By default, the status is set to **Enabled**.
+2. **Status**: The status of the notification (i.e., **Enabled** or **Disabled**). By default, the status is set to **Enabled**.
 3. **Component**: Select a software component from the drop-down menu. The following software components are available: If you are within a [Microtenant](https://help.zscaler.com/zpa/about-microtenants), you can only create notifications for App Connectors, Private Service Edges for Private Access (ZPA), or Private Cloud Controllers. After a component is selected, additional drop-down menus appear for **Categories**, **Priorities**, and selection of the components. [Image: Additional notification options for components] Select a component from the drop-down menu. You can search for a specific component or select an individual component in the drop-down menu. Click the selected component to remove it. A drop-down menu for component selection is not available for **Backup and Restore**, **Federation**, and **Zscaler Client Connector**.
   - **App Connectors**: To learn more, see [About App Connectors](https://help.zscaler.com/zpa/about-connectors).
   - **Backup and Restore**: To learn more, see [About Backup and Restore](https://help.zscaler.com/zpa/about-backup-and-restore).
@@ -4091,6 +4294,7 @@ On the **General Information**tab:
   - **Network Connectors**: To learn more, see [About Network Connectors](https://help.zscaler.com/zpa/about-network-connectors).
   - **Private Cloud Controller**: To learn more, see [About Private Cloud Controllers](https://help.zscaler.com/zpa/about-private-cloud-controllers).
   - **Private Service Edges**: To learn more, see [About Private Service Edges](https://help.zscaler.com/zpa/about-zpa-private-service-edges).
+  - **VPN (for Legacy Apps)**: To learn more, see [About VPN Service Edges](https://help.zscaler.com/zpa/about-vpn-service-edges).
   - **Zscaler Client Connector**: To learn more, see [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector)
 
 1. **Categories**: Select a category from the drop-down menu. You can select an individual category, click **Select All**to select all categories displayed in the drop-down menu, or click **Remove All** to remove all selections. All categories are selected by default. The following categories are available:
@@ -4102,6 +4306,7 @@ On the **General Information**tab:
   - **Partner Federation Configuration**: Indicates events related to partner federation configurations.
   - **System Resource**: Indicates notifications regarding the component system resources.
   - **Usage Metrics**: Indicates notifications regarding the component usage metrics.
+  - **VPN (for Legacy Apps)**: Indicates notifications regarding the Border Gateway Protocol (BGP) network routes and peers.
 2. **Priorities**: Select the priority of the notification (i.e., **Low**, **Medium**, or **High**). You can select an individual priority, click **Select All**to select all priorities displayed in the drop-down menu, or click **Remove All**to remove all selections. All priorities are selected by default.
 3. Click **Next**.
 
@@ -4128,16 +4333,21 @@ The following table provides a list of events, as well as the category and compo
 | Backup Completed | Backup Configuration | Backup and Restore | An event indicating when the backup is completed. To learn more, see [About Backup and Restore](https://help.zscaler.com/zpa/about-backup-and-restore) and [Restoring Policies and Configurations from a Backup](https://help.zscaler.com/zpa/restoring-policies-and-configurations-backup). |
 | Backup Failed | Backup Configuration | Backup and Restore | An event indicating when the backup has failed. To learn more, see [About Backup and Restore](https://help.zscaler.com/zpa/about-backup-and-restore) and [Restoring Policies and Configurations from a Backup](https://help.zscaler.com/zpa/restoring-policies-and-configurations-backup). |
 | Bandwidth Utilization Exceeded Limit | Usage Metrics | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges | An event indicating when the component's bandwidth utilization has exceeded the limit. The Bandwidth Utilization Exceeded Limit value must be an integer greater than or equal to 250 Mbps. The default value is set to 250. |
+| BGP Established Peers Count Dropped | Connectivity and Upgrade | VPN (for Legacy Apps) | An event indicating the number of BGP peers that have dropped from the Established state. |
+| BGP Network Routes Peers Count Dropped | Connectivity and Upgrade | VPN (for Legacy Apps) | An event indicating the number of network sessions with BGP peers that have dropped or had routes withdrawn. |
+| BGP Peer Disconnected | Connectivity and Upgrade | VPN (for Legacy Apps) | An event indicating that the session between BGP peers ended. |
+| BGP Peer Extended Downtime | Connectivity and Upgrade | VPN (for Legacy Apps) | An event indicating that a BGP session has been down for an extended period of time. |
+| BGP Peer Flapping | Connectivity and Upgrade | VPN (for Legacy Apps) | An event indicating that a BGP peer session is unstable and repeatedly goes down and comes back up. |
 | Control Connection Disconnected | Connectivity and Upgrade | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges | An event indicating when the control connection for a component disconnects. |
-| CPU Exceeded Limit | Usage Metrics | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges | An event indicating when the component's CPU utilization has exceeded the limit. The CPU Exceeded Limit value must be an integer between 75% and 99%. The default value is set to 75. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#cpu) and [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance). |
+| CPU Exceeded Limit | Usage Metrics | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges, VPN Service Edges | An event indicating when the component's CPU utilization has exceeded the limit. The CPU Exceeded Limit value must be an integer between 75% and 99%. The default value is set to 75. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#cpu) and [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance). |
 | CPU Starvation | System Resource | App Connectors, Private Cloud Controllers, Private Service Edges | An event indicating when the component's CPU is missing resources needed for operations. |
-| Disk Space Exceeded Limit | Usage Metrics | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges | An event indicating when the component's available disk space is less than the indicated threshold. The Disk Space Exceeded Limit value must be an integer between 0 and 2048 MB. The default value is set to 2048. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#diskspace) and [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance). |
+| Disk Space Exceeded Limit | Usage Metrics | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges, VPN Service Edges | An event indicating when the component's available disk space is less than the indicated threshold. The Disk Space Exceeded Limit value must be an integer between 0 and 2048 MB. The default value is set to 2048. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#diskspace) and [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance). |
 | Enrollment Certificate Expired | Enrollment | App Connectors, Network Connectors, Private Service Edges | An event indicating when an enrollment certificate has expired for the selected component. To learn more, see [About Enrollment (CA) Certificates](https://help.zscaler.com/zpa/about-enrollment-ca-certificates). |
 | Enrollment Completed | Enrollment | App Connectors, Network Connectors,Private Cloud Controllers, Private Service Edges, Cloud Connectors | An event indicating when the enrollment of the component is completed. |
 | Enrollment Failed | Enrollment | App Connectors, Network Connectors, Private Service Edges | An event indicating when the enrollment for the selected component has failed. |
 | Federated Access Policy Updated | Federated Policy Configuration | Federation | An event indicating when the configuration of the access policy for federated applications is created, updated, or deleted. |
 | Federated Application Updated | Federated Application Configuration | Federation | An event indicating when the configuration of the federated application is created, updated, or deleted. |
-| File Descriptors Exhausted | Usage Metrics | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges | An event indicating when the component's file descriptors are exhausted. The File Descriptors Exhausted value must be an integer between 75% and 99%. The default value is set to 75. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#filedscrpt) and [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance). |
+| File Descriptors Exhausted | Usage Metrics | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges, VPN Service Edges | An event indicating when the component's file descriptors are exhausted. The File Descriptors Exhausted value must be an integer between 75% and 99%. The default value is set to 75. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#filedscrpt) and [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance). |
 | Invalid System Listen IP Configuration | System Resource | Private Cloud Controllers, Private Service Edges | An event indicating when the listen IP address configuration for a Private Service Edge or Private Cloud Controller is invalid. |
 | Last Component Disconnected | Connectivity and Upgrade | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges | An event indicating that all components in a group are disconnected. |
 | Outdated Component Manager Version | Connectivity and Upgrade | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges | An event indicating the Manager software version is outdated for the selected components. |
@@ -4146,8 +4356,8 @@ The following table provides a list of events, as well as the category and compo
 | Restore Completed | Backup Configuration | Backup and Restore | An event indicating when the restore is completed. To learn more, see [About Backup and Restore](https://help.zscaler.com/zpa/about-backup-and-restore) and [Restoring Policies and Configurations from a Backup](https://help.zscaler.com/zpa/restoring-policies-and-configurations-backup). |
 | Restore Failed | Backup Configuration | Backup and Restore | An event indicating when the restore has failed. To learn more, see [About Backup and Restore](https://help.zscaler.com/zpa/about-backup-and-restore) and [Restoring Policies and Configurations from a Backup](https://help.zscaler.com/zpa/restoring-policies-and-configurations-backup). |
 | SCIM Users Successfully Deleted | Enrollment | Zscaler Client Connector | An event indicating when SCIM users are deleted successfully. |
-| Source Port Consumption Exhausted | Usage Metrics | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges | An event indicating when the component's source TCP or UDP ports are exhausted. The exhausted values must be an integer between 75% and 99%. The default value is set to 75. |
-| System Memory Exceeded Limit | Usage Metrics | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges | An event indicating when the component's system memory has exceeded the limit. The System Memory Exceeded Limit value must be an integer between 75% and 99%. The default value is set to 75. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#memory) and [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance). |
+| Source Port Consumption Exhausted | Usage Metrics | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges, VPN Service Edges | An event indicating when the component's source TCP or UDP ports are exhausted. The exhausted values must be an integer between 75% and 99%. The default value is set to 75. |
+| System Memory Exceeded Limit | Usage Metrics | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges, VPN Service Edges | An event indicating when the component's system memory has exceeded the limit. The System Memory Exceeded Limit value must be an integer between 75% and 99%. The default value is set to 75. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#memory) and [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance). |
 | Upgrade Complete | Connectivity and Upgrade | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges | An event indicating when an upgrade is complete for the selected components. |
 | Upgrade Failed | Connectivity and Upgrade | App Connectors, Network Connectors, Private Cloud Controllers, Private Service Edges | An event indicating when an upgrade fails for the selected components. |
 
@@ -4208,13 +4418,13 @@ To copy a notification:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-portals-policies","lastmod":"2026-09-23T10:48Z","nid":"1508951"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-portals-policies","lastmod":"2026-10-20T21:06Z","nid":"1508951"} -->
 ## Configuring Portals Policies
 
 - Source: https://help.zscaler.com/zpa/configuring-portals-policies
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Policies > Privileged Remote Access Policy > Configuring Portals Policies
-- Last modified: 2026-09-23T10:48Z
+- Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Remote Access Policy > Configuring Portals Policies
+- Last modified: 2026-10-20T21:06Z
 - Summary: How to configure a portal policy rule within the Zscaler Admin Console.
 
 After you have created a privileged portal and the privileged console that this policy rule applies to, you need to create a portals policy. If you are creating a portal policy for the File Transfer System, you have to set up the parameters for the Internet & SaaS (ZIA) Sandbox integration prior to creating a portals policy. The privileged portal that you choose to assign a portals policy rule can be set to delete an uploaded file, upload an inspected file, upload an inspected sandbox, access an uninspected file on the [Privileged Remote Access (PRA) File Transfer System pages](https://help.zscaler.com/zpa/about-pra-file-system), and request and review approvals on the [My Approvals pages](https://help.zscaler.com/zpa/about-my-approvals).
@@ -4224,12 +4434,12 @@ To learn more about PRA, see [Understanding Privileged Remote Access](https://he
 To configure a portals policy rule:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Privileged Remote Access**>**Portals Policy**.
-2. Click **Add**.
+2. Click **Add Rule**.
 
-The **Add Portals Policy** window appears.
+The **Add Rule** page appears.
 
-1. In the **Add Portals Policy** window:
-  - **Name**: Enter a portals policy name. The name cannot contain special characters, except for periods (.), hyphens (-), and underscores ( _ ).
+1. In the **Add Rule** page:
+  - **Rule Name**: Enter a portals policy name. The name cannot contain special characters, except for periods (.), hyphens (-), and underscores ( _ ).
   - **Description**: (Optional) Enter a description.
   - For **Portal Configuration**:
     - **Delete Files**: Enable to allow deletion of files. By default, this field is disabled.
@@ -4241,10 +4451,10 @@ The **Add Portals Policy** window appears.
 
 - Country Codes
 - External IAM IdP
-- Privileged Portals
+- Privileged Portal
 - SAML and SCIM Attributes (or Session and User Attributes)
 
-1. Click **Save**.
+1. Click **Add Rule**.
 
 [Image: Add Rule window]
 
@@ -4325,13 +4535,13 @@ Choose a specific SCIM group from the drop-down menu to apply the rule action to
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-private-cloud-controllers","lastmod":"2026-09-17T10:17Z","nid":"1507131"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-private-cloud-controllers","lastmod":"2026-10-13T11:53Z","nid":"1507131"} -->
 ## Configuring Private Cloud Controllers
 
 - Source: https://help.zscaler.com/zpa/configuring-private-cloud-controllers
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Private Cloud Controllers > Configuring Private Cloud Controllers
-- Last modified: 2026-09-17T10:17Z
+- Last modified: 2026-10-13T11:53Z
 - Summary: How to add and configure a new Private Cloud Controller in the Zscaler Admin Console.
 
 Within the Zscaler Admin Console, you can create Private Cloud Controllers, Private Cloud Controller groups, and provisioning keys. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
@@ -4432,13 +4642,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-private-clouds","lastmod":"2026-09-17T10:14Z","nid":"1507146"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-private-clouds","lastmod":"2026-10-13T11:43Z","nid":"1507146"} -->
 ## Configuring Private Clouds
 
 - Source: https://help.zscaler.com/zpa/configuring-private-clouds
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Private Clouds > Configuring Private Clouds
-- Last modified: 2026-09-17T10:14Z
+- Last modified: 2026-10-13T11:43Z
 - Summary: How to configure Private Clouds in the Zscaler Admin Console
 
 To configure Private Clouds:
@@ -4472,14 +4682,16 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-private-link-domains","lastmod":"2026-09-22T07:38Z","nid":"1539671"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-private-link-domains","lastmod":"2026-10-09T15:44Z","nid":"1539671"} -->
 ## Configuring Private Link Domains
 
 - Source: https://help.zscaler.com/zpa/configuring-private-link-domains
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Application Segments > Configuring Private Link Domains
-- Last modified: 2026-09-22T07:38Z
+- Last modified: 2026-10-09T15:44Z
 - Summary: How to configure private link domains in Private Access to correctly forward DNS queries and match application segments.
+
+This feature is in limited availability. To learn more or to enable this feature, contact Zscaler Support.
 
 Configuring private link domains enables Private Access (ZPA) to identify and route traffic to applications hosted behind a private link (e.g., Azure Private Link). When enabled, Private Access evaluates CNAME records returned during DNS resolution to determine whether the destination is associated with a configured private link domain.
 
@@ -4536,44 +4748,110 @@ For example, enter the regular expression `*.database.windows.net` to match Azur
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-privileged-approvals","lastmod":"2026-06-22T14:06Z","nid":"1485231"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-private-service-edge-groups","lastmod":"2026-12-17T08:22Z","nid":"1484496"} -->
+## Configuring Private Service Edge Groups
+
+- Source: https://help.zscaler.com/zpa/configuring-private-service-edge-groups
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Groups > Configuring Private Service Edge Groups
+- Last modified: 2026-12-17T08:22Z
+- Summary: How to add a Private Service Edge for Private Access (ZPA) to an existing Private Service Edge group within the Zscaler Admin Console.
+
+To learn how settings on this page impact Private Service Edge redirection, see [Understanding Private Service Edge Redirection Criteria](https://help.zscaler.com/zpa/understanding-private-service-edge-redirection-criteria).
+
+To create a Private Service Edge group:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access**>**Private Infrastructure**>**Private Service Edge Groups**.
+2. Click **Add**. The **Add**page appears.
+3. On the **Add** page: See image.
+  1. **Name**: Enter a name for the group. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
+  2. **Status**: Make sure **Enabled** is selected to activate the group upon creation.
+  3. **Description**: (Optional) Enter a description of the group.
+  4. **Enrollment Certificate**: Select a certificate to authenticate Private Service Edges during the enrollment process.
+  5. **Private Cloud for Business Continuity**: Select a Private Cloud to associate with the Private Service Edge group for Business Continuity. In the event that the Private Access cloud isn't available, the associated Private Cloud provides limited support. To learn more, see [Understanding Business Continuity](https://help.zscaler.com/zpa/understanding-business-continuity) and [About Private Clouds](https://help.zscaler.com/zpa/about-private-clouds).
+  6. **Accessible Outside of Trusted Networks**: Enable to accept connections from users outside of the Zscaler Client Connector [trusted networks](https://help.zscaler.com/zscaler-client-connector/about-trusted-networks) configured for your organization. It is important to ensure that the Private Service Edge is reachable over a public IP address if you need remote users to be able to connect to it. By default, **Disabled** is selected. If the Private Service Edge has a public IP address or a published IP address set to a public IP address of a SNAT (i.e., firewall), you do not need to enable this setting. The Private Service Edge is already accessible outside of the trusted networks. If the Private Service Edge does not have either of those, select **Enabled** for this setting. You must also specify a published domain for the Private Service Edge. For more information, see [Editing a Deployed Private Service Edge](https://help.zscaler.com/zpa/editing-deployed-service-edge). When you disable **Accessible Outside of Trusted Networks** without a trusted network, the IP address of the Private Service Edge is returned to the client for both on-premises and roaming users that are located closest to the Private Service Edge. To mitigate connectivity issues for remote users who want to connect to this Private Service Edge, ensure that it's reachable over a public IP address.
+  7. **Client Connector Trusted Networks**: Select one or more [trusted networks](https://help.zscaler.com/zscaler-client-connector/about-trusted-networks) that are mapped to the Private Service Edge group. This is used to prioritize Private Service Edges when users connect from those trusted networks.
+  8. **Disaster Recovery**: Enable to designate the Private Service Edge group for disaster recovery. Private Service Edge groups that are designated for disaster recovery bypass the Private Access cloud to ensure Business Continuity in the event of a disaster scenario. The Private Service Edge group designated for disaster recovery must be associated with a server group that serves an application segment designated for disaster recovery. By default, **Disabled** is selected. To learn more, see [Understanding Disaster Recovery](https://help.zscaler.com/zpa/understanding-disaster-recovery) and [About Disaster Recovery Private Service Edge Groups](https://help.zscaler.com/zpa/about-disaster-recovery-private-service-edge-groups). Disaster Recovery mode is triggered when you upload the DNS TXT records to the DNS server for the disaster recovery domain name. To learn more, see [Creating DNS TXT Records](https://help.zscaler.com/zpa/creating-dns-txt-records).
+  9. **Exclusive to Business Continuity/DR**: Enable to designate the Private Service Edge for Business Continuity and disaster recovery. By default, **Disabled** is selected.
+  10. **Alternative Cloud Domain**: Select an Alternative Cloud Domain to override the default cloud domain for the Private Service Edge group.
+  11. **Persist Local Version Profile**: Select **Override** to have the Private Service Edge group maintain its current software version, even if the global version profile is updated. By default, the Private Service Edge group inherits the version profile.
+  12. **Version Profile**: Displays the version profile applied to the Private Service Edge.
+  13. **Software Update Schedule**: Schedule the periodic software update for the Private Service Edge group by selecting the day of the week and start time.
+  14. **Private Service Edge Location**: Enter the physical location where the Private Service Edges in this group are deployed. The map displays the location you enter and automatically populates the **Latitude**, **Longitude**, **Country Code**, and **Location Details** fields.
+  15. **Public Service Edge Proximity Override**: Enable to allow Private Service Edge groups within the specified distance to be prioritized over a closer Public Service Edge for Private Access. By default, **Disabled** is selected.
+4. Click **Save**.
+
+[Image: Adding a Private Service Edge Group]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-private-service-edge-settings","lastmod":"2026-12-15T10:07Z","nid":"1548109"} -->
+## Configuring Private Service Edge Settings
+
+- Source: https://help.zscaler.com/zpa/configuring-private-service-edge-settings
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge > Configuring Private Service Edge Settings
+- Last modified: 2026-12-15T10:07Z
+- Summary: How to configure Private Service Edge settings.
+
+Private Service Edge settings allow you to enable Auto Delete for Private Service Edges with a disconnected status.
+
+To configure your Private Service Edge settings:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to**Private Access**>**Private Infrastructure**>**Private Service Edges**.
+2. Click **Settings**. See image. The **Private Service Edge Settings** drawer opens.
+3. In the **Private Service Edge Settings** drawer: See image.
+  1. Enable **Auto Delete** to set disconnected Private Service Edges to be deleted after a set amount of time. **Auto Delete** is disabledby default.
+  2. From the drop-down menu that appears, select the number of days for disconnected Private Service Edges to be deleted.
+  3. (Optional) To delete disabled Private Service Edges at the same time, select the **Include disabled Private Service Edges**checkbox.
+4. Click **Save**.
+
+[Image: The Private Service Edges page]
+
+[Image: The Private Service Edge Settings drawer on the Private Service Edges page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-privileged-approvals","lastmod":"2026-12-07T09:01Z","nid":"1485231"} -->
 ## Configuring Privileged Approvals
 
 - Source: https://help.zscaler.com/zpa/configuring-privileged-approvals
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Approvals > Configuring Privileged Approvals
-- Last modified: 2026-06-22T14:06Z
+- Last modified: 2026-12-07T09:01Z
 - Summary: How to configure privileged approvals within the Zscaler Admin Console.
 
-After you have created a [privileged portal](https://help.zscaler.com/zpa/about-privileged-portals)and a [privileged console](https://help.zscaler.com/zpa/about-privileged-consoles), you can create a [privileged approval](https://help.zscaler.com/zpa/about-privileged-approvals). For a complete list of ranges and limits, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
+After you have created a [privileged portal](https://help.zscaler.com/zpa/about-privileged-portals) and a [privileged console](https://help.zscaler.com/zpa/about-privileged-consoles), you can create a [privileged approval](https://help.zscaler.com/zpa/about-privileged-approvals). For a complete list of ranges and limits, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
 
-Prior to creating a privileged approval, it is recommended that you create an [access policy](https://help.zscaler.com/zpa/about-access-policy) with the rule action Conditional Access selected and theAllow for Privileged Approval checkbox selected.If you create a privileged approval before setting an access policy, the privileged approval and its related application segments cannot take effect until the access policy is created with the related application segments.
+Prior to creating a privileged approval, it is required that you create an [access policy](https://help.zscaler.com/zpa/about-access-policy) with both the rule action Conditional Access selected and theAllow for Privileged Approval checkbox selected.If you create a privileged approval before setting an access policy, the privileged approval and its related application segments cannot take effect until the access policy is created with the related application segments.
+
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
+If you are a third-party user or contractor using a [Microtenant](https://help.zscaler.com/zpa/about-microtenants) with Privileged Approvals disabled, you cannot add a privileged approval.
 
 To add a privileged approval:
 
-1. Go to **Policies**>**Access Control**>**Clientless**>**Privileged Approvals**.
+1. Go to **Zero Trust Browser**>**Privileged Remote Access**>**Privileged Approvals.**
 2. Click**Add**.
 
-The **Add Approval** window appears.
+The **Add Approval** drawer opens.
 
-1. In the**Add Approval** window, configure the following information:
+1. In the**Add Approval** drawer, configure the following information:
 
 - General Information
 - Time Bound Access
 
-See image.
-
 1. Click **Save**.
-
-If you are a third-party user or contractor using a [Microtenant](https://help.zscaler.com/zpa/about-microtenants) with Privileged Approvals disabled, you cannot add a privileged approval.
 
 ## User Validations
 
-When Emergency Access isn't configured,Private Access doesn't validate that users exist before a privileged approval is created. You need to manage those users within your IdP.
+When Emergency Access isn't configured, Private Access doesn't validate that users exist before a privileged approval is created. You need to manage those users within your IdP.
 
 When [Emergency Access](https://help.zscaler.com/zpa/configuring-emergency-access) is configured, Private Access only validates users that are from arbitrary authentication domains. If the user does not exist in the IdP enabled for Emergency Access, Private Access offers to create the user when creating the privileged approval, and you can manage the user on the [Emergency Access Users](https://help.zscaler.com/zpa/about-emergency-access-users) page.
 
-If Emergency Access is enabled, a window appears to designate the new user as an Emergency Access user.
+If Emergency Access is enabled, a window appears to designate the privileged approval user as an Emergency Access user.
 
 See image.
 
@@ -4586,82 +4864,62 @@ The Add Emergency Access User window only appears if:
 
 To add an Emergency Access user:
 
-1. In the **Add Emergency Access User** window, click **OK** and fill out the following fields:
+1. In the **Add Emergency Access User** window, click **OK** and enter the following information: See image.
+  1. **Email Address**: The email address of the privileged approval user.
+  2. **First Name**: The first name of the privileged approval user.
+  3. **Last Name**: The last name of the privileged approval user.
+2. Click **OK**, and the user is added to the [Emergency Access Users](https://help.zscaler.com/zpa/about-emergency-access-users) page.
 
-- **Email Address**: The email address of the privileged approval user.
-- **First Name**: The first name of the privileged approval user.
-- **Last Name**: The last name of the privileged approval user.
-
-1. Click **OK**, and the user is added to the [Emergency Access Users](https://help.zscaler.com/zpa/about-emergency-access-users) page.
-
-See image.
-
-- **User Email**: Enter the user's email address that you are assigning the privileged approval to.
-
-The user email should match the tenant's identity provider (IdP), specifically the NameID attribute in the SAML Assertion.
+- **User Email**: Enter the user's email address that you are assigning the privileged approval to. The user email should match the tenant's identity provider (IdP), specifically the NameID attribute in the SAML Assertion.
+- **Application Segments**: Select the application segments you want to include in the privileged approval. You can search for a specific application segment, click **Select All** to apply the application segments listed, click the **Delete** icon to remove it from the list, or click **Remove All** to remove all selections. There is no limit to the number you can select.
 
 See image.
 
-- **Application Segments**: Select the application segments you want to include in the privileged approval. You can search for a specific application segment, click **Select All Displayed** to apply the application segments listed, or click **Clear All** to remove all selections. There is no limit to the number you can select. Click the **Delete** icon next to a selected application segment to remove it from the list.
+1. Click the **Time Window** drop-down menu, then click **Select a Time Range**.
+2. Click a date on the calendar to select the start date, then click another date to select the end date. The selected date range appears under the calendar. Use the arrows to display future months. See image.
+3. (Optional) Select **Enable Working Hours** to specify what hours and days of the week the time window will be active. The default is 9:00 start time and 17:00 end time for a 24-hour window. See image.
 
-See image.
+[Image: Entering a user email and selecting application segments]
 
-**Time Window**:
+[Image: Selecting dates for a privileged approval]
 
-1. Click the **Select a Time Range** drop-down menu to display the calendar.
-2. Select the start date by clicking a day on the calendar under **Start Date**. You can use the arrows next to the month and year of the calendar to select a different month.
-3. Enter a start time above the calendar under **Start Date**.
-4. Select the end date by clicking a day on the calendar under **End Date**. You can use the arrows next to the month and year of the calendar to select a different month.
-5. Enter an end time above the calendar under**End Date**.
+[Image: Selecting hours for the time window]
 
-See image.
+[Image: Add Emergency Access User window]
 
-1. (Optional) Select the **Enable Working Hours** checkbox to specify what hours and days of the week the time window is going to be active. The default is 9:00 start time and 17:00 end time for a 24-hour window.
-
-See image.
-
-[Image: General Information section in the Add Approval window within the Zscaler Admin Console]
-
-[Image: Select application segments in the Add Approval window]
-
-[Image: Setting the date and time parameters for a privileged approval in the Time Bound Access window]
-
-[Image: Set the working day and time parameters when you select Enable Working Hours]
-
-[Image: Configuring a privileged approval in the Add Approval window]
-
-[Image: Add Emergency Access User prompt window]
-
-[Image: Adding user information in the Add Emergency Access User window]
+[Image: Entering user information for Emergency Access]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-privileged-consoles","lastmod":"2026-06-11T15:39Z","nid":"1485121"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-privileged-consoles","lastmod":"2026-10-28T11:04Z","nid":"1485121"} -->
 ## Configuring Privileged Consoles
 
 - Source: https://help.zscaler.com/zpa/configuring-privileged-consoles
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Consoles > Configuring Privileged Consoles
-- Last modified: 2026-06-11T15:39Z
+- Last modified: 2026-10-28T11:04Z
 - Summary: How to configure privileged consoles within the Zscaler Admin Console.
 
 After you have added an application segment with Privileged Remote Access (PRA), you can go to the Privileged Consoles page. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
 
 When configuring a privileged portal within the Default Microtenant, you can link a maximum number of privileged consoles to the privileged portal. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
 
+To learn more about PRA, see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
 To add a privileged console:
 
-1. Go to **Policies**>**Access Control**> **Clientless**>**Privileged Consoles**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Privileged Remote Access**>**Privileged Consoles.**
 2. Click **Add**. The **Add Console** window appears.
 3. In the **Add Console** window:
-  - 1. Console Type
-  - 2. Consoles
-  - 3. Review
+  - Console Type
+  - Consoles
+  - Review
+4. Click **Save**.
 
 1. On the **Console Type** tab, configure the following privileged console information:
   - **Privileged Remote Access Portal**: Select an existing portal(s) from the drop-down menu. You can select both the Default [Microtenant](https://help.zscaler.com/zpa/about-microtenants) portal and the Microtenant portals that are assigned to the Microtenants. The portals that are assigned to the Microtenants are assigned by the Default Microtenant.
-  - **Privileged Remote Access Applications**: Select an application(s) from the drop-down menu. If you are using an application that is inherited from the Default Microtenant, Zscaler recommends that you check with the Default Microtenant admin to confirm if a privileged approval is required.
+  - **Privileged Remote Access Applications**: Select an application(s) from the drop-down menu. You can select applications from the Default Microtenant or from a shared Microtenant. When a privileged console created in a Microtenant uses an application segment inherited from the Default Microtenant, check with the Default Microtenant admin to confirm whether a privileged approval is required. For information on policy evaluation order, see [Understanding Policies](https://help.zscaler.com/zpa/understanding-policies#policy-evaluation-order).
 2. Click **Next**.
 
 See image.
@@ -4685,7 +4943,7 @@ SSH-enabled privileged consoles support modern elliptic-curve host algorithms (i
 
 See image.
 
-On the **Review** tab, review the console's configuration, then click **Save**.
+On the **Review** tab, review the console's configuration.
 
 See image.
 
@@ -4698,18 +4956,18 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-privileged-credential-pools","lastmod":"2026-09-18T07:06Z","nid":"1520516"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-privileged-credential-pools","lastmod":"2026-10-23T08:35Z","nid":"1520516"} -->
 ## Configuring Privileged Credential Pools
 
 - Source: https://help.zscaler.com/zpa/configuring-privileged-credential-pools
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Credentials > Configuring Privileged Credential Pools
-- Last modified: 2026-09-18T07:06Z
+- Last modified: 2026-10-23T08:35Z
 - Summary: How to configure privileged credential pools in the Zscaler Admin Console.
 
 To add a privileged credential pool:
 
-1. Go to **Policies** > **Access Control** > **Clientless > Credential Pools**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Credentials Management**> **Credential Pools.**
 2. Click **Add**.
 
 The **Add Credential Pool** drawer opens.
@@ -4726,23 +4984,25 @@ See image.
 
 1. Click **Save**.
 
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
 [Image: Adding a new privileged credential pool on the Credential Pools page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-privileged-credentials","lastmod":"2026-09-18T07:06Z","nid":"1485561"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-privileged-credentials","lastmod":"2026-10-23T08:24Z","nid":"1485561"} -->
 ## Configuring Privileged Credentials
 
 - Source: https://help.zscaler.com/zpa/configuring-privileged-credentials
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Credentials > Configuring Privileged Credentials
-- Last modified: 2026-09-18T07:06Z
+- Last modified: 2026-10-23T08:24Z
 - Summary: How to configure privileged credentials in the Zscaler Admin Console.
 
 To add a privileged credential:
 
-1. Go to **Policies** >**Access Control** >**Clientless**>**Privileged Credentials**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Credentials Management**>**Privileged Credentials.**
 2. Click **Add**.
 
 The **Add Credentials** drawer opens.
@@ -4770,18 +5030,20 @@ See image.
 
 1. Click **Save**.
 
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
 [Image: Adding a new privileged credential on the Privileged Credentials page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-privileged-credentials-policies","lastmod":"2026-09-23T10:48Z","nid":"1485576"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-privileged-credentials-policies","lastmod":"2026-10-07T21:06Z","nid":"1485576"} -->
 ## Configuring Privileged Credentials Policies
 
 - Source: https://help.zscaler.com/zpa/configuring-privileged-credentials-policies
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Policies > Privileged Remote Access Policy > Configuring Privileged Credentials Policies
-- Last modified: 2026-09-23T10:48Z
+- Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Remote Access Policy > Configuring Privileged Credentials Policies
+- Last modified: 2026-10-07T21:06Z
 - Summary: How to configure a privileged credentials policy rule within the Zscaler Admin Console.
 
 After you create a [privileged console](https://help.zscaler.com/zpa/about-privileged-consoles) and a [privileged credential](https://help.zscaler.com/zpa/about-privileged-credentials) or a [privileged credential pool](https://help.zscaler.com/zpa/about-privileged-credential-pools) that this policy rule applies to, you need to create a [privileged credentials policy](https://help.zscaler.com/zpa/about-privileged-credentials-policy).
@@ -4885,25 +5147,27 @@ Choose a specific SCIM group from the drop-down menu to apply the rule action to
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-privileged-portals","lastmod":"2026-08-14T14:38Z","nid":"1485116"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-privileged-portals","lastmod":"2026-12-02T10:49Z","nid":"1485116"} -->
 ## Configuring Privileged Portals
 
 - Source: https://help.zscaler.com/zpa/configuring-privileged-portals
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Portals > Configuring Privileged Portals
-- Last modified: 2026-08-14T14:38Z
+- Last modified: 2026-12-02T10:49Z
 - Summary: How to configure privileged portals within the Zscaler Admin Console.
 
 After you have added an [application segment](https://help.zscaler.com/zpa/configuring-defined-application-segments) with Privileged Remote Access (PRA), you can go to the Privileged Portals page. You can have up to 100 privileged portals. For a complete list of ranges and limits, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
 
+To learn more about PRA, see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
 To add a privileged portal:
 
-1. Go to **Policies**>**Access Control**>**Clientless**>**Privileged Portals**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Clientless Portal** >**Privileged Portals**.
 2. Click **Add**.
 
 The **Add Portal** window appears.
 
-1. In the **Add Portal** window:
+1. In the **Add Portal** window: See image.
   - **Name**: Enter a name for the privileged portal. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
   - **Status**: Enable the privileged portal. If disabled, the privileged portal is inaccessible to end users.
   - **Certificate Type**: Select one of the following options:
@@ -4914,13 +5178,13 @@ The **Add Portal** window appears.
   - **Description**: (Optional) Enter a description for the privileged portal.
   - **User Portal for Portal Links**: Select a portal link if you want to access the related user portal Browser Access applications in the PRA Portal. The Browser Access applications are found on the My Web Applications tab in the PRA Portal.
   - **Approval Reviewers**: Select or enter email addresses of administrators that you want to set up email notifications for when a privileged approval request has been created, approved, and rejected. To use this feature, you must have a portals policy with **Review Approvals** enabled. To learn more, see [Configuring Portals Policies](https://help.zscaler.com/zpa/configuring-portals-policies).
+  - **Session Timeout**: Enter session timeout values. The maximum portal session duration is 7 days, regardless of whether the portal is in use or idle. Reauthentication is required when the portal expires and when the maximum portal session duration is reached. If the [IdP is configured in Private Access](https://help.zscaler.com/zpa/configuring-idp-single-sign), the Force Authentication (ForceZPAAuth) configuration is not mandatory for the idle timeout to work. Private Access sends `forceauth=yes` to the IdP regardless of whether the ForceZPAAuth configuration is enabled or disabled. If the [IdP is configured in Authentication Service](https://help.zscaler.com/authentication-service/about-external-identity-providers), you must enable the ForceZPAAuth configuration to send `forceauth=yes` to the IdP.
+    - **Idle Timeout**: Enter the number of minutes a portal can be idle before timeout.
+    - **Warning Before Timeout**: Enter the number of minutes before users are warned of idle timeout. Users can delay timeout up to three times.
   - **Notification Banner**: To display a notification to users at the top of the PRA portal page:
     - **Status**: Enable the notification banner.
     - **Message Text**: Enter the notification text that you want displayed in the banner.
-
-[Image: Update configuration for the privileged portal]
-
-1. Click **Save**.
+2. Click **Save**.
 
 For privileged portals with a custom certificate, complete the following steps:
 
@@ -4959,17 +5223,19 @@ See image.
 [Image: Selecting the Managed certificate type within the Add Privileged Portal window]
 
 [Image: Selecting the Custom certificate type within the Add Privileged Portal window]
+
+[Image: Add Privileged Portal window within the Zscaler Admin Console]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-redirection-policies","lastmod":"2026-09-23T10:49Z","nid":"1485831"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-redirection-policies","lastmod":"2026-12-01T20:06Z","nid":"1485831"} -->
 ## Configuring Redirection Policies
 
 - Source: https://help.zscaler.com/zpa/configuring-redirection-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > Redirection Policy > Configuring Redirection Policies
-- Last modified: 2026-09-23T10:49Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: The redirection policy allows users to specify Private Service Edges for Private Access groups to redirect users.
 
 You can configure redirection policy rules to prefer Private Service Edges for Private Access (ZPA) based on country code, client type, and SAML and SCIM criteria. You can specify the method used (Default, Preferred, or Always) for selecting Private Service Edges for Private Access groups to redirect to.
@@ -5088,112 +5354,6 @@ Choose a specific SCIM group from the drop-down menu to apply the rule action to
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-resource-groups","lastmod":"2026-10-02T11:46Z","nid":"1531946"} -->
-## Configuring Resource Groups
-
-- Source: https://help.zscaler.com/zpa/configuring-resource-groups
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Resource Management > Configuring Resource Groups
-- Last modified: 2026-10-02T11:46Z
-- Summary: How to configure resource groups for Microsegmentation in the Zscaler Admin Console.
-
-Resource groups are collections of resources. Policies are applied to traffic between two resource groups, or a resource group and the special object, ANY. To learn more, see [About Resource Groups](https://help.zscaler.com/zpa/about-resource-groups) and [About Microsegmentation Policies](https://help.zscaler.com/zpa/about-microsegmentation-policies).
-
-## Prerequisites
-
-Enable policy enforcement for your organization. To learn more, see [Enabling Microsegmentation Policy Settings](https://help.zscaler.com/zpa/enabling-microsegmentation-policy-settings).
-
-## Configuring a Resource Group
-
-To configure a resource group:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**>**Resource Groups**.
-2. Click **Add Resource Group**. See image. The **Add Resource Group**wizard appears.
-3. In the **Add Resource Group**wizard:
-  1. In the **General Information** section:
-    1. **Name**: Enter a name for the new resource group.
-    2. **Description**: (Optional) Enter a description. See image.
-    3. Click **Next**.
-  2. In the **Criteria** section:
-    1. Select one of the following options:
-      - **Managed**: The resources have agents and are actively protected.
-      - **Unmanaged**: The resources are not actively protected by agents. Unmanaged resource groups are defined as Classless Inter-Domain Routing (CIDR) blocks or IP ranges.
-    2. **Static Membership**: Select any or all resources.
-    3. **Dynamic Membership**: Click **+ Add/Edit Criteria**. See image. The **Dynamic Membership Criteria** drawer appears.
-    4. In the **Dynamic Membership Criteria** drawer:
-      1. Select one of the following tag scopes: See image. The Static Membership and Dynamic Membership options are only for Managed resource groups.
-        - **Host**: Allows users to define criteria for **Host Name**, **Platform**, **Platform Distro**, **Platform Version**, and **CPU Architecture**.
-        - **Environment**: Allows users to define criteria for **AMI ID**, **Account/Subscription ID**, **Cloud Provider**, **Cloud Region**, **VPC/VNET ID**, **Subnet ID**, **Security Group ID**, Classless Inter-Domain Routing**(CIDR)**, and **IP Range**.
-        - **ZMS**: Allows the users to select different Zscaler Microsegmentation (ZMS) agent groups.
-        - **Cloud**: Allows the users to select different clouds.
-        - **ML**: Allows users to select machine learning (ML) recommended tags. To learn more, see [About ML Tag Recommendations Page](https://help.zscaler.com/zpa/about-ml-tag-recommendations-page).
-      2. Click **Done**.
-    5. **Create Perimeter**: The option to create a perimeter policy for the resource group is selected by default.
-  3. In the **Review** section:
-    1. In the **General Information** and **Criteria** sections, edit the fields as needed.
-    2. In the **Create Perimeter** section: See image.
-      - **Description**: (Optional) Add a description.
-      - **AppZones**: Click the checkbox to **Include all AppZones** or select your preferred AppZones.
-      - **Inbound Traffic Enforcement**: Select **Sim Block**, **Block**, or **Disable**.
-      - **Outbound Traffic Enforcement**: Select **Sim Block**, **Block**, or **Disable**.
-      - **Internal Traffic Enforcement**: Select **Allow** or **Disable**.
-    3. Click **Save**.
-
-Your new resource group appears in the list. If you added a perimeter policy to your resource group, the policy appears at the bottom of the [Perimeter Policies](https://help.zscaler.com/zpa/about-perimeter-policies) page.
-
-[Image: The Resource Groups page]
-
-[Image: The General Information section of the Add Resource Group wizard]
-
-[Image: The Criteria section of the Add Resource Group wizard]
-
-[Image: Tag scopes in Dynamic Membership Criteria]
-
-[Image: The Review section of the Add Resource Group wizard]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-resource-tags","lastmod":"2026-10-02T11:50Z","nid":"1538475"} -->
-## Configuring Resource Tags
-
-- Source: https://help.zscaler.com/zpa/configuring-resource-tags
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Resource Management > Configuring Resource Tags
-- Last modified: 2026-10-02T11:50Z
-- Summary: How to configure tags for resources in Microsegmentation in the Zscaler Admin Console.
-
-Tags are resource components used when configuring criteria for [resource groups](https://help.zscaler.com/zpa/configuring-resource-groups). You can create and delete tags individually. To learn more, see [About Resource Groups](https://help.zscaler.com/zpa/about-resource-groups) and [About Resources](https://help.zscaler.com/zpa/about-resources).
-
-## Prerequisites
-
-Enable policy enforcement for your organization. To learn more, see [Enabling Microsegmentation Policy Settings](https://help.zscaler.com/zpa/enabling-microsegmentation-policy-settings).
-
-## Configuring Resource Tags
-
-To create a new resource tag:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**>**Resources VM**.
-2. Click a resource. The resource drawer opens.
-3. In the resource drawer, click **Tags**. See image. The **Tags** section appears.
-4. In the **Tags** section, click **Add Tag**. See image.
-5. Add a tag: See image.
-  - **Namespace**: Select a namespace for the tag.
-  - **Key**: Select a key name to title the tag.
-  - **Value**: Select value components for which the tag qualifies.
-6. Click **Save**.
-
-Your new resource tag appears in the list.
-
-[Image: The Resources page]
-
-[Image: The Tags section of a resource]
-
-[Image: The Add Tag configuration options]
-<!-- /ZS-ARTICLE -->
-
----
-
 <!-- ZS-ARTICLE {"url":"/zpa/configuring-segment-group-policies","lastmod":"2026-04-20T04:52Z","nid":"1483506"} -->
 ## Migrating and Deleting Segment Group Policies
 
@@ -5267,25 +5427,25 @@ After you create a segment group, you can create access policies associated with
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-server-client-connectivity","lastmod":"2026-04-02T16:35Z","nid":"1485586"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-server-client-connectivity","lastmod":"2026-12-18T15:36Z","nid":"1485586"} -->
 ## Configuring Server-to-Client Connectivity
 
 - Source: https://help.zscaler.com/zpa/configuring-server-client-connectivity
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Peer-to-Peer Connectivity > Configuring Server-to-Client Connectivity
-- Last modified: 2026-04-02T16:35Z
+- Last modified: 2026-12-18T15:36Z
 - Summary: How to configure server-to-client connectivity in the Zscaler Admin Console.
 
-Server-to-client connectivity allows an admin to connect to an end user's device to troubleshoot, provide remote assistance, or push software updates. To use this in Private Access (ZPA), complete the following steps.
+Server-to-client connectivity allows an admin to connect to an end user's device to troubleshoot, provide remote assistance, or push software updates.
 
-To enable server-to-client connectivity:
+To enable server-to-client connectivity with Private Access:
 
-1. Deploy a Zscaler Cloud Connector or Branch Connector. To learn more, see [Zscaler Cloud & Branch Connector Help](https://help.zscaler.com/cloud-branch-connector/getting-started).
+1. Deploy a Zscaler Cloud Connector or Branch Connector. To learn more, see [Zero Trust Cloud Help](https://help.zscaler.com/zero-trust-cloud/getting-started).
 
 Check with your Zscaler Account team to confirm your license for Cloud Connector or Branch Connector.
 
-1. If you are deploying Branch or Cloud Connector specifically for *server-to-client connectivity through an FQDN*, Zscaler recommends you configure conditional DNS forwarding so only the DNS requests from the applications requiring server-to-client connections are forwarded to the Branch or Cloud Connector. To learn more, see [Zscaler Cloud and Branch Connector Help](https://help.zscaler.com/cloud-branch-connector/getting-started).
-2. If you are using Zscaler IP-based connectivity, point the IP gateway from those servers to the Branch or Cloud Connector's service IP.
+1. If you are deploying Branch or Cloud Connector specifically for *server-to-client connectivity through an FQDN*, Zscaler recommends that you configure conditional DNS forwarding so only the DNS requests from the applications requiring server-to-client connections are forwarded to the Branch or Cloud Connector. To learn more, see [Zero Trust Cloud Help](https://help.zscaler.com/zero-trust-cloud/getting-started).
+2. If you are using Zscaler IP-based connectivity, point the IP gateway from those servers to the Branch or Cloud Connector's service IP address.
   1. For Windows devices, enter the following command and check that it is applied using the `route print` command:
 
 ```
@@ -5314,21 +5474,21 @@ For example:
 sudo route add default gw 10.66.36.132
 ```
 
-1. Ensure the destination device is running versions Zscaler Client Connector 4.2 for Windows or later. Private Access must be enabled and turned on, with a user logged in, on the destination machine. To learn more, see [Configuring an App Update in the Zscaler Client Connector App Store](https://help.zscaler.com/zscaler-client-connector/configuring-app-update-zscaler-client-connector-app-store).
+1. Ensure that the destination device is running version Zscaler Client Connector 4.2 for Windows or later. Private Access must be enabled on the destination device with a user logged in. To learn more, see [Configuring an App Update in the Zscaler Client Connector App Store](https://help.zscaler.com/zscaler-client-connector/configuring-app-update-zscaler-client-connector-app-store).
 2. Configure and [validate a client hostname](https://help.zscaler.com/zpa/validating-client-hostname) to enroll endpoints and accept the incoming connections.
-3. If you are using Zscaler IP-based connectivity, create a virtual IP range that is assigned to Zscaler Client Connector as a Zscaler IP. This IP range must be non-overlapping. To learn more, see [About Client Connector IP Assignment](https://help.zscaler.com/zpa/about-client-connector-ip-assignment).
-4. Create application segments that include the Zscaler IP of the clients for an IP-based connection, or FQDNs of the clients for a FQDN-based connection. To learn more, see [Configuring AI-Powered Recommendedations](https://help.zscaler.com/zpa/configuring-ai-powered-recommendations).
+3. If you are using Zscaler IP-based connectivity, create a virtual IP address range that is assigned to Zscaler Client Connector as a Zscaler IP address. This IP address range must be non-overlapping. To learn more, see [About IP Ranges](https://help.zscaler.com/zpa/about-ip-ranges).
+4. Create application segments that include the Zscaler IP address of the clients for an IP-based connection, or FQDNs of the clients for a FQDN-based connection. To learn more, see [Configuring AI-Powered Recommendations](https://help.zscaler.com/zpa/configuring-ai-powered-recommendations).
 
 If you have the same namespace for both your applications and workstations, Zscaler recommends creating different application segments for client-based remote assistance and for application access, with separate FQDNs or wildcard subdomains if possible. Alternatively, you can use the Zscaler IP-based connectivity and create the Zscaler IP-based application segments.
 
 1. Create or update an existing policy to control which servers can connect to the existing remote users. Add additional criteria to your access policy if you want more granular access control. To learn more, see [Configuring Access Policies](https://help.zscaler.com/zpa/configuring-access-policies) and [Editing Access Policies](https://help.zscaler.com/zpa/editing-access-policies).
 
-If access policies are not created or updated for the server-to-client connection, then any user in their organization can use this feature to connect to any endpoints enrolled in this feature within their organization.
+If access policies are not created or updated for the server-to-client connection, then any user in their organization can connect to any endpoints enrolled in this feature within their organization.
 
 For Microsoft Remote Assistance (MSRA) with Zscaler IP-based connectivity, the following changes must be made in the invitation file by the destination user:
 
 1. Remove the `LHTICKET` attribute.
-2. Replace the IP address for the `RCTICKET` value with the [Zscaler IP](https://help.zscaler.com/zpa/about-client-connector-ip-assignment). The following is an example `RCTICKET` value with the Zscaler IP:
+2. Replace the IP address for the `RCTICKET` value with the [Zscaler IP address](https://help.zscaler.com/zpa/about-ip-ranges). The following is an example `RCTICKET` value with the Zscaler IP address:
 
 ```
 <UPLOADINFO TYPE=“Escalated”><UPLOADDATA USERNAME=“Zscaler”
@@ -5577,191 +5737,29 @@ When the Internet & SaaS disaster recovery event ends, revert the [client forwar
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-split-dns-zone-connectors","lastmod":"2026-04-29T21:06Z","nid":"1484351"} -->
-## Configuring a Split DNS Zone for App Connectors
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-summary-routes","lastmod":"2026-11-17T15:28Z","nid":"1547028"} -->
+## Configuring Summary Routes
 
-- Source: https://help.zscaler.com/zpa/configuring-split-dns-zone-connectors
+- Source: https://help.zscaler.com/zpa/configuring-summary-routes
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > App Connector Management > App Connector Deployment Guides for Supported Platforms > Configuring a Split DNS Zone for App Connectors
-- Last modified: 2026-04-29T21:06Z
-- Summary: How to configure a split DNS zone for your App Connectors.
+- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Management > Summary Routes > Configuring Summary Routes
+- Last modified: 2026-11-17T15:28Z
+- Summary: How to configure summary routes.
 
-You can implement a split DNS configuration on your [App Connectors](https://help.zscaler.com/zpa/about-connectors) by using the Linux-based service Unbound. Unbound is a validating, recursive, and caching DNS server, and it enables you to build a cache-only or forwarding DNS server. However, it cannot be used as an authoritative DNS server, so it cannot be used to host custom domain name records. To learn more, see the [Unbound documentation](https://nlnetlabs.nl/documentation/unbound/unbound/).
+You can use summary routes to simplify network routing by defining routes for your Network segments. For a complete list of ranges and limitations, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
 
-## Prerequisites
+Even if a summary route is advertised to a Network Connector, traffic is blocked by default unless the specific destination is defined within a Network segment that is used in an [access policy](https://help.zscaler.com/zpa/about-vpn-access-policy). Before you configure a summary route, consider how your applications are defined and organized within your Network segments.
 
-Ensure you have privileged access to a Red Hat 9 Linux server with standard Red Hat repositories.
+To configure a summary route:
 
-If you see a "You are not registered with RHN" warning message, ensure you have a licensed version of Linux.
+1. Go to **Private Access**>**VPN (for Legacy Apps)**>**Summary Routes**.
+2. Click **Add**. The **Add Summary Route** page appears.
+3. On the**Add Summary Route** page:
+  1. **Summary Route**: Enter the aggregated network route. This must be in CIDR notation (e.g., `10.20.0.0/16`).
+  2. **Select LAN Network IP Addresses**: Search and select the checkboxes for one or more defined network segments that fall within the IP address range of your summary route. A Network segment that is already associated with an existing summary route appears grayed out and cannot be selected. A specific Network segment can only be assigned to one summary route at a time, so this rule ensures there are no routing conflicts and that traffic is handled predictably. See image.
+4. Click **Save**.
 
-## Configuring a Split Zone
-
-- Step 1: Install unbound
-- Step 2: Configure unbound
-- Step 3: Configure DNSSEC support
-- Step 4: Test Unbound configuration
-- Step 5: Configure forward zones
-- Step 6: Enable and start the Unbound server
-- Step 7: Test server configuration
-
-To begin, you need to install the Unbound DNS server and the DNS tools to test your configuration.
-
-To install Unbound:
-
-1. Install by entering the following command: `yum install unbound bind-utils`
-2. Verify the Unbound folder is present by entering the following command: `cd /etc/unbound`Make sure `unbound.conf` appears in this folder. This file is essential to the setup.
-
-Configure the server by editing Unbound’s configuration file with a text editor.
-
-To configure the server:
-
-1. Open the configuration file `/etc/unbound/unbound.conf` with your preferred text editor.
-2. Instruct the server to listen on all local network interfaces by locating and uncommenting the line: `# interface: 0.0.0.0`.
-3. Enable the listening port by locating and uncommenting the line: `# port: 53`
-4. Enable IPv4, UDP, and TCP queries to be answered and issued by locating and uncommenting the following:
-  - `do-ip4: yes`
-  - `do-udp: yes`
-  - `do-tcp: yes` Ensure the value is set to `yes` and not `no`.
-5. Log every unbound connection by adding the following: `logfile: /var/log/unbound`
-6. Hide the id.server and hostname.bind queries by locating and uncommenting: `# hide-identity: yes` Ensure the value is set to `yes` and not `no`.
-7. Hide the version.server and version.bind queries by locating and uncommenting: `# hide-version: yes` Ensure the value is set to `yes` and not `no`.
-8. Allow select clients to query this unbound server. Locate and uncomment the access-control command and set it to the following: `access-control: <IP netblock> allow` The netblock can be entered as an IPv4 or IPv6 address and if you want to allow anyone to query this server, enter `0.0.0.0`. You can replace `allow` with `allow_snoop` to enable recursive and non-recursive queries.
-9. Save the file and exit the text editor.
-
-Instruct the Unbound DNS server to generate RSA keys in order to provide DNSSEC support:
-
-Enter the following command:
-
-```
-unbound-control-setup
-```
-
-Upon successful configuration, you should see the following message:
-
-```
-setup in directory /etc/unbound
-generating unbound_server.key
-Generating RSA private key, 1536 bit long modulus
-.................++++
-.........++++
-e is 65537 (0x10001)
-generating unbound_control.key
-Generating RSA private key, 1536 bit long modulus
-.........++++
-..................................++++
-e is 65537 (0x10001)
-create unbound_server.pem (self signed certificate)
-create unbound_control.pem (signed client certificate)
-Signature ok
-subject=/CN=unbound-control
-Getting CA Private Key
-Setup success. Certificates created. Enable in unbound.conf file to use
-```
-
-### (Optional) Disable DNSSEC
-
-If your upstream servers don't support DNSSEC, disable it for Unbound or you might not see responses to your dig requests.
-
-To do this, perform one of the following:
-
-- Edit the Unbound configuration file `/etc/unbound/unbounds.conf` and uncomment: `val-permissive-mode: yes`
-- Run the following SED command: `sed -i '/val-permissive-mode: yes$/s/#//' /etc/unbound/unbound.conf`
-
-After completing your initial installation, perform a check to ensure Unbound’s configuration doesn’t contain syntax or other errors:
-
-Enter the following command:
-
-```
-unbound-checkconf
-```
-
-If there are no errors, you should see the following message:
-
-```
-unbound-checkconf: no errors in /etc/unbound/unbound.conf
-```
-
-Configure DNS forwarders. These control how your DNS zones are split.
-
-To do this:
-
-1. Open `/etc/unbound/conf.d` with your preferred text editor.
-2. Add forward zones. For each forward zone, enter the following:
-  - `forward-zone`: Leave this blank
-  - `name`: Add a domain name. All queries to this domain go to the server you list in the following fields. Add "." as the name to forward all remaining queries.
-  - `forward-addr`: Add the IP address for your server. You can choose to either list an IP address or a domain. The servers you list need to be capable of recursion to other nameservers.
-  - `forward-host`: Add the domain for your server. You can choose to either list an IP address or a domain. The servers you list need to be capable of recursion to other nameservers.
-3. Save and exit the configuration file.
-
-### Example Forward Zone Configuration
-
-In the following sample configuration:
-
-- All queries to internal.zscaler.com go the nameserver at 4.2.2.2
-- All queries to prod.zpath.net go to the nameserver at fwd.example.com
-- All other queries go to the name server at 8.8.4.4
-
-```
-forward-zone:
-name: "internal.zscaler.com"
-forward-addr: 4.2.2.2
-
-forward-zone:
-name: "prod.zpath.net"
-forward-host: fwd.example.com
-
-forward-zone:
-name: "."
-forward-addr: 8.8.4.
-```
-
-You need to start Unbound and set it to begin at startup.
-
-To do this:
-
-1. Enable Unbound by entering the following commands: `sudo systemctl enable unbound sudo service unbound start`
-2. Make sure that the Unbound DNS server is running by checking its status. Enter the following command: `service unbound status`
-3. Configure DNS resolution on an App Connector by editing `/etc/resolv.conf` and making sure the line nameserver has a value of `127.0.0.1`
-4. Open a DNS firewall port. This allows your local LAN clients to connect to the Unbound server. To do this, enter the following commands: `firewall-cmd --permanent --add-service dns firewall-cmd --reload`
-
-After completing the configuration, use `tcpdump` on the respective interfaces to verify that the correct DNS server is picked up.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-tags","lastmod":"2026-09-04T06:47Z","nid":"1538746"} -->
-## Configuring Tags
-
-- Source: https://help.zscaler.com/zpa/configuring-tags
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Tag Management > Configuring Tags
-- Last modified: 2026-09-04T06:47Z
-- Summary: How to configure tags for Microsegmentation.
-
-Admins can create tags for [custom namespaces](https://help.zscaler.com/zpa/configuring-namespaces) in Microsegmentation that can then be assigned to resource groups. Cloud or machine learning (ML) tags are autogenerated from your organization's data, and you cannot manually configure them. You can [edit](https://help.zscaler.com/zpa/editing-tags) or [delete](https://help.zscaler.com/zpa/deleting-tags) custom tags at any time.
-
-## Prerequisites
-
-Enable policy enforcement for your organization. To learn more, see [Enabling Microsegmentation Policy Settings](https://help.zscaler.com/zpa/enabling-microsegmentation-policy-settings).
-
-## Configuring Custom Tags
-
-To configure a custom tag:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** > **Tag Management**.
-2. Select the namespace in which you want to add a tag.
-3. Click **Add Tag**. See image. The **Add Tag** drawer opens.
-4. In the **Add Tag** drawer:
-  1. **Key**: Enter a key name for the custom tag.
-  2. **Description**: (Optional) Add information to describe the tag.
-  3. **Values**: Add individual values, separated by commas, for the tag. To add many values to the tag, click the **Add** button next to the **Values** field, and it displays a table of all the added values. You can also delete any added values by clicking the **Delete** icon. See image.
-  4. Click **Save**.
-
-Your new custom tag appears in the list.
-
-[Image: The Tags page]
-
-[Image: The Add Tag drawer]
+[[Image: Adding summary route]](https://help.zscaler.com/downloads/tech-pubs-drafts/zpa-draft-articles/doc-64315-configuring-summary-routes/add-summary-route.png)
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -5859,13 +5857,13 @@ You can create tag groups by grouping tags from different namespaces.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-timeout-policies","lastmod":"2026-09-23T07:54Z","nid":"1483801"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-timeout-policies","lastmod":"2026-12-16T14:06Z","nid":"1483801"} -->
 ## Configuring Timeout Policies
 
 - Source: https://help.zscaler.com/zpa/configuring-timeout-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > Timeout Policy > Configuring Timeout Policies
-- Last modified: 2026-09-23T07:54Z
+- Last modified: 2026-12-16T14:06Z
 - Summary: How to configure timeout policy rules within the Zscaler Admin Console.
 
 Timeout policy rules enable you to implement access control based on when a user must reauthenticate and how long a user's application session is idle. To learn more, see [About Timeout Policy](https://help.zscaler.com/zpa/about-timeout-policy).
@@ -5914,6 +5912,7 @@ The drop-down menu only displays criteria that are not already in use by the rul
 
 - **Who**:
   - SAML and SCIM Attributes
+  - External IAM IdPs
 - **What**:
   - Applications
   - Client Connector Posture Profiles
@@ -5924,13 +5923,13 @@ The drop-down menu only displays criteria that are not already in use by the rul
 
 To use SAML or SCIM Criteria:
 
-1. Click **Select IdP** and choose the identity provider (IdP) configuration you want to include in the policy rule. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/about-idp/new#IdP_BothSSO). If you need to include multiple IdPs in the policy rule, click **Select IdP** again.
-2. Click **Select SAML and SCIM Criteria** to add the criteria to which this rule applies: These criteria appear under **SAML and SCIM Attributes** > **<IdP Name>**, where **<IdP Name>** is the name of the IdP configuration you selected in step a. See image.
+1. Click **Select IdP** and choose the identity provider (IdP) configuration you want to include in the policy rule. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/listpgm1/about-idp/new#IdP_BothSSO). If you need to include multiple IdPs in the policy rule, click **Select IdP** again.
+2. Click **Add SAML Attributes**, **Add SCIM User Attributes,** or **Add SCIM Group Attributes** to add the criteria to which this rule applies: These criteria appear under **SAML and SCIM Attributes** > **<IdP Name>**, where **<IdP Name>** is the name of the IdP configuration you selected in step a. See image.
   - SAML Attributes or Session Attributes
   - SCIM Attributes or User Attributes
   - SCIM Groups
 
-In order for Private Access to process SAML and SCIM criteria in a rule, you must enable the **SAML Attributes for Policy** setting for SAML and the **SCIM Attributes and Groups for Policy** setting for SCIM when configuring an IdP. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/configuring-idp-single-sign).
+To process SAML and SCIM criteria in a rule, you must enable the **SAML Attributes for Policy** setting for SAML and the **SCIM Attributes and Groups for Policy** setting for SCIM when configuring an IdP. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/listpgm1/configuring-idp-single-sign).
 
 If you added multiple attributes or groups to the policy rule, Private Access uses an OR Boolean operator between them by default. For example, if you selected **First Name** and **Last Name**, the policy rule is only applied to users with the specified **First Name** OR **Last Name** for that IdP. However, you can toggle this to an AND operator by clicking on it.
 
@@ -5938,13 +5937,13 @@ See image.
 
 If the corresponding [IdP setting](https://help.zscaler.com/zpa/configuring-idp-single-sign) (**SAML Attributes for Policy**) is disabled for SAML, but the policy rule has criteria for SAML attributes, Private Access evaluates the rule differently depending on the Boolean operator between the criteria:
 
-- OR: Private Access skips evaluating the criteria for SAML attributes, but continues to evaluate the criteria for SCIM attributes and SCIM groups.
-- AND: Private Access does not evaluate this policy rule. You must remove the criteria under SAML Attributes for Private Access to process the policy rule.
+- **or**: Private Access skips evaluating the criteria for SCIM attributes and SCIM groups, but continues to evaluate the criteria for SAML attributes.
+- **and**: Private Access does not evaluate this policy rule. You must remove the criteria for SCIM attributes and SCIM groups for Private Access to process the policy rule.
 
 If the corresponding [IdP setting](https://help.zscaler.com/zpa/configuring-idp-single-sign) (**SCIM Attributes and Groups for Policy**) is disabled for SCIM, but the policy rule has criteria for SCIM attributes or SCIM groups, Private Access evaluates the rule differently depending on the Boolean operator between the criteria:
 
-- OR: Private Access skips evaluating the criteria for SCIM attributes and SCIM groups, but continues to evaluate the criteria for SAML attributes.
-- AND: Private Access does not evaluate this policy rule. You must remove the criteria for SCIM attributes and SCIM groups for Private Access to process the policy rule.
+- **or**: Private Access skips evaluating the criteria for SCIM attributes and SCIM groups, but continues to evaluate the criteria for SAML attributes.
+- **and**: Private Access does not evaluate this policy rule. You must remove the criteria for SCIM attributes and SCIM groups for Private Access to process the policy rule.
 
 If you selected multiple IdPs for the policy rule, Private Access uses an OR Boolean operator between them by default. For example, you can select one IdP that includes **First Name** OR **Last Name** and another IdP that includes Any SAML Attribute. In this case, the policy rule applies to a user authenticating from the first IdP if they have the specified **First Name** OR **Last Name** *or* it applies to any user authenticating from the second IdP. However, you can toggle this to an AND operator by clicking on it.
 
@@ -5952,48 +5951,45 @@ See image.
 
 If your [IdP configuration for SSO](https://help.zscaler.com/zpa/about-idp/new#IdP_BothSSO) includes SAML attributes or SCIM attributes from multiple IdPs, Zscaler recommends that you do not use the AND Boolean operator between policy rules.
 
-By default, the policy rule for **SAML Attributes** is set to **Any SAML attribute**. Keep this if you want to apply the rule action to any user (i.e., the rule applies to all users, groups, departments, etc.).
+By default, the policy rule for **SAML Attributes** is set to **Any SAML Attribute**. Keep this if you want to apply the rule action to any user (i.e., the rule applies to all users, groups, departments, etc.).
 
 Alternatively, choose a specific [SAML attribute](https://help.zscaler.com/zpa/about-samlattributes) from the drop-down menu if you want to apply the rule action to specific users, groups, departments, etc.:
 
-1. You can search for a specific attribute, select a listed attribute, or click **Clear Selection** to remove all selected attributes.
+1. You can search for a specific attribute, select a listed attribute, or click the **Delete** icon to the right to remove selections.
 2. After you make a selection, enter the SAML attribute value (i.e., the users to whom the rule applies) in the text field that appears.
-3. Click **Add More** to add multiple attributes, if necessary.
+3. Click **More SAML Attributes** to add multiple attributes, if necessary.
 
 If you are subscribed to Authentication Service and have this feature enabled for your tenant, the **SAML Attributes** option is replaced with **Session Attributes**. The user attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
 
 Choose a specific SCIM attribute from the drop-down menu to apply the rule action to specific users, groups, departments, etc:
 
-1. You can search for a specific attribute, select a listed attribute, or click **Clear Selection** to remove all selected attributes.
+1. You can search for a specific attribute, select a listed attribute, or click the **Delete** icon to the right to remove selections.
 2. After you make a selection, enter the SCIM attribute value (i.e., the users to whom the rule applies) in the text field that appears.
-3. Click **Add More** to add multiple attributes, if necessary.
+3. Click **More SCIM User Attributes** to add multiple attributes, if necessary.
 
 If you are subscribed to Authentication Service and have this feature enabled for your tenant, the **SCIM Attributes** option is replaced with **User Attributes**. The group attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
 
 Choose a specific SCIM group from the drop-down menu to apply the rule action to a specific group:
 
-1. You can search for a specific group, select a listed group, or click **Clear Selection** to remove all selected groups.
-2. Click **Add More** to add multiple groups, if necessary.
+1. You can search for a specific group, select a listed group, or click the **Delete** icon to the right to remove selections.
+2. Click **More SCIM Group Attributes** to add multiple groups, if necessary.
+
+To use External IAM IdP, select the IdP from the drop-down menu. You can search for a specific IAM IdP, click **Select All Displayed** to apply the IdPs listed, click **Clear All** to remove all selections, or click the **Delete**icon to the right of a selected IdP to remove it from your list. There is no limit to the number you can select. Click **Cancel**to exit the drop-down menu.
+
+This criteria is the external IdP attribute configured in Authentication Service and is only supported for IdPs created in Authentication Service.
 
 [Image: View identity provider, criteria, attribute]
 
-[Image: Add Access Policy window with SAML Attributes setting]
+[Image: Add Isolation Policy window with SAML Attributes setting]
 
-[Image: Add Access Policy window with SAML Attributes setting]
+[Image: Add Isolation Policy window with SAML Attributes setting]
 
 Choose the application segments and segment groups to which this rule applies:
 
-- **Application Segments**: Choose the [application segments](https://help.zscaler.com/zpa/about-applications), and click **Done**. You can search for a specific application segment, click **Select All** to apply all applications segments, or click **Clear Selection** to remove all selections. The [application segments you've configured](https://help.zscaler.com/zpa/configuring-application-segments) appear in the menu. There is no limit to the number you can select.
+- **Application Segments**: Choose the [application segments](https://help.zscaler.com/zpa/listpgm1/about-applications), and click **Done**. You can search for a specific application segment, click **Select All** to apply all applications segments, or click the **Delete** icon to the right to remove selections. The [application segments you've configured](https://help.zscaler.com/zpa/listpgm1/configuring-application-segments) appear in the menu. There is no limit to the number you can select. If you added multiple application segments to the policy rule, an OR Boolean operator is used between them. There are limits to the number of application segments applied to a rule. For a complete list of ranges and limitations for Access Policy rules, see [Ranges & Limitations](https://help.zscaler.com/zpa/listpgm1/ranges-limitations#Policies).
+- **Segment Groups**: Choose the [segment groups](https://help.zscaler.com/zpa/listpgm1/about-segment-groups), and click **Done**. You can search for a specific segment group, click **Select All** to apply all segment groups, or click the **Delete** icon to the right to remove selections. The [segment groups you've configured](https://help.zscaler.com/zpa/listpgm1/configuring-segment-groups) appear in the menu. There is no limit to the number you can select. If you added multiple segment groups to the policy rule, an OR Boolean is used operator between them.
 
-If you added multiple application segments to the policy rule, Private Access uses an OR Boolean operator between them.
-
-There are limits to the number of application segments applied to a rule. For a complete list of ranges and limitations for Timeout Policy rules, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
-
-- **Segment Groups**: Choose the [segment groups](https://help.zscaler.com/zpa/about-segment-groups), and click **Done**. You can search for a specific segment group, click **Select All** to apply all segment groups, or click **Clear Selection** to remove all selections. The [segment groups you've configured](https://help.zscaler.com/zpa/configuring-segment-groups) appear in the menu. There is no limit to the number you can select.
-
-If you added multiple segment groups to the policy rule, Private Access uses an OR Boolean operator between them.
-
-Choose the condition sets to which the rule applies. You can add up to 10 **Client Connector Posture Profile** condition sets to the rule. Click **Add Criteria** to include additional sets.
+Choose the condition sets to which the rule applies. You can add up to 10 Client Connector Posture Profile condition sets to the rule. Click **Add Criteria Set** to include additional sets.
 
 Each condition set can contain multiple posture profiles to enforce on a user’s device. For each profile, select one of the following:
 
@@ -6010,7 +6006,7 @@ If you added multiple posture profiles within a posture profile condition set, P
 
 See image.
 
-Choose the trusted networks to which the rule applies, and click **Done**. You can search for a specific trusted network, click **Select All**to have the rule apply to all trusted networks, or click **Clear Selection** to remove all selections. The trusted networks you've configured appear in the menu. There is no limit to the number you can select.
+Choose the trusted networks to which the rule applies. You can search for a specific trusted network, click **Select All**to have the rule apply to all trusted networks, or click **Remove All** to remove all selections. The trusted networks you've configured appear in the menu. There is no limit to the number you can select.
 
 A [forwarding profile](https://help.zscaler.com/zscaler-client-connector/about-forwarding-profiles) tells Zscaler Client Connector how to treat traffic from your users' systems in different network environments for Private Access. When a user connects to a network, Zscaler Client Connector checks to determine what type of network the user is connected to.
 
@@ -6018,19 +6014,16 @@ If you added multiple trusted networks to the policy rule, Private Access uses a
 
 Make sure you have [configured your Trusted Network Criteria](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector) within the Zscaler Client Connector Portal. The trusted networks you configure in the Zscaler Client Connector Portal appear in the drop-down menu.
 
-Choose the client types to which the rule applies, and click **Done**. You can search for a specific client type, click **Select All** to apply all client types, or click **Clear Selection** to remove all selections. The valid client types are:
-
-If you added multiple client types to the policy rule, Private Access uses an OR Boolean operator between them.
-
-Rules using the **Web Browser** or **Internet & SaaS (ZIA) Service Edge** client types can not also use posture profiles. The posture profile criteria only works with **Client Connector**.
+Choose the client types to which the rule applies, and click **Done**. You can search for a specific client type, click **Select All** to apply all client types, or click the **Delete** icon to the right to remove selections. The valid client types are:
 
 - **Client Connector**: To learn more, see [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector)
-- **Cloud Browser**: To learn more, see [What Is Isolation?](https://help.zscaler.com/isolation/what-is-isolation)
-
-The recommended time interval for the Cloud Browser client type is one day. When the user is authenticated, the session timeout value is the minimum timeout across all timeout policies configured though. After the timeout happens, the user needs to reauthenticate with Private Access to access applications via Isolation.
-
+- **Cloud Browser**: To learn more, see [Understanding Cloud Browser](https://help.zscaler.com/zero-trust-browser/understanding-cloud-browser). The recommended time interval for the Cloud Browser client type is one day. When the user is authenticated, the session timeout value is the minimum timeout across all timeout policies configured though. After the timeout happens, the user needs to reauthenticate with Private Access to access applications via Isolation.
 - **Web Browser**: To learn more, see [About Browser Access](https://help.zscaler.com/zpa/about-BrowserAccess).
-- **Internet & SaaS Service Edge**: To learn more, see [About Source IP Anchoring](https://help.zscaler.com/zia/about-source-ip-anchoring).
+- **Zero Trust Browser Extension**: To learn more, see [Understanding Browser Extension](https://help.zscaler.com/zero-trust-browser/understanding-browser-extension) and [Forwarding Traffic to Internet & SaaS and Private Access from Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/forwarding-traffic-internet-saas-and-private-access-zero-trust-browser).
+- **Zero Trust Enterprise Browser**: To learn more, see [Understanding Enterprise Browser](https://help.zscaler.com/zero-trust-browser/understanding-enterprise-browser) and [Forwarding Traffic to Internet & SaaS and Private Access from Zero Trust Browser](https://help.zscaler.com/zero-trust-browser/forwarding-traffic-internet-saas-and-private-access-zero-trust-browser).
+- **Internet & SaaS Service Edge**: To learn more, see [About Source IP Anchoring](https://help.zscaler.com/zia/about-source-ip-anchoring). Rules using the **Web Browser** or **Internet & SaaS (ZIA) Service Edge** client types can not also use posture profiles. The posture profile criteria only works with **Client Connector**.
+
+If you added multiple client types to the policy rule, Private Access uses an OR Boolean operator between them.
 
 Choose the platforms to which the rule applies and click **Save**. This allows you to control which applications are designated to which devices. The valid platform types are:
 
@@ -6045,75 +6038,9 @@ If you added multiple platforms to the policy rule, Private Access uses an OR Bo
 Select a partner and application federated by the partner to which the policy applies:
 
 - **Partner**: Select a partner from the drop-down menu.
-- **Applications Federated by Partner**: Select one or more applications federated by the partner from the drop-down menu. You can search for a specific federated application, click **Select All Displayed** to apply all federated applications, or click **Clear All**to remove all selections.
+- **Applications Federated by Partner**: Select one or more applications federated by the partner from the drop-down menu. You can search for a specific federated application, click **Select All**to apply all federated applications, or click **Remove All** to remove all selections.
 
 When configuring timeout policies and using the Federated Applications criteria, only the Client Type criteria set to Client Connector is supported for the host partner. Additionally, only the host partner can configure timeout policies for guest partners. The end users from the guest partner are also evaluated against the timeout policies configured by the host partner.
-
-If you are subscribed to Authentication Service for users, the **SAML and SCIM Attributes** criteria is replaced with **Session and User** **Attributes**. To learn more, see [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
-
-To use SAML or SCIM Criteria:
-
-1. Click **Select IdP** and choose the IdP configuration you want to include in the policy rule. The IdP must be configured for **User** SSO. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/about-idp/new#IdP_BothSSO). If you need to include multiple IdPs in the policy rule, click **Select IdP** again.
-2. Click **Select SAML and SCIM Criteria** to add the criteria to which this rule applies:
-
-- SAML Attributes or Session Attributes
-- SCIM Attributes or User Attributes
-- SCIM Groups
-
-These criteria appear under **SAML and SCIM Attributes** > **<IdP Name>**, where **<IdP Name>** is name of the IdP configuration you previously selected.
-
-See image.
-
-In order for Private Access to process SAML and SCIM criteria in a rule, you must enable the **SAML Attributes for Policy** setting for SAML and the **SCIM Attributes and Groups for Policy** setting for SCIM when configuring an IdP. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/configuring-idp-single-sign).
-
-If you added multiple attributes or groups to the policy rule, Private Access uses an OR Boolean operator between them by default. For example, if you selected First Name and Last Name, the policy rule is only applied to users with the specified First Name OR Last Name for that IdP. However, you can toggle this to an AND operator by clicking on it.
-
-See image.
-
-If the corresponding [IdP setting](https://help.zscaler.com/zpa/configuring-idp-single-sign) (**SAML Attributes for Policy**) is disabled for SAML, but the policy rule has criteria for SAML attributes, Private Access evaluates the rule differently depending on the Boolean operator between the criteria:
-
-- OR: Private Access skips evaluating the criteria for SAML attributes, but continues to evaluate the criteria for SCIM attributes and SCIM groups.
-- AND: Private Access does not evaluate this policy rule. You must remove the criteria under SAML Attributes in order for Private Access to process the policy rule.
-
-If the corresponding [IdP setting](https://help.zscaler.com/zpa/configuring-idp-single-sign) (**SCIM Attributes and Groups for Policy**) is disabled for SCIM, but the policy rule has criteria for SCIM attributes or SCIM groups, Private Access evaluates the rule differently depending on the Boolean operator between the criteria:
-
-- OR: Private Access skips evaluating the criteria for SCIM attributes and SCIM groups, but continues to evaluate the criteria for SAML attributes.
-- AND: Private Access does not evaluate this policy rule. You must remove the criteria for SCIM attributes and SCIM groups in order for Private Access to process the policy rule.
-
-If you selected multiple IdPs for the policy rule, Private Access uses an OR Boolean operator between them by default. For example, you can select one IdP that includes First Name OR Last Name and another IdP that includes Any SAML Attribute. In this case, the policy rule applies to a user authenticating from the first IdP if they have the specified First Name OR Last Name, *or* it applies to any user authenticating from the second IdP. However, you can toggle this to an AND operator by clicking on it.
-
-See image.
-
-If your [IdP configuration for SSO](https://help.zscaler.com/zpa/about-idp/new#IdP_BothSSO) includes SAML attributes or SCIM attributes from multiple IdPs, Zscaler recommends that you do not use the AND Boolean operator between policy rules.
-
-By default, the policy rule for **SAML Attributes** is set to **Any SAML attribute**. Keep this if you want to apply the rule action to any user (i.e., the rule applies to all users, groups, departments, etc.).
-
-Alternatively, choose a specific [SAML attribute](https://help.zscaler.com/zpa/about-samlattributes) from the drop-down menu if you want to apply the rule action to specific users, groups, departments, etc.:
-
-1. You can search for a specific attribute, select a listed attribute, or click **Clear Selection** to remove all selected attributes.
-2. After you make a selection, enter the SAML attribute value (i.e., the users to whom the rule applies) in the text field that appears.
-3. Click **Add More** to add multiple attributes, if necessary.
-
-If you are subscribed to Authentication Service for users, the **SAML Attributes** option is replaced with **Session Attributes**. The user attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
-
-Choose a specific SCIM attribute from the drop-down menu to apply the rule action to specific users, groups, departments, etc.:
-
-1. You can search for a specific attribute, select a listed attribute, or click **Clear Selection** to remove all selected attributes.
-2. After you make a selection, enter the SCIM attribute value (i.e., the users to whom the rule applies) in the text field that appears.
-3. Click **Add More** to add multiple attributes, if necessary.
-
-If you are subscribed to Authentication Service for users, the **SCIM Attributes** option is replaced with **User Attributes**. The group attributes are populated from Authentication Service and are used for defining various sign-on policies. To learn more, see [About Attributes](https://help.zscaler.com/authentication-service/about-attributes) and [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
-
-Choose a specific SCIM group from the drop-down menu to apply the rule action to a specific group:
-
-1. You can search for a specific group, select a listed group, or click **Clear Selection** to remove all selected groups.
-2. Click **Add More** to add multiple groups, if necessary.
-
-[Image: View identity provider, criteria, attribute]
-
-[Image: Add Timeout Policy window with SAML Attributes setting]
-
-[Image: Add Timeout Policy window with SAML Attributes setting]
 
 [Image: Add Timeout Policy window with Posture Profile Condition Set Boolean]
 
@@ -6122,49 +6049,46 @@ Choose a specific SCIM group from the drop-down menu to apply the rule action to
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-user-portal-acceptable-use-policy","lastmod":"2026-06-15T09:27Z","nid":"1484346"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-user-portal-acceptable-use-policy","lastmod":"2026-10-28T07:35Z","nid":"1484346"} -->
 ## Configuring a User Portal Acceptable Use Policy
 
 - Source: https://help.zscaler.com/zpa/configuring-user-portal-acceptable-use-policy
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > User Portal > Configuring a User Portal Acceptable Use Policy
-- Last modified: 2026-06-15T09:27Z
+- Last modified: 2026-10-28T07:35Z
 - Summary: How to configure an acceptable use policy for a user portal and Privileged Remote Access Portal in the Zscaler Admin Console.
 
 You can create an acceptable use policy (AUP) that your users must accept before they connect to a [user portal](https://help.zscaler.com/zpa/user-portal) and a [Privileged Remote Access (PRA) Portal](https://help.zscaler.com/zpa/accessing-privileged-remote-access-portal). AUPs provide visibility to authorized applications for your organization's employees and partners.
 
 To configure an AUP:
 
-1. Go to **Policies** > **Access Control** > **Clientless** > **Acceptable Use Policy**.
-2. On the **Acceptable Use Policy** page:
-  - **Frequency**: Select how often the user portal and PRA Portal display the AUP (i.e., **Once** or **Never**).
-  - **Display Text**: Enter or copy and paste your organization's AUP into the field.
-  - Under **Support Information**:
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser** > **Clientless Portal** > **Portal Acceptable Use Policy**.
+2. On the **Acceptable Use Policy** page: [Image: Creating an acceptable use policy]
+  1. **Frequency**: Select how often the user portal and PRA Portal display the AUP (i.e., **Once** or **Never**).
+  2. **Display Text**: Enter or copy and paste your organization's AUP into the field.
+  3. Under **Support Information**:
     - **Email**: Enter the email address for your organization's support team.
     - **Phone Number**: Enter the phone number for your organization's support team.
-
-[Image: View the Acceptable Use Policy page]
-
-1. (Optional) Click **Preview**to view the AUP that users will see when they initially access a user portal and PRA Portal.
-2. Click **Save**.
+3. (Optional) Click **Preview**to view the AUP that users will see when they initially access a user portal and PRA Portal.
+4. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-user-portal-links","lastmod":"2026-05-01T15:49Z","nid":"1484336"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-user-portal-links","lastmod":"2026-10-28T07:28Z","nid":"1484336"} -->
 ## Configuring User Portal Links
 
 - Source: https://help.zscaler.com/zpa/configuring-user-portal-links
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > User Portal > Configuring User Portal Links
-- Last modified: 2026-05-01T15:49Z
+- Last modified: 2026-10-28T07:28Z
 - Summary: How to configure links for your organization's user portals within the Zscaler Admin Console.
 
 Within the Zscaler Admin Console, you can add up to 500 links per user portal. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
 
 To add links to a user portal:
 
-1. Go to **Policies**>**Access Control**>**Clientless**>**Portal Links**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser** > **Web Access** > **Portal Links**.
 2. Click **Add**.
 
 The **Add Portal Links**page appears.
@@ -6187,17 +6111,15 @@ See image.
     1. **User Portal**: Select the user portal that can display these links. You can search for a user portal, click **Select All** **Displayed**, click the **Delete** icon next to the selection to remove it, or click **Clear All**to remove all selections.
     2. **Application Segments**: Select the application segments you want to associate to the user portals from the drop-down menu. The links you specify are based on the applications included in these segments. You can search for an application segment, click **Select All Displayed**, click the **Delete**icon next to the selection to remove it, or click **Clear All** to remove all selections.
     3. **Applications**: Select the applications that you want to include within the application segments you selected previously. Click **Clear All** to remove all selections. The application segment name and application segment domain both appear in the drop-down menu.
-    4. Click **Next**. See image.
-  - If you selected **Public Applications** in the previous step:
+    - See image.
+  - If you selected **Public Applications** in the previous step: See image.
     1. **User Portal**: Select the user portal that can display these links. You can select more than one user portal. You can search for a user portal, click **Select All** **Displayed**, click the **Delete**icon next to a selection to remove it, or click **Clear All** to remove all selections.
     2. Under **URLs**:
-      1. Select a protocol (i.e., **HTTP**, **HTTPS**) for the link.
+      1. Select a protocol for the link (i.e., **HTTP**or **HTTPS**).
       2. Enter a fully qualified domain name (FQDN) for the application (e.g., `www.example.com`).
       3. (Optional) Enter a specific path for the URL (e.g., entering `/preferences` creates a link pointing to `www.example.com/preferences`).
       4. (Optional) Click **Add**to add more public URLs.
 2. Click **Next**.
-
-See image.
 
 During configuration, you can only add up to 150 links at a time. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications). To avoid incorrect or inconsistent policy evaluation, a private application should not be used to a create a **Public Applications** link type. Zscaler recommends the following when adding a **Public Applications** link to an application segment:
 
@@ -6206,18 +6128,22 @@ During configuration, you can only add up to 150 links at a time. For a complete
 3. Create the private applications user portal link with the application configured in the application segment.
 
 1. On the **Links** page, a links list for all of the selected applications is displayed. Click **Expand All** to see more information about each link. Configure the following link information, as needed:
-  - **Name**: The name of the link, as specified in the application segment, is displayed by default. You can change this to any display name you require for the link. For example, if the default name is `www.example.com`, you can change it to `My Example Application`. This is how the link text appears within the user portal.
+  - **Name**: The name of the link and how it appears in the user portal.
+    - If you selected **Private Applications** in the **App Type** step, the link name as specified in the application segment is displayed by default. To change this name, click the link and enter the new name in the **Name**field. For example, if the default name is `www.example.com`, you can change it to `My Example Application`.
+    - If you selected **Public Applications** in the **App Type**step, the link name you entered in the **Link Type** step is displayed.
   - **Display on Portal**: Select **Enabled** to display the link in the user portal. If **Disabled** is selected, the link is not displayed on the user portal.
-  - **Protocol**: Select a protocol (i.e., **HTTP**, **HTTPS**) for the link.
+  - **Protocol**: Select a protocol for the link.
     - If you selected **Private Applications** in the App Type step:
       - For private applications where Browser Access is not enabled, you can specify **HTTP** or **HTTPS**.
       - For private applications where Browser Access is enabled, this field defaults to the protocol that was configured in the application segment, and it cannot be changed.
     - If you selected **Public Applications** in the App Type step, you must specify **HTTP** or **HTTPS**. By default, this field is populated based on the protocol selection.
-  - **Domain**: The domain name used in the URL for the link is automatically entered based on the configured application segments you selected in the Link Type step. This field is read only. Regardless of whether the application is Browser Access-enabled or requires Zscaler Client Connector, the URL string supports HTTP and HTTPS protocols.
-    - If this is a Browser Access-enabled application, the FQDN as specified in the application segment is displayed by default.
-    - If this is an application that can only be accessed with Zscaler Client Connector, the IP address or FQDN as specified in the application segment is displayed by default.
+  - **Domain**: The domain name used in the URL for the link.
+    - If you selected **Private Applications** in the **App Type** step, the domain as specified in the application segment is displayed by default. To change this name, click the link and enter the new domain in the **Domain** field. Regardless of whether the application is Browser Access-enabled or requires Zscaler Client Connector, the URL string supports HTTP and HTTPS protocols.
+      - If this is a Browser Access-enabled application, the FQDN as specified in the application segment is displayed by default.
+      - If this is an application that can only be accessed with Zscaler Client Connector, the IP address or FQDN as specified in the application segment is displayed by default.
+    - If you selected **Public Applications** in the **App Type** step, the domain you entered in the **Link Type** step is displayed.
   - **Path**: (Optional) By default this is set to forward slash (/), but you can edit this field to use a specific path for the URL. For example, an HTTPS link to `www.exampleapp1.com` would have a URL of `https://www.exampleapp1.com/` by default. However, you can change the path to `/preferences` so that the URL points to `https://www.exampleapp1.com/preferences`.
-  - **Description**: (Optional) You can enter a description for the link.
+  - **Description**: (Optional) Enter a description for the link.
   - **Logo/Favicon**: (Optional) Click **Select Image** to upload a logo or favicon for the link. You can upload any valid .ico, .jpg, or .png image file type that is 32x32 pixels or smaller.
 2. Click **Next**.
 
@@ -6227,30 +6153,32 @@ If a user is connecting to Private Access via Zscaler Client Connector on at lea
 
 For example, you can have an access policy rule that allows a user to access the HR application on their Windows device, but have another rule that allows them to access the sales application on their macOS device. In this example, the user sees links for the HR application and sales application on the user portal, but they can only access an application if they are using the proper device. To learn more, see [About Access Policy](https://help.zscaler.com/zpa/about-access-policy) and [About Device Posture Profiles](https://help.zscaler.com/zscaler-client-connector/about-device-posture-profiles).
 
-On the **Review** tab, review your link's configuration, then click **Save**.
+1. Click **Save**.
+
+On the **Review** tab, review your link's configuration.
 
 See image.
 
-[Image: Add Portal Links page with App Type tab]
+[Image: Specify if the links will be for private or public applications]
 
-[Image: Add Portal Links page with Link Type tab]
+[Image: Adding a link for a private applications]
 
-[Image: Add Portal Links page with Link Type tab]
+[Image: Adding links for public applications]
 
-[Image: Add Portal Links page with Links tab]
+[Image: Configuring details for individual links]
 
-[Image: Add Portal Links page with Review tab]
+[Image: Reviewing your application links]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-user-portals","lastmod":"2026-08-13T15:25Z","nid":"1484316"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-user-portals","lastmod":"2026-12-02T10:49Z","nid":"1484316"} -->
 ## Configuring User Portals
 
 - Source: https://help.zscaler.com/zpa/configuring-user-portals
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > User Portal > Configuring User Portals
-- Last modified: 2026-08-13T15:25Z
+- Last modified: 2026-12-02T10:49Z
 - Summary: How to configure user portals within the Zscaler Admin Console.
 
 After you configure a user portal, Private Access (ZPA) generates a canonical name (CNAME) that must be published in your public DNS. When a user's web browser resolves to the user portal URL, they need to be authenticated against their identity provider (IdP). After authentication, the user portal is displayed along with all associated application links. The user can only view links to applications they are allowed to access. To learn more, see [About User Portal Links](https://help.zscaler.com/zpa/about-user-portal-links).
@@ -6261,23 +6189,26 @@ The authentication timeout for a user portal session is based on the [default ti
 
 To add a user portal:
 
-1. Go to **Policies**>**Access Control**>**Clientless**>**User Portals**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**> **Clientless Portal**> **User Portals**.
 2. Click **Add**.
 
-The **Add User Portal** drawer appears.
+The **Add User Portal** drawer opens.
 
 1. In the **Add User Portal** drawer: See image.
-  - **Name**: Enter a name for the portal. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
-  - **Status**: Enable the portal. If disabled, the portal is inaccessible to users.
-  - **Certificate Type**: Select either **Managed**or **Custom**.
+  1. **Name**: Enter a name for the portal. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
+  2. **Status**: Make sure **Enabled**is selected. If disabled, the portal is inaccessible to users.
+  3. **Certificate Type**: Select either **Managed**or **Custom**.
     - If you select **Managed**, the portal certificate is managed by Zscaler.
       - Complete the following steps.
-    - If you select **Custom**, then you select an existing certificate.
+    - If you select **Custom**, you can select an existing certificate.
       - Complete the following steps.
-  - **Description**: (Optional) Enter a description for the portal.
-  - **Notification Banner**: If you want to display a notification to your users at the top of the portal page:
-    - **Status**: Enable the notification banner.
-    - **Message Text**: Enter the notification text that you want displayed in the portal's banner.
+  4. **Description**: (Optional) Enter a description for the portal.
+  5. **Session Timeout**: Enter the session timeout values. The maximum portal session duration is 7 days, regardless of whether the portal is in use or idle. Reauthentication is required when the portal expires and when the maximum portal session duration is reached. If the [IdP is configured in Private Access](https://help.zscaler.com/zpa/configuring-idp-single-sign), the Force Authentication (ForceZPAAuth) configuration is not mandatory for the idle timeout to work. Private Access sends `forceauth=yes` to the IdP regardless of whether the ForceZPAAuth configuration is enabled or disabled. If the [IdP is configured in Authentication Service](https://help.zscaler.com/authentication-service/about-external-identity-providers), you must enable the ForceZPAAuth configuration to send `forceauth=yes` to the IdP.
+    1. **Idle Timeout**: Enter the number of minutes a portal can be idle before timeout.
+    2. **Warning Before Timeout**: Enter the number of minutes before users are warned of idle timeout. Users can delay timeout up to three times.
+  6. **Notification Banner**: If you want to display a notification to your users at the top of the portal page:
+    1. **Status**: Select **Enabled**to display a banner.
+    2. **Message Text**: Enter the notification text that you want displayed in the portal's banner.
 2. Click **Save**.
 
 For user portals with a custom certificate, complete the following steps:
@@ -6287,17 +6218,17 @@ For user portals with a custom certificate, complete the following steps:
 
 Zscaler automatically manages the public DNS for the FQDN of user portals with a Zscaler-managed certificate.
 
-1. Enter the domain prefix.
+1. In the **Portal URL** field, enter the domain prefix.
 2. Select the domain suffix from the drop-down menu.
 3. Click the **Copy** icon to copy the URL.
 
 See image.
 
-1. Enter the full URL for the portal. This is the URL that the users access to view the portal. The URL must use the HTTPS protocol and be a fully qualified domain name (FQDN).
+1. In the **URL**field, enter the full URL for the portal that users will access. The URL must use the HTTPS protocol and be a fully qualified domain name (FQDN).
 
 A user portal's FQDN cannot be configured as an application within an application segment.
 
-1. Select a certificate from the **Portal Server Certificate** drop-down menu that is associated with the portal. Click the **Delete** icon next to the certificate to deselect it. To learn more, see [About (Web Server) Certificates](https://help.zscaler.com/zpa/about-web-server-certificates).
+1. From the **Portal Server Certificate** drop-down menu, select the certificate that is associated with the portal. Click the **Delete** icon next to the certificate to deselect it. To learn more, see [About (Web Server) Certificates](https://help.zscaler.com/zpa/about-web-server-certificates).
 
 The certificate must support the FQDN specified for the portal.
 
@@ -6312,16 +6243,18 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-version-profile","lastmod":"2026-09-24T21:06Z","nid":"1485026"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-version-profile","lastmod":"2026-12-22T09:42Z","nid":"1485026"} -->
 ## Configuring a Version Profile
 
 - Source: https://help.zscaler.com/zpa/configuring-version-profile
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Updates > Configuring a Version Profile
-- Last modified: 2026-09-24T21:06Z
-- Summary: Information on how to configure a version profile to select the App Connector group, Private Cloud Controller group, Private Service Edge for Private Access (ZPA) group, or Network Connector group build.
+- Last modified: 2026-12-22T09:42Z
+- Summary: Information on how to configure a version profile for the App Connector group, Private Cloud Controller group, Private Service Edge for Private Access (ZPA) group, or Network Connector group build.
 
-A version profile can be used to tie an App Connector group, Private Service Edge for Private Access (ZPA) group, Private Cloud Controller group, or Network Connector to a specific build. Configuring a version profile allows you to select a desired build for that profile; the version profile can then be assigned to one or more software component groups. This allows you to upgrade all software component groups to a specific build, or take a controlled approach to upgrade select software component groups to a specific build. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
+A version profile can be used to tie an App Connector group, Private Service Edge group for Private Access (ZPA), Private Cloud Controller group, or Network Connector group to a specific build. Configuring a version profile allows you to select a desired build for that profile; the version profile can then be assigned to one or more software component groups. This allows you to upgrade all software component groups to a specific build, or take a controlled approach to upgrade select software component groups to a specific build.
+
+Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
 The version profile is configured in the Zscaler Admin Console on the following pages:
 
@@ -6345,20 +6278,20 @@ Zscaler recommends the following version profile best practices to balance stabi
 
 [Image: Choose a version profile]
 
-The **Customer Version Profile** drawer appears.
+The **Customer Version Profile** drawer opens.
 
 1. In the **Customer Version Profile** drawer, click the **Version Profile** drop-down menu and select the desired profile:
-  - **Default**: The cloud-wide stable and default build. A software component build becomes a part of the default version profile when the respective profile is stable enough to push to a majority of users. This usually occurs at least one week after the New Release to ensure that enough adoption has occurred to declare the build as stable.
-  - **Previous Default**: The cloud-wide previous stable and default build. Provides a rollback ability. If you select **Previous Default**, the software components under the related group are checked weekly for updates.
-  - **New Release**: The latest cloud-wide released build. If you select **New Release**, the software components under the related group are checked daily for updates.
-  - **Custom**: A specialized build released only to help resolve issues. Zscaler Support provides custom version profiles to address and debug issues. Custom version profiles might not be visible in the Zscaler Admin Console.
+  - **Default**: The cloud-wide stable and default build. A software component build becomes a part of the default version profile when the respective profile is stable enough to push to a majority of users. This usually occurs at least one week after the new release to ensure that enough adoption has occurred to declare the build as stable.
+  - **Previous Default**: The cloud-wide previous stable and default build. Provides a rollback ability. The software components under the related group are checked weekly for updates.
+  - **New Release**: The latest cloud-wide released build. The software components under the related group are checked daily for updates.
+  - **Custom**: A specialized build released only to help resolve issues. Zscaler Support provides custom version profiles to address and debug issues. Custom version profiles might not be visible in the Zscaler Admin Console. Select a custom version profile from the **Select a Version Profile** drop-down menu that appears.
 
 See image.
 
-1. Choose whether you want to force update the software component group's version profiles that have**Persist Local Profile** enabled at the software component group level. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors), [Configuring Private Service Edges](https://help.zscaler.com/zpa/configuring-service-edges), [Configuring Private Cloud Controllers](https://help.zscaler.com/zpa/configuring-private-cloud-controllers), and [Configuring Network Connectors](https://help.zscaler.com/zpa/configuring-network-connectors). Admins can still override the version profile. However, Zscaler recommends the version profile is not changed when Force update the version profiles with persist local profile is enabled.
+1. (Optional) If you want to force update the software component group's version profiles that have**Persist Local Profile** enabled at the software component group level, select the checkbox. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors), [Configuring Private Service Edges](https://help.zscaler.com/zpa/configuring-service-edges), [Configuring Private Cloud Controllers](https://help.zscaler.com/zpa/configuring-private-cloud-controllers), and [Configuring Network Connectors](https://help.zscaler.com/zpa/configuring-network-connectors). Admins can still override the version profile. However, Zscaler recommends the version profile is not changed when the checkbox is selected.
 2. Click **Save**.
 
-In the scenario where a cloud stability fix or potential staged rollout is required, Private Access automatically assigns a build to a profile. This is denoted by the Zscaler Assigned text below the feature. When Private Access assigns the build for the profile, the version profile and force update features are disabled.
+In the scenario where a cloud stability fix or potential staged rollout is required, Private Access automatically assigns a build to a profile. This is denoted by Zscaler Assigned under the feature. When Private Access assigns the build for the profile, the version profile and force update features are disabled.
 
 See image
 
@@ -6367,15 +6300,16 @@ The Zscaler Assigned version profile is displayed under the Version Profile feat
 After the Zscaler Assigned version profile is deactivated, individual software component groups are reverted to the default version profile and cannot be reverted to the previous state of the build.
 
 1. Go to the software component group page in the Zscaler Admin Console.
-2. Click the **Edit**icon for the software component group you want to configure the version profile for.
+2. Locate the software component group you want to configure the version profile for, and click the **Edit**icon.
 3. On the **Edit**page for the software component group, click **Update Settings** and set the version profile for the selected group.
-  1. **Persist Local Version Profile:**Select **Inherit** to apply the version profile configured at the customer level or select **Override**to configure a version profile for the selected group.
-  2. If you overrode the version profile, click the **Choose a Version Profile** drop-down menu and select the desired profile:
-    - **Default**: The cloud-wide stable and default build. A software component build becomes a part of the default version profile when the respective profile is stable enough to push to a majority of users. This usually occurs at least one week after the New Release to ensure that enough adoption has occurred to declare the build as stable.
-    - **Previous Default**: The cloud-wide previous stable and default build. Provides a rollback ability. If you select **Previous Default**, the software components under the related group are checked weekly for updates.
-    - **New Release**: The latest cloud-wide released build. If you select **New Release**, the software components under the related group are checked daily for updates.
-    - **Custom**: A specialized build released only to help resolve issues. Zscaler Support provides custom version profiles to address and debug issues. Custom version profiles might not be visible in the Zscaler Admin Console.
-  3. Select a day and time to update software components in the group for the software update schedule.
+  1. **Persist Local Version Profile**: Select an option:
+    - **Inherit**: Apply the version profile configured at the customer level.
+    - **Override:**Configure a version profile for the selected group. If you select this option, the **Choose a Version Profile** drop-down menu appears. Select a profile:
+      - **Default**: The cloud-wide stable and default build. A software component build becomes a part of the default version profile when the respective profile is stable enough to push to a majority of users. This usually occurs at least one week after the new release to ensure that enough adoption has occurred to declare the build as stable.
+      - **Previous Default**: The cloud-wide previous stable and default build. Provides a rollback ability. The software components under the related group are checked weekly for updates.
+      - **New Release**: The latest cloud-wide released build. The software components under the related group are checked daily for updates.
+      - **Custom**: A specialized build released only to help resolve issues. Zscaler Support provides custom version profiles to address and debug issues. Custom version profiles might not be visible in the Zscaler Admin Console. Select a custom version profile from the **Select a Version Profile** drop-down menu that appears.
+  2. **Software Update Schedule**: Select a day and time to update software components in the group for the software update schedule.
 
 See image.
 
@@ -6398,58 +6332,60 @@ After the Zscaler Assigned version profile is deactivated, individual software c
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-vpn-access-policies","lastmod":"2026-10-02T08:57Z","nid":"1533883"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-vpn-access-policies","lastmod":"2026-11-16T12:38Z","nid":"1533883"} -->
 ## Configuring VPN Access Policies
 
 - Source: https://help.zscaler.com/zpa/configuring-vpn-access-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Access Policy > Configuring VPN Access Policies
-- Last modified: 2026-10-02T08:57Z
+- Last modified: 2026-11-16T12:38Z
 - Summary: How to configure a VPN access policy rule.
 
 VPN access policy rules enable you to allow or block network traffic on VPN Service Edges. VPN (for Legacy Apps) supports a maximum of 1,000 policy rules. For a complete list of ranges and limitations for access policy rules, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
 
 Per Private Access (ZPA) policy evaluation, VPN (for Legacy Apps) evaluates access policy rules using a top-down, specific-match principle. Traffic that doesn't match any access policy rule is blocked by default. If you are new to VPN (for Legacy Apps), you must create a policy rule to allow any traffic through the VPN tunnel.
 
-Before you configure an access policy rule, consider configuring [IP address objects](https://help.zscaler.com/zpa/about-address-book) for grouping Classless Inter-Domain Routings (CIDRs) and IP addresses that can be used as a source or destination network in multiple policy rules to help organize the network resources to protect.
+Before you configure an access policy rule, consider configuring [IP address objects](https://help.zscaler.com/zpa/about-ip-address-object) for grouping Classless Inter-Domain Routings (CIDRs) and IP addresses that can be used as a source or destination network in multiple policy rules to help organize the network resources to protect.
 
 To configure an access policy rule:
 
 1. Go to **Private Access**>**VPN (for Legacy Apps)**>**VPN Access Policy**.
-2. Click **Add**. The **Add Rule** page appears.
+2. Click **Add Rule**. The **Add Rule** page appears.
 3. On the**Add Rule**page: See image.
-  - In **Source Networks**, choose one of the following
-    - **IP Addresses**
-      - **IP Address**: Enter an IP address, and click **Add**. A maximum of 64 IP addresses or IP subnets is allowed. You can also click **Import LAN/Client Subnets**or**Address Book**to define destinations from a predefined list.
-    - **IdP Attributes**
-      - **Select** **IdP:** Create granular access rules based on user identity information provided by your IdP. You can build rules that rely on a single attribute or multiple attributes from the same IdP, or you use a combination of attributes spanning different IdPs.
-      - **Import IdP Attribute Object:** Apply a preconfigured set of IdP criteria.
-  - In **Destination Networks**, choose one of the following
-    - **IP Addresses**
-      - **IP Address**: Enter an IP address, and click **Add**. A maximum of 64 IP addresses or IP subnets is allowed. You can also click **Import LAN/Client Subnets**or**Address Book**to define destinations from a predefined list.
-    - **IdP Attributes**
-      - **Select** **IdP:** Create granular access rules based on user identity information provided by your IdP. You can build rules that rely on a single attribute or multiple attributes from the same IdP, or you use a combination of attributes spanning different IdPs.
-      - **Import IdP Attribute Object:** Apply a preconfigured set of IdP criteria.
-  - **Protocols**: Select an IP protocol for communication.
-  - **Action**: Select one of the following actions when the traffic matches the rule:
+  1. **Source Networks:** Select an option to define the source:
+    - **IP Addresses:**Enter an IP address, and click **Add**. A maximum of 64 IP addresses or IP subnets is allowed. You can also click **Import LAN/Client Subnets**or**Address Book**to define sources from a predefined list.
+    - **IdP Attributes:**Select identity providers to create access rules and choose one of the following:
+      - ​​​​​​​**Add SAML Attributes**: Click **Any SAML Attribute** if you want to allow logs for any user to be streamed (i.e., the policy applies to any users, groups, departments, etc.). By default, the policy is set to **Any SAML attribute from an IdP**. Click a specific [SAML attribute](https://help.zscaler.com/zpa/about-saml-attributes) if you want to allow logs for only specific users, groups, departments, etc. to be streamed. You can also search for a specific group. After you make a selection, enter the SAML attribute value (i.e., the users to whom the policy applies) in the text field that appears. Click **More SAML Attributes** to add multiple attributes, if necessary.
+      - **Add SCIM Attributes**: From the drop-down menu, select the SCIM attribute you want to be streamed. You can also search for a specific SCIM attribute. After you select the SCIM attribute, select the SCIM user. Click **More SCIM Attributes** to add multiple SCIM attributes, if necessary.
+      - **Add SCIM Group** **Attributes**: From the drop-down menu, select the SCIM group you want to be streamed. You can also search for a specific SCIM group. Click **More SCIM Group Attributes** to add multiple SCIM groups, if necessary.
+      - Click **Import IdP Attribute Object**to applya preconfigured set of IdP criteria.
+  2. **Destination Networks:** Select an option to define the destination:
+    - **IP Addresses:**Enter an IP address, and click **Add**. A maximum of 64 IP addresses or IP subnets is allowed. You can also click **Import LAN/Client Subnets**or**Address Book**to define destinations from a predefined list.
+    - **IdP Attributes:** Select identity providers to create access rules and choose one of the following:
+      - **Add SAML Attributes**: Click **Any SAML Attribute** if you want to allow logs for any user to be streamed (i.e., the policy applies to any users, groups, departments, etc.). By default, the policy is set to **Any SAML attribute from an IdP**. Click a specific [SAML attribute](https://help.zscaler.com/zpa/about-saml-attributes) if you want to allow logs for only specific users, groups, departments, etc. to be streamed. You can also search for a specific group. After you make a selection, enter the SAML attribute value (i.e., the users to whom the policy applies) in the text field that appears. Click **More SAML Attributes** to add multiple attributes, if necessary.
+      - **Add SCIM Attributes**: From the drop-down menu, select the SCIM attribute you want to be streamed. You can also search for a specific SCIM attribute. After you select the SCIM attribute, select the SCIM user. Click **More SCIM Attributes** to add multiple SCIM attributes, if necessary.
+      - **Add SCIM Group** **Attributes**: From the drop-down menu, select the SCIM group you want to be streamed. You can also search for a specific SCIM group. Click **More SCIM Group Attributes** to add multiple SCIM groups, if necessary.
+      - Click **Import IdP Attribute Object**to applya preconfigured set of IdP criteria.
+  3. **Protocols**: Select an IP protocol for communication.
+  4. **Action**: Select one of the following actions when the traffic matches the rule:
     - **Allow**: Allows access to the network.
     - **Block**: Blocks access to the network.
-  - **Rule Name**: Enter a name for the access policy rule. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
-  - **Rule Status**: Select **Enabled**or **Disabled**to activate or deactivate the rule.
+  5. **Rule Name**: Enter a name for the access policy rule. The name cannot contain special characters, except for periods (.), hyphens (-), and underscores ( _ ).
+  6. **Rule Status**: Select **Enabled**or **Disabled**to activate or deactivate the rule.
 4. Click **Save**.
 
-[Image: Adding a VPN access policy rule page]
+[Image: Adding a VPN access policy rule]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-vpn-diagnostics-sessions","lastmod":"2026-09-21T08:42Z","nid":"1530796"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-vpn-diagnostic-sessions","lastmod":"2026-10-12T10:16Z","nid":"1530796"} -->
 ## Configuring VPN Diagnostic Sessions
 
-- Source: https://help.zscaler.com/zpa/configuring-vpn-diagnostics-sessions
+- Source: https://help.zscaler.com/zpa/configuring-vpn-diagnostic-sessions
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Dashboard & Diagnostics > Configuring VPN Diagnostic Sessions
-- Last modified: 2026-09-21T08:42Z
+- Last modified: 2026-10-12T10:16Z
 - Summary: How to add VPN diagnostic sessions on the Support Information page in VPN (for Legacy Apps).
 
 You can add VPN diagnostic sessions that run commands on VPN Service Edges, Network Connectors, and Network Connector groups. You can then filter and view the outputs of these sessions to assist in troubleshooting.
@@ -6491,6 +6427,7 @@ The following table provides a list of commands available for a VPN diagnostic s
 | DNSLOOKUP AAAA RECORD | The DNS lookup command to resolve the AAAA record. Ports are not specified in DNS lookup commands. | confluence.corp.com | Any alphanumeric without a port | ^[a-z0-9-_.]*[a-z]+[a-z0-9-_.]*?$ |
 | DNSLOOKUP A RECORD | The DNS lookup command to resolve the A record. Ports are not specified in DNS lookup commands. | jira.corp.com | Any alphanumeric without a port | ^[a-z0-9-_.]*[a-z]+[a-z0-9-_.]*?$ |
 | DNSLOOKUP SRV RECORD | The DNS lookup command to resolve the SRV record. Ports are not specified in DNS lookup commands. | confluence.corp.com | Any alphanumeric without a port | ^[a-z0-9-_.]*[a-z]+[a-z0-9-_.]*?$ |
+| CRYPTO PING | The crypto ping command verifies connectivity between your VPN Service Edge and one or more Network Connector. This command is exclusive and cannot be run with other commands. This command can only be run from a VPN Service Edge. | Not applicable. The **Targets**field changes to **NP Target Connector**. Select the destination Network Connector. | N/A | N/A |
 | ICMP PING | The Internet Control Message Protocol (ICMP) ping command to test reachability of a host on an Internet Protocol (IP) network. | Examples of valid arguments: jira.corp.com; 1.1.1.1; google.com | Any alphanumeric without a port | ^[a-z0-9-_.]*[a-z]+[a-z0-9-_.]*(:[0-9]+)?$ |
 | TCP PING | The Transmission Control Protocol (TCP) ping command to test reachability to a port, or range of ports, for a list of hostnames or IP addresses. | Examples of valid arguments: jira.corp.com:80; 1.1.1.1:443; google.com:443; IP in IPv6 format with port: [2607:f8b0:400a:806:200]:80 | Any alphanumeric with optional port | ^[a-z0-9-_.]*[a-z]+[a-z0-9-_.]*(:[0-9]+)?$ |
 | PCAP | The PCAP (Packet Capture or TCP Dump) command to capture network traffic. This allows admins to troubleshoot connectivity between an App Connector and Public Service Edge for Private Access (ZPA), or between an App Connector and applications. A maximum of one PCAP command per session is allowed. The maximum PCAP file size for a single session is 1 GB, while the maximum size of the individual PCAP files is 100 MB (e.g., if the PCAP capture is 350 MB, then three files are downloaded at 100 MB each, and then one file is downloaded at 50 MB). After the files are downloaded on the host machine, you can merge the files for analysis. After the PCAP session is complete, you can download the session output. To download the session output of the PCAP: Expand the PCAP session in the table.; Click the App Connector or Private Service Edge for Private Access. The **Session Output** window appears.; In the **Session Output** window, click the **Download**icon. | Examples of valid arguments: Interfaces: eth0 (optional); Application: jira.corp.com (optional); 10.1.1.1 (optional); IP in IPv4 and IPv6 formats: [2607:f8b0:400a:806:200] and [2607:f8b0:400a:806:200]:80; FQDN: Fully resolvable by the device as done by tcpdump. The maximum allowed characters is 51.; IP with port supported: 1.1.1.1:80; FQDN with port: abc.com:80 | Any alphanumeric with optional port | N/A |
@@ -6521,13 +6458,13 @@ The following table provides a list of commands available for a VPN diagnostic s
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-vpn-service-edges","lastmod":"2026-09-21T09:35Z","nid":"1529072"} -->
-## Configuring VPN Service Edges
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-vpn-service-edges","lastmod":"2026-10-08T12:16Z","nid":"1529072"} -->
+## Configuring VPN Service Edge
 
 - Source: https://help.zscaler.com/zpa/configuring-vpn-service-edges
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Configuration > Configuring VPN Service Edges
-- Last modified: 2026-09-21T09:35Z
+- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Configuration > Configuring VPN Service Edge
+- Last modified: 2026-10-08T12:16Z
 - Summary: How to add and configure a new VPN Service Edge in the Zscaler Admin Console.
 
 You can create [VPN Service Edges](https://help.zscaler.com/zpa/about-vpn-service-edges) in the Zscaler Admin Console. For a complete list of ranges and limits, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
@@ -6558,13 +6495,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-vpn-user-enablement-rules","lastmod":"2026-09-21T09:41Z","nid":"1529082"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-vpn-user-enablement-rules","lastmod":"2026-10-08T13:30Z","nid":"1529082"} -->
 ## Configuring VPN User Enablement Rules
 
 - Source: https://help.zscaler.com/zpa/configuring-vpn-user-enablement-rules
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Configuration > Configuring VPN User Enablement Rules
-- Last modified: 2026-09-21T09:41Z
+- Last modified: 2026-10-08T13:30Z
 - Summary: How to configure VPN user enablement rules.
 
 User enablement rules allow you to control access to VPN tunnels and set posture profile validation on users' devices. For a complete list of ranges and limitations for VPN user enablement rules, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
@@ -6668,13 +6605,13 @@ Choose a specific SCIM group name from the drop-down menu to apply the rule acti
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/configuring-websocket-controls","lastmod":"2026-10-04T07:06Z","nid":"1485211"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/configuring-websocket-controls","lastmod":"2026-12-27T06:06Z","nid":"1485211"} -->
 ## Configuring WebSocket Controls
 
 - Source: https://help.zscaler.com/zpa/configuring-websocket-controls
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > AppProtection for Private Application Traffic > WebSocket Controls > Configuring WebSocket Controls
-- Last modified: 2026-10-04T07:06Z
+- Last modified: 2026-12-27T06:06Z
 - Summary: How to add and configure a new set of WebSocket custom controls for AppProtection profiles within the Zscaler Admin Console.
 
 You can add WebSocket Controls to use as part of your [AppProtection profiles](https://help.zscaler.com/zpa/about-appprotection-profiles) in the Zscaler Admin Console. To learn more, see [About WebSocket Controls](https://help.zscaler.com/zpa/about-websocket-controls).
@@ -6814,7 +6751,7 @@ Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php)
 
 To learn more, see the [App Connector Deployment Guide](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for your platform.
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
@@ -6823,6 +6760,24 @@ For VMware platform deployment, the default configuration to allow the host to d
 - CPU: total CPU GHz (the number of cores (2 or 4 cores) multiplied by the GHz per core)
 
 To learn more, refer to the [VMware documentation](https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.resmgmt.doc/GUID-8B88D3D8-E9D9-4C05-A065-B3DE1FFFB401.html).
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- A physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
 
 Using these specifications, each App Connector supports up to 500 Mbps of throughput. To learn more, see [Understanding App Connector Throughput](https://help.zscaler.com/zpa/connector-deployment-prerequisites#ConnectorThroughput) in this article. Based on Zscaler's recommendations, determine the App Connector sizing requirements for your deployment. If disk space fills up in the App Connector, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#diskspace_archive).
 
@@ -6847,7 +6802,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). The followi
 - App Connectors communicate over the provided (default) gateway, which is most likely your ISP WAN broadband connection.
 - Using double encryption affects throughput. However, the effect varies based on the number of applications that are enabled for double encryption.
 
-If you have a 1 Gbps connection (aggregate) in your data center, you can use the throughput guidelines in the following table to make sure that you have enough App Connectors to support the connection and room for failover (N+1). For example, with a 1 Gbps connection, you would need to deploy 2 to 3 App Connectors if your applications are not using double encryption, but 4 to 6 App Connectors if they are. To learn more, see [Understanding Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption).
+If you have a 1 Gbps connection (aggregate) in your service location, you can use the throughput guidelines in the following table to make sure that you have enough App Connectors to support the connection and room for failover (N+1). For example, with a 1 Gbps connection, you would need to deploy 2 to 3 App Connectors if your applications are not using double encryption, but 4 to 6 App Connectors if they are. To learn more, see [Understanding Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption).
 
 The following throughput guidelines apply based upon the recommended App Connector specifications:
 
@@ -6859,7 +6814,7 @@ The following throughput guidelines apply based upon the recommended App Connect
 | 75% | 312.5 Mbps |
 | 100% | 250 Mbps |
 
-It is possible to increase App Connector throughput up to 1 Gbps per App Connector by running the App Connector on hardware with more memory and CPUs along with increased network link speed. If you have a 10 Gbps connection (aggregate) in your data center, and you want to increase the App Connector throughput up to 1 Gbps per App Connector, you can increase the underlying VM spec as follows:
+It is possible to increase App Connector throughput up to 1 Gbps per App Connector by running the App Connector on hardware with more memory and CPUs along with increased network link speed. If you have a 10 Gbps connection (aggregate) in your service location, and you want to increase the App Connector throughput up to 1 Gbps per App Connector, you can increase the underlying VM spec as follows:
 
 - 8 vCPU cores for virtual machines or 4 CPU cores for physical machines
 - 8 GB RAM
@@ -6899,19 +6854,19 @@ Zscaler recommends treating access to App Connectors as privileged, so only auth
 
 The App Connector VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the App Connector VMs to ensure that memory growth does not have an impact on App Connector performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [App Connector Deployment Guide](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for the platform you're using.
 
-Private Access provides Security Technical Implementation Guide (STIG) VM images for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [App Connector Software by Platform](https://help.zscaler.com/zpa/zpa-app-connector-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are configured with minimal listening services to reduce the remotely exploitable attack surface. Because these are essentially unmodified operating systems (currently based on RHEL 9.x), you can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Update Software Components System Software](https://help.zscaler.com/zpa/managing-software-components#Updating).
+Private Access provides Security Technical Implementation Guide (STIG) VM images for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [App Connector Software by Platform](https://help.zscaler.com/zpa/zpa-app-connector-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are configured with minimal listening services to reduce the remotely exploitable attack surface. Because these are essentially unmodified operating systems (currently based on RHEL 9.x), you can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
 
 Because vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting App Connectors using firewall policies. Additionally, if you've installed the App Connector as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy an App Connector in such an environment as long as the App Connector is able to reach all Zscaler data centers containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy an App Connector in such an environment as long as the App Connector is able to reach all Zscaler service locations containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All Zscaler data centers containing Public Service Edges for Private Access must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler’s policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All Zscaler service locations containing Public Service Edges for Private Access must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. App Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
-By design, certificate verification is not configurable to maintain the integrity of the service. Ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the App Connector. This is necessary for allowing the App Connector to resolve and reach Public Service Edges or Private Service Edges. If you are using OAuth 2.0, ensure that the OAuth server FQDN`zpa-oauth.private.zscaler.com` is in the allowlist, and user devices are allowed to make an outbound connection to the `zpa-oauth.private.zscaler.com` server. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+By design, certificate verification is not configurable to maintain the integrity of the service. Ensure that `*.prod.zpath.net` is in your SSL bypass list for traffic originating from the App Connector. This is necessary for allowing the App Connector to resolve and reach Public Service Edges or Private Service Edges. If you are using OAuth 2.0, ensure that the OAuth server FQDN`zpa-oauth.private.zscaler.com` is in the allowlist, and user devices are allowed to make an outbound connection to the `zpa-oauth.private.zscaler.com` server. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 For Private Access integration with ZDX, App Connector firewall requirements must align with the respective ZDX configuration. You must configure the firewall to allow egress traffic on the TCP, UDP, and ICMP protocols. App Connectors must be able to egress traffic to port 443 for Zscaler Service Edge connections and the ports of all configured applications (i.e., ports that are configured in all application segments that are registered on the App Connector).
 
@@ -7219,18 +7174,13 @@ After the App Connectors are initialized, they are provisioned into the App Conn
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -7333,106 +7283,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -7460,105 +7310,6 @@ myexampledomain.com
 ```
 $ sudo systemctl restart zpa-connector
 ```
-
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
 
 1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
 2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
@@ -7643,7 +7394,7 @@ Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php)
 
 To learn more, see the [App Connector Deployment Guide](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for your platform.
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
@@ -7652,6 +7403,24 @@ For VMware platform deployment, the default configuration to allow the host to d
 - CPU: total CPU GHz (the number of cores (2 or 4 cores) multiplied by the GHz per core)
 
 To learn more, refer to the [VMware documentation](https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.resmgmt.doc/GUID-8B88D3D8-E9D9-4C05-A065-B3DE1FFFB401.html).
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- A physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
 
 Using these specifications, each App Connector supports up to 500 Mbps of throughput. To learn more, see [Understanding App Connector Throughput](https://help.zscaler.com/zpa/connector-deployment-prerequisites#ConnectorThroughput) in this article. Based on Zscaler's recommendations, determine the App Connector sizing requirements for your deployment. If disk space fills up in the App Connector, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#diskspace_archive).
 
@@ -7676,7 +7445,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). The followi
 - App Connectors communicate over the provided (default) gateway, which is most likely your ISP WAN broadband connection.
 - Using double encryption affects throughput. However, the effect varies based on the number of applications that are enabled for double encryption.
 
-If you have a 1 Gbps connection (aggregate) in your data center, you can use the throughput guidelines in the following table to make sure that you have enough App Connectors to support the connection and room for failover (N+1). For example, with a 1 Gbps connection, you would need to deploy 2 to 3 App Connectors if your applications are not using double encryption, but 4 to 6 App Connectors if they are. To learn more, see [Understanding Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption).
+If you have a 1 Gbps connection (aggregate) in your service location, you can use the throughput guidelines in the following table to make sure that you have enough App Connectors to support the connection and room for failover (N+1). For example, with a 1 Gbps connection, you would need to deploy 2 to 3 App Connectors if your applications are not using double encryption, but 4 to 6 App Connectors if they are. To learn more, see [Understanding Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption).
 
 The following throughput guidelines apply based upon the recommended App Connector specifications:
 
@@ -7688,7 +7457,7 @@ The following throughput guidelines apply based upon the recommended App Connect
 | 75% | 312.5 Mbps |
 | 100% | 250 Mbps |
 
-It is possible to increase App Connector throughput up to 1 Gbps per App Connector by running the App Connector on hardware with more memory and CPUs along with increased network link speed. If you have a 10 Gbps connection (aggregate) in your data center, and you want to increase the App Connector throughput up to 1 Gbps per App Connector, you can increase the underlying VM spec as follows:
+It is possible to increase App Connector throughput up to 1 Gbps per App Connector by running the App Connector on hardware with more memory and CPUs along with increased network link speed. If you have a 10 Gbps connection (aggregate) in your service location, and you want to increase the App Connector throughput up to 1 Gbps per App Connector, you can increase the underlying VM spec as follows:
 
 - 8 vCPU cores for virtual machines or 4 CPU cores for physical machines
 - 8 GB RAM
@@ -7728,19 +7497,19 @@ Zscaler recommends treating access to App Connectors as privileged, so only auth
 
 The App Connector VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the App Connector VMs to ensure that memory growth does not have an impact on App Connector performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [App Connector Deployment Guide](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for the platform you're using.
 
-Private Access provides Security Technical Implementation Guide (STIG) VM images for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [App Connector Software by Platform](https://help.zscaler.com/zpa/zpa-app-connector-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are configured with minimal listening services to reduce the remotely exploitable attack surface. Because these are essentially unmodified operating systems (currently based on RHEL 9.x), you can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Update Software Components System Software](https://help.zscaler.com/zpa/managing-software-components#Updating).
+Private Access provides Security Technical Implementation Guide (STIG) VM images for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [App Connector Software by Platform](https://help.zscaler.com/zpa/zpa-app-connector-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are configured with minimal listening services to reduce the remotely exploitable attack surface. Because these are essentially unmodified operating systems (currently based on RHEL 9.x), you can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
 
 Because vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting App Connectors using firewall policies. Additionally, if you've installed the App Connector as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy an App Connector in such an environment as long as the App Connector is able to reach all Zscaler data centers containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy an App Connector in such an environment as long as the App Connector is able to reach all Zscaler service locations containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All Zscaler data centers containing Public Service Edges for Private Access must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler’s policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All Zscaler service locations containing Public Service Edges for Private Access must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. App Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
-By design, certificate verification is not configurable to maintain the integrity of the service. Ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the App Connector. This is necessary for allowing the App Connector to resolve and reach Public Service Edges or Private Service Edges. If you are using OAuth 2.0, ensure that the OAuth server FQDN`zpa-oauth.private.zscaler.com` is in the allowlist, and user devices are allowed to make an outbound connection to the `zpa-oauth.private.zscaler.com` server. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+By design, certificate verification is not configurable to maintain the integrity of the service. Ensure that `*.prod.zpath.net` is in your SSL bypass list for traffic originating from the App Connector. This is necessary for allowing the App Connector to resolve and reach Public Service Edges or Private Service Edges. If you are using OAuth 2.0, ensure that the OAuth server FQDN`zpa-oauth.private.zscaler.com` is in the allowlist, and user devices are allowed to make an outbound connection to the `zpa-oauth.private.zscaler.com` server. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 For Private Access integration with ZDX, App Connector firewall requirements must align with the respective ZDX configuration. You must configure the firewall to allow egress traffic on the TCP, UDP, and ICMP protocols. App Connectors must be able to egress traffic to port 443 for Zscaler Service Edge connections and the ports of all configured applications (i.e., ports that are configured in all application segments that are registered on the App Connector).
 
@@ -7921,18 +7690,13 @@ After the App Connector provisioning key is applied, and you have made any neces
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -8035,106 +7799,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -8163,105 +7827,6 @@ myexampledomain.com
 $ sudo systemctl restart zpa-connector
 ```
 
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
-
 1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
 2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
 3. In the Zscaler Admin Console, add the enrollment token for your software component:
@@ -8287,13 +7852,13 @@ Add a Network Connector and enter the OAuth enrollment token on the **Add Networ
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/connector-deployment-guide-vmware-platforms","lastmod":"2026-09-30T16:47Z","nid":"1483731"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/connector-deployment-guide-vmware-platforms","lastmod":"2026-12-21T13:02Z","nid":"1483731"} -->
 ## App Connector Deployment Guide for VMware Platforms
 
 - Source: https://help.zscaler.com/zpa/connector-deployment-guide-vmware-platforms
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > App Connector Management > App Connector Deployment Guides for Supported Platforms > App Connector Deployment Guide for VMware Platforms
-- Last modified: 2026-09-30T16:47Z
+- Last modified: 2026-12-21T13:02Z
 - Summary: How to deploy an App Connector on VMware platforms with vCenter or vSphere Hypervisor (ESXi), including platform prerequisites and recommendations as well as post-deployment verification checks.
 
 This deployment guide provides information on prerequisites, how to deploy an App Connector on a VMware platform with vCenter or vSphere Hypervisor (ESXi), and post-deployment verification checks. For general information regarding App Connector deployment for Private Access, see [About Deploying App Connectors](https://help.zscaler.com/zpa/about-deploying-connectors).
@@ -8417,26 +7982,24 @@ See image.
 
 This article provides migration instructions to replace CentOS 7 instances with Red Hat Enterprise Linux 9 (RHEL 9). The enrollment and provisioning of new App Connectors can be automated in a few steps using Terraform (IaC) or Container Orchestration to further simplify deployment.
 
-Note the following requirements for successfully migrating from CentOS 7 to RHEL 9:
+Review the following requirements for successfully migrating from CentOS 7 to RHEL 9:
 
 - Use a fresh install for all deployments.
 - The EL9 repository must be used with RHEL 9 base OS. Older platform binaries (EL7/EL8) are not supported.
 - Ensure that the`/opt/zscaler/var` folder is empty before install.
 - Yum upgrades from EL7/EL8 to RHEL9 are not supported.
 
-Use the following steps to migrate from CentOS 7 to RHEL 9:
+To migrate from CentOS 7 to RHEL 9:
 
 1. Use a current [provisioning key](https://help.zscaler.com/zpa/about-connector-provisioning-keys) or create a new [App Connector group](https://help.zscaler.com/zpa/about-connector-groups) with a provisioning key for each location.
-
-1. Verify the [version profile](https://help.zscaler.com/zpa/configuring-version-profile) is set to **Default**, **Previous Default**, or **New Release**. See image.
-
-1. Follow the [step-by-step guide](https://help.zscaler.com/zpa/connector-deployment-guide-vmware-platforms) to deploy new VMs using the RHEL 9 images and newly created provisioning keys. Ensure the yum repository is pointing to the new RHEL 9 link: `https://yum.private.zscaler.com/yum/el9`
+2. Verify the [version profile](https://help.zscaler.com/zpa/configuring-version-profile) is set to **Default**, **Previous Default**, or **New Release**. See image.
+3. Follow the [step-by-step guide](https://help.zscaler.com/zpa/connector-deployment-guide-vmware-platforms) to deploy new VMs using the RHEL 9 images and newly created provisioning keys. Ensure the yum repository is pointing to the new RHEL 9 link: `https://yum.private.zscaler.com/yum/el9`
 
 Only RHEL 9 repositories and RPMs are supported on RHEL 9.
 
 1. Add the new App Connector groups to each respective server group. [Image: Add server group.]
 2. (Optional) [Disable the App Connector groups](https://help.zscaler.com/zpa/editing-connector-groups) 5 minutes prior to the regional off-hours maintenance window to allow connections to gradually drain down.
-3. During regional off hours, remove the CentOS 7 App Connector groups. [Image: Edit server group.]
+3. During regional off hours, remove the CentOS 7 App Connector groups.
 
 [Image: Persist local version profile disabled and version profile default]
 
@@ -8473,7 +8036,7 @@ Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php)
 
 To learn more, see the [App Connector Deployment Guide](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for your platform.
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
@@ -8482,6 +8045,24 @@ For VMware platform deployment, the default configuration to allow the host to d
 - CPU: total CPU GHz (the number of cores (2 or 4 cores) multiplied by the GHz per core)
 
 To learn more, refer to the [VMware documentation](https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.resmgmt.doc/GUID-8B88D3D8-E9D9-4C05-A065-B3DE1FFFB401.html).
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- A physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
 
 Using these specifications, each App Connector supports up to 500 Mbps of throughput. To learn more, see [Understanding App Connector Throughput](https://help.zscaler.com/zpa/connector-deployment-prerequisites#ConnectorThroughput) in this article. Based on Zscaler's recommendations, determine the App Connector sizing requirements for your deployment. If disk space fills up in the App Connector, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#diskspace_archive).
 
@@ -8506,7 +8087,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). The followi
 - App Connectors communicate over the provided (default) gateway, which is most likely your ISP WAN broadband connection.
 - Using double encryption affects throughput. However, the effect varies based on the number of applications that are enabled for double encryption.
 
-If you have a 1 Gbps connection (aggregate) in your data center, you can use the throughput guidelines in the following table to make sure that you have enough App Connectors to support the connection and room for failover (N+1). For example, with a 1 Gbps connection, you would need to deploy 2 to 3 App Connectors if your applications are not using double encryption, but 4 to 6 App Connectors if they are. To learn more, see [Understanding Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption).
+If you have a 1 Gbps connection (aggregate) in your service location, you can use the throughput guidelines in the following table to make sure that you have enough App Connectors to support the connection and room for failover (N+1). For example, with a 1 Gbps connection, you would need to deploy 2 to 3 App Connectors if your applications are not using double encryption, but 4 to 6 App Connectors if they are. To learn more, see [Understanding Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption).
 
 The following throughput guidelines apply based upon the recommended App Connector specifications:
 
@@ -8518,7 +8099,7 @@ The following throughput guidelines apply based upon the recommended App Connect
 | 75% | 312.5 Mbps |
 | 100% | 250 Mbps |
 
-It is possible to increase App Connector throughput up to 1 Gbps per App Connector by running the App Connector on hardware with more memory and CPUs along with increased network link speed. If you have a 10 Gbps connection (aggregate) in your data center, and you want to increase the App Connector throughput up to 1 Gbps per App Connector, you can increase the underlying VM spec as follows:
+It is possible to increase App Connector throughput up to 1 Gbps per App Connector by running the App Connector on hardware with more memory and CPUs along with increased network link speed. If you have a 10 Gbps connection (aggregate) in your service location, and you want to increase the App Connector throughput up to 1 Gbps per App Connector, you can increase the underlying VM spec as follows:
 
 - 8 vCPU cores for virtual machines or 4 CPU cores for physical machines
 - 8 GB RAM
@@ -8558,36 +8139,31 @@ Zscaler recommends treating access to App Connectors as privileged, so only auth
 
 The App Connector VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the App Connector VMs to ensure that memory growth does not have an impact on App Connector performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [App Connector Deployment Guide](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for the platform you're using.
 
-Private Access provides Security Technical Implementation Guide (STIG) VM images for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [App Connector Software by Platform](https://help.zscaler.com/zpa/zpa-app-connector-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are configured with minimal listening services to reduce the remotely exploitable attack surface. Because these are essentially unmodified operating systems (currently based on RHEL 9.x), you can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Update Software Components System Software](https://help.zscaler.com/zpa/managing-software-components#Updating).
+Private Access provides Security Technical Implementation Guide (STIG) VM images for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [App Connector Software by Platform](https://help.zscaler.com/zpa/zpa-app-connector-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are configured with minimal listening services to reduce the remotely exploitable attack surface. Because these are essentially unmodified operating systems (currently based on RHEL 9.x), you can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
 
 Because vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting App Connectors using firewall policies. Additionally, if you've installed the App Connector as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy an App Connector in such an environment as long as the App Connector is able to reach all Zscaler data centers containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy an App Connector in such an environment as long as the App Connector is able to reach all Zscaler service locations containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All Zscaler data centers containing Public Service Edges for Private Access must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler’s policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All Zscaler service locations containing Public Service Edges for Private Access must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. App Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
-By design, certificate verification is not configurable to maintain the integrity of the service. Ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the App Connector. This is necessary for allowing the App Connector to resolve and reach Public Service Edges or Private Service Edges. If you are using OAuth 2.0, ensure that the OAuth server FQDN`zpa-oauth.private.zscaler.com` is in the allowlist, and user devices are allowed to make an outbound connection to the `zpa-oauth.private.zscaler.com` server. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+By design, certificate verification is not configurable to maintain the integrity of the service. Ensure that `*.prod.zpath.net` is in your SSL bypass list for traffic originating from the App Connector. This is necessary for allowing the App Connector to resolve and reach Public Service Edges or Private Service Edges. If you are using OAuth 2.0, ensure that the OAuth server FQDN`zpa-oauth.private.zscaler.com` is in the allowlist, and user devices are allowed to make an outbound connection to the `zpa-oauth.private.zscaler.com` server. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 For Private Access integration with ZDX, App Connector firewall requirements must align with the respective ZDX configuration. You must configure the firewall to allow egress traffic on the TCP, UDP, and ICMP protocols. App Connectors must be able to egress traffic to port 443 for Zscaler Service Edge connections and the ports of all configured applications (i.e., ports that are configured in all application segments that are registered on the App Connector).
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -8690,106 +8266,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -8817,105 +8293,6 @@ myexampledomain.com
 ```
 $ sudo systemctl restart zpa-connector
 ```
-
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
 
 [Image: VMware vSphere Web Client Login Page]
 
@@ -9205,7 +8582,7 @@ However, if you used the `sudo systemctl enable sshd` command previously, then e
 1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
 2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
 3. In the Zscaler Admin Console, add the enrollment token for your software component:
-  - App Connector
+  - App Connector and App Scanner
   - Private Service Edge
   - Private Cloud Controller
   - Network Connector
@@ -9227,7 +8604,7 @@ Add a Network Connector and enter the OAuth enrollment token on the **Add Networ
 1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
 2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
 3. In the Zscaler Admin Console, add the enrollment token for your software component:
-  - App Connector
+  - App Connector and App Scanner
   - Private Service Edge
   - Private Cloud Controller
   - Network Connector
@@ -9249,13 +8626,13 @@ Add a Network Connector and enter the OAuth enrollment token on the **Add Networ
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/connector-deployment-prerequisites","lastmod":"2026-08-24T09:44Z","nid":"1484111"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/connector-deployment-prerequisites","lastmod":"2026-12-02T06:41Z","nid":"1484111"} -->
 ## App Connector Deployment Prerequisites
 
 - Source: https://help.zscaler.com/zpa/connector-deployment-prerequisites
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > App Connector Management > App Connector Deployment Guides for Supported Platforms > App Connector Deployment Prerequisites
-- Last modified: 2026-08-24T09:44Z
+- Last modified: 2026-12-02T06:41Z
 - Summary: Detailed specifications and sizing information, platform prerequisites, and best practices for App Connectors, including information on various operating system (OS) security features, firewall requirements, and interoperability guidelines that must be addressed prior to App Connector deployment.
 
 Before deploying an App Connector on any supported platform, Zscaler highly recommends reading the following information and making the necessary changes to your organization's environment, where applicable.
@@ -9291,7 +8668,7 @@ Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php)
 
 To learn more, see the [App Connector Deployment Guide](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for your platform.
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
@@ -9300,6 +8677,24 @@ For VMware platform deployment, the default configuration to allow the host to d
 - CPU: total CPU GHz (the number of cores (2 or 4 cores) multiplied by the GHz per core)
 
 To learn more, refer to the [VMware documentation](https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.resmgmt.doc/GUID-8B88D3D8-E9D9-4C05-A065-B3DE1FFFB401.html).
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- A physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
 
 Using these specifications, each App Connector supports up to 500 Mbps of throughput. To learn more, see [Understanding App Connector Throughput](https://help.zscaler.com/zpa/connector-deployment-prerequisites#ConnectorThroughput) in this article. Based on Zscaler's recommendations, determine the App Connector sizing requirements for your deployment. If disk space fills up in the App Connector, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#diskspace_archive).
 
@@ -9324,7 +8719,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). The followi
 - App Connectors communicate over the provided (default) gateway, which is most likely your ISP WAN broadband connection.
 - Using double encryption affects throughput. However, the effect varies based on the number of applications that are enabled for double encryption.
 
-If you have a 1 Gbps connection (aggregate) in your data center, you can use the throughput guidelines in the following table to make sure that you have enough App Connectors to support the connection and room for failover (N+1). For example, with a 1 Gbps connection, you would need to deploy 2 to 3 App Connectors if your applications are not using double encryption, but 4 to 6 App Connectors if they are. To learn more, see [Understanding Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption).
+If you have a 1 Gbps connection (aggregate) in your service location, you can use the throughput guidelines in the following table to make sure that you have enough App Connectors to support the connection and room for failover (N+1). For example, with a 1 Gbps connection, you would need to deploy 2 to 3 App Connectors if your applications are not using double encryption, but 4 to 6 App Connectors if they are. To learn more, see [Understanding Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption).
 
 The following throughput guidelines apply based upon the recommended App Connector specifications:
 
@@ -9336,7 +8731,7 @@ The following throughput guidelines apply based upon the recommended App Connect
 | 75% | 312.5 Mbps |
 | 100% | 250 Mbps |
 
-It is possible to increase App Connector throughput up to 1 Gbps per App Connector by running the App Connector on hardware with more memory and CPUs along with increased network link speed. If you have a 10 Gbps connection (aggregate) in your data center, and you want to increase the App Connector throughput up to 1 Gbps per App Connector, you can increase the underlying VM spec as follows:
+It is possible to increase App Connector throughput up to 1 Gbps per App Connector by running the App Connector on hardware with more memory and CPUs along with increased network link speed. If you have a 10 Gbps connection (aggregate) in your service location, and you want to increase the App Connector throughput up to 1 Gbps per App Connector, you can increase the underlying VM spec as follows:
 
 - 8 vCPU cores for virtual machines or 4 CPU cores for physical machines
 - 8 GB RAM
@@ -9376,32 +8771,32 @@ Zscaler recommends treating access to App Connectors as privileged, so only auth
 
 The App Connector VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the App Connector VMs to ensure that memory growth does not have an impact on App Connector performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [App Connector Deployment Guide](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for the platform you're using.
 
-Private Access provides Security Technical Implementation Guide (STIG) VM images for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [App Connector Software by Platform](https://help.zscaler.com/zpa/zpa-app-connector-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are configured with minimal listening services to reduce the remotely exploitable attack surface. Because these are essentially unmodified operating systems (currently based on RHEL 9.x), you can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Update Software Components System Software](https://help.zscaler.com/zpa/managing-software-components#Updating).
+Private Access provides Security Technical Implementation Guide (STIG) VM images for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [App Connector Software by Platform](https://help.zscaler.com/zpa/zpa-app-connector-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are configured with minimal listening services to reduce the remotely exploitable attack surface. Because these are essentially unmodified operating systems (currently based on RHEL 9.x), you can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
 
 Because vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting App Connectors using firewall policies. Additionally, if you've installed the App Connector as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy an App Connector in such an environment as long as the App Connector is able to reach all Zscaler data centers containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy an App Connector in such an environment as long as the App Connector is able to reach all Zscaler service locations containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All Zscaler data centers containing Public Service Edges for Private Access must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler’s policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All Zscaler service locations containing Public Service Edges for Private Access must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. App Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
-By design, certificate verification is not configurable to maintain the integrity of the service. Ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the App Connector. This is necessary for allowing the App Connector to resolve and reach Public Service Edges or Private Service Edges. If you are using OAuth 2.0, ensure that the OAuth server FQDN`zpa-oauth.private.zscaler.com` is in the allowlist, and user devices are allowed to make an outbound connection to the `zpa-oauth.private.zscaler.com` server. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+By design, certificate verification is not configurable to maintain the integrity of the service. Ensure that `*.prod.zpath.net` is in your SSL bypass list for traffic originating from the App Connector. This is necessary for allowing the App Connector to resolve and reach Public Service Edges or Private Service Edges. If you are using OAuth 2.0, ensure that the OAuth server FQDN`zpa-oauth.private.zscaler.com` is in the allowlist, and user devices are allowed to make an outbound connection to the `zpa-oauth.private.zscaler.com` server. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 For Private Access integration with ZDX, App Connector firewall requirements must align with the respective ZDX configuration. You must configure the firewall to allow egress traffic on the TCP, UDP, and ICMP protocols. App Connectors must be able to egress traffic to port 443 for Zscaler Service Edge connections and the ports of all configured applications (i.e., ports that are configured in all application segments that are registered on the App Connector).
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/copying-and-pasting-clipboard","lastmod":"2026-09-02T10:57Z","nid":"1485676"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/copying-and-pasting-clipboard","lastmod":"2026-10-23T07:56Z","nid":"1485676"} -->
 ## Copying and Pasting with Clipboard
 
 - Source: https://help.zscaler.com/zpa/copying-and-pasting-clipboard
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Consoles > Copying and Pasting with Clipboard
-- Last modified: 2026-09-02T10:57Z
+- Last modified: 2026-10-23T07:56Z
 - Summary: Information on how to use the Clipboard feature within a privileged console for Privileged Remote Access (PRA).
 
 When you click the Clipboard icon ([Image: Clipboard icon within a privileged console] ) within a privileged console, the Clipboard window appears. In this window, you can copy and paste within the privileged console based on the [consoles policies](https://help.zscaler.com/zpa/configuring-privileged-capabilities-policies) that you have set. If you enable the Clipboard Copy option, you can copy functions from Privileged Remote Access (PRA) to your local system. If you enable the Clipboard Paste option, you can paste functions from your local system to PRA. If you have multiple privileged consoles open, copied text is carried over to all of the Clipboard-enabled privileged consoles.
@@ -9413,6 +8808,8 @@ Keep the following in mind when using Clipboard:
 - Clipboard operations between a non-Windows OS and a Windows OS can lead to additional newline characters, as Windows uses a different newline character format.
 
 Clipboard options are disabled by default, but you can still click the Clipboard icon.
+
+To learn more about PRA, see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
 
 ## Copying in a Privileged Console
 
@@ -9499,26 +8896,27 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/creating-certificate-signing-requests-enrollment-ca-certificates","lastmod":"2026-09-27T07:06Z","nid":"1484071"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/creating-certificate-signing-requests-enrollment-ca-certificates","lastmod":"2026-12-11T06:06Z","nid":"1484071"} -->
 ## Creating Certificate Signing Requests for Enrollment (CA) Certificates
 
 - Source: https://help.zscaler.com/zpa/creating-certificate-signing-requests-enrollment-ca-certificates
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Certificate Management > Enrollment Certificates > Creating Certificate Signing Requests for Enrollment (CA) Certificates
-- Last modified: 2026-09-27T07:06Z
+- Last modified: 2026-12-11T06:06Z
 - Summary: How to create certificate signing requests (CSRs) for CA certificates that are used for App Connector and Zscaler Client Connector enrollment for Private Access.
 
-A CA certificate is required for enrolling Zscaler Client Connector, [configuring an App Connector](https://help.zscaler.com/zpa/configuring-connectors) for enrollment, and [configuring an AppProtection-enabled application segment](https://help.zscaler.com/zpa/configuring-defined-application-segments) for enrollment.
+A CA certificate is required for enrolling Zscaler Client Connector, when [configuring an App Connector](https://help.zscaler.com/zpa/configuring-connectors) for enrollment, and when [configuring an AppProtection-enabled application segment](https://help.zscaler.com/zpa/configuring-defined-application-segments) for enrollment.
 
 Zscaler recommends creating a CA certificate for Zscaler Client Connector and another certificate for App Connectors. If you have AppProtection enabled, you need to create an additional CA certificate.
 
 To create a certificate signing request (CSR) for an enrollment (CA) certificate:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **Private Infrastructure** > **Enrollment Certificates**.
-2. Click **Create CSR**. The **Create CSR** drawer appears.
-3. In the **Create CSR** drawer: [Image: Enrollment Certificates page with Create CSR drawer within the Zscaler Admin Console]
-  - **Name**: Enter a name for the CSR. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ). You cannot create a CSR with a canonical name (CNAME) that is a duplicate to a CNAME of another CSR. If the name of the CSR is updated, the CNAME remains the same. For example, if you create a CSR with the name `test`, the CNAME for the certificate is `{domain}/test.` If you rename this certificate to `test1`, the CNAME will not change (i.e., `{domain}/test`). If you try to create a new CSR with the name `test`, then the CNAME for the new certificate is `{domain}/test`, and the CNAME doesn't change.
-  - **Description**: (Optional) Enter a description.
+2. Click **Create CSR**. The **Create CSR** drawer opens.
+3. In the **Create CSR** drawer: [Image: Creating a CSR from the Enrollment Certificates page]
+  1. **Name**: Enter a name for the CSR. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ). You cannot create a CSR with a canonical name (CNAME) that is a duplicate to a CNAME of another CSR. If the name of the CSR is updated, the CNAME remains the same. For example, if you create a CSR with the name `test`, the CNAME for the certificate is `{domain}/test.` If you rename this certificate to `test1`, the CNAME will not change (i.e., `{domain}/test`). If you try to create a new CSR with the name `test`, then the CNAME for the new certificate is `{domain}/test`, and the CNAME doesn't change.
+  2. **Description**: (Optional) Enter a description.
+  3. **Store in HSM**: Select **True** to store both the public and private keys for the generated CSR in a hardware security module (HSM) for additional protection.
 4. Click **Create** to generate content for the CSR.
 5. Sign the CSR using your organization's signing CA, which can be a root or intermediate CA. This will result in the CSR becoming a signed certificate.
 
@@ -9527,40 +8925,29 @@ The Enrollment Certificates page automatically updates to display your pending C
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/creating-certificate-signing-requests-web-server-certificates","lastmod":"2026-09-15T15:22Z","nid":"1484056"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/creating-certificate-signing-requests-web-server-certificates","lastmod":"2026-11-06T13:31Z","nid":"1484056"} -->
 ## Creating Certificate Signing Requests for (Web Server) Certificates
 
 - Source: https://help.zscaler.com/zpa/creating-certificate-signing-requests-web-server-certificates
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Certificate Management > Certificates > Creating Certificate Signing Requests for (Web Server) Certificates
-- Last modified: 2026-09-15T15:22Z
+- Last modified: 2026-11-06T13:31Z
 - Summary: How to create a certificate signing request (CSR) for a (web server) certificate for Zscaler Admin Console.
 
-To enable Browser Access for an application, you must upload its web server certificate. The certificate can be signed by a public certificate authority (CA) or be a self-signed certificate whose trust is established by your organization's PKI.
+To enable Browser Access for an application, you must upload its web server certificate. The certificate can be signed by a public certificate authority (CA) or be a self-signed certificate whose trust is established by your organization's public key infrastructure (PKI).
 
 To create a certificate signing request (CSR) for a (web server) certificate:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access**>**Resources**>**Clientless Certificates**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Clientless Portal**>**Certificates**.
 2. Click **Create CSR**.
 
-The **Create CSR** drawer appears.
+The **Create CSR** drawer opens.
 
 1. In the **Create CSR** drawer:
-  - **Name**: Enter a name for the CSR. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
-  - **Description**: (Optional) Enter a description.
-  - **Subject**: Enter the subject distinguished name for the certificate, in the following format and order:
-
-CN=<Common Name>,O=<Organization>,ST=<State>,C=<Country>,L=<Location>,OU=<Organizational Unit>
-
-The CN=<Common Name> attribute must be listed first in the sequence, and all other attributes are optional. For example:
-
-```
-CN=*.mockcompany.com,O=MockCompany,ST=CA,C=US,L=SanJose,OU=ITDepartment
-```
-
-However, the common name does not need to be a wildcard domain.
-
-- **Subject Alternate Name**: Enter the Subject Alternate Name (SAN) for the CSR. Specifying a SAN allows the certificate to cover multiple hostnames (domains only). Click **Add More** to add multiple SANs.
+  1. **Name**: Enter a name for the CSR. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
+  2. **Description**: (Optional) Enter a description.
+  3. **Subject**: Enter the subject distinguished name for the certificate, in the following format and order: `CN=``<Common Name>``,O=``<Organization>``,ST=``<State>``,C=``<Country>``,L=``<Location>``,OU=``<Organizational Unit>` The `CN=``<Common Name>` attribute must be listed first in the sequence, and all other attributes are optional. For example: `CN=*.mockcompany.com,O=MockCompany,ST=CA,C=US,L=SanJose,OU=ITDepartment` The common name does not need to be a wildcard domain.
+  4. **Subject Alternate Name**: Enter the Subject Alternate Name (SAN) for the CSR. Specifying a SAN allows the certificate to cover multiple hostnames (domains only). Click **Add**to add multiple SANs.
 
 [Image: Create CSR drawer within the Zscaler Admin Console]
 
@@ -9570,141 +8957,230 @@ However, the common name does not need to be a wildcard domain.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/creating-dns-txt-records","lastmod":"2026-06-09T11:41Z","nid":"1485416"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/creating-dns-txt-records","lastmod":"2026-12-01T09:06Z","nid":"1485416"} -->
 ## Creating DNS TXT Records
 
 - Source: https://help.zscaler.com/zpa/creating-dns-txt-records
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Disaster Recovery > Creating DNS TXT Records
-- Last modified: 2026-06-09T11:41Z
+- Last modified: 2026-12-01T09:06Z
 - Summary: Information on creating DNS TXT records using the Zscaler DNS Record Generator.
 
-Disaster Recovery Mode is triggered when you upload the DNS TXT records to the DNS server for the disaster recovery domain name. Zscaler recommends that you are aware of the following:
-
-- If your current epoch time that is configured in the DNS TXT record is between the start (`t`) and end (`x`) times, and has both values inclusive, then disaster recovery is activated if you upload the DNS TXT records to the DNS server for the disaster recovery domain name.
-- If your disaster recovery record does not have designated start and end times, then disaster recovery is triggered as soon as you upload the DNS TXT records to the DNS server for the disaster recovery domain name.
-- The DNS TXT record assigned to the disaster recovery domain name must be unique.
-- Only one DNS TXT record is necessary per unique disaster recovery domain name.
-
-To learn more, see [Understanding Disaster Recovery](https://help.zscaler.com/zpa/understanding-disaster-recovery) and [About Disaster Recovery Settings](https://help.zscaler.com/zpa/about-disaster-recovery-settings).
-
-This article describes the steps to create the signed or unsigned DNS TXT records and keys using the Zscaler DNS Record Generator and assumes the user has downloaded and installed the [Zscaler DNS TXT Record Generator](https://help.zscaler.com/zpa/understanding-and-installing-zscaler-dns-record-generator).
+This article describes the steps to create the signed or unsigned DNS TXT records and keys using the Zscaler DNS TXT Record Generator, and assumes the user has downloaded and installed the [Zscaler DNS TXT Record Generator](https://help.zscaler.com/zpa/understanding-and-installing-zscaler-dns-record-generator). You can select either ZPA Business Continuity mode or Disaster Recovery mode.
 
 The Zscaler DNS TXT Record Generator is only supported for Windows OS devices, and must be run as an administrator. To run the application as an administrator, right-click the application and select **Run as administrator**.
+
+## ZPA Business Continuity Mode
+
+ZPA Business Continuity mode is triggered when you upload the DNS TXT records to the DNS server for the ZPA Business Continuity activation domain name. Zscaler recommends that you are aware of the following:
+
+- If your ZPA Business Continuity record does not have designated start and end times, then ZPA Business Continuity is triggered as soon as Zscaler Client Connector receives the updated DNS TXT record after you upload the DNS TXT records to the DNS servers.
+- The DNS TXT record assigned to the ZPA Business Continuity activation domain name must be unique.
+- Only one DNS TXT record is necessary per unique ZPA Business Continuity activation domain name.
+- The DNS TXT record tag (`m`) is not included for ZPA Business Continuity.
+
+To learn more, see [Understanding Business Continuity](https://help.zscaler.com/zpa/understanding-business-continuity) and [Configuring Business Continuity Settings](https://help.zscaler.com/zpa/configuring-business-continuity-settings).
+
+- Generate the Signed DNS TXT Records and the ZPA Business Continuity Key Pairs
+- Generate the Unsigned DNS TXT Records and the ZPA Business Continuity Key Pairs
+
+## Disaster Recovery Mode
+
+Disaster Recovery mode is triggered when you upload the DNS TXT records to the DNS server for the disaster recovery activation domain name. Zscaler recommends that you are aware of the following:
+
+- If your current epoch time that is configured in the DNS TXT record is between the start (`t`) and end (`x`) times, and both values are included, then disaster recovery is activated if you upload the DNS TXT records to the DNS server for the disaster recovery activation domain name.
+- If your disaster recovery record does not have designated start and end times, then disaster recovery is triggered as soon as you upload the DNS TXT records to the DNS server for the disaster recovery activation domain name.
+- The DNS TXT record assigned to the disaster recovery activation domain name must be unique.
+- Only one DNS TXT record is necessary per unique disaster recovery activation domain name.
+
+To learn more, see [Understanding Disaster Recovery](https://help.zscaler.com/zpa/understanding-disaster-recovery) and [About Disaster Recovery Settings](https://help.zscaler.com/zpa/about-disaster-recovery-settings).
 
 - Generate the Signed DNS TXT Records and the Disaster Recovery Key Pairs
 - Generate the Unsigned DNS TXT Records and the Disaster Recovery Key Pairs
 
 To generate the signed DNS TXT records and the public key:
 
-1. When asked if you want to sign the DNS TXT record name used to trigger disaster recovery, enter `Yes`, and then press `Enter`.
-2. Enter `Yes`, and then press `Enter` to create a new disaster recovery public key.
-
-The disaster recovery private key is successfully read and written into `Files/dr_privatekey.pem`. The disaster recovery public key is written into `Files/dr_publickey.pem`.
-
-1. If Internet & SaaS (ZIA) is not deployed, enter `No`, and then press `Enter.`
-2. If Internet & SaaS is deployed, enter `Yes`, and then press `Enter`. Proceed to enter one of the following Internet & SaaS forwarding profile values to overwrite the Zscaler Admin Console configuration, and then press `Enter`:
-
-- `Failopen`: The traffic is sent directly.
-- `Failclose`: The internet access is disabled.
-
-1. To enable disaster recovery for Private Access (ZPA), enter one of the following values to set the disaster recovery status for the disaster recovery domain name, and then press `Enter`:
-
-- `On`: Enables the disaster recovery domain name.
-- `Off`: Disables the disaster recovery domain name.
-- `Test`: Enables Disaster Recovery Test Mode.
-
-1. To configure the start time or designated time of disaster recovery:
-  1. Enter `Yes`, and then press `Enter` to start disaster recovery immediately.
-  2. Enter `No`, and then press `Enter` to configure the designated end time of disaster recovery.
-    1. Enter the designated end time of disaster recovery in Coordinated Universal Time (UTC) using the following format, and then press `Enter`: `years-month-days` `(yyyy-mm-dd)`. For example, `2022-12-01`.
-    2. Enter the designated end time in the following format, and then press `Enter`: `hours-minutes-seconds` `(hh-mm-ss)`. For example, `05-10-55`.
-    3. Confirm the designated end time. If `No` is entered, re-enter the designated end time. If `Yes` is entered, the disaster recovery DNS TXT record is written to the `Files` folder.
-
-The DNS TXT records, private and public keys, and signatures are stored in the `Files` folder. The `Files` folder is located in the folder where the Zscaler DNS Record Generator is downloaded.
-
-1. Confirm the start time, designated time, or end time of disaster recovery using the following values, and then press `Enter`:
-
-- `Yes`: Confirms the start time of disaster recovery.
-- `No`: Starts the prompt to configure the designated end time. To learn more, see Step 5b.
-- `Ignore`: Confirms no end time for disaster recovery.
-
-1. Press `Q`, and then press `Enter` to exit the Zscaler DNS Record Generator.
-
-After the signed DNS TXT records and keys are created, upload the public key in the [Disaster Recovery Settings](https://help.zscaler.com/zpa/about-disaster-recovery-settings) page and when configuring [Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles). This is used to trigger Disaster Recovery Mode and is considered a signed disaster recovery activation. For improved security, Zscaler recommends that the signed DNS TXT records are used with the [Zscaler DNS Record Generator](https://help.zscaler.com/zpa/understanding-and-installing-zscaler-dns-record-generator).
+1. When the Zscaler DNS Record Generator launches, you are prompted to select the mode you want to use to generate DNS TXT records with.
+2. Enter `zpabc` for ZPA Business Continuity mode.
+3. When asked if you want to sign the DNS TXT record name used to trigger ZPA Business Continuity, enter `Yes`, and then press `Enter`.
+4. When asked if you want to generate a new ZPA Business Continuity public key, enter `Yes` or `No`.
+  - If you enter `Yes`, and then press `Enter`, the ZPA Business Continuity private key is successfully read and written into `Files/zpabcp_privatekey.pem`. The ZPA Business Continuity public key is written into `Files/zpabcp_publickey.pem`.
+  - If you enter `No`, the DNS TXT Record Generator tool uses the existing key files.
+5. If Private Access is not deployed, enter `No`, and then press `Enter`. The DNS TXT Record Generator tool shows that a target has not been chosen and restarts to Step 1.
+6. If Private Access is deployed, enter `Yes`, and then press `Enter`. The target is automatically set to `zpabcp`.
+7. To enable or disable ZPA Business Continuity for Private Access, enter one of the following values to set the status for the ZPA Business Continuity activation domain name, and then press `Enter`:
+  - `On`: Enables the ZPA Business Continuity activation domain name.
+  - `Off`: Disables the ZPA Business Continuity activation domain name.
+  - `Auto`: Enables Default mode.
+  - `test_on`: Enables test mode.
+  - `test_off`: Disables test mode.
+8. To set the start time for ZPA Business Continuity, enter one of the following values and then press `Enter`:
+  - `Yes`: The ZPA Business Continuity start time is set to the current time.
+  - `No`: Allows you to configure a designated start time.
+    1. Enter the designated start time of ZPA Business Continuity in Coordinated Universal Time (UTC) using the following format, and then press `Enter`: `years-month-days (yyyy-mm-dd)`. For example, `2022-12-01`.
+    2. Enter the designated start time in the following format, and then press `Enter`: `hours-minutes-seconds (hh-mm-ss)`. For example, `05-10-55`.
+    3. Confirm the designated start time. If `No` is entered, reenter the designated end time. If `Yes` is entered, the ZPA Business Continuity DNS TXT record is written to the `Files`folder. The DNS TXT records, private and public keys, and signatures are stored in the `Files` folder. The `Files` folder is located in the folder where the Zscaler DNS Record Generator is downloaded.
+  - `Ignore`: A start time is not configured. ZPA Business Continuity starts immediately as soon as Zscaler Client Connector receives the DNS TXT record.
+9. To set the end time for ZPA Business Continuity, enter one of the following values and then press `Enter`:
+  - `Yes`: The default configuration end time of 7 days (168 hours) is set.
+  - `No`: Allows you to configure a designated end time.
+    1. Enter the designated end time of ZPA Business Continuity in Coordinated Universal Time (UTC) using the following format, and then press `Enter`: `years-month-days (yyyy-mm-dd)`. For example, `2022-12-01`.
+    2. Enter the designated end time in the following format, and then press `Enter`: `hours-minutes-seconds (hh-mm-ss)`. For example, `05-10-55`.
+    3. Confirm the designated end time. If `No` is entered, reenter the designated end time. If `Yes` is entered, the ZPA Business Continuity DNS TXT record is written to the `Files`folder. The DNS TXT records, private and public keys, and signatures are stored in the `Files` folder. The `Files` folder is located in the folder where the Zscaler DNS Record Generator is downloaded.
+  - `Ignore`: An end time is not configured. It ends only when the TXT record is changed to OFF/Auto.
+10. Press `Q`, and then press `Enter` to exit the Zscaler DNS Record Generator. After the signed DNS TXT records and keys are created, upload the public key in the ZPA Business Continuity Settings page and when configuring [Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles). This is used to trigger ZPA Business Continuity Mode and is considered a signed ZPA Business Continuity activation. For improved security, Zscaler recommends that the signed DNS TXT records are used with the Zscaler DNS Record Generator.
+11. The signed ZPA Business Continuity DNS TXT records are generated and written to:
+  - `Files/zpabcp_record_txt1.txt (Part 1)`
+  - `Files/zpabcp_record_txt2.txt (Part 2)`
+  - `Files/zpabcp_signature.txt (Signature)`
 
 To generate the unsigned DNS TXT records:
 
-1. When asked if you want to sign the DNS TXT record name used to trigger disaster recovery, press `No`, and then press `Enter`.
-2. If Internet & SaaS is not deployed, press `No`, and then press `Enter`.
-3. If Internet & SaaS is deployed, enter `Yes` and then press `Enter`. Proceed to enter one of the following Internet & SaaS forwarding profile values to overwrite the Zscaler Admin Console configuration, and then press `Enter`:
+1. When the Zscaler DNS Record Generator launches, you are prompted to select the mode you want to use to generate DNS TXT records with.
+2. Enter `zpabc` for ZPA Business Continuity mode.
+3. When asked if you want to sign the DNS TXT record name used to trigger Business Continuity, press `No`, and then press `Enter`.
+4. If Private Access is not deployed, enter`No`, and then press `Enter`. The DNS TXT Record Generator tool shows that a target has not been chosen and restarts to Step 1.
+5. If Private Access is deployed, enter `Yes`, and then press `Enter`. The target is automatically set to `zpabcp`.
+6. To enable or disable ZPA Business Continuity, enter one of the following values to set the status for the ZPA Business Continuity activation domain name, and then press `Enter`:
+  - `On`: Enables the ZPA Business Continuity domain name.
+  - `Off`: Disables the ZPA Business Continuity domain name.
+  - `Auto`: Enables Default mode.
+  - `test_on`: Enables test mode.
+  - `test_off`: Disables test mode.
+7. To set the start time for ZPA Business Continuity, enter one of the following values and then press `Enter`:
+  - `Yes`: The ZPA Business Continuity start time is set to the current time.
+  - `No`: Allows you to configure a designated start time.
+    1. Enter the designated start time of ZPA Business Continuity in Coordinated Universal Time (UTC) using the following format, and then press `Enter`: `years-month-days (yyyy-mm-dd)`. For example, `2022-12-01`.
+    2. Enter the designated start time in the following format, and then press `Enter`: `hours-minutes-seconds (hh-mm-ss)`. For example, `05-10-55`.
+    3. Confirm the designated start time. If `No` is entered, reenter the designated end time. If `Yes` is entered, the ZPA Business Continuity DNS TXT record is written to the `Files`folder. The DNS TXT records, private and public keys, and signatures are stored in the `Files` folder. The `Files` folder is located in the folder where the Zscaler DNS Record Generator is downloaded.
+  - `Ignore`: A start time is not configured. ZPA Business Continuity starts as soon as Zscaler Client Connector receives the DNS TXT record.
+8. To set the end time for ZPA Business Continuity, enter one of the following values and then press `Enter`:
+  - `Yes`: The default configuration end time of 7 days (168 hours) is set.
+  - `No`: Allows you to configure a designated end time.
+    1. Enter the designated end time of ZPA Business Continuity in Coordinated Universal Time (UTC) using the following format, and then press `Enter`: `years-month-days (yyyy-mm-dd)`. For example, `2022-12-01`.
+    2. Enter the designated end time in the following format, and then press `Enter`: `hours-minutes-seconds (hh-mm-ss)`. For example, `05-10-55`.
+    3. Confirm the designated end time. If `No` is entered, reenter the designated end time. If `Yes` is entered, the ZPA Business Continuity DNS TXT record is written to the `Files`folder. The DNS TXT records, private and public keys, and signatures are stored in the `Files` folder. The `Files` folder is located in the folder where the Zscaler DNS Record Generator is downloaded.
+  - `Ignore`: An end time is not configured. It ends only when the TXT record is changed to OFF/Auto.
+9. Press `Q`, and then press `Enter` to exit the Zscaler DNS Record Generator. After the signed DNS TXT records and keys are created, upload the public key in the ZPA Business Continuity Settings page and when configuring [Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles). This is used to trigger ZPA Business Continuity mode and is considered a signed ZPA Business Continuity activation. For improved security, Zscaler recommends that the signed DNS TXT records are used with the Zscaler DNS Record Generator.
+10. The unsigned ZPA Business Continuity DNS TXT records are generated and written to Files/zpabcp_TXT.txt.
+11. The record format is `v=1;k=zpabcp;b=<mode>;t=<start>;x=<end>`.
 
-- `Failopen`: The traffic is sent directly.
-- `Failclose`: The internet access is disabled.
+To generate the signed DNS TXT records and the public key:
 
-1. To enable disaster recovery for Private Access, enter one of the following values to set the disaster recovery status for the disaster recovery domain name, and then press `Enter`:
+1. When the Zscaler DNS Record Generator launches, you are prompted to select the mode you want to use to generate DNS TXT records with.
+2. Enter `dr`for Disaster Recovery mode.
+3. When asked if you want to sign the DNS TXT record name used to trigger disaster recovery, enter `Yes`, and then press `Enter`.
+4. Enter `Yes`, and then press `Enter` to create a new disaster recovery public key.
 
-- `On`: Enables the disaster recovery domain name.
-- `Off`: Disables the disaster recovery domain name.
+The disaster recovery private key is successfully read and written into `Files/dr_privatekey.pem`. The disaster recovery public key is written into `Files/dr_publickey.pem`.
+
+1. Choose one of the following options based on Internet & SaaS (ZIA) deployment:
+  - If Internet & SaaS is not deployed, enter `No`, and then press `Enter.`
+  - If Internet & SaaS is deployed, enter `Yes`, and then press `Enter`. Proceed to enter one of the following Internet & SaaS forwarding profile values to overwrite the Zscaler Admin Console configuration, and then press `Enter`:
+    - `Failopen`: Traffic is sent directly.
+    - `Failclose`: Internet access is disabled.
+2. To enable or disable disaster recovery for Private Access, enter one of the following values to set the status for the disaster recovery activation domain name, and then press `Enter`:
+
+- `On`: Enables the disaster recovery activation domain name.
+- `Off`: Disables the disaster recovery activation domain name.
+- `Test`: Enables Disaster Recovery Test mode.
+
+1. To set the start time for disaster recovery, enter one of the following values and then press `Enter`:
+  - `Yes`: The disaster recovery start time is set to the current time.
+  - `No`: Allows you to configure a designated start time.
+    1. Enter the designated start time of disaster recovery in Coordinated Universal Time (UTC) using the following format, and then press `Enter`: `years-month-days (yyyy-mm-dd)`. For example, `2022-12-01`.
+    2. Enter the designated start time in the following format, and then press `Enter`: `hours-minutes-seconds (hh-mm-ss)`. For example, `05-10-55`.
+    3. Confirm the designated start time. If `No` is entered, reenter the designated end time. If `Yes` is entered, the Disaster Recovery DNS TXT record is written to the `Files` folder. The DNS TXT records, private and public keys, and signatures are stored in the `Files` folder. The `Files` folder is located in the folder where the Zscaler DNS Record Generator is downloaded.
+  - `Ignore`: A start time is not configured. Disaster recovery starts as soon as Zscaler Client Connector receives the DNS TXT record.
+2. To set the end time for disaster recovery, enter one of the following values and then press `Enter`:
+  - `Yes`: The default configuration end time of 7 days (168 hours) is set.
+  - `No`: Allows you to configure a designated end time.
+    1. Enter the designated end time of disaster recovery in Coordinated Universal Time (UTC) using the following format, and then press `Enter`: `years-month-days (yyyy-mm-dd)`. For example, `2022-12-01`.
+    2. Enter the designated end time in the following format, and then press `Enter`: `hours-minutes-seconds (hh-mm-ss)`. For example, `05-10-55`.
+    3. Confirm the designated end time. If `No` is entered, reenter the designated end time. If `Yes` is entered, the disaster recovery DNS TXT record is written to the `Files`folder. The DNS TXT records, private and public keys, and signatures are stored in the `Files` folder. The `Files` folder is located in the folder where the Zscaler DNS Record Generator is downloaded.
+  - `Ignore`: An end time is not configured. It ends only when the TXT record is changed to OFF/Auto.
+3. Press `Q`, and then press `Enter` to exit the Zscaler DNS Record Generator.
+
+After the signed DNS TXT records and keys are created, upload the public key in the [Disaster Recovery Settings](https://help.zscaler.com/zpa/about-disaster-recovery-settings) page and when configuring [Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles). This is used to trigger Disaster Recovery mode and is considered a signed disaster recovery activation. For improved security, Zscaler recommends that the signed DNS TXT records are used with the [Zscaler DNS Record Generator](https://help.zscaler.com/zpa/understanding-and-installing-zscaler-dns-record-generator).
+
+To generate the unsigned DNS TXT records:
+
+1. When the Zscaler DNS Record Generator launches, you are prompted to select the mode you want to use to generate DNS TXT records with.
+2. Enter `dr` for Disaster Recovery mode.
+3. When asked if you want to sign the DNS TXT record name used to trigger disaster recovery, press `No`, and then press `Enter`.
+4. Choose one of the following options based on the Internet & SaaS deployment:
+  - If Internet & SaaS is not deployed, press `No`, and then press `Enter`.
+  - If Internet & SaaS is deployed, enter `Yes` and then press `Enter`. Proceed to enter one of the following Internet & SaaS forwarding profile values to overwrite the Zscaler Admin Console configuration, and then press `Enter`:
+    - `Failopen`: Traffic is sent directly.
+    - `Failclose`: Internet access is disabled.
+5. To enable or disable disaster recovery for Private Access, enter one of the following values to set the status for the disaster recovery activation domain name, and then press `Enter`:
+
+- `On`: Enables the disaster recovery activation domain name.
+- `Off`: Disables the disaster recovery activation domain name.
 - `Test`: Enables Disaster Recovery Test Mode.
 
-1. To configure the start time or designated time of disaster recovery:
-  1. Enter `Yes`, and then press `Enter` to start disaster recovery immediately.
-  2. Enter `No`, and then press `Enter` to configure the designated end time of disaster recovery.
-    1. Enter the designated end time of disaster recovery in Coordinated Universal Time (UTC) using the following format: `years-month-days` `(yyyy-mm-dd)`. For example, `2022-12-01`.
-    2. Enter the designated end time in the following format: `hours-minutes-seconds` `(hh-mm-ss)`. For example, `05-10-55`.
-    3. Confirm the designated end time. If `No` is entered, re-enter the designated end time. If `Yes` is entered, the disaster recovery DNS TXT record is written to the `Files` folder.
-2. Confirm the start time, designated time, or end time of disaster recovery using the following values, and then press `Enter`:
-
-- `Yes`: Confirms the start time of disaster recovery.
-- `No`: Starts the prompt to configure the designated end time. To learn more, see Step 4b.
-- `Ignore`: Confirms no end time of disaster recovery.
-
-1. Press `Q`, and then press `Enter` to exit the Zscaler DNS Record Generator.
+1. To set the start time for disaster recovery, enter one of the following values and then press `Enter`:
+  - `Yes`: The disaster recovery start time is set to the current time.
+  - `No`: Allows you to configure a designated start time.
+    1. Enter the designated start time of disaster recovery in Coordinated Universal Time (UTC) using the following format, and then press `Enter`: `years-month-days (yyyy-mm-dd)`. For example, `2022-12-01`.
+    2. Enter the designated start time in the following format, and then press `Enter`: `hours-minutes-seconds (hh-mm-ss)`. For example, `05-10-55`.
+    3. Confirm the designated start time. If `No` is entered, reenter the designated end time. If `Yes` is entered, the Disaster Recovery DNS TXT record is written to the `Files`folder. The DNS TXT records, private and public keys, and signatures are stored in the `Files` folder. The `Files` folder is located in the folder where the Zscaler DNS Record Generator is downloaded.
+  - `Ignore`: A start time is not configured. Disaster recovery starts as soon as Zscaler Client Connector receives the DNS TXT record.
+2. To set the end time for disaster recovery, enter one of the following values and then press `Enter`:
+  - `Yes`: The default configuration end time of 7 days (168 hours) is set.
+  - `No`: Allows you to configure a designated end time.
+    1. Enter the designated end time of disaster recovery in Coordinated Universal Time (UTC) using the following format, and then press `Enter`: `years-month-days (yyyy-mm-dd)`. For example, `2022-12-01`.
+    2. Enter the designated end time in the following format, and then press `Enter`: `hours-minutes-seconds (hh-mm-ss)`. For example, `05-10-55`.
+    3. Confirm the designated end time. If `No` is entered, reenter the designated end time. If `Yes` is entered, the Disaster Recovery DNS TXT record is written to the `Files`folder. The DNS TXT records, private and public keys, and signatures are stored in the `Files` folder. The `Files` folder is located in the folder where the Zscaler DNS Record Generator is downloaded.
+  - `Ignore`: An end time is not configured. It ends only when the TXT record is changed to OFF/Auto.
+3. Press `Q`, and then press `Enter` to exit the Zscaler DNS Record Generator.
 
 In the case of an unsigned disaster recovery activation, the public key does not need to be uploaded to the [Disaster Recovery Settings](https://help.zscaler.com/zpa/about-disaster-recovery-settings) page to activate disaster recovery.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/creating-scheduled-backup-configurations","lastmod":"2026-09-17T13:48Z","nid":"1485866"} -->
-## Creating Scheduled Backup Configurations
+<!-- ZS-ARTICLE {"url":"/zpa/creating-scheduled-backup","lastmod":"2026-12-23T12:48Z","nid":"1485866"} -->
+## Creating a Scheduled Backup
 
-- Source: https://help.zscaler.com/zpa/creating-scheduled-backup-configurations
+- Source: https://help.zscaler.com/zpa/creating-scheduled-backup
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Administration > Backup & Restore > Creating Scheduled Backup Configurations
-- Last modified: 2026-09-17T13:48Z
-- Summary: How to create a scheduled backup configuration for the backup and restore feature in the Zscaler Admin Console.
+- Path: Private Access (ZPA) Help > Administration > Backup & Restore > Creating a Scheduled Backup
+- Last modified: 2026-12-23T12:48Z
+- Summary: How to create a scheduled backup for the backup and restore feature in the Zscaler Admin Console.
 
-The backup configuration allows you to automatically back up policies and configuration settings. You can create a backup configuration schedule at which the backups are automatically created at fixed intervals. An organization can have up to 10 backups, including manual and scheduled backups. If the number of backups reaches a limit of 10, then the next backup is created by removing the oldest backup in the list. If the oldest backup is a golden backup, then the next oldest backup is removed. To learn more, see [About Backup and Restore](https://help.zscaler.com/zpa/about-backup-and-restore).
+A backup allows you to automatically back up policies and configuration settings. You can create a backup schedule for which the backups are automatically created at fixed intervals.
 
-To create a scheduled backup configuration:
+An organization can have up to 10 backups, including manual and scheduled backups. If the number of backups reaches a limit of 10, then the next backup is created by removing the oldest backup in the list. If the oldest backup is a golden backup, then the next oldest backup is removed. To learn more, see [About Backup and Restore](https://help.zscaler.com/zpa/about-backup-and-restore).
 
-1. Go to **Administration**>**Back Up and Restore**>**Private Access**.
-2. Click **Schedule**. The **Schedule** drawer appears.
+To create a scheduled backup:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Back Up and Restore**>**Private Access**.
+2. Click **Schedule**. The **Schedule** drawer opens.
 3. In the **Schedule**drawer:
-  - **Schedule a Backup**: Enable to configure the automatic backup scheduler. This is disabled by default.
-  - **Backup Prefix Name**: Enter a name for the automatically created backup.
-4. In the **Backup Schedule**section: See image.
-  - **Frequency**: Select a frequency from the drop-down menu for when the scheduled backup is created (**Daily**, **Weekly**, **Monthly**). By default, this is set to **Monthly**.
-    - **Date**: Select the date on which you want the backup to be created. This field appears when the **Frequency**is selected as **Monthly**.
-    - **Day**: Select the day of the week when you want the backup to be created. This field appears when the **Frequency**is selected as **Weekly**.
-  - **Backup Creation Time**: Select the time at which you want the backup to be created. The creation time in the backup name for the scheduled backup configuration might differ from the creation date shown on the Backup and Restore page due to the selected time zone of the user.
-  - **Time Zone**: Select the time zone in which the scheduled backup configuration should be valid.
-5. Click **Save**.
+  1. **Schedule a Backup**: Enable to configure the automatic backup scheduler. This is disabled by default.
+  2. **Backup Prefix Name**: Enter a name for the automatically created backup.
+  3. **Backup Schedule**: Set the schedule for the backup: See image.
+    1. **Frequency**: Select a frequency for when the scheduled backup is created:
+      - **Daily**:Select to create a daily backup.
+      - **Weekly**: Select to create a weekly backup. Select a day of the week that you want the backup to be created from the drop-down menu that appears.
+      - **Monthly**: Select to create a monthly backup. This is the default setting. Select the day of the month that you want the backup to be created on the calendar that appears.
+    2. **Backup Creation Time**: Select the time at which you want the backup to be created. The creation time in the backup name for the scheduled backup might differ from the creation date shown on the Backup and Restore page due to the selected time zone of the user.
+    3. **Time Zone**: Select the time zone in which the scheduled backup should occur.
+4. Click **Save**.
 
-[Image: Viewing the Schedule side-drawer]
+[Image: Scheduling a backup]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/defining-browser-access-application-different-external-vs-internal-domains","lastmod":"2026-10-02T21:06Z","nid":"1484231"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/defining-browser-access-application-different-external-vs-internal-domains","lastmod":"2026-11-25T20:06Z","nid":"1484231"} -->
 ## Defining a Browser Access Application with Different External vs. Internal Domains
 
 - Source: https://help.zscaler.com/zpa/defining-browser-access-application-different-external-vs-internal-domains
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Defining a Browser Access Application with Different External vs. Internal Domains
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to define a Browser Access-enabled web application for Private Access (ZPA) when it uses a different external DNS hostname than its internal hostname.
 
 The following guide provides the methods and requirements to define a Browser Access application that utilizes different external and internal domains.
@@ -9810,13 +9286,13 @@ Your users should now be able to access the [applications you defined](https://h
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/defining-browser-access-application-multiple-ports-same-domain","lastmod":"2026-10-02T21:06Z","nid":"1484161"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/defining-browser-access-application-multiple-ports-same-domain","lastmod":"2026-11-25T20:06Z","nid":"1484161"} -->
 ## Defining a Browser Access Application with Multiple Ports on the Same Domain
 
 - Source: https://help.zscaler.com/zpa/defining-browser-access-application-multiple-ports-same-domain
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Defining a Browser Access Application with Multiple Ports on the Same Domain
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to define a Browser Access-enabled web application with multiple ports on the same domain for Private Access.
 
 In many cases, the applications you want to make available via Browser Access are running on a single web server. Because it's not necessary for the externally advertised DNS hostnames to match the internal ones, unmatched hostnames can be used to handle scenarios where one host is serving web applications on multiple ports.
@@ -9898,13 +9374,13 @@ To learn more, see [Explicitly Defining Servers](https://help.zscaler.com/zpa/ex
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/defining-browser-access-application-within-existing-application-segment","lastmod":"2026-10-02T21:06Z","nid":"1484091"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/defining-browser-access-application-within-existing-application-segment","lastmod":"2026-11-25T20:06Z","nid":"1484091"} -->
 ## Defining a Browser Access Application within an Existing Application Segment
 
 - Source: https://help.zscaler.com/zpa/defining-browser-access-application-within-existing-application-segment
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Defining a Browser Access Application within an Existing Application Segment
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to define a Browser Access-enabled web application within an existing application segment for Private Access.
 
 You can define applications for Browser Access when [configuring a new application segment](https://help.zscaler.com/zpa/configuring-defined-application-segments). You can also modify existing application segments to enable Browser Access for an application. To learn more, see [About Browser Access](https://help.zscaler.com/zpa/about-browser-access).
@@ -10128,131 +9604,19 @@ Example - California driver's license number:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/deleting-agent-groups","lastmod":"2026-10-02T21:06Z","nid":"1531958"} -->
-## Deleting Agent Groups
-
-- Source: https://help.zscaler.com/zpa/deleting-agent-groups
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Agent Management > Agent Groups > Deleting Agent Groups
-- Last modified: 2026-10-02T21:06Z
-- Summary: How to delete agent groups for Microsegmentation in the Zscaler Admin Console.
-
-Admins can [configure](https://help.zscaler.com/zpa/configuring-agent-groups), [edit](https://help.zscaler.com/zpa/editing-agent-groups), and delete agent groups as needed.
-
-To delete an agent group:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**>**Agent Groups**.
-2. Delete an agent group: The**Agent Group** window appears.
-  1. For agent groups with the Kubernetes Cluster type, click the **Delete**icon. See image.
-  2. For agent groups with the VM type, click the **More** icon, then click **Delete** in the menu. See image.
-3. In the **Agent Group** window: See image.
-  1. Enter `CONFIRM`.
-  2. Click **Delete**.
-
-The page refreshes and removes the agent group from the list.
-
-[Image: Delete Kubernetes Cluster agent group]
-
-[Image: Delete VM agent group]
-
-[Image: A confirmation window appears when deleting an Agent Group]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/deleting-agent-provisioning-keys","lastmod":"2026-09-08T12:35Z","nid":"1531961"} -->
-## Deleting Agent Provisioning Keys
-
-- Source: https://help.zscaler.com/zpa/deleting-agent-provisioning-keys
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Agent Management > Agent Provisioning Keys > Deleting Agent Provisioning Keys
-- Last modified: 2026-09-08T12:35Z
-- Summary: How to delete agent provisioning keys for Microsegmentation in the Zscaler Admin Console.
-
-Agent provisioning keys are created during agent group configuration. You can [edit](https://help.zscaler.com/zpa/editing-agent-provisioning-keys) or delete provisioning keys as needed outside agent group configuration.
-
-To delete an agent provisioning key:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**>**Agent Groups** and select an agent group.
-2. On the **Provisioning Keys** tab, click the **Delete** icon for the provisioning key you want to delete. See image. The **Delete Provisioning Key** window appears.
-3. Click **Delete**. See image.
-
-The page refreshes and removes the agent provisioning key from the list.
-
-[Image: A view of the Provisioning Keys page and all its actions]
-
-[Image: A confirmation appears when you delete an agent provisioning key]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/deleting-agents","lastmod":"2026-09-28T21:06Z","nid":"1531954"} -->
-## Deleting Agents
-
-- Source: https://help.zscaler.com/zpa/deleting-agents
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Agent Management > Agents > Deleting Agents
-- Last modified: 2026-09-28T21:06Z
-- Summary: How to delete agents for Microsegmentation in the Zscaler Admin Console.
-
-Admins can [edit](https://help.zscaler.com/zpa/editing-agents) and delete agents as needed.
-
-To delete an agent:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**>**Agents**.
-2. Click the **Delete**icon next to the agent you want to delete. See image. The **Delete Agent** window appears.
-3. In the **Delete Agent** window, click **Delete**. See image.
-
-Deleting an agent does not remove it from the Agent list, because it still exists in the workload services. Deleted agents are only unregistered in the system. The agent must be manually uninstalled from the workload, otherwise the resource reported by the agent is marked as Deleted. Deleted resources might appear in the Application map when viewing historical flows until the logs roll over every 14 days.
-
-[Image: The Delete icon for the agent]
-
-[Image: A confirmation box appears when deleting an agent]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/deleting-appzones","lastmod":"2026-09-08T07:16Z","nid":"1531944"} -->
-## Deleting AppZones
-
-- Source: https://help.zscaler.com/zpa/deleting-appzones
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Resource Management > AppZones > Deleting AppZones
-- Last modified: 2026-09-08T07:16Z
-- Summary: How to delete AppZones for Microsegmentation in the Zscaler Admin Console.
-
-Admins can [configure](https://help.zscaler.com/zpa/configuring-appzones), [edit](https://help.zscaler.com/zpa/editing-appzones), and delete AppZones as needed.
-
-When you delete an AppZone, its matched flow doesn't appear in Flow Logs and any related resources become unmapped.
-
-To delete an AppZone:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**>**App Zones**.
-2. Click the **Delete** icon for the AppZone you want to delete. The **Delete AppZone** window appears.
-3. In the **Delete AppZone** window:
-  1. Enter `CONFIRM`. See image.
-  2. Click **Delete**.
-
-The page refreshes and removes the AppZone from the list.
-
-[Image: Delete AppZone confirmation window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/deleting-backups","lastmod":"2026-09-17T13:56Z","nid":"1485861"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/deleting-backups","lastmod":"2026-11-30T13:45Z","nid":"1485861"} -->
 ## Deleting Backups
 
 - Source: https://help.zscaler.com/zpa/deleting-backups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Backup & Restore > Deleting Backups
-- Last modified: 2026-09-17T13:56Z
+- Last modified: 2026-11-30T13:45Z
 - Summary: How to delete a backup for the backup and restore feature in the Zscaler Admin Console.
 
 To delete a [backup](https://help.zscaler.com/zpa/about-backup-and-restore):
 
-1. Go to **Administration**>**Back Up and Restore**>**Private Access**.
-2. Locate the **Backup Name** within the table and click the **Delete**() icon. The **Confirm: Delete Action**window appears. [Image: Confirm: Delete Action window]
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Back Up and Restore**>**Private Access**.
+2. Locate the backup you want to delete, and click the **Delete**() icon. The **Confirm: Delete Action**window appears. [Image: Confirm: Delete Action window]
 3. Click **Delete**.
 
 Deleting a backup also deletes the linked [restore activities](https://help.zscaler.com/zpa/viewing-restore-activities-and-restore-reports). For example, after deleting a backup, information about who restored the backup and the restore reports are deleted.
@@ -10305,190 +9669,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/deleting-microsegmentation-policy","lastmod":"2026-09-09T14:40Z","nid":"1531969"} -->
-## Deleting a Microsegmentation Policy
-
-- Source: https://help.zscaler.com/zpa/deleting-microsegmentation-policy
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Policy > Deleting a Microsegmentation Policy
-- Last modified: 2026-09-09T14:40Z
-- Summary: How to delete a Microsegmentation policy.
-
-You can [configure](https://help.zscaler.com/zpa/configuring-microsegmentation-policies), [edit](https://help.zscaler.com/zpa/editing-microsegmentation-policy), and delete policy rules as necessary. Any configurations, edits, or deletions of policy rules take effect immediately.
-
-To delete a Microsegmentation policy rule:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** > **Policy** **Rules**.
-2. Click the **Delete**icon for the policy rule you want to delete. See image. The **Delete Policy** window appears.
-3. In the **Delete Policy** window: See image.
-  1. Enter `CONFIRM`.
-  2. Click **Delete**.
-
-[Image: The Delete icon on the Resource Policies page]
-
-[Image: The Delete Policy confirmation window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/deleting-namespaces","lastmod":"2026-09-04T06:44Z","nid":"1538745"} -->
-## Deleting Namespaces
-
-- Source: https://help.zscaler.com/zpa/deleting-namespaces
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Tag Management > Deleting Namespaces
-- Last modified: 2026-09-04T06:44Z
-- Summary: How to delete namespaces for Microsegmentation.
-
-Microsegmentation allows admins to [configure](https://help.zscaler.com/zpa/configuring-namespaces), [edit](https://help.zscaler.com/zpa/editing-namespaces), and delete namespaces at any time, as long as they are custom-type namespaces. You cannot delete cloud and machine learning (ML) namespaces.
-
-## Prerequisites
-
-Enable policy enforcement for your organization. To learn more, see [Enabling Microsegmentation Policy Settings](https://help.zscaler.com/zpa/enabling-microsegmentation-policy-settings).
-
-## Deleting Custom Namespaces
-
-To delete a custom namespace for a tag:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** > **Tag Management**.
-2. Click the **More**icon (vertical ellipsis) on the chosen namespace.
-3. Click **Delete**. See image. The **Delete Namespace** window appears.
-4. In the **Delete Namespace** window:
-  1. Enter `CONFIRM`. See image.
-  2. Click **Delete**.
-
-The page reloads and your namespace is removed from the list.
-
-[Image: The Tags page]
-
-[Image: The Delete Namespace confirmation window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/deleting-perimeter-policy","lastmod":"2026-09-18T10:12Z","nid":"1545487"} -->
-## Deleting a Perimeter Policy
-
-- Source: https://help.zscaler.com/zpa/deleting-perimeter-policy
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Policy Management > Deleting a Perimeter Policy
-- Last modified: 2026-09-18T10:12Z
-- Summary: How to delete a perimeter policy.
-
-To delete a perimeter policy:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** > **Perimeter Policies**.
-2. Click the **Delete**icon for the perimeter policy you want to delete. See image. The **Delete Perimeter Policy Rule** window appears.
-3. In the **Delete Perimeter Policy Rule** window: See image.
-  1. Enter `CONFIRM`.
-  2. Click **Delete**.
-
-[Image: The Delete icon for a perimeter policy]
-
-[Image: The Delete Perimeter Policy Rule window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/deleting-resource-groups","lastmod":"2026-10-02T11:47Z","nid":"1531948"} -->
-## Deleting Resource Groups
-
-- Source: https://help.zscaler.com/zpa/deleting-resource-groups
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Resource Management > Deleting Resource Groups
-- Last modified: 2026-10-02T11:47Z
-- Summary: How to delete resource groups for Microsegmentation.
-
-You can [configure](https://help.zscaler.com/zpa/configuring-resource-groups), [edit](https://help.zscaler.com/zpa/editing-resource-groups), and delete resource groups at any time to provide flexibility in managing traffic that can change over time. To learn more, see [About Resource Groups](https://help.zscaler.com/zpa/about-resource-groups).
-
-To delete a resource group:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** >**Microsegmentation**>**Resource Groups**.
-2. Click the **Delete** icon next to the resource group you want to delete. See image. The **Delete Resource Group** window appears.
-3. In the **Delete Resource Group** window:
-  1. Enter `CONFIRM`. See image.
-  2. Click **Delete**.
-
-[Image: The Delete icon for the resource group]
-
-[Image: A view of the Delete Resource Group confirmation window.]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/deleting-resource-tags","lastmod":"2026-10-02T11:49Z","nid":"1538476"} -->
-## Deleting Resource Tags
-
-- Source: https://help.zscaler.com/zpa/deleting-resource-tags
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Resource Management > Deleting Resource Tags
-- Last modified: 2026-10-02T11:49Z
-- Summary: How to delete resource tags in Microsegmentation.
-
-[Resource tags](https://help.zscaler.com/zpa/configuring-resource-tags) are used to define criteria when creating a resource group. You can manually delete individual tags from the list at any time.
-
-To delete a resource tag:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**>**Resources VM**.
-2. Click a resource. The resource drawer opens.
-3. In the resource drawer, click **Tags**. See image. The **Tags** section appears.
-4. In the **Tags** section:
-  1. Click the **Delete** icon next to the tag you want to delete. The **Delete Tag**window appears.
-  2. In the **Delete Tag** window:
-    1. Enter `CONFIRM`. See image.
-    2. Click **Delete**.
-
-The page refreshes and removes the deleted tag from the list.
-
-[Image: The Tags section of a resource]
-
-[Image: The Delete Tag confirmation window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/deleting-tags","lastmod":"2026-09-04T07:22Z","nid":"1538748"} -->
-## Deleting Tags
-
-- Source: https://help.zscaler.com/zpa/deleting-tags
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Tag Management > Deleting Tags
-- Last modified: 2026-09-04T07:22Z
-- Summary: How to delete tags for Microsegmentation.
-
-Microsegmentation allows admins to [configure](https://help.zscaler.com/zpa/configuring-tags), [edit](https://help.zscaler.com/zpa/editing-tags), and delete tags at any time, as long as they are custom-type tags. Admins cannot delete tags within cloud and machine learning (ML) namespaces.
-
-## Prerequisites
-
-Enable policy enforcement for your organization. To learn more, see [Enabling Microsegmentation Policy Settings](https://help.zscaler.com/zpa/enabling-microsegmentation-policy-settings).
-
-## Deleting Custom Tags
-
-To delete a custom tag:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** > **Tag Management**.
-2. Select the namespace that contains the tag you want to delete.
-3. Click the **Delete**icon on the chosen tag. See image. The **Delete Tag Key**window appears.
-4. In the **Delete Tag Key** window:
-  1. Enter `CONFIRM`. See image.
-  2. Click **Delete**.
-
-The page reloads and your tag is removed from the list.
-
-[Image: The Tags page]
-
-[Image: The Delete Tag Key confirmation window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/deleting-users-scim","lastmod":"2026-06-08T12:52Z","nid":"1484456"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/deleting-users-scim","lastmod":"2026-12-22T20:06Z","nid":"1484456"} -->
 ## Deleting Users in SCIM
 
 - Source: https://help.zscaler.com/zpa/deleting-users-scim
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > Deleting Users in SCIM
-- Last modified: 2026-06-08T12:52Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: How to delete users using System for Cross-domain Identity Management (SCIM) as part of identity management.
 
 Using [SCIM](https://help.zscaler.com/zpa/about-scim) for identity management allows for quick removal of users. When you delete users in your system, the same users are quickly removed from the Zscaler database. Users that are no longer in your organization will not have access to your private applications.
@@ -10502,16 +9689,16 @@ If the IdP is Okta, users are not deleted. Instead, users are deactivated. Deact
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/deploying-app-connector-private-service-edge-zpa-appliances","lastmod":"2026-09-29T17:10Z","nid":"1540963"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/deploying-app-connector-private-service-edge-zpa-appliances","lastmod":"2026-11-09T14:41Z","nid":"1540963"} -->
 ## Deploying App Connector and Private Service Edge ZPA Appliances
 
 - Source: https://help.zscaler.com/zpa/deploying-app-connector-private-service-edge-zpa-appliances
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > ZPA Appliance > Deploying App Connector and Private Service Edge ZPA Appliances
-- Last modified: 2026-09-29T17:10Z
+- Last modified: 2026-11-09T14:41Z
 - Summary: Information on deploying App Connector or Private Service Edge for Private Access (ZPA) software on the ZPA hardware appliance.
 
-The ZPA hardware appliance is shipped with an App Connector or Private Service Edge for Private Access (ZPA) installed on it. Before you can use the appliance, you need to enroll the App Connector or Private Service Edge, including applying a provisioning key. The provisioning key functions like a credential, enabling the Private Access cloud to verify the App Connector's or Private Service Edge's authenticity and complete the deployment process. Furthermore, each key is associated with a specific App Connector or Private Service Edge group, so the key allows the Private Access cloud to identify the correct group to which an App Connector or Private Service Edge must be deployed.
+The ZPA appliance is shipped with an App Connector or Private Service Edge for Private Access (ZPA) installed on it. Before you can use the appliance, you need to enroll the App Connector or Private Service Edge, including applying a provisioning key. The provisioning key functions like a credential, enabling the Private Access cloud to verify the App Connector's or Private Service Edge's authenticity and complete the deployment process. Furthermore, each key is associated with a specific App Connector or Private Service Edge group, so the key allows the Private Access cloud to identify the correct group to which an App Connector or Private Service Edge must be deployed.
 
 Provisioning keys should be treated as secrets and properly protected because they can create a resource for a tenant. The provisioning key must also be secured and not transmitted or stored in clear text.
 
@@ -10641,7 +9828,7 @@ The output should return the provisioning key you entered in the previous step.
 ```
 
 - To check the status of a ZPA appliance for App Connector on the App Connectors page:
-  1. Go to **Private Access**>**Private Infrastructure**> **App Connectors**> **App Connectors**.
+  1. Go to **Private Access**>**Private Infrastructure**> **App Connectors**.
   2. Check that the ZPA appliance for App Connector you deployed appears in the table of configured App Connectors. [Image: ZPA Appliance on the App Connectors Page]
   3. Click the App Connector name and verify that the Host Platform has ZS-ZPA-APPL-8010. [Image: ZPA Appliance in the App Connectors Details Drawer]
 - To check the status of a ZPA appliance for App Connector on the Health page:
@@ -10649,12 +9836,43 @@ The output should return the provisioning key you entered in the previous step.
   2. Check that the ZPA appliance you deployed appears in the **Appliances**widget. The App Connector must have enrolled successfully at least once for it to appear within the Health dashboard. [Image: ZPA Appliances on the Health Page]
 
 - To check the status of a ZPA appliance for Private Service Edge on the Private Service Edges page:
-  1. Go to **Private Access**>**Private Infrastructure**> **Private Service Edges**> **Private Service Edges**.
+  1. Go to **Private Access**>**Private Infrastructure**> **Private Service Edges**.
   2. Check that the ZPA appliance for Private Service Edge you deployed appears in the table of configured Private Service Edges. [Image: ZPA Appliance on the Private Service Edges Page]
   3. Click the Private Service Edge name and verify that the Host Platform is ZS-ZPA-PSE-8010. [Image: ZPA Appliance in Private Service Edge details]
 - To check the status of a ZPA appliance for Private Service Edge on the Health page:
   1. Go to **Private Access** > **Dashboards** > **Health**. [Image: Option to search for health] The **Health** page for Private Applications appears.
-  2. Check that the ZPA Appliance you deployed appears in the **Appliances**widget. The Private Service Edge must have enrolled successfully at least once for it to appear within the Health dashboard. [Image: ZPA Appliances on the Health Page]
+  2. Check that the ZPA appliance you deployed appears in the **Appliances**widget. The Private Service Edge must have enrolled successfully at least once for it to appear within the Health dashboard. [Image: ZPA Appliances on the Health Page]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/deploying-connectors","lastmod":"2026-10-02T11:01Z","nid":"1483721"} -->
+## Deploying App Connectors
+
+- Source: https://help.zscaler.com/zpa/deploying-connectors
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > App Connector Management > App Connector Deployment Guides for Supported Platforms > Deploying App Connectors
+- Last modified: 2026-10-02T11:01Z
+- Summary: Information on how to enroll and deploy App Connectors for Private Access (ZPA).
+
+After you [add an App Connector](https://help.zscaler.com/zpa/about-connectorprovisioningwizard), you must deploy it. Deployment consists of installing the App Connector and also enrolling the App Connector, which allows the App Connector to obtain a TLS client certificate that it must use to authenticate itself to the Private Access (ZPA) cloud. After deployment, the App Connector is ready to securely connect users to applications.
+
+## Understanding App Connector Enrollment
+
+When an App Connector is installed for the first time, it does not yet have a key pair (i.e., a local private key and a corresponding TLS client certificate). Instead, the App Connector must first generate the local private key, which it encrypts using a hardware fingerprint. Then, the App Connector must obtain the TLS client certificate through enrollment, which consists of the following processes:
+
+- The App Connector uses the local private key to generate a Certificate Signing Request (CSR).
+- It uses the [provisioning key](https://help.zscaler.com/zpa/about-connectorprovisioning) to authenticate the CSR to the Private Access cloud. This is the provisioning key which you generated in the Zscaler Admin Console and provided to the App Connector during installation.
+- It receives a signed TLS client certificate from the Private Access cloud.
+- The signed TLS client certificate is pinned to the App Connector's hardware fingerprint.
+
+Once the App Connector is enrolled, it is paired with a single customer account, and it cannot be enrolled again. App Connectors that are running in virtual machine (VM) environments should never be cloned, because the keys will no longer match the virtual hardware fingerprints.
+
+## Deploying an App Connector on a Supported Platform
+
+Before you begin a deployment, read [App Connector Deployment Prerequisites](https://help.zscaler.com/zpa/connector-deployment-prerequisites), which provide detailed information on VM image sizing and scalability, supported platform requirements, deployment best practices, and other essential guidelines.
+
+The deployment process differs depending on the platform used for the App Connector. Zscaler recommends that App Connectors be deployed in pairs, to ensure continuous availability during software upgrades. To learn more, see the [Deployment Guide](https://help.zscaler.com/knowledge-base-categories/supported-platforms-connectors) for the platform.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -10730,13 +9948,13 @@ The deployment process differs depending on the platform used for the Private Cl
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/deploying-service-edges","lastmod":"2026-10-02T11:00Z","nid":"1484476"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/deploying-service-edges","lastmod":"2026-11-03T16:07Z","nid":"1484476"} -->
 ## Deploying Private Service Edges
 
 - Source: https://help.zscaler.com/zpa/deploying-service-edges
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Deployment Guides for Supported Platforms > Deploying Private Service Edges
-- Last modified: 2026-10-02T11:00Z
+- Last modified: 2026-11-03T16:07Z
 - Summary: Information on how to enroll and deploy Private Service Edges for Private Access (ZPA).
 
 After you [add a Private Service Edge for Private Access (ZPA)](https://help.zscaler.com/zpa/configuring-service-edges), you must deploy it. Deployment consists of installing and enrolling the Private Service Edge, which allows it to obtain a TLS client certificate that it must use to authenticate itself to the Private Access cloud. After deployment, the Private Service Edge is ready to securely connect users to App Connectors and applications.
@@ -10754,32 +9972,32 @@ Once the Private Service Edge is enrolled, it is paired with a single customer a
 
 ## Deploying a Private Service Edge on a Supported Platform
 
-Before you begin a deployment, read [Private Service Edge Deployment Prerequisites](https://help.zscaler.com/zpa/private-cloud-controller-deployment-prerequisites), which provides detailed information on VM image sizing and scalability, supported platform requirements, deployment best practices, and other essential guidelines.
+Before you begin a deployment, read [Private Service Edge Deployment Prerequisites](https://help.zscaler.com/zpa/service-edge-deployment-prerequisites), which provides detailed information on VM image sizing and scalability, supported platform requirements, deployment best practices, and other essential guidelines.
 
 The deployment process differs depending on the platform used for the Private Service Edge. Zscaler recommends that Private Service Edges be deployed in pairs, to ensure continuous availability during software upgrades. To learn more, see the [Deployment Guide for the platform](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/deploying-vpn-service-edges-china","lastmod":"2026-09-30T10:28Z","nid":"1538982"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/deploying-vpn-service-edges-china","lastmod":"2026-10-08T13:26Z","nid":"1538982"} -->
 ## Deploying VPN Service Edges in China
 
 - Source: https://help.zscaler.com/zpa/deploying-vpn-service-edges-china
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Configuration > Deploying VPN Service Edges in China
-- Last modified: 2026-09-30T10:28Z
-- Summary: Information on how to manage VPN (for Legacy Apps) in some uses cases for China.
+- Last modified: 2026-10-08T13:26Z
+- Summary: Information on how to manage VPN (for Legacy Apps) in some use cases for China.
 
 Private Access (ZPA) supports deploying a VPN Service Edge in Beijing, China, for specific use cases. Before configuring this deployment, review the following supported and unsupported scenarios.
 
 ## Supported Scenario
 
-VPN Service Edge in China is only supported when all of the following conditions are met:
+VPN Service Edge in China is only supported when all the following conditions are met:
 
 - The user is located in China.
 - The user connects to the VPN Service Edge in China.
-- The Network Connector is deployed in China and establishes an outbound connection to the VPN Service Edge in China.
-- The target application is hosted in China and serviced by the Network Connector in China.
+- The is deployed in China and establishes an outbound connection to the VPN Service Edge in China.
+- The target application is hosted in China and serviced by the in China.
 
 See image.
 
@@ -10793,6 +10011,653 @@ The following configurations are not supported:
 Do not configure unsupported scenarios. Configurations that violate these requirements are subject to the [Zscaler Acceptable Use Policy](https://help.zscaler.com/legal/acceptable-use-policy). Zscaler reserves the right to delete any VPN Service Edge in China that violates these terms.
 
 [Image: Supported Deployment of a VPN Service Edge in China]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/detaching-software-component-zscaler-cloud","lastmod":"2026-12-17T15:00Z","nid":"1547932"} -->
+## Detaching a Software Component from the Zscaler Cloud
+
+- Source: https://help.zscaler.com/zpa/detaching-software-component-zscaler-cloud
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Business Continuity Management > Private Cloud Controller Deployment Guides for Supported Platforms > Detaching a Software Component from the Zscaler Cloud
+- Last modified: 2026-12-17T15:00Z
+- Summary: How to detach an App Connector, Private Service Edges for Private Access (ZPA), or Private Cloud Controller from the Zscaler cloud.
+
+Cloud detach mode allows administrators to detach all but one Private Cloud Controller from the Zscaler cloud, and from one to all Private Service Edges and App Connectors from the Zscaler cloud. When the configuration changes in the Zscaler cloud (e.g., an application is added or deleted, a policy changes, there's a software update or rollback, etc.), the connected Private Cloud Controller continues to receive configuration information, and relays those configurations to any detached App Connectors, Private Service Edges, and Private Cloud Controllers.
+
+This feature is beneficial to customers who need a component to be silent in the Zscaler cloud (e.g., during an audit, a network change, or a controlled test) without losing configuration updates and without switching to a frozen offline copy of the configuration. Review the following guidelines about cloud detach mode:
+
+- **It is local and per software component**: The administrator runs a command on the software component itself. Nothing is sent to the Zscaler cloud and no other software component is changed by the command.
+- **It is explicit and symmetric**: A software component stays detached until the administrator runs the matching `attach` command on that same software component. A restart, crash, software upgrade, or disabling the feature flag does not reattach the software component to the Zscaler cloud.
+- **It has no timer**: A detached software component never expires. It remains detached until it is manually attached.
+- **It is disabled by default**: A feature flag must be enabled on each software component for this feature to work.
+- **It does not change user traffic paths**: Cloud detach mode only affects the configuration, status, logs, enrollment, and updates.
+
+## Prerequisites
+
+Before you begin any procedures in this article, make sure that you have all of the following prerequisites:
+
+- The Private Cloud has an offline domain configured. Without one, the `detach` command is refused.
+- At least one other Private Cloud Controller at the site remains attached and connected to the Zscaler cloud, and the detached software component has access to the attached Private Cloud Controller.
+- The feature flag for the component type is enabled.
+- The Private Cloud Controller, Private Service Edge, and App Connector must be on version 26.59.1 or later.
+- Commands must be run locally on the software component by an administrator with access to the local debug interface for the software component.
+
+## Terminology
+
+Review the following table for terms used in this article:
+
+| Term | Description |
+| --- | --- |
+| Leaf | An App Connector or Private Service Edge. They sit below a Private Cloud Controller and receive their configuration from it when they are detached from the Zscaler cloud. Some commands and logs refer to them as leaves. |
+| Connected Private Cloud Controller | A Private Cloud Controller that is not detached and is connected to the Zscaler cloud. Detached software components use it as their source of configuration. There is no special setting that makes a Private Cloud Controller the connected Private Cloud Controller; it is a Private Cloud Controller that is attached. If a Private Cloud Controller is detached, it cannot be used as a connected Private Cloud Controller and does not serve other Private Cloud Controllers. It refuses their configuration connections. |
+| Detached software component | A Private Cloud Controller, App Connector, or Private Service Edge that is detached from the Zscaler cloud. |
+| Master | The Private Cloud Controller that remains connected to the Zscaler cloud that a detached software component receives its configuration from. It is named by the Private Cloud Controller ID (e.g., `217329048513151627`). This is not the same as the `master` or `designated master` used for offline config. |
+| Offline domain | The domain configured for your site for Business Continuity. If a master is specified with a domain, it must use the offline domain. |
+| Business Continuity domain | The same domain used to automatically find a Private Cloud Controller (see Discover). |
+| Pinned | An App Connector or Private Service Edge that was detached with an explicit master. Not pinned means it discovers a Private Cloud Controller by itself. |
+| Discover | An App Connector or Private Service Edge detached without a master finds a Private Cloud Controller through the Business Continuity domain. |
+
+## Enabling the Feature Flag
+
+Before you can detach a software component or perform any of the commands in this article, you must enable the feature flag to support the set of commands. Feature flags can be set individually for an instance, for a group of instances, for a customer, or globally. The most specific setting wins: instance, then group, then customer, and then global. An App Connector that belongs to several groups is enabled if the value that applies to any of its groups is on; an explicit instance-level 0 overrides a group-level 1.
+
+If the feature flag is enabled with a value of `1`, the feature flag supports a detachment from the Zscaler cloud and setting the master Private Cloud Controller.
+
+The feature flag does not affect any of the following commands or the behavior after a restart:
+
+- `attach`
+- `status`
+- `config`
+- `stats`
+- `conns`
+- `history`
+- `suppressed`
+
+If the feature flag is disabled while software components are detached, the software components stay detached until you run the `attach` command.
+
+The following table describes the commands used for the feature flag:
+
+| Component | Command | Value |
+| --- | --- | --- |
+| Private Cloud Controller | `config.feature.sitec.bcp.cloud_detach.enable` | `0`: (default) Disables the feature flag and all commands are refused. If the feature flag is disabled with a value of `0`, a `detach` command is refused with the ID `cloud_detach.refused.feature_disabled`. If a software component is detached, setting the feature flag value to `0` does not reattach any software components that are already detached. You must enter an `attach` command on each detached software component to reconnect it to the Zscaler cloud. `1`: Enables the feature flag and supports all commands, including detaching the software component from the Zscaler cloud and setting the master Private Cloud Controller that already detached software components receive configurations from. Enabling the feature flag alone does not detach the software component from the cloud. You must enter a `detach` command after enabling the feature flag. |
+| Private Service Edge | `config.feature.pbroker.bcp.cloud_detach.enable` |  |
+| App Connector | `config.feature.assistant.bcp.cloud_detach.enable` |  |
+
+## Commands
+
+All commands run on the software component itself. They are local debug commands that should be entered in the local debug interface. These commands are not available in the Zscaler Admin Console or the REST API.
+
+The following commands are available:
+
+- Detach
+- Attach
+- Status
+- Config
+- Stats
+- Conns
+- History
+- Suppressed
+- Leaves (Private Cloud Controller only)
+- Peers (Private Cloud Controller only)
+- Existing commands that now show the mode
+
+Detaches the software component from the Zscaler cloud. The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+If the `detach` command is accepted:
+
+1. The software component (and the master, if set) are indicated as detached in a small local record, so that the mode survives a restart.
+2. Connections to the Zscaler cloud are cut (the control connection, statistics, logs, and the other cloud-only connections).
+3. The configuration connections are pointed at the connected Private Cloud Controller or the chosen master and keep running.
+
+The following table describes the possible results and their descriptions:
+
+| Returned Result | Refusal ID | Description |
+| --- | --- | --- |
+| Cloud detach OK | N/A | Accepted. The software component is detached (or moved to a new master). |
+| Cloud detach: nothing to do. This ... is already detached (master: <master>). Result: ALREADY_IN_STATE | N/A | The software component is already detached with this master (or no master was given for an already detached software component). Nothing was written. |
+| Cloud detach REFUSED. Nothing was changed. | `cloud_detach.refused.feature_disabled` | The feature flag is off for this component. Enable the feature flag. For the refusal ID, the command prints the ID without the `cloud_detach.refused` prefix, (e.g., `REFUSED (feature_disabled)`). The logs, history, and stats use the full ID. |
+| Cloud detach REFUSED. Nothing was changed. | `cloud_detach.refused.no_offline_domain` | The site has no offline domain. Configure the offline domain for the site. |
+| Cloud detach REFUSED. Nothing was changed. | `cloud_detach.refused.firedrill_active` | Force Business Continuity is enabled on the software component. Wait until Force Business Continuity ends before attempting to detach the software component. |
+| Cloud detach REFUSED. Nothing was changed. | `cloud_detach.refused.offline_config_active` | Offline config is active on the software component. Disable offline config before attempting to detach the software component. |
+| Cloud detach REFUSED. Nothing was changed. | `cloud_detach.refused.master_invalid` | The master is incorrect for one of the following reasons: The Private Cloud Controller ID (or `bcpsp-<ID>`) is not correct.; The domain used is not listed as this software component's offline domain.; For Private Cloud Controller only:The master is for the same Private Cloud Controller you are trying to detach.; The master is not associated with a Private Cloud Controller.; The master names a Private Cloud Controller that is not in this Private Cloud Controller's local copy of your Private Cloud Controller list, or it is deleted or disabled.A Private Cloud Controller that is not in the local list yet is refused, and a message prompts you to try again in a few seconds. If prompted to try again, update the master or repeat the command. When the refusal returns `master_invalid`, the command also prints the help of the `master` parameter after the reason, as shown in the following example: `''' Cloud detach REFUSED (master_invalid): missing parameter master=<Private Cloud Controllerid> Accepted queries: master - mandatory: the PCC connected to the cloud, its gid (bcpsp-<gid> and bcpsp-<gid>.<offline domain> also work) Nothing was changed. '''`If you provide a different master, and then enter `detach` again on an already detached software component, the configuration connections move to the new master, but the software component remains detached from the Zscaler cloud. If you enter `detach` again with the same master (or, on a Private Service Edge or App Connector with no master), a message of `Result: ALREADY_IN_STATE` is returned and nothing is changed. A Private Service Edge or App Connector that was pinned cannot go back to discovery by entering `detach` with no master. To update it, attach the software component and then detach it again. |
+| Cloud detach FAILED: the detach record could not be saved. Nothing was changed. | N/A | The local record could not be written (e.g., the disk is full) and the software component is not detached. |
+| Cloud detach FAILED to retarget | N/A | Private Cloud Controller only: The software component is detached from the Zscaler cloud, but none of its configuration connections could be pointed at the master. Run `detach` again with a reachable master. The software component is not reattached to the cloud automatically. |
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/detach master=
+<Private Cloud Controller ID>
+```
+
+You must specify the master Private Cloud Controller ID that the detached Private Cloud Controller receives configurations from. For example:
+
+```
+/sitec/cloud/detach master=217329048513151627
+```
+
+You can also use `bcpsp-``<Private Cloud Controller ID>` and `bcpsp-``<Private Cloud Controller ID>.<offline domain>'`. The offline domain must be the domain for this Private Cloud Controller.
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/detach
+
+You can optionally enter a master Private Cloud Controller to pin a Private Service Edge to a specific Private Cloud Controller:
+/pbroker/site/cloud/detach master=
+<Private Cloud Controller ID>
+For example:
+/pbroker/site/cloud/detach master=217329048513151627
+```
+
+If a master is provided, any relevant control, configuration, statistics, and log connections from the Private Cloud Controller are sent to the Private Service Edge, and a request from a Private Cloud Controller to move to another Private Cloud Controller is ignored. If omitted, the software component discovers a connected Private Cloud Controller through the Business Continuity domain.
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/detach
+
+You can optionally enter a master Private Cloud Controller to pin an App Connector to a specific Private Cloud Controller. 
+/pbroker/site/cloud/detach master=
+<Private Cloud Controller ID>
+For example:
+/assistant/site/cloud/detach master=217329048513151627
+```
+
+If a master is provided, any relevant control, configuration, statistics, and log connections from the Private Cloud Controller are sent to the App Connector, and a request from a Private Cloud Controller to move to another Private Cloud Controller is ignored. If omitted, the software component discovers a connected Private Cloud Controller through the Business Continuity domain.
+
+Reattaches the software component to the Zscaler cloud. It works even when the Zscaler cloud cannot be reached, because it does not contact the cloud first.
+
+This is the only way to return a detached software component to the Zscaler cloud.
+
+The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+The following table describes the possible results and their descriptions:
+
+| Returned Result | Description |
+| --- | --- |
+| Cloud attach OK: cloud connections restored. | The software component is attached and reconnects to the cloud. |
+| Cloud attach OK: detach cleared, but this ... is still isolated from the cloud by: <reason>. | The detachment has been removed, but Force Business Continuity or an offline config is still active, so the software component remains off of the Zscaler cloud until that ends. |
+| Cloud attach: nothing to do. This <software component> is not in Cloud Detach mode. | The software component is not detached from the Zscaler cloud, so there is nothing to attach. |
+| Result: ALREADY_IN_STATE | The software component is not detached from the Zscaler cloud, so there is nothing to attach. |
+| Cloud attach FAILED: the detach record could not be cleared. Nothing was changed. | The local record could not be written (e.g., the disk is full). The software component stays detached. Fix the cause and try to attach the software component again. |
+
+If Force Business Continuity ended while the software component was detached, the Force Business Continuity's exit resumes automatically after running the `attach` command.
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/attach
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/attach
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/attach
+```
+
+Displays the current state of the software component with one `name: value` per line. The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+The `status` command works when the feature flag is enabled or disabled.
+
+The following table describes the possible results and their descriptions:
+
+| Result Returned | Description |
+| --- | --- |
+| cloud_detach_active | This displays as `1` if the software component is detached. |
+| active_since | The date and time when the software component entered cloud detach mode (the `detach` command was run, or the startup after a restart while detached). If the software component isn't detached, this row shows as `-`. |
+| master | The master Private Cloud Controller. On a Private Service Edge or App Connector with no master defined, it indicates that the software component discovered a Private Cloud Controller. |
+| pinned | For Private Service Edge or App Connector, this displays as `1` if the software component was detached with a master. |
+| master_conn_state | This shows as `connected` or `down`. On a Private Service Edge or App Connector, it is the state of the software component's control connection to its Private Cloud Controller (the master, if the software component is pinned). On a Private Cloud Controller, this shows as `connected`, `partial` (some of the connections pointed at the master are up), `down`, or `none`(no connection was pointed at the master). Only a connection that is up and pointing at the Private Cloud Controller counts. If the software component is attached, this entry shows as `n/a`. |
+| cloud_conns_enabled | Private Cloud Controller only: The cloud connections that are enabled while the software component is detached (e.g., `ovd, stats`, or `none`). When detached, this value should be `none`. If cloud connections are enabled, the `detach` command does not close. If the software component is attached, this entry shows as `n/a`. |
+| offline_domain | The site's offline domain. |
+| isolation_reasons | The reasons the software component is off the cloud, including during Force Business Continuity, `offline_config`, `cloud_detach`, or `none`. This message also shows a Force Business Continuity that is recorded while the software component is detached. |
+| isolation_records_inconsistent | This displays as `1` if more than one reason was recorded at startup. This value should be `0`. To learn more, see Troubleshooting. |
+| feature_enabled | This displays as `1` if the feature flag is enabled for this software component. |
+| reenroll_deferred | This displays as `1` if a certificate reenrollment was deferred since the current detach began. |
+| retargeted | Private Cloud Controller only: The number of connections that were pointed at the master. A normal detach on a Private Cloud Controller shows a value of `4`: configuration, static configuration, configuration override, and user database. A site with additional configuration shards (for example for Internet & SaaS (ZIA) tenants) shows one more for each extra shard. |
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/status
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/status
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/status
+```
+
+The settings behind the feature, including:
+
+- The flag name and its current and default value
+- The offline domain
+- The stored detach record (active, master) and where it is kept
+- The prefix the software component currently uses to find a Private Cloud Controller (for Private Service Edge and App Connector)
+- The interval between repeated reenrollment deferred log messages (10 minutes)
+
+The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/config
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/config
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/config
+```
+
+The number of counters since the process started. Counters reset when the software component restarts. The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+The following table describes the counters and their descriptions:
+
+| Counter | Description |
+| --- | --- |
+| detach, retarget, attach | How many of each were done. |
+| persist_failed | How many detach or attach attempts failed because the record could not be saved. |
+| refused.<id> | The number of refusals and their cause, such as: `feature_disabled`; `no_offline_domain`; `firedrill_active`; `offline_config_active`; `master_invalid` |
+| last_detach, last_attach | The UTC time of the last detachment or attachment. If neither command has been run, this entry displays as never. |
+| reenroll_deferred | The reenrollments that were skipped while the software component was detached. |
+| firedrill_exit_suppressed | Any Force Business Continuity exits that weren't able to exit because the software component was detached. |
+| offline_enable_declined | Any offline config enablements that this software component declined because it (or a leaf it serves) was detached. |
+| stack_upload_deferred | Any crash report uploads at startup that were skipped because the software component was detached. |
+| peer_config_refused | Private Cloud Controller only: Configuration connections from other Private Cloud Controllers that were refused because this Private Cloud Controller was detached. |
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/stats
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/stats
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/stats
+```
+
+Shows one line per cloud-related connection with fields in fixed columns, including:
+
+- `state` (without the `fohh_connection_` prefix: `connected`, `disconnected`, `backoff`, ...)
+- `disabled` (`0` or `1`)
+- `endpoint` (`cloud`, `pcc`, or `-` for a connection that never switches)
+- `sport` (the local port, `-` if it never connected)
+- `sni` (the name the connection presents; its suffix is the cloud's domain or the site's offline domain)
+
+The endpoint determines whether a connection goes to the Zscaler cloud. A host name that ends in the cloud's domain can still be a Private Cloud Controller. The fastest way to check isolation while detached is to use the Zscaler Admin Console and verify that a detached software component doesn't appear on the [Private Cloud Controller](https://help.zscaler.com/zpa/about-private-cloud-controllers), [Private Service Edge](https://help.zscaler.com/zpa/about-private-service-edges), or[App Connector](https://help.zscaler.com/zpa/about-connectors) page and isn't enabled.
+
+For full details of a connection (the remote host and address), find it by `sport` in `fohh/clients?small`.
+
+The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+The command shows every configuration connection of every shard (the key shard is marked), plus static configuration, override, user database, control, statistics, and log connections. The log connections use the following convention: `log:<name>` (e.g., `log:auth` or `log:ast_waf`).
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/conns
+```
+
+The command shows every connection the Private Service Edge keeps toward the cloud or a Private Cloud Controller, plus the broker control connection. The configuration connection of the primary shard is `pbcfg`, and that of each other shard is `pbcfg.sd<shard>`, the same as in the SNI.
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/conns
+```
+
+The command shows the control connections and the configuration, override, statistics, and log connections. For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/conns
+```
+
+The last 32 events in memory, newest first, with UTC time: detach, retarget, attach, refusals (with id), failed saves, startup while detached, and declined offline-config enables. It resets when the process restarts. The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/history
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/history
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/history
+```
+
+Shows each way a software component can contact the Zscaler cloud that cloud detach mode suppresses, whether it is suppressed now, and where it is counted, how many times, and when it was last suppressed. The following commands are available:
+
+- Private Cloud Controller
+- Private Service Edge
+- App Connector
+
+The following table describes the possible results and their descriptions:
+
+| Line | Description |
+| --- | --- |
+| reenroll | Certificate reenrollment (with count and last time). |
+| upgrade | Software upgrade handling. |
+| geoip_isp | Download of the GeoIP and ISP databases for Private Cloud Controller and Private Service Edge. App Connector does not have these downloads. |
+| firedrill_exit | The connection Force Business Continuity uses to end (with count and last time). |
+| offline_enable | Offline config enable that was declined (with count and last time). |
+| stack_upload | Upload of a crash report at startup (with count and last time). |
+| peer_config | Private Cloud Controller only: Configuration connections from other Private Cloud Controllers (with count and last time). |
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/suppressed
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/cloud/suppressed
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/site/cloud/suppressed
+```
+
+The Private Service Edges and App Connectors that are connected to a Private Cloud Controller are referred to as leaves. This is the Private Cloud Controller that last heard from the leaves. A leaf reports its cloud detach mode state to its Private Cloud Controller whenever it connects and whenever it detaches, retargets, or attaches. A leaf that is not connected is not listed by this command.
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/leaves
+```
+
+This command must be run on each Private Cloud Controller.
+
+A list of summary lines are returned with the following information:
+
+- `leaves_served`: The number of leaves that are connected to this Private Cloud Controller.
+- `leaves_detached`: The number of leaves that are detached.
+- `leaves_pinned`: The number of detached leaves where a master was set.
+- `leaves_declined_offline_enable`: The number of leaves that declined an offline config switch because they are detached.
+- A line for each individual leaf appears with the following information:
+  - `leaf-<id>`: The ID associated with the Private Service Edge or App Connector.
+  - `kind`: Indicates if this is a Private Service Edge (`pbctl`) or App Connector (`actl`).
+  - `detached`: Indicates if this leaf is currently detached.
+  - `pinned`: Indicates if this leaf has a master set.
+  - `declined_offline_enable`: Indicates if this leaf declined an offline config switch because it was detached.
+  - `last_report`: The UTC time of the last report.
+
+The Private Cloud Controllers that receive configuration information from this Private Cloud Controller. A Private Cloud Controller is a peer when it is detached and uses this Private Cloud Controller as its master, and also when the site runs offline config. The `peers` command cannot tell the difference between a detached Private Cloud Controller or one running in offline config. To determine which one it is, you can use the status command on the other Private Cloud Controller.
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/cloud/peers
+```
+
+A list of summary lines are returned with the following information:
+
+- `peer_config_connections`: The number of Private Cloud Controllers that are receiving configurations from this Private Cloud Controller.
+- A line for each connected Private Cloud Controller appears with the following information: `pcc-<id>/<type>` where type can have a value of `config`, `static_config`, `override`, or `userdb`, with the time it was established and the remote it came from. A Private Cloud Controller that uses another Private Cloud Controller as its master normally appears 4 times, once per type (more if the site has additional configuration shards).
+
+Three existing "show configuration" commands print three extra lines, so an administrator can see the following information without knowing the new commands: `cloud_detach_feature`, `cloud_detach_active`, and `cloud_detach_master`.
+
+For Private Cloud Controller, enter the following command:
+
+```
+/sitec/config
+```
+
+For Private Service Edge, enter the following command:
+
+```
+/pbroker/site/config
+```
+
+For App Connector, enter the following command:
+
+```
+/assistant/cfg/site/info
+```
+
+## Understanding Changes to Detached Software Components
+
+The following table describes the changes that occur on detached software components:
+
+| What | Private Cloud Controller | Private Service Edge | App Connector |
+| --- | --- | --- | --- |
+| Connection to the Zscaler cloud for control | Cut off from the Zscaler cloud and doesn't attempt to make a connection to the Zscaler cloud. | Cut off from the Zscaler cloud and doesn't attempt to make a connection to the Zscaler cloud. The control connection to the Private Cloud Controller remains or moves to the master if the Private Service Edge is pinned. | Cut off from the Zscaler cloud and doesn't attempt to make a connection to the Zscaler cloud. The control connection to the Private Cloud Controller remains or moves to the master if the App Connector is pinned. |
+| Configuration, static configuration, configuration override, user database | Points to the master Private Cloud Controller and keeps running (4 connections, plus one configuration connection per extra shard) | Pointed at a Private Cloud Controller (either the pinned master, or discovered). | Pointed at a Private Cloud Controller (configuration and override only). |
+| Statistics and logs | This information is not sent anywhere. | This information is sent to a Private Cloud Controller. | This information is sent to a Private Cloud Controller. |
+| Other cloud-only connections | Cut off from other cloud-only connnections. | Cut off from other cloud-only connnections. | Cut off from other cloud-only connnections. |
+| Load reporting to Private Cloud Controllers | Unaffected | Unaffected | N/A |
+| Status reporting between Private Cloud Controllers | Unaffected | Sends the control connection to the Private Cloud Controller. | Sends the control connection to the Private Cloud Controller. |
+| Certificate re-enrollment | Reenrollment is deferred. The Private Cloud Controller logs a critical message at most every 10 minutes. The certificate is not rotated until an `attach` command reattaches the Private Cloud Controller to the Zscaler cloud. | Reenrollment is deferred. The Private Service Edge logs a critical message at most every 10 minutes. The certificate is not rotated until an `attach` command reattaches the Private Service Edge to the Zscaler cloud. | Reenrollment is deferred. The App Connector logs a critical message at most every 10 minutes. The certificate is not rotated until an `attach` command reattaches the App Connector to the Zscaler cloud. |
+| Software updates | Software update requests from the Private Cloud Controller itself are not started, and a pending update that the Private Cloud Controller would start does not run. The Manager software is not aware of cloud detach mode and can still fetch a new software version, roll back to the previous version after repeated crashes, and update its own and the operating system packages, and all of these contact the cloud. To learn more, see Limitations. | Software update requests from the Private Service Edge itself are not started, and a pending update that the Private Service Edge would start does not run. The Manager software is not aware of cloud detach mode and can still fetch a new software version, roll back to the previous version after repeated crashes, and update its own and the operating system packages, and all of these contact the cloud. To learn more, see Limitations. | Software update requests from the App Connector itself are not started, and a pending update that the App Connector would start does not run. The Manager software is not aware of cloud detach mode and can still fetch a new software version, roll back to the previous version after repeated crashes, and update its own and the operating system packages, and all of these contact the cloud. To learn more, see Limitations. |
+| DNS lookups of the Zscaler cloud | The Private Cloud Controller does not look up the names of the cloud brokers, neither in the default cloud nor in the alternate cloud. Lookups of other names (the offline domain, a log receiver, the disaster recovery domain) are not changed. Lookups of the cloud names resume within seconds after an `attach` command runs. | The Private Service Edge does not look up the names of the cloud brokers, neither in the default cloud nor in the alternate cloud. Lookups of other names (the offline domain, a log receiver, the disaster recovery domain) are not changed. Lookups of the cloud names resume within seconds after an `attach` command runs. | The App Connector does not look up the names of the cloud brokers, neither in the default cloud nor in the alternate cloud. Lookups of other names (the offline domain, a log receiver, the disaster recovery domain) are not changed. Lookups of the cloud names resume within seconds after an `attach` command runs. |
+| GeoIP and ISP database downloads | GeoIP and ISP database downloads are not started. They resume automatically after an `attach` command runs. | GeoIP and ISP database downloads are not started. They resume automatically after an `attach` command runs. | GeoIP and ISP database downloads are not started. They resume automatically after an `attach` command runs. |
+| Crash reports | If the process crashes and restarts while the Private Cloud Controller is detached, the report of the crash (the stack file) is not uploaded to the Zscaler cloud. The file is kept and is uploaded at the first start after an `attach` command runs. This applies to the Private Cloud Controller's own report and to the Manager software report. | If the process crashes and restarts while the Private Service Edge is detached, the report of the crash (the stack file) is not uploaded to the Zscaler cloud. The file is kept and is uploaded at the first start after an `attach` command runs. This applies to the Private Service Edge's own report and to the Manager software report. | If the process crashes and restarts while the App Connector is detached, the report of the crash (the stack file) is not uploaded to the Zscaler cloud. The file is kept and is uploaded at the first start after an `attach` command runs. This applies to the App Connector's own report and to the Manager software report. |
+| Firedrill exit | If Force Business Continuity was running when the Private Cloud Controller detached, or starts while it is detached, the connection that would end it is not made. After reattaching the Private Cloud Controller, the exit resumes. | If Force Business Continuity was running when the Private Service Edge detached, or starts while it is detached, the connection that would end it is not made. After reattaching the Private Service Edge, the exit resumes. | If Force Business Continuity was running when the App Connector detached, or starts while it is detached, the connection that would end it is not made. After reattaching the App Connector, the exit resumes. |
+
+For Private Service Edge, it also stops forwarding connections from client types that rely on the Zscaler cloud, the same way it does during Force Business Continuity.
+
+While detached, the following features continue to work:
+
+- **Configuration updates**: Changes made in the Zscaler cloud (add, change, and delete) reach every detached software component through the connected Private Cloud Controller. A leaf served by a detached Private Cloud Controller receives them in two hops (Zscaler cloud, connected Private Cloud Controller, detached Private Cloud Controller, and then leaf).
+- **User traffic that is handled locally:**Cloud detach mode changes the control plane only.
+- **Leaf behavior**: A Private Service Edge or App Connector works the same whether its Private Cloud Controller is the connected Private Cloud Controller or a detached one.
+- **Connected Private Cloud Controller**: The connected Private Cloud Controller is unaffected when other software components detach; they become ordinary subscribers to it.
+
+Configuration authoring is not possible on a detached software component.
+
+### Example Procedures
+
+The following procedures show examples of using the commands to detach and attach software components:
+
+- Detach a Single Private Service Edge or App Connector
+- Detach a Private Cloud Controller
+- Detach a Site
+- Move to Another Master
+- Attach a Software Component
+
+1. Enable the feature flag for the software component you want to detach.
+2. (Optional) Select the Private Cloud Controller you want to use as the master and note its Private Cloud Controller ID.
+3. On the Private Service Edge or App Connector, enter the detach command (with `master=<Private Cloud Controller ID>` to pin it, or without a master to let it discover a Private Cloud Controller).
+4. Enter the status command to verify the detachment. You should see the following message: `cloud_detach_active: 1`.
+5. Enter the conns command and verify that there aren't any enabled connections on the Zscaler cloud.
+
+1. Make sure at least one other Private Cloud Controller stays attached and connected to the Zscaler cloud, and that it is reachable from this Private Cloud Controller.
+2. Enable the feature flag for the Private Cloud Controller you want to detach.
+3. On the Private Cloud Controller, enter the detach command and set the `master=<ID of the connected Private Cloud Controller>`.
+4. Enter the status command to verify the detachment. You should see a message similar to: `cloud_detach_active: 1, retargeted: 4 or more, and master_conn_state: connected`. You can run the `detach` command on every Private Cloud except the connected Private Cloud Controller. At least one Private Cloud Controller must remain attached.
+
+1. Make sure at least one other Private Cloud Controller stays attached and connected to the Zscaler cloud, and that it is reachable.
+2. For each remaining Private Cloud Controller, Private Service Edge, and App Connector:
+  1. Enable the feature flag for the software component you want to detach.
+  2. On each Private Cloud Controller, enter the detach command and set the `master=<ID of the connected Private Cloud Controller>`.
+  3. Enter the detach command for the Private Service Edges and App Connectors in any order. A leaf that discovers a Private Cloud Controller might land on a Private Cloud Controller that is itself detached; this works (two hops).
+
+On a detached software component, enter the detach command again and set a new master (`master=<ID of the connected Private Cloud Controller>`). The Private Cloud Controller must be reachable and a Private Cloud Controller at this site.
+
+1. Enter the attach command on each detached software component. The order does not matter.
+2. Enter the status command to verify the attachment. You should see a message similar to: `cloud_detach_active: 0`.
+3. Enter the conns command and verify that the Zscaler cloud connections are coming back up.
+
+## Managing a Lost or Stopped Connection to the Connected Private Cloud Controller
+
+If the connected Private Cloud Controller loses its Zscaler cloud link or stops, detached software components keep running and keep their last configuration, but they receive no updates. Nothing switches over by itself. To recover, either restore the connected Private Cloud Controller, or point the detached software components at another Private Cloud Controller that is attached and connected. Then, run `detach` again on each and specify the new master. The Zscaler cloud is not aware of which software components are detached; it sees them as offline.
+
+While the connected Private Cloud Controller itself is in Force Business Continuity, it has no cloud link, so detached software components receive no configuration updates until Force Business Continuity ends. Plan any Force Business Continuity drills on the connected Private Cloud Controller with this in mind.
+
+## Setting a New Connected Private Cloud Controller
+
+A detached Private Cloud Controller that should connect to the Zscaler cloud again must have the attach command run again. It then acts as a connected Private Cloud Controller and other software components can use it as their master. Running `detach` with its own ID does not do this; it only reports that the Private Cloud Controller is already the master (if not detached) or is refused (if detached).
+
+## Interaction with Other Features
+
+The following table shows how cloud detach mode interacts with other features.
+
+| Situation | What Occurs |
+| --- | --- |
+| Run `detach` while Force Business Continuity is active on the software component. | The detachment is refused with `cloud_detach.refused.firedrill_active`. |
+| A firedrill starts on a detached software component | The software component stays detached, and the Force Business Continuity exit does not contact the cloud. After `attach` is run on the software component, the Force Business Continuity exit resumes. You can use the status command to show both the `firedrill` and`cloud_detach` in `isolation_reasons`. |
+| Run `detach` while offline config is active on the software component | The detachment is refused with `cloud_detach.refused.offline_config_active`. |
+| Enable offline config while a Private Cloud Controller at the site is detached, or a Private Service Edge or App Connector served by one of the Private Cloud Controllers is detached | The detachment is refused. The Private Cloud Controller responds with an error that names the cause, or, if another Private Cloud Controller refused, the `last_enable_failure` entry on `/configmgr/v1/offline_config/health` lists the Private Cloud Controllers that did not agree. Attach the detached software components, then try again. |
+| The leaf is told to enter offline config after it detached (rare timing) | The leaf refuses and stays detached. The Private Cloud Controller lists it as a `partial_transition` on the health response. Attach that leaf to resolve it: the Private Cloud Controller then drops the entry, and enables offline config on the leaf if the site is in offline config mode. Offline config is not rolled back, and the leaf is not restarted. |
+| The software component is detached, and the feature flag is then turned off | The software component stays detached. |
+| Restart, crash, or upgrade restart of a detached software component | The software component comes back detached and does not contact the Zscaler cloud while starting. The Manager software can still contact the Zscaler cloud when it starts. |
+
+## Offline Config REST Responses
+
+The following responses are returned from the existing offline config REST interface (not new endpoints):
+
+| Response | When |
+| --- | --- |
+| HTTP 409, id 'offline_mode.enable.cloud_detached_self', reason "this Private Cloud Controller is in Cloud Detach mode; run the cloud attach command on it, then retry offline-config enable" | Offline config enable was sent to a detached Private Cloud Controller. |
+| HTTP 409, id 'offline_mode.enable.cloud_detached_leaf', parameter the leaf id, reason "leaf gid=<id> served by this Private Cloud Controller is in Cloud Detach mode; run the cloud attach command on that leaf, then retry" | A leaf served by the Private Cloud Controller is detached. |
+| 'last_enable_failure' object on 'GET /configmgr/v1/offline_config/health', id 'offline_mode.enable.prepare_quorum_failed', parameters the Private Cloud Controllers that did not agree | Another Private Cloud Controller did not agree to the enable request within 60 seconds. The message can apply to a detached Private Cloud Controller, a Private Cloud Controller serving a detached leaf, or a Private Cloud Controller that cannot be reached. |
+| 'partial_transition' array on the same health response, id 'offline_mode.enable.leaf_cloud_detached' | A leaf declined the switch because it was detached. |
+
+## Logging
+
+All messages for this feature contain a `cloud_detach` prefix.
+
+The log messages described in this section are examples that explain what happened. Their wording, their severity, how often they are written, and whether they exist at all are subject to change without notification. Do not quote them as a fixed interface, and do not build alerts, parsers, or other automation on their exact text.
+
+| Message (shortened) | Severity | Description |
+| --- | --- | --- |
+| 'detached from the cloud, master ...' / 'retargeted, master B, was A' / 'attached ...' | Notice | A change of state. A retarget names the old and the new master. |
+| 'detach refused (<id>): ...' | Notice | The detach command was refused. |
+| 'certificate re-enrollment deferred while in Cloud Detach mode; run the attach command ...' | Critical, at most every 10 minutes | The software component is overdue for a certificate renewal and cannot do it while detached. |
+| 'firedrill exit connection to the cloud suppressed ...' | Critical | Force Business Continuity was unable to exit due to the detached software component. |
+| 'crash stack upload deferred while in Cloud Detach mode ...' | Notice | A crash report was not uploaded at startup because the software component is detached; it is uploaded at the first start after `attach`. |
+| 'firedrill activated ... (recorded only: Cloud Detach is active)' / 'firedrill activation successful ... (recorded only: ...)' / 'firedrill recorded only, no connection is touched' | Info / Notice | Force Business Continuity started on a detached software component. It is recorded and nothing has changed. Force Business Continuity starts after the software component is attached. |
+| 'resolver lets name=<name> through, it is neither an offline domain name nor a cloud name' | Notice, at most every 10 minutes per name | A host name that the software component still looks up while detached and that is not blocked. It is for finding lookups that should be blocked. |
+| 'redirect from the Private Cloud Controller ignored, this software component is pinned to its master' | Notice | A Private Cloud Controller asked a pinned Private Service Edge or App Connector to move to another Private Cloud Controller, and the software component stayed on its master. |
+| 'refusing the configuration connection of Private Cloud Controller<id> ...' | Notice, at most every 10 minutes | A detached Private Cloud Controller refused another Private Cloud Controller that wanted to use it as its source. |
+| 'offline-config prepare from Private Cloud Controller<id> declined ...' / 'offline-config enable ... declined ...' | Critical | A detached software component, or a Private Cloud Controller serving a detached software component, refused to join an offline config enable. |
+| 'this software component has been in Cloud Detach mode for N hours M minutes; run the attach command ...' | Critical, every 15 minutes while detached | A reminder that the software component is still detached, so that a forgotten detach shows up. The first reminder appears 15 minutes after detaching a software component. |
+| 'several isolation records are set at boot (...)' | Critical | The software component found more than one isolation record at startup. To learn more, see Troubleshooting. |
+| 'detached at boot but no master is recorded ...' / '... no connection could be retargeted ...' / 'master <name> is not usable ...' | Critical | A Private Cloud Controller restarted while detached but cannot reach its master. |
+| 'leaf <...> declined enable_and_restart ...' | Critical | A leaf declined an offline config switch because it is detached. |
+
+## Restarts and Updates
+
+Review the following details regarding restarts and updates:
+
+- The detach record is stored locally and survives restarts, crashes, and software updates. A software component that restarts while detached remains detached.
+- During startup, the software component creates its cloud connections as disabled, so it does not connect to the Zscaler cloud.
+- A Private Cloud Controller that restarts while detached repoints its configuration connections at the recorded master. If the master cannot be used, the Private Cloud Controller stays detached without a configuration source and logs a critical message. If this occurs, use the detach command again and set a master that can be reached.
+- Software updates that the component starts are held while detached. After attaching, the normal update logic runs. The Manager software process is not held. To learn more, see Limitations.
+- If you downgrade or roll back to an earlier version, the earlier version does not know the record and silently rejoins the Zscaler cloud. In this case, use the attach command on every detached software component before installing an earlier version.
+
+## Limitations
+
+Review the following limitations for this release:
+
+- If the connected Private Cloud Controller fails, there isn't an automatic failover. To learn more, see Managing a Lost Connection to a Connected Private Cloud Controller.
+- Detached software components communicate with the Zscaler cloud, and the Zscaler cloud does not know they are detached.
+- Certificate rotation is deferred while detached; there is only a warning. A detach that lasts longer than the certificate's remaining life fails when the certificate expires.
+- Cloud detach mode has no time limit and the software component can remain detached indefinitely. The only reminder is a log message every 15 minutes.
+- The Manager software is not aware of cloud detach mode. While a software component is detached, Manager software can still contact the Zscaler cloud to perform the following actions:
+  - Fetch a new software version.
+  - Fetch the previous version if a rollback is needed.
+  - Update its own and the operating system packages.
+  - Download the Manager software's cloud configuration and optionally the GeoIP data. A detached software component is not guaranteed to make a connection to the Zscaler cloud. The guarantee covers the component itself (Private Cloud Controller, Private Service Edge, or App Connector). For a strict audit, restrict these connections at the network level or keep automatic software updates off for the software component.
+- The commands are not subject to role-based access control. Anyone who can use the local debug interface of the software component can run `detach` or `attach` commands.
+- Configuration cannot be authored on a detached software component, and no data-plane retargeting happens.
+- Offline config enable is refused while any Private Cloud Controller or any served leaf is detached.
+- Counters and history are kept in memory only and reset on restart.
+- Detaching all Private Cloud Controllers at a site leaves no connected Private Cloud Controller; detached software components do not receive configuration updates. Always keep one Private Cloud Controller attached.
+- A detached Private Cloud Controller does not serve other Private Cloud Controllers. Naming a detached Private Cloud Controller as the master leaves the software component without a source: `master_conn_state` stays `down` and the master's log shows the refusals. Because of this, a chain or a ring of detached Private Cloud Controllers cannot form, but detaching the Private Cloud Controller that other Private Cloud Controllers use also cuts them off. Use the peers command on a Private Cloud Controller before you detach it.
+
+## Troubleshooting
+
+The following table provides common solutions to help troubleshoot this feature:
+
+| Symptom | Likely Cause | Steps to Resolve |
+| --- | --- | --- |
+| `detach` command returns `feature_disabled` | Feature flag is disabled. | Enable the feature flag for that component and scope. |
+| `detach` command returns `master_invalid` | There is a typo, wrong domain specified, wrong ID, Private Cloud Controller detaching to itself, master missing on a Private Cloud Controller, a Private Cloud Controller ID that is not in the local Private Cloud Controller list ("try again in a few seconds", then "no Private Cloud Controller with id ... exists"), or the master is deleted or is disabled. | Review the reason text. The master is the Private Cloud Controller ID (a number). You can also use the `bcpsp-<number>` and `bcpsp-<number>.<offline domain>`. |
+| `status` command returns `master_conn_state: down` | The software component cannot reach its Private Cloud Controller or master, or the master is itself detached (a detached Private Cloud Controller refuses other Private Cloud Controllers). | Check that the Private Cloud Controller is up, and that the name is right; run `detach` again with another master if needed. |
+| Private Cloud Controller `status` command returns `retargeted: 0` | None of the configuration connections could be pointed at the master. | Run `detach` again with a reachable master. Do not run `attach` to fix this since it would reconnect to the Zscaler cloud. |
+| Configuration changes do not reach a detached software component | The connected Private Cloud Controller is down, in Force Business Continuity, or is not connected to the Zscaler cloud. | Fix the connected Private Cloud Controller, or move the software component to another attached Private Cloud Controller. |
+| `isolation_records_inconsistent: 1` | The software component started with more than one isolation record (e.g., Force Business Continuity and `detach`). | The software component stays isolated. Nothing is cleared automatically. Decide which mode is wanted, and run `attach` if the software component should exit detach mode. Then, resolve the other record separately. |
+| Offline config enable fails and 'last_enable_failure' lists Private Cloud Controllers | The Private Cloud Controllers did not agree. | Run `status` on each. If a Private Cloud Controller is detached, or serves a detached leaf, run `attach`, then retry. |
+| Certificate warning every 10 minutes | Certificate reenrollment is overdue and deferred. | Run `attach` on the software component. |
+| After a restart the software component shows detached | This is intended; the mode survives restarts. | Run `attach` to leave it. |
+
+## FAQs
+
+Review the following FAQs for more information:
+
+- Does the software component need the cloud to attach? No.
+- Does detach change anything on other software components? No. A software component's detach or attach affects only that software component. The connected Private Cloud Controller just gets extra subscribers.
+- Can a leaf be detached while its Private Cloud Controller is attached? Yes. A leaf can point at any Private Cloud Controller that is attached.
+- Is cloud detach mode visible in the Zscaler Admin Console? No. The Zscaler cloud is not aware that a software component is detached. To determine if a software component is detached, run the status command on the software component.
+- Where is the state stored? In a small local record on the software component. It is not stored in the Zscaler cloud.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -10822,13 +10687,13 @@ Users will not be able to access the applications within the application segment
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/disabling-password-expiration-stig-hardened-images","lastmod":"2026-09-25T21:06Z","nid":"1524591"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/disabling-password-expiration-stig-hardened-images","lastmod":"2026-12-22T09:45Z","nid":"1524591"} -->
 ## Disabling Password Expiration for STIG-Hardened Images
 
 - Source: https://help.zscaler.com/zpa/disabling-password-expiration-stig-hardened-images
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Troubleshooting Private Access Software Components > Disabling Password Expiration for STIG-Hardened Images
-- Last modified: 2026-09-25T21:06Z
+- Last modified: 2026-12-22T09:45Z
 - Summary: How to disable the 60-day password expiration or set a password on App Connector or Private Service Edge for Private Access images.
 
 This information applies to Security Technical Implementation Guide (STIG) images that were released on November 24, 2024, and December 12, 2024. STIG images released after these dates are not affected.
@@ -10889,13 +10754,13 @@ Example STIG-hardened image with `ZSIVersion: 2024.11.`
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-access-policies","lastmod":"2026-09-23T07:29Z","nid":"1483661"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-access-policies","lastmod":"2026-12-01T20:06Z","nid":"1483661"} -->
 ## Editing Access Policies
 
 - Source: https://help.zscaler.com/zpa/editing-access-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > Access Policy > Editing Access Policies
-- Last modified: 2026-09-23T07:29Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to edit an existing access policy rule within the Zscaler Admin Console
 
 To edit an access policy rule:
@@ -10907,148 +10772,85 @@ If you only want to change an access policy rule's place in the **Rule Order**, 
 
 1. In the **Edit Rule**window, modify fields as necessary. For more information about each field, see [Configuring Access Policies](https://help.zscaler.com/zpa/about-accesspolicy/new). Extranet Resource options only appear in this window if the Extranet feature is enabled in your organization. [Image: Editing an access policy rule]
 2. Click **Save**.
-
-<p class="rteindent1"><img alt="Edit Access Policy window within the ZPA Admin Portal" src="/downloads/zpa/documentation-knowledgebase/policies/access-policy/about-accesspolicy-edit/zpa-editacesspolicy.png" title="Editing an access policy rule within the ZPA Admin Portal" /></p>
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-address-book-objects","lastmod":"2026-10-02T09:00Z","nid":"1533893"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-access-policies-global-rules-and-policy-groups","lastmod":"2026-12-01T20:06Z","nid":"1546217"} -->
+## Editing Access Policies for Global Rules and Policy Groups
+
+- Source: https://help.zscaler.com/zpa/editing-access-policies-global-rules-and-policy-groups
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Policies > Access Policy > Editing Access Policies for Global Rules and Policy Groups
+- Last modified: 2026-12-01T20:06Z
+- Summary: How to edit a global rule or policy group in the Zscaler Admin Console.
+
+This feature is in limited availability. To learn more, contact Zscaler Support.
+
+To edit an access policy global rule or policy group:
+
+1. Go to **Private Access**>**Policy**>**Access Policy**.
+2. Locate the global rule or the policy group you want to edit, and click the **Edit**icon.
+
+If you only want to change an access policy rule's place in the **Rule Order**, you can manually enter a new value on the [Global Rules](https://help.zscaler.com/zpa/about-access-policies-global-rules) or [Policy Groups](https://help.zscaler.com/zpa/about-access-policies-policy-groups) page.
+
+1. On the **Edit Global Rule** page, modify fields as necessary. See image. On the **Edit Policy Group Rule** page, modify fields as necessary. See image. To learn more, see [Configuring Access Policies for Global Rules and Policy Groups](https://help.zscaler.com/zpa/configuring-access-policies-global-rules-and-policy-groups).
+2. Click **Save**.
+
+[Image: Edit Global Rule window]
+
+[Image: Edit Rule window for policy groups]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/editing-address-book-objects","lastmod":"2026-11-26T20:06Z","nid":"1533893"} -->
 ## Editing IP Address Book Objects
 
 - Source: https://help.zscaler.com/zpa/editing-address-book-objects
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Access Policy > Editing IP Address Book Objects
-- Last modified: 2026-10-02T09:00Z
+- Last modified: 2026-11-26T20:06Z
 - Summary: How to edit an IP address object.
 
 To edit an IP address object:
 
-1. Go to **Private Access > VPN (for Legacy Apps) > VPN Access Policy IP Address**.
+1. Go to **Private Access**>**VPN (for Legacy Apps)**>**VPN Access Policy IP Address**.
 2. Locate the IP address object you want to edit, and click the **Edit**icon.
 3. On the **Edit IP Address Object**page, modify fields as necessary. For more information about each field, see [Configuring IP Address Objects](https://help.zscaler.com/zpa/configuring-address-book-objects). See image.
 4. Click **Save**.
 
-[Image: Edit an IP address object from the edit page]
+[Image: Edit an IP address object]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-agent-groups","lastmod":"2026-10-02T21:06Z","nid":"1531957"} -->
-## Editing Agent Groups
-
-- Source: https://help.zscaler.com/zpa/editing-agent-groups
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Agent Management > Agent Groups > Editing Agent Groups
-- Last modified: 2026-10-02T21:06Z
-- Summary: How to edit agent groups for Microsegmentation in the Zscaler Admin Console.
-
-Admins can [configure](https://help.zscaler.com/zpa/configuring-agent-groups), edit, and [delete](https://help.zscaler.com/zpa/deleting-agent-groups) agent groups as needed.
-
-To edit an agent group:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** >**Microsegmentation**>**Agent Groups**.
-2. Click the **Edit** icon next to the agent group you want to edit. See image. The **Edit Agent Group** window appears. If you are editing an agent group with the Kubernetes Cluster type, the **Edit Cluster** window appears.
-3. In the **Edit Agent Group** window, modify the information as necessary. To learn more, see [Configuring Agent Groups](https://help.zscaler.com/zpa/configuring-agent-groups). See image. If you change the Admin Status, you are asked if you also want to change the Admin Status for all agents in that group. To learn more, see [Editing Agents](https://help.zscaler.com/zpa/editing-agents).
-4. Click **Save**.
-
-Your updated agent group reflects the changes in the list of agent groups.
-
-[Image: A view of the Agents Groups page and all its actions.]
-
-[Image: Edit Agent Group window]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/editing-agent-provisioning-keys","lastmod":"2026-09-08T12:35Z","nid":"1531960"} -->
-## Editing Agent Provisioning Keys
-
-- Source: https://help.zscaler.com/zpa/editing-agent-provisioning-keys
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Agent Management > Agent Provisioning Keys > Editing Agent Provisioning Keys
-- Last modified: 2026-09-08T12:35Z
-- Summary: How to edit agent provisioning keys for Microsegmentation in the Zscaler Admin Console.
-
-Agent provisioning keys are created during agent group configuration. You can edit or [delete](https://help.zscaler.com/zpa/deleting-agent-provisioning-keys) provisioning keys as needed outside agent group configuration.
-
-To edit an agent provisioning key:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**>**Agent Groups** and select an agent group.
-2. On the **Provisioning Keys** tab, click the **Edit**icon for the provisioning key you want to edit. See image. The **Edit Provisioning Key** drawer opens.
-3. In the **Edit Provisioning Key** drawer:
-  1. **Name:**Edit the provisioning key name.
-  2. **Maximum Reuse of Key**: The number of times the key can be reused. Enter a number from 1 to 1000.
-  3. **Signing Certificate**: Select a signing certificate from the drop-down menu. See image.
-  4. Click **Save**.
-
-Your updated provisioning key appears in the list of agent provisioning keys.
-
-[Image: A view of the Agent Provisioning Keys page and all its actions.]
-
-[Image: A view of the Edit Provisioning Key window details]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/editing-agents","lastmod":"2026-09-28T21:06Z","nid":"1531953"} -->
-## Editing Agents
-
-- Source: https://help.zscaler.com/zpa/editing-agents
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Agent Management > Agents > Editing Agents
-- Last modified: 2026-09-28T21:06Z
-- Summary: How to edit agents for Microsegmentation in the Zscaler Admin Console.
-
-Admins can edit and [delete](https://help.zscaler.com/zpa/deleting-agents) agents as needed.
-
-To edit an agent:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**> **Agents**.
-2. Click the **Edit**icon next to the agent you want to edit. See image. The **Edit <Agent Name>** drawer opens.
-3. In the **Edit <Agent Name>** drawer: You cannot edit the additional information. Review it as necessary. See image.
-  1. **Name**: Edit the name of the agent.
-  2. **Admin Status**: (Optional) Select **Enabled**,**Disabled**, or**Inherit From Group**.
-  3. **Tamper Protection Status**: (Optional) Select **Disabled** or **Inherit From Group**.
-  4. **Policy Status**: (Optional) Enable or disable the policy status.
-  5. **Description**: (Optional) Edit the description.
-4. Click **Save**.
-
-Your updated agent appears in the list of Agents.
-
-[Image: Edit icon]
-
-[Image: The Edit Agent window details.]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/editing-api-keys","lastmod":"2026-09-09T15:23Z","nid":"1484756"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-api-keys","lastmod":"2026-10-12T15:55Z","nid":"1484756"} -->
 ## Editing API Keys
 
 - Source: https://help.zscaler.com/zpa/editing-api-keys
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > API Key Management > Editing API Keys
-- Last modified: 2026-09-09T15:23Z
+- Last modified: 2026-10-12T15:55Z
 - Summary: How to edit an API key within the Zscaler Admin Console.
 
 To edit an API key:
 
-1. Go to **Administration**>**API**>**Private Access API**. If you are subscribed to Authentication Service and have it enabled for your tenant, API keys created in Authentication Service appear on the API Keys page in the Zscaler Admin Console and are read-only. To learn more, see [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
-2. In the table, locate the key you want to modify and click the **Edit** icon. The **Edit API Key**window appears.
-3. In the **Edit API Key**window, modify fields as necessary. To learn more about each field, see [Adding an API Key](https://help.zscaler.com/zpa/adding-api-key). [Image: Editing an API key]
+1. Go to **Administration**>**API**>**Private Access API**. If you are subscribed to Authentication Service and have it enabled for your tenant, API keys created in Authentication Service appear on the API Keys page in the Zscaler Admin Console and are read only. To learn more, see [What Is Authentication Service?](https://help.zscaler.com/authentication-service/what-authentication-service)
+2. Locate the key you want to edit, and click the **Edit** icon. The **Edit API Keys**drawer opens.
+3. In the **Edit API Keys**drawer, modify fields as necessary. To learn more about each field, see [Adding API Keys](https://help.zscaler.com/zpa/adding-api-keys). [Image: Editing an API key]
 4. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-appprotection-policies","lastmod":"2026-09-23T10:46Z","nid":"1484936"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-appprotection-policies","lastmod":"2026-12-01T20:06Z","nid":"1484936"} -->
 ## Editing AppProtection Policies
 
 - Source: https://help.zscaler.com/zpa/editing-appprotection-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > AppProtection for Private Application Traffic Policy > Editing AppProtection Policies
-- Last modified: 2026-09-23T10:46Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to edit an existing AppProtection policy rule within the Zscaler Admin Console.
 
 To edit an AppProtection policy:
@@ -11093,64 +10895,39 @@ The **Edit AppProtection Profile** window appears.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-appzones","lastmod":"2026-09-08T07:15Z","nid":"1531943"} -->
-## Editing AppZones
-
-- Source: https://help.zscaler.com/zpa/editing-appzones
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Resource Management > AppZones > Editing AppZones
-- Last modified: 2026-09-08T07:15Z
-- Summary: How to edit AppZones for Microsegmentation in the Zscaler Admin Console.
-
-Admins can [configure](https://help.zscaler.com/zpa/configuring-appzones), edit, and [delete](https://help.zscaler.com/zpa/deleting-appzones) AppZones as needed.
-
-To edit an AppZone:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**>**App Zones**.
-2. Click the **Edit** icon for the AppZone you want to edit. The **Edit AppZone** wizard appears.
-3. In the **Edit AppZone**wizard, modify the information as necessary. To learn more, see [Configuring AppZones](https://help.zscaler.com/zpa/configuring-appzones). See image.
-4. Click **Save**.
-
-Your updated AppZone appears in the list of AppZones.
-
-[Image: Edit the AppZone]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/editing-backups","lastmod":"2026-09-17T13:54Z","nid":"1485856"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-backups","lastmod":"2026-12-22T15:21Z","nid":"1485856"} -->
 ## Editing Backups
 
 - Source: https://help.zscaler.com/zpa/editing-backups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Backup & Restore > Editing Backups
-- Last modified: 2026-09-17T13:54Z
+- Last modified: 2026-12-22T15:21Z
 - Summary: How to edit a backup for the backup and restore feature.
 
 To edit a [backup](https://help.zscaler.com/zpa/about-backup-and-restore):
 
-1. Go to **Administration**>**Back Up and Restore**>**Private Access**.
-2. Locate the **Backup Name** within the table and click the **Edit** icon. The **Edit Backup** drawer appears.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Back Up and Restore**>**Private Access**.
+2. Locate the backup you want to edit, and click the **Edit** icon. The **Edit Backup** drawer opens.
 3. In the **Edit Backup** drawer, you can only modify the following fields: See image.
   - **Name**: The name of the backup.
-  - **Golden Backup**: Enable or disable the Golden Backup. A golden backup is the last known good backup of the policies and configuration settings. There can only be one golden backup at any given time.
+  - **Golden Backup**: Enable or disable to set this backup as the golden backup. A golden backup is the last known good backup of the policies and configuration settings. There can only be one golden backup at any given time.
   - **Description**: The description of the backup.
 4. Click **Save**.
 
 If the backup status has failed, it can't be marked as a golden backup.
 
-[Image: Edit Backup window]
+[Image: The Edit Backup drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-browser-protection-policies","lastmod":"2026-09-23T10:46Z","nid":"1485646"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-browser-protection-policies","lastmod":"2026-12-01T20:06Z","nid":"1485646"} -->
 ## Editing Browser Protection Policies
 
 - Source: https://help.zscaler.com/zpa/editing-browser-protection-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > AppProtection for Private Application Traffic Policy > Editing Browser Protection Policies
-- Last modified: 2026-09-23T10:46Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to edit an existing Browser Protection policy rule within the Zscaler Admin Console.
 
 To edit a Browser Protection policy:
@@ -11194,13 +10971,13 @@ The **Edit Browser Protection Profile** window appears.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-client-forwarding-policies","lastmod":"2026-09-23T10:42Z","nid":"1484386"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-client-forwarding-policies","lastmod":"2026-12-01T20:06Z","nid":"1484386"} -->
 ## Editing Client Forwarding Policies
 
 - Source: https://help.zscaler.com/zpa/editing-client-forwarding-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > Client Forwarding Policy > Editing Client Forwarding Policies
-- Last modified: 2026-09-23T10:42Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to edit an existing client forwarding policy rule within the Zscaler Admin Console.
 
 To edit a client forwarding policy rule:
@@ -11215,8 +10992,6 @@ If you only want to change a client forwarding policy rule's place in the **Rule
 [Image: Edit Rule window]
 
 1. Click **Save**.
-
-<p class="rteindent1"><img alt="Edit Access Policy window within the ZPA Admin Portal" src="/downloads/zpa/documentation-knowledgebase/policies/access-policy/about-accesspolicy-edit/zpa-editacesspolicy.png" title="Editing an access policy rule within the ZPA Admin Portal" /></p>
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -11281,24 +11056,21 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-consoles-policies","lastmod":"2026-09-23T10:48Z","nid":"1485536"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-consoles-policies","lastmod":"2026-12-15T13:00Z","nid":"1485536"} -->
 ## Editing Consoles Policies
 
 - Source: https://help.zscaler.com/zpa/editing-consoles-policies
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Policies > Privileged Remote Access Policy > Editing Consoles Policies
-- Last modified: 2026-09-23T10:48Z
+- Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Remote Access Policy > Editing Consoles Policies
+- Last modified: 2026-12-15T13:00Z
 - Summary: How to edit an existing consoles policy rule within the Zscaler Admin Console.
 
 To edit a consoles policy rule:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Privileged Remote Access**>**Consoles Policy**.
-2. Locate the consoles policy rule you want to modify and click the **Edit** icon.
-
-If you only want to change a consoles policy rule's place in the Rule Order, you can manually enter a new value in the [About Consoles Policy](https://help.zscaler.com/zpa/about-consoles-policy).
-
-1. In the **Edit Rule** window, modify fields as necessary. For more information about each field, see [Configuring Consoles Policies](https://help.zscaler.com/zpa/configuring-consoles-policies).
-2. Click **Save**.
+2. Locate the policy you want to edit, and click the **Edit** icon. The **Edit Rule** page appears. If you only want to change a consoles policy rule's order, you can manually enter a new value in the **Rule Order** column.
+3. On the **Edit Rule** page, modify fields as necessary. For more information about each field, see [Configuring Consoles Policies](https://help.zscaler.com/zpa/configuring-consoles-policies). See image.
+4. Click **Save**.
 
 [Image: Edit Rule window]
 
@@ -11307,18 +11079,18 @@ To learn more about PRA, see [Understanding Privileged Remote Access](https://he
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-credential-classes","lastmod":"2026-08-17T11:21Z","nid":"1541084"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-credential-classes","lastmod":"2026-10-23T09:01Z","nid":"1541084"} -->
 ## Editing Credential Classes
 
 - Source: https://help.zscaler.com/zpa/editing-credential-classes
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Credentials > Editing Credential Classes
-- Last modified: 2026-08-17T11:21Z
+- Last modified: 2026-10-23T09:01Z
 - Summary: How to edit a credential class in the Zscaler Admin Console.
 
 To edit a credential class:
 
-1. Go to **Policies** > **Access Control** > **Clientless** > **Credential Classes**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Credentials Management**>**Credential Classes**.
 2. Locate the credential class you want to edit, and click the **Edit**icon.
 
 The **Edit Credential Class** drawer opens.
@@ -11329,23 +11101,25 @@ See image.
 
 1. Click **Save**.
 
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
 [Image: Editing a credential class on the Credential Classes page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-credential-providers","lastmod":"2026-08-17T11:21Z","nid":"1541082"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-credential-providers","lastmod":"2026-10-23T09:17Z","nid":"1541082"} -->
 ## Editing Credential Providers
 
 - Source: https://help.zscaler.com/zpa/editing-credential-providers
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Credentials > Editing Credential Providers
-- Last modified: 2026-08-17T11:21Z
+- Last modified: 2026-10-23T09:17Z
 - Summary: How to edit a credential provider in the Zscaler Admin Console.
 
 To edit a credential provider:
 
-1. Go to **Policies** > **Access Control** > **Clientless** > **Credential Providers**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Credentials Management** >**Credential Providers**.
 2. Locate the credential provider you want to edit, and click the **Edit** icon.
 
 The **Edit Credential Provider** drawer opens.
@@ -11355,6 +11129,8 @@ The **Edit Credential Provider** drawer opens.
 See image.
 
 1. Click **Save**.
+
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
 
 [Image: Editing a credential provider on the Credential Providers page]
 <!-- /ZS-ARTICLE -->
@@ -11387,13 +11163,13 @@ The **Edit Custom Control** window appears.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-defined-application-segments","lastmod":"2026-09-22T07:41Z","nid":"1483561"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-defined-application-segments","lastmod":"2026-10-28T06:22Z","nid":"1483561"} -->
 ## Editing Defined Application Segments
 
 - Source: https://help.zscaler.com/zpa/editing-defined-application-segments
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Application Segments > Editing Defined Application Segments
-- Last modified: 2026-09-22T07:41Z
+- Last modified: 2026-10-28T06:22Z
 - Summary: How to edit an existing defined application segment in the Zscaler Admin Console.
 
 To edit an application segment:
@@ -11436,27 +11212,30 @@ If there are required fields missing, the **Incomplete Configuration** icon appe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-deployed-connector","lastmod":"2026-09-30T15:51Z","nid":"1483491"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-deployed-connector","lastmod":"2026-12-11T06:06Z","nid":"1483491"} -->
 ## Editing a Deployed App Connector
 
 - Source: https://help.zscaler.com/zpa/editing-deployed-connector
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > App Connector Management > App Connectors > Editing a Deployed App Connector
-- Last modified: 2026-09-30T15:51Z
+- Last modified: 2026-12-11T06:06Z
 - Summary: How to edit a deployed App Connector.
 
 To edit a deployed App Connector:
 
 1. Go to **Private Access**>**Private Infrastructure**> **App Connectors**.
-2. In the table, locate the App Connector you want to modify and click the **Edit** icon. App Connectors that are managed by Zscaler are read only and cannot be edited. The **Edit App Connector** drawer appears.
-3. In the **Edit App Connector**drawer, you can only modify the following fields:
+2. Locate the App Connector you want to edit, and click the **Edit** icon. App Connectors that are managed by Zscaler are read only and cannot be edited. The **Edit**page appears.
+3. On the **Edit**page, you can modify the following fields:
 
-- **Name**: The name of the App Connector. When [provisioning a new App Connector](https://help.zscaler.com/zpa/about-connectorprovisioningwizard), the provisioning key's name is automatically assigned as a prefix for the name of each App Connector enrolled with it. Meaning that all App Connectors in a given App Connector group will use the same prefix in its name. To help distinguish between the different App Connectors in a group, each App Connector also has a number automatically added to its name upon being enrolled. This number signifies that it is the nth App Connector to be enrolled with the key.
+- **Name**: The name of the App Connector. When [provisioning a new App Connector](https://help.zscaler.com/zpa/about-connectorprovisioningwizard), the provisioning key's name is automatically assigned as a prefix for the name of each App Connector enrolled with it (i.e., all App Connectors in a given App Connector group will use the same prefix in its name). To help distinguish between the different App Connectors in a group, each App Connector also has a number automatically added to its name upon being enrolled. This number signifies that it is the nth App Connector to be enrolled with the key.
 
-If you edit the App Connector name, be sure to keep the prefix followed by the number that indicates that this is the nth App Connector to have been deployed with its key (e.g., "Amazon EC2 AMI-based connectors key - Oregon-1"). Also, the name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
+If you edit the App Connector name, be sure to keep the prefix followed by the number that indicates that this is the nth App Connector to have been deployed with its key (e.g.,`Amazon EC2 AMI-based connectors key - Oregon-1`). Also, the name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
 
 - **Status**: Enable or disable the App Connector.
 - **Description**: The description for the App Connector.
+- **Application Shield Scanning**: Enable to designate the App Connector as an App Scanner for [Autonomous Application Shield](https://help.zscaler.com/zpa/about-autonomous-application-shield).
+- **IP Address Settings**: Select **DHCP** or **Static IP** for the IP address setting for the App Connector.
+- **Operating System SSH Setting**: The operating system SSH setting for theApp Connector. Select **Inherit** or **Override**.
 
 See image.
 
@@ -11493,13 +11272,13 @@ To edit a deployed Network Connector:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-deployed-private-cloud-controller","lastmod":"2026-09-17T10:18Z","nid":"1507151"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-deployed-private-cloud-controller","lastmod":"2026-10-13T11:54Z","nid":"1507151"} -->
 ## Editing a Deployed Private Cloud Controller
 
 - Source: https://help.zscaler.com/zpa/editing-deployed-private-cloud-controller
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Private Cloud Controllers > Editing a Deployed Private Cloud Controller
-- Last modified: 2026-09-17T10:18Z
+- Last modified: 2026-10-13T11:54Z
 - Summary: How to edit a deployed Private Cloud Controller in the Zscaler Admin Console.
 
 To edit a deployed Private Cloud Controller:
@@ -11591,33 +11370,33 @@ You can only edit the **First Name** and **Last Name** fields.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-enrollment-ca-certificates","lastmod":"2026-09-17T07:54Z","nid":"1483616"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-enrollment-ca-certificates","lastmod":"2026-11-09T08:58Z","nid":"1483616"} -->
 ## Editing Enrollment (CA) Certificates
 
 - Source: https://help.zscaler.com/zpa/editing-enrollment-ca-certificates
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Certificate Management > Enrollment Certificates > Editing Enrollment (CA) Certificates
-- Last modified: 2026-09-17T07:54Z
+- Last modified: 2026-11-09T08:58Z
 - Summary: How to edit enrollment (CA) certificates within the Zscaler Admin Console.
 
 To edit an enrollment (CA) certificate:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access**>**Private Infrastructure**>**Enrollment Certificates**.
-2. In the table, locate the certificate you want to modify and click the **Edit icon**. Enrollment certificates that are managed by Zscaler are read only and cannot be edited.
+2. Locate the certificate you want to edit, and click the **Edit**icon. Enrollment certificates that are managed by Zscaler are read only and cannot be edited.
 
-The **Edit Certificate** drawer appears.
+The **Edit Certificate** drawer opens.
 
 1. In the **Edit Certificate** drawer, modify fields as necessary. You can see more details about the certificate, including the certificate's expiration date and whether it is being used as the signing certificate for App Connectors, AppProtection, Zscaler Client Connector, or Network Connectors.
 
 To replace an expired certificate, you must upload a new one. To learn more, see [About Enrollment (CA) Certificates](https://help.zscaler.com/zpa/about-enrollment-ca-certificates).
 
-If you select the Client Certificate Type **AppProtection CA** and there is an existing AppProtection CA certificate, when you click **Save** this CA certificate replaces the previous AppProtection CA certificate.
+If you select **Auto** **AppProtection CA** for **Client Certificate Type** and there is an existing AppProtection CA certificate, this CA certificate replaces the previous AppProtection CA certificate when you click **Save**.
 
 See image.
 
 1. Click **Save**.
 
-[Image: Edit Certificate window within the Zscaler Admin Console]
+[Image: Editing a certificate from the Enrollment Certificates page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -11639,19 +11418,17 @@ To edit an external router:
 4. Click **Save**.
 
 [Image: Edit a external router from the External Routers page]
-
-<p class="rteindent1"> <img alt="Edit Access Policy window in the Zscaler Admin Console" src="/downloads/zpa/documentation-knowledgebase/policies/access-policy/about-accesspolicy-edit/zpa-editacesspolicy.png" title="Editing an access policy rule in the Zscaler Admin Console" /> </p>
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-idp-attribute-objects","lastmod":"2026-10-02T09:18Z","nid":"1546233"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-idp-attribute-objects","lastmod":"2026-10-08T11:08Z","nid":"1546233"} -->
 ## Editing IdP Attribute Objects
 
 - Source: https://help.zscaler.com/zpa/editing-idp-attribute-objects
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Access Policy > Editing IdP Attribute Objects
-- Last modified: 2026-10-02T09:18Z
+- Last modified: 2026-10-08T11:08Z
 - Summary: How to edit an IdP attribute object.
 
 To edit an IdP attribute object:
@@ -11666,26 +11443,26 @@ To edit an IdP attribute object:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-idp-configuration","lastmod":"2026-09-18T11:22Z","nid":"1541383"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-idp-configuration","lastmod":"2026-12-04T20:06Z","nid":"1541383"} -->
 ## Editing an IdP Configuration
 
 - Source: https://help.zscaler.com/zpa/editing-idp-configuration
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > IdP Configuration > Editing an IdP Configuration
-- Last modified: 2026-09-18T11:22Z
+- Last modified: 2026-12-04T20:06Z
 - Summary: How to edit an existing identity provider (IdP) configuration within the Zscaler Admin Console.
 
 To edit your IdP configuration:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Private Access Authentication**>**IdP Configuration**.
-2. Locate the IdP configuration you want to modify within the table, and click the **Edit** icon.
-3. In the **Edit IdP Configuration** window, modify fields as necessary. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/configuring-idp-single-sign).
+2. Locate the IdP configuration you want to edit within the table, and click the **Edit** icon. The edit page appears.
+3. On the edit page, modify fields as necessary. To learn more, see [Configuring an IdP for Single Sign-On](https://help.zscaler.com/zpa/configuring-idp-single-sign).
 
 If the IdP configuration was configured to use **Both** (i.e., admin and user SSO), this is selected under **Single Sign-On**. However, if you want to make any modifications, you need to add a new IdP configuration within the Zscaler Admin Console.
 
 If you are editing the IdP to change the **Status** from **Enabled** to **Disabled**, this change applies to SAML authentication and arbitrary domains if you are using clientless access ([Privileged Remote Access](https://help.zscaler.com/zpa/about-privileged-portals), [Browser Access](https://help.zscaler.com/zpa/about-browser-access), and [Cloud Browser Isolation](https://help.zscaler.com/zpa/about-isolation-policy)).
 
-Single Sign-On needs to be set to **User** for **Use with Arbitrary Domains** to appear as an option in the **Edit IdP Configuration**window. Once you’ve enabled arbitrary domains with an IdP, it no longer appears as an option for additional IdP configurations, unless you disable or delete the existing arbitrary domain-enabled IdP.
+Single Sign-On needs to be set to **User** for **Use with Arbitrary Domains** to appear as an option in the edit page. Once you’ve enabled arbitrary domains with an IdP, it no longer appears as an option for additional IdP configurations, unless you disable or delete the existing arbitrary domain-enabled IdP.
 
 To disable SCIM for identity management, you must select **Disabled** for **SCIM Sync**. To learn more, see [Enabling SCIM for Identity Management](https://help.zscaler.com/zpa/enabling-scim-identity-management).
 
@@ -11700,48 +11477,23 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-ip-ranges","lastmod":"2026-09-23T11:14Z","nid":"1485606"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-ip-ranges","lastmod":"2026-11-30T14:08Z","nid":"1485606"} -->
 ## Editing IP Ranges
 
 - Source: https://help.zscaler.com/zpa/editing-ip-ranges
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Peer-to-Peer Connectivity > Editing IP Ranges
-- Last modified: 2026-09-23T11:14Z
+- Last modified: 2026-11-30T14:08Z
 - Summary: How to edit an IP range within the Zscaler Admin Console
 
 To edit an IP range:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access**> **Resources** > **IP Ranges**.
-2. Locate the IP range you want to modify, and click the **Edit**icon. The **Edit IP Range** drawer appears.
-3. In the **Edit IP Range** drawer, modify the fields as necessary. To learn more about each field, see [Adding IP Ranges](https://help.zscaler.com/zpa/adding-ip-ranges).
+2. Locate the IP range you want to edit, and click the **Edit**icon. The **Edit**page appears.
+3. On the **Edit**page, modify the fields as necessary. To learn more about each field, see [Adding IP Ranges](https://help.zscaler.com/zpa/adding-ip-ranges). See image.
+4. Click **Save**.
 
-[Image: Edit IP Range drawer in the Zscaler Admin Console]
-
-1. Click **Save**.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/editing-isolation-policies","lastmod":"2026-09-23T10:44Z","nid":"1484876"} -->
-## Editing Isolation Policies
-
-- Source: https://help.zscaler.com/zpa/editing-isolation-policies
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Policies > Isolation Policy > Editing Isolation Policies
-- Last modified: 2026-09-23T10:44Z
-- Summary: How to edit an existing isolation policy rule for Zero Trust Browser within Private Access.
-
-To edit an isolation policy rule:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Browser Isolation Private Access**>**Isolation Policy**.
-2. Locate the isolation policy rule you want to modify and click the **Edit icon**.
-
-If you only want to change an isolation policy rule's place in the **Rule Order**, you can manually enter in a new value on the [Isolation Policy page](https://help.zscaler.com/zpa/about-isolation-policy).
-
-1. In the **Edit Rule**window, modify fields as necessary. For more information about each field, see [Configuring Isolation Policies](https://help.zscaler.com/zpa/configuring-isolation-policies).
-2. Click **Save**.
-
-[Image: Edit Isolation Policy window in the ZPA Admin Portal]
+[Image: Edit page in the Zscaler Admin Console]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -11765,122 +11517,68 @@ To edit a configured machine group:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-machine-provisioning-keys","lastmod":"2026-09-18T15:21Z","nid":"1484681"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-machine-provisioning-keys","lastmod":"2026-12-22T20:06Z","nid":"1484681"} -->
 ## Editing Machine Provisioning Keys
 
 - Source: https://help.zscaler.com/zpa/editing-machine-provisioning-keys
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Machine Authentication > Editing Machine Provisioning Keys
-- Last modified: 2026-09-18T15:21Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: How to edit existing machine provisioning keys within the Zscaler Admin Console.
 
 To edit a machine provisioning key:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Private Access** **Authentication**> **Machine Provisioning Keys**.
-2. In the table, locate the machine provisioning key you want to modify and click the **Edit** icon.
+2. In the table, locate the machine provisioning key you want to edit, and click the **Edit** icon.
 
-The **Edit Machine Provisioning Key**drawer appears.
+The **Edit Machine Provisioning Key**drawer opens.
 
 Only keys that can be viewed or exported after creation appear in the table.
 
-1. In the **Edit Machine Provisioning Key** drawer, you can modify the following fields: [Image: Edit a machine provisioning key]
+1. In the **Edit Machine Provisioning Key** drawer, you can modify the following fields: See image.
   - **View or Export Provisioning Key After Creation**: Disable this option to hide the provisioning key from the **Provisioning Key** column of the table and disable copying or downloading the key after creation. If disabled, you cannot enable this option after creation. If this option is enabled, you can disable it later. This option is enabled by default.
   - **Name**: Edit the provisioning key name.
   - **Status**: Enable or disable the provisioning key.
   - **Allow Re-Enrollement**: Enable or disable the ability to re-enroll the provisioning key.
   - **Signing Certificate**: Edit the signing certificate for this provisioning key.
 2. Click **Save**.
+
+[Image: Edit a machine provisioning key]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-microsegmentation-policy","lastmod":"2026-09-09T14:37Z","nid":"1531967"} -->
-## Editing a Microsegmentation Policy
-
-- Source: https://help.zscaler.com/zpa/editing-microsegmentation-policy
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Policy > Editing a Microsegmentation Policy
-- Last modified: 2026-09-09T14:37Z
-- Summary: How to edit a Microsegmentation policy.
-
-You can edit Microsegmentation policies to allow flexibility in managing traffic that might change over time. You can [configure](https://help.zscaler.com/zpa/configuring-microsegmentation-policies), edit, and [delete](https://help.zscaler.com/zpa/deleting-microsegmentation-policy) policy rules as necessary.
-
-To edit a Microsegmentation policy rule:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** > **Policy** **Rules**.
-2. Click the **Edit**icon for the policy rule you want to edit. See image. The **Edit Rule** wizard appears.
-3. In the **Edit Rule** wizard, edit the fields as necessary and click **Save**. To learn more, see [Configuring Microsegmentation Policies](https://help.zscaler.com/zpa/configuring-microsegmentation-policies).
-
-[Image: The Edit icon on the Resource Policies page]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/editing-microtenants","lastmod":"2026-09-17T14:11Z","nid":"1485691"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-microtenants","lastmod":"2026-11-30T14:12Z","nid":"1485691"} -->
 ## Editing Microtenants
 
 - Source: https://help.zscaler.com/zpa/editing-microtenants
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Delegated Tenant Administration > Editing Microtenants
-- Last modified: 2026-09-17T14:11Z
+- Last modified: 2026-11-30T14:12Z
 - Summary: How to edit a Microtenant within the Zscaler Admin Console.
 
 To edit a Microtenant:
 
-1. Go to **Private Access > B2B Exchange > Microtenants**.
-2. In the table, locate the Microtenant you want to modify and click the **Edit**icon.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access > B2B Exchange > Microtenants**.
+2. Locate the Microtenant you want to edit, and click the **Edit**icon.
 
-The **Edit Microtenant** drawer appears.
+The **Edit Microtenant** drawer opens.
 
-1. In the **Edit Microtenant** drawer, you can modify any field. To learn more, see [Configuring Microtenants](https://help.zscaler.com/zpa/configuring-microtenants). [Image: Edit Microtenant drawer]
+1. In the **Edit Microtenant** drawer, you can modify any field. To learn more, see [Configuring Microtenants](https://help.zscaler.com/zpa/configuring-microtenants). See image.
 2. Click **Save**.
+
+[Image: Edit Microtenant drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-namespaces","lastmod":"2026-09-04T06:42Z","nid":"1538744"} -->
-## Editing Namespaces
-
-- Source: https://help.zscaler.com/zpa/editing-namespaces
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Tag Management > Editing Namespaces
-- Last modified: 2026-09-04T06:42Z
-- Summary: How to edit custom namespaces for Microsegmentation.
-
-Custom namespaces allow admins to specify the keys and values they want for certain tags. While you cannot edit or delete cloud and machine learning (ML) namespaces, you can edit and delete custom namespaces.
-
-## Prerequisites
-
-Enable policy enforcement for your organization. To learn more, see [Enabling Microsegmentation Policy Settings](https://help.zscaler.com/zpa/enabling-microsegmentation-policy-settings).
-
-## Editing Custom Namespaces
-
-To edit a custom namespace for a tag:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**>**Tag Management**.
-2. Click the **More**icon (vertical ellipsis)on the chosen namespace.
-3. Click **Edit**. See image. The **Edit Namespace** drawer opens.
-4. In the **Edit Namespace** drawer window:
-  1. **Name**: Edit the text to change the name of the custom namespace.
-  2. **Description**: (Optional) Add or remove information that describes the namespace. See image.
-  3. Click **Save**.
-
-The page reloads and the changes to your custom namespace appear in the list.
-
-[Image: A view of the Tags page.]
-
-[Image: A view of the Edit Namespace window.]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/editing-network-connector-groups","lastmod":"2026-09-21T09:45Z","nid":"1529057"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-network-connector-groups","lastmod":"2026-11-17T15:34Z","nid":"1529057"} -->
 ## Editing Network Connector Groups
 
 - Source: https://help.zscaler.com/zpa/editing-network-connector-groups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Management > Network Connector Groups > Editing Network Connector Groups
-- Last modified: 2026-09-21T09:45Z
+- Last modified: 2026-11-17T15:34Z
 - Summary: How to edit Network Connector groups within the Zscaler Admin Console.
 
 To edit a Network Connector group:
@@ -11933,35 +11631,70 @@ To edit a Network segment:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-perimeter-policy","lastmod":"2026-09-18T10:11Z","nid":"1545486"} -->
-## Editing a Perimeter Policy
+<!-- ZS-ARTICLE {"url":"/zpa/editing-network-settings","lastmod":"2026-11-02T12:38Z","nid":"1546758"} -->
+## Editing Network Settings
 
-- Source: https://help.zscaler.com/zpa/editing-perimeter-policy
+- Source: https://help.zscaler.com/zpa/editing-network-settings
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Policy > Editing a Perimeter Policy
-- Last modified: 2026-09-18T10:11Z
-- Summary: How to edit a perimeter policy.
+- Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Deployment & Management > Editing Network Settings
+- Last modified: 2026-11-02T12:38Z
+- Summary: How to edit network settings for software components.
 
-To edit a perimeter policy:
+To edit network settings:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** > **Perimeter Policies**.
-2. Click the **Edit**icon for the perimeter policy you want to edit. See image. The **Edit Perimeter Policy**drawer opens.
-3. In the **Edit Perimeter Policy** drawer, edit the fields as necessary, then click **Save**. You cannot edit the **Resource Group** field. To learn more, see [Adding a Perimeter Policy](https://help.zscaler.com/zpa/configuring-microsegmentation-policies). See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to the desired software component page:
+  - For App Connector groups: **Private Access**>**Private Infrastructure** > **App Connector Groups**
+  - For Private Service Edges groups: **Private Access**>**Private Infrastructure** > **Private Service Edge Groups**
+  - For Private Cloud Controller groups: **Infrastructure**>**Business Continuity**> **Private Cloud Controller Groups**
+  - For Network Connector groups: **Private Access**>**VPN (for Legacy Apps)** > **Network Connector Groups**
+2. Locate the group you want to edit, and click the **Network Settings**icon. For App Connector groups, click the column menu to display this option.
+3. On the **Edit Network Settings** page:
+  1. **Operating System SSH Setting**: Enable or disable SSH on the host OS.
+  2. **Secure Shell (SSH)**: Enable to allow SSH clients to connect to SSH servers. This setting only appears if **Operating System SSH Setting** is enabled.
+  3. Click **Add Settings**and select one or more of the following options: [Image: Editing network settings]
+    - Domain Name System (DNS) Resolver
+    - Network Time Protocol (NTP) Servers
+    - Static Routing
+    - Explicit Proxy
+    - TCP Keepalive
+    - Split DNS Zone
+4. Click **Save**.
 
-[Image: The Edit icon for a perimeter policy]
+- **Server**: Enter the IP address of the DNS server to resolve domain names into IP addresses.
+- **Interface**: Enter the specific network interface to send DNS queries to the configured DNS server. DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
 
-[Image: The Edit Perimeter Policy drawer]
+- **Server**: Enter the hostname or IP address of an NTP server to synchronize the system clock. Enter an accurate time for better logging and authentication.
+- **Options**: Enter additional configuration parameters for the NTP client. You can specify a preferred server or other timing-related settings.
+
+- **CIDR**: Enter the Classless Inter-Domain Routing (CIDR) notation for the destination network (e.g., `192.168.100.0/24`). This defines the range of IP addresses for the static route.
+- **Gateway**: Enter the IP address of the next router to send traffic to the specified destination CIDR.
+- **Interface**: Enter the outgoing network interface for the Network Connector that will be used for this static route.
+
+- **Proxy Host Name or IP Address**: Enter the hostname or IP address of the proxy server.
+- **Proxy Port**: Enter the TCP port number on which the proxy server is listening for connections.
+- **Proxy Bypass - IP Address, Subnet, Domains or Domain with Prefix**: Enter a list of destinations that should be accessed directly by bypassing the proxy server. This is useful for internal resources or services that do not require proxying.
+
+- **Time (seconds)**: Enter the duration of inactivity in seconds for a TCP connection before the first keepalive probe is sent.
+- **Interval (seconds)**: Enter the time in seconds between subsequent keepalive probes if the previous probe is not acknowledged.
+- **Probes**: Enter the number of unacknowledged keepalive probes to send before considering the connection to be dead and terminating it.
+
+- **Access Control IP Netblock:**Enter a range of IP addresses permitted to use for name resolution. If a DNS query comes from an IP address outside this block, these rules do not apply.
+- **Interface:**Enter the specific network interface to handle the DNS queries for this zone.
+- **Snooping:**Enable to inspect DNS traffic and discover the IP addresses associated with domains. This can be used for more granular policy control.
+- **DNSSEC Support:**Enable DNS Security Extensions (DNSSEC) validation for the specified zone to verify the authenticity and integrity of DNS responses.
+- **Forward Zone Name:**Enter the domain name for the special DNS forwarding rule.
+- **Forward Address or Host Name:**Enter the IP address or hostname of the specific DNS server that handles queries for the Forward Zone Name.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-private-cloud-controller-groups","lastmod":"2026-07-08T09:12Z","nid":"1507156"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-private-cloud-controller-groups","lastmod":"2026-10-13T11:57Z","nid":"1507156"} -->
 ## Editing Private Cloud Controller Groups
 
 - Source: https://help.zscaler.com/zpa/editing-private-cloud-controller-groups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Private Cloud Controller Groups > Editing Private Cloud Controller Groups
-- Last modified: 2026-07-08T09:12Z
+- Last modified: 2026-10-13T11:57Z
 - Summary: How to edit existing Private Cloud Controller groups in the Zscaler Admin Console.
 
 To edit a configured Private Cloud Controller group:
@@ -12009,13 +11742,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-private-clouds","lastmod":"2026-09-17T10:15Z","nid":"1507161"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-private-clouds","lastmod":"2026-10-13T11:43Z","nid":"1507161"} -->
 ## Editing Private Clouds
 
 - Source: https://help.zscaler.com/zpa/editing-private-clouds
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Private Clouds > Editing Private Clouds
-- Last modified: 2026-09-17T10:15Z
+- Last modified: 2026-10-13T11:43Z
 - Summary: How to edit a Private Cloud in the Zscaler Admin Console.
 
 To edit a Private Cloud:
@@ -12034,13 +11767,13 @@ The **Edit Private Cloud** page appears.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-private-service-edge-provisioning-key","lastmod":"2026-09-21T14:52Z","nid":"1484506"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-private-service-edge-provisioning-key","lastmod":"2026-10-05T21:06Z","nid":"1484506"} -->
 ## Editing a Private Service Edge Provisioning Key
 
 - Source: https://help.zscaler.com/zpa/editing-private-service-edge-provisioning-key
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Provisioning Keys > Editing a Private Service Edge Provisioning Key
-- Last modified: 2026-09-21T14:52Z
+- Last modified: 2026-10-05T21:06Z
 - Summary: How to edit existing Private Service Edge for Private Access (ZPA) provisioning keys within the Zscaler Admin Console.
 
 To edit a Private Service Edge for Private Access (ZPA) provisioning key:
@@ -12065,18 +11798,18 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-privileged-approvals","lastmod":"2026-06-12T14:30Z","nid":"1485226"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-privileged-approvals","lastmod":"2026-10-23T07:35Z","nid":"1485226"} -->
 ## Editing Privileged Approvals
 
 - Source: https://help.zscaler.com/zpa/editing-privileged-approvals
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Approvals > Editing Privileged Approvals
-- Last modified: 2026-06-12T14:30Z
+- Last modified: 2026-10-23T07:35Z
 - Summary: How to edit a privileged approval within the Zscaler Admin Console.
 
 To edit a privileged approval:
 
-1. Go to **Policies**> **Access Control**> **Clientless**>**Privileged Approvals**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Privileged Remote Access**>**Privileged Approvals.**
 2. In the table, locate the privileged approval you want to modify and click the **Edit** icon.
 
 The **Edit Approval** window appears.
@@ -12089,23 +11822,25 @@ See image.
 
 1. Click **Save**.
 
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
 [Image: Edit Approval window within the Zscaler Admin Console]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-privileged-consoles","lastmod":"2026-06-25T14:39Z","nid":"1485111"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-privileged-consoles","lastmod":"2026-10-23T07:48Z","nid":"1485111"} -->
 ## Editing Privileged Consoles
 
 - Source: https://help.zscaler.com/zpa/editing-privileged-consoles
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Consoles > Editing Privileged Consoles
-- Last modified: 2026-06-25T14:39Z
+- Last modified: 2026-10-23T07:48Z
 - Summary: How to edit a privileged console within the Zscaler Admin Console.
 
 To edit a privileged console:
 
-1. Go to **Policies** > **Access Control** > **Clientless** > **Privileged Consoles**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Privileged Remote Access**>**Privileged Consoles.**
 2. In the table, locate the privileged console you want to modify and click the **Edit**icon.
 
 The **Edit Console** window appears.
@@ -12117,23 +11852,25 @@ See image.
 1. Click **Preview Console** to see the console link preview.
 2. Click **Save**.
 
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
 [Image: Edit Console window within the Zscaler Admin Console]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-privileged-credential-pools","lastmod":"2026-06-22T14:37Z","nid":"1520521"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-privileged-credential-pools","lastmod":"2026-10-23T08:41Z","nid":"1520521"} -->
 ## Editing Privileged Credential Pools
 
 - Source: https://help.zscaler.com/zpa/editing-privileged-credential-pools
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Credentials > Editing Privileged Credential Pools
-- Last modified: 2026-06-22T14:37Z
+- Last modified: 2026-10-23T08:41Z
 - Summary: How to edit a privileged credential pool within the Zscaler Admin Console.
 
 To edit a privileged credential pool:
 
-1. Go to **Policies**>**Access Control** >**Clientless**>**Credential Pools**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Credentials Management**> **Credential Pools.**
 2. In the table, locate the privileged credential pool you want to modify and click the **Edit** icon.
 
 The **Edit Credential** **Pool** window appears.
@@ -12146,23 +11883,25 @@ See image.
 
 1. Click **Save**.
 
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
 [Image: Edit the privileged credential pool configuration]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-privileged-credentials","lastmod":"2026-06-22T14:39Z","nid":"1485556"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-privileged-credentials","lastmod":"2026-10-23T08:26Z","nid":"1485556"} -->
 ## Editing Privileged Credentials
 
 - Source: https://help.zscaler.com/zpa/editing-privileged-credentials
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Credentials > Editing Privileged Credentials
-- Last modified: 2026-06-22T14:39Z
+- Last modified: 2026-10-23T08:26Z
 - Summary: How to edit a privileged credential within the Zscaler Admin Console.
 
 To edit a privileged credential:
 
-1. Go to **Policies > Access Control > Clientless > Privileged Credentials**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Credentials Management**>**Privileged Credentials**>**Managed.**
 2. In the table, locate the privileged credential you want to modify and click the **Edit** icon.
 
 The **Edit Credential** window appears.
@@ -12175,18 +11914,20 @@ See image.
 
 1. Click **Save**.
 
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
 [Image: Edit Portal window within the Zscaler Admin Console]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-privileged-credentials-policies","lastmod":"2026-09-23T10:48Z","nid":"1485571"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-privileged-credentials-policies","lastmod":"2026-12-01T20:06Z","nid":"1485571"} -->
 ## Editing Privileged Credentials Policies
 
 - Source: https://help.zscaler.com/zpa/editing-privileged-credentials-policies
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Policies > Privileged Remote Access Policy > Editing Privileged Credentials Policies
-- Last modified: 2026-09-23T10:48Z
+- Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Remote Access Policy > Editing Privileged Credentials Policies
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to edit an existing privileged credentials policy rule within the Zscaler Admin Console.
 
 To edit a privileged credentials policy rule:
@@ -12208,18 +11949,18 @@ To learn more about PRA, see [Understanding Privileged Remote Access](https://he
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-privileged-portals","lastmod":"2026-08-14T15:12Z","nid":"1485106"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-privileged-portals","lastmod":"2026-12-01T10:43Z","nid":"1485106"} -->
 ## Editing Privileged Portals
 
 - Source: https://help.zscaler.com/zpa/editing-privileged-portals
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Portals > Editing Privileged Portals
-- Last modified: 2026-08-14T15:12Z
+- Last modified: 2026-12-01T10:43Z
 - Summary: How to edit a privileged portal within the Zscaler Admin Console.
 
 To edit a privileged portal:
 
-1. Go to **Policies**>**Access Control**>**Clientless**>**Privileged Portals**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Clientless Portal**>**Privileged Portals**.
 2. In the table, locate the privileged portal you want to modify and click the **Edit**icon.
 
 The **Edit Portal** window appears.
@@ -12230,18 +11971,20 @@ See image.
 
 1. Click **Save**.
 
+To learn more about PRA, see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
 [Image: Edit Portal window within the Zscaler Admin Console]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-redirection-policies","lastmod":"2026-09-23T10:50Z","nid":"1485836"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-redirection-policies","lastmod":"2026-12-01T20:06Z","nid":"1485836"} -->
 ## Editing Redirection Policies
 
 - Source: https://help.zscaler.com/zpa/editing-redirection-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > Redirection Policy > Editing Redirection Policies
-- Last modified: 2026-09-23T10:50Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to edit an existing redirection policy rule within the Zscaler Admin Console.
 
 To edit a redirection policy rule:
@@ -12256,45 +11999,20 @@ To edit a redirection policy rule:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-resource-groups","lastmod":"2026-10-02T11:47Z","nid":"1531947"} -->
-## Editing Resource Groups
-
-- Source: https://help.zscaler.com/zpa/editing-resource-groups
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Resource Management > Editing Resource Groups
-- Last modified: 2026-10-02T11:47Z
-- Summary: How to edit resource groups for Microsegmentation in the Zscaler Admin Console.
-
-You can [configure](https://help.zscaler.com/zpa/configuring-resource-groups), edit, and [delete](https://help.zscaler.com/zpa/deleting-resource-groups) resource groups at any time to provide flexibility in managing security posture.
-
-To edit a resource group:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**>**Resource Groups**.
-2. Click the **Edit** icon next to the resource group you want to edit. See image. The **Edit Resource Group**window appears.
-3. In the **Edit Resource Group**window, edit the options as necessary. To learn more, see [Configuring Resource Groups](https://help.zscaler.com/zpa/configuring-resource-groups). See image.
-4. Click **Save**.
-
-[Image: The edit icon next to the resource group]
-
-[Image: Edit Resource Group]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/editing-saml-attributes","lastmod":"2026-09-18T13:17Z","nid":"1483651"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-saml-attributes","lastmod":"2026-12-14T20:06Z","nid":"1483651"} -->
 ## Editing SAML Attributes
 
 - Source: https://help.zscaler.com/zpa/editing-saml-attributes
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > SAML Attributes > Editing SAML Attributes
-- Last modified: 2026-09-18T13:17Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to edit SAML attributes within the Zscaler Admin Console.
 
 To edit a SAML attribute:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Private Access Authentication** > **SAML Attributes**.
-2. In the table, locate the SAML attribute you want to modify and click the **Edit icon**. The **Edit SAML Attribute**window appears.
-3. In the **Edit SAML Attribute**window, modify fields as necessary. You cannot modify the selected **IdP Configuration**. If you need to adjust this attribute for another [IdP configuration](https://help.zscaler.com/zpa/about-idp-configuration), you must import or add it again for that IdP. To learn more, see [Importing SAML Attributes](https://help.zscaler.com/zpa/importing-saml-attributes) and [Manually Adding SAML Attributes](https://help.zscaler.com/zpa/manually-adding-saml-attributes). [Image: Edit SAML Attribute window within the Zscaler Admin Console]
+2. In the table, locate the SAML attribute you want to modify and click the **Edit icon**. The **Edit SAML Attribute**drawer appears.
+3. In the **Edit SAML Attribute**drawer, modify fields as necessary. You cannot modify the selected **IdP Configuration**. If you need to adjust this attribute for another [IdP configuration](https://help.zscaler.com/zpa/about-idp-configuration), you must import or add it again for that IdP. To learn more, see [Importing SAML Attributes](https://help.zscaler.com/zpa/importing-saml-attributes) and [Manually Adding SAML Attributes](https://help.zscaler.com/zpa/manually-adding-saml-attributes). [Image: Edit SAML Attribute window within the Zscaler Admin Console]
 4. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
@@ -12384,24 +12102,24 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-service-edge-groups","lastmod":"2026-09-17T17:32Z","nid":"1484491"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-service-edge-groups","lastmod":"2026-12-16T13:32Z","nid":"1484491"} -->
 ## Editing Private Service Edge Groups
 
 - Source: https://help.zscaler.com/zpa/editing-service-edge-groups
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Groups > Editing Private Service Edge Groups
-- Last modified: 2026-09-17T17:32Z
-- Summary: How to edit existing Private Service Edge for Private Access (ZPA) groups in the Zscaler Admin Console.
+- Last modified: 2026-12-16T13:32Z
+- Summary: How to edit Private Service Edge groups for Private Access (ZPA) in the Zscaler Admin Console.
 
-To edit a configured Private Service Edge for Private Access (ZPA) group:
+To edit a configured Private Service Edge group for Private Access (ZPA):
 
-1. Go to **Private Access**>**Private Infrastructure**>**Private Service Edge Groups**.
-2. In the table, locate the Private Service Edge group you want to modify and click the **Edit**icon. Private Service Edge groups that are managed by Zscaler are read only and cannot be edited. The **Private Service Edge Groups > Edit** page appears.
-3. In the **Private Service Edge Groups > Edit** page, you can modify any field.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access**>**Private Infrastructure**>**Private Service Edge Groups**.
+2. Locate the Private Service Edge group you want to edit, and click the **Edit**icon. Private Service Edge groups that are managed by Zscaler are read only and cannot be edited. The **Edit** page appears.
+3. On the **Edit** page, you can modify any field. To learn more, see [Configuring Private Service Edge Groups](https://help.zscaler.com/zpa/configuring-private-service-edge-groups). To learn how settings on this page impact Private Service Edge redirection, see [Understanding Private Service Edge Redirection Criteria](https://help.zscaler.com/zpa/understanding-private-service-edge-redirection-criteria).
 
 See image.
 
-When you disable **Publicly Accessible** without a trusted network, the IP address of the Private Service Edge is returned to the client for both on-premises and roaming users that are located closest to the Private Service Edge. To mitigate connectivity issues for remote users who want to connect to this Private Service Edge, ensure it’s reachable over a public IP address.
+When you disable **Accessible Outside of Trusted Networks** without a trusted network, the IP address of the Private Service Edge is returned to the client for both on-premises and roaming users that are located closest to the Private Service Edge. To mitigate connectivity issues for remote users who want to connect to this Private Service Edge, ensure that it's reachable over a public IP address.
 
 1. Click **Save**.
 
@@ -12410,50 +12128,32 @@ When you disable **Publicly Accessible** without a trusted network, the IP addre
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-tags","lastmod":"2026-09-04T07:18Z","nid":"1538747"} -->
-## Editing Tags
+<!-- ZS-ARTICLE {"url":"/zpa/editing-summary-routes","lastmod":"2026-11-17T15:47Z","nid":"1547029"} -->
+## Editing Summary Routes
 
-- Source: https://help.zscaler.com/zpa/editing-tags
+- Source: https://help.zscaler.com/zpa/editing-summary-routes
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Tag Management > Editing Tags
-- Last modified: 2026-09-04T07:18Z
-- Summary: How to edit tags for Microsegmentation.
+- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Management > Summary Routes > Editing Summary Routes
+- Last modified: 2026-11-17T15:47Z
+- Summary: How to edit summary routes.
 
-Tags allow admins to manage the data that is assigned to resource groups with custom criteria. Admins can manually edit custom tags at any time.
+To edit a summary route:
 
-## Prerequisites
-
-Enable policy enforcement for your organization. To learn more, see [Enabling Microsegmentation Policy Settings](https://help.zscaler.com/zpa/enabling-microsegmentation-policy-settings).
-
-## Editing Custom Tags
-
-To edit a custom tag:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** > **Tag Management**.
-2. Select the namespace that contains the tag you want to edit.
-3. Click the **Edit**icon on the chosen tag. See image. The **Edit Tag** drawer opens.
-4. In the **Edit Tag** drawer:
-  1. **Key**: Edit the key name for the custom tag.
-  2. **Description**: (Optional) Add or remove information that describes the tag.
-  3. **Values**: Add or remove individual values, separated by commas, for the tag. To add many values to the tag, click the **Add** button next to the **Values** field, and it displays a table of all the added values. You can also delete any added values by clicking the **Delete** icon. See image.
-  4. Click **Save**.
-
-The page reloads and the changes to your custom tag appear in the list.
-
-[Image: The Tags page]
-
-[Image: The Edit Tag drawer]
+1. Go to **Private Access**>**VPN (for Legacy Apps)**>**Summary Routes**.
+2. Locate the summary route you want to edit, and click the **Edit**icon.
+3. On the **Edit Summary Route** page, modify fields as necessary. For more information about each field, see [Configuring Summary Routes](https://help.zscaler.com/zpa/configuring-summary-routes). [Image: Editing a summary route]
+4. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-timeout-policies","lastmod":"2026-09-23T07:32Z","nid":"1483806"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-timeout-policies","lastmod":"2026-12-01T20:06Z","nid":"1483806"} -->
 ## Editing Timeout Policies
 
 - Source: https://help.zscaler.com/zpa/editing-timeout-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > Timeout Policy > Editing Timeout Policies
-- Last modified: 2026-09-23T07:32Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to edit an existing timeout policy rule within the Zscaler Admin Console.
 
 To edit a timeout policy rule:
@@ -12474,48 +12174,45 @@ You can only use the **Authentication Timeout** setting within your policy rule 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-user-portal-links","lastmod":"2026-04-27T15:34Z","nid":"1484341"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-user-portal-links","lastmod":"2026-10-27T16:03Z","nid":"1484341"} -->
 ## Editing User Portal Links
 
 - Source: https://help.zscaler.com/zpa/editing-user-portal-links
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > User Portal > Editing User Portal Links
-- Last modified: 2026-04-27T15:34Z
+- Last modified: 2026-10-27T16:03Z
 - Summary: How to edit a user portal in the Zscaler Admin Console.
 
 To edit a portal link:
 
-1. Go to **Policies** >**Access Control**>**Clientless**>**Portal Links**.
-2. In the table, locate the link you want to modify and click the **Edit**icon. The **Edit Portal Link** drawer appears.
-3. In the **Edit Portal Link**drawer, modify fields as necessary. To learn more about each field, see [Configuring Portal Links](https://help.zscaler.com/zpa/configuring-user-portal-links).
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**> **Web Access**> **Portal Links**.
+2. Locate the link you want to edit, and click the **Edit**icon. The **Edit Portal Link** drawer opens.
+3. In the **Edit Portal Link**drawer, modify fields as necessary. To learn more about each field, see [Configuring Portal Links](https://help.zscaler.com/zpa/configuring-user-portal-links). See image.
+4. (Optional) Click **Preview Link**to see how the link will appear in the user portal.
+5. Click **Save**.
 
-Click **Preview Link**to see how the link will appear in the user portal.
-
-[Image: Edit links in Zscaler Admin Console]
-
-1. Click **Save**.
+[Image: Editing a user portal link]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-user-portals","lastmod":"2026-08-14T14:53Z","nid":"1484331"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-user-portals","lastmod":"2026-12-01T10:42Z","nid":"1484331"} -->
 ## Editing User Portals
 
 - Source: https://help.zscaler.com/zpa/editing-user-portals
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > User Portal > Editing User Portals
-- Last modified: 2026-08-14T14:53Z
+- Last modified: 2026-12-01T10:42Z
 - Summary: How to edit a user portal in the Zscaler Admin Console.
 
 To edit a user portal:
 
-1. Go to **Policies**>**Access Control**>**Clientless**>**User Portals**.
-2. In the table, locate the user portal you want to modify and click the **Edit**icon. The **Edit User Portal**drawer appears.
-3. In the **Edit User Portal**drawer, modify fields as necessary. To learn more about each field, see [Configuring User Portals](https://help.zscaler.com/zpa/configuring-user-portals).
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser** > **Clientless Portal** >**User Portals**.
+2. Locate the user portal you want to edit, and click the **Edit**icon. The **Edit User Portal**drawer opens.
+3. In the **Edit User Portal**drawer, modify fields as necessary. To learn more about each field, see [Configuring User Portals](https://help.zscaler.com/zpa/configuring-user-portals). See image.
+4. Click **Save**.
 
-[Image: Viewing the Edit User Portal drawer in the Zscaler Admin Console]
-
-1. Click **Save**.
+[Image: Editing a user portal]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -12565,13 +12262,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-vpn-access-policies","lastmod":"2026-10-02T08:41Z","nid":"1533890"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-vpn-access-policies","lastmod":"2026-10-21T21:06Z","nid":"1533890"} -->
 ## Editing VPN Access Policy Rules
 
 - Source: https://help.zscaler.com/zpa/editing-vpn-access-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Access Policy > Editing VPN Access Policy Rules
-- Last modified: 2026-10-02T08:41Z
+- Last modified: 2026-10-21T21:06Z
 - Summary: How to edit a VPN access policy rule.
 
 To edit a VPN access policy rule:
@@ -12585,19 +12282,17 @@ To change the value of an access policy rule, click the value in the **Rule Orde
 2. Click **Save**.
 
 [Image: Edit a VPN access policy rule from the VPN Access Policy page]
-
-<p class="rteindent1"> <img alt="Edit a VPN access policy rule" src="/downloads/zpa/documentation-knowledgebase/policies/access-policy/about-accesspolicy-edit/zpa-editacesspolicy.png" title="The Edit Rule page for a VPN access policy" /> </p>
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-vpn-service-edges","lastmod":"2026-09-21T09:36Z","nid":"1529060"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-vpn-service-edges","lastmod":"2026-10-08T13:26Z","nid":"1529060"} -->
 ## Editing VPN Service Edges
 
 - Source: https://help.zscaler.com/zpa/editing-vpn-service-edges
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Configuration > Editing VPN Service Edges
-- Last modified: 2026-09-21T09:36Z
+- Last modified: 2026-10-08T13:26Z
 - Summary: How to edit a VPN Service Edge within the Zscaler Admin Console.
 
 To edit a VPN Service Edge:
@@ -12612,13 +12307,13 @@ To edit a VPN Service Edge:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-vpn-user-enablement-rules","lastmod":"2026-09-21T09:41Z","nid":"1529083"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-vpn-user-enablement-rules","lastmod":"2026-10-08T13:30Z","nid":"1529083"} -->
 ## Editing VPN User Enablement Rules
 
 - Source: https://help.zscaler.com/zpa/editing-vpn-user-enablement-rules
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > VPN Configuration > Editing VPN User Enablement Rules
-- Last modified: 2026-09-21T09:41Z
+- Last modified: 2026-10-08T13:30Z
 - Summary: How to edit VPN user enablement rules.
 
 To edit a VPN user enablement rule:
@@ -12639,25 +12334,23 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-web-server-certificates","lastmod":"2026-09-15T15:29Z","nid":"1484106"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-web-server-certificates","lastmod":"2026-11-06T13:43Z","nid":"1484106"} -->
 ## Editing (Web Server) Certificates
 
 - Source: https://help.zscaler.com/zpa/editing-web-server-certificates
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Certificate Management > Certificates > Editing (Web Server) Certificates
-- Last modified: 2026-09-15T15:29Z
-- Summary: How to edit Browser Access certificates within the Zscaler Admin Console.
+- Last modified: 2026-11-06T13:43Z
+- Summary: How to edit web server certificates within the Zscaler Admin Console.
 
 To edit a certificate for web servers:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **Resources** > **Clientless Certificates**.
-2. In the table, locate the certificate you want to modify and click the **Edit** icon.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**> **Clientless Portal**>**Certificates**.
+2. Locate the certificate you want to modify, and click the **Edit** icon.
 
-The **Edit Certificate** window appears.
+The **Edit Certificate** drawer opens.
 
-1. In the **Edit Certificate** window, modify fields as necessary. You can see more details about the certificate, including the common name (CN) and certificate's expiration date.
-
-[Image: Certificates page with Edit Certificate drawer]
+1. In the **Edit Certificate** drawer, modify fields as necessary. You can see more details about the certificate, including the common name (CN) and the certificate's expiration date. [Image: Editing a certificate from the Certificates page]
 
 To replace an expired certificate, you must upload a new one. To learn more, see [About (Web Server) Certificates](https://help.zscaler.com/zpa/about-web-server-certificates).
 
@@ -12666,13 +12359,13 @@ To replace an expired certificate, you must upload a new one. To learn more, see
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/editing-websocket-controls","lastmod":"2026-10-04T07:06Z","nid":"1485206"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/editing-websocket-controls","lastmod":"2026-12-27T06:06Z","nid":"1485206"} -->
 ## Editing WebSocket Controls
 
 - Source: https://help.zscaler.com/zpa/editing-websocket-controls
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > AppProtection for Private Application Traffic > WebSocket Controls > Editing WebSocket Controls
-- Last modified: 2026-10-04T07:06Z
+- Last modified: 2026-12-27T06:06Z
 - Summary: How to edit a WebSocket custom control within the Zscaler Admin Console.
 
 All [WebSocket custom controls](https://help.zscaler.com/zpa/about-websocket-controls) can be edited, even ones currently in use by an [AppProtection profile](https://help.zscaler.com/zpa/about-inspection-profiles).
@@ -12688,40 +12381,6 @@ The **Edit WebSocket Custom Control** window appears.
 
 1. Modify information as necessary on each tab. To learn more, see [Configuring WebSocket Controls](https://help.zscaler.com/zpa/configuring-websocket-controls).
 2. Click **Save**.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/enabling-anti-tamper-protection-microsegmentation","lastmod":"2026-09-08T10:56Z","nid":"1539804"} -->
-## Enabling Anti-Tamper Protection for Microsegmentation
-
-- Source: https://help.zscaler.com/zpa/enabling-anti-tamper-protection-microsegmentation
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Agent Management > Enabling Anti-Tamper Protection for Microsegmentation
-- Last modified: 2026-09-08T10:56Z
-- Summary: Instructions for how to enable anti-tamper protection for Microsegmentation.
-
-Agent version 1.12.2 is the minimum-supported version for the anti-tamper protection feature.
-
-Anti-tamper protection for Microsegmentation protects agent functionality from malicious activity. You can enable it via the agent or agent group.
-
-## Enabling Anti-Tamper Protection for Microsegmentation for an Agent Group
-
-Use this preferred method for managing anti-tamper protection.
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**> **Agent Groups**.
-2. [Edit an existing agent group](https://help.zscaler.com/zpa/editing-agent-groups) and change the following options:
-  1. In the **Tamper Protection** section, click **Enabled**.
-  2. Click **Save**.
-
-## Enabling Anti-Tamper Protection for Microsegmentation for an Agent
-
-Use this method for phased rollout, exceptions, or targeted enforcement.
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud**>**Microsegmentation**> **Agents**.
-2. [Edit an existing agent](https://help.zscaler.com/zpa/editing-agents) and change the following options:
-  1. In the **Tamper Protection** section, click **Inherit From Group** (**Enabled)**.
-  2. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -12792,13 +12451,13 @@ ECHO Please enter your username
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/enabling-dynamic-server-discovery","lastmod":"2026-09-22T08:38Z","nid":"1483696"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/enabling-dynamic-server-discovery","lastmod":"2026-12-02T06:40Z","nid":"1483696"} -->
 ## Enabling Dynamic Server Discovery
 
 - Source: https://help.zscaler.com/zpa/enabling-dynamic-server-discovery
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Servers & Server Groups > Servers > Enabling Dynamic Server Discovery
-- Last modified: 2026-09-22T08:38Z
+- Last modified: 2026-12-02T06:40Z
 - Summary: How to enable Dynamic Server Discovery using server groups for your applications within the Zscaler Admin Console.
 
 Instead of explicitly defining each server, you can allow Private Access (ZPA) to discover the appropriate servers for your applications as users request them. To learn more, see [Understanding Application Discovery](https://help.zscaler.com/zpa/understanding-application-discovery). The following procedure covers how to complete this task on the Server Groups page, however you also can complete this task when defining a new application. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
@@ -12822,37 +12481,13 @@ To enable Dynamic Server Discovery:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/enabling-microsegmentation-policy-settings","lastmod":"2026-09-09T14:25Z","nid":"1531964"} -->
-## Enabling Microsegmentation Policy Settings
-
-- Source: https://help.zscaler.com/zpa/enabling-microsegmentation-policy-settings
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Policy > Enabling Microsegmentation Policy Settings
-- Last modified: 2026-09-09T14:25Z
-- Summary: How to enable Microsegmentation policy settings.
-
-The Policy Settings page lets the customer control policy enforcement settings at a global level. Admins can enable or disable policy settings at any time. Admins can also allow or block the Default Resource Policy Rule that they configured when first enabling policy enforcement. To learn more, see [Configuring the Default Microsegmentation Policy](https://help.zscaler.com/zpa/configuring-default-microsegmentation-policy).
-
-To update the policy settings:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** > **Policy** **Settings**.
-2. Enable or disable **Policy Enforcement**.
-3. Allow or block the **Default Resource Policy Rule**. See image.
-
-Updates to settings take effect immediately. If you have enabled these settings but are unable to configure policy rules, contact your Microsegmentation administrator.
-
-[Image: The Policy Settings page]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/enabling-scim-identity-management","lastmod":"2026-09-18T14:01Z","nid":"1484446"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/enabling-scim-identity-management","lastmod":"2026-12-22T20:06Z","nid":"1484446"} -->
 ## Enabling SCIM for Identity Management
 
 - Source: https://help.zscaler.com/zpa/enabling-scim-identity-management
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > Enabling SCIM for Identity Management
-- Last modified: 2026-09-18T14:01Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: Information on enabling System for Cross-domain Identity Management (SCIM) within the Zscaler Admin Console.
 
 Within the Zscaler Admin Console, you can set up [SCIM](https://help.zscaler.com/zpa/about-scim) for identity management. Using SCIM allows you to quickly remove users from Private Access (ZPA) when you delete them in your user directory.
@@ -12863,8 +12498,8 @@ Zscaler only supports SCIM version 2.0.
 
 To enable SCIM:
 
-1. Go to **Administration**> **Private Access Authentication** > **IdP Configuration**.
-2. In the table, locate the IdP you want to modify and click the **Edit icon**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Private Access Authentication** > **IdP Configuration**.
+2. In the table, locate the IdP you want to edit, and click the **Edit icon**.
 3. In the **Edit IdP Configuration** window, select **Enabled** for **SCIM Sync**.
 4. Copy the **SCIM Service Provider Endpoint**. This is used when configuring SCIM in the IdP.
 5. Click **Generate New Token** to create a bearer token. The bearer token is a unique alphanumeric string that is used to authenticate SCIM requests. The token does not display again after saving. Copy the token to your clipboard before saving.
@@ -12892,13 +12527,13 @@ Users may encounter a connection error in the Zscaler Client Connector when enab
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/entering-and-exiting-business-continuity","lastmod":"2026-07-27T14:58Z","nid":"1507936"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/entering-and-exiting-business-continuity","lastmod":"2026-10-13T11:29Z","nid":"1507936"} -->
 ## Entering and Exiting Business Continuity
 
 - Source: https://help.zscaler.com/zpa/entering-and-exiting-business-continuity
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Entering and Exiting Business Continuity
-- Last modified: 2026-07-27T14:58Z
+- Last modified: 2026-10-13T11:29Z
 - Summary: Information on entering and exiting Business Continuity.
 
 You can enter and exit Business Continuity after the [prerequisites](https://help.zscaler.com/zpa/understanding-business-continuity) are met.
@@ -12950,6 +12585,89 @@ A Remote Procedure Call (RPC) is sent by the Private Service Edge to move the us
 - The duration specified by the Max Time to Exit Business Continuity Mode expires. To learn more, see [Configuring Business Continuity Settings](https://help.zscaler.com/zpa/configuring-business-continuity-settings#controlChannelRecovery). The timers for the duration specified in the Business Continuity settings are unique to each user connection.
 
 After receiving the RPC, Zscaler Client Connector checks the connectivity to the ZTE. If the ZTE is reachable, then Zscaler Client Connector ends the connection with the Private Service Edge and connects to the ZTE. If the ZTE is not reachable, Zscaler Client Connector continues to stay connected to the Private Service Edges and waits for the next RPC.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/entitlement-orchestration-private-access","lastmod":"2026-12-22T06:06Z","nid":"1547334"} -->
+## Entitlement Orchestration for Private Access
+
+- Source: https://help.zscaler.com/zpa/entitlement-orchestration-private-access
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Application Management > Application Segments > Entitlement Orchestration for Private Access
+- Last modified: 2026-12-22T06:06Z
+- Summary: How to configure Entitlement Orchestration to provide Just-in-Time, time-bound access to private applications.
+
+Entitlement Orchestration enables customer-managed workflows to provide Just-in-Time (JIT) access to private applications. The feature dynamically updates Private Access (ZPA) local user group memberships through APIs. You can configure Private Access policies in advance to reference these local user groups, incorporating device posture and other criteria.
+
+When a workflow adds a user to a mapped group, Private Access evaluates the updated membership and grants access. When the workflow removes the user, Private Access automatically revokes access without requiring manual policy modifications.
+
+This approach is ideal for managing on-demand access through temporary request processes rather than permanent entitlements. Use cases include:
+
+- **Contractor and Third-Party Onboarding**: Drive provisioning and deprovisioning automatically through ticketing or HR onboarding workflows.
+- **Emergency Break-Glass Access**: Quickly grant elevated permissions and revoke them immediately after resolving the emergency.
+- **Project-Based Access**: Enable access exclusively for the duration of a user's assignment to a specific activity or task.
+- **Application Access Workflows**: Automatically trigger group-addition and group-removal actions via APIs when an administrator approves or denies an application request.
+- **Time-of-Day (Scheduled) Access**: Restrict application access to specified business hours and automatically terminate sessions when those hours end. Use this feature to limit access to high-value or sensitive systems during operational periods, satisfy strict compliance mandates, and reduce off-hours exposure.
+
+## How Entitlement Orchestration Works
+
+Entitlement Orchestration uses a combination of Private Access [application segments](https://help.zscaler.com/zpa/about-applications), Authentication Service [local user groups](https://help.zscaler.com/authentication-service/about-user-groups), and Private Access [access policies](https://help.zscaler.com/zpa/about-access-policy). Configure application segments, user groups, and access policies in advance. User membership in a Authentication Service local user group is then used to dynamically grant or revoke access.
+
+[Image: Entitlement Orchestration for Private Access]
+
+The access flow is as follows:
+
+1. A user requests access to a private application through your organization's internal workflow or tool.
+2. The customer-managed entitlement workflow calls APIs to add the user to the local user group mapped to that application or application segment.
+3. Private Access evaluates the user's updated group membership against the preconfigured access policy.
+4. If the user meets all policy criteria (such as group membership and device posture conditions), Private Access grants access to the private application.
+5. When access expires or is revoked, the customer-managed workflow calls APIs to remove the user from the local user group.
+6. Private Access reevaluates the group membership and terminates access to the application.
+
+The application segment and access policy remain unchanged throughout the entitlement lifecycle.
+
+## Configuring Entitlement Orchestration
+
+To configure Entitlement Orchestration, complete the following steps:
+
+- Step 1: Create Application Segments
+- Step 2: Create Local User Groups
+- Step 3: Create Access Policies
+
+Identify the private applications that require JIT access, and create the necessary Private Access application segments using your organization's naming conventions (e.g., `JIT-Finance-Prod`, `JIT-DevOps-K8s`, and `JIT-Finance-SAP`).
+
+To learn more, see [Configuring Defined Application Segments⁠](https://help.zscaler.com/zpa/configuring-defined-application-segments).
+
+Create an Authentication Service local user group for each application segment that requires JIT access. Ensure that the local user group name matches the application segment name exactly (e.g., `JIT-Finance-Prod`, `JIT-DevOps-K8s`, and `JIT-Finance-SAP`).
+
+To learn more, see [About User Groups](https://help.zscaler.com/authentication-service/about-user-groups).
+
+Create a Private Access access policy for each application segment, and select the corresponding Authentication Service local user group as a policy criterion (e.g., `Policy-JIT-Finance-Prod`, `Policy-JIT-DevOps-K8s`, and `Policy-JIT-Finance-SAP`). You can optionally add posture, location, or risk score conditions to the policy.
+
+To learn more, see [Configuring Access Policies](https://help.zscaler.com/zpa/configuring-access-policies)⁠.
+
+## Controlling User Access
+
+After you configure the application segments, Authentication Service local user groups, and Private Access access policies, your organization's entitlement workflow controls user access by adding or removing users from the corresponding local user groups.
+
+### Granting Access
+
+When the access request is approved:
+
+1. The workflow calls the following API endpoint to add the user to the mapped Authentication Service local user group (such as `JIT-Finance-Prod`): `<ADD_USER_TO_GROUP_API_ENDPOINT>`
+2. Private Access automatically evaluates the user's updated group membership along with any additional policy criteria.
+3. If the user meets all policy requirements, Private Access grants access to the private application.
+
+### Revoking Access
+
+When access is revoked:
+
+1. The workflow calls the following API endpoint to remove the user from the Authentication Service local user group: `<REMOVE_USER_FROM_GROUP_API_ENDPOINT>`
+2. Private Access automatically reevaluates the access policy.
+3. Because the user no longer meets the group-based requirement, Private Access revokes the user's access to the private application.
+
+The application segment and access policy do not need to be modified when the user's entitlement changes.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -13089,34 +12807,35 @@ To learn more, see [Configuring Defined Application Segments](https://help.zscal
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/generating-zscaler-issued-enrollment-certificates","lastmod":"2026-09-17T07:53Z","nid":"1483486"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/generating-zscaler-issued-enrollment-certificates","lastmod":"2026-12-22T06:06Z","nid":"1483486"} -->
 ## Generating Zscaler-Issued Enrollment Certificates
 
 - Source: https://help.zscaler.com/zpa/generating-zscaler-issued-enrollment-certificates
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Certificate Management > Enrollment Certificates > Generating Zscaler-Issued Enrollment Certificates
-- Last modified: 2026-09-17T07:53Z
+- Last modified: 2026-12-22T06:06Z
 - Summary: How to generate Zscaler-issued certificates for App Connector and Zscaler Client Connector enrollment within the Zscaler Admin Console.
 
 A CA certificate is required for enrolling Zscaler Client Connector, enrolling [AppProtection-enabled application segments](https://help.zscaler.com/zpa/configuring-application-segments), and when [configuring an App Connector](https://help.zscaler.com/zpa/configuring-connectors), [configuring a Private Service Edge](https://help.zscaler.com/zpa/configuring-service-edges), [configuring Network Connectors](https://help.zscaler.com/zpa/configuring-network-connectors), and [configuring a Private Cloud Controller](https://help.zscaler.com/zpa/configuring-private-cloud-controllers) for enrollment. Enrollment certificates differ from web server certificates. Web server certificates provide access to web applications. To learn more, see [About Enrollment Certificates](https://help.zscaler.com/zpa/about-enrollment-ca-certificates).
 
-Zscaler recommends creating a certificate for Zscaler Client Connector, another certificate for App Connectors, a third for Private Service Edges, a fourth for Network Connectors, and a fifth for Private Cloud Controllers. If you have AppProtection enabled, you need to create an additional certificate.
+Zscaler recommends creating a separate certificate for Zscaler Client Connector, App Connectors, Private Service Edges, Private Cloud Controllers, Network Connectors, and AppProtection.
 
 To generate a Zscaler-issued enrollment certificate:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access**>**Private Infrastructure**>**Enrollment Certificates**.
 2. Click **Generate Certificate**. The **Generate Certificate** drawer opens.
-3. In the **Generate Certificate** drawer:
-  - **Name**: Enter a name for the certificate. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
-  - **Description**: (Optional) Enter a description.
-  - **Type**: Select one of the following options:
+3. In the **Generate Certificate** drawer: [Image: Generating a certificate using the drawer]
+  1. **Name**: Enter a name for the certificate. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
+  2. **Description**: (Optional) Enter a description.
+  3. **Type**: Select one of the following options:
     - **Root CA**: Select to use a root certificate authority.
-    - **Intermediate CA**: Select to use an intermediate certificate authority, then select a **Parent Certificate**, which can be a [preloaded certificate](https://help.zscaler.com/zpa/understanding-preloaded-enrollment-ca-certificates) or another Zscaler-issued certificate.
-  - **Client Certificate Type**: Select one of the following options: [Image: Generating a certificate using the drawer]
+    - **Intermediate CA**: Select to use an intermediate certificate authority, then select a parent certificate, which can be a [preloaded certificate](https://help.zscaler.com/zpa/understanding-preloaded-enrollment-ca-certificates) or another Zscaler-issued certificate.
+  4. **Client Certificate Type**: Select one of the following options:
     - **None**: Select to use this enrollment certificate to enroll App Connectors, Private Service Edges, or Private Cloud Controllers.
     - **Client Connector**: Select to use this enrollment certificate to enroll Zscaler Client Connector.
     - **Isolation Client**: Select to use this enrollment certificate to enroll Zero Trust Browser clients.
-    - **AppProtection CA**: Select to use this enrollment certificate to enroll AppProtection-enabled application segments. If there is an existing certificate, and you create a new AppProtection CA certificate, it replaces the previous AppProtection CA certificate.
+    - **Auto AppProtection CA**: Select to use this enrollment certificate to enroll AppProtection-enabled application segments. If there is an existing certificate, and you create a new AppProtection CA certificate, it replaces the previous AppProtection CA certificate.
+  5. **Store in HSM**: Select **True** to store both the public and private keys for the generated certificate in a hardware security module (HSM) for additional protection.
 4. Click **Generate**.
 <!-- /ZS-ARTICLE -->
 
@@ -13165,22 +12884,22 @@ To learn more, see [Migrating to a New IdP Configuration](https://help.zscaler.c
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/importing-saml-attributes","lastmod":"2026-09-18T13:15Z","nid":"1483826"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/importing-saml-attributes","lastmod":"2026-12-14T20:06Z","nid":"1483826"} -->
 ## Importing SAML Attributes
 
 - Source: https://help.zscaler.com/zpa/importing-saml-attributes
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > SAML Attributes > Importing SAML Attributes
-- Last modified: 2026-09-18T13:15Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to import SAML attributes from an identity provider (IdP) configuration within the Zscaler Admin Console.
 
 Within the Zscaler Admin Console, you can have up to 100 SAML attributes. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
 
 To import SAML attributes:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Private Access Authentication**>**SAML Attributes**.
-2. In the **IdP Configuration** page, expand the configuration for the identity provider (IdP) you want to import SAML attributes from.
-3. Click **Import**. [Image: Expanded IdP Configuration and Import SAML Attributes button]
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Private Access Authentication**>**IdP Configuration**.
+2. On the **IdP Configuration** page, click the name of the configuration for the identity provider (IdP) you want to import SAML attributes from. The **IdP Configuration Details** drawer opens.
+3. In the **IdP Configuration Detalis** drawer, click **Import**. [Image: The IdP Configuration Details drawer and Import SAML Attributes button]
 4. You are redirected to your IdP's login page. Log in with your credentials. After login, the **Import SAML Attributes** page is displayed.
 5. The **Import SAML Attributes** page only displays new attributes that can be imported, as well as the SAML JSON from the IdP. Customize the entries in the **Name**column as necessary. These names are only for your reference and don't need to be identical to the corresponding entry in the **SAML Attribute Name**column. [Image: Import SAML Attributes Page in Zscaler Admin Console]
 6. Click**Save**. After saving, you can always return to the [SAML Attributes](https://help.zscaler.com/zpa/about-saml-attributes) page and edit or delete attributes as necessary.
@@ -13190,57 +12909,13 @@ To learn more about using SAML attributes for defining policies, see [About Poli
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/installing-upgrading-agent-manager","lastmod":"2026-09-28T21:06Z","nid":"1531951"} -->
-## Installing & Upgrading the Agent Manager
-
-- Source: https://help.zscaler.com/zpa/installing-upgrading-agent-manager
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Agent Management > Agents > Installing & Upgrading the Agent Manager
-- Last modified: 2026-09-28T21:06Z
-- Summary: How to install the Zscaler Microsegmentation agent manager.
-
-The agent manager installs the Zscaler Microsegmentation agent service onto your device. It performs initial installation of the agent as well as agent upgrades.
-
-## Prerequisites
-
-Before you install the agent manager, create a [signing certificate](https://help.zscaler.com/zpa/creating-certificate-signing-requests-enrollment-ca-certificates) to be used for Microsegmentation agents. To learn more, contact your Microsegmentation admin.
-
-Microsegmentation agents and Zscaler Client Connector are not compatible and should not be installed on the same host.
-
-## Installing the Agent Manager
-
-To install the agent manager:
-
-1. Create a new [agent group](https://help.zscaler.com/zpa/configuring-agent-groups) to download the agent manager installer to your device. You can also download it directly from the Agent Groups page. To learn more, see [Configuring Agent Groups](https://help.zscaler.com/zpa/configuring-agent-groups).
-2. After the agent manager is installed, the manager automatically downloads and installs the agent version selected in the Agent Group’s Version Profile. After the agent is downloaded and installed onto your device, the agent initiates a connection to the Zscaler Zero Trust Exchange (ZTE), and the setup is complete.
-
-If the service fails to start or the agent fails to register with the ZTE, it is likely that a firewall or security appliance is interfering with the agent’s outbound mTLS connection. Ensure that this outbound connectivity to Port 443 is permitted, and that this connectivity is not subjected to DPI or similar security measures.
-
-## Upgrading the Agent
-
-To configure automatic upgrades to the agent:
-
-1. Edit an existing Agent Group. To learn more, see [Editing Agent Groups](https://help.zscaler.com/zpa/editing-agent-groups).
-2. In the selected Agent Group, expand **Agent software updates**.
-3. For **Version Profile**, select the preferred option:
-  - **Latest**: The most recent release.
-  - **Default**: One or two versions older than the Latest release.
-4. Enable **Auto Update**.
-5. Complete the remaining steps for [editing the agent group](https://help.zscaler.com/zpa/editing-agent-groups).
-6. Click **Save**.
-
-The agent manager downloads and installs the specified agent version to your device.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/locating-browser-access-error-codes","lastmod":"2026-10-02T21:06Z","nid":"1484186"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/locating-browser-access-error-codes","lastmod":"2026-11-25T20:06Z","nid":"1484186"} -->
 ## Locating Browser Access Error Codes
 
 - Source: https://help.zscaler.com/zpa/locating-browser-access-error-codes
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Locating Browser Access Error Codes
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: Information about Browser Access-enabled web application end user notifications (EUNs) and error codes that are displayed for Private Access.
 
 If you encounter an issue when attempting to access a Browser Access-enabled application, the end user notification (EUN) includes the error code. For example:
@@ -13254,41 +12929,13 @@ To learn more about Private Access error and policy block codes, including possi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/managing-agent-groups","lastmod":"2026-10-02T21:06Z","nid":"1540845"} -->
-## Managing Agent Groups
-
-- Source: https://help.zscaler.com/zpa/managing-agent-groups
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Agent Management > Agent Groups > Managing Agent Groups
-- Last modified: 2026-10-02T21:06Z
-- Summary: How to manage agent groups for Microsegmentation in the Zscaler Admin Console.
-
-[Agent groups](https://help.zscaler.com/zpa/about-agent-groups) are agents that are manually organized together based on upgrade plan and location. You can make bulk updates to a set of agents by managing a single agent group.
-
-To manage an agent group:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Microsegmentation** >**Agent Groups**.
-2. Select an agent group from the list. See image. The selected agent group page appears.
-3. Click the **Manage Agent Group**drop-down menu. From the **Manage Agent Group**drop-down menu, you can: See image.
-  - Select **Edit** to change the details of the agent group. To learn more, see [Editing Agent Groups](https://help.zscaler.com/zpa/editing-agent-groups).
-  - Select **Upgrade Now** to manually upgrade the agent version for the entire group. You can change the update sequence (Serial or Parallel) and strategy (Halt next agent upgrade or Skip to next agent) when initiating an immediate upgrade. After the agents are upgraded, the upgrade schedule continues as configured. To learn more, see [Installing & Upgrading the Agent Manager](https://help.zscaler.com/zpa/installing-upgrading-agent-manager). This option is available for VM agent groups, not Kubernetes Cluster agent groups.
-  - Select **Reset Upgrade Status** to refresh the results of the current upgrade status for the agent group. This option is available for VM agent groups, not Kubernetes Cluster agent groups.
-  - Click **Delete** to remove the agent group. To learn more, see [Deleting Agent Groups](https://help.zscaler.com/zpa/deleting-agent-groups).
-
-[Image: A list of agent groups]
-
-[Image: Manage Agent Group options]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/managing-chrome-posture-profiles","lastmod":"2026-10-02T21:06Z","nid":"1529369"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/managing-chrome-posture-profiles","lastmod":"2026-11-25T20:06Z","nid":"1529369"} -->
 ## Managing Chrome Posture Profiles
 
 - Source: https://help.zscaler.com/zpa/managing-chrome-posture-profiles
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Managing Chrome Posture Profiles
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: How to edit or delete your Chrome posture profiles.
 
 Zscaler recommends reviewing your Chrome posture profiles periodically to ensure security evaluation is required for your devices using the Chrome Enterprise browser.
@@ -13317,13 +12964,13 @@ To delete a Chrome posture profile:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/managing-deployed-software-components","lastmod":"2026-09-24T15:33Z","nid":"1540995"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/managing-deployed-software-components","lastmod":"2026-12-22T09:43Z","nid":"1540995"} -->
 ## Managing Deployed Software Components
 
 - Source: https://help.zscaler.com/zpa/managing-deployed-software-components
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Deployment & Management > Managing Deployed Software Components
-- Last modified: 2026-09-24T15:33Z
+- Last modified: 2026-12-22T09:43Z
 - Summary: How to manage App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors after deployment, including checking status and sizing as well as updating system software and software packages.
 
 After you deploy a software component and complete the proper networking configurations, perform the following procedures to verify that the software component is running and healthy. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
@@ -13749,34 +13396,34 @@ $ sudo systemctl restart np-connector
 - Network Connector
 
 1. Download one of the following RPM packages:
-  - RPM package for Red Hat Enterprise Linux 8-based deployments ([zpa-connector.rpm](https://yum.private.zscaler.com/yum/el8/zpa-connector-26.57.3-1.el8.x86_64.rpm))
-  - RPM package for Red Hat Enterprise Linux 9-based deployments ([zpa-connector.rpm](https://yum.private.zscaler.com/yum/el9/zpa-connector-26.57.3-1.el9.x86_64.rpm))
+  - RPM package for Red Hat Enterprise Linux 8-based deployments ([zpa-connector.rpm](https://yum.private.zscaler.com/yum/el8/zpa-connector-26.59.1-1.el8.x86_64.rpm))
+  - RPM package for Red Hat Enterprise Linux 9-based deployments ([zpa-connector.rpm](https://yum.private.zscaler.com/yum/el9/zpa-connector-26.59.1-1.el9.x86_64.rpm))
 2. Use the `scp` command to copy the RPM package to the App Connector, for example: $ scp <RPM Version>
 3. Log in to the App Connector console using your admin credentials.
 4. Update the App Connector software package using the following command:
 
 ```
-$ sudo rpm -Uvh zpa-connector-26.57.3-1.el9.x86_64.rpm
+$ sudo rpm -Uvh zpa-connector-26.59.1-1.el9.x86_64.rpm
 ```
 
 1. Make sure that the update completes successfully, for example:
 
 ```
-$ sudo rpm -Uvh zpa-connector-26.57.3-1.el9.x86_64.rpm
+$ sudo rpm -Uvh zpa-connector-26.59.1-1.el9.x86_64.rpm
 [sudo] password for admin:
 Preparing... ################################# [100%]
 Updating / installing...
-1:zpa-connector-26.57.3-1.el9 ################################# [ 50%]
+1:zpa-connector-26.59.1-1.el9 ################################# [ 50%]
 Warning: zpa-connector.service changed on disk. Run 'systemctl daemon-reload' to reload units.
 Cleaning up / removing...
-2:zpa-connector-26.57.3-1.el9 ################################# [100%]
+2:zpa-connector-26.5.5-1.el9 ################################# [100%]
 ```
 
 1. Restart the App Connector using the following command: $ sudo systemctl restart zpa-connector
 
 1. Download one of the RPM packages:
-  - RPM package for Red Hat Enterprise Linux 8-based deployments: ([zpa-service-edge.rpm](https://yum.private.zscaler.com/yum/el8/zpa-service-edge-26.57.3-1.el8.x86_64.rpm))
-  - RPM package for Red Hat Enterprise Linux 9-based deployments: ([zpa-service-edge.rpm](https://yum.private.zscaler.com/yum/el9/zpa-service-edge-26.57.3-1.el9.x86_64.rpm))
+  - RPM package for Red Hat Enterprise Linux 8-based deployments: ([zpa-service-edge.rpm](https://yum.private.zscaler.com/yum/el8/zpa-service-edge-26.59.1-1.el8.x86_64.rpm))
+  - RPM package for Red Hat Enterprise Linux 9-based deployments: ([zpa-service-edge.rpm](https://yum.private.zscaler.com/yum/el9/zpa-service-edge-26.59.1-1.el9.x86_64.rpm))
 2. Use the `scp` command to copy the RPM package to the Private Service Edge as shown in this example:
 
 ```
@@ -13789,20 +13436,20 @@ RPM Version
 2. Update the Private Service Edge software package using the following command:
 
 ```
-$ sudo rpm -Uvh zpa-service-edge-26.57.3-1.el9.x86_64.rpm
+$ sudo rpm -Uvh zpa-service-edge-26.59.1-1.el9.x86_64.rpm
 ```
 
 1. Make sure that the update completes successfully as shown in this example:
 
 ```
-$ sudo rpm -Uvh zpa-service-edge-26.57.3-1.el9.x86_64.rpm
+$ sudo rpm -Uvh zpa-service-edge-26.59.1-1.el9.x86_64.rpm
 [sudo] password for admin:
 Preparing... ################################# [100%]
 Updating / installing...
-1:zpa-service-edge-26.57.3-1.el9 ################################# [ 50%]
+1:zpa-service-edge-26.59.1-1.el9 ################################# [ 50%]
 Warning: zpa-service-edge.service changed on disk. Run 'systemctl daemon-reload' to reload units.
 Cleaning up / removing...
-2:zpa-service-edge-26.57.3-1.el9 ################################# [100%]
+2:zpa-service-edge-26.59.1-1.el9 ################################# [100%]
 ```
 
 1. Restart the Private Service Edge using the command:
@@ -13812,7 +13459,7 @@ $ sudo systemctl restart zpa-service-edge
 ```
 
 1. Download the following files on a server with access for Red Hat Enterprise Linux 9-based deployments:
-  - RPM package ([zpa-pcc.rpm](https://yum.private.zscaler.com/yum/el9/zpa-pcc-26.57.3-1.el9.x86_64.rpm))
+  - RPM package ([zpa-pcc.rpm](https://yum.private.zscaler.com/yum/el9/zpa-pcc-26.59.1-1.el9.x86_64.rpm))
   - GPG public key ([https://yum.private.zscaler.com/yum/el9/gpg](https://yum.private.zscaler.com/yum/el9/gpg))
 2. Use the `scp` command to copy the RPM package to the remote Private Cloud Controller's target directory, for example:
 
@@ -13825,13 +13472,13 @@ $ scp gpg admin@<server>:/home/admin
 2. Update the Private Cloud Controller software package using the following command:
 
 ```
-$ sudo yum upgrade zpa-pcc-26.57.3-1.el9.x86_64.rpm
+$ sudo yum upgrade zpa-pcc-26.59.1-1.el9.x86_64.rpm
 ```
 
 1. Make sure that the update completes successfully as shown in this example:
 
 ```
-: [root@test-abc.lab.test /tmp]# yum upgrade zpa-pcc-26.57.3-1.el9.x86_64.rpm -y
+: [root@test-abc.lab.test /tmp]# yum upgrade zpa-pcc-26.59.1-1.el9.x86_64.rpm -y
 
 Last metadata expiration check: 0:01:13 ago on Tue Sep  9 17:20:46 2025.
 
@@ -13845,7 +13492,7 @@ Package                              Architecture                        Version
 
 Upgrading:
 
-zpa-pcc                                 x86_64                           26.57.3-1.el9                                                       @commandline                             3.4 M
+zpa-pcc                                 x86_64                           26.59.1-1.el9                                                       @commandline                             3.4 M
 
  
 Transaction Summary
@@ -13872,29 +13519,29 @@ Running transaction
 
   Preparing        :                                                                                                  1/1
 
-  Running scriptlet: zpa-pcc-26.57.3-1.el9.x86_64                                                                     1/2
+  Running scriptlet: zpa-pcc-26.59.1-1.el9.x86_64                                                                     1/2
 
-  Upgrading        : zpa-pcc-26.57.3-1.el9.x86_64                                                                     1/2
+  Upgrading        : zpa-pcc-26.59.1-1.el9.x86_64                                                                     1/2
 
-  Running scriptlet: zpa-pcc-26.57.3-1.el9.x86_64                                                                     1/2
+  Running scriptlet: zpa-pcc-26.59.1-1.el9.x86_64                                                                     1/2
 
 Warning: The unit file, source configuration file or drop-ins of zpa-pcc.service changed on disk. Run 'systemctl daemon-reload' to reload units.
 
  
 
-  Running scriptlet: zpa-pcc-26.57.3-1.el9.x86_64                                                                     2/2
+  Running scriptlet: zpa-pcc-26.59.1-1.el9.x86_64                                                                     2/2
 
-  Cleanup          : zpa-pcc-26.57.3-1.el9.x86_64                                                                     2/2
+  Cleanup          : zpa-pcc-26.59.1-1.el9.x86_64                                                                     2/2
 
-  Running scriptlet: zpa-pcc-26.57.3-1.el9.x86_64                                                                     2/2
+  Running scriptlet: zpa-pcc-26.59.1-1.el9.x86_64                                                                     2/2
 
-  Verifying        : zpa-pcc-26.57.3-1.el9.x86_64                                                                     1/2
+  Verifying        : zpa-pcc-26.59.1-1.el9.x86_64                                                                     1/2
 
-  Verifying        : zpa-pcc-26.57.3-1.el9.x86_64                                                                     2/2
+  Verifying        : zpa-pcc-26.59.1-1.el9.x86_64                                                                     2/2
 
 Upgraded:
 
-  zpa-pcc-26.57.3-1.el9.x86_64                                                                                                                                       
+  zpa-pcc-26.59.1-1.el9.x86_64                                                                                                                                       
 
 Complete!
 ```
@@ -13903,12 +13550,12 @@ Complete!
 2. Restart the Private Cloud Controller using the following command: `$ sudo systemctl restart zpa-pcc`
 
 1. Download the following files on a server with access for Red Hat Enterprise Linux 9-based deployments:
-  - RPM package ([zpa-np-connector.rpm](https://yum.private.zscaler.com/yum/el9/np-connector-26.57.3-1.el9.x86_64.rpm))
+  - RPM package ([zpa-np-connector.rpm](https://yum.private.zscaler.com/yum/el9/np-connector-26.59.1-1.el9.x86_64.rpm))
   - GPG public key ([https://yum.private.zscaler.com/yum/el9/gpg](https://yum.private.zscaler.com/yum/el9/gpg))
 2. Use the `scp` command to copy the RPM package to the remote Network Connector's target directory, for example: `$ scp zpa-np.rpm admin@<server>:/home/admin $ scp gpg admin@<server>:/home/admin`
 3. Log in to the Network Connector console using your admin credentials.
-4. Update the Network Connector software package using the following command: `$ sudo yum upgrade zpa-np-26.57.3-1.el9.x86_64.rpm`
-5. Make sure that the update completes successfully as shown in this example: `$ sudo rpm -Uvh np-connector-26.57.3-1.el9.x86_64.rpm [sudo] password for admin: Preparing... ################################# [100%] Updating / installing... 1:np-connector-26.57.3-1.el9 ################################# [ 50%] Warning: np-connector.service changed on disk. Run 'systemctl daemon-reload' to reload units. Cleaning up / removing... 2:np-connector-26.57.3-1.el9 ################################# [100%]`
+4. Update the Network Connector software package using the following command: `$ sudo yum upgrade zpa-np-26.59.1-1.el9.x86_64.rpm`
+5. Make sure that the update completes successfully as shown in this example: `$ sudo rpm -Uvh np-connector-26.59.1-1.el9.x86_64.rpm [sudo] password for admin: Preparing... ################################# [100%] Updating / installing... 1:np-connector-26.59.1-1.el9 ################################# [ 50%] Warning: np-connector.service changed on disk. Run 'systemctl daemon-reload' to reload units. Cleaning up / removing... 2:np-connector-26.59.1-1.el9 ################################# [100%]`
 6. Restart the Network Connector using the command: `$ sudo systemctl restart np-connector`
 
 You must re-enroll the software component to replace its provisioning key, or if it is moved to new hardware. For both cases, you must use a new key with the virtual machine (VM) image you originally deployed. Review the following steps based on your software component:
@@ -14368,13 +14015,13 @@ The following table provides the date, time, and version formats for the snapsho
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/managing-service-provider-certificate-rotation","lastmod":"2026-07-08T08:16Z","nid":"1484891"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/managing-service-provider-certificate-rotation","lastmod":"2026-12-04T20:06Z","nid":"1484891"} -->
 ## Managing a Service Provider Certificate Rotation
 
 - Source: https://help.zscaler.com/zpa/managing-service-provider-certificate-rotation
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > IdP Configuration > Managing a Service Provider Certificate Rotation
-- Last modified: 2026-07-08T08:16Z
+- Last modified: 2026-12-04T20:06Z
 - Summary: Service Provider certificate rotation information for configured identity providers (IdPs) for Zscaler Private Access (ZPA).
 
 When Private Access (ZPA) retires its single sign-on (SSO) certificate, you need to rotate the service provider certificate used by your identity provider (IdP) to ensure admins and end users maintain successful access to applications.
@@ -14389,24 +14036,21 @@ Use one of the following options to rotate a certificate:
 - Manually update the certificate using a metadata URL
 - Manually update the certificate using metadata and certificate files
 
-1. In the Zscaler Admin Console, go to **Administration**>**Identity**>**Private Access**>**IdP Configuration**.
-2. Locate the IdP configuration you want to modify within the table, and click the **Edit** icon.
-3. In the**Edit IdP Configuration** window, select a different service provider certificate for **User SP Certificate Rotation** or **Admin SP Certificate Rotation**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Private Access Authentication**>**IdP Configuration**.
+2. Locate the IdP configuration you want to edit within the table, and click the **Edit** icon.
+3. On theedit page, select a different service provider certificate for **User SP Certificate Rotation** or **Admin SP Certificate Rotation**.
 4. Click **Save**. The IdP automatically updates to use the new service provider certificate.
 
-1. In the Zscaler Admin Console, go to **Administration**>**Identity**>**Private Access**>**IdP Configuration**.
-2. Locate the IdP configuration you want to modify within the table, and click the **Edit** icon.
-3. In the**Edit IdP Configuration** window, select a different service provider certificate for **User SP Certificate Rotation** or **Admin SP Certificate Rotation**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Private Access Authentication**>**IdP Configuration**.
+2. Locate the IdP configuration you want to edit within the table, and click the **Edit** icon.
+3. On theedit page, select a different service provider certificate for **User SP Certificate Rotation** or **Admin SP Certificate Rotation**.
 4. Click **Save**.
-5. Locate the IdP you updated within the table, and expand the row to view the IdP details.
-6. Find the **Service Provider URL**, and click the **Copy** icon to copy the URL to your clipboard.
-
-[Image: Copy icon for Service Provider URL for an identity provider on the IdP Configuration page in the Zscaler Admin Console]
-
-1. Go to your IdP and complete the following based on the IdP:
+5. Locate the IdP you updated within the table, and click the name. The **IdP Configuration Details**drawer opens.
+6. In the **IdP Configuration** **Details**drawer, find the **Service Provider URL**, and click the **Copy** icon to copy the URL to your clipboard. [Image: Copy icon for Service Provider URL for an identity provider on the IdP Configuration page in the Zscaler Admin Console]
+7. Go to your IdP and complete the following based on the IdP:
   - Microsoft Active Directory Federation Services (ADFS) 2.0 and 3.0
   - Other IdPs
-2. Test your logins to ensure SSO is working correctly.
+8. Test your logins to ensure SSO is working correctly.
 
 1. Log in to your ADFS server.
 2. On the Windows server, go to **Administrative Tools** > **ADFS Management** to launch the ADFS management application.
@@ -14424,19 +14068,16 @@ In certain scenarios, AD FS caches the expired certificate. Zscaler recommends d
 4. Enter the URL you copied in step 6.
 5. Save your changes.
 
-1. In the Zscaler Admin Console, go to **Administration**>**Identity**>**Private Access**>**IdP Configuration**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Private Access Authentication**>**IdP Configuration**.
 2. Locate the IdP configuration you want to modify within the table, and click the **Edit** icon.
-3. In the**Edit IdP Configuration** window, select a different service provider certificate for **User SP Certificate Rotation** or **Admin SP Certificate Rotation**.
+3. On theedit page, select a different service provider certificate for **User SP Certificate Rotation** or **Admin SP Certificate Rotation**.
 4. Click **Save**.
-5. Locate the IdP you updated within the table, and expand the row to view the IdP details.
-6. Find **Service Provider Certificate**, and click **Download Certificate** to download the certificate file for this IdP.
-
-[Image: Download Certificate button for Service Provider Certificate in the IdP Configuration page of the Zscaler Admin Console]
-
-1. Go to your IdP and complete the following based on the IdP:
+5. Locate the IdP you updated within the table, and click the name. The **IdP Configuration Details**drawer opens.
+6. In the **IdP Configuration Details**drawer, find **Service Provider Certificate**, and click **Download Certificate** to download the certificate file for this IdP. [Image: Download Certificate]
+7. Go to your IdP and complete the following based on the IdP:
   - Microsoft Active Directory Federation Services (ADFS) 2.0 and 3.0
   - Other IdPs
-2. Test your logins to ensure SSO is working correctly.
+8. Test your logins to ensure SSO is working correctly.
 
 1. Log in to your ADFS server.
 2. On the Windows server, go to **Administrative Tools** > **ADFS Management** to launch the ADFS management application.
@@ -14456,25 +14097,29 @@ In certain scenarios, AD FS caches the expired certificate. Zscaler recommends d
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/managing-zpa-use-china","lastmod":"2026-09-02T21:06Z","nid":"1516656"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/managing-zpa-use-china","lastmod":"2026-12-16T11:22Z","nid":"1516656"} -->
 ## Managing Private Access Use in China
 
 - Source: https://help.zscaler.com/zpa/managing-zpa-use-china
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Managing & Troubleshooting > Managing Private Access Use in China
-- Last modified: 2026-09-02T21:06Z
+- Last modified: 2026-12-16T11:22Z
 - Summary: Information on how to manage Private Access (ZPA) in some use cases for China.
 
 Zscaler's China Premium Service for Private Access (ZPA) feature provides a way for users residing in mainland China to access private applications both inside and outside of mainland China. If you are looking for China Premium Internet Access for Internet & SaaS, see [Managing Internet & SaaS Use in China](https://help.zscaler.com/zia/managing-zia-use-china).
 
 The China Premium service for Private Access uses a Private Service Edge for Private Access (ZPA) hosted at a partner site within China. The Private Service Edge uses a premium Chinese internet service provider (ISP) with access to both the domestic private applications in China and premium access to international private applications. This service allows you to break and inspect traffic in China, and use the partner premium fabric for any destination (domestic or international).
 
-The key benefits of using Zscaler’s China Premium Service for Private Access are:
+You can view the bandwidth utilization for premium services on Health360. To learn more, see [Viewing Service Health for China Connectivity](https://help.zscaler.com/unified/viewing-service-health-china-connectivity).
+
+## Key Benefits
+
+The key benefits of using Zscaler's China Premium Service for Private Access are:
 
 - Providing consistent access and improved latency speeds with premium connectivity.
-- Reliable access with multiple ISPs resulting in improved peering among ISPs in premium data centers (i.e., Beijing and Shanghai).
-- Multi-region dual premium data centers where traffic goes based on the user's proximity to the data centers.
-- Data redundancy in the event that a premium data center is unreachable.
+- Reliable access with multiple ISPs resulting in improved peering among ISPs in premium service locations (i.e., Beijing and Shanghai).
+- Multi-region dual premium service locations where traffic goes based on the user's proximity to the service locations.
+- Data redundancy in the event that a premium service location is unreachable.
 - Overcoming the limitations of the Great Firewall of China.
 - Users in China have premium connectivity to private applications both inside and outside of China.
 
@@ -14494,28 +14139,28 @@ To ensure you are prepared to use the China Premium service for Private Access:
 3. Refer to the [Zscaler Private Access Firewall Allowlist](https://config.zscaler.com/private.zscaler.com/zpa) to ensure you are using the correct IP address protocols, ports, domains, and IP addresses. This list allows you to firewall outbound traffic. Contact Zscaler Support if you need help.
 4. This feature is only available with a license. Contact your account manager for more information. The license allows Private Access users from China to be connected to Private Service Edge with the Premium Circuit.
 
-A user in China makes a connection with a Private Service Edge within China with a premium circuit in China. The user doesn’t connect to the public data center. The user connects to the closest Private Service Edge, based on the user’s location (either the Beijing or Shanghai Premium data centers), creating a Zscaler Tunnel (Z-Tunnel) which forms the Microtunnel (M-Tunnel). The App Connector outside of China connects through this premium circuit back to the Private Service Edge, creating a Z-Tunnel which forms the M-Tunnel. The Great Firewall of China doesn’t block it as it is a private application. After the Z-Tunnel is formed, the connection is established and the user can then access the private applications outside of China.
+A user in China makes a connection with a Private Service Edge within China with a premium circuit in China. The user doesn't connect to the public service location. The user connects to the closest Private Service Edge, based on the user's location (either the Beijing or Shanghai Premium service locations), creating a Zscaler Tunnel (Z-Tunnel) which forms the Microtunnel (M-Tunnel). The App Connector outside of China connects through this premium circuit back to the Private Service Edge, creating a Z-Tunnel which forms the M-Tunnel. The Great Firewall of China doesn't block it as it is a private application. After the Z-Tunnel is formed, the connection is established and the user can then access the private applications outside of China.
 
 Zscaler is the single point of contact for Private Access China Premium services.
 
-[Image: Accessing private applications outside of China using the premium service for ZPA]
+[Image: Accessing private applications outside of China using the premium service for Private Access]
 
-A user in China makes a connection with a Private Service Edge within China with a premium circuit in China. The user doesn’t connect to the public data center. The user connects to the closest Private Service Edge, based on the user’s location (either in Beijing or Shanghai Premium data centers), creating a Z-Tunnel which forms the M-Tunnel. The App Connector in China then connects to the Private Service Edge in China, creating a Z-Tunnel which forms the M-Tunnel. The user then connects to private applications within China. The Great Firewall of China doesn’t apply in this use case, as the traffic is inside China and never crosses the China borders.
+A user in China makes a connection with a Private Service Edge within China with a premium circuit in China. The user doesn't connect to the public service location. The user connects to the closest Private Service Edge, based on the user's location (either in Beijing or Shanghai Premium service locations), creating a Z-Tunnel which forms the M-Tunnel. The App Connector in China then connects to the Private Service Edge in China, creating a Z-Tunnel which forms the M-Tunnel. The user then connects to private applications within China. The Great Firewall of China doesn't apply in this use case, as the traffic is inside China and never crosses the China borders.
 
 Zscaler is the single point of contact for Private Access China Premium services.
 
-[Image: Accessing private applications inside of China using the premium service for ZPA]
+[Image: Accessing private applications inside of China using the premium service for Private Access]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/manually-adding-saml-attributes","lastmod":"2026-09-18T13:17Z","nid":"1483646"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/manually-adding-saml-attributes","lastmod":"2026-12-14T20:06Z","nid":"1483646"} -->
 ## Manually Adding SAML Attributes
 
 - Source: https://help.zscaler.com/zpa/manually-adding-saml-attributes
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > SAML Attributes > Manually Adding SAML Attributes
-- Last modified: 2026-09-18T13:17Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to manually add SAML attributes from your identity provider (IdP) to the Zscaler Admin Console.
 
 This article describes how to manually add a SAML attribute. You can have up to 100 attributes in total. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications).
@@ -14525,16 +14170,13 @@ To manually add a SAML attribute:
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Private Access Authentication** > **SAML Attributes**.
 2. Click **Add**.
 
-The **Add SAML Attribute** window appears.
+The **Add SAML Attribute** drawer opens.
 
-1. In the **Add SAML Attribute**window:
+1. In the **Add SAML Attribute**drawer: [Image: Add SAML Attribute drawer in Zscaler Admin Console]
   - **Name**:Enter a name for the SAML attribute. This name is only for your reference and doesn't need to be identical to the corresponding entry in **SAML Attribute**. The name cannot contain special characters, with the exception of periods (.), hyphens (-), and underscores ( _ ).
   - **SAML Attribute**:Enter the corresponding SAML attribute name (for example, Group or Email Address). To find all of the available SAML attribute names, refer to the SAML JSON for your identity provider (IdP).
   - **IdP Configuration**: Choose an [IdP configuration](https://help.zscaler.com/zpa/about-idp-configuration) from the drop-down menu.
-
-[Image: Add SAML Attribute Window in Zscaler Admin Console]
-
-1. Click **Save**.
+2. Click **Save**.
 
 After saving, you can always return to the [SAML Attributes](https://help.zscaler.com/zpa/about-saml-attributes) page and edit or delete attributes as necessary.
 
@@ -14543,13 +14185,13 @@ To learn more about using SAML attributes for defining policies, see [About Poli
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/manually-updating-software-components","lastmod":"2026-09-29T08:37Z","nid":"1541045"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/manually-updating-software-components","lastmod":"2026-12-22T09:42Z","nid":"1541045"} -->
 ## Manually Updating Software Components
 
 - Source: https://help.zscaler.com/zpa/manually-updating-software-components
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Updates > Manually Updating Software Components
-- Last modified: 2026-09-29T08:37Z
+- Last modified: 2026-12-22T09:42Z
 - Summary: How to manually update software in the Zscaler Admin Console.
 
 When an update is scheduled for a software component, you can't [change the periodic software update time](https://help.zscaler.com/zpa/how-do-i-schedule-periodic-software-update-connector-group) for that particular component. However, you can update the software component manually. Software components refer to App Connectors, Private Service Edges for Private Access (ZPA), Private Cloud Controllers, and Network Connectors.
@@ -14572,13 +14214,13 @@ To manually update software:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/merging-ai-powered-recommendations","lastmod":"2026-09-15T11:17Z","nid":"1485166"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/merging-ai-powered-recommendations","lastmod":"2026-11-08T06:06Z","nid":"1485166"} -->
 ## Merging AI-Powered Recommendations
 
 - Source: https://help.zscaler.com/zpa/merging-ai-powered-recommendations
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Application Segments > Merging AI-Powered Recommendations
-- Last modified: 2026-09-15T11:17Z
+- Last modified: 2026-11-08T06:06Z
 - Summary: How to merge an AI-powered recommendation with an existing defined application segment.
 
 AI-powered recommendations for application segments can become defined application segments. You can [add an AI-powered recommendation](https://help.zscaler.com/zpa/configuring-recommended-application-segments), which moves it to the [Defined Application Segments](https://help.zscaler.com/zpa/about-applications) page as a new defined application segment. You can also merge an AI-powered recommendation with an existing defined application segment. This option allows you to combine application segments that have the same grouping reasons.
@@ -15493,16 +15135,16 @@ To learn more, see [About the Private Service Edge Dashboard](https://help.zscal
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/moving-resources-microtenant","lastmod":"2026-09-17T14:27Z","nid":"1485741"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/moving-resources-microtenant","lastmod":"2026-12-14T20:06Z","nid":"1485741"} -->
 ## Moving Resources from a Microtenant
 
 - Source: https://help.zscaler.com/zpa/moving-resources-microtenant
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Delegated Tenant Administration > Moving Resources from a Microtenant
-- Last modified: 2026-09-17T14:27Z
-- Summary: Information about moving ZPA resources from one Microtenant to another Microtenant in the Zscaler Admin Console.
+- Last modified: 2026-12-14T20:06Z
+- Summary: Information about moving Private Access resources from one Microtenant to another Microtenant in the Zscaler Admin Console.
 
-Resources can be moved from one Microtenant to another. The following resources can be moved:
+Resources can be moved from one [Microtenant](https://help.zscaler.com/zpa/about-microtenants) to another. The following resources can be moved:
 
 - Defined application segments
 - Privileged credentials
@@ -15514,738 +15156,45 @@ Prior to moving a defined application segment to another Microtenant, the follow
 
 To move a defined application segment:
 
-1. Go to **Private Access** > **Private Applications** > **Application Segments**.
-2. In the table, locate the application segment you want to move and click the **Move** icon. The **Move to Microtenant** window appears.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **Private Applications** > **Application Segments**.
+2. Locate the application segment you want to move, and click the **Move** icon ([Image: Clicking the Move icon]).
 
 The **Move**icon is only visible if there are one or more Microtenants available.
 
-1. In the **Move to Microtenant** window: [Image: The Move to Microtenant window on the Defined Application Segment page within the Zscaler Admin Console]
+The **Move to Microtenant** window appears.
+
+1. In the **Move to Microtenant** window: See image.
   1. Review the application segment name to confirm it is the one you want to move.
-  2. Select the [Microtenants](https://help.zscaler.com/zpa/about-microtenants) from the **Microtenant** drop-down menu that the application segment will be moved to. After you select the Microtenants, the **Segment Group** and **Server Group** drop-down menus appear. If you are using a Microtenant, the only **Microtenant** option to move your application segment to is **Default**.
-  3. Select the **Segment Group** from the drop-down menu that the application segment will be moved to.
-  4. Select the **Server Group** from the drop-down menu that the application segment will be moved to.
+  2. **Microtenant**: Select the Microtenant that the application segment will be moved to. After you select the Microtenant, the **Segment Group** and **Server Group** drop-down menus appear. If you are using a Microtenant, the only **Microtenant** option to move your application segment to is **Default**.
+  3. **Segment Group**: Select the segment group from the drop-down menu that the application segment will be moved to.
+  4. **Server Group**: Select the server group from the drop-down menu that the application segment will be moved to.
 2. Click **Save**.
 
-The ability to move a defined application segment is also available using the ZPA cloud service API. To learn more, see [Configuring Application Segments Using API](https://help.zscaler.com/zpa/configuring-application-segments-using-api#MicrotenantMoving).
+You can also move a defined application segment using the Private Access (ZPA) API. To learn more, see [Configuring Application Segments Using API](https://help.zscaler.com/zpa/configuring-application-segments-using-api#MicrotenantMoving).
 
 Prior to moving a privileged credential, the associated privileged credential policy must be deleted.
 
 To move a privileged credential:
 
-1. Go to **Zero Trust Browser** > **Credentials Management** > **Privileged Credentials**.
-2. In the table, locate the privileged credential you want to move and click the **Move**icon. The **Move to Microtenant** window appears.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser** > **Credentials Management** > **Privileged Credentials**.
+2. Locate the privileged credential you want to move. From the **Actions** column, click the **More Options** icon and select **Move**.
 
-The **Move**icon is only visible if there are one or more Microtenants available.
+The **Move**option is only visible if there are one or more Microtenants available.
 
-1. In the **Move to Microtenant** window: [Image: Move to Microtenant window]
-  1. Review the privileged credential name to confirm it's the one you want to move.
-  2. Select the Microtenants from the **Microtenant** drop-down menu that the privileged credential will be moved to.
-2. Click **Save**.
+The **Move Privileged Credentials** drawer opens.
 
-The ability to move a privileged credential is also available using the ZPA cloud service API. To learn more, see [Configuring Privileged Credentials Using API](https://help.zscaler.com/zpa/configuring-privileged-credentials-using-api#moveCredential).
+1. In the **Move Privileged Credentials** drawer, select the Microtenant that the privileged credential will be moved to. See image.
+2. Click **Move**.
 
-Zscaler recommends you are aware of the following when moving a resource from one Microtenant to another:
+You can also move a privileged credential using the Private Access API. To learn more, see [Configuring Privileged Credentials Using API](https://help.zscaler.com/zpa/configuring-privileged-credentials-using-api#moveCredential).
 
-- Browser Access on an application segment does not persist if the application segment is moved from the Default Microtenant to another Microtenant. You must select the web server certificate after the application segment is moved.
-- Moving an application segment that is referenced in a privileged approval is not supported.
-- Moving an application segment is not supported if the Privileged Remote Access-enabled application associated with the application segment is used in the privileged console.
-<!-- /ZS-ARTICLE -->
+Zscaler recommends that you are aware of the following when moving a resource from one Microtenant to another:
 
----
+- [Browser Access](https://help.zscaler.com/zpa/about-browser-access) on an application segment does not persist if the application segment is moved from the Default Microtenant to another Microtenant. You must select the web server certificate after the application segment is moved.
+- Moving an application segment that is referenced in a [privileged approval](https://help.zscaler.com/zpa/about-privileged-approvals) is not supported.
+- Moving an application segment is not supported if the Privileged Remote Access-enabled application associated with the application segment is used in the [privileged console](https://help.zscaler.com/zpa/about-privileged-consoles).
 
-<!-- ZS-ARTICLE {"url":"/zpa/network-connector-deployment-guide-linux","lastmod":"2026-09-24T15:41Z","nid":"1517176"} -->
-## Network Connector Deployment Guide for Linux
+[Image: Moving a defined application segment to a Microtenant]
 
-- Source: https://help.zscaler.com/zpa/network-connector-deployment-guide-linux
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Deployment Guides for Supported Platforms > Network Connector Deployment Guide for Linux
-- Last modified: 2026-09-24T15:41Z
-- Summary: How to deploy a Network Connector on Red Hat Enterprise Linux 9.x for Private Access (ZPA). It includes platform prerequisites and recommendations as well as post-deployment verification checks.
-
-This deployment guide provides information on prerequisites, how to deploy a Network Connector on Red Hat Enterprise Linux 9.x, and post-deployment verification checks.
-
-RHEL 9 deployments are only supported on ESXi 7.0 Update 2 or later. To learn more about ESXi support, see [End-of-Support for VMware vSphere Hypervisor (ESXi) Version 5.5](https://help.zscaler.com/eos-eol/end-support-vmware-vsphere-hypervisor-esxi-version-5.5).
-
-- Step 1: Make Sure You Have Met All Network Connector Deployment Prerequisites
-- Step 2: Configure the Networking for the Deployed Network Connector
-- Step 3: Deploy the Network Connector on Red Hat Enterprise Linux 9
-- Step 4: Verify That the Deployed Network Connector Is Running and Healthy
-
-After Network Connectors are deployed, you can [create network segments](https://help.zscaler.com/zpa/configuring-network-segments) to pass application traffic. For example, to test your configuration, consider setting up a simple application segment that allows SSH access to your Network Connectors.
-
-Before deploying a Network Connector on any supported platform, Zscaler highly recommends reading the following information and making the necessary changes to your organization's environment, where applicable.
-
-- Network Connector Specifications and Sizing Requirements
-- Network Connector Platform Prerequisites
-- Network Connector Security Guidance and Firewall Requirements
-
-After you have met all the prerequisites, you can deploy the Network Connector.
-
-The following specifications are recommended by Zscaler for each Network Connector:
-
-- Memory: 4 GB RAM
-- CPU:
-  - 2 CPU cores (Xeon E5 class) for physical machines without hyperthreading
-  - 8 CPU cores (Xeon E5 class) recommended for virtual machines (VMs) with hyperthreading; minimum 4 CPU cores (Xeon E5 class) for VMs with hyperthreading
-
-Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php) benchmark to verify the CPU Mark score, Zscaler recommends using a minimum CPU benchmark score of 2640 when choosing a CPU processor. The Intel Advanced Encryption Standard New Instructions (AES-NI) instecc3a2ruction set must also be enabled on the CPU processor.
-
-To learn more, see the [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/network-connector-deployment-guide-linux).
-
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
-- Network Card: 1 NIC (minimum)
-- For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
-  - Memory: 8 GB RAM
-  - CPU: total CPU GHz (the number of cores (2 or 8 cores) multiplied by the GHz per core)
-
-To learn more, refer to the [VMware documentation](https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.resmgmt.doc/GUID-8B88D3D8-E9D9-4C05-A065-B3DE1FFFB401.html).
-
-After a Network Connector is enrolled, an outbound TLS tunnel over port 443 is established to the Private Access (ZPA) cloud infrastructure. Outbound VPN tunnels establish a gateway to VPN Service Edge using a port range from 51820 to 53000. This communication channel provides various functionality and utilizes minimal bandwidth, which includes traffic for Network Connector software upgrades (upgrades are completed based on a weekly schedule).
-
-Each Network Connector maps to a single Network Connector group. It is critical that the Network Connector is always available and running or there won't be any traffic. A Network Connector fronts the subnets configured in Network segments. For example, if you have 4 IP address ranges, they can all be mapped to the same Network Connector group. That means the Network Connector needs to route all the packets to these IP addresses. Subnets can be mapped to the same Network Connector, but you must make sure that they are reachable to each other.
-
-Using these specifications, each Network Connector supports up to 500 Mbps of throughput.
-
-Before you begin any procedures within the [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/vpn-connector-deployment-prerequisites), make sure that you have met all the following prerequisites:
-
-- Intel x86_64/AMD64-based architecture
-- systemd
-- Root or sudo access to the system to configure a new package repository and install packages
-- DNS resolution and network access
-- For OAuth 2.0 enrollment, Manager software and Network Connector version 25.47.3 or later
-- An OAuth 2.0 enrollment token obtained from a hyperscaler marketplace or virtual image provided by Zscaler, or a Network Connector [provisioning key](https://help.zscaler.com/zpa/about-network-connector-provisioning-keys) obtained from the Zscaler Admin Console The OAuth server only supports IPv4-based communication. If a Network Connector only has an IPv6 address, it cannot access the OAuth server.
-- A static MAC address
-- Network Connector can connect to the Zero Trust Network Access Service Edge - TCP port 443 for all Public Service Edges
-- An outbound connection to the VPN Service Edges IP address on the UDP port range from 51820 to 53000 must be allowed, not blocked. This is required to establish a VPN tunnel between the Network Connector and VPN Service Edge.
-- Gateway IP address is available in the Zscaler Admin Console after you instantiate a gateway instance in VPN Service Edges. To learn more, see [About VPN Service Edges](https://help.zscaler.com/zpa/about-vpn-service-edges).
-- Network Connector is sized appropriately. The minimum instance size can support an AWS instance size of:
-  - vCPU: 8
-  - Memory (GiB): 32
-  - Instance Storage (GB): EBS-Only
-  - Network Bandwidth (Gbps): Up to 10
-
-Zscaler recommends treating access to Network Connectors as privileged, so only authorized personnel can access a Network Connector's console. By limiting access, there is the added benefit of shielding interprocess communication within the Network Connector from attack.
-
-## Operating System Security
-
-The Network Connector is installed as an OS package. Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends patching the OS on a regular basis or protecting Network Connectors using firewall policies.
-
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Network Connector in such an environment as long as the Network Connector can reach all Zscaler data centers containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud).
-
-## Firewall Requirements and Interoperability Guidelines
-
-All Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
-
-Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Network Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
-
-By design, certificate verification is not configurable to maintain the integrity of the service. So ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the Network Connector. This is necessary for allowing the Network Connector to resolve and reach Public Service Edges or Private Service Edges. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). If you are using OAuth 2.0, ensure that the OAuth server FQDN`zpa-oauth.private.zscaler.com` is in the allowlist, and user devices are allowed to make an outbound connection to the `zpa-oauth.private.zscaler.com` server. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
-
-### Firewalld Configuration for VPN Redundancy (RPM Install Only)
-
-If you install a Network Connector from an RPM and plan to use firewalld on a Network Connector that's using VPN redundancy, you must perform additional steps to modify the firewall filter rule so VPN redundancy can work properly.
-
-- See instructions.
-
-1. Log in to the Network Connector console.
-2. Enter the following command to verify whether firewalld is running: `$ systemctl status firewalld ● firewalld.service - firewalld - dynamic firewall daemon Loaded: loaded (/usr/lib/systemd/system/firewalld.service; enabled; preset: enabled) Active: active (running) since Wed 2025-08-27 16:12:04 UTC; 3min 15s ago Docs: man:firewalld(1) Main PID: 768075 (firewalld) Tasks: 2 (limit: 402811) Memory: 23.6M CPU: 292ms CGroup: /system.slice/firewalld.service └─768075 /usr/bin/python3 -s /usr/sbin/firewalld --nofork --nopid Aug 27 16:12:04 npconnector1.pdx2.dev.zpath.net systemd[1]: Starting firewalld - dynamic firewall daemon... Aug 27 16:12:04 npconnector1.pdx2.dev.zpath.net systemd[1]: Started firewalld - dynamic firewall daemon.`
-3. Ensure that `NftablesTableOwner` is set to `no` in `firewalld.conf`.
-  1. Open `/etc/firewalld/firewalld.conf` and enter the following command: `$ sudo vi /etc/firewalld/firewalld.conf`
-  2. If `NftablesTableOwner` is currently set to `yes`, change the value to `no`. If `NftablesTableOwner` doesn't exist, enter the following configuration: `# NftablesTableOwner # If set to yes, the generated nftables rule set will be owned exclusively by # firewalld. This prevents other entities from mistakenly (or maliciously) # modifying firewalld's rule set. If you intentionally modify firewalld's # rules, then you will have to set this to "no" # Defaults to "yes" NftablesTableOwner=no`
-4. Verify that the configuration was updated: `$ grep NftablesTableOwner /etc/firewalld/firewalld.conf # NftablesTableOwner NftablesTableOwner=no`
-5. Reload the firewall: `$ sudo firewall-cmd --reload`
-6. Create a Python script named `network-connector-firewall.py` with the following command: `#!/usr/bin/env python3 import dbus import dbus.mainloop.glib from gi.repository import GLib import subprocess import sys # The D-Bus interface and path for firewalld DBUS_INTERFACE = "org.fedoraproject.FirewallD1" DBUS_PATH = "/org/fedoraproject/FirewallD1" # Commands you want to run after firewalld reload PORT_COMMANDS = [ "firewall-cmd --add-port=51820/udp", "firewall-cmd --add-port=3784/udp", "firewall-cmd --add-port=4784/udp", ] RULE_COMMANDS = [ ('if ! nft list chain inet firewalld filter_FORWARD | grep -q \'iifname "npwg0" accept\'; then ' 'nft insert rule inet firewalld filter_FORWARD iifname npwg0 accept; fi'), ('if ! nft list chain inet firewalld filter_FORWARD | grep -q \'oifname "npwg0" accept\'; then ' 'nft insert rule inet firewalld filter_FORWARD oifname npwg0 accept; fi') ] def execute_shell_commands(commands): """ Helper function to execute a list of shell commands. """ for cmd in commands: try: subprocess.run(cmd, shell=True, check=True) print(f"Executed: {cmd}") except subprocess.CalledProcessError as e: print(f"Error executing '{cmd}': {e}", file=sys.stderr) def apply_firewall_rules_for_npwg0(): # Execute port-opening commands print("Running port-opening commands...") execute_shell_commands(PORT_COMMANDS) # Execute rule insertion commands print("Running rule insertion commands...") execute_shell_commands(RULE_COMMANDS) def reloaded_signal_handler(): """ This function is called when the Reloaded signal is received. """ print("Firewalld has been reloaded. Running post-reload actions.") apply_firewall_rules_for_npwg0() def main(): apply_firewall_rules_for_npwg0() # Set up the D-Bus main loop dbus.mainloop.glib.DBusGMainLoop(set_as_default=True) # Connect to the system bus bus = dbus.SystemBus() # Add a signal receiver bus.add_signal_receiver( reloaded_signal_handler, signal_name="Reloaded", dbus_interface=DBUS_INTERFACE, bus_name=DBUS_INTERFACE, path=DBUS_PATH ) print("Listening for firewalld 'Reloaded' signal...") # Start the GLib main loop loop = GLib.MainLoop() try: loop.run() except KeyboardInterrupt: print("\nStopping listener.") loop.quit() if __name__ == '__main__': main()`
-  - Learn more.
-7. Save the script to `/opt/zscaler/etc/network-connector-firewall.py` and make it an executable: `$ sudo chmod +x /opt/zscaler/etc/network-connector-firewall.py`
-8. Create a systemd service file at `/etc/systemd/system/network-connector-firewall.service` with the following command: `[Unit] Description=Network Connector Firewall Rules After=firewalld.service Requires=firewalld.service [Service] ExecStart=/opt/zscaler/etc/network-connector-firewall.py Restart=always User=root [Install] WantedBy=multi-user.target`
-9. Enable and start the `network-connector-firewall` service: `$ sudo systemctl enable network-connector-firewall $ sudo systemctl start network-connector-firewall`
-10. Check the status of the `network-connector-firewall` service: `$ systemctl status network-connector-firewall ● network-connector-firewall.service - Network Connector Firewall Rules Loaded: loaded (/etc/systemd/system/network-connector-firewall.service; enabled; preset: disabled) Active: active (running) since Thu 2025-08-28 20:47:07 UTC; 3min 34s ago Main PID: 9253 (python3) Tasks: 1 (limit: 98904) Memory: 7.3M CPU: 610ms CGroup: /system.slice/network-connector-firewall.service └─9253 python3 /usr/local/bin/network-connector-firewall.py Aug 28 20:47:07 ip-10-3-21-9.us-west-2.compute.internal systemd[1]: Started Network Connector Firewall Rules. Aug 28 20:47:07 ip-10-3-21-9.us-west-2.compute.internal network-connector-firewall.py[9254]: success Aug 28 20:47:07 ip-10-3-21-9.us-west-2.compute.internal network-connector-firewall.py[9255]: success Aug 28 20:47:08 ip-10-3-21-9.us-west-2.compute.internal network-connector-firewall.py[9256]: success`
-
-This Python script is a utility that manages and maintains custom firewall configurations for a specific network setup. It interacts with firewalld through D-Bus and listens for the reloaded signal whenever firewalld reloads its rules. It executes shell commands when the reload signal is detected or during script initialization to:
-
-- Open specific ports.Adds UDP ports (51820, 3784, 4784) using the `firewall-cmd` tool for enabling communication over these ports, typically used for services like VPNs or other networking tools.
-- Apply traffic forwarding rules. Inserts `Nftables` rules to allow all traffic in both directions on the npwg0 interface (`iifname npwg0` for incoming traffic, and `oifname npwg0` for outgoing traffic). These rules are set conditionally to prevent redundant entries and ensure forwarding functionality for the interface.
-
-The script ensures that these firewall configurations persist and are reapplied dynamically after any firewalld reload event. It runs indefinitely, monitoring signal events, unless interrupted manually. This tool is particularly useful in scenarios where maintaining consistent network rules and access is critical—such as with VPN setups, custom networking interfaces, or specific port-based services.
-
-After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
-
-- Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
-- Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
-- Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
-- Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
-- Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
-
-By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
-
-If DHCP is not available, you can configure a static IP address on a VM-based App Connector, Private Service Edge, Private Cloud Controller, or Network Connector.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the IP address. `$ ip addr show`
-3. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the connection profile using the following format: `<profile name>``connection.id``<new connection name>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" connection.id LAN autoconnect yes
-```
-
-1. Review the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Edit the profile using a static IP and a default gateway with the following format: `<connection ID>``ipv4.method manual ipv4.addresses``<IP addresses>``ipv4.gateway``<gateway IP>``ipv4.dns``<DNS IP>``ipv4.dns-search``<domain name>`. For example:
-
-```
-$ sudo nmcli connection modify LAN ipv4.method manual ipv4.addresses 172.30.1.88/24 ipv4.gateway 172.30.1.1 ipv4.dns 172.30.1.254 ipv4.dns-search company.com
-```
-
-1. To apply the changes, bring the connection ID back up. For example:
-
-```
-$ sudo nmcli connection up LAN
-```
-
-1. Verify the IP address.
-
-```
-$ ip addr show
-```
-
-1. Verify the default gateway.
-
-```
-$ ip route show default
-```
-
-1. Verify the DNS settings.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-If necessary, additional changes can be made to interfaces by configuring new ones using `nmcli connection add con-name` or by renaming existing ones using `nmcli connection modify`.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the IP address.
-
-```
-$ ip addr show
-```
-
-1. View the current connection profiles.
-
-```
-$ nmcli connection show
-```
-
-1. Configure the interface's IP network using either a dynamic or static Ethernet configuration.
-
-For dynamic, modify the connection profile. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" ipv4.method auto autoconnect yes
-```
-
-For static, modify the connection profile and identify the IP addresses and gateway using the following format: `<profile name>``ipv4.method manual ipv4.addresses``<address>``ipv4.gateway``<gateway IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" ipv4.method manual ipv4.addresses 192.168.2.241/24 ipv4.gateway 192.168.2.254
-```
-
-1. To apply the changes, bring the connection profile back up. For example:
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the IP address.
-
-```
-$ ip addr show
-```
-
-1. Verify the new connection.
-
-```
-$ nmcli connection show
-```
-
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
-If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
-
-If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
-
-To configure the App Connector to do a proxy bypass:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `opt/zscaler/var/proxy-bypass`. Use an editor, such as vi. For example:
-
-```
-$sudo vi /opt/zscaler/var/proxy-bypass
-```
-
-1. Enter the necessary bypass entries using IP addresses, subnets, domains, or domains with a prefix wildcard. For example:
-
-```
-1.2.3.4
-111.222.33.0/24
-myexampledomain.com
-*.internal.local
-```
-
-1. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
-
-To deploy a Network Connector, you need to download the RPM package on the Network Connector you're deploying. However, in some cases, the Network Connector might be unable to download the package, and you'll have to download it on a server instead. Choose one of the following deployment options depending on your situation.
-
-- Downloading the RPM Package on the Network Connector
-- Downloading the RPM Package on a Server
-
-If the Network Connector can download the RPM package:
-
-1. Log in to the Network Connector console with sudo access or directly as the root user.
-2. Create a file named `/etc/yum.repos.d/zscaler.repo.` Use an editor, such as vi.
-
-```
-[admin@np-connector ~]$ sudo vi /etc/yum.repos.d/zscaler.repo
-```
-
-For Red Hat Enterprise Linux 9-based deployments, enter the following content within the file:
-
-```
-[zscaler]
-name=Zscaler Private Access Repository
-baseurl=https://yum.private.zscaler.com/yum/el9
-enabled=1
-gpgcheck=1
-gpgkey=https://yum.private.zscaler.com/yum/el9/gpg
-```
-
-1. Install the package using the `yum install` command. For example:
-
-```
-[admin@np-connector ~]$ sudo yum install np-connector
-```
-
-If you have a proxy environment, you need to configure the proxy server IP address and proxy port in `/etc/yum.conf.` For example:
-
-```
-proxy=http://10.0.0.1:8080
-```
-
-1. The Network Connector console asks for confirmation twice. Enter `y` both times and ensure that the GPG fingerprint matches, `a6fe 2422 fce7 e8ac 672e 9e51 644e a315 8765 e1dd`, as highlighted in green within the example below:
-
-```
-[admin@np-connector ~]$ sudo yum install np-connector
-Loaded plugins: fastestmirror, langpacks
-Determining fastest mirrors
-  * base: mirror.keystealth.org
-  * epel: mirrors.kernel.org
-  * extras: mirror.lug.udel.edu
-  * updates: mirrors.cat.pdx.edu
-Resolving Dependencies
---> Running transaction check
----> Package np-connector.x86_64 0:26.57.3-1.el9 will be installed
---> Finished Dependency Resolution
-Dependencies Resolved
-================================================================================
-  Package               Arch        Version               Repository      Size
-================================================================================
-Installing:
-  np-connector         x86_64      26.57.3-1.el9         zscaler         1.1 M
-Transaction Summary
-================================================================================
-Install 1 Package
-Total download size: 1.1 M
-Installed size: 2.9 M
-Is this ok [y/d/N]:
-y
-Downloading packages:
-warning: /var/cache/yum/x86_64/7/zscaler/packages/np-connector-26.57.3-1.el9.x86_64.rpm: Header V4 RSA/SHA1 Signature, key ID 8765e1dd: NOKEY kb 00:00:01 ETA
-Public key for np-connector-26.57.3-1.el9.x86_64.rpm is not installed
-np-connector-26.57.3-1.el9.x86_64.rpm                                                                                              | 1.1 MB      00:00:03
-Retrieving key from https://yum.private.zscaler.com/gpg
-Importing GPG key 0x8765E1DD:
- Userid
-: "Zscaler, Inc. (External Package Repository Signing Key) <ext-pkg-repo@zscaler.com>"
-Fingerprint:
-a6fe 2422 fce7 e8ac 672e 9e51 644e a315 8765 e1dd
-From       : https://yum.private.zscaler.com/gpg
-Is this ok [y/N]:
-y
-Running transaction check
-Running transaction test
-Transaction test succeeded
-Running transaction
-  Installing : np-connector-26.57.3-1.el9.x86_64                           1/1
-  Verifying  : np-connector-26.57.3-1.el9.x86_64                           1/1
-Installed:
-  np-connector.x86_64 0:26.57.3-1.el9
-Complete!
-```
-
-1. Apply the Network Connector provisioning key.
-  - See instructions.
-2. After the Network Connector provisioning key is applied, be sure to verify that the deployed Network Connector is [running and healthy](https://help.zscaler.com/zpa/viewing-network-connectors-dashboard%20).
-3. Zscaler highly recommends updating the Network Connector system software before proceeding. To learn more, see [Configuring Network Connectors](https://help.zscaler.com/zpa/configuring-network-connectors).
-
-To deploy a Network Connector, download the RPM package on a server.
-
-1. Log in to the Network Connector console with sudo access or directly as the root user.
-2. Create a file named `/etc/yum.repos.d/zscaler.repo.` Use an editor, such as vi.
-
-```
-[admin@np-connector ~]$ sudo vi /etc/yum.repos.d/zscaler.repo
-```
-
-For Red Hat Enterprise Linux 9-based deployments, enter the following content within the file:
-
-```
-[zscaler]
-name=Zscaler Private Access Repository
-baseurl=https://yum.private.zscaler.com/yum/el9
-enabled=1
-gpgcheck=1
-gpgkey=https://yum.private.zscaler.com/yum/el9/gpg
-```
-
-1. Download the following Red Hat Enterprise Linux 9-based deployment files on a server with access:
-  - RPM package ([np-connector.rpm](https://yum.private.zscaler.com/yum/el9/np-connector-26.57.3-1.el9.x86_64.rpm))
-  - GPG public key ([https://yum.private.zscaler.com/yum/el9/gpg](https://yum.private.zscaler.com/yum/el9/gpg))
-2. Use the `scp` command to copy the RPM package and GPG public key to the Network Connector. For example:
-
-```
-$ scp np-connector-26.57.3-1.el9.x86_64.rpm admin@
-<Network Connector Hostname or IP Address>
-$ scp gpg admin@
-<<Network Connector Hostname or IP Address>
-```
-
-1. On the Network Connector console, verify that the RPM package is signed by entering the following command:
-
-```
-[admin@np-connector ~]$ rpm --import
-<GPG public key file>
-```
-
-1. After the RPM package has been verified, enter the following command:
-
-```
-[admin@np-connector ~]$ rpm -i
-<RPM package file>
-```
-
-1. Configure the Network Connector.
-  1. Edit the file `/etc/sysctl.conf` and add this setting: `net.ipv4.ip_forward = 1`
-  2. Save the file `/etc/sysctl.conf`.
-  3. In the Linux 'root' shell prompt, enter the following command: `# sysctl -p`
-2. Verify that the following entry is included in the Network Connector VM's `etc/sudoers` file. `#includedir /etc/sudoers.d`
-3. Add a firewall interface and reload it using the following commands: `sudo firewall-cmd --zone=public --permanent --add-interface=npwg0 sudo firewall-cmd --reload`
-4. Apply the Network Connector provisioning key.
-  - See instructions.
-5. After the Network Connector provisioning key is applied, be sure to verify that the deployed Network Connector is [running and healthy](https://help.zscaler.com/zpa/viewing-network-connectors-dashboard%20).
-6. Zscaler highly recommends updating the Network Connector system software before proceeding. To learn more, see [Configuring Network Connectors](https://help.zscaler.com/zpa/configuring-network-connectors).
-
-1. Complete the following steps if you need to enable SSH:
-  1. Log in to the Network Connector console using your [admin credentials](https://help.zscaler.com/zpa/managing-deployed-software-components#Default).
-
-After the initial boot of a Network Connector instance, it might take up to 15 minutes for the admin credentials to apply. If you receive an invalid credentials error after initial boot, wait a few minutes and try again.
-
-1. Start the SSH daemon using the following command:
-
-```
-[admin@np-connector ~]$ sudo systemctl start sshd
-```
-
-This command will temporarily enable SSH, but it will not persist if a reboot occurs. If you need SSH to remain enabled after a reboot, use the `sudo systemctl enable sshd` command.
-
-1. Verify the Network Connector's IP address using the following command:
-
-```
-[admin@np-connector ~]$ ip addr show
-```
-
-The configuration output should look similar to the following:
-
-```
-eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST> mtu 1500
-inet 192.0.2.1 netmask 255.255.257.328 broadcast 192.168.144.127
-inet6 fe80::20c:29ff:fef5:5d43 prefixlen 64 scopeid 0x20<link>
-ether 00:0c:29:f5:5d:43 txqueuelen 1000 (Ethernet)
-RX packets 8504 bytes 8732964 (8.3 MiB)
-RX errors 0 dropped 0 overruns 0 frame 0
-TX packets 4900 bytes 427768 (417.7 KiB)
-TX errors 0 dropped 0 overruns 0 carrier 0 collisions 0
-,broadcast,running,multicast>
-```
-
-1. SSH into the virtual machine (VM) using a standard SSH client. Using the previous example, the Network Connector IP address is 192.0.2.1:
-
-```
-[admin@np-connector ~]$ ssh admin@192.0.2.1
-```
-
-1. Populate the provisioning key file.
-  1. Stop running the Network Connector service. If the provisioning key was not detected when the Network Connector was first started, the Network Connector is in a sleep cycle and will look for the key again every 24 hours.
-
-```
-[admin@np-connector ~]$ sudo systemctl stop np-connector
-```
-
-1. Create a provisioning key file with 644 permissions at `/opt/zscaler/var/provision_key`. For example:
-
-```
-[admin@np-connector ~]$ sudo touch /opt/zscaler/var/provision_key
-[admin@np-connector ~]$ sudo chmod 644 /opt/zscaler/var/provision_key
-```
-
-1. Copy the provisioning key from the Zscaler Admin Console, paste it into the file, and save. Use an editor, such as vi.
-
-```
-[admin@np-connector ~]$ sudo vi /opt/zscaler/var/provision_key
-```
-
-If you are using vi, make sure it is in insert mode before you paste the key into the file.
-
-If you are unfamiliar with the vi editor, you can also use the following `echo` and `tee` commands to paste in the provisioning key:
-
-```
-echo "
-<Network Connector Provisioning Key>
-" | sudo tee /opt/zscaler/var/provision_key
-```
-
-Make sure that the key is within double quotes (").
-
-1. Enter the following command to verify the file's content: `[admin@np-connector ~]$ sudo cat /opt/zscaler/var/provision_key`The output should return the provisioning key you entered in the previous step.
-2. Start the np-connector service. `[admin@np-connector ~]$ sudo systemctl start np-connector`
-3. Verify the status of the np-connector service. `[admin@np-connector ~]$ sudo systemctl status np-connector`
-4. After the Network Connector is enrolled, disable SSH using the following command: `[admin@np-connector ~]$ sudo systemctl stop sshd`However, if you used the `sudo systemctl enable sshd` command when applying the Network Connector provisioning key, then enter the `sudo systemctl disable sshd` command. In the Zscaler Admin Console, the Network Connector appears as up and connected.
-
-To check the status of a Network Connector:
-
-1. Go to **Infrastructure** > **Private Access** > **VPN (for Legacy Apps)**> **Network Connectors**.
-2. Check that the Network Connector you deployed appears in the table of configured Network Connectors.
-
-On Zscaler-provided virtual appliances, SSH is not enabled by default. It is required for a short time to configure the provisioning key for the Network Connector. Complete the following steps to temporarily enable SSH:
-
-1. Log in to the Network Connector console using your [admin credentials](https://help.zscaler.com/zpa/managing-deployed-software-components#Default). After the initial boot of a Network Connector instance, it might take up to 15 minutes for the admin credentials to apply. So, if you receive an invalid credentials error after the initial boot, wait a few minutes and try again.
-2. Start the SSH daemon using the following command: `[admin@np-connector ~]$ sudo systemctl start sshd`This command will temporarily enable SSH, but it will not persist if a reboot occurs. If you need SSH to remain enabled after a reboot, use the `sudo systemctl enable sshd` command.
-3. Verify the Network Connector's IP address using the following command: `[admin@np-connector ~]$ ip addr show`The configuration output should look similar to the following: `1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000 link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00 inet 127.0.0.1/8 scope host lo valid_lft forever preferred_lft forever inet6 ::1/128 scope host valid_lft forever preferred_lft forever 2: ens192: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default glen 1000 link/ether 00:50:56:9b:f4:6d bird ff:ff:ff:ff:ff:ff altname enp11s0 inet 10.66.13.249/24 bird 10.66.13.255 scope global dynamic noprefixroute ens192 valid_lft 690049sec preferred_lft 690049sec inet6 2605:4300:fe00:420d:c724:58a4:2cea:c0fc/64 scope global dynamic noprefixroute valid_lft 2591936 sec preferred_lft 604736sec inet6 fe80::fbe0:b0a6:5347:62dc/64 scope link noprefixroute valid_lft forever preferred_lft forever`
-4. SSH into the virtual machine (VM) using a standard SSH client. Using the previous example, the Network Connector IP address is 192.0.2.1: `[admin@np-connector ~]$ ssh admin@192.0.2.1`
-5. Populate the provisioning key file. Stop running the np-connector service. If the provisioning key was not detected when the Network Connector was first started, the Network Connector is in a sleep cycle and will look for the key again every 24 hours. `[admin@np-connector ~]$ sudo systemctl stop np-connector`
+[Image: Moving a privileged credential to a Microtenant]
 <!-- /ZS-ARTICLE -->

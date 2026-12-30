@@ -3399,104 +3399,44 @@ Contentsquare SSO **側** でシングルサインオンを構成するには、
 ---
 
 <!-- MSL-PAGE {"url":"entra/identity/saas-apps/contentstack-provisioning-tutorial"} -->
-## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用に Contentstack を構成する - Microsoft Entra ID
+## Microsoft Entra ID の SaaS アプリ構成ガイド - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/contentstack-provisioning-tutorial
 - Service: entra-id / saas-apps
-- Article date: 2026-04-03
-- Summary: Microsoft Entra ID から Contentstack に対してユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
+- Article date: 2025-05-20
+- Summary: さまざまなサードパーティのサービスとしてのソフトウェア アプリケーションとの Microsoft Entra シングル サインオン統合を構成します。
 
-この記事では、自動ユーザー プロビジョニングを構成するために Contentstack と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra ID で、Microsoft Entra プロビジョニング サービスを使って、[Contentstack](https://www.contentstack.com/) に対するユーザーのプロビジョニングおよびプロビジョニング解除が自動的に行われます。 このサービスが実行する内容、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID による SaaS アプリへのユーザー プロビジョニングとプロビジョニング解除の自動化](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)」を参照してください。
+クラウド対応 [サービスとしてのソフトウェア (SaaS)](https://azure.microsoft.com/overview/what-is-saas/) とオンプレミス アプリケーションを Microsoft Entra ID と統合するために、構成について説明する記事のコレクションを開発しました。
 
-### サポートされる機能
+Microsoft Entra ID に事前に統合されているすべての SaaS アプリの一覧については、[Microsoft Entra Marketplace](https://marketplace.microsoft.com/marketplace/apps?product=entra-id-apps) を参照してください。 Microsoft Entra ID Governance と統合できるアプリケーションの一覧については、 [Microsoft Entra ID ガバナンスの統合](https://learn.microsoft.com/ja-jp/entra/id-governance/apps)に関するトピックを参照してください。
 
-- Contentstack でユーザーを作成します。
-- アクセスが不要になった場合は、Contentstack のユーザーを削除します。
-- Microsoft Entra ID と Contentstack の間でユーザー属性の同期を維持します。
-- Contentstack に[シングル サインオン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/contentstack-tutorial)します (推奨)。
+Microsoft Entra は、OpenID Connect、SAML、SCIM、SQL、LDAP などの標準を使用して、他の多くのアプリケーションと統合できます。 一覧にないアプリケーションを使用していて、SaaS である場合は、 [アプリケーション ネットワーク ポータル](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/v2-howto-app-gallery-listing) を使用して、自動プロビジョニング用に [SCIM](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/use-scim-to-provision-users-and-groups) 対応アプリケーションをギャラリーに追加するか、SAML/OIDC 対応アプリケーションを SSO 用にギャラリーに追加するように要求します。 他のアプリケーションとの統合については、[アプリケーションと Microsoft Entra ID の統合](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-integrate)をご覧ください。
 
-### 前提条件
+### クイック リンク:
 
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+一般的な統合の一部には、次の表にアプリケーションが含まれています。
 
-- [Microsoft Entra テナント](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-create-new-tenant)
-- 次のいずれかのロール: [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)、[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)、[アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-- 少なくともユーザー管理者アクセス許可を持つ Contentstack のユーザー アカウント。
+| ロゴ | シングル サインオンのアプリケーションに関する記事 | ユーザー プロビジョニングのアプリケーションに関する記事 |
+| --- | --- | --- |
+| [Image: ロゴ - Atlassian Cloud] | [Atlassian Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/atlassian-cloud-tutorial) | [Atlassian Cloud - ユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/atlassian-cloud-provisioning-tutorial) |
+| [Image: ロゴ - ServiceNow] | [サービスナウ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/servicenow-tutorial) | [ServiceNow - ユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/servicenow-provisioning-tutorial) |
+| [Image: ロゴ - Slack] | [スラック](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/slack-tutorial) | [Slack - ユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/slack-provisioning-tutorial) |
+| [Image: ロゴ - SuccessFactors] | [SuccessFactors](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/successfactors-tutorial) | [SuccessFactors - ユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial) |
+| [Image: ロゴ - Workday] | [WorkDay](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/workday-tutorial) | [Workday - インバウンドプロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/workday-inbound-tutorial) |
 
-### プロビジョニングの展開を計画する
+SaaS アプリのその他の記事を見つけるには、左側の目次を使用します。 この一覧は、シングル サインオンとプロビジョニングに関する記事に分かれています。
 
-- [プロビジョニング サービスのしくみ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)を確認します。
-- [プロビジョニングのスコープ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)に含めるユーザーを決定しまする。
-- [Microsoft Entra ID と Contentstack の間でマップする](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)データを決定します。
+### クラウド プロバイダーの統合
 
-### Microsoft Entra ID でのプロビジョニングをサポートするように Contentstack を構成する
+インフラストラクチャ プロバイダーとの一般的な統合の一部を次の表に示します。
 
-[Contentstack サポート](https://Contentstack.atlassian.net/servicedesk/customer/portal/2)に問い合わせてサービス リクエストを開き、Microsoft Entra ID を使ったプロビジョニングを Contentstack がサポートできるようにます。 必ずユーザー プロビジョニングを有効にする Contentstack ネットワーク ドメイン (例: acme.Contentstack.com) を指定します。 その後、承認のためにテナント URL とシークレット トークンが提供されます。
-
-### Microsoft Entra アプリケーション ギャラリーの Contentstack
-
-Microsoft Entra アプリケーション ギャラリーから Contentstack を追加し、Contentstack へのプロビジョニングの管理を開始します。 SSO のために以前に Contentstack を設定している場合は、その同じアプリケーションを使用できます。 ただし、統合を初めてテストするときは、別のアプリを作成することをお勧めします。 ギャラリーからアプリケーションを追加する方法の詳細については、[こちら](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal)を参照してください。
-
-### プロビジョニングの対象ユーザーを定義する
-
-Microsoft Entra プロビジョニング サービスを使用すると、アプリケーションへの割り当てに基づいて、またはユーザーまたはグループの属性に基づいてプロビジョニングされるユーザーをスコープできます。 割り当てに基づいてアプリにプロビジョニングされるユーザーのスコープを設定する場合は、 [手順を使用してユーザーとグループをアプリケーションに割り当てることができます](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/assign-user-or-group-access-portal)。 ユーザーまたはグループの属性のみに基づいてプロビジョニングする対象を決定する場合、[スコープフィルター](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)を使用できます。
-
-- 小さいところから始めましょう。 すべてのユーザーとグループにロールアウトする前に、少数のユーザーとグループでテストします。 プロビジョニングのスコープが割り当てられたユーザーとグループに設定されている場合は、1 つまたは 2 つのユーザーまたはグループをアプリに割り当てることで、これを制御できます。 スコープがすべてのユーザーとグループに設定されている場合は、 [属性ベースのスコープ フィルターを](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)指定できます。
-- 追加のロールが必要な場合は、 [アプリケーション マニフェストを更新](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps) して新しいロールを追加できます。
-
-### Contentstack への自動ユーザー プロビジョニングを構成する
-
-このセクションでは、Microsoft Entra プロビジョニング サービスが、Microsoft Entra ID でのユーザー割り当てに基づいて、Contentstack でのユーザーの作成、更新、無効化を行うように構成する手順について説明します。
-
-#### Microsoft Entra ID で Contentstack の自動ユーザー プロビジョニングを構成するには:
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**企業向けアプリケーション**を参照する
-
-    [Image: [エンタープライズ アプリケーション] ブレードのスクリーンショット。]
-3. アプリケーションの一覧で **[Contentstack]** を選びます。
-
-    [Image: アプリケーション リストの Contentstack リンクのスクリーンショット。]
-4. **[プロビジョニング]** タブを選択します。
-
-    [Image: [プロビジョニング] タブのスクリーンショット。]
-5. [ **+ 新しい構成**] を選択します。
-
-    [Image: [プロビジョニング] タブの [自動] のスクリーンショット。]
-6. [ **テナント URL** ] フィールドに、Contentstack テナント URL とシークレット トークンを入力します。 **Test Connection** を選択して、Microsoft Entra IDが Contentstack に接続できることを確認します。 接続に失敗した場合は、Contentstack アカウントに必要な管理者アクセス許可があることを確認してから、もう一度やり直してください。
-
-    [Image: プロビジョニング テスト接続のスクリーンショット。]
-7. [ **作成]** を選択して構成を作成します。
-8. [**概要**] ページで **[プロパティ**] を選択します。
-9. **[通知用メール]** フィールドに、プロビジョニングのエラー通知を受け取るユーザーの電子メール アドレスを入力して、 **[エラーが発生したときにメール通知を送信します]** チェック ボックスをオンにします。
-
-    [Image: プロビジョニングプロパティのスクリーンショット。]
-10. 左側のパネルで **[属性マッピング** ] を選択し、ユーザーを選択 **します**。
-11. **[属性マッピング]** セクションで、Microsoft Entra ID から Contentstack に同期されるユーザー属性を確認します。 **[照合]** プロパティとして選択されている属性は、更新処理で Contentstack のユーザー アカウントとの照合に使われます。 [照合対象の属性](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)を変更する場合、その属性に基づいたユーザーのフィルター処理を Contentstack API がサポートしているか確認する必要があります。 **[保存]** ボタンをクリックして変更をコミットします。
-
-    | 属性 | タイプ | フィルター処理のサポート | Contentstack で必須 |
-    | --- | --- | --- | --- |
-    | ユーザー名 | 糸 | ✓ | ✓ |
-    | name.givenName | 糸 |  |  |
-    | name.familyName | 糸 |  |  |
-    | 活動中 | ブール値 |  |  |
-12. **[属性マッピング]** セクションで、Microsoft Entra ID から Contentstack に同期されるグループ属性を確認します。 **[照合]** プロパティとして選択されている属性は、更新処理で Contentstack のグループの照合に使われます。 **[保存]** ボタンをクリックして変更をコミットします。
-
-    | 属性 | タイプ | フィルター処理のサポート | Contentstack で必須 |
-    | --- | --- | --- | --- |
-    | displayName | 糸 | ✓ | ✓ |
-    | members | リファレンス |  |  |
-13. スコープ フィルターを構成するには、スコープ フィルターに関する記事に記載されている手順 [を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)参照してください。
-14. [オンデマンド プロビジョニングを](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provision-on-demand)使用して、少数のユーザーとの同期を検証してから、組織内でより広範にデプロイします。
-15. プロビジョニングの準備ができたら、[**概要**] ページから [**プロビジョニングの開始**] を選択します。
-
-### デプロイを監視する
-
-プロビジョニングを構成したら、次のリソースを使用してデプロイを監視します。
-
-1. [プロビジョニング ログを](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-provisioning-logs)使用して、どのユーザーが正常にプロビジョニングされたか、または正常にプロビジョニングされなかったかを判断する
-2. [進行状況バー](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user)を確認して、プロビジョニング サイクルの状態と完了までの時間を確認します
-3. プロビジョニング構成が異常な状態になったと考えられる場合、アプリケーションは検疫されます。 検疫状態についての詳細は、[アプリケーションプロビジョニングの隔離状態に関する記事](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-quarantine-status)をご覧ください。
+| ロゴ | シングル サインオンのアプリケーションに関する記事 | ユーザー プロビジョニングのアプリケーションに関する記事 |
+| --- | --- | --- |
+| [Image: ロゴ - アマゾン ウェブ サービス (AWS) コンソール] | [アマゾン ウェブ サービス (AWS) コンソール](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/amazon-web-service-tutorial) | [アマゾン ウェブ サービス (AWS) コンソール - ロール プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/amazon-web-service-tutorial#configure-azure-ad-sso) |
+| [Image: ロゴ - Alibaba Cloud Service (ロールベースの SSO)] | [Alibaba Cloud Service (ロールベースの SSO)](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alibaba-cloud-service-role-based-sso-tutorial) |  |
+| [Image: ロゴ - Google Cloud Platform] | Google Cloud Platform | [Google Cloud Platform - ユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/g-suite-provisioning-tutorial) |
+| [Image: ロゴ - Salesforce] | [Salesforce](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/salesforce-tutorial) | [Salesforce - ユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/salesforce-provisioning-tutorial) |
+| [Image: ロゴ - SAP Cloud Identity Services] | [SAP Cloud Identity Services](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-hana-cloud-platform-identity-authentication-tutorial) | [SAP Cloud Identity Services - プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial) |
 <!-- /MSL-PAGE -->
 
 ---

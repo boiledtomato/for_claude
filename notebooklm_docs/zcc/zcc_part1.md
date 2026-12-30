@@ -1,25 +1,25 @@
 # Zscaler Help — ZCC — Zscaler Client Connector (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-10-05 09:38 UTC
-Articles in this file: 200
+Generated: 2026-12-28 10:19 UTC
+Articles in this file: 198
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/client-connector/implementing-zscaler-client-connector-no-default-route-environments","lastmod":"2026-09-21T15:27Z","nid":"1506796"} -->
+<!-- ZS-ARTICLE {"url":"/client-connector/implementing-zscaler-client-connector-no-default-route-environments","lastmod":"2026-12-11T10:48Z","nid":"1506796"} -->
 ## Implementing Zscaler Client Connector in No-Default Route Environments
 
 - Source: https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Interoperability > Implementing Zscaler Client Connector in No-Default Route Environments
-- Last modified: 2026-09-21T15:27Z
+- Last modified: 2026-12-11T10:48Z
 - Summary: Steps on how to implement Zscaler Client Connector in a no-default route environment.
 
 You can deploy Zscaler Client Connector in a no-default route environment to provide a greater level of protection for end users connecting to the internet with minimal changes to the environment. In a typical network, the default route determines how traffic is forwarded to a specific destination when a route for that destination isn't available. The default route usually points to the edge router, and eventually out to the internet.
 
 Some companies have deployed an alternate architecture, known as a no-default route environment, in their network. In such an environment, a default route isn't propagated through the network and the only way to egress is via an edge proxy server. Proxy servers are configured with a default route and placed in a neutral zone between an organization's internal network and the internet, which allows internet egress.
 
-In a no-default route environment, browser traffic is explicitly sent to a proxy using a PAC file that is either served through a local web server, through the proxy itself, or through the use of Web Proxy Automatic Discovery. DNS resolution of public DNS records is restricted for all devices except the proxy server. The following image shows traffic flow in an explicit proxy environment.
+In a no-default route environment, browser traffic is explicitly sent to a proxy using a PAC file that is either served through a local web server, through the proxy itself, or through the use of Web Proxy Automatic Discovery (WPAD). DNS resolution of public DNS records is restricted for all devices except the proxy server. The following image shows traffic flow in an explicit proxy environment.
 
 [Image: Traffic flow in explicit proxy environment]
 
@@ -29,7 +29,7 @@ In these explicit proxy environments, the web browser downloads the PAC file and
 
 ### Zscaler Client Connector Traffic Flow in a Typical Environment
 
-Prior to deploying Zscaler Client Connector in a no-default route environment, it is important to first understand how the client operates in a typical environment. The following image shows traffic flow for Zscaler Client Connector in a typical environment. It doesn't show all operations (e.g., SAML and PKI) as those operations have no bearing on this article.
+Prior to deploying Zscaler Client Connector in a no-default route environment, it is important to first understand how the client operates in a typical environment. The following image shows traffic flow for Zscaler Client Connector in a typical environment, including Internet & SaaS (ZIA) and Private Access (ZPA). It doesn't show all operations (e.g., SAML and PKI) as those operations have no bearing on this article.
 
 [Image: Traffic flow in a typical environment]
 
@@ -37,15 +37,15 @@ In a typical environment, Zscaler Client Connector communicates with the followi
 
 | **Operation** | **Entity** | **Communication Details** |
 | --- | --- | --- |
-| Captive Portal Detection | Zscaler Admin Console | Probe to gateway.zscaler.net Probe to gateway.[cloudname].net |
-| Login Start | Zscaler Admin Console | API call to login.[cloudname].net |
+| Captive Portal Detection | Zscaler Admin Console | Probe to gateway.zscaler.net Probe to gateway.<cloudname>.net |
+| Login Start | Zscaler Admin Console | API call to login.<cloudname>.net |
 | Name Resolution | Internal DNS Servers | DNS resolution requests |
-| Policy Download | Zscaler Admin Console Zscaler PAC Server | API call to mobile.[cloudname].net Download App Profile PAC from pac.[cloudname].net |
-| Service Discovery & Enrollment | Zscaler Admin Console | API call to gateway.[cloudname].net API call to mobile.[cloudname].net |
+| Policy Download | Zscaler Admin Console Zscaler PAC Server | API call to mobile.<cloudname>.net Download App Profile PAC from pac.<cloudname>.net |
+| Service Discovery & Enrollment | Zscaler Admin Console | API call to gateway.<cloudname>.net API call to mobile.<cloudname>.net |
 | Tenant Cloud Discovery | Zscaler Admin Console | Probe to mobile.zscaler.net |
-| Internet & SaaS Authentication | Customer IdP Internet & SaaS SAML SP | SAML call to customer IdP SAML call to Internet & SaaS (SP) |
-| Internet & SaaS Traffic Forwarding | Public/Private Service Edge for Internet & SaaS | Forwarding using Tunnel with Local Proxy, Z-Tunnel 1.0 & 2.0 |
-| Private Access Authentication | Customer IdP Private Access SAML SP | SAML call to customer IdP SAML call to Private Access (SP) |
+| Zscaler Internet Access (ZIA) Authentication | Customer IdP Internet & SaaS SAML SP | SAML call to customer IdP SAML call to Internet & SaaS (SP) |
+| Internet & SaaS Traffic Forwarding | Public/Private Service Edge for Internet & SaaS | Forwarding using Tunnel with Local Proxy, Z-Tunnel 1.0, and Z-Tunnel 2.0 |
+| Zscaler Private Access (ZPA) Authentication | Customer IdP Private Access SAML SP | SAML call to customer IdP SAML call to Private Access (SP) |
 | Private Access Traffic Forwarding | Broker/Public/Private Service Edge for Private Access | Forwarding using Microtunnel (M-Tunnel) |
 
 ### Configuration Requirements for Implementing Zscaler Client Connector in a No-Default Route Environment
@@ -56,8 +56,6 @@ You can deploy Zscaler Client Connector in no-default route environments to supp
 - macOS
 - Linux
 - iOS
-- Android
-- Android on ChromeOS
 
 At a high level, you must configure the following requirements to enable Zscaler Client Connector to communicate with Zscaler cloud in a no-default route environment:
 
@@ -66,7 +64,7 @@ At a high level, you must configure the following requirements to enable Zscaler
 | System PAC | For initial Service Discovery, Enrollment, Authentication and Policy and PAC Download using an Explicit Proxy IP address |
 | Internal DNS Server Records | Spoofed Zscaler records pointing to Zscaler global virtual IP (GVIP) or an internal NAT address so Zscaler Client Connector can resolve Zscaler cloud addresses |
 | GRE/IPSec Tunnel | To provide connectivity to the Zscaler cloud during initial configuration of Zscaler Client Connector and traffic forwarding for Internet & SaaS and Private Access. Tunnel isn't used for traffic forwarding if a Private Service Edge is present |
-| Private Service Edge for Internet & SaaS (optional) | You can deploy a Private Service Edge for Internet & SaaS to forward traffic directly to the internet from the customer location. If Z-Tunnel 2.0 forwarding is required from on-premises, then a Private Service Edge for Internet & SaaS is highly recommended |
+| Private Service Edge for Internet & SaaS (optional) | You can deploy a Private Service Edge for Internet & SaaS to forward traffic directly to the internet from the customer location. If Zscaler Tunnel (Z-Tunnel) 2.0 forwarding is required from on-premises, then a Private Service Edge for Internet & SaaS is highly recommended |
 | App and Forwarding Profile Settings | You must configure App and Forwarding Profiles to support the environment with the use of **Tunnel Internal Client Connector Traffic** and other features |
 | Third-Party Proxy (optional) | You must configure explicit proxies to bypass authentication to the IdP and Zscaler cloud, must not attempt to re-resolve DNS based on Server Name Indication (SNI) and disable SSL inspection |
 
@@ -101,14 +99,14 @@ No External Route Networks: Certain networks don't allow injection of public IP 
 
 You must configure the following high-level steps to support Zscaler Client Connector in all no-default environments, regardless of traffic type and forwarding method. These steps allow Zscaler Client Connector to perform service discovery and enrollment when using Zscaler GVIPs.
 
-- 1. Create GRE/IPSec tunnel configurations in Internet & SaaS and set up the tunnels from a router or firewall to the closest Zscaler data centers.
+- 1. Create GRE/IPSec tunnel configurations in Internet & SaaS and set up the tunnels from a router or firewall to the closest Zscaler service locations.
 - 2. Create a new location in Internet & SaaS.
 - 3. Determine the Zscaler GVIP address to use as the Explicit Proxy IP address and set up routing.
 - 4. Create required spoofed Zscaler DNS records in the internal DNS server.
 - 5. Create a System PAC file in Zscaler Admin Console and assign the PAC URL to internal devices using GPO or WPAD.
 - 6. Exempt IdP URLs from authentication in Internet & SaaS.
 
-Use the following steps to create GRE/IPSec tunnel configurations in Internet & SaaS and set up the tunnels from a router or firewall to the closest Zscaler data centers:
+Use the following steps to create GRE/IPSec tunnel configurations in Internet & SaaS and set up the tunnels from a router or firewall to the closest Zscaler service locations:
 
 - [Configuring GRE Tunnels](https://help.zscaler.com/zia/configuring-gre-tunnels)
 - [Configuring an IPSec VPN Tunnel](https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel)
@@ -119,7 +117,7 @@ See image.
 
 [Image: Enforce authentication]
 
-Determine the Zscaler GVIP address Zscaler Client Connector connects to by selecting one from the bottom of the page at [https://config.zscaler.com/[cloudname].net/cenr](https://config.zscaler.com/%5Bcloudname%5D.net/cenr.). For example, if your tenant is hosted in the zscalertwo cloud, use the configuration information from [https://config.zscaler.com/zscalertwo.net/cenr.](https://config.zscaler.com/zscalertwo.net/cenr.) The Zscaler GVIP address is located at the bottom of the page. The following image shows a list of GVIPs that you can use for forwarding traffic across the GRE/IPSec tunnel. This article uses 185.46.212.88 for all configurations except when forwarding traffic to a Private Service Edge for Internet & SaaS.
+Determine the Zscaler GVIP address Zscaler Client Connector connects to by selecting one from the bottom of the page at [https://config.zscaler.com/<cloudname>.net/cenr](https://config.zscaler.com/%5Bcloudname%5D.net/cenr.). For example, if your tenant is hosted in the zscalertwo cloud, use the configuration information from [https://config.zscaler.com/zscalertwo.net/cenr.](https://config.zscaler.com/zscalertwo.net/cenr.) The Zscaler GVIP address is located at the bottom of the page. The following image shows a list of GVIPs that you can use for forwarding traffic across the GRE/IPSec tunnel. This article uses 185.46.212.88 for all configurations except when forwarding traffic to a Private Service Edge for Internet & SaaS.
 
 [Image: GVIPs used for forwarding traffic]
 
@@ -129,12 +127,12 @@ Using 185.46.212.88 as the Zscaler VIP, create the following DNS Type A records 
 
 | **DNS Record** | **Record Type** | **IP Address** | **Example Records for ZS2** |
 | --- | --- | --- | --- |
-| gateway.[cloudname].net | A | 185.46.212.88 | gateway.zscalertwo.net |
+| gateway.<cloudname>.net | A | 185.46.212.88 | gateway.zscalertwo.net |
 | gateway.zscaler.net | A | 185.46.212.88 | gateway.zscaler.net |
-| login.[cloudname].net | A | 185.46.212.88 | login.zscalertwo.net |
-| mobile.[cloudname].net | A | 185.46.212.88 | mobile.zscalertwo.net |
+| login.<cloudname>.net | A | 185.46.212.88 | login.zscalertwo.net |
+| mobile.<cloudname>.net | A | 185.46.212.88 | mobile.zscalertwo.net |
 | mobile.zscaler.net | A | 185.46.212.88 | mobile.zscaler.net |
-| pac.[cloudname].net | A | 185.46.212.88 | pac.zscalertwo.net |
+| pac.<cloudname>.net | A | 185.46.212.88 | pac.zscalertwo.net |
 
 Certain networks don't allow injection of public IP prefixes in internal routing tables. In those scenarios, you can use an internal IP address for DNS records instead of the Zscaler GVIP with an upstream router/firewall performing Destination NAT and translating the internal address to the Zscaler GVIP.
 
@@ -144,10 +142,10 @@ The following table shows the DNS records when an internal IP address is used in
 | --- | --- | --- | --- |
 | gateway.zscaler.net | A | 10.10.10.10 | gateway.zscaler.net |
 | mobile.zscaler.net | A | 10.10.10.10 | mobile.zscaler.net |
-| gateway.[cloudname].net | A | 10.10.10.10 | gateway.zscalertwo.net |
-| mobile.[cloudname].net | A | 10.10.10.10 | mobile.zscalertwo.net |
-| login.[cloudname].net | A | 10.10.10.10 | login.zscalertwo.net |
-| pac.[cloudname].net | A | 10.10.10.10 | pac.zscalertwo.net |
+| gateway.<cloudname>.net | A | 10.10.10.10 | gateway.zscalertwo.net |
+| mobile.<cloudname>.net | A | 10.10.10.10 | mobile.zscalertwo.net |
+| login.<cloudname>.net | A | 10.10.10.10 | login.zscalertwo.net |
+| pac.<cloudname>.net | A | 10.10.10.10 | pac.zscalertwo.net |
 
 A System PAC file is required for initial discovery, enrollment, authentication, app and forwarding profile policy and PAC file downloads. The System PAC enables Zscaler Client Connector to communicate with the Zscaler cloud in an explicit proxy mode. You can use a Zscaler GVIP address as the explicit proxy address or you can use a third-party proxy, as long as it meets the [configuration requirements](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#config-requirements). After enrollment, the System PAC is no longer used by Zscaler Client Connector. Zscaler Client Connector restores the System PAC upon exit.
 
@@ -211,7 +209,7 @@ function FindProxyForURL(url, host) {
 }
 ```
 
-You can use the System PAC file for devices that are on On-Trusted Networks (with a GRE/IPSec tunnel) or Off-Trusted Networks (remote users). The PAC file logic detects the device location using the `${SRCIP}` macro. If the device is at a location with an existing GRE/IPSec tunnel, it uses the Zscaler GVIP as the Explicit Proxy IP address in order to connect to Zscaler and if the device is on an Off-Trusted Network, it communicates directly with the closest Zscaler data center.
+You can use the System PAC file for devices that are on On-Trusted Networks (with a GRE/IPSec tunnel) or Off-Trusted Networks (remote users). The PAC file logic detects the device location using the `${SRCIP}` macro. If the device is at a location with an existing GRE/IPSec tunnel, it uses the Zscaler GVIP as the Explicit Proxy IP address in order to connect to Zscaler and if the device is on an Off-Trusted Network, it communicates directly with the closest Zscaler service location.
 
 The following table shows the System PAC file code details:
 
@@ -219,7 +217,7 @@ The following table shows the System PAC file code details:
 | --- | --- |
 | `var egressip = "${SRCIP}";` | Determines the client's public IP address using the ${SRCIP} macro which is only available when the PAC file is hosted in the Zscaler cloud. |
 | `if ((shExpMatch(host, "*.internaldomain.com")) \|\| (privateIP.test(resolved_ip))) return "DIRECT";` | Don't use proxy for internal domains and RFC-1918 addresses. Replace `internaldomain.com` with your internal domains. |
-| `// Zscaler public egress subnets if ((isInNet(egressip, "58.220.95.0", "255.255.255.0")) \|\| (isInNet(egressip, "64.215.22.0", "255.255.255.0")) \|\| (isInNet(egressip, "87.58.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "94.188.131.0", "255.255.255.128")) \|\| (isInNet(egressip, "94.188.139.64", "255.255.255.192")) \|\| (isInNet(egressip, "94.188.248.64", "255.255.255.192")) \|\| (isInNet(egressip, "98.98.26.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.27.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.28.0", "255.255.255.0")) \|\| (isInNet(egressip, "101.2.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "104.129.192.0", "255.255.240.0")) \|\| (isInNet(egressip, "112.137.170.0", "255.255.255.0")) \|\| (isInNet(egressip, "124.248.141.0", "255.255.255.0")) \|\| (isInNet(egressip, "128.177.125.0", "255.255.255.0")) \|\| (isInNet(egressip, "136.226.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "137.83.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "140.210.152.0", "255.255.254.0")) \|\| (isInNet(egressip, "147.161.128.0", "255.255.128.0")) \|\| (isInNet(egressip, "154.113.23.0", "255.255.255.0")) \|\| (isInNet(egressip, "165.225.0.0", "255.255.128.0")) \|\| (isInNet(egressip, "165.225.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "167.103.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "170.85.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "185.46.212.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.96.0", "255.255.240.0")) \|\| (isInNet(egressip, "194.9.112.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.116.0", "255.255.255.0")) \|\| (isInNet(egressip, "196.23.154.64", "255.255.255.224")) \|\| (isInNet(egressip, "196.23.154.96", "255.255.255.224")) \|\| (isInNet(egressip, "197.98.201.0", "255.255.255.0")) \|\| (isInNet(egressip, "197.156.241.224", "255.255.255.224")) \|\| (isInNet(egressip, "198.14.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "199.168.148.0", "255.255.254.0")) \|\| (isInNet(egressip, "209.55.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "209.55.192.0", "255.255.224.0")) \|\| (isInNet(egressip, "211.144.19.0", "255.255.255.0")) \|\| (isInNet(egressip, "220.243.154.0", "255.255.254.0")) \|\| (isInNet(egressip, "221.122.91.0", "255.255.255.0")))` | List of Zscaler public IP addresses to detect whether Zscaler Client Connector is accessing the Zscaler cloud using a GRE/IPSec tunnel. These addresses are documented in the Zscaler Aggregate IP Address Ranges section: [https://config.zscaler.com/[cloudname].net/cenr](https://config.zscaler.com/%5Bcloudname%5D.net/cenr) See image.  [Image: Zscaler aggregate IP address ranges] |
+| `// Zscaler public egress subnets if ((isInNet(egressip, "58.220.95.0", "255.255.255.0")) \|\| (isInNet(egressip, "64.215.22.0", "255.255.255.0")) \|\| (isInNet(egressip, "87.58.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "94.188.131.0", "255.255.255.128")) \|\| (isInNet(egressip, "94.188.139.64", "255.255.255.192")) \|\| (isInNet(egressip, "94.188.248.64", "255.255.255.192")) \|\| (isInNet(egressip, "98.98.26.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.27.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.28.0", "255.255.255.0")) \|\| (isInNet(egressip, "101.2.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "104.129.192.0", "255.255.240.0")) \|\| (isInNet(egressip, "112.137.170.0", "255.255.255.0")) \|\| (isInNet(egressip, "124.248.141.0", "255.255.255.0")) \|\| (isInNet(egressip, "128.177.125.0", "255.255.255.0")) \|\| (isInNet(egressip, "136.226.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "137.83.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "140.210.152.0", "255.255.254.0")) \|\| (isInNet(egressip, "147.161.128.0", "255.255.128.0")) \|\| (isInNet(egressip, "154.113.23.0", "255.255.255.0")) \|\| (isInNet(egressip, "165.225.0.0", "255.255.128.0")) \|\| (isInNet(egressip, "165.225.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "167.103.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "170.85.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "185.46.212.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.96.0", "255.255.240.0")) \|\| (isInNet(egressip, "194.9.112.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.116.0", "255.255.255.0")) \|\| (isInNet(egressip, "196.23.154.64", "255.255.255.224")) \|\| (isInNet(egressip, "196.23.154.96", "255.255.255.224")) \|\| (isInNet(egressip, "197.98.201.0", "255.255.255.0")) \|\| (isInNet(egressip, "197.156.241.224", "255.255.255.224")) \|\| (isInNet(egressip, "198.14.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "199.168.148.0", "255.255.254.0")) \|\| (isInNet(egressip, "209.55.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "209.55.192.0", "255.255.224.0")) \|\| (isInNet(egressip, "211.144.19.0", "255.255.255.0")) \|\| (isInNet(egressip, "220.243.154.0", "255.255.254.0")) \|\| (isInNet(egressip, "221.122.91.0", "255.255.255.0")))` | List of Zscaler public IP addresses to detect whether Zscaler Client Connector is accessing the Zscaler cloud using a GRE/IPSec tunnel. These addresses are documented in the Zscaler Aggregate IP Address Ranges section: [https://config.zscaler.com/<cloudname>.net/cenr](https://config.zscaler.com/%5Bcloudname%5D.net/cenr) See image.  [Image: Zscaler aggregate IP address ranges] |
 | `if ((dnsDomainIs(host, "1.2.3.4")) \|\| (shExpMatch(host, "*.zscaler.net")) \|\|` | Special URL checked by Zscaler Client Connector to enroll using an explicit proxy, in this case the Zscaler GVIP (185.46.212.88). |
 | `(shExpMatch(host, "*.zscalertwo.net")) \|\| //Service Discovery, Enrollment, Login` | Replace the wildcard domain with the one that matches the customer cloud. |
 | `(shExpMatch(host, "mobilesupport.zscaler.com")) \|\| //Support (shExpMatch(host, "*.zdxcloud.net")) \|\| //ZDX (shExpMatch(host, "*.digicert.com")) \|\| //Cert validation` | Required for support access, Digital Experience (ZDX) and certificate validation during discovery and enrollment. |
@@ -229,7 +227,7 @@ The following table shows the System PAC file code details:
 | `{ return "PROXY 185.46.212.88:80"; }` | If Zscaler Client Connector is at a no-default route location, it uses the Zscaler GVIP 185.46.212.88 as the explicit proxy address for service discovery, enrollment, authentication, and policy and pac downloads. Instead of using the Zscaler GVIP, use the internal IP address, e.g., 10.10.10.10 for No External Route Networks. |
 | `return "DIRECT"; }` | All other traffic is sent directly to the local network. |
 
-Zscaler Client Connectormust be able to authenticate with the IdP in order for enrollment and policy downloads to succeed. To ensure that Zscaler Client Connector is able to authenticate, you must add the IdP URLs to the Authentication Exemptions list in Internet & SaaS.
+Zscaler Client Connector must be able to authenticate with the IdP in order for enrollment and policy downloads to succeed. To ensure that Zscaler Client Connector is able to authenticate, you must add the IdP URLs to the Authentication Exemptions list in Internet & SaaS.
 
 1. Follow the steps in [Exempting URLs and Cloud Apps from Authentication](https://help.zscaler.com/zia/exempting-urls-cloud-apps-authentication) to configure the authentication exemptions list. The IdP URLs depend on the type of IdP in use. Consult your IdP documentation for details. The following example shows IdP URLs for Microsoft Entra ID and Okta.
 2. Add the IdP and other required URLs to the Exempted URLs list. See image.
@@ -275,7 +273,7 @@ You must configure the following high-level steps to forward HTTP/HTTPS traffic 
 
 Before following the next steps, make sure the [configuration requirements](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#config-requirements) for all no-default route environments are met.
 
-Follow the steps for [Using Custom PAC Files to Forward Traffic to ZIA](https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-zia) to add a custom PAC file. Use the following PAC file.
+Follow the steps for [Using Custom PAC Files to Forward Traffic to Internet & SaaS](https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-internet-saas) to add a custom PAC file. Use the following PAC file.
 
 See PAC file.
 
@@ -300,31 +298,27 @@ See the following table for forwarding PAC file details.
 To create a forwarding profile for On-Trusted and Off-Trusted networks:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Forwarding Profile**.
-2. Click **Add Forwarding Profile**. The **Add Forwarding Profile** window appears.
-3. Enter a name for the profile.
-4. In the **Trusted Network Criteria** section, for **Add Condition**, select a condition, then select **Add Condition**. The **Predefined Trusted Networks** condition cannot be added with any other conditions. See image.
-  1. If you select **Predefined Trusted Networks** as the condition, for **Predefined Trusted Networks**, choose the **Selected** option. This allows Zscaler Client Connector to detect when it is in a no-default-route environment. To learn more about trusted networks, see [Configuring Trusted Networks for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-trusted-networks-zscaler-client-connector).
+2. Click **Add Forwarding Profile**.
+3. In the **Add Forwarding Profile** drawer, for **Profile Name**, enter a name for the profile.
+4. In the **Trusted Network Criteria** section, for **Add Condition**, select a condition, then select **Add Condition**. The **Predefined Trusted Networks** condition cannot be added with any other conditions. If you select **Predefined Trusted Networks** as the condition, for **Predefined Trusted Networks**, choose the **Selected** option. This allows Zscaler Client Connector to detect when it is in a no-default-route environment. To learn more about trusted networks, see [Configuring Trusted Networks for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-trusted-networks-zscaler-client-connector). See image.
+5. In the **Forwarding Profile Action for ZIA** section, for **On-Trusted Network**, select **Tunnel with Local Proxy**.
+6. Expand **Configure System Proxy Settings**, then for **Proxy Action Type**, select **Enforce**.
+7. Select **PAC URL**.
+8. For **Custom PAC URL**, enter the PAC URL for the forwarding profile. See image.
+9. For **Off-Trusted Network**, select the forwarding mechanisms as per your organization's requirements. Zscaler supports all forwarding mechanism for off-trusted network users. The following example uses Z-Tunnel 2.0.
+10. For **Off-Trusted Network**, deselect **Same as "On-Trusted Network"**, then select **Tunnel**.
+11. For **Tunnel version selection**, select **Z-Tunnel 2.0**. See image.
+12. Expand **Advanced Z-Tunnel 2.0 Configuration**, then enable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**. A PAC URL is not required for an Off-Trusted Network. See image.
 
-[Image: forwarding profile section]
-
-1. For **On-Trusted Network**, select **Tunnel with Local Proxy**.
-2. Under **Configure System Proxy Settings**, for **Proxy Action Type**, select **Enforce**.
-3. Select **PAC URL Location** and choose **PAC URL**.
-4. For **Custom PAC URL**, enter the PAC URL for the forwarding profile. See image.
+[Image: Add Forwarding Profile]
 
 [Image: Forwarding Profile Action for ZIA, Tunnel with Local Proxy]
 
-1. For **Off-Trusted Network**, select the forwarding mechanisms as per your organization's requirements. Zscaler supports all forwarding mechanism for off-trusted network users. The following example uses Z-Tunnel 2.0.
-2. For **Off-Trusted Network**, choose **Tunnel**.
-3. For **Tunnel version selection**, select **Z-Tunnel 2.0**. See image.
-
 [Image: Off-Trusted Network]
-
-1. Under **Advanced Z-Tunnel 2.0 Configuration**, enable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**. A PAC URL is not required for an Off-Trusted Network. See image.
 
 [Image: Off-Trusted Network Advanced Z-Tunnel 2.0 Configuration]
 
-Follow the steps for [Using Custom PAC Files to Forward Traffic to ZIA](https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-zia) to add a custom PAC file. Use the following PAC file:
+[Using Custom PAC Files to Forward Traffic to Internet & SaaS](https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-internet-saas) to add a custom PAC file. Use the following PAC file:
 
 See PAC file.
 
@@ -375,22 +369,24 @@ Use the following PAC file code details:
 | --- | --- |
 | `var egressip = "${SRCIP}";` | Determines the client's public IP address using the ${SRCIP} macro which is only available when the PAC file is hosted in the Zscaler cloud. |
 | `if ((shExpMatch(host, "*.internaldomain.com")) \|\| (privateIP.test(resolved_ip))) return "DIRECT";` | Don't use proxy for internal domains and RFC-1918 addresses. Replace `internaldomain.com` with your internal domains. |
-| `// Zscaler public egress subnets if ((isInNet(egressip, "58.220.95.0", "255.255.255.0")) \|\| (isInNet(egressip, "64.215.22.0", "255.255.255.0")) \|\| (isInNet(egressip, "87.58.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "94.188.131.0", "255.255.255.128")) \|\| (isInNet(egressip, "94.188.139.64", "255.255.255.192")) \|\| (isInNet(egressip, "94.188.248.64", "255.255.255.192")) \|\| (isInNet(egressip, "98.98.26.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.27.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.28.0", "255.255.255.0")) \|\| (isInNet(egressip, "101.2.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "104.129.192.0", "255.255.240.0")) \|\| (isInNet(egressip, "112.137.170.0", "255.255.255.0")) \|\| (isInNet(egressip, "124.248.141.0", "255.255.255.0")) \|\| (isInNet(egressip, "128.177.125.0", "255.255.255.0")) \|\| (isInNet(egressip, "136.226.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "137.83.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "140.210.152.0", "255.255.254.0")) \|\| (isInNet(egressip, "147.161.128.0", "255.255.128.0")) \|\| (isInNet(egressip, "154.113.23.0", "255.255.255.0")) \|\| (isInNet(egressip, "165.225.0.0", "255.255.128.0")) \|\| (isInNet(egressip, "165.225.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "167.103.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "170.85.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "185.46.212.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.96.0", "255.255.240.0")) \|\| (isInNet(egressip, "194.9.112.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.116.0", "255.255.255.0")) \|\| (isInNet(egressip, "196.23.154.64", "255.255.255.224")) \|\| (isInNet(egressip, "196.23.154.96", "255.255.255.224")) \|\| (isInNet(egressip, "197.98.201.0", "255.255.255.0")) \|\| (isInNet(egressip, "197.156.241.224", "255.255.255.224")) \|\| (isInNet(egressip, "198.14.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "199.168.148.0", "255.255.254.0")) \|\| (isInNet(egressip, "209.55.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "209.55.192.0", "255.255.224.0")) \|\| (isInNet(egressip, "211.144.19.0", "255.255.255.0")) \|\| (isInNet(egressip, "220.243.154.0", "255.255.254.0")) \|\| (isInNet(egressip, "221.122.91.0", "255.255.255.0"))) return "PROXY 185.46.212.88:80";` | List of Zscaler public IP addresses to detect whether Zscaler Client Connector is accessing the Zscaler cloud using a GRE/IPSec tunnel. These addresses are documented in the Zscaler Aggregate IP Address Ranges section: [https://config.zscaler.com/[cloudname].net/cenr](https://config.zscaler.com/%5Bcloudname%5D.net/cenr) See image.  [Image: Zscaler aggregate IP address ranges] |
+| `// Zscaler public egress subnets if ((isInNet(egressip, "58.220.95.0", "255.255.255.0")) \|\| (isInNet(egressip, "64.215.22.0", "255.255.255.0")) \|\| (isInNet(egressip, "87.58.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "94.188.131.0", "255.255.255.128")) \|\| (isInNet(egressip, "94.188.139.64", "255.255.255.192")) \|\| (isInNet(egressip, "94.188.248.64", "255.255.255.192")) \|\| (isInNet(egressip, "98.98.26.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.27.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.28.0", "255.255.255.0")) \|\| (isInNet(egressip, "101.2.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "104.129.192.0", "255.255.240.0")) \|\| (isInNet(egressip, "112.137.170.0", "255.255.255.0")) \|\| (isInNet(egressip, "124.248.141.0", "255.255.255.0")) \|\| (isInNet(egressip, "128.177.125.0", "255.255.255.0")) \|\| (isInNet(egressip, "136.226.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "137.83.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "140.210.152.0", "255.255.254.0")) \|\| (isInNet(egressip, "147.161.128.0", "255.255.128.0")) \|\| (isInNet(egressip, "154.113.23.0", "255.255.255.0")) \|\| (isInNet(egressip, "165.225.0.0", "255.255.128.0")) \|\| (isInNet(egressip, "165.225.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "167.103.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "170.85.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "185.46.212.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.96.0", "255.255.240.0")) \|\| (isInNet(egressip, "194.9.112.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.116.0", "255.255.255.0")) \|\| (isInNet(egressip, "196.23.154.64", "255.255.255.224")) \|\| (isInNet(egressip, "196.23.154.96", "255.255.255.224")) \|\| (isInNet(egressip, "197.98.201.0", "255.255.255.0")) \|\| (isInNet(egressip, "197.156.241.224", "255.255.255.224")) \|\| (isInNet(egressip, "198.14.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "199.168.148.0", "255.255.254.0")) \|\| (isInNet(egressip, "209.55.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "209.55.192.0", "255.255.224.0")) \|\| (isInNet(egressip, "211.144.19.0", "255.255.255.0")) \|\| (isInNet(egressip, "220.243.154.0", "255.255.254.0")) \|\| (isInNet(egressip, "221.122.91.0", "255.255.255.0"))) return "PROXY 185.46.212.88:80";` | List of Zscaler public IP addresses to detect whether Zscaler Client Connector is accessing the Zscaler cloud using a GRE/IPSec tunnel. These addresses are documented in the Zscaler Aggregate IP Address Ranges section: [https://config.zscaler.com/<cloudname>.net/cenr](https://config.zscaler.com/%5Bcloudname%5D.net/cenr) See image.  [Image: Zscaler aggregate IP address ranges] |
 | `{ return "PROXY 185.46.212.88:80"; }` | If Zscaler Client Connector is at a no-default route location, it uses the Zscaler GVIP 185.46.212.88 as the explicit proxy address for service discovery, enrollment, authentication, and policy and pac downloads. Instead of using the Zscaler GVIP, use the internal IP address, e.g., 10.10.10.10 for No External Route Networks. |
 | `if (trust.test(host) \|\| iam.test(host) \|\| /^trust.zscaler.us$/.test(host) \|\| /^config.zscaler.com$/.test(host)) return "DIRECT"; // Bypasses for ZPA if ((isInNet(resolved_ip, "100.64.0.0", "255.255.0.0")) \|\| (shExpMatch(host, "*.private.zscaler.com")) \|\| (shExpMatch(host, "*.zpath.net"))) return "DIRECT";` | When Zscaler Client Connector is on an Off-Trusted Network use this criteria to bypass Zscaler. |
-| `return "PROXY ${GATEWAY_FX}:${ZS_CUSTOM_PORT}; PROXY ${SECONDARY_GATEWAY_FX}:${ZS_CUSTOM_PORT}; DIRECT"; }` | Use auto-assigned data centers to connect via Z-Tunnel 2.0 when on an Off-Trusted Network. |
+| `return "PROXY ${GATEWAY_FX}:${ZS_CUSTOM_PORT}; PROXY ${SECONDARY_GATEWAY_FX}:${ZS_CUSTOM_PORT}; DIRECT"; }` | Use auto-assigned service locations to connect via Z-Tunnel 2.0 when on an Off-Trusted Network. |
 
 Create an App Profileand associate it to the [previously created Forwarding Profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#scenario-1-forwarding-profile-on-off-trusted):
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > ***<OS>***. The following example continues using Windows.
-2. On the **App Profiles** tab, click **Add Windows Policy**. The **Add Windows Policy** window appears.
-3. In the **General** section, for**Forwarding Profile**, choose the [previously created forwarding profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#scenario-1-forwarding-profile-on-off-trusted). See image.
-4. On the **PAC and Proxy** tab, for **Custom PAC URL**, enter the URL.
-5. In **Proxy Configuration** section, enable **Disable Loopback Restriction**.
-6. Enable the **Cache System Proxy on Startup**. When enabled, this option restores the System PAC after the user exits Zscaler Client Connector.
-7. **Override WPAD**:(Optional) Enable this option if WPAD is in use.
-8. **Restart WinHTTP Service**:(Optional) Enable this option if WPAD is in use. See image.
-9. On the **Advanced** tab, enable **Tunnel Internal Client Connector Traffic**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **<OS>**. The following example uses Windows.
+2. On the **App Profiles** tab, click **Add Windows Policy**.
+3. In the **Add Windows Policy** drawer, in the **General** section, for **Name**, enter a name for the policy.
+4. For**Forwarding Profile**, choose the [previously created forwarding profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#scenario-1-forwarding-profile-on-off-trusted). See image.
+5. In the **Traffic Steering** section, on the **PAC and Proxy** tab, for **PAC URL Location**, select **PAC URL.**
+6. Enter the PAC URL in the **Custom PAC URL** field.
+7. Under **Proxy Configuration**, enable **Disable Loopback Restriction**.
+8. Enable **Cache System Proxy on Startup**. When enabled, this option restores the System PAC after the user exits Zscaler Client Connector.
+9. **Override WPAD**:(Optional) Enable this option if WPAD is in use.
+10. **Restart WinHTTP Service**:(Optional) Enable this option if WPAD is in use. See image.
+11. In the **Traffic Steering** section, on the **Advanced** tab, enable **Tunnel Internal Client Connector Traffic**. See image.
 
 [Image: Add Windows Policy]
 
@@ -412,7 +408,7 @@ The following high-level steps must be configured to forward TCP 80/443 traffic 
 
 Ensure that all [configuration requirements](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#config-requirements) have been met before continuing with the following steps.
 
-Follow the steps for [Using Custom PAC Files to Forward Traffic to ZIA](https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-zia) to add a custom PAC file. Use the following PAC file.
+Follow the steps for [Using Custom PAC Files to Forward Traffic to Internet & SaaS](https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-internet-saas) to add a custom PAC file. Use the following PAC file.
 
 See PAC file.
 
@@ -437,33 +433,28 @@ Refer to the following table for forwarding PAC file details.
 Create a [Trusted Network Criteria](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector)so Zscaler Client Connector can detect when it is on an On-Trusted Network (no-default route environment). Follow these steps to create forwarding profile:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Forwarding Profile**.
-2. Click **Add Forwarding Profile**. The **Add Forwarding Profile** window appears.
-3. Enter a name for the profile.
-4. In the **Trusted Network Criteria** section, for **Add Condition**, select a condition, then select **Add Condition**. The **Predefined Trusted Networks** condition cannot be added with any other conditions.
-  1. If you select **Predefined Trusted Networks** as the condition, for **Predefined Trusted Networks**, choose the **Selected** option. This allows Zscaler Client Connector to detect when it is in a no-default-route environment. To learn more about trusted networks, see [Configuring Trusted Networks for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-trusted-networks-zscaler-client-connector). See image.
+2. Click **Add Forwarding Profile**.
+3. In the **Add Forwarding Profile** drawer, for **Profile Name**, enter a name for the profile.
+4. In the **Trusted Network Criteria** section, for **Add Condition**, select a condition, then select **Add Condition**. The **Predefined Trusted Networks** condition cannot be added with any other conditions. If you select **Predefined Trusted Networks** as the condition, for **Predefined Trusted Networks**, choose the **Selected** option. This allows Zscaler Client Connector to detect when it is in a no-default-route environment. To learn more about trusted networks, see [Configuring Trusted Networks for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-trusted-networks-zscaler-client-connector). See image.
+5. In the **Forwarding Profile Action for ZIA** section, for **On-Trusted Network**, select **Tunnel**.
+6. For **Tunnel version selection**, select **Z-Tunnel 1.0**.
+7. Expand **Configure System Proxy Settings**, then for **Proxy Action Type**, select **Enforce** from the drop-down menu.
+8. Select **PAC URL Location**, then select **PAC URL**.
+9. For **Custom PAC URL**, enter the PAC URL for the forwarding profile. See image.
+10. For **Off-Trusted Network** section, select the forwarding mechanisms as per your organization's requirements. Zscaler supports all forwarding mechanism for Off-Trusted network users. The following example uses Z-Tunnel 2.0.
+11. For **Off-Trusted Network**, deselect **Same as "On-Trusted Network"**, then select **Tunnel**.
+12. For **Tunnel version selection**, select **Z-Tunnel 2.0**. See image.
+13. Expand **Advanced Z-Tunnel 2.0 Configuration**, then enable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**. A PAC URL is not required for an Off-Trusted Network. See image.
 
 [Image: Edit forwarding profile]
 
-1. For **On-Trusted Network**, select **Tunnel**.
-2. For **Tunnel version selection**, select **Z-Tunnel 1.0**.
-3. Under **Configure System Proxy Settings**, for **Proxy Action Type**, select **Enforce** from the dropdown menu.
-4. Select **PAC URL Location** and choose **PAC URL**.
-5. For **Custom PAC URL**, enter the PAC URL for the forwarding profile. See image.
-
 [Image: Forwarding Profile Action for ZIA]
-
-1. In the **Off-Trusted Network** section, select the forwarding mechanisms as per your organization's requirements. Zscaler supports all forwarding mechanism for Off-Trusted network users. The following example uses Z-Tunnel 2.0.
-2. For **Off-Trusted Network**, select **Tunnel**.
-3. For **Tunnel version selection**, select **Z-Tunnel 2.0**.
-4. See image.
 
 [Image: Off-Trusted Network]
 
-1. Under **Advanced Z-Tunnel 2.0 Configuration**, enable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**. A PAC URL is not required for an Off-Trusted Network. See image.
-
 [Image: Off-Trusted Network, Z-Tunnel 2.0 section]
 
-Follow the steps for [Using Custom PAC Files to Forward Traffic to ZIA](https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-zia) to add a custom PAC file. Use the following PAC file:
+Follow the steps for [Using Custom PAC Files to Forward Traffic to Internet & SaaS](https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-internet-saas) to add a custom PAC file. Use the following PAC file:
 
 See PAC file.
 
@@ -520,23 +511,24 @@ Refer to the following table for forwarding PAC file details.
 | --- | --- |
 | `var egressip = "${SRCIP}";` | Determines the client's public IP address using the ${SRCIP} macro which is only available when the PAC file is hosted in the Zscaler cloud. |
 | `if ((shExpMatch(host, "*.internaldomain.com")) \|\| (privateIP.test(resolved_ip))) return "DIRECT";` | Don't use proxy for internal domains and RFC-1918 addresses. Replace `internaldomain.com` with your internal domains. |
-| `// Zscaler public egress subnets if ((isInNet(egressip, "58.220.95.0", "255.255.255.0")) \|\| (isInNet(egressip, "64.215.22.0", "255.255.255.0")) \|\| (isInNet(egressip, "87.58.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "94.188.131.0", "255.255.255.128")) \|\| (isInNet(egressip, "94.188.139.64", "255.255.255.192")) \|\| (isInNet(egressip, "94.188.248.64", "255.255.255.192")) \|\| (isInNet(egressip, "98.98.26.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.27.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.28.0", "255.255.255.0")) \|\| (isInNet(egressip, "101.2.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "104.129.192.0", "255.255.240.0")) \|\| (isInNet(egressip, "112.137.170.0", "255.255.255.0")) \|\| (isInNet(egressip, "124.248.141.0", "255.255.255.0")) \|\| (isInNet(egressip, "128.177.125.0", "255.255.255.0")) \|\| (isInNet(egressip, "136.226.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "137.83.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "140.210.152.0", "255.255.254.0")) \|\| (isInNet(egressip, "147.161.128.0", "255.255.128.0")) \|\| (isInNet(egressip, "154.113.23.0", "255.255.255.0")) \|\| (isInNet(egressip, "165.225.0.0", "255.255.128.0")) \|\| (isInNet(egressip, "165.225.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "167.103.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "170.85.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "185.46.212.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.96.0", "255.255.240.0")) \|\| (isInNet(egressip, "194.9.112.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.116.0", "255.255.255.0")) \|\| (isInNet(egressip, "196.23.154.64", "255.255.255.224")) \|\| (isInNet(egressip, "196.23.154.96", "255.255.255.224")) \|\| (isInNet(egressip, "197.98.201.0", "255.255.255.0")) \|\| (isInNet(egressip, "197.156.241.224", "255.255.255.224")) \|\| (isInNet(egressip, "198.14.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "199.168.148.0", "255.255.254.0")) \|\| (isInNet(egressip, "209.55.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "209.55.192.0", "255.255.224.0")) \|\| (isInNet(egressip, "211.144.19.0", "255.255.255.0")) \|\| (isInNet(egressip, "220.243.154.0", "255.255.254.0")) \|\| (isInNet(egressip, "221.122.91.0", "255.255.255.0"))) return "PROXY 185.46.212.88:80";` | List of Zscaler public IP addresses to detect whether Zscaler Client Connector is accessing the Zscaler cloud using a GRE/IPSec tunnel. These addresses are documented in the Zscaler Aggregate IP Address Ranges section: https://config.zscaler.com/[cloudname].net/cenr See image. [Image: Zscaler aggregate IP address ranges] |
+| `// Zscaler public egress subnets if ((isInNet(egressip, "58.220.95.0", "255.255.255.0")) \|\| (isInNet(egressip, "64.215.22.0", "255.255.255.0")) \|\| (isInNet(egressip, "87.58.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "94.188.131.0", "255.255.255.128")) \|\| (isInNet(egressip, "94.188.139.64", "255.255.255.192")) \|\| (isInNet(egressip, "94.188.248.64", "255.255.255.192")) \|\| (isInNet(egressip, "98.98.26.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.27.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.28.0", "255.255.255.0")) \|\| (isInNet(egressip, "101.2.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "104.129.192.0", "255.255.240.0")) \|\| (isInNet(egressip, "112.137.170.0", "255.255.255.0")) \|\| (isInNet(egressip, "124.248.141.0", "255.255.255.0")) \|\| (isInNet(egressip, "128.177.125.0", "255.255.255.0")) \|\| (isInNet(egressip, "136.226.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "137.83.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "140.210.152.0", "255.255.254.0")) \|\| (isInNet(egressip, "147.161.128.0", "255.255.128.0")) \|\| (isInNet(egressip, "154.113.23.0", "255.255.255.0")) \|\| (isInNet(egressip, "165.225.0.0", "255.255.128.0")) \|\| (isInNet(egressip, "165.225.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "167.103.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "170.85.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "185.46.212.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.96.0", "255.255.240.0")) \|\| (isInNet(egressip, "194.9.112.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.116.0", "255.255.255.0")) \|\| (isInNet(egressip, "196.23.154.64", "255.255.255.224")) \|\| (isInNet(egressip, "196.23.154.96", "255.255.255.224")) \|\| (isInNet(egressip, "197.98.201.0", "255.255.255.0")) \|\| (isInNet(egressip, "197.156.241.224", "255.255.255.224")) \|\| (isInNet(egressip, "198.14.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "199.168.148.0", "255.255.254.0")) \|\| (isInNet(egressip, "209.55.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "209.55.192.0", "255.255.224.0")) \|\| (isInNet(egressip, "211.144.19.0", "255.255.255.0")) \|\| (isInNet(egressip, "220.243.154.0", "255.255.254.0")) \|\| (isInNet(egressip, "221.122.91.0", "255.255.255.0"))) return "PROXY 185.46.212.88:80";` | List of Zscaler public IP addresses to detect whether Zscaler Client Connector is accessing the Zscaler cloud using a GRE/IPSec tunnel. These addresses are documented in the Zscaler Aggregate IP Address Ranges section: https://config.zscaler.com/<cloudname>.net/cenr See image. [Image: Zscaler aggregate IP address ranges] |
 | `{ return "PROXY 185.46.212.88:80"; }` | If Zscaler Client Connector is at a no-default route location, it uses the Zscaler GVIP 185.46.212.88 as the explicit proxy address for service discovery, enrollment, authentication, and policy and pac downloads. Instead of using the Zscaler GVIP, use the internal IP address, e.g, . 10.10.10.10 for No External Route Networks. |
 | `if (trust.test(host) \|\| iam.test(host) \|\| /^trust.zscaler.us$/.test(host) \|\| /^config.zscaler.com$/.test(host)) return "DIRECT"; // Bypasses for ZPA if ((isInNet(resolved_ip, "100.64.0.0", "255.255.0.0")) \|\| (shExpMatch(host, "*.private.zscaler.com")) \|\| (shExpMatch(host, "*.zpath.net"))) return "DIRECT";` | When Zscaler Client Connector is on an Off-Trusted Network, use this criteria to bypass Zscaler. |
-| `return "PROXY ${GATEWAY_FX}:${ZS_CUSTOM_PORT}; PROXY ${SECONDARY_GATEWAY_FX}:${ZS_CUSTOM_PORT}; DIRECT"; }` | Use auto-assigned data centers to connect via Z-Tunnel 2.0 when on an Off-Trusted Network. |
+| `return "PROXY ${GATEWAY_FX}:${ZS_CUSTOM_PORT}; PROXY ${SECONDARY_GATEWAY_FX}:${ZS_CUSTOM_PORT}; DIRECT"; }` | Use auto-assigned service locations to connect via Z-Tunnel 2.0 when on an Off-Trusted Network. |
 
 Create an App Profileand associate it to the [previously created Forwarding Profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments):
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector**> ***<OS>***. The following example continues using Windows.
-2. On the **App Profiles** tab, click **Add Windows Policy**. The **Add Windows Policy** window appears.
-3. For**Forwarding Profile**, choose the [previously created forwarding profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments). See image.
-4. On the **PAC and Proxy** tab, for **PAC URL Location**, choose **PAC URL**.
-5. Enter the PAC URL in the **Custom PAC URL** field.
-6. In the **Proxy Configuration** section, enable **Disable Loopback Restriction**.
-7. Enable the **Cache System Proxy**option. When enabled, this option restores the System PAC after the user exits Zscaler Client Connector.
-8. **Override WPAD**: (Optional) Enable this option if WPAD is in use.
-9. **Restart WinHTTP Service**:(Optional) Enable this option if WPAD is in use. See image.
-10. On the **Advanced** tab, enable **Tunnel Internal Client Connector Traffic**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector**> **<OS>**. The following example uses Windows.
+2. On the **App Profiles** tab, click **Add Windows Policy**.
+3. In the **Add Windows Policy** drawer, in the **General** section, for **Name**, enter a name for the policy.
+4. For**Forwarding Profile**, choose the [previously created forwarding profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments). See image.
+5. In the **Traffic Steering** section, on the **PAC and Proxy** tab, for **PAC URL Location**, select **PAC URL**.
+6. Enter the PAC URL in the **Custom PAC URL** field.
+7. Under **Proxy Configuration**, enable **Disable Loopback Restriction**.
+8. Enable **Cache System Proxy on Startup**. When enabled, this option restores the System PAC after the user exits Zscaler Client Connector.
+9. **Override WPAD**: (Optional) Enable this option if WPAD is in use.
+10. **Restart WinHTTP Service**:(Optional) Enable this option if WPAD is in use. See image.
+11. On the **Advanced** tab, enable **Tunnel Internal Client Connector Traffic**. See image.
 
 [Image: Add Windows Policy]
 
@@ -559,7 +551,7 @@ You must configure the following high-level steps to forward traffic on all port
 
 Ensure that all [configuration requirements](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#config-requirements) have been met before continuing with the following steps.
 
-Follow the steps for [Using Custom PAC Files to Forward Traffic to ZIA](https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-zia) to add a custom PAC file. Use the following PAC file:
+[Using Custom PAC Files to Forward Traffic to Internet & SaaS](https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-internet-saas) to add a custom PAC file. Use the following PAC file:
 
 See PAC file.
 
@@ -601,38 +593,32 @@ Refer to the following table for forwarding PAC file details.
 Create a [Trusted Network Criteria](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector) so Zscaler Client Connector can detect when it is on an On-Trusted Network (no-default route environment). Follow these steps to create a forwarding profile:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Forwarding Profile**.
-2. Click **Add Forwarding Profile**. The **Add Forwarding Profile** window appears.
-3. Enter a name for the profile.
-4. In the **Trusted Network Criteria** section, for **Add Condition**, select a condition, then select **Add Condition**. The **Predefined Trusted Networks** condition cannot be added with any other conditions.
-  1. If you select **Predefined Trusted Networks** as the condition, for **Predefined Trusted Networks**, choose the **Selected** option. This allows Zscaler Client Connector to detect when it is in a no-default route environment. To learn more about trusted networks, see [Configuring Trusted Networks for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-trusted-networks-zscaler-client-connector).
-
-See image.
+2. Click **Add Forwarding Profile**. The **Add Forwarding Profile** drawer appears.
+3. For **Profile Name**, enter a name for the profile.
+4. In the **Trusted Network Criteria** section, for **Add Condition**, select a condition, then select **Add Condition**. The **Predefined Trusted Networks** condition cannot be added with any other conditions. If you select **Predefined Trusted Networks** as the condition, for **Predefined Trusted Networks**, choose the **Selected** option. This allows Zscaler Client Connector to detect when it is in a no-default route environment. To learn more about trusted networks, see [Configuring Trusted Networks for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-trusted-networks-zscaler-client-connector). See image.
+5. In the **Forwarding Profile Action for ZIA** section, for **On-Trusted Network**, select **Tunnel**.
+6. For Tunnel version selection, select **Z-Tunnel 2.0**. See image.
+7. Expand **Advanced Z-Tunnel 2.0 Configuration**, then disable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**.
+8. For **Use Z-Tunnel 2.0 for Proxied Web Traffic**, deselect **All Proxied Web Traffic**.
+9. Expand **Configure System Proxy Settings**, then for **Proxy Action Type**, select **Apply on Trusted Network Type Change**.
+10. Select the **PAC URL Location**, then select **PAC URL**.
+11. In the **Custom PAC URL** section, enter the PAC URL for the forwarding profile. See image.
+12. For **Off-Trusted Network**, select the forwarding mechanisms as per your organization's requirements. Zscaler supports all forwarding mechanism for Off-Trusted network users. The following example uses Tunnel.
+13. For **Off-Trusted Network**, deselect **Same as "On-Trusted Network"**, then select **Tunnel**.
+14. For **Tunnel version selection**, select **Z-Tunnel 2.0**. See image.
+15. Expand **Advanced Z-Tunnel 2.0 Configuration**, then enable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**. A PAC URL is not required for an Off-Trusted Network. See image.
 
 [Image: General settings]
 
-1. For **On-Trusted Network**, select **Tunnel**.
-2. For Tunnel version selection, select **Z-Tunnel 2.0**. See image.
-
 [Image: On-Trusted Network and Tunnel Version section]
-
-1. Under **Advanced Z-Tunnel 2.0 Configuration**, disable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**.
-2. For **Use Z-Tunnel 2.0 for Proxied Web Traffic**, unselect **All Proxied Web Traffic**.
-3. For **Proxy Action Type**, select **Apply on Trusted Network Type Change**.
-4. Select the **PAC URL Location** and choose **PAC URL**.
-5. In the **Custom PAC URL** section, enter the PAC URL for the forwarding profile. See image.
 
 [Image: Advanced Z-Tunnel 2.0 Configuration]
 
-1. For **Off-Trusted Network**, select the forwarding mechanisms as per your organization's requirements. Zscaler supports all forwarding mechanism for Off-Trusted network users. The following example uses Tunnel.
-2. For **Off-Trusted Network**, select **Tunnel**. For **Tunnel version selection**, select **Z-Tunnel 2.0**. See image.
-
 [Image: Off-Trusted Network]
-
-1. Enable **Redirect Web Traffic to Zscaler Client Connector Listening Proxy**. A PAC URL is not required for an Off-Trusted Network. See image.
 
 [Image: Off-Trusted Network, Z-Tunnel 2.0 section]
 
-Follow the steps for [Using Custom PAC Files to Forward Traffic to ZIA](https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-zia) to add a custom PAC file. Use the following PAC file:
+Follow the steps for [Using Custom PAC Files to Forward Traffic to Internet & SaaS](https://help.zscaler.com/zia/using-custom-pac-file-forward-traffic-internet-saas) to add a custom PAC file. Use the following PAC file:
 
 ```
 function FindProxyForURL(url, host) {
@@ -670,31 +656,30 @@ function FindProxyForURL(url, host) {
 | **PAC File Code Details** | **Notes** |
 | --- | --- |
 | `var egressip = "${SRCIP}";` | Determines the client's public IP address using the ${SRCIP} macro which is only available when the PAC file is hosted in the Zscaler cloud. |
-| `// Zscaler public egress subnets if ((isInNet(egressip, "58.220.95.0", "255.255.255.0")) \|\| (isInNet(egressip, "64.215.22.0", "255.255.255.0")) \|\| (isInNet(egressip, "87.58.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "94.188.131.0", "255.255.255.128")) \|\| (isInNet(egressip, "94.188.139.64", "255.255.255.192")) \|\| (isInNet(egressip, "94.188.248.64", "255.255.255.192")) \|\| (isInNet(egressip, "98.98.26.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.27.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.28.0", "255.255.255.0")) \|\| (isInNet(egressip, "101.2.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "104.129.192.0", "255.255.240.0")) \|\| (isInNet(egressip, "112.137.170.0", "255.255.255.0")) \|\| (isInNet(egressip, "124.248.141.0", "255.255.255.0")) \|\| (isInNet(egressip, "128.177.125.0", "255.255.255.0")) \|\| (isInNet(egressip, "136.226.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "137.83.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "140.210.152.0", "255.255.254.0")) \|\| (isInNet(egressip, "147.161.128.0", "255.255.128.0")) \|\| (isInNet(egressip, "154.113.23.0", "255.255.255.0")) \|\| (isInNet(egressip, "165.225.0.0", "255.255.128.0")) \|\| (isInNet(egressip, "165.225.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "167.103.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "170.85.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "185.46.212.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.96.0", "255.255.240.0")) \|\| (isInNet(egressip, "194.9.112.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.116.0", "255.255.255.0")) \|\| (isInNet(egressip, "196.23.154.64", "255.255.255.224")) \|\| (isInNet(egressip, "196.23.154.96", "255.255.255.224")) \|\| (isInNet(egressip, "197.98.201.0", "255.255.255.0")) \|\| (isInNet(egressip, "197.156.241.224", "255.255.255.224")) \|\| (isInNet(egressip, "198.14.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "199.168.148.0", "255.255.254.0")) \|\| (isInNet(egressip, "209.55.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "209.55.192.0", "255.255.224.0")) \|\| (isInNet(egressip, "211.144.19.0", "255.255.255.0")) \|\| (isInNet(egressip, "220.243.154.0", "255.255.254.0")) \|\| (isInNet(egressip, "221.122.91.0", "255.255.255.0"))) return "PROXY 10.10.10.50:80";` | List of Zscaler public IP addresses to detect whether Zscaler Client Connector is accessing the Zscaler cloud using a GRE/IPSec tunnel. These addresses are documented in the Zscaler Aggregate IP Address Ranges section: [https://config.zscaler.com/[cloudname].net/cenr](https://config.zscaler.com/%5Bcloudname%5D.net/cenr) If Zscaler Client Connector is at a no-default route location with a GRE/IPSec tunnel, then connect to the Private Service Edge for Internet & SaaS VIP address at `10.10.10.50`. See image. [Image: Zscaler aggregate IP address ranges] |
-| `return "PROXY ${GATEWAY_FX}:${ZS_CUSTOM_PORT}; PROXY ${SECONDARY_GATEWAY_FX}:${ZS_CUSTOM_PORT}; DIRECT"; }` | Use auto-assigned data centers to connect via Z-Tunnel 2.0 when Off-Trusted Network. |
+| `// Zscaler public egress subnets if ((isInNet(egressip, "58.220.95.0", "255.255.255.0")) \|\| (isInNet(egressip, "64.215.22.0", "255.255.255.0")) \|\| (isInNet(egressip, "87.58.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "94.188.131.0", "255.255.255.128")) \|\| (isInNet(egressip, "94.188.139.64", "255.255.255.192")) \|\| (isInNet(egressip, "94.188.248.64", "255.255.255.192")) \|\| (isInNet(egressip, "98.98.26.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.27.0", "255.255.255.0")) \|\| (isInNet(egressip, "98.98.28.0", "255.255.255.0")) \|\| (isInNet(egressip, "101.2.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "104.129.192.0", "255.255.240.0")) \|\| (isInNet(egressip, "112.137.170.0", "255.255.255.0")) \|\| (isInNet(egressip, "124.248.141.0", "255.255.255.0")) \|\| (isInNet(egressip, "128.177.125.0", "255.255.255.0")) \|\| (isInNet(egressip, "136.226.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "137.83.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "140.210.152.0", "255.255.254.0")) \|\| (isInNet(egressip, "147.161.128.0", "255.255.128.0")) \|\| (isInNet(egressip, "154.113.23.0", "255.255.255.0")) \|\| (isInNet(egressip, "165.225.0.0", "255.255.128.0")) \|\| (isInNet(egressip, "165.225.192.0", "255.255.192.0")) \|\| (isInNet(egressip, "167.103.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "170.85.0.0", "255.255.0.0")) \|\| (isInNet(egressip, "185.46.212.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.96.0", "255.255.240.0")) \|\| (isInNet(egressip, "194.9.112.0", "255.255.252.0")) \|\| (isInNet(egressip, "194.9.116.0", "255.255.255.0")) \|\| (isInNet(egressip, "196.23.154.64", "255.255.255.224")) \|\| (isInNet(egressip, "196.23.154.96", "255.255.255.224")) \|\| (isInNet(egressip, "197.98.201.0", "255.255.255.0")) \|\| (isInNet(egressip, "197.156.241.224", "255.255.255.224")) \|\| (isInNet(egressip, "198.14.64.0", "255.255.192.0")) \|\| (isInNet(egressip, "199.168.148.0", "255.255.254.0")) \|\| (isInNet(egressip, "209.55.128.0", "255.255.192.0")) \|\| (isInNet(egressip, "209.55.192.0", "255.255.224.0")) \|\| (isInNet(egressip, "211.144.19.0", "255.255.255.0")) \|\| (isInNet(egressip, "220.243.154.0", "255.255.254.0")) \|\| (isInNet(egressip, "221.122.91.0", "255.255.255.0"))) return "PROXY 10.10.10.50:80";` | List of Zscaler public IP addresses to detect whether Zscaler Client Connector is accessing the Zscaler cloud using a GRE/IPSec tunnel. These addresses are documented in the Zscaler Aggregate IP Address Ranges section: [https://config.zscaler.com/<cloudname>.net/cenr](https://config.zscaler.com/%5Bcloudname%5D.net/cenr) If Zscaler Client Connector is at a no-default route location with a GRE/IPSec tunnel, then connect to the Private Service Edge for Internet & SaaS VIP address at `10.10.10.50`. See image. [Image: Zscaler aggregate IP address ranges] |
+| `return "PROXY ${GATEWAY_FX}:${ZS_CUSTOM_PORT}; PROXY ${SECONDARY_GATEWAY_FX}:${ZS_CUSTOM_PORT}; DIRECT"; }` | Use auto-assigned service locations to connect via Z-Tunnel 2.0 when Off-Trusted Network. |
 
 Create an App Profileand associate the [previously created Forwarding Profile](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#scenario-3-forwarding-profile-on-off-trusted) with it.
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > ***<OS>***. The following example continues using Windows.
-2. On the **App Profiles** tab, click **Add Windows Policy**. The **Add Windows Policy** window appears.
-3. For**Forwarding Profile**, choose the [forwarding profile created previously](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#scenario-3-forwarding-profile-on-off-trusted). See image.
-4. In the **PAC and Proxy** section, for **PAC URL Location**, choose **PAC URL**.
-5. Enter the PAC URL in the **Custom PAC URL** section.
-6. In the **Proxy Configuration** section, enable **Disable Loopback Restriction**.
-7. Enable the **Cache System Proxy on Startup**option. When enabled, this option restores the System PAC when the user exits Zscaler Client Connector.
-8. **Override WPAD**:(Optional) Enable this option if WPAD is in use.
-9. **Restart WinHTTP Service**:(Optional) Enable this option if WPAD is in use. See image.
-10. On the **Advanced** tab, enable the **Tunnel Internal Client Connector Traffic**. See image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **<OS>**. The following example uses Windows.
+2. On the **App Profiles** tab, click **Add Windows Policy**.
+3. In the **Add Windows Policy** drawer, in the **General** section, for **Name**, enter a name for the policy.
+4. For**Forwarding Profile**, choose the [forwarding profile created previously](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments#scenario-3-forwarding-profile-on-off-trusted). See image.
+5. In the **Traffic Steering** section, on the **PAC and Proxy** tab, for **PAC URL Location**, select **PAC URL**.
+6. Enter the PAC URL in the **Custom PAC URL** field.
+7. Under **Proxy Configuration**, enable **Disable Loopback Restriction**.
+8. Enable **Cache System Proxy on Startup**. When enabled, this option restores the System PAC when the user exits Zscaler Client Connector.
+9. **Override WPAD**:(Optional) Enable this option if WPAD is in use.
+10. **Restart WinHTTP Service**:(Optional) Enable this option if WPAD is in use. See image.
 11. On the **App and IP Bypass** tab, in the **IP Bypasses** section, for **IPv4 Exclusion**, ensure that all internal IP subnets are added to ensure the internal traffic is not tunneled to Internet & SaaS. See image.
-12. For **IPv4 Inclusion**, ensure that `0.0.0.0/0` is present in the dropdown list. See image.
-13. **For Domain Exclusion**, add a list of all internal domains in the Domain Exclusion field for which DNS requests are sent to internal DNS servers and not Internet & SaaS. See image.
-14. **For Domain Inclusion**, ensure `*` is added to the Domain Inclusion field, so all external DNS requests are tunneled via Internet & SaaS. See image.
+12. For **IPv4 Inclusion**, ensure that `0.0.0.0/0` is present in the drop-down list. See image.
+13. On the **DNS** tab, for**Domain Exclusion**, add a list of all internal domains in the Domain Exclusion field for which DNS requests are sent to internal DNS servers and not Internet & SaaS. See image.
+14. For **Domain Inclusion**, ensure `*` is added to the Domain Inclusion field so that all external DNS requests are tunneled via Internet & SaaS. See image.
+15. On the **Advanced** tab, enable **Tunnel Internal Client Connector Traffic**. See image.
 
 [Image: Add Windows Policy window]
 
 [Image: PAC and Proxy]
-
-[Image: Advanced configuration, Tunnel Internal Client Connector Traffic option selected]
 
 [Image: App and IP Bypass section, IPv4 Exclusion]
 
@@ -704,12 +689,14 @@ Create an App Profileand associate the [previously created Forwarding Profile](h
 
 [Image: DNS, Domain Inclusion]
 
+[Image: Advanced configuration, Tunnel Internal Client Connector Traffic option selected]
+
 The detailed steps to deploy a Private Service Edge for Internet & SaaS cluster are not covered in this article because they are well documented in the Zscaler Help Portal.
 
 - [Deploying a Zscaler Private Service Edge for Internet & SaaS](https://help.zscaler.com/zia/deploying-private-service-edge)
 - [Deploying a Zscaler Virtual Service Edge for Internet & SaaS](https://help.zscaler.com/zia/configuring-virtual-service-edge-clusters)
 
-Create a new Internet & SaaS Location and associate the Private Service Edge for Internet & SaaS cluster to that location and ensure that Force Authentication is enabled for that location to prevent traffic leakage with an open proxy.
+Create a new Internet & SaaS Location and associate the Private Service Edge for Internet & SaaS cluster to that location. Then ensure that Force Authentication is enabled for that location to prevent traffic leakage with an open proxy.
 
 In this scenario, Zscaler Client Connector forwards Internet & SaaS traffic across all ports and protocols using Z-Tunnel 2.0 via a third-party proxy. Private Access M-Tunnels and authentication traffic are forwarded using the Zscaler GVIP. The Zscaler GVIP, in turn, forwards the traffic to Private Access services in the Zscaler cloud.
 
@@ -717,7 +704,7 @@ In this scenario, Zscaler Client Connector forwards Internet & SaaS traffic acro
 
 The configuration for this scenario is the same as [Scenario 3](https://help.zscaler.com/client-connector/implementing-zscaler-client-connector-no-default-route-environments) with the following exceptions regarding the third-party proxy:
 
-- The Forwarding Profile for Z-Tunnel 2.0, when on-premises should only use TLS (instead of DTLS).
+- The Forwarding Profile for Z-Tunnel 2.0, when on-premises, should only use TLS (instead of DTLS).
 - The proxy must not attempt to authenticate requests destined for Zscaler IP addresses.
 - The proxy must not attempt to authenticate requests destined for the IdP.
 - The proxy must not attempt to re-resolve DNS based on SNI.
@@ -728,20 +715,20 @@ The configuration for this scenario is the same as [Scenario 3](https://help.zsc
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-api-key-management","lastmod":"2026-10-02T21:06Z","nid":"1395516"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-api-key-management","lastmod":"2026-12-15T20:06Z","nid":"1395516"} -->
 ## About API Key Management
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-api-key-management
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > API Key Management > About API Key Management
-- Last modified: 2026-10-02T21:06Z
-- Summary: Information on Zscaler Client Connector API keys and the Public API page within the Zscaler Admin Console.
+- Last modified: 2026-12-15T20:06Z
+- Summary: Information on Zscaler Client Connector API keys and the Client Connector API page within the Zscaler Admin Console.
 
 [Watch a video about API Key Management.](https://fast.wistia.net/embed/iframe/ohezo0fe9l)
 
 Zscaler Client Connector gives you programmatic access through APIs to manage Zscaler Client Connector features. An API key is required to access the publicly available set of Zscaler Client Connector APIs. An API key consists of a client ID and a client secret. Both are required for authentication prior to accessing a publicly available set of Zscaler Client Connector APIs.
 
-Generating an API key only occurs in the Zscaler Admin Console from the Public API page. Client IDs are always accessible from the page. Client secrets are only displayed when the key is first created, and they are not available in the saved configuration.
+Generating an API key only occurs in the Zscaler Admin Console from the Client Connector API page. Client IDs are always accessible from the page. Client secrets are only displayed when the key is first created, and they are not available in the saved configuration.
 
 API keys provide the following benefits and enable you to:
 
@@ -750,9 +737,9 @@ API keys provide the following benefits and enable you to:
 
 If you must obtain API keys or secrets to access [Zscaler OneAPI](https://help.zscaler.com/oneapi)endpoints, see [About API Clients](https://help.zscaler.com/zidentity/about-api-clients) in Authentication Service.
 
-## About the Public API Page
+## About the Client Connector API Page
 
-On the Public API page (Administration > API > Client Connector API), you can do the following:
+On the Client Connector API page (Administration > API > Client Connector API), you can do the following:
 
 1. [Add an API key](https://help.zscaler.com/zscaler-client-connector/adding-api-key).
 2. View a list of all the API keys.
@@ -760,18 +747,18 @@ On the Public API page (Administration > API > Client Connector API), you can do
 4. [Edit an API key](https://help.zscaler.com/zscaler-client-connector/editing-api-key).
 5. Delete an API key.
 
-[Image: Public API page]
+[Image: Client Connector API page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-app-supportability","lastmod":"2026-10-01T08:46Z","nid":"1317651"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-app-supportability","lastmod":"2026-11-12T20:06Z","nid":"1317651"} -->
 ## About App Supportability
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-app-supportability
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > App Supportability > About App Supportability
-- Last modified: 2026-10-01T08:46Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to allow users to request support for the Zscaler Client Connector and to access logging controls.
 
 App Supportability settings provide you with the following benefits and allow you to configure the following settings for Zscaler Client Connector:
@@ -794,8 +781,6 @@ On the App Supportability page (Infrastructure > Advanced Settings > App Support
 7. [Register devices with the ZPA IdP username.](https://help.zscaler.com/zscaler-client-connector/registering-devices-zpa-idp-username)
 
 [Image: App Supportability]
-
-To learn more about other Zscaler Client Connector Support features, see [About Zscaler Client Connector Support](https://help.zscaler.com/zscaler-client-connector/about-zscaler-app-support).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -835,112 +820,68 @@ On the Application Bypass page (Infrastructure > Client Connector > IP Bypass), 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-audit-logs","lastmod":"2026-09-30T21:06Z","nid":"1345601"} -->
-## Understanding Audit Logs
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-audit-logs","lastmod":"2026-12-23T06:06Z","nid":"1345601"} -->
+## About Audit Logs
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-audit-logs
 - Product: Client Connector
-- Path: Zscaler Client Connector Help > Administration > Understanding Audit Logs
-- Last modified: 2026-09-30T21:06Z
+- Path: Zscaler Client Connector Help > Administration > About Audit Logs
+- Last modified: 2026-12-23T06:06Z
 - Summary: Information on audit logs, including policy and configuration change logs, within the Zscaler Admin Console.
 
 [Watch a video about Audit Logs.](https://fast.wistia.net/embed/iframe/0woqdyg8oj)
 
-Zscaler records the login name and IP address of every admin who logs in to the Zscaler Admin Console and changes policies or configuration settings. Audit logs display an admin's login and logout record (i.e., timestamps, actions, IP, etc.) and any configuration changes they completed. Audit logs are stored for up to 6 months.
+Zscaler records the login name and IP address of every admin who logs in to the Zscaler Admin Console and changes policies or configuration settings. Audit logs display an admin's login and logout record and any actions (change configuration or policy) they performed. Audit logs are stored for up to 6 months.
 
-To view and filter admin audit log records, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Data Explorer** > **Audit Logs** > **Mobile Administration**.
+Audit logs provide the following benefits and enable you to:
 
-For each admin audit record, the following information is displayed:
+- Monitor administrator activity in the Zscaler Admin Console.
+- Audit the log records and admin activities.
 
-- **Timestamp**: The local time of the admin’s last login or last logout.
-- **Action**: The action performed by the admin.
-  - List of all potential actions
-  - You can also see configuration changes for each action
-- **Category**: A location in the Zscaler Admin Console where the action was performed.
-  - List of all potential categories
-- **Sub-Category**: The specific location within a category.
-  - List of all potential subcategories
-- **Resource**: The specific location within a subcategory.
-- **Admin ID**: The admin’s login ID.
-- **Client IP**: The source IP address for the admin.
-- **Result**: The outcome of an action.
-  - If the action was a success, it will show as a green circle with a check mark inside.
-  - If the action was a failure, it will show as a red circle with an X inside.
+## About the Audit Logs Page
 
-In the **Audit Logs** page:
+On the Audit Logs page (Data Explorer > Audit Logs > Mobile Administration), you can do the following:
 
-- You can filter the table by time range, action, category, subcategory, and result by selecting the appropriate option from the drop-down menus.
-- You can use the Search option to search for audit entries based on Client IP, Resource, or Admin ID.
-- You can also use the Export option to export the audit entries.
+1. Search for audit log records by resource, admin ID, or client IP address.
+2. Export audit log records.
+3. [Show or hide columns in the table](https://help.zscaler.com/unified/managing-table-columns).
+4. View and manage the filters applied to audit log records. The number displayed next to the filter icon indicates the number of active filters.
+5. Apply filters to view specific information. After selecting the filter criteria, select the apply filters button to display the matching audit log records.
+6. Clear all applied filters and reset to the default page view. The reset button appears after you apply filters.
+7. View the audit logs. For each record, you can see:
+  - **Timestamp:** The local time of the admin's last login or last logout.
+  - **Action:** The action (create, delete, sign in, sign out, and update) performed by the admin.
+  - **Category:** The module in which the action was performed.
+  - **Subcategory:** The specific section in the module.
+  - **Resource:** The specific configuration item associated with the action performed by the admin.
+  - **Admin ID:** The admin's login ID.
+  - **Client IP:** The source IP address of the client.
+  - **Result:** The outcome of the action performed by the admin.
+  - View the configuration changes for each action.
 
-[Image: Audit Logs page]
+[Image: The filters for the Audit Log page]
 
-- Create
-- Delete
-- Sign In
-- Sign Out
-- Update
+Compare the configuration before and after a change:
 
-You can view visual differences between pre- and post-configuration changes:
+[Image: The types of pre-configuration and post-configuration changes you can view.]
 
-- View additions and deletions by clicking the [Image: The view additions and deletions icon] icon. See an example of an addition. See image.
-- View updates by clicking the [Image: The view updates icon] icon. See an example of modifications to a policy. See image.
+- View updates: Displays modifications to existing configurations. See image.
+- View additions and deletions: Displays configuration items that were added or deleted. See image.
 
 [Image: An example of an addition configuration change]
 
 [Image: An example of a modification configuration change]
-
-- Activate Policy
-- App Profiles
-- Device Overview
-- Device Posture
-- Forwarding Profile
-- IdP User Agent
-- Login
-- Trusted Networks
-- Zscaler Client Connector IdP
-- Zscaler Client Connector Notifications
-- Zscaler Client Connector Store
-- Zscaler Client Connector Support
-- Zscaler Service Entitlement
-
-- Activate Policy
-- Advanced Configuration
-- Android App Profiles
-- App Fail Open
-- App Supportability
-- AUP Settings
-- Device Cleanup
-- Device Posture
-- End Point Integration
-- Export Enrolled Devices
-- Force Remove Device
-- Forwarding Profile
-- IdP User Agent
-- iOS App Profiles
-- Login
-- macOS App Profiles
-- Reminder Notification Settings
-- Soft Remove Device
-- System Tray Notification Settings
-- Traceroute Policy
-- Trusted Networks
-- Update Applications
-- User Privacy
-- Windows App Profiles
-- ZPA Service Entitlement
-- Zscaler Client Connector IdP
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-business-continuity","lastmod":"2026-06-09T21:06Z","nid":"1514406"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-business-continuity","lastmod":"2026-11-04T10:19Z","nid":"1514406"} -->
 ## About Business Continuity
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-business-continuity
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Profile Management > About Business Continuity
-- Last modified: 2026-06-09T21:06Z
+- Last modified: 2026-11-04T10:19Z
 - Summary: Information about business continuity settings
 
 Business Continuity in Private Access allows users to continue to access applications during Private Access-related cloud outages or Internet Service Provider (ISP) outages. Zscaler Client Connector connects users to a Private Cloud to help achieve uninterrupted access without manual intervention.
@@ -949,10 +890,12 @@ To learn more, see [Understanding Business Continuity](https://help.zscaler.com/
 
 Business Continuity is available only for Zscaler Client Connector version 4.6 and later for Windows and for Zscaler Client Connector version 4.7 and later for macOS.
 
+Using machine tunnels with Business Continuity is available for Zscaler Client Connector version 5.0 and later for macOS.
+
 Business Continuity provides the following benefits and enables you to:
 
 - Provide existing users who are enrolled in Zscaler Client Connector continual access to their approved applications during an outage.
-- Enroll new users in Zscaler Client Connector and provide secure access to applications while the Zscaler Admin Console and the cloud are unavailable.
+- Enroll new users in Zscaler Client Connector and provide secure access to applications while the Zscaler Admin Console and the cloud are unavailable. Zscaler Client Connector version 5.0 and later for macOS supports Trusted Network Criteria for new user enrollments with Business Continuity. To learn more, see [About Trust Networks](https://help.zscaler.com/zscaler-client-connector/about-trusted-networks) and [Configuring Business Continuity Settings](https://help.zscaler.com/zpa/configuring-business-continuity-settings).
 
 ## About the Business Continuity Page
 
@@ -965,25 +908,24 @@ On the Business Continuity page (Infrastructure > Connectors > Client > Business
   - **Business Continuity SP CA Certificate**: The service provider certificate for the Business Continuity Domain.
 2. Click **Sync** to retrieve the latest [Business Continuity settings](https://help.zscaler.com/zpa/configuring-business-continuity-settings).
 3. Click **Download Config** to download a configuration file with these settings to use when installing Zscaler Client Connector for users.
-4. Click **Copy Thumbprint** to copy the public key to use when installing Zscaler Client Connector for a new user.
+4. Click **Download SP CA Certificate** to download the service provider certificate for the Business Continuity Domain.
+5. Click **Copy Thumbprint** to copy the public key to use when installing Zscaler Client Connector for a new user.
 
-[Image: Business continuity settings]
+[Image: Business Continuity settings]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-device-groups","lastmod":"2025-12-19T11:05Z","nid":"1408241"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-device-groups","lastmod":"2026-11-09T20:06Z","nid":"1408241"} -->
 ## About Device Groups
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-device-groups
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Service Entitlement > About Device Groups
-- Last modified: 2025-12-19T11:05Z
+- Last modified: 2026-11-09T20:06Z
 - Summary: Assign different policy settings based on device posture profiles.
 
-[Watch a video about Device Groups.](https://fast.wistia.net/embed/iframe/rwfvkb1k6o)
-
-Configuring Zscaler services for device groups allows you to assign entitlements and configure policy settings based on device posture profiles. For example, one user can have two devices, one personal and one employer-provided. The personal device can be enrolled in one service, such as Zscaler Private Access (ZPA), and the employer-provided device can be enrolled in ZPA and Zscaler Digital Experience (ZDX). To learn more, see [Creating Device Groups](https://help.zscaler.com/zscaler-client-connector/add-device-groups-zscaler-private-access-zpa).
+Configuring Zscaler services for device groups allows you to assign entitlements and configure policy settings based on device posture profiles. For example, one user can have two devices, one personal and one employer-provided. The personal device can be enrolled in one service, such as Private Access, and the employer-provided device can be enrolled in Private Access and Digital Experience. To learn more, see [Creating Device Groups](https://help.zscaler.com/zscaler-client-connector/add-device-groups-zscaler-private-access-zpa).
 
 Device Groups provide the following benefits and allow you to:
 
@@ -994,7 +936,7 @@ Device Groups provide the following benefits and allow you to:
 
 ## About Device Groups
 
-On the Device Groups page, you can do the following:
+On the Device Groups page (Infrastructure > Client Connector > Device Groups), you can do the following:
 
 1. [Add a Device Group](https://help.zscaler.com/zscaler-client-connector/add-device-groups-zscaler-private-access-zpa).
 2. [Search for a Device Group](https://help.zscaler.com/zscaler-client-connector/searching-device-groups).
@@ -1007,13 +949,13 @@ On the Device Groups page, you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-device-posture-profiles","lastmod":"2026-09-22T13:40Z","nid":"1328941"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-device-posture-profiles","lastmod":"2026-12-15T11:24Z","nid":"1328941"} -->
 ## About Device Posture Profiles
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-device-posture-profiles
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Device Posture Profiles > About Device Posture Profiles
-- Last modified: 2026-09-22T13:40Z
+- Last modified: 2026-12-15T11:24Z
 - Summary: Information on device posture profiles for Internet & SaaS and Private Access and where to configure the device posture profiles.
 
 [Watch a video on Device Posture Profiles.](https://fast.wistia.net/embed/iframe/bt92oxczqo)
@@ -1053,22 +995,21 @@ On the Device Posture page (Infrastructure > Client Connector > Device Posture),
 1. [Add a device posture profile](https://help.zscaler.com/zscaler-client-connector/configuring-device-posture-profiles).
 2. [Search for a device posture profile](https://help.zscaler.com/zscaler-client-connector/searching-device-posture-profile).
 3. View a list of all configured device posture profiles.
-4. Create a custom view of the Device Posture page.
-5. [Edit a device posture profile](https://help.zscaler.com/zscaler-client-connector/editing-or-deleting-items-zscaler-app-portal).
-6. [Delete a device posture profile](https://help.zscaler.com/zscaler-client-connector/editing-or-deleting-items-zscaler-app-portal).
+4. Edit a device posture profile.
+5. Delete a device posture profile.
 
-[Image: About-Client-Connector-Device-Posture]
+[Image: About the Device Posture page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-endpoint-integration-page","lastmod":"2026-10-01T00:43Z","nid":"1317661"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-endpoint-integration-page","lastmod":"2026-11-12T20:06Z","nid":"1317661"} -->
 ## About the Endpoint Integration Page
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-endpoint-integration-page
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > Endpoint Integration > About the Endpoint Integration Page
-- Last modified: 2026-10-01T00:43Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: Information on where to configure how Zscaler Client Connector interacts with applications installed on the device.
 
 In the Zscaler Admin Console, you can configure how Zscaler Client Connector interacts with applications installed on the device.
@@ -1097,16 +1038,16 @@ On the Endpoint Integration page (Infrastructure > Advanced Settings > Endpoint 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-enrolled-devices","lastmod":"2026-09-21T17:21Z","nid":"1296746"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-enrolled-devices","lastmod":"2026-12-02T05:47Z","nid":"1296746"} -->
 ## About Enrolled Devices
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-enrolled-devices
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Monitoring Usage > About Enrolled Devices
-- Last modified: 2026-09-21T17:21Z
+- Last modified: 2026-12-02T05:47Z
 - Summary: Information on where to view a list of enrolled devices, device fingerprint information, and remove apps from devices in the Zscaler Admin Console.
 
-[Watch a video about Enrolled Devices](https://fast.wistia.net/embed/iframe/g3zfrh3wzo) (shows legacy UI).
+[Watch a video about Enrolled Devices.](https://fast.wistia.net/embed/iframe/whx9q771j7)
 
 From the Zscaler Admin Console, you can view a list of enrolled devices, view device fingerprint information, and soft remove devices.
 
@@ -1134,7 +1075,7 @@ On the Device Management page (Infrastructure > Client Connector > Device Overvi
   5. **Hardware Fingerprint**: The unique ID created from the device’s hardware, such as a serial number, BIOS ID, battery ID, etc.
   6. **Zscaler Client Connector Version**: The Zscaler Client Connector version installed on the devices.
   7. **App Profile Name**: A custom name that an administrator configures when creating or modifying app profiles for each OS (Windows, macOS, Linux, etc.).
-4. View a list of enrolled devices for your organization. For each enrolled device, you can view these fields. You can customize what you see on the screen. For details, refer to step 7. **User ID**: The enrolled user for the device.; **OS Type**: The device operating system.; **Device Model**: The device model.; **Zscaler Client Connector Version**: The Zscaler Client Connector version installed on the device.; **Device State**: The status of the device. To learn more, see [Device States for Enrolled Devices](https://help.zscaler.com/zscaler-client-connector/device-states-enrolled-devices).; **Zscaler Digital Experience Version**: The Digital Experience (ZDX) version installed on the device.; **Zscaler Deception Version**: The Deception version installed on the device.; **Unique-ID**: The Zscaler-provided device's unique identifier.; **Hardware Fingerprint**: The unique ID created from the device’s hardware, such as a serial number, BIOS ID, battery ID, etc.; **Configuration Download Count**: The total number of times the app profile was updated on the device since enrollment.; **Tunnel Version**: The last Zscaler Tunnel (Z-Tunnel) version the device connected with.; **Policy Name**: The Zscaler Client Connector profile assigned to the device. To learn more, see [About Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/about-zscaler-client-connector-app-profiles).; **OS Version**: The version of the operating system for the device.; **Machine Hostname**: If **Collect Machine Hostname Information** is enabled, this field displays the machine hostname. When disabled, this field does not display the machine hostname.; **MAC Address**: The device's media access control address.; **Manufacturer**: The device's manufacturer.; **Owner**: If **Collect Device Owner Information** is enabled, this field displays the device owner information. For Windows and macOS, this is the locally logged in user. For Android and iOS, this is the Zscaler Client Connector username. When disabled, this field does not display device owner information.; **Last Registration Time**: The last time the user logged in to Zscaler Client Connector on the device.; **Keep Alive Time**: The keepalive occurs every 80 minutes.; **Last Deregistration Time**: The last time the user logged out of Zscaler Client Connector on the device.; **Last Configuration Download Time**: The last time the Zscaler Client Connector profile was updated. To learn more, see [Zscaler Client Connector Update Intervals](https://help.zscaler.com/zscaler-client-connector/zscaler-app-update-intervals).; **Last Seen with Client Connector Active**: The last time that Zscaler Client Connector was active on the device.; **Last Seen Connected to ZIA**: The last known date and time of connection to Internet & SaaS (ZIA).; **Zscaler Client Connector Revert Status**: Statuses include **Unknown**, **InProgress**, **PreviousBuildNotAvailable**, **RevertFailed**, and **RevertSuccess**.; **Department**: Department information synced from Internet & SaaS.; **Active Tunnel SDK Version**: The current tunnel SDK version to allow admins to track the devices switching between multiple tunnel SDK versions.; **Installation Type**: The type of installation (Strict Enforcement or General Deployment).; **Serial Number**: The device’s serial number.; **DC Location Method**: The method used to locate the nearest data center (Source IP or Device Geolocation).
+4. View a list of enrolled devices for your organization. For each enrolled device, you can view these fields. You can customize what you see on the screen. For details, refer to step 7. **User ID**: The enrolled user for the device.; **OS Type**: The device operating system.; **Device Model**: The device model.; **Zscaler Client Connector Version**: The Zscaler Client Connector version installed on the device.; **Device State**: The status of the device. To learn more, see [Device States for Enrolled Devices](https://help.zscaler.com/zscaler-client-connector/device-states-enrolled-devices).; **Zscaler Digital Experience Version**: The Digital Experience (ZDX) version installed on the device.; **Zscaler Deception Version**: The Deception version installed on the device.; **Unique-ID**: The Zscaler-provided device's unique identifier.; **Hardware Fingerprint**: The unique ID created from the device’s hardware, such as a serial number, BIOS ID, battery ID, etc.; **Configuration Download Count**: The total number of times the app profile was updated on the device since enrollment.; **Tunnel Version**: The last Zscaler Tunnel (Z-Tunnel) version the device connected with.; **Policy Name**: The Zscaler Client Connector profile assigned to the device. To learn more, see [About Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/about-zscaler-client-connector-app-profiles).; **OS Version**: The version of the operating system for the device.; **Machine Hostname**: If **Collect Machine Hostname Information** is enabled, this field displays the machine hostname. When disabled, this field does not display the machine hostname.; **MAC Address**: The device's media access control address.; **Manufacturer**: The device's manufacturer.; **Owner**: If **Collect Device Owner Information** is enabled, this field displays the device owner information. For Windows and macOS, this is the locally logged in user. For Android and iOS, this is the Zscaler Client Connector username. When disabled, this field does not display device owner information.; **Last Registration Time**: The last time the user logged in to Zscaler Client Connector on the device.; **Keep Alive Time**: The keepalive occurs every 80 minutes.; **Last Deregistration Time**: The last time the user logged out of Zscaler Client Connector on the device.; **Last Configuration Download Time**: The last time the Zscaler Client Connector profile was updated. To learn more, see [Zscaler Client Connector Update Intervals](https://help.zscaler.com/zscaler-client-connector/zscaler-app-update-intervals).; **Last Seen with Client Connector Active**: The last time that Zscaler Client Connector was active on the device.; **Last Seen Connected to ZIA**: The last known date and time of connection to Internet & SaaS (ZIA).; **Zscaler Client Connector Revert Status**: Statuses include **Unknown**, **InProgress**, **PreviousBuildNotAvailable**, **RevertFailed**, and **RevertSuccess**.; **Department**: Department information synced from Internet & SaaS.; **Active Tunnel SDK Version**: The current tunnel SDK version to allow admins to track the devices switching between multiple tunnel SDK versions.; **Installation Type**: The type of installation (Strict Enforcement or General Deployment).; **Serial Number**: The device’s serial number.; **DC Location Method**: The method used to locate the nearest service location (Source IP or Device Geolocation).
 5. [View the device fingerprint for each enrolled device](https://help.zscaler.com/zscaler-client-connector/viewing-device-fingerprint-enrolled-device). You can also view the [one-time password](https://help.zscaler.com/zscaler-client-connector/about-one-time-passwords-enrolled-devices) for each device.
 6. Select devices for soft removal from the Zscaler Admin Console.
 7. Create a custom view of the Device Management page by modifying the displayed columns and the number of rows.
@@ -1154,13 +1095,13 @@ On the Device Management page (Infrastructure > Client Connector > Device Overvi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-failed-posture-devices","lastmod":"2026-09-22T10:13Z","nid":"1529280"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-failed-posture-devices","lastmod":"2026-10-26T18:12Z","nid":"1529280"} -->
 ## About Failed Posture Devices
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-failed-posture-devices
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Monitoring Usage > About Failed Posture Devices
-- Last modified: 2026-09-22T10:13Z
+- Last modified: 2026-10-26T18:12Z
 - Summary: Information on where to view a list of devices that failed posture checks in the Zscaler Admin Console.
 
 Failed Posture Devices is available only if you have Digital Experience (ZDX) or Zscaler Client Connector Telemetry enabled.
@@ -1197,13 +1138,13 @@ By default, each page shows up to 50 devices. View more devices by using the tab
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-forwarding-profiles","lastmod":"2026-10-02T21:06Z","nid":"1317646"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-forwarding-profiles","lastmod":"2026-12-21T17:29Z","nid":"1317646"} -->
 ## About Forwarding Profiles
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-forwarding-profiles
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Forwarding Traffic Management > About Forwarding Profiles
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-21T17:29Z
 - Summary: Information on forwarding profiles and where to configure them in the Zscaler Client Connector Portal.
 
 [Watch a video about forwarding profiles.](https://fast.wistia.net/embed/iframe/3gikxer9e2)
@@ -1265,13 +1206,13 @@ If you don't configure additional forwarding profiles, Zscaler provides a defaul
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-internet-saas-posture-profiles","lastmod":"2026-09-30T21:06Z","nid":"1385056"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-internet-saas-posture-profiles","lastmod":"2026-12-15T11:17Z","nid":"1385056"} -->
 ## About Internet & SaaS Posture Profiles
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-internet-saas-posture-profiles
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Device Posture Profiles > About Internet & SaaS Posture Profiles
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-12-15T11:17Z
 - Summary: Information on Internet & SaaS posture profiles and where to add posture profiles.
 
 [Watch a video about Internet & SaaS Posture Profiles.](https://fast.wistia.net/embed/iframe/wrcft32xt4)
@@ -1287,27 +1228,26 @@ Internet & SaaS device posture profiles provide the following benefits and allow
 
 ## About the Internet & SaaS Posture Profiles Page
 
-On the Internet & SaaS Posture Profiles page (Infrastructure > Client Connector > Internet & SaaS Posture Profiles), you can do the following:
+On the Internet & SaaS Posture Profiles page (Infrastructure > Client Connector > Internet & SaaS Posture Profile), you can do the following:
 
-1. [Add posture profile rules for a specific platform.](https://help.zscaler.com/zscaler-client-connector/adding-internet-saas-posture-profiles)
-2. Search for an [Internet & SaaS posture profile](https://help.zscaler.com/zscaler-client-connector/searching-internet-saas-posture-profile).
+1. Search for an [Internet & SaaS posture profile](https://help.zscaler.com/zscaler-client-connector/searching-internet-saas-posture-profile).
+2. [Add posture profile rules for a specific platform.](https://help.zscaler.com/zscaler-client-connector/adding-internet-saas-posture-profiles)
 3. View a list of all configured posture profile rules for a specific platform.
-4. Create a custom view of the Internet & SaaS Posture Profiles page.
-5. [Edit a posture profile rule.](https://help.zscaler.com/zscaler-client-connector/editing-or-deleting-items-zscaler-client-connector-portal)
-6. [Delete a posture profile rule.](https://help.zscaler.com/zscaler-client-connector/editing-or-deleting-items-zscaler-client-connector-portal)
+4. Edit a posture profile rule.
+5. Delete a posture profile rule.
 
-[Image: Client Connector Manage Internet & SaaS Posture]
+[Image: View and create Internet & SaaS posture profiles]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-location-based-policies","lastmod":"2026-10-02T21:06Z","nid":"1532831"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-location-based-policies","lastmod":"2026-10-26T09:29Z","nid":"1532831"} -->
 ## About Location-Based Policies
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-location-based-policies
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Location-Based Policies > About Location-Based Policies
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-10-26T09:29Z
 - Summary: Information about using location-based policies to steer traffic and manage endpoint firewall rules.
 
 Location-based policies are rulesets that steer traffic and apply endpoint firewall rules based on a user’s network type (e.g, On-Trusted or Off-Trusted). These rulesets can include inbound and outbound endpoint firewall rules, DNS domain inclusions and exclusions, and bypasses for applications and IP addresses. Rulesets can include traffic steering only, endpoint firewall rules only, or a combination of both. You can add a ruleset for each network type and assign the rulesets to app profiles.
@@ -1355,13 +1295,13 @@ On the Location-Based Policies page (Infrastructure > Client Connector > Locatio
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-machine-tunnels","lastmod":"2026-10-02T14:54Z","nid":"1370131"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-machine-tunnels","lastmod":"2026-10-16T21:06Z","nid":"1370131"} -->
 ## About Machine Tunnels
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-machine-tunnels
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Monitoring Usage > About Machine Tunnels
-- Last modified: 2026-10-02T14:54Z
+- Last modified: 2026-10-16T21:06Z
 - Summary: Information on where to view a list of machine tunnels, details about each machine tunnel, and remove machine tunnels in the Zscaler Admin Console.
 
 A machine tunnel allows a user's Windows or macOS device to establish a connection to a service before the user is logged in to Zscaler Client Connector. Zscaler Client Connector doesn't support machine tunnels for iOS, Linux, Android, and Android on ChromeOS.
@@ -1411,13 +1351,13 @@ On the Machine Tunnel page (Infrastructure > Client Connector > Machine Tunnel),
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-network-performance","lastmod":"2026-09-30T23:55Z","nid":"1328966"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-network-performance","lastmod":"2026-11-12T20:06Z","nid":"1328966"} -->
 ## Configuring Traceroute Information Collection for Network Performance
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-network-performance
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > Network Performance > Configuring Traceroute Information Collection for Network Performance
-- Last modified: 2026-09-30T23:55Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to configure Zscaler Client Connector to collect traceroute information on the connection between devices and the Zscaler cloud to check network performance.
 
 You can use Zscaler Client Connector to collect traceroute information on the connection between devices and the Zscaler cloud, and store the results to check or troubleshoot network performance.
@@ -1440,13 +1380,13 @@ When Zscaler Client Connector collects traceroute information, it's stored local
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-one-time-passwords-enrolled-devices","lastmod":"2026-09-22T08:32Z","nid":"1334536"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-one-time-passwords-enrolled-devices","lastmod":"2026-10-26T12:12Z","nid":"1334536"} -->
 ## Accessing One-Time Passwords for Enrolled Devices
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-one-time-passwords-enrolled-devices
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Monitoring Usage > Accessing One-Time Passwords for Enrolled Devices
-- Last modified: 2026-09-22T08:32Z
+- Last modified: 2026-10-26T12:12Z
 - Summary: Information on the one-time password for each enrolled device. This password is usable in place of passwords defined in the Zscaler Client Connector profile.
 
 You can view and copy the one-time password (OTP) for each [enrolled device](https://help.zscaler.com/zscaler-client-connector/viewing-device-fingerprint-enrolled-device). You can use this OTP in place of passwords defined in [app profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles).
@@ -1464,13 +1404,13 @@ To view and copy an OTP:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-partner-devices","lastmod":"2026-09-22T10:01Z","nid":"1420126"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-partner-devices","lastmod":"2026-10-27T21:06Z","nid":"1420126"} -->
 ## About Partner Devices
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-partner-devices
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Monitoring Usage > About Partner Devices
-- Last modified: 2026-09-22T10:01Z
+- Last modified: 2026-10-27T21:06Z
 - Summary: Information on where to view a list of partner devices with access to an organization's tenant in the Zscaler Admin Console.
 
 In the Zscaler Admin Console, you can view a list of partner devices with access to your organization's tenant. You can give partner organizations access to your organization's tenant by enabling access. To learn more, see [EnablingPrivate Access Partner Logins](https://help.zscaler.com/zscaler-client-connector/enabling-zpa-partner-logins).
@@ -1520,16 +1460,14 @@ By default, each page shows up to 100 devices. View more devices by using the ta
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-platform-settings","lastmod":"2026-09-30T21:06Z","nid":"1443706"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-platform-settings","lastmod":"2026-12-18T16:42Z","nid":"1443706"} -->
 ## About Platform Settings
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-platform-settings
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Platform and Authentication Management > About Platform Settings
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-12-18T16:42Z
 - Summary: About configurations users can make on the Platforms Settings page
-
-[Watch a video about Platform Settings.](https://fast.wistia.net/embed/iframe/ci0mpfxiy5)
 
 The Platform Settings page allows you to configure settings by platform.
 
@@ -1564,61 +1502,67 @@ If both options are selected, Browser-Based Authentication overrides WebView2.
 
 1. [Enable Browser-Based Authentication](https://help.zscaler.com/zscaler-client-connector/enabling-browser-based-authentication).
 2. [Enable WebView2 authentication.](https://help.zscaler.com/zscaler-client-connector/enabling-webview-2.0-authentication)
-3. [Enable resizing of the Zscaler Client Connector authentication window.](https://help.zscaler.com/zscaler-client-connector/enabling-resizing-zscaler-client-connector-authentication-window)
-4. [Set the global default log mode](https://help.zscaler.com/zscaler-client-connector/configuring-global-default-log-level).
-5. [Enable IPv6 resolution for Zscaler domains](https://help.zscaler.com/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains).
-6. [Enable Digital Experience (ZDX) Module upgrades via the CLI.](https://help.zscaler.com/zscaler-client-connector/enabling-zdx-module-upgrades-cli)
-7. [Configure passwords for access in unattended mode](https://help.zscaler.com/zscaler-client-connector/configuring-passwords-access-unattended-mode).
+3. Enable Browser-Based Authentication for Business Continuity.
+4. [Enable resizing of the Zscaler Client Connector authentication window.](https://help.zscaler.com/zscaler-client-connector/enabling-resizing-zscaler-client-connector-authentication-window)
+5. [Set the global default log mode](https://help.zscaler.com/zscaler-client-connector/configuring-global-default-log-level).
+6. [Enable IPv6 resolution for Zscaler domains](https://help.zscaler.com/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains).
+7. [Enable Digital Experience (ZDX) Module upgrades via the CLI.](https://help.zscaler.com/zscaler-client-connector/enabling-zdx-module-upgrades-cli)
+8. [Default to Modern Client UI Experience](https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience).
+9. [Configure passwords for access in unattended mode](https://help.zscaler.com/zscaler-client-connector/configuring-passwords-access-unattended-mode).
 
 [Image: Platform Settings for Windows]
 
 To configure platform settings for macOS, click the**Platform Settings** tab, and select from the following settings:
 
 1. [Choose the authentication browser type](https://help.zscaler.com/zscaler-client-connector/enabling-browser-based-authentication#macOS).
-2. [Set the global default log mode](https://help.zscaler.com/zscaler-client-connector/configuring-global-default-log-level).
-3. [Enable IPv6 resolution for Zscaler domains](https://help.zscaler.com/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains).
+2. Enable Browser-Based Authentication for Business Continuity.
+3. [Set the global default log mode](https://help.zscaler.com/zscaler-client-connector/configuring-global-default-log-level).
+4. [Enable IPv6 resolution for Zscaler domains](https://help.zscaler.com/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains).
+5. [Default to Modern Client UI Experience](https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience).
 
 [Image: Platform Settings for macOS]
 
-To configure platform settings for Linux, click the **Platform Settings** tab, and select from the following settings:
+To configure platform settings for Linux, click the **Platform Settings** tab and then click **Edit**. The **Edit Platform Settings**drawer appears. Select from the following settings:
 
 1. [Enable Browser-Based Authentication](https://help.zscaler.com/zscaler-client-connector/enabling-browser-based-authentication).
 2. [Set the global default log mode](https://help.zscaler.com/zscaler-client-connector/configuring-global-default-log-level).
+3. [Default to Modern Client UI Experience](https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience).
 
 [Image: Platform Settings for Linux]
 
-To configure platform settings for iOS, click the **Platform Settings** tab, and select from the following settings:
+To configure platform settings for iOS, click the **Platform Settings** tab and then click **Edit**. The **Edit Platform Settings**drawer appears. Select from the following settings:
 
 1. [Enable Browser-Based Authentication](https://help.zscaler.com/zscaler-client-connector/enabling-browser-based-authentication).
 2. [Set the global default log mode](https://help.zscaler.com/zscaler-client-connector/configuring-global-default-log-level).
-3. [Use Device Groups in Service Entitlement](https://help.zscaler.com/zscaler-client-connector/enabling-device-groups-android).
+3. [Enable IPv6 Resolution for Zscaler Domain](https://help.zscaler.com/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains).
+4. [Use Device Groups in Service Entitlement](https://help.zscaler.com/zscaler-client-connector/enabling-device-groups-android).
+5. [Default to Modern Client UI Experience](https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience).
 
 [Image: Platform Settings for iOS]
 
-To configure platform settings for Android, click the **Platform Settings** tab, and select from the following settings:
+To configure platform settings for Android, click the **Platform Settings** tab and then click **Edit**. The **Edit Platform Settings**drawer appears. Select from the following settings:
 
 1. [Enable Browser-Based Authentication](https://help.zscaler.com/zscaler-client-connector/enabling-browser-based-authentication).
 2. [Set the global default log mode](https://help.zscaler.com/zscaler-client-connector/configuring-global-default-log-level).
-3. [Enable IPv6 resolution for Zscaler domains](https://help.zscaler.com/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains).
+3. [Enable IPv6 Resolution for Zscaler Domain](https://help.zscaler.com/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains).
 4. [Use Device Groups in Service Entitlement](https://help.zscaler.com/zscaler-client-connector/enabling-device-groups-android).
+5. [Default to Modern Client UI Experience](https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience).
 
 [Image: Platform Settings for Android]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-role-management","lastmod":"2026-09-30T21:06Z","nid":"1414411"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-role-management","lastmod":"2026-11-06T20:06Z","nid":"1414411"} -->
 ## About Role Management
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-role-management
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > About Role Management
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-11-06T20:06Z
 - Summary: Information on managing roles in theZscaler Admin Console.
 
 You can create roles to control access to Zscaler Admin Console settings and assign these roles to Internet & SaaS, Private Access, and Digital Experience (ZDX) administrators.
-
-<p> The following three access levels are available when <a href="/zscaler-client-connector/about-role-mangement?check_logged_in=1" target="_blank">creating a role</a>. You can also create a custom access level for a setting based on these access levels: </p> <ul> <li> <strong>Full</strong>: View and configure settings. </li> <li> <strong>View Only</strong>: View settings. </li> <li> <strong>None</strong>: Setting is hidden. </li> </ul>
 
 ## About the Administration Management Page
 
@@ -1640,13 +1584,13 @@ On the Administration Management page (Administration > Role Management > Client
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-trusted-networks","lastmod":"2026-10-02T21:06Z","nid":"1345606"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-trusted-networks","lastmod":"2026-12-21T17:40Z","nid":"1345606"} -->
 ## About Trusted Networks
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-trusted-networks
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Forwarding Traffic Management > About Trusted Networks
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-21T17:40Z
 - Summary: Information on where to predefine your networks in order to select multiple trusted networks in Zscaler Client Connector forwarding profile.
 
 [Watch a video about Trusted Networks.](https://fast.wistia.net/embed/iframe/uccu8mi4d4)
@@ -1654,6 +1598,8 @@ On the Administration Management page (Administration > Role Management > Client
 To have Zscaler Client Connector identify one of your organization's trusted networks, you must first define conditions for that network as criteria that Zscaler Client Connector uses for verification.
 
 Predefining the Trusted Network Criteria for your networks on theTrusted Networks page allows you to select multiple trusted networks in a [forwarding profile](https://help.zscaler.com/zscaler-client-connector/about-forwarding-profiles). This prevents you from having to define the same network repeatedly for your forwarding profiles.
+
+Zscaler Client Connector version 5.0 and later for macOS supports Trusted Network Criteria for new user enrollments with Business Continuity.
 
 Trusted Networks provide the following benefits and allow you to:
 
@@ -1677,13 +1623,13 @@ On the Trusted Networks page (Infrastructure > Location Management > Trusted Net
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-user-privacy","lastmod":"2026-10-01T00:02Z","nid":"1317656"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-user-privacy","lastmod":"2026-11-12T20:06Z","nid":"1317656"} -->
 ## About User Privacy
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-user-privacy
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > User Privacy > About User Privacy
-- Last modified: 2026-10-01T00:02Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: Information on where to configure the various user privacy settings from the Zscaler Admin Console.
 
 From the Zscaler Admin Console, you can configure user privacy for various settings.
@@ -1719,13 +1665,13 @@ On the User Privacy page (Infrastructure > Advanced Settings > User Privacy), yo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-z-tunnel-1.0-z-tunnel-2.0","lastmod":"2026-04-28T07:06Z","nid":"1349781"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-z-tunnel-1.0-z-tunnel-2.0","lastmod":"2026-12-18T11:21Z","nid":"1349781"} -->
 ## About Z-Tunnel 1.0 & Z-Tunnel 2.0
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-z-tunnel-1.0-z-tunnel-2.0
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Forwarding Traffic Management > About Z-Tunnel 1.0 & Z-Tunnel 2.0
-- Last modified: 2026-04-28T07:06Z
+- Last modified: 2026-12-18T11:21Z
 - Summary: Information on the two versions of Zscaler Tunnel (Z-Tunnel), which Zscaler Client Connector uses to forward traffic.
 
 [Watch a video about Z-Tunnel 1.0 & 2.0.](https://fast.wistia.net/embed/iframe/bn9cvpm7e6)
@@ -1753,18 +1699,18 @@ To use Z-Tunnel 2.0:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-zscaler-client-connector-app-profiles","lastmod":"2026-09-21T09:30Z","nid":"1317636"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-zscaler-client-connector-app-profiles","lastmod":"2026-11-18T10:17Z","nid":"1317636"} -->
 ## About Zscaler Client Connector App Profiles
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-zscaler-client-connector-app-profiles
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Profile Management > About Zscaler Client Connector App Profiles
-- Last modified: 2026-09-21T09:30Z
+- Last modified: 2026-11-18T10:17Z
 - Summary: Information on Zscaler Client Connector app profiles and where to configure app profile rules.
 
 In the Zscaler Admin Console, you can configure [app profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-profiles) by adding policy rules to each profile. You can select the order of precedence among the rules and to whom each rule applies (all users or different groups of users). When a user enrolls the app with the Zscaler service, the app uses the order of precedence and identity of the user to download an app profile with the appropriate policy rule. To learn more, see [Zscaler Client Connector Profile Rule Example](https://help.zscaler.com/zscaler-client-connector/zscaler-app-profile-rule-example).
 
-The app checks for profile updates and downloads any changes whenever users log out and back into the app or restart their computers.
+The app checks for profile updates and downloads any changes whenever users log out and back into the app.
 
 App profiles provide the following benefits and allow you to:
 
@@ -1792,16 +1738,14 @@ On the App Profiles page (Infrastructure > Client Connector > *OS Name*), you ca
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-zscaler-client-connector-app-store","lastmod":"2026-10-02T21:06Z","nid":"1317641"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-zscaler-client-connector-app-store","lastmod":"2026-11-06T20:06Z","nid":"1317641"} -->
 ## About the Zscaler Client Connector App Store
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-zscaler-client-connector-app-store
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > Zscaler Client Connector Store Settings > About the Zscaler Client Connector App Store
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-11-06T20:06Z
 - Summary: Information on where to configure update settings for Zscaler Client Connector or download the Windows, macOS, Android, or Linux versions of the app.
-
-[Watch a video about the Zscaler Client Connector App Store including configuring an app update.](https://fast.wistia.net/embed/iframe/fwtpemu3u9)
 
 In the Zscaler Admin Console on the Zscaler Client Connector App Store page, you can control which version (if any) of Zscaler Client Connector is available when end users manually update the app or when you configure automatic app updates. You can also download Zscaler Client Connector from this page.
 
@@ -1835,13 +1779,13 @@ On the Client Connector App Store page (Infrastructure > Client Connector > App 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-zscaler-client-connector-idp","lastmod":"2026-09-30T21:06Z","nid":"1317676"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-zscaler-client-connector-idp","lastmod":"2026-10-29T21:06Z","nid":"1317676"} -->
 ## About Zscaler Client Connector IdP
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-zscaler-client-connector-idp
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Platform and Authentication Management > About Zscaler Client Connector IdP
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-10-29T21:06Z
 - Summary: Information on using the Zscaler Admin Console as an identity provider for the Zscaler service and where to obtain items needed for this configuration.
 
 The Zscaler Admin Console can function as an identity provider (IdP) for the Zscaler service. With this feature, users do not need to be tied to your organization’s standard identity provider (IdP) in order to authenticate to the Zscaler service. Instead, if your organization uses SAML-based single sign-on (SSO), the app can use a device token to auto-provision and silently authenticate users and devices for the Zscaler service.
@@ -1861,13 +1805,13 @@ On the Client Connector IdP page (Infrastructure > Client Connector > Client Con
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-zscaler-client-connector-integration-deception","lastmod":"2026-06-12T11:29Z","nid":"1402656"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-zscaler-client-connector-integration-deception","lastmod":"2026-10-26T18:06Z","nid":"1402656"} -->
 ## About Zscaler Client Connector Integration with Deception
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-zscaler-client-connector-integration-deception
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Monitoring Usage > About Zscaler Client Connector Integration with Deception
-- Last modified: 2026-06-12T11:29Z
+- Last modified: 2026-10-26T18:06Z
 - Summary: Zscaler Client Connector integration with Deception
 
 Integrating Zscaler Client Connector with Zscaler Deception enhances the ability of Zscaler Client Connector to manage the Deception process on endpoints. In the Zscaler Admin Console, you can selectively enable Deception for groups of users or devices.
@@ -1879,16 +1823,14 @@ While the Zscaler Admin Console receives automatic configuration updates from De
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-zscaler-client-connector-notifications","lastmod":"2026-09-30T21:06Z","nid":"1328916"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-zscaler-client-connector-notifications","lastmod":"2026-12-01T15:11Z","nid":"1328916"} -->
 ## About Zscaler Client Connector Notifications
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-zscaler-client-connector-notifications
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > Zscaler Client Connector Notifications > About Zscaler Client Connector Notifications
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-12-01T15:11Z
 - Summary: Information on where to configure the various network settings for Zscaler Client Connector.
-
-[Watch a video about Zscaler Client Connector Notifications](https://fast.wistia.net/embed/iframe/nqirtih60a) (shows legacy UI).
 
 From the Zscaler Admin Console, you can configure notification settings for Zscaler Client Connector.
 
@@ -1917,16 +1859,14 @@ On the Client Connector Notification page (Administration > End User Notificatio
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-zscaler-service-entitlement","lastmod":"2026-09-30T14:51Z","nid":"1328951"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/about-zscaler-service-entitlement","lastmod":"2026-11-10T20:06Z","nid":"1328951"} -->
 ## About Zscaler Service Entitlement
 
 - Source: https://help.zscaler.com/zscaler-client-connector/about-zscaler-service-entitlement
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Service Entitlement > About Zscaler Service Entitlement
-- Last modified: 2026-09-30T14:51Z
+- Last modified: 2026-11-10T20:06Z
 - Summary: Information on where to configure selective entitlement for Zscaler Internet Access (ZIA), Zscaler Private Access (ZPA), Digital Experience (ZDX), and Zscaler Deception services.
-
-[Watch a video about Zscaler Service Entitlement.](https://fast.wistia.net/embed/iframe/v1tsymm1eh)
 
 Zscaler Client Connector provides users access to Zscaler Internet Access (ZIA), Zscaler Private Access (ZPA), Digital Experience (ZDX), and Zscaler Deception services. Zscaler Service Entitlement allows you to select which group of users or device groups can enroll into the ZPA, ZDX, or Zscaler Deception services. By default, ZIA enrollment is always enabled for all users.
 
@@ -1937,7 +1877,7 @@ Service entitlements provide the following benefits and allow you to:
 
 ## About the Zscaler Service Entitlement Page
 
-On the Zscaler Service Entitlement page, (Administration > Client Connector Entitlement), you can do the following:
+On the Zscaler Service Entitlement page (Administration > Client Connector Entitlement), you can do the following:
 
 1. [Enable ZDX for all users.](https://help.zscaler.com/zscaler-client-connector/enabling-zdx-all-users)
 2. [Enable ZDX for a group of users](https://help.zscaler.com/zscaler-client-connector/selective-entitlement-enabling-zdx-group-users).
@@ -1954,16 +1894,16 @@ If you do not see the Zscaler Service Entitlement page in the menu, your organiz
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-api-key","lastmod":"2026-10-02T21:06Z","nid":"1395521"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-api-key","lastmod":"2026-12-15T20:06Z","nid":"1395521"} -->
 ## Adding an API Key
 
 - Source: https://help.zscaler.com/zscaler-client-connector/adding-api-key
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > API Key Management > Adding an API Key
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-15T20:06Z
 - Summary: How to add an API key within the Zscaler Admin Console.
 
-[Watch a video about API Key Management, including adding a new API key.](https://fast.wistia.net/embed/iframe/ohezo0fe9l)
+[Watch a video about API Key Management.](https://fast.wistia.net/embed/iframe/ohezo0fe9l)
 
 An [API key](https://help.zscaler.com/zscaler-client-connector/about-public-api-management) is required for authenticating with Zscaler back-end servers to make API calls.
 
@@ -1974,8 +1914,8 @@ If you must obtain API keys or secrets to access [Zscaler OneAPI](https://help.z
 To add a new API key:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Administration** >**API** > **Client Connector API**.
-2. Click **Add API Key**. The **Add API Key** window appears.
-3. In the **Add API Key** window: See image.
+2. Click **Add API Key**. The **Add API Key** drawer appears.
+3. In the **Add API Key** drawer: See image.
   - **Name**: Enter a name for the API key. The name must be alphanumeric, cannot contain spaces, and has a maximum of 50 characters.
   - **Status**: Make sure **Enabled** is selected. If **Disabled** is selected, the key is unavailable to use. By default, this option is enabled.
   - **Role**: Select **Read** or **Write** access for the key.
@@ -1991,13 +1931,13 @@ To add a new API key:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-application-ruleset","lastmod":"2026-09-21T16:12Z","nid":"1532885"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-application-ruleset","lastmod":"2026-10-26T09:30Z","nid":"1532885"} -->
 ## Adding an Application for a Ruleset
 
 - Source: https://help.zscaler.com/zscaler-client-connector/adding-application-ruleset
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Location-Based Policies > Adding an Application for a Ruleset
-- Last modified: 2026-09-21T16:12Z
+- Last modified: 2026-10-26T09:30Z
 - Summary: How to add an application to use for endpoint firewall rules with location-based policies.
 
 You can add an application to use when adding a ruleset to manage endpoint firewall rules to use with location-based policies. To learn more, see [About Location-Based Policies](https://help.zscaler.com/zscaler-client-connector/about-location-based-policies).
@@ -2025,13 +1965,13 @@ You can enter a maximum of 300 applications to use in rulesets. After you create
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-domain-list","lastmod":"2026-09-21T15:51Z","nid":"1532879"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-domain-list","lastmod":"2026-10-26T09:29Z","nid":"1532879"} -->
 ## Adding a Domain List
 
 - Source: https://help.zscaler.com/zscaler-client-connector/adding-domain-list
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Location-Based Policies > Adding a Domain List
-- Last modified: 2026-09-21T15:51Z
+- Last modified: 2026-10-26T09:29Z
 - Summary: How to add a list of domains to use for traffic steering with location-based policies.
 
 You can add a list of domains to use when adding a ruleset for traffic steering to use with location-based policies. To learn more, see [About Location-Based Policies](https://help.zscaler.com/zscaler-client-connector/about-location-based-policies).
@@ -2057,13 +1997,13 @@ You can enter a maximum of 300 domain lists. After you create a list, you can se
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-firewall-ip-list","lastmod":"2026-09-21T16:07Z","nid":"1532880"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-firewall-ip-list","lastmod":"2026-10-27T21:06Z","nid":"1532880"} -->
 ## Adding a Firewall IP List
 
 - Source: https://help.zscaler.com/zscaler-client-connector/adding-firewall-ip-list
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Location-Based Policies > Adding a Firewall IP List
-- Last modified: 2026-09-21T16:07Z
+- Last modified: 2026-10-27T21:06Z
 - Summary: How to add a list of IP addresses to use for endpoint firewall rules with location-based policies.
 
 You can add a list of host and remote IP addresses, ports, and protocols to use for inbound and outbound firewall rules when adding a ruleset to manage endpoint firewall rules to use with location-based policies. To learn more, see [About Location-Based Policies](https://help.zscaler.com/zscaler-client-connector/about-location-based-policies).
@@ -2096,13 +2036,13 @@ You can enter a maximum of 300 firewall IP lists. After you create a list, you c
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-internet-saas-posture-profiles","lastmod":"2026-09-30T21:06Z","nid":"1385061"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-internet-saas-posture-profiles","lastmod":"2026-12-26T06:06Z","nid":"1385061"} -->
 ## Adding Internet & SaaS Posture Profiles
 
 - Source: https://help.zscaler.com/zscaler-client-connector/adding-internet-saas-posture-profiles
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Device Posture Profiles > Adding Internet & SaaS Posture Profiles
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-12-26T06:06Z
 - Summary: Information on adding Internet & SaaS posture profiles, setting up trust levels, and adding posture profiles to the app profiles.
 
 [Watch a video about Internet & SaaS Posture Profiles.](https://fast.wistia.net/embed/iframe/wrcft32xt4)
@@ -2113,28 +2053,27 @@ The posture profile is a set of criteria evaluated on a user’s device that you
 
 To add an Internet & SaaS posture profile for Zscaler Client Connector:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure**> **Client Connector** > **Internet & SaaS Posture Profiles**.
-2. Click **Add ZIA Posture**. The **Add ZIA Posture**window appears. [Image: Add ZIA Posture window for adding ZIA Posture Profiles]
-3. In the **Add ZIA Posture**window:
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure**> **Client Connector** > **Internet & SaaS Posture Profile**.
+2. Click **Add ZIA Posture**. The **Add**window appears. [Image: Add window for adding Internet & SaaS Posture Profiles]
+3. In the **Add**window:
   1. For **Posture Definition**, enter a **Posture Name**.
   2. For**High Trust**, **Medium Trust**, **Low Trust:**Choose a trust level.Posture checks for all trust levels are evaluated by Zscaler Client Connector on the device and the highest matching level is used in the Internet & SaaS posture. To define the expression:
     1. Click the **Select Device Posture** drop-down menu to view a list of [available postures](https://help.zscaler.com/zscaler-client-connector/configuring-device-posture-profiles).
-    2. Select a device posture for the trust level. You can search for a specific device posture and click **Clear All**to remove all items.
-    3. Click **Add** to include another device posture and repeat the first two steps. You can select up to 5 device postures.
-    4. Review your expression in the **Expression Preview**field. Within a group, the logic is AND. Between groups, the logic is OR.
+    2. Select one or more device postures for the trust level. You can search for a specific device posture and click **Remove All** to remove all items. Within the group, the logic is AND (i.e., the device must pass all of the selected device posture checks).
+    3. Optionally, click **Add** to include another group of one or more device postures and repeat the first two steps. Between the groups, the logic is OR (i.e., posture checks are evaluated starting with the first group until the device passes all of the selected device posture checks in a group). You can add a total of 5 groups. Contact Zscaler Support to increase the limit to 15.
+    4. Review your expression in the **Expression Preview**field.
 4. Click **Save**.
 
 ## Assign an Internet & SaaS Posture Profile to an App Profile
 
 Posture profiles are evaluated on devices assigned to [app profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles). To add an Internet & SaaS posture profile to an existing or new app profile:
 
-1. Go to **Infrastructure** > **Connectors** > **Client**.
-2. Under Platform Settings, select the OS platform you want to add the policy to.
-3. On the **App Profiles** tab, select one of the following:
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **<*****OS*****>**.
+2. On the **App Profiles** tab, select one of the following:
   - Select an existing policy and click **Edit**.
   - Click **Add <OS> Policy**to create a new policy.
-4. In the **ZIA Posture Profile**drop-down menu, select the Internet & SaaS posture profile you created.
-5. When finished, do one of the following:
+3. In the **ZIA Posture Profile**drop-down menu, select the Internet & SaaS posture profile you created.
+4. When finished, do one of the following:
   - Click **Save** if you're editing an existing policy.
   - Click **Add**if you're creating a new policy.
 
@@ -2179,18 +2118,20 @@ To add an IP-based application to bypass traffic:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-partner-tenant-zscaler-client-connector","lastmod":"2026-05-06T16:16Z","nid":"1472836"} -->
-## Adding a Partner Tenant to Zscaler Client Connector
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-partner-tenant-zscaler-client-connector-classic-ui","lastmod":"2026-10-13T16:27Z","nid":"1472836"} -->
+## Adding a Partner Tenant to Zscaler Client Connector in the Classic UI
 
-- Source: https://help.zscaler.com/zscaler-client-connector/adding-partner-tenant-zscaler-client-connector
+- Source: https://help.zscaler.com/zscaler-client-connector/adding-partner-tenant-zscaler-client-connector-classic-ui
 - Product: Client Connector
-- Path: Zscaler Client Connector Help > End User Guide > Adding a Partner Tenant to Zscaler Client Connector
-- Last modified: 2026-05-06T16:16Z
-- Summary: How to add a partner tenant in Zscaler Client Connector.
+- Path: Zscaler Client Connector Help > End User Guide for the Classic UI > Adding a Partner Tenant to Zscaler Client Connector in the Classic UI
+- Last modified: 2026-10-13T16:27Z
+- Summary: How to add a partner tenant in Zscaler Client Connector in the Classic UI.
 
-You can add a partner tenant to the app so that you can access the partner’s internal resources without needing to log out of and back in to Zscaler Client Connector.
+This article provides information about the Classic UI version of the app available with Zscaler Client Connector versions earlier than 5.0. To learn more about the Modern UI version of the app available with Zscaler Client Connector version 5.0, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
 
-Before you can add a partner tenant, your organization and the partner organization must [enable Private Access partner logins](https://help.zscaler.com/zscaler-client-connector/enabling-zpa-partner-logins). If you use Zscaler Client Connector version 4.6 and later for Windows, your organization can [enable partner logins by app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles) and for specific domains. You can enable Private Access partner logins even if you do not use Private Access and use only Internet & SaaS.
+You can add a partner tenant to the app so that you can access the partner's internal resources without needing to log out of and back in to Zscaler Client Connector.
+
+Before you can add a partner tenant, your organization and the partner organization must [enable Private Access partner logins](https://help.zscaler.com/zscaler-client-connector/enabling-zpa-partner-logins). If you use Zscaler Client Connector version 4.6 and later for Windows or Zscaler Client Connector version 5.0 and later for macOS, your organization can [enable partner logins by app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles) and for specific domains. You can enable Private Access partner logins even if you do not use Private Access and use only Internet & SaaS.
 
 This article provides instructions on adding a partner tenant to Zscaler Client Connector based on the OS.
 
@@ -2201,7 +2142,7 @@ To add a partner tenant using the Windows version of Zscaler Client Connector:
 
 1. Open Zscaler Client Connector and click **Private Access**. See image. If your organization does not use Private Access, the **Private Access** window displays only the **Add Partner Tenant** link and information about the partner tenant.
 2. Click **Add Partner Tenant**. The **Add Tenant** window appears.
-3. Based on your organization’s partner tenant settings, you are prompted to complete one of the following steps:
+3. Based on your organization's partner tenant settings, you are prompted to complete one of the following steps:
   1. In the **Add Tenant** window, enter your username for the partner tenant and click **Submit**. See image.
   2. In the **Add Tenant** window:
     1. Select the partner tenant to access and click **Connect**. See image.
@@ -2227,7 +2168,11 @@ To add a partner tenant using the macOS version of Zscaler Client Connector:
 
 1. Open Zscaler Client Connector and click **Private Access**. See image. If your organization does not use Private Access, the **Private Access** window displays only the **Add Partner Tenant** link and information about the partner tenant.
 2. Click **Add Partner Tenant**. The **Add Tenant** window appears. See image.
-3. In the **Add Tenant** window, enter your username for the partner tenant and click **Submit**. The identity provider page for the partner organization appears. In this example, the partner identity provider is Okta. See image.
+3. Based on your organization's partner tenant settings, you are prompted to complete one of the following steps: The identity provider page for the partner organization appears. In this example, the partner identity provider is Okta. See image.
+  1. In the **Add Tenant** window, enter your username for the partner tenant and click **Submit**. See image.
+  2. In the **Add Tenant** window:
+    1. Select the partner tenant to access and click **Connect**. See image.
+    2. Enter your username for the partner tenant, and click **Submit**.
 4. Enter your credentials for the partner tenant and log in. The **Private Access** window reappears and displays both your organization's tenant and the partner tenant. See image.
 
 After logging in to the partner organization, Zscaler Client Connector automatically turns off Private Access access to your organization. You can click **Turn On** for the main tenant to enable it and automatically turn off access to the partner organization.
@@ -2238,9 +2183,58 @@ After you have added the partner tenant, the partner tenant remains on this wind
 
 [Image: The Add Tenant window of Zscaler Client Connector for macOS]
 
+[Image: Add Tenant window (enter username)]
+
+[Image: Add Tenant window (select partner)]
+
 [Image: The authentication window of Zscaler Client Connector for macOS]
 
 [Image: Private Access window]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-partner-tenant-zscaler-client-connector-modern-ui","lastmod":"2026-12-03T14:20Z","nid":"1547988"} -->
+## Adding a Partner Tenant to Zscaler Client Connector in the Modern UI
+
+- Source: https://help.zscaler.com/zscaler-client-connector/adding-partner-tenant-zscaler-client-connector-modern-ui
+- Product: Client Connector
+- Path: Zscaler Client Connector Help > End User Guide for the Modern UI > Adding a Partner Tenant to Zscaler Client Connector in the Modern UI
+- Last modified: 2026-12-03T14:20Z
+- Summary: Information on adding a partner tenant in Zscaler Client Connector.
+
+You can add a partner tenant to the app so that you can access the partner's internal resources without needing to log out from and back in to Zscaler Client Connector.
+
+Before you can add a partner tenant, your organization and the partner organization must [enable Private Access partner logins](https://help.zscaler.com/zscaler-client-connector/enabling-zpa-partner-logins). If you use Zscaler Client Connector version 4.6 and later for Windows or Zscaler Client Connector version 5.0 and later for macOS, your organization can [enable partner logins by app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles) and for specific domains. You can enable Private Access partner logins even if you do not use Private Access and use only Internet & SaaS.
+
+This article provides instructions on adding a partner tenant to Zscaler Client Connector based on the OS.
+
+- macOS
+
+To add a partner tenant using the macOS version of Zscaler Client Connector:
+
+1. Open Zscaler Client Connector, expand **Service Details**, then click **Private Access**. See image. If your organization does not use Private Access, the **Private Access** window displays only the **Add Partner Tenant** link and information about the partner tenant.
+2. Click the menu icon at the top right, then click **Add Partner Tenant**. See image.
+3. In the **Add Partner Tenant** window, enter your username for the partner tenant, then click **Confirm**. See image.
+4. The identity provider page for the partner organization appears. Enter your credentials for the partner tenant and log in. The partner identity provider in the following example is Okta. See image.
+
+The **Private Access** window reappears and displays both your organization's tenant and the partner tenant.
+
+See image.
+
+After logging into the partner organization, Zscaler Client Connector automatically turns off Private Access access to your organization. You can click **Turn On** for the main tenant to enable it and automatically turn off access to the partner organization.
+
+After you have added the partner tenant, the partner tenant remains on this window, and you can click **Turn On** for the partner tenant to enable Private Access access to the partner organization.
+
+[Image: Private Access window]
+
+[Image: Private Access window with top right menu open with Add Partner Tenant displaying]
+
+[Image: Add Partner Tenant window]
+
+[Image: SSO Okta login window]
+
+[Image: Private Access window with list of partner tenants]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -2319,13 +2313,13 @@ After you enter a process-based application, you can select it in [App Profiles]
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-roles","lastmod":"2026-09-30T21:06Z","nid":"1413006"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-roles","lastmod":"2026-11-06T20:06Z","nid":"1413006"} -->
 ## Adding Roles
 
 - Source: https://help.zscaler.com/zscaler-client-connector/adding-roles
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > Adding Roles
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-11-06T20:06Z
 - Summary: Create roles for admins to access settings
 
 With Role Management, you can manage access to Zscaler Admin Console settings.
@@ -2427,13 +2421,13 @@ The Sensitive Data section includes the option to obfuscate passwords and tokens
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-ruleset","lastmod":"2026-09-21T15:55Z","nid":"1532876"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-ruleset","lastmod":"2026-10-27T21:06Z","nid":"1532876"} -->
 ## Adding a Policy Ruleset
 
 - Source: https://help.zscaler.com/zscaler-client-connector/adding-ruleset
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Location-Based Policies > Adding a Policy Ruleset
-- Last modified: 2026-09-21T15:55Z
+- Last modified: 2026-10-27T21:06Z
 - Summary: How to add a ruleset with traffic steering and endpoint firewall rules for location-based policies.
 
 You can add a policy ruleset that steers traffic and applies endpoint firewall rules based on a user’s network type (e.g, On-Trusted or Off-Trusted). You can add up to 300 rulesets. For each ruleset, you can enter one or both of the following:
@@ -2548,13 +2542,13 @@ You must select at least one Firewall IP List or Application. To reset to the de
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-traffic-steering-ip-list","lastmod":"2026-09-21T15:43Z","nid":"1532878"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-traffic-steering-ip-list","lastmod":"2026-10-26T09:28Z","nid":"1532878"} -->
 ## Adding a Traffic Steering IP List
 
 - Source: https://help.zscaler.com/zscaler-client-connector/adding-traffic-steering-ip-list
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Location-Based Policies > Adding a Traffic Steering IP List
-- Last modified: 2026-09-21T15:43Z
+- Last modified: 2026-10-26T09:28Z
 - Summary: How to add a list of IP addresses to use for traffic steering with location-based policies.
 
 You can add a list of IP addresses to use for IP inclusions and exclusions when adding a ruleset for traffic steering to use with location-based policies. To learn more, see [About Location-Based Policies](https://help.zscaler.com/zscaler-client-connector/about-location-based-policies).
@@ -2594,13 +2588,13 @@ You can enter a maximum of 300 traffic steering IP lists. After you create a lis
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-vpn-service-name","lastmod":"2026-10-01T01:03Z","nid":"1458721"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/adding-vpn-service-name","lastmod":"2026-11-12T20:06Z","nid":"1458721"} -->
 ## Adding a VPN Service Name
 
 - Source: https://help.zscaler.com/zscaler-client-connector/adding-vpn-service-name
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > Endpoint Integration > Adding a VPN Service Name
-- Last modified: 2026-10-01T01:03Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: Adding a VPN Service Name in the Zscaler Admin Console for flow logging.
 
 By default, traffic that is bypassed from Zscaler Client Connector is not logged. When you enable and configure flow logging in [App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles) and select **VPN**to capture traffic logs for bypassed data, you must add a VPN service name to classify traffic flow into a VPN tunnel if the VPN service is not already listed.
@@ -2611,7 +2605,7 @@ You can view existing VPN service names in the **VPN Services for Flow Logging**
 
 To add VPN services in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > Endpoint Configuration**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**Endpoint Configuration**.
 2. On the **Endpoint Integration** tab, enter the VPN service name in the **VPN Services for Flow Logging** field. The name can be up to 65 characters. [Image: VPN Services for Flow Logging option]
 3. Press `Enter` to add another VPN service.
 4. When you're finished adding VPN services, click **Save**.
@@ -2619,13 +2613,13 @@ To add VPN services in the Zscaler Admin Console:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/advanced-configuration-zscaler-client-connector","lastmod":"2026-10-01T01:10Z","nid":"1317666"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/advanced-configuration-zscaler-client-connector","lastmod":"2026-11-12T20:06Z","nid":"1317666"} -->
 ## Advanced Configuration for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/advanced-configuration-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > Advanced Configuration > Advanced Configuration for Zscaler Client Connector
-- Last modified: 2026-10-01T01:10Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: Information on where to configure advanced settings for Zscaler Client Connector and the Zscaler Admin Console itself.
 
 In the Zscaler Admin Console, you can configure advanced settings for the Zscaler Admin Console itself and Zscaler Client Connector.
@@ -2642,54 +2636,54 @@ On the Advanced Configuration page (Infrastructure > Advanced Settings > Custom 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/allowing-non-administrators-access-client-connector-log-files","lastmod":"2026-10-01T00:25Z","nid":"1452936"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/allowing-non-administrators-access-client-connector-log-files","lastmod":"2026-11-12T20:06Z","nid":"1452936"} -->
 ## Allowing Non-Administrator Users Access to Zscaler Client Connector Log Files
 
 - Source: https://help.zscaler.com/zscaler-client-connector/allowing-non-administrators-access-client-connector-log-files
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > User Privacy > Allowing Non-Administrator Users Access to Zscaler Client Connector Log Files
-- Last modified: 2026-10-01T00:25Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: Allow Non-Administrators Access to the Program Data Folder so they can access Client Connector Log Files
 
 This feature enables Zscaler Admin Console administrators to grant Zscaler Client Connector log file access to users who don’t have administrator privileges. This allows non-administrator users to send specific log files to admins instead of having to send the entire log folder in a ZIP file, making the troubleshooting process more efficient.
 
 To allow non-admin users access to the Zscaler program data folder to access log files:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > User Privacy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**User Privacy**.
 2. Select**Allow access to Client Connector logs folder for non administrators**. [Image: Allow access to Client Connector logs folder for non administrators option]
 3. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/allowing-traffic-id-federation-url-bypassing-zscaler-client-connector","lastmod":"2026-10-02T21:06Z","nid":"1285516"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/allowing-traffic-id-federation-url-bypassing-zscaler-client-connector","lastmod":"2026-12-14T20:06Z","nid":"1285516"} -->
 ## Allowing Traffic to the ID Federation URL by Bypassing Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/allowing-traffic-id-federation-url-bypassing-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Interoperability > Allowing Traffic to the ID Federation URL by Bypassing Zscaler Client Connector
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-14T20:06Z
 - Summary: How to allow users to bypass Zscaler Client Connector when they browse to the identity federation URL for authentication.
 
 To allow users to bypass Zscaler Client Connector when they browse to your organization’s identity federation URL for authentication, add a custom PAC file to their [app profile](https://help.zscaler.com/zscaler-client-connector/about-zscaler-app-profiles):
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > ***<OS>***.
-2. On the **App Profiles** tab, select one of the following:
-  - Select an existing policy and click **Edit** (✎).
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **<OS>**.
+2. On the **App Profiles** tab, either:
+  - On the row of an existing policy, click **Edit** (✎).
   - Click **Add <OS> Policy** to create a new policy.
-3. On the **PAC and Proxy** tab, under **PAC Configuration**, for **Custom PAC URL**, enter the URL for the custom PAC file. To learn more about creating a custom PAC file, see [Writing a PAC File](https://help.zscaler.com/zia/writing-pac-file). To learn how to use a PAC file with Zscaler Client Connector, see [Best Practices for Using PAC Files with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/best-practices-using-pac-files-zscaler-app). [Image: Enter a Custom PAC URL option]
+3. In the **Traffic Steering** section, on the **PAC and Proxy** tab, under **PAC Configuration**, for **Custom PAC URL**, enter the URL for the custom PAC file. To learn more about creating a custom PAC file, see [Writing a PAC File](https://help.zscaler.com/zia/writing-pac-file). To learn how to use a PAC file with Zscaler Client Connector, see [Best Practices for Using PAC Files with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/best-practices-using-pac-files-zscaler-app). [Image: Enter a Custom PAC URL option]
 4. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/allowing-users-override-z-tunnel-2-0-or-private-access-protocol-settings","lastmod":"2026-10-01T00:23Z","nid":"1411426"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/allowing-users-override-z-tunnel-2-0-or-private-access-protocol-settings","lastmod":"2026-11-12T20:06Z","nid":"1411426"} -->
 ## Allowing Users to Override Z-Tunnel 2.0 or Private Access Protocol Settings
 
 - Source: https://help.zscaler.com/zscaler-client-connector/allowing-users-override-z-tunnel-2-0-or-private-access-protocol-settings
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > User Privacy > Allowing Users to Override Z-Tunnel 2.0 or Private Access Protocol Settings
-- Last modified: 2026-10-01T00:23Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: Configuring the Allow end user to override Zscaler Tunnel (Z-Tunnel) 2.0 or Private Access protocol setting in the Zscaler Admin Console.
 
 The Allow end user to override Z-Tunnel 2.0 or ZPA protocol settingsoption is disabled by default, to prevent end users from changing the default parameters for Zscaler Tunnel (Z-Tunnel) 2.0 or Private Access (ZPA) protocol settings. You can enable this option to allow end users to modify these settings.
@@ -2700,7 +2694,7 @@ Override settings are applied per session and continue until the next keepalive 
 
 Overriding Z-Tunnel 2.0 or Private Access protocol settings allows you to configure additional settings by browsing to a local configuration website. To override Z-Tunnel 2.0 or Private Access protocol settings:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > User Privacy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**User Privacy**.
 2. Enable **Allow end user to override Z-Tunnel 2.0 or ZPA protocol settings**.
 
 See image.
@@ -2725,28 +2719,47 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/anti-tampering-zscaler-client-connector","lastmod":"2026-05-22T07:55Z","nid":"1436251"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/anti-tampering-zscaler-client-connector","lastmod":"2026-11-09T11:29Z","nid":"1436251"} -->
 ## Anti-Tampering for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/anti-tampering-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Profile Management > Anti-Tampering for Zscaler Client Connector
-- Last modified: 2026-05-22T07:55Z
+- Last modified: 2026-11-09T11:29Z
 - Summary: Information about anti-tampering protection and how to enable and disable it as an admin and an end user.
 
-Anti-tampering protection prevents non-admin end-users from stopping, modifying, and deleting Zscaler products and services, including Zscaler files and new registry keys. Admins can enable or disable anti-tampering in [Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-profiles). To disable anti-tampering as an end user, see [Troubleshooting Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/troubleshooting-zscaler-client-connector).
+Anti-tampering protection prevents non-admin end users from stopping, modifying, and deleting Zscaler products, services, files, and Windows registry keys. Admins can enable or disable anti-tampering in [Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-profiles). To disable anti-tampering as an end user, see [Troubleshooting Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/troubleshooting-zscaler-client-connector).
 
-Anti-tampering is supported only on Windows desktop operating systems. Anti-tampering is not supported on Windows Server operating systems.
+Anti-tampering is supported only on Windows and macOS desktop operating systems. It is not supported on Windows Server operating systems.
 
-Zscaler Anti-Tampering does not run in safe mode by design. Zscaler recommends disabling safe mode for all end-users and allowing safe mode access only to the administrator.
+Anti-tampering is available for Zscaler Client Connector versions 4.1 and later for Windows and Zscaler Client Connector versions 5.0 and later for macOS.
 
-## ZEP Installer
+Zscaler Anti-Tampering does not run in safe mode by design. Zscaler recommends disabling safe mode for all end users and allowing safe mode access only to the administrator.
 
-The anti-tampering framework is part of the ZEP module and is installed by the ZEPInstaller.exe. The ZEPInstaller.exe is a 32-bit program on a 32-bit OS and a 64-bit program on a 64-bit OS that is embedded as a resource inside the Zscaler Client Connector installer. For example, Zscaler-windows-4.0.60.9-installer.exe.
+## Installing Anti-Tampering
 
-The Zscaler Client Connector installer unpacks the ZEPInstaller.exe to `/program files/zscaler`on the local hard drive.
+- Windows
+- macOS
 
-To enable anti-tampering using an install option, see [Customizing Zscaler Client Connector with Install Options for EXE](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-exe#antitampering) or [Customizing Zscaler Client Connector with Install Options for MSI](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-msi).
+The anti-tampering framework is part of the Zscaler Endpoint Protection (ZEP) module and is installed by the `ZEPInstaller.exe` installer, a 32-bit program on a 32-bit OS or a 64-bit program on a 64-bit OS, that is embedded as a resource inside the Zscaler Client Connector installer. For example, `Zscaler-windows-4.0.60.9-installer.exe`.
+
+The ZEP module is installed only when anti-tampering is enabled using an install option. To learn more, see [Supported Parameters for Zscaler Client Connector for Windows](https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-windows).
+
+The Zscaler Client Connector installer unpacks the `ZEPInstaller.exe` to `/programfiles/zscaler` on the local hard drive.
+
+The anti-tampering framework is part of the ZEP module, which is bundled with the Zscaler Client Connector `.pkg` installer.
+
+The ZEP module is installed only when anti-tampering is enabled using an install option. To learn more, see [Supported Parameters for Zscaler Client Connector for macOS](https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-macOS).
+
+The Zscaler Client Connector installer installs the anti-tampering package `/Applications/Zscaler/ZEP.app` and other related components, such as the ZEP system extension, on the local hard drive.
+
+## Disabling Anti-Tampering
+
+You can disable anti-tampering by doing one of the following:
+
+- Turning off **Enable Anti-tampering** option in App Profiles. To learn more, see [Configuring Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#mac-adv).
+- Providing a one-time password (OTP) in the Zscaler Client Connector app. To learn more, see [Troubleshooting Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/troubleshooting-zscaler-client-connector-modern-ui).
+- Disabling the [anti-tampering install parameter](https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-macos) in the property list (PLIST) configuration settings. This is only available for Zscaler Client Connector for macOS.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -2988,16 +3001,14 @@ Roll out a [supported version](https://help.zscaler.com/eos-eol/supported-versio
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/best-practices-updating-latest-version-zscaler-client-connector-application","lastmod":"2026-09-09T08:33Z","nid":"1360301"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/best-practices-updating-latest-version-zscaler-client-connector-application","lastmod":"2026-10-27T13:13Z","nid":"1360301"} -->
 ## Best Practices for Updating Latest Versions of Zscaler Client Connector Application
 
 - Source: https://help.zscaler.com/zscaler-client-connector/best-practices-updating-latest-version-zscaler-client-connector-application
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Best Practices for Updating Latest Versions of Zscaler Client Connector Application
-- Last modified: 2026-09-09T08:33Z
+- Last modified: 2026-10-27T13:13Z
 - Summary: Best practices for deploying and testing version updates of Zscaler Client Connector for an organization.
-
-[Watch a video about Best Practices for Updating Zscaler Client Connector.](https://fast.wistia.net/embed/iframe/fwtpemu3u9)
 
 Before deploying the latest version of Zscaler Client Connector to all the user groups in your organization, Zscaler recommends you first test the latest versions of the app on specific user groups (e.g., Early Adopter user group), before deploying it to all your user groups. By doing this, you can prevent auto-updates and control deployment of the app to your organization's user groups.
 
@@ -3016,13 +3027,13 @@ For successful deployment of Zscaler Client Connector, see [Best Practices for Z
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/best-practices-using-pac-files-zscaler-client-connector","lastmod":"2026-07-28T15:14Z","nid":"1296756"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/best-practices-using-pac-files-zscaler-client-connector","lastmod":"2026-12-07T12:31Z","nid":"1296756"} -->
 ## Best Practices for Using PAC Files with Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/best-practices-using-pac-files-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Interoperability > Best Practices for Using PAC Files with Zscaler Client Connector
-- Last modified: 2026-07-28T15:14Z
+- Last modified: 2026-12-07T12:31Z
 - Summary: Best practices for using PAC files with Zscaler Client Connector.
 
 [Watch a video on using PAC files with Zscaler Client Connector.](https://fast.wistia.net/embed/iframe/fofxzpyxrv)
@@ -3031,16 +3042,16 @@ To prevent outages, Zscaler strongly recommends that you roll out all PAC file c
 
 A PAC file is a text file used for directing traffic to a proxy server. A PAC file can also be used to bypass traffic or direct traffic to a specific proxy (i.e., traffic splitting). To learn more about PAC files, see [Understanding PAC Files](https://help.zscaler.com/zia/understanding-pac-file).
 
-Zscaler Client Connector uses PAC files in the [Forwarding Profile](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-app) and in the [App Profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-app-profiles). The Forwarding Profile PAC file is used to direct system, browser, and application traffic to Zscaler Client Connector. When Zscaler Client Connector receives traffic, the App Profile is used to direct that traffic to the Zscaler cloud. Zscaler Client Connector directs traffic to the closest data center according to the App Profile PAC file by changing the proxy return statement to the IP address of the geographically closest data center.
+Zscaler Client Connector uses PAC files in the [Forwarding Profile](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-app) and in the [App Profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-app-profiles). The Forwarding Profile PAC file is used to direct system, browser, and application traffic to Zscaler Client Connector. When Zscaler Client Connector receives traffic, the App Profile is used to direct that traffic to the Zscaler cloud. Zscaler Client Connector directs traffic to the closest service location according to the App Profile PAC file by changing the proxy return statement to the IP address of the geographically closest service location.
 
-If the primary and secondary data center from the PAC file both fail, Zscaler Client Connector attempts to connect to gateway.<cloudname>.net, unless the **Fallback to gateway domain** setting is disabled.
+If the primary and secondary service location from the PAC file both fail, Zscaler Client Connector attempts to connect to gateway.<cloudname>.net, unless the **Fallback to gateway domain** setting is disabled.
 
 [Watch a video on troubleshooting PAC files with Zscaler Client Connector.](https://fast.wistia.net/embed/iframe/zrnnqi2ih1)
 
 This article provides best practices for using PAC files with Zscaler Client Connector.
 
 - If you experience slowness when using Zscaler Client Connector:
-  - Check if the data center has any issues.
+  - Check if the service location has any issues.
   - Run traceroute to check for possible ISP issues.
   - From the App Profile PAC file, check for and remove the functions `dnsResolve()`, `isResolvable()`, and`isInNet()`.
   - Check if any network firewalls or network scanning is interfering with traffic.
@@ -3062,7 +3073,7 @@ if (shExpMatch(host, "safemarch.com") || shExpMatch(host, "*.safemarch.com")) re
 ```
 
 - Apply bypasses in the Zscaler Admin Console byconfiguring bypasses in the SSL bypass list and in the Authentication Bypass list. If you have traffic that you do not want to reach the Zscaler cloud, and it must be bypassed on the client itself, you must configure bypasses in the PAC files used for Zscaler Client Connector.
-- If you are using Zscaler Client Connector version 1.4 or later, you can configure multiple Public Service Edge for Internet & SaaS gateway destinations based on the destination the user is trying to access. For example, if you want traffic for internal hosts to go to a specific data center, but all other traffic to go to the geographically closest data center, define two return statements with the respective Public Service Edge for Internet & SaaS gateway IP addresses. For example:
+- If you are using Zscaler Client Connector version 1.4 or later, you can configure multiple Public Service Edge for Internet & SaaS gateway destinations based on the destination the user is trying to access. For example, if you want traffic for internal hosts to go to a specific service location, but all other traffic to go to the geographically closest service location, define two return statements with the respective Public Service Edge for Internet & SaaS gateway IP addresses. For example:
 
 ```
 var InternalHosts = /(remote\.mydomain\.com|mail\.mydomain\.com)/; 
@@ -3108,7 +3119,7 @@ In an IPv6 environment, IPv6 bypasses are required for Private Access apps in th
 
 Routes and filters are used to direct browser, system, or application traffic to Zscaler Client Connector. Zscaler Client Connector intercepts any traffic heading to port 80 and port 443.
 
-In Tunnel mode, the App Profile PAC file directs traffic that Zscaler Client Connector received to the Zscaler cloud. Using the PAC file, Zscaler Client Connector chooses the data center and tunnels the traffic to it with the Connect Tunnel method. If the PAC file contains exceptions for traffic, Zscaler Client Connector sends that traffic directly to the destination server.
+In Tunnel mode, the App Profile PAC file directs traffic that Zscaler Client Connector received to the Zscaler cloud. Using the PAC file, Zscaler Client Connector chooses the service location and tunnels the traffic to it with the Connect Tunnel method. If the PAC file contains exceptions for traffic, Zscaler Client Connector sends that traffic directly to the destination server.
 
 When using the App Profile PAC file for Tunnel mode, you must:
 
@@ -3220,7 +3231,7 @@ function FindProxyForURL(url, host) {
   }
 ```
 
-In Tunnel with Local Proxy mode, the App Profile directs traffic (that Zscaler Client Connector received) to the Zscaler cloud. Zscaler Client Connector directs traffic to the closest data center according to the App Profile PAC file by changing the proxy return statement to the geographically closest data center IP address.
+In Tunnel with Local Proxy mode, the App Profile directs traffic (that Zscaler Client Connector received) to the Zscaler cloud. Zscaler Client Connector directs traffic to the closest service location according to the App Profile PAC file by changing the proxy return statement to the geographically closest service location IP address.
 
 When using the App Profile PAC for Tunnel with Local Proxy mode, you must keep the PAC file as simple as possible.
 
@@ -3477,13 +3488,13 @@ Deploy Zscaler Client Connector to your organization's remaining end users, in b
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/blocking-lan-access-windows-and-configuring-zscaler-client-connector-firewall-macos","lastmod":"2026-09-22T16:04Z","nid":"1443386"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/blocking-lan-access-windows-and-configuring-zscaler-client-connector-firewall-macos","lastmod":"2026-11-09T20:06Z","nid":"1443386"} -->
 ## Blocking LAN Access and Configuring Zscaler Client Connector Firewall on Windows and macOS
 
 - Source: https://help.zscaler.com/zscaler-client-connector/blocking-lan-access-windows-and-configuring-zscaler-client-connector-firewall-macos
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Blocking LAN Access and Configuring Zscaler Client Connector Firewall on Windows and macOS
-- Last modified: 2026-09-22T16:04Z
+- Last modified: 2026-11-09T20:06Z
 - Summary: Configuration for preventing users from accessing other end points on local area networks and configuration steps for Zscaler Client Connector Firewall on Windows and macOS.
 
 To prevent users from accessing other endpoints on local area networks, admins can configure Zscaler Client Connector to block traffic.
@@ -4094,13 +4105,13 @@ When using the Google Chrome browser version 116 or Mozilla Firefox browser vers
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/bypassing-fqdn-subdomains-vpn-gateway-bypass","lastmod":"2026-10-01T00:39Z","nid":"1534116"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/bypassing-fqdn-subdomains-vpn-gateway-bypass","lastmod":"2026-12-21T20:06Z","nid":"1534116"} -->
 ## Bypassing FQDN Subdomains for VPN Gateway Bypass
 
 - Source: https://help.zscaler.com/zscaler-client-connector/bypassing-fqdn-subdomains-vpn-gateway-bypass
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > User Privacy > Bypassing FQDN Subdomains for VPN Gateway Bypass
-- Last modified: 2026-10-01T00:39Z
+- Last modified: 2026-12-21T20:06Z
 - Summary: How to disable bypassing the subdomains for FQDNs that are entered in VPN Gateway Bypass.
 
 You can control whether Zscaler Client Connector bypasses the subdomains for FQDNs that are entered in [VPN Gateway Bypass](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#global). Zscaler Client Connector bypasses the subdomains for Zscaler Tunnel (Z-Tunnel) 1.0 and Tunnel with Local Proxy by default unless you enable this option.
@@ -4118,41 +4129,43 @@ Contact Zscaler Support to enable this feature.
 
 To enable the option:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > User Privacy**.
-2. Enable **Do not Explicitly Bypass the Subdomains of the FQDNs listed in the VPN Gateway Bypass**. [Image: Enable the Do not Explicitly Bypass the Subdomains of the FQDNs option]
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**User Privacy**.
+2. Enable **Do Not Explicitly Bypass the Subdomains of the FQDNs Listed in the VPN Gateway Bypass**. [Image: Enable the Do not Explicitly Bypass the Subdomains of the FQDNs option]
 3. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/captive-portal-sign-fails-chromebook-users","lastmod":"2026-04-23T13:29Z","nid":"1505321"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/captive-portal-sign-fails-chromebook-users","lastmod":"2026-12-07T14:49Z","nid":"1505321"} -->
 ## Captive Portal Sign-In Fails for Chromebook Users
 
 - Source: https://help.zscaler.com/zscaler-client-connector/captive-portal-sign-fails-chromebook-users
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Troubleshooting > Captive Portal Sign-In Fails for Chromebook Users
-- Last modified: 2026-04-23T13:29Z
+- Last modified: 2026-12-07T14:49Z
 - Summary: Known Issue where the Sign In button fails for the Captive Portal that affects Android on ChromeOS but the issue is with Google ChromeOS. MO-32671
 
 After clicking the **Sign in** button in Settings, Chromebook users running Zscaler Client Connector for Android on ChromeOS are not redirected to the captive portal when a captive portal is detected because of an issue with Google ChromeOS.
 
 [Image: Chromebook Settings page]
 
-Instead, users can click **Open Captive Portal** in Zscaler Client Connector for either Internet & SaaS or [Private Access until this issue is resolved.
+Instead, users can click **Open Captive Portal** in Zscaler Client Connector for either Internet & SaaS or Private Access until this issue is resolved.
 
 [Image: Zscaler-Client-Connector-captive-portal-button]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/changing-display-language-zscaler-client-connector","lastmod":"2025-12-14T06:06Z","nid":"1492641"} -->
-## Changing the Display Language for Zscaler Client Connector
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/changing-display-language-zscaler-client-connector-classic-ui","lastmod":"2026-10-21T21:06Z","nid":"1492641"} -->
+## Changing the Display Language for Zscaler Client Connector in the Classic UI
 
-- Source: https://help.zscaler.com/zscaler-client-connector/changing-display-language-zscaler-client-connector
+- Source: https://help.zscaler.com/zscaler-client-connector/changing-display-language-zscaler-client-connector-classic-ui
 - Product: Client Connector
-- Path: Zscaler Client Connector Help > End User Guide > Changing the Display Language for Zscaler Client Connector
-- Last modified: 2025-12-14T06:06Z
-- Summary: How to change the language that the Zscaler Client Connector app displays in.
+- Path: Zscaler Client Connector Help > End User Guide for the Classic UI > Changing the Display Language for Zscaler Client Connector in the Classic UI
+- Last modified: 2026-10-21T21:06Z
+- Summary: How to change the language in which the Zscaler Client Connector app displays in the Classic UI.
+
+This article provides information about the Classic UI version of the app available with Zscaler Client Connector versions earlier than 5.0. To learn more about the Modern UI version of the app available with Zscaler Client Connector version 5.0, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
 
 If your organization has enabled the option, you can change the language in which the Zscaler Client Connector app displays.
 
@@ -4194,13 +4207,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/client-connector-app-release-summary-2022","lastmod":"2022-02-07T06:00Z","nid":"1388641"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/client-connector-app-release-summary-2022","lastmod":"2026-12-02T05:50Z","nid":"1388641"} -->
 ## Client Connector App Release Summary (2022)
 
 - Source: https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2022
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Release Notes > Zscaler Client Connector Release Notes (per OS) > Client Connector App Release Summary (2022)
-- Last modified: 2022-02-07T06:00Z
+- Last modified: 2026-12-02T05:50Z
 - Summary: Zscaler Client Connector app release summary for updates deployed, per OS and version, in 2022.
 
 This article provides a summary of all new features and enhancements released per operating system (OS) for the Zscaler Client Connector app.
@@ -4236,13 +4249,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/client-connector-app-release-summary-2025","lastmod":"2026-08-11T11:00Z","nid":"1516141"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/client-connector-app-release-summary-2025","lastmod":"2026-12-02T05:51Z","nid":"1516141"} -->
 ## Client Connector App Release Summary (2025)
 
 - Source: https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Release Notes > Zscaler Client Connector Release Notes (per OS) > Client Connector App Release Summary (2025)
-- Last modified: 2026-08-11T11:00Z
+- Last modified: 2026-12-02T05:51Z
 - Summary: Zscaler Client Connector app release summary for updates deployed, per OS and version, in 2025.
 
 This article provides a summary of all new features and enhancements released per operating system (OS) for the Zscaler Client Connector app. To successfully update to the latest version of Zscaler Client Connector, see [Best Practices for Updating Latest Versions of Zscaler Client Connector Application](https://help.zscaler.com/zscaler-client-connector/best-practices-updating-latest-version-zscaler-client-connector-application).
@@ -4250,13 +4263,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/client-connector-app-release-summary-2026","lastmod":"2026-10-02T09:20Z","nid":"1535130"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/client-connector-app-release-summary-2026","lastmod":"2026-12-23T10:47Z","nid":"1535130"} -->
 ## Client Connector App Release Summary (2026)
 
 - Source: https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Release Notes > Zscaler Client Connector Release Notes (per OS) > Client Connector App Release Summary (2026)
-- Last modified: 2026-10-02T09:20Z
+- Last modified: 2026-12-23T10:47Z
 - Summary: Zscaler Client Connector app release summary for updates deployed, per OS and version, in 2026.
 
 This article provides a summary of all new features and enhancements released per operating system (OS) for the Zscaler Client Connector app. To successfully update to the latest version of Zscaler Client Connector, see [Best Practices for Updating Latest Versions of Zscaler Client Connector Application](https://help.zscaler.com/zscaler-client-connector/best-practices-updating-latest-version-zscaler-client-connector-application).
@@ -4264,13 +4277,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-acceptable-use-policy-zscaler-app","lastmod":"2026-10-02T21:06Z","nid":"1285421"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-acceptable-use-policy-zscaler-app","lastmod":"2026-12-15T20:06Z","nid":"1285421"} -->
 ## Configuring an Acceptable Use Policy for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-acceptable-use-policy-zscaler-app
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > Zscaler Client Connector Notifications > Configuring an Acceptable Use Policy for Zscaler Client Connector
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-15T20:06Z
 - Summary: How to create an AUP that users must accept before connecting to the internet or accessing internal resources from computers protected by Zscaler Client Connector.
 
 You can create an Acceptable Use Policy (AUP) that your users must accept before they can connect to the internet or access your organization's internal resources from devices protected by Zscaler Client Connector.
@@ -4278,7 +4291,8 @@ You can create an Acceptable Use Policy (AUP) that your users must accept before
 To configure an AUP:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Administration** > **End User Notification** > **Client Connector**.
-2. On the **Acceptable Use Policy (AUP) Settings** tab: [Image: The Acceptable Usage Policy (AUP) Settings tab]
+2. On the **Acceptable Use Policy (AUP) Settings** tab, click **Edit.** The **Edit Acceptable Use Policy (AUP) Settings** drawer appears.
+3. On the **Edit Acceptable Use Policy (AUP) Settings** drawer: [Image: The Acceptable Use Policy (AUP) Settings drawer]
   - **Configure AUP Frequency**: Choose how often Zscaler Client Connector displays the AUP.
     - Never
     - After User Enrollment
@@ -4288,23 +4302,21 @@ To configure an AUP:
   - **Custom Days**: <!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--> This field only appears if you select Custom as the AUP frequency. Enter any value from `1` to `180` days.
   - **Configure AUP Message**: Enter or copy and paste your organization's AUP into the field. You can enter static HTML tags as well as images, as long as the image files are accessible from the internet.
   - **Preview AUP Message**: Click to view the AUP as your users will see it.
-3. Click **Save**.
+4. Click **Save**.
 
 To learn more about other Zscaler Client Connector Notifications features, see [About Zscaler Client Connector Notifications](https://help.zscaler.com/zscaler-client-connector/about-zscaler-app-notifications).
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-app-update-zscaler-client-connector-app-store","lastmod":"2026-10-02T21:06Z","nid":"1285441"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-app-update-zscaler-client-connector-app-store","lastmod":"2026-11-06T20:06Z","nid":"1285441"} -->
 ## Configuring an App Update in the Zscaler Client Connector App Store
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-app-update-zscaler-client-connector-app-store
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > Zscaler Client Connector Store Settings > Configuring an App Update in the Zscaler Client Connector App Store
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-11-06T20:06Z
 - Summary: How to control which Zscaler Client Connector version is available for download, configure auto-update options for PCs, or make no versions available for download.
-
-[Watch a video about Configuring an App Update in the Zscaler Client Connector App Store.](https://fast.wistia.net/embed/iframe/fwtpemu3u9)
 
 Zscaler regularly releases new versions of Zscaler Client Connector. As an admin, you can decide what app version is used by your organization by configuring a Zscaler Client Connector app update. You can configure an app update to control which version (if any) is available when the app is automatically updated or when end users manually update the app.
 
@@ -4419,13 +4431,13 @@ To edit the default app store group policy:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-automated-device-cleanup","lastmod":"2026-09-29T21:06Z","nid":"1296741"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-automated-device-cleanup","lastmod":"2026-10-20T10:35Z","nid":"1296741"} -->
 ## Configuring Automated Device Cleanup
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-automated-device-cleanup
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Managing Devices > Configuring Automated Device Cleanup
-- Last modified: 2026-09-29T21:06Z
+- Last modified: 2026-10-20T10:35Z
 - Summary: How to configure automated device removal for devices enrolled with Zscaler Client Connector.
 
 Zscaler Client Connector allows you to configure automatic device cleanup of old, inactive, and removed devices.
@@ -4435,7 +4447,7 @@ After modifying settings, it can take up to a week for Enrolled Devices to refle
 To configure automatic device cleanup:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Advanced Settings** > **Device Clean Up**.
-2. Configure the following: [Image: Device Cleanup]
+2. Click **Edit** and configure the following: [Image: Device Cleanup]
   - **Force Remove Oldest Device After User Enrolls**: Select the threshold number of devices. If a user attempts to enroll a device after reaching the threshold number, Zscaler Client Connector force removes the oldest device. The default setting is **Restrict**, which means no devices are removed. An error is displayed when a user tries to enroll more than 16 devices. Contact Zscaler Client Connector to change the minimum threshold to 1 device.
   - **Automatically Force Remove Inactive Devices After**: Select the period after which Zscaler Client Connector automatically removes a device if it doesn't connect to Internet & SaaS in the defined period and becomes inactive. Select from the following intervals: **30**, **60**, **90**, **120**, **150**, **180** days, or **Never**. The default setting is **Never**. A device becomes inactive when the most recent **KeepAlive Timestamp** is older than the defined period.
   - **Permanently Delete Removed Devices After**: Select the period after which a device is permanently removed from the Zscaler Admin Console after being in the **Removed**or **Unregistered**state. Select from the following intervals: **60**, **90**, **120**, **150**, or **180** days. Zscaler Client Connector uses the device’s Last Deregistration Timestamp to determine how long the device was in the [Removed or Unregistered](https://help.zscaler.com/zscaler-client-connector/device-states-enrolled-devices) state since the time it was deregistered. Removing the registration from the Zscaler Admin Console doesn’t [remove Zscaler Client Connector from the device](https://help.zscaler.com/zscaler-client-connector/uninstalling-zscaler-client-connector).
@@ -4444,13 +4456,13 @@ To configure automatic device cleanup:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-automatic-crash-reporting-zscaler-client-connector","lastmod":"2026-10-01T00:15Z","nid":"1333341"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-automatic-crash-reporting-zscaler-client-connector","lastmod":"2026-11-12T20:06Z","nid":"1333341"} -->
 ## Configuring Automatic Crash Reporting for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-automatic-crash-reporting-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > User Privacy > Configuring Automatic Crash Reporting for Zscaler Client Connector
-- Last modified: 2026-10-01T00:15Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to configure Zscaler Client Connector to automatically upload crash reports, which might contain user-identifiable information.
 
 For the Android version of Zscaler Client Connector, the app automatically uploads crash reports, which might contain user-identifiable information. You can enable or disable the app from uploading crash reports, allowing for compliance with General Data Protection Regulation (GDPR).
@@ -4459,32 +4471,32 @@ Zscaler recommends that you enable this feature, because the crash reports provi
 
 To configure whether the app uploads or does not upload crash reports:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > User Privacy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**User Privacy**.
 2. Select the **Disable Automatic Crash Reporting**option to stop Zscaler Client Connector from uploading crash reports. Disable the option to allow Zscaler Client Connector to upload crash reports. [Image: Disable Automatic Crash Reporting option]
 3. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-automatic-username-population-idp-authentication","lastmod":"2026-09-30T23:45Z","nid":"1349736"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-automatic-username-population-idp-authentication","lastmod":"2026-11-12T20:06Z","nid":"1349736"} -->
 ## Configuring Automatic Username Population for IdP Authentication
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-automatic-username-population-idp-authentication
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > App Supportability > Configuring Automatic Username Population for IdP Authentication
-- Last modified: 2026-09-30T23:45Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to configure Zscaler Client Connector to automatically populate the username field for your organization's IdP login form.
 
-You can configure Zscaler Client Connector to automatically populate the username field for your organization’s IdP login form using either JavaScript or the `login_hint` parameter.
+You can configure Zscaler Client Connector to automatically populate the username field for your organization's IdP login form using either JavaScript or the `login_hint` parameter.
 
 To configure automatic username population:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > App Supportability**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**App Supportability**.
 2. Enable **Automatically Populate Username for IdP Authentication**.
 3. Select from the following options: If you select both options, the `login_hint` parameter takes precedence over JavaScript. [Image: Automatically Populate Username for IdP Authentication options]
-  - **Using JavaScript**: Use this option to have Zscaler Client Connector use JavaScript in the IdP page during the SAML workflow to autofill the username field for your organization’s IdP login form.
+  - **Using JavaScript**: Use this option to have Zscaler Client Connector use JavaScript in the IdP page during the SAML workflow to autofill the username field for your organization's IdP login form. This option is not available for Zscaler Client Connector version 5.0 and later for macOS.
   - **Using login_hint SAML attribute**: Use this option to have Zscaler Client Connector send the `login_hint` parameter to both Internet & SaaS and Private Access during authentication. Internet & SaaS and Private Access pass the `login_hint` parameter to the IdP as a SAML Subject (`NAMEID`) to pre-populate the user name.
-  - **Username Format**: If Using login_hint SAML attribute is enabled, you can select which username format is sent: Applies only to Zscaler Client Connector version 4.9 and later for Windows. Contact Zscaler Support to enable this feature.
+  - **Username Format**: If **Using login_hint SAML attribute** is enabled, you can select which username format is sent: Applies only to Zscaler Client Connector version 4.9 and later for Windows. Contact Zscaler Support to enable this feature.
     - **SAM Account Name**: Send the security account manager account name combined with the registry domain (e.g., jsmith and safemarch.com combined into jsmith@safemarch.com)
     - **User Principal Name**: Send the signed-in identity from a domain-joined device. If the device is not domain-joined, Zscaler Client Connector sends the SAM account name. This option reduces disruptions in the single sign-on process caused when your IdP expects a user principal name (UPN).
 4. Click **Save**.
@@ -4492,13 +4504,13 @@ To configure automatic username population:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-automatic-zpa-reauthentication","lastmod":"2026-09-30T23:49Z","nid":"1364591"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-automatic-zpa-reauthentication","lastmod":"2026-11-12T20:06Z","nid":"1364591"} -->
 ## Configuring Automatic ZPA Reauthentication
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-automatic-zpa-reauthentication
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > App Supportability > Configuring Automatic ZPA Reauthentication
-- Last modified: 2026-09-30T23:49Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to configure the Zscaler Client Connector to automatically attempt ZPA reauthentication.
 
 You can enable Zscaler Client Connector to automatically attempt reauthentication for users with Private Access (ZPA). This article describes how to configure automatic Private Access reauthentication.
@@ -4616,7 +4628,7 @@ Zscaler Client Connector enforces system proxy settings, and all applications on
 
 After you've configured your IdP for SSO and enabled IWA, you can configure automatic Private Access reauthentication:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > App Supportability**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**App Supportability**.
 2. On the **App Supportability** tab:
   1. Select **Automatically Attempt ZPA Reauthentication**to allow users to continue to access Private Access. When enabled, Zscaler Client Connector attempts to log in silently when users must reauthenticate to Private Access. Successful attempts allow users to continue accessing Private Access. If unsuccessful, users must reauthenticate manually. If you use Zscaler Client Connector version 4.8 and later for Windows, you can enable this feature per app profile and by network type. To learn more, see [Configuring Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#zpa-reauth).
   2. From the **Timeout for Automatic ZPA Reauthentication (in seconds)**drop-down menu, select the time it takes for the browser to automatically reauthenticate. The default is 30 seconds. You can also select 60, 90, or 120 seconds.
@@ -4650,14 +4662,14 @@ If automatic reauthentication is unsuccessful, users are prompted to reauthentic
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-business-continuity-zscaler-client-connector","lastmod":"2026-06-09T21:06Z","nid":"1514421"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-business-continuity-zscaler-client-connector","lastmod":"2026-10-29T16:13Z","nid":"1514421"} -->
 ## Configuring Business Continuity in Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-business-continuity-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Profile Management > Configuring Business Continuity in Zscaler Client Connector
-- Last modified: 2026-06-09T21:06Z
-- Summary: How to configure business continuity settings
+- Last modified: 2026-10-29T16:13Z
+- Summary: How to configure Business Continuity settings
 
 Business Continuity in Private Access (ZPA) allows users to continue to access applications during Private Access-related cloud outages or Internet Service Provider (ISP) outages. You can configure Business Continuity in Zscaler Client Connector so that both enrolled and new users can connect to a Private Cloud during an outage.
 
@@ -4667,32 +4679,38 @@ Business Continuity is available only for Zscaler Client Connector version 4.6 a
 
 If Business Continuity is enabled, enrolled users automatically access the Private Cloud if there is an outage and continue to have access to their applications based on their app profile. During the outage, the **Update App** and **Update Policy** options are not available in the About section of the [More window in Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/viewing-information-about-zscaler-client-connector).
 
-You can also enroll new users in Zscaler Client Connector and provide access to applications during the outage even though the Zscaler Admin Console and the cloud are unavailable.
+You can also enroll new users in Zscaler Client Connector and provide access to applications during the outage even though the Zscaler Admin Console and the cloud are unavailable or if users experience authentication issues or upstream communication failures (e.g., DNS exceptions, connection timeouts, or socket unreachable) during enrollment..
 
-Before an outage, you must download a configuration file with Business Continuity settings and a public key. You can pass the file and public key to Zscaler Client Connector in an installer option. The app can then authenticate with the Private Cloud and apply a stored app profile to the user to provide application access. The stored app profile from the configuration file is used until the Zscaler back-end servers can retrieve the config profile.
+Before an outage, you must download a configuration file with Business Continuity settings and a public key. You can pass the file and public key to Zscaler Client Connector in an installer option. If you use Zscaler Client Connector version 5.0 and later for Windows, you can also pass an installer option that enables Business Continuity if users experience network or authentication issues during enrollment.
+
+The app can then authenticate with the Private Cloud and apply a stored app profile to the user to provide application access. The stored app profile from the configuration file is used until the Zscaler back-end servers can retrieve the config profile.
 
 ## Configuring Business Continuity
 
 To configure Business Continuity:
 
-1. Ensure that the [Business Continuity settings](https://help.zscaler.com/zpa/configuring-business-continuity-settings) are configured.
+1. Ensure that the Business Continuity[settings](https://help.zscaler.com/zpa/configuring-business-continuity-settings) are configured.
 2. Enable **Configure ZPA Business Continuity** in the [app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles).
-3. Download the config file and copy the thumbprint from the [Business Continuity page](https://help.zscaler.com/zscaler-client-connector/about-business-continuity).
+3. Download the config file and copy the thumbprint from the Business Continuity[page](https://help.zscaler.com/zscaler-client-connector/about-business-continuity).
 
 ## Enrolling a New User During an Outage
 
-To enroll a new user during a Private Access-related cloud outage or Internet Service Provider (ISP) outage, install Zscaler Client Connector using an MDM or GPO and pass the downloaded configuration file and the public key. To learn more, see [Customizing Zscaler Client Connector with Install Options for EXE](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-exe) and [Customizing Zscaler Client Connector with Install Options for MSI](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-msi).
+To enroll a new user during a Private Access-related cloud outage or Internet Service Provider (ISP) outage, install Zscaler Client Connector using an MDM or GPO and pass the downloaded configuration file and the public key. Optionally, install Zscaler Client Connector with Business Continuity enabled for network and authentication failures (Zscaler Client Connector version 5.0 and later for Windows). To learn more, see [Supported Parameters for Zscaler Client Connector for Windows](https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-windows).
+
+## Upgrading Zscaler Client Connector While in Business Continuity Mode
+
+If a device using a Zscaler Client Connector for Windows version earlier than 5.0 is in Business Continuity mode when the upgrade process starts and is still in Business Continuity mode after upgrading to Zscaler Client Connector version 5.0 and later for Windows, the user must reauthenticate to Private Access after the upgrade.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-cellular-quota-zscaler-client-connector-android","lastmod":"2026-09-22T15:41Z","nid":"1340926"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-cellular-quota-zscaler-client-connector-android","lastmod":"2026-10-06T21:06Z","nid":"1340926"} -->
 ## Configuring a Cellular Quota with Zscaler Client Connector for Android
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-cellular-quota-zscaler-client-connector-android
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Profile Management > Configuring a Cellular Quota with Zscaler Client Connector for Android
-- Last modified: 2026-09-22T15:41Z
+- Last modified: 2026-10-06T21:06Z
 - Summary: How to configure a cellular quota for Android devices with Zscaler Client Connector.
 
 Zscaler ended support of bandwidth quota control for Zscaler Client Connector version 1.5.3 and later for Android.
@@ -4807,13 +4825,13 @@ The private key file should be Base64-encoded and the file name must end with th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-custom-banner","lastmod":"2026-10-02T21:06Z","nid":"1514446"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-custom-banner","lastmod":"2026-12-15T20:06Z","nid":"1514446"} -->
 ## Configuring a Custom Banner
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-custom-banner
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > Zscaler Client Connector Notifications > Configuring a Custom Banner
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-15T20:06Z
 - Summary: How to configure a custom banner in Zscaler Client Connector
 
 You can display a custom banner on the top of the Zscaler Client Connector app to provide information about your organization’s IT support resources (e.g., local help desk contact information or a link to submit an internal help desk ticket).
@@ -4823,40 +4841,71 @@ This feature is available only for Zscaler Client Connector version 4.6 and late
 To configure a banner:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Administration** > **End User Notification** > **Client Connector**.
-2. On the**Custom Banner Notification** tab: [Image: Custom Banner Notification tab]
+2. On the**Custom Banner Notification** tab, click **Edit**. The **Edit Custom Banner Notification** drawer appears.
+3. In the **Edit Custom Banner Notification** drawer: [Image: Custom Banner Notification drawer]
   1. **Configure Banner Message**: Enter the support information. You can enter plain text, static HTML tags, images (if the image files are accessible from the internet), and URLs. The maximum number of alphanumeric characters is 200.
   2. **Preview Banner Message**: Click to view the notification banner as your users will see it.
-3. Click **Save**.
+4. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-dedicated-proxy-ports","lastmod":"2026-10-02T21:06Z","nid":"1374356"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-dedicated-proxy-ports","lastmod":"2026-12-21T17:44Z","nid":"1374356"} -->
 ## Configuring Dedicated Proxy Ports
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-dedicated-proxy-ports
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Forwarding Traffic Management > Configuring Dedicated Proxy Ports
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-21T17:44Z
 - Summary: Information about Dedicated Proxy Port settings.
 
 You can use and manage dedicated proxy ports in the Zscaler Admin Console. To learn more about dedicated proxy ports for Internet & SaaS, see [Configuring Dedicated Proxy Ports](https://help.zscaler.com/zia/configuring-dedicated-proxy-ports).
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**> **Client Connector** > **Dedicated Proxy Port**.
 2. Enable **Dedicated Proxy Port**.
-3. Select an available port from the **Select Dedicated Proxy Port** drop-down menu. Zscaler Client Connector attempts connections with this port before using the following ports in this order: 443 or 80. [Image: Enable the dedicated proxy port setting and select a port]
+3. Select an available port from the **Select Dedicated Proxy Port** drop-down menu. Zscaler Client Connector attempts connections with this port before using the following ports in this order: 443 or 80.
+
+[Image: Enable Dedicated Proxy Port]
+
+1. Click **Save**.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-default-ui-experience","lastmod":"2026-11-27T06:06Z","nid":"1546619"} -->
+## Configuring the Default UI Experience
+
+- Source: https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience
+- Product: Client Connector
+- Path: Zscaler Client Connector Help > Platform and Authentication Management > Configuring the Default UI Experience
+- Last modified: 2026-11-27T06:06Z
+- Summary: How to configure the default UI experience for end users of Zscaler Client Connector
+
+Zscaler Client Connector version 5.0 introduced a modernized version of the app that provides users with clear status and actionable, natural-language guidance, while keeping technical details within easy reach if they need to engage Zscaler Support. You can use this setting to determine which version of the app is the default for users. The default value is enabled.
+
+To learn more, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
+
+This setting affects only users with Zscaler Client Connector version 5.0 and later. Users with earlier versions can view only the Classic UI version of the app. You can also configure the default UI experience [per app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#general). Contact Zscaler Support to enable this feature.
+
+To configure the default UI experience:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > ***OS***.
+2. On the **Platform Settings** tab, click **Edit**.
+3. In the **Edit Platform Settings** window, under General Settings, set the**Default to Modern Client UI Experience** option: [Image: Configure the Default to Modern Client UI Experience option]
+  - **Enabled**: Users with Zscaler Client Connector version 5.0 and later view the Modern UI version of the app.
+  - **Disabled**: All users view the Classic UI version of the app (the same UI included with earlier versions).
 4. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-device-posture-profiles","lastmod":"2026-09-30T12:53Z","nid":"1296826"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-device-posture-profiles","lastmod":"2026-12-15T12:34Z","nid":"1296826"} -->
 ## Configuring Device Posture Profiles
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-device-posture-profiles
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Device Posture Profiles > Configuring Device Posture Profiles
-- Last modified: 2026-09-30T12:53Z
+- Last modified: 2026-12-15T12:34Z
 - Summary: Information on how to configure device posture profiles for adding posture profile trust levels for Internet & SaaS and for configuring access policies for Private Access.
 
 [Watch a video on Device Posture Profiles.](https://fast.wistia.net/embed/iframe/bt92oxczqo)
@@ -4867,7 +4916,7 @@ To configure a device posture profile for Zscaler Client Connector:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **Device Posture**.
 2. Click **Add Device Posture**.
-3. In the **Add Device Posture**window:
+3. In the **Add Device Posture**drawer:
   1. **Name**:Enter a name for the device posture profile.
   2. **Platform**: Select one or more of the following platform options:
     - **Windows**
@@ -4876,7 +4925,7 @@ To configure a device posture profile for Zscaler Client Connector:
     - **Android**
     - **iOS**
   3. **Apply to Windows Machine Tunnel**: When selected, the posture type is evaluated and applied to the Private Access pre-Windows login machine tunnel. If not selected, the posture type is only evaluated for Private Access and Internet & SaaS tunnels. Applies to the following device postures for Windows: Client Certificate, Certificate Trust, File Path, Registry Key, Firewall, Full Disk Encryption, Domain Joined, AzureAD Domain Joined, Server Validated Client Certificate, OS Version and Zscaler Client Connector Version.
-  4. **Apply when added as Partner Tenant**: Applies to Zscaler Client Connector version 4.6 and later for Windows. When selected, the posture type is evaluated and applied to the Private Access tunnel used to connect to a partner tenant. If not selected, the posture type is only evaluated for Private Access and Internet & SaaS tunnels.
+  4. **Apply when added as Partner Tenant**: Applies to Zscaler Client Connector version 4.6 and later for Windows and Zscaler Client Connector version 5.0 and later for macOS. When selected, the posture type is evaluated and applied to the Private Access tunnel used to connect to a partner tenant. If not selected, the posture type is only evaluated for Private Access and Internet & SaaS tunnels.
   5. **Apply to macOS Machine Tunnel**: When selected, the posture type is evaluated and applied to the Private Access pre-macOS login machine tunnel. If not selected, the posture type is only evaluated for Private Access and Internet & SaaS tunnels. Applies to the following device postures for macOS: CrowdStrike ZTA Score, Full Disk Encryption, File Path, Firewall, Domain Joined, OS Version, and Zscaler Client Connector Version.
   6. **Frequency (In Minutes)**: Applies to Zscaler Client Connector version 4.4 and later for Windows and Zscaler Client Connector version 4.5 and later for macOS. For each posture type, select how often Zscaler Client Connector evaluates device posture by selecting a value, in one-minute intervals, from the drop-down menu. The maximum default value is 15 minutes. The minimum value is 2 minutes. For the following posture checks, Zscaler Client Connector evaluates device posture immediately when the posture changes on a device, regardless of what is configured in the **Frequency (In Minutes)** field: However, Zscaler Client Connector continues to evaluate device posture according to the configuration in the **Frequency (in Minutes)** field. This feature is enabled by default. Contact Zscaler Support to disable this feature.
     - **Process Check**
@@ -4884,7 +4933,7 @@ To configure a device posture profile for Zscaler Client Connector:
     - **Detect CrowdStrike**
     - **Detect SentinelOne**
     - **Detect Microsoft Defender**
-  7. **Posture Type**: Complete the following steps, depending on the platforms you selected. Not all device posture types work for all platforms. If you select a device that doesn't support a specific posture type, the posture type is unavailable.
+  7. **Posture Type**: Complete the following steps, depending on the platforms you selected. For Zscaler Client Connector for Windows and macOS, Zscaler strongly recommends using the Server Validated Client Certificate posture because it moves critical validation from endpoint self-reporting to server-side validation. When enabled, Private Access verifies the client certificate during the TLS handshake using mutual TLS (mTLS) instead of relying on a weaker client-reported result. Not all device posture types work for all platforms. If you select a device that doesn't support a specific posture type, the posture type is unavailable.
     - Certificate Trust
     - File Path
     - Registry Key
@@ -4908,16 +4957,17 @@ To configure a device posture profile for Zscaler Client Connector:
     - CrowdStrike ZTA Device OS Score
     - CrowdStrike ZTA Sensor Setting Score
     - Zscaler Client Connector Version
-  8. **Message**: (Optional) A message that displays if an end user is blocked from a Private Access app due to the device posture failing. You can enter a custom message or keep the default message. You can click Restore Default to replace the custom message with the default message. If the device posture fails, the end user receives a standard pop-up notification with a Learn More link. If the user clicks Learn More, the Zscaler Client Connector app opens and displays this message in the [Notifications window](https://help.zscaler.com/zscaler-client-connector/viewing-notifications-zscaler-client-connector). The message displays only if the associated [access policy](https://help.zscaler.com/zpa/configuring-access-policies) has the Device Posture Failure Notification enabled and the user’s app profile includes a [notification template](https://help.zscaler.com/zscaler-client-connector/configuring-notification-templates-zscaler-client-connector) with Show Device Posture Failure Remediation Notification enabled. Applies only to Zscaler Client Connector version 4.8 and later for Windows. Contact Zscaler Support to enable this feature.
+    - ZPA Partner Domains
+  8. **Message**: (Optional) A message that displays if an end user is blocked from a Private Access app due to the device posture failing. You can enter a custom message or keep the default message. You can click Restore Default to replace the custom message with the default message. If the device posture fails, the end user receives a standard pop-up notification with a Learn More link. If the user clicks Learn More, the Zscaler Client Connector app opens and displays this message in the [Notifications window](https://help.zscaler.com/zscaler-client-connector/viewing-notifications-zscaler-client-connector). The message displays only if the associated [access policy](https://help.zscaler.com/zpa/configuring-access-policies) has the Device Posture Failure Notification enabled and the user's app profile includes a [notification template](https://help.zscaler.com/zscaler-client-connector/configuring-notification-templates-zscaler-client-connector) with Show Device Posture Failure Remediation Notification enabled. Applies only to Zscaler Client Connector version 4.8 and later for Windows and Zscaler Client Connector version 5.0 and later for macOS. Contact Zscaler Support to enable this feature.
   9. **Website URL**: (Optional) Enter a website URL to include in the message that users can click to learn more about or implement the remediation steps.
-  10. (Optional) Enter a **Device Posture Description**.
-  11. Click **Save**.
+4. (Optional) Enter a **Device Posture Description**.
+5. Click **Save**.
 
 After configuring the posture profiles, you can use these profiles to [configure access policies](https://help.zscaler.com/zpa/configuring-access-policies) and [add posture profile trust levels](https://help.zscaler.com/zscaler-client-connector/adding-zia-posture-profiles) for Internet & SaaS.
 
 Applies to Windows, macOS, Linux, Android, or iOS. Select **Certificate Trust** from the drop-down menu and upload a certificate issued by an internal root Certificate Authority (CA) trusted by your organization's users. The user's device must trust the certificate to pass the posture validation check.
 
-For iOS, the certificate must be trusted directly by the device. An intermediate certificate doesn’t work.
+For iOS, the certificate must be trusted directly by the device. An intermediate certificate doesn't work.
 
 Zscaler accepts Base64-encoded .pem and .cer files, and you can upload any one of the following:
 
@@ -4948,7 +4998,7 @@ The app checks against the registry key **Path**or the **Value**. The user's dev
 
 Applies to Windows, macOS, and Linux. For details on how to configure Linux for the Client Certificate, see [Configuring the Client Certificate Posture Check for Linux](https://help.zscaler.com/zscaler-client-connector/configuring-client-certificate-posture-check-linux).
 
-As of Zscaler Client Connector version 5.0 for Android, Zscaler is ending support for the Client Certificate posture type for all Android devices. To learn more, see [End-of-Support for the Client Certificate Posture Type for All Android Devices](https://help.zscaler.com/product-usage-terms/end-support-client-certificate-posture-type-all-android-devices).
+Zscaler is ending support for the Client Certificate posture type for all Android devices by February 28, 2027. To learn more, see [End-of-Support for the Client Certificate Posture Type for All Android Devices by February 2027](https://help.zscaler.com/product-usage-terms/end-support-client-certificate-posture-type-all-android-devices-end-february-2027).
 
 Select **Client Certificate** from the drop-down menu and upload a certificate issued by an internal root Certificate Authority (CA) trusted by your organization's users. The certificate must be in the user store at the endpoint, issued by the CA that matches the uploaded certificate in the posture profile. The user must have a private and public key pair issued by the specified CA to pass this posture validation check.
 
@@ -5028,7 +5078,7 @@ In the terminal window:
 4. Extract the certificates using the following command: `openssl x509 -noout -sha1 -fingerprint -inform pem -in codesign0.pem` You can change `-sha1` to `-sha256`.
 5. Remove the colons from the output.
 
-This is only applicable if you’re using Zscaler Client Connector version 2.1.2 and later for Windows or macOS. Select **Detect Carbon Black**. The user must have Carbon Black running on the device to pass the posture validation check.
+This is only applicable if you're using Zscaler Client Connector version 2.1.2 and later for Windows or macOS. Select **Detect Carbon Black**. The user must have Carbon Black running on the device to pass the posture validation check.
 
 [Image: Carbon Black Posture Type]
 
@@ -5067,7 +5117,7 @@ If you are using an older version of Zscaler Client Connector, look at the thumb
 
 For Zscaler Client Connector version 4.3 and later for macOS, if there are no matching thumbprints, the posture check still passes if Carbon Black is installed and the process is running.
 
-This is only applicable if you’re using Zscaler Client Connector version 2.1.2 and later for Windows or macOS. Select **Detect CrowdStrike**. The user must have CrowdStrike running on the device to pass the posture validation check.
+This is only applicable if you're using Zscaler Client Connector version 2.1.2 and later for Windows or macOS. Select **Detect CrowdStrike**. The user must have CrowdStrike running on the device to pass the posture validation check.
 
 [Image: Detect CrowdStrike Device Posture Type]
 
@@ -5108,15 +5158,15 @@ If you are using an older version of Zscaler Client Connector, look at the thumb
 
 For Zscaler Client Connector version 4.3 and later for macOS, if there are no matching thumbprints, the posture check still passes if CrowdStrike is installed and the process is running.
 
-This is only applicable if you’re using Zscaler Client Connector version 3.4 and later for Windows or macOS. Select **CrowdStrike ZTA Score**. The user must have CrowdStrike running on the device to pass the posture validation check.
+This is only applicable if you're using Zscaler Client Connector version 3.4 and later for Windows or macOS. Select **CrowdStrike ZTA Score**. The user must have CrowdStrike running on the device to pass the posture validation check.
 
 Users must enable the CrowdStrike ZTA feature in CrowdStrike. Contact CrowdStrike Support to enable this feature.
 
-Enter a score between `1` and `100`. This number represents a risk score that helps determine the security level of the device. The higher the number you designate, the more secure you consider the device. Zscaler Client Connector compares this number against an overall score (a combined score based on the device OS settings and sensor settings) assigned by CrowdStrike’s user agent. If that overall score is greater than or equal to the score you’ve entered, the posture check passes. If the overall score is less than the score you entered, the posture check fails. To learn more about the ZTA score, refer to the CrowdStrike documentation.
+Enter a score between `1` and `100`. This number represents a risk score that helps determine the security level of the device. The higher the number you designate, the more secure you consider the device. Zscaler Client Connector compares this number against an overall score (a combined score based on the device OS settings and sensor settings) assigned by CrowdStrike's user agent. If that overall score is greater than or equal to the score you've entered, the posture check passes. If the overall score is less than the score you entered, the posture check fails. To learn more about the ZTA score, refer to the CrowdStrike documentation.
 
 [Image: CrowdStrike ZTA Score Device Posture Type]
 
-This is only applicable if you’re using Zscaler Client Connector version 2.1.2 and later for Windows or macOS. Select **Detect SentinelOne**. The user must have SentinelOne running on the device to pass the posture validation check.
+This is only applicable if you're using Zscaler Client Connector version 2.1.2 and later for Windows or macOS. Select **Detect SentinelOne**. The user must have SentinelOne running on the device to pass the posture validation check.
 
 [Image: Sentinel One Posture Type]
 
@@ -5157,7 +5207,7 @@ Applies to Android or iOS. Select **Ownership Variable** from the drop-down menu
 
 The user's device must have the variable to pass the posture validation check. Your device management solution pushes the variable to the device during installation.
 
-The Ownership Variable must be set through mobile device management when deploying Zscaler Client Connector. For successful deployment of Zscaler Client Connector to your users’ devices, see the following articles:
+The Ownership Variable must be set through mobile device management when deploying Zscaler Client Connector. For successful deployment of Zscaler Client Connector to your users' devices, see the following articles:
 
 - [Customizing Zscaler Client Connector with Install Options for Android](https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-app-microsoft-intune-android#google-play-with-android-enterprise-enabled)
 - [Customizing Zscaler Client Connector with Install Options for iOS](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-ios)
@@ -5199,7 +5249,7 @@ The next table displays the signer certificate matching thumbprints supported fo
 | --- |
 | 2ED71A71E4BFC746CBB0C0B1C80AADCE899A67F2 7D4DE827C9FA532C2C65684AD5DDB003231DDF9F |
 
-This is only applicable if you’re using Zscaler Client Connector version 3.6 and later for Windows or macOS. Select **Detect Antivirus** from the drop-down menu.
+This is only applicable if you're using Zscaler Client Connector version 3.6 and later for Windows or macOS. Select **Detect Antivirus** from the drop-down menu.
 
 For Windows, you can enter the antivirus name in the **AV Name**field and enable **Check if AV Definitions Are Up-to-Date**. When enabled, Zscaler Client Connector detects if an antivirus is running on the system. If you specify an antivirus name, the antivirus must be running on the system for the posture check to pass. If you leave the **AV Name** field blank, Zscaler Client Connector detects any antivirus running on the system.
 
@@ -5238,9 +5288,11 @@ A device can be only Domain Joined, only AzureAD Domain Joined, or both AzureAD 
 
 [Image: AzureAD Domain-Joined]
 
-Applies only to Zscaler Client Connector version 4.4 and later for Windows. This posture is applicable to Private Access (ZPA) only.
+Applies only to Zscaler Client Connector version 4.4 and later for Windows and Zscaler Client Connector version 5.0 and later for macOS. This posture is applicable to Private Access (ZPA) only.
 
 Select **Server Validated Client Certificate** from the drop-down menu and upload a CA certificate trusted by your organization's users. The client certificate must be either in the current user personal store or local computer personal store at the endpoint. The client certificate must be issued by the root CA or by an intermediate CA signed by the root CA, and you must upload the root CA certificate to the posture profile.
+
+On macOS clients, be sure to deploy the client certificate via MDM and enable **Allow all app access** in the MDM profile so that the private key can be accessed without being prompted. The client certificate must also be in the System keychain for posture evaluation. Certificates in the Login keychain are not supported at this time. Client certificates that require user interaction (e.g., smart cards with a PIN) are not supported.
 
 For this posture validation check, the server sends a challenge to the client. After locating the private key and the root CA on the certificate chain, the client sends the signed challenge back to the server to pass the validation.
 
@@ -5252,19 +5304,19 @@ If you upload a large number of certificates (more than 50), the response from t
 
 [Image: Server Certificate Device Posture Type]
 
-This is only applicable if you’re using Zscaler Client Connector version 4.6 and later for Windows or Zscaler Client Connector version 4.8 and later for macOS. Select **CrowdStrike ZTA Device OS Score**. The user must have CrowdStrike running on the device to pass the posture validation check.
+This is only applicable if you're using Zscaler Client Connector version 4.6 and later for Windows or Zscaler Client Connector version 4.8 and later for macOS. Select **CrowdStrike ZTA Device OS Score**. The user must have CrowdStrike running on the device to pass the posture validation check.
 
 Users must enable the CrowdStrike ZTA feature in CrowdStrike. Contact CrowdStrike Support to enable this feature.
 
-Enter a score between `1` and `100`. This number represents a risk score that helps determine the security level of the device. The higher the number you designate, the more secure you consider the device. Zscaler Client Connector compares this number against the OS score assigned by CrowdStrike’s user agent. If that OS score is greater than or equal to the score you’ve entered, the posture check passes. If the OS score is less than the score you entered, the posture check fails. To learn more about the OS score, refer to the CrowdStrike documentation.
+Enter a score between `1` and `100`. This number represents a risk score that helps determine the security level of the device. The higher the number you designate, the more secure you consider the device. Zscaler Client Connector compares this number against the OS score assigned by CrowdStrike's user agent. If that OS score is greater than or equal to the score you've entered, the posture check passes. If the OS score is less than the score you entered, the posture check fails. To learn more about the OS score, refer to the CrowdStrike documentation.
 
 [Image: CrowdStrike ZTA Score Device Posture Type]
 
-This is only applicable if you’re using Zscaler Client Connector version 4.6 and later for Windows or Zscaler Client Connector version 4.8 and later for macOS. Select **CrowdStrike ZTA Sensor Setting Score**. The user must have CrowdStrike running on the device to pass the posture validation check.
+This is only applicable if you're using Zscaler Client Connector version 4.6 and later for Windows or Zscaler Client Connector version 4.8 and later for macOS. Select **CrowdStrike ZTA Sensor Setting Score**. The user must have CrowdStrike running on the device to pass the posture validation check.
 
 Users must enable the CrowdStrike ZTA feature in CrowdStrike. Contact CrowdStrike Support to enable this feature.
 
-Enter a score between `1` and `100`. This number represents a risk score that helps determine the security level of the device. The higher the number you designate, the more secure you consider the device. Zscaler Client Connector compares this number against the sensor setting score assigned by CrowdStrike’s user agent. If that sensor setting score is greater than or equal to the score you’ve entered, the posture check passes. If the sensor setting score is less than the score you entered, the posture check fails. To learn more about the sensor setting score, refer to the CrowdStrike documentation.
+Enter a score between `1` and `100`. This number represents a risk score that helps determine the security level of the device. The higher the number you designate, the more secure you consider the device. Zscaler Client Connector compares this number against the sensor setting score assigned by CrowdStrike's user agent. If that sensor setting score is greater than or equal to the score you've entered, the posture check passes. If the sensor setting score is less than the score you entered, the posture check fails. To learn more about the sensor setting score, refer to the CrowdStrike documentation.
 
 [Image: CrowdStrike ZTA Score Device Posture Type]
 
@@ -5282,20 +5334,22 @@ You can enter only values 4.8 and higher (e.g., 4.8, 4.8.0.456, 4.9, 4.9.0.789).
 | Cleared | All versions 4.8.0.456 and later (including 4.9.X.X) |  |
 
 [Image: Zscaler Client Connector Version device posture]
+
+Applies to Zscaler Client Connector version 5.0 and later for Windows. Select **ZPA Partner Domains** from the drop-down menu. Enter one or more fully qualified domain names (FQDNs) for the partner tenants in Partner Domains. Zscaler Client Connector checks if the user’s device is connecting from one of these domains to pass the posture validation check (e.g., you can select this device posture in an [Internet & SaaS posture profile](https://help.zscaler.com/zscaler-client-connector/adding-internet-saas-posture-profiles) with a Low Trust trust level to limit access for partner tenants).
+
+[Image: ZPA Partner Domains device posture]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-end-user-notifications-zscaler-client-connector","lastmod":"2026-10-02T21:06Z","nid":"1296721"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-end-user-notifications-zscaler-client-connector","lastmod":"2026-12-01T15:13Z","nid":"1296721"} -->
 ## Configuring End User Notifications for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-end-user-notifications-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > Zscaler Client Connector Notifications > Configuring End User Notifications for Zscaler Client Connector
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-01T15:13Z
 - Summary: How to set the default Zscaler Client Connector notification settings.
-
-[Watch a video about Zscaler Client Connector Notifications](https://fast.wistia.net/embed/iframe/nqirtih60a) (shows legacy UI).
 
 In the Zscaler Admin Console, you can configure various settings for [user notifications in Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-pop-notifications). Some of these settings are enabled after a user’s device is enrolled in the Zscaler service and then a user can change these settings in Zscaler Client Connector.
 
@@ -5319,13 +5373,13 @@ Configure user notifications as follows:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-fail-open-settings-zscaler-client-connector","lastmod":"2026-09-30T23:58Z","nid":"1285436"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-fail-open-settings-zscaler-client-connector","lastmod":"2026-11-12T20:06Z","nid":"1285436"} -->
 ## Configuring Failover Settings for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-fail-open-settings-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > App Fail Open > Configuring Failover Settings for Zscaler Client Connector
-- Last modified: 2026-09-30T23:58Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to configure Zscaler Client Connector to automatically disable its web security service and allow users to bypass the app and access the internet directly.
 
 There can be situations in which Zscaler Client Connector must automatically disable its Internet Security service and allow users to bypass the app and access the internet directly:
@@ -5338,7 +5392,7 @@ To configure failover settings:
 
 When configuring failover settings, Zscaler recommends setting the captive portal detection to a value that gives users a reasonable amount of time measured from the network change detection to the time they complete entering information requested by the portal.
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > App Fail Open**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**App Fail Open**.
 2. Select from the following settings:
   - **App Failover Settings**: See image.
     - **ZIA Cloud Not Reachable**:Select one of the following options:
@@ -5357,18 +5411,18 @@ When configuring failover settings, Zscaler recommends setting the captive porta
 
 See image.
 
-1. Click **Save**. To learn more about other Zscaler Client Connector Support features, see [About Zscaler Client Connector Support](https://help.zscaler.com/zscaler-client-connector/about-zscaler-client-connector-support). [Image: App Failover Settings] [Image: Enable Captive Portal Detection] [Image: Strict Enforcement configuration settings for failover settings]
+1. Click **Save**. [Image: App Failover Settings] [Image: Enable Captive Portal Detection] [Image: Strict Enforcement configuration settings for failover settings]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-firefox-integration-zscaler-client-connector","lastmod":"2026-10-01T00:47Z","nid":"1333331"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-firefox-integration-zscaler-client-connector","lastmod":"2026-11-12T20:06Z","nid":"1333331"} -->
 ## Configuring Firefox Integration for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-firefox-integration-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > Endpoint Integration > Configuring Firefox Integration for Zscaler Client Connector
-- Last modified: 2026-10-01T00:47Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to configure Firefox integration for Zscaler Client Connector.
 
 You can enable or disable Firefox integration for Zscaler Client Connector. If enabled, Zscaler Client Connector attempts to configure Firefox automatically to follow Zscaler settings for macOS and Windows devices by enabling the "Use system proxy settings" feature in Firefox. If disabled, Zscaler Client Connector ignores Firefox and does not overwrite or create any configurations.
@@ -5377,7 +5431,7 @@ When enabled, Zscaler Client Connector overrides the Firefox proxy settings and 
 
 To configure Firefox integration:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > Endpoint Configuration**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**Endpoint Configuration**.
 2. On the **Endpoint Integration**tab, select **Enable Firefox Integration**. [Image: Enable Firefox Integration option] If you disable **Enable Firefox Integration**, ensure to add Zscaler proxy settings to your Firefox configuration.
 3. Click **Save**.
 
@@ -5386,13 +5440,13 @@ If you choose not to use Firefox integration for Zscaler Client Connector, then 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector","lastmod":"2026-10-02T21:06Z","nid":"1285416"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector","lastmod":"2026-12-14T12:29Z","nid":"1285416"} -->
 ## Configuring Forwarding Profiles for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Forwarding Traffic Management > Configuring Forwarding Profiles for Zscaler Client Connector
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-14T12:29Z
 - Summary: Information on how to add and configure a new forwarding profile for Zscaler Client Connector.
 
 [Watch a video about forwarding profiles.](https://fast.wistia.net/embed/iframe/3gikxer9e2)
@@ -5402,8 +5456,8 @@ The [forwarding profile](https://help.zscaler.com/zscaler-client-connector/about
 To configure a forwarding profile:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Forwarding Profile**.
-2. Click **Add Forwarding Profile**. The **Add Forwarding Profile** window appears.
-3. In the **Add Forwarding Profile** window:
+2. Click **Add Forwarding Profile**. The **Add Forwarding Profile** drawer appears.
+3. In the **Add Forwarding Profile** drawer:
   - Profile Definition
   - Trusted Network Criteria
   - Trusted Network Evaluation
@@ -5477,7 +5531,7 @@ In **Tunnel** mode, the app tunnels traffic at the network layer. It captures us
 
 1. (Optional) For **Tunnel Version Selection**, you can select which version of Z-Tunnel to use. To see this field, you must select [Packet Filter-Based for the driver method](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-app#windows-driver-selection). To use Z-Tunnel 2.0, you must complete all configuration steps. To learn more, see [Z-Tunnel 2.0](https://help.zscaler.com/zscaler-client-connector/about-z-tunnel-1.0-z-tunnel-2.0#z-tunnel-2). If you select **Z-Tunnel 2.0**, the **Advanced Z-Tunnel Configuration** menu appears. See the instructions for Advanced Z-Tunnel Configuration.
 2. For **Block Unreachable Domains Traffic**: This option drops or bypasses domains that are not reachable from the Internet & SaaS Public Service Edge.
-3. For **Drop IPv6 in Dual Stack Network**:
+3. For **Drop IPv6 in Dual Stack Network**: IPv6 is always allowed in dual stack networks in Transparent Proxy-based Interception mode regardless of the Drop IPv6 in Dual Stack Network setting in a user's forwarding profile in Zscaler Client Connector versions 4.5.2.386, 4.7.0.393, 4.8.0.295, 4.10.0.54, and 5.0.0.963 only for macOS.
   - Enable this option to have Zscaler Client Connector intercept and drop IPv6 packets coming from a dual stack network (IPv4 and IPv6 run simultaneously alongside each other). For Windows platforms, this setting is supported only in LWF mode.
   - Disable this option when using IPv6. When this option is enabled, it takes precedence over all IPv6 settings.
 4. For **Drop IPv6 in IPv6 Only Network**:
@@ -5514,10 +5568,10 @@ Zscaler Client Connector version 4.3 and later for iOS supports Z-Tunnel 2.0 ove
 - **MTU for Zscaler Adapter**: (Optional) This option is only applicable if you’re using Zscaler Client Connector version 2.1.2 or later. Select Maximum Transmission Unit (MTU) value between 800 and 1400 for Z-Tunnel 2.0 inner IP packet. The default value is 0 (zero). The default value for a direct connection is 1400 and 1360/1300 for GRE/IPSec tunnels, respectively. Windows leverages maximum Maximum Segment Size (MSS) clipping. For IPv6, the acceptable range is 1300–1400. For the Windows version of Zscaler Client Connector, Z-Tunnel 2.0 (in DTLS mode) changes the MSS for the TCP stream based on the configured MTU value because it uses the Windows filter driver instead of the Zscaler adapter.
 - **Path MTU Discovery**: Select this option to have Zscaler Client Connector discover the optimal path MTU for Z-Tunnel 2.0. You can use this option even if you change the value for MTU for Zscaler Adapter.
 - **Allow TLS Fallback**: (Optional) This option is only applicable if you’re using Zscaler Client Connector version 3.4 or later for Windows, Zscaler Client Connector version 3.9 or later for macOS, and Zscaler Client Connector version 4.3 and later for iOS. If DTLS is set as your primary transport selection, you can enable TLS as a fallback option. If Zscaler Client Connector is unable to connect using DTLS, it attempts to connect using TLS.
-- **Enable DTLS Instability Detection and Fallback**: If DTLS is set as your primary transport selection and **Allow TLS Fallback** is enabled, you can enable this option to have Zscaler Client Connector monitor the stability of the DTLS connection and automatically switch to TLS if a data transfer rate restriction is detected (e.g., throttling due to a misconfigured network device or a network policy).
-
-Applies only to Zscaler Client Connector version 4.8 and later for Windows. Contact Zscaler Support to enable this feature.
-
+- **Enable DTLS Instability Detection and Fallback**: If DTLS is set as your primary transport selection and **Allow TLS Fallback** is enabled, you can enable this option to have Zscaler Client Connector monitor the stability of the DTLS connection and automatically switch to TLS if a data transfer rate restriction is detected (e.g., throttling due to a misconfigured network device or a network policy). Applies only to Zscaler Client Connector version 4.8 and later for Windows. Contact Zscaler Support to enable this feature.
+- **Connect to Business Continuity Cloud if ZTunnel 2.0 setup fails**: Select this option to send traffic to the [Business Continuity Cloud](https://help.zscaler.com/zia/understanding-zscaler-managed-business-continuity-cloud) if Zscaler Client Connector can't establish a Z-Tunnel 2.0 connection to the Public Service Edge. If Zscaler Client Connector can't establish a connection to the Business Continuity Cloud or this option is disabled, Zscaler Client Connector follows Z-Tunnel 2.0 Setup Failure Behavior. If you select this option, you must: Applies only to Zscaler Client Connector version 5.0 and later for Windows. Contact Zscaler Support to enable this feature.
+  - Enable [Disaster Recovery for Internet & SaaS](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#ZIA) on the app profile and configure the custom PAC file for the Policy Based Access (All Ports) option.
+  - Disable Dynamic ZIA Service Edge Assignment.
 - **Z-Tunnel 2.0 Setup Failure Behavior**: (Optional) This option is only applicable if you’re using Zscaler Client Connector version 3.4 or later. In cases where you might need Zscaler Client Connector to switch from Z-Tunnel 2.0 to Z-Tunnel 1.0, you can define the behavior for Zscaler Client Connector to follow.
   - **Fall back to Z-Tunnel 1.0 and bypass non-web traffic**: Zscaler Client Connector tunnels web traffic via Z-Tunnel 1.0 and bypasses everything else.
   - **Fall back to Z-Tunnel 1.0 and block non-web traffic**: Zscaler Client Connector tunnels web traffic via Z-Tunnel 1.0 and blocks all traffic that cannot be tunneled, except the DNS.
@@ -5624,20 +5678,20 @@ If you want On-Trusted Network behavior to apply to VPN-Trusted Network or Off-T
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-global-default-log-level","lastmod":"2026-09-22T15:49Z","nid":"1443701"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-global-default-log-level","lastmod":"2026-11-16T10:57Z","nid":"1443701"} -->
 ## Configuring a Default Global Log Mode
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-global-default-log-level
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Profile Management > Configuring a Default Global Log Mode
-- Last modified: 2026-09-22T15:49Z
+- Last modified: 2026-11-16T10:57Z
 - Summary: Create the default global log in Platform settings
 
 You can configure a default global log mode for new profiles. This saves you from having to configure the log mode for each new profile in [App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-profiles). You can override this setting for individual profiles in [App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-profiles).
 
 To configure the default global log level:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **Select OS**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > <**OS**>.
 2. Click the **Platform Settings** tab.
 3. From the **Log Mode** drop-down menu, select a mode. For a description of each log mode, see [Configuring Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-profiles). [Image: Configure global log mode in Platform Settings]
 4. Click **Save**.
@@ -5645,13 +5699,13 @@ To configure the default global log level:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-notification-templates-zscaler-client-connector","lastmod":"2026-10-02T21:06Z","nid":"1532828"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-notification-templates-zscaler-client-connector","lastmod":"2026-12-01T15:12Z","nid":"1532828"} -->
 ## Configuring Notification Templates for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-notification-templates-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > Zscaler Client Connector Notifications > Configuring Notification Templates for Zscaler Client Connector
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-01T15:12Z
 - Summary: How to configure a notification template to assign to an app profile.
 
 You can configure notification templates for various settings for user notifications in Zscaler Client Connector and assign a template to specific groups of users in the app profile. Some of these settings are enabled after a user’s device is enrolled in the Zscaler service and can be changed by a user in Zscaler Client Connector.
@@ -5686,13 +5740,13 @@ After you create a template, you can assign it to an [app profile](https://help.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-passwords-access-unattended-mode","lastmod":"2026-10-01T21:06Z","nid":"1472706"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-passwords-access-unattended-mode","lastmod":"2026-11-06T20:06Z","nid":"1472706"} -->
 ## Configuring Passwords for Access in Unattended Mode
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-passwords-access-unattended-mode
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Platform and Authentication Management > Configuring Passwords for Access in Unattended Mode
-- Last modified: 2026-10-01T21:06Z
+- Last modified: 2026-11-06T20:06Z
 - Summary: How to configure passwords for access to Zscaler Client Connector in unattended mode
 
 You can require a password when uninstalling, upgrading, or reverting Zscaler Client Connector in unattended mode. These passwords provide an extra layer of security if you use your own mechanism for deploying Zscaler Client Connector on your users' devices (e.g., GPO, SCCM, or other device management methods).
@@ -5703,11 +5757,11 @@ To configure the passwords for access in unattended mode:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Windows**.
 2. On the **Platform Settings** tab, click **Edit**.
-3. In the **Edit Platform Settings** window in the **Zscaler Client Connector Passwords for Unattended Mode** section: [Image: Configuring Passwords for Unattended Mode Access]
+3. In the **Edit Platform Settings** drawer in the **Zscaler Client Connector Passwords for Unattended Mode** section: [Image: Configuring Passwords for Unattended Mode Access]
   1. **Uninstall Password**: Enable this option to require the generated password when uninstalling Zscaler Client Connector using a command line.
   2. **Upgrade Password**: Enable this option to require the generated password when upgrading Zscaler Client Connector using a command line.
   3. **Revert Password**: Enable this option to require the generated password when reverting Zscaler Client Connector using a command line.
-  4. **Password Expiration (Hours)**: Select the number of hours or days after which the generated password expires for each enabled password. The maximum value is based on the time unit:
+  4. **Password Expiration**: Select the number of hours or days after which the generated password expires for each enabled password. The maximum value is based on the time unit:
     - **Hours**: The maximum value is 48.
     - **Days**: The maximum value is 90.
   5. **Time Unit**: Select whether to use hours or days for the password expiration period.
@@ -5717,13 +5771,43 @@ To configure the passwords for access in unattended mode:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-ssl-inspection-zscaler-client-connector","lastmod":"2026-10-01T01:21Z","nid":"1328936"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-private-access-machine-tunnel-all","lastmod":"2026-11-12T20:06Z","nid":"1380151"} -->
+## Configuring Private Access Machine Tunnel for All
+
+- Source: https://help.zscaler.com/zscaler-client-connector/configuring-private-access-machine-tunnel-all
+- Product: Client Connector
+- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Configuring Private Access Machine Tunnel for All
+- Last modified: 2026-11-12T20:06Z
+- Summary: Configure the machine tunnel for all devices.
+
+Zscaler Client Connector provides tunnel settings for Private Access in the [Zscaler Service Entitlement](https://help.zscaler.com/zscaler-client-connector/about-zscaler-service-entitlement) page.
+
+The user tunnel settings determine which users can access Private Access when logged in to Zscaler Client Connector. If **ZPA Enabled by Default for User Tunnel** is enabled, the Private Access service is available for all users. If this setting is disabled, you can enable the Private Access service for a select group of users or for device groups.
+
+You can also configure a machine tunnel to establish a connection to Private Access before users log in to Zscaler Client Connector on a Windows or macOS device. If **Enable Machine Tunnel For All** is enabled, all users with a **Machine Token** configured in the [app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles) can establish a connection to Private Access without being logged in. To learn more, see [About Machine Tunnels](https://help.zscaler.com/zscaler-client-connector/about-machine-tunnels).
+
+If using machine tunnels with Transparent Proxy-based Interception mode enabled, be sure to enable inbound traffic to ZscalerTunnel in your firewall rules to allow access to Private Access apps. In addition, be sure to disable FileVault to allow Private Access connections before a user logs in to Zscaler Client Connector on their device. To learn more, see [Zscaler Client Connector Processes to Allowlist](https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-processes-allowlist).
+
+If **Enable Machine Tunnel For All** is disabled, any existing machine tunnels remain connected until a user's app profile policy is updated and the user logs out.
+
+To configure the machine tunnel for all devices:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement** > **Private Access**.
+2. Click **Edit**.
+3. Enable or disable **Enable Machine Tunnel for All**.
+
+1. Click **Save**.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-ssl-inspection-zscaler-client-connector","lastmod":"2026-11-12T20:06Z","nid":"1328936"} -->
 ## Configuring SSL Inspection for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-ssl-inspection-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > Advanced Configuration > Configuring SSL Inspection for Zscaler Client Connector
-- Last modified: 2026-10-01T01:21Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to configure Zscaler to perform SSL Inspection on traffic forwarded by Zscaler Client Connector.
 
 When you enable [SSL inspection](https://help.zscaler.com/zia/about-ssl-inspection) for your Zscaler Client Connector devices, this allows the Zscaler service to decrypt and inspect HTTPS traffic to and from the browser to a device, and to and from the destination server. You can also exempt URLs from SSL inspection.
@@ -5749,7 +5833,7 @@ To exempt URLs from SSL inspection, you must first create a custom category for 
 
 To create a custom URL category in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Policies** > **Internet Access** > **Resources** > **URL Categories**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to**Internet Access**>**Resources**>**URL Categories**.
 2. Click **Add URL Category**.
 3. Enter a name for the category.
 4. Add the URLs to the **Custom URLs** field.
@@ -5816,24 +5900,24 @@ To learn more about deploying SSL Inspection, see [Deploying SSL/TLS Inspection]
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-trusted-networks-zscaler-client-connector","lastmod":"2026-10-02T21:06Z","nid":"1345611"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-trusted-networks-zscaler-client-connector","lastmod":"2026-12-09T21:08Z","nid":"1345611"} -->
 ## Configuring Trusted Networks for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-trusted-networks-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Forwarding Traffic Management > Configuring Trusted Networks for Zscaler Client Connector
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-09T21:08Z
 - Summary: How to predefine your networks so you can select multiple trusted networks in Zscaler Client Connector forwarding profile.
 
 [Watch a video about configuring Trusted Networks.](https://fast.wistia.net/embed/iframe/uccu8mi4d4)
 
-To have Zscaler Client Connector identify one of your organization’s [trusted networks](https://help.zscaler.com/zscaler-client-connector/about-trusted-networks), you must define conditions for that network as criteria that Zscaler Client Connector uses for verification.
+To have Zscaler Client Connector identify one of your organization’s [trusted networks](https://help.zscaler.com/zscaler-client-connector/about-trusted-networks), you must define conditions for that network as criteria that Zscaler Client Connector uses for verification. You can create and save a maximum of 1,000 trusted networks.
 
 To configure criteria for a trusted network:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Location Management**> **Trusted Networks**.
-2. Click **Add Trusted Network**. The **Add Trusted Network** window appears. See image.
-3. In the **Add Trusted Network** window: See image.
+2. Click **Add Trusted Network**. The **Add Trusted Network** drawer appears. See image.
+3. In the **Add Trusted Network** drawer: See image.
   - For **Network Definition**: In the **Network Name** field, enter a unique alphanumeric name for the trusted network.
   - For **Trusted Network Criteria**: Define the network information and conditions that your network must meet in order for Zscaler Client Connector to verify that it's one of your trusted networks. To configure the Trusted Network Criteria:
     1. **Add Condition**: Select one of the following conditions, then click the **Add Condition** button. Zscaler recommends using static properties, such as **DNS Server** and **DNS Search Domains**, for Trusted Network Criteria. In contrast, **Hostname and IP** resolution is a dynamic property because Zscaler Client Connector must resolve a hostname to see if it resolves to the IP address specified in Trusted Network Criteria. There is a chance that a resolution might fail because of network transition processes. If a resolution fails, the app could incorrectly determine that the network is an untrusted one, in which case it applies the wrong forwarding profile action. Repeat this step if you want to specify more than one condition.
@@ -5844,23 +5928,28 @@ To configure criteria for a trusted network:
       - **Default Gateway**: Enter the IP address of the default gateway to the internet.
       - **DHCP Server**: Enter the valid DHCP server, separated by commas.
       - **Egress IP**: Enter the egress IP address of the network. This option allows you to differentiate a location that matches the trusted network criteria of other locations. Applies only to Zscaler Client Connector version 4.6 and later for Windows.
+      - **Wi-Fi Name**: Enter the name of the Wi-Fi network (SSID). If the Wi-Fi name includes a special character (e.g., $ or ^), add a backslash (\) before the character. For example, if the Wi-Fi name is Z$calerWiFi*, enter `Z\$calerWiFi\*`. Applies only to Zscaler Client Connector version 5.0 and later for Windows and Zscaler Client Connector version 5.0 and later for iOS.
     2. **Condition Match**: This field appears after you configure a condition.
       - If specifying only one condition for the criteria, skip this step.
       - If specifying multiple conditions for the criteria, select one of the following options:
         - **Any**: Select if you want the app to validate only one of the conditions to determine if the network is trusted.
         - **All**: Select if you want the app to validate all of the conditions to determine if the network is trusted.
 4. Click **Save**.
+
+[Image: Click Add Trusted Network on the Trusted Networks page]
+
+[Image: Add Network Definition and Network Criteria.]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-user-access-logging-controls-zscaler-client-connector","lastmod":"2026-10-01T08:49Z","nid":"1285426"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-user-access-logging-controls-zscaler-client-connector","lastmod":"2026-11-12T20:06Z","nid":"1285426"} -->
 ## Configuring User Access to Logging Controls for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-user-access-logging-controls-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > App Supportability > Configuring User Access to Logging Controls for Zscaler Client Connector
-- Last modified: 2026-10-01T08:49Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: Information on the features that allow users to access logging controls for Zscaler Client Connector.
 
 From the [App Supportability](https://help.zscaler.com/zscaler-client-connector/about-app-supportability) page, you can configure your users’ access to the logging controls for Zscaler Client Connector. Your users can access these features from the **More**window of the app and the Zscaler Client Connector icon's shortcut menu from the system tray.
@@ -5903,20 +5992,18 @@ See image.
 
 1. Click **Save**.
 
-To learn more about other Zscaler Client Connector Support features, see [About Zscaler Client Connector Support](https://help.zscaler.com/zscaler-client-connector/about-zscaler-app-support).
-
 [Image: Hide Logging Controls for Zscaler Client Connector]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-user-access-restart-and-repair-options-zscaler-client-connector","lastmod":"2026-09-30T23:38Z","nid":"1340876"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-user-access-restart-and-repair-options-zscaler-client-connector","lastmod":"2026-11-12T20:06Z","nid":"1340876"} -->
 ## Configuring User Access to the Restart and Repair Options for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-user-access-restart-and-repair-options-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > App Supportability > Configuring User Access to the Restart and Repair Options for Zscaler Client Connector
-- Last modified: 2026-09-30T23:38Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to configure user access to the Restart Service and Repair App options for Zscaler Client Connector.
 
 Users can troubleshoot the app by clicking **Restart Service** or **Repair App f**rom the **More** window of Zscaler Client Connector.
@@ -5931,7 +6018,7 @@ Using **Restart Service** or **Repair App** causes Zscaler Client Connector to f
 
 To configure user access to these options:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > App Supportability**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**App Supportability**.
 2. Click **Enable End User to Restart Services and Repair App**.
 3. Click **Save**.
 
@@ -5940,16 +6027,16 @@ To configure user access to these options:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-user-access-support-options-zscaler-client-connector","lastmod":"2026-09-30T23:30Z","nid":"1353981"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-user-access-support-options-zscaler-client-connector","lastmod":"2026-11-12T20:06Z","nid":"1353981"} -->
 ## Configuring User Access to Support Options for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-user-access-support-options-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > App Supportability > Configuring User Access to Support Options for Zscaler Client Connector
-- Last modified: 2026-09-30T23:30Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: Information on the features that allow users to request support for Zscaler Client Connector
 
-From the [App Supportability](https://help.zscaler.com/z-app/about-app-supportability) page, you can configure your users’ access to support options for Zscaler Client Connector. Your users can access these support options by clicking **Report an Issue** from the **More** window of Zscaler Client Connector or the Zscaler Client Connector system tray icon.
+From the [App Supportability](https://help.zscaler.com/zscaler-client-connector/about-app-supportability) page, you can configure your users’ access to support options for Zscaler Client Connector. Your users can access these support options by clicking **Report an Issue** from the **More** window of Zscaler Client Connector or the Zscaler Client Connector system tray icon.
 
 See image.
 
@@ -5977,8 +6064,6 @@ See image.
 
 1. Click **Save**.
 
-To learn more about other Zscaler Client Connector Support features, see [About Zscaler Client Connector Support](https://help.zscaler.com/z-app/about-zscaler-app-support).
-
 [Image: The Report an Issue form for Zscaler Client Connector]
 
 [Image: The More window of the Zscaler Client Connector][Image: Zscaler Client Connector tray icon menu]
@@ -5988,20 +6073,20 @@ To learn more about other Zscaler Client Connector Support features, see [About 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-vpn-trusted-network-adapter-criteria","lastmod":"2026-10-01T00:59Z","nid":"1404736"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-vpn-trusted-network-adapter-criteria","lastmod":"2026-11-12T20:06Z","nid":"1404736"} -->
 ## Adding a VPN-Trusted Network Adapter Name
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-vpn-trusted-network-adapter-criteria
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > Endpoint Integration > Adding a VPN-Trusted Network Adapter Name
-- Last modified: 2026-10-01T00:59Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: Administrators can add VPN adapters to look for a VPN-Trusted Network.
 
 If your VPN isn't from a common vendor and the NIC adapter text doesn't match what is usually detected, you can add the name of your VPN so Zscaler Client Connector can accurately detect a VPN-Trusted Network.
 
 To add VPN adapter names in the Zscaler Admin Console:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > Endpoint Configuration**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**Endpoint Configuration**.
 2. On the **Endpoint Integration** tab, enter the VPN adapter vendor name in the **VPN-Trusted Network Adapter Criteria**field. Press `Enter` to add another VPN.
 3. When you're finished adding VPNs, click **Save**.
 
@@ -6014,40 +6099,13 @@ When policies are updated on devices, new VPN adapter names are sent to Zscaler 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-zpa-machine-tunnel-all","lastmod":"2026-09-30T17:11Z","nid":"1380151"} -->
-## Configuring ZPA Machine Tunnel for All
-
-- Source: https://help.zscaler.com/zscaler-client-connector/configuring-zpa-machine-tunnel-all
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Configuring ZPA Machine Tunnel for All
-- Last modified: 2026-09-30T17:11Z
-- Summary: Configure the machine tunnel for all devices.
-
-Zscaler Client Connector provides tunnel settings for Zscaler Private Access (ZPA) in the [Zscaler Service Entitlement](https://help.zscaler.com/zscaler-client-connector/about-zscaler-service-entitlement) page.
-
-The user tunnel settings determine which users can access ZPA when logged in to Zscaler Client Connector. If **ZPA Enabled by Default for User Tunnel** is enabled, the ZPA service is available for all users. If this setting is disabled, you can enable the ZPA service for a select group of users or for device groups.
-
-You can also configure a machine tunnel to establish a connection to ZPA before users log in to Zscaler Client Connector on a Windows or macOS device. If **Enable Machine Tunnel For All** is enabled, all users with a **Machine Token** configured in the [app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles) can establish a connection to ZPA without being logged in. To learn more, see [About Machine Tunnels](https://help.zscaler.com/zscaler-client-connector/about-machine-tunnels).
-
-If **Enable Machine Tunnel For All** is disabled, any existing machine tunnels remain connected until a user’s app profile policy is updated and the user logs out.
-
-To configure the machine tunnel for all devices:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement** > **Private Access**.
-2. On the **Zscaler Private Access (ZPA)** tab, enable or disable **Enable Machine Tunnel for All**.
-
-1. Click **Save**.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles","lastmod":"2026-10-02T15:06Z","nid":"1285411"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles","lastmod":"2026-12-18T17:33Z","nid":"1285411"} -->
 ## Configuring Zscaler Client Connector App Profiles
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Profile Management > Configuring Zscaler Client Connector App Profiles
-- Last modified: 2026-10-02T15:06Z
+- Last modified: 2026-12-18T17:33Z
 - Summary: How to add and configure a new Zscaler Client Connector app profile rule for each platform, Windows, macOS, Linux, iOS, and Android.
 
 You can add a Zscaler Client Connector [profile](https://help.zscaler.com/zscaler-client-connector/about-zscaler-app-profiles) policy rule for each of the following device platforms:
@@ -6061,8 +6119,8 @@ You can add a Zscaler Client Connector [profile](https://help.zscaler.com/zscale
 To add a new Windows policy rule:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **Windows**.
-2. On the **App Profiles** tab, click **Add Windows Policy**. The **Add Windows Policy**window appears.
-3. In the **Add Windows Policy**window, you can configure the following settings: To find an option, you can enter search words in the **Search** field and press `Enter`. A navigation path to the option appears in the search results.
+2. On the **App Profiles** tab, click **Add Windows Policy**. The **Add Windows Policy** drawer appears.
+3. In the **Add Windows Policy** drawer, you can configure the following settings: To find an option, you can enter search words in the **Search** field and press `Enter`. A navigation path to the option appears in the search results.
 
 - General
 - Groups
@@ -6115,6 +6173,10 @@ To add a new Windows policy rule:
   - Prioritize DNS Exclusions over Z-Tunnel 2.0
 - **Notification Template**: Select one of your configured notification templates from the drop-down menu. You can also search for items to select. To learn more, see [Configuring Notification Templates for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-notification-templates-zscaler-client-connector). This option is available only for Zscaler Client Connector version 4.8 and later for Windows. If you assign an app profile with a notification template to users with Zscaler Client Connector version 4.7 or earlier, the Legacy Notification Settings template is used regardless of what is selected.
 - **Enable Custom Theme**: When enabled, Zscaler Client Connector uses the company name and logos entered on the Zscaler Client Connector Theme page in the header of the app and in pop-up notifications instead of the Zscaler default logo. To learn more, see [Customizing the Zscaler Client Connector Theme](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-theme).
+- **Zscaler Client Connector UI Experience**: Select one of the following options to configure which version of the app displays for users: This option affects only users with Zscaler Client Connector version 5.0 and later. Users with earlier versions can view only the Classic UI version of the app. If you select Modern UI Experience or Legacy UI, this option takes precedence over the [platform setting](https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience). Contact Zscaler Support to enable this feature.
+  - **Follow Global Settings**: Display the version of the app based on the **Default to Modern Client UI Experience** in[platform settings](https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience). This option is selected by default.
+  - **Modern UI Experience**: Display the modernized version of the app released with Zscaler Client Connector version 5.0 that provides users with clear status and actionable, natural-language guidance. To learn more, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
+  - **Legacy UI**: Display the Classic UI version of the app (the same UI included with earlier versions of Zscaler Client Connector).
 
 - **User Groups**: When a user enrolls Zscaler Client Connector with the Zscaler service, Zscaler Client Connector checks the group to which the user belongs and downloads the app profile with the appropriate rule. When new user groups are added, they are automatically selected. You can clear the checkbox to exclude them from your policy. [Groups are synced](https://help.zscaler.com/zscaler-client-connector/syncing-directory-groups-between-internet-saas-and-zscaler-client-connector) from Internet & SaaS, and are only available when Internet & SaaS is enabled and configured. If Internet & SaaS is not enabled, the groups might not appear.
   - Click **Selected** to select user groups from the drop-down menu. The groups you've configured in the Zscaler Admin Console are displayed in this menu. There is no limit to the number of groups you can select.
@@ -6122,7 +6184,7 @@ To add a new Windows policy rule:
 - **Users**: Select this option to apply this rule to a specific user. The users you've configured in the Zscaler Admin Console are displayed in this menu after a user enrolls Zscaler Client Connector with the Zscaler service. Zscaler Client Connector checks if the user belongs and downloads the app profile with the appropriate rule. You can select up to 50 users. By default, no users are selected. Don't select a user or a user group if you want to create and save a rule before applying it to a user or a user group.
 - **Device Groups**: Select this option to apply this rule to specific groups or to all device groups. Click **Select All** to select all device groups or select individual groups from the drop-down menu. Device groups created in the Zscaler Admin Console are displayed in this menu. To learn more, see [Creating Device Groups](https://help.zscaler.com/zscaler-client-connector/add-device-groups-zscaler-private-access-zpa). If a user belongs to the same user group that is assigned to two different profiles and one of the profiles is assigned a device group, then Zscaler Client Connector applies the app profile matching both the user group and device group (because the longest match has priority) regardless of the rule order.
 - **Follow Global Settings for Partner Login**: Enable this option to apply the **Allow Users of This Tenant to Login to Other Tenants** setting from the [ZPA Partner Logins](https://help.zscaler.com/zscaler-client-connector/enabling-zpa-partner-logins) page to this profile. If enabled, you cannot configure partner login access on this profile.
-- **Allow Users of This Tenant to Login to Other Tenants**: Enable this option to let users access a partner's tenant if they are assigned this profile. If you enable this option, you can enter **Partner Domains** that users can select when they [add a partner tenant to Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/adding-partner-tenant-zscaler-client-connector). If you leave **Partner Domains** blank, users must enter the partner domain in the app and can connect to any partner tenant. Partner login settings on the app profile are available only on Zscaler Client Connector version 4.6 and later for Windows.
+- **Allow Users of This Tenant to Login to Other Tenants**: Enable this option to let users access a partner's tenant if they are assigned this profile. If you enable this option, you can enter **Partner Domains** that users can select when they [add a partner tenant to Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/adding-partner-tenant-zscaler-client-connector). If you leave **Partner Domains** blank, users must enter the partner domain in the app and can connect to any partner tenant. Partner login settings on the app profile are available only on Zscaler Client Connector version 4.6 and later for Windows and Zscaler Client Connector version 5.0 and later for macOS.
 
 - **PAC Configuration**: You must add a **Custom PAC URL** before you can use one of the following preferred ports. You must add a **Custom PAC URL** or enter a registry key before you can enable the strict enforcement option. If you want to allow a user to bypass the app when connecting to the VPN gateway, use the VPN Gateway Bypass option.
   - **PAC URL Location**: Select one of the following options:
@@ -6148,10 +6210,10 @@ Configure traffic bypass for process-based applications, VPN gateways, and sourc
 
 - **Process-Based Application Bypass**: Allows bypassing of process-based applications [created in Application Bypass](https://help.zscaler.com/zscaler-client-connector/adding-process-based-applications-bypass-traffic) that you can use for both Z-Tunnel 1.0 and Z-Tunnel 2.0. Select an option from the drop-down menu. To use this feature, you must enable **Install WFP Driver**.
 - **Source Port-Based Bypasses**: Enter the source port and protocol from which Zscaler Client Connector bypasses existing inbound traffic. The port value can range from `1` to `65535`. The protocol value is TCP, UDP, or *. You can click the **Copy** icon to copy the items from the list.
-- **VPN Gateway Bypass**: You can allow traffic destined for the VPN to bypass Zscaler Client Connector. The app sets the routing table to exclude any traffic destined for the VPN gateway. When a route-based driver is in use, the app creates IP-based exclude routes in the routing table. When a filter-based driver is in use, it creates bypass filters in the filter table. When your users have a VPN client running on their devices in conjunction with Zscaler Client Connector, the VPN gateway bypass must be used in these scenarios: To allow traffic to bypass Zscaler Client Connector using Tunnel mode, enter any of the following for all of your VPN gateways: Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. To ensure against connectivity issues, you must include all the VPN hostnames, IP addresses, or subnets to which the VPN connects. You can click the **Copy** icon to copy the items from the list. To allow traffic to bypass Zscaler Client Connector using Tunnel with Local Proxy mode, Zscaler recommends adding the IP address or addresses and hostname of the VPN gateway to the system PAC file in the forwarding profile to enable direct connections for VPN traffic. To learn more, see [Best Practices for Using PAC Files with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/best-practices-using-pac-files-zscaler-client-connector). While you can also use this field to bypass non-VPN destinations, you must limit the number of items in this list because Zscaler Client Connector attempts to resolve all entries after a network change.
+- **VPN Gateway Bypass**: You can enter destinations, which should be bypassed by Zscaler Client Connector. When a route-based driver is in use, the app creates IP-based exclude routes in the routing table. When a filter-based driver is in use, it creates bypass filters in the filter table. When your users have a VPN client running on their devices in conjunction with Zscaler Client Connector, the VPN gateway bypass must be used in these scenarios: To allow traffic to bypass Zscaler Client Connector using Tunnel mode, enter any of the following for all of your VPN gateways: Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. To ensure against connectivity issues, you must include all the VPN hostnames, IP addresses, or subnets to which the VPN connects. You can click the **Copy** icon to copy the items from the list. To allow traffic to bypass Zscaler Client Connector using Tunnel with Local Proxy mode, Zscaler recommends adding the IP address or addresses and hostname of the VPN gateway to the system PAC file in the forwarding profile to enable direct connections for VPN traffic. To learn more, see [Best Practices for Using PAC Files with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/best-practices-using-pac-files-zscaler-client-connector). While you can also use this field to bypass non-VPN destinations, you must limit the number of items in this list because Zscaler Client Connector attempts to resolve all entries after a network change.
   - You selected Tunnel for the forwarding profile action of any trusted network type.
   - Your VPN runs in Split-Tunnel mode so that it takes some, but not all, user traffic from the device.
-  - An FQDN (e.g., `www.safemarch.com`) If you add a fully qualified domain name (FQDN), the FQDN resolves and all resulting IP addresses are added to the bypass list at the start of the tunnel. However, if the FQDN resolves to a different IP address later, that address might not be bypassed. Zscaler recommends adding an IP or subnet where possible. Adding too many FQDNs can slow tunnel startup because Zscaler Client Connector resolves all these domains before starting tunneling. Zscaler Client Connector also bypasses any subdomains of the entered FQDNs for Z-Tunnel 1.0 and Tunnel with Local Proxy unless you enable the [Do not Explicitly Bypass Subdomains of the FQDNs listed in VPN Gateway Bypass](https://help.zscaler.com/zscaler-client-connector/bypassing-fqdn-subdomains-vpn-gateway-bypass) option on the User Privacy page.
+  - An FQDN (e.g., `safemarch.com` or `www.safemarch.com`) If you add a fully qualified domain name (FQDN), the FQDN resolves and all resulting IP addresses are added to the bypass list at the start of the tunnel. However, if the FQDN resolves to a different IP address later, that address might not be bypassed. Zscaler recommends adding an IP or subnet where possible. Adding too many FQDNs can slow tunnel startup because Zscaler Client Connector resolves all these domains before starting tunneling. Zscaler Client Connector also bypasses any subdomains of the entered FQDNs for Z-Tunnel 1.0 and Tunnel with Local Proxy unless you enable the [Do not Explicitly Bypass Subdomains of the FQDNs listed in VPN Gateway Bypass](https://help.zscaler.com/zscaler-client-connector/bypassing-fqdn-subdomains-vpn-gateway-bypass) option on the User Privacy page.
   - A specific IP address (e.g., `192.0.2.1`)
   - A subnet (e.g., `192.0.2.0/24`)
   - **Upload File**: Allows you to upload a VPN gateway bypass list. The format is a text file with values separated by new lines or commas. Subsequent uploads with similar data in the list will not duplicate existing entries, but will add only the new entries.
@@ -6212,9 +6274,10 @@ To configure Disaster Recovery for Private Access:
   - `off`: Switch all users out of business continuity (if in business continuity mode) or out of automatic failover mode. Not recommended as the default.
   - `test_on`: Switch only users with Activate Business Continuity Test Mode enabled into business continuity.
   - `test_off`: Switch only users with Activate Business Continuity Test Mode enabled out of business continuity (if in business continuity mode) or out of automatic failover mode. This option doesn't switch users with Activate Business Continuity Test Mode disabled out of automatic failover mode.
+- **TXT Record Signing Public Key**: Click **Upload** to add a valid public key. You can only upload .pem files. To create a Domain Public Key, see [Creating DNS TXT Records](https://help.zscaler.com/zpa/creating-dns-txt-records).
 - **Activate Business Continuity Test Mode**: Enable if the selected users or groups for the app profile are part of a group to test business continuity. Zscaler recommends that business continuity be tested periodically with just a few users.
 
-- If you use Z-Tunnel 2.0, you can control how DNS requests are handled by Zscaler Client Connector to send only specific DNS requests to the Public Service Edge for Internet & SaaS through Z-Tunnel 2.0. Complete the following steps in the **Domain Inclusion** and **Domain Exclusion** fields: You can enter specific domains (e.g., `google.com`) or enter a wildcard (e.g., `*`or `*.[internaldomain].com`) to include or exclude all or specific DNS domains. For specific domains, up to two levels of subdomains are automatically included or excluded (e.g., if you enter `safemarch.com`, Zscaler Client Connector includes downloads.safemarch.com but not web.downloads.safemarch.com). Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. The maximum number of characters is 65,535 in each field. You can click the **Copy** icon to copy the items from the list. How Zscaler Client Connector processes the domain inclusions and exclusions
+- If you use Z-Tunnel 2.0, you can control how DNS requests are handled by Zscaler Client Connector to send only specific DNS requests to the Public Service Edge for Internet & SaaS through Z-Tunnel 2.0. Complete the following steps in the **Domain Inclusion** and **Domain Exclusion** fields: You can enter specific domains (e.g., `google.com`) or enter a wildcard (e.g., `*`or `*.[internaldomain].com`) to include or exclude all or specific DNS domains. Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. The maximum number of characters is 65,535 in each field. You can click the **Copy** icon to copy the items from the list. How Zscaler Client Connector processes the domain inclusions and exclusions
   - **Domain Inclusion**: Enter the DNS domains for which Zscaler Client Connector should send requests.
   - **Domain Exclusion**: Enter the DNS domains for which Zscaler Client Connector should not send requests.
 - **DNS Server Route Exclusion**: When enabled, Zscaler Client Connector excludes DNS servers from the routing table.
@@ -6274,7 +6337,7 @@ This section displays only if [Location Policy Override](https://help.zscaler.co
 - **Prioritize IPv4 over IPv6**: This setting configures the operating system to prefer IPv4 over IPv6 and impacts applications running on that device. When enabled, this feature has no impact on IPv6 configuration. Applies to Zscaler Client Connector version 3.4 and later for Windows.
 - **Route Table for Tunnel Connections**: Enable to have Zscaler Client Connector follow the routing table to connections for Internet & SaaS (i.e, Z-Tunnel 1.0, Z-Tunnel 2.0), Private Access, and bypassed connections. If the setting remains disabled, it instead binds to the system's default interface.
 - **Reactivate ZIA After**: Enter the number of minutes that must pass before Zscaler Client Connector reactivates Internet & SaaS after the user turns it off. To enable the reactivation period, enter any value from `1` to `1440` minutes. To disable, enter `0`(zero) so that Zscaler Client Connector doesn't reactivate Internet & SaaS after the user turns it off.
-- **Use Endpoint Location for Zscaler DC Selection**: Enable this option to have Zscaler Client Connector use location services on the user's device to find the nearest data center instead of MaxMind's GeoIP. This option can help remote users avoid connecting to sub-optimal DCs due to incorrect geo-lookup results from MaxMind. Users must enable location services on their devices to use this option, and you must ensure that the URL in the Custom PAC File or the Registry Path uses the HTTPS protocol (not HTTP). Applies only to Zscaler Client Connector version 4.8 and later for Windows. Contact Zscaler Support to enable this feature.
+- **Use Endpoint Location for Zscaler DC Selection**: Enable this option to have Zscaler Client Connector use location services on the user's device to find the nearest service location instead of MaxMind's GeoIP. This option can help remote users avoid connecting to sub-optimal service locations due to incorrect geo-lookup results from MaxMind. Users must enable location services on their devices to use this option, and you must ensure that the URL in the Custom PAC File or the Registry Path uses the HTTPS protocol (not HTTP). Applies only to Zscaler Client Connector version 4.8 and later for Windows. Contact Zscaler Support to enable this feature.
 
 If failover settings are also configured in [Client Connector Support](https://help.zscaler.com/zscaler-client-connector/configuring-fail-open-settings-zscaler-client-connector), these failover settings take precedence. This feature is available only in Zscaler Client Connector version 4.6 and later for Windows.
 
@@ -6377,6 +6440,7 @@ This feature is available only with Zscaler Client Connector version 4.8 and lat
   - **Off-Trusted Network**
   - **Split VPN-Trusted Network**
 - **Timeout for Automatic ZPA Reauthentication (in seconds)**: Select the time it takes for the browser to automatically reauthenticate. The default is 30 seconds. You can also select 60, 90, or 120 seconds. If a user changes locations and a network switch occurs, the timeout does not restart.
+- **Show Client Connector Window During Reauth**: Enable this option to bring the Zscaler Client Connector app window to the foreground during Private Access automatic reauthentication. If your IdP configuration requires MFA (e.g., you have conditional access enabled where remote workers must provide additional authentication), this option helps make users aware of the information required. Available only with Zscaler Client Connector version 5.0 and later for Windows.
 
 - **Log Mode**: Zscaler Client Connector generates logs that users can send to a designated support admin in your organization, or to Zscaler Support (in encrypted form). To specify the scope of the logs, select one of the following log modes:
   - **Default (Current: <log mode>)**: Displays the default global log mode [configured in Platform Settings](https://help.zscaler.com/zscaler-client-connector/configuring-global-default-log-level). You can override this setting, for the current profile only, by selecting a different option from the drop-down menu.
@@ -6390,13 +6454,17 @@ This feature is available only with Zscaler Client Connector version 4.8 and lat
 - **Notify Users before ZPA Authentication Expires**: Enable this option to alert users that applications they recently accessed through Private Access are going to expire. In the warning message that displays, users can click **Reauthenticate** to take them to an authentication screen before expiration. You can set the time to display the expiration notification before an application expires in the **Advanced Notification time (In Mins)** field. Enter a value between `5` and `1440`. [Users can also click **Authenticate Early**in the **Private Access** window](https://help.zscaler.com/zscaler-client-connector/viewing-information-about-private-access-zscaler-client-connector), under the Connectivitysection, in Zscaler Client Connector, to reauthenticate Private Access before their authentication expires.
 - **Flow Logging**: When enabled, a WFP-based Zscaler driver is installed for flow logging to capture excluded traffic. You must enable **Install WFP Driver** to use this feature. Contact Zscaler Support to enable this feature. Zscaler Client Connector logs and reports traffic flows to Internet & SaaS from the following areas you enable:
   - **ZPA**: Traffic that goes through the Private Access Tunnel.
-  - **Direct**: Traffic that goes to the internet/intranet directly (i.e., the traffic not handled by Zscaler or VPN).
+  - **Direct**: Traffic destined for non-RFC 1918 IP addresses that bypasses Zscaler Client Connector.
   - **Report Zscaler Client Connector Blocked Traffic**: Whether the Flow Logger should report the traffic blocked by Zscaler Client Connector. This type of flow is also known as Unclassified Flow.
-- **Enable Local Packet Capture**: Enable this option to let users with this app profile access local packet capture. This option overrides the global setting for [Enable Local Packet Capture in Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/enabling-packet-capture-zscaler-client-connector) on the User Privacy tab. When the feature is first enabled, the default value is the existing value from the Enable Local Packet Capture in Zscaler Client Connector field on the User Privacy tab.
+- **Enable Local Packet Capture**: Select one of these options to determine whether the Start Packet Capture option in the app is available for end users: This option overrides the global setting for [Enable Local Packet Capture in Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/enabling-packet-capture-zscaler-client-connector) on the User Privacy tab. When the feature is first enabled, the default value is the existing value from the Enable Local Packet Capture in Zscaler Client Connector field on the User Privacy tab. The **Selected** option applies only to Zscaler Client Connector 5.0 and later for Windows. Contact Zscaler Support to enable this feature.
+  - **None**: The Start Packet Capture option is not available in the app.
+  - **Selected**: The Start Packet Capture option is available in the app. After selecting this option, select the tool to use to capture packets:
+    - **Npcap**: Use the Npcap packet capture library. This option is the default option. This option automatically installs Npcap if it is not already installed.
+    - **Pktmon**: Use the Packet Monitor (Pktmon) diagnostic tool.
 - **Enable Automatic Packet Capture**: Select this option to automatically start packet capture in selected scenarios. When enabled, the following options appear: Applies only to Zscaler Client Connector version 4.8 and later for Windows. This option displays only if you select **Enable Local Packet Capture**.
   - **Critical Scenarios**: Starts packet capture if Zscaler Client Connector fails to connect to Z-Tunnel 1.0, Z-Tunnel 2.0, a detected captive portal, or Private Access, or if Zscaler Client Connector encounters a FW/AV error. Packet capture can also be enabled for a lost connection to Z-Tunnel 1.0. Contact Zscaler Support to enable this scenario.
   - **Other Scenarios**: Starts packet capture if a connection to Z-Tunnel 2.0 is lost. Packet capture can also be enabled when switching from a primary to a secondary Service Edge (or vice versa) based on [Dynamic ZIA Service Edge Assignment](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector#tunnel) or [Dynamic ZPA Service Edge Assignment](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector#forwarding-profile-action-zpa). Contact Zscaler Support to enable this scenario.
-  - **Allocate Additional space for Automatic Packet Capture**: Select this option to increase the disk space limit for PCAP files from the default setting of 500 MB. Two files for each scenario are stored until the space limit is reached, and then the oldest PCAP file is deleted. When this option is selected, you can select 1 GB, 2 GB, or 4 GB in **Additional Space**.
+  - **Allocate Additional space for Automatic Packet Capture**: Select this option to increase the disk space limit for PCAP files from the default setting of 500 MB. Two files for each scenario are stored until the space limit is reached, and then the oldest PCAP file is deleted. When this option is selected, you can select 1 GB, 2 GB, or 4 GB in **Additional Space**. If you use Pktmon for local packet captures, the disk space limit doesn’t apply and the automatic packet capture only stops after the time limit or an end user starts a local packet capture.
 
 These settings apply only to Zscaler Client Connector version 4.5 and later for Windows. If you use Zscaler Client Connector version 4.4 or earlier for Windows, you can enable captive portal detection on the [Client Connector Support](https://help.zscaler.com/zscaler-client-connector/configuring-fail-open-settings-zscaler-client-connector) page.
 
@@ -6436,8 +6504,8 @@ This feature is available only for Zscaler Client Connector version 4.6 and late
 
 **Zscaler Client Connector Telemetry**: Enable to collect metrics including device events, statistics, profile, statistics for Zscaler Client Connector processes, and the top 5 processes. These metrics do not include personally identifiable information (PII). The default value is enabled.
 
-- **Enable Anti-tampering**: Enable to allow anti-tampering. [Anti-tampering protection](https://help.zscaler.com/zscaler-client-connector/anti-tampering-zscaler-client-connector) prevents end users from stopping and modifying Zscaler endpoint products. You can set a timer to re-enable Zscaler Client Connector if a user disables it using the one-time password (OTP). In the **Reactivate Anti-Tampering After (In Mins)** field, enter a value between `0` and `1440` minutes.
-- **Override Anti Tampering Install Parameter**: Enable to use the **Enable Anti-tampering** setting from the app profile regardless of how the `--enableAntiTampering` or `ENABLEANTITAMPERING` install option was set during installation. Applies to Zscaler Client Connector version 4.5 and later for Windows only.
+- **Enable Anti-tampering**: Enable to allow anti-tampering. [Anti-tampering protection](https://help.zscaler.com/zscaler-client-connector/anti-tampering-zscaler-client-connector) prevents end users from stopping and modifying Zscaler endpoint products. If an end user disables anti-tampering from the Zscaler Client Connector app using a one-time password (OTP), configuring the **Reactivate Anti-Tampering After (In Mins)** field ensures that anti-tampering is re-enabled after a given amount of time. Enter a value from `1` to `1440` minutes. The default value is `0`, which indicates that anti-tampering will be either re-enabled by the end user manually or by Zscaler Client Connector automatically when the app exits and relaunches. Applies to Zscaler Client Connector version 4.1 and later for Windows.
+- **Override Anti-tampering Install Parameter**: Enable to use the **Enable Anti-tampering** setting from the app profile regardless of how the anti-tampering [install option](https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-windows) was set during installation. Applies to Zscaler Client Connector version 4.5 and later for Windows.
 - **Send Disable Service Reason**: This option allows users to send a description about why a Zscaler service (e.g., Internet & SaaS, Private Access, ZDX) was disabled on a device. By default, this option is disabled. This information is accessible when viewing [device details](https://help.zscaler.com/zscaler-client-connector/viewing-device-fingerprint-enrolled-device).
 - **Enable Zscaler Client Connector Revert**: When enabled, users have the option to [revert to the previous Zscaler Client Connector version](https://help.zscaler.com/zscaler-client-connector/reverting-zscaler-client-connector). Applies to Zscaler Client Connector version 3.9 and later for Windows. In the **Revert Password** field, provide the password that users must enter to revert to the previous Zscaler Client Connector version. Click the **View**icon to show () or hide () the password.
 - **Highlight Active Control**: Enable this option to display an outline around an actively selected control. Applies to Zscaler Client Connector version 2.1.2 and later for Windows.
@@ -6448,14 +6516,21 @@ This feature is available only for Zscaler Client Connector version 4.6 and late
   - **Enable**: Enable RSC on the network adapter to merge multiple incoming TCP segments into a single packet. This option can help resolve compatibility issues in devices with Hyper-V enabled, but enabling it might cause connection issues due to conflicts with the LWF driver.
   - **Disable**: Disable RSC on the network adapter directly in the registry keys to ensure the feature is disabled (recommended).
 - **Adapter Hardware Offloading**: Zscaler Client Connector disables a number of hardware offloading features in the LWF driver by default, which can cause compatibility issues and intermittent disconnections (e.g., for devices with Hyper-V enabled). When enabled, this option disables only the LSO (large send offload) in the LWF driver and leaves other hardware offloading features enabled. Applies only to Zscaler Client Connector versions 4.6.0.398 and later, 4.7.0.223 and later, 4.8.0.140 and later, and 4.9 and later.
+- **Use WFP Traceroute**: Enable this option to send TCP and UDP traceroute packets used with [Diagnostics sessions](https://help.zscaler.com/zdx/starting-new-diagnostics-session) to Digital Experience using the Zscaler WFP driver instead of Npcap. You might want to use this option if you’ve experienced compatibility issues between the Lightweight Filter (LWF) driver and Npcap. Applies only to Zscaler Client Connector version 5.0 and later for Windows, and you must first enable **Install WFP Driver**.
+- **ZDX Connection Routing Preference**: Select the type of connection the ZDX Module attempts first when sending requests to the Digital Experience service: Applies only to Zscaler Client Connector version 5.0 and later for Windows.
+  - **None**: Connect based on default settings (send traffic directly and fall back to the system proxy).
+  - **Selected**: Connect based on this preference:
+    - **Direct Preferred (Proxy Fallback)**: Send traffic directly. If the direct connection fails, send traffic using the configured system proxy.
+    - **Proxy Preferred (Direct Fallback)**: Send traffic using the configured system proxy. If the proxy connection fails, send traffic directly.
+    - **Strict Proxy (No Fallback)**: Send traffic using the configured system proxy. If the proxy connection fails, do not send any traffic.
 
 **Policy Description**: Enter any notes regarding the policy.
 
 To add a new macOS policy rule:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **macOS**.
-2. On the **App Profiles** tab, click **Add macOS Policy**. The **Add macOS Policy**window appears.
-3. In the **Add macOS Policy**window, you can configure the following settings: To find an option, you can enter search words in the **Search** field and press `Enter`. A navigation path to the option appears in the search results.
+2. On the **App Profiles** tab, click **Add macOS Policy**. The **Add macOS Policy** drawer appears.
+3. In the **Add macOS Policy** drawer, you can configure the following settings: To find an option, you can enter search words in the **Search** field and press `Enter`. A navigation path to the option appears in the search results.
 
 - General
 - Groups
@@ -6490,13 +6565,15 @@ To add a new macOS policy rule:
 - **Forwarding Profile**: Select a forwarding profile of your configured forwarding profiles from the drop-down menu. You can also search for items to select. To learn more, see [Configuring Forwarding Profiles for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector). If you're using Zscaler Tunnel (Z-Tunnel) 2.0, you must choose a forwarding profile with Z-Tunnel 2.0 selected. To learn more, see [About Z-Tunnel 1.0 & Z-Tunnel 2.0](https://help.zscaler.com/zscaler-client-connector/about-z-tunnel-1.0-z-tunnel-2.0).
 - **ZIA Posture Profile**: Select an Internet & SaaS (ZIA) [posture profile](https://help.zscaler.com/zscaler-client-connector/about-zia-posture-profiles) from the drop-down menu to apply to the app profile. You can also search for items to select.
 - **Install Zscaler SSL Certificate**: If you're using Zscaler Client Connector for Private Access (ZPA) only, skip this option. Enable this option to allow Zscaler Client Connector to automatically [install the Zscaler SSL certificate](https://help.zscaler.com/zscaler-client-connector/configuring-ssl-inspection-zscaler-client-connector) on users' devices. If you [uploaded your organization's custom certificate in the Zscaler Admin Console](https://help.zscaler.com/zscaler-client-connector/uploading-custom-ssl-certificate-zscaler-client-connector), the app installs your organization's custom certificate instead.
-- **Reconnect Tunnel on System Wakeup**: Allows Zscaler Client Connector to immediately restart Z-Tunnel 2.0 after a device wakes up from sleep. You can enable [reconnectT2OnWake](https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-microsoft-intune-macos#reconnect-tunnel-2) functionality either via a Mobile Device Management (MDM) platform or through the App Profile. Applies to Zscaler Client Connector versions 4.3.1.180 and 4.5.0.297 and later for macOS.
+- **Reconnect Tunnel on System Wakeup**: Allows Zscaler Client Connector to immediately restart Z-Tunnel 2.0 after a device wakes up from sleep. You can enable [reconnectT2OnWake](https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-microsoft-intune-macos#reconnect-tunnel-2) functionality either via a Mobile Device Management (MDM) platform or through the App Profile. Applies to Zscaler Client Connector versions 4.5.2 and later for macOS. Zscaler Client Connector version 5.0 and later for macOS immediately restarts Z-Tunnel 2.0 after a device wakes up from sleep regardless of the setting in a user's app profile.
 
 - **User Groups**: When a user enrolls Zscaler Client Connector with the Zscaler service, Zscaler Client Connector checks the group to which the user belongs and downloads the app profile with the appropriate rule. When new user groups are added, they are automatically selected. You can clear the checkbox to exclude them from your policy. [Groups are synced](https://help.zscaler.com/zscaler-client-connector/syncing-directory-groups-between-internet-saas-and-zscaler-client-connector) from Internet & SaaS, and are only available when Internet & SaaS is enabled and configured. If Internet & SaaS is not enabled, the groups might not appear.
   - Click **Selected** to select user groups from the drop-down menu. The groups you've configured in the Zscaler Admin Console are displayed in this menu. There is no limit to the number of groups you can select.
   - Click **All**to select all groups.
 - **Users**: Select this option to apply this rule to a specific user. The users you've configured in the Zscaler Admin Console are displayed in this menu after a user enrolls Zscaler Client Connector with the Zscaler service. Zscaler Client Connector checks if the user belongs and downloads the app profile with the appropriate rule. You can select up to 50 users. By default, no users are selected. Don't select a user or a user group if you want to create and save a rule before applying it to a user or a user group.
 - **Device Groups**: Select this option to apply this rule to specific groups or to all device groups. Click **Select All** to select all device groups or select individual groups from the drop-down menu. Device groups created in the Zscaler Admin Console are displayed in this menu. To learn more, see [Creating Device Groups](https://help.zscaler.com/zscaler-client-connector/add-device-groups-zscaler-private-access-zpa). If a user belongs to the same user group that is assigned to two different profiles and one of the profiles is assigned a device group, then Zscaler Client Connector applies the app profile matching both the user group and device group (because the longest match has priority) regardless of the rule order.
+- **Follow Global Settings for Partner Login**: Enable this option to apply the **Allow Users of This Tenant to Login to Other Tenants** setting from the [ZPA Partner Logins](https://help.zscaler.com/zscaler-client-connector/enabling-zpa-partner-logins) page to this profile. If enabled, you cannot configure partner login access on this profile.
+- **Allow Users of This Tenant to Login to Other Tenants**: Enable this option to let users access a partner's tenant if they are assigned this profile. If you enable this option, you can enter **Partner Domains** that users can select when they [add a partner tenant to Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/adding-partner-tenant-zscaler-client-connector). If you leave **Partner Domains** blank, users must enter the partner domain in the app and can connect to any partner tenant. Partner login settings on the app profile are available only on Zscaler Client Connector version 4.6 and later for Windows and Zscaler Client Connector version 5.0 and later for macOS.
 
 - **PAC Configuration**: You must add a **Custom PAC URL** before you can use one of the following preferred ports. If you want to allow a user to bypass the app when connecting to the VPN gateway, you can do so using the VPN Gateway Bypass option.
   - If you're using Zscaler Client Connector for Private Access only, skip this option. Enter a valid PAC URL in the **Custom PAC URL** field if you want [Zscaler Client Connector to forward all internet traffic](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector) to the Zscaler service and want to specify exceptions for certain types of traffic. The maximum number of characters is 512. If [Enforce Secure PAC URLs](https://help.zscaler.com/zscaler-client-connector/enforcing-secure-pac-urls) is enabled, you must enter a URL with the https:// prefix (not http://).
@@ -6512,12 +6589,13 @@ Configure traffic bypass for process-based applications and VPN gateways.
 
 - **Process-Based Application Bypass using MDM**: When enabled, this option uses the Transparent Proxy System Extension to bypass applications defined via Application Bundle Identifier using the configuration profile in the MDM. To learn more, see [Deploying Zscaler Client Connector with Jamf Pro for macOS](https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-jamf-pro-macos) and [Deploying Zscaler Client Connector with Microsoft Intune for macOS](https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-microsoft-intune-macos).
 - **Process-Based Application Bypass using AdminUI**: Allows bypassing of process-based applications [created in Application Bypass](https://help.zscaler.com/zscaler-client-connector/adding-process-based-applications-bypass-traffic) that you can use for both Z-Tunnel 1.0 and Z-Tunnel 2.0. Select an option from the drop-down menu. To use this feature, you must enable [Transparent Proxy-based Traffic Interception](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#mac-advanced). Applies to Zscaler Client Connector version 4.8 for macOS and later. Contact Zscaler Support to enable this feature.
-- **VPN Gateway Bypass**: You can allow traffic destined for the VPN to bypass Zscaler Client Connector. The app sets the routing table to exclude any traffic destined for the VPN gateway. When a route-based driver is in use, the app creates IP-based exclude routes in the routing table. When your users have a VPN client running on their devices in conjunction with Zscaler Client Connector, the VPN gateway bypass must be used in these scenarios: To allow traffic to bypass Zscaler Client Connector using **Tunnel**mode, enter any of the following for all of your VPN gateways: Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. To ensure against connectivity issues, you must include all the VPN hostnames, IP addresses, or subnets to which the VPN connects. You can click the **Copy** icon to copy the items from the list.
+- **VPN Gateway Bypass**: You can enter destinations, which should be bypassed by Zscaler Client Connector. When route-based traffic interception is in use, the app creates IP-based exclude routes in the routing table. When your users have a VPN client running on their devices in conjunction with Zscaler Client Connector, the VPN gateway bypass must be used in these scenarios: To allow traffic to bypass Zscaler Client Connector using **Tunnel**mode, enter any of the following for all of your VPN gateways: Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. To ensure against connectivity issues, you must include all the VPN hostnames, IP addresses, or subnets to which the VPN connects. You can click the **Copy** icon to copy the items from the list.
   - You selected Tunnel for the forwarding profile action of any trusted network type.
   - Your VPN runs in split-tunnel mode so that it takes some, but not all, user traffic from the device.
-  - An FQDN (e.g., `www.safemarch.com`) If you add a fully qualified domain name (FQDN), the FQDN resolves and all resulting IP addresses are added to the bypass list at the start of the tunnel. However, if the FQDN resolves to a different IP address later, that address might not be bypassed. Zscaler recommends adding an IP or subnet where possible. Adding too many FQDNs can slow tunnel startup because Zscaler Client Connector resolves all these domains before starting tunneling.
+  - An FQDN (e.g., `safemarch.com` or `www.safemarch.com`) If you add a fully qualified domain name (FQDN), the FQDN resolves and all resulting IP addresses are added to the bypass list at the start of the tunnel. However, if the FQDN resolves to a different IP address later, that address might not be bypassed. Zscaler recommends adding an IP or subnet where possible. Adding too many FQDNs can slow tunnel startup because Zscaler Client Connector resolves all these domains before starting tunneling.
   - A specific IP address (e.g., `192.0.2.1`)
   - A subnet (e.g., `192.0.2.0/24`)
+  - A wildcard domain (e.g., `[domainname].com`)
 
 To allow traffic to bypass Zscaler Client Connector using Tunnel with Local Proxy mode, Zscaler recommends adding the IP address or addresses and hostname of the VPN gateway to the system PAC file in the forwarding profile to enable direct connections for VPN traffic. To learn more, see [Best Practices for Using PAC Files with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/best-practices-using-pac-files-zscaler-client-connector).
 
@@ -6568,18 +6646,54 @@ To configure Disaster Recovery for Private Access:
 3. **Activation**:Activate or test disaster recovery by updating the DNS TXT record value. To learn more, see [Creating DNS TXT Records](https://help.zscaler.com/zpa/creating-dns-txt-records).
 4. **Test Mode:**Enable **Activate Test Mode** if the selected users and/or groups for the app profile are part of a group to test disaster recovery. Zscaler recommends that disaster recovery be tested periodically with just a few users.
 
-Business Continuity in Private Access allows users to continue to access applications during Private Access-related cloud outages or Internet Service Provider (ISP) outages. Select **Configure ZPA Business Continuity** to enable this feature. To learn more, see [Configuring Business Continuity for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-business-continuity-zscaler-client-connector).
+Business Continuity in Private Access allows users to continue to access applications during Private Access-related cloud outages or Internet Service Provider (ISP) outages. Using machine tunnels with Business Continuity is available for Zscaler Client Connector version 5.0 and later for macOS. Select **Configure ZPA Business Continuity** to enable this feature. To learn more, see [Configuring Business Continuity for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-business-continuity-zscaler-client-connector).
 
-- You can add specific DNS domains to send all DNS requests to the Public Service Edge for Internet & SaaS through Zscaler Tunnel (Z-Tunnel) 2.0. Complete the following steps in the **Domain Inclusion** and **Domain Exclusion** fields: You can enter specific domains (e.g., `google.com`) or enter * to include or exclude all DNS domains. Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. You can click the **Copy** icon to copy the items from the list. If you are using the same DNS domain in inclusions and exclusions, the longest domain name suffix is used. Domain inclusions and exclusions take effect only if the DNS server IP address on the client belongs to RFC 1918 private subnet ranges that are by default excluded from Z-Tunnel 2.0.
-  - **Domain Inclusion**: Enter the DNS domains that Zscaler Client Connector should tunnel through Internet & SaaS. You can include a maximum of 65,535 characters.
-  - **Domain Exclusion**: Enter the DNS domains that Zscaler Client Connector should not tunnel through Internet & SaaS. You can exclude a maximum of 65,535 characters.
-- **DNS Server Route Exclusion**: When enabled, Zscaler Client Connector excludes DNS servers from the routing table.
+- If you use Z-Tunnel 2.0, you can control how DNS requests are handled by Zscaler Client Connector to send only specific DNS requests to the Public Service Edge for Internet & SaaS through Z-Tunnel 2.0. Complete the following steps in the **Domain Inclusion** and **Domain Exclusion** fields: You can enter specific domains (e.g., `google.com`) or enter a wildcard (e.g., `*`or `*.[internaldomain].com`) to include or exclude all or specific DNS domains. For specific domains, up to two levels of subdomains are automatically included or excluded (e.g., if you enter `safemarch.com`, Zscaler Client Connector includes downloads.safemarch.com but not web.downloads.safemarch.com). Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. The maximum number of characters is 65,535 in each field. You can click the **Copy** icon to copy the items from the list. How Zscaler Client Connector processes the domain inclusions and exclusions
+  - **Domain Inclusion**: Enter the DNS domains for which Zscaler Client Connector should send requests.
+  - **Domain Exclusion**: Enter the DNS domains for which Zscaler Client Connector should not send requests.
+- **DNS Server Route Exclusion**: When enabled, Zscaler Client Connector excludes DNS servers from the routing table. Zscaler Client Connector version 5.0 and later for macOS excludes DNS servers from the routing table regardless of the setting in a user's app profile.
 - **DNS Priority Ordering for Trusted DNS Criteria:**Enable to have Zscaler Client Connector use the DNS servers corresponding to the DNS service name configured in DNS Priority Ordering for trusted network evaluation.
 - **DNS Priority Ordering**: Add each DNS in the order you want Zscaler Client Connector to use them when **DNS Priority Ordering for Trusted DNS Criteria** is enabled. You can click the **Copy** icon to copy the items from the list.
 - **Update DNS Search Order**: When enabled, Zscaler Client Connector prioritizes Zscaler's DNS over Cisco's DNS. The higher priority DNS gets the DNS traffic.
 - **Truncate ZPA Large UDP DNS Response**: Enable to truncate DNS responses that exceed 512 bytes to retry the DNS query over TCP.
 - **Bind Trusted Criteria DNS request to Default Adapter**: This option has Zscaler Client Connector connect the DNS request to the default adapter. By default, this option is enabled. Disabled means Zscaler Client Connector does not connect the Trusted Hostname IP resolution DNS request to the default adapter.
-- **Process DNS Without Proxy Redirection**: Enabling this option processes DNS queries directly using Zscaler Client Connector's DNS engine, skipping the internal local proxy server. This option can help prevent FW/AV errors due to DNS processing conflicts on devices running multiple security agents (e.g., Apple Firewall). Zscaler recommends enabling this option when using Route-Based Traffic Interception. To enable this feature, contact Zscaler Support. Applies to Zscaler Client Connector version 4.5.2.372 and later, 4.7.0.380 and later, 4.8.0.281 and later, and 4.10.0.36 and later.
+- **Process DNS Without Proxy Redirection**: Enabling this option processes DNS queries directly using Zscaler Client Connector's DNS engine, skipping the internal local proxy server. This option can help prevent FW/AV errors due to DNS processing conflicts on devices running multiple security agents (e.g., Apple Firewall). Zscaler recommends enabling this option when using Route-Based Traffic Interception. To enable this feature, contact Zscaler Support. Applies to Zscaler Client Connector version 4.5.2.372 and later, 4.7.0.380 and later, 4.8.0.281 and later, and 4.10.0.36 and later for macOS. Zscaler Client Connector version 5.0 and later for macOS processes DNS queries directly using Zscaler Client Connector's DNS traffic steering and skipping the internal local proxy server regardless of the setting in a user's app profile.
+- **Prioritize DNS Exclusions over Z-Tunnel 2.0**: When enabled, Zscaler Client Connector prioritizes DNS domains in **Domain Exclusions** over **Domain Inclusions**. This feature is enabled by default in new app profiles and is recommended because DNS requests for excluded domains aren't sent to Internet & SaaS, which can cause resolution issues. Applies only to Zscaler Client Connector version 4.6 and later for Windows. How Zscaler Client Connector processes the domain inclusions and exclusions
+- **Use UDP Proxy for Bypassing DNS Requests**: Enabling this option allows excluded DNS traffic to be handled by the Zscaler Client Connector UDP Proxy instead of relying on the routing table resulting in a stable method for DNS traffic handling, which isn't impacted by network change or routing table entries. Zscaler recommends enabling this option when using Route-Based Traffic Interception. To enable this feature, contact Zscaler Support. Applies to Zscaler Client Connector version 4.5.2.372 and later, 4.7.0.380 and later, 4.8.0.281 and later, and 4.10.0.36 and later for macOS. Zscaler Client Connector version 5.0 and later for macOS allows excluded DNS traffic to be handled by the Zscaler Client Connector UDP Proxy instead of relying on the routing table, regardless of the setting in a user's app profile.
+
+Zscaler Client Connector first checks if the DNS server IP address on the client is in **IPv4 Exclusion** or **IPv6 Exclusion**. If the DNS server IP address on the client is in either exclusion, Zscaler Client Connector then processes domain inclusions followed by domain exclusions. An explicit domain match takes precedence over a wildcard-based match. If the domain doesn't match a domain listed in **Domain Inclusion** or **Domain Exclusion** or the fields are empty, the DNS request is sent to the DNS server defined on the device.
+
+If the DNS Server IP matches a value in **IPv4 Exclusion** or **IPv6 Exclusion**, Zscaler Client Connector sends the DNS request based on the following:
+
+| Domain matches Domain Inclusion | Domain matches Domain Exclusion | DNS Request Forwarded To |
+| --- | --- | --- |
+| No | Yes | DNS Server on the device |
+| Yes | No | Internet & SaaS |
+| Wildcard (*) | Yes | DNS Server on the device |
+| Wildcard (*) | No | Internet & SaaS |
+| No or **Domain Inclusion** is empty | Wildcard (*) | DNS Server on the device |
+| Yes | Wildcard (*) | Internet & SaaS |
+| No | No | DNS Server on the device |
+| **Domain Inclusion** is empty | **Domain Exclusion** is empty | DNS Server on the device |
+
+Zscaler Client Connector prioritizes domain inclusions over domain exclusions unless **Prioritize DNS Exclusions over Z-Tunnel 2.0** is enabled.
+
+Zscaler Client Connector first checks if the DNS server IP address on the client is in **IPv4 Inclusion** or **IPv6 Inclusion**. If the DNS server IP address on the client is in either inclusion, Zscaler Client Connector then processes domain exclusions followed by domain inclusions. An explicit domain match takes precedence over a wildcard-based match. If the domain doesn't match a domain listed in **Domain Inclusion** or **Domain Exclusion** or the fields are empty, the DNS request is sent to Internet & SaaS.
+
+If the DNS Server IP matches a value in **IPv4 Inclusion** or **IPv6 Inclusion**, Zscaler Client Connector sends the DNS request based on the following:
+
+| Domain matches Domain Inclusion | Domain matches Domain Exclusion | DNS Request Forwarded To |
+| --- | --- | --- |
+| No | Yes | DNS Server on the device |
+| Yes | No | Internet & SaaS |
+| Wildcard (*) | Yes | DNS Server on the device |
+| Wildcard (*) | No | Internet & SaaS |
+| No | Wildcard (*) | DNS Server on the device |
+| Yes | Wildcard (*) | Internet & SaaS |
+| No | No | Internet & SaaS |
+| **Domain Inclusion** is empty | **Domain Exclusion** is empty | DNS Server on the device |
+| **Domain Inclusion** is empty | No | DNS Server on the device |
+| No | **Domain Exclusion** is empty | DNS Server on the device |
 
 - **Add Ifscope Route**: Enable this option to add the ifscope route corresponding to the default interface on the system. Contact Zscaler Support to enable this feature.
 - **Clear ARP Cache**: Enable this option to configure Zscaler Client Connector to clear the ARP cache when the service starts. Contact Zscaler Support to enable this feature.
@@ -6640,23 +6754,39 @@ Click the **View**icon next to each password setting to show () or hide () the p
 - **Log File Size in MB**: If you are using Zscaler Client Connector for Private Access only, skip this option. Enter a value between `50` and `1000` to specify the maximum size of the log file. The default log file size is 100 MB per log type. When logs reach the maximum file size, the oldest logs are truncated from the file to keep the file size below the maximum.
 - **Use Zscaler Notification Framework**: This option enables notifications from the [Zscaler Notification Framework](https://help.zscaler.com/zscaler-client-connector/using-zscaler-notification-framework) instead of from the macOS-based notification system.
 
-Enable **Command Line Interface** to allow admins to[interact with Zscaler Client Connector via a CLI](https://help.zscaler.com/zscaler-client-connector/interacting-zscaler-client-connector-remotely). Applies to Zscaler Client Connector version 4.3 and later for macOS. For **Disable Services,** click **Disable ZPA Password** to require a password when disabling the Private Access service via CLI. Click **Generate Password** to generate a password to disable the Private Access service in the CLI. Click **Copy**to copy the generated password. Passwords expire after two hours.
+Enable **Command Line Interface** to allow admins to[interact with Zscaler Client Connector via a CLI](https://help.zscaler.com/zscaler-client-connector/interacting-zscaler-client-connector-remotely). Applies to Zscaler Client Connector version 4.3 and later for macOS.
+
+If enabled, you can select the following options in **Disable Services**:
+
+- **Disable ZPA Password**: Select this option to require a password when disabling the Private Access service via CLI.
+- **Disable ZIA Password**: Select this option to require a password when disabling the Internet & SaaS service via CLI. Applies to Zscaler Client Connector version 5.0 or later for macOS.
+- **Disable ZDX Password**: Select this option to require a password when disabling the Digital Experience (ZDX) service via CLI. Applies to Zscaler Client Connector version 5.0 or later for macOS.
+
+For each selected option, you can click **Generate Password** to generate a password to disable the service in the CLI and click **Copy** to copy the generated password. Passwords expire after two hours.
 
 This feature is available only for Zscaler Client Connector version 4.5.1 and later for macOS. If the [Enable Zscaler Client Connector Telemetry](https://help.zscaler.com/zscaler-client-connector/enabling-zscaler-client-connector-telemetry) option is disabled, this option is disabled.
 
 **Zscaler Client Connector Telemetry**: Enable to collect metrics including device events, statistics, profile, statistics for Zscaler Client Connector processes, and the top 5 processes. These metrics do not include personally identifiable information (PII). The default value is enabled.
 
+- **Enable Anti-tampering**: Enable to allow anti-tampering. [Anti-tampering protection](https://help.zscaler.com/zscaler-client-connector/anti-tampering-zscaler-client-connector) prevents end users from stopping and modifying Zscaler endpoint products. If an end user disables anti-tampering from the Zscaler Client Connector app using a one-time password (OTP), configuring the **Reactivate Anti-Tampering After (In Mins)** field ensures that anti-tampering is re-enabled after a given amount of time. Enter a value from `1` to `1440` minutes. The default value is `0`, which indicates that anti-tampering will be either re-enabled by the end user manually or by Zscaler Client Connector automatically when the app exits and relaunches. Applies to Zscaler Client Connector version 5.0 and later for macOS.
+- **Override Anti-tampering Install Parameter**: Enable to use the **Enable Anti-tampering** setting from the app profile regardless of how the anti-tampering [install option](https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-macos) was set during installation. Applies to Zscaler Client Connector version 5.0 and later for macOS.
 - **Send Disable Service Reason**: This option allows users to send a description about why a Zscaler service (e.g., Internet & SaaS, Private Access, ZDX) was disabled on a device. By default, this option is disabled. This information is accessible when viewing [device details](https://help.zscaler.com/zscaler-client-connector/viewing-device-fingerprint-enrolled-device).
 - **Enable Zscaler Client Connector Revert**: When enabled, users have the option to [revert to the previous Zscaler Client Connector version](https://help.zscaler.com/zscaler-client-connector/reverting-zscaler-client-connector). Applies to Zscaler Client Connector version 4.1 and later for macOS. In the **Revert Password** field, provide the password users must enter to revert to the previous Zscaler Client Connector version.
 - **Force Kerberos Ticket Refresh after Private Access Reauthentication**: When enabled, Zscaler Client Connector clears existing Kerberos tickets to force a Kerberos ticket refresh after Private Access reauthenticates. If you use Kerberos-based SSO, this option prevents the need to restart the app. Applies to Zscaler Client Connector version 4.8 and later for macOS. Contact Zscaler Support to enable this feature.
+- **ZDX Connection Routing Preference**: Select the type of connection the ZDX Module attempts first when sending requests to the Digital Experience service: Applies only to Zscaler Client Connector version 5.0 and later for macOS.
+  - **None**: Connect based on default settings (send traffic directly and fall back to the system proxy).
+  - **Selected**: Connect based on this preference:
+    - **Direct Preferred (Proxy Fallback)**: Send traffic directly. If the direct connection fails, send traffic using the configured system proxy.
+    - **Proxy Preferred (Direct Fallback)**: Send traffic using the configured system proxy. If the proxy connection fails, send traffic directly.
+    - **Strict Proxy (No Fallback)**: Send traffic using the configured system proxy. If the proxy connection fails, do not send any traffic.
 
 **Policy Description**: Enter any notes regarding the policy.
 
 To add a new Linux policy rule:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **Linux**.
-2. On the **App Profiles** tab, click **Add Linux Policy**. The **Add Linux Policy**window appears.
-3. In the **Add Linux Policy**window, you can configure the following settings: To find an option, you can enter search words in the **Search** field and press `Enter`. A navigation path to the option appears in the search results.
+2. On the **App Profiles** tab, click **Add Linux Policy**. The **Add Linux Policy** drawer appears.
+3. In the **Add Linux Policy** drawer, you can configure the following settings: To find an option, you can enter search words in the **Search** field and press `Enter`. A navigation path to the option appears in the search results.
 
 - General
 - Groups
@@ -6684,6 +6814,15 @@ To add a new Linux policy rule:
 - **Status**: Select **Disabled** to inactivate the rule or select **Enabled**to activate the rule. If you don't enable the rule, the policy rule is not enforced.
 - **Forwarding Profile**: Select a forwarding profile of your [configured forwarding profiles](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector) from the drop-down menu. You can also search for items to select. To learn more, see [Configuring Forwarding Profiles for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector). If you're using Zscaler Tunnel (Z-Tunnel) 2.0, you must choose a forwarding profile with Z-Tunnel 2.0 selected. To learn more, see [About Z-Tunnel 1.0 & Z-Tunnel 2.0](https://help.zscaler.com/zscaler-client-connector/about-z-tunnel-1.0-z-tunnel-2.0).
 - **ZIA Posture Profile**: Select an Internet & SaaS (ZIA) [posture profile](https://help.zscaler.com/client-connector/about-zia-posture-profiles) from the drop-down menu to apply to the app profile. You can also search for items to select.
+- **Notification Template**: Select one of your configured notification templates from the drop-down menu. You can also search for items to select. To learn more, see [Configuring Notification Templates for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-notification-templates-zscaler-client-connector).
+
+This option is available only for Zscaler Client Connector version 5.0 and later for Linux. If you assign an app profile with a notification template to users with Zscaler Client Connector versions earlier than 5.0, the Legacy Notification Settings template is used regardless of what is selected.
+
+- **Enable Custom Theme**: When enabled, Zscaler Client Connector uses the company name and logos entered on the Zscaler Client Connector Theme page in the header of the app and in pop-up notifications instead of the Zscaler default logo. To learn more, see [Customizing the Zscaler Client Connector Theme](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-theme).
+- **Zscaler Client Connector UI Experience**: Select one of the following options to configure which version of the app displays for users: This option affects only users with Zscaler Client Connector version 5.0 and later. Users with earlier versions can view only the Classic UI version of the app. If you select Modern UI Experience or Legacy UI, this option takes precedence over the [platform setting](https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience). Contact Zscaler Support to enable this feature.
+  - **Follow Global Settings**: Display the version of the app based on the **Default to Modern Client UI Experience** in[platform settings](https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience). This option is selected by default.
+  - **Modern UI Experience**: Display the modernized version of the app released with Zscaler Client Connector version 5.0 that provides users with clear status and actionable, natural-language guidance. To learn more, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
+  - **Legacy UI**: Display the Classic UI version of the app (the same UI included with earlier versions of Zscaler Client Connector).
 - **Install Zscaler SSL Certificate**: If you're using Zscaler Client Connector for Private Access (ZPA) only, skip this option. Enable this option to allow Zscaler Client Connector to automatically [install the Zscaler SSL certificate](https://help.zscaler.com/zscaler-client-connector/configuring-ssl-inspection-zscaler-client-connector) on users' devices. If you [uploaded your organization's custom certificate in the Zscaler Admin Console](https://help.zscaler.com/zscaler-client-connector/uploading-custom-ssl-certificate-zscaler-client-connector), the app installs your organization's custom certificate instead.
 
 - **User Groups**: When a user enrolls Zscaler Client Connector with the Zscaler service, Zscaler Client Connector checks the group to which the user belongs and downloads the app profile with the appropriate rule. When new user groups are added, they are automatically selected. You can clear the checkbox to exclude them from your policy. [Groups are synced](https://help.zscaler.com/zscaler-client-connector/syncing-directory-groups-between-internet-saas-and-zscaler-client-connector) from Internet & SaaS, and are only available when Internet & SaaS is enabled and configured. If Internet & SaaS is not enabled, the groups might not appear.
@@ -6706,7 +6845,7 @@ Configure traffic bypass for source ports and VPN gateways:
 - **VPN Gateway Bypass**: You can allow traffic destined for the VPN to bypass Zscaler Client Connector. The app sets the routing table to exclude any traffic destined for the VPN gateway. When your users have a VPN client running on their devices in conjunction with Zscaler Client Connector, the VPN gateway bypass must be used in these scenarios: To allow traffic to bypass Zscaler Client Connector using Tunnelmode, enter any of the following for all of your VPN gateways: Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. To ensure against connectivity issues, you must include all the VPN hostnames, IP addresses, or subnets to which the VPN connects. You can click the **Copy** icon to copy the items from the list. To allow traffic to bypass Zscaler Client Connector using Tunnel with Local Proxy mode, Zscaler recommends adding the IP address or addresses and hostname of the VPN gateway to the system PAC file in the forwarding profile to enable direct connections for VPN traffic. To learn more, see [Best Practices for Using PAC Files with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/best-practices-using-pac-files-zscaler-client-connector). While you can also use this field to bypass non-VPN destinations, you must limit the number of items in this list because Zscaler Client Connector attempts to resolve all entries after a network change.
   - You selected Tunnel for the forwarding profile action of any trusted network type.
   - Your VPN runs in split-tunnel mode so that it takes some, but not all, user traffic from the device.
-  - An FQDN (e.g., `www.safemarch.com`) If you add a fully qualified domain name (FQDN), the FQDN resolves and all resulting IP addresses are added to the bypass list at the start of the tunnel. However, if the FQDN resolves to a different IP address later, that address might not be bypassed. Zscaler recommends adding an IP or subnet where possible. Adding too many FQDNs can slow tunnel startup because Zscaler Client Connector resolves all these domains before starting tunneling.
+  - An FQDN (e.g., `safemarch.com` or `www.safemarch.com`) If you add a fully qualified domain name (FQDN), the FQDN resolves and all resulting IP addresses are added to the bypass list at the start of the tunnel. However, if the FQDN resolves to a different IP address later, that address might not be bypassed. Zscaler recommends adding an IP or subnet where possible. Adding too many FQDNs can slow tunnel startup because Zscaler Client Connector resolves all these domains before starting tunneling.
   - A specific IP address (e.g., `192.0.2.1`)
   - A subnet (e.g., `192.0.2.0/24`)
   - **Upload File**: Allows you to upload a VPN gateway bypass list. The format is a text file with values separated by new lines or commas. Subsequent uploads with similar data in the list will not duplicate existing entries, but will add only the new entries.
@@ -6748,7 +6887,7 @@ To configure Disaster Recovery for Private Access:
 3. **Activation:**Activate or test disaster recovery by updating the DNS TXT record value. To learn more, see [Creating DNS TXT Records](https://help.zscaler.com/zpa/creating-dns-txt-records).
 4. **Test Mode:**Enable **Activate Test Mode** if the selected users and/or groups for the app profile are part of a group to test Disaster Recovery. Zscaler recommends that disaster recovery be tested periodically with just a few users.
 
-- To add specific subnets to send a specific subset of your traffic to the Public Service Edge for Internet & SaaS through Z-Tunnel 2.0, complete the following steps in the **Domain Inclusion** and **Domain Exclusion** fields: You can enter specific domains (e.g., `google.com`) or enter * to include or exclude all DNS domains. Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. You can click the **Copy** icon to copy the items from the list. If you are using the same DNS domain in inclusions and exclusions, the longest domain name suffix is used. Domain inclusions and exclusions take effect only if the DNS server IP address on the client belongs to RFC 1918 private subnet ranges that are by default excluded from Z-Tunnel 2.0.
+- To add specific subnets to send a specific subset of your traffic to the Public Service Edge for Internet & SaaS through Z-Tunnel 2.0, complete the following steps in the **Domain Inclusion** and **Domain Exclusion** fields: You can enter specific domains (e.g., `google.com`) or enter * to include or exclude all DNS domains. Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. You can click the **Copy** icon to copy the items from the list. If you are using the same DNS domain in inclusions and exclusions, the longest domain name suffix is used. Domain inclusions and exclusions take effect only if the DNS server IP address on the client belongs to RFC 1918 private subnet ranges that are by default excluded from Zscaler Tunnel (Z-Tunnel) 2.0.
   - **Domain Inclusion**: Enter the DNS domains that Zscaler Client Connector should tunnel through Internet & SaaS. You can include a maximum of 65,535 characters.
   - **Domain Exclusion**: Enter the DNS domains that Zscaler Client Connector should not tunnel through Internet & SaaS. You can exclude a maximum of 65,535 characters.
 - **Bind Trusted Criteria DNS request to Default Adapter**: This option has Zscaler Client Connector connect the DNS request to the default adapter. By default, this option is enabled. Disabled means Zscaler Client Connector does not connect the Trusted Hostname IP resolution DNS request to the default adapter.
@@ -6787,14 +6926,15 @@ This feature is available only for Zscaler Client Connector version 4.2 and late
 To add a new iOS policy rule:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **iOS**.
-2. On the **App Profiles** tab, click **Add iOS Policy**. The **Add iOS Policy**window appears.
-3. In the **Add iOS Policy**window, you can configure the following settings: To find an option, you can enter search words in the **Search** field and press `Enter`. A navigation path to the option appears in the search results.
+2. On the **App Profiles** tab, click **Add iOS Policy**. The **Add iOS Policy** drawer appears.
+3. In the **Add iOS Policy** drawer, you can configure the following settings: To find an option, you can enter search words in the **Search** field and press `Enter`. A navigation path to the option appears in the search results.
 
 - General
 - Groups
 - Traffic Steering
 - Passwords
 - Notification and Logging
+- Zscaler Client Connector Telemetry Options
 - Advanced
 - Policy
 
@@ -6812,6 +6952,12 @@ To add a new iOS policy rule:
 - **Status**: Select **Disabled** to inactivate the rule or select **Enabled**to activate the rule. If you don't enable the rule, the policy rule is not enforced.
 - **Forwarding Profile**: Select a forwarding profile from your configured forwarding profiles from the drop-down menu. You can also search for items to select. The supported forwarding profile modes for iOS are Tunnel and None. To learn more, see [Configuring Forwarding Profiles for Zscaler Client Connector](https://help.zscaler.com/client-connector/configuring-forwarding-profiles-zscaler-client-connector).
 - **ZIA Posture Profile**: Select an Internet & SaaS (ZIA) [posture profile](https://help.zscaler.com/client-connector/about-zia-posture-profiles) from the drop-down menu to apply to the app profile. You can also search for items to select.
+- **Notification Template**: Select one of your configured notification templates from the drop-down menu. You can also search for items to select. To learn more, see [Configuring Notification Templates for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-notification-templates-zscaler-client-connector). This option is available only for Zscaler Client Connector version 5.0 and later for iOS. If you assign an app profile with a notification template to users with Zscaler Client Connector version 4.5.1 or earlier, the Legacy Notification Settings template is used regardless of what is selected.
+- **Enable Custom Theme**: When enabled, Zscaler Client Connector uses the company name and logos entered on the Zscaler Client Connector Theme page in the header of the app and in pop-up notifications instead of the Zscaler default logo. To learn more, see [Customizing the Zscaler Client Connector Theme](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-theme).
+- **Zscaler Client Connector UI Experience**: Select one of the following options to configure which version of the app displays for users: This option affects only users with Zscaler Client Connector version 5.0 and later. Users with earlier versions can view only the Classic UI version of the app. If you select Modern UI Experience or Legacy UI, this option takes precedence over the [platform setting](https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience). Contact Zscaler Support to enable this feature.
+  - **Follow Global Settings**: Display the version of the app based on the **Default to Modern Client UI Experience** in[platform settings](https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience). This option is selected by default.
+  - **Modern UI Experience**: Display the modernized version of the app released with Zscaler Client Connector version 5.0 that provides users with clear status and actionable, natural-language guidance. To learn more, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
+  - **Legacy UI**: Display the Classic UI version of the app (the same UI included with earlier versions of Zscaler Client Connector).
 
 - **User Groups**: When a user enrolls Zscaler Client Connector with the Zscaler service, Zscaler Client Connector checks the group to which the user belongs and downloads the app profile with the appropriate rule. When new user groups are added, they are automatically selected. You can clear the checkbox to exclude them from your policy. [Groups are synced](https://help.zscaler.com/zscaler-client-connector/syncing-directory-groups-between-internet-saas-and-zscaler-client-connector) from Internet & SaaS, and are only available when Internet & SaaS is enabled and configured. If Internet & SaaS is not enabled, the groups might not appear.
   - Click **Selected** to select user groups from the drop-down menu. The groups you've configured in the Zscaler Admin Console are displayed in this menu. There is no limit to the number of groups you can select.
@@ -6891,6 +7037,8 @@ To configure Disaster Recovery for Private Access:
 - You can add specific DNS domains to send all DNS requests to the Public Service Edge for Internet & SaaS through Z-Tunnel 2.0. Complete the following steps in the **Domain Inclusion** and **Domain Exclusion** fields: You can enter specific domains (e.g., `google.com`) or enter * to include or exclude all DNS domains. Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. You can click the **Copy** icon to copy the items from the list. If you are using the same DNS domain in inclusions and exclusions, the longest domain name suffix is used. Domain inclusions and exclusions take effect only if the DNS server IP address on the client belongs to RFC 1918 private subnet ranges that are by default excluded from Z-Tunnel 2.0.
   - **Domain Inclusion**: Enter the DNS domains that Zscaler Client Connector should tunnel through Internet & SaaS. You can include a maximum of 65,535 characters.
   - **Domain Exclusion**: Enter the DNS domains that Zscaler Client Connector should not tunnel through Internet & SaaS. You can exclude a maximum of 65,535 characters.
+- **Enforce DNS Split**: Enable this option to have Zscaler Client Connector handle DNS traffic of the desired Private Access domain only. Remaining DNS traffic is handled by the system DNS.
+- **Prioritize System DNS**: Enable this option to have Zscaler Client Connector use the system DNS server with failover to Google DNS servers for non-tunneled DNS queries.
 
 - **IPV6 Modes**: Zscaler Client Connector handles IPv6 traffic based on the configuration mode set here. The IPV6 Modes feature is being deprecated with Zscaler Client Connector version 3.8.2 for iOS and will be removed from the Zscaler Admin Console. Zscaler Client Connector now forwards IPv6 traffic natively irrespective of the chosen mode.
   - **IPv6Cleanout**: If selected, Zscaler Client Connector does not apply any IPv6 settings.
@@ -6902,8 +7050,9 @@ To configure Disaster Recovery for Private Access:
 - **Drop QUIC Traffic**: This option is for websites that use QUIC (UDP 443), which is not supported by Z-Tunnel 1.0. When enabled, Z-Tunnel 1.0 drops QUIC packets so the application can fall back to TCP 443.
 - **Route Table for Tunnel Connections**: Enable to have Zscaler Client Connector follow the routing table to connections for Internet & SaaS (i.e., Z-Tunnel 1.0), Private Access, and bypassed connections. If the setting remains disabled, it instead binds to the system's default interface.
 - **Reactivate ZIA After**: Enter the number of minutes that must pass before Zscaler Client Connector reactivates Internet & SaaS after the user turns it off. To enable the reactivation period, enter any value from `1` to `1440` minutes. To disable, enter `0` (zero). Zscaler Client Connector doesn't reactivate Internet & SaaS after the user turns it off.
-- **Disable iCloud Private Relay**: When enabled, Apple iCloud Private Relay is disabled on the device.
 - **Use Tunnel SDK Version 4.3 or above**: When enabled, Zscaler Client Connector switches Tunnel SDK Version from 3.8 to 4.3. This must be enabled to support Z-Tunnel 2.0
+- **Per-app VPN Connection Sync**: To prevent app connection timeout messages, enable this option to delay per-app VPN connection to Zscaler Client Connector until the connection is established to Zscaler.
+- **Disable iCloud Private Relay**: When enabled, Apple iCloud Private Relay is disabled on the device.
 
 Configure the following optional passwords:
 
@@ -6924,6 +7073,10 @@ Click the **View**icon next to each password setting to show () or hide () the p
 - **ZPA ReAuth Notification**: Enable this option to alert users that their Private Access authentication is about to expire. Before it expires, users can click the notification to open Zscaler Client Connector, then click **Authenticate** in the Private Access window. You can set how far in advance of an application's expiration to display the expiration notification in the **Advanced Notification time (In Mins)** field. Enter a value between `5` and `1440`. [Users can also click **Authenticate Early**in the **Private Access** window](https://help.zscaler.com/zscaler-client-connector/viewing-information-about-private-access-zscaler-client-connector), under the Connectivitysection, in Zscaler Client Connector, to reauthenticate Private Access before their authentication expires.
 - **Show per-app VPN Tunnel Notification**: When enabled, Zscaler Client Connector notifies the end user that per-app VPN tunnel establishment is in progress.
 
+This feature is available only for Zscaler Client Connector version 5.0 and later for iOS devices. Digital Experience must be installed to use this feature. If the [Enable Zscaler Client Connector Telemetry](https://help.zscaler.com/zscaler-client-connector/enabling-zscaler-client-connector-telemetry) option is disabled, this option is disabled.
+
+**Zscaler Client Connector Telemetry**: Enable to collect metrics including device events, statistics, profile, statistics for Zscaler Client Connector processes, and the top 5 processes. These metrics do not include personally identifiable information (PII). The default value is enabled.
+
 **Send Disable Service Reason**: This option allows users to send a description about why a Zscaler service (e.g., Internet & SaaS, Private Access, ZDX) was disabled on a device. By default, this option is disabled. This information is accessible when viewing [device details](https://help.zscaler.com/client-connector/viewing-device-fingerprint-enrolled-device).
 
 **Policy Description**: Enter any notes regarding the policy.
@@ -6931,14 +7084,15 @@ Click the **View**icon next to each password setting to show () or hide () the p
 To add a new Android policy rule:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **Android**.
-2. On the **App Profiles** tab, click **Add Android Policy**. The **Add Android Policy**window appears.
-3. In the **Add Android Policy**window, you can configure the following settings: To find an option, you can enter search words in the **Search** field and press `Enter`. A navigation path to the option appears in the search results.
+2. On the **App Profiles** tab, click **Add Android Policy**. The **Add Android Policy** drawer appears.
+3. In the **Add Android Policy** drawer, you can configure the following settings: To find an option, you can enter search words in the **Search** field and press `Enter`. A navigation path to the option appears in the search results.
 
 - General
 - Groups
 - Traffic Steering
 - Passwords
 - Notification and Logging
+- Zscaler Client Connector Telemetry Options
 - Configure Cellular Quota Enforcement Settings
 - Advanced
 - Policy
@@ -6957,7 +7111,7 @@ To add a new Android policy rule:
 - **VPN Gateway Bypass**: You can allow traffic destined for the VPN to bypass Zscaler Client Connector. The app sets the routing table to exclude any traffic destined for the VPN gateway. When a route-based driver is in use, the app creates IP-based exclude routes in the routing table. When your users have a VPN client running on their devices in conjunction with Zscaler Client Connector, the VPN gateway bypass must be used in these scenarios: To allow traffic to bypass Zscaler Client Connector using Tunnel mode, enter any of the following for all of your VPN gateways: Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter`when finished. To ensure against connectivity issues, you must include all the VPN hostnames, IP addresses, or subnets to which the VPN connects. You can click the **Copy** icon to copy the items from the list. To allow traffic to bypass Zscaler Client Connector using Tunnel with Local Proxy mode, Zscaler recommends adding the IP address or addresses and hostname of the VPN gateway to the system PAC file in the forwarding profile to enable direct connections for VPN traffic. To learn more, see [Best Practices for Using PAC Files with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/best-practices-using-pac-files-zscaler-client-connector). While you can also use this field to bypass non-VPN destinations, you must limit the number of items in this list because Zscaler Client Connector attempts to resolve all entries after a network change.
   - You selected **Tunnel** for the forwarding profile action of any trusted network type.
   - Your VPN runs in Split-Tunnel mode so that it takes some, but not all, user traffic from the device.
-  - An FQDN (e.g., `www.safemarch.com`) If you add a fully qualified domain name (FQDN), the FQDN resolves and all resulting IP addresses are added to the bypass list at the start of the tunnel. However, if the FQDN resolves to a different IP address later, that address might not be bypassed. Zscaler recommends adding an IP address or subnet where possible. Adding too many FQDNs can slow tunnel startup because Zscaler Client Connector resolves all these domains before starting tunneling.
+  - An FQDN (e.g., `safemarch.com` or `www.safemarch.com`) If you add a fully qualified domain name (FQDN), the FQDN resolves and all resulting IP addresses are added to the bypass list at the start of the tunnel. However, if the FQDN resolves to a different IP address later, that address might not be bypassed. Zscaler recommends adding an IP address or subnet where possible. Adding too many FQDNs can slow tunnel startup because Zscaler Client Connector resolves all these domains before starting tunneling.
   - A specific IP address (e.g., `192.0.2.1`)
   - A subnet (e.g., `192.0.2.0/24`)
   - **Upload File**: Allows you to upload a VPN gateway bypass list. The format is a text file with values separated by new lines or commas. Subsequent uploads with similar data in the list will not duplicate existing entries, but will add only the new entries.
@@ -6977,6 +7131,12 @@ If you use Z-Tunnel 2.0, you can configure traffic bypasses for IP-based applica
 - **Forwarding Profile**: Select a forwarding profile of your configured forwarding profiles from the drop-down menu. You can also search for items to select. To learn more, see [Configuring Forwarding Profiles for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector). If you're using Zscaler Tunnel (Z-Tunnel) 2.0, you must choose a forwarding profile with Z-Tunnel 2.0 selected. To learn more, see [About Z-Tunnel 1.0 & Z-Tunnel 2.0](https://help.zscaler.com/zscaler-client-connector/about-z-tunnel-1.0-z-tunnel-2.0).
 - **ZIA Posture Profile**: Select an Internet & SaaS (ZIA) [posture profile](https://help.zscaler.com/zscaler-client-connector/about-zia-posture-profiles) from the drop-down menu to apply to the app profile. You can also search for items to select.
 - **Install Zscaler SSL Certificate**: If you're using Zscaler Client Connector for Private Access (ZPA) only, skip this option. Enable this option to allow Zscaler Client Connector to automatically [install the Zscaler SSL certificate](https://help.zscaler.com/client-connector/configuring-ssl-inspection-zscaler-client-connector) on users' devices. If you [uploaded your organization's custom certificate in the Zscaler Admin Console](https://help.zscaler.com/client-connector/uploading-custom-ssl-certificate-zscaler-client-connector), the app installs your organization's custom certificate instead.
+- **Notification Template**: Select one of your configured notification templates from the drop-down menu. You can also search for items to select. To learn more, see Configuring Notification Templates for Zscaler Client Connector. This option is available only for Zscaler Client Connector version 5.0 and later for Android. If you assign an app profile with a notification template to users with Zscaler Client Connector version 4.2 or earlier, the Legacy Notification Settings template is used regardless of what is selected.
+- **Enable Custom Theme**: When enabled, Zscaler Client Connector uses the company name and logos entered on the Zscaler Client Connector Theme page in the header of the app and in pop-up notifications instead of the Zscaler default logo. To learn more, see [Customizing the Zscaler Client Connector Theme](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-theme).
+- **Zscaler Client Connector UI Experience**: Select one of the following options to configure which version of the app displays for users: This option affects only users with Zscaler Client Connector version 5.0 and later. Users with earlier versions can view only the Classic UI version of the app. If you select Modern UI Experience or Legacy UI, this option takes precedence over the platform setting. Contact Zscaler Support to enable this feature.
+  - **Follow Global Settings**: Display the version of the app based on the Default to Modern Client UI Experience in [platform settings](https://help.zscaler.com/zscaler-client-connector/configuring-default-ui-experience). This option is selected by default.
+  - **Modern UI Experience**: Display the modernized version of the app released with Zscaler Client Connector version 5.0 that provides users with clear status and actionable, natural-language guidance. To learn more, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
+  - **Legacy UI**: Display the Classic UI version of the app (the same UI included with earlier versions of Zscaler Client Connector).
 
 - **User Groups**: When a user enrolls Zscaler Client Connector with the Zscaler service, Zscaler Client Connector checks the group to which the user belongs and downloads the app profile with the appropriate rule. When new user groups are added, they are automatically selected. You can clear the checkbox to exclude them from your policy. [Groups are synced](https://help.zscaler.com/zscaler-client-connector/syncing-directory-groups-between-internet-saas-and-zscaler-client-connector) from Internet & SaaS, and are only available when Internet & SaaS is enabled and configured. If Internet & SaaS is not enabled, the groups might not appear.
   - Click **Selected** to select user groups from the drop-down menu. The groups you've configured in the Zscaler Admin Console are displayed in this menu. There is no limit to the number of groups you can select.
@@ -7030,7 +7190,7 @@ To configure Disaster Recovery for Private Access:
 
 If you use Z-Tunnel 2.0, you can control how DNS requests are handled by Zscaler Client Connector to send only specific DNS requests to the Public Service Edge for Internet & SaaS through Z-Tunnel 2.0. Complete the following steps in the **Domain Inclusion** and **Domain Exclusion** fields:
 
-You can enter specific domains (e.g., `google.com`) or enter a wildcard (e.g., `*`or `*.[internaldomain].com`) to include or exclude all or specific DNS domains. For specific domains, up to two levels of subdomains are automatically included or excluded (e.g., if you enter `safemarch.com`, Zscaler Client Connector includes downloads.safemarch.com but not web.downloads.safemarch.com). Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. The maximum number of characters is 65,535 in each field. You can click the **Copy** icon to copy the items from the list.
+You can enter specific domains (e.g., `google.com`) or enter a wildcard (e.g., `*`or `*.[internaldomain].com`) to include or exclude all or specific DNS domains. Press `Enter` after each entry. You can add multiple items at the same time by separating each item with a comma and then pressing `Enter` when finished. The maximum number of characters is 65,535 in each field. You can click the **Copy** icon to copy the items from the list.
 
 - **Domain Inclusion**: Enter the DNS domains for which Zscaler Client Connector should send requests.
 - **Domain Exclusion**: Enter the DNS domains for which Zscaler Client Connector should not send requests.
@@ -7075,6 +7235,10 @@ Click the **View**icon next to each password setting to show () or hide () the p
 - **Verbose Logging**: When you select this option, users can enable extra debugging logs in Zscaler Client Connector. Contact Zscaler Support to enable this feature.
 - **ZPA ReAuth Notification**: Enable this option to alert users that applications they recently accessed through Private Access are going to expire. In the warning message that displays, users can click **Reauthenticate** to take them to an authentication screen before expiration. You can set how far in advance of an application's expiration to display the expiration notification in the **Advanced Notification time (In Mins)** field. Enter a value between `5` and `1440`. [Users can also click **Authenticate Early**in the **Private Access** window](https://help.zscaler.com/zscaler-client-connector/viewing-information-about-private-access-zscaler-client-connector), under the Connectivitysection, in Zscaler Client Connector, to reauthenticate Private Access before their authentication expires.
 
+This feature is available only for Zscaler Client Connector version 5.0 and later for Android devices. If the [Enable Zscaler Client Connector Telemetry](https://help.zscaler.com/zscaler-client-connector/enabling-zscaler-client-connector-telemetry) option is disabled, this option is disabled.
+
+**Zscaler Client Connector Telemetry**: Enable to collect metrics including device events, statistics, profile, statistics for Zscaler Client Connector processes, and the top 5 processes. These metrics do not include personally identifiable information (PII). The default value is enabled.
+
 For Android devices, you can define a monthly quota to ensure that cellular bandwidth is used for business applications only. This quota setting affects cellular data only. It doesn't affect Wi-Fi. You must allowlist your business applications to exempt them from the quota.
 
 Zscaler ended support of bandwidth quota control for Zscaler Client Connector version 1.5.3 and later for Android.
@@ -7105,13 +7269,13 @@ The saved applications appear in the **Android Applications** **on** **Allowlist
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-zscaler-client-connector-collect-device-owner-information","lastmod":"2026-10-01T00:06Z","nid":"1333326"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-zscaler-client-connector-collect-device-owner-information","lastmod":"2026-11-12T20:06Z","nid":"1333326"} -->
 ## Configuring Zscaler Client Connector to Collect Device Owner Information
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-collect-device-owner-information
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > User Privacy > Configuring Zscaler Client Connector to Collect Device Owner Information
-- Last modified: 2026-10-01T00:06Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to configure Zscaler Client Connector to collect the device owner name from supported devices and store it in the Zscaler Admin Console database.
 
 Zscaler Client Connector collects the device owner name from supported devices and stores it in the Zscaler Admin Console database. You can enable or disable the app from collecting device owner information, allowing for compliance with General Data Protection Regulation (GDPR).
@@ -7120,7 +7284,7 @@ This setting is enabled by default.
 
 To configure whether the app collects or does not collect information:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > User Privacy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**User Privacy**.
 2. Select the **Collect Device Owner Information** option. [Image: Collect Device Owner Information option]
 3. Click **Save**.
 
@@ -7129,13 +7293,13 @@ To see the collected device owner information, go to the **Enrolled Devices** pa
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-zscaler-client-connector-collect-hostnames","lastmod":"2026-10-01T00:10Z","nid":"1333351"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-zscaler-client-connector-collect-hostnames","lastmod":"2026-11-12T20:06Z","nid":"1333351"} -->
 ## Configuring Zscaler Client Connector to Collect Hostnames
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-collect-hostnames
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > User Privacy > Configuring Zscaler Client Connector to Collect Hostnames
-- Last modified: 2026-10-01T00:10Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to configure Zscaler Client Connector to collect the hostname information from supported devices and store it in the Zscaler Admin Console database.
 
 You can enable Zscaler Client Connector to collect the hostname information from supported devices and store it in the Zscaler Admin Console database. This information is included in the CSV file when you export device fingerprint for the enrolled devices. To learn more[,](https://help.zscaler.com/zscaler-client-connector/about-enrolled-devices) see[About Enrolled Devices](https://help.zscaler.com/zscaler-client-connector/about-enrolled-devices).
@@ -7144,7 +7308,7 @@ Zscaler Client Connector no longer collects the full machine hostname on devices
 
 To enable or disable the app from collecting information:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > User Privacy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**User Privacy**.
 2. Select the **Collect Machine Hostname Information**option. [Image: Collect Machine Hostname Information option]
 3. Click **Save**.
 
@@ -7153,13 +7317,13 @@ To see the collected hostname information, go to the**Enrolled Devices**page. Fo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-zscaler-client-connector-collect-zdx-location-information","lastmod":"2026-10-01T00:18Z","nid":"1380036"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-zscaler-client-connector-collect-zdx-location-information","lastmod":"2026-11-12T20:06Z","nid":"1380036"} -->
 ## Configuring Zscaler Client Connector to Collect ZDX Location Information
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-collect-zdx-location-information
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > User Privacy > Configuring Zscaler Client Connector to Collect ZDX Location Information
-- Last modified: 2026-10-01T00:18Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to configure Zscaler Client Connector to collect geolocation information for users with Digital Experience (ZDX) enabled.
 
 You can configure Zscaler Client Connector to collect geolocation information from devices enabled with Digital Experience (ZDX). This setting works in conjunction with the ZDX settings in [Zscaler Service Entitlement](https://help.zscaler.com/zscaler-client-connector/about-zscaler-service-entitlement) and is enabled by default.
@@ -7168,7 +7332,7 @@ You can access this feature only if ZDX has been enabled for the company or for 
 
 To configure whether Zscaler Client Connector can collect ZDX geolocation information:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > User Privacy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**User Privacy**.
 2. Enable or disable the **Collect Location Info for ZDX** option. [Image: Collect Location Info for ZDX option]
 3. Click **Save**.
 <!-- /ZS-ARTICLE -->
@@ -7203,20 +7367,20 @@ When installing Zscaler Client Connector in strict enforcement mode, use the app
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-zscaler-client-connector-synthetic-ip-range","lastmod":"2026-10-01T01:05Z","nid":"1450566"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/configuring-zscaler-client-connector-synthetic-ip-range","lastmod":"2026-11-12T20:06Z","nid":"1450566"} -->
 ## Configuring the Zscaler Client Connector Synthetic IP Range
 
 - Source: https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-synthetic-ip-range
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > Endpoint Integration > Configuring the Zscaler Client Connector Synthetic IP Range
-- Last modified: 2026-10-01T01:05Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: Enable Drop Non-Zscaler Packets in Synthetic IP Range to have Zscaler Client Connector block non-Zscaler packets destined for the synthetic IP range
 
 You can configure your organization to use a Zscaler Client Connector IP range beyond the default range of 100.64.0.0/16 for your Private Access applications.
 
 To configure a synthetic IP range:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > Endpoint Configuration**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**Endpoint Configuration**.
 2. On the **Endpoint Integration**tab, enter a range between `100.64.0.0/16`–`100.127.0.0./16` in the**Zscaler Client Connector Synthetic IP Range** field.
 3. If your LAN network operates on the same synthetic IP range that Zscaler Client Connector uses for Private Access, enable **Drop Non-Zscaler Packets in Synthetic IP Range** to have Zscaler Client Connector block non-Zscaler packets destined for the synthetic IP range. This option is disabled by default. When disabled, non-Zscaler packets are bypassed. [Image: Zscaler Client Connector Synthetic IP Range]
 4. Click **Save**.
@@ -7224,20 +7388,20 @@ To configure a synthetic IP range:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/copying-app-profile","lastmod":"2026-09-22T15:35Z","nid":"1443731"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/copying-app-profile","lastmod":"2026-11-16T10:14Z","nid":"1443731"} -->
 ## Copying a Zscaler Client Connector App Profile
 
 - Source: https://help.zscaler.com/zscaler-client-connector/copying-app-profile
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Profile Management > Copying a Zscaler Client Connector App Profile
-- Last modified: 2026-09-22T15:35Z
+- Last modified: 2026-11-16T10:14Z
 - Summary: Copying an App Profile
 
 You can copy an existing [Zscaler Client Connector App Profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-profiles) and change the settings to customize the profile to fit your needs instead of having to configure each setting in a profile. By duplicating an existing profile, you can test a profile before deploying it to reduce mistakes.
 
 To copy a Zscaler Client Connector App Profile:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure**> **Client Connector**> **Select OS.**
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure**> **Client Connector**> <**OS**>.
 2. Click the **Copy**icon next to the profile you want to copy.
 
 [Image: Copy App Profile]
@@ -7257,13 +7421,13 @@ You can copy a maximum of 10 profiles at the same time.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/copying-forwarding-profile","lastmod":"2026-10-02T21:06Z","nid":"1470366"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/copying-forwarding-profile","lastmod":"2026-12-21T17:45Z","nid":"1470366"} -->
 ## Copying a Forwarding Profile
 
 - Source: https://help.zscaler.com/zscaler-client-connector/copying-forwarding-profile
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Forwarding Traffic Management > Copying a Forwarding Profile
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-21T17:45Z
 - Summary: Instructions on how to copy a forwarding profile and edit it.
 
 You can copy an existing Forwarding Profile and customize the profile to fit your needs, instead of having to configure each setting in a new profile.
@@ -7277,7 +7441,7 @@ You cannot copy the default profile.
 
 See Image
 
-1. In the **Copy Forwarding Profile**window:
+1. In the **Copy of <****Profile Name****>**drawer:
   1. Enter a new name in the **Profile Name**field.
   2. Change the settings as desired.
   3. Click **Save**.
@@ -7288,32 +7452,30 @@ Your copied profile appears at the bottom of the Forwarding Profile table.
 
 You can copy a maximum of 10 profiles at the same time.
 
-[Image: Copy a Forwarding Profile to customize]
+[Image: Copy Forwarding Profile icon]
 
-[Image: Copy Forwarding Profile window]
+[Image: Copy Forwarding Profile drawer]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/create-device-groups","lastmod":"2026-09-30T20:56Z","nid":"1408246"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/create-device-groups","lastmod":"2026-11-09T20:06Z","nid":"1408246"} -->
 ## Creating Device Groups
 
 - Source: https://help.zscaler.com/zscaler-client-connector/create-device-groups
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Creating Device Groups
-- Last modified: 2026-09-30T20:56Z
+- Last modified: 2026-11-09T20:06Z
 - Summary: Create device groups based on posture checks to enable or disable Zscaler Private Access (ZPA) or Zscaler Internet Access (ZIA) by default.
 
-[Watch a video about Creating Device Groups.](https://fast.wistia.net/embed/iframe/rwfvkb1k6o)
-
-You can create device groups based on device posture profiles. Assign these groups to policies and [service entitlements](https://help.zscaler.com/zscaler-client-connector/about-zscaler-service-entitlement), such as enrolling device groups in Zscaler Private Access (ZPA), Zscaler Internet Access (ZIA), Digital Experience (ZDX), and Zscaler Deception. You can add up to 4 device groups. To learn more, see [About Device Groups](https://help.zscaler.com/zscaler-client-connector/about-device-groups-0).
+You can create device groups based on device posture profiles. Assign these groups to policies and [service entitlements](https://help.zscaler.com/zscaler-client-connector/about-zscaler-service-entitlement), such as enrolling device groups in Private Access, Internet & SaaS, Digital Experience, and Zscaler Deception. You can add up to 4 device groups. To learn more, see [About Device Groups](https://help.zscaler.com/zscaler-client-connector/about-device-groups-0).
 
 To create device groups for Android or iOS, you must first enable[Use Device Groups in Service Entitlement](https://help.zscaler.com/zscaler-client-connector/enabling-device-groups-android) in [Platform Settings](https://help.zscaler.com/zscaler-client-connector/about-platform-settings).
 
 To create a device group:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**> **Client Connector**> **Device Groups**.
-2. Click **Add Device Group**. The **Add Device Group** window appears.
+2. Click **Add Device Group**.
 3. In the **Add Device Group** window:
   1. **Define Device Group:**Enter a name for the device group.
   2. **Platform**: Select the applicable platforms.
@@ -7330,13 +7492,13 @@ To create a device group:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/creating-device-token","lastmod":"2026-09-30T21:06Z","nid":"1317681"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/creating-device-token","lastmod":"2026-11-06T20:06Z","nid":"1317681"} -->
 ## Creating a Device Token
 
 - Source: https://help.zscaler.com/zscaler-client-connector/creating-device-token
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Platform and Authentication Management > Creating a Device Token
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-11-06T20:06Z
 - Summary: How to generate a device token in the Zscaler Admin Console.
 
 If you configure the Zscaler Admin Console as your identity provider (IdP), users automatically enroll with Zscaler Client Connector. Users and their devices authenticate using a device token generated in the Zscaler Admin Console.
@@ -7347,7 +7509,7 @@ To generate the device token:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Client Connector IdP**.
 2. Click **Create Device Token**.
-3. In the **Create Device Token** window, do the following:
+3. In the **Create Device Token** drawer, do the following:
   1. **Enter** **Password**: Enter a password that is at least six characters and includes at least one alphabetic character and a number. This password is only for generating the token and is unneeded after that.
   2. **Token** **Description**: Enter a description that will help you track the device token.
   3. Click**Create Token**. [Image: Create Device Token window]
@@ -7484,13 +7646,13 @@ To install Zscaler Client Connector app for your iOS devices, choose any one of 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/customizing-zscaler-client-connector-install-options-linux","lastmod":"2026-07-17T11:30Z","nid":"1380441"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/customizing-zscaler-client-connector-install-options-linux","lastmod":"2026-11-20T18:50Z","nid":"1380441"} -->
 ## Customizing Zscaler Client Connector with Install Options for Linux
 
 - Source: https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-linux
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Customizing Zscaler Client Connector with Install Options > Customizing Zscaler Client Connector with Install Options for Linux
-- Last modified: 2026-07-17T11:30Z
+- Last modified: 2026-11-20T18:50Z
 - Summary: How to customize the application package for Zscaler Client Connector by running it with Linux command-line options.
 
 You can use the application package, the Debian package, or the Red Hat Package Manager (RPM) to manually install Zscaler Client Connector on a device. You can also use these packages if you're deploying the app to users through a device management method that supports Linux devices.
@@ -7523,6 +7685,7 @@ Install the following dependencies depending on the distribution you're using:
 
 - Debian 11
 - Debian 12
+- Debian 13
 - Ubuntu 20
 - Ubuntu 22.04.5 LTS
 - Ubuntu 24 LTS
@@ -7716,6 +7879,63 @@ Install the following dependencies depending on the distribution you're using:
 - libqt6webenginecore6-bin
 - qt6-base-dev
 - qt6-base-dev-tools
+
+- Common Package:
+  - libc6
+  - ca-certificates
+  - libglib2.0-0t64
+  - net-tools
+  - libxcb-xinerama0
+  - libxcb-cursor0
+  - libgpgme11t64
+  - gnupg
+  - dbus
+  - libdbus-glib-1-2
+  - libnss3-tools
+  - libnss-resolve
+  - libpcap0.8t64
+  - curl
+  - jq
+  - iw
+  - coreutils (>=8.28)
+- Qt5 Package
+  - libqt5core5t64
+  - libqt5dbus5t64
+  - libqt5gui5t64
+  - libqt5widgets5t64
+  - libqt5opengl5t64
+  - libqt5qml5
+  - libqt5quick5
+  - libqt5quickcontrols2-5
+  - libqt5quickparticles5
+  - libqt5quickwidgets5
+  - libqt5sql5t64
+  - libqt5sql5-sqlite
+  - libqt5webchannel5
+  - libqt5webengine5
+  - libqt5webenginecore5
+  - libqt5webenginewidgets5
+  - libqt5webview5
+- Qt6 package
+  - libqt6core6t64
+  - libqt6dbus6
+  - libqt6gui6
+  - libqt6widgets6
+  - libqt6opengl6
+  - libqt6qml6
+  - libqt6quick6
+  - libqt6quickcontrols2-6
+  - qml6-module-qtquick-particles
+  - libqt6quickwidgets6
+  - libqt6sql6
+  - libqt6sql6-sqlite
+  - libqt6webchannel6
+  - libqt6webengine6-data
+  - libqt6webenginecore6
+  - libqt6webenginecore6-bin
+  - libqt6webenginewidgets6
+  - libqt6webview6
+  - qt6-qpa-plugins
 
 Install the following dependencies depending on the distribution you're using:
 
@@ -8075,7 +8295,7 @@ _
 <Debianrevisionnumber>
 _
 <Debianarchitecture>
-".deb
+.deb
 ```
 
 Zscaler's package name is:
@@ -8086,20 +8306,10 @@ zscaler-client_
 _amd64.deb
 ```
 
-```
-zscaler-client-debug_
-<version number>
-_amd64.deb
-```
-
-Examples:
+Example:
 
 ```
 zscaler-client_1.3.0.11-0_amd64.deb
-```
-
-```
-zscaler-client-debug_1.3.0.11-0_amd64.deb
 ```
 
 - Installing the Debian Package
@@ -8107,17 +8317,13 @@ zscaler-client-debug_1.3.0.11-0_amd64.deb
 
 Zscaler recommends installing `systemd-coredump` before installing the Zscaler Client Connector Debian package.
 
-Enter one of the following commands to install the Debian package on the system:
+Enter the following command to install the Debian package on the system:
 
-- `dpkg -i``<absolutePathToThePackage>`
 - `sudo apt-get install``<absolutePathToThePackage>`
 
-Examples:
+Example:
 
-- `sudo dpkg -i /home/zuser/Downloads/zscaler-client_1.3.0.11-0_amd64.deb`
-- `sudo dpkg -i ~/Downloads/zscaler-client_1.3.0.11-0_amd64.deb`
 - `sudo apt-get install /home/zuser/Downloads/zscaler-client_1.3.0.11-0_amd64.deb`
-- `sudo apt-get install ~/Downloads/zscaler-client_1.3.0.11-0_amd64.deb`
 
 Enter one of the following commands to remove the Debian package from the system:
 
@@ -8465,50 +8671,66 @@ For a complete list of the installation parameters, refer to Running the MSI wit
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/customizing-zscaler-client-connector-theme","lastmod":"2026-05-31T07:06Z","nid":"1539677"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/customizing-zscaler-client-connector-theme","lastmod":"2026-12-20T06:06Z","nid":"1539677"} -->
 ## Customizing the Zscaler Client Connector Theme
 
 - Source: https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-theme
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Profile Management > Customizing the Zscaler Client Connector Theme
-- Last modified: 2026-05-31T07:06Z
+- Last modified: 2026-12-20T06:06Z
 - Summary: How to configure a custom theme to display your company's logo and name in the Zscaler Client Connector app.
 
-You can customize the Zscaler Client Connector app to display your company’s logo and company name instead of the Zscaler logo on the app header and in pop-up notifications.
+You can customize (white label) the Zscaler Client Connector app to display your company’s logo and company name instead of the Zscaler logo on the app. If you use Zscaler Client Connector for Windows and macOS, you can also display your company’s logo and name in end user notifications.
 
-This feature is available only for Zscaler Client Connector version 4.9 and later for Windows. Contact Zscaler Support to enable this feature.
+This feature is available only for Zscaler Client Connector version 4.9 and later for Windows and for Zscaler Client Connector version 5.0 and later for macOS, Linux, Android, Android on ChromeOS, and iOS. Contact Zscaler Support to enable this feature.
 
 To customize a theme:
 
-1. Go to **Infrastructure** > **Connectors** > **Client** > **Zscaler Client Connector Theme**.
-2. On the **Text Settings** tab, enter the name of your organization. This name is appended to the notification logo on pop-up notifications. If you don’t enter an organization name, notifications display the default Zscaler branding, even if you upload a notification logo. [Image: Zscaler Client Connector Theme Text Settings]
-3. On the **Windows Images** tab: You can upload a logo in one or both fields. [Image: Zscaler Client Connector Theme Images]
-  - **Company Logo**: Click **Upload** and browse to or drag and drop the logo file to use in the top left of the Zscaler app header. The logo must be a .PNG file that does not exceed 50KB. Zscaler recommends using light or white text on a transparent background.
-  - **Notification Logo**: Click **Upload** and browse to or drag and drop the logo file to use in the top left of pop-up notifications. The logo must be a .PNG file that does not exceed 50KB. Zscaler recommends using a transparent background.
-4. Click **Save**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **Client Connector Theme**.
+2. On the **Text Settings** tab, click **Edit** and enter the name of your organization in the **Organization Name**.
+3. Click **Save**. This name replaces the Zscaler company name on end user notifications.
+4. Select the **<OS> Images** tab for the app platform to customize, and configure the following logos:
+  - **Wordmark**: Click **Upload** and browse to or drag and drop the logo file to use when the app is in Light mode. The logo displays in the center of the login window and on the top-left corner of the main app window. The file must be a .PNG file and Zscaler recommends it be at least 600 pixels on a transparent background.
+  - **Wordmark (Dark Theme)**: (Optional) Click **Upload** and browse to or drag and drop the logo file to use when the app is in Dark mode. The logo displays in the center of the login window and on the top-left corner of the main app window. The file must be a .PNG file and Zscaler recommends it be at least 600 pixels on a transparent background. If you don’t upload a separate logo file in this field, the app uses the **Wordmark** logo file for both Light and Dark mode. This option is available only for Zscaler Client Connector version 5.0 and later in the Modern UI. For Zscaler Client Connector versions 4.9-4.10 for Windows and for the Classic UI, the app uses the **Wordmark** file regardless of Light or Dark mode.
+  - **Logomark**: Click **Upload** and browse to or drag and drop the logo file to use on the Home screen in the Modern UI. If you use Zscaler Client Connector version 4.9 and later for Windows or version 5.0 and later for macOS, this logo file also displays in end user notifications.The file must be a .PNG file and Zscaler recommends it be a square shape that is at least 240 pixels on a transparent background.
+5. Click **Save**.
 
-After you customize a theme, you can select [Enable Custom Theme](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#general) on the app profile to display your logos and company name in the app and pop-up notifications for users with that app profile.
+After you customize a theme, you can select [Enable Custom Theme](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#general) on the app profile to display your logos and company name in the app and end user notifications for users with that app profile. The logos are updated for the end user during the next policy update.
 
-The company logo displays in the app header.
+The company logo from the **Wordmark** displays on the main app screen in Light mode:
 
-[Image: Zscaler Client Connector app with a custom theme]
+[Image: Zscaler Client Connector app with a custom theme in Light mode]
 
-The notification logo and the organization name display on the pop-up notification.
+The company logo from the **Wordmark (Dark Theme)**, if entered, displays on the main app screen in Dark mode:
 
-The custom theme doesn’t display for end user notifications (EUNs) from Internet & SaaS. You can [customize those notifications](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns) in the Zscaler Admin Console.
+[Image: Zscaler Client Connector app with a custom theme in Dark mode]
+
+The company logo also displays on the login page:
+
+[Image: Zscaler Client Connector app with a custom theme on the login page]
+
+The first time an end user enrolls in Zscaler Client Connector, the Zscaler logo displays on the login page because the app doesn’t have access to the custom logo files from the policy.
+
+The **Logomark** displays in the Orb on the Home screen:
+
+[Image: View the customized logo on the Orb screen]
+
+If you use Zscaler Client Connector version 4.9 and later for Windows or version 5.0 and later for macOS, the **Logomark** displays as the notification logo and the **Organization Name** displays as the company name in end user notifications:
 
 [Image: Zscaler Client Connector notification with a custom theme]
+
+The custom theme doesn’t display for end user notifications (EUNs) from Internet & SaaS. You can [customize those notifications](https://help.zscaler.com/zia/configuring-settings-zscaler-client-connector-based-euns) in the Zscaler Admin Console.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/customizing-zscaler-client-connector-user-agent","lastmod":"2026-10-01T21:06Z","nid":"1328961"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/customizing-zscaler-client-connector-user-agent","lastmod":"2026-12-17T17:46Z","nid":"1328961"} -->
 ## Customizing the Zscaler Client Connector User Agent
 
 - Source: https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-user-agent
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Platform and Authentication Management > Customizing the Zscaler Client Connector User Agent
-- Last modified: 2026-10-01T21:06Z
+- Last modified: 2026-12-17T17:46Z
 - Summary: How to configure suffixes to customize user agents used for IdP authentication.
 
 You can customize the User Agent with a suffix that the IdP reads as specific strings it expects during authentication to identify the user agent. You can create a user agent suffix globally or for each domain.
@@ -8516,7 +8738,8 @@ You can customize the User Agent with a suffix that the IdP reads as specific st
 To create either a global or domain-based suffix for a user agent:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **User Agent**.
-2. On the **User Agent** page under **WBC User Agent**, select one of the following:
+2. On the **User Agent** page, click **Edit**.
+3. Under **WBC User Agent**, select one of the following:
 
 - Global
 - Domain-Based
@@ -8531,7 +8754,7 @@ See image.
 To create a user agent suffix for each domain:
 
 1. Under **Manage User Agent Suffix**, click **Add**. See image.
-2. In the **Add Custom User Agent Suffix** window, complete the following fields: See image.
+2. In the **Add Custom User Agent Suffix** drawer, complete the following fields: See image.
   1. In the **Select Domain** drop-down menu, select a domain provisioned for your organization.
   2. In the **Enter Suffix** field, enter the suffix you want Zscaler Client Connector to append to user agents associated with this domain.
   3. Click **Save**.
@@ -8796,13 +9019,13 @@ shutdown.exe –r –m \\
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-chromeos-flex","lastmod":"2026-07-08T21:06Z","nid":"1532317"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-chromeos-flex","lastmod":"2026-11-12T20:06Z","nid":"1532317"} -->
 ## Deploying Zscaler Client Connector with ChromeOS Flex
 
 - Source: https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-chromeos-flex
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Deploying Zscaler Client Connector with Google Workspace > Deploying Zscaler Client Connector with ChromeOS Flex
-- Last modified: 2026-07-08T21:06Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: Instructions on how to deploy Zscaler Client Connector on ChromeOS Flex
 
 This guide is for admins only. If you're an end user, contact your organization’s administrator for deployment-related details.
@@ -8880,7 +9103,7 @@ To establish an SSL tunnel and return content to the user’s browser, the servi
 
 To download and use the Zscaler Intermediate CA Certificate:
 
-1. In the Zscaler Admin Console, go to **Policies** > **Common Configuration** > **SSL/TLS Inspection** > **SSL/TLS Inspection Intermediate Certificate**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Internet Access**>**Resources**>**SSL Intermediate Certificate**.
 2. Click **Edit**corresponding to the Zscaler Intermediate CA Certificate. The **Edit Zscaler Intermediate CA Certificate** window appears.
 3. In the **Edit Zscaler Intermediate CA Certificate** window, in the **Root Certificate** field, click **Download**. The root certificate is downloaded as a ZIP file.
 4. Go to the `ZscalerRootCerts.zip` file and unzip it.
@@ -9069,13 +9292,13 @@ Users might be required to restart Chromebooks for the changes to be applied.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-jamf-pro-ios","lastmod":"2025-11-05T11:07Z","nid":"1402801"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-jamf-pro-ios","lastmod":"2026-11-02T16:10Z","nid":"1402801"} -->
 ## Deploying Zscaler Client Connector with Jamf Pro for iOS
 
 - Source: https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-jamf-pro-ios
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Deploying Zscaler Client Connector with Jamf Pro > Deploying Zscaler Client Connector with Jamf Pro for iOS
-- Last modified: 2025-11-05T11:07Z
+- Last modified: 2026-11-02T16:10Z
 - Summary: How to deploy Zscaler Client Connector with Jamf Pro for iOS devices
 
 This guide is for admins only. If you are an end user, contact your organization’s administrator for deployment-related details.
@@ -9191,13 +9414,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-jamf-pro-macos","lastmod":"2026-10-02T14:10Z","nid":"1450836"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-jamf-pro-macos","lastmod":"2026-12-11T06:06Z","nid":"1450836"} -->
 ## Deploying Zscaler Client Connector with Jamf Pro for macOS
 
 - Source: https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-jamf-pro-macos
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Deploying Zscaler Client Connector with Jamf Pro > Deploying Zscaler Client Connector with Jamf Pro for macOS
-- Last modified: 2026-10-02T14:10Z
+- Last modified: 2026-12-11T06:06Z
 - Summary: How to deploy the macOS version of Zscaler Client Connector with Jamf Pro.
 
 This guide is for admins only. If you are an end user, contact your organization's administrator for deployment-related details.
@@ -9214,12 +9437,13 @@ With Jamf Pro, you can deploy Zscaler Client Connector for your macOS devices. B
 - Step 8: (Optional) Configure Full Disk Access for Endpoint DLP
 - Step 9: (Optional) Configure Managed Login Items
 - Step 10: (Optional) Configure Process-Based Application Bypass
+- Step 11: (Optional) Configure System Extension Approval and Full Disk Access for Anti-Tampering
 
 To deploy Zscaler Client Connector using Jamf Pro, you must obtain a .pkg file from the Zscaler Admin Console.
 
 To download the Zscaler Client Connector .pkg file:
 
-1. In the **Zscaler Admin Console**, go to **Infrastructure** > **Common Resources** > **Deployment** > **Platform Releases**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **App Store**.
 2. On the **New Releases**tab, select **macOS**.
 3. Download the .pkg file.
 
@@ -9227,7 +9451,7 @@ To download the Zscaler Client Connector .pkg file:
 
 To deploy Zscaler Client Connector on your macOS devices from Jamf Pro:
 
-1. In Jamf Pro, go to **Settings**>**Computer Management**>**Packages**​​​​​​.
+1. In Jamf Pro, go to **Settings**>**Computer Management**>**Packages**.
 2. Under the **General** section, click **Choose File** to upload the .pkg file. See image.
 3. Click **Save**.
 4. In the left-side navigation, go to **Computers** > **Policies**.
@@ -9259,7 +9483,7 @@ You can use a property list (PLIST) file to set values for various configuration
 3. Select **Upload**,then click**Add (+)**. See image.
 4. In the **Upload** section:
   - **Preference Domain**: Enter `com.zscaler.installparams`
-  - **Property List**: Enter the following PLIST file and edit [Zscaler configuration parameters](https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-macos) and their corresponding values per your organization's needs.
+  - **Property List**: Enter the following PLIST file and edit the configuration parameters and their corresponding values per your organization's needs. For more information, see [Supported Parameters for Zscaler Client Connector for macOS](https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-macos).
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -9312,7 +9536,7 @@ To configure a certificate configuration profile:
 
 To download the certificate:
 
-1. In the Zscaler Admin Console, go to **Policies**>**Common Configuration**>**SSL/TLS Inspection**>**SSL/TLS Inspection Intermediate Certificate**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Internet Access**>**Resources**>**SSL Intermediate Certificate**.
 2. Click the **Edit** icon corresponding to the Zscaler Intermediate CA Certificate. The **View Zscaler Intermediate CA Certificate** window appears.
 3. In the **View Zscaler Intermediate CA Certificate** window, under the **Root Certificate** field, click **Download**. The root certificate is downloaded as a ZIP file.
 4. Navigate to the ZscalerRootCerts.zip file and unzip it and rename the file extension to .cer.
@@ -9361,10 +9585,10 @@ To configure traffic interception, you must apply the following high-level steps
 - Create a Forwarding Profile and Enable Z-Tunnel 2.0
 - Create an App Profile
 
-Choose either of the following two options to create a configuration profile to deploy Transparent Proxy-based Traffic Interception. If you also need to deploy Application Bypass, use the **Import a Preconfigured mobileconfig File Into Jamf** option because Jamf Pro doesn't support arrays in custom data types at this time.
+Choose either of the following two options to create a configuration profile to deploy Transparent Proxy-based Traffic Interception. If you also need to deploy Application Bypass, use the **Import a Preconfigured .mobileconfig File Into Jamf Pro** option because Jamf Pro doesn't support arrays in custom data types at this time.
 
 - Manually Create a Configuration Profile in Jamf Pro
-- Import a Preconfigured mobileconfig File Into Jamf Pro
+- Import a Preconfigured .mobileconfig File Into Jamf Pro
 
 1. In Jamf Pro, go to **Computers** > **Configuration Profiles**.
 2. From the left-side navigation, go to **General**, click **New** and enter a name for the configuration profile.
@@ -9400,8 +9624,8 @@ Choose either of the following two options to create a configuration profile to 
 [Image: VPN Settings]
 
 1. In Jamf Pro, go to **Computers** > **Configuration Profiles**.
-2. [Download the mobileconfig file](https://help.zscaler.com/downloads/tech-pubs-drafts/client-connector-draft-articles/deploying-zscaler-client-connector-jamf-pro-macos-draft-doc-62672/Zscaler-Sample-TRP.mobileconfig).
-3. Click **Upload** > **Choose File** and upload the mobileconfig file. See image.
+2. [Download the .mobileconfig file](https://help.zscaler.com/downloads/tech-pubs-drafts/client-connector-draft-articles/deploying-zscaler-client-connector-jamf-pro-macos-draft-doc-62672/Zscaler-Sample-TRP.mobileconfig).
+3. Click **Upload** > **Choose File** and upload the .mobileconfig file. See image.
 4. The **General**, **VPN**, and **System Extensions** sections are auto-populated.
 5. In the **Scope** section, set **Targets**, **Limitations**, and **Exclusions** to bind the configuration profile to particular devices and users.
 
@@ -9530,7 +9754,7 @@ You can use a property list (PLIST) file to configure a custom VPN profile for [
 Zscaler Endpoint Data Loss Prevention (DLP) requires full disk access for proper operation. Choose either of the following two options to create a DLP profile with Jamf Pro to allow full disk access.
 
 - Manually Create a Configuration Profile in Jamf Pro
-- Import a Preconfigured mobileconfig File Into Jamf
+- Import a Preconfigured .mobileconfig File Into Jamf
 
 To configure a full disk access for Endpoint DLP in Jamf Pro:
 
@@ -9548,7 +9772,7 @@ To configure a full disk access for Endpoint DLP in Jamf Pro:
 [Image: New macOS configuration profile]
 
 1. On the Options tab, click the **Privacy Preferences Policy Control** > **Configure**.
-2. Click **Add (+)** (located in the upper right-hand corner of the pane) to add a new app to the **Privacy Preferences** section. Repeat this step for the identifiers listed in the following table in the **App Access** section:
+2. Click **Add (+)** (located in the upper right-side corner of the pane) to add a new app to the **Privacy Preferences** section. Repeat this step for the identifiers listed in the following table in the **App Access** section:
 
 | **Identifier** | `com.zscaler.zdp.pd` | `com.zscaler.zdp.esd` | `com.zscaler.zdp.agent` |
 | --- | --- | --- | --- |
@@ -9579,7 +9803,7 @@ In Jamf Pro, go to **Computers** > **Configuration Profiles**.
 2. Click the **Upload button** > **Choose File** and upload the **ZDP.mobileconfig** file. See image.
 3. Click **Save.** See image.
 
-[Image: Upload mobileconfig file]
+[Image: Upload .mobileconfig file]
 
 [Image: Configuration profile]
 
@@ -9619,8 +9843,8 @@ Zscaler Client Connector supports configuring process-based application bypasses
 | Traffic Interception Type | Zscaler Client Connector Version | Configuration Type |
 | --- | --- | --- |
 | Transparent Proxy-based | 4.8 and later | Set up in the Zscaler Admin Console |
-| 4.7 and earlier | Preconfigured mobileconfig file |  |
-| Route-based | All supported versions | Preconfigured mobileconfig file |
+| 4.7 and earlier | Preconfigured .mobileconfig file |  |
+| Route-based | All supported versions | Preconfigured .mobileconfig file |
 
 To add process-based application bypasses for macOS, use one of the following options based on the type of traffic interception and version of Zscaler Client Connector you use:
 
@@ -9630,12 +9854,12 @@ To add process-based application bypasses for macOS, use one of the following op
 To configure applications to bypass in the Zscaler Admin Console:
 
 1. Define any applications and process that need to be bypassed. To learn more, see [Adding Process-Based Applications to Bypass Traffic](https://help.zscaler.com/zscaler-client-connector/adding-process-based-applications-bypass-traffic#macos).
-2. In the Zscaler Admin Console, go to **Infrastructure** > **Connectors** > **Client** > **macOS**.
-3. On the **App Profiles** tab, click the **Edit** icon on the app profile you created in step 5.
+2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **macOS**.
+3. On the **App Profiles** tab, click the **Edit** icon on the app profile youcreated in step 5.
 4. Under **Traffic Steering** > **App and IP Bypass** > **Global Bypasses**, select the applications to bypass from the **Process-Based Application Bypass using AdminUI** drop-down menu. See image.
 5. Click **Save**.
 
-Application Bypass is deployed using the VPN payload in a configuration profile and because the VPN payloads are different for Route-based Traffic Interception and Transparent Proxy-based Traffic Interception, the mobileconfig files differ based on traffic interception type in use.
+Application Bypass is deployed using the VPN payload in a configuration profile and because the VPN payloads are different for Route-based Traffic Interception and Transparent Proxy-based Traffic Interception, the .mobileconfig files differ based on traffic interception type in use.
 
 You can use bundle identifiers for application identification. If your identifier has both a Team ID and a Bundle ID in it, enter them in the format <Team ID>.<Bundle ID>. For example: `<string>UBF8T346G9.com.microsoft.teams</string>`
 
@@ -9644,7 +9868,7 @@ Where:
 - `UBF8T346G9` is the Team ID
 - `com.microsoft.teams` is the Bundle ID
 
-To enter multiple processes or applications, you can add all the bundle identifiers using an array. As an example, to bypass all Zoom processes, modify the downloaded mobileconfig file's `BypassAppProcesses` key with the following:
+To enter multiple processes or applications, you can add all the bundle identifiers using an array. As an example, to bypass all Zoom processes, modify the downloaded .mobileconfig file's `BypassAppProcesses` key with the following:
 
 ```
 <key>BypassAppProcesses</key>
@@ -9670,7 +9894,7 @@ To configure a custom settings profile in Jamf Pro for the applications you want
 5. To ensure a seamless user experience, configure the system extension in Jamf Pro and activate it. To learn more, see [Configuration Profile for Auto Approval of Zscaler System Extension](https://help.zscaler.com/zscaler-client-connector/blocking-lan-access-and-configuring-zscaler-client-connector-firewall-macos#configuration-profile-auto-approval-Zscaler-system-extension).
 6. In the **Scope** section, set **Targets**, **Limitations**, and **Exclusions** to bind the configuration profile to particular devices and users.
 
-1. In the Zscaler Admin Console, go to **Infrastructure** > **Connectors** > **Client** > **macOS**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **macOS**.
 2. On the **App Profiles** tab, click the **Edit** icon on the app profile you created in step 5.
 3. Under **Traffic Steering** > **App and IP Bypass** > **Global Bypasses**, enable the **Process-Based Application Bypass using MDM** option. See image.
 4. Click **Save**.
@@ -9678,17 +9902,100 @@ To configure a custom settings profile in Jamf Pro for the applications you want
 [Image: Select the applications to bypass]
 
 [Image: Enable the Process-based Application Bypass using MDM option]
+
+[Image: Enable the Process-based Application Bypass using MDM option]
+
+Zscaler Anti-Tampering requires system extension approval and full disk access for anti-tampering to function correctly. This step is required prior to enablement of anti-tampering in the assigned App Profile.
+
+You can do one of the following to create a Zscaler Anti-Tampering MDM profile to allow the Zscaler Anti-Tampering system extension and allow full disk access.
+
+- Manually Create a Configuration Profile in Jamf Pro
+- Import a Preconfigured .mobileconfig File into Jamf Pro
+
+1. Create a general profile. See image.
+  1. In Jamf Pro, go to **Computers** > **Configuration Profiles**.
+  2. Click **New**.
+  3. On the **Options** tab, click **General**.
+  4. Configure the following:
+    - **Name**: Enter `Zscaler Anti-Tampering`.
+    - **Description**: (Optional) Enter a brief explanation of the profile.
+  5. Click **Save**.
+2. Configure the system extension permissions.
+  1. On the **Options** tab, click **System Extensions**, then click **Configure**.
+  2. Configure allowed system extensions. On the **System Extensions** page, under **Allowed System Extensions and Teams IDs**, configure the following: See image.
+    - **Display Name**: (Optional) Enter a display name.
+    - **System Extension Types**: Select **Allowed system extensions** from the drop-down menu.
+    - **Team Identifier**: Enter `PCBCQZJ7S7`.
+    - **Allowed System Extensions**: Enter `com.zscaler.zep.at2`, then click **Save**.
+  3. Configure removable system extensions. Click **Add (+)** (located in the upper right-side corner of the pane) to add a second permission, then configure the following: See image.
+    - **Display Name**: (Optional) Enter a display name.
+    - **System Extension Types**: Select **Removable system extensions** from the drop-down menu.
+    - **Team Identifier**: Enter `PCBCQZJ7S7`.
+    - **Removable System Extensions**: Enter `com.zscaler.zep.at2`, then click **Save**.
+  4. Configure non-removable system extensions from the UI. Click **Add (+)** (located in the upper right-side corner of the pane) to add a third permission, then configure the following: See image.
+    - **Display Name**: (Optional) Enter a display name.
+    - **System Extension Types**: Select **Non-removable system extensions from UI** from the drop-down menu.
+    - **Team Identifier**: Enter `PCBCQZJ7S7`.
+    - **Non-removable system extensions from UI**: Enter `com.zscaler.zep.at2`, then click **Save**.
+  5. Click **Save**.
+3. Configure the privacy preferences for policy control. See image.
+  1. On the **Options** tab, click **Privacy Preferences Policy Control**, then click **Configure**.
+  2. Click **Add (+)** (located in the upper right-side corner of the pane) to add **App access** settings. Configure the following:
+    - **Identifier**: Enter `com.zscaler.zep.at2`.
+    - **Identifier Type**: Select **Bundle ID** from the drop-down menu.
+    - **Code Requirement**: Enter the following: `identifier "com.zscaler.zep.at2" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists / and certificate leaf[field.1.2.840.113635.100.6.1.13] / exists */ and certificate leaf[subject.OU] = PCBCQZJ7S7`
+    - **App or Service**: Select **SystemPolicyAllFiles** from the drop-down menu.
+    - **Access**: Select **Allow** from the drop-down menu.
+  3. Click **Save**.
+4. Configure managed login items. You can configure managed login items to prevent users from disabling Zscaler Anti-Tampering on their devices. To configure managed login items: See image.
+  1. Go to **Computers** > **Configuration Profiles**.
+  2. On the **Options** tab, click **Managed Login Items**.
+  3. On the **Managed Login Items**page, configure the following:
+    - **Rule Type**: Select **Team Identifier** from the drop-down menu.
+    - **Rule Value**: Enter `PCBCQZJ7S7`.
+    - **Rule Comment**: (Optional) Enter a brief description about the rule.
+  4. Click **Save**.
+5. On the **Scope** tab, set **Targets**, **Limitations**, and **Exclusions** to bind the configuration profile to particular devices and users.
+
+1. [Download the Zscaler_Anti_Tampering.mobileconfig file.](https://help.zscaler.com/downloads/zscaler-client-connector/downloading-deployment/deploying-zscaler-client-connector-jamf-pro-macos/Zscaler_Anti_Tampering.mobileconfig) You must remove any existing Zscaler Anti-Tampering MDM profiles before uploading a new profile.
+2. In Jamf Pro, go to **Computers** > **Configuration Profiles**, then click **Upload**. See image.
+3. In the **Upload OS X Configuration Profile** window, click **Choose File**, then upload the **Zscaler_Anti_Tampering.mobileconfig** file. See image.
+4. Click **Upload**.
+5. Click **Save**.
+6. Click on the newly imported configuration profile. Then on the **Scope** tab, set **Targets**, **Limitations**, and **Exclusions** to bind the configuration profile to particular devices and users.
+
+After you've created the create a Zscaler Anti-Tampering MDM profile, [create or modify an app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#macOS) with **Enable Anti-tampering** enabled.
+
+See image.
+
+[Image: New macOS configuration profile]
+
+[Image: Allowed system extensions]
+
+[Image: Removable system extensions]
+
+[Image: Non-removable system extensions from UI]
+
+[Image: Privacy preferences policy control]
+
+[Image: Managed login items]
+
+[Image: Configuration Profiles, Upload button highlighted]
+
+[Image: Upload OS X Configuration Profile]
+
+[Image: Enable Anti-Tampering in App Profiles]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-maas360-android","lastmod":"2026-07-08T21:06Z","nid":"1341041"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-maas360-android","lastmod":"2026-11-10T20:06Z","nid":"1341041"} -->
 ## Deploying Zscaler Client Connector with MaaS360 for Android
 
 - Source: https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-maas360-android
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Deploying Zscaler Client Connector with MaaS360 > Deploying Zscaler Client Connector with MaaS360 for Android
-- Last modified: 2026-07-08T21:06Z
+- Last modified: 2026-11-10T20:06Z
 - Summary: How to preconfigure and deploy the Android version of Zscaler Client Connector using IBM MaaS360 with Watson.
 
 This guide is for admins only. If you are an end user, contact your organization’s administrator for deployment-related details.
@@ -9765,7 +10072,8 @@ With this method, you cannot preconfigure Zscaler Client Connector with paramete
 
 To deploy Zscaler Client Connector to IBM MaaS360 with Watson as an APK file:
 
-1. In the Zscaler Admin Console, go to **Infrastructure** > **Common Resources** > **Deployment** > **Registered Devices**and download the Zscaler Client Connector APK file.
+1. From the navigation menu, go to**Infrastructure**>**Client Connector**>**App Store**.
+2. On the **Registered Devices** tab, download the Zscaler Client Connector APK file.
 
 Contact Zscaler Support to enable the APK file link.
 
@@ -9868,13 +10176,13 @@ Once Zscaler Client Connector is on users’ devices, they must launch the app a
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-microsoft-intune-android","lastmod":"2026-07-08T21:06Z","nid":"1357441"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-microsoft-intune-android","lastmod":"2026-11-10T20:06Z","nid":"1357441"} -->
 ## Deploying Zscaler Client Connector with Microsoft Intune for Android
 
 - Source: https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-microsoft-intune-android
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Deploying Zscaler Client Connector with Microsoft Intune > Deploying Zscaler Client Connector with Microsoft Intune for Android
-- Last modified: 2026-07-08T21:06Z
+- Last modified: 2026-11-10T20:06Z
 - Summary: How to preconfigure and deploy the Android version of Zscaler Client Connector with Microsoft Intune.
 
 This guide is for admins only. If you are an end user, contact your organization’s administrator for deployment-related details.
@@ -10055,7 +10363,8 @@ To deploy Zscaler Client Connector to Microsoft Intune for Android devices as an
 - Configure using an App Package File
 - Configure Always On VPN (Optional)
 
-1. In the Zscaler Admin Console, go to **Infrastructure** > **Common Resources** > **Deployment** > **Registered Devices**, and download the Zscaler Client Connector APK file.
+1. From the navigation menu, go to**Infrastructure**>**Client Connector**>**App Store**.
+2. On the **Registered Devices** tab, download the Zscaler Client Connector APK file.
 
 See image.
 
@@ -10154,13 +10463,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-microsoft-intune-ios","lastmod":"2026-06-30T18:13Z","nid":"1357451"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-microsoft-intune-ios","lastmod":"2026-11-11T20:06Z","nid":"1357451"} -->
 ## Deploying Zscaler Client Connector with Microsoft Intune for iOS
 
 - Source: https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-microsoft-intune-ios
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Deploying Zscaler Client Connector with Microsoft Intune > Deploying Zscaler Client Connector with Microsoft Intune for iOS
-- Last modified: 2026-06-30T18:13Z
+- Last modified: 2026-11-11T20:06Z
 - Summary: How to preconfigure and deploy the iOS version of Zscaler Client Connector with Microsoft Intune.
 
 This guide is for admins only. If you are an end user, contact your organization’s administrator for deployment-related details.
@@ -10253,7 +10562,7 @@ To learn more, see [Choosing the CA Certificate for SSL Inspection](https://help
 
 To download the certificate:
 
-1. In the Zscaler Admin Console, go to **Policies** > **Common Configuration** > **SSL/TLS Inspection** > **SSL/TLS Inspection Intermediate Certificate**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Internet Access**>**Resources**>**SSL Intermediate Certificate**.
 2. Click the **Edit** icon corresponding to the Zscaler Intermediate CA Certificate. The **View Zscaler Intermediate CA Certificate** window appears.
 3. In the **View Zscaler Intermediate CA Certificate** window, under the **Root Certificate** field, click **Download**. The root certificate is downloaded as a ZIP file.
 4. Navigate to the ZscalerRootCerts.zip file and unzip it.
@@ -10374,7 +10683,7 @@ See image.
 
 If you are installing Zscaler Client Connector with Strict Enforcement, you must complete additional configuration steps:
 
-1. In the Zscaler Admin Console, go to **Infrastructure > Connectors > Client > iOS**to configure the app profile policy you want to enforce during strict enforcement. To bypass destination IPs, add the IP addresses to the IP Exclusion List. To bypass web destinations, add the domain names to the custom PAC file associated with the policy (e.g., your IdP login page). Save the App Profile and reopen it to copy the Policy Token.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **iOS**to configure the app profile policy you want to enforce during strict enforcement. To bypass destination IPs, add the IP addresses to the IP Exclusion List. To bypass web destinations, add the domain names to the custom PAC file associated with the policy (e.g., your IdP login page). Save the App Profile and reopen it to copy the Policy Token.
 
 See image.
 
@@ -10476,13 +10785,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-microsoft-intune-macos","lastmod":"2026-10-02T14:16Z","nid":"1397411"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-microsoft-intune-macos","lastmod":"2026-12-11T06:06Z","nid":"1397411"} -->
 ## Deploying Zscaler Client Connector with Microsoft Intune for macOS
 
 - Source: https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-microsoft-intune-macos
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Deploying Zscaler Client Connector with Microsoft Intune > Deploying Zscaler Client Connector with Microsoft Intune for macOS
-- Last modified: 2026-10-02T14:16Z
+- Last modified: 2026-12-11T06:06Z
 - Summary: How to deploy the macOS version of Zscaler Client Connector with Microsoft Intune.
 
 With Microsoft Intune, you can deploy Zscaler Client Connector for your macOS devices. Before deploying Zscaler Client Connector from the Microsoft Intune admin center, download the .pkg file from the Zscaler Client Connector App Store first. The version used for the following steps is Microsoft Intune Service release version 2507.
@@ -10497,12 +10806,13 @@ With Microsoft Intune, you can deploy Zscaler Client Connector for your macOS de
 - Step 8: (Optional) Configure Full Disk Access for Endpoint DLP
 - Step 9: (Optional) Configure Managed Login Items
 - Step 10: (Optional) Configure Process-Based Application Bypasses
+- Step 11: (Optional) Configure System Extension Approval and Full Disk Access for Anti-Tampering
 
 To deploy Zscaler Client Connector using the Microsoft Intune admin center, you must obtain a .pkg file from the Zscaler Admin Console.
 
 To download the Zscaler Client Connector .pkg file:
 
-1. In the **Zscaler Admin Console**, go to **Infrastructure** > **Common Resources** > **Deployment** > **Platform Releases**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **App Store**.
 2. On the **New Releases**tab, select **macOS**.
 3. Download the .pkg file for the version to deploy. [Image: Download the .pkg file]
 
@@ -10560,7 +10870,7 @@ You can use a property list (PLIST) file to set values for various configuration
 6. Click **Next**.
 7. In the **Configuration settings** section:
   - **Preference domain name**: Enter `com.zscaler.installparams`.
-  - **Property list file**: Upload the following property list (PLIST) file. You can copy and paste the file in a Text Editor, edit [Zscaler configuration parameters](https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-macos) and their corresponding values per your organization's needs, and upload it.
+  - **Property list file**: Upload the following property list (PLIST) file. You can copy and paste the file in a Text Editor, edit the configuration parameters and their corresponding values per your organization's needs, and upload it. For more information on parameters, see [Supported Parameters for Zscaler Client Connector for macOS](https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-macos).
 
 ```
 <key>installation-parameters</key>
@@ -10616,7 +10926,7 @@ To configure a certificate configuration profile:
 
 To download the certificate:
 
-1. In the Zscaler Admin Console, go to **Policies**>**Common Configuration**>**SSL/TLS Inspection**>**SSL/TLS Inspection Intermediate Certificate**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Internet Access**>**Resources**>**SSL Intermediate Certificate**.
 2. Click the **Edit** icon corresponding to the Zscaler Intermediate CA Certificate. The **Edit Zscaler Intermediate CA Certificate** window appears.
 3. In the **Edit Zscaler Intermediate CA Certificate** window, under the **Root Certificate** field, click **Download**. The root certificate is downloaded as a ZIP file.
 4. Navigate to the ZscalerRootCerts.zip file, unzip it, and rename the file extension `.cer`.
@@ -10674,7 +10984,7 @@ To configure traffic interception, you must apply the following high-level steps
 - Create a Forwarding Profile and Enable Z-Tunnel 2.0
 - Create an App Profile
 
-Follow these steps to import a preconfigured mobileconfig file into Microsoft Intune:
+Follow these steps to import a preconfigured .mobileconfig file into Microsoft Intune:
 
 1. In the Microsoft Intune admin center, go to **Devices** > **Configuration**.
 2. Go to **Create** > **New Policy**.
@@ -10688,7 +10998,7 @@ Follow these steps to import a preconfigured mobileconfig file into Microsoft In
   - **Description**: (Optional) Enter a description.
 6. In **Configuration Settings**: See image.
   - **Deployment channel**: Select **Device channel**.
-  - **Configuration profile file**: [Download the mobileconfig file](https://help.zscaler.com/downloads/tech-pubs-drafts/client-connector-draft-articles/deploying-zscaler-client-connector-microsoft-intune-macos-draft-doc-62672/Zscaler-Sample-TRP.mobileconfig) and upload it. You can copy and paste the file in a Text Editor and edit the values per your organization's requirements.
+  - **Configuration profile file**: [Download the .mobileconfig file](https://help.zscaler.com/downloads/tech-pubs-drafts/client-connector-draft-articles/deploying-zscaler-client-connector-microsoft-intune-macos-draft-doc-62672/Zscaler-Sample-TRP.mobileconfig) and upload it. You can copy and paste the file in a Text Editor and edit the values per your organization's requirements.
 7. Click **Next**.
 8. In the **Assignments** tab, select the group assignments for which you want to deploy Zscaler Client Connector.
 9. Click **Next**.
@@ -10813,7 +11123,7 @@ See image.
 
 This configuration setting is supported with Route-based Traffic Interception on all supported releases of Zscaler Client Connector for macOS and with Transparent Proxy-based Traffic Interception on Zscaler Client Connector version 4.8 and later for macOS.
 
-You can use a mobileconfig file to configure a custom VPN profile for [Private Access VPN (for Legacy Apps)](https://help.zscaler.com/zpa/vpn-legacy-apps) in the Microsoft Intune admin center:
+You can use a .mobileconfig file to configure a custom VPN profile for [Private Access VPN (for Legacy Apps)](https://help.zscaler.com/zpa/vpn-legacy-apps) in the Microsoft Intune admin center:
 
 1. In the Microsoft Intune admin center, go to **Devices** > **Configuration**.
 2. Click **Create**.
@@ -10968,8 +11278,8 @@ Zscaler Client Connector supports configuring process-based application bypasses
 | Traffic Interception Type | Zscaler Client Connector Version | Configuration Type |
 | --- | --- | --- |
 | Transparent Proxy-based | 4.8 and later | Set up in the Zscaler Admin Console |
-| 4.7 and earlier | Preconfigured mobileconfig file |  |
-| Route-based | All supported versions | Preconfigured mobileconfig file |
+| 4.7 and earlier | Preconfigured .mobileconfig file |  |
+| Route-based | All supported versions | Preconfigured .mobileconfig file |
 
 To add process-based application bypasses for macOS, use one of the following options based on the type of traffic interception and version of Zscaler Client Connector you use:
 
@@ -10979,12 +11289,12 @@ To add process-based application bypasses for macOS, use one of the following op
 To configure applications to bypass in the Zscaler Admin Console:
 
 1. Define any applications and process that need to be bypassed. To learn more, see [Adding Process-Based Applications to Bypass Traffic](https://help.zscaler.com/zscaler-client-connector/adding-process-based-applications-bypass-traffic#macos).
-2. In the Zscaler Admin Console, go to **Infrastructure** > **Connectors** > **Client** > **macOS**.
+2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **macOS**.
 3. On the **App Profiles** tab, click the **Edit** icon on the app profile you created in step 5.
 4. Under **Traffic Steering** > **App and IP Bypass** > **Global Bypasses**, select the applications to bypass from the **Process-Based Application Bypass using AdminUI** drop-down menu. See image.
 5. Click **Save**.
 
-Application Bypass is deployed using the VPN payload in a configuration profile and because the VPN payloads are different for Route-based Traffic Interception and Transparent Proxy-based Traffic Interception, the mobileconfig files differ based on traffic interception type in use.
+Application Bypass is deployed using the VPN payload in a configuration profile and because the VPN payloads are different for Route-based Traffic Interception and Transparent Proxy-based Traffic Interception, the .mobileconfig files differ based on traffic interception type in use.
 
 You can use bundle identifiers for application identification. If your identifier has both a Team ID and a Bundle ID in it, enter them in the format <Team ID>.<Bundle ID>. For example: `<string>UBF8T346G9.com.microsoft.teams</string>`
 
@@ -10993,7 +11303,7 @@ Where:
 - `UBF8T346G9` is the Team ID
 - `com.microsoft.teams` is the Bundle ID
 
-To enter multiple processes or applications, you can add all the bundle identifiers using an array. As an example, to bypass all Zoom processes, modify the downloaded mobileconfig file's `BypassAppProcesses` key with the following:
+To enter multiple processes or applications, you can add all the bundle identifiers using an array. As an example, to bypass all Zoom processes, modify the downloaded .mobileconfig file's `BypassAppProcesses` key with the following:
 
 ```
 <key>BypassAppProcesses</key>
@@ -11034,7 +11344,7 @@ To configure a custom settings profile in the Jamf Pro Portal for the applicatio
 12. Click **Next**.
 13. In the **Review + create** section, review the summary, and click **Create**.
 
-1. In the Zscaler Admin Console, go to **Infrastructure** > **Connectors** > **Client** > **macOS**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **macOS**.
 2. On the **App Profiles** tab, click the **Edit** icon on the app profile you created in step 5.
 3. Under **Traffic Steering** > **App and IP Bypass** > **Global Bypasses**, enable the **Process-Based Application Bypass using MDM** option. See image.
 4. Click **Save**.
@@ -11050,6 +11360,54 @@ To configure a custom settings profile in the Jamf Pro Portal for the applicatio
 [Image: Select the applications to bypass]
 
 [Image: Enable the Process-based Application Bypass using MDM option]
+
+Zscaler Anti-Tampering requires system extension approval and full disk access for anti-tampering to function correctly. This step is required prior to enablement of anti-tampering in the assigned App Profile.
+
+To allow the Zscaler Anti-Tampering system extension and allow disk access, create a Zscaler Anti-Tampering MDM profile by doing the following:
+
+1. In the Microsoft Intune admin center, go to **Devices** > **Configuration**.
+2. Click **Create**, then click **New Policy**.
+3. In the **Create a profile** drawer, configure the following: See image.
+  - **Platform**: Select **macOS**.
+  - **Profile type**: Select **Settings catalog**.
+4. Click **Create**.
+5. On the **Create profile** page, on the **Basics** tab, enter the following: See image.
+  - **Name**: Enter `Zscaler Anti-Tampering`.
+  - **Description**: (Optional) Enter a brief explanation of the profile.
+6. Click **Next**.
+7. On the **Configuration settings** tab, click **Add settings**.
+8. In the **Settings picker** drawer, add the following settings: In the **Browse by category** section, expand **System Configuration**, then select **System Extensions**.; In the **Setting name** section, select the following: System Allowed System Extensions; Non Removable From UI System Extensions; Removable System ExtensionsSee image. In the **Browse by category** section, expand **Privacy**, then select **Privacy Preferences Policy Control**.; In the **Setting name** section, expand **Services**, then select **System Policy All Files**. See image. In the **Browse by category** section, expand **Login**, then select **Service Management - Managed Login Items**.; In the **Setting name** section, select **Rules**. See image.
+  - System Extensions
+  - Privacy Preferences Policy Control
+  - Managed Login Items
+9. Configure each of the settings you added in the previous step. Expand the **System Configuration** category.; Under **Allowed System Extensions**, click **Edit Instance**.; In the **Configure instance** drawer, add a system extension by configuring the following: **Allowed System Extensions**: Enter `com.zscaler.zep.at2`.; **Team Identifier**: Enter `PCBCQZJ7S7`.See image.; Click **Save**.; Under **Non Removable From UI System Extensions**, click **Edit Instance**.; In the **Configure instance** drawer, add a system extension by configuring the following: **System extension bundle identifiers**: Enter `PCBCQZJ7S7`.; **Non Removable From UI System Extensions**: Enter `com.zscaler.zep.at2`.See image.; Click **Save**.; Under **Removable System Extensions**, click **Edit Instance**.; In the **Configure instance** drawer, add a system extension by configuring the following: **Removable System Extensions**: Enter `com.zscaler.zep.at2`.; **Team Identifier**: Enter `PCBCQZJ7S7`.See image.; Click **Save**. Expand the **Privacy** category.; Under **System Policy All Files**, click **Edit Instance**.; In the **Configure instance** drawer, configure the following: **Allowed**: Enable this option to **True**.; **Authorization**: Enter **Allow**.; **Code Requirement**: Enter the following: `identifier "com.zscaler.zep.at2" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists / and certificate leaf[field.1.2.840.113635.100.6.1.13] / exists */ and certificate leaf[subject.OU] = PCBCQZJ7S7`; **Identifier**: Enter `com.zscaler.zep.at2`.; **Identifier Type**: Select **Bundle ID** from the drop-down menu.See image.; Click **Save**. Expand the **Login** category.; Under **Rules**, click **Edit Instance**.; In the **Configure instance** drawer, configure the following: **Comment**: Enter `Zscaler Anti-Tampering`.; **Rule Type**: Enter **Bundle Identifier**.; **Rule Value**: Enter **PCBCQZJ7S7**.See image.; Click **Save**.
+  - System Extensions
+  - Privacy Preferences Policy Control
+  - Managed Login Items
+10. Click **Next**.
+11. On the **Scope tags** tab, add tags for devices and users, then click **Next**.
+12. On the **Assignments** tab, select the group assignments to which you want to assign the app configuration policy, then click **Next**.
+13. On the **Review + create** tab, review all configured settings, then click **Create**.
+
+[Image: New macOS configuration profile]
+
+[Image: Profile basics]
+
+[Image: Settings picker for System Extensions]
+
+[Image: Settings picker for Privacy Preferences Policy Control]
+
+[Image: Settings picker for Managed Login Items]
+
+[Image: Configure instance for Allowed System Extensions]
+
+[Image: Configure instance for Non Removable From System UI Extensions]
+
+[Image: Configure instance for Removable System Extensions]
+
+[Image: Configure instance for Privacy Preferences Policy Control]
+
+[Image: Configure instance for Removable System Extensions]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -11182,13 +11540,13 @@ Users must open Zscaler Client Connector once for the configurations to be appli
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-workspace-one-uem-android","lastmod":"2026-07-08T21:06Z","nid":"1358846"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-workspace-one-uem-android","lastmod":"2026-11-12T20:06Z","nid":"1358846"} -->
 ## Deploying Zscaler Client Connector with Workspace ONE UEM for Android
 
 - Source: https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-workspace-one-uem-android
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Deploying Zscaler Client Connector with Workspace ONE UEM > Deploying Zscaler Client Connector with Workspace ONE UEM for Android
-- Last modified: 2026-07-08T21:06Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to configure and deploy Zscaler Client Connector for Android with Omnissa Workspace ONE UEM.
 
 This guide is for admins only. If you are an end user, contact your organization’s administrator for deployment-related details.
@@ -11237,7 +11595,7 @@ After Zscaler Client Connector is installed on users’ devices, they must launc
 
 To deploy Zscaler Client Connector to Workspace ONE UEM for Android devices as an APK file:
 
-1. In the Zscaler Admin Console, go to **Infrastructure** > **Common Resources** > **Deployment** > **Platform Releases**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **App Store**.
 2. Download the Zscaler Client Connector APK file from the **Registered Devices** > **Android**tab. Contact Zscaler Support to enable the APK file link. See image.
 3. On the Workspace ONE UEM portal, go to **Resources** > **Apps** > **Native Apps** > **Internal** and select **Application File**from the **Add** drop-down menu. See image.
 4. On the **Add Application** page: See image.
@@ -11453,13 +11811,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-workspace-one-uem-macos","lastmod":"2026-09-01T07:06Z","nid":"1541097"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-client-connector-workspace-one-uem-macos","lastmod":"2026-11-12T20:06Z","nid":"1541097"} -->
 ## Deploying Zscaler Client Connector with Workspace ONE UEM for macOS
 
 - Source: https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-workspace-one-uem-macos
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Deploying Zscaler Client Connector with Workspace ONE UEM > Deploying Zscaler Client Connector with Workspace ONE UEM for macOS
-- Last modified: 2026-09-01T07:06Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to deploy the macOS version of Zscaler Client Connector with Workspace ONE UEM.
 
 This guide is for admins only. If you are an end user, contact your organization’s administrator for deployment-related details.
@@ -11481,7 +11839,7 @@ To deploy Zscaler Client Connector using the Workspace ONE UEM Portal, you must 
 
 To download the Zscaler Client Connector .pkg file:
 
-1. In the **Zscaler Admin Console**, go to **Infrastructure** > **Common Resources** > **Deployment** > **Platform Releases**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **App Store**.
 2. On the **New Releases**tab, select **macOS**.
 3. Download the .pkg file for the version to deploy.
 
@@ -11516,7 +11874,7 @@ To configure a certificate configuration profile:
 
 To download the certificate:
 
-1. In the Zscaler Admin Console, go to **Policies**>**Common Configuration**>**SSL/TLS Inspection**>**SSL/TLS Inspection Intermediate Certificate.**
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Internet Access** > **Resources** > **SSL Intermediate Certificate**.
 2. Click the **Edit** icon corresponding to the Zscaler Intermediate CA Certificate. The **View Zscaler Intermediate CA Certificate** window appears.
 3. In the **View Zscaler Intermediate CA Certificate** window, under the **Root Certificate** field, click **Download**. The root certificate is downloaded as a ZIP file.
 4. Navigate to the ZscalerRootCerts.zip file, unzip it, and rename the file extension to .crt.
@@ -11694,7 +12052,7 @@ To configure a custom settings profile in the Workspace ONE UEM Portal for the a
 5. Select **Continue** and assign the profile to the Smart Group for deployment.
 6. Click **Save & Publish** to deploy.
 
-1. In the Zscaler Admin Console, go to **Infrastructure** > **Connectors** > **Client** > **macOS**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **macOS**.
 2. On the **App Profiles** tab, click the **Edit** icon on the app profile you created in step 5.
 3. Under **Traffic Steering** > **App and IP Bypass** > **Global Bypasses**, enable the **Process-Based Application Bypass using MDM** option. See image.
 4. Click **Save**.
@@ -11702,7 +12060,7 @@ To configure a custom settings profile in the Workspace ONE UEM Portal for the a
 To configure applications to bypass in the Zscaler Admin Console:
 
 1. Define any applications and process that need to be bypassed. To learn more, see [Adding Process-Based Applications to Bypass Traffic](https://help.zscaler.com/zscaler-client-connector/adding-process-based-applications-bypass-traffic#macos).
-2. In the Zscaler Admin Console, go to **Infrastructure** > **Connectors** > **Client** > **macOS**.
+2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **macOS**.
 3. On the **App Profiles** tab, click the **Edit** icon on the app profile you created in step 5.
 4. Under **Traffic Steering** > **App and IP Bypass** > **Global Bypasses**, select the applications to bypass from the **Process-Based Application Bypass using AdminUI** drop-down menu. See image.
 5. Click **Save**.
@@ -11740,13 +12098,13 @@ To configure applications to bypass in the Zscaler Admin Console:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-digital-experience-zdx-workspace-one-uem-ios","lastmod":"2025-07-31T13:21Z","nid":"1506256"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deploying-zscaler-digital-experience-zdx-workspace-one-uem-ios","lastmod":"2026-12-04T13:28Z","nid":"1506256"} -->
 ## Deploying ZDX With Workspace ONE UEM for iOS
 
 - Source: https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-digital-experience-zdx-workspace-one-uem-ios
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Deploying Zscaler Client Connector with Workspace ONE UEM > Deploying ZDX With Workspace ONE UEM for iOS
-- Last modified: 2025-07-31T13:21Z
+- Last modified: 2026-12-04T13:28Z
 - Summary: How to configure and deploy the iOS version of Digital Experience (ZDX) with Workspace ONE.
 
 This guide is for admins only. If you are an end user, contact your organization’s administrator for deployment-related details.
@@ -11891,14 +12249,16 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deprovisioning-zscaler-client-connector","lastmod":"2026-05-06T16:25Z","nid":"1397386"} -->
-## Deprovisioning Your Device from Zscaler Client Connector
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/deprovisioning-zscaler-client-connector-classic-ui","lastmod":"2026-10-21T21:06Z","nid":"1397386"} -->
+## Deprovisioning Your Device from Zscaler Client Connector in the Classic UI
 
-- Source: https://help.zscaler.com/zscaler-client-connector/deprovisioning-zscaler-client-connector
+- Source: https://help.zscaler.com/zscaler-client-connector/deprovisioning-zscaler-client-connector-classic-ui
 - Product: Client Connector
-- Path: Zscaler Client Connector Help > End User Guide > Deprovisioning Your Device from Zscaler Client Connector
-- Last modified: 2026-05-06T16:25Z
-- Summary: How to deprovision your device from Zscaler Client Connector
+- Path: Zscaler Client Connector Help > End User Guide for the Classic UI > Deprovisioning Your Device from Zscaler Client Connector in the Classic UI
+- Last modified: 2026-10-21T21:06Z
+- Summary: How to deprovision your device from Zscaler Client Connector in the Classic UI
+
+This article provides information about the Classic UI version of the app available with Zscaler Client Connector versions earlier than 5.0. To learn more about the Modern UI version of the app available with Zscaler Client Connector version 5.0, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
 
 After an admin [soft removes](https://help.zscaler.com/zscaler-client-connector/soft-removing-device-zscaler-client-connector-portal) your device from the Zscaler Admin Console, it can take an hour for the device to be completely removed. However, you can immediately remove the device from Zscaler Client Connector as an end user. When you remove a device, Zscaler Client Connector logs you out but does not uninstall the app from the device. To uninstall the app, see [Uninstalling Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/uninstalling-zscaler-client-connector).
 
@@ -11914,13 +12274,13 @@ You are logged out.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/device-states-enrolled-devices","lastmod":"2026-07-24T16:55Z","nid":"1342396"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/device-states-enrolled-devices","lastmod":"2026-10-26T11:29Z","nid":"1342396"} -->
 ## Device States for Enrolled Devices
 
 - Source: https://help.zscaler.com/zscaler-client-connector/device-states-enrolled-devices
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Monitoring Usage > Device States for Enrolled Devices
-- Last modified: 2026-07-24T16:55Z
+- Last modified: 2026-10-26T11:29Z
 - Summary: Information on the device states for enrolled devices.
 
 In [Enrolled Devices](https://help.zscaler.com/zscaler-client-connector/about-enrolled-devices), you can view a device’s state and the Zscaler Client Connector[profile](https://help.zscaler.com/zscaler-client-connector/about-zscaler-client-connector-profiles) applied to it. The following table lists the device states, a description of the device state, and if it applies to the device limit:
@@ -11958,23 +12318,23 @@ This issue was fixed in Zscaler Client Connector version 4.1.0.98 for Windows.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/dns-resolution-fails-through-zia-public-service-edge","lastmod":"2025-10-24T15:09Z","nid":"1532622"} -->
-## DNS Resolution Fails through the ZIA Public Service Edge
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/dns-resolution-fails-through-public-service-edge-for-internet-saas","lastmod":"2026-11-06T20:06Z","nid":"1532622"} -->
+## DNS Resolution Fails through the Public Service Edge for Internet & SaaS
 
-- Source: https://help.zscaler.com/zscaler-client-connector/dns-resolution-fails-through-zia-public-service-edge
+- Source: https://help.zscaler.com/zscaler-client-connector/dns-resolution-fails-through-public-service-edge-for-internet-saas
 - Product: Client Connector
-- Path: Zscaler Client Connector Help > Troubleshooting > DNS Resolution Fails through the ZIA Public Service Edge
-- Last modified: 2025-10-24T15:09Z
-- Summary: Android/Android on ChromeOS known issue where DNS resolution through the ZIA Public Service Edge would sometimes fail if DNS domains aren’t added to the Domain Inclusion field in App Profiles.
+- Path: Zscaler Client Connector Help > Troubleshooting > DNS Resolution Fails through the Public Service Edge for Internet & SaaS
+- Last modified: 2026-11-06T20:06Z
+- Summary: Android/Android on ChromeOS known issue where DNS resolution through the Public Service Edge for Internet & SaaS would sometimes fail if DNS domains aren’t added to the Domain Inclusion field in App Profiles.
 
-Zscaler Client Connector version 4.0 for Android has a known issue where DNS resolution through the ZIA Public Service Edge would sometimes fail if DNS domains aren’t added to the Domain Inclusion field in [App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles).
+Zscaler Client Connector version 4.0 for Android has a known issue where DNS resolution through the Public Service Edge for Internet & SaaS would sometimes fail if DNS domains aren’t added to the Domain Inclusion field in [App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles).
 
 As a workaround, you can specify a wildcard (*) in the Domain Inclusion field in [App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles):
 
-1. In the Zscaler Client Connector Portal, go to **App Profiles** and select **Android**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **Android**.
 2. Click **Add Android Policy**. The **Add Android Policy** window appears.
 3. In the **Traffic Steering** section, click the **DNS**tab.
-4. In the **Domain Inclusion** field, enter a wildcard (*) to have Zscaler Client Connector tunnel all DNS domains through Zscaler Internet Access (ZIA).
+4. In the **Domain Inclusion** field, enter a wildcard (*) to have Zscaler Client Connector tunnel all DNS domains through Internet & SaaS.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -11993,16 +12353,16 @@ In Zscaler Client Connector for Android on ChromeOS version 1.12, users switchin
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/domain-validation-zscaler-client-connector-private-access-applications","lastmod":"2026-04-16T16:12Z","nid":"1344601"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/domain-validation-zscaler-client-connector-private-access-applications","lastmod":"2026-11-06T08:22Z","nid":"1344601"} -->
 ## Domain Validation in Zscaler Client Connector for Private Access Applications
 
 - Source: https://help.zscaler.com/zscaler-client-connector/domain-validation-zscaler-client-connector-private-access-applications
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Interoperability > Domain Validation in Zscaler Client Connector for Private Access Applications
-- Last modified: 2026-04-16T16:12Z
+- Last modified: 2026-11-06T08:22Z
 - Summary: Information on how the Zscaler Client Connector resolves invalid domains as NXDOMAINs (non-existent domains).
 
-This functionality is only available to users running Zscaler Client Connector version 1.5.1 or later.
+Enable Domain Validation so Zscaler Client Connector verifies with the Private Access service that a matched FQDN is an actual published Private Access application before steering traffic through Private Access. This helps prevent false-positive matches and misrouting, especially in environments with wildcard or overlapping domain patterns.
 
 In the Zscaler Admin Console when [configuring DNS search domains](https://help.zscaler.com/zpa/about-applications/dnsDomains), you can specify that Zscaler Client Connector can resolve invalid domains as NXDOMAINs (non-existent domains). When a DNS request reaches Zscaler Client Connector, the app checks if the domain matches against any of the Private Access DNS search domains marked as Domain Validation in Zscaler Client Connector.
 
@@ -12011,9 +12371,11 @@ The match can be a full match or a subdomain match. For example, if the search d
 - The match succeeds for internal.corp.zscaler.com
 - The match fails for my-corp.zscaler.com and it.my-corp.zscaler.com
 
+Wildcard entries are not supported in the DNS Search Domains list. Enter the domain name without a wildcard (e.g., corp.zscaler.com).
+
 If the domain matches one within the Private Access DNS search domain list, Zscaler Client Connector performs additional checks to determine if it needs to respond with NXDOMAIN. If the domain doesn’t match any DNS search domains, Zscaler Client Connector doesn’t respond to the DNS request, and continues DNS processing with Internet & SaaS or passes the request to the local client configured DNS server for resolution.
 
-For a matched domain, Zscaler Client Connector checks for its validity via the Private Access service. If the Private Access service verifies the domain is a valid internal domain, Zscaler Client Connector sends a synthetic IP in response to the DNS request or replies with NXDOMAIN.
+For a matched domain, Zscaler Client Connector checks its validity with the Private Access service through the control channel. If the Private Access service verifies the domain is a valid internal domain, Zscaler Client Connector sends a synthetic IP in response to the DNS request or replies with NXDOMAIN.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -12343,13 +12705,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/editing-api-key","lastmod":"2026-10-02T21:06Z","nid":"1395526"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/editing-api-key","lastmod":"2026-12-15T20:06Z","nid":"1395526"} -->
 ## Editing an API Key
 
 - Source: https://help.zscaler.com/zscaler-client-connector/editing-api-key
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Administration > API Key Management > Editing an API Key
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-15T20:06Z
 - Summary: How to edit an API key within the Zscaler Admin Console.
 
 Occasionally, you might need to edit an API key in the Zscaler Admin Console.
@@ -12360,55 +12722,30 @@ To edit an API key:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Administration** > **API** > **Client Connector API**.
 2. In the table, locate the key you want to modify and click the **Edit** icon.
-3. In the **Edit API Key** window, modify fields as necessary. To learn more about each field, see [Adding an API Key](https://help.zscaler.com/zscaler-client-connector/adding-api-key).
-
-[Image: Edit an API Key]
-
-1. Click **Save**.
+3. In the **Edit <API Key name>** drawer, modify fields as necessary. To learn more about each field, see [Adding an API Key](https://help.zscaler.com/zscaler-client-connector/adding-api-key). [Image: Edit an API Key]
+4. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-auto-system-info-and-log-fetch","lastmod":"2026-10-01T00:31Z","nid":"1529193"} -->
-## Enabling Auto System Info and Log Fetch
-
-- Source: https://help.zscaler.com/zscaler-client-connector/enabling-auto-system-info-and-log-fetch
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > User Privacy > Enabling Auto System Info and Log Fetch
-- Last modified: 2026-10-01T00:31Z
-- Summary: How to enable automatic retrieval and analyzing of Zscaler Client Connector log bundles
-
-This feature allows Zscaler to retrieve and analyze Zscaler Client Connector log bundles to expedite resolution of customer-reported issues and to proactively resolve internal issues. Zscaler recommends enabling this feature. When enabled, Zscaler Client Connector collects the information and holds it in secure cloud storage where only Zscaler Support can access it. This feature is disabled by default.
-
-The information collected includes personally identifiable information (PII). To learn more about how Zscaler handles PII, see the [Zscaler Privacy FAQ](https://www.zscaler.com/privacy/faq).
-
-To enable this feature:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > User Privacy**.
-2. Select **Enable Auto System Info and Log Fetch**. [Image: Enable Auto System Info and Log Fetch option]
-3. Click **Save**.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-browser-based-authentication","lastmod":"2026-09-30T21:06Z","nid":"1382586"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-browser-based-authentication","lastmod":"2026-12-16T16:25Z","nid":"1382586"} -->
 ## Enabling Browser-Based Authentication
 
 - Source: https://help.zscaler.com/zscaler-client-connector/enabling-browser-based-authentication
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Platform and Authentication Management > Enabling Browser-Based Authentication
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-12-16T16:25Z
 - Summary: Information about authentication settings and where to enable them in the Zscaler Admin Console.
 
 If your organization uses advanced multi-factor authentication (MFA) for SAML, your users can authenticate using their browser instead of authenticating in Zscaler Client Connector. Zscaler Client Connector still manages traffic for Internet & SaaS and provides access to applications through Private Access.
 
 Zscaler must enable this feature.
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > ***OS***.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > <**OS>**.
 2. On the **Platform Settings** tab, click **Edit**.
-3. In the **Edit Platform Settings** window, configure platform settings based on the OS:
-  - **Windows, Linux, iOS, and Android**: Select **Browser-Based Authentication**. [Image: Enable Browser Based Authentication]
-  - **macOS**: In the **Authentication Browser Type** drop-down menu, select one of the following options: [Image: Enable Browser-Based Authentication macOS]
+3. In the **Edit Platform Settings** drawer, configure platform settings based on the OS:
+  - **Windows, Linux, iOS, and Android**: Select **Browser-Based Authentication**. [Image: Enable Browser-Based Authentication]
+  - **macOS**: In the **Edit Platform Settings** drawer, configure: [Image: Enable Browser-Based Authentication macOS]
     - **Default**: Authenticate with the default system-embedded browser that Zscaler Client Connector uses.
     - **Browser Based Authentication**: Authenticate with a web browser. When selected, the **Use Default Browser** field appears. If enabled, Zscaler Client Connector uses the default web browser, and if disabled, Zscaler Client Connector uses Safari. Use this option when authenticating with a client certificate and a FIDO2 compliant key.
     - **WebAuthn Popup Browser**: Authenticate with a restricted pop-up browser. When selected, the **Use Default Browser** field appears and is automatically enabled, so Zscaler Client Connector uses the default web browser. Use this option when authenticating with client certificates and FIDO2 compliant keys. Applies to Zscaler Client Connector version 4.7 and later for macOS and applies to Authentication Service only.
@@ -12417,18 +12754,53 @@ Zscaler must enable this feature.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-device-groups","lastmod":"2026-09-30T21:02Z","nid":"1531080"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-deception-device-groups","lastmod":"2026-11-12T20:06Z","nid":"1411261"} -->
+## Enabling Deception for Device Groups
+
+- Source: https://help.zscaler.com/zscaler-client-connector/enabling-deception-device-groups
+- Product: Client Connector
+- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling Deception for Device Groups
+- Last modified: 2026-11-12T20:06Z
+- Summary: Information on how to enable Deception for device groups.
+
+You can use Zscaler Service Entitlement to enroll Device Groups Deception. Configuring Deception for device groups allows you to assign entitlements and policy settings based on ownership through device posture profiles. For example, one user can have two devices, one personal and one employer-provided. The personal device can be enrolled in Deception and the employer-provided device can be enrolled in Deception and Private Access.
+
+To enable Deception for device groups, you must install Zscaler Client Connector for Windows 3.9 or later.
+
+## Enabling Deception for Device Groups
+
+To enable Deception for device groups:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement**> **Deception**.
+2. Click **Edit**.
+3. To enable Deception for device groups, ensure that **Zscaler Deception Enabled by Default**is disabled. If this setting is enabled, Deception is available for all users and you cannot assign Deception to a device group.
+4. Select a group of users from the drop-down menu, then click outside of the menu. By default, no groups are selected, which indicates that no groups have access to Deception and allows users to keep their current settings.
+
+Groups are defined in the Zscaler Admin Console. For more information, see [About Device Groups](https://help.zscaler.com/zscaler-client-connector/about-device-groups).
+
+1. Select **Logout Zscaler Client Connector when Zscaler Deception Entitlement is Enabled**to automatically log users out of Zscaler Client Connector when Deception is enabled for a device group. Users can then log in again to enable the Deception service. This applies to customers using Private Access only. When not enabled, Zscaler Client Connector runs without the Deception service until the next Zscaler Client Connector login.
+
+[Image: Enable ZDX for Device Groups]
+
+1. Click **Save**.
+
+Your users' devices are updated the next time they connect. If users are already connected, devices automatically update in 60 minutes. Users can manually update their devices in Zscaler Client Connector. On the **More**page, click **Update Policy**. After manually refreshing the device, they must reauthenticate on the **Private Access** page.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-device-groups","lastmod":"2026-11-12T20:06Z","nid":"1531080"} -->
 ## Enabling Device Groups
 
 - Source: https://help.zscaler.com/zscaler-client-connector/enabling-device-groups
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling Device Groups
-- Last modified: 2026-09-30T21:02Z
-- Summary: Enable Device Groups and the assignment of service entitlements based on device posture
+- Last modified: 2026-11-12T20:06Z
+- Summary: Information on enabling device groups and assigning service entitlements based on device posture.
 
 This option applies to Zscaler Client Connector version 3.7 and later for Android and Zscaler Client Connector version 4.4 and later for iOS.
 
-The Use Device Groups in Service Entitlement feature allows Zscaler service to be enabled selectively only on managed devices that meet specific posture configurations during enrollment, ensuring enforcement of policies solely on company-controlled devices. Applies to Zscaler Internet Access (ZIA), Zscaler Private Access (ZPA), and Digital Experience (ZDX). Zscaler Client Connector evaluates device posture during enrollment and keep-alive intervals, dynamically enabling or disabling services based on user groups and device group configurations set in the Zscaler Client Connector Portal.
+The Use Device Groups in Service Entitlement feature allows Zscaler service to be enabled selectively only on managed devices that meet specific posture configurations during enrollment, ensuring enforcement of policies solely on company-controlled devices. Applies to Internet & SaaS, Private Access, and Digital Experience. Zscaler Client Connector evaluates device posture during enrollment and keep-alive intervals, dynamically enabling or disabling services based on user groups and device group configurations set in the Zscaler Admin Console.
 
 - Android
 - iOS
@@ -12436,38 +12808,138 @@ The Use Device Groups in Service Entitlement feature allows Zscaler service to b
 To enable **Use Device Groups in Service Entitlement**for Android:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**> **Client Connector**> **Android**.
-2. Click the **Platform Settings** tab.
-3. Enable **Use Device Groups in Service Entitlement**.
+2. On the **Platform Settings** tab, enable **Use Device Groups in Service Entitlement**.
 
 [Image: Platform Settings Use Device Groups in Service Entitlement]
 
 To enable **Use Device Groups in Service Entitlement**for iOS:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**> **Client Connector**> **iOS**.
-2. Click the **Platform Settings** tab.
-3. Enable **Use Device Groups in Service Entitlement**.
-4. Click **Save**.
-5. Follow the applicable directions for enabling Zscaler Service Entitlements based on Device Groups. To learn more, see [About Zscaler Service Entitlement](https://help.zscaler.com/zscaler-client-connector/about-zscaler-service-entitlement).
+2. On the **Platform Settings** tab, enable **Use Device Groups in Service Entitlement**.
+3. Click **Save**.
+4. Follow the applicable directions for enabling Zscaler Service Entitlements based on Device Groups. To learn more, see [About Zscaler Service Entitlement](https://help.zscaler.com/zscaler-client-connector/about-zscaler-service-entitlement).
 
 [Image: ios platform settings]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains","lastmod":"2026-09-30T21:06Z","nid":"1514376"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-digital-experience-all-users","lastmod":"2026-11-24T13:59Z","nid":"1497836"} -->
+## Enabling Digital Experience for All Users
+
+- Source: https://help.zscaler.com/zscaler-client-connector/enabling-digital-experience-all-users
+- Product: Client Connector
+- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling Digital Experience for All Users
+- Last modified: 2026-11-24T13:59Z
+- Summary: Information on the Zscaler Service Entitlement feature and how to enable Digital Experience (ZDX) for all users.
+
+You can use Zscaler Service Entitlement to enable Digital Experience (ZDX) for all users. To learn more, see [Creating Device Groups](https://help.zscaler.com/zscaler-client-connector/create-device-groups).
+
+## Enabling Digital Experience for All Users
+
+To enable ZDX for all users:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement**> **Digital Experience**.
+2. Click **Edit**.
+3. Select **ZDX Enabled by Default**. If this setting is disabled and posture-based service feature is enabled, you can enable [Digital Experience Device Groups](https://help.zscaler.com/zscaler-client-connector/enabling-zdx-device-groups).
+4. Click **Save**.
+
+This updates your users' devices the next time they connect. If they are already connected, the devices automatically update in 60 minutes. To manually update their devices, users can go into Zscaler Client Connector and click **Update Policy** from the **More** window. After manually refreshing, they must reauthenticate on the **Digital Experience** window.
+
+If you're deploying both ZDX and Private Access App Connector, Zscaler recommends an App Connector to have the following:
+
+- 8 GB RAM
+- 4 CPU cores
+
+To learn more, see [App Connector Deployment Prerequisites](https://help.zscaler.com/zpa/connector-deployment-prerequisites).
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-digital-experience-device-groups","lastmod":"2026-11-12T20:06Z","nid":"1411311"} -->
+## Enabling Digital Experience for Device Groups
+
+- Source: https://help.zscaler.com/zscaler-client-connector/enabling-digital-experience-device-groups
+- Product: Client Connector
+- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling Digital Experience for Device Groups
+- Last modified: 2026-11-12T20:06Z
+- Summary: Information on enabling Digital Experience for device groups.
+
+You can use Zscaler Service Entitlement to enroll Device Groups in Digital Experience. Configuring Digital Experience for device groups allows you to assign entitlements and policy settings based on ownership through device posture profiles. For example, one user can have two devices, one personal and one employer-provided. The personal device can be enrolled in Digital Experience, and the employer-provided device can be enrolled in Digital Experience and Private Access.
+
+To enable Digital Experience for device groups, you must deploy Zscaler Client Connector 3.9 or later.
+
+## Enabling Digital Experience for Device Groups
+
+To enable Digital Experience for device groups:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement** > **Digital Experience**.
+2. Click **Edit**.
+3. To enable Digital Experience for device groups, ensure that **ZDX Enabled by Default** is disabled. If this setting is enabled, Digital Experience is available for all users and you cannot assign Digital Experience to a device group.
+4. To configure user groups, see [Enabling Digital Experience for a Group of Users](https://help.zscaler.com/zscaler-client-connector/selective-entitlement-enabling-digital-experience-group-users).
+
+Groups are defined in the Device Groups section in the Zscaler Admin Console. For more information, see [About Device Groups](https://help.zscaler.com/zscaler-client-connector/about-device-groups).
+
+1. Select **Logout Zscaler Client Connector when ZDX Entitlement is Enabled**to automatically log users out of Zscaler Client Connector when Digital Experience is enabled for a device group. Users can then log in again to enable the Digital Experience service. This applies to customers using Private Access only or Private Access and Deception. When disabled, Zscaler Client Connector runs without the Digital Experience service until the next Zscaler Client Connector login.
+
+[Image: Enable Digital Experience for Device Groups]
+
+1. Click **Save**.
+
+Your users' devices are updated the next time they connect. If users are already connected, devices automatically update in 60 minutes. Users can manually update their devices in Zscaler Client Connector. On the **More**page, click **Update Policy**. After manually refreshing the device, they must reauthenticate on the **Private Access** page.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-internet-saas-device-groups","lastmod":"2026-11-12T20:06Z","nid":"1411316"} -->
+## Enabling Internet & SaaS for Device Groups
+
+- Source: https://help.zscaler.com/zscaler-client-connector/enabling-internet-saas-device-groups
+- Product: Client Connector
+- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling Internet & SaaS for Device Groups
+- Last modified: 2026-11-12T20:06Z
+- Summary: Information on enabling Internet & SaaS for device groups.
+
+You can use Zscaler Service Entitlement to enroll Device Groups in Internet & SaaS. Configuring Internet & SaaS using device groups allows you to assign entitlements and policy settings based on ownership through device posture profiles. For example, one user can have two devices, one personal and one employer-provided. The personal device can be enrolled in Internet & SaaS, and the employer-provided device can be enrolled in Internet & SaaS and Private Access.
+
+To enable Internet & SaaS for device groups, you must deploy Zscaler Client Connector 3.9 or later. Contact Zscaler Support to enable this feature.
+
+## Enabling Internet & SaaS for Device Groups
+
+To enable Internet & SaaS for device groups:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement** >**Internet Access**.
+2. Click **Edit**.
+3. To enable Internet & SaaS for device groups, ensure that **ZIA Enabled by Default**is disabled. If this setting is enabled, Internet & SaaS is available for all users and you cannot assign Internet & SaaS to a device group.
+4. To configure user groups, see [Enabling Digital Experience for a Group of Users](https://help.zscaler.com/zscaler-client-connector/selective-entitlement-enabling-digital-experience-group-users).
+
+Groups are defined in the Device Groups section in Zscaler Admin Console. For more information, see [About Device Groups](https://help.zscaler.com/zscaler-client-connector/about-device-groups).
+
+1. Select **Logout Zscaler Client Connector when ZIA Entitlement is Enabled**to automatically log users out of Zscaler Client Connector when Internet & SaaS is enabled for a device group. Users can then log in again to enable the Internet & SaaS service. This applies to customers using Private Access only or Private Access and Deception. When disabled, Zscaler Client Connector runs without the Internet & SaaS service until the next Zscaler Client Connector login.
+
+[Image: Enable Internet & SaaS for Device Groups]
+
+1. Click **Save**.
+
+Your users' devices are updated the next time they connect. If they're already connected, devices automatically update in 60 minutes. Users can manually update their devices in Zscaler Client Connector. On the **More**page, click **Update Policy**. After manually refreshing the device, they must reauthenticate on the **Private Access** page.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains","lastmod":"2026-12-16T17:01Z","nid":"1514376"} -->
 ## Enabling IPv6 Resolution for Zscaler Domains
 
 - Source: https://help.zscaler.com/zscaler-client-connector/enabling-ipv6-resolution-zscaler-domains
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Platform and Authentication Management > Enabling IPv6 Resolution for Zscaler Domains
-- Last modified: 2026-09-30T21:06Z
-- Summary: How to enable IPv6 resolution
+- Last modified: 2026-12-16T17:01Z
+- Summary: How to enable IPv6 resolution.
 
 You can use Zscaler Client Connector to connect to IPv6 Zscaler servers from an IPv6-only device.
 
 To learn more, see [Configuring IPv6](https://help.zscaler.com/zpa/configuring-ipv6) and [Understanding IPv6 Support](https://help.zscaler.com/zia/understanding-ipv6-support).
 
-This feature is available only for Zscaler Client Connector version 4.8 and later for Windows, Zscaler Client Connector version 4.7 and later for macOS, and Zscaler Client Connector version 4.1 and later for Android. Contact Zscaler Support to enable this feature.
+This feature is available only for Zscaler Client Connector version 4.8 and later for Windows, Zscaler Client Connector version 4.7 and later for macOS, Zscaler Client Connector version 5.0 and later for iOS, and Zscaler Client Connector version 4.1 and later for Android. Contact Zscaler Support to enable this feature.
 
 ## Prerequisites
 
@@ -12486,11 +12958,11 @@ When these prerequisites are complete, contact Zscaler Support to request IPv6 s
 To enable IPv6 support:
 
 1. Enable IPv6 resolution for Zscaler domains:
-  1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > ***OS***.
+  1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **<OS>**.
   2. On the **Platform Settings** tab, click **Edit**.
-  3. In the **Edit Platform Settings** window, under **General Settings**, select **Enable IPv6 Resolution for Zscaler Domains**. [Image: Enable IPv6 Resolution for Zscaler Domains]
+  3. In the **Edit Platform Settings** drawer, under **General Settings**, select **Enable IPv6 Resolution for Zscaler Domains**. [Image: Enable IPv6 Resolution for Zscaler Domains]
   4. Click **Save**.
-2. Configure a [forwarding profile](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector) with these settings:
+2. Configure a [forwarding profile](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector) with the following settings:
   1. Select a **Tunnel Driver Type** of **Packet Filter-Based**.
   2. If you use Internet & SaaS, disable**Drop IPv6 in Dual Stack Network** and **Drop IPv6 in IPv6 Only Network**.
   3. If you use Internet & SaaS, enable **Drop IPv6 Include Traffic When Not Supported**.
@@ -12499,13 +12971,13 @@ To enable IPv6 support:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-packet-capture-zscaler-client-connector","lastmod":"2026-10-01T00:13Z","nid":"1334736"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-packet-capture-zscaler-client-connector","lastmod":"2026-10-21T09:55Z","nid":"1334736"} -->
 ## Enabling Packet Capture for Zscaler Client Connector
 
 - Source: https://help.zscaler.com/zscaler-client-connector/enabling-packet-capture-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > User Privacy > Enabling Packet Capture for Zscaler Client Connector
-- Last modified: 2026-10-01T00:13Z
+- Last modified: 2026-10-21T09:55Z
 - Summary: How to enable the packet capture feature and allow users to capture traffic specific to Zscaler Client Connector.
 
 The packet capture feature allows users to capture traffic specific to the Zscaler Client Connector app. When enabled, users can run a packet capture to generate packet capture files that are stored with Zscaler Client Connector logs.
@@ -12514,7 +12986,7 @@ The packet capture feature captures packets at the adapter level and captures al
 
 If you use Zscaler Client Connector for Windows with the [Packet Filter-Based driver](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector#windows-driver-selection), the feature also captures packets that pass through the filter driver. With the Packet Filter-Based driver, the Zscaler service handles traffic on the system at a low level while traditional packet capture tools (e.g., Wireshark) might not see all traffic for troubleshooting purposes.
 
-Enabling packet capture automatically installs Npcap if it is not already installed.
+Enabling packet capture automatically installs Npcap if it is not already installed. If you use Zscaler Client Connector version 5.0 and later for Windows, you can select whether to use Packet Monitor (Pktmon) or Npcap by [enabling local packet capture on the app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#notification).
 
 ## Enabling the Start Packet Capture Option
 
@@ -12593,46 +13065,75 @@ However, these files are not exported to the archive that is generated when usin
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-private-access-partner-logins","lastmod":"2026-10-01T21:06Z","nid":"1417541"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-private-access-device-groups","lastmod":"2026-11-12T20:06Z","nid":"1409571"} -->
+## Enabling Private Access for Device Groups
+
+- Source: https://help.zscaler.com/zscaler-client-connector/enabling-private-access-device-groups
+- Product: Client Connector
+- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling Private Access for Device Groups
+- Last modified: 2026-11-12T20:06Z
+- Summary: Information on enabling Private Access for device groups.
+
+You can use Zscaler Service Entitlement to enroll device groups in Private Access. Configuring Private Access using device groups allows you to assign entitlements and policy settings based on ownership through device posture profiles. For example, one user can have two devices, one personal and one employer-provided. The personal device can be enrolled in Private Access, and the employer-provided device can be enrolled in Private Access and Internet & SaaS.
+
+When using device groups, the user must belong to both the device group and user group to avoid disconnecting Private Access services.
+
+To enable Private Access for device groups:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement** > **Private Access**.
+2. Click **Edit**.
+3. To enable Private Access for device groups, ensure that **ZPA Enabled by Default for User Tunnel**is disabled. If this setting is enabled, Private Access is available for all users and you cannot assign Private Access to a group.
+4. Enable **Device Groups**, then select one or more groups from the drop-down menu.
+
+Groups are defined in the Device Groups section in the Zscaler Client Connector Portal under Administration. For more information, see [About Device Groups](https://help.zscaler.com/zscaler-client-connector/about-device-groups-0).
+
+[Image: Enable Private Access for Device Groups]
+
+1. Click **Save**.
+
+Your users' devices are updated the next time they connect. If they're already connected, devices automatically update in 60 minutes. Users can manually update their devices in Zscaler Client Connector by clicking **Update Policy**in the **More**window. After manually refreshing the device, they must reauthenticate on the Private Access page.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-private-access-partner-logins","lastmod":"2026-12-18T16:55Z","nid":"1417541"} -->
 ## Enabling Private Access Partner Logins
 
 - Source: https://help.zscaler.com/zscaler-client-connector/enabling-private-access-partner-logins
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Platform and Authentication Management > Private Access Partner Login > Enabling Private Access Partner Logins
-- Last modified: 2026-10-01T21:06Z
+- Last modified: 2026-12-18T16:55Z
 - Summary: Information on how to manage multi-tenant logins for Private Access.
 
 A partner is a separate entity or company that owns a Private Access tenant. You can give partner organizations access to your organization's tenant. You can also allow your users to access a partner organization's tenant. A partner organization must have these same settings configured for their own tenant as well to ensure users from your organization and their organization can access each other's tenants.
 
 To enable partner logins for Private Access:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **B2B Exchange**> **Partner Login**.
-2. In **Allow Partner Login to This Tenant**:
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector**> **Partner Login**.
+2. Click **Edit**.
+3. In **Allow Partner Login to This Tenant**:
   1. **No Access**: Select this option to disallow access to your tenant to any partner organizations.
-  2. **Specific Tenants**: Select this option to allow access to your tenant by specific tenants: The **Specific Tenants** option applies only to Zscaler Client Connector 4.7 and later for Windows.
+  2. **Specific Tenants**: Select this option to allow access to your tenant by specific tenants: The **Specific Tenants** option applies only to Zscaler Client Connector 4.7 and later for Windows and Zscaler Client Connector version 5.0 and later for macOS.
     1. **Allow Following Primary Tenants to Connect to this Tenant**: Click **Add**, then complete the following:
       1. **Primary Tenant Domain**: Enter a fully qualified domain name (FQDN) for the partner tenant.
       2. **Cloud Name**: Optionally, add a cloudname. If no cloudname is entered, a user on the partner domain on any cloudname can access your tenant.
-    2. **Restrict Old Zscaler Client Connector Versions to Select to this Tenant**: Enable to allow only partner tenant devices using Zscaler Client Connector version 4.7 and later for Windows to log in to this tenant. If you enable this option, any existing partner tenants using Zscaler Client Connector for macOS or version 4.6 and earlier for Windows are unenrolled.
+    2. **Restrict Old Zscaler Client Connector Versions to Connect to this Tenant**: Enable to allow only partner tenant devices using Zscaler Client Connector version 4.7 and later for Windows and Zscaler Client Connector version 5.0 and later for macOS to log in to this tenant. If you enable this option, any existing partner tenants using Zscaler Client Connector for macOS or version 4.6 and earlier for Windows are unenrolled.
   3. **All Tenants**: Select this option to give access to your tenant to all partner organizations.
-3. Enable **Allow Users of This Tenant to Log in to Other Tenants** to let your users access a partner's tenant. By default, this setting is disabled. If you use Zscaler Client Connector version 4.6 and later for Windows, you can configure access to a partner’s tenant on the [app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles). Partner login settings that are enabled on the app profile override these settings.
-
-See image.
-
-1. Click **Save**.
+4. Enable **Allow Users of This Tenant to Log in to Other Tenants** to let your users access a partner's tenant. By default, this setting is disabled. If you use Zscaler Client Connector version 4.6 and later for Windows or Zscaler Client Connector version 5.0 and later for macOS, you can configure access to a partner's tenant on the [app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles). Partner login settings that are enabled on the app profile override these settings. See image.
+5. Click **Save**.
 
 [Image: Enable partner login options, Specific Tenants selected]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-resizing-zscaler-client-connector-authentication-window","lastmod":"2026-09-30T21:06Z","nid":"1514226"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-resizing-zscaler-client-connector-authentication-window","lastmod":"2026-12-16T16:46Z","nid":"1514226"} -->
 ## Enabling Resizing of the Zscaler Client Connector Authentication Window
 
 - Source: https://help.zscaler.com/zscaler-client-connector/enabling-resizing-zscaler-client-connector-authentication-window
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Platform and Authentication Management > Enabling Resizing of the Zscaler Client Connector Authentication Window
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-12-16T16:46Z
 - Summary: How to enable resizing of the Zscaler Client Connector authentication window
 
 You can configure Zscaler Client Connector to automatically resize when users are authenticating. This feature helps ensure users can see all the available options if you have configured a number of multi-factor authentication options. If you enable this feature, the app resizes the page as necessary to display all the options and then returns to its original dimensions after authentication.
@@ -12643,79 +13144,19 @@ To enable resizing of the authentication window:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Windows**.
 2. On the **Platform Settings** tab, click **Edit**.
-3. In the **Edit Platform Settings** window, under **Authentication Settings**, enable**Zscaler Client Connector Window Resizing**.
+3. In the **Edit Platform Settings** drawer, under **Authentication Settings**, enable**Zscaler Client Connector Window Resizing**.
 4. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-zdx-all-users","lastmod":"2026-09-30T17:19Z","nid":"1497836"} -->
-## Enabling ZDX for All Users
-
-- Source: https://help.zscaler.com/zscaler-client-connector/enabling-zdx-all-users
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling ZDX for All Users
-- Last modified: 2026-09-30T17:19Z
-- Summary: Information on the Zscaler Service Entitlement feature and how to enable Digital Experience (ZDX) for all users.
-
-You can use Zscaler Service Entitlement to enable ZDX for all users.To learn more, see <a href="/zscaler-client-connector/add-device-groups-zscaler-private-access-zpa" target="_blank">Creating Device Groups</a>. </p>
-
-## Enabling ZDX for All Users
-
-To enable ZDX for all users:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement**> **Digital Experience**.
-2. To enable ZDX for all users, ensure that **ZDX Enabled by Default** is enabled. If this setting is disabled and posture based service feature is enabled, you can enable [ZDX for Device Groups](https://help.zscaler.com/zscaler-client-connector/enabling-zdx-device-groups).
-
-5. Click **Save**.
-
-This updates your users' devices the next time they connect. If they are already connected, the devices automatically update in 60 minutes. To manually update their devices, users can go into Zscaler Client Connector and click **Update Policy** from the **More** window. After manually refreshing, they must reauthenticate on the **Digital Experience** window.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-zdx-device-groups","lastmod":"2026-09-30T20:39Z","nid":"1411311"} -->
-## Enabling ZDX for Device Groups
-
-- Source: https://help.zscaler.com/zscaler-client-connector/enabling-zdx-device-groups
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling ZDX for Device Groups
-- Last modified: 2026-09-30T20:39Z
-- Summary: Enable ZDX for Device Groups
-
-You can use Zscaler Service Entitlement to enroll Device Groups in Zscaler Digital Experience (ZDX). Configuring ZDX for device groups allows you to assign entitlements and policy settings based on ownership through device posture profiles. For example, one user can have two devices, one personal and one employer-provided. The personal device can be enrolled in ZDX, and the employer-provided device can be enrolled in ZDX and Zscaler Private Access (ZPA).
-
-To enable ZDX for device groups, you must deploy Zscaler Client Connector 3.9 or later.
-
-## Enabling ZDX for Device Groups
-
-To enable ZDX for device groups:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement** > **Digital Experience**.
-2. To enable ZDX for device groups, ensure that **ZDX Enabled by Default** is disabled. If this setting is enabled, ZDX is available for all users and you cannot assign ZDX to a device group.
-3. To configure user groups, see [Enabling ZDX for a Group of Users](https://help.zscaler.com/zscaler-client-connector/selective-entitlement-enabling-zdx-group-users).
-4. Select one or more groups from the **Device Groups**drop-down menu.
-
-Groups are defined in the Device Groups section in the Zscaler Client Connector Portal under Administration. For more information, see [About Device Groups](https://help.zscaler.com/zscaler-client-connector/about-device-groups-0).
-
-1. Select **Logout ZCC when ZDX Entitlement is Enabled**to automatically log users out of Zscaler Client Connector when ZDX is enabled for a device group. Users can then log in again to enable the ZDX service. This applies to customers using ZPA only or ZPA and Zscaler Deception. When disabled, Zscaler Client Connector runs without the ZDX service until the next Zscaler Client Connector login.​​​​​​
-
-[Image: Enable ZDX for Device Groups]
-
-1. Click **Save**.
-
-Your users' devices are updated the next time they connect. If users are already connected, devices automatically update in 60 minutes. Users can manually update their devices in Zscaler Client Connector. On the **More**page, click **Update Policy**. After manually refreshing the device, they must reauthenticate on the **Private Access** page.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-zdx-module-upgrades-cli","lastmod":"2026-09-30T21:06Z","nid":"1529418"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-zdx-module-upgrades-cli","lastmod":"2026-12-16T17:06Z","nid":"1529418"} -->
 ## Enabling ZDX Module Upgrades via the CLI
 
 - Source: https://help.zscaler.com/zscaler-client-connector/enabling-zdx-module-upgrades-cli
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Platform and Authentication Management > Enabling ZDX Module Upgrades via the CLI
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-12-16T17:06Z
 - Summary: How to enable ZDX Module upgrades via the CLI
 
 You can upgrade the Digital Experience (ZDX) Module for Windows via the CLI if you want to deploy an upgrade separately from a Zscaler Client Connector upgrade. Before you can use a [downloaded package](https://help.zscaler.com/zscaler-client-connector/viewing-and-configuring-zdx-module-upgrades) to [upgrade via the CLI](https://help.zscaler.com/zscaler-client-connector/interacting-zscaler-client-connector-remotely), you must enable this feature.
@@ -12726,145 +13167,45 @@ To enable ZDX Module upgrades via the CLI:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Windows**.
 2. On the **Platform Settings** tab, click **Edit**.
-3. In the **Edit Platform Settings** window, under **General Settings**, enable **Allow ZDX Client Upgrade via CLI**. [Image: Enable Allow ZDX Client Upgrade Via CLI]
+3. In the **Edit Platform Settings** drawer, under **General Settings**, enable **Allow ZDX Client Upgrade via CLI**. [Image: Enable Allow ZDX Client Upgrade Via CLI]
 4. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-zia-device-groups","lastmod":"2026-09-30T23:15Z","nid":"1411316"} -->
-## Enabling ZIA for Device Groups
-
-- Source: https://help.zscaler.com/zscaler-client-connector/enabling-zia-device-groups
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling ZIA for Device Groups
-- Last modified: 2026-09-30T23:15Z
-- Summary: Enabling ZIA for Device Groups
-
-You can use Zscaler Service Entitlement to enroll Device Groups in Zscaler Internet Access (ZIA). Configuring ZIA using device groups allows you to assign entitlements and policy settings based on ownership through device posture profiles. For example, one user can have two devices, one personal and one employer-provided. The personal device can be enrolled in ZIA, and the employer-provided device can be enrolled in ZIA and Zscaler Private Access (ZPA).
-
-To enable ZIA for device groups, you must deploy Zscaler Client Connector 3.9 or later. Contact Zscaler Support to enable this feature.
-
-## Enabling ZIA for Device Groups
-
-To enable ZIA for device groups:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement** >**Internet Access**.
-2. To enable ZIA for device groups, ensure that **ZIA Enabled by Default**is disabled. If this setting is enabled, ZIA is available for all users and you cannot assign ZIA to a device group.
-3. Select one or more groups from the **Device Groups** drop-down menu.
-
-Groups are defined in the Device Groups section in the Zscaler Client Connector Portal under Administration. For more information, see [About Device Groups](https://help.zscaler.com/zscaler-client-connector/about-device-groups-0).
-
-1. Select **Logout ZCC when ZIA Entitlement is Enabled**to automatically log users out of Zscaler Client Connector when ZIA is enabled for a device group. Users can then log in again to enable the ZIA service. This applies to customers using ZPA only or ZPA and Zscaler Deception. When disabled, Zscaler Client Connector runs without the ZIA service until the next Zscaler Client Connector login.
-
-[Image: Enable ZIA for Device Groups]
-
-1. Click **Save**.
-
-Your users' devices are updated the next time they connect. If they're already connected, devices automatically update in 60 minutes. Users can manually update their devices in Zscaler Client Connector. On the **More**page, click **Update Policy**. After manually refreshing the device, they must reauthenticate on the**Private Access** page.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-zpa-device-groups","lastmod":"2026-09-30T17:14Z","nid":"1409571"} -->
-## Enabling ZPA for Device Groups
-
-- Source: https://help.zscaler.com/zscaler-client-connector/enabling-zpa-device-groups
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling ZPA for Device Groups
-- Last modified: 2026-09-30T17:14Z
-- Summary: Enable Zscaler Private Access (ZPA) for Device Groups
-
-You can use Zscaler Service Entitlement to enroll device groups in Zscaler Private Access (ZPA). Configuring ZPA using device groups allows you to assign entitlements and policy settings based on ownership through device posture profiles. For example, one user can have two devices, one personal and one employer-provided. The personal device can be enrolled in ZPA, and the employer-provided device can be enrolled in ZPA and Zscaler Internet Access (ZIA).
-
-When using device groups, the user must belong to both the device group and user group to avoid disconnecting ZPA services.
-
-To enable ZPA for device groups:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement** > **Private Access**.
-2. To enable ZPA for device groups, ensure that **ZPA Enabled by Default for User Tunnel**is disabled. If this setting is enabled, ZPA is available for all users and you cannot assign ZPA to a group.
-3. Enable **Device Groups**and select one or more groups from the drop-down menu.
-
-Groups are defined in the Device Groups section in the Zscaler Client Connector Portal under Administration. For more information, see [About Device Groups](https://help.zscaler.com/zscaler-client-connector/about-device-groups-0).
-
-[Image: Enable ZPA for Device Groups]
-
-1. Click **Save**.
-
-Your users' devices are updated the next time they connect. If they're already connected, devices automatically update in 60 minutes. Users can manually update their devices in Zscaler Client Connector by clicking **Update Policy**in the **More**window. After manually refreshing the device, they must reauthenticate on the Private Access page.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-zscaler-client-connector-telemetry","lastmod":"2026-05-21T07:06Z","nid":"1539889"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-zscaler-client-connector-telemetry","lastmod":"2026-10-29T14:42Z","nid":"1539889"} -->
 ## Enabling Zscaler Client Connector Telemetry
 
 - Source: https://help.zscaler.com/zscaler-client-connector/enabling-zscaler-client-connector-telemetry
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > App Supportability > Enabling Zscaler Client Connector Telemetry
-- Last modified: 2026-05-21T07:06Z
+- Last modified: 2026-10-29T14:42Z
 - Summary: How to enable or disable  Zscaler Client Connector Telemetry for all users
 
-Zscaler Client Connector Telemetry gets telemetry and device event information from devices. It collects a subset of the information already collected by Zscaler Digital Experience (ZDX). It also enables device event collection, which provides valuable reporting such as the [Device Events](https://help.zscaler.com/zscaler-client-connector/understanding-zscaler-client-connector-portal-dashboard#device-events) page and the [Failed Posture Devices](https://help.zscaler.com/zscaler-client-connector/about-failed-posture-devices) page.
+Zscaler Client Connector Telemetry gets telemetry and device event information from devices. It collects a subset of the information already collected by Digital Experience (ZDX). It also enables device event collection, which provides valuable reporting such as the [Device Events](https://help.zscaler.com/zscaler-client-connector/understanding-zscaler-client-connector-portal-dashboard#device-events) page and the [Failed Posture Devices](https://help.zscaler.com/zscaler-client-connector/about-failed-posture-devices) page.
 
 You can use this setting to enable or disable Zscaler Client Connector Telemetry for all users. The default value is enabled.
 
-When the option is enabled, the Zscaler Client Connector Telemetry option on all existing and new app profiles for [Windows](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#telemetry_options), [macOS](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#mac_telemetry), and [Linux](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#lin-telemetry) is enabled, but if required, you can disable the option on individual app profiles.
+When the option is enabled, the Zscaler Client Connector Telemetry option on all existing and new app profiles for [Windows](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#telemetry_options), [macOS](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#mac_telemetry), [Android](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#android_telemetry_options), and [Linux](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#lin-telemetry) is enabled, but if required, you can disable the option on individual app profiles.
 
 If you disable the option, the Zscaler Client Connector Telemetry option on all existing app profiles is also disabled, and you cannot enable it.
 
 To enable Zscaler Client Connector Telemetry for all users:
 
-1. Go to **Infrastructure** > **Connectors** > **Client** > **App Supportability**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**App Supportability**.
 2. On the **App Supportability** tab, select **Enable Zscaler Client Connector Telemetry**. [Image: Enable Zscaler Client Connector Telemetry]
 3. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enabling-zscaler-deception-device-groups","lastmod":"2024-10-23T03:51Z","nid":"1411261"} -->
-## Enabling Zscaler Deception for Device Groups
-
-- Source: https://help.zscaler.com/zscaler-client-connector/enabling-zscaler-deception-device-groups
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling Zscaler Deception for Device Groups
-- Last modified: 2024-10-23T03:51Z
-- Summary: Use Device Groups to enroll in Zscaler Deception
-
-You can use Zscaler Service Entitlement to enroll Device Groups in Zscaler Deception. Configuring Deception for device groups allows you to assign entitlements and policy settings based on ownership through device posture profiles. For example, one user can have two devices, one personal and one employer-provided. The personal device can be enrolled in Deception and the employer-provided device can be enrolled in Deception and Zscaler Private Access (ZPA).
-
-To enable Zscaler Deception for device groups, you must install Zscaler Client Connector for Windows 3.9 or later.
-
-## Enabling Zscaler Deception for Device Groups
-
-To enable Zscaler Deception for device groups:
-
-1. In the Zscaler Client Connector Portal, go to **Administration**.
-2. In the left menu, select **Zscaler Service Entitlement**.
-3. Click the **Zscaler Deception** **(Deception)** tab.
-4. To enable Deception for device groups, ensure that **Zscaler Deception Enabled by Default**is disabled. If this setting is enabled, Deception is available for all users and you cannot assign Deception to a device group.
-5. Select one or more groups from the **Device Groups**drop-down menu.
-
-Groups are defined in the Device Groups section in the Zscaler Client Connector Portal under Administration. For more information, see [About Device Groups](https://help.zscaler.com/zscaler-client-connector/about-device-groups-0).
-
-1. Select **Logout Zscaler Client Connector when Zscaler Deception Entitlement is Enabled**to automatically log users out of Zscaler Client Connector when Deception is enabled for a device group. Users can then log in again to enable the Deception service. This applies to customers using ZPA only. When not enabled, Zscaler Client Connector runs without the Deception service until the next Zscaler Client Connector login.
-
-[Image: Enable ZDX for Device Groups]
-
-1. Click **Save**.
-
-Your users’ devices are updated the next time they connect. If users are already connected, devices automatically update in 60 minutes. Users can manually update their devices in Zscaler Client Connector. On the **More**page, click **Update Policy**. After manually refreshing the device, they must reauthenticate on the **Private Access** page.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enforcing-secure-pac-urls","lastmod":"2026-10-01T00:36Z","nid":"1532829"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enforcing-secure-pac-urls","lastmod":"2026-11-12T20:06Z","nid":"1532829"} -->
 ## Enforcing Secure PAC URLs
 
 - Source: https://help.zscaler.com/zscaler-client-connector/enforcing-secure-pac-urls
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > User Privacy > Enforcing Secure PAC URLs
-- Last modified: 2026-10-01T00:36Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: Information about requiring administrators to use secure custom PAC URLs.
 
 You can require administrators to use secure URLs when adding custom PAC URLs. When enabled, administrators can only enter URLs with the https:// prefix (not http://) in the Custom PAC URL field on an [app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#pac-proxy) and a [forwarding profile](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector#forwarding-profile-action-zia). You can use this feature to protect traffic from malicious PAC files by enforcing secure PAC URLs.
@@ -12875,7 +13216,7 @@ If you use Zscaler Client Connector version 4.8 and later for Windows, this feat
 
 To enforce secure PAC URLs:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > User Privacy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**User Privacy**.
 2. Select **Enforce Secure PAC URLs**. [Image: Enforcing secure PAC URLs]
 3. Click **Save**.
 <!-- /ZS-ARTICLE -->
@@ -12912,14 +13253,16 @@ Currently, proxy awareness is supported in Zscaler Client Connector 1.2.4 for Wi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enrolling-zscaler-service-zscaler-client-connector","lastmod":"2026-03-18T07:06Z","nid":"1363021"} -->
-## Enrolling in the Zscaler Service on Zscaler Client Connector
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enrolling-zscaler-service-zscaler-client-connector-classic-ui","lastmod":"2026-10-21T21:06Z","nid":"1363021"} -->
+## Enrolling in the Zscaler Service on Zscaler Client Connector in the Classic UI
 
-- Source: https://help.zscaler.com/zscaler-client-connector/enrolling-zscaler-service-zscaler-client-connector
+- Source: https://help.zscaler.com/zscaler-client-connector/enrolling-zscaler-service-zscaler-client-connector-classic-ui
 - Product: Client Connector
-- Path: Zscaler Client Connector Help > End User Guide > Enrolling in the Zscaler Service on Zscaler Client Connector
-- Last modified: 2026-03-18T07:06Z
-- Summary: How to enroll in the Zscaler service using the Zscaler Client Connector.
+- Path: Zscaler Client Connector Help > End User Guide for the Classic UI > Enrolling in the Zscaler Service on Zscaler Client Connector in the Classic UI
+- Last modified: 2026-10-21T21:06Z
+- Summary: How to enroll in the Zscaler service using the Zscaler Client Connector in the Classic UI.
+
+This article provides information about the Classic UI version of the app available with Zscaler Client Connector versions earlier than 5.0. To learn more about the Modern UI version of the app available with Zscaler Client Connector version 5.0, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
 
 This article provides instructions on enrolling in the Zscaler service using Zscaler Client Connector based on the OS.
 
@@ -13100,6 +13443,50 @@ After the app establishes the VPN, the app is ready for use.
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/enrolling-zscaler-service-zscaler-client-connector-modern-ui","lastmod":"2026-12-03T14:06Z","nid":"1547987"} -->
+## Enrolling in the Zscaler Service on Zscaler Client Connector in the Modern UI
+
+- Source: https://help.zscaler.com/zscaler-client-connector/enrolling-zscaler-service-zscaler-client-connector-modern-ui
+- Product: Client Connector
+- Path: Zscaler Client Connector Help > End User Guide for the Modern UI > Enrolling in the Zscaler Service on Zscaler Client Connector in the Modern UI
+- Last modified: 2026-12-03T14:06Z
+- Summary: Information on enrolling in the Zscaler service using the Zscaler Client Connector in the Modern UI.
+
+This article provides instructions on enrolling in the Zscaler service using Zscaler Client Connector based on the OS.
+
+- macOS
+
+To enroll in the Zscaler service using the macOS version of Zscaler Client Connector:
+
+1. Open Zscaler Client Connector by clicking the Zscaler Client Connector app icon in the menu bar. See image.
+2. An enrollment page appears. Click the menu in the top-right corner of the window to display the following options: See image.
+  - **Export Logs**: Click to export logs. Logs are saved as a ZIP file on your device.
+  - **Cloud Name**: Click to enter the cloud name that you want to connect to.
+  - **License and Credits**: Click to view the license agreement and credits.
+  - **Switch to Classic UI**: Click to view the Zscaler Client Connector app using the Classic UI used with Zscaler Client Connector versions earlier than 5.0.
+  - **About**: Click to view information about Zscaler Client Connector, including the version number.
+  - **Quit**: Click to exit the app.
+3. Enter a username and click **Sign In**. The username must be in email format, unless your organization's admin configured the settings to log in without entering your organization's domain.
+4. Based on your organization's authentication mechanism, you might be prompted to complete one of the following steps:
+  - You might be required to enter a password and click **Sign In**. See image.
+  - You might be redirected to your organization's single sign-on (SSO) form. Enter your credentials and log in. The SSO provider in the following example is Okta. See image.
+5. If your organization has configured an Acceptable Use Policy (AUP), the AUP window appears. You must accept the AUP to proceed to enrollment. If your organization does not have an AUP, the app proceeds directly to enrollment. See image.
+
+[Image: The Zscaler Client Connector icon in the menu bar]
+
+[Image: Zscaler Client Connector login window with actions menu open]
+
+[Image: Zscaler Client Connector login window with prompt to enter password]
+
+[Image: Okta login window]
+
+[Image: AUP window]
+
+After the app completes enrollment, it's ready for use. For information about Zscaler Client Connector features, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/zscaler-client-connector/firewall-posture-check-failure-macos-sequoia","lastmod":"2024-10-23T03:51Z","nid":"1505531"} -->
 ## Firewall Posture Check Failure on macOS Sequoia
 
@@ -13116,13 +13503,13 @@ Customers using earlier versions of Zscaler Client Connector must upgrade to Zsc
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/force-removing-device-zscaler-admin-console","lastmod":"2026-09-30T21:06Z","nid":"1408176"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/force-removing-device-zscaler-admin-console","lastmod":"2026-12-21T20:06Z","nid":"1408176"} -->
 ## Force Removing a Device from the Zscaler Admin Console
 
 - Source: https://help.zscaler.com/zscaler-client-connector/force-removing-device-zscaler-admin-console
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Managing Devices > Force Removing a Device from the Zscaler Admin Console
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-12-21T20:06Z
 - Summary: Procedure to force remove a device from the Zscaler Admin Console as an admin
 
 You can force remove devices to remove them from the Zscaler Admin Console. You can only force remove devices one at a time. If you want to remove multiple devices at once, see [Soft Removing a Device from the Zscaler Admin Console](https://help.zscaler.com/zscaler-client-connector/soft-removing-device-zscaler-admin-console). You can also configure the Zscaler Admin Console to automatically remove devices. To learn how to configure the number of devices threshold, see [Configuring Automated Device Removal](https://help.zscaler.com/zscaler-client-connector/configuring-automated-device-removal).
@@ -13132,21 +13519,22 @@ When you remove a device, Zscaler Client Connector does not uninstall the app fr
 To force remove a device:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Device Overview**.
-2. Click the **Device Details** icon next to the device that you want to remove the app from. You can only force remove devices with the device states of Registered and Removal Pending.
-3. Click **Force Remove**.
+2. Click the User ID of the device that you want to remove the app from. You can only force remove devices with the device states of Registered and Removal Pending.
+3. From the **Actions** drop-down menu at the top, click **Force Remove**.
+4. On the **Force Remove Device** window, enter **CONFIRM** in the provided textbox, then click **Force Remove**.
 
-The device state changes to **Removed** immediately in the Zscaler Admin Console. On the device, Zscaler Client Connector is logged out during the next [automatic policy update](https://help.zscaler.com/zscaler-client-connector/zscaler-app-update-intervals) or when the user clicks Update Policy on the [More window of the app](https://help.zscaler.com/zscaler-client-connector/viewing-information-about-zscaler-client-connector). After a device is successfully force removed, the user might experience service interruption or authentication errors.
+The device state changes to **Removed** immediately in the Zscaler Admin Console. On the device, Zscaler Client Connector is logged out during the next [automatic policy update](https://help.zscaler.com/zscaler-client-connector/zscaler-app-update-intervals) or when the user clicks **Update Policy** on the [Settings > Application window of the app](https://help.zscaler.com/zscaler-client-connector/viewing-information-about-zscaler-client-connector). After a device is successfully force removed, the user might experience service interruption or authentication errors.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/interacting-zscaler-client-connector-remotely","lastmod":"2026-09-22T08:56Z","nid":"1474686"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/interacting-zscaler-client-connector-remotely","lastmod":"2026-12-17T11:28Z","nid":"1474686"} -->
 ## Interacting with Zscaler Client Connector Remotely
 
 - Source: https://help.zscaler.com/zscaler-client-connector/interacting-zscaler-client-connector-remotely
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Monitoring Usage > Interacting with Zscaler Client Connector Remotely
-- Last modified: 2026-09-22T08:56Z
+- Last modified: 2026-12-17T11:28Z
 - Summary: How to interact with Zscaler Client Connector remotely.
 
 This feature is available only for Zscaler Client Connector version 4.4 and later for Windows and Zscaler Client Connector version 4.3 and later for macOS. Some options require later versions of Zscaler Client Connector for Windows.
@@ -13157,7 +13545,7 @@ You can use a CLI to interact with Zscaler Client Connector remotely to do the f
 - Enable or disable the Private Access (ZPA) service.
 - Enable or disable the Internet & SaaS (ZIA) service and the Digital Experience (ZDX) service (Zscaler Client Connector version 4.8 and later for Windows only).
 - Update installation parameters without reinstalling Zscaler Client Connector (Zscaler Client Connector version 4.9 and later for Windows only).
-- Upgrade the Digital Experience (ZDX) Module for Windows (Zscaler Client Connector version 4.7 and later for Windows only).
+- Upgrade the ZDX Module Module for Windows (Zscaler Client Connector version 4.7 and later for Windows only).
 
 This feature is useful if you must interact with services on behalf of users (for example, an outage requires you to disable Private Access for all users).
 
@@ -13171,21 +13559,21 @@ You can enable the CLI for the following OSs:
 To enable the CLI for Windows devices:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Client Connector**>**Windows**.
-2. On the **App Profiles** tab, click **Add Windows Policy**. The **Add Windows Policy** window appears.
-3. In the **Command Line Interface Access** section of the **Add Windows Policy** window, enable the **Command Line Interface**.
+2. On the **App Profiles** tab, click **Add Windows Policy**. The **Add Windows Policy** drawer appears.
+3. In the **Command Line Interface Access** section of the **Add Windows Policy** drawer, enable the **Command Line Interface**.
 4. Click **Save**.
 
 Optionally, you can require a password when disabling a service using the CLI.
 
-To require a password when disabling the Private Access, Internet & SaaS, or ZDX service:
+To require a password when disabling the Private Access, Internet & SaaS, or Digital Experience service:
 
-- If you’re adding a new policy, you must first save your policy before generating a password.
-- If you’re editing an existing policy, you must first save your changes before generating a password.
+- If you're adding a new policy, you must first save your policy before generating a password.
+- If you're editing an existing policy, you must first save your changes before generating a password.
 
-1. In the **Disable Services** section, do one of the following:
+1. In the **Disable Services** section, do any of the following:
   - Enable **Disable ZPA Password** to require a password when disabling the Private Access service using the CLI. The **Generate ZPA Disable Password** option appears.
   - Enable **Disable ZIA Password** to require a password when disabling the Internet & SaaS service using the CLI. The **Generate ZIA Disable Password** option appears.
-  - Enable **Disable ZDX Password** to require a password when disabling the ZDX service using the CLI. The **Generate ZDX Disable Password** option appears.
+  - Enable **Disable ZDX Password** to require a password when disabling the Digital Experience service using the CLI. The **Generate ZDX Disable Password** option appears.
 2. Click **Generate Password** to generate a password. The generated password displays in the associated **Generate <Service> Disable Password**field.
 3. Click **Copy** to copy the password to your clipboard. The password expires after two hours.
 
@@ -13194,19 +13582,22 @@ To require a password when disabling the Private Access, Internet & SaaS, or ZDX
 To enable the CLI for macOS devices:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Client Connector**>**macOS**.
-2. On the **App Profiles** tab, click **Add macOS Policy**. The **Add macOS Policy** window appears.
-3. In the **Command Line Interface Access** section of the **Add macOS Policy** window, enable the **Command Line Interface**.
+2. On the **App Profiles** tab, click **Add macOS Policy**. The **Add macOS Policy** drawer appears.
+3. In the **Command Line Interface Access** section of the **Add macOS Policy** drawer, enable the **Command Line Interface**.
 4. Click **Save**.
 
-Optionally, you can require a password when disabling Private Access using the CLI. The Private Access service is the only service that can require a password. The Internet & SaaS and ZDX services cannot require a password.
+Optionally, you can require a password when disabling a service using the CLI.
 
-To require a password when disabling the Private Access service:
+To require a password when disabling the Private Access, Internet & SaaS, or Digital Experience service:
 
-- If you’re adding a new policy, you must first save your policy before generating a password.
-- If you’re editing an existing policy, you must first save your changes before generating a password.
+- If you're adding a new policy, you must first save your policy before generating a password.
+- If you're editing an existing policy, you must first save your changes before generating a password.
 
-1. In the **Disable Services** section, enable **Disable ZPA Password** to require a password when disabling the Private Access service using the CLI. The **Generate ZPA Disable Password** option appears.
-2. Click **Generate Password** to generate a Private Access password. The generated password displays in the **Generate ZPA Disable Password**field.
+1. In the **Disable Services** section, do any of the following:
+  - Enable **Disable ZPA Password** to require a password when disabling the Private Access service using the CLI. The **Generate Password** option appears.
+  - Enable **Disable ZIA Password** to require a password when disabling the Internet & SaaS service using the CLI. The **Generate Password** option appears.
+  - Enable **Disable ZDX Password** to require a password when disabling the Digital Experience service using the CLI. The **Generate Password** option appears.
+2. Click **Generate Password** to generate a password. The generated password displays in the associated **Generate Password** field.
 3. Click **Copy** to copy the password to your clipboard. The password expires after two hours.
 
 [Image: CLI Access section for macOS]
@@ -13227,10 +13618,10 @@ To use CLI for Windows devices:
 3. Replace `<command>` with one of the following commands and press `Enter`. If a message displays indicating that the CLI is disabled from the policy, enable the **Command Line Interface** option in the app profile.
   | Command | Result | Notes |
   | --- | --- | --- |
-  | `enable -s``<service>` | Turn on the entered service. | Possible values for `<service>`: `zia`(indicates Internet & SaaS); `zpa`(indicates Private Access); `zdx`(indicates Zscaler Digital Experience)If you are enabling Private Access for a partner tenant, add `-u``<partner username>` after `zpa`. Can be run 5 or fewer times per minute. |
-  | `disable -s``<service>` | Turn off the entered service. | Possible values for `<service>`: `zia`(indicates Internet & SaaS); `zpa`(indicates Private Access); `zdx`(indicates Zscaler Digital Experience)If you enabled **Disable <Service> Password** and generated a password in app profiles, add `-p` `<disable password>` after `<service>`. Example: `ZSAcli.exe disable -s zpa -p``<disable password>` Can be run three or fewer times per minute. |
-  | `status -s``<service>` | Display the status in a JSON format of the entered service, or for all services if you enter `all`. | Possible values for `<service>`: `zia`(indicates Internet & SaaS); `zpa`(indicates Private Access); `zdx`(indicates Zscaler Digital Experience); `deception`indicates Zscaler Deception); zep (indicates Anti-Tampering); `all`(indicates all services) |
-  | `params -u``<parameter name>``=``<new value>` | Update the specified installation parameter with the new value. | Possible values for `<parameter name>`: `cloudName`; `deviceToken`; `externalDeviceId`; `policyToken`; `strictEnforcement`; `userDomain`; `bcpConfigFilePath`To learn more about the parameters in the list, see [Supported Parameters for Zscaler Client Connector for Windows](https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-windows). To view the parameters available for updating and the current value (if set), enter `params -list`. To view a specific parameter and its value (if set), enter `params -get <parameter name>`. Can be run 5 or fewer times per minute. |
+  | `enable -s``<service>` | Turn on the entered service. | Possible values for `<service>`: `zia`(indicates Internet & SaaS); `zpa`(indicates Private Access); `zdx`(indicates Digital Experience)If you are enabling Private Access for a partner tenant, add `-u``<partner username>` after `zpa`. Can be run five or fewer times per minute. |
+  | `disable -s``<service>` | Turn off the entered service. | Possible values for `<service>`: `zia`(indicates Internet & SaaS); `zpa`(indicates Private Access); `zdx`(indicates Digital Experience)If you enabled **Disable <Service> Password** and generated a password in app profiles, add `-p` `<disable password>` after `<service>`. Example: `ZSAcli.exe disable -s zpa -p``<disable password>` Can be run three or fewer times per minute. |
+  | `status -s``<service>` | Display the status in a JSON format of the entered service, or for all services if you enter `all`. | Possible values for `<service>`: `zia`(indicates Internet & SaaS); `zpa`(indicates Private Access); `zdx`(indicates Digital Experience); `deception`(indicates Zscaler Deception); zep (indicates Anti-Tampering); `all`(indicates all services) |
+  | `params -u``<parameter name>``=``<new value>` | Update the specified installation parameter with the new value. | Possible values for `<parameter name>`: `cloudName`; `deviceToken`; `externalDeviceId`; `policyToken`; `strictEnforcement`; `userDomain`; `bcpConfigFilePath`To learn more about the parameters in the list, see [Supported Parameters for Zscaler Client Connector for Windows](https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-windows). To view the parameters available for updating and the current value (if set), enter `params -list`. To view a specific parameter and its value (if set), enter `params -get <parameter name>`. Can be run five or fewer times per minute. |
   | `help` | Displays help information about the CLI arguments. | N/A |
   | `update -s zdx -f``<path to ZDX package>``-c``<checksum>` | Upgrades the ZDX Module with the update package in the path you enter. | You must first [enable ZDX Module upgrades from the CLI](https://help.zscaler.com/zscaler-client-connector/enabling-zdx-module-upgrades-cli). You can [download the package](https://help.zscaler.com/zscaler-client-connector/viewing-and-configuring-zdx-module-upgrades) and copy the checksum on the Client Connector App Store page. |
   | `update -s zdx -u``<url>``-c``<checksum>` | Upgrades the ZDX Module with the update package located at the URL you enter. | You must first [enable ZDX Module upgrades from the CLI](https://help.zscaler.com/zscaler-client-connector/enabling-zdx-module-upgrades-cli). You can [download the package](https://help.zscaler.com/zscaler-client-connector/viewing-and-configuring-zdx-module-upgrades) and copy the checksum on the Client Connector App Store page. |
@@ -13242,36 +13633,65 @@ To use CLI for macOS devices:
 3. Replace `<command>` with one of the following commands and press `Enter`. If a message displays indicating that the CLI is disabled from the policy, enable the **Command Line Interface** option in the app profile.
   | Command | Result | Notes |
   | --- | --- | --- |
-  | `enable -s zpa` | Turn on Private Access. | If you are enabling Private Access for a partner tenant, add `-u``<partner username>` after `zpa`. Can be run five or fewer times per minute. |
-  | `disable -s zpa` | Turn off Private Access. | If you enabled **Disable ZPA Password** and generated a password in app profiles, add `-p` `<disable password>` after `zpa`. Example: `zscli disable -s zpa -p``<disable password>` Can be run three or fewer times per minute. |
-  | `status -s``<service>` | Display the status in a JSON format of the entered service, or for all services if you enter `all`. | Possible values for `<service>`: `zia`(indicates Internet & SaaS); `zpa`(indicates Private Access); `zdx`(indicates Zscaler Digital Experience); `zdp` (indicates Endpoint Data Loss Prevention); `all` (indicates all services) |
+  | `enable -s``<service>` | Turn on the entered service. | Possible values for `<service>`: `zia`(indicates Internet & SaaS); `zpa`(indicates Private Access); `zdx`(indicates Digital Experience)If you are enabling Private Access for a partner tenant, add `-u``<partner username>` after `zpa`. Can be run five or fewer times per minute. |
+  | `disable -s``<service>` | Turn off the entered service. | Possible values for `<service>`: `zia`(indicates Internet & SaaS); `zpa`(indicates Private Access); `zdx`(indicates Digital Experience)If you enabled **Disable <Service> Password** and generated a password in app profiles, add `-p` `<disable password>` after `<service>`. Example: `zscli disable -s zpa -p``<disable password>` Can be run three or fewer times per minute. |
+  | `status -s``<service>` | Display the status in a JSON format of the entered service, or for all services if you enter `all`. | Possible values for `<service>`: `zia`(indicates Internet & SaaS); `zpa`(indicates Private Access); `zdx`(indicates Digital Experience); `zdp` (indicates Endpoint Data Loss Prevention); `all` (indicates all services)Can be run once every two seconds. |
   | `help` | Displays help information about the CLI arguments. | Possible examples for `help`: `zscli -h`; `zscli enable -h`; `zscli disable -h`; `zscli status -h` |
   | `diagnose -r` | Runs diagnostics for Zscaler Client Connector and outputs a file location for the diagnostics. |  |
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/localization-support","lastmod":"2026-03-30T14:36Z","nid":"1504656"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/local-network-permission-prompt-not-shown-after-android-17-os-upgrade-and-reboot","lastmod":"2026-12-06T06:06Z","nid":"1547003"} -->
+## Local Network Permission Prompt Not Shown After Android 17 OS Upgrade and Reboot
+
+- Source: https://help.zscaler.com/zscaler-client-connector/local-network-permission-prompt-not-shown-after-android-17-os-upgrade-and-reboot
+- Product: Client Connector
+- Path: Zscaler Client Connector Help > Troubleshooting > Local Network Permission Prompt Not Shown After Android 17 OS Upgrade and Reboot
+- Last modified: 2026-12-06T06:06Z
+- Summary: Local Network Permission Prompt Not Shown After Android 17 OS Upgrade and Reboot
+
+With Android 17, apps are now required to explicitly request permission before accessing your local network. When a device running Zscaler Client Connector version 5.0 for Android upgrades to Android 17 and reboots, the Android OS might start the Zscaler VPN service in the background before the user has granted the Local Network permission. The Android OS does not display interactive permission prompts for background services. As a result, users might not see the permission prompt until they open the Zscaler Client Connector app, and network connectivity might be affected in the meantime.
+
+End users and administrators can use the following workarounds until this issue is resolved:
+
+- **End Users**: After upgrading to Android 17 and rebooting, open Zscaler Client Connector from the device home screen or launcher. When prompted, tap **Allow** for the Local Network permission.
+- **Administrators**: To help provide an uninterrupted experience across OS upgrades and reboots, configure the MDM/EMM policy to auto-grant `ACCESS_LOCAL_NETWORK` for Zscaler Client Connector. The permission appears under Nearby devices / Local network.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/localization-support","lastmod":"2026-11-16T15:54Z","nid":"1504656"} -->
 ## Localization Support
 
 - Source: https://help.zscaler.com/zscaler-client-connector/localization-support
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Localization Support
-- Last modified: 2026-03-30T14:36Z
+- Last modified: 2026-11-16T15:54Z
 - Summary: A list of supported languages for Zscaler Client Connector by OS and version
 
-Zscaler Client Connector supports changing the language of the app user interface based on the system language. The following languages are supported:
+Zscaler Client Connector supports multiple user interface languages. The app uses the system language set on your device. To use a different supported language, change the system language in your device settings.
 
 | Endpoint Application | Language | Supported As Of |
 | --- | --- | --- |
 | Zscaler Client Connector for Windows | Chinese Taiwan Traditional (zh-TW) | Not currently supported |
 | French (fr-FR) | Version 4.5 |  |
-| German (de-DE) | Not currently supported |  |
+| German (de-DE) | Version 5.0 |  |
 | Japanese (ja-JP) | Not currently supported |  |
 | Spanish (es-ES) | Not currently supported |  |
 | Zscaler Client Connector for macOS | Chinese Taiwan Traditional (zh-TW) | Not currently supported |
 | French (fr-FR) | Version 4.3 |  |
 | German (de-DE) | Not currently supported |  |
+| Japanese (ja-JP) | Not currently supported |  |
+| Spanish (es-ES) | Not currently supported |  |
+| Zscaler Client Connector for Android and Android on ChromeOS | Chinese Taiwan Traditional (zh-TW) | Not currently supported |
+| French (fr-FR) | Version 5.0 |  |
+| German (de-DE) | Version 5.0 |  |
+| Japanese (ja-JP) | Version 5.0.0.344 |  |
+| Spanish (es-ES) | Not currently supported |  |
+| Zscaler Client Connector for iOS | Chinese Taiwan Traditional (zh-TW) | Not currently supported |
+| French (fr-FR) | Version 5.0 |  |
+| German (de-DE) | Version 5.0 |  |
 | Japanese (ja-JP) | Not currently supported |  |
 | Spanish (es-ES) | Not currently supported |  |
 <!-- /ZS-ARTICLE -->
@@ -13283,11 +13703,9 @@ Zscaler Client Connector supports changing the language of the app user interfac
 
 - Source: https://help.zscaler.com/zscaler-client-connector/locating-where-zscaler-client-connector-installed
 - Product: Client Connector
-- Path: Zscaler Client Connector Help > End User Guide > Locating Where Zscaler Client Connector is Installed on Your Device
+- Path: Zscaler Client Connector Help > End User Guide for the Classic UI > Locating Where Zscaler Client Connector is Installed on Your Device
 - Last modified: 2024-04-16T10:19Z
 - Summary: Information on where Zscaler Client Connector is installed on a user's device.
-
-html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"
 
 When Zscaler Client Connector is installed on users' devices, Zscaler creates specific folders on the devices based on the OS running on the system:
 
@@ -13378,13 +13796,13 @@ This issue was fixed in Zscaler Client Connector version 4.1.0.98 for Windows.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/migrating-z-tunnel-1.0-z-tunnel-2.0","lastmod":"2026-04-02T17:18Z","nid":"1349796"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/migrating-z-tunnel-1.0-z-tunnel-2.0","lastmod":"2026-12-18T11:22Z","nid":"1349796"} -->
 ## Migrating from Z-Tunnel 1.0 to Z-Tunnel 2.0
 
 - Source: https://help.zscaler.com/zscaler-client-connector/migrating-z-tunnel-1.0-z-tunnel-2.0
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Forwarding Traffic Management > Migrating from Z-Tunnel 1.0 to Z-Tunnel 2.0
-- Last modified: 2026-04-02T17:18Z
+- Last modified: 2026-12-18T11:22Z
 - Summary: How to migrate successfully from Zscaler Tunnel (Z-Tunnel) 1.0 to Z-Tunnel 2.0 for Zscaler Client Connector.
 
 Complete the following phases to ensure a successful migration from Zscaler Tunnel (Z-Tunnel) 1.0 to Z‑Tunnel 2.0 for your organization.
@@ -13443,13 +13861,13 @@ When enabling this extension with openSUSE 15.3 and 15.4 Leap with GNOME Desktop
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/parameters-guide-zscaler-client-connector-android-and-android-chromeos","lastmod":"2026-06-26T10:01Z","nid":"1530797"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/parameters-guide-zscaler-client-connector-android-and-android-chromeos","lastmod":"2026-12-01T14:01Z","nid":"1530797"} -->
 ## Supported Parameters for Zscaler Client Connector for Android and Android on ChromeOS
 
 - Source: https://help.zscaler.com/zscaler-client-connector/parameters-guide-zscaler-client-connector-android-and-android-chromeos
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Zscaler Configuration Parameters for Deployment Guides > Supported Parameters for Zscaler Client Connector for Android and Android on ChromeOS
-- Last modified: 2026-06-26T10:01Z
+- Last modified: 2026-12-01T14:01Z
 - Summary: Configurable Zscaler parameters list for Mobile Device Management (MDM) systems when deploying Zscaler Client Connector for Android and Android on ChromeOS.
 
 The following table lists the available parameters for devices running Zscaler Client Connector for Android, Zscaler Client Connector for Android on ChromeOS, and Zscaler Client Connector with Google Workspace. You can preconfigure these parameters when deploying Zscaler Client Connector from a mobile device management (MDM) system with Android Enterprise enabled.
@@ -13470,60 +13888,142 @@ To learn more, see [Customizing Zscaler Client Connector with Install Options fo
 | allowRunningOnEmulator | Restricts users from running Zscaler Client Connector on an emulator. Enter `1` to allow users to run Zscaler Client Connector on an emulator. | `1` = Enable `0`= Disable (default) | This parameter was formerly allowZccOnEmulator. |
 | externalDeviceId | The identifier that associates devices in a mobile device management (MDM) solution with devices in the Zscaler Admin Console. You can use an MDM macro to auto-populate this value. Refer to your MDM's documentation. | `0` = Disable (default) Enter a custom value to identify the device (e.g., `123456677754`). | Applies to Zscaler Client Connector version 3.7 and later for Android, and Zscaler Client Connector version 3.7 and later for Android on ChromeOS. |
 | httpAuthAllowedHosts | Use this parameter to specify a comma-separated list of hosts allowed for HTTP Basic authentication in the SAML WebView and for client certificate requests during SAML authentication. The system saves the specified hosts and allows these requests only from those hosts and cancels all others. | Comma-separated list of hostnames. Examples: `proxy.corp.net, auth-gateway.acme.internal,idp.example.com` | Mandatory parameter for HTTP Basic authentication and clientCert request. Not case-sensitive. FQDN without scheme/path must be provided (e.g., proxy.corpnet but not https://proxy.corpnet). Wildcard (*) character not accepted. Will match supplied top-layer domain against any related sub-domains (e.g., admin.zscaler.com will be a match for supplied parameter of zscaler.com). Requires Zscaler Client Connector version 4.2 or later for Android. |
+| enableScreenCaptureProtection | Use this parameter to allow or block screen capture, recording, and sharing on Zscaler Client Connector sign-in screens. | `0` = Allow `1` = Block (default) |  |
+| enableAppIntegrityCheck | Use this parameter to enable or disable the app signature verification check that runs on launch. | `0` = Disable signature check `1` = Enable signature check (default) |  |
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/quarantining-device-zscaler-admin-console","lastmod":"2026-09-30T21:06Z","nid":"1529878"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/quarantining-device-zscaler-admin-console","lastmod":"2026-12-21T20:06Z","nid":"1529878"} -->
 ## Quarantining a Device in the Zscaler Admin Console
 
 - Source: https://help.zscaler.com/zscaler-client-connector/quarantining-device-zscaler-admin-console
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Managing Devices > Quarantining a Device in the Zscaler Admin Console
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-12-21T20:06Z
 - Summary: Description and instructions on how to quarantine and unquarantine a device
 
 You can quarantine devices that are determined to be a potential threat in the Zscaler Admin Console. This could occur if a device doesn’t meet security standards, such as running malware, violating company policy, or attempting to use a stolen device. Quarantining a device limits or blocks its access to Zscaler applications.
 
-After you quarantine a device, it can't be re-enrolled unless an admin moves it to the [Removed](https://help.zscaler.com/zscaler-client-connector/device-states-enrolled-devices)state. The device can't be used to log in again, is not available for [soft removal](https://help.zscaler.com/zscaler-client-connector/soft-removing-device-zscaler-client-connector-portal), and is eligible for hard deletion.
+After you quarantine a device, it can't be re-enrolled unless an admin moves it to the [Removed](https://help.zscaler.com/zscaler-client-connector/device-states-enrolled-devices) state. The device can't be used to log in again, is not available for [soft removal](https://help.zscaler.com/zscaler-client-connector/soft-removing-device-zscaler-client-connector-portal), and is eligible for hard deletion.
 
 Quarantining a device doesn't count against the number of devices in the [device limit](https://help.zscaler.com/zscaler-client-connector/removing-device-if-number-devices-limit-reached).
 
 To quarantine a device:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Device Overview**.
-2. On the **Device Management** page, click the **View**icon of the device you want to quarantine.
-3. Click **Quarantine**, located at the bottom of the Zscaler Client Connector Registered Device Details page.
+2. On the **Device Management** page, click the User ID of the device you want to quarantine.
+3. From the **Actions** drop-down menu at the top, click **Quarantine**.
+4. In the **Quarantine Device** window, type **CONFIRM** in the provided textbox, then click **Quarantine**.
 
-[Image: Registered Device Details page Quarantine a Device]
-
-You can unquarantine a device in the Zscaler Admin Console. The device’s state changes to [Removed](https://help.zscaler.com/zscaler-client-connector/device-states-enrolled-devices), and the device can be used to log in to Zscaler Client Connector.
+You can unquarantine a device in the Zscaler Admin Console. The device’s state changes to [Removed](https://help.zscaler.com/zscaler-client-connector/device-states-enrolled-devices), and you can use the device to log in to Zscaler Client Connector.
 
 To unquarantine a device:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Device Overview**.
-2. On the**Device Management** page, click the **View**icon of the device you want to unquarantine.
-3. Click **Unquarantine**, located at the bottom of the Zscaler Client Connector Registered Device Details page.
-
-[Image: Registered Device Details page Unquarantine a Device]
+2. On the**Device Management** page, click the User ID of the device you want to unquarantine.
+3. From the **Actions** drop-down menu at the top, click **Unquarantine**.
+4. In the **Unquarantine Device** window, type **CONFIRM** in the provided textbox, then click **Unquarantine**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/registering-devices-zpa-idp-username","lastmod":"2026-09-30T23:52Z","nid":"1364596"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/quick-actions-zscaler-client-connector-modern-ui","lastmod":"2026-12-10T06:06Z","nid":"1546635"} -->
+## Quick Actions in Zscaler Client Connector in the Modern UI
+
+- Source: https://help.zscaler.com/zscaler-client-connector/quick-actions-zscaler-client-connector-modern-ui
+- Product: Client Connector
+- Path: Zscaler Client Connector Help > End User Guide for the Modern UI > Quick Actions in Zscaler Client Connector in the Modern UI
+- Last modified: 2026-12-10T06:06Z
+- Summary: A list of options available from the Zscaler Client Connector app icon.
+
+You can quickly access a number of options from the Zscaler Client Connector app icon based on your OS.
+
+- Windows
+- macOS
+- Android
+- Android on ChromeOS
+
+You can right-click the app icon in the system tray to view a list of options.
+
+- **Open Zscaler**: Opens the Zscaler Client Connector app window.
+- **Authenticate**: Click to authenticate Zscaler Client Connector without opening the app.
+- **Authenticate Early**: Click to reauthenticate Private Access (ZPA) before your authentication expires.
+- **Register**: Click to complete the device enrollment.
+- **Do Not Disturb**: Pause pop-up notifications:
+  - **Mute for 30 minutes**: Do not display pop-up notifications for 30 minutes.
+  - **Mute for 1 hour**: Do not display pop-up notifications for 1 hour.
+  - **Mute for 2 hours**: Do not display pop-up notifications for 2 hours.
+  - **Until Resumed**: Do not display pop-up notifications until you select to resume them. When you select Until Resumed, this option displays as Notifications [Paused]. You must click **Notifications [Paused]**>**Resume** to turn the notifications back on.
+- **Export Logs**: Click to export logs. Logs are saved as a text file on your device.
+- **Report an Issue**: If your organization has enabled this option, you can click to report an issue. For instructions on completing the form, see [Reporting an Issue with Zscaler Client Connector for Windows](https://help.zscaler.com/zscaler-client-connector/reporting-issue-zscaler-client-connector).
+- **Exit**: Click to exit the app and disable the Zscaler service. Depending on your organization's policies, you might be required to enter a password configured by your organization's admin.
+
+[Image: Right-click the Zscaler Client Connector icon to view quick actions]
+
+You can click the app icon in the menu bar, then click the **Menu** icon in the top right to view a list of options.
+
+- **Open Zscaler**: Opens the Zscaler Client Connector app window.
+- **Authenticate**: Click to authenticate Zscaler Client Connector without opening the app.
+- **Authenticate Early**: Click to reauthenticate Private Access (ZPA) before your authentication expires.
+- **Export Logs**: Click to export logs. Logs are saved as a text file on your device.
+- **Report An Issue**: If your organization has enabled this option, you can click to report an issue. For instructions on completing the form, see [Reporting an Issue with Zscaler Client Connector for macOS](https://help.zscaler.com/zscaler-client-connector/reporting-issue-zscaler-client-connector).
+- **Do Not Disturb**: Pause pop-up notifications:
+  - **Disabled**: Turn off Do Not Disturb mode indefinitely.
+  - **30 mins**: Do not display pop-up notifications for 30 minutes.
+  - **1 hour**: Do not display pop-up notifications for 1 hour.
+  - **2 hours**: Do not display pop-up notifications for 2 hours.
+  - **Enabled**: Turn on Do Not Disturb mode indefinitely.
+- **Settings**: Click to open the app and view the **Settings** > **Application** window.
+- **Quit**: Click to exit the app and disable the Zscaler service. Depending on your organization's policies, you might be required to enter a password configured by your organization's admin.
+
+[Image: Click the Zscaler Client Connector icon, then click the menu icon to view quick actions]
+
+You can press and hold the icon to display a list of options:
+
+- **Authenticate Early**: Reauthenticate Private Access (ZPA) before your authentication expires.
+- **Export Logs**: Export logs that are saved as a text file on your device.
+- **Report an Issue**: If your organization has enabled this option, you can report an issue to Zscaler.
+- **Do Not Disturb**: Pause pop-up notifications:
+  - **Disabled**:Turn notifications off.
+  - **Enabled**: Turn notifications on.
+  - **30 Minutes**: Do not display pop-up notifications for 30 minutes.
+  - **1 Hour**: Do not display pop-up notifications for 1 hour.
+  - **2 Hours**: Do not display pop-up notifications for 2 hours.
+
+[Image: Quick actions menu in Zscaler Client Connector for Android]
+
+You can press and hold the icon to display a list of options:
+
+- **Authenticate Early**: Reauthenticate Private Access before your authentication expires.
+- **Export Logs**: Export logs that are saved as a text file on your device.
+- **Report an Issue**: If your organization has enabled this option, you can report an issue to Zscaler.
+- **Do Not Disturb**: Pause pop-up notifications:
+  - **Disabled**: Turn notifications off.
+  - **Enabled**: Turn notifications on.
+  - **30 Minutes**: Do not display pop-up notifications for 30 minutes.
+  - **1 Hour**: Do not display pop-up notifications for 1 hour.
+  - **2 Hours**: Do not display pop-up notifications for 2 hours.
+
+[Image: Quick actions menu in Zscaler Client Connector for Android on ChromeOS devices.]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/registering-devices-zpa-idp-username","lastmod":"2026-11-12T20:06Z","nid":"1364596"} -->
 ## Registering Devices with the ZPA IdP Username
 
 - Source: https://help.zscaler.com/zscaler-client-connector/registering-devices-zpa-idp-username
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > App Supportability > Registering Devices with the ZPA IdP Username
-- Last modified: 2026-09-30T23:52Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: How to register devices with ZPA IdP username on Zscaler Client Connector.
 
 You can register a device in the Zscaler Admin Console with the username entered for Private Access (ZPA) authentication instead of the username that is used for enrollment in the app.
 
 To register a device with the Private Access IdP username:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > App Supportability**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**App Supportability**.
 2. Select **Register device with ZPA IdP Username**.
 
 [Image: Register device with ZPA IdP Username]
@@ -13531,13 +14031,13 @@ To register a device with the Private Access IdP username:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/release-upgrade-summary-2020","lastmod":"2025-08-13T05:40Z","nid":"1355731"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/release-upgrade-summary-2020","lastmod":"2026-11-18T18:35Z","nid":"1355731"} -->
 ## Release Upgrade Summary (2020)
 
 - Source: https://help.zscaler.com/zscaler-client-connector/release-upgrade-summary-2020
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Release Notes > Zscaler Client Connector Portal Release Notes > Release Upgrade Summary (2020)
-- Last modified: 2025-08-13T05:40Z
+- Last modified: 2026-11-18T18:35Z
 - Summary: Zscaler Client Connector Portal Release Upgrade Summary for service updates deployed per cloud in 2020.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for the Zscaler Client Connector Portal. Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -13601,13 +14101,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/release-upgrade-summary-2025","lastmod":"2026-07-22T12:50Z","nid":"1515706"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/release-upgrade-summary-2025","lastmod":"2026-12-02T05:50Z","nid":"1515706"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/zscaler-client-connector/release-upgrade-summary-2025
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Release Notes > Zscaler Client Connector Portal Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-07-22T12:50Z
+- Last modified: 2026-12-02T05:50Z
 - Summary: Zscaler Client Connector Portal Release Upgrade Summary for service updates deployed per cloud in 2025.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for the Zscaler Client Connector Portal. Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
@@ -13615,16 +14115,16 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/release-upgrade-summary-2026","lastmod":"2026-10-02T15:56Z","nid":"1534303"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/release-upgrade-summary-2026","lastmod":"2026-12-20T05:10Z","nid":"1534303"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/zscaler-client-connector/release-upgrade-summary-2026
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Release Notes > Zscaler Client Connector Portal Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-10-02T15:56Z
+- Last modified: 2026-12-20T05:10Z
 - Summary: Zscaler Client Connector Portal Release Upgrade Summary for service updates deployed per cloud in 2026.
 
-This article provides a summary of all new features and enhancements per Zscaler cloud for the Zscaler Client Connector Portal. Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
+This article provides a summary of all new features and enhancements per Zscaler cloud for the Zscaler Client Connector service. Zscaler will email a notification to your organization's registered support contacts approximately one week before your cloud is upgraded. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -13662,14 +14162,16 @@ To learn how to force remove a device, see [Force Removing a Device from the Zsc
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/reporting-issue-zscaler-client-connector","lastmod":"2026-05-06T12:46Z","nid":"1363101"} -->
-## Reporting an Issue with Zscaler Client Connector
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/reporting-issue-zscaler-client-connector-classic-ui","lastmod":"2026-10-21T21:06Z","nid":"1363101"} -->
+## Reporting an Issue with Zscaler Client Connector in the Classic UI
 
-- Source: https://help.zscaler.com/zscaler-client-connector/reporting-issue-zscaler-client-connector
+- Source: https://help.zscaler.com/zscaler-client-connector/reporting-issue-zscaler-client-connector-classic-ui
 - Product: Client Connector
-- Path: Zscaler Client Connector Help > End User Guide > Reporting an Issue with Zscaler Client Connector
-- Last modified: 2026-05-06T12:46Z
-- Summary: Information on how to report an issue from Zscaler Client Connector.
+- Path: Zscaler Client Connector Help > End User Guide for the Classic UI > Reporting an Issue with Zscaler Client Connector in the Classic UI
+- Last modified: 2026-10-21T21:06Z
+- Summary: Information on how to report an issue from Zscaler Client Connector in the Classic UI.
+
+This article provides information about the Classic UI version of the app available with Zscaler Client Connector versions earlier than 5.0. To learn more about the Modern UI version of the app available with Zscaler Client Connector version 5.0, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
 
 This article covers how to access the **Report an Issue** form and complete the form on different OSs. When you submit the form, depending on your organization's setup, Zscaler Client Connector might send an email to your organization's support admin or submit a ticket directly to Zscaler Support (your support admin receives a copy of this ticket as well). After you submit the form, you receive an email acknowledging the support request.
 
@@ -13991,13 +14493,13 @@ sudo ./config_vpn_dns.sh tun0 "10.11.12.13 10.11.12.14" corp.testco.com
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/restricting-remote-packet-capture","lastmod":"2026-10-01T00:28Z","nid":"1452876"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/restricting-remote-packet-capture","lastmod":"2026-11-12T20:06Z","nid":"1452876"} -->
 ## Restricting Remote Packet Capture
 
 - Source: https://help.zscaler.com/zscaler-client-connector/restricting-remote-packet-capture
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > User Privacy > Restricting Remote Packet Capture
-- Last modified: 2026-10-01T00:28Z
+- Last modified: 2026-11-12T20:06Z
 - Summary: Restricting Remote Packet Capture in Zscaler Client Connector Support
 
 Zscaler Client Connector uses the Npcap library to perform [packet capture](https://help.zscaler.com/zscaler-client-connector/enabling-packet-capture-zscaler-client-connector) for troubleshooting.
@@ -14010,20 +14512,20 @@ If Npcap is already installed, Zscaler Client Connector uses the registry settin
 
 To limit packet capture to administrators only:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure > Advanced Settings > User Privacy**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**User Privacy**.
 2. Enable **Restrict Remote Packet Capture**. [Image: Restrict Remote Packet Capture option]
 3. Click **Save**.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/reverting-zscaler-client-connector","lastmod":"2026-05-07T16:11Z","nid":"1404826"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/reverting-zscaler-client-connector","lastmod":"2026-11-09T20:06Z","nid":"1404826"} -->
 ## Reverting Zscaler Client Connector to the Previous Version
 
 - Source: https://help.zscaler.com/zscaler-client-connector/reverting-zscaler-client-connector
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Downloading & Deployment > Reverting Zscaler Client Connector to the Previous Version
-- Last modified: 2026-05-07T16:11Z
+- Last modified: 2026-11-09T20:06Z
 - Summary: Enable users to revert to the previous Zscaler Client Connector version
 
 If a recent upgrade wasn't successful for some users (e.g., they have issues connecting to Zscaler Client Connector), they can revert to the previous version. This feature applies to Zscaler Client Connector version 3.9 and later for Windows and Zscaler Client Connector version 4.1 and later for macOS.
@@ -14042,7 +14544,7 @@ The revert option is not supported for non-persistent virtual desktop infrastruc
 Enable this option before installing Zscaler Client Connector version 3.9 or later for Windows.
 
 1. Verify that auto-update to the latest version is not enabled. If it is enabled, disable it. To learn more, see [Configuring Update Settings for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-update-settings-zscaler-client-connector).
-2. In the Zscaler Admin Console, go to **Infrastructure** > **Connectors** > **Client** > **Windows**.
+2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **Windows**.
 3. On the App Profiles tab, click **Add Windows Policy**. The **Add Windows Policy** window appears.
 4. Under **Advanced**, click **Enable Zscaler Client Connector Revert**.
 5. If you want to require users to enter a password to revert to the previous version, add a password in the **Revert Password** field.
@@ -14051,7 +14553,7 @@ Enable this option before installing Zscaler Client Connector version 3.9 or lat
 Enable this option before installing Zscaler Client Connector version 4.1 or later for macOS.
 
 1. Verify that auto-update to the latest version is not enabled. If it is enabled, disable it. To learn more, see [Configuring Update Settings for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-update-settings-zscaler-client-connector).
-2. In the Zscaler Admin Console, go to**Infrastructure** > **Connectors** > **Client** > **macOS**.
+2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **macOS**.
 3. On the App Profiles tab, click **Add macOS Policy**. The **Add macOS Policy** window appears.
 4. Under **Advanced**, click **Enable Zscaler Client Connector Revert**.
 5. If you want to require users to enter a password to revert to the previous version, add a password in the **Revert Password** field.
@@ -14088,20 +14590,20 @@ There are two ways users can revert to the previous Zscaler Client Connector ver
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/searching-app-profile","lastmod":"2026-09-22T15:33Z","nid":"1443771"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/searching-app-profile","lastmod":"2026-11-16T10:26Z","nid":"1443771"} -->
 ## Searching for a Zscaler Client Connector App Profile
 
 - Source: https://help.zscaler.com/zscaler-client-connector/searching-app-profile
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Client Connector Profile Management > Searching for a Zscaler Client Connector App Profile
-- Last modified: 2026-09-22T15:33Z
+- Last modified: 2026-11-16T10:26Z
 - Summary: Searching for an App Profile
 
 You can quickly find a specific [Zscaler Client Connector App Profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-profiles) using the Searchfield by selecting different criteria to narrow down your search results.
 
 To find a Zscaler Client Connector Profile using the Search field:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure**> **Client Connector**> **Select OS.**
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure**> **Client Connector**> <**OS**>.
 2. On the **App Profiles**tab, you can select a search option from the drop-down menu.
 3. Select the **Search** field. You can search using the following criteria:
 
@@ -14117,38 +14619,35 @@ To clear the **Search**field, delete the search term you typed and press `Enter`
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/searching-device-groups","lastmod":"2026-09-30T23:22Z","nid":"1444011"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/searching-device-groups","lastmod":"2026-11-09T20:06Z","nid":"1444011"} -->
 ## Searching for Device Groups
 
 - Source: https://help.zscaler.com/zscaler-client-connector/searching-device-groups
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Searching for Device Groups
-- Last modified: 2026-09-30T23:22Z
-- Summary: Searching for a Device Group on the Device Group page
+- Last modified: 2026-11-09T20:06Z
+- Summary: Information on searching for a device group on the Device Groups page.
 
-You can quickly locate a specific device group using the Searchfield.
+You can quickly locate a specific device group using the Search field.
 
-To find a Device Group using the Searchfield:
+To find a device group using the Search field:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**> **Client Connector**> **Device Groups**.
-2. In the **Search**field, select a search option from the drop-down menu. You can search by Group Name and Device Posture.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Device Groups**.
+2. In the **Search** field, select a search option from the drop-down menu. You can search by Group Name and Device Posture. When searching by Device Posture, you must enter the exact Device Posture name.
+3. Enter search words and press `Enter` to display your search results.
 
-When searching by Device Posture, you must enter the exact Device Posture name.
-
-1. Enter search words and press `Enter` to display your search results.
-
-To clear the **Search**field, delete the search term you typed and press `Enter`.
+To clear the **Search** field, delete the search term you typed and press `Enter`.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/searching-device-posture-profile","lastmod":"2026-09-30T21:06Z","nid":"1443931"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/searching-device-posture-profile","lastmod":"2026-11-06T20:06Z","nid":"1443931"} -->
 ## Searching for a Device Posture Profile
 
 - Source: https://help.zscaler.com/zscaler-client-connector/searching-device-posture-profile
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Device Posture Profiles > Searching for a Device Posture Profile
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-11-06T20:06Z
 - Summary: Searching for a Device Posture Profile on the Device Posture page
 
 You can quickly locate a specific device posture profile using the Searchfield.
@@ -14156,48 +14655,48 @@ You can quickly locate a specific device posture profile using the Searchfield.
 To find a Device Posture Profile using the Search field:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Client Connector** > **Device Posture**.
-2. In the **Search**field, enter search words and press `Enter` to display your search results.
+2. In the Search field, enter search words and press Enter to display your search results.
 
 To clear the **Search**field, delete the search term you typed and press `Enter`.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/searching-forwarding-profile","lastmod":"2026-09-21T09:10Z","nid":"1443831"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/searching-forwarding-profile","lastmod":"2026-12-21T17:39Z","nid":"1443831"} -->
 ## Searching for a Forwarding Profile
 
 - Source: https://help.zscaler.com/zscaler-client-connector/searching-forwarding-profile
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Forwarding Traffic Management > Searching for a Forwarding Profile
-- Last modified: 2026-09-21T09:10Z
+- Last modified: 2026-12-21T17:39Z
 - Summary: Searching for a Forwarding Profile
 
-You can quickly locate a specific forwarding profile using the Searchfield.
+You can quickly locate a specific forwarding profile using the searchfield.
 
-To find a Forwarding Profile using the Searchfield:
+To find a Forwarding Profile using the searchfield:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Forwarding Profile**.
 2. In the **Search** **by Profile Name** field, enter search words and press `Enter` to display your search results.
 
-To clear the **Search**field, delete the search term you typed and press `Enter`.
+[Image: Search for a Forwarding Profile]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/searching-internet-saas-posture-profile","lastmod":"2026-09-30T21:06Z","nid":"1444031"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/searching-internet-saas-posture-profile","lastmod":"2026-11-11T12:28Z","nid":"1444031"} -->
 ## Searching for an Internet & SaaS Posture Profile
 
 - Source: https://help.zscaler.com/zscaler-client-connector/searching-internet-saas-posture-profile
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Device Posture Profiles > Searching for an Internet & SaaS Posture Profile
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-11-11T12:28Z
 - Summary: Searching for an Internet & SaaS Posture Profile on the Internet & SaaS Posture Profiles page
 
 You can quickly locate a specific Internet & SaaS posture profile using the Search field.
 
 To find an Internet & SaaS Posture Profile using the Search field:
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure**>**Client Connector** > **Internet & SaaS Posture Profiles**.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure**>**Client Connector** > **Internet & SaaS Posture Profile**.
 2. In the **Search**field, enter search words and press `Enter` to display your search results.
 
 To clear the **Search**field, delete the search term you typed and press `Enter`.
@@ -14205,21 +14704,21 @@ To clear the **Search**field, delete the search term you typed and press `Enter`
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/searching-trusted-network","lastmod":"2026-10-02T21:06Z","nid":"1443956"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/searching-trusted-network","lastmod":"2026-12-21T17:42Z","nid":"1443956"} -->
 ## Searching for a Trusted Network
 
 - Source: https://help.zscaler.com/zscaler-client-connector/searching-trusted-network
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Forwarding Traffic Management > Searching for a Trusted Network
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-12-21T17:42Z
 - Summary: Search for a trusted network using search criteria
 
-You can quickly find a specific trusted network using the **Search** field by selecting different criteria to narrow your search results.
+You can quickly find a specific trusted network using the search field by selecting different criteria to narrow your search results.
 
-To find a Trusted Network using the **Search**field:
+To find a Trusted Network using the search field:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Location Management**> **Trusted Networks**.
-2. In the **Search**field, select a search option from the drop-down menu. You can search using the following criteria:
+2. In the search field, select a search option from the drop-down menu. You can search using the following criteria:
 
 - Network Name
 - DNS Servers
@@ -14229,12 +14728,11 @@ To find a Trusted Network using the **Search**field:
 - Default Gateway
 - DHCP Server
 - Egress IP
+- SSID
 
-1. Enter search words and press `Enter` to display your search results.
+1. Enter search words to display your search results.
 
 [Image: Search for a Trusted Network]
-
-To clear the **Search**field, delete the search term you typed and press `Enter`.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -14257,30 +14755,29 @@ Zscaler Client Connector is a lightweight, tamper-resistant agent that connects 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/selective-entitlement-enabling-deception-group-users","lastmod":"2024-10-23T03:51Z","nid":"1402651"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/selective-entitlement-enabling-deception-group-users","lastmod":"2026-11-12T20:06Z","nid":"1402651"} -->
 ## Enabling Deception for a Group of Users
 
 - Source: https://help.zscaler.com/zscaler-client-connector/selective-entitlement-enabling-deception-group-users
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling Deception for a Group of Users
-- Last modified: 2024-10-23T03:51Z
-- Summary: Enabling Deception for a Group of Users
+- Last modified: 2026-11-12T20:06Z
+- Summary: Information on Deception and how to enable Deception for a group of users.
 
-You can use Zscaler Service Entitlement to select which users can enroll into Zscaler Deception. To enable Deception for only a select group of users, you must deploy Zscaler Client Connector for Windows 3.9 or later.
+You can use Zscaler Service Entitlement to select which users can enroll into Deception. To enable Deception for only a select group of users, you must deploy Zscaler Client Connector for Windows 3.9 or later.
 
 ## Enabling Deception for User Groups
 
 To enable Deception for a group of users:
 
-1. In the Zscaler Client Connector Portal, go to **Administration**.
-2. In the left menu, select **Zscaler Service Entitlement**.
-3. Click the **Zscaler Deception (Deception)** tab.
-4. To enable Deception for only a group of users, ensure that **Zscaler Deception Enabled by Default**is disabled. If this setting is enabled, Deception is available for all users and you cannot assign Deception to a group.
-5. Select a group of users from the **User Groups** drop-down menu and click **Done**. The default setting is **None**. This option means no groups have access to Deception and allows users to keep their current settings.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement** > **Deception**.
+2. Click **Edit**.
+3. To enable Deception for only a group of users, ensure that **Zscaler Deception Enabled by Default**is disabled. If this setting is enabled, Deception is available for all users and you cannot assign Deception to a group.
+4. Select a group of users from the drop-down menu, then click outside of the menu. By default, no groups are selected, which indicates that no groups have access to Deception, which indicates that no groups have access to Deception and allows users to keep their current settings.
 
-Groups are defined in the ZIA Admin Portal. If you do not see your groups, ensure that groups were synced to the Zscaler Client Connector Portal. To learn more, see [Syncing Directory Groups between the ZIA Admin Portal and App Portal](https://help.zscaler.com/zscaler-client-connector/syncing-directory-groups-between-zia-admin-portal-and-zscaler-client-connector-portal).
+Groups are defined in the Zscaler Admin Console. If you do not see your groups, ensure that groups are synced between Internet & SaaS and Zscaler Client Connector. To learn more, see [Syncing Directory Groups between Internet & SaaS and Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/syncing-directory-groups-between-internet-saas-and-zscaler-client-connector).
 
-1. Select **Logout Zscaler Client Connector when Zscaler Deception Entitlement is Enabled**to automatically log users out of Zscaler Client Connector when Deception is enabled for a device group. Users can then log in again to enable the Deception service. This applies to customers using ZPA only or ZPA and Zscaler Deception. When disabled, Zscaler Client Connector runs without the ZDX service until the next Zscaler Client Connector login.
+1. Select **Logout Zscaler Client Connector when Zscaler Deception Entitlement is Enabled**to automatically log users out of Zscaler Client Connector when Deception is enabled for a device group. Users can then log in again to enable the Deception service. This applies to customers using Private Access only or Private Access and Deception. When disabled, Zscaler Client Connector runs without the Digital Experience service until the next Zscaler Client Connector login.
 
 [Image: Zscaler Deception tab in Zscaler Service Entitlement]
 
@@ -14290,7 +14787,7 @@ Your users' devices are updated the next time they connect. If users are already
 
 ## Possible Configurations for Deception
 
-The following table provides possible configurations for the Zscaler Service Entitlement feature and the resulting behavior of the Zscaler Deception service:
+The following table provides possible configurations for the Zscaler Service Entitlement feature and the resulting behavior of the Deception service:
 
 | **Zscaler Deception Enabled by Default** | **Groups Specified** | **Behavior** |
 | --- | --- | --- |
@@ -14301,107 +14798,111 @@ The following table provides possible configurations for the Zscaler Service Ent
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/selective-entitlement-enabling-zdx-group-users","lastmod":"2026-09-30T20:16Z","nid":"1355776"} -->
-## Enabling ZDX for a Group of Users
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/selective-entitlement-enabling-digital-experience-group-users","lastmod":"2026-11-12T20:06Z","nid":"1355776"} -->
+## Enabling Digital Experience for a Group of Users
 
-- Source: https://help.zscaler.com/zscaler-client-connector/selective-entitlement-enabling-zdx-group-users
+- Source: https://help.zscaler.com/zscaler-client-connector/selective-entitlement-enabling-digital-experience-group-users
 - Product: Client Connector
-- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling ZDX for a Group of Users
-- Last modified: 2026-09-30T20:16Z
-- Summary: Information on the Zscaler Service Entitlement feature and how to enable Zscaler Digital Experience (ZDX) for a group of users.
+- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling Digital Experience for a Group of Users
+- Last modified: 2026-11-12T20:06Z
+- Summary: Information on the Zscaler Service Entitlement feature and how to enable Digital Experience for a group of users.
 
-You can use Zscaler Service Entitlement to select which users can enroll into ZDX. To enable ZDX for only a select group of users, you must deploy Zscaler Client Connector 2.2.1 or later.
+You can use Zscaler Service Entitlement to select which users can enroll into Digital Experience. To enable Digital Experience for only a select group of users, you must deploy Zscaler Client Connector 2.2.1 or later.
 
-If you’re using device groups, the user must belong to both the device group and user group to avoid disconnecting ZPA services.To learn more, see <a href="/zscaler-client-connector/add-device-groups-zscaler-private-access-zpa" target="_blank">Creating Device Groups</a>.</p>
+If you’re using device groups, the user must belong to both the device group and user group to avoid disconnecting Private Access services. To learn more, see [Creating Device Groups](https://help.zscaler.com/zscaler-client-connector/create-device-groups).
 
-## Enabling ZDX at a Group Level
+## Enabling Digital Experience at a Group Level
 
-To enable ZDX for a group of users:
+To enable Digital Experience for a group of users:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Client Connector Entitlement** > **Digital Experience**.
-2. To enable ZDX for only a group of users, ensure that **ZDX Enabled by Default** is disabled. If this setting is enabled, then ZDX is available for all users and you cannot assign ZDX to a group.
-3. Select a group of users from the drop-down menu and click **Done**. The default setting is **None**. This option means no groups have access to ZDX. This allows users to keep their current settings, allowing you to choose when to configure it for them.
+2. Click **Edit**.
+3. To enable Digital Experience for only a group of users, ensure that **ZDX Enabled by Default** is disabled. If this setting is enabled, then Digital Experience is available for all users and you cannot assign Digital Experience to a group.
+4. Select a group of users from the drop-down menu, then click outside of the menu. By default, no groups are selected, which indicates that no groups have access to Digital Experience. This allows users to keep their current settings, allowing you to choose when to configure it for them.
 
-These groups are defined in the ZIA Admin Portal. If you do not see your groups, ensure that groups were synced to the Zscaler Client Connector Portal. To learn more, see [Syncing Directory Groups between the ZIA Admin Portal and App Portal](https://help.zscaler.com/zscaler-client-connector/syncing-directory-groups-between-zscaler-admin-portal-and-app-portal).
+Groups are defined in the Zscaler Admin Console. If you do not see your groups, ensure that groups are synced between Internet & SaaS and Zscaler Client Connector. To learn more, see [Syncing Directory Groups between Internet & SaaS and Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/syncing-directory-groups-between-internet-saas-and-zscaler-client-connector).
 
-1. To enable ZDX for [device groups](https://help.zscaler.com/zscaler-client-connector/about-device-groups-0), select one or more groups from the **Device Groups** drop-down menu.
-2. Select **Logout Zscaler Client Connector when ZDX Entitlement is Enabled** to automatically log users out of Zscaler Client Connector when ZDX is enabled for a device group. Users can then log in again to enable the ZDX service. This applies to customers using ZPA only or ZPA and Zscaler Deception. When disabled, Zscaler Client Connector runs without the ZDX service until the next Zscaler Client Connector login.
+1. To enable Digital Experience for [device groups](https://help.zscaler.com/zscaler-client-connector/about-device-groups-0), enable **Device Groups**, then select one or more groups from the drop-down menu.
+2. Select **Logout Zscaler Client Connector when ZDX Entitlement is Enabled** to automatically log users out of Zscaler Client Connector when Digital Experience is enabled for a device group. Users can then log in again to enable the Digital Experience service. This applies to customers using Private Access only or Private Access and Deception. When disabled, Zscaler Client Connector runs without the Digital Experience service until the next Zscaler Client Connector login.
 
-[Image: Configure ZDX user groups for Zscaler Service Entitlement]
+[Image: Configure Digital Experience user groups for Zscaler Service Entitlement]
 
 1. Click **Save**.
 
 This updates your users' devices the next time they connect. If they are already connected, the devices automatically update in 60 minutes. To manually update their devices, users can go into Zscaler Client Connector and click **Update Policy** from the **More** window. After manually refreshing, they must reauthenticate on the **Digital Experience** window.
 
-## Possible Configurations for ZDX
+## Possible Configurations for Digital Experience
 
-The following table provides possible configurations for the Zscaler Service Entitlement feature and the resulting behavior of the ZDX service:
+The following table provides possible configurations for the Zscaler Service Entitlement feature and the resulting behavior of the Digital Experience service:
 
 | **ZDX Enabled by Default** | **Groups Specified** | **Behavior** |
 | --- | --- | --- |
-| Enabled | N/A | ZDX service is enabled for all users |
-| Disabled | No | ZDX service is not enabled for any users |
-| Disabled | Yes | ZDX service is enabled only for the specified group of users |
+| Enabled | N/A | Digital Experience service is enabled for all users |
+| Disabled | No | Digital Experience service is not enabled for any users |
+| Disabled | Yes | Digital Experience service is enabled only for the specified group of users |
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/selective-entitlement-enabling-zpa-group-users","lastmod":"2026-09-30T16:58Z","nid":"1334671"} -->
-## Enabling ZPA for a Group of Users
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/selective-entitlement-enabling-private-access-group-users","lastmod":"2026-11-12T12:08Z","nid":"1334671"} -->
+## Enabling Private Access for a Group of Users
 
-- Source: https://help.zscaler.com/zscaler-client-connector/selective-entitlement-enabling-zpa-group-users
+- Source: https://help.zscaler.com/zscaler-client-connector/selective-entitlement-enabling-private-access-group-users
 - Product: Client Connector
-- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling ZPA for a Group of Users
-- Last modified: 2026-09-30T16:58Z
+- Path: Zscaler Client Connector Help > Zscaler Service Entitlement > Enabling Private Access for a Group of Users
+- Last modified: 2026-11-12T12:08Z
 - Summary: Information on the Zscaler Service Entitlement feature and how to enable Zscaler Private Access (ZPA) for a group of users.
 
-You can use Zscaler Service Entitlement to select which users can enroll into Zscaler Private Access (ZPA). Configuring ZPA using a small subset of users allows for testing before rolling out the service to all users.
+You can use Zscaler Service Entitlement to select which users can enroll into Private Access. Configuring Private Access using a small subset of users allows for testing before rolling out the service to all users.
 
-To enable ZPA for only a select group of users, you must deploy Zscaler Client Connector 1.2.4 or later. However, earlier versions of Zscaler Client Connector always have ZPA enabled, regardless of the Zscaler Service Entitlement setting.
+To enable Private Access for only a select group of users, you must deploy Zscaler Client Connector 1.2.4 or later. However, earlier versions of Zscaler Client Connector always have Private Access enabled, regardless of the Zscaler Service Entitlement setting.
 
-- For ZPA instances created before July 2017, ZPA is enabled for all users by default. This preserves the existing behavior of ZPA enrollment prior to the addition of the selective entitlement feature.
-- For ZPA instances created after July 2017, ZPA is disabled by default. This allows you to determine when and how to provision ZPA for your users.
+- For Private Access instances created before July 2017, Private Access is enabled for all users by default. This preserves the existing behavior of Private Access enrollment prior to the addition of the selective entitlement feature.
+- For Private Access instances created after July 2017, Private Access is disabled by default. This allows you to determine when and how to provision Private Access for your users.
 
-If you’re using device groups, the user must belong to both the device group and user group to avoid disconnecting ZPA services.To learn more, see <a href="/zscaler-client-connector/add-device-groups-zscaler-private-access-zpa" target="_blank">Creating Device Groups</a>.</p>
+If you're using device groups, the user must belong to both the device group and user group to avoid disconnecting Private Access services. To learn more, see [Creating Device Groups](https://help.zscaler.com/zscaler-client-connector/create-device-groups).
 
-## Enabling ZPA for User Groups
+## Enabling Private Access for User Groups
 
-To enable ZPA for a group of users:
+To enable Private Access for a group of users:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**> **Client Connector Entitlement** > **Private Access**.
-2. To enable ZPA for only a group of users, ensure that **ZPA Enabled by Default for User Tunnel**is disabled. If this setting is enabled, ZPA is available for all users and you cannot assign ZPA to a group.
+2. Click **Edit**.
+3. To enable Private Access for only a group of users, ensure that **ZPA Enabled by Default for User Tunnel**is disabled. If this setting is enabled, Private Access is available for all users and you cannot assign Private Access to a group.
 
 ****[Image: Configure setting for ZPA Enabled by Default for User Tunnel]****
 
-1. Select a group of users from the drop-down menu and click **Done**. The default setting is **None**. This option means no groups have access to ZPA. This allows users to keep their current settings.
+1. Select a group of users from the drop-down menu, then click outside of the menu. By default, no user groups are selected, which indicates that no groups have access to Private Access. This allows users to keep their current settings.
 
-These groups are defined in the ZIA Admin Portal. If you do not see your groups, ensure that groups were synced to the Zscaler Client Connector Portal. To learn more, see [Syncing Directory Groups between the ZIA Admin Portal and App Portal](https://help.zscaler.com/zscaler-client-connector/syncing-directory-groups-between-zscaler-admin-portal-and-app-portal).
+Groups are defined in the Zscaler Admin Console. If you do not see your groups, ensure that groups are synced between Internet & SaaS and Zscaler Client Connector. To learn more, see [Syncing Directory Groups between Internet & SaaS and Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/syncing-directory-groups-between-internet-saas-and-zscaler-client-connector).
 
 1. Click **Save**.
 
-This updates your users' devices the next time they connect. If they are already connected, the devices automatically update in 60 minutes. To manually update their devices, users can go into Zscaler Client Connector and click **Update Policy** from the **More** window. After manually refreshing the device, they must [reauthenticate on the **Private Access** page](https://help.zscaler.com/zpa/about-reauthPolicy#understandReauth).
+This updates your users' devices the next time they connect. If they are already connected, the devices automatically update in 60 minutes. To manually update their devices, users can go into Zscaler Client Connector and click **Update Policy** from the **More** window. After manually refreshing the device, they must [reauthenticate on the **Private Access** page](https://help.zscaler.com/zpa/about-timeout-policy#understandReauth).
 
-## Possible Configurations for ZPA
+## Possible Configurations for Private Access
 
-The following table provides possible configurations for the Zscaler Service Entitlement feature and the resulting behavior of the ZPA service:
+The following table provides possible configurations for the Zscaler Service Entitlement feature and the resulting behavior of the Private Access service:
 
-| **ZPA Enabled by Default** | **Groups Specified** | **Behavior** |
+| **Private Access Enabled by Default** | **Groups Specified** | **Behavior** |
 | --- | --- | --- |
-| Enabled | N/A | ZPA service is enabled for all users |
-| Disabled | No | ZPA service is not enabled for any users |
-| Disabled | Yes | ZPA service is enabled only for the specified group of users |
+| Enabled | N/A | Private Access service is enabled for all users |
+| Disabled | No | Private Access service is not enabled for any users |
+| Disabled | Yes | Private Access service is enabled only for the specified group of users |
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/self-service-notifications-zscaler-client-connector","lastmod":"2024-04-14T07:06Z","nid":"1473946"} -->
-## Self Service Notifications in Zscaler Client Connector
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/self-service-notifications-zscaler-client-connector-classic-ui","lastmod":"2026-10-21T21:06Z","nid":"1473946"} -->
+## Self Service Notifications in Zscaler Client Connector in the Classic UI
 
-- Source: https://help.zscaler.com/zscaler-client-connector/self-service-notifications-zscaler-client-connector
+- Source: https://help.zscaler.com/zscaler-client-connector/self-service-notifications-zscaler-client-connector-classic-ui
 - Product: Client Connector
-- Path: Zscaler Client Connector Help > End User Guide > Self Service Notifications in Zscaler Client Connector
-- Last modified: 2024-04-14T07:06Z
-- Summary: How the Self Service notifications appear on Zscaler Client Connector
+- Path: Zscaler Client Connector Help > End User Guide for the Classic UI > Self Service Notifications in Zscaler Client Connector in the Classic UI
+- Last modified: 2026-10-21T21:06Z
+- Summary: How the Self Service notifications appear on Zscaler Client Connector in the Classic UI
+
+This article provides information about the Classic UI version of the app available with Zscaler Client Connector versions earlier than 5.0. To learn more about the Modern UI version of the app available with Zscaler Client Connector version 5.0, see [Using Zscaler Client Connector in the Modern UI](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-modern-ui).
 
 After the admins have [configured the Self Service settings](https://help.zscaler.com/zdx/configuring-self-service-settings), users receive notifications when issues are detected and need attention. Each notification contains a brief diagnosis and recommendation that might resolve the CPU or Wi-Fi issue.
 
@@ -14435,13 +14936,37 @@ You can also provide feedback if you found the recommendation helpful.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/soft-removing-device-zscaler-admin-console","lastmod":"2026-09-30T21:06Z","nid":"1390891"} -->
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/sharing-system-info-logs","lastmod":"2026-12-09T21:03Z","nid":"1529193"} -->
+## Sharing System Info and Logs
+
+- Source: https://help.zscaler.com/zscaler-client-connector/sharing-system-info-logs
+- Product: Client Connector
+- Path: Zscaler Client Connector Help > Zscaler Client Connector Support Settings > User Privacy > Sharing System Info and Logs
+- Last modified: 2026-12-09T21:03Z
+- Summary: How to enable automatic retrieval and analyzing of Zscaler Client Connector log bundles
+
+You can allow Zscaler to retrieve and analyze Zscaler Client Connector log bundles to expedite resolution of customer-reported issues and to proactively identify conditions that might affect your experience before you report them. When enabled, Zscaler Client Connector collects the information and holds it in secure cloud storage where only Zscaler Support can access it.
+
+The information collected can include personally identifiable information (PII). To learn more about how Zscaler handles PII, see the [Zscaler Privacy FAQ](https://www.zscaler.com/privacy/faq).
+
+To share system info and logs:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure**>**Advanced Settings**>**User Privacy**.
+2. Click **Edit**, and select one or both of the following options: [Image: Select one or both options to share system info and logs]
+  - **Share System Info and Logs for Support Cases**: Allow Zscaler Support to retrieve log bundles tied only to an active support case or incident. This option is enabled by default. This option was formerly labeled **Enable Auto System Info and Log Fetch**.
+  - **Share System Info and Logs When an Issue Is Detected**: Allow Zscaler Support to retrieve log bundles when Zscaler telemetry detects a potential issue. Zscaler recommends enabling this option.
+3. Click **Save**.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/soft-removing-device-zscaler-admin-console","lastmod":"2026-12-21T20:06Z","nid":"1390891"} -->
 ## Soft Removing a Device from the Zscaler Admin Console
 
 - Source: https://help.zscaler.com/zscaler-client-connector/soft-removing-device-zscaler-admin-console
 - Product: Client Connector
 - Path: Zscaler Client Connector Help > Managing Devices > Soft Removing a Device from the Zscaler Admin Console
-- Last modified: 2026-09-30T21:06Z
+- Last modified: 2026-12-21T20:06Z
 - Summary: Procedure to soft remove a device from the Zscaler Admin Console as an admin
 
 This article provides instructions on how to soft remove a device from the Zscaler Admin Console as an admin. Soft removing a device does not immediately remove it from the Zscaler Admin Console. To force remove a device, see [Force Removing a Device from the Zscaler Admin Console](https://help.zscaler.com/zscaler-client-connector/force-removing-device-zscaler-admin-console). When you remove a device, Zscaler Client Connector logs out the user but does not uninstall the app from the device. To uninstall the app, see [Uninstalling Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/uninstalling-zscaler-client-connector).
@@ -14453,473 +14978,14 @@ After soft removal, the following circumstances might require you to [force remo
 
 To soft remove a device from the Zscaler Admin Console:
 
+You can only soft remove devices that are in a **Registered** device state.
+
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Client Connector** > **Device Overview**.
-2. Search for the **Device ID**orthe**User ID** you want to remove.
-3. Select the checkbox on the right and click **Remove Checked Devices**. The device state changes to **Removal Pending**. After the update is complete, typically in one hour, the **Removal Pending** device state changes to **Removed**, and the device is removed from the Zscaler Admin Console. Device removal can take up to an hour. The end user can immediately remove the device from Zscaler Client Connector. To learn more, see [Deprovisioning Your Device from Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/deprovisioning-zscaler-client-connector?check_logged_in=1).
-<!-- /ZS-ARTICLE -->
+2. Search for the device you want to remove.
+3. On the row of the device, select the **Delete** icon in the **Actions** column.
+4. On the **Delete Device** window, enter **CONFIRM** in the provided textbox, then click **Delete**.
 
----
+In the Zscaler Admin Console, the device is removed and its device state changes to **Removed** immediately.
 
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/step-step-configuration-guide-zscaler-client-connector","lastmod":"2026-04-03T16:09Z","nid":"1285406"} -->
-## Step-by-Step Configuration Guide for Zscaler Client Connector
-
-- Source: https://help.zscaler.com/zscaler-client-connector/step-step-configuration-guide-zscaler-client-connector
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > Step-by-Step Configuration Guide for Zscaler Client Connector
-- Last modified: 2026-04-03T16:09Z
-- Summary: Information on the configuration tasks an organization must complete to begin using Zscaler Client Connector.
-
-This guide takes you step-by-step through the configuration tasks you must complete to begin using Zscaler Client Connector for your organization.
-
-Before you begin configuring Zscaler Client Connector, Zscaler recommends reading the following articles:
-
-- [What Is Zscaler Client Connector?](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector)
-- [About the Zscaler Admin Console](https://help.zscaler.com/zscaler-client-connector/about-zscaler-app-portal)
-- [Using Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector)
-- [Zscaler Client Connector Processes to Allowlist](https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-processes-allowlist)
-
-## Configuring Zscaler Client Connector
-
-To configure Zscaler Client Connector, complete the following steps:
-
-- Step 1: Complete System Requirements and Prerequisite Tasks
-- Step 2: Configure Your Administration Settings
-- Step 3: Configure Your Zscaler Client Connector Profiles
-- Step 4: Download Zscaler Client Connector
-- Step 5: Customize Zscaler Client Connector with Installer Options
-- Step 6: Deploy Zscaler Client Connector
-
-Before you begin configuring Zscaler Client Connector, complete the following system requirements and prerequisite tasks:
-
-- Windows Requirements
-- macOS Requirements
-- Linux Requirements
-- iOS Requirements
-- Android Requirements
-- Android on ChromeOS Requirements
-- Internet & SaaS Prerequisite Tasks
-- Private Access Prerequisite Tasks
-- Digital Experience (ZDX) Prerequisite Tasks (Windows and macOS)
-
-- Supported versions: For a list of supported Zscaler Client Connector versions and supported OS versions for Windows, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions).
-- Disk usage: 200 MB
-- Memory usage: 150 MB
-- Processor capable of running operating systems supported by Zscaler Client Connector.
-- Microsoft .NET Framework 4 and later.
-- Supported languages: For a list of supported languages for localization, see [Localization Support](https://help.zscaler.com/zscaler-client-connector/localization-support).
-- Allowlist Zscaler Client Connector processes and configure firewall bypasses.
-
-While Zscaler has allowlist agreements for Zscaler Client Connector in place with specific endpoint protection vendors such as Trend Micro and Kaspersky Labs, for some endpoint protection products like anti-virus and personal firewall, you might need to perform additional allowlist to ensure full Zscaler Client Connector functionality. To learn more, see [Zscaler Client Connector Processes to Allowlist](https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-processes-allowlist).
-
-- Limitations and dependencies
-
-For Windows, note the following:
-
-- [Upgrading to Zscaler Client Connector 3.7 for Windows](https://help.zscaler.com/zscaler-client-connector/upgrading-zscaler-client-connector-3.7-windows)
-- [Upgrading to Windows 10, Version 2004](https://help.zscaler.com/zscaler-client-connector/upgrading-windows-10-version-2004)
-
-- Supported versions: For a list of supported Zscaler Client Connector versions and supported OS versions for macOS, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions).
-- Disk usage: 200 MB
-- Memory usage: 150 MB
-- Processor capable of running operating systems supported by Zscaler Client Connector.
-- If you are using Tunnel mode in your [forwarding profile](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-app), ensure that you disabled the system firewall.
-- Supported languages: For a list of supported languages for localization, see [Localization Support](https://help.zscaler.com/zscaler-client-connector/localization-support).
-- Allowlist Zscaler Client Connector processes and configure firewall bypasses.
-
-While Zscaler has allowlist agreements for Zscaler Client Connector in place with specific endpoint protection vendors such as Trend Micro and Kaspersky Labs, for some endpoint protection products like anti-virus and personal firewall, you might need to perform additional allowlist to ensure full Zscaler Client Connector functionality. To learn more, see [Zscaler Client Connector Processes to Allowlist](https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-processes-allowlist).
-
-- Limitations and dependencies
-
-For macOS, note the following:
-
-- [Using Zscaler Client Connector with Cisco AnyConnect on macOS Catalina](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-cisco-anyconnect-macos-catalina)
-- [Upgrading to macOS Big Sur](https://help.zscaler.com/zscaler-client-connector/upgrading-macos-big-sur)
-- [Upgrading to macOS Catalina](https://help.zscaler.com/zscaler-client-connector/upgrading-macos-catalina)
-
-- Supported versions: For a list of supported Zscaler Client Connector versions and supported OS versions for Linux, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions).
-- Disk usage: 200 MB
-- Memory usage: 150 MB
-- x86-64 architecture processor capable of running operating systems supported by Zscaler Client Connector.
-
-- Limitations and dependencies
-
-For Linux, note the following:
-
-- [Resolving Auto-Update Issues for Zscaler Client Connector Linux 1.2](https://help.zscaler.com/zscaler-client-connector/resolving-auto-update-issues-zscaler-client-connector-linux-1.2)
-- [Missing Zscaler Client Connector Gnome Tray icon for Linux](https://help.zscaler.com/zscaler-client-connector/missing-zscaler-client-connector-gnome-tray-icon)
-- [Resolving Zscaler Client Connector Linux 1.2 DNS Configuration Issues for VPNs](https://help.zscaler.com/zscaler-client-connector/resolving-zscaler-client-connector-linux-1.2-dns-configuration-issues-vpns)
-
-- Supported versions: For a list of supported Zscaler Client Connector versions and supported OS versions for iOS, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions).
-- Compatible with iPhone, iPad, and iPod touch.
-- 20 MB required for installation and additional space for logs.
-
-- Limitations and dependencies
-
-For iOS, note the following:
-
-- [Using the Unauthorized Modification Device Posture Profile](https://help.zscaler.com/zscaler-client-connector/using-unauthorized-modification-device-posture-profile)
-
-- Supported versions: For a list of supported Zscaler Client Connector versions and supported OS versions for Android, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions).
-- 21 MB required for installation and additional space for logs.
-
-- Limitations and dependencies
-
-For Android, note the following:
-
-- [Upgrading to Zscaler Client Connector version 1.9 for Android](https://help.zscaler.com/zscaler-client-connector/upgrading-android-1.9)
-- [Upgrading to Android 10](https://help.zscaler.com/zscaler-client-connector/upgrading-android-10)
-- [Using the Unauthorized Modification Device Posture Profile](https://help.zscaler.com/zscaler-client-connector/using-unauthorized-modification-device-posture-profile)
-
-- Supported versions: For a list of supported Zscaler Client Connector versions and supported OS versions for Android on ChromeOS, see [Supported Versions](https://help.zscaler.com/eos-eol/supported-versions).
-- 21 MB required for installation and additional space for logs.
-
-- Configure appropriate security and access settings in the ZIA Admin Portal.
-- You must have one of the following for authentication:
-  - An authentication mechanism configured and users provisioned on the ZIA service.
-  - If you do not have an authentication mechanism installed, you must [use the Zscaler Client Connector Portal as your Identity Provider (IdP)](https://help.zscaler.com/zscaler-client-connector/using-zscaler-app-portal-identity-provider) to provision and authenticate users.
-- Configure your organization's firewall to allow the necessary connections. For detailed information about the traffic your firewall must allow, go to config.zscaler.com/<Zscaler Cloud Name>/zscaler-app. For example, if your cloud name is zscalertwo.net, you would go to config.zscaler.com/zscalertwo.net/zscaler-app. To learn more, see [What Is my cloud name for ZIA?](https://help.zscaler.com/zia/what-my-cloud-name-zia)
-- (Optional) Enable SSL inspection for users running Zscaler Client Connector. To learn more, see [Configuring SSL Inspection for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-ssl-inspection-zscaler-app).
-
-To learn more, see [Deploying and Managing Zscaler Client Connector for ZIA](https://help.zscaler.com/zia/deploying-managing-zscaler-client-connector-zia).
-
-- Configure appropriate security and access settings in the Zscaler Admin Console.
-- SAML-based authentication must be configured and users provisioned. You cannot use the Zscaler Client Connector Portal as an IdP for the ZPA service.
-- Ensure that Zscaler Client Connector properly processes traffic for ZPA. To learn more, see [Domains to Add to SSL Bypass List](https://help.zscaler.com/zscaler-client-connector/domains-add-ssl-bypass-list).
-
-If you use a PAC file for Zscaler Client Connector, you must add the URLs to the SSL exemptions list on the proxy as well.
-
-To ensure that Zscaler Client Connector properly monitors your users’ digital experience, ensure all destination domains are placed on the allowlist in your SSL bypass list. To learn more, see [Allowlist Domains for ZDX](https://help.zscaler.com/zdx/allowlist-domains-zdx).
-
-To configure your administration settings for Zscaler Client Connector, see the following articles:
-
-- [Configuring Acceptable Use Policy (AUP) for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-acceptable-use-policy-aup-zscaler-app)
-- [Configuring Update Settings for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-update-settings-zscaler-app)
-- [Configuring Forwarding Profiles for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-app)
-- [Configuring User Access to Support & Logging for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-user-access-support-and-logging-zscaler-app)
-- [Configuring Fail-Open Settings for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/configuring-fail-open-settings-zscaler-app)
-- (Optional) If necessary, for ZIA, see [Using the Zscaler Client Connector Portal as an Identity Provider](https://help.zscaler.com/zscaler-client-connector/using-zscaler-app-portal-identity-provider).
-- (Optional) If necessary, for ZPA, see [Configuring Device Posture for ZPA](https://help.zscaler.com/zscaler-client-connector/configuring-device-posture-profiles-zpa).
-
-To learn more about other administration settings for Zscaler Client Connector, see [Policy & Administration Settings](https://help.zscaler.com/zscaler-client-connector/policy-administration-settings).
-
-Zscaler Client Connector profiles control key settings and behaviors for Zscaler Client Connector. To configure Zscaler Client Connector profiles, see the following articles:
-
-1. [About Zscaler Client Connector Profiles](https://help.zscaler.com/zscaler-client-connector/about-zscaler-app-profiles)
-2. [Configuring Zscaler Client Connector Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-app-profiles)
-
-To learn more, see [Zscaler Client Connector Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-policy-and-administration-settings/zscaler-app-profiles).
-
-To download Zscaler Client Connector, see the following articles:
-
-1. [About the Zscaler Client Connector Store](https://help.zscaler.com/zscaler-client-connector/about-zscaler-app-store)
-2. [Downloading Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/downloading-zscaler-app)
-
-You can configure a Zscaler Client Connector installer file with installation options that allow you to remove steps from the user enrollment process (e.g., allowing users to skip the enrollment page or the cloud selection prompt on Zscaler Client Connector).
-
-To learn more, see the following articles:
-
-- [Customizing Zscaler Client Connector with Install Options (MSI)](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-app-install-options-msi)
-- [Customizing Zscaler Client Connector with Install Options (EXE)](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-app-install-options-exe)
-- [Customizing Zscaler Client Connector with Install Options (macOS)](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-app-install-options-macos)
-
-You can install Zscaler Client Connector manually on individual devices or use your organization’s device management mechanism to deploy Zscaler Client Connector on your users’ devices. Before deploying Zscaler Client Connector, see [Best Practices for Zscaler Client Connector Deployment](https://help.zscaler.com/zscaler-client-connector/zscaler-app-deployment-best-practices-guide). For examples on how to deploy Zscaler Client Connector, see [Downloading & Deployment](https://help.zscaler.com/zscaler-client-connector/downloading-deployment).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/supported-parameters-zscaler-client-connector-ios","lastmod":"2026-05-06T17:32Z","nid":"1532151"} -->
-## Supported Parameters for Zscaler Client Connector for iOS
-
-- Source: https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-ios
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > Downloading & Deployment > Zscaler Configuration Parameters for Deployment Guides > Supported Parameters for Zscaler Client Connector for iOS
-- Last modified: 2026-05-06T17:32Z
-- Summary: Configurable Zscaler parameters list for Mobile Device Management (MDM) systems when deploying Zscaler Client Connector for iOS.
-
-This table lists the available parameters for devices running Zscaler Client Connector for iOS. You can preconfigure these parameters when deploying Zscaler Client Connector from a mobile device management (MDM) system.
-
-To learn more, see:
-
-- [Deploying Zscaler Client Connector with Microsoft Intune for iOS](https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-app-microsoft-intune-ios)
-- [Deploying Zscaler Client Connector with Jamf Pro for iOS](https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-jamf-pro-ios)
-- [Deploying Zscaler Client Connector with Workspace ONE UEM for iOS](https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-app-workspace-one-uem-ios)
-- [Deploying Zscaler Client Connector with MobileIron for iOS](https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-mobileiron-ios)
-- [Deploying Zscaler Client Connector with MaaS360 for iOS](https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-app-maas360-ios)
-
-| Parameter | Description | Value | Notes |
-| --- | --- | --- | --- |
-| userDomain | Your organization's domain name. If your instance has multiple domains associated with it, enter the primary domain for your instance. The primary domain is only valid if you are using a single identity provider (IdP) with multiple domains. The primary domain won’t work if you have multiple domains across multiple IdPs. | Example: `safemarch.com` Specify the exact domain that is present in the SAML NameID field. For example, if your user’s NameID is john.doe@corp.company.com, then enter `corp.company.com`. | This install option allows users to skip the app enrollment page. If SSO is enabled for your organization, users are taken directly to your organization's SSO login page. |
-| cloudname | The name of the cloud on which your organization is provisioned. If your organization is provisioned on more than one cloud, your users are asked to select the cloud where their traffic is sent during the enrollment process. With this install option, you can specify the cloud where the app sends user traffic, so your users don't have to make the selection during enrollment. | If your cloud name is zscalertwo.net, enter `zscalertwo`. | Do not use this option if your organization is provisioned on one cloud. The app automatically sends traffic to the proper cloud and your users don't need to make a selection during enrollment. This option is required if you use the strictEnforcement option. |
-| strictEnforcement | Allows you to require users to enroll with the app before accessing the internet and blocks traffic in the following situations: The user has not yet logged in after a new installation.; A user logs in and logs out.; An administrator removes a device from the Zscaler Admin Console. | `1` = Enable `0` = Disable (default) | If you enable Strict Enforcement, you must use the policyToken configuration key. Excluded URLs must also be defined in a device configuration policy or excludeList in an app configuration policy. |
-| excludeList | Allows you to exclude domains and IP addresses that should never be tunneled by Zscaler Client Connector with or without strictEnforcement. If you are using strictEnforcement, enter your MDM server or anything else the user should have access to before enrollment. | Enter a value, for example, `apple.com`, `airwatch.com`. | If you use the Private Access service, you must enter `authsp.prod.zpath.net`. For a list of additional requirements, refer to your MDM's requirements for this parameter. For a list of Apple's recommendations for destinations that should be excluded, refer to the [Apple documentation](https://support.apple.com/en-us/101555). |
-| newBindFlow | Enables multithreaded implementation of Zscaler Client Connector microservices binding with Zscaler Client Connector virtual interface. | `1` = Enable (default) `0` = Disable | Applicable to per-app VPN deployments only. |
-| deviceToken | The appropriate device token from the Zscaler Admin Console if you want to use the [Zscaler Admin Console as an IdP](https://help.zscaler.com/zscaler-client-connector/using-zscaler-admin-console-identity-provider). The Zscaler service silently provisions and authenticates users even if you don't have an authentication mechanism in place. | Example: `123456677754` | This option applies only to Internet & SaaS. It is not supported by Private Access unless you also use Authentication Service. Before adding this option, you must generate a device token in the Zscaler Admin Console and complete the full configuration in [Using Zscaler Client Connector Portal as an IdP](https://help.zscaler.com/zscaler-client-connector/using-zscaler-admin-console-identity-provider). |
-| policyToken | Allows you to specify which app profile policy you want to enforce for the app before the user enrolls. All relevant settings associated with the policy apply, including the bypass of the IdP login page. After the user enrolls, this policy is replaced with an app profile policy that matches the user based on group affiliation. | Example: 393837313A313A64666131313635652D376536372D343032312D393232362D363264393931666135762960 | Applies only, and is required if you use the strictEnforcement option. In the Zscaler Admin Console, you must configure the app profile policy that you want to enforce and ensure that the custom PAC file associated with that policy includes a bypass for your IdP login page. This allows the user to access the IdP page to log in as necessary before enrolling with the app. |
-| username | The username of the user. You can also use an MDM macro to auto-populate this value. Refer to your MDM's documentation for available macros. | A maximum of 255 alphanumeric and special characters. For example, if the username is j.doe@zscaler.com, enter `j.doe` | If you use this option, the userDomain option must not be empty. |
-| authByTunnel | The auto-enrollment settings for users if you want to use the [Zscaler Admin Console as an IdP](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-portal-identity-provider) for authentication. | `1`= Users will always auto-enroll even if they are logged out manually or forcefully removed from the Zscaler Admin Console `2`= One-time auto-enrollment `0`= Disable auto-enrollment | This option applies only to Internet & SaaS. If Private Access is enabled, users would log in manually with their user credentials. |
-| ownership | If you use the Ownership Variable device posture type, add the key `ownership`. You can enter up to 32 alphanumeric characters in the **Configuration value**field. To learn more, see [Configuring Device Posture Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-device-posture-profiles). | Example: `acmecorp` | The ownership variable must be configured and pushed exclusively through the managed app configuration using your MDM solution and should not be included in the VPN profile. |
-| SkipInterfaceInstallation | When enabled, only shows VPN icon in iOS when user is logged into Zscaler Client Connector. | `1` = Enable `0` = Disable (default) | Requires Tunnel SDK version 3.7 and later. |
-| DropNonRoutingTraffic | Drops traffic without routes. | `1` = Enable `0` = Disable (default) |  |
-| PAVConnectionSynced | Delays Per-app VPN connection until Zscaler Client Connector is connected. | `1` = Enable `0` = Disable (default) | Applicable to per-app VPN deployments only. |
-| externalDeviceId | The identifier that associates devices in an MDM solution with devices in the Zscaler Admin Console. You can use an MDM macro to auto-populate this value. Refer to your MDM's documentation for available macros. | `0` = Disable (default) Enter a custom value to identify the device (e.g., `123456677754`). |  |
-| enableFips | Indicates whether Zscaler Client Connector uses FIPS-compliant libraries for communication with the Zscaler infrastructure. | `1` = Enable `0`= Disable (default) | Enable this option only if you require FIPS-level security within your organization. |
-| MatchDomainsNoSearch | When enabled, Private Access match domains are not appended as search domains on the device. | `1` = Enable `0`= Disable (default) |  |
-| disableCaptivePortalNotification | When enabled, Zscaler Client Connector suppresses notifications when it detects a captive portal. | `1` = Enable `0`= Disable (default) |  |
-| SystemDNSEnabled | Zscaler Client Connector uses this parameter to resolve DNS queries which aren't forwarded to the Zscaler cloud. If Zscaler Client Connector fails to resolve the DNS using the system DNS domain, it falls back to Google DNS. | `1` = Enable `2` = Disable (default) |  |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/supported-parameters-zscaler-client-connector-macos","lastmod":"2026-08-05T10:07Z","nid":"1532589"} -->
-## Supported Parameters for Zscaler Client Connector for macOS
-
-- Source: https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-macos
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > Downloading & Deployment > Zscaler Configuration Parameters for Deployment Guides > Supported Parameters for Zscaler Client Connector for macOS
-- Last modified: 2026-08-05T10:07Z
-- Summary: Configurable Zscaler parameters list for Mobile Device Management (MDM) systems when deploying Zscaler Client Connector for macOS.
-
-This table lists the available parameters for devices running Zscaler Client Connector for macOS. You can preconfigure these parameters when deploying Zscaler Client Connector using a pkg installation process with property list (PLIST) configuration settings deployed from a mobile device management (MDM) solution.
-
-To learn more, see [Deploying Zscaler Client Connector with Microsoft Intune for macOS](https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-microsoft-intune-macos) and [Deploying Zscaler Client Connector with Jamf Pro for macOS](https://help.zscaler.com/zscaler-client-connector/deploying-zscaler-client-connector-jamf-pro-macos).
-
-| Parameter | Description | Value | Notes |
-| --- | --- | --- | --- |
-| `userDomain` | Your organization's domain name. If your instance has multiple domains associated with it, enter the primary domain for your instance. The primary domain is only valid if you are using a single IdP with multiple domains. The primary domain won’t work if you have multiple domains across multiple IdPs. | Example: `safemarch.com` Specify the exact domain that is present in the SAML NameID field. For example, if your user’s NameID is john.doe@corp.company.com, then enter `corp.company.com`. | This install option allows users to skip the app enrollment page. If single sign-on (SSO) is enabled for your organization, users are taken directly to your organization's SSO login page. If you've integrated SSO with the app (i.e., using a mechanism like Microsoft Enterprise SSO plug-In), users can also skip the SSO login page and are automatically enrolled with the Zscaler service and logged in. |
-| `cloudName` | The name of the cloud on which your organization is provisioned. To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names). If your organization is provisioned on more than one cloud, your users are asked to select the cloud where their traffic is sent during the enrollment process. With this install option, you can specify the cloud where the app sends user traffic, so your users don't have to make the selection during enrollment. | If your cloud name is zscalertwo.net, enter `zscalertwo` or `zscalertwo.net` | Do not use this option if your organization is provisioned on one cloud. The app automatically sends traffic to the proper cloud and your users don't need to make a selection during enrollment. This option is required if you use the `strictEnforcement` option. |
-| `deviceToken` | The appropriate device token from the Zscaler Admin Console if you want to use the [Zscaler Admin Console as an Identity Provider](https://help.zscaler.com/zscaler-client-connector/using-zscaler-admin-console-identity-provider). The Zscaler service silently provisions and authenticates users even if you don't have an authentication mechanism in place. | Example: `123456677754` | This option applies only to Internet & SaaS. It is not supported by Private Access unless you also use Authentication Service. Before adding this option, you must generate a device token in the Zscaler Admin Console and complete the full configuration in [Using Zscaler Admin Console as an Identity Provider](https://help.zscaler.com/zscaler-client-connector/using-zscaler-admin-console-identity-provider). |
-| `userName` | The username of the user. You can also use an MDM macro to auto-populate this value. Refer to your MDM's documentation. | A maximum of 255 alphanumeric and special characters. For example, if the username is j.doe@zscaler.com, enter `j.doe` | If you use this option, the `userDomain` option must not be empty. |
-| `enableFips` | Indicates whether Zscaler Client Connector uses FIPS-compliant libraries for communication with the Zscaler infrastructure. | `1` = Enable `0`= Disable (default) | Enable this option only if you require FIPS-level security within your organization. |
-| `externalDeviceId` | The identifier that associates devices in an MDM solution with devices in the Zscaler Admin Console. You can use an MDM macro to auto-populate this value. Refer to your MDM's documentation. | `0` = Disable (default) Enter a custom value to identify the device (e.g., `123456677754`). | Not supported on Zscaler Client Connector version 4.1 and earlier for macOS. |
-| `hideAppUIOnLaunch` | Forces the app window to stay hidden before users enroll. Users can always open the window by clicking the app icon in the system tray. | `1` = Enable `0`= Disable (default) |  |
-| `policyToken` | Allows you to specify which app profile policy you want to enforce for the app before the user enrolls. All relevant settings associated with the policy apply, including the bypass of the IdP login page. After the user enrolls, this policy is replaced with an app profile policy that matches the user based on group affiliation. | Example: `123456677754` | Applies only, and is required, in the following situations: You use the `strictEnforcement` option.; You configure the machine tunnel and want the users to access Private Access applications before logging in to the device.In the Zscaler Admin Console, you must configure the app profile policy that you want to enforce and ensure that the custom PAC file associated with that policy includes a bypass for your IdP login page. This allows the user to access the IdP page to log in as necessary before enrolling with the app. |
-| `strictEnforcement` | Allows you to require users to enroll with the app before accessing the internet and blocks traffic in the following situations: The user has not yet logged in after a new install.; A user logs in and logs out.; An administrator removes a device. | `1` = Enable `0`= Disable (default) | If you enable this option, the following options are required: `cloudName`; `policyToken`This option only works when the forwarding profile action for Zscaler Client Connector is Tunnel or Tunnel with Local Proxy. This option does not affect users who remain logged in and disable the Internet & SaaS service. |
-| `launchTray` | By default, Zscaler Client Connector starts its services and user interface after installation. To change this, you can disable this install option to prevent Zscaler Client Connector from automatically starting after installation. If you disable the option, users must open Zscaler Client Connector manually to start the app, or Zscaler Client Connector automatically runs after the next reboot. | `1` = Enable `0`= Disable (default) |  |
-| `externalRedirect` | Redirects authentication to your organization’s SAML IdP through the default browser and Safari. When redirected to the browser for the first time, your users must select Remember Me on their IdP log-in screen. For any subsequent authentications, the browser remembers the user and automatically logs them in. | `1` = Enable `0`= Disable (default) |  |
-| `bcpConfigFilePath` | Allows you to install Zscaler Client Connector to enroll new users during a Private Access-related cloud outage or Internet Service Provider (ISP) outage. You can pass a predownloaded configuration file with Business Continuity settings from the Zscaler Admin Console. To learn more, see [About Business Continuity](https://help.zscaler.com/zscaler-client-connector/about-business-continuity). | The path to the downloaded bcp config file. This will be unique to every customer. | If you pass this install option, you must also pass the `bcpMAPublicKeyHash` option. This option is available only in Zscaler Client Connector version 4.7.0.64 and later for macOS. |
-| `bcpMAPublicKeyHash` | Allows you to install Zscaler Client Connector to enroll new users during a Private Access-related cloud outage or Internet Service Provider (ISP) outage. You can pass a public key provided by Private Access and copied from the Zscaler Admin Console. To learn more, see [About Business Continuity](https://help.zscaler.com/zscaler-client-connector/about-business-continuity). | Specify the bcp thumbprint. For example, `sYzSOjdj9DP1Ksw3LQ/FrHsBPfcsURrM5vNuH7Kmf0A=`. | If you pass this install option, you must also pass the `bcpConfigFilePath` option. This option is available only in Zscaler Client Connector version 4.7.0.64 and later for macOS. |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/supported-parameters-zscaler-client-connector-windows","lastmod":"2026-09-18T17:34Z","nid":"1532587"} -->
-## Supported Parameters for Zscaler Client Connector for Windows
-
-- Source: https://help.zscaler.com/zscaler-client-connector/supported-parameters-zscaler-client-connector-windows
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > Downloading & Deployment > Zscaler Configuration Parameters for Deployment Guides > Supported Parameters for Zscaler Client Connector for Windows
-- Last modified: 2026-09-18T17:34Z
-- Summary: Configurable Zscaler parameters list for Mobile Device Management (MDM) systems when deploying Zscaler Client Connector for Windows.
-
-This table lists the available parameters for devices running Zscaler Client Connector for Windows. You can preconfigure these parameters when manually installing Zscaler Client Connector on a Windows device or deploying Zscaler Client Connector using GPO, SCCM, or other device management methods. The parameter names are different based on whether you are using an MSI file or an EXE file.
-
-To learn more, see [Customizing Zscaler Client Connector with Install Options for MSI](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-msi) and [Customizing Zscaler Client Connector with Install Options for EXE](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-exe).
-
-| Parameter | Description | Value | Notes |
-| --- | --- | --- | --- |
-| MSI: `USERDOMAIN` EXE: `userDomain` | Your organization's domain name. If your instance has multiple domains associated with it, enter the primary domain for your instance. The primary domain is only valid if you are using a single IdP with multiple domains. The primary domain won’t work if you have multiple domains across multiple IdPs. | Example: `safemarch.com` Specify the exact domain that is present in the SAML NameID field. For example, if your user’s NameID is john.doe@corp.company.com, then enter `corp.company.com`. | This install option allows users to skip the app enrollment page. If single sign-on (SSO) is enabled for your organization, users are taken directly to your organization's SSO login page. If you've integrated SSO with the app (i.e., using a mechanism like Integrated Windows Authentication [IWA]), users can also skip the SSO login page and are automatically enrolled with Zscaler service and logged in. To use this install option when deploying Zscaler Client Connector with non-persistent Citrix VDIs, you must use IWA. An alternative to using this install option is to change the name of the installer file. To learn more, see [Allow Users to Log into Zscaler Client Connector Without Entering Domains](https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-exe#ZAppLoginNoDomain). |
-| MSI: `CLOUDNAME` EXE: `cloudName` | The name of the cloud on which your organization is provisioned. To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names). If your organization is provisioned on more than one cloud, your users are asked to select the cloud where their traffic is sent during the enrollment process. With this install option, you can specify the cloud where the app sends user traffic, so your users don't have to make the selection during enrollment. | If your cloud name is zscalertwo.net, enter `zscalertwo` or `zscalertwo.net` | Do not use this option if your organization is provisioned on one cloud. The app automatically sends traffic to the proper cloud and your users don't need to make a selection during enrollment. This option is required if you use the `STRICTENFORCEMENT` or `strictEnforcement` option. |
-| MSI: `DEVICETOKEN` EXE: `deviceToken` | The appropriate device token from the Zscaler Admin Console if you want to use the [Zscaler Admin Console as an IdP](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-portal-identity-provider). The Zscaler service silently provisions and authenticates users even if you don't have an authentication mechanism in place. | Example: `123456677754` | This option applies only to Internet & SaaS. It is not supported by Private Access unless you also use Authentication Service. Before adding this option, you must generate a device token in the Zscaler Admin Console and complete the full configuration in [Using Zscaler Admin Console as an IdP](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector-portal-identity-provider). |
-| MSI: `UNAME` EXE: `userName` | The username of the user. You can also use a Mobile Device Management (MDM) macro to auto-populate this value. Refer to your MDM's documentation. | A maximum of 255 alphanumeric and special characters. For example, if the username is j.doe@zscaler.com, enter `j.doe` | If you use this option, the `USERDOMAIN` or `userDomain` option must not be empty. |
-| MSI: `ENABLEFIPS` EXE: `enableFips` | Indicates whether Zscaler Client Connector uses FIPS-compliant libraries for communication with the Zscaler infrastructure. | `1` = Enable `0`= Disable (default) | Enable this option only if you require FIPS-level security within your organization. |
-| MSI: `EXTERNALDEVICEID` EXE: `externalDeviceId` | The identifier that associates devices in an MDM solution with devices in the Zscaler Admin Console. You can use an MDM macro to auto-populate this value. Refer to your MDM's documentation. | `0` = Disable (default) Enter a custom value to identify the device (e.g., `123456677754`). | Not supported on Zscaler Client Connector version 4.0 and earlier for Windows. |
-| MSI: `HIDEAPPUIONLAUNCH` EXE: `hideAppUIOnLaunch` | Forces the app window to stay hidden before users enroll. Users can always open the window by clicking the app icon in the system tray. | `1` = Enable `0`= Disable (default) | If Zscaler Client Connector is installed with the `cloudName` and `userDomain` options, Zscaler Client Connector attempts to automatically perform SSO. |
-| MSI: `POLICYTOKEN` EXE: `policyToken` | Allows you to specify which app profile policy you want to enforce for the app before the user enrolls. All relevant settings associated with the policy apply, including the bypass of the IdP login page. After the user enrolls, this policy is replaced with an app profile policy that matches the user based on group affiliation. | Example: `123456677754` | Applies only, and is required, in the following situations: You use the `STRICTENFORCEMENT` or `strictEnforcement` option.; You configure the machine tunnel and want the users to access Private Access applications before logging in to the device.In the Zscaler Admin Console, you must configure the app profile policy that you want to enforce and ensure that the custom PAC file associated with that policy includes a bypass for your IdP login page. This allows the user to access the IdP page to log in as necessary before enrolling with the app. |
-| MSI: `REINSTALLDRIVER` EXE: `reinstallDriver` | Forces a reinstallation of the driver, even if you already have a driver installed. Use this option if you're having issues with your current driver. | `1` = Enable `0`= Disable (default) |  |
-| MSI: `STRICTENFORCEMENT` EXE: `strictEnforcement` | Allows you to require users to enroll with the app before accessing the internet and blocks traffic in the following situations: The user has not yet logged in after a new install.; A user logs in and logs out.; An administrator removes a device. | `1` = Enable `0`= Disable (default) | If you enable this option, the following options are required: `CLOUDNAME` or `cloudName`; `POLICYTOKEN` or `policyToken`To use this install option when deploying Zscaler Client Connector with non-persistent Citrix VDIs, you must set the `HIDEAPPUIONLAUNCH` or `hideAppUIOnLaunch` option to `0` (disabled) to allow Zscaler Client Connector to remind users to enroll before accessing the internet. This option only works when the forwarding profile action for Zscaler Client Connector is Tunnel or Tunnel with Local Proxy. This option does not affect users who remain logged in and disable the Internet & SaaS service. |
-| MSI: Not supported EXE: `mode` | Allows you to install the app in silent mode. | `unattended` = Enable `win32`= Disable (default) |  |
-| MSI: Not supported EXE: `unattendedmodeui` | Allows you to control what's displayed to users if you are performing an unattended installation of the app. | `none` = Nothing is displayed to the user and no interaction is required. (default) `minimal`= A small progress bar showing installation progress is displayed to the user and no interaction is required. `minimalWithDialogs` = More information is displayed to the user with some dialogs that require user interaction. | If you enable this option, `mode=unattended` is required. |
-| MSI: `UNINSTALLPASSWORDCMDLINE` EXE: `uninstallPasswordCmdLine` | Allows you to silently uninstall the app from users' devices using device management methods like GPO. | The password you add for this option must match the [Uninstall Password configured for access in unattended mode](https://help.zscaler.com/zscaler-client-connector/configuring-passwords-access-unattended-mode). | This option is only available when using MSI or EXE (not the MST file). Using the password, you can uninstall the app from your users' devices by removing the MST file from the GPO. Prerequisites: Your users must be enrolled in the app. If users have the app installed on their devices but have not enrolled, you cannot uninstall the app using this method.; You must have an[Uninstall Password enabled and an unexpired uninstall password generated](https://help.zscaler.com/zscaler-client-connector/configuring-passwords-access-unattended-mode).This option is available only in Zscaler Client Connector version 4.2.1 and later for Windows. If you use an earlier version or you prefer to use the [password configured in the app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#otp), you can use `UNINSTALLPASSWORD` or `uninstallPassword`. |
-| MSI: `ENABLEANTITAMPERING` EXE: `enableAntiTampering` | Prevents end users from [stopping, modifying, and deleting Zscaler products and services](https://help.zscaler.com/zscaler-client-connector/anti-tampering-zscaler-client-connector). | `1` = Enable `0`= Disable (default) | This option can be overridden by the [Override Anti Tampering Install Parameter](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#adv) option in app profiles. |
-| MSI: `ENABLEIMPRIVATAINTEGRATION` EXE: `enableImprivataIntegration` | Enables [integration with Imprivata OneSign](https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-and-imprivata-integration). If enabled, Zscaler Client Connector silently logs in an Imprivata OneSign user to Zscaler Client Connector, applies security policies, and logs the end user activity in Zscaler Client Connector. | `1` = Enable `0`= Disable (default) | This option is available only in Zscaler Client Connector version 4.4 and later for Windows. |
-| MSI: `BCPCONFIGFILEPATH` EXE: `bcpConfigFilePath` | Allows you to install Zscaler Client Connector to enroll new users during a Private Access-related cloud outage or Internet Service Provider (ISP) outage. You can pass a predownloaded configuration file with Business Continuity settings from the Zscaler Admin Console. To learn more, see [About Business Continuity](https://help.zscaler.com/zscaler-client-connector/about-business-continuity). | `<path to downloaded bcp config file>` | If you pass this install option, you must also pass the `BCPMAPUBKEYHASH` or `bcpMAPublicKeyHash` option. This option is available only in Zscaler Client Connector version 4.6 and later for Windows. |
-| MSI: `BCPMAPUBKEYHASH` EXE: `bcpMAPublicKeyHash` | Allows you to install Zscaler Client Connector to enroll new users during a Private Access-related cloud outage or Internet Service Provider (ISP) outage. You can pass a public key provided by Private Access and copied from the Zscaler Admin Console. To learn more, see [About Business Continuity](https://help.zscaler.com/zscaler-client-connector/about-business-continuity). | `<bcp thumbprint>` Example: sYxSOjkj9DP1Ksw3LQ/FrPsBPfcsURrM5vNuH7Kmf1A= | If you pass this install option, you must also pass the `BCPCONFIGFILEPATH` or `bcpConfigFilePath` option. This option is available only in Zscaler Client Connector version 4.6 and later for Windows. |
-| MSI: `IMPORTSEFAILCLOSECONFIG` EXE: `importSEFailCloseConfig` | Allows you to pass a [predownloaded configuration file with fail-close settings](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#zcc-fail-close-settings) to use when Zscaler Client Connector is in strict enforcement mode. | `<path to downloaded fail close config file>` | If you pass this install option, you must also pass these options: `STRICTENFORCEMENT` or `strictEnforcement`; `SEFAILCLOSECONFIGTHUMBPRINT` or `failCloseConfigThumbprint`This option is available only in Zscaler Client Connector version 4.6 and later for Windows. |
-| MSI: `SEFAILCLOSECONFIGTHUMBPRINT` EXE: `failCloseConfigThumbprint` | Allows you to pass [the public key for a predownloaded configuration file with fail-close settings](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#zcc-fail-close-settings) to use when Zscaler Client Connector is in strict enforcement mode. | `<fail close thumbprint>` Example: `GjqjzPQ3Vk35+o3Yo2EsPOSV3rOJaeYTpcBmotISts=` | If you pass this install option, you must also pass these options: `STRICTENFORCEMENT` or `strictEnforcement`; `IMPORTSEFAILCLOSECONFIG` or `importSEFailCloseConfig`This option is available only in Zscaler Client Connector version 4.6 and later for Windows. |
-| MSI: Not supported EXE: `revertzcc` | Allows you to silently revert Zscaler Client Connector to the previous version. | `1` = Enable `0`= Disable (default) | If you pass this install option, you must use the installer path of the version before the upgrade. To learn more, see [Reverting Zscaler Client Connector to the Previous Version](https://help.zscaler.com/zscaler-client-connector/reverting-zscaler-client-connector#windows-revert). |
-| MSI: `REVERTPASSWORDCMDLINE` EXE: `revertPasswordCmdLine` | Allows you to silently revert Zscaler Client Connector to the previous version. | The password you add for this option must match the [Revert Password configured for access in unattended mode](https://help.zscaler.com/zscaler-client-connector/configuring-passwords-access-unattended-mode). | This option is available only in Zscaler Client Connector version 4.2.1 and later for Windows. |
-| MSI: Not supported EXE: `installer-language` | Sets the language used by the installer. | `en` = English (default) `fr` = French | This option does not change the language used in the Zscaler Client Connector app. This option is available only in Zscaler Client Connector version 4.5 and later for Windows. |
-| MSI: `INSTALLWEBVIEW2` EXE: `installWebView2` | Enables installation of the WebView2 framework | `1` = Enable `0`= Disable (default) | This option is used for testing WebView2-based functionality on a single device and should be used for testing only. To use this option: Enable the WebView2 option for all users. To learn more, see [Using WebView2 Authentication](https://help.zscaler.com/zscaler-client-connector/using-webview2-authentication).; You must pass the `ENABLESSO` or `enableSSO` option if you want to test SSO with WebView2. |
-| MSI: `ENABLESSO` EXE: `enableSSO` | Enables SSO using the Windows Primary account in an Azure Active Directory environment. | `2` = Based on policy (default) `1` = Enable `0`= Disable | To use this option, you must pass the `INSTALLWEBVIEW2` or `installWebView2` option if you want to test SSO with WebView2. |
-| MSI: `LWFBOOTSTART` EXE: `LWFBootStart` | Sets the Zscaler Lightweight Filter (LWF) Driver start type to `Boot`. | `1` = Enable `0`= Disable (default) |  |
-| MSI: `USELWFDRIVER` EXE: `useLWFDriver` | Enables the packet filter-based filter driver. | `1` = Enable `0`= Disable (default) | This install option overrides the [Tunnel Driver Type](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector#windows-driver-selection) selection in forwarding profiles. |
-| MSI: `INSTALLLWFDRIVER` EXE: `installLWFDriver` | Installs a high-performance Network Driver Interface Specification (NDIS) 6-based LWF driver. | `1` = Enable `0`= Disable (default) |  |
-| MSI: `VDI` EXE: `vdi` | Indicates that Zscaler Client Connector is being installed on a virtual desktop infrastructure (VDI). | `1` = Enable `0`= Disable (default) |  |
-| MSI: `EXTERNALREDIRECT` EXE: `externalRedirect` | Enables [browser-based authentication](https://help.zscaler.com/zscaler-client-connector/enabling-browser-based-authentication) for Zscaler Client Connector. | `1` = Enable `0`= Disable (default) |  |
-| MSI: `CONFIGTIMEOUT` EXE: `configTimeout` | Sets the number of seconds Zscaler Client Connector waits for the configuration file (if not already present). | `0`= 0 seconds (default) |  |
-| MSI: `MTAUTHREQUIRED` EXE: `mtAuthRequired` | Requires users to authenticate against your IdP before the machine tunnel starts if you use the [machine tunnel feature](https://help.zscaler.com/zscaler-client-connector/about-machine-tunnels) in Private Access. | `1` = Enable `0`= Disable (default) |  |
-| MSI: `UPGRADEPASSWORDCMDLINE` EXE: `upgradePasswordCmdLine` | Allows you to silently [upgrade Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/upgrading-zscaler-client-connector). | The password you add for this option must match the [Upgrade Password configured for access in unattended mode](https://help.zscaler.com/zscaler-client-connector/configuring-passwords-access-unattended-mode). |  |
-| MSI: `ENABLECUSTOMPROXYDETECTION` EXE: `enableCustomProxyDetection` | Indicates how Zscaler Client Connector identifies the system proxy before the initial policy download. | `1` = Enable `0`= Disable (default) | If enabled, Zscaler Client Connector downloads the PAC and parses the proxy instead of using the default Microsoft APIs. After the initial policy download, Zscaler Client Connector uses the Detect External Proxy Using Custom Method from the[app profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles#pac-proxy) and returns to this setting after a user logs out. |
-| MSI: `LAUNCHTRAY` EXE: `launchTray` | By default, Zscaler Client Connector starts its services and user interface after installation. To change this, you can disable this install option to prevent Zscaler Client Connector from automatically starting after installation. If you disable the option, users must open Zscaler Client Connector manually to start the app, or Zscaler Client Connector automatically runs after the next reboot. | `1` = Enable (default) `0`= Disable |  |
-| MSI: `KIOSKMODE` EXE: `kioskMode` | By default, Zscaler Client Connector waits for a full-screen app (e.g., Windows Autopilot) to complete and for the Windows desktop to be visible before enrolling a new user. To change this, you can enable this option to allow Zscaler Client Connector to launch without waiting for the Windows desktop to display. | `1` = Enable (default) `0`= Disable | This option is available only in Zscaler Client Connector version 4.10.0.463 and later. |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/supporting-m1-processors","lastmod":"2021-01-17T06:00Z","nid":"1374111"} -->
-## Supporting M1 Processors
-
-- Source: https://help.zscaler.com/zscaler-client-connector/supporting-m1-processors
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > Troubleshooting > Supporting M1 Processors
-- Last modified: 2021-01-17T06:00Z
-- Summary: Information about Zscaler Client Connector support for M1 processors on Mac devices.
-
-Zscaler Client Connector [version 2.2.4](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2020?applicable_category=macOS&applicable_version=2.2.4) is compatible with M1 processors in Mac devices by using the [Rosetta translation process](https://developer.apple.com/documentation/apple_silicon/about_the_rosetta_translation_environment?language=objc). New installations on M1 systems are fully supported through the Mac device's user interface.
-
-Currently, for version 2.2.4, new installations are not fully supported using the command line. However, you can install version 2.2.4 from the command line by using one of the following workaround options:
-
-```
-sudo Zscaler-osx-2.2.4.0-installer.app/Contents/MacOS/osx-x86_64
-<Pass Additional Installation Arguments as Needed>
-```
-
-```
-arch -x86_64 /bin/sh
-Zscaler-osx-2.2.4.0-installer.app/Contents/MacOS/installbuilder.sh
-<Pass Additional Installation Arguments as Needed>
-```
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/syncing-directory-groups-between-internet-saas-and-zscaler-client-connector","lastmod":"2026-09-22T15:44Z","nid":"1285446"} -->
-## Syncing Directory Groups between Internet & SaaS and Zscaler Client Connector
-
-- Source: https://help.zscaler.com/zscaler-client-connector/syncing-directory-groups-between-internet-saas-and-zscaler-client-connector
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > Zscaler Client Connector Profile Management > Syncing Directory Groups between Internet & SaaS and Zscaler Client Connector
-- Last modified: 2026-09-22T15:44Z
-- Summary: How to check when the next sync between directory groups in Internet & SaaS and Zscaler Client Connector will occur, or manually sync between Internet & SaaS and Zscaler Client Connector.
-
-The directory [groups](https://help.zscaler.com/zia/about-groups) you configured in Internet & SaaS are automatically available for selection within the Zscaler Client Connector when you [configure an App Profile](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-app-profiles). This allows you to create different profiles for the various directory groups in your organization.
-
-[Image: Selecting a group for a Zscaler Client Connector profile policy]
-
-The Zscaler Client Connector groups sync with the Internet & SaaS groups every three hours. In the Zscaler Admin Console, you can check when the next sync will occur. You can also manually sync groups between the portals.
-
-## Checking Next Sync Time and Performing Manual Sync
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Infrastructure** > **Advanced Settings** > **Custom Root Cert**.
-2. Under **Directory Sync & Custom Root Cert**, you can:
-  - View the date and timestamp under **Next Directory Group Sync Time**.
-  - Manually sync directory groups between the Internet & SaaS and Zscaler Client Connector, by clicking **Sync Groups**.
-
-[Image: Check the next group sync time and perform a manual group sync]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zscaler-client-connector/troubleshooting-zscaler-client-connector","lastmod":"2025-09-11T12:03Z","nid":"1364391"} -->
-## Troubleshooting Zscaler Client Connector
-
-- Source: https://help.zscaler.com/zscaler-client-connector/troubleshooting-zscaler-client-connector
-- Product: Client Connector
-- Path: Zscaler Client Connector Help > End User Guide > Troubleshooting Zscaler Client Connector
-- Last modified: 2025-09-11T12:03Z
-- Summary: Information on the Troubleshoot section features of Zscaler Client Connector.
-
-This article details the **Troubleshoot** section features of Zscaler Client Connector on different OSs:
-
-- Windows
-- macOS
-- Linux
-- Android
-- Android on ChromeOS
-- iOS
-
-The **Troubleshoot** section includes the following features on Windows devices:
-
-[Image: The Troubleshoot menu features of Zscaler Client Connector for Windows]
-
-- **Start Packet Capture:**If your organization's admin enabled packet captures, use this feature when reproducing an issue. To modify the settings for Start Packet Capture, see [Enabling Packet Capture for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/enabling-packet-capture-zscaler-client-connector).
-- **Report an Issue:**If your organization's admin enabled in-app support access, use this feature to report an issue. When you submit the form, depending on your organization's setup, Zscaler Client Connector can send an email to your organization's support admin or submit a ticket directly to Zscaler Support. Your support admin receives a copy of this ticket. After you submit the form, you receive an email acknowledging the support request. For instructions on completing the form, see [Reporting an Issue with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/reporting-issue-zscaler-client-connector#win).
-- **Export Logs**: Click this option to export logs to a ZIP file, then email that folder to your organization’s support admin.
-- **Restart Service:**Click to restart the app. Restarting does not impact security enforcement.
-- **Repair App:**If you select this option, the app attempts to repair itself by reinstalling app drivers and services. Zscaler recommends trying this option before reporting an issue.
-- **Revert App:** If your organization’s admin enabled the revert option, click this option to revert to the previous version of Zscaler Client Connector. Depending on your organization’s policies, you might be required to enter a password.
-- **Disable Tamper Protection**: Click this option to disable anti-tampering protection. When prompted, provide the [Disable Anti-Tampering OTP](https://help.zscaler.com/zscaler-client-connector/viewing-device-fingerprint-enrolled-device). To learn more, see [Anti-Tampering for Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/anti-tampering-zscaler-client-connector).
-- **Clear Logs:**Click this option to clear stored logs.
-- **Log Mode:**Change the mode in which Zscaler Client Connector generates logs. The change is effective for that connection session only. At the start of the next connection session, the app returns to the default log mode set by your organization. The following is a description of each log mode. To see where the logs are stored, click **Report an Issue** andthen click **Show/Hide logs**. To learn more, see [Reporting an Issue with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/reporting-issue-zscaler-client-connector#win).
-  - **Error:**Logs only when the app encounters an error and functionality is affected.
-  - **Warn:**Logs when the app is functioning but is encountering potential issues, or logs when conditions for the Error log mode are met.
-  - **Info:**Logs general app activity, or logs when conditions for the Warn log mode are met.
-  - **Debug:** Logs all app activity that could assist Zscaler Support in debugging issues, or logs when conditions for the Info log mode are met.
-
-The **Troubleshoot** section includes the following features on macOS devices:
-
-[Image: The Troubleshoot menu features of Zscaler Client Connector for macOS]
-
-- **Start Packet Capture:**If your organization's admin enabled packet captures, use this feature when reproducing an issue. For instructions on using this option, see [Using the Start Packet Capture Option](https://help.zscaler.com/zscaler-client-connector/enabling-packet-capture-zscaler-app#using-start-packet-capture).
-- **Report an Issue**:If your organization's admin enabled in-app support access, use this feature to report an issue. When you submit the form, depending on your organization's setup, Zscaler Client Connector can send an email to your organization's support admin or submit a ticket directly to Zscaler Support. Your support admin receives a copy of this ticket. After you submit the form, you receive an email acknowledging the support request. For instructions on completing the form, see [Reporting an Issue with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/reporting-issue-zscaler-client-connector#win).
-- **Restart Service**:Click to restart the app. Restarting does not impact security enforcement.
-- **Revert App:** If your organization’s admin enabled the revert option, click this option to revert to the previous version of Zscaler Client Connector. Depending on your organization’s policies, you might be required to enter a password.
-- **Clear Logs**:Click this option to clear stored logs.
-- **Log Mode**:Change the mode in which Zscaler Client Connector generates logs. The change is effective for that connection session only. At the start of the next connection session, the app returns to the default log mode set by your organization. The following is a description of each log mode.
-  - **Error**:Logs only when the app encounters an error and functionality is affected.
-  - **Warn**:Logs when the app is functioning but is encountering potential issues, or logs when conditions for the Error log mode are met.
-  - **Info**:Logs general app activity, or logs when conditions for the Warn log mode are met.
-  - **Debug**: Logs all app activity that could assist Zscaler Support in debugging issues, or logs when conditions for the Info log mode are met.
-- **Run Zscaler Diagnostics**: Provides a one-time snapshot of the system's network state by performing various diagnostic tests. To run diagnostics using CLI, see [Interacting with Zscaler Client Connector Remotely](https://help.zscaler.com/zscaler-client-connector/interacting-zscaler-client-connector-remotely).
-- **Export Logs**: Click this option to export logs to a ZIP file, then email that folder to your organization’s support admin.
-
-The **Troubleshoot** section includes the following features on Android devices:
-
-[Image: Troubleshooting Options on Zscaler Client Connector for Android]
-
-- **Packet Capture:**If your organization's admin enabled packet captures, use this feature when reproducing an issue. For instructions on using this option, see [Using the Start Packet Capture Option](https://help.zscaler.com/zscaler-client-connector/enabling-packet-capture-zscaler-app#using-start-packet-capture).
-- **Report an Issue**: If your organization’s admin enabled in-app support access, use this feature to report an issue. When you submit the form, depending on your organization's setup, Zscaler Client Connector can send an email to your organization's support admin or submit a ticket directly to Zscaler Support. Your support admin receives a copy of this ticket. After you submit the form, you receive an email acknowledging the support request. For instructions on completing the form, see [Reporting an Issue with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/reporting-issue-zscaler-client-connector#win).
-- **Restart Service**: Tap this option to restart the app. Restarting does not impact security enforcement. However, you can click **Restart Service** only once within a 30-second period.
-- **Clear Logs**: Tap this option to clear stored logs.
-- **Export Logs**: Tap this option to export logs to a ZIP file, then email that file to your organization’s support admin.
-- **Log Mode**: Change the mode in which the app generates logs. The change is effective for that connection session only. At the start of the next connection session, the app returns to the default log mode set by your organization. The following is a description of each log mode.
-  - **Error**: Logs only when the app encounters an error and functionality is affected.
-  - **Warn**: Logs when the app is functioning but is encountering potential issues or when conditions for the Error log mode are met.
-  - **Info**: Logs general app activity or when conditions for the Warn log mode are met.
-  - **Debug**: Logs all app activity that could assist Zscaler Support in debugging issues or when conditions for the info log mode are met.
-  - **Verbose**: Logs when invoked by some external events (e.g., Firebase Push Notification or Mobile Manager flags).
-
-The **Troubleshoot** section includes the following features on Android on ChromeOS devices:
-
-[Image: Troubleshooting Options on Zscaler Client Connector for Chrome OS]
-
-- **Packet Capture:**If your organization's admin enabled packet captures, use this feature when reproducing an issue. For instructions on using this option, see [Using the Start Packet Capture Option](https://help.zscaler.com/zscaler-client-connector/enabling-packet-capture-zscaler-app#using-start-packet-capture).
-- **Report an Issue**: If your organization’s admin enabled in-app support access, use this feature to report an issue. When you submit the form, depending on your organization's setup, Zscaler Client Connector can send an email to your organization's support admin or submit a ticket directly to Zscaler Support. Your support admin receives a copy of this ticket. After you submit the form, you receive an email acknowledging the support request. For instructions on completing the form, see [Reporting an Issue with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/reporting-issue-zscaler-client-connector#win).
-- **Restart Service**: Tap this option to restart the app. Restarting does not impact security enforcement. However, you can click **Restart Service** only once within a 30-second period.
-- **Clear Logs**: Tap this option to clear stored logs.
-- **Export Logs**: Tap this option to export logs to a ZIP file, then email that file to your organization’s support admin.
-- **Log Mode**: Change the mode in which the app generates logs. The change is effective for that connection session only. At the start of the next connection session, the app returns to the default log mode set by your organization. The following is a description of each log mode.
-  - **Error**: Logs only when the app encounters an error and functionality is affected.
-  - **Warn**: Logs when the app is functioning but is encountering potential issues or when conditions for the Error log mode are met.
-  - **Info**: Logs general app activity or when conditions for the Warn log mode are met.
-  - **Debug**: Logs all app activity that could assist Zscaler Support in debugging issues or when conditions for the info log mode are met.
-
-The **Troubleshoot** section includes the following features on iOS devices:
-
-[Image: The Troubleshoot Option on Zscaler Client Connector for iOS]
-
-- **Start Packet Capture:**If your organization's admin enabled packet captures, use this feature when reproducing an issue. For instructions on using this option, see [Using the Start Packet Capture Option](https://help.zscaler.com/zscaler-client-connector/enabling-packet-capture-zscaler-app#using-start-packet-capture).
-- **Report an Issue**: If your organization’s admin enabled in-app support access, use this feature to report an issue. When you submit the form, depending on your organization's setup, Zscaler Client Connector can send an email to your organization's support admin or submit a ticket directly to Zscaler Support. Your support admin receives a copy of this ticket. After you submit the form, you receive an email acknowledging the support request. For instructions on completing the form, see [Reporting an Issue with Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/reporting-issue-zscaler-client-connector#win).
-- **Restart Service**: Tap this option to restart the app. Restarting does not impact security enforcement.
-- **Export Logs**: Tap this option to export logs to a ZIP file, then email that file to your organization’s support admin.
-- **Clear Logs**: Tap this option to clear stored logs.
-- **Log Level**: Change the mode in which the app generates logs. The change is effective for that connection session only. At the start of the next connection session, the app returns to the default log mode set by your organization. The following is a description of each log mode.
-  - **Error**: Logs only when the app encounters an error and functionality is affected.
-  - **Warn**: Logs when the app is functioning but is encountering potential issues or when conditions for the Error log mode are met.
-  - **Info**: Logs general app activity or when conditions for the Warn log mode are met.
-  - **Debug**: Logs all app activity that could assist Zscaler Support in debugging issues or when conditions for the info log mode are met.
-
-The **Troubleshoot** section includes the following features on Linux devices:
-
-[Image: Zscaler Client Connector More page in Linux highlighting the Troubleshoot section]
-
-- **Start Packet Capture:**If your organization's admin enabled packet captures, use this feature when reproducing an issue. For instructions on using this option, see [Using the Start Packet Capture Option](https://help.zscaler.com/zscaler-client-connector/enabling-packet-capture-zscaler-app#using-start-packet-capture).
-- **Export Logs**: Click this option to export logs to a ZIP file, then email that folder to your organization’s support admin.
-- **Restart Service**: Click this option to restart the app. Restarting does not impact security enforcement.
-- **Clear Logs**: Click this option to clear stored logs.
-- **Log Mode:**Change the mode in which Zscaler Client Connector generates logs. The change is effective for that connection session only. At the start of the next connection session, the app returns to the default log mode set by your organization. The following is a description of each log mode:
-  - **Error:**Logs only when the app encounters an error and functionality is affected.
-  - **Warn:**Logs when the app is functioning but is encountering potential issues, or logs when conditions for the Error log mode are met.
-  - **Info:**Logs general app activity, or logs when conditions for the Warn log mode are met.
-  - **Debug:** Logs all app activity that could assist Zscaler Support in debugging issues, or logs when conditions for the Info log mode are met.
+Device removal can take up to an hour. The end user can immediately remove the device from Zscaler Client Connector. To learn more, see [Deprovisioning Your Device from Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/deprovisioning-zscaler-client-connector?check_logged_in=1).
 <!-- /ZS-ARTICLE -->

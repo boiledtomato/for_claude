@@ -1,6 +1,6 @@
 {
  "fetch_mode": "prerender",
- "generated_at": "2026-10-05T10:48:04Z",
+ "generated_at": "2026-12-28T12:16:29Z",
  "posts": {
   "https://community.zscaler.com/s/Articles/aSmPJ000009yj3V0AQ/exciting-news-new-content-types-now-available-on-zenith-community": {
    "category": "platform",
@@ -133,6 +133,13 @@
    "hash": "16e3ce88bae5d5e0",
    "lastmod": "2025-08-30T09:34:25.000Z",
    "title": "This Labor Day, invest in yourself. 🚀",
+   "type": "zenith_article__c"
+  },
+  "https://community.zscaler.com/s/Articles/aSmPJ00000FP1gD0AT/50-off-edu200-edu202-learning-paths-this-labor-day": {
+   "category": "zdx",
+   "hash": "a4e67eed132434cd",
+   "lastmod": "2025-08-31T14:05:59.000Z",
+   "title": "Last Edited: 08/31/2025",
    "type": "zenith_article__c"
   },
   "https://community.zscaler.com/s/Articles/aSmPJ00000FSLVV0A5/zscaler-pulse-apple-zero-day-support": {
@@ -2837,6 +2844,34 @@
    "title": "ZSOS24 - Cloud Connector Validation & Migration Guide",
    "type": "zenith_article__c"
   },
+  "https://community.zscaler.com/s/Articles/aSmPJ00000Gexhh0AB/android-zcc-50-modern-experience-overview": {
+   "category": "zcc",
+   "hash": "ff0fb83ead9a92c1",
+   "lastmod": "2026-10-12T16:27:48.000Z",
+   "title": "Android ZCC 5.0 Modern Experience Overview",
+   "type": "zenith_article__c"
+  },
+  "https://community.zscaler.com/s/Articles/aSmPJ00000GfNXJ0A3/fear-no-block-the-zerodowntime-guide-to-enforcing-microsegmentation": {
+   "category": "other",
+   "hash": "65d29af663f0e070",
+   "lastmod": "2026-12-02T20:21:02.000Z",
+   "title": "Fear No Block: The Zero-Downtime Guide to Enforcing Microsegmentation",
+   "type": "zenith_article__c"
+  },
+  "https://community.zscaler.com/s/Articles/aSmPJ00000GfY7l0AF/zero-trust-branch": {
+   "category": "zpa",
+   "hash": "93f5690149602fa6",
+   "lastmod": "2026-12-07T16:11:55.000Z",
+   "title": "Zero Trust Branch",
+   "type": "zenith_article__c"
+  },
+  "https://community.zscaler.com/s/Articles/aSmPJ00000GfZbh0AF/ai-data-security-agentic-governance-strategy-ep-16": {
+   "category": "platform",
+   "hash": "a3e5dc75ffae8ff2",
+   "lastmod": "2026-12-09T16:42:13.000Z",
+   "title": "AI Data Security & Agentic Governance Strategy | Ep. 16",
+   "type": "zenith_article__c"
+  },
   "https://community.zscaler.com/s/Blogs/aSnPJ00000000b70AA/zscaler-certification-at-pub-sec-in-march": {
    "category": "platform",
    "hash": "8633d81ea7f79560",
@@ -5378,6 +5413,125 @@
    "title": "From \"Aha!\" Moments to Real Impact: Meet Certified Champion Laura Thaqi",
    "type": "zenith_blog__c"
   },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000hHt0AI/10k-strong-celebrating-a-major-zscaler-certification-milestone": {
+   "category": "zdx",
+   "hash": "1aab26e212ebdc59",
+   "lastmod": "2026-10-06T17:13:05.000Z",
+   "title": "10K+ Strong: Celebrating a Major Zscaler Certification Milestone",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000hJV0AY/beyond-the-badge-what-zscaler-certification-validates": {
+   "category": "platform",
+   "hash": "23ab46089f7e5827",
+   "lastmod": "2026-10-07T19:42:29.000Z",
+   "title": "Beyond the Badge: What Zscaler Certification Validates",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000hL70AI/from-the-conversation-what-happens-when-ai-cant-tell-whats-real": {
+   "category": "deception",
+   "hash": "41d7d12b42799aab",
+   "lastmod": "2026-10-08T18:10:33.000Z",
+   "title": "From the Conversation: What Happens When AI Can't Tell What's Real?",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000hOL0AY/pearson-vue-promotion-how-to-get-a-free-retake-on-your-next-zscaler-exam": {
+   "category": "platform",
+   "hash": "c18cf141ec5fbb91",
+   "lastmod": "2026-10-09T15:55:58.000Z",
+   "title": "Pearson VUE Promotion: How to Get a Free Retake on Your Next Zscaler Exam",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000hg50AA/edu100-build-minimum-viable-operational-competency-with-guided-simulations": {
+   "category": "zcc",
+   "hash": "4161dbe2083c0028",
+   "lastmod": "2026-10-15T16:11:55.000Z",
+   "title": "EDU-100: Build Minimum Viable Operational Competency with Guided Simulations",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000hwD0AQ/planning-your-next-certification-use-this-pearson-vue-free-retake-promotion": {
+   "category": "platform",
+   "hash": "b358db32b8d69dc0",
+   "lastmod": "2026-10-22T19:15:33.000Z",
+   "title": "Planning Your Next Certification? Use This Pearson VUE Free Retake Promotion!",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000i130AA/zscaler-internet-access-updates-from-june-1st-2026": {
+   "category": "zia",
+   "hash": "d1774b6b9ed47d02",
+   "lastmod": "2026-10-26T10:52:51.000Z",
+   "title": "Zscaler Internet Access Updates from June 1st 2026",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000iHB0AY/shaping-the-new-agentic-secops-certification-curriculum-share-your-input": {
+   "category": "api",
+   "hash": "e700aa14e9140822",
+   "lastmod": "2026-10-27T16:27:43.000Z",
+   "title": "Shaping the New Agentic SecOps Certification & Curriculum: Share Your Input",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000iKP0AY/get-zscaler-certified-certjamz-exam-onsite-india-sessions": {
+   "category": "platform",
+   "hash": "84ba9c9e1178eaad",
+   "lastmod": "2026-11-02T18:30:42.000Z",
+   "title": "Get Zscaler Certified: CertJamZ + Exam On-Site India Sessions",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000iNd0AI/what-made-certification-worth-pursuing-for-you": {
+   "category": "platform",
+   "hash": "1e024cfd82163ce3",
+   "lastmod": "2026-10-29T17:07:13.000Z",
+   "title": "What made certification worth pursuing for you?",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000j0L0AQ/deception-in-the-age-of-ai-deploying-decoys-to-outsmart-autonomous-threats": {
+   "category": "deception",
+   "hash": "8728d20ee9ae3927",
+   "lastmod": "2026-11-10T18:22:58.000Z",
+   "title": "Deception in the Age of AI: Deploying Decoys to Outsmart Autonomous Threats",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000j1x0AA/how-zscaler-perimeter-policies-cut-policy-bloat": {
+   "category": "platform",
+   "hash": "eb675244248f182c",
+   "lastmod": "2026-11-10T18:22:40.000Z",
+   "title": "How Zscaler Perimeter Policies Cut Policy Bloat",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000jd30AA/the-agentless-trap-how-to-microsegment-what-you-cant-install-on": {
+   "category": "other",
+   "hash": "999fb8cacdc4db60",
+   "lastmod": "2026-12-02T20:20:59.000Z",
+   "title": "The Agentless Trap: How to Microsegment What You Can’t Install On",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000jpx0AA/evolving-with-zero-trust-meet-certified-champion-raj-khatri": {
+   "category": "zia",
+   "hash": "8fc721200b2ce826",
+   "lastmod": "2026-11-30T21:24:19.000Z",
+   "title": "Evolving with Zero Trust: Meet Certified Champion Raj Khatri",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000kAv0AI/zscaler-certification-faq-policy-exam-guide": {
+   "category": "zdx",
+   "hash": "cc312c0b24c7a063",
+   "lastmod": "2026-12-10T17:06:44.000Z",
+   "title": "Last Edited: 9h ago",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000kVt0AI/lets-talk-realworld-ai-security-why-we-expanded-the-learning-path": {
+   "category": "api",
+   "hash": "7557f06d0f9c5238",
+   "lastmod": "2026-12-18T16:05:23.000Z",
+   "title": "Last Edited: 10h ago",
+   "type": "zenith_blog__c"
+  },
+  "https://community.zscaler.com/s/Blogs/aSnPJ0000000kin0AA/edu100-workshop-available-sessions-lineup-skill-breakdown": {
+   "category": "zpa",
+   "hash": "9c98bfcc12cd2903",
+   "lastmod": "2026-12-22T22:03:46.000Z",
+   "title": "Last Edited: 4h ago",
+   "type": "zenith_blog__c"
+  },
   "https://community.zscaler.com/s/Guides/aSoPJ0000000E6D0AU/welcome-to-zscaler-cellular": {
    "category": "branch",
    "hash": "9996a74faa971bcb",
@@ -7900,8 +8054,8 @@
   },
   "https://community.zscaler.com/s/Guides/aSoPJ00000066U90AI/how-to-add-management-ip-for-nss-on-nutanix": {
    "category": "platform",
-   "hash": "5837d18c3fc096a6",
-   "lastmod": "2026-04-28T13:58:55.000Z",
+   "hash": "e612a7a6239376c3",
+   "lastmod": "2026-11-09T17:30:04.000Z",
    "title": "How to add Management IP for NSS on Nutanix",
    "type": "zenith_guide__c"
   },
@@ -8040,16 +8194,16 @@
   },
   "https://community.zscaler.com/s/Guides/aSoPJ0000006QEL0A2/redeploying-dlp-index-tool-on-zscaleros42": {
    "category": "zia",
-   "hash": "9b2c2ad1beef3b83",
-   "lastmod": "2026-06-30T19:09:41.000Z",
+   "hash": "74ce44a2223fdc9a",
+   "lastmod": "2026-12-16T12:35:29.000Z",
    "title": "Redeploying DLP Index Tool on ZscalerOS42",
    "type": "zenith_guide__c"
   },
   "https://community.zscaler.com/s/Guides/aSoPJ0000006QHZ0A2/redeploying-dlp-incident-receiver-on-zscaleros42": {
    "category": "zia",
-   "hash": "2e507f7c8c8c3b72",
-   "lastmod": "2026-07-01T18:04:01.000Z",
-   "title": "Redeploying DLP Incident Receiver on ZscalerOS42",
+   "hash": "b77e038cff2040e6",
+   "lastmod": "2026-12-16T12:35:28.000Z",
+   "title": "Last Edited: 07/01/2026",
    "type": "zenith_guide__c"
   },
   "https://community.zscaler.com/s/Guides/aSoPJ0000006QpR0AU/redeploying-authentication-bridge-on-zscaleros42": {
@@ -8206,11 +8360,137 @@
    "title": "How to Block 7-Zip File Archiving and Extraction Using Endpoint DLP",
    "type": "zenith_guide__c"
   },
-  "https://community.zscaler.com/s/Guides/aSoPJ0000006ij70AA/zscaler-cellular-apn": {
-   "category": "branch",
-   "hash": "9515cb1a91735226",
-   "lastmod": "2026-09-28T15:01:15.000Z",
-   "title": "Zscaler Cellular APN",
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006oJt0AI/prerequisites-for-automated-zpa-app-connector-updates": {
+   "category": "zpa",
+   "hash": "1b8f58e489ccfe21",
+   "lastmod": "2026-10-22T11:17:48.000Z",
+   "title": "Prerequisites for Automated ZPA App Connector Updates",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006oYP0AY/configuring-ssl-inspection-and-local-certificates-using-developer-tool-scanner": {
+   "category": "zia",
+   "hash": "82aedf9d569076d6",
+   "lastmod": "2026-10-30T19:45:41.000Z",
+   "title": "Configuring SSL Inspection and Local Certificates using Developer Tool Scanner",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006oa10AA/how-to-blocklist-more-than-16k-ips-in-ztfw-policies-using-custom-url-category": {
+   "category": "zia",
+   "hash": "baf5dadb92c188a5",
+   "lastmod": "2026-10-30T14:56:09.000Z",
+   "title": "How To: Blocklist  more than 16K IPs in  ZTFW policies using Custom URL category",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006owb0AA/how-to-block-both-uploads-and-downloads-using-cloud-browser-isolation": {
+   "category": "zia",
+   "hash": "68e1908ac33b51ab",
+   "lastmod": "2026-10-28T11:12:53.000Z",
+   "title": "How to block both uploads and downloads using Cloud Browser Isolation.",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006oyD0AQ/how-to-block-netflix-using-zscaler-internet-saas-zia": {
+   "category": "zia",
+   "hash": "4b1537e42ec88606",
+   "lastmod": "2026-10-28T12:40:13.000Z",
+   "title": "How to block Netflix using Zscaler Internet & Saas (ZIA)",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006pfl0AA/internet-saas-zia-how-to-configure-a-tenant-profile-for-google-gmail": {
+   "category": "zia",
+   "hash": "26e1b11b0961cc7b",
+   "lastmod": "2026-10-30T07:09:59.000Z",
+   "title": "Internet & SaaS (ZIA): How to Configure a Tenant Profile for Google Gmail",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006pkb0AA/internet-saas-zia-how-dns-control-policy-test-fqdns-work": {
+   "category": "zia",
+   "hash": "4dad379c1da07cdf",
+   "lastmod": "2026-10-30T14:01:19.000Z",
+   "title": "Internet & SaaS (ZIA): How DNS Control Policy Test FQDNs Work?",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006pxV0AQ/adding-a-clickable-hyperlink-to-the-zia-browserbased-block-notification-page": {
+   "category": "zia",
+   "hash": "1a15662ef64ea04f",
+   "lastmod": "2026-10-30T19:34:25.000Z",
+   "title": "Adding a Clickable Hyperlink to the ZIA Browser-Based Block Notification Page",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006pz70AA/how-to-configure-azure-private-link-domains-for-private-access-zpa": {
+   "category": "zpa",
+   "hash": "e7e3daa284189c15",
+   "lastmod": "2026-11-02T07:01:56.000Z",
+   "title": "How to configure Azure Private Link domains for Private Access (ZPA)",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006q0j0AA/zscaler-experience-center-a-practical-guide-for-customer-administrators": {
+   "category": "platform",
+   "hash": "9bd8a1ad4949f718",
+   "lastmod": "2026-10-30T19:37:12.000Z",
+   "title": "Zscaler Experience Center: A Practical Guide for Customer Administrators",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006ufR0AQ/how-to-configure-fqdntoip-policy-evaluation-per-application-segment-in-zpa": {
+   "category": "zpa",
+   "hash": "7b136ac5ac7b388a",
+   "lastmod": "2026-11-13T06:22:23.000Z",
+   "title": "How to configure FQDN-to-IP Policy Evaluation per Application Segment in ZPA",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006yKr0AI/secure-saas-access-for-3rd-party-or-unmanaged-devices-through-zero-trust-browser": {
+   "category": "zpa",
+   "hash": "45bf4f785dd8199b",
+   "lastmod": "2026-11-30T11:25:25.000Z",
+   "title": "Secure SaaS Access for 3rd Party or Unmanaged Devices Through Zero Trust Browser",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006z7F0AQ/how-to-restrict-claude-tenancy-through-zia": {
+   "category": "zia",
+   "hash": "a1929add5f860503",
+   "lastmod": "2026-12-03T18:15:00.000Z",
+   "title": "How to Restrict Claude Tenancy through ZIA",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006zAT0AY/how-to-import-bulk-applications-to-zpa-app-segments-using-the-swagger-api": {
+   "category": "zpa",
+   "hash": "0d6fbc77e8964a5e",
+   "lastmod": "2026-12-04T04:07:56.000Z",
+   "title": "How to Import Bulk Applications to ZPA App Segments Using the Swagger API",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006zFJ0AY/performing-a-penetration-testassessment-for-zpa-or-zscaler-products": {
+   "category": "zpa",
+   "hash": "c1f3418252ec4c1f",
+   "lastmod": "2026-12-04T10:16:38.000Z",
+   "title": "Performing a Penetration Test/assessment for ZPA or Zscaler Products",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006zGv0AI/copying-the-azure-nss-vhd-file-using-powershell-scripts": {
+   "category": "api",
+   "hash": "37618d6c7e4aa53e",
+   "lastmod": "2026-12-07T16:11:31.000Z",
+   "title": "Copying the Azure NSS VHD File Using Powershell Scripts",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006zK90AI/copying-the-azure-nss-vhd-file-using-azure-storage-explorer": {
+   "category": "platform",
+   "hash": "2e6e125e35470d9a",
+   "lastmod": "2026-12-07T16:11:27.000Z",
+   "title": "Copying the Azure NSS VHD File Using Azure Storage Explorer",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ0000006zLl0AI/how-to-configure-an-idm-dictionary-and-engine-for-endpoint-dlp": {
+   "category": "zia",
+   "hash": "8e377c346436d67d",
+   "lastmod": "2026-12-04T12:07:07.000Z",
+   "title": "How to Configure an IDM Dictionary and Engine for Endpoint DLP",
+   "type": "zenith_guide__c"
+  },
+  "https://community.zscaler.com/s/Guides/aSoPJ00000079cr0AA/how-to-collect-simultaneous-packet-captures-from-zcc-and-an-app-connector": {
+   "category": "zcc",
+   "hash": "26bca0ecf3de33be",
+   "lastmod": "2026-12-16T16:56:13.000Z",
+   "title": "How to Collect Simultaneous Packet Captures from ZCC and an App Connector",
    "type": "zenith_guide__c"
   },
   "https://community.zscaler.com/s/question/0D54u00009eviNaCAI/unusual-ip-connections-from-zscalertunnel-process": {
@@ -12975,8 +13255,8 @@
   },
   "https://community.zscaler.com/s/question/0D54u00009evmq6CAA/youtube-restricted-mode-question": {
    "category": "zia",
-   "hash": "741a55818b332ba2",
-   "lastmod": "2023-05-31T08:47:00.000Z",
+   "hash": "a116376626dbec35",
+   "lastmod": "2026-10-13T08:03:55.000Z",
    "title": "YouTube Restricted Mode Question",
    "type": "question"
   },
@@ -21991,29 +22271,29 @@
   },
   "https://community.zscaler.com/s/question/0D54u0000AM6064CQB/how-to-tunnelless-dns-resolution-using-dns-controlztr-guest-wifi-users": {
    "category": "zia",
-   "hash": "b643ebc6204c355e",
-   "lastmod": "2025-10-01T18:06:51.000Z",
+   "hash": "87f10064ab75d817",
+   "lastmod": "2026-10-07T16:20:31.000Z",
    "title": "How To: Tunnel-less DNS Resolution using DNS Control/ZTR (Guest WiFi Users)",
    "type": "question"
   },
   "https://community.zscaler.com/s/question/0D54u0000AM61y5CQB/how-to-configure-dns-control-policies-for-tunnelless-dns-setup-guest-wifi-users": {
    "category": "zia",
-   "hash": "0bd55ebcb5bfbf38",
-   "lastmod": "2026-03-17T19:16:31.000Z",
-   "title": "How To: Configure DNS Control policies for tunnel-less DNS setup (Guest WiFi users)",
+   "hash": "7d2c98980f02fb6c",
+   "lastmod": "2026-10-26T14:13:00.000Z",
+   "title": "Zscaler, Inc. - Sign In",
    "type": "question"
   },
   "https://community.zscaler.com/s/question/0D54u0000AM63EtCQJ/how-to-differentiated-dns-control-policy-for-guest-wifi-users-tunnelless-dns-setup": {
    "category": "zia",
-   "hash": "434571f36540f5f0",
-   "lastmod": "2024-03-08T01:28:17.000Z",
+   "hash": "4bc4fed66777a944",
+   "lastmod": "2026-10-15T05:14:53.000Z",
    "title": "How To: Differentiated DNS Control Policy for Guest Wi-Fi Users (Tunnel-less DNS Setup)",
    "type": "question"
   },
   "https://community.zscaler.com/s/question/0D54u0000AM63bOCQR/how-to-dns-filtering-to-block-domains-with-zccztunnel-20": {
    "category": "zcc",
-   "hash": "f0111558007e15e9",
-   "lastmod": "2024-03-08T05:26:32.000Z",
+   "hash": "6bd80fa049f0b2ae",
+   "lastmod": "2026-10-26T14:12:40.000Z",
    "title": "How To: DNS Filtering to block domains with ZCC/Z-Tunnel 2.0",
    "type": "question"
   },
@@ -22383,8 +22663,8 @@
   },
   "https://community.zscaler.com/s/question/0D54u0000ARS9KzCQL/fundamentals-of-cybersecurity-edu102": {
    "category": "platform",
-   "hash": "d870749879682ddc",
-   "lastmod": "2024-07-17T12:11:17.000Z",
+   "hash": "9690df4e8721f9c9",
+   "lastmod": "2026-12-07T17:00:23.000Z",
    "title": "Fundamentals of Cybersecurity (EDU-102)",
    "type": "question"
   },
@@ -23762,8 +24042,8 @@
   },
   "https://community.zscaler.com/s/question/0D54u0000AeIEG8CQO/solved-questions": {
    "category": "platform",
-   "hash": "5f0cc43e676cfbf8",
-   "lastmod": "2026-05-29T11:07:22.000Z",
+   "hash": "6d20e7c061ca5619",
+   "lastmod": "2026-10-14T21:15:24.000Z",
    "title": "Solved Questions",
    "type": "question"
   },
@@ -24182,8 +24462,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000RKAwd0AH/zscalers-one-click-for-microsoft-365": {
    "category": "zia",
-   "hash": "ae7c139d24776924",
-   "lastmod": "2025-06-27T00:31:47.000Z",
+   "hash": "1f58d3507acc1014",
+   "lastmod": "2026-10-30T19:58:43.000Z",
    "title": "Zscaler's One Click for Microsoft 365",
    "type": "question"
   },
@@ -24777,8 +25057,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000WWbH30AL/are-there-any-visio-stencils-for-the-zscaler-services-and-components": {
    "category": "platform",
-   "hash": "ddc9617ea6f1d9a4",
-   "lastmod": "2025-08-22T07:28:09.000Z",
+   "hash": "9409a89d3973e35e",
+   "lastmod": "2026-10-15T06:00:57.000Z",
    "title": "Are there any Visio stencils for the zscaler services and components?",
    "type": "question"
   },
@@ -25309,8 +25589,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000cEWWN0A4/zdta-exam-prep-help-needed": {
    "category": "zia",
-   "hash": "0ed4fe4cebddd367",
-   "lastmod": "2026-09-18T02:01:05.000Z",
+   "hash": "62486310d10f8cf1",
+   "lastmod": "2026-12-15T04:00:24.000Z",
    "title": "ZDTA Exam Prep - Help Needed",
    "type": "question"
   },
@@ -25463,8 +25743,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000dRg6c0AC/failed-client-ssl-handshake": {
    "category": "data_security",
-   "hash": "77fd78e8ce6b4c7a",
-   "lastmod": "2025-08-22T07:37:03.000Z",
+   "hash": "226255639cde9457",
+   "lastmod": "2026-12-01T01:13:55.000Z",
    "title": "failed client SSL handshake",
    "type": "question"
   },
@@ -25526,8 +25806,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000e4WrF0AU/dlp-in-zscaler": {
    "category": "zia",
-   "hash": "9421c6e2aa777dc7",
-   "lastmod": "2025-09-04T12:02:28.000Z",
+   "hash": "2292e747eda9ca01",
+   "lastmod": "2026-12-09T11:44:17.000Z",
    "title": "DLP in ZScaler",
    "type": "question"
   },
@@ -26009,8 +26289,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000m6Pt20AE/browser-extension-block": {
    "category": "zia",
-   "hash": "59643f1ae96d09c5",
-   "lastmod": "2025-12-17T14:33:35.000Z",
+   "hash": "d821c8945bae8b63",
+   "lastmod": "2026-12-07T01:25:32.000Z",
    "title": "Browser Extension Block",
    "type": "question"
   },
@@ -26093,8 +26373,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000nN0uh0AC/search-functionality-within-zoom-workplace-not-functional-when-zscaler-is-used": {
    "category": "zcc",
-   "hash": "7fc33ef204086550",
-   "lastmod": "2026-01-14T19:02:09.000Z",
+   "hash": "55c2705f2f8715fd",
+   "lastmod": "2026-12-07T01:13:24.000Z",
    "title": "Search Functionality within Zoom workplace not functional when Zscaler is used",
    "type": "question"
   },
@@ -26184,8 +26464,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000og1y00AA/using-firewall-rules-without-affecting-browser-web-traffic": {
    "category": "zia",
-   "hash": "a2d5be600a7ac3e9",
-   "lastmod": "2026-02-05T15:01:02.000Z",
+   "hash": "eb62a1317d0b74cc",
+   "lastmod": "2026-12-01T01:07:10.000Z",
    "title": "Using Firewall Rules Without Affecting Browser Web Traffic",
    "type": "question"
   },
@@ -26226,8 +26506,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000otE8v0AE/remove-proxy-server-config": {
    "category": "zia",
-   "hash": "4d58623e1427178f",
-   "lastmod": "2026-02-25T09:27:40.000Z",
+   "hash": "3e3b024858c9be4e",
+   "lastmod": "2026-12-01T01:05:14.000Z",
    "title": "Remove Proxy server config",
    "type": "question"
   },
@@ -26674,22 +26954,22 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000vxh7E0AQ/zdte-practice-exam": {
    "category": "platform",
-   "hash": "f4cb27bd6fd999d1",
-   "lastmod": "2026-06-30T18:57:43.000Z",
+   "hash": "1eb85526f0895540",
+   "lastmod": "2026-12-15T04:00:24.000Z",
    "title": "ZDTE Practice Exam",
    "type": "question"
   },
   "https://community.zscaler.com/s/question/0D5PJ00000w0I2f0AE/gemini-and-other-ai-apps-no-ssl-decryption": {
    "category": "zia",
-   "hash": "14cccc41698552ad",
-   "lastmod": "2026-06-18T15:13:29.000Z",
+   "hash": "50c0d3093f64c0da",
+   "lastmod": "2026-10-18T16:12:47.000Z",
    "title": "Gemini and other AI apps - No SSL Decryption",
    "type": "question"
   },
   "https://community.zscaler.com/s/question/0D5PJ00000w0O1Z0AU/zscaler-client-connector-audit": {
    "category": "zcc",
-   "hash": "d22dd320ddcdce55",
-   "lastmod": "2026-06-27T12:09:08.000Z",
+   "hash": "371b4ba0467bd680",
+   "lastmod": "2026-10-18T16:12:18.000Z",
    "title": "Zscaler client connector Audit",
    "type": "question"
   },
@@ -26821,8 +27101,8 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ00000zAVVt0AO/zcc-v-48-macos-golden-gate-testing": {
    "category": "zcc",
-   "hash": "cb6291d11859b075",
-   "lastmod": "2026-07-28T17:04:18.000Z",
+   "hash": "cf5d7220d5e6c9d5",
+   "lastmod": "2026-12-07T16:12:35.000Z",
    "title": "ZCC v 4.8 + MacOS Golden Gate testing",
    "type": "question"
   },
@@ -26940,22 +27220,22 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ000012mlKm0AI/zia-activation": {
    "category": "zia",
-   "hash": "02c1c9618d934b06",
-   "lastmod": "2026-09-17T05:28:23.000Z",
+   "hash": "3d06d36dff6589e6",
+   "lastmod": "2026-10-06T21:00:28.000Z",
    "title": "ZIA Activation",
    "type": "question"
   },
   "https://community.zscaler.com/s/question/0D5PJ000012yoEn0AI/windows-update-for-an-unattended-device-without-zscaler-user-authentication": {
    "category": "platform",
-   "hash": "34d73a5bc7bfb466",
-   "lastmod": "2026-09-21T12:53:07.000Z",
+   "hash": "a4623facb1c80b7f",
+   "lastmod": "2026-10-15T20:07:18.000Z",
    "title": "Windows Update for an unattended device without Zscaler user authentication",
    "type": "question"
   },
   "https://community.zscaler.com/s/question/0D5PJ0000136P250AE/traffic-going-to-port-9480-is-now-ssl-inspected-why": {
    "category": "zia",
-   "hash": "f441bebcddea55c0",
-   "lastmod": "2026-09-22T17:11:47.000Z",
+   "hash": "04e4e5af47eef2e1",
+   "lastmod": "2026-10-06T07:08:23.000Z",
    "title": "Traffic going to Port 9480 is now SSL inspected - why?",
    "type": "question"
   },
@@ -26968,23 +27248,226 @@
   },
   "https://community.zscaler.com/s/question/0D5PJ000013ReKW0A0/planning-ahead-managing-ubuntu-laptops-ansible-push-behind-zscaler": {
    "category": "api",
-   "hash": "15f0930130034820",
-   "lastmod": "2026-09-28T15:00:55.000Z",
+   "hash": "eaec5163ff7c0aaf",
+   "lastmod": "2026-10-16T16:54:51.000Z",
    "title": "Planning Ahead: Managing Ubuntu Laptops & Ansible Push Behind Zscaler",
    "type": "question"
   },
   "https://community.zscaler.com/s/question/0D5PJ000013cp7M0AQ/what-are-you-using-to-prepare-for-zdta": {
-   "category": "other",
-   "hash": "d098d737147748cb",
-   "lastmod": "2026-10-03T15:29:46.000Z",
-   "title": "Zscaler, Inc. - Sign In",
+   "category": "platform",
+   "hash": "90a75f9a7b6951cb",
+   "lastmod": "2026-10-27T03:06:39.000Z",
+   "title": "What Are You Using to Prepare for ZDTA?",
    "type": "question"
   },
   "https://community.zscaler.com/s/question/0D5PJ000013isFh0AI/workflow-automation-using-zir-deployed-as-onpremvm": {
    "category": "data_security",
-   "hash": "2e09c09fbabd08dd",
-   "lastmod": "2026-10-02T10:55:59.000Z",
+   "hash": "f5e7dbad48da13ec",
+   "lastmod": "2026-10-08T09:13:02.000Z",
    "title": "Workflow Automation using ZIR Deployed as OnpremVM",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000013nuQO0AY/how-to-sign-up-for-the-upcoming-zscaler-for-users-administrator-lab-on-10826": {
+   "category": "other",
+   "hash": "22ad18f7aa095252",
+   "lastmod": "2026-10-05T20:05:05.000Z",
+   "title": "How to sign up for the upcoming Zscaler for Users Administrator Lab on 10/8/26?",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ0000143Rk90AE/ipsec-tunnel-mob6-issue": {
+   "category": "zia",
+   "hash": "01e98e438f2d85b1",
+   "lastmod": "2026-10-10T01:57:47.000Z",
+   "title": "Ipsec Tunnel MOB6 Issue",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ0000143lUL0AY/disable-authenticate-early-option-in-zcc": {
+   "category": "zcc",
+   "hash": "e5aeac4674bd7527",
+   "lastmod": "2026-12-07T16:12:27.000Z",
+   "title": "Disable \"Authenticate Early\" option in ZCC",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000014HqM20AK/zscaler-ipsec-tunnels-limit-of-400-mbps-for-each-public-source-ip-address": {
+   "category": "zia",
+   "hash": "4512070134f01b06",
+   "lastmod": "2026-10-23T17:43:34.000Z",
+   "title": "Zscaler IPSec tunnels  limit of 400 Mbps for each public source IP address",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000014Kf3E0AS/upskilling-to-zdte-postlayoff-looking-for-financial-aidvoucher-programs": {
+   "category": "platform",
+   "hash": "0f4d8f4030c8ac87",
+   "lastmod": "2026-10-14T23:56:37.000Z",
+   "title": "Upskilling to ZDTE Post-Layoff: Looking for Financial Aid/Voucher Programs",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000014UtEX0A0/does-a-zpa-posture-profile-change-generate-a-new-user-status-log": {
+   "category": "zpa",
+   "hash": "298be44fa63af6a4",
+   "lastmod": "2026-10-21T22:07:55.000Z",
+   "title": "Does a ZPA posture profile change generate a new User Status log?",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000014hEbb0AE/anyone-using-the-zscaler-mcp-server-sharing-my-lab-setup-and-a-question": {
+   "category": "zpa",
+   "hash": "816b2122ad1652f4",
+   "lastmod": "2026-10-20T16:22:14.000Z",
+   "title": "Anyone using the Zscaler MCP Server ? Sharing my lab setup and a question",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000014hPF10AM/access-denied-when-opening-application-segments-in-the-new-experience-center": {
+   "category": "zpa",
+   "hash": "24462132a3acb5de",
+   "lastmod": "2026-10-20T16:21:36.000Z",
+   "title": "“Access Denied” when opening Application Segments in the new Experience Center",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000014ioOG0AY/installing-the-zscaler-mcp-server-on-linux-two-errors-i-hit": {
+   "category": "platform",
+   "hash": "bec8b105f8adae2c",
+   "lastmod": "2026-10-20T16:37:21.000Z",
+   "title": "Installing the Zscaler MCP Server on Linux: two errors I hit",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000014nqXU0AY/oneapi-credentials-for-the-zscaler-mcp-server": {
+   "category": "api",
+   "hash": "27f19db84e9c1a1b",
+   "lastmod": "2026-12-09T21:06:49.000Z",
+   "title": "OneAPI credentials for the Zscaler MCP Server",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000014tAlW0AU/client-connector-posture-type-using-process-check": {
+   "category": "zcc",
+   "hash": "c8314f1aff1b91eb",
+   "lastmod": "2026-12-08T00:34:05.000Z",
+   "title": "Client Connector: Posture Type using Process Check",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000014vTQn0AM/zia-shows-no-scopes-available-on-my-oneapi-api-client-in-zidentity": {
+   "category": "zia",
+   "hash": "2e003692dde9a49d",
+   "lastmod": "2026-10-21T16:42:13.000Z",
+   "title": "ZIA shows “No scopes available” on my OneAPI API client in ZiDentity",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ0000155msD0AQ/zscaler-mcp-server-keeps-returning-error-executing-tool": {
+   "category": "zpa",
+   "hash": "f46f706e0a35cd12",
+   "lastmod": "2026-10-26T14:11:20.000Z",
+   "title": "Zscaler MCP Server keeps returning “Error executing tool”",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000015CD8d0AG/421124-deb-client-for-ubuntu-keeps-freezing-and-glitching": {
+   "category": "zpa",
+   "hash": "769d01d59bb034c9",
+   "lastmod": "2026-10-26T12:01:28.000Z",
+   "title": "4.2.1.124 DEB client for Ubuntu keeps Freezing and Glitching",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000015L1Hm0AK/oneapi-and-dspm": {
+   "category": "api",
+   "hash": "fc0319ee8a5b8eab",
+   "lastmod": "2026-11-05T15:50:41.000Z",
+   "title": "OneAPI and DSPM",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000015xHQB0A2/zab-for-user-provisioning-and-hosted-db-for-authentication": {
+   "category": "platform",
+   "hash": "d15c9b8d1d919fcb",
+   "lastmod": "2026-11-16T02:46:04.000Z",
+   "title": "ZAB for user provisioning and Hosted DB for authentication",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000016ZGhE0AW/google-ai-mode-uploadonly-block": {
+   "category": "zia",
+   "hash": "97eaa5c0a550fcdc",
+   "lastmod": "2026-12-02T18:40:09.000Z",
+   "title": "Google AI Mode Upload-Only Block",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000016ZR1Q0AW/ms-copilot-implementing-tenant-restriction": {
+   "category": "zia",
+   "hash": "3c93d17ba6da68bd",
+   "lastmod": "2026-12-07T01:40:56.000Z",
+   "title": "MS Copilot - Implementing Tenant Restriction",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000016cxRO0AY/how-dns-with-zpa-works": {
+   "category": "zpa",
+   "hash": "5855bf3487e48ef6",
+   "lastmod": "2026-11-24T14:10:06.000Z",
+   "title": "How DNS with ZPA works?",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000016zXPo0AM/unable-to-get-video-lecture": {
+   "category": "other",
+   "hash": "e5350b28bd74d696",
+   "lastmod": "2026-12-02T20:20:33.000Z",
+   "title": "unable to get  video lecture",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017BUY20AO/not-able-to-login-for-the-certification-program": {
+   "category": "platform",
+   "hash": "b95821b938ae43cb",
+   "lastmod": "2026-12-16T17:41:18.000Z",
+   "title": "Not able to login for the certification program",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017QoFs0AK/zpa-browser-access-unable-to-view-and-open-files-on-sharepoint": {
+   "category": "zpa",
+   "hash": "99403a7e8ba2c491",
+   "lastmod": "2026-12-07T13:04:30.000Z",
+   "title": "ZPA Browser Access - unable to view and open files on Sharepoint",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017hh2X0AQ/zcc-for-mobile-devices-best-practices-and-recommendations": {
+   "category": "zcc",
+   "hash": "2eb85a34d943d2b2",
+   "lastmod": "2026-12-10T04:00:31.000Z",
+   "title": "ZCC for Mobile Devices - best practices and recommendations",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017jp6q0AA/ssm-agent-in-aws": {
+   "category": "zia",
+   "hash": "cc7eb5a3d705681e",
+   "lastmod": "2026-12-08T00:44:57.000Z",
+   "title": "SSM Agent in AWS",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017nbyC0AQ/idea-for-support-portal": {
+   "category": "zcc",
+   "hash": "722795e84d7db8c9",
+   "lastmod": "2026-12-21T16:45:05.000Z",
+   "title": "Idea for support portal",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320": {
+   "category": "zcc",
+   "hash": "c9194121d0920f0e",
+   "lastmod": "2026-12-21T17:39:29.000Z",
+   "title": "ZCC V5.0.0.1320",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000017y4Na0AI/zero-trust-branch-licensing": {
+   "category": "platform",
+   "hash": "cae8145ddebbe0eb",
+   "lastmod": "2026-12-15T15:28:13.000Z",
+   "title": "Zero Trust branch licensing",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000018JW2Y0AW/gen-ai-prompt-logs-empty-since-end-of-october": {
+   "category": "zia",
+   "hash": "7a77ea525fa6218b",
+   "lastmod": "2026-12-18T04:01:14.000Z",
+   "title": "Gen AI prompt logs empty since end of October",
+   "type": "question"
+  },
+  "https://community.zscaler.com/s/question/0D5PJ000018e7u20AA/app-segment-common-config-client-connector-can-receive-cname-what-does-it-do": {
+   "category": "zcc",
+   "hash": "1254a1c583296f73",
+   "lastmod": "2026-12-23T18:08:52.000Z",
+   "title": "App Segment common config: Client Connector can receive CNAME, what does it do?",
    "type": "question"
   }
  },

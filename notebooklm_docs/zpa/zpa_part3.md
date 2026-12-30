@@ -1,29 +1,28 @@
 # Zscaler Help — ZPA — Private Access (part 3)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-10-05 09:38 UTC
-Articles in this file: 111
+Generated: 2026-12-28 10:19 UTC
+Articles in this file: 104
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/network-connector-deployment-guide-vmware-platforms","lastmod":"2026-10-01T07:06Z","nid":"1541935"} -->
-## Network Connector Deployment Guide for VMware Platforms
+<!-- ZS-ARTICLE {"url":"/zpa/network-connector-deployment-guide-amazon-web-services","lastmod":"2026-12-06T06:06Z","nid":"1547017"} -->
+## Network Connector Deployment Guide for Amazon Web Services
 
-- Source: https://help.zscaler.com/zpa/network-connector-deployment-guide-vmware-platforms
+- Source: https://help.zscaler.com/zpa/network-connector-deployment-guide-amazon-web-services
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Deployment Guides for Supported Platforms > Network Connector Deployment Guide for VMware Platforms
-- Last modified: 2026-10-01T07:06Z
-- Summary: How to deploy a Network Connector on VMware, including platform prerequisites and recommendations as well as post-deployment verification checks.
+- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Deployment Guides for Supported Platforms > Network Connector Deployment Guide for Amazon Web Services
+- Last modified: 2026-12-06T06:06Z
+- Summary: How to deploy a Network Connector on Amazon Web Services (AWS), including platform prerequisites and recommendations as well as post-deployment verification checks.
 
-This deployment guide provides information on prerequisites and how to deploy a Network Connector on a VMware platform. For general information regarding Network Connector deployment, see the [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa//listpgm1/network-connector-deployment-guide-linux).
+This deployment guide provides information on prerequisites, how to deploy a Network Connector on Amazon Web Services (AWS) and post-deployment verification checks.
 
-- Step 1: Make Sure You Have Met All Network Connector Deployment Prerequisites
-- Step 2: Deploy the Network Connector on a VMware Platform
+- Step 1: Make Sure That You Have Met All of the Network Connector Deployment Prerequisites
+- Step 2: Deploy the Network Connector on AWS
 - Step 3: Configure the Networking for the Deployed Network Connector
-- Step 4: Verify that the deployed Network Connector is [running and healthy](https://help.zscaler.com/zpa/managing-deployed-software-components#status-pcc). Also, check that it meets your [sizing requirements](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing).
+- Step 4: Verify the Status of the Deployed Network Connector
 
-- Deploying on VMware vCenter
-- Deploying on VMware vSphere Hypervisor (ESXi)
+After you have verified your deployment, you can perform additional tasks to maintain the system (i.e., changing your Network Connector console admin credentials or performing system software updates). To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components).
 
 Before deploying a Network Connector on any supported platform, Zscaler highly recommends reading the following information and making the necessary changes to your organization's environment, where applicable.
 
@@ -44,7 +43,7 @@ Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php)
 
 To learn more, see the [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/network-connector-deployment-guide-linux).
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 - For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
   - Memory: 8 GB RAM
@@ -82,11 +81,11 @@ Zscaler recommends treating access to Network Connectors as privileged, so only 
 
 The Network Connector is installed as an OS package. Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends patching the OS on a regular basis or protecting Network Connectors using firewall policies.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Network Connector in such an environment as long as the Network Connector can reach all Zscaler data centers containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Network Connector in such an environment as long as the Network Connector can reach all Zscaler service locations containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Network Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
@@ -121,18 +120,13 @@ The script ensures that these firewall configurations persist and are reapplied 
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -235,105 +229,508 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
+If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
+If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
 
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
+To configure the App Connector to do a proxy bypass:
 
 1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
+2. Create a file named `opt/zscaler/var/proxy-bypass`. Use an editor, such as vi. For example:
+
+```
+$sudo vi /opt/zscaler/var/proxy-bypass
+```
+
+1. Enter the necessary bypass entries using IP addresses, subnets, domains, or domains with a prefix wildcard. For example:
+
+```
+1.2.3.4
+111.222.33.0/24
+myexampledomain.com
+*.internal.local
+```
+
+1. To apply the changes, restart the App Connector using the following command:
 
 ```
 $ sudo systemctl restart zpa-connector
 ```
 
-The App Connector attempts to create a TLS session through the proxy specified previously.
+For AWS, you must deploy Network Connectors in your Virtual Private Clouds (VPCs). For each VPC, there should be a pair of Network Connectors deployed for resilience and scalability. The Network Connectors should be deployed across availability zones to ensure continuity of service in the event of an incident. Zscaler automatically load balances across the Network Connectors. Additional capacity can be handled by adding additional Network Connectors into each availability zone.
+
+Network Connectors should be in appropriate security groups to accept incoming connections from Zscaler Client Connector and VPN Service Edge. The Network Connector's security group should permit inbound and outbound access on port 443. The security group should allow inbound SSH to the AWS EC2 instance.
+
+- Deploying a Network Connector
+- Deploying a Network Connector using a Launch Template with Auto Scaling (Advanced Deployment)
+
+This procedure describes how you can deploy a Network Connector in AWS. If you require a more scalable solution, Zscaler recommends deploying the Network Connector using a launch template with auto scaling.
+
+This procedure assumes that you have an Amazon Virtual Private Cloud (VPC) created and that you also have full access to create EC2 instances. It is also assumed that you already have a security group created and have edit access to it.
+
+To deploy a Network Connector on AWS:
+
+1. Log in to the AWS Management Console.
+2. From the menu, select **All Services**.
+3. Click **EC2**.
+4. On the **EC2 Dashboard** page, click **Launch Instance**. The **Launch an Instance**page appears. See image.
+5. On the **Launch an Instance**page:
+  1. **Name and tags**: Enter a name for the instance.
+  2. **Application and OS Images (Amazon Machine Image)**: Search for `zscaler network connector` and select the following options:
+    1. On the **Choose an Amazon Machine Image (AMI)** page, click **AWS Marketplace AMIs**.
+    2. When the **Zscaler Private Access Network Connector** AMI appears, click **Select**. See image. The **Launch an Instance**page reappears with a message stating that your AWS Marketplace subscription was successful at the top of the page.
+  3. **Instance Type**: Select an instance type that supports the Network Connector's sizing requirements.
+  4. **Key pair (login)**: Click **Create new key pair** and configure a new key pair for your instance.
+  5. **Network Settings**: Click **Edit** and select the following options:
+    1. **VPC**: Verify that the values for your VPC are suitable.
+    2. **Auto-assign Public IP**: Choose **Disable** to assign a private IP address (recommended) to the Network Connector. If you want to assign a public IP address, leave this option set to **Enable**.
+    3. **Firewall (security groups)**: Choose **Select existing security group**. Select a security group from the **Common security groups** drop-down menu.
+6. Click **Preview code** to verify the planned instance code.
+7. Click **Launch Instance**to power on the instance.
+8. Verify that the instance launched successfully and that the **Instance State** is running.
+9. Select the instance. On the **Instance Summary** page that appears, take note of the private key name (i.e., a .pem file) and public hostname or IP address for your instance. You will need this information for the next step.
+
+If the proper columns are shown, you can also see this information within the table on the **Instances** page.
+
+1. Update the security group associated with the Network Connector to temporarily allow inbound access on port 22, then complete the following steps to connect to the instance. SSH access is required to configure the provisioning key for the Network Connector.
+
+- See instructions.
+
+1. Enroll the Network Connector using one of the following methods: The image attempts to use OAuth enrollment tokens by default but applies a provisioning key first if one is available.
+  - OAuth 2.0 enrollment token See instructions.
+  - Network Connector provisioning key See instructions.
+
+After the Network Connector is enrolled, verify that the deployed Network Connector is [running and healthy](https://help.zscaler.com/zpa/managing-deployed-software-components).
+
+1. Zscaler highly recommends [updating the Network Connector system software](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating) before proceeding.
+
+1. Log in to the Network Connector console using your AWS private key.
+
+After the initial boot of a Network Connector instance, it might take up to 15 minutes for the admin credentials to apply. If you receive an invalid credentials error after the initial boot, wait a few minutes and try again.
+
+1. Using a standard SSH client, enter the following command to connect to the AWS instance: `ssh -i admin@`. In the following example, the private key for the AWS instance is `AWS.pem` and the Network Connector IP address is 172.16.255.255: ``ssh -i AWS.pem admin@172.16.255.25`.`
+2. When asked if you want to continue connecting, enter `yes`.
+
+1. Stop running the `np-connector` service. If the provisioning key is not detected when the Network Connector first starts, the Network Connector is in a sleep cycle and looks for the key again every 24 hours.
+
+```
+$ sudo systemctl stop np-connector
+```
+
+1. Create a provisioning key file with 644 permissions at `/opt/zscaler/var/provision_key`. For example:
+
+```
+$ sudo touch /opt/zscaler/var/provision_key
+$ sudo chmod 644 /opt/zscaler/var/provision_key
+```
+
+1. Copy the provisioning key from the Zscaler Admin Console, paste it into the file, and save it. Use an editor, such as vi.
+
+```
+$ sudo vi /opt/zscaler/var/provision_key
+```
+
+If you are using vi, make sure it is in insert mode before you paste the key into the file.
+
+If you are unfamiliar with the vi editor, you can also use the following `echo` and `tee` commands to paste in the provisioning key:
+
+```
+echo "
+<Network Connector Provisioning Key>
+" | sudo tee /opt/zscaler/var/provision_key
+```
+
+Make sure that the key is within double quotes (").
+
+1. Enter the following command to verify the file's content:
+
+```
+$ sudo cat /opt/zscaler/var/provision_key
+```
+
+The output should return the provisioning key you entered in the previous step.
+
+1. Start the `np-connector` service.
+
+```
+start np-connector
+```
+
+In AWS, make sure you disable inbound access on port 22 for the security group associated with the Network Connector.
+
+This procedure describes how you can deploy Private Access in AWS through launch templates and auto scaling configurations to create a scalable and supportable infrastructure.
+
+This procedure assumes that you have an Amazon Virtual Private Cloud (VPC) created and that you also have full access to create EC2 instances.
+
+OAuth 2.0 enrollment is unavailable with auto scaling.
+
+To deploy a Network Connector on AWS using a launch template with auto scaling:
+
+1. Log in to the AWS Management Console.
+2. From the menu, select **All Services**.
+3. Click **EC2**.
+4. In the left-side navigation, under **Network & Security**, click **Security Groups**.
+5. Click **Create security group**. The **Create security group** page appears.
+6. On the **Create security group** page: See image.
+  1. **Security group name**:Enter a name for the security group.
+  2. **Description**: Enter a description of the security group.
+  3. **VPC**:Select the virtual private cloud you want to associate with the security group from the drop-down menu.
+  4. **Inbound rules**: Click **Add rule** and allow access to the public IP address on port 443.
+  5. **Outbound rules**: Allow access to 0.0.0.0/0 on all ports. If necessary, outbound access can be restricted to Private Access hosts and ports. For details regarding required IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud).
+  6. Click **Create security group**. The new group appears on the **Security Groups** page.
+7. In the left-side navigation, under **Instances**, click **Launch Templates**.
+8. Click **Create launch template**. Within the EC2 Management Console, the **Create launch template** page appears. See image.
+9. Create a launch template on the **Create launch template** page.
+
+- See instructions.
+
+1. On the confirmation page that appears, click **Create Auto Scaling Group**. Within the EC2 Management Console, the **Create Auto Scaling Group** wizard appears.
+2. In **Step 1: Choose launch template or configuration**, the launch template you created previously is automatically selected: See image.
+  1. **Auto Scaling group name**: Enter a name for the auto scaling group.
+  2. Click **Next**.
+3. In **Step** **2: Choose instance launch options**: See image.
+  1. **Availability Zones and subnet**: Select 2 subnets from the drop-down menu. This is where your Network Connectors are deployed. For each VPC there should be a pair of Network Connectors deployed for resilience and scalability, so make sure that you select 2 subnets from the drop-down menu.
+  2. Click **Next**.
+4. In **Step 3: Integrate with other services**, click**Next**.
+5. **In Step 4: Configure group size and scaling**: See image.
+  1. **Desired capacity**: Enter `2` for the initial number of instances to launch.
+  2. **Scaling limits**: Enter the minimum and maximum size for the scale between instances.
+  3. **Choose whether to use a target tracking policy**: Select **Target tracking scaling policy**, then set the following options:
+    1. **Scaling policy name**: Modify the name of the scaling policy, if needed.
+    2. **Metric type**: Select **Average CPU Utilization** from the drop-down menu.
+    3. **Target value**: Enter `50`. Each Network Connector is capable of passing 400 to 500 Mbps traffic. An additional Network Connector can be added when this limit is reached, which occurs when the Network Connector runs at about 50% CPU utilization. To learn more about Network Connector throughput, see Network Connector Specifications and Sizing Requirements.
+  4. Click **Next**.
+6. In **Step 5: Add notifications**, set up your notifications as needed and click **Next**. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ASGettingNotifications.html#as-configure-asg-for-sns). See image.
+7. In **Step 6: Add tags**, set up your tags as needed and click **Review**. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-tagging.html). See image.
+8. In **Step 7: Review**, verify your configuration settings and click **Create Auto Scaling group**. After the Network Connectors are initialized, they'll be provisioned into the Network Connector group you specified in the Zscaler Admin Console. The provisioning is based on the provisioning key included in the script you entered in the **User data** field for the launch template. See image.
+
+1. On the **Create launch template** page:
+  1. **Launch template name**: Enter a name for the template.
+  2. **Template version description**: Enter a description of the template.
+  3. **Auto Scaling guidance**: Select the **Provide guidance to help me set up a template that I can use with EC2 Auto Scaling** checkbox.
+  4. In the **Launch template contents** section, search for `zscaler network connector`.
+    1. On the **Choose an Amazon Machine Image (AMI)** page, click **AWS Marketplace AMIs**.
+    2. When the **Zscaler Network Connector** AMI appears, click **Select**.
+    3. Click **Create template with AMI** in the pane that appears on the right. The **Create launch template** page reappears with a message stating that your AWS Marketplace subscription was successful at the top of the page.
+  5. **Instance type**: Select a type that supports the Network Connector's sizing requirements.
+  6. **Key pair name**:Select the proper SSH key pair to deploy.
+  7. In the **Network settings** section:
+    1. **Firewall (security groups)**: Choose **Select existing security group**. Select the group you created previously from the **Common security groups** drop-down menu.
+    2. (Optional) **Advanced network configuration**:Expand this section and click **Add network interface** to customize your network interfaces, if necessary. However, the default settings are adequate for deployment.
+    3. (Optional) **Resource tags**: Expand this section and click **Add new tag** to add resource tags to the launch template, if necessary. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html).
+  8. Expand the **Advanced details** section.
+  9. In the **User data** field, enter the following script:
+
+```
+#!/bin/bash 
+#Stop the Network Connector service which was auto-started at boot time 
+systemctl stop np-connector
+#Create a file from the Network Connector provisioning key created in the Zscaler Admin Console 
+#Make sure that the provisioning key is between double quotes 
+echo "
+<Network Connector Provisioning Key>
+" > /opt/zscaler/var/provision_key 
+#Run a yum update to apply the latest patches 
+yum update -y 
+#Start the Network Connector service to enroll it in the Private Access(ZPA) cloud 
+systemctl start np-connector
+#Wait for the Network Connector to download latest build 
+sleep 60 
+#Stop and then start the Network Connector for the latest build 
+systemctl stop np-connector 
+systemctl start np-connector
+```
+
+In the `echo` statement above, make sure that you have included the Network Connector provisioning key you copied from the Zscaler Admin Console, for example:
+
+```
+echo 
+"1|api.private.zscaler.com|IhQ9C+gJG+x1AFcO3XGlrMW1SDkIuuyRsNwfB4B+cDc2RNNPePNGuI26N/zZJ08ZjaGW5EKiIQ28rfE9TobevoQAt192+CcUgiKUCtGO7w5+2MeOmhiOTjB+Ox/PlWEoJSqqZFKR5EdNDZr+zd2/gYXTNAn8oG+BDT7NMV7YocvcnvBZG6DfOImAwtSlOSY45tJprEtoCSpT+SCsijyPCuv61QdqObIJcnA5Cs8jo6LjSqqlVYkBYgTEJgZdNKHlMkV5lxk/Ayh43A4hGLCnY+InMTj0sF7US8/NZlR/2mdAbAbmf+1ujDr/k1YgC9QQX3alr7qpHIFO/HxvyutzIu9+QXqkdCA6tL8o+RQiFrDJ7YTiQ/HxlVPlN0tKyw2K" > /opt/zscaler/var/provision_key For all other fields within this section, the default settings are adequate for deployment.
+```
+
+The domain (e.g., api.private.com) in the echo statement will depend on which Private Access cloud you are on.
+
+1. Click **Create launch template**.
+
+[Image: Launching an instance in AWS]
+
+[Image: Selecting an AMI]
+
+[Image: Creating a security group in AWS]
+
+[Image: Creating a launch template in AWS]
+
+[Image: Choosing a launch template or configuration]
+
+[Image: Choosing instance launch options]
+
+[Image: Configuring group size and scaling]
+
+[Image: Adding notifications]
+
+[Image: Adding tags]
+
+[Image: Reviewing autoscaling configuration]
+
+Verify that the deployed App Connector is
+
+[running and healthy](https://help.zscaler.com/zpa/managing-deployed-software-components#Status)
+
+. Also, check that it meets your
+
+[sizing](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing)
+
+requirements.
+
+1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
+2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
+3. In the Zscaler Admin Console, add the enrollment token for your software component:
+  - App Connector
+  - Private Service Edge
+  - Private Cloud Controller
+  - Network Connector
+
+Add an App Connector and enter the OAuth enrollment token on the **Add App Connectors** page. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors).
+
+[Image: Adding an OAuth token to an App Connector]
+
+Add a Private Service Edge and enter the OAuth enrollment token on the **Add Private Service Edge** page. To learn more, see [Configuring Private Service Edges](https://help.zscaler.com/zpa/configuring-service-edges).[Image: Adding an OAuth token to a Private Service Edge]
+
+Add a Private Cloud Controller and enter the OAuth enrollment token on the **Add Private Cloud Controller**page. To learn more, see [Configuring Private Cloud Controllers](https://help.zscaler.com/zpa/configuring-private-cloud-controllers).
+
+[Image: Adding an OAuth token to a Private Cloud Controller]
+
+Add a Network Connector and enter the OAuth enrollment token on the **Add Network Connector**page. To learn more, see [Configuring Network Connectors](https://help.zscaler.com/zpa/configuring-network-connectors).
+
+[Image: Adding an OAuth token to a Network Connector]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/network-connector-deployment-guide-linux","lastmod":"2026-11-19T10:13Z","nid":"1517176"} -->
+## Network Connector Deployment Guide for Linux
+
+- Source: https://help.zscaler.com/zpa/network-connector-deployment-guide-linux
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Deployment Guides for Supported Platforms > Network Connector Deployment Guide for Linux
+- Last modified: 2026-11-19T10:13Z
+- Summary: How to deploy a Network Connector on Red Hat Enterprise Linux 9.x for Private Access (ZPA). It includes platform prerequisites and recommendations as well as post-deployment verification checks.
+
+This deployment guide provides information on prerequisites, how to deploy a on Red Hat Enterprise Linux 9.x, and post-deployment verification checks.
+
+RHEL 9 deployments are only supported on ESXi 7.0 Update 2 or later. To learn more about ESXi support, see [End-of-Support for VMware vSphere Hypervisor (ESXi) Version 5.5](https://help.zscaler.com/eos-eol/end-support-vmware-vsphere-hypervisor-esxi-version-5.5).
+
+- Step 1: Make Sure You Have Met All Deployment Prerequisites
+- Step 2: Configure the Networking for the Deployed
+- Step 3: Deploy the on Red Hat Enterprise Linux 9
+- Step 4: Verify That the Deployed Is Running and Healthy
+
+After s are deployed, you can [create network segments](https://help.zscaler.com/zpa/configuring-network-segments) to pass application traffic. For example, to test your configuration, consider setting up a simple application segment that allows SSH access to your s.
+
+Before deploying a Network Connector on any supported platform, Zscaler highly recommends reading the following information and making the necessary changes to your organization's environment, where applicable.
+
+- Network Connector Specifications and Sizing Requirements
+- Network Connector Platform Prerequisites
+- Network Connector Security Guidance and Firewall Requirements
+
+After you have met all the prerequisites, you can deploy the Network Connector.
+
+The following specifications are recommended by Zscaler for each Network Connector:
+
+- Memory: 4 GB RAM
+- CPU:
+  - 2 CPU cores (Xeon E5 class) for physical machines without hyperthreading
+  - 8 CPU cores (Xeon E5 class) recommended for virtual machines (VMs) with hyperthreading; minimum 4 CPU cores (Xeon E5 class) for VMs with hyperthreading
+
+Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php) benchmark to verify the CPU Mark score, Zscaler recommends using a minimum CPU benchmark score of 2640 when choosing a CPU processor. The Intel Advanced Encryption Standard New Instructions (AES-NI) instecc3a2ruction set must also be enabled on the CPU processor.
+
+To learn more, see the [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/network-connector-deployment-guide-linux).
+
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
+- Network Card: 1 NIC (minimum)
+- For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
+  - Memory: 8 GB RAM
+  - CPU: total CPU GHz (the number of cores (2 or 8 cores) multiplied by the GHz per core)
+
+To learn more, refer to the [VMware documentation](https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.resmgmt.doc/GUID-8B88D3D8-E9D9-4C05-A065-B3DE1FFFB401.html).
+
+After a Network Connector is enrolled, an outbound TLS tunnel over port 443 is established to the Private Access (ZPA) cloud infrastructure. Outbound VPN tunnels establish a gateway to VPN Service Edge using a port range from 51820 to 53000. This communication channel provides various functionality and utilizes minimal bandwidth, which includes traffic for Network Connector software upgrades (upgrades are completed based on a weekly schedule).
+
+Each Network Connector maps to a single Network Connector group. It is critical that the Network Connector is always available and running or there won't be any traffic. A Network Connector fronts the subnets configured in Network segments. For example, if you have 4 IP address ranges, they can all be mapped to the same Network Connector group. That means the Network Connector needs to route all the packets to these IP addresses. Subnets can be mapped to the same Network Connector, but you must make sure that they are reachable to each other.
+
+Using these specifications, each Network Connector supports up to 500 Mbps of throughput.
+
+Before you begin any procedures within the [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/vpn-connector-deployment-prerequisites), make sure that you have met all the following prerequisites:
+
+- Intel x86_64/AMD64-based architecture
+- systemd
+- Root or sudo access to the system to configure a new package repository and install packages
+- DNS resolution and network access
+- For OAuth 2.0 enrollment, Manager software and Network Connector version 25.47.3 or later
+- An OAuth 2.0 enrollment token obtained from a hyperscaler marketplace or virtual image provided by Zscaler, or a Network Connector [provisioning key](https://help.zscaler.com/zpa/about-network-connector-provisioning-keys) obtained from the Zscaler Admin Console The OAuth server only supports IPv4-based communication. If a Network Connector only has an IPv6 address, it cannot access the OAuth server.
+- A static MAC address
+- Network Connector can connect to the Zero Trust Network Access Service Edge - TCP port 443 for all Public Service Edges
+- An outbound connection to the VPN Service Edges IP address on the UDP port range from 51820 to 53000 must be allowed, not blocked. This is required to establish a VPN tunnel between the Network Connector and VPN Service Edge.
+- Gateway IP address is available in the Zscaler Admin Console after you instantiate a gateway instance in VPN Service Edges. To learn more, see [About VPN Service Edges](https://help.zscaler.com/zpa/about-vpn-service-edges).
+- Network Connector is sized appropriately. The minimum instance size can support an AWS instance size of:
+  - vCPU: 8
+  - Memory (GiB): 32
+  - Instance Storage (GB): EBS-Only
+  - Network Bandwidth (Gbps): Up to 10
+
+Zscaler recommends treating access to Network Connectors as privileged, so only authorized personnel can access a Network Connector's console. By limiting access, there is the added benefit of shielding interprocess communication within the Network Connector from attack.
+
+## Operating System Security
+
+The Network Connector is installed as an OS package. Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends patching the OS on a regular basis or protecting Network Connectors using firewall policies.
+
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Network Connector in such an environment as long as the Network Connector can reach all Zscaler service locations containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud).
+
+## Firewall Requirements and Interoperability Guidelines
+
+All Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+
+Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Network Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
+
+By design, certificate verification is not configurable to maintain the integrity of the service. So ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the Network Connector. This is necessary for allowing the Network Connector to resolve and reach Public Service Edges or Private Service Edges. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). If you are using OAuth 2.0, ensure that the OAuth server FQDN`zpa-oauth.private.zscaler.com` is in the allowlist, and user devices are allowed to make an outbound connection to the `zpa-oauth.private.zscaler.com` server. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+
+### Firewalld Configuration for VPN Redundancy (RPM Install Only)
+
+If you install a Network Connector from an RPM and plan to use firewalld on a Network Connector that's using VPN redundancy, you must perform additional steps to modify the firewall filter rule so VPN redundancy can work properly.
+
+- See instructions.
+
+1. Log in to the Network Connector console.
+2. Enter the following command to verify whether firewalld is running: `$ systemctl status firewalld ● firewalld.service - firewalld - dynamic firewall daemon Loaded: loaded (/usr/lib/systemd/system/firewalld.service; enabled; preset: enabled) Active: active (running) since Wed 2025-08-27 16:12:04 UTC; 3min 15s ago Docs: man:firewalld(1) Main PID: 768075 (firewalld) Tasks: 2 (limit: 402811) Memory: 23.6M CPU: 292ms CGroup: /system.slice/firewalld.service └─768075 /usr/bin/python3 -s /usr/sbin/firewalld --nofork --nopid Aug 27 16:12:04 npconnector1.pdx2.dev.zpath.net systemd[1]: Starting firewalld - dynamic firewall daemon... Aug 27 16:12:04 npconnector1.pdx2.dev.zpath.net systemd[1]: Started firewalld - dynamic firewall daemon.`
+3. Ensure that `NftablesTableOwner` is set to `no` in `firewalld.conf`.
+  1. Open `/etc/firewalld/firewalld.conf` and enter the following command: `$ sudo vi /etc/firewalld/firewalld.conf`
+  2. If `NftablesTableOwner` is currently set to `yes`, change the value to `no`. If `NftablesTableOwner` doesn't exist, enter the following configuration: `# NftablesTableOwner # If set to yes, the generated nftables rule set will be owned exclusively by # firewalld. This prevents other entities from mistakenly (or maliciously) # modifying firewalld's rule set. If you intentionally modify firewalld's # rules, then you will have to set this to "no" # Defaults to "yes" NftablesTableOwner=no`
+4. Verify that the configuration was updated: `$ grep NftablesTableOwner /etc/firewalld/firewalld.conf # NftablesTableOwner NftablesTableOwner=no`
+5. Reload the firewall: `$ sudo firewall-cmd --reload`
+6. Create a Python script named `network-connector-firewall.py` with the following command: `#!/usr/bin/env python3 import dbus import dbus.mainloop.glib from gi.repository import GLib import subprocess import sys # The D-Bus interface and path for firewalld DBUS_INTERFACE = "org.fedoraproject.FirewallD1" DBUS_PATH = "/org/fedoraproject/FirewallD1" # Commands you want to run after firewalld reload PORT_COMMANDS = [ "firewall-cmd --add-port=51820/udp", "firewall-cmd --add-port=3784/udp", "firewall-cmd --add-port=4784/udp", ] RULE_COMMANDS = [ ('if ! nft list chain inet firewalld filter_FORWARD | grep -q \'iifname "npwg0" accept\'; then ' 'nft insert rule inet firewalld filter_FORWARD iifname npwg0 accept; fi'), ('if ! nft list chain inet firewalld filter_FORWARD | grep -q \'oifname "npwg0" accept\'; then ' 'nft insert rule inet firewalld filter_FORWARD oifname npwg0 accept; fi') ] def execute_shell_commands(commands): """ Helper function to execute a list of shell commands. """ for cmd in commands: try: subprocess.run(cmd, shell=True, check=True) print(f"Executed: {cmd}") except subprocess.CalledProcessError as e: print(f"Error executing '{cmd}': {e}", file=sys.stderr) def apply_firewall_rules_for_npwg0(): # Execute port-opening commands print("Running port-opening commands...") execute_shell_commands(PORT_COMMANDS) # Execute rule insertion commands print("Running rule insertion commands...") execute_shell_commands(RULE_COMMANDS) def reloaded_signal_handler(): """ This function is called when the Reloaded signal is received. """ print("Firewalld has been reloaded. Running post-reload actions.") apply_firewall_rules_for_npwg0() def main(): apply_firewall_rules_for_npwg0() # Set up the D-Bus main loop dbus.mainloop.glib.DBusGMainLoop(set_as_default=True) # Connect to the system bus bus = dbus.SystemBus() # Add a signal receiver bus.add_signal_receiver( reloaded_signal_handler, signal_name="Reloaded", dbus_interface=DBUS_INTERFACE, bus_name=DBUS_INTERFACE, path=DBUS_PATH ) print("Listening for firewalld 'Reloaded' signal...") # Start the GLib main loop loop = GLib.MainLoop() try: loop.run() except KeyboardInterrupt: print("\nStopping listener.") loop.quit() if __name__ == '__main__': main()`
+  - Learn more.
+7. Save the script to `/opt/zscaler/etc/network-connector-firewall.py` and make it an executable: `$ sudo chmod +x /opt/zscaler/etc/network-connector-firewall.py`
+8. Create a systemd service file at `/etc/systemd/system/network-connector-firewall.service` with the following command: `[Unit] Description=Network Connector Firewall Rules After=firewalld.service Requires=firewalld.service [Service] ExecStart=/opt/zscaler/etc/network-connector-firewall.py Restart=always User=root [Install] WantedBy=multi-user.target`
+9. Enable and start the `network-connector-firewall` service: `$ sudo systemctl enable network-connector-firewall $ sudo systemctl start network-connector-firewall`
+10. Check the status of the `network-connector-firewall` service: `$ systemctl status network-connector-firewall ● network-connector-firewall.service - Network Connector Firewall Rules Loaded: loaded (/etc/systemd/system/network-connector-firewall.service; enabled; preset: disabled) Active: active (running) since Thu 2025-08-28 20:47:07 UTC; 3min 34s ago Main PID: 9253 (python3) Tasks: 1 (limit: 98904) Memory: 7.3M CPU: 610ms CGroup: /system.slice/network-connector-firewall.service └─9253 python3 /usr/local/bin/network-connector-firewall.py Aug 28 20:47:07 ip-10-3-21-9.us-west-2.compute.internal systemd[1]: Started Network Connector Firewall Rules. Aug 28 20:47:07 ip-10-3-21-9.us-west-2.compute.internal network-connector-firewall.py[9254]: success Aug 28 20:47:07 ip-10-3-21-9.us-west-2.compute.internal network-connector-firewall.py[9255]: success Aug 28 20:47:08 ip-10-3-21-9.us-west-2.compute.internal network-connector-firewall.py[9256]: success`
+
+This Python script is a utility that manages and maintains custom firewall configurations for a specific network setup. It interacts with firewalld through D-Bus and listens for the reloaded signal whenever firewalld reloads its rules. It executes shell commands when the reload signal is detected or during script initialization to:
+
+- Open specific ports.Adds UDP ports (51820, 3784, 4784) using the `firewall-cmd` tool for enabling communication over these ports, typically used for services like VPNs or other networking tools.
+- Apply traffic forwarding rules. Inserts `Nftables` rules to allow all traffic in both directions on the npwg0 interface (`iifname npwg0` for incoming traffic, and `oifname npwg0` for outgoing traffic). These rules are set conditionally to prevent redundant entries and ensure forwarding functionality for the interface.
+
+The script ensures that these firewall configurations persist and are reapplied dynamically after any firewalld reload event. It runs indefinitely, monitoring signal events, unless interrupted manually. This tool is particularly useful in scenarios where maintaining consistent network rules and access is critical—such as with VPN setups, custom networking interfaces, or specific port-based services.
+
+After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
+
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
+- Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
+- Configure Static IP Addressing (all software components)
+- Configure Additional Interfaces (App Connector or Private Service Edge)
+- Configure a Proxy Bypass (App Connector)
+- Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
+
+By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
+
+If DHCP is not available, you can configure a static IP address on a VM-based App Connector, Private Service Edge, Private Cloud Controller, or Network Connector.
+
+1. Log in to the software component's console using your admin credentials.
+2. View the IP address. `$ ip addr show`
+3. View the current connection profile.
+
+```
+$ nmcli connection show
+```
+
+1. Modify the connection profile using the following format: `<profile name>``connection.id``<new connection name>`. For example:
+
+```
+$ sudo nmcli connection modify "Profile 1" connection.id LAN autoconnect yes
+```
+
+1. Review the current connection profile.
+
+```
+$ nmcli connection show
+```
+
+1. Edit the profile using a static IP and a default gateway with the following format: `<connection ID>``ipv4.method manual ipv4.addresses``<IP addresses>``ipv4.gateway``<gateway IP>``ipv4.dns``<DNS IP>``ipv4.dns-search``<domain name>`. For example:
+
+```
+$ sudo nmcli connection modify LAN ipv4.method manual ipv4.addresses 172.30.1.88/24 ipv4.gateway 172.30.1.1 ipv4.dns 172.30.1.254 ipv4.dns-search company.com
+```
+
+1. To apply the changes, bring the connection ID back up. For example:
+
+```
+$ sudo nmcli connection up LAN
+```
+
+1. Verify the IP address.
+
+```
+$ ip addr show
+```
+
+1. Verify the default gateway.
+
+```
+$ ip route show default
+```
+
+1. Verify the DNS settings.
+
+```
+$ sudo cat /etc/resolv.conf
+```
+
+If necessary, additional changes can be made to interfaces by configuring new ones using `nmcli connection add con-name` or by renaming existing ones using `nmcli connection modify`.
+
+1. Log in to the software component's console using your admin credentials.
+2. View the IP address.
+
+```
+$ ip addr show
+```
+
+1. View the current connection profiles.
+
+```
+$ nmcli connection show
+```
+
+1. Configure the interface's IP network using either a dynamic or static Ethernet configuration.
+
+For dynamic, modify the connection profile. For example:
+
+```
+$ sudo nmcli connection modify "Profile 1" ipv4.method auto autoconnect yes
+```
+
+For static, modify the connection profile and identify the IP addresses and gateway using the following format: `<profile name>``ipv4.method manual ipv4.addresses``<address>``ipv4.gateway``<gateway IP>`. For example:
+
+```
+$ sudo nmcli connection modify "Profile 1" ipv4.method manual ipv4.addresses 192.168.2.241/24 ipv4.gateway 192.168.2.254
+```
+
+1. To apply the changes, bring the connection profile back up. For example:
+
+```
+$ sudo nmcli connection up "Profile 1"
+```
+
+1. Verify the IP address.
+
+```
+$ ip addr show
+```
+
+1. Verify the new connection.
+
+```
+$ nmcli connection show
+```
 
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
@@ -363,104 +760,499 @@ myexampledomain.com
 $ sudo systemctl restart zpa-connector
 ```
 
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
+To deploy a , you need to download the RPM package on the you're deploying. However, in some cases, the might be unable to download the package, and you'll have to download it on a server instead. Choose one of the following deployment options depending on your situation.
 
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
+- Downloading the RPM Package on the
+- Downloading the RPM Package on a Server
 
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
+If the can download the RPM package:
 
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
+1. Log in to the console with sudo access or directly as the root user.
+2. Create a file named `/etc/yum.repos.d/zscaler.repo.` Use an editor, such as vi.
 
 ```
-# vi /etc/sysctl.conf
+[admin@np-connector ~]$ sudo vi /etc/yum.repos.d/zscaler.repo
 ```
 
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
+For Red Hat Enterprise Linux 9-based deployments, enter the following content within the file:
 
 ```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
+[zscaler]
+name=Zscaler Private Access Repository
+baseurl=https://yum.private.zscaler.com/yum/el9
+enabled=1
+gpgcheck=1
+gpgkey=https://yum.private.zscaler.com/yum/el9/gpg
 ```
 
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
+1. Install the package using the `yum install` command. For example:
 
 ```
-# sysctl -p
+[admin@np-connector ~]$ sudo yum install np-connector
 ```
 
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
+If you have a proxy environment, you need to configure the proxy server IP address and proxy port in `/etc/yum.conf.` For example:
 
 ```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
+proxy=http://10.0.0.1:8080
 ```
 
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
+1. The console asks for confirmation twice. Enter `y` both times and ensure that the GPG fingerprint matches, `a6fe 2422 fce7 e8ac 672e 9e51 644e a315 8765 e1dd`, as highlighted in green within the example below:
 
 ```
-$ sudo systemctl restart zpa-service-edge
+[admin@np-connector ~]$ sudo yum install np-connector
+Loaded plugins: fastestmirror, langpacks
+Determining fastest mirrors
+  * base: mirror.keystealth.org
+  * epel: mirrors.kernel.org
+  * extras: mirror.lug.udel.edu
+  * updates: mirrors.cat.pdx.edu
+Resolving Dependencies
+--> Running transaction check
+---> Package np-connector.x86_64 0:26.59.1-1.el9 will be installed
+--> Finished Dependency Resolution
+Dependencies Resolved
+================================================================================
+  Package               Arch        Version               Repository      Size
+================================================================================
+Installing:
+  np-connector         x86_64      26.59.1-1.el9         zscaler         1.1 M
+Transaction Summary
+================================================================================
+Install 1 Package
+Total download size: 1.1 M
+Installed size: 2.9 M
+Is this ok [y/d/N]:
+y
+Downloading packages:
+warning: /var/cache/yum/x86_64/7/zscaler/packages/np-connector-26.59.1-1.el9.x86_64.rpm: Header V4 RSA/SHA1 Signature, key ID 8765e1dd: NOKEY kb 00:00:01 ETA
+Public key for np-connector-26.59.1-1.el9.x86_64.rpm is not installed
+np-connector-26.59.1-1.el9.x86_64.rpm                                                                                              | 1.1 MB      00:00:03
+Retrieving key from https://yum.private.zscaler.com/gpg
+Importing GPG key 0x8765E1DD:
+ Userid
+: "Zscaler, Inc. (External Package Repository Signing Key) <ext-pkg-repo@zscaler.com>"
+Fingerprint:
+a6fe 2422 fce7 e8ac 672e 9e51 644e a315 8765 e1dd
+From       : https://yum.private.zscaler.com/gpg
+Is this ok [y/N]:
+y
+Running transaction check
+Running transaction test
+Transaction test succeeded
+Running transaction
+  Installing : np-connector-26.59.1-1.el9.x86_64                           1/1
+  Verifying  : np-connector-26.59.1-1.el9.x86_64                           1/1
+Installed:
+  np-connector.x86_64 0:26.59.1-1.el9
+Complete!
 ```
 
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
+1. Apply the provisioning key.
+  - See instructions.
+2. After the provisioning key is applied, be sure to verify that the deployed is [running and healthy](https://help.zscaler.com/zpa/viewing-network-connectors-dashboard).
+3. Zscaler highly recommends updating the system software before proceeding. To learn more, see [Configuring s](https://help.zscaler.com/zpa/configuring-network-connectors).
+
+To deploy a , download the RPM package on a server.
+
+1. Log in to the console with sudo access or directly as the root user.
+2. Create a file named `/etc/yum.repos.d/zscaler.repo.` Use an editor, such as vi.
+
+```
+[admin@np-connector ~]$ sudo vi /etc/yum.repos.d/zscaler.repo
+```
+
+For Red Hat Enterprise Linux 9-based deployments, enter the following content within the file:
+
+```
+[zscaler]
+name=Zscaler Private Access Repository
+baseurl=https://yum.private.zscaler.com/yum/el9
+enabled=1
+gpgcheck=1
+gpgkey=https://yum.private.zscaler.com/yum/el9/gpg
+```
+
+1. Download the following Red Hat Enterprise Linux 9-based deployment files on a server with access:
+  - RPM package ([np-connector.rpm](https://yum.private.zscaler.com/yum/el9/np-connector-26.59.1-1.el9.x86_64.rpm))
+  - GPG public key ([https://yum.private.zscaler.com/yum/el9/gpg](https://yum.private.zscaler.com/yum/el9/gpg))
+2. Use the `scp` command to copy the RPM package and GPG public key to the . For example:
+
+```
+$ scp np-connector-26.59.1-1.el9.x86_64.rpm admin@
+<Network Connector Hostname or IP Address>
+$ scp gpg admin@
+<<Network Connector Hostname or IP Address>
+```
+
+1. On the console, verify that the RPM package is signed by entering the following command:
+
+```
+[admin@np-connector ~]$ rpm --import
+<GPG public key file>
+```
+
+1. After the RPM package has been verified, enter the following command:
+
+```
+[admin@np-connector ~]$ rpm -i
+<RPM package file>
+```
+
+1. Configure the .
+  1. Edit the file `/etc/sysctl.conf` and add this setting: `net.ipv4.ip_forward = 1`
+  2. Save the file `/etc/sysctl.conf`.
+  3. In the Linux 'root' shell prompt, enter the following command: `# sysctl -p`
+2. Verify that the following entry is included in the VM's `etc/sudoers` file. `#includedir /etc/sudoers.d`
+3. Add a firewall interface and reload it using the following commands: `sudo firewall-cmd --zone=public --permanent --add-interface=npwg0 sudo firewall-cmd --reload`
+4. Apply the provisioning key.
+  - See instructions.
+5. After the provisioning key is applied, be sure to verify that the deployed is [running and healthy](https://help.zscaler.com/zpa/viewing-network-connectors-dashboard).
+6. Zscaler highly recommends updating the Network Connector system software before proceeding. To learn more, see [Configuring Network Connectors](https://help.zscaler.com/zpa/configuring-network-connectors).
+
+1. Complete the following steps if you need to enable SSH:
+  1. Log in to the Network Connector console using your [admin credentials](https://help.zscaler.com/zpa/managing-deployed-software-components#Default).
+
+After the initial boot of a Network Connector instance, it might take up to 15 minutes for the admin credentials to apply. If you receive an invalid credentials error after initial boot, wait a few minutes and try again.
+
+1. Start the SSH daemon using the following command:
+
+```
+[admin@np-connector ~]$ sudo systemctl start sshd
+```
+
+This command will temporarily enable SSH, but it will not persist if a reboot occurs. If you need SSH to remain enabled after a reboot, use the `sudo systemctl enable sshd` command.
+
+1. Verify the Network Connector's IP address using the following command:
+
+```
+[admin@np-connector ~]$ ip addr show
+```
+
+The configuration output should look similar to the following:
+
+```
+eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST> mtu 1500
+inet 192.0.2.1 netmask 255.255.257.328 broadcast 192.168.144.127
+inet6 fe80::20c:29ff:fef5:5d43 prefixlen 64 scopeid 0x20<link>
+ether 00:0c:29:f5:5d:43 txqueuelen 1000 (Ethernet)
+RX packets 8504 bytes 8732964 (8.3 MiB)
+RX errors 0 dropped 0 overruns 0 frame 0
+TX packets 4900 bytes 427768 (417.7 KiB)
+TX errors 0 dropped 0 overruns 0 carrier 0 collisions 0
+,broadcast,running,multicast>
+```
+
+1. SSH into the virtual machine (VM) using a standard SSH client. Using the previous example, the Network Connector IP address is 192.0.2.1:
+
+```
+[admin@np-connector ~]$ ssh admin@192.0.2.1
+```
+
+1. Populate the provisioning key file.
+  1. Stop running the Network Connector service. If the provisioning key was not detected when the Network Connector was first started, the Network Connector is in a sleep cycle and will look for the key again every 24 hours.
+
+```
+[admin@np-connector ~]$ sudo systemctl stop np-connector
+```
+
+1. Create a provisioning key file with 644 permissions at `/opt/zscaler/var/provision_key`. For example:
+
+```
+[admin@np-connector ~]$ sudo touch /opt/zscaler/var/provision_key
+[admin@np-connector ~]$ sudo chmod 644 /opt/zscaler/var/provision_key
+```
+
+1. Copy the provisioning key from the Zscaler Admin Console, paste it into the file, and save. Use an editor, such as vi.
+
+```
+[admin@np-connector ~]$ sudo vi /opt/zscaler/var/provision_key
+```
+
+If you are using vi, make sure it is in insert mode before you paste the key into the file.
+
+If you are unfamiliar with the vi editor, you can also use the following `echo` and `tee` commands to paste in the provisioning key:
+
+```
+echo "
+<Network Connector Provisioning Key>
+" | sudo tee /opt/zscaler/var/provision_key
+```
+
+Make sure that the key is within double quotes (").
+
+1. Enter the following command to verify the file's content: `[admin@np-connector ~]$ sudo cat /opt/zscaler/var/provision_key`The output should return the provisioning key you entered in the previous step.
+2. Start the np-connector service. `[admin@np-connector ~]$ sudo systemctl start np-connector`
+3. Verify the status of the np-connector service. `[admin@np-connector ~]$ sudo systemctl status np-connector`
+4. After the Network Connector is enrolled, disable SSH using the following command: `[admin@np-connector ~]$ sudo systemctl stop sshd`However, if you used the `sudo systemctl enable sshd` command when applying the Network Connector provisioning key, then enter the `sudo systemctl disable sshd` command. In the Zscaler Admin Console, the Network Connector appears as up and connected.
+
+To check the status of a Network Connector:
+
+1. Go to **Infrastructure** > **Private Access** > **VPN (for Legacy Apps)**> **Network Connectors**.
+2. Check that the Network Connector you deployed appears in the table of configured Network Connectors.
+
+On Zscaler-provided virtual appliances, SSH is not enabled by default. It is required for a short time to configure the provisioning key for the Network Connector. Complete the following steps to temporarily enable SSH:
+
+1. Log in to the Network Connector console using your [admin credentials](https://help.zscaler.com/zpa/managing-deployed-software-components#Default). After the initial boot of a Network Connector instance, it might take up to 15 minutes for the admin credentials to apply. So, if you receive an invalid credentials error after the initial boot, wait a few minutes and try again.
+2. Start the SSH daemon using the following command: `[admin@np-connector ~]$ sudo systemctl start sshd`This command will temporarily enable SSH, but it will not persist if a reboot occurs. If you need SSH to remain enabled after a reboot, use the `sudo systemctl enable sshd` command.
+3. Verify the Network Connector's IP address using the following command: `[admin@np-connector ~]$ ip addr show`The configuration output should look similar to the following: `1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000 link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00 inet 127.0.0.1/8 scope host lo valid_lft forever preferred_lft forever inet6 ::1/128 scope host valid_lft forever preferred_lft forever 2: ens192: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default glen 1000 link/ether 00:50:56:9b:f4:6d bird ff:ff:ff:ff:ff:ff altname enp11s0 inet 10.66.13.249/24 bird 10.66.13.255 scope global dynamic noprefixroute ens192 valid_lft 690049sec preferred_lft 690049sec inet6 2605:4300:fe00:420d:c724:58a4:2cea:c0fc/64 scope global dynamic noprefixroute valid_lft 2591936 sec preferred_lft 604736sec inet6 fe80::fbe0:b0a6:5347:62dc/64 scope link noprefixroute valid_lft forever preferred_lft forever`
+4. SSH into the virtual machine (VM) using a standard SSH client. Using the previous example, the Network Connector IP address is 192.0.2.1: `[admin@np-connector ~]$ ssh admin@192.0.2.1`
+5. Populate the provisioning key file. Stop running the np-connector service. If the provisioning key was not detected when the Network Connector was first started, the Network Connector is in a sleep cycle and will look for the key again every 24 hours. `[admin@np-connector ~]$ sudo systemctl stop np-connector`
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/network-connector-deployment-guide-vmware-platforms","lastmod":"2026-10-01T07:06Z","nid":"1541935"} -->
+## Network Connector Deployment Guide for VMware Platforms
+
+- Source: https://help.zscaler.com/zpa/network-connector-deployment-guide-vmware-platforms
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Deployment Guides for Supported Platforms > Network Connector Deployment Guide for VMware Platforms
+- Last modified: 2026-10-01T07:06Z
+- Summary: How to deploy a Network Connector on VMware, including platform prerequisites and recommendations as well as post-deployment verification checks.
+
+This deployment guide provides information on prerequisites and how to deploy a Network Connector on a VMware platform. For general information regarding Network Connector deployment, see the [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa//listpgm1/network-connector-deployment-guide-linux).
+
+- Step 1: Make Sure You Have Met All Network Connector Deployment Prerequisites
+- Step 2: Deploy the Network Connector on a VMware Platform
+- Step 3: Configure the Networking for the Deployed Network Connector
+- Step 4: Verify that the deployed Network Connector is [running and healthy](https://help.zscaler.com/zpa/managing-deployed-software-components#status-pcc). Also, check that it meets your [sizing requirements](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing).
+
+- Deploying on VMware vCenter
+- Deploying on VMware vSphere Hypervisor (ESXi)
+
+Before deploying a Network Connector on any supported platform, Zscaler highly recommends reading the following information and making the necessary changes to your organization's environment, where applicable.
+
+- Network Connector Specifications and Sizing Requirements
+- Network Connector Platform Prerequisites
+- Network Connector Security Guidance and Firewall Requirements
+
+After you have met all the prerequisites, you can deploy the Network Connector.
+
+The following specifications are recommended by Zscaler for each Network Connector:
+
+- Memory: 4 GB RAM
+- CPU:
+  - 2 CPU cores (Xeon E5 class) for physical machines without hyperthreading
+  - 8 CPU cores (Xeon E5 class) recommended for virtual machines (VMs) with hyperthreading; minimum 4 CPU cores (Xeon E5 class) for VMs with hyperthreading
+
+Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php) benchmark to verify the CPU Mark score, Zscaler recommends using a minimum CPU benchmark score of 2640 when choosing a CPU processor. The Intel Advanced Encryption Standard New Instructions (AES-NI) instecc3a2ruction set must also be enabled on the CPU processor.
+
+To learn more, see the [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/network-connector-deployment-guide-linux).
+
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
+- Network Card: 1 NIC (minimum)
+- For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
+  - Memory: 8 GB RAM
+  - CPU: total CPU GHz (the number of cores (2 or 8 cores) multiplied by the GHz per core)
+
+To learn more, refer to the [VMware documentation](https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.resmgmt.doc/GUID-8B88D3D8-E9D9-4C05-A065-B3DE1FFFB401.html).
+
+After a Network Connector is enrolled, an outbound TLS tunnel over port 443 is established to the Private Access (ZPA) cloud infrastructure. Outbound VPN tunnels establish a gateway to VPN Service Edge using a port range from 51820 to 53000. This communication channel provides various functionality and utilizes minimal bandwidth, which includes traffic for Network Connector software upgrades (upgrades are completed based on a weekly schedule).
+
+Each Network Connector maps to a single Network Connector group. It is critical that the Network Connector is always available and running or there won't be any traffic. A Network Connector fronts the subnets configured in Network segments. For example, if you have 4 IP address ranges, they can all be mapped to the same Network Connector group. That means the Network Connector needs to route all the packets to these IP addresses. Subnets can be mapped to the same Network Connector, but you must make sure that they are reachable to each other.
+
+Using these specifications, each Network Connector supports up to 500 Mbps of throughput.
+
+Before you begin any procedures within the [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/vpn-connector-deployment-prerequisites), make sure that you have met all the following prerequisites:
+
+- Intel x86_64/AMD64-based architecture
+- systemd
+- Root or sudo access to the system to configure a new package repository and install packages
+- DNS resolution and network access
+- For OAuth 2.0 enrollment, Manager software and Network Connector version 25.47.3 or later
+- An OAuth 2.0 enrollment token obtained from a hyperscaler marketplace or virtual image provided by Zscaler, or a Network Connector [provisioning key](https://help.zscaler.com/zpa/about-network-connector-provisioning-keys) obtained from the Zscaler Admin Console The OAuth server only supports IPv4-based communication. If a Network Connector only has an IPv6 address, it cannot access the OAuth server.
+- A static MAC address
+- Network Connector can connect to the Zero Trust Network Access Service Edge - TCP port 443 for all Public Service Edges
+- An outbound connection to the VPN Service Edges IP address on the UDP port range from 51820 to 53000 must be allowed, not blocked. This is required to establish a VPN tunnel between the Network Connector and VPN Service Edge.
+- Gateway IP address is available in the Zscaler Admin Console after you instantiate a gateway instance in VPN Service Edges. To learn more, see [About VPN Service Edges](https://help.zscaler.com/zpa/about-vpn-service-edges).
+- Network Connector is sized appropriately. The minimum instance size can support an AWS instance size of:
+  - vCPU: 8
+  - Memory (GiB): 32
+  - Instance Storage (GB): EBS-Only
+  - Network Bandwidth (Gbps): Up to 10
+
+Zscaler recommends treating access to Network Connectors as privileged, so only authorized personnel can access a Network Connector's console. By limiting access, there is the added benefit of shielding interprocess communication within the Network Connector from attack.
+
+## Operating System Security
+
+The Network Connector is installed as an OS package. Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends patching the OS on a regular basis or protecting Network Connectors using firewall policies.
+
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Network Connector in such an environment as long as the Network Connector can reach all Zscaler service locations containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud).
+
+## Firewall Requirements and Interoperability Guidelines
+
+All Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+
+Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Network Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
+
+By design, certificate verification is not configurable to maintain the integrity of the service. So ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the Network Connector. This is necessary for allowing the Network Connector to resolve and reach Public Service Edges or Private Service Edges. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). If you are using OAuth 2.0, ensure that the OAuth server FQDN`zpa-oauth.private.zscaler.com` is in the allowlist, and user devices are allowed to make an outbound connection to the `zpa-oauth.private.zscaler.com` server. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+
+### Firewalld Configuration for VPN Redundancy (RPM Install Only)
+
+If you install a Network Connector from an RPM and plan to use firewalld on a Network Connector that's using VPN redundancy, you must perform additional steps to modify the firewall filter rule so VPN redundancy can work properly.
+
+- See instructions.
+
+1. Log in to the Network Connector console.
+2. Enter the following command to verify whether firewalld is running: `$ systemctl status firewalld ● firewalld.service - firewalld - dynamic firewall daemon Loaded: loaded (/usr/lib/systemd/system/firewalld.service; enabled; preset: enabled) Active: active (running) since Wed 2025-08-27 16:12:04 UTC; 3min 15s ago Docs: man:firewalld(1) Main PID: 768075 (firewalld) Tasks: 2 (limit: 402811) Memory: 23.6M CPU: 292ms CGroup: /system.slice/firewalld.service └─768075 /usr/bin/python3 -s /usr/sbin/firewalld --nofork --nopid Aug 27 16:12:04 npconnector1.pdx2.dev.zpath.net systemd[1]: Starting firewalld - dynamic firewall daemon... Aug 27 16:12:04 npconnector1.pdx2.dev.zpath.net systemd[1]: Started firewalld - dynamic firewall daemon.`
+3. Ensure that `NftablesTableOwner` is set to `no` in `firewalld.conf`.
+  1. Open `/etc/firewalld/firewalld.conf` and enter the following command: `$ sudo vi /etc/firewalld/firewalld.conf`
+  2. If `NftablesTableOwner` is currently set to `yes`, change the value to `no`. If `NftablesTableOwner` doesn't exist, enter the following configuration: `# NftablesTableOwner # If set to yes, the generated nftables rule set will be owned exclusively by # firewalld. This prevents other entities from mistakenly (or maliciously) # modifying firewalld's rule set. If you intentionally modify firewalld's # rules, then you will have to set this to "no" # Defaults to "yes" NftablesTableOwner=no`
+4. Verify that the configuration was updated: `$ grep NftablesTableOwner /etc/firewalld/firewalld.conf # NftablesTableOwner NftablesTableOwner=no`
+5. Reload the firewall: `$ sudo firewall-cmd --reload`
+6. Create a Python script named `network-connector-firewall.py` with the following command: `#!/usr/bin/env python3 import dbus import dbus.mainloop.glib from gi.repository import GLib import subprocess import sys # The D-Bus interface and path for firewalld DBUS_INTERFACE = "org.fedoraproject.FirewallD1" DBUS_PATH = "/org/fedoraproject/FirewallD1" # Commands you want to run after firewalld reload PORT_COMMANDS = [ "firewall-cmd --add-port=51820/udp", "firewall-cmd --add-port=3784/udp", "firewall-cmd --add-port=4784/udp", ] RULE_COMMANDS = [ ('if ! nft list chain inet firewalld filter_FORWARD | grep -q \'iifname "npwg0" accept\'; then ' 'nft insert rule inet firewalld filter_FORWARD iifname npwg0 accept; fi'), ('if ! nft list chain inet firewalld filter_FORWARD | grep -q \'oifname "npwg0" accept\'; then ' 'nft insert rule inet firewalld filter_FORWARD oifname npwg0 accept; fi') ] def execute_shell_commands(commands): """ Helper function to execute a list of shell commands. """ for cmd in commands: try: subprocess.run(cmd, shell=True, check=True) print(f"Executed: {cmd}") except subprocess.CalledProcessError as e: print(f"Error executing '{cmd}': {e}", file=sys.stderr) def apply_firewall_rules_for_npwg0(): # Execute port-opening commands print("Running port-opening commands...") execute_shell_commands(PORT_COMMANDS) # Execute rule insertion commands print("Running rule insertion commands...") execute_shell_commands(RULE_COMMANDS) def reloaded_signal_handler(): """ This function is called when the Reloaded signal is received. """ print("Firewalld has been reloaded. Running post-reload actions.") apply_firewall_rules_for_npwg0() def main(): apply_firewall_rules_for_npwg0() # Set up the D-Bus main loop dbus.mainloop.glib.DBusGMainLoop(set_as_default=True) # Connect to the system bus bus = dbus.SystemBus() # Add a signal receiver bus.add_signal_receiver( reloaded_signal_handler, signal_name="Reloaded", dbus_interface=DBUS_INTERFACE, bus_name=DBUS_INTERFACE, path=DBUS_PATH ) print("Listening for firewalld 'Reloaded' signal...") # Start the GLib main loop loop = GLib.MainLoop() try: loop.run() except KeyboardInterrupt: print("\nStopping listener.") loop.quit() if __name__ == '__main__': main()`
+  - Learn more.
+7. Save the script to `/opt/zscaler/etc/network-connector-firewall.py` and make it an executable: `$ sudo chmod +x /opt/zscaler/etc/network-connector-firewall.py`
+8. Create a systemd service file at `/etc/systemd/system/network-connector-firewall.service` with the following command: `[Unit] Description=Network Connector Firewall Rules After=firewalld.service Requires=firewalld.service [Service] ExecStart=/opt/zscaler/etc/network-connector-firewall.py Restart=always User=root [Install] WantedBy=multi-user.target`
+9. Enable and start the `network-connector-firewall` service: `$ sudo systemctl enable network-connector-firewall $ sudo systemctl start network-connector-firewall`
+10. Check the status of the `network-connector-firewall` service: `$ systemctl status network-connector-firewall ● network-connector-firewall.service - Network Connector Firewall Rules Loaded: loaded (/etc/systemd/system/network-connector-firewall.service; enabled; preset: disabled) Active: active (running) since Thu 2025-08-28 20:47:07 UTC; 3min 34s ago Main PID: 9253 (python3) Tasks: 1 (limit: 98904) Memory: 7.3M CPU: 610ms CGroup: /system.slice/network-connector-firewall.service └─9253 python3 /usr/local/bin/network-connector-firewall.py Aug 28 20:47:07 ip-10-3-21-9.us-west-2.compute.internal systemd[1]: Started Network Connector Firewall Rules. Aug 28 20:47:07 ip-10-3-21-9.us-west-2.compute.internal network-connector-firewall.py[9254]: success Aug 28 20:47:07 ip-10-3-21-9.us-west-2.compute.internal network-connector-firewall.py[9255]: success Aug 28 20:47:08 ip-10-3-21-9.us-west-2.compute.internal network-connector-firewall.py[9256]: success`
+
+This Python script is a utility that manages and maintains custom firewall configurations for a specific network setup. It interacts with firewalld through D-Bus and listens for the reloaded signal whenever firewalld reloads its rules. It executes shell commands when the reload signal is detected or during script initialization to:
+
+- Open specific ports.Adds UDP ports (51820, 3784, 4784) using the `firewall-cmd` tool for enabling communication over these ports, typically used for services like VPNs or other networking tools.
+- Apply traffic forwarding rules. Inserts `Nftables` rules to allow all traffic in both directions on the npwg0 interface (`iifname npwg0` for incoming traffic, and `oifname npwg0` for outgoing traffic). These rules are set conditionally to prevent redundant entries and ensure forwarding functionality for the interface.
+
+The script ensures that these firewall configurations persist and are reapplied dynamically after any firewalld reload event. It runs indefinitely, monitoring signal events, unless interrupted manually. This tool is particularly useful in scenarios where maintaining consistent network rules and access is critical—such as with VPN setups, custom networking interfaces, or specific port-based services.
+
+After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
+
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
+- Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
+- Configure Static IP Addressing (all software components)
+- Configure Additional Interfaces (App Connector or Private Service Edge)
+- Configure a Proxy Bypass (App Connector)
+- Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
+
+By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
+
+If DHCP is not available, you can configure a static IP address on a VM-based App Connector, Private Service Edge, Private Cloud Controller, or Network Connector.
+
+1. Log in to the software component's console using your admin credentials.
+2. View the IP address. `$ ip addr show`
+3. View the current connection profile.
+
+```
+$ nmcli connection show
+```
+
+1. Modify the connection profile using the following format: `<profile name>``connection.id``<new connection name>`. For example:
+
+```
+$ sudo nmcli connection modify "Profile 1" connection.id LAN autoconnect yes
+```
+
+1. Review the current connection profile.
+
+```
+$ nmcli connection show
+```
+
+1. Edit the profile using a static IP and a default gateway with the following format: `<connection ID>``ipv4.method manual ipv4.addresses``<IP addresses>``ipv4.gateway``<gateway IP>``ipv4.dns``<DNS IP>``ipv4.dns-search``<domain name>`. For example:
+
+```
+$ sudo nmcli connection modify LAN ipv4.method manual ipv4.addresses 172.30.1.88/24 ipv4.gateway 172.30.1.1 ipv4.dns 172.30.1.254 ipv4.dns-search company.com
+```
+
+1. To apply the changes, bring the connection ID back up. For example:
+
+```
+$ sudo nmcli connection up LAN
+```
+
+1. Verify the IP address.
+
+```
+$ ip addr show
+```
+
+1. Verify the default gateway.
+
+```
+$ ip route show default
+```
+
+1. Verify the DNS settings.
+
+```
+$ sudo cat /etc/resolv.conf
+```
+
+If necessary, additional changes can be made to interfaces by configuring new ones using `nmcli connection add con-name` or by renaming existing ones using `nmcli connection modify`.
+
+1. Log in to the software component's console using your admin credentials.
+2. View the IP address.
+
+```
+$ ip addr show
+```
+
+1. View the current connection profiles.
+
+```
+$ nmcli connection show
+```
+
+1. Configure the interface's IP network using either a dynamic or static Ethernet configuration.
+
+For dynamic, modify the connection profile. For example:
+
+```
+$ sudo nmcli connection modify "Profile 1" ipv4.method auto autoconnect yes
+```
+
+For static, modify the connection profile and identify the IP addresses and gateway using the following format: `<profile name>``ipv4.method manual ipv4.addresses``<address>``ipv4.gateway``<gateway IP>`. For example:
+
+```
+$ sudo nmcli connection modify "Profile 1" ipv4.method manual ipv4.addresses 192.168.2.241/24 ipv4.gateway 192.168.2.254
+```
+
+1. To apply the changes, bring the connection profile back up. For example:
+
+```
+$ sudo nmcli connection up "Profile 1"
+```
+
+1. Verify the IP address.
+
+```
+$ ip addr show
+```
+
+1. Verify the new connection.
+
+```
+$ nmcli connection show
+```
+
+If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
+
+If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
+
+To configure the App Connector to do a proxy bypass:
+
+1. Log in to the App Connector console using your admin credentials.
+2. Create a file named `opt/zscaler/var/proxy-bypass`. Use an editor, such as vi. For example:
+
+```
+$sudo vi /opt/zscaler/var/proxy-bypass
+```
+
+1. Enter the necessary bypass entries using IP addresses, subnets, domains, or domains with a prefix wildcard. For example:
+
+```
+1.2.3.4
+111.222.33.0/24
+myexampledomain.com
+*.internal.local
+```
+
+1. To apply the changes, restart the App Connector using the following command:
+
+```
+$ sudo systemctl restart zpa-connector
+```
 
 The following deployment procedure only provides additional information on prerequisites and how to deploy a Network Connector on a VMware platform with vCenter.
 
@@ -735,13 +1527,13 @@ Add a Network Connector and enter the OAuth enrollment token on the **Add Networ
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/network-connector-deployment-prerequisites","lastmod":"2026-09-10T07:59Z","nid":"1517026"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/network-connector-deployment-prerequisites","lastmod":"2026-12-02T06:41Z","nid":"1517026"} -->
 ## Network Connector Deployment Prerequisites
 
 - Source: https://help.zscaler.com/zpa/network-connector-deployment-prerequisites
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Deployment Guides for Supported Platforms > Network Connector Deployment Prerequisites
-- Last modified: 2026-09-10T07:59Z
+- Last modified: 2026-12-02T06:41Z
 - Summary: Detailed specifications and sizing information, platform prerequisites, and best practices for Network Connectors, including information on various OS security features, firewall requirements, and interoperability guidelines that must be addressed prior to Network Connector deployment.
 
 Before deploying a Network Connector on any supported platform, Zscaler highly recommends reading the following information and making the necessary changes to your organization's environment, where applicable.
@@ -763,7 +1555,7 @@ Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php)
 
 To learn more, see the [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/network-connector-deployment-guide-linux).
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 - For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
   - Memory: 8 GB RAM
@@ -801,11 +1593,11 @@ Zscaler recommends treating access to Network Connectors as privileged, so only 
 
 The Network Connector is installed as an OS package. Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends patching the OS on a regular basis or protecting Network Connectors using firewall policies.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Network Connector in such an environment as long as the Network Connector can reach all Zscaler data centers containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Network Connector in such an environment as long as the Network Connector can reach all Zscaler service locations containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Network Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
@@ -855,13 +1647,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/network-connector-release-summary-2026","lastmod":"2026-09-29T16:42Z","nid":"1534309"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/network-connector-release-summary-2026","lastmod":"2026-12-10T12:10Z","nid":"1534309"} -->
 ## Network Connector Release Summary (2026)
 
 - Source: https://help.zscaler.com/zpa/network-connector-release-summary-2026
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Release Notes > ZPA Network Connector Release Notes > Network Connector Release Summary (2026)
-- Last modified: 2026-09-29T16:42Z
+- Last modified: 2026-12-10T12:10Z
 - Summary: Zscaler Private Access (ZPA) Network Connector release summary for updates deployed, per version, in 2026.
 
 This article provides a summary of all new features and enhancements released per Zscaler Private Access (ZPA) Network Connector version.
@@ -869,13 +1661,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/network-connector-software-platform","lastmod":"2026-09-24T15:39Z","nid":"1531244"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/network-connector-software-platform","lastmod":"2026-11-23T08:14Z","nid":"1531244"} -->
 ## Network Connector Software by Platform
 
 - Source: https://help.zscaler.com/zpa/network-connector-software-platform
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Deployment Guides for Supported Platforms > Network Connector Software by Platform
-- Last modified: 2026-09-24T15:39Z
+- Last modified: 2026-11-23T08:14Z
 - Summary: The current Network Connector software downloads by platform.
 
 Network Connectors are supported on Linux operating systems. To learn more, see [Network Connector Deployment Guides for Supported Platforms](https://help.zscaler.com/zpa/vpn-legacy-apps/network-connector-deployment-guides-supported-platforms) for detailed deployment instructions.
@@ -884,41 +1676,36 @@ The following platforms support Network Connector software packages. Where appli
 
 | Platform | Software |
 | --- | --- |
-| Colocation / Data Centers |  |
+| Colocation / Service Locations |  |
 | [VMware](https://help.zscaler.com/zpa/network-connector-deployment-guide-vmware-platforms) | [OVA](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-network-connector-el9-2026.07.ova) [OVA checksum](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-network-connector-el9-2026.07.ova.sha256sum) |
 | Clouds |  |
-| Amazon Web Services (AWS) | [Private Access - AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-pmmdag3jsanga?sr=0-1&ref_=beagle&applicationId=AWSMPContessa) |
+| [Amazon Web Services (AWS)](https://help.zscaler.com/zpa/network-connector-deployment-guide-amazon-web-services) | [Private Access - AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-pmmdag3jsanga?sr=0-1&ref_=beagle&applicationId=AWSMPContessa) |
 | Google Cloud Platform (GCP) | [Private Access - GCP Marketplace](https://console.cloud.google.com/marketplace/product/zpa-gcp-marketplace/zscaler-private-access-network-connector?q=search&referrer=search&organizationId=143569286330) |
 | Microsoft Azure | [Private Access - Azure Marketplace](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/zscaler.zscaler-private-access-network-connector?tab=Overview) |
 | Linux Operating Systems |  |
-| [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/network-connector-deployment-guide-linux) | The following RPM package is supported for RHEL 9-based Network Connector deployments: [RPM Package](https://yum.private.zscaler.com/yum/el9/np-connector-26.57.3-1.el9.x86_64.rpm); [GPG Public Key](https://yum.private.zscaler.com/yum/el9/gpg) |
+| [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/network-connector-deployment-guide-linux) | The following RPM package is supported for RHEL 9-based Network Connector deployments: [RPM Package](https://yum.private.zscaler.com/yum/el9/np-connector-26.59.1-1.el9.x86_64.rpm); [GPG Public Key](https://yum.private.zscaler.com/yum/el9/gpg) |
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/networking-deployed-software-components","lastmod":"2026-09-29T21:06Z","nid":"1541000"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/networking-deployed-software-components","lastmod":"2026-12-23T07:28Z","nid":"1541000"} -->
 ## Networking Deployed Software Components
 
 - Source: https://help.zscaler.com/zpa/networking-deployed-software-components
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Deployment & Management > Networking Deployed Software Components
-- Last modified: 2026-09-29T21:06Z
+- Last modified: 2026-12-23T07:28Z
 - Summary: How to configure the networking for App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors after deployment, including configuring DHCP or static IP addressing, additional interfaces, DNS, etc.
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -1021,106 +1808,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -1148,116 +1835,17 @@ myexampledomain.com
 ```
 $ sudo systemctl restart zpa-connector
 ```
-
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/prerequisites-browser-access-applications-managed-zscaler","lastmod":"2026-10-02T21:06Z","nid":"1528948"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/prerequisites-browser-access-applications-managed-zscaler","lastmod":"2026-11-25T20:06Z","nid":"1528948"} -->
 ## Prerequisites for Browser Access Applications Managed by Zscaler
 
 - Source: https://help.zscaler.com/zpa/prerequisites-browser-access-applications-managed-zscaler
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Browser Access > Prerequisites for Browser Access Applications Managed by Zscaler
-- Last modified: 2026-10-02T21:06Z
+- Last modified: 2026-11-25T20:06Z
 - Summary: Prerequisites for Browser Access-enabled web applications that have Zscaler-managed certificates.
 
 This article provides the requirements to use a [Browser Access application](https://help.zscaler.com/zpa/configuring-defined-application-segments#BAsteps) with a Zscaler-managed certificate. If you are defining a Browser Access application with custom certificates and configuring an FQDN, see [Defining a Browser Access Application with Different External vs. Internal Domains](https://help.zscaler.com/zpa/defining-browser-access-application-different-external-vs-internal-domains).
@@ -1350,13 +1938,13 @@ If you require further assistance after deployment, contact Zscaler Support.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-access-vm-password-requirements-stig-compliance","lastmod":"2026-09-24T21:06Z","nid":"1539857"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-access-vm-password-requirements-stig-compliance","lastmod":"2026-12-22T09:44Z","nid":"1539857"} -->
 ## Private Access VM Password Requirements for STIG Compliance
 
 - Source: https://help.zscaler.com/zpa/private-access-vm-password-requirements-stig-compliance
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Deployment & Management > Private Access VM Password Requirements for STIG Compliance
-- Last modified: 2026-09-24T21:06Z
+- Last modified: 2026-12-22T09:44Z
 - Summary: Information about password compliance for Private Access (ZPA) virtual machines.
 
 For STIG compliance, your OS must enforce the following password rules for Private Access (ZPA) virtual machines (VMs):
@@ -1396,13 +1984,13 @@ These requirements are relevant for VM platforms (such as VMWare and Nutanix AHV
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-cloud-controller-deployment-guide-amazon-web-services","lastmod":"2026-09-15T14:57Z","nid":"1545500"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-cloud-controller-deployment-guide-amazon-web-services","lastmod":"2026-11-07T06:06Z","nid":"1545500"} -->
 ## Private Cloud Controller Deployment Guide for Amazon Web Services
 
 - Source: https://help.zscaler.com/zpa/private-cloud-controller-deployment-guide-amazon-web-services
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Private Cloud Controller Deployment Guides for Supported Platforms > Private Cloud Controller Deployment Guide for Amazon Web Services
-- Last modified: 2026-09-15T14:57Z
+- Last modified: 2026-11-07T06:06Z
 - Summary: How to deploy a Private Cloud Controller on Amazon Web Services (AWS), including platform prerequisites and recommendations as well as post-deployment verification checks.
 
 This deployment guide provides information on prerequisites, how to deploy a Private Cloud Controller on Amazon Web Services (AWS), and post-deployment verification checks.
@@ -1435,7 +2023,7 @@ The following specifications are recommended by Zscaler for up to 250 Mbps SIEM 
 | Up to 4,000 | 32 GB | 150 Mbps | 8 vCPUs or 8 CPUs |
 | Up to 10,000 | 64 GB | 250 Mbps | 16 vCPUs or 16 CPUs |
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 Depending on your deployment use case, each Private Cloud Controller must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access (ZPA) for both remote and office users, each Private Cloud Controller needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
@@ -1485,11 +2073,11 @@ Private Cloud Controllers can be deployed in different ways, so the security fea
 
 ## Operating System Security
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Cloud Controller in such an environment as long as the Private Cloud Controller can reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names.](https://help.zscaler.com/unified/understanding-zscaler-cloud-names)
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Cloud Controller in such an environment as long as the Private Cloud Controller can reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names.](https://help.zscaler.com/unified/understanding-zscaler-cloud-names)
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Cloud Controllers do not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
@@ -1499,18 +2087,13 @@ Private Cloud Controllers require that the [Zscaler Client Connector](https://he
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -1613,106 +2196,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -1740,105 +2223,6 @@ myexampledomain.com
 ```
 $ sudo systemctl restart zpa-connector
 ```
-
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
 
 For AWS, you must deploy Private Cloud Controllers in your Virtual Private Clouds (VPCs). For each VPC, there should be a pair of Private Cloud Controllers deployed for resilience and scalability. The Private Cloud Controllers should be deployed across availability zones to ensure continuity of service in the event of an incident. Zscaler automatically load balances across the Private Cloud Controllers. Additional capacity can be handled by adding additional Private Cloud Controllers into each availability zone.
 
@@ -2070,13 +2454,13 @@ Add a Network Connector and enter the OAuth enrollment token on the **Add Networ
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-cloud-controller-deployment-guide-google-cloud-platform","lastmod":"2026-08-21T11:51Z","nid":"1542974"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-cloud-controller-deployment-guide-google-cloud-platform","lastmod":"2026-10-13T12:00Z","nid":"1542974"} -->
 ## Private Cloud Controller Deployment Guide for Google Cloud Platform
 
 - Source: https://help.zscaler.com/zpa/private-cloud-controller-deployment-guide-google-cloud-platform
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Private Cloud Controller Deployment Guides for Supported Platforms > Private Cloud Controller Deployment Guide for Google Cloud Platform
-- Last modified: 2026-08-21T11:51Z
+- Last modified: 2026-10-13T12:00Z
 - Summary: How to deploy a Private Cloud Controller on Google Cloud Platform (GCP), including platform prerequisites and recommendations as well as post-deployment verification checks.
 
 This deployment guide provides information on prerequisites, how to deploy an Private Cloud Controller on Google Cloud Platform (GCP), and post-deployment verification checks. For general information regarding Private Cloud Controller deployment, see [Deploying Private Cloud Controllers](https://help.zscaler.com/zpa/deploying-private-cloud-controllers).
@@ -2109,7 +2493,7 @@ The following specifications are recommended by Zscaler for up to 250 Mbps SIEM 
 | Up to 4,000 | 32 GB | 150 Mbps | 8 vCPUs or 8 CPUs |
 | Up to 10,000 | 64 GB | 250 Mbps | 16 vCPUs or 16 CPUs |
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 Depending on your deployment use case, each Private Cloud Controller must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access (ZPA) for both remote and office users, each Private Cloud Controller needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
@@ -2159,11 +2543,11 @@ Private Cloud Controllers can be deployed in different ways, so the security fea
 
 ## Operating System Security
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Cloud Controller in such an environment as long as the Private Cloud Controller can reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names.](https://help.zscaler.com/unified/understanding-zscaler-cloud-names)
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Cloud Controller in such an environment as long as the Private Cloud Controller can reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names.](https://help.zscaler.com/unified/understanding-zscaler-cloud-names)
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Cloud Controllers do not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
@@ -2173,18 +2557,13 @@ Private Cloud Controllers require that the [Zscaler Client Connector](https://he
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -2287,106 +2666,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -2414,105 +2693,6 @@ myexampledomain.com
 ```
 $ sudo systemctl restart zpa-connector
 ```
-
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
 
 The following prerequisites must be met before deploying the Private Cloud Controller instance:
 
@@ -2762,7 +2942,7 @@ To create a firewall rule:
   4. **Action on match**: Select whether the action permits (**Allow**) or blocks (**Deny**) the connection.
   5. **Targets**: Select the targets to which the firewall rule applies from the drop-down menu (**All instances in the network**, **Specific target tags**, or **Specified service account**).
   6. **Source filter**: Select a source filter range (**IPv4 ranges**, **IPv6 ranges**, or **Source tags**). Enter the IP address range in the **Source filter ranges** text box that appears after selecting a source filter range using the network IP/subnet format. An example IPv4 range is `0.0.0.0/0`.
-  7. **Protocols and ports**: Select **Specified protocols and ports** and specify the protocol (**TCP**, **UDP**, **Other**) and ports. The Private Cloud Controller must have ingress and egress traffic directions on TCP port 22 for SSH, and egress traffic directions on TCP port 443 to reach Private Access.
+  7. **Protocols and ports**: Select **Specified protocols and ports** and specify the protocol (**TCP**, **UDP**, **Other**) and ports. The software component must have ingress and egress traffic directions on TCP port 22 for SSH, and egress traffic directions on TCP port 443 to reach Private Access.
 7. Click **Create**.
 
 If necessary, egress traffic directions can be restricted to Private Access hosts and ports. For details regarding required IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
@@ -2776,13 +2956,13 @@ If necessary, egress traffic directions can be restricted to Private Access host
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-cloud-controller-deployment-guide-linux","lastmod":"2026-09-24T15:38Z","nid":"1507451"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-cloud-controller-deployment-guide-linux","lastmod":"2026-12-09T15:32Z","nid":"1507451"} -->
 ## Private Cloud Controller Deployment Guide for Linux
 
 - Source: https://help.zscaler.com/zpa/private-cloud-controller-deployment-guide-linux
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Private Cloud Controller Deployment Guides for Supported Platforms > Private Cloud Controller Deployment Guide for Linux
-- Last modified: 2026-09-24T15:38Z
+- Last modified: 2026-12-09T15:32Z
 - Summary: How to deploy a Private Cloud Controller on Red Hat, including platform prerequisites and recommendations as well as post-deployment verification checks.
 
 This deployment guide provides information on prerequisites, how to deploy a Private Cloud Controller on Red Hat Enterprise Linux 9.x, and post-deployment verification checks.
@@ -2815,7 +2995,7 @@ The following specifications are recommended by Zscaler for up to 250 Mbps SIEM 
 | Up to 4,000 | 32 GB | 150 Mbps | 8 vCPUs or 8 CPUs |
 | Up to 10,000 | 64 GB | 250 Mbps | 16 vCPUs or 16 CPUs |
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 Depending on your deployment use case, each Private Cloud Controller must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access (ZPA) for both remote and office users, each Private Cloud Controller needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
@@ -2865,11 +3045,11 @@ Private Cloud Controllers can be deployed in different ways, so the security fea
 
 ## Operating System Security
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Cloud Controller in such an environment as long as the Private Cloud Controller can reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names.](https://help.zscaler.com/unified/understanding-zscaler-cloud-names)
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Cloud Controller in such an environment as long as the Private Cloud Controller can reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names.](https://help.zscaler.com/unified/understanding-zscaler-cloud-names)
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Cloud Controllers do not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
@@ -2879,18 +3059,13 @@ Private Cloud Controllers require that the [Zscaler Client Connector](https://he
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -2993,106 +3168,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -3120,105 +3195,6 @@ myexampledomain.com
 ```
 $ sudo systemctl restart zpa-connector
 ```
-
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
 
 To deploy a Private Cloud Controller, you need to download the RPM package on the Private Cloud Controller you're deploying. However in some cases, the Private Cloud Controller might be unable to download the package, and you'll have to download it on a server instead. Choose one of the following deployment options depending on your situation.
 
@@ -3263,14 +3239,14 @@ Determining fastest mirrors
 * updates: mirrors.cat.pdx.edu
 Resolving Dependencies
 --> Running transaction check
----> Package zpa-pcc.x86_64 0:26.57.3-1.el9 will be installed
+---> Package zpa-pcc.x86_64 0:26.59.1-1.el9 will be installed
 --> Finished Dependency Resolution
 Dependencies Resolved
 ================================================================================
 Package              Arch         Version             Repository         Size
 ================================================================================
 Installing:
-zpa-pcc     x86_64       26.57.3-1.el9       zscaler            1.1 M
+zpa-pcc     x86_64       26.59.1-1.el9       zscaler            1.1 M
 Transaction Summary
 ================================================================================
 Install 1 Package
@@ -3278,9 +3254,9 @@ Total download size: 1.1 M
 Installed size: 2.9 M
 Is this ok [y/d/N]: y
 Downloading packages:
-warning: /var/cache/yum/x86_64/7/zscaler/packages/zpa-pcc-26.57.3-1.el9.x86_64.rpm: Header V4 RSA/SHA1 Signature, key ID 8765e1dd: NOKEY kb 00:00:01 ETA
-Public key for zpa-pcc-26.57.3-1.el9.x86_64.rpm is not installed
-zpa-pcc-26.57.3-1.el9.x86_64.rpm                                                                                               | 1.1 MB      00:00:03
+warning: /var/cache/yum/x86_64/7/zscaler/packages/zpa-pcc-26.59.1-1.el9.x86_64.rpm: Header V4 RSA/SHA1 Signature, key ID 8765e1dd: NOKEY kb 00:00:01 ETA
+Public key for zpa-pcc-26.59.1-1.el9.x86_64.rpm is not installed
+zpa-pcc-26.59.1-1.el9.x86_64.rpm                                                                                               | 1.1 MB      00:00:03
 Retrieving key from https://yum.private.zscaler.com/gpg
 Importing GPG key 0x8765E1DD:
 Userid    : "Zscaler, Inc. (External Package Repository Signing Key) <ext-pkg-repo@zscaler.com>"
@@ -3292,10 +3268,10 @@ Running transaction check
 Running transaction test
 Transaction test succeeded
 Running transaction
-Installing : zpa-pcc-26.57.3-1.el9.x86_64                          1/1
-Verifying  : zpa-pcc-26.57.3-1.el9.x86_64                           1/1
+Installing : zpa-pcc-26.59.1-1.el9.x86_64                          1/1
+Verifying  : zpa-pcc-26.59.1-1.el9.x86_64                           1/1
 Installed:
-zpa-pcc.x86_64 0:26.57.3-1.el9
+zpa-pcc.x86_64 0:26.59.1-1.el9
 Complete!
 ```
 
@@ -3310,7 +3286,7 @@ After the Private Cloud Controller provisioning key is applied, and you have mad
 If the Private Cloud Controller can't download the RPM package, you must download the package on a server:
 
 1. Download the following files on a server with access for Red Hat Enterprise Linux 9-based deployments:
-  - RPM package ([zpa-pcc.rpm](https://yum.private.zscaler.com/yum/el9/zpa-pcc-26.57.3-1.el9.x86_64.rpm))
+  - RPM package ([zpa-pcc.rpm](https://yum.private.zscaler.com/yum/el9/zpa-pcc-26.59.1-1.el9.x86_64.rpm))
   - GPG public key ([https://yum.private.zscaler.com/yum/el9/gpg](https://yum.private.zscaler.com/yum/el9/gpg))
 2. Use the scp command to copy the RPM package to the Private Cloud Controller, for example:
 
@@ -3470,7 +3446,7 @@ The following specifications are recommended by Zscaler for up to 250 Mbps SIEM 
 | Up to 4,000 | 32 GB | 150 Mbps | 8 vCPUs or 8 CPUs |
 | Up to 10,000 | 64 GB | 250 Mbps | 16 vCPUs or 16 CPUs |
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 Depending on your deployment use case, each Private Cloud Controller must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access (ZPA) for both remote and office users, each Private Cloud Controller needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
@@ -3520,11 +3496,11 @@ Private Cloud Controllers can be deployed in different ways, so the security fea
 
 ## Operating System Security
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Cloud Controller in such an environment as long as the Private Cloud Controller can reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names.](https://help.zscaler.com/unified/understanding-zscaler-cloud-names)
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Cloud Controller in such an environment as long as the Private Cloud Controller can reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names.](https://help.zscaler.com/unified/understanding-zscaler-cloud-names)
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Cloud Controllers do not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
@@ -3534,18 +3510,13 @@ Private Cloud Controllers require that the [Zscaler Client Connector](https://he
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -3648,106 +3619,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -3775,105 +3646,6 @@ myexampledomain.com
 ```
 $ sudo systemctl restart zpa-connector
 ```
-
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
 
 The following deployment procedure provides additional information on prerequisites and how to deploy a Private Cloud Controller on a VMware platform with vCenter.
 
@@ -4158,13 +3930,13 @@ Add a Network Connector and enter the OAuth enrollment token on the **Add Networ
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-cloud-controller-deployment-prerequisites","lastmod":"2026-09-15T11:56Z","nid":"1507421"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-cloud-controller-deployment-prerequisites","lastmod":"2026-12-02T06:41Z","nid":"1507421"} -->
 ## Private Cloud Controller Deployment Prerequisites
 
 - Source: https://help.zscaler.com/zpa/private-cloud-controller-deployment-prerequisites
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Private Cloud Controller Deployment Guides for Supported Platforms > Private Cloud Controller Deployment Prerequisites
-- Last modified: 2026-09-15T11:56Z
+- Last modified: 2026-12-02T06:41Z
 - Summary: Detailed specifications and sizing information, platform prerequisites, and best practices for Private Cloud Controllers for Private Access (ZPA), including information on various operating system (OS) security features, firewall requirements, and interoperability guidelines that must be addressed prior to Private Cloud Controller deployment.
 
 Before deploying a Private Cloud Controller on any supported platform, Zscaler highly recommends reading the following information and making the necessary changes to your organization's environment, where applicable.
@@ -4188,7 +3960,7 @@ The following specifications are recommended by Zscaler for up to 250 Mbps SIEM 
 | Up to 4,000 | 32 GB | 150 Mbps | 8 vCPUs or 8 CPUs |
 | Up to 10,000 | 64 GB | 250 Mbps | 16 vCPUs or 16 CPUs |
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 Depending on your deployment use case, each Private Cloud Controller must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access (ZPA) for both remote and office users, each Private Cloud Controller needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
@@ -4238,11 +4010,11 @@ Private Cloud Controllers can be deployed in different ways, so the security fea
 
 ## Operating System Security
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Cloud Controller in such an environment as long as the Private Cloud Controller can reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names.](https://help.zscaler.com/unified/understanding-zscaler-cloud-names)
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Cloud Controller in such an environment as long as the Private Cloud Controller can reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names.](https://help.zscaler.com/unified/understanding-zscaler-cloud-names)
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Cloud Controllers do not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
@@ -4267,13 +4039,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-cloud-controller-release-summary-2026","lastmod":"2026-09-30T11:38Z","nid":"1534308"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-cloud-controller-release-summary-2026","lastmod":"2026-12-09T16:11Z","nid":"1534308"} -->
 ## Private Cloud Controller Release Summary (2026)
 
 - Source: https://help.zscaler.com/zpa/private-cloud-controller-release-summary-2026
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Release Notes > ZPA Private Cloud Controller Release Notes > Private Cloud Controller Release Summary (2026)
-- Last modified: 2026-09-30T11:38Z
+- Last modified: 2026-12-09T16:11Z
 - Summary: Zscaler Private Access (ZPA) Private Cloud Controller release summary for updates deployed, per version, in 2026.
 
 This article provides a summary of all new features and enhancements released per Zscaler Private Access (ZPA) Private Cloud Controller version.
@@ -4281,13 +4053,13 @@ This article provides a summary of all new features and enhancements released pe
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-cloud-controller-software-platform","lastmod":"2026-09-24T15:39Z","nid":"1519431"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-cloud-controller-software-platform","lastmod":"2026-12-09T15:29Z","nid":"1519431"} -->
 ## Private Cloud Controller Software by Platform
 
 - Source: https://help.zscaler.com/zpa/private-cloud-controller-software-platform
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Private Cloud Controller Deployment Guides for Supported Platforms > Private Cloud Controller Software by Platform
-- Last modified: 2026-09-24T15:39Z
+- Last modified: 2026-12-09T15:29Z
 - Summary: The current Private Cloud Controller software downloads by platform.
 
 Private Cloud Controllers are supported on Linux operating systems. To learn more, see [Private Cloud Controller Deployment Guides for Supported Platforms](https://help.zscaler.com/zpa/business-continuity-management/private-cloud-controller-deployment-guides-supported-platforms) for detailed deployment instructions.
@@ -4296,14 +4068,14 @@ The following platform supports Private Cloud Controller software packages. Wher
 
 | Platform | Software |
 | --- | --- |
-| Colocation / Data Centers |  |
-| [VMware](https://help.zscaler.com/zpa/private-cloud-controller-deployment-guide-vmware-platforms) | [OVA](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-pcc-el9-2026.07.ova) [OVA checksum](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-pcc-el9-2026.07.ova.sha256sum) |
+| Colocation / Service Locations |  |
+| [VMware](https://help.zscaler.com/zpa/private-cloud-controller-deployment-guide-vmware-platforms) | [STIG OVA](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-pcc-el9-2026.07.ova) [STIG OVA checksum](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-pcc-el9-2026.07.ova.sha256sum) |
 | Clouds |  |
-| [Amazon Web Services](https://help.zscaler.com/zpa/private-cloud-controller-deployment-guide-amazon-web-services) | [Zscaler Private Access - AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-hmcupo245lq7c?sr=0-1&ref_=beagle&applicationId=AWSMPContessa) |
-| [Google Cloud Platform](https://help.zscaler.com/zpa/private-cloud-controller-deployment-guide-google-cloud-platform) | [Zscaler Private Access - GCP Marketplace](https://console.cloud.google.com/marketplace/product/zpa-gcp-marketplace/zscaler-private-access-cloud-controller?organizationId=143569286330) |
-| Microsoft Azure | [Zscaler Private Access - Azure Marketplace](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/zscaler.zscaler-private-cloud-controller) |
+| [Amazon Web Services](https://help.zscaler.com/zpa/private-cloud-controller-deployment-guide-amazon-web-services) | [Zscaler Private Access - AWS Marketplace (STIG Image)](https://aws.amazon.com/marketplace/pp/prodview-hmcupo245lq7c?sr=0-1&ref_=beagle&applicationId=AWSMPContessa) |
+| [Google Cloud Platform](https://help.zscaler.com/zpa/private-cloud-controller-deployment-guide-google-cloud-platform) | [Zscaler Private Access - GCP Marketplace (STIG Image)](https://console.cloud.google.com/marketplace/product/zpa-gcp-marketplace/zscaler-private-access-cloud-controller?organizationId=143569286330) |
+| Microsoft Azure | [Zscaler Private Access - Azure Marketplace (STIG Image)](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/zscaler.zscaler-private-cloud-controller) |
 | Linux Operating Systems |  |
-| [Private Cloud Controller Deployment Guide for Linux](https://help.zscaler.com/zpa/private-cloud-controller-deployment-guide-linux) | The following RPM package is supported for RHEL 9-based Private Cloud Controller deployments: [RPM Package](https://yum.private.zscaler.com/yum/el9/zpa-pcc-26.57.3-1.el9.x86_64.rpm); [GPG Public Key](https://yum.private.zscaler.com/yum/el9/gpg) |
+| [Private Cloud Controller Deployment Guide for Linux](https://help.zscaler.com/zpa/private-cloud-controller-deployment-guide-linux) | The following RPM package is supported for RHEL 9-based Private Cloud Controller deployments: [RPM Package](https://yum.private.zscaler.com/yum/el9/zpa-pcc-26.59.1-1.el9.x86_64.rpm); [GPG Public Key](https://yum.private.zscaler.com/yum/el9/gpg) |
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -4351,16 +4123,34 @@ The following specifications are recommended by Zscaler for up to 500 Mbps throu
 
 To learn more, see the [Private Service Edge Deployment Guide](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for your platform.
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 Depending on your deployment use case, each Private Service Edge must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access for remote and office users, each Private Service Edge needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- Physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI Cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
 
 Private Service Edges are reachable over the internet for remote users in a disaster recovery scenario, or when the Private Service Edge is the closest Service Edge.
 
 In the scenario where a Private Service Edge is deployed behind a firewall, the firewall performs destination network address translation (DNAT) for the Private Service Edge's private IP address. In this case, the flow of traffic is from Zscaler Client Connector to the Private Service Edge. The firewall then translates the destination public IP address that Zscaler Client Connector connects to on the private IP address of the Private Service Edge. The firewall advertises a public IP address on the internet. It is necessary to configure the public IP address advertised by the firewall as a [publish IP](https://help.zscaler.com/zpa/about-private-service-edges#AbourSvcEdgePage) of the respective Private Service Edge. In the case of disaster recovery, you must add this IP address as the A record for that Private Service Edge.
 
-Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connectors.
+Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connector.
 
 The following conditions apply to each Private Service Edge that is placed behind a firewall:
 
@@ -4373,7 +4163,7 @@ After a Private Service Edge is enrolled, an outbound TLS tunnel over TCP port 4
 - Policy configuration download
 - Private Service Edge software upgrades (upgrades are completed based on a weekly schedule)
 
-You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [About Deploying Private Service Edges](https://help.zscaler.com/zpa/about-deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
+You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [Deploying Private Service Edges](https://help.zscaler.com/zpa/deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
 
 After deployment, ensure that the Private Service Edge meets your sizing requirements. To learn more, see [Verify Private Service Edge Sizing Specifications](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing). If disk space fills up in the Private Service Edge, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance#diskspace_archive).
 
@@ -4385,7 +4175,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). Each Privat
 
 Zscaler recommends that you check your existing VPN solution's average and peak throughput when determining your sizing requirements. Be sure to only account for user or client VPN traffic and not any site-to-site tunnel traffic.
 
-For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your data center, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
+For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your service location, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
 
 The exact throughput can vary and depends on other network factors such as your internal network setup, latency, and whether you have double encryption, AppProtection, or ZDX enabled. Make sure that you have enough Private Service Edges to support the connection and room for failover (N+1).
 
@@ -4408,36 +4198,31 @@ Private Service Edges can be deployed in different ways (as private cloud VMs, p
 
 The Private Service Edge VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the Private Service Edge and its VMs to ensure that memory growth does not have an impact on the Private Service Edge performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [Private Service Edge Deployment Guides](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for the platform you are using.
 
-Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Private Service Edges](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
+Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
 
 Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting Private Service Edges using firewall policies. Additionally, if you've installed the Private Service Edge as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Service Edge will not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
 By design, certificate verification is not configurable to maintain the integrity of the service, so ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the Private Service Edge. This is necessary for allowing the Private Service Edge to resolve and reach Public Service Edges. Private Service Edge requires your firewall configuration to accept the incoming connections from the users. Also, if you need to allowlist additional Zscaler IP addresses, refer to [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). It might be possible to allowlist based on Zscaler cloud hostnames instead of IP addresses.
 
-Private Service Edges require that the [Zscaler Client Connector](https://help.zscaler.com/z-app) be at least on version 2.1.2.
+Private Service Edges require that [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector) be at least on version 2.1.2.
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -4540,106 +4325,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -4667,105 +4352,6 @@ myexampledomain.com
 ```
 $ sudo systemctl restart zpa-connector
 ```
-
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
 
 For AWS, you must deploy Private Service Edges in your Virtual Private Clouds (VPCs). For each VPC, there should be a pair of Private Service Edges deployed for resilience and scalability. The Private Service Edges should be deployed across Availability Zones to ensure continuity of service in the event of an incident. Zscaler automatically load balances across the Private Service Edges. Additional capacity can be handled by adding additional Private Service Edges into each Availability Zone.
 
@@ -4985,13 +4571,13 @@ Add a Network Connector and enter the OAuth enrollment token on the **Add Networ
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-deployment-guide-docker","lastmod":"2026-10-02T09:27Z","nid":"1485946"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-deployment-guide-docker","lastmod":"2026-11-27T06:06Z","nid":"1485946"} -->
 ## Private Service Edge Deployment Guide for Docker
 
 - Source: https://help.zscaler.com/zpa/private-service-edge-deployment-guide-docker
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Deployment Guides for Supported Platforms > Private Service Edge Deployment Guide for Docker
-- Last modified: 2026-10-02T09:27Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on how to deploy a Private Service Edge for Private Access (ZPA) on a Docker container.
 
 The Private Service Edge for Private Access (ZPA) Docker image is available on Docker Hub for both the AMD64 and ARM64 platforms:
@@ -5048,7 +4634,7 @@ To deploy the Docker image, create a new container using the `run` command and p
 
 If needed, configure log rotation to ensure that container logs do not reach full capacity. You can also configure the [networking for the deployed software component](https://help.zscaler.com/zpa/networking-deployed-software-components).
 
-## Deploying a Docker Image on an ARM Platform
+## Deploying a Docker Image on an Arm Platform
 
 A minimum of 2 cores and 4 GB RAM is required for ARM64 systems.
 
@@ -5078,9 +4664,9 @@ To deploy the Docker container, ensure `--init` is included in the `run` command
 
 If needed, configure log rotation to ensure that container logs do not reach full capacity. You can also configure the [networking for the deployed software component](https://help.zscaler.com/zpa/networking-deployed-software-components).
 
-### Configure Log Rotation
+### Configuring Log Rotation
 
-By default, Docker logs do not rotate and can continue to grow until the root partition reaches full capacity, which can cause servers to power down. To avoid this, you can configure log rotation, so the logs roll over after they reach the limit for the Docker container.
+By default, Docker logs do not rotate and can continue to grow until the root partition reaches full capacity, which can cause servers to power down. To avoid this, you can configure log rotation so the logs roll over after they reach the limit for the Docker container.
 
 To configure log rotation for a Docker container, enter the following command:
 
@@ -5169,16 +4755,34 @@ The following specifications are recommended by Zscaler for up to 500 Mbps throu
 
 To learn more, see the [Private Service Edge Deployment Guide](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for your platform.
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 Depending on your deployment use case, each Private Service Edge must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access for remote and office users, each Private Service Edge needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- Physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI Cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
 
 Private Service Edges are reachable over the internet for remote users in a disaster recovery scenario, or when the Private Service Edge is the closest Service Edge.
 
 In the scenario where a Private Service Edge is deployed behind a firewall, the firewall performs destination network address translation (DNAT) for the Private Service Edge's private IP address. In this case, the flow of traffic is from Zscaler Client Connector to the Private Service Edge. The firewall then translates the destination public IP address that Zscaler Client Connector connects to on the private IP address of the Private Service Edge. The firewall advertises a public IP address on the internet. It is necessary to configure the public IP address advertised by the firewall as a [publish IP](https://help.zscaler.com/zpa/about-private-service-edges#AbourSvcEdgePage) of the respective Private Service Edge. In the case of disaster recovery, you must add this IP address as the A record for that Private Service Edge.
 
-Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connectors.
+Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connector.
 
 The following conditions apply to each Private Service Edge that is placed behind a firewall:
 
@@ -5191,7 +4795,7 @@ After a Private Service Edge is enrolled, an outbound TLS tunnel over TCP port 4
 - Policy configuration download
 - Private Service Edge software upgrades (upgrades are completed based on a weekly schedule)
 
-You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [About Deploying Private Service Edges](https://help.zscaler.com/zpa/about-deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
+You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [Deploying Private Service Edges](https://help.zscaler.com/zpa/deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
 
 After deployment, ensure that the Private Service Edge meets your sizing requirements. To learn more, see [Verify Private Service Edge Sizing Specifications](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing). If disk space fills up in the Private Service Edge, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance#diskspace_archive).
 
@@ -5203,7 +4807,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). Each Privat
 
 Zscaler recommends that you check your existing VPN solution's average and peak throughput when determining your sizing requirements. Be sure to only account for user or client VPN traffic and not any site-to-site tunnel traffic.
 
-For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your data center, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
+For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your service location, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
 
 The exact throughput can vary and depends on other network factors such as your internal network setup, latency, and whether you have double encryption, AppProtection, or ZDX enabled. Make sure that you have enough Private Service Edges to support the connection and room for failover (N+1).
 
@@ -5226,21 +4830,21 @@ Private Service Edges can be deployed in different ways (as private cloud VMs, p
 
 The Private Service Edge VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the Private Service Edge and its VMs to ensure that memory growth does not have an impact on the Private Service Edge performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [Private Service Edge Deployment Guides](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for the platform you are using.
 
-Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Private Service Edges](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
+Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
 
 Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting Private Service Edges using firewall policies. Additionally, if you've installed the Private Service Edge as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Service Edge will not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
 By design, certificate verification is not configurable to maintain the integrity of the service, so ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the Private Service Edge. This is necessary for allowing the Private Service Edge to resolve and reach Public Service Edges. Private Service Edge requires your firewall configuration to accept the incoming connections from the users. Also, if you need to allowlist additional Zscaler IP addresses, refer to [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). It might be possible to allowlist based on Zscaler cloud hostnames instead of IP addresses.
 
-Private Service Edges require that the [Zscaler Client Connector](https://help.zscaler.com/z-app) be at least on version 2.1.2.
+Private Service Edges require that [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector) be at least on version 2.1.2.
 
 For GCP, you must deploy Private Service Edges in your Virtual Private Clouds (VPCs). For each VPC there must be at least a pair of Private Service Edges deployed for resilience and scalability. The Private Service Edges should be deployed across regions and zones to ensure continuity of service in the event of an incident. Zscaler automatically load balances across the Private Service Edges. Additional capacity can be handled by adding additional Private Service Edges into each region and zone.
 
@@ -5466,18 +5070,13 @@ See image.
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -5580,106 +5179,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -5707,105 +5206,6 @@ myexampledomain.com
 ```
 $ sudo systemctl restart zpa-connector
 ```
-
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
 
 1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
 2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
@@ -5845,7 +5245,7 @@ To create a firewall rule:
   4. **Action on match**: Select whether the action permits (**Allow**) or blocks (**Deny**) the connection.
   5. **Targets**: Select the targets to which the firewall rule applies from the drop-down menu (**All instances in the network**, **Specific target tags**, or **Specified service account**).
   6. **Source filter**: Select a source filter range (**IPv4 ranges**, **IPv6 ranges**, or **Source tags**). Enter the IP address range in the **Source filter ranges** text box that appears after selecting a source filter range using the network IP/subnet format. An example IPv4 range is `0.0.0.0/0`.
-  7. **Protocols and ports**: Select **Specified protocols and ports** and specify the protocol (**TCP**, **UDP**, **Other**) and ports. The Private Cloud Controller must have ingress and egress traffic directions on TCP port 22 for SSH, and egress traffic directions on TCP port 443 to reach Private Access.
+  7. **Protocols and ports**: Select **Specified protocols and ports** and specify the protocol (**TCP**, **UDP**, **Other**) and ports. The software component must have ingress and egress traffic directions on TCP port 22 for SSH, and egress traffic directions on TCP port 443 to reach Private Access.
 7. Click **Create**.
 
 If necessary, egress traffic directions can be restricted to Private Access hosts and ports. For details regarding required IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
@@ -5857,13 +5257,13 @@ If necessary, egress traffic directions can be restricted to Private Access host
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-deployment-guide-linux","lastmod":"2026-09-24T15:37Z","nid":"1484566"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-deployment-guide-linux","lastmod":"2026-12-23T06:06Z","nid":"1484566"} -->
 ## Private Service Edge Deployment Guide for Linux
 
 - Source: https://help.zscaler.com/zpa/private-service-edge-deployment-guide-linux
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Deployment Guides for Supported Platforms > Private Service Edge Deployment Guide for Linux
-- Last modified: 2026-09-24T15:37Z
+- Last modified: 2026-12-23T06:06Z
 - Summary: How to deploy a Private Service Edge for Private Access (ZPA) on Red Hat Enterprise Linux. It includes platform prerequisites and recommendations as well as post-deployment verification checks.
 
 This deployment guide provides information on prerequisites, how to deploy a Private Service Edge for Private Access (ZPA) on Red Hat Enterprise Linux 9.x (and 8.x), and post-deployment verification checks.
@@ -5901,16 +5301,34 @@ The following specifications are recommended by Zscaler for up to 500 Mbps throu
 
 To learn more, see the [Private Service Edge Deployment Guide](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for your platform.
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 Depending on your deployment use case, each Private Service Edge must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access for remote and office users, each Private Service Edge needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- Physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI Cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
 
 Private Service Edges are reachable over the internet for remote users in a disaster recovery scenario, or when the Private Service Edge is the closest Service Edge.
 
 In the scenario where a Private Service Edge is deployed behind a firewall, the firewall performs destination network address translation (DNAT) for the Private Service Edge's private IP address. In this case, the flow of traffic is from Zscaler Client Connector to the Private Service Edge. The firewall then translates the destination public IP address that Zscaler Client Connector connects to on the private IP address of the Private Service Edge. The firewall advertises a public IP address on the internet. It is necessary to configure the public IP address advertised by the firewall as a [publish IP](https://help.zscaler.com/zpa/about-private-service-edges#AbourSvcEdgePage) of the respective Private Service Edge. In the case of disaster recovery, you must add this IP address as the A record for that Private Service Edge.
 
-Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connectors.
+Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connector.
 
 The following conditions apply to each Private Service Edge that is placed behind a firewall:
 
@@ -5923,7 +5341,7 @@ After a Private Service Edge is enrolled, an outbound TLS tunnel over TCP port 4
 - Policy configuration download
 - Private Service Edge software upgrades (upgrades are completed based on a weekly schedule)
 
-You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [About Deploying Private Service Edges](https://help.zscaler.com/zpa/about-deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
+You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [Deploying Private Service Edges](https://help.zscaler.com/zpa/deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
 
 After deployment, ensure that the Private Service Edge meets your sizing requirements. To learn more, see [Verify Private Service Edge Sizing Specifications](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing). If disk space fills up in the Private Service Edge, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance#diskspace_archive).
 
@@ -5935,7 +5353,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). Each Privat
 
 Zscaler recommends that you check your existing VPN solution's average and peak throughput when determining your sizing requirements. Be sure to only account for user or client VPN traffic and not any site-to-site tunnel traffic.
 
-For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your data center, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
+For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your service location, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
 
 The exact throughput can vary and depends on other network factors such as your internal network setup, latency, and whether you have double encryption, AppProtection, or ZDX enabled. Make sure that you have enough Private Service Edges to support the connection and room for failover (N+1).
 
@@ -5958,27 +5376,27 @@ Private Service Edges can be deployed in different ways (as private cloud VMs, p
 
 The Private Service Edge VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the Private Service Edge and its VMs to ensure that memory growth does not have an impact on the Private Service Edge performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [Private Service Edge Deployment Guides](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for the platform you are using.
 
-Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Private Service Edges](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
+Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
 
 Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting Private Service Edges using firewall policies. Additionally, if you've installed the Private Service Edge as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Service Edge will not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
 By design, certificate verification is not configurable to maintain the integrity of the service, so ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the Private Service Edge. This is necessary for allowing the Private Service Edge to resolve and reach Public Service Edges. Private Service Edge requires your firewall configuration to accept the incoming connections from the users. Also, if you need to allowlist additional Zscaler IP addresses, refer to [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). It might be possible to allowlist based on Zscaler cloud hostnames instead of IP addresses.
 
-Private Service Edges require that the [Zscaler Client Connector](https://help.zscaler.com/z-app) be at least on version 2.1.2.
+Private Service Edges require that [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector) be at least on version 2.1.2.
 
 This article provides migration instructions to replace CentOS 7 instances with Red Hat Enterprise Linux 9.x (RHEL 9.x). The enrollment and provisioning of new Private Service Edges for Private Access (ZPA) can be automated in a few steps using Terraform (IaC) or Container Orchestration to further simplify deployment.
 
 To learn more about support for CentOS 7.x, see [End-of-Support for CentOS 7.x, RHEL 7.x, and Oracle Linux 7.x](https://help.zscaler.com/eos-eol/end-support-centos-7.x-rhel-7.x-and-oracle-linux-7.x).
 
-Note the following requirements for successfully migrating from CentOS 7 to RHEL 9.x:
+Review the following requirements for successfully migrating from CentOS 7 to RHEL 9.x:
 
 - Use a fresh install for all deployments.
 - The EL9 repository must be used with RHEL 9 base OS. Older platform binaries (EL7/EL8) are not supported.
@@ -5986,35 +5404,29 @@ Note the following requirements for successfully migrating from CentOS 7 to RHEL
 - Yum upgrades from EL7/EL8 to RHEL9 are not supported.
 - Requires ESXi version 7.0 Update 2 or newer, including ESXi 8.x. To learn more about ESXi support, see [End-of-Support for VMware vSphere Hypervisor (ESXi) Version 5.5](https://help.zscaler.com/eos-eol/end-support-vmware-vsphere-hypervisor-esxi-version-5.5).
 
-Use the following steps to migrate from CentOS 7 to RHEL 9.x:
+To migrate from CentOS 7 to RHEL 9.x:
 
-1. Use a current [provisioning key](https://help.zscaler.com/zpa/about-zpa-service-edge-provisioning-keys) or create a new [Private Service Edge group](https://help.zscaler.com/zpa/about-zpa-private-service-edge-groups) with a provisioning key for each location.
+1. Use a current [provisioning key](https://help.zscaler.com/zpa/about-service-edge-provisioning-keys) or create a new [Private Service Edge group](https://help.zscaler.com/zpa/about-zpa-private-service-edge-groups) with a provisioning key for each location.
 2. Verify that the [version profile](https://help.zscaler.com/zpa/configuring-version-profile) is set to **Default**, **Previous Default**, or **New Release**. See image.
-
-1. Follow the [step-by-step guide](https://help.zscaler.com/zpa/service-edge-deployment-guide-vmware) to deploy new VMs using the RHEL 9.x images and newly created provisioning keys. Ensure the yum repository is pointing to the new RHEL 9 link: `https://yum.zpagov.net/yum/el9`
+3. Follow the [step-by-step guide](https://help.zscaler.com/zpa/service-edge-deployment-guide-vmware) to deploy new VMs using the RHEL 9.x images and newly created provisioning keys. Ensure the yum repository is pointing to the new RHEL 9 link: `https://yum.zpagov.net/yum/el9`
 
 Only RHEL 9.x repositories and RPMs are supported on RHEL 9.x.
 
-1. Add trusted networks and enable **Publicly Accessible** (if applicable) on the new Private Service Edge groups. [Image: Edit Private Service Edges group]
+1. Add trusted networks and enable **Accessible Outside of Trusted Networks** (if applicable) on the new Private Service Edge groups. [Image: Edit Private Service Edges group]
 2. (Optional) [Disable the Private Service Edge groups](https://help.zscaler.com/zpa/editing-service-edge-groups) 15 minutes prior to the regional off-hours maintenance window to allow connections to gradually drain down.
-3. During regional off hours, remove trusted networks and disable public access (if applicable) on CentOS 7 Private Service Edge groups. [Image: Edit Private Service Edges group]
+3. During regional off hours, remove trusted networks and disable **Accessible Outside of Trusted Networks** (if applicable) on CentOS 7 Private Service Edge groups.
 
 [Image: Set version profile]
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -6117,106 +5529,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -6244,105 +5556,6 @@ myexampledomain.com
 ```
 $ sudo systemctl restart zpa-connector
 ```
-
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
 
 To deploy a Private Service Edge, you need to download the RPM package on the Private Service Edge you're deploying. However, in some cases, the Private Service Edge might be unable to download the package, and you'll have to download it on a server instead. Choose one of the following deployment options depending on your situation.
 
@@ -6389,14 +5602,14 @@ Determining fastest mirrors
   * updates: mirrors.cat.pdx.edu
 Resolving Dependencies
 --> Running transaction check
----> Package zpa-service-edge.x86_64 0:26.57.3-1.el9 will be installed
+---> Package zpa-service-edge.x86_64 0:26.59.1-1.el9 will be installed
 --> Finished Dependency Resolution
 Dependencies Resolved
 ================================================================================
   Package              Arch         Version             Repository         Size
 ================================================================================
 Installing:
-  zpa-service-edge     x86_64       26.57.3-1.el9       zscaler            1.1 M
+  zpa-service-edge     x86_64       26.59.1-1.el9       zscaler            1.1 M
 Transaction Summary
 ================================================================================
 Install 1 Package
@@ -6405,9 +5618,9 @@ Installed size: 2.9 M
 Is this ok [y/d/N]:
 y
 Downloading packages:
-warning: /var/cache/yum/x86_64/7/zscaler/packages/zpa-service-edge-26.57.3-1.el9.x86_64.rpm: Header V4 RSA/SHA1 Signature, key ID 8765e1dd: NOKEY kb 00:00:01 ETA
-Public key for zpa-service-edge-26.57.3-1.el9.x86_64.rpm is not installed
-zpa-service-edge-26.57.3-1.el9.x86_64.rpm                                                                                               | 1.1 MB      00:00:03
+warning: /var/cache/yum/x86_64/7/zscaler/packages/zpa-service-edge-26.59.1-1.el9.x86_64.rpm: Header V4 RSA/SHA1 Signature, key ID 8765e1dd: NOKEY kb 00:00:01 ETA
+Public key for zpa-service-edge-26.59.1-1.el9.x86_64.rpm is not installed
+zpa-service-edge-26.59.1-1.el9.x86_64.rpm                                                                                               | 1.1 MB      00:00:03
 Retrieving key from https://yum.private.zscaler.com/gpg
 Importing GPG key 0x8765E1DD:
  Userid    : "Zscaler, Inc. (External Package Repository Signing Key) <ext-pkg-repo@zscaler.com>"
@@ -6419,10 +5632,10 @@ Running transaction check
 Running transaction test
 Transaction test succeeded
 Running transaction
-  Installing : zpa-service-edge-26.57.3-1.el9.x86_64                          1/1
-  Verifying  : zpa-service-edge-26.57.3-1.el9.x86_64                           1/1
+  Installing : zpa-service-edge-26.59.1-1.el9.x86_64                          1/1
+  Verifying  : zpa-service-edge-26.59.1-1.el9.x86_64                           1/1
 Installed:
-  zpa-service-edge.x86_64 0:26.57.3-1.el9
+  zpa-service-edge.x86_64 0:26.59.1-1.el9
 Complete!
 ```
 
@@ -6434,16 +5647,16 @@ After the Private Service Edge provisioning key is applied, and you have made an
 
 1. Zscaler highly recommends [updating the Private Service Edge system software](https://help.zscaler.com/zpa/understanding-software-updates-private-access) before proceeding.
 
-Console outputs reference 26.57.3-1.el9 if you are using the Private Service Edge RPM for Red Hat Enterprise Linux 9-based deployments.
+Console outputs reference 26.59.1-1.el9 if you are using the Private Service Edge RPM for Red Hat Enterprise Linux 9-based deployments.
 
 If the Private Service Edge can't download the RPM package, you must download the package on a server:
 
 1. Download the following files on a server with access:
   - For Red Hat Enterprise Linux 8-based deployments:
-    - RPM package ([zpa-service-edge.rpm](https://yum.private.zscaler.com/yum/el8/zpa-service-edge-26.57.3-1.el8.x86_64.rpm))
+    - RPM package ([zpa-service-edge.rpm](https://yum.private.zscaler.com/yum/el8/zpa-service-edge-26.59.1-1.el8.x86_64.rpm))
     - GPG public key ([https://yum.private.zscaler.com/yum/el8/gpg](https://yum.private.zscaler.com/yum/el8/gpg))
   - For Red Hat Enterprise Linux 9-based deployments:
-    - RPM package ([zpa-service-edge.rpm](https://yum.private.zscaler.com/yum/el9/zpa-service-edge-26.57.3-1.el9.x86_64.rpm))
+    - RPM package ([zpa-service-edge.rpm](https://yum.private.zscaler.com/yum/el9/zpa-service-edge-26.59.1-1.el9.x86_64.rpm))
     - GPG public key ([https://yum.private.zscaler.com/yum/el9/gpg](https://yum.private.zscaler.com/yum/el9/gpg))
 2. Use the scp command to copy the RPM package to the Private Service Edge, for example:
 
@@ -6596,16 +5809,34 @@ The following specifications are recommended by Zscaler for up to 500 Mbps throu
 
 To learn more, see the [Private Service Edge Deployment Guide](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for your platform.
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 Depending on your deployment use case, each Private Service Edge must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access for remote and office users, each Private Service Edge needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- Physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI Cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
 
 Private Service Edges are reachable over the internet for remote users in a disaster recovery scenario, or when the Private Service Edge is the closest Service Edge.
 
 In the scenario where a Private Service Edge is deployed behind a firewall, the firewall performs destination network address translation (DNAT) for the Private Service Edge's private IP address. In this case, the flow of traffic is from Zscaler Client Connector to the Private Service Edge. The firewall then translates the destination public IP address that Zscaler Client Connector connects to on the private IP address of the Private Service Edge. The firewall advertises a public IP address on the internet. It is necessary to configure the public IP address advertised by the firewall as a [publish IP](https://help.zscaler.com/zpa/about-private-service-edges#AbourSvcEdgePage) of the respective Private Service Edge. In the case of disaster recovery, you must add this IP address as the A record for that Private Service Edge.
 
-Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connectors.
+Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connector.
 
 The following conditions apply to each Private Service Edge that is placed behind a firewall:
 
@@ -6618,7 +5849,7 @@ After a Private Service Edge is enrolled, an outbound TLS tunnel over TCP port 4
 - Policy configuration download
 - Private Service Edge software upgrades (upgrades are completed based on a weekly schedule)
 
-You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [About Deploying Private Service Edges](https://help.zscaler.com/zpa/about-deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
+You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [Deploying Private Service Edges](https://help.zscaler.com/zpa/deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
 
 After deployment, ensure that the Private Service Edge meets your sizing requirements. To learn more, see [Verify Private Service Edge Sizing Specifications](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing). If disk space fills up in the Private Service Edge, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance#diskspace_archive).
 
@@ -6630,7 +5861,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). Each Privat
 
 Zscaler recommends that you check your existing VPN solution's average and peak throughput when determining your sizing requirements. Be sure to only account for user or client VPN traffic and not any site-to-site tunnel traffic.
 
-For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your data center, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
+For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your service location, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
 
 The exact throughput can vary and depends on other network factors such as your internal network setup, latency, and whether you have double encryption, AppProtection, or ZDX enabled. Make sure that you have enough Private Service Edges to support the connection and room for failover (N+1).
 
@@ -6653,21 +5884,21 @@ Private Service Edges can be deployed in different ways (as private cloud VMs, p
 
 The Private Service Edge VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the Private Service Edge and its VMs to ensure that memory growth does not have an impact on the Private Service Edge performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [Private Service Edge Deployment Guides](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for the platform you are using.
 
-Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Private Service Edges](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
+Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
 
 Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting Private Service Edges using firewall policies. Additionally, if you've installed the Private Service Edge as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Service Edge will not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
 By design, certificate verification is not configurable to maintain the integrity of the service, so ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the Private Service Edge. This is necessary for allowing the Private Service Edge to resolve and reach Public Service Edges. Private Service Edge requires your firewall configuration to accept the incoming connections from the users. Also, if you need to allowlist additional Zscaler IP addresses, refer to [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). It might be possible to allowlist based on Zscaler cloud hostnames instead of IP addresses.
 
-Private Service Edges require that the [Zscaler Client Connector](https://help.zscaler.com/z-app) be at least on version 2.1.2.
+Private Service Edges require that [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector) be at least on version 2.1.2.
 
 To deploy a Private Service Edge on Azure:
 
@@ -6729,18 +5960,13 @@ See image.
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -6843,106 +6069,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -6970,105 +6096,6 @@ myexampledomain.com
 ```
 $ sudo systemctl restart zpa-connector
 ```
-
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
 
 1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
 2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
@@ -7140,13 +6167,725 @@ In Azure, make sure you disable inbound access on port 22 for the security group
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-deployment-guide-nutanix-ahv","lastmod":"2026-10-01T21:06Z","nid":"1529938"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-deployment-guide-microsoft-azure-local","lastmod":"2026-12-18T06:06Z","nid":"1547242"} -->
+## Private Service Edge Deployment Guide for Microsoft Azure Local
+
+- Source: https://help.zscaler.com/zpa/private-service-edge-deployment-guide-microsoft-azure-local
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Deployment Guides for Supported Platforms > Private Service Edge Deployment Guide for Microsoft Azure Local
+- Last modified: 2026-12-18T06:06Z
+- Summary: How to deploy a Private Service Edge for Private Access (ZPA) on Microsoft Azure Local, including platform prerequisites and recommendations as well as post-deployment verification checks.
+
+This deployment guide provides information on prerequisites, how to deploy a Private Service Edge for Private Access (ZPA) on Microsoft Azure Local, and post-deployment verification checks. For general information regarding Private Service Edge deployment for Private Access (ZPA), see [About Deploying Private Service Edges](https://help.zscaler.com/zpa/about-deploying-service-edges).
+
+- Step 1: Make Sure You Have Met All Private Service Edge Deployment Prerequisites
+- Step 2: Deploy the Private Service Edge on Azure Local
+- Step 3: Configure the Networking for the Deployed Private Service Edge
+- Step 4: Verify the Status of the Deployed Private Service Edge
+
+After you have verified your deployment, you can perform additional tasks to maintain the system (i.e., changing your Private Service Edge console admin credentials or performing system software updates). To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components).
+
+Before deploying a Private Service Edge for Private Access (ZPA) on any supported platform, Zscaler highly recommends reading the following information and making the necessary changes to your organization's environment, where applicable.
+
+Each Private Service Edge supports up to 500 Mbps of throughput. Use the information on this page to determine the Private Service Edge sizing requirements for your deployment. For example, with a 1 Gbps aggregate (i.e., total inbound and outbound) connection, you would need to deploy 2 to 3 Private Service Edges.
+
+500 Mbps of throughput is an aggregate of multiple streams of traffic.
+
+- Private Service Edge Specifications and Sizing Requirements
+- Private Service Edge Platform Prerequisites
+- Private Service Edge Security Guidance and Firewall Requirements
+- Private Service Edge Zscaler Client Connector Requirements
+
+After you have met all of the prerequisites, you can deploy the Private Service Edge on a supported platform.
+
+The following specifications are recommended by Zscaler for up to 500 Mbps throughput for each Private Service Edge.
+
+- Memory (RAM) and vCPU (for virtual machines) or CPU (for physical machines) cores:
+
+| Active Users | Memory | vCPU or CPU Cores |
+| --- | --- | --- |
+| Up to 2,000 | 8 GB (10 GB with ZDX) | 4 vCPUs or 4 CPUs |
+| Up to 4,000 | 16 GB (18 GB with ZDX) | 8 vCPUs or 8 CPUs |
+| Up to 10,000 | 32 GB (34 GB with ZDX) | 16 vCPUs or 16 CPUs |
+
+To learn more, see the [Private Service Edge Deployment Guide](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for your platform.
+
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
+- Network Card: 1 NIC (minimum)
+
+Depending on your deployment use case, each Private Service Edge must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access for remote and office users, each Private Service Edge needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- Physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI Cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
+
+Private Service Edges are reachable over the internet for remote users in a disaster recovery scenario, or when the Private Service Edge is the closest Service Edge.
+
+In the scenario where a Private Service Edge is deployed behind a firewall, the firewall performs destination network address translation (DNAT) for the Private Service Edge's private IP address. In this case, the flow of traffic is from Zscaler Client Connector to the Private Service Edge. The firewall then translates the destination public IP address that Zscaler Client Connector connects to on the private IP address of the Private Service Edge. The firewall advertises a public IP address on the internet. It is necessary to configure the public IP address advertised by the firewall as a [publish IP](https://help.zscaler.com/zpa/about-private-service-edges#AbourSvcEdgePage) of the respective Private Service Edge. In the case of disaster recovery, you must add this IP address as the A record for that Private Service Edge.
+
+Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connector.
+
+The following conditions apply to each Private Service Edge that is placed behind a firewall:
+
+- They must accept incoming connections from internal sources and remote users and on-premises users (as applicable and dependent on your use case) on TCP port 443.
+- They must have a unique private IP address that can be reached over the internal network.
+
+After a Private Service Edge is enrolled, an outbound TLS tunnel over TCP port 443 is established to the Private Access cloud infrastructure. This communication channel provides various functionality and includes the following traffic:
+
+- Periodic keepalives to the Public Service Edge
+- Policy configuration download
+- Private Service Edge software upgrades (upgrades are completed based on a weekly schedule)
+
+You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [Deploying Private Service Edges](https://help.zscaler.com/zpa/deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
+
+After deployment, ensure that the Private Service Edge meets your sizing requirements. To learn more, see [Verify Private Service Edge Sizing Specifications](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing). If disk space fills up in the Private Service Edge, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance#diskspace_archive).
+
+## Understanding Private Service Edge Throughput
+
+Throughput numbers are aggregate (i.e., total inbound and outbound). Each Private Service Edge supports up to 500 Mbps throughput. Private Service Edges communicate over the provided (default) gateway, which is most likely your ISP WAN broadband connection.
+
+500 Mbps of throughput is an aggregate of multiple streams of traffic.
+
+Zscaler recommends that you check your existing VPN solution's average and peak throughput when determining your sizing requirements. Be sure to only account for user or client VPN traffic and not any site-to-site tunnel traffic.
+
+For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your service location, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
+
+The exact throughput can vary and depends on other network factors such as your internal network setup, latency, and whether you have double encryption, AppProtection, or ZDX enabled. Make sure that you have enough Private Service Edges to support the connection and room for failover (N+1).
+
+To horizontally scale your deployment, Zscaler recommends that you have more Private Service Edges with lower specifications rather than fewer Private Service Edges with higher specifications. For example, if you have fewer Private Service Edges with higher specifications and one fails, you could adversely affect more user application traffic or sessions than a smaller Private Service Edge that fails.
+
+Before you begin any procedures within the [Private Service Edge Deployment Guide](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for your platform, make sure that you have the following:
+
+- Intel x86_64/AMD64-based architecture
+- systemd
+- Root or sudo access to the system to configure a new package repository and install packages
+- DNS resolution and network access
+- A [Private Service Edge provisioning key](https://help.zscaler.com/zpa/about-service-edge-provisioning-keys) obtained from the Zscaler Admin Console
+- For OAuth 2.0 enrollment, Manager software and Private Service Edge version 25.48.4 or later
+- An OAuth 2.0 enrollment token obtained from a hyperscaler marketplace, virtual image, or RPM installer provided by Zscaler, or a Private Service Edge [provisioning key](https://help.zscaler.com/zpa/about-service-edge-provisioning-keys) obtained from the Zscaler Admin Console The OAuth server only supports IPv4-based communication. If a Private Service Edge only has an IPv6 address, it cannot access the OAuth server.
+- A static MAC address
+
+Private Service Edges can be deployed in different ways (as private cloud VMs, public cloud VMs, or OS packages), so the security features for each deployment type are slightly different.
+
+## Operating System Security
+
+The Private Service Edge VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the Private Service Edge and its VMs to ensure that memory growth does not have an impact on the Private Service Edge performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [Private Service Edge Deployment Guides](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for the platform you are using.
+
+Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
+
+Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting Private Service Edges using firewall policies. Additionally, if you've installed the Private Service Edge as a package, Zscaler recommends that you take similar precautions.
+
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+
+## Firewall Requirements and Interoperability Guidelines
+
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+
+Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Service Edge will not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
+
+By design, certificate verification is not configurable to maintain the integrity of the service, so ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the Private Service Edge. This is necessary for allowing the Private Service Edge to resolve and reach Public Service Edges. Private Service Edge requires your firewall configuration to accept the incoming connections from the users. Also, if you need to allowlist additional Zscaler IP addresses, refer to [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). It might be possible to allowlist based on Zscaler cloud hostnames instead of IP addresses.
+
+Private Service Edges require that [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector) be at least on version 2.1.2.
+
+To deploy a Private Service Edge on Azure Local:
+
+- Copy the image (VHDX).
+- Create client VMs in Windows Admin Center.
+- Enroll the Private Service Edge in the Zscaler Admin Console.
+
+1. [Obtain the latest image file from Zscaler](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). You can also use the following link to download the file: [https://dist.private.zscaler.com/vms/Azure/2026.09/zpa-service-edge-el9-2026.09.vhdx](https://dist.private.zscaler.com/vms/Azure/2026.09/zpa-service-edge-el9-2026.09.vhdx).
+2. Copy the VHDX image file to a location where it can be accessed by the VM.
+
+1. In Windows Admin Center, navigate to the cluster node and select **Virtual Machines**. The **Virtual machines | Inventory** page appears. See image.
+2. Click **Add > New**. The **New virtual machine** drawer appears.
+3. In the **New virtual machine** drawer: See image.
+  1. **Name**: Enter a name for the Private Service Edge.
+  2. **Generation**: Select **Generation 2 (Recommended)** from the drop-down menu.
+  3. **Path**: Select the drive where you want to install the VM files on the host machine.
+  4. **Count**: Enter `2` for the number of virtual processors.
+  5. **Enable nested virtualization**: Use the default selection.
+  6. **Startup memory**: Enter `4096` for the memory allocation.
+  7. **Use Dynamic Memory**: Use the default selection.
+  8. **Size unit**: Select **MB**from the drop-down menu.
+  9. **Virtual switch**: Select your virtual switch from the drop-down menu.
+  10. **Isolation mode**: Use the default selection.
+  11. **Storage**: Click **Add**. A list of storage options appears. Select **Use an existing virtual hard disk** and navigate to your saved path location (e.g., `ClusterStorage\Volume1\Client-VM-02.vhdx`).
+4. Click **Create**.
+5. Navigate to the cluster node and select **Virtual Machines**. The **Virtual machines | Inventory** page appears.
+6. On the **Virtual machines | Inventory**page, select the `Client-VM-02` row.
+7. Select the newly created VM and click **Connect**. See image.
+8. On the **Virtual machines | Inventory**page, select the VM again, and click **Settings**. The **Settings**page appears. See image. You might need to restart the VM for this change to take effect.
+  1. Click **Security**. The **Security** page appears.
+  2. Deselect the **Enable security boot** checkbox, and then click **Save**.
+
+1. Use RDP to connect to the client VM.
+2. Enroll the Private Service Edge using one of the following methods: The image attempts to use OAuth enrollment tokens by default but applies a provisioning key first if one is available.
+  - OAuth 2.0 enrollment token See instructions.
+  - Private Service Edge provisioning key See instructions.
+3. Zscaler highly recommends [updating the Private Service Edge system software](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating) before proceeding.
+
+1. Stop running the zpa-service-edge service. If the provisioning key was not detected when the Private Service Edge was first started, the Private Service Edge is in a sleep cycle and will look for the key again every 24 hours. `[admin@zpa-service-edge ~]$ sudo systemctl stop zpa-service-edge`
+2. Create a provisioning key file with 644 permissions at `/opt/zscaler/var/provision_key`. For example: `[admin@zpa-service-edge ~]$ sudo touch /opt/zscaler/var/provision_key [admin@zpa-service-edge ~]$ sudo chmod 644 /opt/zscaler/var/provision_key`
+3. Copy the provisioning key from the Zscaler Admin Console, paste it into the file, and save. Use an editor, such as vi. `[admin@zpa-service-edge ~]$ sudo vi /opt/zscaler/var/provision_key`If you are using vi, make sure it is in insert mode before you paste the key into the file. If you are unfamiliar with the vi editor, you can also use the following `echo` and `tee` commands to paste in the provisioning key: `echo "<Private Service Edge Provisioning Key>" | sudo tee /opt/zscaler/var/provision_key`Make sure that the key is within double quotes (").
+4. Enter the following command to verify the file's content: `[admin@zpa-service-edge ~]$ sudo cat /opt/zscaler/var/provision_key`The output should return the provisioning key you entered in the previous step.
+5. Start the zpa-service-edge service. `[admin@zpa-service-edge ~]$ sudo systemctl start zpa-service-edge`In Azure, be sure to remove the inbound access rule on port 22 within the network security groupassociated with the Private Service Edge.
+6. After the Private Service Edge provisioning key is applied, and you have made any necessary [network configuration changes](https://help.zscaler.com/zpa/networking-deployed-software-components), be sure to verify that the deployed Private Service Edge is [running and healthy](https://help.zscaler.com/zpa/managing-deployed-software-components).
+
+[Image: Viewing the HCI-Node-1 virtual machines inventory]
+
+[Image: Adding a new virtual machine]
+
+[Image: Connecting the VM]
+
+[Image: Updating security settings]
+
+After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
+
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
+- Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
+- Configure Static IP Addressing (all software components)
+- Configure Additional Interfaces (App Connector or Private Service Edge)
+- Configure a Proxy Bypass (App Connector)
+- Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
+
+By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
+
+If DHCP is not available, you can configure a static IP address on a VM-based App Connector, Private Service Edge, Private Cloud Controller, or Network Connector.
+
+1. Log in to the software component's console using your admin credentials.
+2. View the IP address. `$ ip addr show`
+3. View the current connection profile.
+
+```
+$ nmcli connection show
+```
+
+1. Modify the connection profile using the following format: `<profile name>``connection.id``<new connection name>`. For example:
+
+```
+$ sudo nmcli connection modify "Profile 1" connection.id LAN autoconnect yes
+```
+
+1. Review the current connection profile.
+
+```
+$ nmcli connection show
+```
+
+1. Edit the profile using a static IP and a default gateway with the following format: `<connection ID>``ipv4.method manual ipv4.addresses``<IP addresses>``ipv4.gateway``<gateway IP>``ipv4.dns``<DNS IP>``ipv4.dns-search``<domain name>`. For example:
+
+```
+$ sudo nmcli connection modify LAN ipv4.method manual ipv4.addresses 172.30.1.88/24 ipv4.gateway 172.30.1.1 ipv4.dns 172.30.1.254 ipv4.dns-search company.com
+```
+
+1. To apply the changes, bring the connection ID back up. For example:
+
+```
+$ sudo nmcli connection up LAN
+```
+
+1. Verify the IP address.
+
+```
+$ ip addr show
+```
+
+1. Verify the default gateway.
+
+```
+$ ip route show default
+```
+
+1. Verify the DNS settings.
+
+```
+$ sudo cat /etc/resolv.conf
+```
+
+If necessary, additional changes can be made to interfaces by configuring new ones using `nmcli connection add con-name` or by renaming existing ones using `nmcli connection modify`.
+
+1. Log in to the software component's console using your admin credentials.
+2. View the IP address.
+
+```
+$ ip addr show
+```
+
+1. View the current connection profiles.
+
+```
+$ nmcli connection show
+```
+
+1. Configure the interface's IP network using either a dynamic or static Ethernet configuration.
+
+For dynamic, modify the connection profile. For example:
+
+```
+$ sudo nmcli connection modify "Profile 1" ipv4.method auto autoconnect yes
+```
+
+For static, modify the connection profile and identify the IP addresses and gateway using the following format: `<profile name>``ipv4.method manual ipv4.addresses``<address>``ipv4.gateway``<gateway IP>`. For example:
+
+```
+$ sudo nmcli connection modify "Profile 1" ipv4.method manual ipv4.addresses 192.168.2.241/24 ipv4.gateway 192.168.2.254
+```
+
+1. To apply the changes, bring the connection profile back up. For example:
+
+```
+$ sudo nmcli connection up "Profile 1"
+```
+
+1. Verify the IP address.
+
+```
+$ ip addr show
+```
+
+1. Verify the new connection.
+
+```
+$ nmcli connection show
+```
+
+If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
+
+If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
+
+To configure the App Connector to do a proxy bypass:
+
+1. Log in to the App Connector console using your admin credentials.
+2. Create a file named `opt/zscaler/var/proxy-bypass`. Use an editor, such as vi. For example:
+
+```
+$sudo vi /opt/zscaler/var/proxy-bypass
+```
+
+1. Enter the necessary bypass entries using IP addresses, subnets, domains, or domains with a prefix wildcard. For example:
+
+```
+1.2.3.4
+111.222.33.0/24
+myexampledomain.com
+*.internal.local
+```
+
+1. To apply the changes, restart the App Connector using the following command:
+
+```
+$ sudo systemctl restart zpa-connector
+```
+
+1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
+2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
+3. In the Zscaler Admin Console, add the enrollment token for your software component:
+  - App Connector
+  - Private Service Edge
+  - Private Cloud Controller
+  - Network Connector
+
+Add an App Connector and enter the OAuth enrollment token on the **Add App Connectors** page. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors).
+
+[Image: Adding an OAuth token to an App Connector]
+
+Add a Private Service Edge and enter the OAuth enrollment token on the **Add Private Service Edge** page. To learn more, see [Configuring Private Service Edges](https://help.zscaler.com/zpa/configuring-service-edges).[Image: Adding an OAuth token to a Private Service Edge]
+
+Add a Private Cloud Controller and enter the OAuth enrollment token on the **Add Private Cloud Controller**page. To learn more, see [Configuring Private Cloud Controllers](https://help.zscaler.com/zpa/configuring-private-cloud-controllers).
+
+[Image: Adding an OAuth token to a Private Cloud Controller]
+
+Add a Network Connector and enter the OAuth enrollment token on the **Add Network Connector**page. To learn more, see [Configuring Network Connectors](https://help.zscaler.com/zpa/configuring-network-connectors).
+
+[Image: Adding an OAuth token to a Network Connector]
+
+Verify that the deployed Private Service Edge is [running and healthy](https://help.zscaler.com/zpa/managing-deployed-software-components#Status). Also, check that it meets your [sizing](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing) requirements.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-deployment-guide-microsoft-hyper-v","lastmod":"2026-12-10T06:06Z","nid":"1546728"} -->
+## Private Service Edge Deployment Guide for Microsoft Hyper-V
+
+- Source: https://help.zscaler.com/zpa/private-service-edge-deployment-guide-microsoft-hyper-v
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Deployment Guides for Supported Platforms > Private Service Edge Deployment Guide for Microsoft Hyper-V
+- Last modified: 2026-12-10T06:06Z
+- Summary: How to deploy a Private Service Edge for Private Access (ZPA) on Microsoft Hyper-V, including platform prerequisites and recommendations as well as post-deployment verification checks.
+
+This deployment guide provides information on prerequisites, how to deploy a Private Service Edge for Private Access (ZPA) on Microsoft Hyper-V, and post-deployment verification checks. For general information regarding Private Service Edge deployment, see [Deploying Private Service Edges](https://help.zscaler.com/zpa/deploying-service-edges).
+
+This procedure requires a physical server with a Hyper-V manager role.
+
+- Step 1: Make Sure You Have Met All Private Service Edge Deployment Prerequisites
+- Step 2: Deploy the Private Service Edge on Hyper-V
+- Step 3: Configure the Networking for the Deployed Private Service Edge
+- Step 4: Verify the Status of the Deployed Private Service Edge
+
+Before deploying a Private Service Edge for Private Access (ZPA) on any supported platform, Zscaler highly recommends reading the following information and making the necessary changes to your organization's environment, where applicable.
+
+Each Private Service Edge supports up to 500 Mbps of throughput. Use the information on this page to determine the Private Service Edge sizing requirements for your deployment. For example, with a 1 Gbps aggregate (i.e., total inbound and outbound) connection, you would need to deploy 2 to 3 Private Service Edges.
+
+500 Mbps of throughput is an aggregate of multiple streams of traffic.
+
+- Private Service Edge Specifications and Sizing Requirements
+- Private Service Edge Platform Prerequisites
+- Private Service Edge Security Guidance and Firewall Requirements
+- Private Service Edge Zscaler Client Connector Requirements
+
+After you have met all of the prerequisites, you can deploy the Private Service Edge on a supported platform.
+
+The following specifications are recommended by Zscaler for up to 500 Mbps throughput for each Private Service Edge.
+
+- Memory (RAM) and vCPU (for virtual machines) or CPU (for physical machines) cores:
+
+| Active Users | Memory | vCPU or CPU Cores |
+| --- | --- | --- |
+| Up to 2,000 | 8 GB (10 GB with ZDX) | 4 vCPUs or 4 CPUs |
+| Up to 4,000 | 16 GB (18 GB with ZDX) | 8 vCPUs or 8 CPUs |
+| Up to 10,000 | 32 GB (34 GB with ZDX) | 16 vCPUs or 16 CPUs |
+
+To learn more, see the [Private Service Edge Deployment Guide](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for your platform.
+
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
+- Network Card: 1 NIC (minimum)
+
+Depending on your deployment use case, each Private Service Edge must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access for remote and office users, each Private Service Edge needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- Physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI Cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
+
+Private Service Edges are reachable over the internet for remote users in a disaster recovery scenario, or when the Private Service Edge is the closest Service Edge.
+
+In the scenario where a Private Service Edge is deployed behind a firewall, the firewall performs destination network address translation (DNAT) for the Private Service Edge's private IP address. In this case, the flow of traffic is from Zscaler Client Connector to the Private Service Edge. The firewall then translates the destination public IP address that Zscaler Client Connector connects to on the private IP address of the Private Service Edge. The firewall advertises a public IP address on the internet. It is necessary to configure the public IP address advertised by the firewall as a [publish IP](https://help.zscaler.com/zpa/about-private-service-edges#AbourSvcEdgePage) of the respective Private Service Edge. In the case of disaster recovery, you must add this IP address as the A record for that Private Service Edge.
+
+Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connector.
+
+The following conditions apply to each Private Service Edge that is placed behind a firewall:
+
+- They must accept incoming connections from internal sources and remote users and on-premises users (as applicable and dependent on your use case) on TCP port 443.
+- They must have a unique private IP address that can be reached over the internal network.
+
+After a Private Service Edge is enrolled, an outbound TLS tunnel over TCP port 443 is established to the Private Access cloud infrastructure. This communication channel provides various functionality and includes the following traffic:
+
+- Periodic keepalives to the Public Service Edge
+- Policy configuration download
+- Private Service Edge software upgrades (upgrades are completed based on a weekly schedule)
+
+You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [Deploying Private Service Edges](https://help.zscaler.com/zpa/deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
+
+After deployment, ensure that the Private Service Edge meets your sizing requirements. To learn more, see [Verify Private Service Edge Sizing Specifications](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing). If disk space fills up in the Private Service Edge, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance#diskspace_archive).
+
+## Understanding Private Service Edge Throughput
+
+Throughput numbers are aggregate (i.e., total inbound and outbound). Each Private Service Edge supports up to 500 Mbps throughput. Private Service Edges communicate over the provided (default) gateway, which is most likely your ISP WAN broadband connection.
+
+500 Mbps of throughput is an aggregate of multiple streams of traffic.
+
+Zscaler recommends that you check your existing VPN solution's average and peak throughput when determining your sizing requirements. Be sure to only account for user or client VPN traffic and not any site-to-site tunnel traffic.
+
+For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your service location, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
+
+The exact throughput can vary and depends on other network factors such as your internal network setup, latency, and whether you have double encryption, AppProtection, or ZDX enabled. Make sure that you have enough Private Service Edges to support the connection and room for failover (N+1).
+
+To horizontally scale your deployment, Zscaler recommends that you have more Private Service Edges with lower specifications rather than fewer Private Service Edges with higher specifications. For example, if you have fewer Private Service Edges with higher specifications and one fails, you could adversely affect more user application traffic or sessions than a smaller Private Service Edge that fails.
+
+Before you begin any procedures within the [Private Service Edge Deployment Guide](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for your platform, make sure that you have the following:
+
+- Intel x86_64/AMD64-based architecture
+- systemd
+- Root or sudo access to the system to configure a new package repository and install packages
+- DNS resolution and network access
+- A [Private Service Edge provisioning key](https://help.zscaler.com/zpa/about-service-edge-provisioning-keys) obtained from the Zscaler Admin Console
+- For OAuth 2.0 enrollment, Manager software and Private Service Edge version 25.48.4 or later
+- An OAuth 2.0 enrollment token obtained from a hyperscaler marketplace, virtual image, or RPM installer provided by Zscaler, or a Private Service Edge [provisioning key](https://help.zscaler.com/zpa/about-service-edge-provisioning-keys) obtained from the Zscaler Admin Console The OAuth server only supports IPv4-based communication. If a Private Service Edge only has an IPv6 address, it cannot access the OAuth server.
+- A static MAC address
+
+Private Service Edges can be deployed in different ways (as private cloud VMs, public cloud VMs, or OS packages), so the security features for each deployment type are slightly different.
+
+## Operating System Security
+
+The Private Service Edge VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the Private Service Edge and its VMs to ensure that memory growth does not have an impact on the Private Service Edge performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [Private Service Edge Deployment Guides](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for the platform you are using.
+
+Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
+
+Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting Private Service Edges using firewall policies. Additionally, if you've installed the Private Service Edge as a package, Zscaler recommends that you take similar precautions.
+
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+
+## Firewall Requirements and Interoperability Guidelines
+
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+
+Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Service Edge will not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
+
+By design, certificate verification is not configurable to maintain the integrity of the service, so ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the Private Service Edge. This is necessary for allowing the Private Service Edge to resolve and reach Public Service Edges. Private Service Edge requires your firewall configuration to accept the incoming connections from the users. Also, if you need to allowlist additional Zscaler IP addresses, refer to [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). It might be possible to allowlist based on Zscaler cloud hostnames instead of IP addresses.
+
+Private Service Edges require that [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector) be at least on version 2.1.2.
+
+After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
+
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
+- Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
+- Configure Static IP Addressing (all software components)
+- Configure Additional Interfaces (App Connector or Private Service Edge)
+- Configure a Proxy Bypass (App Connector)
+- Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
+
+By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
+
+If DHCP is not available, you can configure a static IP address on a VM-based App Connector, Private Service Edge, Private Cloud Controller, or Network Connector.
+
+1. Log in to the software component's console using your admin credentials.
+2. View the IP address. `$ ip addr show`
+3. View the current connection profile.
+
+```
+$ nmcli connection show
+```
+
+1. Modify the connection profile using the following format: `<profile name>``connection.id``<new connection name>`. For example:
+
+```
+$ sudo nmcli connection modify "Profile 1" connection.id LAN autoconnect yes
+```
+
+1. Review the current connection profile.
+
+```
+$ nmcli connection show
+```
+
+1. Edit the profile using a static IP and a default gateway with the following format: `<connection ID>``ipv4.method manual ipv4.addresses``<IP addresses>``ipv4.gateway``<gateway IP>``ipv4.dns``<DNS IP>``ipv4.dns-search``<domain name>`. For example:
+
+```
+$ sudo nmcli connection modify LAN ipv4.method manual ipv4.addresses 172.30.1.88/24 ipv4.gateway 172.30.1.1 ipv4.dns 172.30.1.254 ipv4.dns-search company.com
+```
+
+1. To apply the changes, bring the connection ID back up. For example:
+
+```
+$ sudo nmcli connection up LAN
+```
+
+1. Verify the IP address.
+
+```
+$ ip addr show
+```
+
+1. Verify the default gateway.
+
+```
+$ ip route show default
+```
+
+1. Verify the DNS settings.
+
+```
+$ sudo cat /etc/resolv.conf
+```
+
+If necessary, additional changes can be made to interfaces by configuring new ones using `nmcli connection add con-name` or by renaming existing ones using `nmcli connection modify`.
+
+1. Log in to the software component's console using your admin credentials.
+2. View the IP address.
+
+```
+$ ip addr show
+```
+
+1. View the current connection profiles.
+
+```
+$ nmcli connection show
+```
+
+1. Configure the interface's IP network using either a dynamic or static Ethernet configuration.
+
+For dynamic, modify the connection profile. For example:
+
+```
+$ sudo nmcli connection modify "Profile 1" ipv4.method auto autoconnect yes
+```
+
+For static, modify the connection profile and identify the IP addresses and gateway using the following format: `<profile name>``ipv4.method manual ipv4.addresses``<address>``ipv4.gateway``<gateway IP>`. For example:
+
+```
+$ sudo nmcli connection modify "Profile 1" ipv4.method manual ipv4.addresses 192.168.2.241/24 ipv4.gateway 192.168.2.254
+```
+
+1. To apply the changes, bring the connection profile back up. For example:
+
+```
+$ sudo nmcli connection up "Profile 1"
+```
+
+1. Verify the IP address.
+
+```
+$ ip addr show
+```
+
+1. Verify the new connection.
+
+```
+$ nmcli connection show
+```
+
+If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
+
+If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
+
+To configure the App Connector to do a proxy bypass:
+
+1. Log in to the App Connector console using your admin credentials.
+2. Create a file named `opt/zscaler/var/proxy-bypass`. Use an editor, such as vi. For example:
+
+```
+$sudo vi /opt/zscaler/var/proxy-bypass
+```
+
+1. Enter the necessary bypass entries using IP addresses, subnets, domains, or domains with a prefix wildcard. For example:
+
+```
+1.2.3.4
+111.222.33.0/24
+myexampledomain.com
+*.internal.local
+```
+
+1. To apply the changes, restart the App Connector using the following command:
+
+```
+$ sudo systemctl restart zpa-connector
+```
+
+1. Enable Hyper-V Manager on the server:
+  1. Log in to the Hyper-V VM via Remote Desktop Protocol (RDP) using your domain admin account.
+  2. Open Server Manager, click **Manage**in the top-right corner, and select **Add Roles and Features**. The **Add Roles and Features** wizard appears.
+  3. In the **Add Roles and Features** wizard:
+    1. On the **Installation Type** page, select **Role-based or feature-based installation** and click **Next**.
+    2. On the **Server Selection** page:
+      1. Choose **Select a server from the server pool**.
+      2. Under **Server Pool**, select your local server from the server pool.
+      3. Click **Next**.
+    3. On the **Server Roles** page, select **Hyper-V**. The **Add features that are required for Hyper-V** window appears.
+    4. In the **Add features that are required for Hyper-V** window, select **Include management tools (if applicable)**, then click **Add Features**. When the **Server Roles** page reappears, click **Next** when enabled.
+    5. Click **Next** until you reach the **Virtual Switches** page.
+    6. On the **Virtual Switches** page, under **Network adapters**, select **Ethernet**(choose based on your network).
+    7. Click **Next** on the remaining pages until you reach the **Confirmation**page.
+    8. Select the **Restart the destination server automatically, if required** checkbox.
+    9. Click **Install** and complete the installation wizard. The server will automatically reboot.
+  4. After rebooting, confirm successful installation by running the following PowerShell command on the host: `Get-WindowsFeature -Name Hyper-V`Verify that the output displays the status as `Installed`.
+2. Obtain the latest image file from Zscaler. You can also use the following link to download the file: [https://dist.private.zscaler.com/vms/Azure/2026.09/zpa-service-edge-el9-2026.09.vhdx](https://dist.private.zscaler.com/vms/Azure/2026.09/zpa-service-edge-el9-2026.09.vhdx).
+3. Copy the VHDX image file to the Hyper-V host local disk: `C:\HyperV\VHDs\zpa-service-edge-el9-2026.09.vhdx`
+4. Create a VM in Hyper-V Manager:
+  1. Open the Hyper-V Manager.
+  2. Right-click your server and go to **New** > **Virtual Machine**. The **New Virtual Machine Wizard** appears. See image.
+  3. On the **Before You Begin** page, click **Next**.
+  4. On the **Specify Name and Location** page, select a name and folder that is suitable for your organization, then click **Next**. The information specified in Hyper-V has no impact on the Private Access service. See image.
+  5. On the **Specify Generation** page, select **Generation 1**, then click **Next**. See image.
+  6. On the **Assign Memory** page: See image.
+    1. **Startup memory**: Enter `4096` for the amount of memory to use when starting up the virtual machine.
+    2. **Use Dynamic Memory for this virtual machine**: Make sure this checkbox is not selected.
+    3. Click **Next**.
+  7. On the **Configure Networking** page, select the desired network connection from the **Connection** drop-down menu and click **Next**. See image.
+  8. On the **Connect Virtual Hard Disk** page, choose **Use an existing virtual hard disk** and select `C:\HyperV\VHDs\zpa-service-edge-el9-2026.09.vhdx`. Click **Next**.
+  9. On the **Summary** page, verify your selections and click **Finish**.
+5. Configure vCPUs and disable secure boot:
+  1. Right-click the VM and select **Settings**. The **Settings** window appears.
+  2. Click **Processor**, and enter `2` for the number of virtual processors.
+  3. Click **Apply**, and then click **OK**.
+6. Right-click your virtual machine and select **Action**> **Start**. The status changes to `running`.
+7. Right-click your virtual machine and select **Connect**. The **VM Console** (RHEL shell) window appears. If you see a black screen, press any key.
+8. Enroll the Private Service Edge using one of the following methods: The image attempts to use OAuth enrollment tokens by default but applies a provisioning key first if one is available.
+  - OAuth 2.0 enrollment token See instructions.
+  - Private Service Edge provisioning key See instructions.
+9. Zscaler highly recommends [updating the Private Service Edge system software](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating) before proceeding.
+
+[Image: Selecting a new VM]
+
+[Image: Specifying a name and location for the VM]
+
+[Image: Specifying the VM's generation]
+
+[Image: Assigning memory for the VM]
+
+[Image: Configuring Networking for the VM]
+
+Verify that the deployed Private Service Edge is [running and healthy](https://help.zscaler.com/zpa/managing-deployed-software-components#Status). Also, check that it meets your [sizing](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing) requirements.
+
+1. Stop running the zpa-service-edge service. If the provisioning key was not detected when the Private Service Edge was first started, the Private Service Edge is in a sleep cycle and will look for the key again every 24 hours. `[admin@zpa-service-edge ~]$ sudo systemctl stop zpa-service-edge`
+2. Create a provisioning key file with 644 permissions at `/opt/zscaler/var/provision_key`. For example: `[admin@zpa-service-edge ~]$ sudo touch /opt/zscaler/var/provision_key [admin@zpa-service-edge ~]$ sudo chmod 644 /opt/zscaler/var/provision_key`
+3. Copy the provisioning key from the Zscaler Admin Console, paste it into the file, and save. Use an editor, such as vi. `[admin@zpa-service-edge ~]$ sudo vi /opt/zscaler/var/provision_key`If you are using vi, make sure it is in insert mode before you paste the key into the file. If you are unfamiliar with the vi editor, you can also use the following `echo` and `tee` commands to paste in the provisioning key: `echo "<Private Service Edge Provisioning Key>" | sudo tee /opt/zscaler/var/provision_key`Make sure that the key is within double quotes (").
+4. Enter the following command to verify the file's content: `[admin@zpa-service-edge ~]$ sudo cat /opt/zscaler/var/provision_key`The output should return the provisioning key you entered in the previous step.
+5. Start the zpa-service-edge service. `[admin@zpa-service-edge ~]$ sudo systemctl start zpa-service-edge`In Azure, be sure to remove the inbound access rule on port 22 within the network security groupassociated with the Private Service Edge.
+6. After the Private Service Edge provisioning key is applied, and you have made any necessary [network configuration changes](https://help.zscaler.com/zpa/networking-deployed-software-components), be sure to verify that the deployed Private Service Edge is [running and healthy](https://help.zscaler.com/zpa/managing-deployed-software-components).
+
+1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
+2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
+3. In the Zscaler Admin Console, add the enrollment token for your software component:
+  - App Connector and App Scanner
+  - Private Service Edge
+  - Private Cloud Controller
+  - Network Connector
+
+Add an App Connector and enter the OAuth enrollment token on the **Add App Connectors** page. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors).
+
+[Image: Adding an OAuth token to an App Connector]
+
+Add a Private Service Edge and enter the OAuth enrollment token on the **Add Private Service Edge** page. To learn more, see [Configuring Private Service Edges](https://help.zscaler.com/zpa/configuring-service-edges).[Image: Adding an OAuth token to a Private Service Edge]
+
+Add a Private Cloud Controller and enter the OAuth enrollment token on the **Add Private Cloud Controller**page. To learn more, see [Configuring Private Cloud Controllers](https://help.zscaler.com/zpa/configuring-private-cloud-controllers).
+
+[Image: Adding an OAuth token to a Private Cloud Controller]
+
+Add a Network Connector and enter the OAuth enrollment token on the **Add Network Connector**page. To learn more, see [Configuring Network Connectors](https://help.zscaler.com/zpa/configuring-network-connectors).
+
+[Image: Adding an OAuth token to a Network Connector]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-deployment-guide-nutanix-ahv","lastmod":"2026-11-21T06:06Z","nid":"1529938"} -->
 ## Private Service Edge Deployment Guide for Nutanix AHV
 
 - Source: https://help.zscaler.com/zpa/private-service-edge-deployment-guide-nutanix-ahv
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Deployment Guides for Supported Platforms > Private Service Edge Deployment Guide for Nutanix AHV
-- Last modified: 2026-10-01T21:06Z
+- Last modified: 2026-11-21T06:06Z
 - Summary: How to deploy a Private Service Edge for Private Access (ZPA) on Nutanix AHV, including platform prerequisites and recommendations as well as post-deployment verification checks.
 
 This deployment guide provides information on prerequisites, how to deploy a Private Service Edge for Private Access (ZPA) on Nutanix AHV, and post-deployment verification checks. For general information regarding Private Service Edge deployment for Private Access, see [About Deploying Private Service Edges](https://help.zscaler.com/zpa/about-deploying-service-edges).
@@ -7183,16 +6922,34 @@ The following specifications are recommended by Zscaler for up to 500 Mbps throu
 
 To learn more, see the [Private Service Edge Deployment Guide](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for your platform.
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 Depending on your deployment use case, each Private Service Edge must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access for remote and office users, each Private Service Edge needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- Physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI Cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
 
 Private Service Edges are reachable over the internet for remote users in a disaster recovery scenario, or when the Private Service Edge is the closest Service Edge.
 
 In the scenario where a Private Service Edge is deployed behind a firewall, the firewall performs destination network address translation (DNAT) for the Private Service Edge's private IP address. In this case, the flow of traffic is from Zscaler Client Connector to the Private Service Edge. The firewall then translates the destination public IP address that Zscaler Client Connector connects to on the private IP address of the Private Service Edge. The firewall advertises a public IP address on the internet. It is necessary to configure the public IP address advertised by the firewall as a [publish IP](https://help.zscaler.com/zpa/about-private-service-edges#AbourSvcEdgePage) of the respective Private Service Edge. In the case of disaster recovery, you must add this IP address as the A record for that Private Service Edge.
 
-Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connectors.
+Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connector.
 
 The following conditions apply to each Private Service Edge that is placed behind a firewall:
 
@@ -7205,7 +6962,7 @@ After a Private Service Edge is enrolled, an outbound TLS tunnel over TCP port 4
 - Policy configuration download
 - Private Service Edge software upgrades (upgrades are completed based on a weekly schedule)
 
-You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [About Deploying Private Service Edges](https://help.zscaler.com/zpa/about-deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
+You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [Deploying Private Service Edges](https://help.zscaler.com/zpa/deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
 
 After deployment, ensure that the Private Service Edge meets your sizing requirements. To learn more, see [Verify Private Service Edge Sizing Specifications](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing). If disk space fills up in the Private Service Edge, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance#diskspace_archive).
 
@@ -7217,7 +6974,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). Each Privat
 
 Zscaler recommends that you check your existing VPN solution's average and peak throughput when determining your sizing requirements. Be sure to only account for user or client VPN traffic and not any site-to-site tunnel traffic.
 
-For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your data center, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
+For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your service location, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
 
 The exact throughput can vary and depends on other network factors such as your internal network setup, latency, and whether you have double encryption, AppProtection, or ZDX enabled. Make sure that you have enough Private Service Edges to support the connection and room for failover (N+1).
 
@@ -7240,21 +6997,21 @@ Private Service Edges can be deployed in different ways (as private cloud VMs, p
 
 The Private Service Edge VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the Private Service Edge and its VMs to ensure that memory growth does not have an impact on the Private Service Edge performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [Private Service Edge Deployment Guides](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for the platform you are using.
 
-Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Private Service Edges](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
+Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
 
 Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting Private Service Edges using firewall policies. Additionally, if you've installed the Private Service Edge as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Service Edge will not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
 By design, certificate verification is not configurable to maintain the integrity of the service, so ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the Private Service Edge. This is necessary for allowing the Private Service Edge to resolve and reach Public Service Edges. Private Service Edge requires your firewall configuration to accept the incoming connections from the users. Also, if you need to allowlist additional Zscaler IP addresses, refer to [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). It might be possible to allowlist based on Zscaler cloud hostnames instead of IP addresses.
 
-Private Service Edges require that the [Zscaler Client Connector](https://help.zscaler.com/z-app) be at least on version 2.1.2.
+Private Service Edges require that [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector) be at least on version 2.1.2.
 
 This procedure describes how to deploy a virtual appliance on Nutanix AHV.
 
@@ -7362,9 +7119,9 @@ See image.
 
 See image.
 
-1. Apply the Private Service Edge provisioning key.
-
-- See instructions.
+1. Enroll the Private Service Edge using one of the following methods: The image attempts to use OAuth enrollment tokens by default but applies a provisioning key first if one is available.
+  1. OAuth 2.0 enrollment token See instructions.
+  2. Private Service Edge provisioning key See instructions.
 
 [Image: Selecting Settings in the Nutanix Portal.]
 
@@ -7493,18 +7250,13 @@ $ systemctl start zpa-service-edge
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -7607,106 +7359,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -7735,115 +7387,38 @@ myexampledomain.com
 $ sudo systemctl restart zpa-connector
 ```
 
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
+1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
+2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
+3. In the Zscaler Admin Console, add the enrollment token for your software component:
+  - App Connector and App Scanner
+  - Private Service Edge
+  - Private Cloud Controller
+  - Network Connector
 
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
+Add an App Connector and enter the OAuth enrollment token on the **Add App Connectors** page. To learn more, see [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors).
 
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
+[Image: Adding an OAuth token to an App Connector]
 
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
+Add a Private Service Edge and enter the OAuth enrollment token on the **Add Private Service Edge** page. To learn more, see [Configuring Private Service Edges](https://help.zscaler.com/zpa/configuring-service-edges).[Image: Adding an OAuth token to a Private Service Edge]
 
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
+Add a Private Cloud Controller and enter the OAuth enrollment token on the **Add Private Cloud Controller**page. To learn more, see [Configuring Private Cloud Controllers](https://help.zscaler.com/zpa/configuring-private-cloud-controllers).
 
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
+[Image: Adding an OAuth token to a Private Cloud Controller]
 
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
+Add a Network Connector and enter the OAuth enrollment token on the **Add Network Connector**page. To learn more, see [Configuring Network Connectors](https://help.zscaler.com/zpa/configuring-network-connectors).
 
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
+[Image: Adding an OAuth token to a Network Connector]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-deployment-guide-vmware","lastmod":"2026-10-01T21:06Z","nid":"1484541"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-deployment-guide-vmware","lastmod":"2026-11-02T06:06Z","nid":"1484541"} -->
 ## Private Service Edge Deployment Guide for VMware Platforms
 
 - Source: https://help.zscaler.com/zpa/private-service-edge-deployment-guide-vmware
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Deployment Guides for Supported Platforms > Private Service Edge Deployment Guide for VMware Platforms
-- Last modified: 2026-10-01T21:06Z
+- Last modified: 2026-11-02T06:06Z
 - Summary: How to deploy a Private Service Edge for Private Access (ZPA) on VMware, including platform prerequisites and recommendations as well as post-deployment verification checks.
 
 This deployment guide provides information on prerequisites and how to deploy a Private Service Edge for Private Access (ZPA) on a VMware platform. For general information regarding Private Service Edge deployment, see [About Deploying Private Service Edges](https://help.zscaler.com/zpa/about-deploying-service-edges).
@@ -7884,16 +7459,34 @@ The following specifications are recommended by Zscaler for up to 500 Mbps throu
 
 To learn more, see the [Private Service Edge Deployment Guide](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for your platform.
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 Depending on your deployment use case, each Private Service Edge must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access for remote and office users, each Private Service Edge needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- Physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI Cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
 
 Private Service Edges are reachable over the internet for remote users in a disaster recovery scenario, or when the Private Service Edge is the closest Service Edge.
 
 In the scenario where a Private Service Edge is deployed behind a firewall, the firewall performs destination network address translation (DNAT) for the Private Service Edge's private IP address. In this case, the flow of traffic is from Zscaler Client Connector to the Private Service Edge. The firewall then translates the destination public IP address that Zscaler Client Connector connects to on the private IP address of the Private Service Edge. The firewall advertises a public IP address on the internet. It is necessary to configure the public IP address advertised by the firewall as a [publish IP](https://help.zscaler.com/zpa/about-private-service-edges#AbourSvcEdgePage) of the respective Private Service Edge. In the case of disaster recovery, you must add this IP address as the A record for that Private Service Edge.
 
-Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connectors.
+Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connector.
 
 The following conditions apply to each Private Service Edge that is placed behind a firewall:
 
@@ -7906,7 +7499,7 @@ After a Private Service Edge is enrolled, an outbound TLS tunnel over TCP port 4
 - Policy configuration download
 - Private Service Edge software upgrades (upgrades are completed based on a weekly schedule)
 
-You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [About Deploying Private Service Edges](https://help.zscaler.com/zpa/about-deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
+You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [Deploying Private Service Edges](https://help.zscaler.com/zpa/deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
 
 After deployment, ensure that the Private Service Edge meets your sizing requirements. To learn more, see [Verify Private Service Edge Sizing Specifications](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing). If disk space fills up in the Private Service Edge, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance#diskspace_archive).
 
@@ -7918,7 +7511,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). Each Privat
 
 Zscaler recommends that you check your existing VPN solution's average and peak throughput when determining your sizing requirements. Be sure to only account for user or client VPN traffic and not any site-to-site tunnel traffic.
 
-For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your data center, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
+For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your service location, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
 
 The exact throughput can vary and depends on other network factors such as your internal network setup, latency, and whether you have double encryption, AppProtection, or ZDX enabled. Make sure that you have enough Private Service Edges to support the connection and room for failover (N+1).
 
@@ -7941,36 +7534,31 @@ Private Service Edges can be deployed in different ways (as private cloud VMs, p
 
 The Private Service Edge VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the Private Service Edge and its VMs to ensure that memory growth does not have an impact on the Private Service Edge performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [Private Service Edge Deployment Guides](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for the platform you are using.
 
-Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Private Service Edges](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
+Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
 
 Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting Private Service Edges using firewall policies. Additionally, if you've installed the Private Service Edge as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Service Edge will not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
 By design, certificate verification is not configurable to maintain the integrity of the service, so ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the Private Service Edge. This is necessary for allowing the Private Service Edge to resolve and reach Public Service Edges. Private Service Edge requires your firewall configuration to accept the incoming connections from the users. Also, if you need to allowlist additional Zscaler IP addresses, refer to [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). It might be possible to allowlist based on Zscaler cloud hostnames instead of IP addresses.
 
-Private Service Edges require that the [Zscaler Client Connector](https://help.zscaler.com/z-app) be at least on version 2.1.2.
+Private Service Edges require that [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector) be at least on version 2.1.2.
 
 After you have deployed a software component on a supported platform, you can complete the following networking configurations. Software components refer to App Connectors, Private Service Edges, Private Cloud Controllers, and Network Connectors.
 
+You can configure a Domain Name System (DNS) Resolver, Network Time Protocol (NTP) servers, static routing, and other features from the Zscaler Admin Console. To learn more, see [Editing Network Settings](https://help.zscaler.com/zpa/editing-network-settings).
+
 - Configure DHCP IP Addressing (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Static IP Addressing (all software components)
-- Configure Domain Name System (DNS) Resolver (all software components)
-- Configure Network Time Protocol (NTP) Servers (App Connector, Private Service Edge, or Private Cloud Controller)
 - Configure Additional Interfaces (App Connector or Private Service Edge)
-- Configure an App Connector to Use an Explicit Proxy Server
-- Configure a Private Service Edge to Use an Explicit Proxy Server
 - Configure a Proxy Bypass (App Connector)
-- Configure Static Routing (App Connector or Private Service Edge)
-- Configure TCP Communication Sockets (App Connector)
 - Configure yum to Use an HTTP Proxy Server (App Connector or Private Service Edge)
-- Verify That Keepalive Is Enabled for TCP Sessions (App Connector)
 
 By default, virtual machine-based App Connectors, Private Service Edges, or Private Cloud Controllers are configured to use DHCP networking on their primary interface. If necessary, you can configure a static IP address for the software component.
 
@@ -8073,106 +7661,6 @@ $ ip addr show
 $ nmcli connection show
 ```
 
-To add static routes to the interface control files for an App Connector or Private Service Edge:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the static route for an existing Ethernet connection using the following format: `<profile name>``ipv4.routes``<IP address and gateway>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.routes "192.168.2.241/24 10.10.10.1 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the new route is added.
-
-```
-$ ip route
-```
-
-DNS resolution is critical for the successful operation of the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector. These software components use DNS to discover applications, as well as enumerate each of the IP addresses that an application DNS name resolves to as a separately tracked and load-balanced server. During dynamic application discovery, DNS is used as the initial reachability check from each software component in a software component group. It is possible for software components to function in partitioned environments where a subset of App Connectors can resolve a given DNS name without additional configuration. The software components must also be able to resolve external DNS names, such as those of the Private Access (ZPA) cloud infrastructure.
-
-1. Log in to the software component's console using your admin credentials.
-2. View the current connection profile.
-
-```
-$ nmcli connection show
-```
-
-1. Modify the DNS settings using the following format: `<profile name>``ipv4.dns``<nameserver IP>`. For example:
-
-```
-$ sudo nmcli connection modify "Profile 1" +ipv4.dns 192.168.2.241 autoconnect yes
-```
-
-1. To apply the changes, bring the connection profile down and then back up. For example:
-
-```
-$ sudo nmcli connection down "Profile 1"
-```
-
-```
-$ sudo nmcli connection up "Profile 1"
-```
-
-1. Verify the nameservers record was added.
-
-```
-$ sudo cat /etc/resolv.conf
-```
-
-You cannot configure NTP servers for App Connectors running on the Amazon Web Services (AWS) or Microsoft Azure platforms.
-
-To configure App Connectors, Private Service Edges, or Private Cloud Controllers to use internal NTP servers:
-
-1. Log in to the software component's console using your admin credentials.
-2. Edit the `/etc/chrony.conf` file. Use an editor, such as vi. `$sudo vi /etc/chrony.conf`
-3. Add your internal NTP servers to the list, for example:
-
-```
-server 0.zscaler.pool.ntp.org iburst 
-server 1.zscaler.pool.ntp.org iburst 
-server 2.zscaler.pool.ntp.org iburst 
-server 3.zscaler.pool.ntp.org iburst
-```
-
-1. To apply the changes, restart the chrony daemon using the following command:
-
-```
-$ systemctl restart chronyd
-```
-
-1. To verify the NTP servers, check that NTP is working successfully using the following command:
-
-```
-$ chronyc sources
-```
-
-The proxy setting on the App Connector is used to proxy the traffic between the App Connector and the Private Service Edge. It is not used to proxy the traffic between the App Connector and internal applications.
-
-If your traffic is going through a proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access), you must manually configure the App Connector to work through that proxy. The following procedure allows the App Connector to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the App Connector to work through an explicit proxy:
-
-1. Log in to the App Connector console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the App Connector using the following command:
-
-```
-$ sudo systemctl restart zpa-connector
-```
-
-The App Connector attempts to create a TLS session through the proxy specified previously.
-
 If you want to configure yum to communicate through an HTTP proxy server, refer to the [Red Hat documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum).
 
 If an App Connector is configured to send traffic to a proxy, you can set up a proxy bypass on it for the traffic that needs to be exempted from the proxy (i.e., traffic between the App Connector and the Public or Private Service Edges for Private Access). To use a proxy bypass for an App Connector, a proxy bypass file needs to be added to the App Connector.
@@ -8201,110 +7689,11 @@ myexampledomain.com
 $ sudo systemctl restart zpa-connector
 ```
 
-To temporarily configure TCP communication sockets using the profs interface and the `SO_KEEPALIVE` socket option for an App Connector:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-
-The socket used for TCP communication is set to `SO_KEEPALIVE` and establishes an App Connector-to-server connection. Communication using this socket looks at the system value corresponding to `SO_KEEPALIVE` and performs the action according to the parameters.
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-# echo
-600
-> /proc/sys/net/ipv4/tcp_keepalive_time
-# echo
-60
-> /proc/sys/net/ipv4/tcp_keepalive_intvl
-# echo
-20
-> /proc/sys/net/ipv4/tcp_keepalive_probes
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-Changes to the App Connector's kernel to configure the TCP parameters using the profs interface are temporary and return to default after reboot.
-
-To permanently configure TCP communication sockets using the sysctl interface:
-
-1. Enable **TCP Keepalive** for your segment group in the Zscaler Admin Console. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
-2. Edit your `/etc/sysctl.conf` using the following command:
-
-```
-# vi /etc/sysctl.conf
-```
-
-1. Tune your App Connector's kernel to configure the TCP parameters and choose how the keepalive packets are sent using the following commands:
-
-```
-net.ipv4.tcp_keepalive_time =
-60
-net.ipv4.tcp_keepalive_intvl =
-10
-net.ipv4.tcp_keepalive_probes =
-6
-```
-
-Default values are used if no system parameters are chosen. The values in red represent examples of values that can be configured.
-
-1. To load the settings, enter the following command:
-
-```
-# sysctl -p
-```
-
-The keepalive packets have the following parameters:
-
-| Parameter | Definition | Default Value |
-| --- | --- | --- |
-| `tcp_keepalive_time` | The interval between the last data packet sent (simple ACKs are not considered data) and the first keepalive probe; after the connection is marked to need keepalive, this counter is not used any further. | 7,200 seconds (2 hours) |
-| `tcp_keepalive_intvl` | The interval between subsequent keepalive probes, regardless of what the connection has exchanged in the meantime. | 75 seconds |
-| `tcp_keepalive_probes` | The number of unacknowledged probes to send before considering the connection dead and notifying the application layer. The `tcp_keepalive_probes` value is a pure number. | 9 |
-
-For example:
-
-- If the `tcp_keepalive_time value` is one hour, the keepalive routines wait for one hour before sending the first keepalive probe, and then resend it at a 75-second interval according to the `tcp_keepalive_intvl` value.
-- If the `tcp_keepalive_intvl` value is 60 seconds, the keepalive probes are sent every 60 seconds after the initial `tcp_keepalive_time` value.
-- If the `tcp_keepalive_probes` value is 7, and no ACK response is received after 7 consecutive times, then the connection is marked as broken.
-
-If there is no data communication within the `tcp_keepalive_time` value, it sends out a keepalive probe to the app server:
-
-- If ACK is returned, another keepalive probe is sent after 2 hours (`tcp_keepalive_time`) if no data communication happens in between.
-- If RST is returned, then the socket closes.
-- If there is no reply, it resends the keepalive every 75 seconds (`tcp_keepalive_intvl`) for a reply, and it retries 9 times (`tcp_keepalive_probes`). If there is no reply after 9 probes, the socket closes.
-
-To learn more about configuring a kernel, refer to the [Linux documentation](https://tldp.org/HOWTO/html_single/TCP-Keepalive-HOWTO/#configuringkernel).
-
-To see which TCP sessions have `keepalive` enabled and what their current timer is, run the `ss` command on the App Connector with the `-t` (tcp only) and `-o` (show timers) options:
-
-```
-# ss -to
-State  Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
-ESTAB  0       0       10.18.4.210:42452   10.251.33.110:https  timer:(keepalive,29sec,0)
-```
-
-For sessions that have `keepalive` enabled, timer information (`timer:(<timer_name>,<expire_time>,<retrans>)`) indicates when `keepalive` will be sent. To learn more, refer to the [Linux documentation](https://www.man7.org/linux/man-pages/man8/ss.8.html).
-
-If your traffic is going through a proxy, you must manually configure the Private Service Edge to work through that proxy. The following procedure allows the Private Service Edge to communicate with the broker by using CONNECT requests through a standard HTTP proxy server.
-
-To configure the Private Service Edge to work through an explicit proxy:
-
-1. Log in to the Private Service Edge console using your admin credentials.
-2. Create a file named `/opt/zscaler/var/service-edge/proxy`. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/service-edge/proxy`
-3. Enter the proxy information using the following format: `<Proxy Hostname or IP Address>``:``<Proxy Port>` (e.g., `192.0.2.0:0`).
-4. To apply the changes, restart the Private Service Edge using the following command:
-
-```
-$ sudo systemctl restart zpa-service-edge
-```
-
-The Private Service Edge attempts to create a TLS session through the proxy specified previously.
-
 This article provides migration instructions to replace CentOS 7 instances with Red Hat Enterprise Linux 9.x (RHEL 9.x). The enrollment and provisioning of new Private Service Edges for Private Access (ZPA) can be automated in a few steps using Terraform (IaC) or Container Orchestration to further simplify deployment.
 
 To learn more about support for CentOS 7.x, see [End-of-Support for CentOS 7.x, RHEL 7.x, and Oracle Linux 7.x](https://help.zscaler.com/eos-eol/end-support-centos-7.x-rhel-7.x-and-oracle-linux-7.x).
 
-Note the following requirements for successfully migrating from CentOS 7 to RHEL 9.x:
+Review the following requirements for successfully migrating from CentOS 7 to RHEL 9.x:
 
 - Use a fresh install for all deployments.
 - The EL9 repository must be used with RHEL 9 base OS. Older platform binaries (EL7/EL8) are not supported.
@@ -8312,18 +7701,17 @@ Note the following requirements for successfully migrating from CentOS 7 to RHEL
 - Yum upgrades from EL7/EL8 to RHEL9 are not supported.
 - Requires ESXi version 7.0 Update 2 or newer, including ESXi 8.x. To learn more about ESXi support, see [End-of-Support for VMware vSphere Hypervisor (ESXi) Version 5.5](https://help.zscaler.com/eos-eol/end-support-vmware-vsphere-hypervisor-esxi-version-5.5).
 
-Use the following steps to migrate from CentOS 7 to RHEL 9.x:
+To migrate from CentOS 7 to RHEL 9.x:
 
-1. Use a current [provisioning key](https://help.zscaler.com/zpa/about-zpa-service-edge-provisioning-keys) or create a new [Private Service Edge group](https://help.zscaler.com/zpa/about-zpa-private-service-edge-groups) with a provisioning key for each location.
+1. Use a current [provisioning key](https://help.zscaler.com/zpa/about-service-edge-provisioning-keys) or create a new [Private Service Edge group](https://help.zscaler.com/zpa/about-zpa-private-service-edge-groups) with a provisioning key for each location.
 2. Verify that the [version profile](https://help.zscaler.com/zpa/configuring-version-profile) is set to **Default**, **Previous Default**, or **New Release**. See image.
-
-1. Follow the [step-by-step guide](https://help.zscaler.com/zpa/service-edge-deployment-guide-vmware) to deploy new VMs using the RHEL 9.x images and newly created provisioning keys. Ensure the yum repository is pointing to the new RHEL 9 link: `https://yum.zpagov.net/yum/el9`
+3. Follow the [step-by-step guide](https://help.zscaler.com/zpa/service-edge-deployment-guide-vmware) to deploy new VMs using the RHEL 9.x images and newly created provisioning keys. Ensure the yum repository is pointing to the new RHEL 9 link: `https://yum.zpagov.net/yum/el9`
 
 Only RHEL 9.x repositories and RPMs are supported on RHEL 9.x.
 
-1. Add trusted networks and enable **Publicly Accessible** (if applicable) on the new Private Service Edge groups. [Image: Edit Private Service Edges group]
+1. Add trusted networks and enable **Accessible Outside of Trusted Networks** (if applicable) on the new Private Service Edge groups. [Image: Edit Private Service Edges group]
 2. (Optional) [Disable the Private Service Edge groups](https://help.zscaler.com/zpa/editing-service-edge-groups) 15 minutes prior to the regional off-hours maintenance window to allow connections to gradually drain down.
-3. During regional off hours, remove trusted networks and disable public access (if applicable) on CentOS 7 Private Service Edge groups. [Image: Edit Private Service Edges group]
+3. During regional off hours, remove trusted networks and disable **Accessible Outside of Trusted Networks** (if applicable) on CentOS 7 Private Service Edge groups.
 
 [Image: Set version profile]
 
@@ -8600,7 +7988,7 @@ $ sudo systemctl start zpa-service-edge
 1. In the software component's virtual serial console, a login prompt appears followed by an OAuth Token value, similar to the following example: `$ OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T To sign in, use a web browser to open the admin UI and enter the code JDPBF-P6W5V to authenticate. OAuth Token: JDR8G-P6W5T`[Image: Example Oauth Enrollment Token]
 2. Copy the OAuth token that appears. Tokens are valid for 2 hours.
 3. In the Zscaler Admin Console, add the enrollment token for your software component:
-  - App Connector
+  - App Connector and App Scanner
   - Private Service Edge
   - Private Cloud Controller
   - Network Connector
@@ -8622,13 +8010,13 @@ Add a Network Connector and enter the OAuth enrollment token on the **Add Networ
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-software-by-platform","lastmod":"2026-09-24T14:56Z","nid":"1485961"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/private-service-edge-software-by-platform","lastmod":"2026-12-09T15:15Z","nid":"1485961"} -->
 ## Private Service Edge Software by Platform
 
 - Source: https://help.zscaler.com/zpa/private-service-edge-software-by-platform
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Deployment Guides for Supported Platforms > Private Service Edge Software by Platform
-- Last modified: 2026-09-24T14:56Z
+- Last modified: 2026-12-09T15:15Z
 - Summary: The current Private Service Edge for Private Access (ZPA) platform downloads links.
 
 Private Service Edges for Private Access (ZPA) are supported on [many different platforms](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms). Each supported platform has a Private Service Edge image you can use to deploy Private Service Edges on that platform. To learn more, see [Private Service Edge Deployment Guides for Supported Platforms](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for detailed deployment instructions.
@@ -8637,17 +8025,527 @@ The following platforms support Private Service Edge software packages. Where ap
 
 | Platform | Software |
 | --- | --- |
-| Colocation / Data Centers |  |
+| Colocation / Service Locations |  |
 | [Nutanix AHV](https://help.zscaler.com/zpa/private-service-edge-deployment-guide-nutanix-ahv) | [STIG OVA](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-service-edge-el9-2026.07.ova) [STIG OVA checksum](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-service-edge-el9-2026.07.ova.sha256sum) |
 | [VMware](https://help.zscaler.com/zpa/private-service-edge-deployment-guide-vmware) | [STIG OVA](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-service-edge-el9-2026.07.ova) [STIG OVA checksum](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-service-edge-el9-2026.07.ova.sha256sum) |
 | Clouds |  |
 | [Amazon Web Services (AWS)](https://help.zscaler.com/zpa/private-service-edge-deployment-guide-amazon-web-services) | [Zscaler Private Access - AWS Marketplace (STIG Image)](https://aws.amazon.com/marketplace/pp/prodview-xbb5wcod5h5rk?sr=0-1&ref_=beagle&applicationId=AWSMPContessa) |
 | [Google Cloud Platform (GCP)](https://help.zscaler.com/zpa/private-service-edge-deployment-guide-google-cloud-platform) | [Zscaler Private Access- GCP Marketplace (STIG Image)](https://console.cloud.google.com/marketplace/product/zpa-gcp-marketplace/zscaler-private-access-service-edge) |
 | [Microsoft Azure](https://help.zscaler.com/zpa/private-service-edge-deployment-guide-microsoft-azure) | [Zscaler Private Access - Azure Marketplace (STIG Image)](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/zscaler.zscaler-private-access-service-edge?tab=Overview%20) |
+| [Microsoft Azure Local](https://help.zscaler.com/zpa/private-service-edge-deployment-guide-microsoft-azure-local) | The following RHEL 9 Private Service Edge images are available for Microsoft Azure Local: [VHDX](https://dist.private.zscaler.com/vms/Azure/2026.09/zpa-service-edge-el9-2026.09.vhdx); [VHDX checksum](https://dist.private.zscaler.com/vms/Azure/2026.09/zpa-service-edge-el9-2026.09.vhdx.sha256sum) |
+| [Microsoft Hyper-V](https://help.zscaler.com/zpa/private-service-edge-deployment-guide-microsoft-hyper-v) | The following RHEL 9 Private Service Edge images are available for Microsoft Hyper-V: [VHDX](https://dist.private.zscaler.com/vms/Azure/2026.08/zpa-service-edge-el9-2026.08.vhdx); [VHDX checksum](https://dist.private.zscaler.com/vms/Azure/2026.08/zpa-service-edge-el9-2026.08.vhdx.sha256sum) |
 | Containers |  |
 | [Docker](https://help.zscaler.com/zpa/private-service-edge-deployment-guide-docker) | [Docker Hub](https://hub.docker.com/r/zscaler/zpa-service-edge/tags?page=1&ordering=last_updated) |
 | Linux Operating Systems |  |
-| [Red Hat Enterprise Linux](https://help.zscaler.com/zpa/private-service-edge-deployment-guide-linux) | The following RPM packages are supported on RHEL Private Service Edge deployments: RHEL 8-based: [RPM package](https://yum.private.zscaler.com/yum/el8/zpa-service-edge-26.57.3-1.el8.x86_64.rpm); [GPG public key](https://yum.private.zscaler.com/yum/el8/gpg)RHEL 9-based: [RPM package](https://yum.private.zscaler.com/yum/el9/zpa-service-edge-26.57.3-1.el9.x86_64.rpm); [GPG public key](https://yum.private.zscaler.com/yum/el9/gpg)You must have the RHEL operating system deployed and running. |
+| [Red Hat Enterprise Linux](https://help.zscaler.com/zpa/private-service-edge-deployment-guide-linux) | The following RPM packages are supported on RHEL Private Service Edge deployments: RHEL 8-based: [RPM package](https://yum.private.zscaler.com/yum/el8/zpa-service-edge-26.59.1-1.el8.x86_64.rpm); [GPG public key](https://yum.private.zscaler.com/yum/el8/gpg)RHEL 9-based: [RPM package](https://yum.private.zscaler.com/yum/el9/zpa-service-edge-26.59.1-1.el9.x86_64.rpm); [GPG public key](https://yum.private.zscaler.com/yum/el9/gpg)You must have the RHEL operating system deployed and running. |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/privileged-remote-access-credential-agent-deployment-guide","lastmod":"2026-12-16T11:46Z","nid":"1543057"} -->
+## Privileged Remote Access Credential Agent Deployment Guide
+
+- Source: https://help.zscaler.com/zpa/privileged-remote-access-credential-agent-deployment-guide
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Credentials > Privileged Remote Access Credential Agent Deployment Guide
+- Last modified: 2026-12-16T11:46Z
+- Summary: How to install the Privileged Remote Access (PRA) credential agent.
+
+Privileged Remote Access (PRA) Credential Management uses a credential agent to establish connectivity with Active Directory (AD) or Microsoft Entra. For credential management operations, a dedicated App Connector is required. The Zscaler cloud communicates with the App Connector using mutual TLS (mTLS). The App Connector then establishes a separate, dedicated mTLS connection to the credential agent to interface with Active Directory or Microsoft Entra. Private Access (ZPA) can communicate with the credential agent over HTTPS.
+
+Create and name all certificates in accordance with corporate standard operating procedures, referencing the provided examples. Export the Active Directory (AD) Root CA certificate in PEM or DER format, and install it into the credential agent operating system's trust store.
+
+- Step 1: Make Sure You Have Met the Prerequisites
+- Step 2: Deploy the PRA Credential Agent on Red Hat Enterprise Linux 9
+- Step 3: Rotate Passwords and Onboard Accounts
+
+Before you begin any procedures within this guide, make sure that you have the following:
+
+- Active Directory (LDAPS) prerequisites
+- App Connector prerequisites
+
+- Active Directory Domain Service (AD DS) must support LDAPS (TCP/636).
+- The AD server certificate must be valid.
+- The AD service account for the credential agent to reset the password in Active Directory. The service account name must follow a purpose-based naming standard like `svc-credagent-bind`. The service account must have the following settings applied:
+  - Account enable: Yes
+  - Password: Long, random, non-human password
+  - Password expiration: Disabled or externally managed
+  - User can change password: Disabled
+  - Account is sensitive and cannot be delegated: Enabled
+  - Privileged group membership: Prohibited
+  - Group-based delegation must be created and assigned. Permissions must be assigned to security groups, not directly to service accounts. You must have a service account as a member of the group. Group-based delegation must have the following settings applied:
+    - Delegation Permission: Reset Password (Extended rights)
+    - Delegation Scope:
+      - Applied on: OU=<Business Unit OU>
+      - Applies to: Descendant User objects
+    - Explicitly prohibited permissions:
+      - Full Control
+      - GenericAll
+      - Write All Properties
+      - Domain-wide delegation
+
+Before deploying an App Connector on any supported platform, Zscaler highly recommends reading the following information and making the necessary changes to your organization's environment, where applicable.
+
+- App Connector Specifications and Sizing Requirements
+- App Connector Platform Prerequisites
+- App Connector Security Guidance and Firewall Requirements
+
+After you have met all the prerequisites, you can deploy the App Connector on a supported platform.
+
+The following specifications are recommended by Zscaler for each App Connector:
+
+- Memory: 4 GB RAM
+
+For Digital Experience (ZDX) deployments, Zscaler recommends App Connectors to have 8 GB of RAM. If the ZDX probes exceed a count of 2,000 at an interval of 5 minutes, further scaling should be considered. If alerts are observed that exceed a configured bandwidth of 250 Mbps on each App Connector, further scaling of 32 GB of RAM should be considered.
+
+- CPU:
+  - 2 CPU cores (Xeon E5 class) for physical machines without hyperthreading
+  - 4 CPU cores (Xeon E5 class) for virtual machines (VMs) with hyperthreading
+    - Both Amazon Web Services (AWS) and Google Cloud Platform (GCP) require a minimum of 4 CPU cores due to hyperthreading.
+      - To deploy an App Connector on AWS, Zscaler recommends using t3.xlarge (for non-production or low traffic App Connectors) or m5a.xlarge (for production or high traffic App Connectors).
+      - To deploy an App Connector on GCP, Zscaler recommends using a Linux RPM on n2-standard-4 or n2-highcpu-4.
+    - Azure VMs older than V3 require 2 CPU cores, while VMs V3 and later require 4 CPU cores due to hyperthreading.
+      - To deploy an App Connector on Azure, Zscaler recommends using Standard_D4s_v4 or Standard_D4s_v5 or later.
+
+To enable AppProtection using the default AppProtection profile provided by Zscaler, we recommend that your App Connectors have at least 8 CPU cores and 8 GB of memory. Ensure that your App Connectors are less than 40% for peak memory utilization and peak CPU utilization. If your CPU or memory utilization is above the suggested maximum, you need to add App Connectors to reach the maximum peak of 40% CPU and memory without AppProtection enabled. This rule also applies if you are using a smaller VM (4 CPUs, 4 GB). Your App Connector throughput might be 100 to 200 Mbps depending on App Connector sizing when using AppProtection. Monitor your App Connectors by going to the [App Connector dashboard](https://help.zscaler.com/zpa/viewing-app-connectors-dashboard).
+
+The AppProtection recommendations are based on a mix of web traffic, 85% GET requests, and 15% POST and payload and response sizes of 32 KB. Smaller payload and response sizes might require less App Connector resources and result in higher throughput.
+
+For ZDX deployments, Zscaler recommends App Connectors to have 4 CPU cores.
+
+Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php) benchmark to verify the CPU Mark score, Zscaler recommends using a minimum CPU benchmark score of 2640 when choosing a CPU processor. The Intel Advanced Encryption Standard New Instructions (AES-NI) instruction set must also be enabled on the CPU processor.
+
+To learn more, see the [App Connector Deployment Guide](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for your platform.
+
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
+- Network Card: 1 NIC (minimum)
+
+For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
+
+- Memory: 8 GB RAM
+- CPU: total CPU GHz (the number of cores (2 or 4 cores) multiplied by the GHz per core)
+
+To learn more, refer to the [VMware documentation](https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.resmgmt.doc/GUID-8B88D3D8-E9D9-4C05-A065-B3DE1FFFB401.html).
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- A physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
+
+Using these specifications, each App Connector supports up to 500 Mbps of throughput. To learn more, see [Understanding App Connector Throughput](https://help.zscaler.com/zpa/connector-deployment-prerequisites#ConnectorThroughput) in this article. Based on Zscaler's recommendations, determine the App Connector sizing requirements for your deployment. If disk space fills up in the App Connector, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring App Connector Performance](https://help.zscaler.com/zpa/monitoring-connector-performance#diskspace_archive).
+
+500 Mbps of throughput is an aggregate of multiple streams of traffic.
+
+After an App Connector is enrolled, an outbound TLS tunnel over port 443 is established to the Private Access (ZPA) cloud infrastructure. This communication channel provides various functionality and utilizes minimal bandwidth, which includes the following traffic:
+
+- Periodic keepalives to Public Service Edges or Private Service Edges for Private Access
+- Application learning
+- Application health reporting
+- App Connector software upgrades (upgrades are completed based on a weekly schedule)
+
+You can deploy additional App Connectors at any time, using the same provisioning key to add them to the [existing App Connector Group](https://help.zscaler.com/zpa/about-connectorgroups), while ensuring network and internet connectivity. App Connectors are designed to scale elastically. You can deploy additional App Connectors in the same App Connector group to increase the total throughput as required by your deployment. Zscaler recommends you have a minimum of two healthy App Connectors to always ensure an available path. To learn more, see [About Deploying App Connectors](https://help.zscaler.com/zpa/about-deploying-connectors) and [Supported Platforms for App Connectors](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms).
+
+After deployment, ensure that the App Connector meets your [sizing requirements](https://help.zscaler.com/zpa/managing-software-components#VerifySizing).
+
+## Understanding App Connector Throughput
+
+Throughput numbers are aggregate (i.e., total inbound and outbound). The following best practices apply regarding App Connector throughput sizing:
+
+- Check your existing VPN solution's average and peak throughput. Be sure to only account for user/client VPN traffic and not any site-to-site tunnel traffic.
+- App Connectors communicate over the provided (default) gateway, which is most likely your ISP WAN broadband connection.
+- Using double encryption affects throughput. However, the effect varies based on the number of applications that are enabled for double encryption.
+
+If you have a 1 Gbps connection (aggregate) in your service location, you can use the throughput guidelines in the following table to make sure that you have enough App Connectors to support the connection and room for failover (N+1). For example, with a 1 Gbps connection, you would need to deploy 2 to 3 App Connectors if your applications are not using double encryption, but 4 to 6 App Connectors if they are. To learn more, see [Understanding Double Encryption](https://help.zscaler.com/zpa/understanding-double-encryption).
+
+The following throughput guidelines apply based upon the recommended App Connector specifications:
+
+| % of Applications with Double Encryption | Per App Connector Throughput |
+| --- | --- |
+| 0% | 500 Mbps |
+| 25% | 437.5 Mbps |
+| 50% | 375 Mbps |
+| 75% | 312.5 Mbps |
+| 100% | 250 Mbps |
+
+It is possible to increase App Connector throughput up to 1 Gbps per App Connector by running the App Connector on hardware with more memory and CPUs along with increased network link speed. If you have a 10 Gbps connection (aggregate) in your service location, and you want to increase the App Connector throughput up to 1 Gbps per App Connector, you can increase the underlying VM spec as follows:
+
+- 8 vCPU cores for virtual machines or 4 CPU cores for physical machines
+- 8 GB RAM
+
+The exact throughput can vary and depends on other network factors such as your internal network setup, latency, and whether you have double encryption, App Protection, or ZDX enabled. Make sure that you have enough App Connectors to support the connection and room for failover (N+1).
+
+Zscaler recommends that you have more App Connectors with lower specifications rather than fewer App Connectors with higher specifications to horizontally scale your deployment. For example, if you have fewer App Connectors with higher specifications and one fails, you could adversely affect more user application traffic or sessions than a smaller App Connector that fails.
+
+Before you begin any procedures within the [App Connector Deployment Guide](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for your platform, make sure that you have the following:
+
+- Intel x86_64/AMD64-based architecture
+- systemd
+- Root or sudo access to the system to configure a new package repository and install packages
+- DNS resolution and network access
+- For OAuth 2.0 enrollment, Manager software and App Connector version 25.46.3 or later
+- An OAuth 2.0 enrollment token obtained from a hyperscaler marketplace, virtual image, or RPM installer provided by Zscaler, or an App Connector [provisioning key](https://help.zscaler.com/zpa/about-connectorprovisioning) obtained from the Zscaler Admin Console The OAuth server only supports IPv4-based communication. If an App Connector only has an IPv6 address, it cannot access the OAuth server.
+- A static MAC address
+
+The following table shows the recommended minimum disk space for directories:
+
+| Directory | Recommended Minimum Disk Space |
+| --- | --- |
+| `/` | 10 GB |
+| `/tmp` | 10 GB |
+| `/home` | 10 GB |
+| `/var` | 5 GB |
+| `/var/tmp` | 5 GB |
+| `var/log` | 10 GB |
+| `var/log/audit` | 10 GB |
+| `/var/log partition` | 10 GB Disk Space Exceeded Limit notifications only consider the partition where the App Connector's binary file (image.bin) is located. |
+
+App Connectors can be deployed in different ways (as private cloud VMs, public cloud VMs, or OS packages), so the security features for each deployment type are slightly different.
+
+Zscaler recommends treating access to App Connectors as privileged, so only authorized personnel can access an App Connector's console. By limiting access, there is the added benefit of shielding inter-process communication within the App Connector from attack.
+
+## Operating System Security
+
+The App Connector VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the App Connector VMs to ensure that memory growth does not have an impact on App Connector performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [App Connector Deployment Guide](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) for the platform you're using.
+
+Private Access provides Security Technical Implementation Guide (STIG) VM images for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [App Connector Software by Platform](https://help.zscaler.com/zpa/zpa-app-connector-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are configured with minimal listening services to reduce the remotely exploitable attack surface. Because these are essentially unmodified operating systems (currently based on RHEL 9.x), you can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
+
+Because vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting App Connectors using firewall policies. Additionally, if you've installed the App Connector as a package, Zscaler recommends that you take similar precautions.
+
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy an App Connector in such an environment as long as the App Connector is able to reach all Zscaler service locations containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+
+## Firewall Requirements and Interoperability Guidelines
+
+All Zscaler service locations containing Public Service Edges for Private Access must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+
+Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. App Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
+
+By design, certificate verification is not configurable to maintain the integrity of the service. Ensure that `*.prod.zpath.net` is in your SSL bypass list for traffic originating from the App Connector. This is necessary for allowing the App Connector to resolve and reach Public Service Edges or Private Service Edges. If you are using OAuth 2.0, ensure that the OAuth server FQDN`zpa-oauth.private.zscaler.com` is in the allowlist, and user devices are allowed to make an outbound connection to the `zpa-oauth.private.zscaler.com` server. If you need to allowlist additional Zscaler IP addresses, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+
+For Private Access integration with ZDX, App Connector firewall requirements must align with the respective ZDX configuration. You must configure the firewall to allow egress traffic on the TCP, UDP, and ICMP protocols. App Connectors must be able to egress traffic to port 443 for Zscaler Service Edge connections and the ports of all configured applications (i.e., ports that are configured in all application segments that are registered on the App Connector).
+
+To deploy the PRA credential agent:
+
+1. Create a root Certificate Authority (CA) certificate that follows your corporate certificate creation SOP. A single private root CA is the shared trust anchor for App Connector and the credential agent. `Root CA (customer-managed) ├─ ZPA Enrollment CA (cm-appc-enrol – ZPA-owned key)(Created in Zscaler Admin Console) └─ Credential Agent leaf certificate (File you will be creating)`Private Access (ZPA) enrollment certificate signing requests (CSRs) are not usable as signing CAs by customers because the private key is not accessible.
+  1. Create a root CA private key on a secure admin system such as a domain controller, CA server, or an App Connector by entering the following command: `openssl genrsa -out rootCA.key 4096`
+  2. Create a root CA certificate by entering the following command: `openssl req -x509 -new -nodes -key rootCA.key -sha256 -days 3650 \ -subj "/C=GB/O=Example/OU=ZPA-PKI/CN=Example ZPA Root CA" \ -out rootCA.crt`Outputs:
+    - rootCA.key (secure, never upload)
+    - rootCA.crt (distributed trust anchor)
+2. Create an App Connector enrollment CSR:
+  1. Log in to Zscaler Admin Console.
+  2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **Private Infrastructure** > **Enrollment Certificates**. The **Enrollment Certificates** page appears. See image.
+  3. On the **Enrollment Certificates**page,click **Create CSR**. The **Create CSR**drawer opens.
+  4. In the **Create CSR**drawer:
+    - **Name**: Enter a name and description that follows your naming convention (e.g., `cm-appc-enrol`).
+    - **Description**: (Optional) Enter a description (e.g., `credential agent`).
+  5. Click **Create**.
+  6. Locate the certificate you created, and click the **Download** icon. See image.
+  7. Sign the enrollment CSR as a CA certificate:
+    1. Open a text editor like Notepad.
+    2. Copy and paste the following into the text editor: `basicConstraints = critical,CA:TRUE,pathlen:0 keyUsage = critical, keyCertSign, cRLSign subjectKeyIdentifier = hash authorityKeyIdentifier = keyid,issuer`
+    3. Save the file using the following name: `enrollment_ca_ext.cnf` See image.
+  8. Sign the CSR by entering the following command: If you are signing the CSR using the App Connector, move the `cm-appc-enrol.csr` and `enrollment_ca_ext.cnf` files to the admin `/home` directory on the App Connector server before you run the command. `openssl x509 -req -in cm-appc-enrol.csr \ -CA rootCA.crt -CAkey rootCA.key -CAcreateserial \ -out cm-appc-enrol.crt -days 1825 -sha256 \ -extfile enrollment_ca_ext.cnf`The following certificates are created: `rootCA.crt` and `cm-appc-enrol.crt`
+  9. Upload the newly created certificates:
+    1. Rename `cm-appc-enrol.csr` and `enrollment_ca_ext.cnf` to add a `.txt` extension to the end of the certificate name:
+      - `rootCA.crt.txt`
+      - `cm-appc-enrol.crt.txt`
+    2. Copy the contents from `rootCA.crt.txt` into `cm-appc-enrol.crt.txt`. See image.
+    3. Rename both certificate files to remove the `.txt` extension.
+    4. In the Zscaler Admin Console, go to **Private Access** > **Private Infrastructure** > **Enrollment Certificates**.
+    5. Locate the `cm-appc-enrol` certificate, and click the **Upload** icon. The **Upload Signed Certificate** drawer opens.
+    6. In the **Upload Signed Certificate** drawer: See image.
+      1. **Name**: Add `-root` to the certificate name.
+      2. **Certificate**: Drag and drop the `cm-appc-enrol.crt` file from your system to upload it.
+    7. Click **Upload**. The certificate is added to the table. See image.
+3. Deploy and configure App Connector:
+  1. Select the [platform](https://help.zscaler.com/zpa/app-connector-management/app-connector-deployment-guides-supported-platforms) you want to use for the App Connector deployment.
+  2. Deploy the App Connector on Red Hat Enterprise Linux 9 (RHEL9). Do not enroll the App Connector at this time.
+  3. In the Zscaler Admin Console, go to **Private Access** > **Private Infrastructure** > **App Connector Groups**. The **App Connector Groups** page appears.
+  4. Click **Add**. The **Add**page appears.
+  5. On the **Add**page, complete the fields as described in [Configuring App Connector Groups](https://help.zscaler.com/zpa/configuring-app-connector-groups). Make sure you select `cm-appc-enrol` from the **Enrollment Certificate** drop-down menu. See image.
+  6. Click **Save**.
+  7. Go to **Private Access** > **Private Infrastructure** > **App Connector Keys**. The **App Connector Provisioning Keys** page appears.
+  8. Click **Add**. The **App Connector Provisioning Key**drawer opens.
+  9. In the **App Connector Provisioning Keys**drawer, complete the fields as described in [Configuring App Connector Provisioning Keys](https://help.zscaler.com/zpa/configuring-app-connector-provisioning-keys). Make sure you set the following options:
+    - **App Connector Group**: Select the App Connector group you previously created from the drop-down menu.
+    - **Signing Certificate**: Select the `cm-appc-enrol` certificate from the drop-down menu.
+  10. Click **Save**.
+  11. Copy the provisioning key to use for enrolling the App Connector.
+  12. Log in locally to the deployed App Connector or from a secure machine that has PuTTY installed, use `ssh` to connect to the App Connector server. If you are using PuTTY, make sure SSH is installed and enabled in the App Connector.
+  13. Perform the following commands to enroll your App Connector:
+    1. Stop running the `zpa-connector` service. If the provisioning key is not detected when the App Connector first starts, the App Connector is in a sleep cycle and looks for the key again every 24 hours. `$ sudo systemctl stop zpa-connector`
+    2. Create a provisioning key file with 644 permissions at `/opt/zscaler/var/provision_key`. For example: `$ sudo touch /opt/zscaler/var/provision_key $ sudo chmod 644 /opt/zscaler/var/provision_key`
+    3. Copy the provisioning key from the Zscaler Admin Console, paste it into the file, and save it. Use an editor, such as vi. `$ sudo vi /opt/zscaler/var/provision_key`If you are using vi, make sure it is in insert mode before you paste the key into the file.
+    4. If you are unfamiliar with the vi editor, you can also use the following `echo` and `tee` commands to paste in the provisioning key: `$ echo "<App Connector Provisioning Key>" | sudo tee /opt/zscaler/var/provision_key`Make sure that the key is within double quotes (").
+    5. Start the zpa-connector service. `$ sudo systemctl start zpa-connector`
+    6. Verify the service status: `sudo systemctl status zpa-connector`
+  14. In the Zscaler Admin Console, go to **Private Access** > **Private Infrastructure** > **App Connectors**.
+  15. Verify that the App Connector appears in the table and shows the following statuses:
+    - **Connection Health**: Connected
+    - **Status**: Enabled
+4. Create a credential agent certificate (leaf).
+  1. Create a credential agent key on a secure admin system such as a domain controller, CA server, or an App Connector by entering the following command: `openssl genrsa -out cm-credagent.key 2048`
+  2. Create the credential agent CSR with a Subject Alternative Name (SAR):
+    1. Open a text editor.
+    2. Review the following table to ensure you enter the correct information in the next step.
+      | Name | Field | Description |
+      | --- | --- | --- |
+      | Country | `C` | Your organization's two-letter country code (e.g., `US`). |
+      | State | `ST` | The state or province where the server is located (e.g., `Virginia`). |
+      | Locality | `L` | The city where the server is located (e.g., `Alexandria`). |
+      | Organization | `O` | Your legal company name that is registered with your CA. |
+      | Org Unit | `OU` | This identifies the specific service role (e.g., `ZscalerCredentialAgent`). Using this specific `OU` helps your internal PKI team (or Zscaler) categorize the certificate and apply the correct policies. |
+      | Common Name | `CN` | This is the primary identity of the credential agent host. It must match the FQDN of the App Connector server where the agent is installed. |
+      | Email | `E` | The technical contact responsible for the certificate (e.g., `infosec@yourcompany.com`). |
+      | DNS | DNS.1 | The FQDN of the Linux server where the credential agent is hosted. Even though the credential agent is co-located with the App Connector on the same Linux server, the certificate is used to secure communication and verify the identity of the agent. This should be the same value as the `CN` field. |
+    3. Copy and paste the following into the text editor: `[ req ] default_bits = 2048 prompt = no default_md = sha256 distinguished_name = dn req_extensions = req_ext [ dn ] C = Enter Value ST = Enter Value L = Enter Value O = Enter Value OU = Enter Value CN = FQDN E = Enter Value [ req_ext ] subjectAltName = @alt_names [ alt_names ] DNS.1 = FQDN`
+    4. Save the file using the following name: `credagent_csr.cnf`. Make sure you remove the `.txt` extension after saving the file.
+  3. Generate the CSR by entering the following commands: `openssl req -new -key cm-credagent.key \ -out cm-credagent.csr \ -config credagent_csr.cnf`
+  4. Sign the CSR using the `root` credential agent certificate:
+    1. Open a text editor.
+    2. Copy the following information into the editor: `basicConstraints = critical,CA:FALSE keyUsage = critical, digitalSignature, keyEncipherment extendedKeyUsage = serverAuth subjectKeyIdentifier = hash authorityKeyIdentifier = keyid,issuer`
+    3. Save the file using the following name: `credagent_leaf_ext.cnf`.
+    4. Sign the file by entering the following command: `openssl x509 -req -in cm-credagent.csr \ -CA rootCA.crt -CAkey rootCA.key -CAcreateserial \ -out cm-credagent.crt -days 825 -sha256 \ -extfile credagent_leaf_ext.cnf`
+    5. Build the full chain (recommended) by entering the following command: `cat cm-credagent.crt rootCA.crt > credagent-fullchain.crt`
+5. Install and configure the credential agent:
+  1. Log in locally to the deployed App Connector or from a secure machine that has PuTTY installed, use `ssh` to connect to the App Connector server.
+  2. Enter the following command to download the credential agent onto the App Connector from the Zscaler cloud repository: `yum update -y yum install zpa-credential-agent -y`See image.
+  3. To verify that the installation was successful, enter the following command in the App Connector. `rpm -qa | grep zpa-credential-agent`A package with the current credential agent version should appear, as shown in the following example: [Image: Verifying the credential agent package]
+6. Create a folder to store the credential agent certification for the credential agent application to read:
+  1. After installing the credential agent application, create an `app` folder under `/opt/zscaler/`.
+  2. In the virtual serial console, navigate to the newly created folder: `/opt/zscaler/app`.
+  3. Create a folder hierarchy `/app/config/certs` using the following commands: `sudo mkdir config cd config/ sudo mkdir certs cd certs`
+  4. Copy the `rootCA.crt` for the credential agent certificate, credential agent certificate, and credential agent key into the `certs` folder using the following commands: `cp rootCA.crt /opt/zscaler/app/config/certs/ cp cm-credagent.crt /opt/zscaler/app/config/certs/ cp cm-credagent.key /opt/zscaler/app/config/certs/ chmod 644 /opt/zscaler/app/config/certs/*.crt chmod 600 /opt/zscaler/app/config/certs/*.key`
+  5. To verify that the certificates were copied, enter the following command on the App Connector console: `ls -l /opt/zscaler/app/config/certs`A message similar to the following should appear: [Image: Verifying the copied certificates]
+7. Install the AD LDAP certificate:
+  1. Install the AD LDAP certificate issuing CA into the App Connector's system trust using the command: `sudo cp rootADCA.crt /etc/pki/ca-trust/source/anchors/ sudo update-ca-trust`Make sure the name of the certificate is `rootADCA.crt`.
+  2. To verify that the certificate was installed on the App Connector's system trust, enter the following command on the App Connector console: `trust list`A list of all the certificates appears. Make sure the **AD LDAP CA** certificate is listed.
+8. Configure the credential agent:
+  1. Create a JSON file named `agent_cfg.json`, and copy the following values into the file: `{ "server_cert_file_name": "config/certs/cm-credagent.crt", "server_private_key_file_name": "config/certs/cm-credagent.key", "client_ca_cert_file_name": "config/certs/rootCA.crt", "api_srvr_port": 9443, "api_srvr_host": "credagentclient.YourDomainName.com", "password_digits": "0123456789", "password_symbols": "!$%^&*()_+{}:@[];" }`
+  2. Save the file.
+  3. Copy the `agent_cfg.json` file to `/opt/zscaler/app/` using the following command: `sudo cp agent_cfg.json /opt/zscaler/app/`
+  4. To verify that the JSON file was successfully copied, enter the following command on the App Connector console: `jq . /opt/zscaler/app/agent_cfg.json`A message similar to the following should appear: [Image: Verifying the agent_cfg.json file]
+  5. Create a JSON file named `idp_cfg.json`, and copy the following values into the file: `[ { "IDP_zs_label": "ms-ad-ztpra", "IDP_type": 2, "host": "wins22s.example.com", "reconnect_count": 3, "conn_timeout_secs":5, "port": 636, "ldap_base": "DC=example,DC=com", "ldap_bindDN": "CN=service-account-name,DC=example,DC=com", "ldap_bindPass": "Enter Service Account Password", "ldap_derefAlias": 3, "passwords": { "password_length":15, "password_numDigits":4, "password_numSymbols":3, "password_noUpperCase":true, "password_allowRepeatChars":false } } ]`An LDAP service account is required to integrate with Active Directory. As a best practice, the service account should be restricted to resetting a password in respective organizational units. Review the following table for the appropriate values in the file: See example file.
+    | Value | Description |
+    | --- | --- |
+    | IDP_zs_label | Enter a label that indicates whether you are using Microsoft Entra or Azure Active Directory. |
+    | IDP_type | Specify the IDP_type as `1` for Entra ID or `2` for Active Directory. |
+    | host | The hostname of the Entra or Active Directory server. |
+    | reconnect_count | The number of times the PRA credential agent attempts to reconnect to Entra or Active Directory server before timing out. |
+    | conn_timeout_secs | The number of seconds before an attempted connection times out. |
+    | port | The port number for the Entra or Active Directory server. |
+    | ldap_base | The Base Distinguished Name (Base DN) that defines the starting point in your directory's hierarchy, typically the domain controller (DC) where the agent begins its search for users or objects. Only objects within or below this path are visible to the agent. |
+    | ldap_bindDN | The Bind Distinguished Name, which is the full DN (identity) of the service account the agent uses to log in to the LDAP server. The agent binds to the domain controller (DC) using this account to gain the permissions needed to read user data or perform password operations. |
+    | ldap_bindPass | The service account password. |
+    | ldap_derefAlias | The method for handling aliased objects when searching. |
+    | password_length | The total number of characters required for the password. |
+    | password_numDigits | The minimum number of numerical digits (0–9) that must be included in the password. |
+    | password_numSymbols | The minimum number of special characters/symbols (e.g., `!` `@` `#`) required in the password. |
+    | password_noUpperCase | When set to `true`, uppercase letters (A–Z) are not used or allowed in the password. |
+    | password_allowRepeatChars | When set to `false`, the password cannot contain consecutive identical characters (e.g., `aa` or `11`). |
+  6. Save the file. The`idp_cfg.json` file is automatically encrypted after the `zpa-credential-agent` service is started. The contents of this file cannot be decrypted. Therefore, it is recommended to securely store the service account credentials in a vault, as the `idp_cfg.json` file will need to be recreated if any configuration changes are required.
+  7. Copy the `idp_cfg.json` file to `/opt/zscaler/app/` using the following command: `sudo cp idp_cfg.json /opt/zscaler/app/`
+  8. To verify that the JSON file was successfully copied, enter the following command on the App Connector console: `jq . /opt/zscaler/app/idp_cfg.json`A message similar to the following should appear: [Image: Verifying the idp-config.json file]
+9. Configure an application segment:
+  1. In the Zscaler Admin Console, go to **Private Access** > **Private Applications** > **Application Segments**. The **Defined Application Segments** page appears. See image.
+  2. Click **Add Application Segment**. The **Add Application Segment** window appears.
+  3. On the **Define Applications** page, configure the following options, leaving the remaining fields with their default settings: See image.
+    1. **Name**: Enter a name for the application segment.
+    2. **Status**: Enable the application segment.
+    3. **Applications**: Enter the credential agent's FQDN or IP address.
+    4. **TCP Port Ranges**: Enter `9443` in both port range fields.
+  4. Click **Next**. The **Segment Group** page appears.
+  5. Click **Add Segment Group**: See image.
+    1. **Name**: Enter a name for the segment group.
+    2. **Description**: (Optional) Enter a description for the segment group.
+    3. **Status**: Make sure that the segment group is enabled.
+  6. Click **Next**. The **Server Groups** page appears.
+  7. Click **Add Server Group** and configure the following options, leaving the remaining fields with their default settings: See image.
+    1. **Name**: Enter a name for the server group.
+    2. **Status**: Make sure that the segment group is enabled.
+    3. **App Connector Groups**: Select the App Connector group that you created when deploying and configuring an App Connector previously.
+  8. Click **Next**. The **Review**page appears.
+  9. Click **Save**. The **Policies**page appears.
+  10. Click **Cancel**.
+10. Go to **Private Access** > **Policy** > **Access Policy**. The **Access Policy** page appears. See image. To enable the Zscaler cloud to access the credential agent, an access policy must be configured to explicitly permit this communication. Because the Zscaler access policy framework does not provide a client-type attribute to uniquely identify Zscaler cloud services, the following recommended approach should be used when defining the access policy.
+11. On the **Access Policy** page:
+  1. Click **Add Rule**. The **Add Rule** page appears.
+  2. On the **Add Rule** page, configure the following options, leaving the remaining fields with their default settings: See image.
+    1. **Action**: Select **Allow Access** from the drop-down menu.
+    2. **Rule Name**: Enter an access policy name.
+    3. **Description**: (Optional) Enter a description.
+    4. **Traffic Steering**: Select **Specific App Connector or Server groups for the application** from the drop-down menu.
+    5. **Connector Type**: Select **App Connector**.
+    6. **App Connector Groups**: Select the App Connector group that you created when deploying and configuring an App Connector.
+    7. **Server Groups**: Select the server group you added when configuring an application segment.
+    8. **Criteria**: Click **Add Criteria** and select **Applications** from the drop-down menu:
+      1. Click **Add Application Segments** and select the application segment you created when deploying and configuring an App Connector.
+      2. Click **Add Segment Groups** and select the application segment group you created when deploying and configuring an App Connector.
+  3. Click **Add Rule**.
+12. Verify that the credential agent is connected: See image.
+  1. Go to **Private Access** > **Private Infrastructure**> **App Connectors**. The **App Connectors** page appears.
+  2. Locate the App Connector that includes the credential agent and verify the following statuses:
+    - **Connection Health**: Make sure that the credential agent has a status of `Connected`.
+    - **Status**: Make sure that the credential agent has a status of `Enabled`. There shouldn't be any enrollment or certificate errors.
+13. Configure the credential provider:
+  1. Go to **Zero Trust Browser** > **Credentials Management** > **Credential Provider**. The **Credential Providers** page appears.
+  2. Click **Add**. The **Add Credential Provider** drawer opens.
+  3. In the **Add Credential Provider** drawer: See image.
+    1. **Name**: Enter a name for the credential provider.
+    2. **Description**: (Optional) Enter a description for the credential provider.
+    3. **Provider Agent Application**: Select a provider agent application group from the drop-down menu.
+    4. **Identity Provider Type**: Select whether you are using Active Directory or Entra ID.
+    5. **Internal Identity Identifier (idp_name)**: Enter the value you entered for `IDP_zs_label` when creating the idp_cfg.json file.
+  4. Click **Save**.
+  5. Make sure that the credential provider was added and no errors appear.
+
+The section describes how to create a password rotation policy, discover Active Directory and Entra ID accounts, and assign password and password pools to PRA application tiles.
+
+- Use a Password Rotation Policy
+- Discover Accounts
+- Use Credential Pooling
+- Import the Discovered Accounts and Other Options for the Credential Agent
+- Create a Privileged Credentials Policy
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Credentials Management**>**Credentials Classes**.
+2. The **Credential Classes** page appears with a list of default policies that are available. You can [add](https://help.zscaler.com/zpa/configuring-credential-classes) additional policies or [edit](https://help.zscaler.com/zpa/editing-privileged-credentials) the current ones.
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Credentials Management**>**Privileged Credentials**>**Discovered.**
+2. Click **Discover Credential**. The **Discover Credentials** drawer opens.
+3. Click **Add**. The **Add Discovery Filter** window appears.
+4. In the **Add Discovery Filter** window: See image.
+  1. **Credential Provider**: Select your newly onboarded credential provider.
+  2. **Discovery filter**: Enter the following query: `(&(objectclass=user)(SAMAccountName=SERVICEACCOUNTNAME*))`The `SERVICEACCOUNTNAME` value should reflect the service account that was created earlier in the deployment process.
+  3. **Name**: Enter a name for the filter.
+5. Click **Submit**.
+6. Click the **Discovered** tab.
+7. Click the **Refresh** icon. A list of discovered accounts appear.
+
+If you use credential pooling with PRA, it groups multiple privileged credentials (RDP username/password, SSH key, VNC/RealVNC password) into a single pool and maps that pool to a privileged console via a Privileged Credentials policy using SAML/SCIM criteria. Users can launch a privileged console without entering credentials, and multiple users can access the same console concurrently with different pooled credentials. If all credentials in the pool are in use, new sessions are blocked until a credential is available.
+
+To add a privileged credential pool:
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser**>**Credentials Management**>**Credential Pools**. The **Credential Pools**page appears.
+2. Click **Add**. The **Add Credential Pool** drawer opens.
+3. In the **Add Credential Pool**drawer: See image.
+  1. **Name**: Enter a name for the credential pool.
+  2. **Credential Type**: Select a credential type for the pool. If you are using Active Directory, select **Username+Password** for the credential type.
+  3. **Privileged Credentials**: Select the privileged credentials that you want to group together.
+4. Click **Save**.
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser** > **Credentials Management** > **Privileged Credentials > Discovered**.
+2. Select all of the accounts you want to add to the application pool, and then click **Import**. The **Import Privileged Credentials** page appears.
+3. On the **Import Privileged Credentials**page: See image.
+  1. **Credential Class**: Select the password rotation policy to use from the drop-down menu.
+  2. **Credential Pool**: If you added a credential pool, select the name of it from the drop-down menu.
+4. Click **Import**.
+5. Rotate the password(s) for the accounts because discovery does not provide the password value:
+  1. Select the **Managed** tab.
+  2. Select the checkbox next to all of the newly onboarded credentials, and click **Rotate**. [Image: The Rotate icon]
+
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Browser** > **Privileged Remote Access**> **Credentials Policy**. The **Credentials Policy** page appears.
+2. Click **Add Rule**. The **Add Rule** page appears.
+3. On the **Add Rule** page: See image.
+  1. **Rule Name**: Enter an access policy name.
+  2. **Description**: (Optional) Click **Add Description** and enter a description.
+  3. **Privileged Credentials**: Select **Credential**or **Credential Pool**, then select the privileged credentials from the drop-down menu.
+  4. **Privileged Consoles**: Create criteria that identify the individuals or groups that are allowed to use the credentials.
+4. Click **Add Rule**.
+
+[Image: Viewing the Enrollment Certificates page]
+
+[Image: Downloading the certificate]
+
+[Image: Example CA enrollment text]
+
+[Image: Example of rootCA.crt.txt copied into cm-appc-enrol.crt.txt]
+
+[Image: Uploading the signed certificate]
+
+[Image: Example of uploaded certificate]
+
+[Image: Adding an App Connector group]
+
+[Image: Downloading the credential agent]
+
+[Image: Viewing Application segments]
+
+[Image: Defining applications]
+
+[Image: Adding a segment group]
+
+[Image: Adding a server group]
+
+[Image: Viewing the Access Policy page]
+
+[Image: Adding an access policy rule]
+
+[Image: Verifying the credential agent status]
+
+[Image: Adding a credential provider]
+
+[Image: Adding a discovery filter for a credential provider]
+
+[Image: Adding a new privileged credential pool on the Credential Pools page]
+
+[Image: Importing privileged credentials]
+
+[Image: Adding a credential policy rule]
+
+```
+[
+{
+ "IDP_zs_label": "ms-ad-sjc",
+ "IDP_type": 2,
+ "host": "ad-server1a-pdx12-autobot.mojito.local",
+ "reconnect_count": 3,
+ "port": 636,
+ "ldap_base": "DC=example,DC=local",
+ "ldap_bindDN": "CN=ServiceAccount,CN=Users,DC=example,DC=local",
+ "ldap_bindPass": "AdminPasswd",
+ “ldap_derefAlias”:3
+ "passwords":
+   {
+    "password_length":15,
+    "password_numDigits":4,
+    "password_numSymbols":3,
+    "password_noUpperCase":true,
+    "password_allowRepeatChars":false
+  }
+},
+{
+ "IDP_zs_label": "entra-fra",
+ "IDP_type": 1,
+ "host": "https://graph.microsoft.com",
+ "reconnect_count": 3,
+ "port": 443,
+ "entra_tenantID": "ccedasdas-664c-b5ed-758c6b6293de",
+ "entra_clientID": "k809ond-a1s2-1234-8e2b-0da562947902",
+ "entra_clientSecret": "q6tyu~8h7fdhXi5S09jhsyW-vIam1O.Zasghy6",
+ "login_host": "https://login.microsoftonline.com"
+ "passwords":
+   {
+     "password_length":15,
+      "password_numDigits":4,
+      "password_numSymbols":3,
+      "password_noUpperCase":true,
+     "password_allowRepeatChars":false
+   }
+}
+]
+```
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -8684,13 +8582,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/release-upgrade-summary-2020","lastmod":"2021-06-23T17:06Z","nid":"1484581"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/release-upgrade-summary-2020","lastmod":"2026-11-27T17:50Z","nid":"1484581"} -->
 ## Release Upgrade Summary (2020)
 
 - Source: https://help.zscaler.com/zpa/release-upgrade-summary-2020
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Release Notes > ZPA Service Release Notes > Release Upgrade Summary (2020)
-- Last modified: 2021-06-23T17:06Z
+- Last modified: 2026-11-27T17:50Z
 - Summary: Zscaler Private Access (ZPA) Release Upgrade Summary for service updates deployed per cloud in 2020.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for the ZPA Admin Portal. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com/).
@@ -8698,13 +8596,13 @@ This article provides a summary of all new features and enhancements per Zscaler
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/release-upgrade-summary-2021","lastmod":"2021-11-29T14:41Z","nid":"1484731"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/release-upgrade-summary-2021","lastmod":"2026-11-26T22:30Z","nid":"1484731"} -->
 ## Release Upgrade Summary (2021)
 
 - Source: https://help.zscaler.com/zpa/release-upgrade-summary-2021
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Release Notes > ZPA Service Release Notes > Release Upgrade Summary (2021)
-- Last modified: 2021-11-29T14:41Z
+- Last modified: 2026-11-26T22:30Z
 - Summary: Zscaler Private Access (ZPA) Release Upgrade Summary for service updates deployed per cloud in 2021.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for the Zscaler Private Access (ZPA) Admin Portal. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com/).
@@ -8746,13 +8644,13 @@ When Zscaler cloud and Admin Portal updates are deploying, some functionality wi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/release-upgrade-summary-2024","lastmod":"2026-09-29T13:30Z","nid":"1485896"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/release-upgrade-summary-2024","lastmod":"2026-12-07T15:04Z","nid":"1485896"} -->
 ## Release Upgrade Summary (2024)
 
 - Source: https://help.zscaler.com/zpa/release-upgrade-summary-2024
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Release Notes > ZPA Service Release Notes > Release Upgrade Summary (2024)
-- Last modified: 2026-09-29T13:30Z
+- Last modified: 2026-12-07T15:04Z
 - Summary: Zscaler Private Access (ZPA) Release Upgrade Summary for service updates deployed per cloud in 2024.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for the ZPA Admin Portal. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com/).
@@ -8762,13 +8660,13 @@ When Zscaler cloud and Admin Portal updates are deploying, some functionality wi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/release-upgrade-summary-2025","lastmod":"2026-09-29T13:30Z","nid":"1515686"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/release-upgrade-summary-2025","lastmod":"2026-12-07T15:04Z","nid":"1515686"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/zpa/release-upgrade-summary-2025
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Release Notes > ZPA Service Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-09-29T13:30Z
+- Last modified: 2026-12-07T15:04Z
 - Summary: Zscaler Private Access (ZPA) Release Upgrade Summary for service updates deployed per cloud in 2025.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for the ZPA Admin Portal. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com/).
@@ -8778,13 +8676,13 @@ When Zscaler cloud and Admin Portal updates are deploying, some functionality wi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/release-upgrade-summary-2026","lastmod":"2026-10-02T08:25Z","nid":"1534305"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/release-upgrade-summary-2026","lastmod":"2026-12-19T18:10Z","nid":"1534305"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/zpa/release-upgrade-summary-2026
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Release Notes > ZPA Service Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-10-02T08:25Z
+- Last modified: 2026-12-19T18:10Z
 - Summary: Zscaler Private Access (ZPA) Release Upgrade Summary for service updates deployed per cloud in 2026.
 
 This article provides a summary of all new features and enhancements per Zscaler cloud for the Zscaler Admin Console. To see scheduled maintenance updates for your cloud, visit the [Trust Portal](https://trust.zscaler.com/).
@@ -8794,13 +8692,13 @@ When Zscaler cloud and the Zscaler Admin Console updates are deploying, some fun
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/replacing-or-migrating-network-connectors-support-redundancy","lastmod":"2026-09-21T09:44Z","nid":"1538660"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/replacing-or-migrating-network-connectors-support-redundancy","lastmod":"2026-12-16T11:14Z","nid":"1538660"} -->
 ## Replacing or Migrating Existing Network Connectors with Network Connectors that Support Redundancy
 
 - Source: https://help.zscaler.com/zpa/replacing-or-migrating-network-connectors-support-redundancy
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Management > Network Connectors > Replacing or Migrating Existing Network Connectors with Network Connectors that Support Redundancy
-- Last modified: 2026-09-21T09:44Z
+- Last modified: 2026-12-16T11:14Z
 - Summary: How to replace or migrate existing Network Connectors with redundancy-capable Network Connectors.
 
 This article provides instructions to replace or migrate existing Network Connectors with new Network Connectors that support redundancy.
@@ -8811,14 +8709,14 @@ VPN (for Legacy Apps) supports redundant Network Connectors within a Network Con
   - An internal link failure towards customer routers
   - An external link failure towards the VPN Service Edge
 - A complete Network Connector node failure
-- A data center failure with traffic rerouting towards another data center
+- A service location failure with traffic rerouting towards another service location
 - Scaling - ECMP (equal-cost multi-path) load balancing across Network Connectors from the VPN Service Edges and customer routers towards the Network Connector
 
 [Image: Diagram for the VPN network connectors]
 
 The redundancy design is based on External Border Gateway Protocol (EBGP) routing.
 
-If BGP is enabled on your tenant, you are running the latest version of VPN Service Edges. When enabled, a BGP Configuration tab appears on the VPN Service Edges page in the ZPA Admin Portal. If you see a BGP Configuration tab, you need to add new VPN Service Edges and delete the old VPN Service Edges.
+If BGP is enabled on your tenant, you are running the latest version of VPN Service Edges. When enabled, a BGP Configuration tab appears on the VPN Service Edges page in the Zscaler Admin Console. If you see a BGP Configuration tab, you need to add new VPN Service Edges and delete the old VPN Service Edges.
 [Image: BGP Configuration Tab on the VPN Service Edges Page]
 If BGP is not enabled on your tenant, contact Zscaler Support or your Zscaler Account team to have the redundancy capability enabled.
 
@@ -8852,7 +8750,7 @@ Using the [PassMark Software Pty Ltd](https://www.cpubenchmark.net/cpu_list.php)
 
 To learn more, see the [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/network-connector-deployment-guide-linux).
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 - For VMware platform deployment, the default configuration to allow the host to dynamically allocate VM resources is not recommended. Configure the VM setting to reserve the following memory and CPU allocations:
   - Memory: 8 GB RAM
@@ -8890,11 +8788,11 @@ Zscaler recommends treating access to Network Connectors as privileged, so only 
 
 The Network Connector is installed as an OS package. Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends patching the OS on a regular basis or protecting Network Connectors using firewall policies.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Network Connector in such an environment as long as the Network Connector can reach all Zscaler data centers containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Network Connector in such an environment as long as the Network Connector can reach all Zscaler service locations containing Public Service Edges for Private Access. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration can result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Network Connectors do not function if the TLS certificates presented by the Public Service Edges or Private Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
@@ -8928,7 +8826,7 @@ This Python script is a utility that manages and maintains custom firewall confi
 The script ensures that these firewall configurations persist and are reapplied dynamically after any firewalld reload event. It runs indefinitely, monitoring signal events, unless interrupted manually. This tool is particularly useful in scenarios where maintaining consistent network rules and access is critical—such as with VPN setups, custom networking interfaces, or specific port-based services.
 
 1. Download the latest Network Connector OVA or marketplace image for your platform. See download options.
-2. In the ZPA Admin Portal, [configure a new Network Connector](https://help.zscaler.com/zpa/configuring-network-connectors), making sure you create the following:
+2. In the Zscaler Admin Console, [configure a new Network Connector](https://help.zscaler.com/zpa/configuring-network-connectors), making sure you create the following:
   - A new Network Connector group to use for redundancy. If you want to use a static route, make sure that the following options are set:
     - **Advertise LAN Segments Locally:**Set this option to **Disabled**.
     - **External Routers**: Select the routers you want to associate with this Network Connector group.
@@ -8936,14 +8834,14 @@ The script ensures that these firewall configurations persist and are reapplied 
     - **Interface**: Enter the interface name that has connectivity to the BGP router.
   - A new provisioning key and associate it with a new Network Connector group to use for redundancy.
 3. Install the Network Connector and apply the provisioning key on the VM.
-4. In the ZPA Admin Portal, [edit existing network segments](https://help.zscaler.com/zpa/configuring-network-segments) and map them to the new redundancy Network Connector group. Do not delete the mapping to the old Network Connector groups.
+4. In the Zscaler Admin Console, [edit existing network segments](https://help.zscaler.com/zpa/configuring-network-segments) and map them to the new redundancy Network Connector group. Do not delete the mapping to the old Network Connector groups.
 5. [Add the new BGP-capable VPN Service Edges](https://help.zscaler.com/zpa/configuring-vpn-service-edges) without a client subnet. The new VPN Service Edges automatically support redundancy. See image.
 6. Move the existing client subnet from the old VPN Service Edge to the new VPN Service Edge. The clients previously connected to the old VPN Service Edge automatically switch to the new VPN Service Edge. To force the client to reconnect to the new gateway, ensure that no older gateway is running in the same region that has the client subnet, otherwise the client might switch to the older gateway instead.
 7. Monitor at least one test client and confirm it successfully moves to the new gateway. All Network Connectors and VPN Service Edge statuses should be connected and online.
 8. Test the end-to-end flow using the new setup and confirm everything works. Ensure that the client is able to reach all LAN subnets mapped to the new Network Connector group.
 9. Deploy additional Network Connectors and VPN Service Edges until the original configuration is replicated, and then deprecate the original Network Connectors and VPN Service Edges. See image.
 
-[Image: Edit VPN Service Edge Page in the ZPA Admin Portal]
+[Image: Edit VPN Service Edge Page]
 
 [Image: VPN Service Edges Page with Redundancy Completed]
 
@@ -8953,14 +8851,14 @@ The following platforms support Network Connector software packages. Where appli
 
 | Platform | Software |
 | --- | --- |
-| Colocation / Data Centers |  |
+| Colocation / Service Locations |  |
 | [VMware](https://help.zscaler.com/zpa/network-connector-deployment-guide-vmware-platforms) | [OVA](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-network-connector-el9-2026.07.ova) [OVA checksum](https://dist.private.zscaler.com/vms/VMware/2026.07/zpa-network-connector-el9-2026.07.ova.sha256sum) |
 | Clouds |  |
-| Amazon Web Services (AWS) | [Private Access - AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-pmmdag3jsanga?sr=0-1&ref_=beagle&applicationId=AWSMPContessa) |
+| [Amazon Web Services (AWS)](https://help.zscaler.com/zpa/network-connector-deployment-guide-amazon-web-services) | [Private Access - AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-pmmdag3jsanga?sr=0-1&ref_=beagle&applicationId=AWSMPContessa) |
 | Google Cloud Platform (GCP) | [Private Access - GCP Marketplace](https://console.cloud.google.com/marketplace/product/zpa-gcp-marketplace/zscaler-private-access-network-connector?q=search&referrer=search&organizationId=143569286330) |
 | Microsoft Azure | [Private Access - Azure Marketplace](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/zscaler.zscaler-private-access-network-connector?tab=Overview) |
 | Linux Operating Systems |  |
-| [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/network-connector-deployment-guide-linux) | The following RPM package is supported for RHEL 9-based Network Connector deployments: [RPM Package](https://yum.private.zscaler.com/yum/el9/np-connector-26.57.3-1.el9.x86_64.rpm); [GPG Public Key](https://yum.private.zscaler.com/yum/el9/gpg) |
+| [Network Connector Deployment Guide for Linux](https://help.zscaler.com/zpa/network-connector-deployment-guide-linux) | The following RPM package is supported for RHEL 9-based Network Connector deployments: [RPM Package](https://yum.private.zscaler.com/yum/el9/np-connector-26.59.1-1.el9.x86_64.rpm); [GPG Public Key](https://yum.private.zscaler.com/yum/el9/gpg) |
 
 - Step 1: Make Sure You Have Met All Prerequisites
 - Step 2: Migrate Your Existing Network Connectors to Use New Redundancy-Capable Network Connectors
@@ -8970,8 +8868,8 @@ Before you begin any procedures, make sure that you have met the following prere
 - Contact Zscaler Support or your Zscaler Account team and make sure that the VPN (for Legacy Apps) redundancy flag is enabled.
 - An outbound connection to the VPN Service Edges IP address on the UDP port range from 51820 to 53000 must be allowed, not blocked. This is required to establish a VPN tunnel between the Network Connector and VPN Service Edge.
 
-1. In the ZPA Admin Portal, go to **Private Access**>**VPN (for Legacy Apps)**> **Network Connector Groups**..
-2. Delete your Network Connector groups. To learn more, see [About Network Connector Groups](https://help.zscaler.com/zpa/about-network-connector-group). Do not delete any Network Connectors; only delete the Network Connector groups.
+1. In the Zscaler Admin Console, go to **Private Access**>**VPN (for Legacy Apps)**> **Network Connector Groups**.
+2. Delete your Network Connector groups. To learn more, see [About Network Connector Groups](https://help.zscaler.com/zpa/about-network-connector-groups). Do not delete any Network Connectors; only delete the Network Connector groups.
 3. Go to **Private Access**>**VPN (for Legacy Apps)**>**VPN Service Edges**.
 4. Delete all your VPN Service Edges. To learn more, see [About VPN Service Edges](https://help.zscaler.com/zpa/about-vpn-service-edges).
 5. Add new VPN Service Edges based on the ones you deleted in the previous step. These new VPN Service Edge support redundancy-capable Network Connectors. To learn more, see [Configuring VPN Service Edges](https://help.zscaler.com/zpa/configuring-vpn-service-edges).
@@ -8987,27 +8885,27 @@ Before you begin any procedures, make sure that you have met the following prere
 12. Remove the old provisioning key file: `sudo bash -c "rm -rf /opt/zscaler/var/*"`
 13. Reboot the Network Connector appliance: `sudo reboot`
 14. Create a new provisioning key file with 644 permissions at `/opt/zscaler/var/provision_key`. For example: `sudo touch /opt/zscaler/var/provision_key sudo chmod 644 /opt/zscaler/var/provision_key`
-15. Copy the provisioning key from the ZPA Admin Portal, paste it into the file, and save. Use an editor, such as vi. `sudo vi /opt/zscaler/var/provision_key`If you are using vi, make sure it is in insert mode before you paste the key into the file. If you are unfamiliar with the vi editor, you can also use the following `echo` and `tee` commands to paste in the provisioning key: `echo "<Network Connector Provisioning Key>" | sudo tee /opt/zscaler/var/provision_key`Make sure that the key is within double quotes (").
+15. Copy the provisioning key from the Zscaler Admin Console, paste it into the file, and save. Use an editor, such as vi. `sudo vi /opt/zscaler/var/provision_key`If you are using vi, make sure it is in insert mode before you paste the key into the file. If you are unfamiliar with the vi editor, you can also use the following `echo` and `tee` commands to paste in the provisioning key: `echo "<Network Connector Provisioning Key>" | sudo tee /opt/zscaler/var/provision_key`Make sure that the key is within double quotes (").
 16. Enter the following command to verify the file's content: `sudo cat /opt/zscaler/var/provision_key`The output should return the provisioning key you entered in the previous step.
 17. Start the np-connector service: `sudo systemctl start np-connector`
 18. Verify the status of the np-connector service: `sudo systemctl status np-connector`
 19. After the Network Connector is enrolled, stop SSH using the following command: `sudo systemctl stop sshd`
 20. If you enabled SSH, disable it using the following command: `sudo systemctl disable sshd`
 21. Update the Manager software and Network Connector using the following command: `sudo yum update`
-22. Verify that the Network Connector is working properly in the ZPA Admin Portal:
+22. Verify that the Network Connector is working properly in the Zscaler Admin Console:
   1. Go to **Private Access**>**VPN (for Legacy Apps)**>**Network Connectors**.
   2. Check that the Network Connector appears in the table of configured Network Connectors.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/requesting-approvals-pra-portal","lastmod":"2026-08-04T08:23Z","nid":"1520621"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/requesting-approvals-pra-portal","lastmod":"2026-10-23T09:24Z","nid":"1520621"} -->
 ## Requesting Approvals in the PRA Portal
 
 - Source: https://help.zscaler.com/zpa/requesting-approvals-pra-portal
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Portals > Requesting Approvals in the PRA Portal
-- Last modified: 2026-08-04T08:23Z
+- Last modified: 2026-10-23T09:24Z
 - Summary: How to create approvals in a Privileged Remote Access (PRA) Portal.
 
 After the admin has enabled privileged requests in a portals policy, you can access the[My Requests page](https://help.zscaler.com/zpa/about-my-approvals) in the PRA Portal.
@@ -9042,6 +8940,8 @@ See image.
 
 The saved privileged approval request appears on the My Requests page and is ready to be reviewed by an approver.
 
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
+
 [Image: Select the Microtenant and privileged consoles in the Create Approvals page]
 
 [Image: Set the time window for the privileged approval in the Create Approvals page]
@@ -9051,13 +8951,13 @@ The saved privileged approval request appears on the My Requests page and is rea
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/restoring-policies-and-configurations-backup","lastmod":"2026-09-17T13:52Z","nid":"1485786"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/restoring-policies-and-configurations-backup","lastmod":"2026-12-23T15:24Z","nid":"1485786"} -->
 ## Restoring Policies and Configurations from a Backup
 
 - Source: https://help.zscaler.com/zpa/restoring-policies-and-configurations-backup
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Backup & Restore > Restoring Policies and Configurations from a Backup
-- Last modified: 2026-09-17T13:52Z
+- Last modified: 2026-12-23T15:24Z
 - Summary: How to restore policies and configurations from a backup within the Zscaler Admin Console.
 
 When you restore policies and configuration settings from a backup, it overwrites all your current policies and configuration settings, including all the rules and their components. If your current configuration has a component that is not in the backup, then that component is removed when the backup is restored. Therefore, you should review the policies in the backup before restoring it.
@@ -9066,34 +8966,24 @@ If the backup was created before some of the additional features were introduced
 
 To restore policies and configurations from a backup:
 
-1. Go to **Administration**>**Back Up and Restore**>**Private Access**.
-2. Locate the **Backup Name** within the table and click the **Restore**icon ().
-
-The **View Report and Restore**drawer appears.
-
-See image.
-
-1. In the **View Report and Restore**drawer, you can view the following reports:
-  - **Inconsistency Report**: Shows inconsistencies in application management and policy management if the backup is applied. You can click **Collapse All** to collapse all inconsistencies, or you can click on an individual inconsistency to see more information. Within the inconsistency report, you can do the following:
-    - Filter the information that appears in the table. By default, no filters are applied.
-    - Click the **Restore**icon to restore the policies and configurations from the backup. To learn more, see Inconsistencies in the Backup.
-    - Click the **Download**icon () to download the inconsistency report as a CSV file.
-  - **Full Report**: Shows inconsistencies and modifications from the current backup in application management and policy management if the backup is applied.
-2. Click **Restore**to restore the policies and configurations from the backup.
-
-This action verifies certain conditions (e.g., ensuring that all provisioned static IP addresses in the backup are still associated with the current tenant, ensuring that the expiration timestamp for all certificates persisted in the backup, etc.) before applying the backup. After you click
-
-**Restore**
-
-, a banner appears at the top of the Backup and Restore page to indicate that the page is read-only for the duration of the backup creation, or for the duration that the restore is being applied.
-
-See Image.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Back Up and Restore**>**Private Access**.
+2. Locate the name of the backup that you want, and click the **View Report and Restore**icon ([Image: The View Report and Restore icon]). The **Restore Report**drawer opens.
+3. In the **Restore Report**drawer, you can view the following: For both the **Inconsistency Report** and the **Full Report** tabs, you can:
+  - **Actions**: Click to open the drop-down menu, and select the following:
+    - **Restore**: Restore the policies and configurations from the backup. This action verifies certain conditions (e.g., ensuring that all provisioned static IP addresses in the backup are still associated with the current tenant, ensuring that the expiration timestamp for all certificates persisted in the backup, etc.) before applying the backup. After you click **Restore**, a banner appears at the top of the Backup and Restore page to indicate that the page is read only for the duration of the backup creation, or for the duration that the restore is being applied. To learn more, see Inconsistencies in the Backup.
+    - **Download**: Download the full report as a CSV file.
+  - **Inconsistency Report**: View inconsistencies in application management and policy management if the backup is applied. Within the Inconsistency Report drawer, you can view the following:
+    - **Configuration**: The list of configurations for the backup. Any unchanged configurations are not listed in the table. Click the configuration to expand the view and see additional information.
+    - **Status**: The status of the configurations after the backup is restored.
+  - **Full Report**: View inconsistencies and modifications from the current backup in application management and policy management if the backup is applied. See image.
+  - Filter the information that appears in the table. By default, no filters are applied.
+  - Click **Collapse All** to collapse all inconsistencies, or click **Expand All** to expand all inconsistencies.
 
 ## Pre-Restore Backup of a Configuration
 
 Before restoring a backup, a pre-restore backup of the existing configuration is automatically created. The pre-restore backup of the configuration can be used in case the backup that was restored has post-restore issues. The pre-restore backup of a configuration has the `Pre-Restore Configuration` naming convention. A pre-restore backup of a configuration appears within the table on the [Backup and Restore](https://help.zscaler.com/zpa/about-backup-and-restore) page. The timestamp is listed after the `Pre-Restore Configuration` text, and is in the `MM-DD-YYYY hh-mm-ss` format, where `MM` is month, `DD` is day, `YYYY` is year, `HH` is hours, `MM` is minutes, and `SS` is seconds. For example, after restoring a backup that was created on December 25, 2024, at 12:15 PM, the backup appears as `Pre-Restore Configuration 12-25-2024 12:15:00`.
 
-[Image: Viewing Reports within the Backup and Restore drawer]
+[Image: The Restore Report drawer]
 
 ## Inconsistencies in the Backup
 
@@ -9103,24 +8993,25 @@ The following table shows potential inconsistencies that can occur when a backup
 | --- | --- | --- | --- |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the number of applications exceeds the maximum limit. To learn more, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations#private-applications). | N/A |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the application that has a server group which was deleted is restored. The server group in this case was added in the Default Microtenant after the backup was created, and then was used in a different application within a Microtenant. | N/A |
-| Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the domain of two or more application segments have conflicting **Bypass**settings (i.e., **Use Client Forwarding Policy**, **Always**, or **On** **Corporate Network**). When two or more application segments contain the same domain, they must use the same **Bypass** settings. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#define-clientconnector). | Ensure the **Bypass** settings are set to either **Use Client Forwarding Policy** or **On Corporate Network** for two or more application segments with the same domain. Additionally, ensure the existing application is present in other Microtenants. |
-| Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the domain of two or more application segments have conflicting settings for **Double Encryption**. When two or more application segments contain the same domain, they must have **Double Encryption** set to the same value. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#define-clientconnector). | Ensure that **Double Encryption** is set to the same value (i.e., **Enabled** or **Disabled**) for two or more application segments that contain the same domain. Additionally, ensure the existing application is present in other Microtenants. |
+| Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the domain of two or more application segments have conflicting **Bypass**settings (i.e., **Use Client Forwarding Policy**, **Always**, or **On** **Corporate Network**). When two or more application segments contain the same domain, they must use the same **Bypass** settings. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#define-clientconnector). | Ensure that the **Bypass** settings are set to either **Use Client Forwarding Policy** or **On Corporate Network** for two or more application segments with the same domain. Additionally, ensure that the existing application is present in other Microtenants. |
+| Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the domain of two or more application segments have conflicting settings for **Double Encryption**. When two or more application segments contain the same domain, they must have **Double Encryption** set to the same value. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#define-clientconnector). | Ensure that **Double Encryption** is set to the same value (i.e., **Enabled** or **Disabled**) for two or more application segments that contain the same domain. Additionally, ensure that the existing application is present in other Microtenants. |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the TCP port range of an application overlaps with the port range of an existing application in a different Microtenant. | Update the TCP port range of an existing application segment in a different Microtenant to ensure that there is no overlapping port range for the same application. |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the UDP port range of an application overlaps with the port range of an existing application in a different Microtenant. | Update the UDP port range of an existing application segment in a different Microtenant to ensure that there is no overlapping port range for the same application. |
-| Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the domain of the application already exists as a FQDN in the user portal and exists as an application in the application segment, or the application already exists as a FQDN in the privileged portal and exists as an application in the application segment. | Update the user portal or the privileged portal to use a different FQDN. |
+| Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the domain of the application already exists as a FQDN in the [user portal](https://help.zscaler.com/zpa/configuring-user-portals) and exists as an application in the application segment, or the application already exists as a FQDN in the privileged portal and exists as an application in the application segment. | Update the user portal or the privileged portal to use a different FQDN. |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and the application segment references policies within a Microtenant. | Remove the application segment from the policies. |
 | Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and a duplicate DNS search domain exists for an application within a Microtenant. To learn more, see [Adding DNS Search Domains](https://help.zscaler.com/zpa/adding-dns-search-domains). | Remove the duplicate domain from the Microtenant. |
-| Application Management | Browser Access Application Segment | An inconsistency occurs for a Browser Access application segment when a backup is applied in the following scenarios: The Browser Access FQDN is used in other tenants prior to applying the restore.; The wildcard domain exists for the given domain of the Browser Access application segment, or vice versa in a different Microtenant.; The web server certificate associated with the application segment is deleted. | To resolve the inconsistencies: Remove the Browser Access application from the other tenants.; Remove the wildcard domain of the Browser Access application from the other Microtenant.; N/A |
-| Application Management | Segment Group | An inconsistency occurs for a segment group when a backup is applied in the following scenario. The segment group is deleted but is linked with policies other than access policies, timeout policies, and client forwarding policies within the same Microtenant, or the segment group in the Default Microtenant is linked with any policies within another Microtenant. | Remove the segment group from the associated policies in the same Microtenant, or associate the segment group with the policies within a Microtenant. |
+| Application Management | Application Segment | An inconsistency occurs for an application segment when the restore is applied and Adaptive Traffic Steering is disabled. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#define-cmnconfig). | Contact Zscaler Support to enable Adaptive Traffic Steering at the tenant level, and then proceed with the restore. |
+| Application Management | Browser Access Application Segment | An inconsistency occurs for a Browser Access application segment when the restore is applied in the following scenarios: The Browser Access FQDN is used in other tenants prior to applying the restore.; The wildcard domain exists for the given domain of the Browser Access application segment, or vice versa in a different Microtenant.; The web server certificate associated with the application segment is deleted. | To resolve the inconsistencies: Remove the Browser Access application from the other tenants.; Remove the wildcard domain of the Browser Access application from the other Microtenant.; N/A |
+| Application Management | Segment Group | An inconsistency occurs for a segment group when the restore is applied in the following scenario. The segment group is deleted but is linked with policies other than access policies, timeout policies, and client forwarding policies within the same Microtenant, or the segment group in the Default Microtenant is linked with any policies within another Microtenant. | Remove the segment group from the associated policies in the same Microtenant, or associate the segment group with the policies within a Microtenant. |
 | Application Management | Server | An inconsistency occurs for a server if the server is linked to a server group that is referenced by Internet & SaaS (ZIA). | Remove the server from the server group that is referenced by Internet & SaaS. |
-| Application Management | Server Group | An inconsistency occurs for a server group when a backup is applied in the following scenarios: The server group doesn't have an App Connector group.; The server group is used in an application segment that is within a Microtenant. | To resolve the inconsistencies: N/A; Remove the server group referenced by the application segment that is within the Microtenant. |
-| Certificate Management | Certificates | An inconsistency occurs for a certificate in the following scenarios when a backup is applied: A Certficate Signing Request (CSR) exists with the same subject.; The certificate of the Browser Access application is referenced within a Microtenant.; The user portal within a Microtenant references the certificate. | To resolve the inconsistencies: Delete the certificate within the Microtenant.; Update the Browser Access application within the Microtenant so that it uses a different certificate.; Update the user portal within the Microtenant so that it uses a different certificate. |
-| Policy Management | Access Policy | An inconsistency occurs for an access policy in the following scenarios when a backup is applied: The application or segment group are no longer present.; The IdP is no longer present.; The Trusted Network is not present in the Zscaler Admin Console.; The Posture is not present in the Zscaler Admin Console.; The Location is no longer present.; The Branch Connector group is no longer present.; The Cloud Connector group is no longer present.; The SAML attribute name is no longer present.; The SCIM attribute name is no longer present.; The SCIM attribute value is no longer present due to the value being removed in the latest SCIM sync.; The risk score is no longer present.; The Machine group is no longer present.; The App Connector group or server group is deleted and no longer exists. Traffic fails if an App Connector group or server group is used in the policy and there are no App Connectors. | N/A |
-| Policy Management | Client Forwarding Policy | An inconsistency occurs for a client forwarding policy in the following scenarios when a backup is applied: The Trusted Network is not present in the Zscaler Admin Console.; The Posture is not present in the Zscaler Admin Console.; The Branch Connector group is not present.; The Cloud Connector group is not present.; The SAML attribute name is no longer present.; The SCIM attribute name is no longer present.; The SCIM attribute value is no longer present due to the value being removed in the latest SCIM sync. | N/A |
-| Policy Management | Timeout Policy | An inconsistency occurs for a timeout policy in the following scenarios when a backup is applied: The Trusted Network is not present in the Zscaler Admin Console.; The Posture is not present in the Zscaler Admin Console.; The Cloud Connector group is not present.; The SAML attribute name is no longer present.; The SCIM attribute name is no longer present.; The SCIM attribute value is no longer present due to the value being removed in the latest SCIM sync. | N/A |
-| Policy Management | Access Policy, Client Forwarding Policy, Timeout Policy | An inconsistency occurs for a policy when a backup is applied and the policy is using an application segment that is no longer shared to the policy. When the policy is deleted, the application segment becomes unshared from the Microtenant and the policy has an application segment that is no longer shared with it. | N/A |
+| Application Management | Server Group | An inconsistency occurs for a server group when the restore is applied in the following scenarios: The server group doesn't have an App Connector group.; The server group is used in an application segment that is within a Microtenant. | To resolve the inconsistencies: N/A; Remove the server group referenced by the application segment that is within the Microtenant. |
+| Certificate Management | Certificates | An inconsistency occurs for a certificate in the following scenarios when the restore is applied: A Certficate Signing Request (CSR) exists with the same subject.; The certificate of the Browser Access application is referenced within a Microtenant.; The user portal within a Microtenant references the certificate. | To resolve the inconsistencies: Delete the certificate within the Microtenant.; Update the Browser Access application within the Microtenant so that it uses a different certificate.; Update the user portal within the Microtenant so that it uses a different certificate. |
+| Policy Management | Access Policy | An inconsistency occurs for an access policy in the following scenarios when the restore is applied: The application or segment group are no longer present.; The IdP is no longer present.; The Trusted Network is not present in the Zscaler Admin Console.; The Posture is not present in the Zscaler Admin Console.; The Location is no longer present.; The Branch Connector group is no longer present.; The Cloud Connector group is no longer present.; The SAML attribute name is no longer present.; The SCIM attribute name is no longer present.; The SCIM attribute value is no longer present due to the value being removed in the latest SCIM sync.; The risk score is no longer present.; The Machine group is no longer present.; The App Connector group or server group is deleted and no longer exists. Traffic fails if an App Connector group or server group is used in the policy and there are no App Connectors. | N/A |
+| Policy Management | Client Forwarding Policy | An inconsistency occurs for a client forwarding policy in the following scenarios when the restore is applied: The Trusted Network is not present in the Zscaler Admin Console.; The Posture is not present in the Zscaler Admin Console.; The Branch Connector group is not present.; The Cloud Connector group is not present.; The SAML attribute name is no longer present.; The SCIM attribute name is no longer present.; The SCIM attribute value is no longer present due to the value being removed in the latest SCIM sync. | N/A |
+| Policy Management | Timeout Policy | An inconsistency occurs for a timeout policy in the following scenarios when the restore is applied: The Trusted Network is not present in the Zscaler Admin Console.; The Posture is not present in the Zscaler Admin Console.; The Cloud Connector group is not present.; The SAML attribute name is no longer present.; The SCIM attribute name is no longer present.; The SCIM attribute value is no longer present due to the value being removed in the latest SCIM sync. | N/A |
+| Policy Management | Access Policy, Client Forwarding Policy, Timeout Policy | An inconsistency occurs for a policy when the restore is applied and the policy is using an application segment that is no longer shared to the policy. When the policy is deleted, the application segment becomes unshared from the Microtenant and the policy has an application segment that is no longer shared with it. | N/A |
 | Policy Management | Access Policy, Client Forwarding Policy, Timeout Policy | An inconsistency occurs for an access policy, client forwarding policy, or timeout policy when the application is moved to another Microtenant. | Move the application back to the current Microtenant. |
-| User Portal | User Portals | An inconsistency occurs for user portals in the following scenarios when a backup is applied: The web server certificate associated to the user portal is deleted.; The portal URL has a domain that is conflicting with an application segment that is used by a Microtenant. | To resolve the inconsistencies: N/A; Update the user portal so that it uses another domain. |
+| User Portal | User Portals | An inconsistency occurs for user portals in the following scenarios when the restore is applied: The web server certificate associated to the user portal is deleted.; The portal URL has a domain that is conflicting with an application segment that is used by a Microtenant. | To resolve the inconsistencies: N/A; Update the user portal so that it uses another domain. |
 
 ## Restore Failures
 
@@ -9128,10 +9019,10 @@ The following table lists the reasons for why a restore can fail.
 
 | Configuration | Failure Reason |
 | --- | --- |
+| Application Management | The restore failed because Adaptive Traffic Steering is disabled. To learn more, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments#define-cmnconfig). |
 | Backup and Restore | The restore failed due to the failed pre-restore backup. |
+| Policy Management | The restore failed because policy groups are disabled, or policy groups are now enabled, but were disabled at the time the backup was created. To learn more, see [About Access Policies for Policy Groups](https://help.zscaler.com/zpa/about-access-policies-policy-groups). |
 | N/A | The restore failed due to an unexpected exception. |
-
-[Image: Banner in the Backup and Restore page]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -9164,16 +9055,18 @@ To restore a backup:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/reviewing-approvals-pra-portal","lastmod":"2026-06-25T14:02Z","nid":"1520626"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/reviewing-approvals-pra-portal","lastmod":"2026-10-23T09:25Z","nid":"1520626"} -->
 ## Reviewing Approvals in the PRA Portal
 
 - Source: https://help.zscaler.com/zpa/reviewing-approvals-pra-portal
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Portals > Reviewing Approvals in the PRA Portal
-- Last modified: 2026-06-25T14:02Z
+- Last modified: 2026-10-23T09:25Z
 - Summary: How to create approvals in a Privileged Remote Access (PRA) Portal.
 
 After the admin has enabled privileged approvals in a portals policy, you can access the [My Approvals page](https://help.zscaler.com/zpa/about-my-approvals) in the PRA Portal. You can review, approve, and reject requested approvals.
+
+To learn more about Privileged Remote Access (PRA), see [Understanding Privileged Remote Access](https://help.zscaler.com/zpa/understanding-privileged-remote-access). To set up PRA, see [Step-by-Step Configuration Guide for Privileged Remote Access](https://help.zscaler.com/zpa/step-step-configuration-guide-privileged-remote-access).
 
 ## Approving an Approval Request
 
@@ -9223,87 +9116,13 @@ The approval request is displayed as Rejected on the [My Approvals](https://help
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/reviewing-policy-recommendations-resource-groups","lastmod":"2026-09-18T10:06Z","nid":"1542954"} -->
-## Reviewing Policy Recommendations for Resource Groups
-
-- Source: https://help.zscaler.com/zpa/reviewing-policy-recommendations-resource-groups
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Policy > Reviewing Policy Recommendations for Resource Groups
-- Last modified: 2026-09-18T10:06Z
-- Summary: How to review policy recommendations for resource groups in the Zscaler Admin Console
-
-Microsegmentation provides policy recommendations for resource groups based on historical network flows. Recommendations are listed on a page within the resource group and organized by managed and unmanaged flows. You can filter managed and unmanaged flows by direction (i.e., inbound and outbound).
-
-If there are no conflicts to resolve, you can review and accept a recommendation as is, quickly applying the new policy and protecting flows. Alternatively, you can edit the recommendation, resolving conflicts as required, before applying it as a new policy or merging it with an existing policy for your organization.
-
-Policy recommendations are generated based on flows observed within the past 14 days.
-
-To review policy recommendations for resource groups:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Zero Trust Cloud** > **Dashboard** > **Microsegmentation** **Application Map**.
-2. On the Application Map, configure the filters as needed, then select a resource group. See image. The drawer for the resource group opens.
-3. In the drawer, click **Review Recommended Policies**. See image. The policy recommendations page for the resource group appears.
-4. Choose to view recommendations in the **Managed**or **Unmanaged** tabs and filter the recommendations by **Inbound** or **Outbound** flows. See image.
-5. Review policy recommendations:
-  1. If the policy recommendation has no conflicts, the **Accept** toggle is enabled. To apply the policy:
-    1. Click **Review Policies**. See image. A drawer opens. You can edit the policy name. See image.
-    2. Click **Save**.
-  2. If the policy recommendation has conflicts, see Resolving Conflicts in Policy Recommendations. See image.
-
-## Resolving Conflicts in Policy Recommendations
-
-Policy recommendations can have two types of conflicts—port conflicts and policy conflicts—that you must resolve in order to accept the recommendation and apply the policy.
-
-- A port conflict means the port is not mapped to an application in the [Application Catalog](https://help.zscaler.com/zpa/about-application-catalog-microsegmentation) and must be defined in the recommended policy. Optionally, you can add the port as a manual port in the recommended policy.
-- A policy conflict means the source and destination resource groups in the recommended policy are used in an existing policy. You can either create the recommended policy as a new policy or merge it into an existing policy.
-
-A single policy recommendation can have both types of conflicts, as shown in the following steps:
-
-To resolve conflicts in a policy recommendation:
-
-1. Click the **Resolve Conflicts** icon for the policy recommendation. See image. A drawer opens.
-2. On the **Port Conflicts** tab, select the application from the [Application Catalog](https://help.zscaler.com/zpa/about-application-catalog-microsegmentation) that should be used by the port for the policy, or optionally add the port as a manual port, resolving the overlap. See image.
-3. Click the **Policy Conflicts** tab, select **Create as new policy** or **Merge into existing policy** to resolve the overlap. See image. If you select **Merge into existing policy**, details of the existing policy are displayed. See image.
-4. Click **Update**. You are redirected to the policy recommendations page for the resource group. If you selected **Create as new policy**, the **Accept** toggle is enabled. If you selected **Merge into existing policy**, the **Accept** toggle is enabled and shows **Merged**. You have the options to view the flows protected by the policy as well as edit or revert the policy recommendation. See image.
-5. Click **Review Policies**. See image. A drawer opens. You can edit the policy name in the **New Policies** or **Existing Policies** tabs, depending on your resolution, as needed. See image.
-6. Click **Save**. The policy is applied, and you are redirected to the Application Map. You can view the newly applied policy on the [Resource Policies](https://help.zscaler.com/zpa/about-microsegmentation-policies) page.
-
-[Image: A resource group selected on Microsegmentation's Application Map]
-
-[Image: Review Recommended Policies button for a resource group]
-
-[Image: Policy recommendations for a resource group]
-
-[Image: An accepted policy recommendation for a resource group]
-
-[Image: Review a new policy to be applied]
-
-[Image: A policy recommendation with port and policy conflicts]
-
-[Image: The Resolve Conflict icon for the policy recommendation]
-
-[Image: Resolving a port conflict in the policy recommendation]
-
-[Image: Resolving a policy conflict in a policy recommendation]
-
-[Image: Merging a policy recommendation into an existing policy to resolve the conflict]
-
-[Image: A merged policy recommendation with options to view protected flows, edit the policy recommendation, or revert it]
-
-[Image: Review Policies button]
-
-[Image: Review an existing policy to be applied]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/scheduling-periodic-software-updates-private-access","lastmod":"2026-09-24T21:06Z","nid":"1541003"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/scheduling-periodic-software-updates-private-access","lastmod":"2026-12-22T09:41Z","nid":"1541003"} -->
 ## Scheduling Periodic Software Updates in Private Access
 
 - Source: https://help.zscaler.com/zpa/scheduling-periodic-software-updates-private-access
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Updates > Scheduling Periodic Software Updates in Private Access
-- Last modified: 2026-09-24T21:06Z
+- Last modified: 2026-12-22T09:41Z
 - Summary: How to schedule a periodic software update for App Connectors, Private Service Edges for Private Access (ZPA), Private Cloud Controllers, and Network Connectors in the Zscaler Admin Console.
 
 You can schedule the date and time when a software component automatically updates to ensure that it doesn't interfere with operations. Software components refer to App Connectors, Private Service Edges for Private Access (ZPA), Private Cloud Controllers, and Network Connectors. Review the following sections to schedule a periodic software update:
@@ -9361,20 +9180,20 @@ To confirm that the update was scheduled, go to the [Network Connector Groups](h
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/scim-api-examples","lastmod":"2026-09-18T13:59Z","nid":"1485146"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/scim-api-examples","lastmod":"2026-12-22T20:06Z","nid":"1485146"} -->
 ## SCIM API Examples
 
 - Source: https://help.zscaler.com/zpa/scim-api-examples
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > SCIM API Examples
-- Last modified: 2026-09-18T13:59Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: Information about Zscaler Private Access (ZPA) cloud service API using SCIM.
 
 Using SCIM operations allows you to fetch, create, update, and delete users and groups. To perform these operations, you must enable SCIM-based provisioning and have your SCIM Service Provider Endpoint and Bearer Token. You must provide the Bearer Token to authenticate the SCIM API calls. To learn more, see [Enabling SCIM for Identity Management](https://help.zscaler.com/zpa/enabling-scim-identity-management).
 
-The SCIM Service Provider Endpoints and references to `scim1.private.zscaler.com` within the examples of this article might differ depending on your organization’s IdP configuration.
+The SCIM Service Provider Endpoints and references to `scim1.private.zscaler.com` within the examples of this article might differ depending on your organization’s identity provider (IdP) configuration.
 
-For a full list of operations supported by the Zscaler SCIM servers, as well as attribute mappings, see [About SCIM APIs](https://help.zscaler.com/zpa/about-scim-apis).
+For a full list of operations supported by the Zscaler SCIM servers, as well as attribute mappings, see [Understanding SCIM APIs](https://help.zscaler.com/zpa/understanding-scim-apis).
 
 All SCIM APIs are rate limited. To learn more, contact Zscaler Support.
 
@@ -9638,7 +9457,7 @@ https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Users/
 {{userId}}
 ```
 
-Provide the `{{userId}}`, the Internal User ID found on the SCIM Users (**Administration**> **Private Access Authentication**> **SCIM Users**) page in the Zscaler Admin Console, in the request endpoint.
+Provide the `{{userId}}`, the Internal User ID found on the SCIM Users page (**Administration**> **Private Access Authentication**> **SCIM Users**), in the request endpoint.
 
 - Curl example
 
@@ -9701,7 +9520,7 @@ https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Users/
 {{userId}}
 ```
 
-Provide the `{{userId}}`, the Internal User ID found on the SCIM Users (**Administration**> **Private Access Authentication**> **SCIM Users**) page in the Zscaler Admin Console, in the request endpoint.
+Provide the `{{userId}}`, the Internal User ID found on the SCIM Users page (**Administration**> **Private Access Authentication**> **SCIM Users**), in the request endpoint.
 
 - Curl example
 
@@ -9837,7 +9656,7 @@ https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Users/
 {{userId}}
 ```
 
-Provide the `{{userId}}`, the Internal User ID found on the SCIM Users (**Administration**> **Private Access Authentication**> **SCIM Users**) page in the Zscaler Admin Console, in the request endpoint.
+Provide the `{{userId}}`, the Internal User ID found on the SCIM Users page (**Administration**> **Private Access Authentication**> **SCIM Users**), in the request endpoint.
 
 - Curl example
 
@@ -9928,7 +9747,7 @@ https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Users/
 {{userId}}
 ```
 
-Provide the `{{userId}}`, the Internal User ID found on the SCIM Users (**Administration**> **Private Access Authentication**> **SCIM Users**) page in the Zscaler Admin Console, in the request endpoint.
+Provide the `{{userId}}`, the Internal User ID found on the SCIM Users page (**Administration**> **Private Access Authentication**> **SCIM Users**), in the request endpoint.
 
 - Curl example
 
@@ -10019,7 +9838,7 @@ https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Users/
 {{userId}}
 ```
 
-Provide the `{{userId}}`, the Internal User ID found on the SCIM Users (**Administration**> **Private Access Authentication >** **SCIM Users**) page in the Zscaler Admin Console, in the request endpoint.
+Provide the `{{userId}}`, the Internal User ID found on the SCIM Users page (**Administration**> **Private Access Authentication >** **SCIM Users**), in the request endpoint.
 
 - Curl example
 
@@ -10102,7 +9921,7 @@ https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Users/
 {{userId}}
 ```
 
-Provide the `{{userId}}`, the Internal User ID found on the SCIM Users **(Administration**> **Private Access Authentication**>**SCIM Users**) page in the Zscaler Admin Console, in the request endpoint.
+Provide the `{{userId}}`, the Internal User ID found on the SCIM Users page **(Administration**> **Private Access Authentication**>**SCIM Users**), in the request endpoint.
 
 - Curl example
 
@@ -10307,7 +10126,7 @@ https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Groups/
 {{groupId}}
 ```
 
-Provide the `{{groupId}}`, the Internal Group ID found on the SCIM Groups (**Administration**> **Private Access Authentication**>**SCIM Users**) page in the Zscaler Admin Console, in the request endpoint.
+Provide the `{{groupId}}`, the Internal Group ID found on the SCIM Groups page (**Administration**> **Private Access Authentication**>**SCIM Groups**), in the request endpoint.
 
 - Curl example
 
@@ -10410,7 +10229,7 @@ https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Groups/
 {{groupId}}
 ```
 
-Provide the `{{groupId}}`, the Internal Group ID found on the SCIM Groups (**Administration**> **Private Access Authentication**> **SCIM Groups**) page in the Zscaler Admin Console, in the request endpoint.
+Provide the `{{groupId}}`, the Internal Group ID found on the SCIM Groups page (**Administration**> **Private Access Authentication**> **SCIM Groups**), in the request endpoint.
 
 - Curl example
 
@@ -10476,7 +10295,7 @@ https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Groups/
 {{groupId}}
 ```
 
-Provide the `{{groupId}}`, the Internal Group ID found on the SCIM Groups (**Administration**> **Private Access Authentication**>**SCIM Groups**) page in the Zscaler Admin Console, in the request endpoint.
+Provide the `{{groupId}}`, the Internal Group ID found on the SCIM Groups page (**Administration**> **Private Access Authentication**>**SCIM Groups**), in the request endpoint.
 
 - Curl example
 
@@ -10542,7 +10361,7 @@ https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Groups/
 {{groupId}}
 ```
 
-Provide the `{{groupId}}`, the Internal Group ID found on the SCIM Groups (**Administration**> **Private Access Authentication** > **SCIM Groups**) page in the Zscaler Admin Console, in the request endpoint.
+Provide the `{{groupId}}`, the Internal Group ID found on the SCIM Groups page (**Administration**> **Private Access Authentication** > **SCIM Groups**), in the request endpoint.
 
 - Curl example
 
@@ -10606,7 +10425,7 @@ https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Groups/
 {{groupId}}
 ```
 
-Provide the `{{groupId}}`, the Internal Group ID found on the SCIM Groups (**Administration**> **Private Access Authentication**> **SCIM Groups**) page in the Zscaler Admin Console, in the request endpoint.
+Provide the `{{groupId}}`, the Internal Group ID found on the SCIM Groups page (**Administration**> **Private Access Authentication**> **SCIM Groups**), in the request endpoint.
 
 - Curl example
 
@@ -10654,7 +10473,7 @@ https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Groups/
 {{groupId}}
 ```
 
-Provide the `{{groupId}}`, the Internal Group ID found on the SCIM Groups (**Administration**> **Private Access Authentication** > **SCIM Groups**) page in the Zscaler Admin Console, in the request endpoint.
+Provide the `{{groupId}}`, the Internal Group ID found on the SCIM Groups page (**Administration**> **Private Access Authentication** > **SCIM Groups**), in the request endpoint.
 
 - Curl example
 
@@ -10684,44 +10503,44 @@ The following table includes descriptions of available fields you can use for th
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/scim-configuration-guide-microsoft-azure-ad","lastmod":"2026-06-08T12:58Z","nid":"1484441"} -->
-## SCIM Configuration Guide for Microsoft Azure AD
+<!-- ZS-ARTICLE {"url":"/zpa/scim-configuration-guide-microsoft-entra-id","lastmod":"2026-12-22T20:06Z","nid":"1484441"} -->
+## SCIM Configuration Guide for Microsoft Entra ID
 
-- Source: https://help.zscaler.com/zpa/scim-configuration-guide-microsoft-azure-ad
+- Source: https://help.zscaler.com/zpa/scim-configuration-guide-microsoft-entra-id
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Authentication > Identity Management > SCIM Configuration Guides > SCIM Configuration Guide for Microsoft Azure AD
-- Last modified: 2026-06-08T12:58Z
-- Summary: How to configure Microsoft Azure Active Directory (AD) to use SCIM for Private Access.
+- Path: Private Access (ZPA) Help > Authentication > Identity Management > SCIM Configuration Guides > SCIM Configuration Guide for Microsoft Entra ID
+- Last modified: 2026-12-22T20:06Z
+- Summary: How to configure Microsoft Entra ID to use SCIM for Private Access.
 
-This guide provides information on how to set up Microsoft Azure Active Directory (AD) to use SCIM in Private Access (ZPA). This configuration information is different from [setting up Azure AD](https://help.zscaler.com/zpa/configuration-example-microsoft-azure-ad) as an IdP for Private Access.
+This guide provides information on how to set up Microsoft Entra ID to use SCIM in Private Access (ZPA). This configuration information is different from [setting up Entra ID](https://help.zscaler.com/zpa/configuration-guide-microsoft-entra-id) as an IdP for Private Access.
 
-Zscaler and Microsoft are technology partners. To learn more about integrating Zscaler and Microsoft Azure AD, see the [Zscaler and Microsoft Entra ID Passwordless Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-entra-ID-passwordless-deployment-guide).
+Zscaler and Microsoft are technology partners. To learn more about integrating Zscaler and Microsoft Entra ID, see the [Zscaler and Microsoft Entra ID Passwordless Deployment Guide](https://help.zscaler.com/zscaler-technology-partners/zscaler-and-microsoft-entra-ID-passwordless-deployment-guide).
 
 ## Prerequisites
 
 Ensure that you have:
 
-- A premium Azure AD subscription
-- An existing directory in Azure AD
-- A Private Access account with an administrator role that allows you to add a SCIM Configuration
+- A premium Entra ID subscription.
+- An existing directory in Entra ID.
+- A Private Access account with an administrator role that allows you to add a SCIM Configuration.
 
 ## Configuring SCIM for Identity Management
 
-Using SCIM allows you to quickly remove users from Private Access when you delete them in your user directory. To use [SCIM](https://help.zscaler.com/zpa/about-scim), you must configure it in Azure AD.
+Using SCIM allows you to quickly remove users from Private Access when you delete them in your user directory. To use [SCIM](https://help.zscaler.com/zpa/about-scim), you must configure it in Entra ID.
 
-The following procedure applies to SCIM configurations for Private Access in Azure AD. You need to begin the [SCIM configuration](https://help.zscaler.com/zpa/enabling-scim-identity-management) process in the Zscaler Admin Console to get the required information in steps 5 and 6.
+The following procedure applies to SCIM configurations for Private Access in Entra ID. You need to begin the [SCIM configuration](https://help.zscaler.com/zpa/enabling-scim-identity-management) process in the Zscaler Admin Console to get the required information in steps 5 and 6.
 
 1. Log in to the [Azure portal](http://portal.azure.com/) and go to **Azure Active Directory** > **Enterprise applications** in the left-side navigation. See image.
-2. Click **All applications**, then click the **Zscaler Private Access (ZPA)** application you [added](https://help.zscaler.com/zpa/configuration-example-microsoft-azure-ad) (in steps 1 to 4) as part of configuring Azure as an IdP. To learn more, see [Configuration Guide for Microsoft Azure AD](https://help.zscaler.com/zpa/configuration-example-microsoft-azure-ad). See image.
+2. Click **All applications**, then click the **Zscaler Private Access (ZPA)** application you [added](https://help.zscaler.com/zpa/configuration-example-microsoft-azure-ad) (in steps 1 to 4) as part of configuring Azure as an IdP. To learn more, see [Configuration Guide for Microsoft Entra ID](https://help.zscaler.com/zpa/configuration-guide-microsoft-entra-id). See image.
 3. Click **Provisioning** in the left-side navigation.
 4. Select **Automatic** from the **Provisioning Mode** drop-down menu. See image.
 5. In the **Tenant URL** field, enter the **SCIM Service Provider Endpoint** that is provided when [enabling SCIM](https://help.zscaler.com/zpa/enabling-scim-identity-management) in the Zscaler Admin Console. See image.
 6. In the **Secret Token** field, enter the **Bearer Token** that is provided when [enabling SCIM](https://help.zscaler.com/zpa/enabling-scim-identity-management) in the Zscaler Admin Console. See image.
-7. Click **Test Connection**. The Azure Active Directory attempts to connect to the SCIM endpoint. When the connection is successful, a verification message appears. If the attempt fails, error information is displayed. Resolve any errors before moving forward.
+7. Click **Test Connection**. Entra ID attempts to connect to the SCIM endpoint. When the connection is successful, a verification message appears. If the attempt fails, error information is displayed. Resolve any errors before moving forward.
 8. Click **Save** after a successful connection to save your credentials. See image.
 9. Set the **Provisioning Status** to **On**. See image.
 10. Set the **Scope** to **Sync only assigned users and groups**.
-11. Click **Save** again to start the Azure AD provisioning service.
+11. Click **Save** again to start the Entra ID provisioning service.
 
 After SCIM is enabled, Zscaler checks if a user is present in the SCIM database. Based on this information, Zscaler decides if the user is allowed or blocked access to Private Access. Customers need to ensure SCIM user sync is complete prior to enabling SCIM policies for these users, otherwise Private Access does not recognize the users and evaluate policies for them. After **SCIM Sync** is enabled, Zscaler recommends waiting a minimum of 48 hours, or up to a week, before enabling SCIM policies. It can take up to several days for the IdP to completely sync all user information to Private Access. Zscaler recommends that **SCIM Sync** be enabled in advance, prior to enabling **SCIM Attributes for Policy**. To learn more, see [Enabling SCIM for Identity Management](https://help.zscaler.com/zpa/enabling-scim-identity-management).
 
@@ -10742,13 +10561,13 @@ After SCIM is enabled, Zscaler checks if a user is present in the SCIM database.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/scim-configuration-guide-okta","lastmod":"2026-09-18T14:02Z","nid":"1484911"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/scim-configuration-guide-okta","lastmod":"2026-12-22T20:06Z","nid":"1484911"} -->
 ## SCIM Configuration Guide for Okta
 
 - Source: https://help.zscaler.com/zpa/scim-configuration-guide-okta
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Authentication > Identity Management > SCIM Configuration Guides > SCIM Configuration Guide for Okta
-- Last modified: 2026-09-18T14:02Z
+- Last modified: 2026-12-22T20:06Z
 - Summary: How to configure Okta to use SCIM for Zscaler Private Access (ZPA).
 
 This guide provides information on how to configure and install the Zscaler Private Access (ZPA) 2.0 app in Okta. Zscaler Private Access 2.0 enables you to use SAML as your method of authentication and SCIM as your method of provisioning.
@@ -10824,7 +10643,7 @@ To sync attributes (e.g. department, job title) with Private Access SCIM:
 - **Display name**: Enter the attribute you are going to sync (e.g., department, job title).
 - **Variable name**: Enter the attribute you are going to sync (e.g., department, job title).
 - **External name**: Enter the attribute you are going to sync (e.g., department, job title).
-- **External namespace**: Enter the url `urn:ietf:params:scim:schemas:extension:enterprise:2.0:User`
+- **External namespace**: Enter the URL `urn:ietf:params:scim:schemas:extension:enterprise:2.0:User`.
 - **Description**: The description for the attribute, if available.
 
 Fill in the additional fields if necessary.
@@ -10835,7 +10654,7 @@ Fill in the additional fields if necessary.
 4. Click the **Okta Users to Zscaler Private Access** tab.
 5. Enter the necessary information:
   - Locate the attribute name in the right column under the SCIM application name.
-  - In the left field, next to the attribute name enter `user.` with the attribute (e.g. user.department, user.jobtitle).
+  - In the left field, next to the attribute name, enter `user.` with the attribute (e.g. user.department, user.jobtitle).
 6. Click **Save Mappings**. See image.
 7. Click **Profile Editor**.
 8. Review the attributes to confirm that the new attribute is synced.
@@ -10870,13 +10689,13 @@ Fill in the additional fields if necessary.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/service-edge-deployment-prerequisites","lastmod":"2026-09-15T11:54Z","nid":"1484511"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/service-edge-deployment-prerequisites","lastmod":"2026-12-02T06:41Z","nid":"1484511"} -->
 ## Private Service Edge Deployment Prerequisites
 
 - Source: https://help.zscaler.com/zpa/service-edge-deployment-prerequisites
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Deployment Guides for Supported Platforms > Private Service Edge Deployment Prerequisites
-- Last modified: 2026-09-15T11:54Z
+- Last modified: 2026-12-02T06:41Z
 - Summary: Detailed specifications and sizing information, platform prerequisites, and best practices for Private Service Edges for Private Access (ZPA), including information on various operating system (OS) security features, firewall requirements, and interoperability guidelines that must be addressed prior to Private Service Edge deployment.
 
 Before deploying a Private Service Edge for Private Access (ZPA) on any supported platform, Zscaler highly recommends reading the following information and making the necessary changes to your organization's environment, where applicable.
@@ -10904,16 +10723,34 @@ The following specifications are recommended by Zscaler for up to 500 Mbps throu
 
 To learn more, see the [Private Service Edge Deployment Guide](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for your platform.
 
-- Disk Space: 64 GB (thin provisioned) for all deployment platforms
+- Disk Space: 80 GB (thin provisioned) for all deployment platforms
 - Network Card: 1 NIC (minimum)
 
 Depending on your deployment use case, each Private Service Edge must be able to accept incoming connections from either internal or external sources or both internal and external sources on TCP port 443. For example, if you enable Private Access for remote and office users, each Private Service Edge needs to accept incoming connections from both internal and external endpoints running Zscaler Client Connector.
+
+For Microsoft Hyper-V deployment, ensure that you have the following:
+
+- Physical server with Windows Server 2025 Standard or Datacenter Edition OS virtualization support
+- Intel VT-x or AMD-V hardware virtualization support
+- Second Level Address Translation (SLAT) support
+- Minimum 16 GB RAM (recommended based on VM workload requirements)
+- Sufficient local storage for Host OS and VM VHDX files
+
+For Microsoft Azure Local deployment, ensure that you have the following:
+
+- An HCI cluster that includes:
+  - Windows Admin Center installed
+  - A designated static management network IP address
+- A node created in the HCI Cluster
+- Servers must be connected to the same network switch and subnet
+- The management server must be reachable and the DNS role configured before joining the domain. You must have an Active Directory (AD) Domain Services (DS) role for joining cluster nodes to the domain.
+- Remote Desktop (RDP) access enabled on each server via `sconfig`
 
 Private Service Edges are reachable over the internet for remote users in a disaster recovery scenario, or when the Private Service Edge is the closest Service Edge.
 
 In the scenario where a Private Service Edge is deployed behind a firewall, the firewall performs destination network address translation (DNAT) for the Private Service Edge's private IP address. In this case, the flow of traffic is from Zscaler Client Connector to the Private Service Edge. The firewall then translates the destination public IP address that Zscaler Client Connector connects to on the private IP address of the Private Service Edge. The firewall advertises a public IP address on the internet. It is necessary to configure the public IP address advertised by the firewall as a [publish IP](https://help.zscaler.com/zpa/about-private-service-edges#AbourSvcEdgePage) of the respective Private Service Edge. In the case of disaster recovery, you must add this IP address as the A record for that Private Service Edge.
 
-Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connectors.
+Your firewalls must be configured to let the Private Service Edge establish outbound connections to the IP addresses of the Public Service Edge for Private Access, and establish inbound connections from App Connectors and Zscaler Client Connector.
 
 The following conditions apply to each Private Service Edge that is placed behind a firewall:
 
@@ -10926,7 +10763,7 @@ After a Private Service Edge is enrolled, an outbound TLS tunnel over TCP port 4
 - Policy configuration download
 - Private Service Edge software upgrades (upgrades are completed based on a weekly schedule)
 
-You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [About Deploying Private Service Edges](https://help.zscaler.com/zpa/about-deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
+You can deploy additional Private Service Edges at any time, using the same provisioning key to add them to the existing Private Service Edge group, while ensuring network and internet connectivity. Private Service Edges are designed to scale elastically. You can deploy additional Private Service Edges in the same Private Service Edge group to increase the total throughput as required by your deployment. Zscaler recommends that you deploy Private Service Edges in pairs (N+1), where N is the number of Private Service Edges as per the sizing requirements. To learn more, see [Deploying Private Service Edges](https://help.zscaler.com/zpa/deploying-service-edges) and [Supported Platforms for Private Service Edges](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms).
 
 After deployment, ensure that the Private Service Edge meets your sizing requirements. To learn more, see [Verify Private Service Edge Sizing Specifications](https://help.zscaler.com/zpa/managing-deployed-software-components#VerifySizing). If disk space fills up in the Private Service Edge, Zscaler recommends archiving files and creating more log space. To learn more, see [Monitoring Private Service Edge Performance](https://help.zscaler.com/zpa/monitoring-private-service-edge-performance#diskspace_archive).
 
@@ -10938,7 +10775,7 @@ Throughput numbers are aggregate (i.e., total inbound and outbound). Each Privat
 
 Zscaler recommends that you check your existing VPN solution's average and peak throughput when determining your sizing requirements. Be sure to only account for user or client VPN traffic and not any site-to-site tunnel traffic.
 
-For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your data center, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
+For example, if you have a 1 Gbps aggregate (i.e., total inbound and outbound) connection in your service location, you can use the 500 Mbps throughput guideline to make sure you have enough Private Service Edges to support the connection and have room for failover (N+1). In this case, you would need to deploy 2 to 3 Private Service Edges to support the 1 Gbps connection.
 
 The exact throughput can vary and depends on other network factors such as your internal network setup, latency, and whether you have double encryption, AppProtection, or ZDX enabled. Make sure that you have enough Private Service Edges to support the connection and room for failover (N+1).
 
@@ -10961,21 +10798,21 @@ Private Service Edges can be deployed in different ways (as private cloud VMs, p
 
 The Private Service Edge VMs distributed by Zscaler for use in private clouds are configured without any remotely accessible services running. Swap partitions are disabled on the Private Service Edge and its VMs to ensure that memory growth does not have an impact on the Private Service Edge performance. For enhanced security, you must use the `passwd` command to change the credentials on the default admin account. To learn more, see the [Private Service Edge Deployment Guides](https://help.zscaler.com/zpa/private-service-edge-management/private-service-edge-deployment-guides-supported-platforms) for the platform you are using.
 
-Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Private Service Edges](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
+Security Technical Implementation Guide (STIG) images are provided for AWS, GCP, Microsoft Azure, Nutanix, and VMware by default. To learn more, see [Private Service Edge Software by Platform](https://help.zscaler.com/zpa/private-service-edge-software-by-platform). The remaining private and public cloud VM images provided by Zscaler are essentially unmodified operating systems (currently based on RHEL 9.x). You can patch these systems when necessary by using the standard yum OS update mechanism. Zscaler recommends that you harden the operating system, including the `sshd-config` file, on the VM images in accordance with your organization's security standards after initial deployment. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#Updating).
 
 Due to the fact that vulnerabilities are regularly found in core open-source components such as DNS resolvers and the Linux Kernel, Zscaler recommends either patching or using new Zscaler-distributed VM images on a regular basis, or protecting Private Service Edges using firewall policies. Additionally, if you've installed the Private Service Edge as a package, Zscaler recommends that you take similar precautions.
 
-Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the data center. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler data centers containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
+Some organizations choose to firewall or otherwise restrict outbound traffic to the internet from the service location. It is possible to deploy a Private Service Edge in such an environment as long as the Private Service Edge is able to reach all Zscaler service locations containing Public Service Edges. For firewall configuration information for your deployment, see [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). To learn more, see [Understanding Zscaler Cloud Names](https://help.zscaler.com/unified/understanding-zscaler-cloud-names).
 
 ## Firewall Requirements and Interoperability Guidelines
 
-All of the Zscaler data centers containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
+All of the Zscaler service locations containing Public Service Edges must be allowed. A partial firewall configuration will result in connectivity problems for end users. Zscaler's policy is to provide a 90-day notice for activating additional IP CIDR ranges to provide organizations with sufficient opportunity for changing control policies.
 
 Because the service enforces TLS certificate pinning for both client and server certificates, all forms of inline or man-in-the-middle TLS interception or inspection must be disabled. Private Service Edge will not function if the TLS certificates presented by the Public Service Edges do not cryptographically verify against Zscaler-trusted public keys.
 
 By design, certificate verification is not configurable to maintain the integrity of the service, so ensure that *.prod.zpath.net is in your SSL bypass list for traffic originating from the Private Service Edge. This is necessary for allowing the Private Service Edge to resolve and reach Public Service Edges. Private Service Edge requires your firewall configuration to accept the incoming connections from the users. Also, if you need to allowlist additional Zscaler IP addresses, refer to [config.zscaler.com/private.zscaler.com/zpa](https://config.zscaler.com/private.zscaler.com/zpa) (for the private.zscaler.com cloud) or [config.zscaler.com/zpatwo.net/zpa](https://config.zscaler.com/zpatwo.net/zpa) (for the zpatwo.net cloud). It might be possible to allowlist based on Zscaler cloud hostnames instead of IP addresses.
 
-Private Service Edges require that the [Zscaler Client Connector](https://help.zscaler.com/z-app) be at least on version 2.1.2.
+Private Service Edges require that [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector) be at least on version 2.1.2.
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -11011,24 +10848,24 @@ To change your configuration warning settings:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/sharing-defined-application-segments","lastmod":"2026-09-22T07:43Z","nid":"1485736"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/sharing-defined-application-segments","lastmod":"2026-12-06T06:06Z","nid":"1485736"} -->
 ## Sharing Defined Application Segments
 
 - Source: https://help.zscaler.com/zpa/sharing-defined-application-segments
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Application Segments > Sharing Defined Application Segments
-- Last modified: 2026-09-22T07:43Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: How to share defined application segments between Microtenants.
 
-Applications can be shared explicitly between Microtenants. The Share icon only appears if you are in a [Microtenant](https://help.zscaler.com/zpa/about-microtenants). You can also share defined application segments from one Microtenant to another using the Private Access (ZPA) cloud service API. To learn more, see [Configuring Application Segments Using API](https://help.zscaler.com/zpa/configuring-application-segments-using-api#MicrotenantSharing).
+Applications can be shared explicitly between [Microtenants](https://help.zscaler.com/zpa/about-microtenants). The Share icon only appears if you are in a Microtenant. You can also share defined application segments from one Microtenant to another, or from one Microtenant to the Default Microtenant, using the Private Access (ZPA) cloud service API. To learn more, see [Configuring Application Segments Using API](https://help.zscaler.com/zpa/configuring-application-segments-using-api#MicrotenantSharing).
 
-To share a defined application segment to another Microtenant:
+To share a defined application segment to another Microtenant, or from one Microtenant to the Default Microtenant:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access**>**Private Applications**>**Defined Application Segments**.
 2. Locate the application segment you want to share, and click the **Share**icon ([Image: Share Icon]). The **Share with Microtenant** window appears.
 3. In the **Share with Microtenant** window: [Image: Select a Microtenant in the Share with Microtenant window]
   1. Review the application segment name to confirm it is the one you want to share.
-  2. Select the Microtenant(s) from the **Microtenant** drop-down menu that the application segment will be shared to. The Default tenant is not an option, as the Share option is also not shown in the Default tenant.
+  2. Select the Microtenant(s) from the **Microtenant** drop-down menu that the application segment will be shared to.
 4. Click **Save**.
 
 A hop in the transaction might occur in the following scenario when a user is connected to a Private Service Edge for Private Access from a Microtenant and accesses the shared application from another Microtenant. For example:
@@ -11041,13 +10878,13 @@ A hop in the transaction might occur in the following scenario when a user is co
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/step-step-configuration-guide-private-access","lastmod":"2026-05-08T14:18Z","nid":"1483446"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/step-step-configuration-guide-private-access","lastmod":"2026-12-02T06:41Z","nid":"1483446"} -->
 ## Step-by-Step Configuration Guide for Private Access
 
 - Source: https://help.zscaler.com/zpa/step-step-configuration-guide-private-access
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Step-by-Step Configuration Guide for Private Access
-- Last modified: 2026-05-08T14:18Z
+- Last modified: 2026-12-02T06:41Z
 - Summary: A step-by-step guide that takes you through the configuration steps that you must complete to begin using Private Access for your organization.
 
 This guide takes you through the configuration steps that you must complete to begin using Private Access for your organization.
@@ -11113,9 +10950,7 @@ Also refer to the following platform-specific Zscaler Client Connector articles:
 - [Using Zscaler Client Connector for Windows](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector)
 - [Using Zscaler Client Connector for macOS](https://help.zscaler.com/zscaler-client-connector/using-zscaler-client-connector#macos)
 
-<p><br /> To learn more, see <a href="/knowledge-base-categories/zscaler-app" target="_blank">Zscaler Client Connector</a>.</p>
-
-App Connectors are lightweight virtual machines (VM) that you must configure in the data centers or virtual private clouds (VPC) that host your application servers. When the App Connectors are configured, they can connect to the ZTE to provide users with access to applications. To configure your App Connectors, see the following articles:
+App Connectors are lightweight virtual machines (VM) that you must configure in the service locations or virtual private clouds (VPC) that host your application servers. When the App Connectors are configured, they can connect to the ZTE to provide users with access to applications. To configure your App Connectors, see the following articles:
 
 - [About App Connectors](https://help.zscaler.com/zpa/about-connectors)
 - [Configuring App Connectors](https://help.zscaler.com/zpa/configuring-connectors)
@@ -11231,13 +11066,13 @@ If you use Okta as an IdP, then you have the option to dynamically create end us
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/step-step-configuration-guide-vpn-legacy-apps","lastmod":"2026-09-02T21:06Z","nid":"1529062"} -->
-## Step-by-Step Configuration Guide for VPN (for Legacy Apps)
+<!-- ZS-ARTICLE {"url":"/zpa/step-step-configuration-guide-vpn-legacy-apps","lastmod":"2026-10-28T10:27Z","nid":"1529062"} -->
+## Step-by-Step Configuration Guide for VPN (For Legacy Apps)
 
 - Source: https://help.zscaler.com/zpa/step-step-configuration-guide-vpn-legacy-apps
 - Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Step-by-Step Configuration Guide for VPN (for Legacy Apps)
-- Last modified: 2026-09-02T21:06Z
+- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Step-by-Step Configuration Guide for VPN (For Legacy Apps)
+- Last modified: 2026-10-28T10:27Z
 - Summary: A high-level overview of how to configure tasks for VPN (for Legacy Apps) in the Zscaler Admin Console.
 
 With VPN (for Legacy Apps), Private Access (ZPA) can natively support a secondary Layer 3 network-based VPN tunnel for applications and services (e.g., VoIP or server-to-client) that require Layer 3 IP-based connectivity consistent with its Zero Trust security architecture and inside-out connection. From a single client for users and a single console for IT administrators, you can migrate to Zero Trust Network Access (ZTNA) with Private Access and completely eliminate legacy VPNs. You can accelerate application modernization while retaining access for users during the transition.
@@ -11344,60 +11179,18 @@ Verify that users can successfully connect to the VPN Service Edge. To learn mor
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/supported-versions-os-compatibility-microsegmentation","lastmod":"2026-10-02T06:33Z","nid":"1531938"} -->
-## Supported Versions & OS Compatibility for Microsegmentation
-
-- Source: https://help.zscaler.com/zpa/supported-versions-os-compatibility-microsegmentation
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Supported Versions & OS Compatibility for Microsegmentation
-- Last modified: 2026-10-02T06:33Z
-- Summary: Information on version compatibility and operating systems that a user needs to deploy to use agents for Microsegmentation.
-
-Before configuring [Microsegmentation policies](https://help.zscaler.com/zpa/about-microsegmentation-policies), you must configure and deploy agents to your physical or virtual machine (VM) based on your operating system (OS).
-
-To learn more, see [About Agents](https://help.zscaler.com/zpa/about-agents),[Configuring Agent Groups](https://help.zscaler.com/zpa/configuring-agent-groups), and [Installing & Upgrading the Agent Manager](https://help.zscaler.com/zpa/installing-upgrading-agent-manager).
-
-Microsegmentation only supports the x86_64 CPU architecture, not ARM64.
-
-## Minimum OS Version Compatibility
-
-Each OS requires a specific compatible version to configure Microsegmentation. Additionally, a minimum required agent version is listed for the OS, if applicable.
-
-| OS | Version | Minimum Required Agent Version |
-| --- | --- | --- |
-| Amazon Linux | AL2 AL 2023 | N/A |
-| Red Hat Enterprise Linux (RHEL) Distribution | RHEL 7.9 (A minimum kernel version of 3.10.0-1160.160.1.el7.x86_64 is required.) RHEL 8 RHEL 9 RHEL 10 | N/A |
-| SUSE Linux Enterprise | SLES 15 SLES 16 | Agent version 1.11.1; Agent manager version 1.11.1 |
-| Ubuntu Distribution | 16.04.7+ LTS 18.04 LTS 20.04 LTS 22.04 LTS 24.04 LTS 26.04 LTS | N/A |
-| Windows | Server 2012 R2 Server 2016 Server 2019 Server 2022 Server 2025 | N/A |
-
-## Supported Platforms for Kubernetes Clusters
-
-You can use Kubernetes clusters as an alternative option to VMs when configuring agent groups for Microsegmentation. The following platforms are supported:
-
-- Amazon Elastic Kubernetes Service (Amazon EKS)
-- Azure Kubernetes Solution (AKS)
-- Google Kubernetes Engine (GKE)
-
-Other container runtimes, such as Docker, are not supported.
-
-To learn more, see [About Kubernetes Clusters for Microsegmentation](https://help.zscaler.com/zpa/about-kubernetes-clusters-microsegmentation).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/supporting-citrix-app-and-desktop-applications","lastmod":"2026-06-16T11:53Z","nid":"1484136"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/supporting-citrix-app-and-desktop-applications","lastmod":"2026-12-02T06:40Z","nid":"1484136"} -->
 ## Supporting Citrix App and Desktop Applications
 
 - Source: https://help.zscaler.com/zpa/supporting-citrix-app-and-desktop-applications
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Enterprise Application Configurations > Supporting Citrix App and Desktop Applications
-- Last modified: 2026-06-16T11:53Z
+- Last modified: 2026-12-02T06:40Z
 - Summary: How to configure Citrix App and Desktop to securely enable Private Access application access to users.
 
-Citrix App and Desktop applications are not accessible via Private Access (ZPA) when a wildcard (e.g., *.domain.com) or FQDN application (e.g., citrix.domain.com) is defined within an application segment. This is due to Citrix's default ICA file returning the IP address of the Citrix server in their data center that services the application request. Although it's possible for Private Access to access these applications using an IP address, this is not an ideal solution and is counter to our Zero Trust solution.
+Citrix App and Desktop applications are not accessible via Private Access (ZPA) when a wildcard (e.g., *.domain.com) or FQDN application (e.g., citrix.domain.com) is defined within an application segment. This is due to Citrix's default ICA file returning the IP address of the Citrix server in their service location that services the application request. Although it's possible for Private Access to access these applications using an IP address, this is not an ideal solution and is counter to our Zero Trust solution.
 
-Instead, you should configure Citrix to return the FQDN for the servers in their data center. This enables XenApp to establish a new connection to the FQDN, which Private Access then uses to pass the service through.
+Instead, you should configure Citrix to return the FQDN for the servers in their service location. This enables XenApp to establish a new connection to the FQDN, which Private Access then uses to pass the service through.
 
 To learn more about how to configure Citrix, refer to the [Citrix documentation](https://support.citrix.com/support-home/home).
 
@@ -11441,13 +11234,13 @@ Zscaler recommends that your users access a proper FTP client (i.e., FireFTP, Fi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/supporting-microsoft-configuration-manager","lastmod":"2026-07-21T09:50Z","nid":"1484396"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/supporting-microsoft-configuration-manager","lastmod":"2026-12-02T06:40Z","nid":"1484396"} -->
 ## Supporting Microsoft Configuration Manager
 
 - Source: https://help.zscaler.com/zpa/supporting-microsoft-configuration-manager
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Enterprise Application Configurations > Supporting Microsoft Configuration Manager
-- Last modified: 2026-07-21T09:50Z
+- Last modified: 2026-12-02T06:40Z
 - Summary: How Private Access supports Microsoft Configuration Manager network traffic.
 
 Organizations use Microsoft Configuration Manager (formerly SCCM) to install updates to devices. Configuration Manager is a client-to-server application that works on a user's local area network (LAN) or wide area network (WAN) by gathering system configuration and updating details from the Configuration Manager server. If there is an update, the Configuration Manager server directs the client to a distribution point to gather the update information and install the update. To learn more, refer to the [Microsoft documentation](https://www.microsoft.com/en-us/cloud-platform/system-center-configuration-manager).
@@ -11456,7 +11249,7 @@ Clients use boundary groups to identify the assigned distribution point where th
 
 Distribution points deliver content to the clients and are used to reduce the WAN traffic, similarly to a content delivery network (CDN). For example, in a location with 100 devices, the devices have a distribution point where they receive their updates instead of pulling updates across the WAN.
 
-When users are remote, the distribution server is identified as the closest to the point where the client's traffic enters the network. With a traditional VPN, the distribution point is selected based on the client IP address assigned by the VPN gateway. For Private Access (ZPA), the client is never placed on the network, which means the client never gets an IP address for the data center network. However, it is possible to support Configuration Manager deployments over Private Access.
+When users are remote, the distribution server is identified as the closest to the point where the client's traffic enters the network. With a traditional VPN, the distribution point is selected based on the client IP address assigned by the VPN gateway. For Private Access (ZPA), the client is never placed on the network, which means the client never gets an IP address for the service location network. However, it is possible to support Configuration Manager deployments over Private Access.
 
 Use one of the following methods for configuring Configuration Manager boundaries:
 
@@ -11606,13 +11399,13 @@ The **Add Application Segment** window appears.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/supporting-sap-applications","lastmod":"2026-09-22T10:05Z","nid":"1484371"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/supporting-sap-applications","lastmod":"2026-10-08T16:46Z","nid":"1484371"} -->
 ## Supporting SAP Applications
 
 - Source: https://help.zscaler.com/zpa/supporting-sap-applications
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Enterprise Application Configurations > Supporting SAP Applications
-- Last modified: 2026-09-22T10:05Z
+- Last modified: 2026-10-08T16:46Z
 - Summary: How to support SAP applications with Private Access.
 
 To control access to SAP applications, you must create application segments and configure DNS search domains. You can create an application segment with a wildcard and a wide port range to allow broad access to SAP apps. However, it is more secure to create application segments for individual apps.
@@ -11666,7 +11459,7 @@ To configure an application segment for SAP applications:
   2. For **Client Connector Access**, in the **TCP Port Ranges** field, enter the TCP port to connect to. In the example from the packet capture, you would enter `3216`, as it's the port for the example0123 application. To learn more about SAP ports, refer to the [SAP documentation](https://help.sap.com/viewer/ports).
 4. [Complete the configuration](https://help.zscaler.com/zpa/configuring-defined-application-segments) for the new application.
 
-For SAP, you can configure DNS search domains for FQDNs in the Zscaler Admin Console. This allows the SAP client to append the search suffix and build the FQDN. However, you can also configure SAP to provide an FQDN instead of a short name, which removes the need to configure a DNS search domain. To learn more, refer to the [SAP documentation](http://sapsecurity-basis.blogspot.com/2014/04/sap-note-434918-configuration-for-fully.html) and see [Adding DNS Search Domains](https://help.zscaler.com/zpa/adding-dns-search-domains).
+For SAP, you can configure DNS search domains for FQDNs in the Zscaler Admin Console. This allows the SAP client to append the search suffix and build the FQDN. However, you can also configure SAP to provide an FQDN instead of a short name, which removes the need to configure a DNS search domain. To learn more, see [Adding DNS Search Domains](https://help.zscaler.com/zpa/adding-dns-search-domains).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -12203,13 +11996,13 @@ If you require an increase in the number of App Connectors due to the tenant's m
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/troubleshooting-manager-software-os-updates","lastmod":"2026-09-24T21:06Z","nid":"1535379"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/troubleshooting-manager-software-os-updates","lastmod":"2026-12-22T09:44Z","nid":"1535379"} -->
 ## Troubleshooting Manager Software and OS Updates
 
 - Source: https://help.zscaler.com/zpa/troubleshooting-manager-software-os-updates
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Troubleshooting Private Access Software Components > Troubleshooting Manager Software and OS Updates
-- Last modified: 2026-09-24T21:06Z
+- Last modified: 2026-12-22T09:44Z
 - Summary: How to troubleshoot issues with automatic upgrades of Manager software and operating system (OS) updates.
 
 This article provides steps to identify and resolve automated Manager software and operating system (OS) update failures, including how to locate issues in the Zscaler Admin Console and diagnose their root causes.
@@ -12256,6 +12049,121 @@ To troubleshoot Manager software and OS update failures:
 5. Run the following command to remove cached files. This verifies if there are any errors in cleaning cached files: `yum clean all`
 6. If the previous steps show the upgrade lock is held by a process using `lsof /var/run/yum.pid`or `cat /var/run/yum.pid`, consider using the kill process (`kill -9 <PID>`) if the lock is not released. Example of an upgrade lock: `Another app is currently holding the yum lock; waiting for it to exit... The other application is: yum Memory : 42 M RSS (287 MB VSZ) Started: Mon Oct 21 20:34:58 2025 - 00:05 ago State : Running, pid: 3924`
 7. If the previous steps show RPM database errors similar to the following example, you can use RPM debugging to fix a corrupted RPM database. Examples of database errors: `error: rpmdb: could not open database error: cannot load RPM database`You can run specific RPM commands with debugging enabled to understand the issue further: `rpm -v --rebuilddb rpm -qa --debug`
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/troubleshooting-network-connectors","lastmod":"2026-12-10T15:10Z","nid":"1548089"} -->
+## Troubleshooting Network Connectors
+
+- Source: https://help.zscaler.com/zpa/troubleshooting-network-connectors
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > VPN (for Legacy Apps) > Network Connector Management > Troubleshooting Network Connectors
+- Last modified: 2026-12-10T15:10Z
+- Summary: How to troubleshoot issues with Network Connectors.
+
+Before you begin to troubleshoot Network Connectors, verify that Network Connector tunnels are established, maintained, and traffic is flowing as expected. For faster troubleshooting, always check the Network Connector status and configuration in the Zscaler Admin Console first. The portal often reveals common issues without needing to access the command-line interface (CLI). To learn more, see [About Network Connectors](https://help.zscaler.com/zpa/about-network-connectors), [Viewing the Network Connectors Dashboard](https://help.zscaler.com/zpa/viewing-network-connectors-dashboard), [About VPN User Logs Diagnostics](https://help.zscaler.com/zpa/about-vpn-user-logs-diagnostics), [Viewing the BGP Peers Dashboard](https://help.zscaler.com/zpa/viewing-bgp-peers-dashboard), and [About VPN Support Information](https://help.zscaler.com/zpa/about-vpn-support-information).
+
+When troubleshooting Network Connectors, consider the following:
+
+- Network Connector System Requirements
+- Enable IP Forwarding
+- Check Internal Network Configuration
+- Check Public Network Configuration
+- Check Running Status
+- Start Network Connector
+- Stop Network Connector
+
+To ensure optimal performance and compatibility, your environment must meet the following system requirements for the Network Connector:
+
+- **Enterprise Linux 9 (EL9)**: Network Connectors are exclusively compatible with EL9 distributions.
+- **Package Format**: Network Connectors are distributed solely in RPM format.
+
+Network Connectors use RPM in different deployment scenarios:
+
+- **Bring Your Own Linux (BYOL) Deployments**: The `ip_forward` kernel parameter must be enabled on the host OS.
+- **Zscaler-Managed Images**: The `ip_forward` setting is preconfigured and enabled by default within these images. No manual configuration for `ip_forward` is required.
+
+Ensure that the Network Connector can forward traffic to your internal application servers.
+
+1. Verify that the server hosting the Network Connector can reach the target application servers through one of the following methods:
+  - **Direct Point-to-Point Connection**: A direct network link is established.
+  - **Default Gateway Routing**: Traffic is routed correctly through the internal network's default gateway.
+  - **Static Routes**: Necessary static routes are configured on the Network Connector host to properly direct packets to the application server's subnet.
+2. Confirm that the application server is configured to accept traffic originating from the Network Connector's client subnets. The application server is configured to not drop packets originating from the preconfigured client subnets as defined in the Zscaler Admin Console and associated with the VPN Service Edge.
+
+Ensure that the Network Connector can establish and maintain a secure VPN tunnel to the [VPN Service Edges](https://help.zscaler.com/zpa/about-vpn-service-edges).
+
+1. Verify that the VPN Service Edge is configured.
+2. Verify crypto routes by running the following command: `sudo /opt/zscaler/bin/wg`The output should look similar to the following: `interface: npwg0 public key: [Connector public key str] private key: (hidden) listening port: 51220 peer: [gateway public key str] endpoint: 54.214.135.178:51820 allowed ips: 192.168.65.0/24 latest handshake: 1 minute, 21 seconds ago transfer: 1.64 MiB received, 2.64 MiB sent persistent keepalive: every 10 seconds peer: [gateway public key str] endpoint: 54.245.248.40:51820 allowed ips: 12.3.4.0/24 latest handshake: 1 minute, 22 seconds ago transfer: 1.64 MiB received, 2.64 MiB sent persistent keepalive: every 10 seconds peer: [gateway public key str] endpoint: 44.238.170.73:51820 allowed ips: 2.2.2.0/24, 1.1.1.0/24 latest handshake: 1 minute, 59 seconds ago transfer: 318.98 KiB received, 10.01 MiB sent persistent keepalive: every 10 seconds peer: [gateway public key str] endpoint: 34.211.253.128:51820 allowed ips: 192.168.20.0/24 latest handshake: 6 days, 11 hours, 16 minutes, 32 seconds ago transfer: 460 B received, 13.88 MiB sent persistent keepalive: every 10 seconds peer: [gateway public key str] endpoint: 44.224.200.110:51820 allowed ips: 3.4.5.0/24, 3.2.3.0/24 transfer: 0 B received, 13.89 MiB sent persistent keepalive: every 10 seconds`
+3. Verify network routings. The commands for this step depend on the deployment mode of your Network Connectors.
+  - For redundancy mode, the Network Connector uses the Border Gateway Protocol (BGP) to exchange routing information with your local routers. To check the BGP session status, run the following command: `sudo vtysh -c "show ip bgp summary"`Read the output and verify:
+    1. Locate the row corresponding to your router's IP address (BGP peer).
+    2. Review the last column `State/PfxRcd` (State/Prefixes received). The column shows a number that indicates how many route prefixes have been successfully received from your router, confirming the BGP session is running. If the column shows `Idle`, `Connect`, or `Active`, the BGP session is not running, and the Network Connector cannot exchange routing information with your router.
+  - For non-redundancy mode, run the following command: `ip route`Read the output and verify:
+    1. Look for routes that correspond to the subnets that should be sent through the tunnel.
+    2. Confirm that these routes point to the correct VPN tunnel interface (e.g., `100.64.0.0/16 dev zs-ike scope link`). An incorrect configuration might send this traffic to the default gateway instead (via `192.168.1.1 dev eth0`) and bypass the VPN tunnel.
+
+To check IP forwarding status:
+
+```
+sudo sysctl net.ipv4.ip_forward
+```
+
+Expected output and interpretations
+
+- `net.ipv4.ip_forward = 0`: IP forwarding is disabled.
+- `net.ipv4.ip_forward = 1`: IP forwarding is enabled.
+
+To enable IP forwarding:
+
+```
+sudo sysctl -w net.ipv4.ip_forward=1
+```
+
+To check the running status:
+
+```
+sudo systemctl status np-connector
+```
+
+The output should look similar to the following:
+
+```
+● np-connector.service - Zscaler Virtual Private Network Connector
+    Loaded: loaded (/usr/lib/systemd/system/np-connector.service; enabled; preset: enabled)
+    Active: active (running) since Mon 2026-10-05 18:07:06 UTC; 1 day 22h ago
+  Main PID: 1779191 (np-connector)
+     Tasks: 41 (limit: 47895)
+    Memory: 107.7M (peak: 151.0M)
+       CPU: 5h 54min 5.388s
+    CGroup: /system.slice/np-connector.service
+            ├─1779191 /opt/zscaler/bin/np-connector -oauth_enrollment
+            └─1779220 np-connector-child
+
+Oct 07 16:49:19 sshi-42402.awslab.dev.zpath.net np-connector-child[1779220]: allowed ips connectors:
+Oct 07 16:49:19 sshi-42402.awslab.dev.zpath.net np-connector-child[1779220]: allowed ips clients:
+Oct 07 16:49:19 sshi-42402.awslab.dev.zpath.net np-connector-child[1779220]: IP routes:
+Oct 07 16:49:19 sshi-42402.awslab.dev.zpath.net sudo[1897710]:  zscaler : PWD=/opt/zscaler/var ; USER=root ; COMMAND=/bin/vtysh -c 'show ip bgp json'
+Oct 07 16:49:19 sshi-42402.awslab.dev.zpath.net sudo[1897713]:  zscaler : PWD=/opt/zscaler/var ; USER=root ; COMMAND=/bin/vtysh -c 'show ip route json'
+Oct 07 16:49:19 sshi-42402.awslab.dev.zpath.net sudo[1897716]:  zscaler : PWD=/opt/zscaler/var ; USER=root ; COMMAND=/bin/vtysh -c 'show ip bgp summary json'
+Oct 07 16:49:19 sshi-42402.awslab.dev.zpath.net sudo[1897719]:  zscaler : PWD=/opt/zscaler/var ; USER=root ; COMMAND=/bin/systemctl status frr
+Oct 07 16:49:19
+```
+
+`Active: active (running)` confirms that the Network Connector is currently active and operating.
+
+To start a Network Connector:
+
+```
+sudo systemctl start np-connector
+```
+
+To stop a Network Connector:
+
+```
+sudo systemctl stop np-connector
+```
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -12320,13 +12228,13 @@ To resolve this issue, manually restart the OAuth service.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/troubleshooting-private-cloud-controllers","lastmod":"2026-07-09T13:22Z","nid":"1532031"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/troubleshooting-private-cloud-controllers","lastmod":"2026-10-13T12:01Z","nid":"1532031"} -->
 ## Troubleshooting Private Cloud Controllers
 
 - Source: https://help.zscaler.com/zpa/troubleshooting-private-cloud-controllers
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Private Cloud Controller Managing & Troubleshooting > Troubleshooting Private Cloud Controllers
-- Last modified: 2026-07-09T13:22Z
+- Last modified: 2026-10-13T12:01Z
 - Summary: Detailed information about troubleshooting Private Cloud Controllers.
 
 This article provides debugging commands in the Private Cloud Controller console to help with troubleshooting. To learn more about Private Cloud Controllers, see [About Private Cloud Controllers](https://help.zscaler.com/zpa/about-private-cloud-controllers). To configure Private Cloud Controllers, see [Configuring Private Cloud Controllers](https://help.zscaler.com/zpa/configuring-private-cloud-controllers).
@@ -13523,28 +13431,69 @@ Installing the supporting files requires 150 MB of disk space for the initial in
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-and-installing-zscaler-dns-record-generator","lastmod":"2026-09-22T12:30Z","nid":"1485411"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-adaptive-traffic-steering","lastmod":"2026-12-17T15:34Z","nid":"1546748"} -->
+## Understanding Adaptive Traffic Steering
+
+- Source: https://help.zscaler.com/zpa/understanding-adaptive-traffic-steering
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Application Management > Application Segments > Understanding Adaptive Traffic Steering
+- Last modified: 2026-12-17T15:34Z
+- Summary: Information on how Adaptive Traffic Steering maintains application availability and minimizes service disruptions during network degradation.
+
+Adaptive Traffic Steering in Private Access (ZPA) is a dynamic rerouting feature designed to maintain application availability and minimize service disruptions during network degradation. It addresses performance issues such as slow response times and connection timeouts caused by transient conditions, including packet loss and increased application round-trip time. By using real-time network health metrics, Adaptive Traffic Steering automatically redirects traffic to alternate paths when degradation is detected, reducing the need for manual failover interventions.
+
+Adaptive Traffic Steering uses near-zero CPU and memory overhead. Raw samples are not stored, sorting does not occur, and there's no new traffic.
+
+Adaptive Traffic Steering ensures that application efficiency and uptime are preserved across both pinpointed and extensive infrastructure failures. It serves to mitigate the consequences of various network disruptions, during blackouts or brownouts, such as:
+
+- Damage to subsea fiber optics
+- Anomalous routing cycles
+- Intermediate carrier service failures
+- Regional access failures, including wars or environmental disasters
+- Conflicts regarding interconnection agreements
+- Network congestion
+
+During a brownout, an [App Connector](https://help.zscaler.com/zpa/about-connectors) scores every data connection with a value of 0 to 100 each minute from the latency it already measures with the connection's heartbeat. If it detects sustained, statistically significant degradation of approximately three minutes, it moves new Microtunnels (M-Tunnels) to an Adaptive Traffic Steering repair path only if it is faster (> than 25%) than existing connections. When the direct path returns to normal functionality, Adaptive Traffic Steering sessions drain naturally.
+
+For example, if during one minute, at least 5 slow samples show latency for 30 seconds and the latency continues for three consecutive strikes (in this case, three minutes), the strike counter declares a brownout. Traffic is rerouted to Adaptive Traffic Steering M-Tunnels only if they are faster than the direct route. Each healthy minute removes one strike to prevent route flapping. If the direct route is healthy for three minutes, traffic in Adaptive Traffic Steering M-Tunnels slowly returns to the direct connection.
+
+Adaptive Traffic Steering is only available for organizations that have Business Continuity configured. To learn more, see [Understanding Business Continuity](https://help.zscaler.com/zpa/understanding-business-continuity).
+
+## Adaptive Traffic Steering for Application Segments
+
+When you [configure a defined application segment](https://help.zscaler.com/zpa/configuring-defined-application-segments), Adaptive Traffic Steering can be enabled to prioritize mission-critical applications and dynamically route traffic along healthier paths.
+
+[Image: Adaptive Traffic Steering setting]
+
+When you enable Adaptive Traffic Steering for applications segments, a warning message appears alerting you that alternate routing paths can introduce higher latency compared to direct connections.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-and-installing-zscaler-dns-record-generator","lastmod":"2026-11-30T17:02Z","nid":"1485411"} -->
 ## Understanding and Installing the Zscaler DNS Record Generator
 
 - Source: https://help.zscaler.com/zpa/understanding-and-installing-zscaler-dns-record-generator
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Disaster Recovery > Understanding and Installing the Zscaler DNS Record Generator
-- Last modified: 2026-09-22T12:30Z
+- Last modified: 2026-11-30T17:02Z
 - Summary: Information on the Zscaler DNS Record Generator found in the Zscaler Admin Console.
 
-The Zscaler DNS Record Generator creates the DNS TXT records and the public and private keys for disaster recovery. The public key is used to verify the activation of Disaster Recovery Mode. The private key is used to sign the DNS TXT record.
+The Zscaler DNS Record Generator creates both signed and unsigned DNS TXT records that are used to activate ZPA Business Continuity and Zscaler Disaster Recovery (for Internet & SaaS and Private Access).
 
-The public key is uploaded on the [Disaster Recovery Settings](https://help.zscaler.com/zpa/about-disaster-recovery-settings) page and when [configuring Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles), and is used to trigger Disaster Recovery Mode. This is considered a signed disaster recovery activation. For improved security, Zscaler recommends that the signed DNS TXT records are used with the Zscaler DNS Record Generator.
+The Zscaler DNS TXT Record Generator is only supported for Windows OS devices, and must be run as an administrator. To run the application as an administrator, right-click the application and select **Run as administrator**.
+
+The public key is used to verify the activation of Disaster Recovery mode. The private key is used to sign the DNS TXT record. The public key is uploaded on the [Disaster Recovery Settings](https://help.zscaler.com/zpa/about-disaster-recovery-settings) page and when [configuring Zscaler Client Connector App Profiles](https://help.zscaler.com/zscaler-client-connector/configuring-zscaler-client-connector-app-profiles), and is used to trigger Disaster Recovery mode. This is considered a signed disaster recovery activation. For improved security, Zscaler recommends that the signed DNS TXT records are used with the Zscaler DNS Record Generator.
 
 In the case of an unsigned disaster recovery activation, the public key does not need to be uploaded.
 
 The Zscaler DNS Record Generator creates the DNS TXT records in the correct format. However, you can create the DNS TXT records manually without the Zscaler DNS Record Generator. Zscaler recommends using the Zscaler DNS Record Generator for simplicity.
 
-The DNS TXT records created by the Zscaler DNS Record Generator use a record format similar to the Domain Key Identified Mail (DKIM) record format. Provided are the DNS TXT record tags:
+The DNS TXT records created by the Zscaler DNS Record Generator use a record format similar to the Domain Key Identified Mail (DKIM) record format. The provided DNS TXT record tags are as follows:
 
 - `v=<1>`: The version of the DNS record.
 - `b=<...>`: The body indicates if Disaster Recovery Mode is enabled (`on`) or disabled (`off`), or if Disaster Recovery Test Mode is enabled (`test`).
-- `m=<...>`: The Internet & SaaS (ZIA) forwarding profile actions indicate if the traffic is sent directly (`fo`) or if the internet access is disabled (`fc`).
+- `m=<...>`: The Internet & SaaS forwarding profile actions indicate if the traffic is sent directly (`fo`) or if the internet access is disabled (`fc`). This record tag is not included for ZPA Business Continuity DNS records.
 - `t=<...>`: The start time of disaster recovery in Coordinated Universal Time (UTC) seconds. This tag is optional and can be skipped for both signed and unsigned disaster recovery activations.
 - `x=<...>`: The end time of disaster recovery in UTC seconds. This tag is optional and can be skipped for both signed and unsigned disaster recovery activations.
 - `n=<...>`: The total number of DNS TXT records required for a multiple-part disaster recovery activation (e.g., `n=2`). This is only present for signed DNS TXT records.
@@ -13553,58 +13502,40 @@ The DNS TXT records created by the Zscaler DNS Record Generator use a record for
 
 Zscaler recommends that the DNS TXT records used to activate disaster recovery must have valid record tags. Invalid `t`, `x`, `n`, `p`, and `bh` tags can result in disaster recovery activation to fail. The Zscaler DNS Record Generator creates DNS TXT records with valid formats and record tags.
 
-The following table lists the format, sample, and supported values for the signed and unsigned DNS TXT records.
+The following tables list the format, sample, and supported values for the following records:
 
-| DNS TXT Record Format | Example DNS TXT Record | Supported Values |
-| --- | --- | --- |
-| Signed DNS TXT records are in two parts, and are in the following formats: `v=1;k=zpa\|zia\|all;b=on\|off\|test;m=fo\|fc;t=<start time>;x=<end time>;n=2;p=1;bh=<first part of hash of all tags before 'n='>`; `v=1;k=zpa\|zia\|all;b=on\|off\|test;m=fo\|fc;t=<start time>;x=<end time>;n=2;p=2;bh=<second part of hash of all tags before 'n='>` | `v=1;b=on;t=1652153049;x=16521539999;n=2;p=1;bh=TukwDQXnOEqC+HJ0T3MubNs0h6nZHa0QoQpHaOy3wSgKAMnEif7RZZM/ANJ3sMXApph1pRD76WG6FDpIA0LPKV8Z66AP048eog31fXl8UIi5XEqUOHSbc1dK1Artu1PNtJkqQ1mA5VkfAMgaGN3MYTeUkF7KAljyBxquSp9W2+`; `v=1;b=on;t=1652153049;x=16521539999;n=2;p=2;bh=QyvM59ZYPm/6czwOUR8dOUhiIPEo9+DJvp1uT4myWhDLJblyRaeVXUveE5HzTIba1DReRucylysTIMF1f0JpnD6Y1AD2QLFNgO90jtgfMvRCb7dmbXPWC2ABeKAKTKDXrFWRizXa3N6lozH+eOYvYPcrkDMMxrRVG2J3k3m21EJQ==` | The version (`v`) is 1. The following values are supported for the activation types (`k`): `zia`: Internet & SaaS; `zpa`: Private Access (ZPA); `all`: Both Internet & SaaS and Private AccessThe following values are supported for the body (`b`): `on`: Enable Disaster Recovery Mode; `off`: Disable Disaster Recovery Mode; `test`: Enable Disaster Recovery Test ModeThe following values are supported for the Internet & SaaS forwarding profile actions (`m`): `fo`: Fail-open, meaning the traffic is sent directly.; `fc`: Fail-close, meaning the internet access is disabled.The Internet & SaaS forwarding profile actions (`m`) can be skipped if you do not want to overwrite the Zscaler Admin Console configuration. The UTC start time (`t`) and end time (`x`) are in seconds and can be skipped for both signed and unsigned disaster recovery activations if the specific start and end times for activation are not needed. The total number of DNS TXT records required for the multiple-part disaster recovery activation (`n`) supports integers. For example: `n=2`. The message part index (`p`) indicates the expected number of DNS TXT record message parts in a multiple-part disaster recovery activation. Signed activation requires two parts of the disaster recovery activation TXT records. The first TXT record includes the record index value (e.g., `p=1`). The second TXT record includes the record index value (e.g., `p=2`). The body hash (`bh`) value is in Base64 format (2,048-bit keys signed with the RSA-SHA256 algorithm) and is obtained by concatenating the hash subparts in order. For example, the first `bh` value `TukwDQXnOEqC+HJ0T3MubNs0h6nZHa0QoQpHaOy3wSgKAMnEif7RZZM/ANJ3sMXApph1pRD76WG6FDpIA0LPKV8Z66AP048eog31fXl8UIi5XEqUOHSbc1dK1Artu1PNtJkqQ1mA5VkfAMgaGN3MYTeUkF7KAljyBxquSp9W2+` is combined or concatenated with `QyvM59ZYPm/6czwOUR8dOUhiIPEo9+DJvp1uT4myWhDLJblyRaeVXUveE5HzTIba1DReRucylysTIMF1f0JpnD6Y1AD2QLFNgO90jtgfMvRCb7dmbXPWC2ABeKAKTKDXrFWRizXa3N6lozH+eOYvYPcrkDMMxrRVG2J3k3m21EJQ==`. The `v`, `b`, `t`, `x`, and `n` tags must match across different DNS TXT records for their `bh` tag values to be combined or concatenated for a valid disaster recovery activation. |
-| Unsigned DNS TXT records are in the following format: `v=1;b=on\|off\|test;t=<start time>;x=<end time>` | `v=1;k=zpa;b=on;m=fo` | The version (`v`) is 1. The following values are supported for the activation types (`k`): `zia`: Internet & SaaS; `zpa`: Private Access; `all`: Both Internet & SaaS and Private AccessThe following values are supported for the body (`b`): `on`: Enable Disaster Recovery Mode; `off`: Disable Disaster Recovery Mode; `test`: Enable Disaster Recovery Test ModeThe following values are supported for the Internet & SaaS forwarding profile actions (`m`): `fo`: Fail-open, meaning the traffic is sent directly.; `fc`: Fail-close, meaning the internet access is disabled.The Internet & SaaS forwarding profile actions (`m`) can be skipped if you do not want to overwrite the Zscaler Admin Console configuration. The UTC start time (`t`) and end time (`x`) are in seconds and can be skipped for both signed and unsigned disaster recovery activations if the specific start and end times for activation are not needed. A given tag is not shown if it does not have a value. For example, a simple unsigned DNS TXT record is `v=1;k=zpa;b=on;m=wf` if start time (`t`) or end time (`x`) is not entered. |
+- Signed and unsigned Disaster Recovery DNS TXT records
+- Signed and unsigned ZPA Business Continuity DNS TXT records
 
-## Installation
+## Installing the Zscaler DNS Record Generator
 
 To install the Zscaler DNS Record Generator:
 
-1. In the Zscaler Admin Console, go to **Infrastructure**>**Business Continuity > Disaster Recovery**> **Settings**.
-2. Click the **Download**icon.
+1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** > **Business Continuity** > **Disaster Recovery** > **Settings**.
+2. Click **Download DNS Record Generator**.
 
 See image.
 
-The Zscaler DNS Record Generator is only supported for Windows OS devices.
-
 1. Open the installer and click **Next**.
 2. Select the checkbox to confirm that you have accepted the terms in the License Agreement, and then click **Next**.
-3. (Optional) Click **Change…** to specify where the Zscaler DNS Record Generator is installed. Select the destination and click **OK**.
+3. (Optional) Click **Change**… to specify where the Zscaler DNS Record Generator is installed. Select the destination and click **OK**.
 4. Click **Next**.
 5. Click **Install**.
 6. Click **Finish**.
 
-After the Zscaler DNS Record Generator is installed, you can proceed to [create the DNS TXT records](https://help.zscaler.com/zpa/creating-dns-txt-records) used to activate disaster recovery.
+After the Zscaler DNS Record Generator is installed, you can proceed to [create the DNS TXT records](https://help.zscaler.com/zpa/creating-dns-txt-records) used to activate disaster recovery and ZPA Business Continuity.
+
+| DNS TXT Record Format | Example DNS TXT Record | Supported Values |
+| --- | --- | --- |
+| Signed DNS TXT records are in two parts in the following formats: `v=1;k=zpa\|zia\|all;b=on\|off\|test;m=fo\|fc;t=<start time>;x=<end time>;n=2;p=1;bh=<first part of hash of all tags before 'n='>`; `v=1;k=zpa\|zia\|all;b=on\|off\|test;m=fo\|fc;t=<start time>;x=<end time>;n=2;p=2;bh=<second part of hash of all tags before 'n='>` | `v=1;b=on;t=1652153049;x=16521539999;n=2;p=1;bh=TukwDQXnOEqC+HJ0T3MubNs0h6nZHa0QoQpHaOy3wSgKAMnEif7RZZM/ANJ3sMXApph1pRD76WG6FDpIA0LPKV8Z66AP048eog31fXl8UIi5XEqUOHSbc1dK1Artu1PNtJkqQ1mA5VkfAMgaGN3MYTeUkF7KAljyBxquSp9W2+`; `v=1;b=on;t=1652153049;x=16521539999;n=2;p=2;bh=QyvM59ZYPm/6czwOUR8dOUhiIPEo9+DJvp1uT4myWhDLJblyRaeVXUveE5HzTIba1DReRucylysTIMF1f0JpnD6Y1AD2QLFNgO90jtgfMvRCb7dmbXPWC2ABeKAKTKDXrFWRizXa3N6lozH+eOYvYPcrkDMMxrRVG2J3k3m21EJQ==` | The version (`v`) is 1. The following values are supported for the activation types (`k`): `zia`: Internet & SaaS; `zpa`: Private Access; `all`: Both Internet & SaaS and Private AccessThe following values are supported for the body (`b`): `on`: Enable Disaster Recovery Mode; `off`: Disable Disaster Recovery Mode; `test`: Enable Disaster Recovery Test ModeThe following values are supported for the Internet & SaaS forwarding profile actions (`m`): `fo`: Fail open, meaning traffic is sent directly; `fc`: Fail close, meaning internet access is disabledThe Internet & SaaS forwarding profile actions (`m`) can be skipped if you do not want to overwrite the Zscaler Admin Console configuration. The UTC start time (`t`) and end time (`x`) are in seconds and can be skipped for both signed and unsigned disaster recovery activations if the specific start and end times for activation are not needed. The total number of DNS TXT records required for the multiple-part disaster recovery activation (`n`) supports integers (e.g., `n=2`). The message part index (`p`) indicates the expected number of DNS TXT record message parts in a multiple-part disaster recovery activation. Signed activation requires two parts of the disaster recovery activation TXT records. The first TXT record includes the record index value (e.g., `p=1`). The second TXT record includes the record index value (e.g., `p=2`). The body hash (`bh`) value is in Base64 format (2,048-bit keys signed with the RSA-SHA256 algorithm) and is obtained by concatenating the hash subparts in order. For example, the first `bh` value `TukwDQXnOEqC+HJ0T3MubNs0h6nZHa0QoQpHaOy3wSgKAMnEif7RZZM/ANJ3sMXApph1pRD76WG6FDpIA0LPKV8Z66AP048eog31fXl8UIi5XEqUOHSbc1dK1Artu1PNtJkqQ1mA5VkfAMgaGN3MYTeUkF7KAljyBxquSp9W2+` is combined or concatenated with `QyvM59ZYPm/6czwOUR8dOUhiIPEo9+DJvp1uT4myWhDLJblyRaeVXUveE5HzTIba1DReRucylysTIMF1f0JpnD6Y1AD2QLFNgO90jtgfMvRCb7dmbXPWC2ABeKAKTKDXrFWRizXa3N6lozH+eOYvYPcrkDMMxrRVG2J3k3m21EJQ==`. The `v`, `b`, `t`, `x`, and `n` tags must match across different DNS TXT records for their `bh` tag values to be combined or concatenated for a valid disaster recovery activation. |
+| Unsigned DNS TXT records are in the following format: `v=1;b=on\|off\|test;t=<start time>;x=<end time>` | `v=1;k=zpa;b=on;m=fo` | The version (`v`) is 1. The following values are supported for the activation types (`k`): `zia`: Internet & SaaS; `zpa`: Private Access; `all`: Both Internet & SaaS and Private AccessThe following values are supported for the body (`b`): `on`: Enable Disaster Recovery Mode; `off`: Disable Disaster Recovery Mode; `test`: Enable Disaster Recovery Test ModeThe following values are supported for the Internet & SaaS forwarding profile actions (`m`): `fo`: Fail open, meaning traffic is sent directly; `fc`: Fail close, meaning internet access is disabledThe Internet & SaaS forwarding profile actions (`m`) can be skipped if you do not want to overwrite the Zscaler Admin Console configuration. The UTC start time (`t`) and end time (`x`) are in seconds and can be skipped for both signed and unsigned disaster recovery activations if the specific start and end times for activation are not needed. A given tag is not shown if it does not have a value. For example, a simple unsigned DNS TXT record is `v=1;k=zpa;b=on;m=wf` if start time (`t`) or end time (`x`) is not entered. |
+
+| DNS TXT Record Format | Example DNS TXT Record | Supported Values |
+| --- | --- | --- |
+| Signed ZPA Business Continuity DNS TXT records are in two parts in the following formats: `v=1;k=zpabcp;b=on\|off\|auto\|test_on\|test_off;t=<start>;x=<end>;n=2;p=1;bh=<first half>`; `v=1;k=zpabcp;b=on\|off\|auto\|test_on\|test_off;t=<start>;x=<end>;n=2;p=2;bh=<second half>` | `v=1;k=zpabcp;b=off;t=1792680753;x=1793285553`; `v=1;k=zpabcp;b=off;t=1791273497;x=1791878297;n=2;p=1;bh=eaYvRMMRBXAWqtRMHhLfPiuu7t6w29DYuQV3I0rOZyzCE6UvZtRekYw9GK6LwWoB0vVkcvjAG8x32XWHvxuNKqna6uAPAmhAb3Nam4jin+s9D+Kws90amqozbMn7rRHtv+swpsxVJHabkMRvx9L2ENNV5ty/5GTi9WsFYwMmy3Af6wGtjRnpW6FBaA98vB` | The version (`v`) is 1. The following is supported for the activation types (`k`): `zpabcp`: ZPA Business ContinuityThe following values are supported for the body (`b`) for `zpabcp`-specific values: `on`: Enable ZPA Business Continuity Mode; `off`: Disable ZPA Business Continuity Mode; `test_on`: Enable ZPA Business Continuity Test Mode; `test_off`: Disable ZPA Business Continuity Test Mode; `auto`: Set to ZPA Business Continuity Default Mode for all usersThe UTC start time (`t`) and end time (`x`) are in seconds and can be skipped for both signed and unsigned ZPA Business Continuity activations if the specific start and end times for activation are not needed. The total number of DNS TXT records required for the multiple-part ZPA Business Continuity activation (`n`) supports integers (e.g. `n=2`). The message part index (`p`) indicates the expected number of DNS TXT record message parts in a multiple-part ZPA Business Continuity activation. Signed activation requires two parts of the ZPA Business Continuity activation TXT records. The first TXT record includes the record index value (e.g., `p=1`). The second TXT record includes the record index value (e.g., `p=2`). The body hash (`bh`) value is in Base64 format (2,048-bit keys signed with the RSA-SHA256 algorithm) and is obtained by concatenating the hash subparts in order. For example, the first `bh` value `TukwDQXnOEqC+HJ0T3MubNs0h6nZHa0QoQpHaOy3wSgKAMnEif7RZZM/ANJ3sMXApph1pRD76WG6FDpIA0LPKV8Z66AP048eog31fXl8UIi5XEqUOHSbc1dK1Artu1PNtJkqQ1mA5VkfAMgaGN3MYTeUkF7KAljyBxquSp9W2+` is combined or concatenated with `QyvM59ZYPm/6czwOUR8dOUhiIPEo9+DJvp1uT4myWhDLJblyRaeVXUveE5HzTIba1DReRucylysTIMF1f0JpnD6Y1AD2QLFNgO90jtgfMvRCb7dmbXPWC2ABeKAKTKDXrFWRizXa3N6lozH+eOYvYPcrkDMMxrRVG2J3k3m21EJQ==`. The `v`, `b`, `t`, `x`, and `n` tags must match across different DNS TXT records for their `bh` tag values to be combined or concatenated for a valid ZPA Business Continuity activation. |
+| Unsigned ZPA Business Continuity DNS TXT records are in the following format: `v=1;k=zpabcp;b=on\|off\|auto\|test_on\|test_off;t=<start>;x=<end>` | `v=1;k=zpabcp;b=off;t=1791273497;x=1791878297;n=2;p=2;bh=9LDgcZtAYfj1Dg4yDQkzJHPu77nb68NkWVMSbOsbqNDg5YjnVr7WMXF8vWPYsjzdKbQ4D2mR5zXkIx3/dErHWE1RudcO4uBTF5oPugO6P5Erv9injIEXtBW+4NNrM0qqlTEyWuQSmJNU6m/CKERXfKUg==` | The version (`v`) is 1. The following is supported for the activation types (`k`): `zpabcp`: ZPA Business ContinuityThe following values are supported for the body (`b`) for `zpabcp-specific` values: `on:` Enable ZPA Business Continuity Mode; `off:` Disable ZPA Business Continuity Mode; `test_on:` Enable ZPA Business Continuity Test Mode; `test_off`: Disable ZPA Business Continuity Test Mode; `auto`: Set to ZPA Business Continuity Default Mode for all usersThe UTC start time (`t`) and end time (`x`) are in seconds and can be skipped for both signed and unsigned ZPA Business Continuity activations if the specific start and end times for activation are not needed. A given tag is not shown if it does not have a value. For example, a simple unsigned DNS TXT record is `v=1;k=zpabcp;b=on` if start time (`t`) or end time (`x`) is not entered. |
 
 [Image: Downloading the DNS Record Generator]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-anti-tamper-protection-microsegmentation","lastmod":"2026-09-04T07:23Z","nid":"1538752"} -->
-## Understanding Anti-Tamper Protection for Microsegmentation
-
-- Source: https://help.zscaler.com/zpa/understanding-anti-tamper-protection-microsegmentation
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Microsegmentation > Agent Management > Understanding Anti-Tamper Protection for Microsegmentation
-- Last modified: 2026-09-04T07:23Z
-- Summary: Information about anti-tamper agent protection for Microsegmentation.
-
-Agent version 1.12.2 is the minimum-supported version for the anti-tamper protection feature.
-
-Anti-tampering protection for Microsegmentation ensures that agent functionality, such as reporting, enforcement, upgrades, etc., can't be maliciously disabled or altered. This includes alterations attempted by an untrusted actor running with admin privileges.
-
-Microsegmentation uses Zscaler Endpoint Protection (ZEP) integration to implement the anti-tamper functionality. The process uses a zero trust approach to prevent actions even if they seem to be made by an admin. ZEP is a solution based on configurable access to files, registry, and process objects. It comes with a simple AT-control API (DLL), that is permissible only for properly signed processes. It installs as a part of the Zscaler Client Connector installation, but is available as a standalone option (ZEPInstaller.exe). This feature supports Windows Server 2022/2025, Linux systems Ubuntu/Debian kernel 5.7 and later, and RHEL-like kernel 4.18.0-372 and later.
-
-After an anti-malware service is launched as protected, other non-protected processes (and even admins) aren't able to stop the service. In the case of updates to the service binaries, the anti-malware service must receive a callback from the installer to stop itself so that it can be serviced. After the service is stopped, the anti-malware installer can perform upgrades.
-
-Agent anti-tamper notifications are logged within the [Agent Telemetry](https://help.zscaler.com/zpa/about-agent-telemetry) page.
-
-For enabling anti-tamper protection on agents and agent groups, see [Enabling Anti-Tamper Protection for Microsegmentation](https://help.zscaler.com/zpa/enabling-anti-tamper-protection-microsegmentation).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -14032,16 +13963,16 @@ The following table includes descriptions and supported field format specificati
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-business-business-b2b-federation","lastmod":"2026-09-12T07:06Z","nid":"1540783"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-business-business-b2b-federation","lastmod":"2026-11-09T13:07Z","nid":"1540783"} -->
 ## Understanding Business-to-Business (B2B) Federation
 
 - Source: https://help.zscaler.com/zpa/understanding-business-business-b2b-federation
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > B2B Exchange > Understanding Business-to-Business (B2B) Federation
-- Last modified: 2026-09-12T07:06Z
+- Last modified: 2026-11-09T13:07Z
 - Summary: Overview of Business-to-Business Federation for application sharing between Private Access partners.
 
-This feature is in limited availability, and requires a Private Access (ZPA) Federation license. To learn more, contact Zscaler Support.
+This feature is in limited availability and requires a Private Access (ZPA) Federation license. To learn more, contact Zscaler Support.
 
 Business-to-Business (B2B) Federation enables organizations to provide seamless Zero Trust access to private applications across independent Private Access tenants. By establishing a secure trust relationship between a host tenant (i.e., the application owner) and a guest tenant (i.e., the user organization), administrators can eliminate the need for complex site-to-site VPNs, manual account duplication, or cumbersome IP address allowlisting. For a complete list of ranges and limits per feature, see [Ranges & Limitations](https://help.zscaler.com/unified/ranges-limitations).
 
@@ -14056,7 +13987,7 @@ To use B2B Federation, ensure the following:
   - Have a Private Access tenant.
   - Complete migration to Authentication Service for admins. To learn more, see [Migrating Zscaler Service Admins to Authentication Service](https://help.zscaler.com/zidentity/migrating-zscaler-service-admins-zidentity)**.**
   - Have Zscaler Experience Center enabled. To learn more, see [What Is Zscaler Experience Center?](https://help.zscaler.com/unified/what-zscaler-experience-center) This feature is only supported for Experience Center.
-  - Partners must have an active Private Access license to use B2B Federation, but only the host partner needs a Federation license to share applications with a Partner.
+  - Partners must have an active Private Access license to use B2B Federation, but only the host partner needs a Federation license to share applications with a partner.
   - Have the Partner permission enabled in their admin role. To learn more, see [Configuring Administrator Roles](https://help.zscaler.com/zpa/configuring-administrator-roles).
 - The host partner must have the Federate Application permission enabled in their admin role. To learn more, see [Configuring Administrator Roles](https://help.zscaler.com/zpa/configuring-administrator-roles).
 - Both the host and guest partners must originate from the same cloud. For example: To learn more about your cloud, see [Customizing Your Account Settings](https://help.zscaler.com/unified/customizing-your-account-settings).
@@ -14109,9 +14040,9 @@ Streamline secure access for external partners (e.g., vendors, suppliers, and st
 
 The following summary details the native B2B partner collaboration use case:
 
-- Accelerated onboarding: Grant partners immediate access to necessary resources without the administrative overhead of traditional network configurations.
-- Granular authorization: Enforce host-defined access policies (e.g., device posture and user identity) to ensure external users reach only specific application segments, preventing lateral movement.
-- Administrative efficiency: Reduce overhead by allowing guest tenants to manage their own users and groups while the host tenant retains control over access policies.
+- **Accelerated onboarding**: Grant partners immediate access to necessary resources without the administrative overhead of traditional network configurations.
+- **Granular authorization**: Enforce host-defined access policies (e.g., device posture and user identity) to ensure external users reach only specific application segments, preventing lateral movement.
+- **Administrative efficiency**: Reduce overhead by allowing guest tenants to manage their own users and groups while the host tenant retains control over access policies.
 
 For example:
 
@@ -14125,22 +14056,22 @@ The following use case information applies to mergers, acquisitions, and divesti
 - Mergers and Acquisitions
 - Divestitures
 
-- Pre-merger due diligence: Provide temporary access to financial systems and audit tools for the acquiring team to assess the target company's data securely.
-- Post-merger integration: Maintain secure access to shared applications across both organizations during the transition period.
+- **Pre-merger due diligence**: Provide temporary access to financial systems and audit tools for the acquiring team to assess the target company's data securely.
+- **Post-merger integration**: Maintain secure access to shared applications across both organizations during the transition period.
 
-- Secure separation: Ensure a divested business unit maintains temporary access to shared corporate services (e.g., HR or Finance systems) while transitioning to its own infrastructure.
-- Cross-entity collaboration: Facilitate long-term R&D or operational partnerships between the parent company and the independent divested entity.
+- **Secure separation**: Ensure a divested business unit maintains temporary access to shared corporate services (e.g., HR or Finance systems) while transitioning to its own infrastructure.
+- **Cross-entity collaboration**: Facilitate long-term R&D or operational partnerships between the parent company and the independent divested entity.
 
 This use case supports organizations that operate across multiple Private Access tenants due to geographic segmentation, business unit siloing, or managed service models. The following use case information applies to multi-tenant and MSSP environments:
 
-- Inter-unit resource sharing: Large enterprises with siloed IT environments can securely share tools (e.g., global ERP systems) between North American, European, and Asia-Pacific tenants without replicating infrastructure.
-- MSSPs: Service providers can manage multiple client tenants and enable secure interaction between them, such as allowing MSSP engineers to access Security Operations Center (SOC) dashboards across different client environments.
+- **Inter-unit resource sharing**: Large enterprises with siloed IT environments can securely share tools (e.g., global ERP systems) between North American, European, and Asia-Pacific tenants without replicating infrastructure.
+- **MSSPs**: Service providers can manage multiple client tenants and enable secure interaction between them, such as allowing MSSP engineers to access Security Operations Center (SOC) dashboards across different client environments.
 
 Federal organizations often maintain separate Private Access tenants to satisfy specific data sensitivity and compliance requirements (e.g., FedRAMP High vs. Moderate). B2B Federation enables secure cross-tenant communication while maintaining regulatory boundaries. The following use case information applies to federal and public sector compliance:
 
-- Intra-agency collaboration: Securely share mission-critical data and reporting tools between federal agencies operating at the same classification level (e.g., FedRAMP High to High).
-- Federal-to-commercial connectivity: Enable federal users to securely access commercial applications hosted within a commercial Private Access tenant, ensuring that federal identity and posture requirements are enforced.
-- Compliance adherence: Maintain strict data sovereignty and audit trails for all cross-tenant transactions, meeting federal oversight standards.
+- **Intra-agency collaboration**: Securely share mission-critical data and reporting tools between federal agencies operating at the same classification level (e.g., FedRAMP High to High).
+- **Federal-to-commercial connectivity**: Enable federal users to securely access commercial applications hosted within a commercial Private Access tenant, ensuring that federal identity and posture requirements are enforced.
+- **Compliance adherence**: Maintain strict data sovereignty and audit trails for all cross-tenant transactions, meeting federal oversight standards.
 
 ## Overview
 
@@ -14154,7 +14085,7 @@ The federation process is as follows:
 
 [Image: B2B Federation overview diagram]
 
-B2B Federation supports only user-to-application access between two partners using Zscaler Client Connector.
+B2B Federation only supports user-to-application access between two partners using Zscaler Client Connector.
 
 ## Federated Applications
 
@@ -14163,13 +14094,13 @@ Federated applications are defined application segments that are created, owned,
 - app.partner.example.com
 - *.partner.example.com
 
-B2B Federation does not support overlapping domains across multiple host partners. If two host partners (e.g., host 1 and host 2) are both federated with a common guest partner (i.e., guest 1), they cannot share the same application domain (e.g., *.app.com). The domain ownership is exclusive (i.e., only the first host partner that registers a domain is permitted to use it within the federation). If a second host partner attempts to configure federation using an already-registered domain, the federation setup will be blocked and will not be allowed to proceed. This restriction ensures domain uniqueness and prevents conflicts in application access routing across federated partners.
+B2B Federation does not support overlapping domains across multiple host partners. If two host partners (e.g., host 1 and host 2) are both federated with a common guest partner (i.e., guest 1), they cannot share the same application domain (e.g., *.app.com). The domain ownership is exclusive (i.e., only the first host partner that registers a domain is permitted to use it within the federation). If a second host partner attempts to configure federation using an already-registered domain, the federation setup will be blocked and cannot proceed. This restriction ensures domain uniqueness and prevents conflicts in application access routing across federated partners.
 
 To learn more, see [About Applications](https://help.zscaler.com/zpa/about-applications) and [Federating Defined Application Segments](https://help.zscaler.com/zpa/federating-defined-application-segments).
 
 ## Policies for B2B Federation
 
-Access policies for federated applications facilitate secure, controlled access between two partners, specifically for selected application segments. Access policies for federated applications allow the Federated B2B partners to establish a Zero Trust connection with access control. To learn more, see [About Access Policy](https://help.zscaler.com/zpa/about-access-policy) and [About Access Policies Defined by Partners](https://help.zscaler.com/zpa/about-access-policies-defined-partners).
+Access policies for federated applications facilitate secure, controlled access between two partners, specifically for selected application segments. Access policies for federated applications allow the Federated B2B partners to establish a Zero Trust connection with access control. To learn more, see [About Access Policies Defined by My Tenant](https://help.zscaler.com/zpa/about-access-policies-defined-my-tenant) and [About Access Policies Defined by Partners](https://help.zscaler.com/zpa/about-access-policies-defined-partners).
 
 Only the guest partner admin can define, configure, and modify access policies to allow guest partners access to the shared host partner applications. The host partner has read-only access to view the policies configured by the guest partner.
 
@@ -14184,15 +14115,15 @@ Only the host partner can configure timeout policies for guest partners. The end
 
 ## End User Experience in Federation
 
-After administrators complete the necessary federation configurations, shared applications are immediately available for guest users. Unlike traditional B2B solutions that require complex access procedures, Private Access B2B Federation provides a seamless and frictionless experience for the end user.
+After admins complete the necessary federation configurations, shared applications are immediately available for guest users. Unlike traditional B2B solutions that require complex access procedures, Private Access B2B Federation provides a seamless and frictionless experience for the end user.
 
 ### Key Access Behaviors
 
 The end user experience provides the following key access behaviors:
 
-- Persistent corporate connection: End users remain connected to their own corporate Zscaler Client Connector at all times.
-- Native authentication: Zscaler Client Connector authentication remains tied exclusively to the user's home (corporate) partner identity (i.e., the guest partner's identity).
-- Simultaneous multi-tenant acess: Users can access shared applications hosted across multiple Private Access partner tenants simultaneously. This requires no reauthentication, profile switching, or changing of the user context.
+- **Persistent corporate connection**: End users remain connected to their own corporate Zscaler Client Connector at all times.
+- **Native authentication**: Zscaler Client Connector authentication remains tied exclusively to the user's home (corporate) partner identity (i.e., the guest partner's identity).
+- **Simultaneous multi-tenant acess**: Users can access shared applications hosted across multiple Private Access partner tenants simultaneously. This requires no reauthentication, profile switching, or changing of the user context.
 
 ### Accessing a Shared Application
 
@@ -14214,13 +14145,13 @@ B2B Federation transforms how organizations manage cross-tenant collaboration by
 - Quantifiable Value
 - Enhanced User and Admin Experience
 
-- Accelerated speed to value: Reduces the time to establish B2B partner access from 30 to 90 days (i.e., the standard for legacy VPN or MPLS) to less than one hour.
-- Mergers & acquisitions and divestiture agility: Enables day-one productivity during mergers by allowing entities to remain independent while securely sharing resources. Streamlines divestitures by simply revoking federation tokens without re-architecting the network.
-- Elimination of legacy costs: Removes the need for expensive network plumbing, such as MPLS, site-to-site VPNs, and dedicated firewall rules.
+- **Accelerated speed to value**: Reduces the time to establish B2B partner access from 30 to 90 days (i.e., the standard for legacy VPN or MPLS) to less than one hour.
+- **Mergers & acquisitions and divestiture agility**: Enables day-one productivity during mergers by allowing entities to remain independent while securely sharing resources. Streamlines divestitures by simply revoking federation tokens without rearchitecting the network.
+- **Elimination of legacy costs**: Removes the need for expensive network plumbing, such as MPLS, site-to-site VPNs, and dedicated firewall rules.
 
-- Unified Zero Trust architecture: Consolidates all user access (internal and B2B) under a single platform, enforcing consistent security policies and eliminating vendor sprawl.
-- Scalability without complexity: Supports rapid growth and concurrent access to multiple Private Access tenants without requiring additional hardware or resource-heavy configurations.
-- Organizational sovereignty: Maintains the host tenant's ultimate authority over application security while empowering guest tenants to manage their own user life cycles.
+- **Unified Zero Trust architecture**: Consolidates all user access (internal and B2B) under a single platform, enforcing consistent security policies and eliminating vendor sprawl.
+- **Scalability without complexity**: Supports rapid growth and concurrent access to multiple Private Access tenants without requiring additional hardware or resource-heavy configurations.
+- **Organizational sovereignty**: Maintains the host tenant's ultimate authority over application security while empowering guest tenants to manage their own user life cycles.
 
 The following table provides the quantifiable metrics and business benefits for B2B Federation:
 
@@ -14229,28 +14160,20 @@ The following table provides the quantifiable metrics and business benefits for 
 | Time to access | Reduces partner onboarding from months to minutes. |
 | Operational & cost savings | Reduce the infrastructure cost by eliminating site-to-site VPN tunnels and firewalls. |
 
-- Seamless end user access: Users stay logged in to their corporate Zscaler Client Connector and access partner applications simultaneously without reauthentication or switching contexts.
-- Real-time governance: Provides shared transaction logs to both host and guest tenants, ensuring complete auditability and faster troubleshooting for Security Information and Event Management (SIEM) or SOC teams.
-- Dynamic control: Admins can instantly pause or terminate federation, immediately dropping all active connections to protect sensitive assets during a security incident.
+- **Seamless end user access**: Users stay logged in to their corporate Zscaler Client Connector and access partner applications simultaneously without reauthentication or switching contexts.
+- **Real-time governance**: Provides shared transaction logs to both host and guest tenants, ensuring complete auditability and faster troubleshooting for Security Information and Event Management (SIEM) or SOC teams.
+- **Dynamic control**: Admins can instantly pause or terminate federation, immediately dropping all active connections to protect sensitive assets during a security incident.
 
 ## Fair Use and Compliance
 
 This section outlines compliance requirements for customers utilizing the B2B Federation feature in Private Access. Customers are solely responsible for ensuring the federation setup aligns with compliance requirements, applicable laws, and internal security policies. The following compliance requirements apply:
 
 - Federation Setup and Verification
-- Cross-Compliance Federation Awareness
 - Restrictions and Application Sharing
 
 Customers bear full responsibility for verifying and assessing the compliance status of their partners (external tenants) prior to configuring federation and sharing applications.
 
 Before federating applications, customers should evaluate whether their partner is compliant with the organization's requirements for a specific application. Zscaler does not validate or restrict federation access based on compliance status.
-
-A federation can exist between higher and lower compliance environments. For example:
-
-- A federation can exist between a FedRamp High and FedRamp Moderate environment. The host partner must validate their guest partner compliance profile and ensure only applications that meet FedRAMP Moderate requirements are federated. Higher-compliance applications (i.e., within FedRamp High environments) must not be shared with a lower-compliance tenant.
-- A federation can exist between a federal and commercial environment. Federal tenants must not share regulated applications or higher-compliance applications with a lower-compliance commercial tenant.
-
-It is the responsibility of the higher compliance tenant (e.g., FedRamp High) to ensure that applications shared with a lower compliance environment (e.g., FedRamp Moderate) remain within applicable compliance boundaries. Zscaler does not impose restrictions on this federation configuration, but the responsibility lies with the host to avoid violations.
 
 Zscaler does not inherently restrict or block federation access between partners (Private Access tenants) based on compliance requirements. It is the responsibility of the customers to decide if sharing sensitive data is acceptable under their regulatory obligations. You must ensure that higher compliance tenants do not share sensitive or regulated applications with lower-compliance tenants if doing so risks non-compliance or regulatory violations.
 
@@ -14262,21 +14185,21 @@ B2B Federation supports email notifications for events. To learn more, see [Abou
 
 To prevent the inadvertent sharing of sensitive data, logging data as part of the Log Streaming Service (LSS) is obfuscated before sharing resources between companies. The following information applies to obfuscated logs:
 
-- Data processing: The only new piece of metadata added to logs is partner information. However, some of the data attributes are excluded appropriately before being distributed to the relevant partner.
-- Split-log copies with redaction: There are two copies of the relevant log data generated: one copy goes to the guest partner, and the other goes to the host partner. Each copy excludes some of the data attributes to remove proprietary or sensitive information belonging to the other party (e.g., the host's App Connector IP addresses are removed from guest logs, and the guest's user metadata is removed from host logs). Each party's relevant log data is stored in their respective regions.
+- **Data processing**: The only new piece of metadata added to logs is partner information. However, some of the data attributes are excluded appropriately before being distributed to the relevant partner.
+- **Split-log copies with redaction**: There are two copies of the relevant log data generated: one copy goes to the guest partner, and the other goes to the host partner. Each copy excludes some of the data attributes to remove proprietary or sensitive information belonging to the other party (e.g., the host's App Connector IP addresses are removed from guest logs, and the guest's user metadata is removed from host logs). Each party's relevant log data is stored in their respective regions.
 
 To learn more, see [About the Log Streaming Service](https://help.zscaler.com/zpa/about-log-streaming-service).
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-business-continuity","lastmod":"2026-09-17T09:53Z","nid":"1507011"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-business-continuity","lastmod":"2026-11-27T06:06Z","nid":"1507011"} -->
 ## Understanding Business Continuity
 
 - Source: https://help.zscaler.com/zpa/understanding-business-continuity
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Understanding Business Continuity
-- Last modified: 2026-09-17T09:53Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on Business Continuity for Private Access (ZPA).
 
 Business Continuity for Private Access (ZPA) allows users to continue to access applications during Private Access-related cloud outages or Internet Service Provider (ISP) outages. Business Continuity helps organizations achieve uninterrupted access to applications without any manual intervention.
@@ -14322,19 +14245,18 @@ The following limitations apply for Business Continuity:
   - SCIM attributes are not supported. Only SAML attributes are supported for access policies, timeout policies, and client forwarding policies.
 - While in active Business Continuity, configuration changes (including deployment of Private Service Edges and App Connectors) are not supported.
 - Browser Access, Source IP Anchoring, Cloud Connector, and Branch Connector client types are not supported.
-- Machine tunnels are not supported for new and enrolled Zscaler Client Connector users.
 - You cannot renew certificates for on-premises server components (i.e., App Connectors, Private Service Edges, and Private Cloud Controllers) while in active Business Continuity. These components maintain certificate validity for one year, but can be renewed earlier by specifying the Certificate Renewal Threshold when [configuring a Private Cloud](https://help.zscaler.com/zpa/configuring-private-clouds). App Connectors, Private Service Edges, and Private Cloud Controllers do not automatically upgrade to Business Continuity.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-business-continuity-event-log-fields","lastmod":"2026-08-25T08:37Z","nid":"1543031"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-business-continuity-event-log-fields","lastmod":"2026-12-09T12:33Z","nid":"1543031"} -->
 ## Understanding Business Continuity Event Log Fields
 
 - Source: https://help.zscaler.com/zpa/understanding-business-continuity-event-log-fields
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Log Streaming Service > Understanding Business Continuity Event Log Fields
-- Last modified: 2026-08-25T08:37Z
+- Last modified: 2026-12-09T12:33Z
 - Summary: Information on the various Business Continuity Event logs captured by Log Streaming Service (LSS) log receivers.
 
 The Log Streaming Service (LSS) can send Business Continuity Event log information to any third-party log analytics tool. By default, the Business Continuity Event log includes the fields listed in the following table for each log template (i.e., CSV, JSON, TSV). While [configuring your log receiver](https://help.zscaler.com/zpa/configuring-log-receiver), you can edit the default log stream content to capture only specific fields, and create a custom log template.
@@ -14354,13 +14276,13 @@ The following table includes descriptions and supported field format specificati
 | BcMode | Whether the Business Continuity mode is set to On or Off | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]d |
 | GeneratedBy | The Business Continuity Event that generated the log | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]d |
 | GeneratedByGroup | The Business Continuity Event group that generated the log | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]d |
-| GeneratorIP | The IP of the Business Continuity Event Log | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]d |
+| GeneratorIP | The IP address of the Business Continuity Event Log | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]d |
 | Latitude | The latitude coordinate of the Business Continuity Event location | %[OPT]f; %[OPT]o |
 | Longitude | The longitude coordinate of the Business Continuity Event location | %[OPT]f; %[OPT]o |
 | CountryCode | The country code of the Business Continuity Event location | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]d |
 | Continent | The continent of the Business Continuity Event location | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]d |
 | UserPubIP | The User Pub IP address of the Business Continuity Event location | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]d |
-| MicroTenantID | The MicroTenant ID of the Business Continuity Event location | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]d |
+| MicroTenantID | The Microtenant ID of the Business Continuity Event location | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]d |
 
 ```
 "LogTimestamp": "Thu Jun 25 14:56:35 2026","Customer": "acme","Component": "Zscaler Client Connector","UserName": "user1@acme.com","UserPubIP": "199.168.150.161","UserIP": "199.168.150.161","UserLocation": "San Jose, US","BcMode": "OFF","GeneratedBy": "pse-123456789","GeneratedByGroup": "pse grp1","GeneratorIP": "10.18.10.92","Latitude": 37.407300,"Longitude": -121.939000,"CountryCode": "US","Continent": "North America","MicroTenantID":"0"
@@ -14369,20 +14291,18 @@ The following table includes descriptions and supported field format specificati
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-certificates","lastmod":"2026-09-11T08:22Z","nid":"1484066"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-certificates","lastmod":"2026-11-05T13:07Z","nid":"1484066"} -->
 ## Understanding Certificates
 
 - Source: https://help.zscaler.com/zpa/understanding-certificates
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Certificate Management > Understanding Certificates
-- Last modified: 2026-09-11T08:22Z
+- Last modified: 2026-11-05T13:07Z
 - Summary: Information on enrollment and (web server) certificates within the Zscaler Admin Console.
-
-[Watch a video about Certificates](https://fast.wistia.net/embed/iframe/k9inmwljuz) (shows legacy UI).
 
 Within Private Access (ZPA), you must provide certificates for enrollment and for web servers, typically for Browser Access:
 
-- **Enrollment Certificates**: App Connectors, Private Service Edges, Private Cloud Controllers, Network Connectors, and Zscaler Client Connector are issued certificates that are sent by an enrollment certificate. The enrollment certificate must be capable of acting as a certificate authority. To learn more, see [About Enrollment Certificates](https://help.zscaler.com/zpa/about-enrollment-ca-certificates).
+- **Enrollment Certificates**: App Connectors, Private Service Edges, Private Cloud Controllers, Network Connectors, and Zscaler Client Connector are issued certificates that are sent by an enrollment certificate. The enrollment certificate must be capable of acting as a certificate authority. To learn more, see [About Enrollment Certificates](https://help.zscaler.com/zpa/about-enrollment-certificates).
 - **Certificates**: A web server certificate that is used by Private Access to provide access to a web application, typically for Browser Access. If the web server certificate is signed by a public certificate authority, then Private Access encrypts traffic using HTTPS. If the web server certificate is self-signed, or Private Access is unable to verify the chain of trust to the public certificate authority, then HTTP is used. To learn more, see [About (Web Server) Certificates](https://help.zscaler.com/zpa/about-web-server-certificates).
 
 Enrollment and other certificates uploaded to Private Access must be encoded in PEM format.
@@ -14390,26 +14310,26 @@ Enrollment and other certificates uploaded to Private Access must be encoded in 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-client-client-connectivity","lastmod":"2026-06-09T11:43Z","nid":"1485141"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-client-client-connectivity","lastmod":"2026-11-30T14:38Z","nid":"1485141"} -->
 ## Understanding Client-to-Client Connectivity
 
 - Source: https://help.zscaler.com/zpa/understanding-client-client-connectivity
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Peer-to-Peer Connectivity > Understanding Client-to-Client Connectivity
-- Last modified: 2026-06-09T11:43Z
-- Summary: Provides information about client-to-client connectivity for troubleshooting.
+- Last modified: 2026-11-30T14:38Z
+- Summary: Information about client-to-client connectivity for troubleshooting.
 
 In addition to connecting users to private applications, Private Access (ZPA) also supports connecting users to other Private Access-enabled devices for remote assistance or remote troubleshooting. An IT admin can initiate a Remote Desktop Protocol (RDP) connection or a Microsoft Remote Assistance (MSRA) connection to a remote end user's device if support is needed. The connection is established by the Zero Trust Exchange (ZTE) infrastructure.
 
 Enabling client-based remote assistance allows for troubleshooting on an end user's Windows, Mac, or Linux device. An admin must [configure a regular expression](https://help.zscaler.com/zpa/configuring-client-based-remote-assistance) in the Zscaler Admin Console for client-to-client connectivity to work. To learn more, see [Validating a Client Hostname](https://help.zscaler.com/zpa/validating-client-hostname).
 
-When [configuring application segments](https://help.zscaler.com/zpa/configuring-defined-application-segments) for client-to-client connectivity, the configured hostnames or fully qualified domain names (FQDNs) must match the regular expression used to validate a client hostname (e.g., `testPC.example.com` matches the regular expression `.*\.example\.com`).
+When [configuring application segments](https://help.zscaler.com/zpa/configuring-defined-application-segments) for client-to-client connectivity, the configured hostnames or FQDNs must match the regular expression used to validate a client hostname (e.g., `testPC.example.com` matches the regular expression `.*\.example\.com`).
 
 To successfully enable remote assistance, the client-to-client connected application segment must match the regular expression defined when validating a client hostname. If you have the same namespace for both your applications and workstations and want to limit the remote assistance access only to the admin, Zscaler recommends creating different application segments for client-to-client connectivity and for application access.
 
-For fine-grained access control, Zscaler recommends creating a wildcard application segment that matches with the workstations and with the FQDN matching application segments for the application server.
+For fine-grained access control, Zscaler recommends creating a wildcard application segment that matches with the workstations and with the FQDN-matching application segments for the application server.
 
-Windows and Linux devices must have the primary DNS suffix properly configured, and end users' machines must be running [Zscaler Client Connector versions 3.9.0.169](https://help.zscaler.com/zscaler-client-connector/understanding-zscaler-client-connector-app-downloads) or later for Windows, versions 1.4 or later for Linux, or versions 3.7 or later for macOS. An admin must run Zscaler Client Connector with Private Access enabled. To verify that the user's device is registered for remote assistance, confirm that the Valid Hostname field is True for the user's session in the [User Status Diagnostics](https://help.zscaler.com/zpa/accessing-user-status-diagnostics). Additionally, Zscaler Client Connector shows the device's FQDN on the **Private Access** tab for the **Client**field if the registration is successful.
+Windows and Linux devices must have the primary DNS suffix properly configured, and end users' machines must be running [Zscaler Client Connector versions 3.9.0.169](https://help.zscaler.com/zscaler-client-connector/understanding-zscaler-client-connector-app-downloads) or later for Windows, versions 1.4 or later for Linux, or versions 3.7 or later for macOS. An admin must run Zscaler Client Connector with Private Access enabled. To verify that the user's device is registered for remote assistance, confirm that the Valid Hostname field is True for the user's session in the [User Status Diagnostics](https://help.zscaler.com/zpa/accessing-user-status-diagnostics). Additionally, Zscaler Client Connector shows the device's FQDN on the Private Access tab for the Client field if the registration is successful.
 
 See image.
 
@@ -14418,13 +14338,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-client-connector-support-multiple-tenants","lastmod":"2026-09-25T14:46Z","nid":"1485516"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-client-connector-support-multiple-tenants","lastmod":"2026-11-30T14:35Z","nid":"1485516"} -->
 ## Understanding Zscaler Client Connector Support for Multiple Tenants
 
 - Source: https://help.zscaler.com/zpa/understanding-client-connector-support-multiple-tenants
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Understanding Zscaler Client Connector Support for Multiple Tenants
-- Last modified: 2026-09-25T14:46Z
+- Last modified: 2026-11-30T14:35Z
 - Summary: Information on Zscaler Client Connector support for multiple tenants and how to configure it for Private Access.
 
 [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/what-is-zscaler-client-connector) supports two Zscaler Tunnels (Z-Tunnels) between Zscaler Client Connector and a Public Service Edge for Private Access (ZPA), or between an App Connector and a Private Service Edge for Private Access.
@@ -14438,21 +14358,21 @@ Zscaler Client Connector supports only a single active tunnel at a time (i.e., t
 Zscaler Client Connector support for multiple tenants is configured in Zscaler Client Connector and the Zscaler Admin Console. To configure Zscaler Client Connector support for multiple tenants:
 
 1. Enable Zscaler Client Connector support for multiple tenants in the Zscaler Admin Console. To learn more, see [About Partner Devices](https://help.zscaler.com/zscaler-client-connector/about-partner-devices) and [Enabling Private Access Partner Logins](https://help.zscaler.com/zscaler-client-connector/enabling-zpa-partner-logins).
-2. Sign in to Zscaler Client Connector using the partner tenant’s username and password. To learn more, see [Adding a Partner Tenant to Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/adding-partner-tenant-zscaler-client-connector).
+2. Sign in to Zscaler Client Connector using the partner tenant's username and password. To learn more, see [Adding a Partner Tenant to Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/adding-partner-tenant-zscaler-client-connector).
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-disaster-recovery","lastmod":"2026-09-21T10:58Z","nid":"1485391"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-disaster-recovery","lastmod":"2026-10-13T12:02Z","nid":"1485391"} -->
 ## Understanding Disaster Recovery
 
 - Source: https://help.zscaler.com/zpa/understanding-disaster-recovery
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Business Continuity Management > Disaster Recovery > Understanding Disaster Recovery
-- Last modified: 2026-09-21T10:58Z
+- Last modified: 2026-10-13T12:02Z
 - Summary: Information on disaster recovery and the Disaster Recovery page within the Zscaler Admin Console.
 
-Enabling disaster recovery ensures business continuity in the event of a disaster scenario that impacts the global Zscaler cloud infrastructure. Disaster recovery is for organizations that depend on the Zscaler cloud to remain operational during disaster events by providing users with access to critical applications.
+Enabling disaster recovery ensures Business Continuity in the event of a disaster scenario that impacts the global Zscaler cloud infrastructure. Disaster recovery is for organizations that depend on the Zscaler cloud to remain operational during disaster events by providing users with access to critical applications.
 
 Zscaler provides support for disaster recovery in both Private Access (ZPA) and Internet & SaaS (ZIA). The contents in this article are about disaster recovery in Private Access To learn more about disaster recovery in Internet & SaaS, see [About Disaster Recovery](https://help.zscaler.com/zia/about-disaster-recovery).
 
@@ -14531,13 +14451,13 @@ You can also download the [Zscaler DNS Record Generator](https://help.zscaler.co
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-double-encryption","lastmod":"2026-08-10T22:45Z","nid":"1483871"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-double-encryption","lastmod":"2026-10-28T10:42Z","nid":"1483871"} -->
 ## Understanding Double Encryption
 
 - Source: https://help.zscaler.com/zpa/understanding-double-encryption
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Application Segments > Understanding Double Encryption
-- Last modified: 2026-08-10T22:45Z
+- Last modified: 2026-10-28T10:42Z
 - Summary: Information about the double encryption methodology between Zscaler Client Connector, Private Access App Connectors, and Service Edges for Private Access.
 
 By default, traffic between Zscaler Client Connector and an App Connector is encrypted using TLS 1.2 tunnels between Zscaler Client Connector and the Public Service Edge or Private Service Edge for Private Access (ZPA), and between the App Connector and the Public Service Edge or Private Service Edge.
@@ -14552,7 +14472,7 @@ Double encryption is associated with the data traffic over an App Connector. Bec
 
 To enable double encryption on relevant applications, the certificates used to sign the connector and client certificates must share a certificate authority (CA). The CA can be either the default CA that was created within Private Access at the provisioning time, or it can be a custom public key infrastructure (PKI) CA from the customer (i.e., the default-provisioned tenants can use double encryption simply by enabling it, as the certificates adhere to the requirements stated above). Double encryption fails if the certificate of a client and a certificate of an App Connector do not share a common root CA. To learn more, see [About Enrollment (CA) Certificates](https://help.zscaler.com/zpa/about-enrollment-ca-certificates).
 
-Double encryption occurs at the domain level. If double encryption is enabled for an application segment containing a domain, then all application segments sharing that domain will have double encryption enabled. For example, if there is an application segment labeled app1.company.com TCP port 80 with double encryption turned on, then a different segment with the same domain (e.g., app1.company.com TCP port 22) will also have double encryption turned on.
+Double encryption occurs at the FQDN level. If double encryption is enabled for an application segment containing a FQDN, then all application segments sharing that FQDN will have double encryption enabled. For example, if there is an application segment labeled app1.company.com TCP port 80 with double encryption turned on, then a different segment with the same FQDN (e.g., app1.company.com TCP port 22) will also have double encryption turned on.
 
 When double encryption is enabled on a specific application segment, traffic for the application matching that application segment is encrypted using Zscaler Client Connector and App Connector certificates signed by the intermediate signing certificates. This encrypted traffic is sent to the Public Service Edges or Private Service Edges through TLS sessions that are initially set up between the Zscaler Client Connector and the App Connector. To learn more about enabling double encryption for an application segment, see [Configuring Defined Application Segments](https://help.zscaler.com/zpa/configuring-defined-application-segments).
 
@@ -14567,18 +14487,18 @@ If you enable double encryption, additional processing by the App Connector is r
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-health-reporting","lastmod":"2026-06-01T13:01Z","nid":"1483861"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-health-reporting","lastmod":"2026-12-02T06:40Z","nid":"1483861"} -->
 ## Understanding Health Reporting
 
 - Source: https://help.zscaler.com/zpa/understanding-health-reporting
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Application Management > Application Segments > Understanding Health Reporting
-- Last modified: 2026-06-01T13:01Z
+- Last modified: 2026-12-02T06:40Z
 - Summary: Information on how to enable application health reporting settings within the Zscaler Admin Console.
 
 When [configuring an application segment](https://help.zscaler.com/zpa/configuring-defined-application-segments), you can specify if the App Connector will check the health of the defined applications and report on it.
 
-For Extranet, the health score represents the health of an IPSec connection between the extranet resource's (partner) data center and the Zscaler cloud. It is a cumulative score of all the components and functions for that connection. You can have multiple connections between an extranet resource and the Zscaler cloud. Each extranet resource can have multiple locations, and each location can have multiple tunnels to the Zscaler cloud. The health of the application itself is not evaluated.
+For Extranet, the health score represents the health of an IPSec connection between the extranet resource's (partner) service location and the Zscaler cloud. It is a cumulative score of all the components and functions for that connection. You can have multiple connections between an extranet resource and the Zscaler cloud. Each extranet resource can have multiple locations, and each location can have multiple tunnels to the Zscaler cloud. The health of the application itself is not evaluated.
 
 If you enable Health Reporting, the App Connector checks the application reachability to the server on each TCP and UDP port specified in the application segment configuration. Depending on how the application is defined, the App Connector checks the reachability in different ways:
 
@@ -14859,13 +14779,13 @@ The applicability of the following log field format guidelines and recommendatio
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-manager-software","lastmod":"2026-09-21T15:48Z","nid":"1485136"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-manager-software","lastmod":"2026-12-22T09:24Z","nid":"1485136"} -->
 ## Understanding the Manager Software
 
 - Source: https://help.zscaler.com/zpa/understanding-manager-software
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Understanding the Manager Software
-- Last modified: 2026-09-21T15:48Z
+- Last modified: 2026-12-22T09:24Z
 - Summary: Information about the Manager software regarding App Connectors, Private Service Edges for Private Access (ZPA), Private Cloud Controllers, and Network Connectors.
 
 This article provides information about the Manager software; details about the Manager version; details about the App Connector, Private Service Edge for Private Access (ZPA), Private Cloud Controller, and Network Connector software versions; and upgrades to all.
@@ -14874,7 +14794,7 @@ When you first deploy the software, a server is required to run the software. Th
 
 The Manager is the `zpa-connector`, `zpa-service-edge`, `zpa-pcc`, or `np-connector` software that is needed to manage the App Connector, Private Service Edge, Private Cloud Controller, or Network Connector components.
 
-The Manager software downloads a new software, (e.g., `zpa-connector-child`),that establishes Microtunnels (M-Tunnels) and talks to the internal applications. This child software facilitates access to internal applications for Private Access users.
+The Manager software downloads a new software, (e.g., `zpa-connector-child`), that establishes Microtunnels (M-Tunnels) and talks to the internal applications. This child software facilitates access to internal applications for Private Access users.
 
 ## Manager Version and Current Software Version
 
@@ -14988,13 +14908,13 @@ The following table includes descriptions and supported field format specificati
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-oauth-enrollment","lastmod":"2026-09-24T21:06Z","nid":"1541612"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-oauth-enrollment","lastmod":"2026-12-22T09:44Z","nid":"1541612"} -->
 ## Understanding OAuth Enrollment
 
 - Source: https://help.zscaler.com/zpa/understanding-oauth-enrollment
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Deployment & Management > Understanding OAuth Enrollment
-- Last modified: 2026-09-24T21:06Z
+- Last modified: 2026-12-22T09:44Z
 - Summary: Information about enrolling App Connectors, Private Service Edges for Private Access (ZPA), Private Cloud Controllers, and Network Connectors using OAuth 2.0.
 
 You can enroll software components using either OAuth 2.0 tokens or provisioning keys on Private Access (ZPA) virtual machine (VM) images. Software components refer to App Connectors, Private Service Edges for Private Access, Private Cloud Controllers, and Network Connectors. Zscaler recommends using OAuth to enroll software components because it provides better security with enrollment tokens that expire after two hours and can't be reused, and ease of deployment.
@@ -15008,33 +14928,33 @@ To use OAuth 2.0, the OAuth server FQDN `zpa-oauth.private.zscaler.com` must be 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-policies","lastmod":"2026-09-22T21:06Z","nid":"1483496"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-policies","lastmod":"2026-12-14T13:07Z","nid":"1483496"} -->
 ## Understanding Policies
 
 - Source: https://help.zscaler.com/zpa/understanding-policies
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Policies > Understanding Policies
-- Last modified: 2026-09-22T21:06Z
+- Last modified: 2026-12-14T13:07Z
 - Summary: Information on policies and policy evaluation order for Private Access.
 
 Users cannot access any internal applications you've configured for Private Access (ZPA), regardless of whether you [explicitly define your applications](https://help.zscaler.com/zpa/about-application-access#AboutApplicationDefinitions) or [enable application discovery](https://help.zscaler.com/zpa/about-application-discovery), until you configure policies for them. If you are using the Log Streaming Service (LSS), you can also configure log streaming policies for information captured by a log receiver. To learn more, see [Configuring a Log Receiver](https://help.zscaler.com/zpa/configuring-log-receiver#Step2).
 
-Private Access uses the Name Identifier (NameID) within a SAML assertion for [IdP configuration](https://help.zscaler.com/zpa/about-idps) and authentication. Using NameID as a SAML attribute within access and timeout policy rules is not supported.
+Private Access uses the Name Identifier (NameID) within a SAML assertion for [identity provider (IdP) configuration](https://help.zscaler.com/zpa/about-idps) and authentication. Using NameID as a SAML attribute within access and timeout policy rules is not supported.
 
 However, you can use the value associated with NameID within your policy rule criteria by explicitly defining a user attribute (e.g., Email Address, User Name, etc.). In your IdP's SAML assertion, the user attribute can use the same value, and then you can include this attribute in your policy rule criteria.
 
-- See example SAML JSON
+- See example SAML JSON.
 
 Private Access allows you to apply the following policies to your organization:
 
-- Access Policy: Access policy rules enable you to implement role-based access control. This allows you to define rules that determine who has access to an application. To learn more, see [About Access Policy](https://help.zscaler.com/zpa/about-access-policy). To view examples of how an organization can configure access policy rules for a variety of scenarios, see [Access Policy Configuration Examples](https://help.zscaler.com/zpa/access-policy-configuration-examples).
-- AppProtection Policy: AppProtection policy rules allow you to create rules that define when application requests need to go through an AppProtection control. To learn more, see [About AppProtection Policy](https://help.zscaler.com/zpa/about-appprotection-policy).
-- Browser Protection Policy: Browser Protection policy rules allow you to create rules that define Browser Protection requests for Browser Protection profiles. To learn more, see [About Browser Protection Policy](https://help.zscaler.com/zpa/about-browser-protection-policy).
-- Client Forwarding Policy: Client forwarding policy rules allow you to create rules that define when application requests are forwarded to Private Access from the Zscaler Client Connector. To learn more, see [About Client Forwarding Policy](https://help.zscaler.com/zpa/about-client-forwarding-policy).
-- Isolation Policy: Isolation policy rules allow you to create rules that define what isolation profiles to use or bypass. To learn more, see [About Isolation Policy](https://help.zscaler.com/zpa/about-isolation-policy).
-- Privileged Remote Access (PRA) policies: Privileged Remote Access (PRA) policies consist of privileged credentials policies and consoles policies. Privileged credentials policy rules allow you to assign privileged consoles to include designated credentials. To learn more, see [About Privileged Credentials Policy](https://help.zscaler.com/zpa/about-privileged-credentials-policy). consoles policy rules allow you to set permissions for File Transfer, Clipboard, and Session Recording features. To learn more, see [About Consoles Policy](https://help.zscaler.com/zpa/about-privileged-capabilities-policy).
-- Timeout Policy: Timeout policy rules allow you to create granular rules that control authentication timeout and idle connection timeout settings. To learn more, see [About Timeout Policy](https://help.zscaler.com/zpa/about-timeout-policy).
-- Redirection Policy: Redirection policy rules allow you to set criteria for preferring Private Service Edges for Private Access over Public Service Edges for Private Access. To learn more, see [About Redirection Policy](https://help.zscaler.com/zpa/about-redirection-policy).
+- **Access Policy**: Implement role-based access control and define rules that determine who has access to an application. To learn more, see [About Access Policy](https://help.zscaler.com/zpa/about-access-policy). To view examples of access policy rules for a variety of scenarios, see [Access Policy Configuration Examples](https://help.zscaler.com/zpa/access-policy-configuration-examples).
+- **AppProtection Policy**: Create rules that define when application requests need to go through an AppProtection control. To learn more, see [About AppProtection Policy](https://help.zscaler.com/zpa/about-appprotection-policy).
+- **Browser Protection Policy**: Create rules that define Browser Protection requests for Browser Protection profiles. To learn more, see [About Browser Protection Policy](https://help.zscaler.com/zpa/about-browser-protection-policy).
+- **Client Forwarding Policy**: Create rules that define when application requests are forwarded to Private Access from Zscaler Client Connector. To learn more, see [About Client Forwarding Policy](https://help.zscaler.com/zpa/about-client-forwarding-policy).
+- **Isolation Policy**: Create rules that define what isolation profiles to use or bypass. To learn more, see [About Isolation Policy](https://help.zscaler.com/zpa/about-isolation-policy).
+- **Privileged Remote Access (PRA) policies**: PRA policies consist of privileged credentials policies and consoles policies. You can assign privileged consoles to include designated credentials. To learn more, see [About Privileged Credentials Policy](https://help.zscaler.com/zpa/about-privileged-credentials-policy). You can also set permissions for File Transfer, Clipboard, and Session Recording features. To learn more, see [About Consoles Policy](https://help.zscaler.com/zpa/about-consoles-policy).
+- **Timeout Policy**: Create granular rules that control authentication timeout and idle connection timeout settings. To learn more, see [About Timeout Policy](https://help.zscaler.com/zpa/about-timeout-policy).
+- **Redirection Policy**: Set criteria for preferring Private Service Edges for Private Access over Public Service Edges for Private Access. To learn more, see [About Redirection Policy](https://help.zscaler.com/zpa/about-redirection-policy).
 
 ## Policy Evaluation Order
 
@@ -15043,12 +14963,12 @@ Private Access evaluates policy rules using the most specific application segmen
 Private Access evaluates policy rules in the following order:
 
 1. When the application request is received, Private Access first tries to identify the rule that matches the criteria. If application segments are part of the criteria, then Private Access chooses the rule corresponding to the most specific application segment for a given domain name or IP address.
-2. Private Access evaluates your policy rules and executes the specified action for the rule. Within a set of policy rules, if none of the policy rules apply, then the following applies:
+2. Private Access evaluates your policy rules and activates the specified action for the rule. If none of the policy rules apply, then the following default rules apply:
 
-- For access policy, access to the application is implicitly set to Block Access. This is also the case if you do not define any policy rules at all within the Zscaler Admin Console. To learn more, see [About Access Policy](https://help.zscaler.com/zpa/about-access-policy).
-- For timeout policy, Private Access applies the default timeout policy rule. To learn more, see [About Timeout Policy](https://help.zscaler.com/zpa/about-timeout-policies).
-- For client forwarding policy, access to the application is implicitly set to Forward to Private Access. This is also the case if you do not define any policy rules at all within the Zscaler Admin Console. To learn more, see [About Client Forwarding Policy](https://help.zscaler.com/zpa/about-client-forwarding-policy).
-- For isolation policy, Private Access applies the default isolation policy rule. To learn more, see [About Isolation Policy](https://help.zscaler.com/zpa/about-isolation-policy).
+- For [access policy](https://help.zscaler.com/zpa/about-access-policy), access to the application is set to Block Access. This is also the case if you do not define any policy rules in the Zscaler Admin Console.
+- For [timeout policy](https://help.zscaler.com/zpa/about-timeout-policies), the default timeout policy rule is applied.
+- For [client forwarding policy](https://help.zscaler.com/zpa/about-client-forwarding-policy), access to the application is set to Forward to Private Access. This is also the case if you do not define any policy rules in the Zscaler Admin Console.
+- For [isolation policy](https://help.zscaler.com/zpa/about-isolation-policy), the default isolation policy rule is applied.
 
 These policy evaluation order guidelines apply in the following scenarios:
 
@@ -15058,30 +14978,30 @@ These policy evaluation order guidelines apply in the following scenarios:
 Private Access evaluates policy rules using the most specific application segment and a top-down, first-match principle for Default [Microtenants](https://help.zscaler.com/zpa/about-microtenants), and then evaluates the most specific application segment for a custom Microtenant. However, some caveats apply:
 
 - If you are a user within the Default Microtenant attempting to access an application segment within the Default Microtenant, Private Access evaluates access policies, timeout policies, and client forwarding policies using the most specific application segment that is within the Default Microtenant.
-- If you are a user within a custom Microtenantattempting to access an application segment within a custom Microtenant, Private Access evaluates access policies, timeout policies, and client forwarding policies using the most specific application segment that is within the custom Microtenant.
+- If you are a user within a custom Microtenant attempting to access an application segment within a custom Microtenant, Private Access evaluates access policies, timeout policies, and client forwarding policies using the most specific application segment that is within the custom Microtenant.
 - If you are a user within a custom Microtenant attempting to access an application segment within the Default Microtenant, Private Access evaluates the Default Microtenant first. If there is no match, Private Access evaluates the access policy, timeout policy, client forwarding policy within the custom Microtenant.
 - If you are a user within a custom Microtenant, Private Access evaluates redirection policies for only the custom Microtenant you are within. If you are a user within the Default Microtenant, Private Access evaluates redirection policies only for the Default Microtenant.
 
-- An organization configures an access policy rule that allows all applications for the "Marketing Dept."
+- An organization configures an access policy rule that allows all applications for the Marketing Dept.
 
 See image.
 
-- The organization also configures a policy that denies the "Operations Apps" segment group to the "Marketing Dept."
+- The organization also configures a policy that denies the Operations Apps segment group to the Marketing Dept.
 
 See image.
 
-In this scenario, even if the organization configured the latter policy denying the "Operations App" segment group to the "Marketing Dept," users from "Marketing Dept" still have access to the "Operations Apps" segment group. When a user from the "Marketing Dept" requests an application from the "Operations App" segment group, Private Access first checks the access policy rules and finds the policy rule allowing Marketing users access to any application. It then applies that access policy rule and immediately stops checking any other policies, because a matching policy was found for the user.
+In this scenario, even if the organization configured the latter policy denying the Operations App segment group to the Marketing Dept, users from the Marketing Dept still have access to the Operations Apps segment group. When a user from the Marketing Dept requests an application from the Operations App segment group, Private Access first checks the access policy rules and finds the policy rule allowing Marketing users access to any application. It then applies that access policy rule and immediately stops checking any other policies, because a matching policy was found for the user.
 
 [Image: Add Access Policy with SAML Attributes defined]
 
 [Image: Add Access Policy with Block Access]
 
 - An organization configures an access policy rule that allows access to any application for any user.
-- It temporarily wants to block the "Sales" group from accessing any applications, so it configures an additional access policy rule denying them access.
+- It temporarily wants to block the Sales group from accessing any applications, so it configures an additional access policy rule denying them access.
 
 See image.
 
-In this scenario, users in the "Sales" group are not blocked from accessing any applications because these users match the first policy rule, which allows any users access to any applications. Private Access applies that first access policy rule and disregards the second policy rule. To resolve this issue, the order of the access policy rules must be modified so that the policy rule blocking the "Sales" group comes before the policy rule allowing any users access to any applications.
+In this scenario, users in the Sales group are not blocked from accessing any applications because these users match the first policy rule, which allows any users access to any applications. Private Access applies that first access policy rule and disregards the second policy rule. To resolve this issue, the order of the access policy rules must be modified so that the policy rule blocking the Sales group comes before the policy rule allowing any users access to any applications.
 
 [Image: Access Policy page with rules displayed in table]
 
@@ -15101,39 +15021,37 @@ In this scenario, users in the "Sales" group are not blocked from accessing any 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-preloaded-enrollment-ca-certificates","lastmod":"2026-06-01T12:43Z","nid":"1483701"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-preloaded-enrollment-ca-certificates","lastmod":"2026-11-06T09:17Z","nid":"1483701"} -->
 ## Understanding Preloaded Enrollment (CA) Certificates
 
 - Source: https://help.zscaler.com/zpa/understanding-preloaded-enrollment-ca-certificates
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Certificate Management > Enrollment Certificates > Understanding Preloaded Enrollment (CA) Certificates
-- Last modified: 2026-06-01T12:43Z
+- Last modified: 2026-11-06T09:17Z
 - Summary: Information on the preloaded Zscaler-issued signing certificates within the Zscaler Admin Console that can be used for App Connector and Zscaler Client Connector enrollment.
-
-[Watch a video about Enrollment Certificates](https://fast.wistia.net/embed/iframe/gstgspmdcw) (shows legacy UI).
 
 The following Zscaler-issued signing certificates can be used to enroll Zscaler Client Connector and App Connectors:
 
-- Root: The root (i.e., parent) certificate for the Client and Connector signing certificates.
-- Client: A Private Access signing certificate that can be used for enrollment certificates issued to Zscaler Client Connector. The certificate's trust is established by the Zscaler public key infrastructure (PKI). Its parent certificate is the Zscaler Root certificate. Private Access (ZPA) automatically uses this to sign certificates issued to Zscaler Client Connector, unless you configure another Zscaler-issued certificate.
-- Connector: A signing certificate for Private Access that can be used for enrollment certificates issued to Zscaler Client Connectors. The certificate's trust is also established by the Zscaler PKI.
+- **Root**: The root (i.e., parent) certificate for the Client and Connector signing certificates.
+- **Client**: A Private Access (ZPA) signing certificate that can be used for enrollment certificates issued to Zscaler Client Connector. The certificate's trust is established by the Zscaler public key infrastructure (PKI). Its parent certificate is the Zscaler Root certificate. Private Access automatically uses this to sign certificates issued to Zscaler Client Connector, unless you configure another Zscaler-issued certificate.
+- **Connector**: A signing certificate for Private Access that can be used for enrollment certificates issued to Zscaler Client Connectors. The certificate's trust is also established by the Zscaler PKI.
 
 [Image: Enrollment Certificates page with preloaded Zscaler-issued CA certificates displayed]
 
 These signing certificates are 2048-bit key RSA certificates, which support TLS 1.2 connections (with cipher suite ECDHE-RSA-AES128-GCM-SHA256).
 
-The certificate used to enroll a Private Service Edge must have the same root certificate used by the enrollment certificate for enrolling App Connectors and Zscaler Client Connector. To learn more, see [About Enrollment (CA) Certificates](https://help.zscaler.com/zpa/about-EnrollmentCertificates), [Configuring Private Service Edges](https://help.zscaler.com/zpa/configuring-service-edges), and [Generating Zscaler-Issued Enrollment (CA) Certificates](https://help.zscaler.com/zpa/about-generateEnrollmentCertificate).
+The certificate used to enroll a Private Service Edge must have the same root certificate used by the enrollment certificate for enrolling App Connectors and Zscaler Client Connector. To learn more, see [About Enrollment Certificates](https://help.zscaler.com/zpa/about-enrollment-certificates), [Configuring Private Service Edges](https://help.zscaler.com/zpa/configuring-service-edges), and [Generating Zscaler-Issued Enrollment Certificates](https://help.zscaler.com/zpa/generating-zscaler-issued-enrollment-certificates).
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-private-access-architecture","lastmod":"2026-06-01T09:15Z","nid":"1484551"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-private-access-architecture","lastmod":"2026-12-02T06:41Z","nid":"1484551"} -->
 ## Understanding the Private Access Architecture
 
 - Source: https://help.zscaler.com/zpa/understanding-private-access-architecture
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Understanding the Private Access Architecture
-- Last modified: 2026-06-01T09:15Z
+- Last modified: 2026-12-02T06:41Z
 - Summary: Information on the Private Access service and key components.
 
 Private Access (ZPA) was built from the ground up to provide secure remote access. To learn more about the Zscaler security platform and Internet & SaaS (ZIA) architecture, see [Understanding the Zscaler Cloud Architecture for Internet & SaaS](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture).
@@ -15186,7 +15104,7 @@ Public Service Edges and Private Service Edges use only public keys for authenti
 
 To learn more, see [Understanding Service Edges](https://help.zscaler.com/zpa/understanding-service-edges).
 
-App Connectors provide the authenticated secure interface between an organization's application servers and the ZTE. App Connectors can be distributed using lightweight virtual machines (VM) to run in legacy enterprise data centers and public cloud environments, or as a package that can be installed under supported operating systems.
+App Connectors provide the authenticated secure interface between an organization's application servers and the ZTE. App Connectors can be distributed using lightweight virtual machines (VM) to run in legacy enterprise service locations and public cloud environments, or as a package that can be installed under supported operating systems.
 
 App Connectors are deployed in locations where internal applications reside, or they can be deployed in any location that has connectivity to those applications. Private Access selects the closest App Connector given the location of the user and the App Connector-to-application latency. It is best to install them in redundant (N+1) configurations, where (N) is the number of App Connectors required to support the applications, because they are always active. App Connectors never communicate with each other and do not accept inbound connections. They only require an outbound connection to the internet to reach Public Service Edges or Private Service Edges, so they can provide users access to internal applications in your organization.
 
@@ -15237,13 +15155,13 @@ To learn more, see [About Log Streaming Service](https://help.zscaler.com/zpa/ab
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-private-access-session-status-codes","lastmod":"2026-08-21T07:06Z","nid":"1483916"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-private-access-session-status-codes","lastmod":"2026-12-11T13:37Z","nid":"1483916"} -->
 ## Understanding Private Access Session Status Codes
 
 - Source: https://help.zscaler.com/zpa/understanding-private-access-session-status-codes
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Dashboard & Diagnostics > Applications & Users Monitoring > Understanding Private Access Session Status Codes
-- Last modified: 2026-08-21T07:06Z
+- Last modified: 2026-12-11T13:37Z
 - Summary: Information on session status codes that appear in the Diagnostics pages of the Zscaler Admin Console.
 
 Private Access (ZPA) session status codes appear on the [User Activity Diagnostics](https://help.zscaler.com/zpa/about-user-activity-diagnostics) page. Each table has its own search field and can be sorted by column.
@@ -15282,7 +15200,7 @@ The following is a list of Error status codes:
 | AC: Maximum PRA Session Limit Reached | AST_MT_SETUP_ERR_MAX_SESSIONS_REACHED | The maximum session limit is reached for Privileged Remote Access (PRA) connections on the App Connector. | Add cores and memory to the App Connector or add additional App Connectors. To learn more, contact Zscaler Support. |
 | AC: Memory Limit Exceeded for PRA Connection | AST_MT_SETUP_ERR_MEM_LIMIT_REACHED | The App Connector memory limit is exceeded for a Privileged Remote Access (PRA) connection. No more PRA connections are allowed. | Add memory to the App Connector or add additional App Connectors. Contact Zscaler Support to learn more. |
 | AC: Service Edge not responding to connection request from App Connector | AST_MT_SETUP_TIMEOUT_NO_ACK_TO_BIND | App Connector is unable to setup a data connection to the Public Service Edge or Private Service Edge. The App Connector timed out while waiting for a connection response from the Public Service Edge or Private Service Edge. | Ask the user to reauthenticate. If the error persists, contact Zscaler Support. |
-| AC: DNS resolution failed | INVALID_DOMAIN | None of the App Connectors configured for the application could successfully resolve the hostname within three seconds of sending a DNS request. This might be because of a DNS resolution failure on the App Connector or a misconfigured DNS in the DC environment.; The App Connector resolves DNS successfully, but the health check fails. This might happen because the App Connector cannot reach the application server over the network or the App Connector can reach the application server, but the server is rejecting the health check. | Ensure that the hostname is correctly configured.; Verify the App Connector can consistently resolve DNS for the hostname.; Check that the App Connector can reach the application server and the server accepts requests on the expected ports.; Ensure that services between the App Connector and the application server (e.g., access control lists, host-based firewalls, etc.) allow them to communicate on the expected ports and protocols. |
+| AC: DNS resolution failed | INVALID_DOMAIN | None of the App Connectors configured for the application could successfully resolve the hostname within three seconds of sending a DNS request. This might be because of a DNS resolution failure on the App Connector or a misconfigured DNS in the service location environment.; The App Connector resolves DNS successfully, but the health check fails. This might happen because the App Connector cannot reach the application server over the network or the App Connector can reach the application server, but the server is rejecting the health check. | Ensure that the hostname is correctly configured.; Verify the App Connector can consistently resolve DNS for the hostname.; Check that the App Connector can reach the application server and the server accepts requests on the expected ports.; Ensure that services between the App Connector and the application server (e.g., access control lists, host-based firewalls, etc.) allow them to communicate on the expected ports and protocols. |
 | AC: DNS resolution failed for unmonitored app | AST_MT_SETUP_ERR_NO_DNS_TO_SERVER | The end host (not a proxy or a configured server group) is not resolvable. The code only comes up in a specific use case when there is all of the following: No-health application; Dynamic server discovery is enabled (i.e., no server group configured); The target application has failed to resolve | Execute the Linux Shell Command with the URL that failed in the transaction to understand why the DNS resolution is failing, and why the App Connector is failing the DNS. |
 | AC: Duplicate connection tag ID | AST_MT_SETUP_ERR_DUP_MT_ID | The App Connector cannot set up a data connection because another data connection with the same tag ID already exists. | Ask the user to reauthenticate. If the error persists, contact Zscaler Support. |
 | AC: Error connecting to server | AST_MT_SETUP_ERR_OPEN_SERVER_ERROR | The App Connector experienced an error while setting up a data connection to a specific server. This was because the application server closed the connection with TCP Reset (RST), the server was not listening on the port, or the App Connector did not support PRA. | Verify if the application is reachable from the App Connector, check the available server capacity, or contact Zscaler Support to learn more. |
@@ -15437,6 +15355,7 @@ The following is a list of Info status codes:
 | SE: Connection closed due to missing Server Name Indication | FOHH_CLOSE_REASON_SNI_MISSING | The Public Service Edge or Private Service Edge connection is closed because the SNI is missing. | No action required. |
 | SE: Connection closed successfully | MT_CLOSED_TERMINATED | The connection to the Public Service Edge or Private Service Edge was terminated without issue. | No action required. |
 | SE: Connection failed because HTTP return code was not 200 | FOHH_CLOSE_REASON_HTTP_RESPONSE | The Public Service Edge or Private Service Edge connection was closed because the returned code was not 200. The returned code 200 means that a connection is OK. If the code does not come back with 200, the connection is closed. | No action required. |
+| SE: Connection redirected to another Service Edge | FOHH_CLOSE_REASON_BROKER_REDIRECT | The Private Service Edge connection was redirected to another Private Service Edge due to a restart for maintenance or upgrade purposes. | No action required. |
 | SE: Connection redirected to another Service Edge | FOHH_CLOSE_REASON_REDIRECT | The Public Service Edge or Private Service Edge connection was redirected to another Public Service Edge or Private Service Edge. | No action required. |
 | SE: Connection request timed out | FOHH_CLOSE_REASON_CONNECT_TIMEOUT | The Public Service Edge or Private Service Edge timed out while setting up a connection. This is not an error scenario, only a function of the service. | No action required. |
 | SE: Connection request to server timed out | FOHH_CLOSE_REASON_RX_TIMEOUT | The Public Service Edge or Private Service Edge connection timed out while waiting for a connection response from the server. | No action required. |
@@ -15618,6 +15537,33 @@ The following table includes descriptions and supported field format specificati
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-private-service-edge-redirection-criteria","lastmod":"2026-12-18T06:06Z","nid":"1547192"} -->
+## Understanding Private Service Edge Redirection Criteria
+
+- Source: https://help.zscaler.com/zpa/understanding-private-service-edge-redirection-criteria
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Private Service Edge Management > Private Service Edge Groups > Understanding Private Service Edge Redirection Criteria
+- Last modified: 2026-12-18T06:06Z
+- Summary: Information about selection criteria that determines when a Private Service Edge for Private Access (ZPA) is selected instead of a Public Service Edge.
+
+You can [configure](https://help.zscaler.com/zpa/configuring-private-service-edge-groups) or [edit](https://help.zscaler.com/zpa/editing-service-edge-groups) a Private Service Edge group using the following settings, which determine whether Zscaler Client Connector is redirected to a Private Service Edge for Private Access (ZPA) or Public Service Edge:
+
+- Publicly Accessible
+- Client Connector Trusted Networks
+- Private Service Edge Location
+
+The following table describes the redirection options based on your selections for a Private Service Edge group:
+
+| Publicly Accessible Setting | Client Connector Trusted Networks Setting | Private Service Edge Location | Result |
+| --- | --- | --- | --- |
+| Disabled | Is not set (empty) | Is set | Zscaler Client Connector redirects to a Public Service Edge. |
+| Disabled | Has a trusted network selected (e.g., Trusted Network A) | Is set | If Zscaler Client Connector has a trusted network that matches Trusted Network A, Zscaler Client Connector redirects to the closet Private Service Edge that matches Trusted Network A. If Zscaler Client Connector doesn't have a matching trusted network, Zscaler Client Connector is redirected to a Public Service Edge. |
+| Enabled | Is not set (empty) | Is set | Zscaler Client Connector redirects to a Private Service Edge only if it is geographically closer than any Public Service Edge. Otherwise, Zscaler Client Connector is redirected to a Public Service Edge. In this scenario, the Private Service Edge Location setting is used to determine redirection. |
+| Enabled | Has a trusted network selected (e.g., Trusted Network A) | Is set | If Zscaler Client Connector has a trusted network that matches Trusted Network A, Zscaler Client Connector redirects to the closet Private Service Edge that matches Trusted Network A. If Zscaler Client Connector doesn't have a matching trusted network, Zscaler Client Connector is redirected to a Private Service Edge only if it is geographically closer than any Public Service Edge. If a Private Service Edge isn't geographically closer than any Public Service Edge, Zscaler Client Connector is redirected to a Public Service Edge. In this scenario, the Private Service Edge Location setting is used to determine redirection. |
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/zpa/understanding-private-service-edge-status-log-fields","lastmod":"2026-04-17T11:25Z","nid":"1485071"} -->
 ## Understanding Private Service Edge Status Log Fields
 
@@ -15678,13 +15624,13 @@ The following table includes descriptions and supported field format specificati
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-privileged-remote-access","lastmod":"2026-06-25T12:22Z","nid":"1485876"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-privileged-remote-access","lastmod":"2026-10-28T10:58Z","nid":"1485876"} -->
 ## Understanding Privileged Remote Access
 
 - Source: https://help.zscaler.com/zpa/understanding-privileged-remote-access
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Privileged Remote Access Management > Understanding Privileged Remote Access
-- Last modified: 2026-06-25T12:22Z
+- Last modified: 2026-10-28T10:58Z
 - Summary: An overview of Privileged Remote Access (PRA) and its features within the Zscaler Admin Console.
 
 Privileged Remote Access (PRA) is a clientless remote desktop gateway that enables end users to securely connect to servers, jump hosts and bastion hosts, or desktops using Remote Desktop Protocol (RDP), Secure Shell (SSH), Virtual Network Computing (VNC), and RealVNC from the end user's modern browser without installing Zscaler Client Connector or any browser plugins. PRA allows you to provide third parties (vendors, contractors, suppliers), IT administrators, and remote employees controlled access to your privileged servers and applications.
@@ -15749,12 +15695,13 @@ Privileged credentials allow end users to seamlessly access privileged portals. 
 
 To learn more, see [About Privileged Credentials](https://help.zscaler.com/zpa/about-privileged-credentials).
 
-There are two PRA-specific policies that can be set to provide rules for privileged consoles: privileged credentials policies and consoles policies. You might see both PRA policy options, only one, or neither in your Zscaler Admin Console depending on your enablement of these policy options.
+There are three PRA-specific policies that can be set to provide rules for privileged consoles: privileged credentials policies, consoles policies, and portals policies. You might see all PRA policy options, only one, or none in your Zscaler Admin Console depending on your enablement of these policy options.
 
 To learn more, see [About Privileged Policy](https://help.zscaler.com/zpa/about-privileged-policy).
 
 - Privileged Credential Policies
 - Consoles Policies
+- Portals Policies
 
 Privileged credential policies allow you to assign existing [privileged credentials](https://help.zscaler.com/zpa/about-privileged-credentials) to existing privileged consoles. When an end user accesses a privileged console that has an assigned privileged credentials policy, the end user can access the privileged console without manually logging in. If you delete the privileged credentials policy, the privileged credentials associated with the privileged consoles for that policy are removed and the privileged credential feature no longer applies to that privileged console. The credentials prompt the end user to log in, replacing the credential-provided access.
 
@@ -15766,9 +15713,13 @@ If enabled, the end user can access the File Transfer and Clipboard options from
 
 To learn more, see [About Privileged Consoles Policy](https://help.zscaler.com/zpa/about-consoles-policy).
 
-When you are [configuring a defined application segment](https://help.zscaler.com/zpa/configuring-application-segments), you can enable PRA and assign a protocol to that application segment. When an application segment is PRA enabled, you can select that application segment when creating a privileged console. When an end user selects a privileged console in the PRA Portal, they are taken to the PRA-enabled application segment. When configuring a privileged console, you can only select application segments that aren't PRA enabled.
+Portals policies allow you to manage user permissions that provide the ability to access PRA Portal features, including My Approvals and the PRA File Transfer System. You can configure a portals policy after creating the privileged portals you want to assign control to.
 
-To learn more, see [About Privileged Remote Access Applications](https://help.zscaler.com/zpa/about-privileged-remote-access-applications).
+To learn more, see [About Portals Policy](https://help.zscaler.com/zpa/about-portals-policy).
+
+When you are [configuring a defined application segment](https://help.zscaler.com/zpa/configuring-application-segments), you can enable PRA and assign a protocol to that application segment. When an application segment is PRA enabled, you can select that application segment when creating a privileged console, or you can share defined application segments from one Microtenant to a Default Microtenant. When an end user selects a privileged console in the PRA Portal, they are taken to the PRA-enabled application segment. When configuring a privileged console, you can only select application segments that aren't PRA enabled.
+
+To learn more, see [About Privileged Remote Access Applications](https://help.zscaler.com/zpa/about-privileged-remote-access-applications) and [Sharing Defined Application Segments](https://help.zscaler.com/zpa/sharing-defined-application-segments).
 
 You can view the data and analytics for your PRA features on the User Activity Diagnostics page and the Privileged Sessions page. On the User Activity Diagnostics page, you can view data for Session Recordings, privileged credentials policies, privileged consoles policies, File Transfer, and PRA-related errors. In the User Activity Logs table, you can filter by policy and by Session Recording. The following fields are listed in the Policy column: Consoles Policy ID, File, and Credentials Policy ID. The following fields are listed in the Applications column: Credential Username, Credential Login Type, Files, PRA Error, and Session Recording. You can view the recorded privileged sessions when you click the Play icon in the Session Recording field.
 
@@ -15805,13 +15756,13 @@ To learn more, see [Accessing Privileged Sessions](https://help.zscaler.com/zpa/
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-role-based-access-control-zpa-api","lastmod":"2026-06-01T12:01Z","nid":"1524436"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-role-based-access-control-zpa-api","lastmod":"2026-10-26T21:06Z","nid":"1524436"} -->
 ## Understanding Role-Based Access Control for the ZPA API
 
 - Source: https://help.zscaler.com/zpa/understanding-role-based-access-control-zpa-api
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > API Key Management > Understanding Role-Based Access Control for the ZPA API
-- Last modified: 2026-06-01T12:01Z
+- Last modified: 2026-10-26T21:06Z
 - Summary: How to enforce RBAC for the publicly available ZPA API.
 
 Role-based access control (RBAC) for all ZPA API operations ensures that access to API endpoints is restricted or granted based on user roles and permissions.
@@ -15831,20 +15782,58 @@ To enforce RBAC for the ZPA API:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-server-client-connectivity","lastmod":"2026-04-02T16:17Z","nid":"1485581"} -->
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-scim-apis","lastmod":"2026-12-22T20:06Z","nid":"1485471"} -->
+## Understanding SCIM APIs
+
+- Source: https://help.zscaler.com/zpa/understanding-scim-apis
+- Product: Private Access (ZPA)
+- Path: Private Access (ZPA) Help > Authentication > Identity Management > Understanding SCIM APIs
+- Last modified: 2026-12-22T20:06Z
+- Summary: Information on System for Cross-domain Identity Management (SCIM) APIs, including supported operations and attribute mapping.
+
+The SCIM APIs allow you to use custom SCIM clients to make REST API calls to Zscaler. To learn more, see [About SCIM](https://help.zscaler.com/zpa/about-scim) and [SCIM API Examples](https://help.zscaler.com/zpa/scim-api-examples).
+
+All SCIM APIs are rate limited. To learn more, contact Zscaler Support.
+
+## Operations Supported by the Zscaler SCIM Servers
+
+The following table includes the supported SCIM API operations:
+
+| Operation | HTTP Request |
+| --- | --- |
+| Endpoints/Users |  |
+| Fetch All Users | `GET` `https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Users` |
+| Create User | `POST https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Users` |
+| Fetch User by ID | `GET https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Users/``{{userId}}` |
+| Update User | `PUT https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Users/``{{userId}}` or `PATCH https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Users/``{{userId}}` |
+| Delete User | `DELETE https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Users/``{{userId}}` |
+
+| Endpoints/Groups |  |
+| --- | --- |
+| Fetch All Groups | `GET` `https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Groups` |
+| Create Group | `POST https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Groups` |
+| Fetch Group by ID | `GET https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Groups/``{{groupId}}` |
+| Fetch Groups with Pagination and Sort | `GET https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Groups?startIndex=1&count=10&sortBy=displayName&sortOrder=descending` |
+| Update Group | `PUT` `https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Groups/``{{groupId}}` or `PATCH https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Groups/``{{groupId}}` |
+| Delete Group | `DELETE` `https://{{hostname}}/scim/{{userdb}}/{{idpId}}/v2/Groups/{{groupId}}` |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/zpa/understanding-server-client-connectivity","lastmod":"2026-12-18T15:27Z","nid":"1485581"} -->
 ## Understanding Server-to-Client Connectivity
 
 - Source: https://help.zscaler.com/zpa/understanding-server-client-connectivity
 - Product: Private Access (ZPA)
 - Path: Private Access (ZPA) Help > Administration > Peer-to-Peer Connectivity > Understanding Server-to-Client Connectivity
-- Last modified: 2026-04-02T16:17Z
+- Last modified: 2026-12-18T15:27Z
 - Summary: Information on server-to-client connectivity for use with remote assistance.
 
 This feature is in limited availability. To learn more, contact Zscaler Support.
 
 In addition to connecting users to private applications, Private Access (ZPA) also supports connecting users to other Private Access-enabled devices for remote assistance.
 
-Enabling server-to-client connectivity allows applications on your internal servers to connect through Branch Connectors and Cloud Connectors to endpoints running Zscaler Client Connector. This supports use cases such as remote troubleshooting and software distribution. Server-to-client connectivity allows you to connect to an end user's machine using a Zscaler IP address or FQDN from servers that don't have Zscaler Client Connector installed. This differs from the [client-to-client](https://help.zscaler.com/zpa/understanding-client-client-connectivity) approach where the connectivity is between two endpoints running Zscaler Client Connector. A Zscaler IP, which is a virtual IP address maintained by Zscaler, makes any end user's machine reachable via the Cloud or Branch Connectors for server-to-client connectivity. To learn more, see [About Client Connector IP Assignment](https://help.zscaler.com/zpa/about-client-connector-ip-assignment).
+Enabling server-to-client connectivity allows applications on your internal servers to connect through Zscaler Branch Connectors and Zscaler Cloud Connectors to endpoints running Zscaler Client Connector. This supports use cases such as remote troubleshooting and software distribution. Server-to-client connectivity allows you to connect to an end user's machine using a Zscaler IP address or FQDN from servers that don't have Zscaler Client Connector installed. This differs from the [client-to-client](https://help.zscaler.com/zpa/understanding-client-client-connectivity) approach where the connectivity is between two endpoints running Zscaler Client Connector. A Zscaler IP address, which is a virtual IP address maintained by Zscaler, makes any end user's machine reachable via the Cloud Connectors or Branch Connectors for server-to-client connectivity. To learn more, see [About IP Ranges](https://help.zscaler.com/zpa/about-ip-ranges).
 
 The following diagram shows the network flow for server-to-client connectivity.
 
@@ -15853,7 +15842,7 @@ The following diagram shows the network flow for server-to-client connectivity.
 If you are leveraging virtual Zscaler IP-based connectivity:
 
 - A client or endpoint enrolls in peer-to-peer connectivity when [validating a client hostname](https://help.zscaler.com/zpa/validating-client-hostname).
-- Zscaler assigns a virtual Zscaler IP address from the configured IP range (e.g., 192.168.254.0/24). You can then download the IP assignment details as a CSV file. To learn more, see [About IP Bindings](https://help.zscaler.com/zpa/about-ip-bindings).
+- Zscaler assigns a virtual Zscaler IP address from the configured IP address range (e.g., 192.168.254.0/24). You can then download the IP assignment details as a CSV file. To learn more, see [About IP Bindings](https://help.zscaler.com/zpa/about-ip-bindings).
 - The cloud applications or on-premises applications initiate connectivity to the client over the virtual Zscaler IP address (192.168.254.0/24) on a specific port (e.g., 445).
 - Cloud or Branch Connector (as applicable and based on your policy criteria) intercepts these outgoing requests from the applications and forwards them to the Zscaler cloud for connectivity to the client or endpoint.
 
@@ -15862,933 +15851,18 @@ You can also achieve the virtual IP-based connectivity workflows using FQDN conn
 To successfully enable server-to-client connectivity, the end user must:
 
 - Have [Zscaler Client Connector](https://help.zscaler.com/zscaler-client-connector/understanding-zscaler-client-connector-app-downloads) on their device with Private Access enabled.
-- Deploy a Cloud or Branch Connector. To learn more, see [Zscaler Cloud and Branch Connector Help](https://help.zscaler.com/cloud-branch-connector/getting-started).
-- If you are deploying Cloud or Branch Connector specifically for server-to-client connectivity through an FQDN, Zscaler recommends you configure conditional DNS forwarding so only the DNS requests from the applications requiring server-to-client connections are forwarded to the Cloud or Branch Connector.
-- Update routing to ensure the Zscaler IP ranges traverse the Cloud or Branch Connector (e.g., 100.64.0.0/16 gateway = BranchConnectorGroup1).
-- Define Zscaler virtual IP ranges or subnets along with the location attribute in Private Access that is assigned to Zscaler Client Connectors. The IP address or subnet is then assigned to Zscaler Client Connector from the defined IP ranges.
-- Configure application segments and access policies in Private Access either with FQDNs of endpoints or virtual IP ranges or subnets that are assigned to Zscaler Client Connector.
+- Deploy a Cloud or Branch Connector. To learn more, see [Zero Trust Cloud Help](https://help.zscaler.com/zero-trust-cloud/getting-started). If you are deploying Cloud or Branch Connector specifically for server-to-client connectivity through an FQDN, Zscaler recommends that you configure conditional DNS forwarding so only the DNS requests from the applications requiring server-to-client connections are forwarded to the Cloud or Branch Connector.
+- Update routing to ensure the Zscaler IP address ranges traverse the Cloud or Branch Connector (e.g., 100.64.0.0/16 gateway = BranchConnectorGroup1).
+- Define Zscaler virtual IP address ranges or subnets along with the location attribute in Private Access that is assigned to Zscaler Client Connectors. The IP address or subnet is then assigned to Zscaler Client Connector from the defined IP address ranges.
+- Configure [application segments](https://help.zscaler.com/zpa/configuring-defined-application-segments) and [access policies](https://help.zscaler.com/zpa/configuring-access-policies) in Private Access with either FQDNs of endpoints or virtual IP ranges or subnets that are assigned to Zscaler Client Connector.
 
-The admin then uses their third-party tool (i.e., Microsoft Configuration Manager) to launch remote assistance to workstations by using the FQDNs or virtual Zscaler IP addresses. The Cloud or Branch Connector then forwards these requests to the Private Access cloud to begin connections with Zscaler Client Connector. Zscaler Client Connector then completes the connection and sends the request back to the server. To learn more, see [Configuring Server-To-Client Connectivity](https://help.zscaler.com/zpa/configuring-server-client-connectivity).
+You can then use your third-party tool (i.e., Microsoft Configuration Manager) to launch remote assistance to workstations by using the FQDNs or virtual Zscaler IP addresses. The Cloud or Branch Connector then forwards these requests to the Private Access cloud to begin connections with Zscaler Client Connector. Zscaler Client Connector then completes the connection and sends the request back to the server. To learn more, see [Configuring Server-to-Client Connectivity](https://help.zscaler.com/zpa/configuring-server-client-connectivity).
 
-The following functions and features are not supported for server-to-client connectivity based on the virtual Zscaler IP:
+The following functions and features are not supported for server-to-client connectivity based on the virtual Zscaler IP address:
 
-- [Configuring a forwarding profile action for ZIA](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector#forwarding-profile-action-zia) using DTLA
+- [Configuring a forwarding profile action for Internet & SaaS (ZIA)](https://help.zscaler.com/zscaler-client-connector/configuring-forwarding-profiles-zscaler-client-connector#forwarding-profile-action-zia) using DTLA
 - [Disaster Recovery](https://help.zscaler.com/zpa/understanding-disaster-recovery)
 - [Machine Tunnels](https://help.zscaler.com/zpa/deploying-machine-tunnels-pre-windows-login)
 - [Microtenants](https://help.zscaler.com/zpa/about-microtenants)
-- [Zscaler Client Connector Support for Multiple Tenants](https://help.zscaler.com/zpa/about-client-connector-support-multiple-tenants). This limitation applies if those tenants correspond to partner tenants, or when a user is logged in to a partner tenant.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-service-edges","lastmod":"2026-09-25T21:06Z","nid":"1485791"} -->
-## Understanding Service Edges
-
-- Source: https://help.zscaler.com/zpa/understanding-service-edges
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Private Service Edge Management > Understanding Service Edges
-- Last modified: 2026-09-25T21:06Z
-- Summary: Information on Service Edges and how they work within the Private Access Architecture.
-
-A key component of the Zscaler cloud, Service Edges are full-featured secure internet gateways that provide integrated internet security.
-
-Service Edges can be public or private. Public Service Edges for Private Access (ZPA), addressed here, are deployed in Zscaler data centers around the world and can handle hundreds of thousands of concurrent users with millions of concurrent sessions. Users can access their internal applications from any device, regardless of where they are physically located. Public Service Edges enforce access and reauthentication policies based on your organization's corporate best practices. For any given Microtunnel (M-Tunnel), the Control Service Edge is the Public Service Edge that handles cloud-level system messages to establish the M-Tunnel. Private Service Edges are fully functional single-tenant brokers that reside within your site or other locations, like cloud services. To learn more, see [About Private Service Edges](https://help.zscaler.com/zpa/about-zpa-service-edges).
-
-Both Internet & SaaS (ZIA) and Private Access have Service Edges. The fundamental difference between a Service Edge used for Internet & SaaS and one used for Private Access is that:
-
-- In Internet & SaaS, the Service Edge inspects the data as traffic flows through it.
-- In Private Access, the Service Edge does not inspect the data as traffic flows through it.
-
-All Service Edges have significant fault tolerance capabilities. They are deployed in active-active mode to ensure availability and redundancy, and Zscaler monitors and maintains its Service Edges to ensure continuous availability.
-
-User traffic is not passed to any other component within the Zscaler infrastructure, and Service Edges never store any data to disk. Packet data is held in memory for inspection, and is either forwarded or dropped based on policy. Log data generated for every transaction is compressed, tokenized, and exported over secure TLS connections to log routers.
-
-For Public Service Edges for Private Access, log routers direct the information to the Log Streaming Service (LSS) hosted in the appropriate geographical region for each organization. To learn more, see [Understanding the Private Access Architecture](https://help.zscaler.com/zpa/understanding-private-access-architecture).
-
-## Public Service Edges and the Central Authority
-
-The Private Access Central Authority (CA) can be thought of as the brain and nervous system of the Private Access cloud. It monitors the cloud and provides a central location for software and database updates, as well as policy and configuration settings. To learn more, see [Understanding the Private Access Architecture](https://help.zscaler.com/zpa/understanding-private-access-architecture).
-
-The Zscaler Admin Console is the central point of control for the entire system. This interface enables organizations to configure system elements, including applications, servers, and policies, and provides analytics dashboards for visibility into the system as a whole. The Zscaler Admin Console is served over HTTPS using public key cryptography from a content delivery network (CDN). To learn more, see [Signing In to the Zscaler Admin Console](https://help.zscaler.com/unified/signing-zscaler-admin-console).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-smb-inspection-log-fields","lastmod":"2026-05-20T10:05Z","nid":"1540831"} -->
-## Understanding SMB Inspection Log Fields
-
-- Source: https://help.zscaler.com/zpa/understanding-smb-inspection-log-fields
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Log Streaming Service > Understanding SMB Inspection Log Fields
-- Last modified: 2026-05-20T10:05Z
-- Summary: Information on the various Private Access SMB inspection log fields captured by Log Streaming Service (LSS) log receivers.
-
-The Log Streaming Service (LSS) can send SMB inspection log information to any third-party log analytics tool. By default, the SMB inspection log type includes the fields listed in the table below for each log template (i.e., CSV, JSON, TSV). While [configuring your log receiver](https://help.zscaler.com/zpa/configuring-log-receiver), you can edit the default log stream content to capture only specific fields, and create a custom log template.
-
-- View an example SMB inspection log.
-
-The following table includes descriptions and supported field format specifications for each field within the template. To learn more about the format specifications listed for each field, including examples, see [Understanding the Log Stream Content Format](https://help.zscaler.com/zpa/understanding-log-stream-content-format).
-
-```
-%s{LogTimestamp:time} SMB Inspection Logs zpa-lss: ,%s{Customer},%s{ConnectionID},%s{UserID},%d{AssistantID},%s{Domain},%d{ServerPort},%s{Transport},%s{InspectionProtocolConfig},%s{TrafficClassfication},%s{ProtocolClassification},%s{ProtocolInspectionError},%s{ProtocolVersion},%s{ProtocolActivityType},%d{SMBSessionControlRequests},%d{SMBFileOperationRequests},%d{SMBGeneralMessageRequests},%d{SMBRPC},%d{SMBEnumeration},%d{SMBSessionEnumeration},%d{SMBUserListEnum},%d{Application},%d{ApplicationGroup},%d{InspectionPolicy},%d{InspectionProfile},%d{ParanoiaLevel},%d{InspectionControlsHitCount},%d{ProcessingTime},%d{RequestProcessingTime},%d{ResponseProcessingTime},%d{TotalBytesProcessed},%d{RequestBytes},%d{ResponseBytes},%d{DoubleEncryption},%s(,){InspectionControlArray},%s(,){ControlTypeArray},%s(,){InspectionControlCategories},%s(,){Actions},%s(,){SeveritiesArray},%s(,){DescriptiveExplanationsArray}\n
-```
-
-| Field | Description | Supported Field Format Specifications |
-| --- | --- | --- |
-| LogTimestamp | The timestamp when the log was generated | %[OPT]s; %[OPT]j |
-| Customer | The customer name | %[OPT]s; %[OPT]j |
-| ConnectionID | The application connection ID | %[OPT]s; %[OPT]j |
-| UserID | The user ID | %[OPT]s; %[OPT]j |
-| AssistantID | The App Connector ID | %[OPT]s; %[OPT]j |
-| ExchangeSequenceIndex | The HTTP exchange sequence index within the TCP connection | %[OPT]d |
-| TimestampRequestReceiveStart | The timestamp in microseconds when the received request was started | %[OPT]d |
-| TimestampRequestReceiveHeaderFinish | The timestamp in microseconds when the received request header was finished | %[OPT]d |
-| TimestampRequestReceiveFinish | The timestamp in microseconds when the received request was finished | %[OPT]d |
-| TimestampRequestTransmitStart | The timestamp in microseconds when the transmitted request was started | %[OPT]d |
-| TimestampRequestTransmitFinish | The timestamp in microseconds when the transmitted request was finished | %[OPT]d |
-| TimestampResponseReceiveStart | The timestamp in microseconds when the received response was started | %[OPT]d |
-| TimestampResponseReceiveFinish | The timestamp in microseconds when the received response was finished | %[OPT]d |
-| TimestampResponseTransmitStart | The timestamp in microseconds when the transmitted response was started | %[OPT]d |
-| TimestampResponseTransmitFinish | The timestamp in microseconds when the transmitted response was finished | %[OPT]d |
-| TotalTimeRequestReceive | The total time taken in microseconds for the request to be received | %[OPT]d |
-| TotalTimeRequestTransmit | The total time taken in microseconds for the request to be transmitted | %[OPT]d |
-| TotalTimeResponseReceive | The total time taken in microseconds for the response to be received | %[OPT]d |
-| TotalTimeResponseTransmit | The total time taken in microseconds for the response to be transmitted | %[OPT]d |
-| Domain | The domain or IP address | %[OPT]s; %[OPT]j |
-| Method | The HTTP request method | %[OPT]s; %[OPT]j |
-| Protocol | The protocol (i.e., 1.0 or 1.1) | %[OPT]s; %[OPT]j |
-| ProtocolVersion | The protocol version | %[OPT]s; %[OPT]j |
-| ContentType | The content type | %[OPT]s; %[OPT]j |
-| ContentEncoding | The value of the content encoding within the HTTP header | %[OPT]s; %[OPT]j |
-| TransferEncoding | The value of the transfer encoding within the HTTP header | %[OPT]s; %[OPT]j |
-| Host | The host domain or IP address | %[OPT]s; %[OPT]j |
-| OriginDomain | The value of the origin header in the cross-origin HTTP header | %[OPT]s; %[OPT]j |
-| URL | The URL field within the HTTP header | %[OPT]s; %[OPT]j |
-| UserAgent | The user agent string as specified in the HTTP host request header | %[OPT]s; %[OPT]j |
-| HTTPError | The HTTP error | %[OPT]s; %[OPT]j |
-| ClientPublicIp | The public IP of the client | %[OPT]s; %[OPT]j |
-| ClientPort | The port of the client | %[OPT]d |
-| UpgradeHeaderPresent | If the upgrade header is present or not | %[OPT]d |
-| StatusCode | HTTP status code of the response | %[OPT]d |
-| RequestHdrSize | The size of the request header | %[OPT]d |
-| ResponseHdrSize | The size of the response header | %[OPT]d |
-| RequestBodySize | The size of the request body | %[OPT]d |
-| ResponseBodySize | The size of the response body | %[OPT]d |
-| Application | The application name | %[OPT]d |
-| ApplicationGroup | The application group name | %[OPT]d |
-| InspectionPolicy | The AppProtection policy | %[OPT]d |
-| InspectionProfile | The AppProtection profile | %[OPT]d |
-| ParanoiaLevel | The OWASP predefined paranoia level | %[OPT]d |
-| InspectionControlsHitCount | The number of AppProtection control hits | %[OPT]d |
-| InspectionRuleProcessingTime | The time in microseconds taken for processing the AppProtection rule | %[OPT]d |
-| InspectionReqHeadersProcessingTime | The time in microseconds taken for processing the AppProtection request headers | %[OPT]d |
-| InspectionReqBodyProcessingTime | The time in microseconds taken for processing the AppProtection request body | %[OPT]d |
-| InspectionRespHeadersProcessingTime | The time in microseconds taken for processing the AppProtection response headers | %[OPT]d |
-| InspectionRespBodyProcessingTime | The time in microseconds taken for processing the AppProtection response body | %[OPT]d |
-| CertificateId | The certificate ID | %[OPT]d |
-| DoubleEncryption | The double encryption status. The expected values for this field are: On; Off | %[OPT]d |
-| SSLInspection | If the HTTPS traffic inspected was terminated | %[OPT]d |
-| TotalBytesProcessed | The total bytes processed | %[OPT]d |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-software-updates-private-access","lastmod":"2026-09-24T21:06Z","nid":"1540994"} -->
-## Understanding Software Updates in Private Access
-
-- Source: https://help.zscaler.com/zpa/understanding-software-updates-private-access
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Updates > Understanding Software Updates in Private Access
-- Last modified: 2026-09-24T21:06Z
-- Summary: Information on periodic software updates in the Zscaler Admin Console.
-
-[Watch a video about updating App Connector Software Updates](https://fast.wistia.net/embed/iframe/jjhrmi61kj) (shows legacy UI).
-
-[Watch a video about Private Service Edge Software Updates](https://fast.wistia.net/embed/iframe/hog6z1ab2u) (shows legacy UI).
-
-When creating an [App Connector](https://help.zscaler.com/zpa/about-connector-groups), [Private Service Edge](https://help.zscaler.com/zpa/about-private-service-edge-groups), [Private Cloud Controller](https://help.zscaler.com/zpa/about-private-cloud-controller-groups), or [Network Connector](https://help.zscaler.com/zpa/about-network-connector-groups) group, you can specify a day and time when the software is updated to the latest version. When a new software version is available, a software component in the group is randomly chosen to update. While updating, the software component restarts and becomes temporarily unavailable. Any new application access is redirected to the other software components in the group. Software components refer to App Connectors, Private Service Edges for Private Access (ZPA), and Private Cloud Controllers.
-
-The update occurs within a 4-hour window and starts at the specified time for the software component group. After a software component has successfully updated, another eligible software component in the group is chosen and updated. This continues until the 4-hour window expires or all the software components in the group have updated successfully. If a software update is unsuccessful, the update process is retried in every periodic software update until all software components are upgraded.
-
-Starting with App Connector and Private Service Edge version 24.650.4 and later, a version check and automated upgrade is performed during an initial connection. To learn more, see [Zscaler Trust](https://trust.zscaler.com/private.zscaler.com/security-advisories).
-
-If the software components for your internal applications are using software that is not functioning as expected, Zscaler Support might update software for these software components prior to the next periodic software update. Zscaler Support informs your organization's Private Access administrators in advance if there is a need for an immediate software update.
-
-To learn more, see [Scheduling Periodic Software Updates in Private Access](https://help.zscaler.com/zpa/scheduling-periodic-software-updates-private-access) and [Manually Updating Software Components](https://help.zscaler.com/zpa/manually-updating-software-components). For information on locally updating OS software or software packages via a deployed App Connector console, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#updating).
-
-## About Software Update Statuses
-
-On each software component page, you can see the software update status in the Software Update column. The following types of statuses are available:
-
-- Scheduled (all software components)
-- Success (all software components)
-- Failure (all software components)
-- Not Scheduled (App Connector and Private Service Edges)
-- Partial Failure (Private Service Edges)
-- Restarting (Private Service Edges)
-
-If a software component successfully updates to the latest version, its Update Status displays Success.
-
-When you hover over the Success status, it displays the Scheduled Version, which is the scheduled software version that the software component updated to.
-
-[Image: Success status with Scheduled Version displayed]
-
-If a software component is scheduled to update to the latest version, its Update Status displays Scheduled.
-
-When you hover over the Scheduled status, it displays the following information:
-
-- **Scheduled Version**: Displays the scheduled software version that is applied when the software component updates.
-- **Upgrade Window**: Displays the 4-hour window during which the software component updates.
-
-[Image: Scheduled status with Scheduled Version and Upgrade Window displayed]
-
-When the software component is scheduled for an update, you can't change the periodic software update time for that particular software component.
-
-If a software component is scheduled for an update, you can also manually update the software component before the scheduled time. To learn more, see [Manually Updating Software Components](https://help.zscaler.com/zpa/manually-updating-software-components).
-
-If a software component fails to update to the latest version, its Update Status displays Failure.
-
-When you hover over the Failure status, it displays the Scheduled Version, which is the scheduled software version that the software component failed to update to. If a software update is unsuccessful, the update process is retried in every periodic software update until all software components are upgraded.
-
-[Image: Failure status with Scheduled Version displayed]
-
-Zscaler recommends that you restart the software component's virtual machine (VM) to recover it from the failure state.
-
-After an App Connector or Private Service Edge is created, its initial Upgrade Status displays Not Scheduled.
-
-If a supporting file fails to update, the Private Service Edge's Upgrade Status displays Partial Failure.
-
-When you hover over the Information icon next to the supporting file, it displays the Scheduled Version, which is the scheduled supporting file version that the Private Service Edge failed to update. Zscaler recommends [troubleshooting](https://help.zscaler.com/zpa/troubleshooting-zpa-private-service-edges#partialFailure) to figure out why the supporting file failed to update.
-
-After the Private Service Edge downloads the new software version, it needs to restart to complete the update. Its Upgrade Status is Restarting.
-
-## About App Connector Host OS Management
-
-App Connectors are licensed so that Zscaler can periodically update their software. However, updates to the host OS are the organization's responsibility, not Zscaler's. The component software is designed to be compatible with updates to the host OS. Zscaler recommends updating the host OS whenever you determine it is necessary. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components#updating) and [Operating System Security](https://help.zscaler.com/zpa/connector-deployment-prerequisites#SecurityAndFirewallReqs).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-traffic-flow-vpn-legacy-apps-log-fields","lastmod":"2026-10-02T07:06Z","nid":"1538714"} -->
-## Understanding Traffic Flow for VPN (for Legacy Apps) Log Fields
-
-- Source: https://help.zscaler.com/zpa/understanding-traffic-flow-vpn-legacy-apps-log-fields
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Log Streaming Service > Understanding Traffic Flow for VPN (for Legacy Apps) Log Fields
-- Last modified: 2026-10-02T07:06Z
-- Summary: Information on the various Traffic Flow log fields captured by Log Streaming Service (LSS) log receivers.
-
-The Log Streaming Service (LSS) can send Traffic Flow VPN log information to any third-party log analytics tool. By default, the Traffic Flow VPN log type includes the fields listed in the following table for each log template (i.e., CSV, JSON, TSV). While configuring your log receiver, you can edit the default log stream content to capture only specific fields, and create a custom log template.
-
-- View a Traffic Flow log fields example.
-
-The following table includes descriptions and supported field format specifications for each field within the template. To learn more about the format specifications listed for each field, including examples, see [Understanding the Log Stream Content Format](https://help.zscaler.com/zpa/understanding-log-stream-content-format).
-
-| Field | Description | Supported Field Format Specifications |
-| --- | --- | --- |
-| LogTimestamp | The timestamp when the log was generated | %[OPT]s; %[OPT]j; %[OPT]J |
-| Customer | The customer name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| SessionID | The unique ID assigned to traffic flow | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| ConnectionID | The unique identifier for the user connection | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| SessionState | The state of the traffic flow session (e.g., open or closed) | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Version | The VPN Service Edge version | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| VPNServiceEdge | The VPN Service Edge used for the traffic | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| CertificateCN | The Common Name component of the SSL/TLS certificate for identifying the primary identity | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Username | The username entered in Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Hostname | The name of the device reported by Zscaler Client Connector. This field only provides valid values for Zscaler Client Connector and machine tunnel client types. | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Protocol | The L4 protocol number per IANA standards | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| SourceIP | The source IP address used in the connection | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| SourcePort | The source port used in the connection | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| DestinationIP | The destination IP address used in the connection | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| DestinationPort | The destination port used in the connection | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| FlowStartTime | The time when the traffic flow started | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| FlowEndTime | The time when the traffic flow ended | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| BytesReceivedTotal | The total bytes of data received during the session | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| BytesSentTotal | The total bytes of data sent during the session | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| PacketsReceivedTotal | The number of data packets received during the session | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| PacketsSentTotal | The number of data packets sent during the session | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-
-```
-{"LogTimestamp": "Mon Mar 23 15:31:19 2026","Customer": "VishnuVarshitha Automation1","SessionID": "40","ConnectionID": "acLgpN9es0LZAylRPHWe","SessionState": "close","Version": "26.54.0-PR-13494-6-g484d548ee1","VPNServiceEdge": "varshitha txnVisibilty 1","CertificateCN": "dec1bb9059eb7f3392ad3630820f881939d6b3dd4b77795fddc7@vishnu1.uk","Username": "user1@vishnu1.uk","Hostname": "Disabled","Protocol": 6,"SourceIP": "50.50.50.1","SourcePort": 56673,"DestinationIP": "10.18.9.184","DestinationPort": 3020,"FlowStartTime": "2026-03-23T15:30:03.340Z","FlowEndTime": "2026-03-23T15:31:07.005Z","BytesReceivedTotal": 240,"BytesSentTotal": 240,"PacketsReceivedTotal": 4,"PacketsSentTotal": 4}
-```
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-user-activity-log-fields","lastmod":"2026-07-17T16:22Z","nid":"1483961"} -->
-## Understanding User Activity Log Fields
-
-- Source: https://help.zscaler.com/zpa/understanding-user-activity-log-fields
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Log Streaming Service > Understanding User Activity Log Fields
-- Last modified: 2026-07-17T16:22Z
-- Summary: Information on the various Private Access User Activity log fields captured by Log Streaming Service (LSS) log receivers.
-
-The Log Streaming Service (LSS) can send User Activity log information to any third-party log analytics tool. By default, the User Activity log type includes the fields listed in the following table for each log template (i.e., CSV, JSON, TSV). While [configuring your log receiver](https://help.zscaler.com/zpa/configuring-log-receiver), you can edit the default log stream content to capture only specific fields, and create a custom log template.
-
-- View an example User Activity log.
-
-```
-{"LogTimestamp": "Fri May 31 17:35:42 2019","Customer": "ANZ Team/zdemo in beta","SessionID": "SqyZIMkg0JTj7EABsvwA","ConnectionID": "SqyZIMkg0JTj7EABsvwA,Q+EjXGdrvbF2lPiBbedm","InternalReason": "","ConnectionStatus": "active","IPProtocol": 6,"DoubleEncryption": 0,"Username": "ZPA LSS Client","ServicePort": 10011,"ClientPublicIP": "34.209.189.218","ClientPrivateIP": "","ClientLatitude": 45.000000,"ClientLongitude": -119.000000,"ClientCountryCode": "US","ClientZEN": "broker1b.pdx2","Policy": "ANZ Lab Apps_1","Connector": "ZDEMO ANZ Lab-1","ConnectorZEN": "broker1b.pdx2","ConnectorIP": "192.168.1.53","ConnectorPort": 60266,"Host": "192.168.1.57","Application": "ANZ Lab Apps","AppGroup": "ANZ Lab Apps","Server": "0","ServerIP": "192.168.1.57","ServerPort": 10011,"PolicyProcessingTime": 28,"CAProcessingTime": 1330,"ConnectorZENSetupTime": 191017,"ConnectionSetupTime": 192397,"ServerSetupTime": 465,"AppLearnTime": 0,"TimestampConnectionStart": "2019-05-30T08:20:42.230Z","TimestampConnectionEnd": "","TimestampCATx": "2019-05-30T08:20:42.230Z","TimestampCARx": "2019-05-30T08:20:42.231Z","TimestampAppLearnStart": "","TimestampZENFirstRxClient": "2019-05-30T08:20:42.424Z","TimestampZENFirstTxClient": "","TimestampZENLastRxClient": "2019-05-31T17:34:27.348Z","TimestampZENLastTxClient": "","TimestampConnectorZENSetupComplete": "2019-05-30T08:20:42.422Z","TimestampZENFirstRxConnector": "","TimestampZENFirstTxConnector": "2019-05-30T08:20:42.424Z","TimestampZENLastRxConnector": "","TimestampZENLastTxConnector": "2019-05-31T17:34:27.348Z","ZENTotalBytesRxClient": 2406926,"ZENBytesRxClient": 7115,"ZENTotalBytesTxClient": 0,"ZENBytesTxClient": 0,"ZENTotalBytesRxConnector": 0,"ZENBytesRxConnector": 0,"ZENTotalBytesTxConnector": 2406926,"ZENBytesTxConnector": 7115,"Idp": "Example IDP Config", "ClientToClient": "0", "ClientCity": "San Jose", "MicroTenantID": "145257480799129312", "AppMicrotenantID": "145257480799129312", "Platform": "windows", "Hostname": "DESKTOP-P669MN4", "PRAApprovalID": "15787", "PRAConsolesPolicyID": "72057597259256663", "PRAConsoleType": "SSH", "PRACredentialUserName": "SafemarchUser", "PRACredentialLoginType": "Username-Password", "PRACredentialPolicyID": "72057597259256964", "PRAConnectionID": "$b381e220-fb0f-4dc5-9c2a-e3e0fb2e5efb", "PRAErrorStatus": "Upstream Error", "PRAFileTransferList": "{\"file_list\":[{\"name\":\"\\/d546509ab6670f9ff31783ed72875dfc0f37fa2b666bd5870eecaaed2ebea4a8.elf\",\"action\":\"Upload\",\"status\":\"Inspection denied upload\",\"start_ts\":1704225544,\"end_ts\":1704225547,\"inspected\":\"True\",\"file_type\":\"elf\",\"md5\":\"4DDE761681684D7EDAD4E5E1FFDB940B\",\"inspection_verdict\":\"{\\n\\t\\\"code\\\": 200,\\n\\t\\\"message\\\": \\\"response OK\\\",\\n\\t\\\"virusName\\\": \\\"iot.trojan.gafgyt.botnet\\\",\\n\\t\\\"virusType\\\": \\\"Virus\\\",\\n\\t\\\"fileType\\\": \\\"elf\\\",\\n\\t\\\"md5\\\": \\\"4DDE761681684D7EDAD4E5E1FFDB940B\\\",\\n\\t\\\"sandboxSubmission\\\": \\\"Virus\\\"\\n}\",\"inspection_time\":\"less than 1 second\"},{\"name\":\"\\/4ce39251817198bbec7b84782507394e7d68bfe3a79b89be363f0c1e05558ef1.zip\",\"action\":\"Upload\",\"status\":\"Inspection denied upload\",\"start_ts\":1704225552,\"end_ts\":1704225557,\"inspected\":\"True\",\"file_type\":\"zip\",\"md5\":\"F5F7995BACD88A4BCF2D69DF063184AB\",\"inspection_verdict\":\"{\\n\\t\\\"code\\\": 200,\\n\\t\\\"message\\\": \\\"File not submitted to Sandbox\\\",\\n\\t\\\"fileType\\\": \\\"zip\\\",\\n\\t\\\"md5\\\": \\\"F5F7995BACD88A4BCF2D69DF063184AB\\\",\\n\\t\\\"sandboxSubmission\\\": \\\"File not Submitted to Sandbox\\\"\\n}\",\"inspection_time\":\"less than 1 second\"},{\"name\":\"\\/4ce39251817198bbec7b84782507394e7d68bfe3a79b89be363f0c1e05558ef1.xlsx\",\"action\":\"Upload\",\"status\":\"Inspection denied upload\",\"start_ts\":1704225568,\"end_ts\":1704225573,\"inspected\":\"True\",\"file_type\":\"xlsx\",\"md5\":\"FF43FB09E69439FCD3DD8196F5BCE11F\",\"inspection_verdict\":\"{\\n\\t\\\"code\\\": 200,\\n\\t\\\"message\\\": \\\"response OK\\\",\\n\\t\\\"virusName\\\": \\\"xls.downloader.qakbot\\\",\\n\\t\\\"virusType\\\": \\\"Sandbox Malware\\\",\\n\\t\\\"fileType\\\": \\\"xlsx\\\",\\n\\t\\\"md5\\\": \\\"FF43FB09E69439FCD3DD8196F5BCE11F\\\",\\n\\t\\\"sandboxSubmission\\\": \\\"Sandbox Malware\\\"\\n}\",\"inspection_time\":\"less than 1 second\"},{\"name\":\"\\/Populate_Existing_Flags_And_Overrides.xlsx\",\"action\":\"Upload\",\"status\":\"Success\",\"start_ts\":1704225591,\"end_ts\":1704225593,\"inspected\":\"True\",\"file_type\":\"xlsx\",\"md5\":\"D1A0596352BE4A1260B0419C7046F8FA\",\"inspection_verdict\":\"{\\n\\t\\\"code\\\": 200,\\n\\t\\\"message\\\": \\\"No active content found. File not suspicious\\\",\\n\\t\\\"fileType\\\": \\\"xlsx\\\",\\n\\t\\\"md5\\\": \\\"D1A0596352BE4A1260B0419C7046F8FA\\\",\\n\\t\\\"sandboxSubmission\\\": \\\"File not Submitted to Sandbox\\\"\\n}\",\"inspection_time\":\"less than 1 second\"}]}", "PRARecordingStatus": "Available", "PRASharedUserList": "{\"shared_user_list\":[{\"name\":\"lisa@zerotrust.to\"}]}", "PRASessionType": "PRA", "PRASharedMode": "control"}
-```
-
-The following table includes descriptions and supported field format specifications for each field within the template. To learn more about the format specifications listed for each field, including examples, see [Understanding the Log Stream Content Format](https://help.zscaler.com/zpa/understanding-log-stream-content-format).
-
-| Field | Description | Supported Field Format Specifications |
-| --- | --- | --- |
-| AppGroup | The application group name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| AppLearnTime | The time in microseconds taken for App Connectors to learn about the requested application and report the learned information to the central authority | %[OPT]s; %[OPT]j; %[OPT]J |
-| Application | The application name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| AppMicroTenantID | The Microtenant ID of the application | %[OPT]s; %[OPT]j |
-| CAProcessingTime | The time in microseconds taken for processing in the central authority | %[OPT]s; %[OPT]j; %[OPT]J |
-| ClientCountryCode | The country code of the Zscaler Client Connector location | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ClientLatitude | The latitude coordinate of the Zscaler Client Connector location | %[OPT]f; %[OPT]o |
-| ClientLongitude | The longitude coordinate of the Zscaler Client Connector location | %[OPT]f; %[OPT]o |
-| ClientPrivateIP | The private IP address of the Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ClientPublicIP | The public IP address of the Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ClientCity | The city of the client | %[OPT]s; %[OPT]j |
-| ClientToClient | The status of the client-to-client connection | %[OPT]s |
-| ClientZEN | The Public Service Edge for Private Access that received the request from the Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ConnectionID | The application connection ID | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ConnectionSetupTime | The time taken by the App Connector to process a notification from the App Connector selection microservice and set up the connection to the application server | %[OPT]s; %[OPT]j; %[OPT]J |
-| ConnectionStatus | The status of the connection. The expected values for this field are: Open; Close; Active | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Connector | The App Connector name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ConnectorIP | The source IP address of the App Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ConnectorPort | The source port of the App Connector | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| ConnectorZEN | The Public Service Edge that sent the request from the App Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ConnectorZENSetupTime | The time in microseconds taken for setting up the connection between the App Connector and Public Service Edge | %[OPT]s; %[OPT]j; %[OPT]J |
-| Customer | The customer name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| DoubleEncryption | The double encryption status. The expected values for this field are: On; Off | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Host | The destination host domain or IP address | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Hostname | The name of the device as reported by Zscaler Client Connector. This field only provides valid values for Zscaler Client Connector and machine tunnel client types. | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Idp | The name of the identity provider (IdP) as configured in the Zscaler Admin Console | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| InternalReason | The internal reason for the status of the transaction | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| IPProtocol | The IP protocol number | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| LogTimestamp | The timestamp when the log was generated | %[OPT]s; %[OPT]j; %[OPT]J |
-| MicroTenantID | The Microtenant ID of the user accessing the application | %[OPT]s; %[OPT]j |
-| Platform | The platform on the device as reported by Zscaler Client Connector (e.g., Windows) | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Policy | The access policy rule name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| PolicyProcessingTime | The time in microseconds taken for processing the access policy associated with the application | %[OPT]s; %[OPT]j; %[OPT]J |
-| PRAApprovalID | The privileged approval ID | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| PRAConsolesPolicyID | The consoles policy ID | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| PRAConnectionID | The Privileged Remote Access (PRA) connection ID | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| PRAConsoleType | The privileged console type. The expected values for this field are: RDP; SSH; VNC | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| PRACredentialLoginType | The login type of the privileged credential. The expected values for this field are: Username/Password; SSH Key; Password | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| PRACredentialPolicyID | The privileged credential policy ID | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| PRACredentialUserName | The name of the user that is logged in to the target privileged console | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| PRAErrorStatus | The PRA session error status, if available | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| PRAFileTransferList | The files transferred during the PRA session | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| PRARecordingStatus | The recording status of the PRA file transfer. The expected values for this field are: Available; Not Available; Started | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| PRASessionType | The PRA session type. The expected value is PRA. | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| PRASharedMode | The PRA shared mode. The expected values for this field are: Monitor; Control | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| PRASharedUserList | The users that the PRA session was shared with | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Server | The server ID name. The server ID must be set to zero if Dynamic Server Discovery is enabled. | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ServerIP | The destination IP address of the server | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ServerPort | The destination port of the server | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| ServerSetupTime | The time in microseconds taken to set up the connection at the server | %[OPT]s; %[OPT]j; %[OPT]J |
-| ServicePort | The service port associated with the application request | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| SessionID | The TLS session ID | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| TimestampConnectionStart | The timestamp in microseconds when the Public Service Edge or Private Service Edge for Private Access received the initial request from Zscaler Client Connector to start the connection | %[OPT]s; %[OPT]j; %[OPT]J |
-| TimestampConnectionEnd | The timestamp in microseconds when the Public Service Edge or Private Service Edge terminated the connection | %[OPT]s; %[OPT]j; %[OPT]J |
-| TimestampCATx | The timestamp in microseconds when the central authority sent a request to the Public Service Edge or Private Service Edge | %[OPT]s; %[OPT]j; %[OPT]J |
-| TimestampCARx | The timestamp in microseconds when the central authority received a request from the Public Service Edge or Private Service Edge | %[OPT]s; %[OPT]j; %[OPT]J |
-| TimestampAppLearnStart | The timestamp in microseconds when Private Access services start the process to learn about an application | %[OPT]s; %[OPT]j; %[OPT]J |
-| TimestampZENFirstRxClient | The timestamp in microseconds when the Public Service Edge received the first byte from the Zscaler Client Connector | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| TimestampZENFirstTxClient | The timestamp in microseconds when the Public Service Edge sent the first byte to the Zscaler Client Connector | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| TimestampZENLastRxClient | The timestamp in microseconds when the Public Service Edge received the last byte from the Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J |
-| TimestampZENLastTxClient | The timestamp in microseconds when the Public Service Edge sent the last byte to the Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J |
-| TimestampConnectorZENSetupComplete | The timestamp in microseconds when the Public Service Edge received a request from the App Connector to set up a data connection. The request from the App Connector is triggered by the initial request for a specific application from Zscaler Client Connector. | %[OPT]s; %[OPT]j; %[OPT]J |
-| TimestampZENFirstRxConnector | The timestamp in microseconds when the Public Service Edge received the first byte from the App Connector | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| TimestampZENFirstTxConnector | The timestamp in microseconds when the Public Service Edge sent the first byte to the App Connector | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| TimestampZENLastRxConnector | The timestamp in microseconds when the Public Service Edge received the last byte from the App Connector | %[OPT]s; %[OPT]j; %[OPT]J |
-| TimestampZENLastTxConnector | The timestamp in microseconds when the Public Service Edge sent the last byte to the App Connector | %[OPT]s; %[OPT]j; %[OPT]J |
-| Username | The username as entered into Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ZENBytesRxClient | The additional bytes received from Zscaler Client Connector since the last transaction log | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| ZENBytesTxClient | The additional bytes transmitted to Zscaler Client Connector since the last transaction log | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| ZENBytesRxConnector | The additional bytes received from the App Connector since the last transaction log | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| ZENBytesTxConnector | The additional bytes transmitted by the App Connector since the last transaction log | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| ZENTotalBytesRxClient | The total bytes received from Zscaler Client Connector by the Public Service Edge | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| ZENTotalBytesTxClient | The total bytes transmitted to Zscaler Client Connector from the Public Service Edge | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| ZENTotalBytesRxConnector | The total bytes received from the App Connector by the Public Service Edge | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| ZENTotalBytesTxConnector | The total bytes transmitted to the App Connector from the Public Service Edge | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-user-status-log-fields","lastmod":"2026-09-29T13:11Z","nid":"1483956"} -->
-## Understanding User Status Log Fields
-
-- Source: https://help.zscaler.com/zpa/understanding-user-status-log-fields
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Log Streaming Service > Understanding User Status Log Fields
-- Last modified: 2026-09-29T13:11Z
-- Summary: Information on the various Private Access (ZPA) User Status log fields captured by Log Streaming Service (LSS) log receivers.
-
-The Log Streaming Service (LSS) can send User Status log information to any third-party log analytics tool. By default, the User Status log type includes the fields listed in the following table for each log template (i.e., CSV, JSON, TSV). While [configuring your log receiver](https://help.zscaler.com/zpa/configuring-log-receiver), you can edit the default log stream content to capture only specific fields, and create a custom log template.
-
-- View an example User Status log.
-
-The following table includes descriptions and supported field format specifications for each field within the template. To learn more about the format specifications listed for each field, including examples, see [Understanding the Log Stream Content Format](https://help.zscaler.com/zpa/understanding-log-stream-content-format).
-
-```
-{"LogTimestamp": "Fri May 31 17:34:48 2019","Customer": "ANZ Team/zdemo in beta","Username": "ZPA LSS Client","SessionID": "cKgzUERSLl09Y+ytH8v5","SessionStatus": "ZPN_STATUS_AUTHENTICATED","Version": "19.12.0-36-g87dad18","ZEN": "broker1b.pdx2","CertificateCN": "slogger1b.pdx2.zpabeta.net","PrivateIP": "","PublicIP": "34.216.108.5","Latitude": 45.000000,"Longitude": -119.000000,"CountryCode": "US","TimestampAuthentication": "2019-05-29T21:18:38.000Z","TimestampUnAuthentication": "","TotalBytesRx": 31274866,"TotalBytesTx": 25424152,"Idp": "Example IDP Config","Hostname": "DESKTOP-2K299HC","Platform": "windows","ClientType": "zpn_client_type_zapp","TrustedNetworks": "TN1_stc1","TrustedNetworksNames": "145248739466947538","SAMLAttributes": "myname:jdoe,myemail:jdoe@zscaler.com","PosturesHit": "sm-posture1,sm-posture2","PosturesMisses": "sm-posture11,sm-posture12","ZENLatitude": 47.000000,"ZENLongitude": -122.000000,"ZENCountryCode": "", "FQDNRegistered": "0","FQDNRegisteredError": "","City": "San Jose", "MicroTenantID": "145257480799129312"}
-```
-
-| Field | Description | Supported Field Format Specifications |
-| --- | --- | --- |
-| LogTimestamp | The timestamp when the log was generated | %[OPT]s; %[OPT]j; %[OPT]J |
-| Customer | The customer name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Username | The user name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| SessionID | The TLS session ID | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| SessionStatus | The status of the session. The expected values for this field are: ZPN_STATUS_AUTHENTICATED: The user successfully authenticated in Private Access; ZPN_STATUS_AUTH_FAILED: The user failed to authenticate in Private Access; ZPN_STATUS_DISCONNECTED: The user connected from a Public Service Edge for Private Access or a Private Service Edge for Private Access | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Version | The Zscaler Client Connector version | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ZEN | The Public Service Edge that was selected for the connection | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| CertificateCN | The certificate common name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| PrivateIP | The private IP address of Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| PublicIP | The public IP address of Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Latitude | The latitude coordinate of the Zscaler Client Connector location | %[OPT]f; %[OPT]o |
-| Longitude | The longitude coordinate of the Zscaler Client Connector location | %[OPT]f; %[OPT]o |
-| CountryCode | The country code of the Zscaler Client Connector location | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| TimestampAuthentication | Timestamp in microseconds when Zscaler Client Connector was authenticated | %[OPT]s; %[OPT]j; %[OPT]J |
-| TimestampUnAuthentication | Timestamp in microseconds when Zscaler Client Connector was unauthenticated | %[OPT]s; %[OPT]j; %[OPT]J |
-| TotalBytesRx | The total bytes received | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| TotalBytesTx | The total bytes transmitted | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| Idp | The name of the identity provider (IdP) as configured in the Zscaler Admin Console | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Hostname | The name of the device as reported by Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Platform | The platform on the device as reported by Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ClientType | The client type for the request (i.e., Zscaler Client Connector, ZPA LSS, or Web Browser) | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| TrustedNetworks | The unique IDs for the trusted networks that Zscaler Client Connector has determined for this device | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| TrustedNetworksNames | The names for the trusted networks that Zscaler Client Connector has determined for this device | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| SAMLAttributes | The list of SAML attributes reported by the IdP | %[OPT]s; %[OPT]j; %[OPT]J |
-| PosturesHit | The posture profiles that Zscaler Client Connector verified for this device | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| PosturesMiss | The posture profiles that Zscaler Client Connector failed to verify for this device | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ZENLatitude | The latitude coordinates for the Public Service Edge | %[OPT]f; %[OPT]o |
-| ZENLongitude | The longitude coordinates for the Public Service Edge | %[OPT]f; %[OPT]o |
-| ZENCountryCode | The country code for the Public Service Edge | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| FQDNRegistered | The status of the hostname for the client-to-client connection. The expected values for this field are true or false. | %[OPT]s |
-| FQDNRegisteredError | The status of the registered hostname. The expected value if the hostname matches the regular expression is FQDN_MATCH. The expected values if the hostname does not match the regular expression are: FQDN_NO_MATCH: The hostname does not match with the configured regular expression; FQDN_BAD_SCHEMA: Client-to-client communication is disabled for the Public Service Edge; FQDN_BAD_REGEX: The configured regular expression in the Zscaler Admin Console is incorrect; FQDN_TOO_MANY_REGEX: Invalid regular expression configuration due to multiple configured regular expressions; FQDN_NO_ENTRIES: Your admin has not configured a regular expression in the Zscaler Admin Console; FQDN_EMPTY: The FQDN received from the Zscaler Client Connector is null or empty; BROKER_NOT_ENABLED: Client-to-client communication is disabled for the Public Service Edge; CUSTOMER_NOT_ENABLED: Client-to-client communication is disabled for the current customer | %[OPT]s |
-| City | The city of the client | %[OPT]s; %[OPT]j |
-| MicroTenantID | The Microtenant ID of the user accessing the application | %[OPT]s; %[OPT]j |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-user-status-vpn-service-edge-ip-address-reservation-log-fields","lastmod":"2026-10-02T07:06Z","nid":"1538669"} -->
-## Understanding User Status - VPN Service Edge (IP Address Reservation) Log Fields
-
-- Source: https://help.zscaler.com/zpa/understanding-user-status-vpn-service-edge-ip-address-reservation-log-fields
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Log Streaming Service > Understanding User Status - VPN Service Edge (IP Address Reservation) Log Fields
-- Last modified: 2026-10-02T07:06Z
-- Summary: Information on the various User Status -VPN Service Edge log fields captured by Log Streaming Service (LSS) log receivers.
-
-The Log Streaming Service (LSS) can send User Status - VPN Service Edge (IP Address Reservation) log information to any third-party log analytics tool. By default, the User Status - VPN Service Edge (IP Address Reservation) log type includes the fields listed in the following table for each log template (i.e., CSV, JSON, TSV). While configuring your log receiver, you can edit the default log stream content to capture only specific fields, and create a custom log template.
-
-You can use the shared `ConnectionID` key field to merge user status logs produced by both User Status - VPN Service Edge (IP Address Reservation) and [VPN Service Edge](https://help.zscaler.com/zpa/understanding-user-status-vpn-service-edge-log-fields). This common identifier enables SIEM servers to effectively link, correlate, and integrate the data from both sources.
-
-- View a User Status - VPN Service Edge (IP Address Reservation) log example.
-
-The following table includes descriptions and supported field format specifications for each field within the template. To learn more about the format specifications listed for each field, including examples, see [Understanding the Log Stream Content Format](https://help.zscaler.com/zpa/understanding-log-stream-content-format).
-
-| Field | Description | Supported Field Format Specifications |
-| --- | --- | --- |
-| LogTimestamp | Timestamp when the log was generated | %[OPT]s; %[OPT]j; %[OPT]J |
-| Customer | The customer name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Username | The username entered in Zscaler Client Connector | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Hostname | The name of the device reported by Zscaler Client Connector. This field only provides valid values for Zscaler Client Connector and machine tunnel client types. | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ConnectionID | The unique identifier for the user connection | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| StatusCode | The status code of the VPN IP reservation transaction: Success; Error_bad_request; Error_no_gateway_available; Error_no_ip_available; Error_service_not_available; Error_stale_connection; Error_service_disabled | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Version | The VPN Service Edge version | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Result | The VPN IP reservation attempt result: Success; Error | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ZPAServiceEdge | The Private Access (ZPA) Service Edge the user is connected to | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| VPNServiceEdge | The VPN Service Edge the assigned VPN client subnet belongs to | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| CertificateCN | The certificate name of the user | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| VPNClientIP | The VPN client's IP address | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Action | The action on the transaction: Reserve; Promote; Release; Expire; Free; Invalidate | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| VPNClientSubnet | The VPN client's subnet | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-
-```
-{"LogTimestamp": "Mon Mar 23 15:30:43 2026","Customer": "VishnuVarshitha Automation1","Username": "user1@vishnu1.uk","Hostname": "Disabled","ConnectionID": "acLgpN9es0LZAylRPHWe","StatusCode": "success","Version": "26.54.0-PR-13494-6-g484d548ee1-035","Result": "success","ZPAServiceEdge": "broker-np-cte-1a.pdx12.dev.zpath.net","VPNServiceEdge": "varshitha txnVisibilty 1","CertificateCN": "dec1bb9059eb7f3392ad3630820f881939d6b3dd4b77795fddc7@vishnu1.uk","VPNClientIP": "50.50.50.1","Action": "reserve","VPNClientSubnet": "50.50.50.0/24"}
-```
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-user-status-vpn-service-edge-log-fields","lastmod":"2026-10-02T07:06Z","nid":"1538713"} -->
-## Understanding User Status - VPN Service Edge Log Fields
-
-- Source: https://help.zscaler.com/zpa/understanding-user-status-vpn-service-edge-log-fields
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Log Streaming Service > Understanding User Status - VPN Service Edge Log Fields
-- Last modified: 2026-10-02T07:06Z
-- Summary: Information on the various User Status - VPN Service Edge log fields captured by Log Streaming Service (LSS) log receivers.
-
-The Log Streaming Service (LSS) can send User Status - VPN Service Edge log information to any third-party log analytics tool. By default, the User Status - VPN Service Edge log type includes the fields listed in the following table for each log template (i.e., CSV, JSON, TSV). While configuring your log receiver, you can edit the default log stream content to capture only specific fields, and create a custom log template.
-
-You can use the shared `ConnectionID` key field to merge user status logs produced by both VPN Service Edge and [VPN Service Edge (IP Address Reservation)](https://help.zscaler.com/zpa/understanding-user-status-vpn-service-edge-ip-address-reservation-log-fields). This common identifier enables SIEM servers to effectively link, correlate, and integrate the data from both sources.
-
-- View a User Status - VPN Service Edge log example.
-
-The following table includes descriptions and supported field format specifications for each field within the template. To learn more about the format specifications listed for each field, including examples, see [Understanding the Log Stream Content Format](https://help.zscaler.com/zpa/understanding-log-stream-content-format).
-
-| Field | Description | Supported Field Format Specifications |
-| --- | --- | --- |
-| LogTimestamp | The timestamp when the log was generated | %[OPT]s; %[OPT]j; %[OPT]J |
-| Customer | The customer name | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| VPNState | The status of the VPN connection: Connecting; Connected; Disconnected | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Version | The VPN Service Edge version | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| Hostname | The name of the device reported by Zscaler Client Connector. This field only provides valid values for Zscaler Client Connector and machine tunnel client types. | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ConnectionID | The unique identifier for the user connection | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| VPNServiceEdge | The VPN Service Edge used for the traffic | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| CertificateCN | The Common Name component of the SSL/TLS certificate for identifying the primary identity | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| VPNClientIP | The client's VPN IP address | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ClientPublicIP | The client's public IP address | %[OPT]s; %[OPT]j; %[OPT]J; %[OPT]o |
-| ClientPort | The port number for the client | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| LatestHandshakeTime | The latest handshake time | %[OPT]s; %[OPT]j; %[OPT]J |
-| BytesReceivedTotal | The total bytes of data received during the session | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-| BytesSentTotal | The total bytes of data sent during the session | %[OPT]d; %[OPT]x; %[OPT]f; %[OPT]o |
-
-```
-{"LogTimestamp": "Mon Mar 23 15:01:49 2026","Customer": "VishnuVarshitha Automation1","ConnectionID": "4+QuTvrVsfUHHds3km5z","VPNState": "connected","Version": "26.54.0-PR-13494-6-g484d548ee1","VPNServiceEdge": "varshitha txnVisibilty 1","CertificateCN": "dec1bb9059eb7f3392ad3630820f881939d6b3dd4b77795fddc7@vishnu1.uk","Hostname": "","VPNClientIP": "50.50.50.1","ClientPublicIP": "199.168.150.161","ClientPort": 36196,"LatestHandshakeTime": "2026-03-23T14:59:39.000Z","BytesReceivedTotal": 24480,"BytesSentTotal": 28720}
-```
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/understanding-zpa-appliances","lastmod":"2026-10-01T14:49Z","nid":"1540960"} -->
-## Understanding ZPA Appliances
-
-- Source: https://help.zscaler.com/zpa/understanding-zpa-appliances
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > ZPA Appliance > Understanding ZPA Appliances
-- Last modified: 2026-10-01T14:49Z
-- Summary: Information on ZPA appliances for App Connector and Private Service Edge.
-
-Private Access (ZPA) enables organizations to provide access to internal applications and services while ensuring the security of their networks. Private Access is an easier to deploy, more cost-effective, and more secure alternative to VPNs. Unlike VPNs, which require users to connect to your network to access your enterprise applications, Private Access allows you to give users policy-based secure access only to the internal apps they need. With Private Access, application access does not require network access.
-
-This feature is in limited availability. To learn more, contact your Zscaler Account team.
-
-While Private Access is for connecting users to an enterprise's internal applications, Internet & SaaS (ZIA) is for connecting users to public applications on the internet. To learn more, see [Understanding the Zscaler Cloud Architecture for Internet & SaaS](https://help.zscaler.com/zia/understanding-zscaler-cloud-architecture).
-
-Additionally, Private Access decouples applications from the physical network so you can provide seamless connectivity to private internal applications and assets, whether they are in the cloud, the data center, or both. It also adjusts dynamically to network changes, so you can move your resources without impacting user access.
-
-For customers who have multiple global sites with a need for high-performance connectivity between these sites (such as users accessing large files and medical records, without virtual computing power available), high-performance and high-throughput hardware appliances are available for Private Access App Connectors and Private Service Edges.
-
-The ZPA appliance is subject to maintenance or alterations, updates, enhancements, additions, or improvements at any time. To learn more, see [Hardware Usage Terms](https://help.zscaler.com/product-usage-terms/hardware-usage-terms-policy).
-
-ZPA appliances include a single, high-performance App Connector or Private Service Edge with scaling to meet large throughput requirements. The following table shows appliance details:
-
-| Attributes | App Connector Appliance | Private Service Edge Appliance |
-| --- | --- | --- |
-| Hardware Model | ZS-ZPA-APPL-8010-APPC | ZS-ZPA-APPL-8010-PSE |
-| CPU / Memory / Storage | 16C / 128GB / 1TB | 16C / 128GB / 1TB |
-| Ports | 10x 1GbE 8x 10 GbE (SFP+) | 10x 1GbE 8x 10 GbE (SFP+) |
-| Form Factor | 1U (2 x PSU) | 1U (2 x PSU) |
-| Throughput | 3 Gbps | 3 Gbps |
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/universal-ztna-zscaler-private-access-private-service-edge","lastmod":"2022-12-05T12:25Z","nid":"1485496"} -->
-## Universal ZTNA with Zscaler Private Access Private Service Edge
-
-- Source: https://help.zscaler.com/zpa/universal-ztna-zscaler-private-access-private-service-edge
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Reference Architecture > Universal ZTNA with Zscaler Private Access Private Service Edge
-- Last modified: 2022-12-05T12:25Z
-- Summary: The Universal Zero Trust Network Access (ZTNA) with Zscaler Private Access (ZPA) Private Service Edge reference architecture guide that steers you through the architecture process, and provides technical deep dives into specific platform functionality and integrations.
-
-The Zscaler Reference Architecture series delivers best practices based on real-world deployments. The recommendations in this series were developed by Zscaler's transformation experts from across the company. This guide will steer you through the architecture process and provide technical deep dives into specific platform functionality and integrations. The Zscaler Reference Architecture series is designed to be modular, so this guide will show you how to configure a different aspect of the platform in order to allow you meet your specific policy goals.
-
-Zero trust network access (ZTNA), also known as the software-defined perimeter (SDP), is a set of technologies and functionalities that enable secure access to internal applications for users. It operates on an adaptive trust model, where trust is never implicit, and access is granted on a least privileged basis defined by granular policies. ZTNA gives remote users seamless, secure connectivity to private applications without ever placing them on the network or exposing apps to the internet. Zscaler Private Access (ZPA) delivers ZTNA to organizations that need to access internal applications in public clouds, private clouds, and in the organization's data centers, through policies made up of criteria you define.
-
-[Universal ZTNA with Zscaler Private Access Private Service Edge: Reference Architecture Guide](https://help.zscaler.com/downloads/zpa/reference-architecture/universal-ztna-zscaler-private-access-private-service-edge/Universal-ZTNA-with-Zscaler-Private-Access-Private-Service-Edge.pdf) [Download PDF](https://help.zscaler.com/downloads/zpa/reference-architecture/universal-ztna-zscaler-private-access-private-service-edge/Universal-ZTNA-with-Zscaler-Private-Access-Private-Service-Edge.pdf)
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/updating-host-os-and-software-packages","lastmod":"2026-09-24T21:06Z","nid":"1484916"} -->
-## Updating the Host OS and Software Packages
-
-- Source: https://help.zscaler.com/zpa/updating-host-os-and-software-packages
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Private Access Software Components > Private Access Software Component Updates > Updating the Host OS and Software Packages
-- Last modified: 2026-09-24T21:06Z
-- Summary: How to upgrade the App Connector, Private Service Edge for Private Access (ZPA), Private Cloud Controller, and Network Connector host operating system (OS).
-
-Software components are licensed so that Zscaler can periodically update their software. However, updates to the host operating system (OS) and software packages are the organization's responsibility. Zscaler ensures that the virtual machine software is the latest version. Software components refer to App Connectors, Private Service Edges for Private Access (ZPA), Private Cloud Controllers, and Network Connectors. The software component is designed to be compatible with updates to the host OS. To learn more, see [Managing Deployed Software Components](https://help.zscaler.com/zpa/managing-deployed-software-components).
-
-You can use this article to update RHEL 9.4 and 9.5 to RHEL 9.6 and later.
-
-## Prerequisites
-
-Before you update a software component's host OS, ensure the following prerequisites are met:
-
-- Determine the frequency that the host OS should be updated. Zscaler recommends updating the OS at least every 5 weeks.
-- Validate the software components and connectivity to the update servers.
-- For prebuilt images, software components must be provisioned to a Private Access tenant to receive software updates via the OS package manager.
-
-For enhanced security, you must use the `passwd` command to change the credentials on the default admin account if you have not already done so.
-
-1. Enter the [admin credentials](https://help.zscaler.com/zpa/managing-deployed-software-components#Default) for the software component:
-
-```
-login: admin 
-Password: *******
-```
-
-1. Test connectivity by running the following command:
-
-```
-curl https://yum.private.zscaler.com
-```
-
-This validates that connectivity to the specific update URL is working. If you are waiting for the command to time out, and you don't get any errors, you must troubleshoot connectivity. To learn more, see [Troubleshooting App Connectors](https://help.zscaler.com/zpa/troubleshooting-app-connectors), [Troubleshooting Private Service Edges](https://help.zscaler.com/zpa/troubleshooting-zpa-private-service-edges), or [Troubleshooting Private Cloud Controllers](https://help.zscaler.com/zpa/troubleshooting-private-cloud-controllers).
-
-## Updating the Host OS and Software Packages
-
-The update of the host OS is scheduled according to local policy. Zscaler recommends notifying users of the potential for rolling reconnections during the update window. Each software component is estimated to be down for 20 minutes during the update.
-
-To avoid application access and performance issues, you should not upgrade all App Connectors within an App Connector group or Private Service Edges within a Private Service Edge group at the same time. You can upgrade multiple App Connectors or Private Service Edges in a group simultaneously, provided that there are enough running App Connectors or Private Service Edges in the group to handle the traffic load.
-
-Starting with App Connector version 24.650.4 and later, a version check and automated upgrade are performed during an initial connection. To learn more, see [Zscaler Trust](https://trust.zscaler.com/private.zscaler.com/security-advisories).
-
-For host OS and software package updates, choose the component you want to update:
-
-- App Connector
-- Private Service Edge
-- Private Cloud Controller
-- Network Connector
-
-1. (Optional) Disable the App Connector you want to update. When you disable the App Connector in the Zscaler Admin Console prior to stopping the service and updating, Private Access no longer routes new connections through the component and existing connections will continue through to their conclusion. If you stop the service without first disabling the App Connector and allowing traffic to drain, it results in forced connection resets for users connected through that App Connector.
-  1. Log in to the Zscaler Admin Console.
-  2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **Private Infrastructure** > **App Connectors**.
-  3. Click the **Edit** icon for the App Connector you want to update.
-  4. Select **Disabled** under **Status** to disable the individual App Connector in the group. See image.
-  5. Access the [App Connector Status](https://help.zscaler.com/zpa/about-connector-diagnostics) log type in the Zscaler Admin Console to view the list of currently active App Connectors to make sure any existing or long-lived critical transactions have ended or stopped.
-2. Log in to the App Connector console using your admin credentials.
-3. Stop the ZPA service using the following command:
-
-```
-$ sudo systemctl stop zpa-connector
-```
-
-1. Remove all cached files using the following command:
-
-```
-$ sudo yum clean all
-```
-
-Only use this command when Disaster Recovery Mode or Business Continuity is not activated, and the system has full access to the repository.
-
-1. Using the following commands, remove old packages that are not used:
-
-```
-sudo yum remove --oldinstallonly -y
-sudo yum autoremove -y
-```
-
-1. After stopping the ZPA service and removing the old packages, log in and enter the following command to update the local system software:
-
-```
-$ sudo yum update -y
-```
-
-1. After completing the update, reboot the App Connector using the following command:
-
-```
-$ sudo reboot
-```
-
-1. After the reboot, go to the Zscaler Admin Console and click the **Edit**icon for the App Connector.
-2. Select **Enabled** to enable the App Connector.
-
-See image.
-
-1. Click **Save**.
-
-1. (Optional) Disable the Private Service Edge you want to update.
-  1. Log in to the Zscaler Admin Console.
-  2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **Private Infrastructure** > **Private Service Edges**.
-  3. Click the **Edit** icon for the Private Service Edge that you want to update.
-  4. Select **Disabled** under **Status** to disable the individual Private Service Edge in the group. See image.
-  5. Access the [Private Service Edge Status log type](https://help.zscaler.com/zpa/accessing-zpa-service-edge-status-diagnostics) in the Zscaler Admin Console to view the list of currently active Private Service Edges to make sure any existing or long-lived critical transactions have ended or stopped.
-2. Log in to the Private Service Edge console using your admin credentials.
-3. Stop the `zpa-service-edge` using the following command:
-
-```
-sudo systemctl stop zpa-service-edge
-```
-
-1. Remove all cached files using the following command:
-
-```
-$ sudo yum clean all
-```
-
-Only use this command when Disaster Recovery Mode or Business Continuity is not activated, and the system has full access to the repository.
-
-1. Using the following commands, remove old packages that are not used:
-
-```
-sudo yum remove --oldinstallonly -y
-sudo yum autoremove -y
-```
-
-1. After stopping the ZPA service and removing the old packages, log in and enter the following command to update the local system software:
-
-```
-$ sudo yum update -y
-```
-
-1. After completing the update, reboot the Private Service Edge using the following command:
-
-```
-$ sudo reboot
-```
-
-1. After the reboot, go to the Zscaler Admin Console and click the **Edit**icon to edit the Private Service Edge.
-2. Select **Enabled** to enable the Private Service Edge.
-
-See image.
-
-1. Click **Save**.
-
-1. (Optional) Disable the Private Cloud Controller you want to update.
-  1. Log in to the Zscaler Admin Console.
-  2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Infrastructure** >Business Continuity > **Private Cloud Controllers**.
-  3. Click the **Edit** icon for the Private Cloud Controller that you want to update.
-  4. Select **Disabled** under **Status** to disable the individual Private Cloud Controller in the group. See image.
-  5. Access the [Private Cloud Controller Status log type](https://help.zscaler.com/zpa/accessing-private-cloud-controller-status-diagnostics) in the Zscaler Admin Console to view the list of currently active Private Cloud Controllers to make sure any existing or long-lived critical transactions have ended or stopped.
-2. Log in to the Private Cloud Controller console using your admin credentials.
-3. Stop the `zpa-pcc-service` using the following command:
-
-```
-$ sudo systemctl stop zpa-pcc
-```
-
-1. Remove all cached files using the following command:
-
-```
-$ sudo yum clean all
-```
-
-Only use this command when Disaster Recovery Mode or Business Continuity is not activated, and the system has full access to the repository.
-
-1. Using the following commands, remove old packages that are not used:
-
-```
-sudo yum remove --oldinstallonly -y
-sudo yum autoremove -y
-```
-
-1. After stopping the service and removing the old packages, log in and enter the following command to update the local system software:
-
-```
-$ sudo yum update -y
-```
-
-1. After completing the update, reboot the Private Cloud Controller using the following command:
-
-```
-$ sudo reboot
-```
-
-1. After the reboot, go to the Zscaler Admin Console and click the **Edit**icon for the Private Cloud Controller.
-2. Select **Enabled** to enable the Private Cloud Controller.
-
-See image.
-
-1. Click **Save**.
-
-[Image: Disabling an App Connector]
-
-[Image: Enabling an App Connector]
-
-[Image: Disabling a Private Service Edge]
-
-[Image: Enabling a Private Service Edge]
-
-[Image: Disabling a Private Cloud Controller]
-
-[Image: Enabling a Private Cloud Controller]
-
-1. (Optional) Disable the Network Connector you want to update.
-  1. Log in to the Zscaler Admin Console.
-  2. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Private Access** > **VPN (for Legacy Apps)** > **Network Connectors**.
-  3. Click the **Edit** icon for the Network Connector you want to update.
-  4. Select **Disabled** under **Status** to disable the individual Network Connector in the group. See image.
-  5. Access the [Network Connector Status](https://help.zscaler.com/zpa/about-vpn-support-information) log type in the Zscaler Admin Console to view the list of currently active Network Connectors to make sure any existing or long-lived critical transactions have ended or stopped.
-2. Log in to the Network Connector console using your admin credentials.
-3. Stop the ZPA service using the following command:
-
-```
-$ sudo systemctl stop np-connector
-```
-
-1. Remove all cached files using the following command:
-
-```
-$ sudo yum clean all
-```
-
-1. Using the following commands, remove old packages that are not used:
-
-```
-sudo yum remove --oldinstallonly -y
-sudo yum autoremove -y
-```
-
-1. After stopping the ZPA service and removing the old packages, log in and enter the following command to update the local system software:
-
-```
-$ sudo yum update -y
-```
-
-1. After completing the update, reboot the Network Connector using the following command:
-
-```
-$ sudo reboot
-```
-
-1. After the reboot, go to the Zscaler Admin Console and click the **Edit**icon for the Network Connector.
-2. Select **Enabled** to enable the Network Connector.
-
-See image.
-
-1. Click **Save**.
-
-[Image: Disabling a Network Connector]
-
-[Image: Enabling a Network Connector]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/uploading-and-downloading-file-transfer","lastmod":"2026-06-12T15:05Z","nid":"1485546"} -->
-## Uploading and Downloading with File Transfer
-
-- Source: https://help.zscaler.com/zpa/uploading-and-downloading-file-transfer
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Consoles > Uploading and Downloading with File Transfer
-- Last modified: 2026-06-12T15:05Z
-- Summary: Information on how to use the File Transfer feature within a privileged console for Privileged Remote Access (PRA).
-
-All file transfers (both uploads and downloads) take place in a Zscaler-generated drive on your [privileged console](https://help.zscaler.com/zpa/about-privileged-consoles). When you click the **File Transfer** icon () within a privileged console, the File Transfer window appears. In this window, you can inspect, upload, and download files based on the [consoles policies](https://help.zscaler.com/zpa/configuring-privileged-capabilities-policies) that you have set. The Upload and Download options are disabled by default, but you can still open File Transfer and view the files. If the Upload and Download options are enabled, you can still upload and download files from the File Transfer window even if your screen is locked.
-
-If you have the [PRA File Transfer System](https://help.zscaler.com/zpa/about-pra-file-system), the steps to upload and transfer files are different. To learn more, see [Uploading and Transferring Files for the PRA File Transfer System](https://help.zscaler.com/zpa/uploading-and-transferring-files-pra-file-system).
-
-If you are using a Windows-based privileged console with an RDP protocol, a remote drive is automatically mounted and all transferred files are handled here. Files can be copied in and out of that drive folder. If the target Windows system has Device and Resource redirection disabled in the local group policy editor, the File Transfer feature is not possible due to the drive not being mounted with Privileged Remote Access (PRA). You must have Windows version 7 or later to use the File Transfer feature.
-
-If you are using a privileged console with a VNC protocol, the SFTP service needs to be previously enabled on the VNC server, and the authentication for SFTP needs to match the VNC configuration.
-
-If SFTP is not configured on the VNC target, and a consoles policy with file transfer is configured for the associated privileged console, then end users cannot connect to that privileged console.
-
-## Uploading Files
-
-To upload files:
-
-1. Go into the privileged console.
-2. Click the **File Transfer** icon at the bottom of the screen.
-
-The **File Transfer** window appears.
-
-1. In the **File Transfer** window, select the files you want to upload and click **Upload File**.
-
-See image.
-
-The **Upload Progress** window appears. If you enabled **Inspect**, then the files are inspected prior to uploading. If **Inspect** is not enabled, then this step is bypassed.
-
-When uploading a file, choose a writable directory from a local machine. If you attempt to upload files from a local machine to a non-writable directory, the upload will fail. After it fails, if you navigate from a non-writable directory to a writable directory with the File Transfer window open, and then use File Transfer to select files from a local machine to a writable directory, it also fails the first time. Additional file uploading attempts to a writable directory should succeed.
-
-See image.
-
-1. When the file upload is complete, the **Completed** step is highlighted.
-
-If there is an issue with the file inspection, then the upload is paused and you receive a notification that the inspection wasn't completed.
-
-If you want to cancel an upload in progress, click **Cancel**. This stops the upload from completing.
-
-See image.
-
-## Downloading Files
-
-To download files:
-
-1. Go into the privileged console.
-2. Click the **File Transfer** icon at the bottom of the screen.
-
-The **File Transfer** window appears.
-
-1. In the **File Transfer**window, the files that have download capabilities have a **Download File** link.
-
-See image.
-
-1. Click **Download File**. The files are downloaded, and a notification appears at the bottom left of your screen.
-
-[Image: The Upload feature in the File Transfer window within a privileged console]
-
-[Image: Upload progress bar within the Upload Progress window for File Transfer]
-
-[Image: Cancel button in the Upload Progress window]
-
-[Image: Using the download feature in the File Transfer window within a privileged console]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/zpa/uploading-and-transferring-files-pra-file-transfer-system","lastmod":"2026-09-26T07:06Z","nid":"1508961"} -->
-## Uploading and Transferring Files for the PRA File Transfer System
-
-- Source: https://help.zscaler.com/zpa/uploading-and-transferring-files-pra-file-transfer-system
-- Product: Private Access (ZPA)
-- Path: Private Access (ZPA) Help > Privileged Remote Access Management > Privileged Portals > Uploading and Transferring Files for the PRA File Transfer System
-- Last modified: 2026-09-26T07:06Z
-- Summary: Information on how to upload files in a Privileged Remote Access (PRA) Portal and transfer files in a privileged console for the PRA File Transfer System.
-
-If you have the[PRA File Transfer System](https://help.zscaler.com/zpa/about-pra-file-system), you can upload files from your system directly to the Privileged Remote Access (PRA) cloud using the PRA Portal where you can manage your uploaded files. After you have uploaded files to the PRA File System, you can then transfer those files to a privileged console.
-
-If you don't have the PRA File Transfer System, you can upload and download files directly to and from a privileged console. To learn more, see [Uploading and Downloading with File Transfer](https://help.zscaler.com/zpa/uploading-and-downloading-file-transfer).
-
-## Uploading a File to the PRA File Transfer System
-
-To upload a file to the PRA File Transfer System:
-
-1. Click the **My Files** icon on the PRA Portal homepage.
-2. Click the **Upload** icon on the My Files page.
-
-Your system's file window appears.
-
-1. In your system's file window, select the file you want to upload and click **Open**. You can upload up to 10 files at one time.
-
-See image.
-
-The status of the uploading process can be tracked in the bottom right window. If you click Cancel, a window appears to confirm the cancelation. If you cancel a file upload, the file won't appear on the My Files page.
-
-1. When the file is uploading, you can view the status on the My Files page.
-
-If the file isn't uploaded, then it shows as canceled in the bottom right window.
-
-## Transferring a File to a Privileged Console
-
-To transfer a file to a privileged console:
-
-1. Select the privileged console from the PRA Portal homepage.
-2. Click the **My Files** icon at the bottom of the screen.
-
-The **File Transfer** window appears and the files you've uploaded to the My Files page are displayed.
-
-See image.
-
-1. On the **My Files** page, select the files that you want to transfer, and select the directory you want to transfer the files to. You can upload up to 10 files at one time. Malicious files cannot be transferred.
-
-You can store up to 10 GB in My Files.
-
-1. Click the arrow icon to transfer the file.
-
-The file is transferred from the PRA File System to the privileged console.
-
-[Image: Selecting files to upload to the My Files page in a PRA privileged portal]
-
-[Image: Selecting files to transfer from My Files to a privileged console]
+- [Zscaler Client Connector support for multiple tenants](https://help.zscaler.com/zpa/about-client-connector-support-multiple-tenants). This limitation applies if those tenants correspond to partner tenants, or when a user is logged in to a partner tenant.
 <!-- /ZS-ARTICLE -->

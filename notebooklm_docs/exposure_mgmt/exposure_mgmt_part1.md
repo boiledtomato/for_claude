@@ -1,8 +1,8 @@
 # Zscaler Help — Risk & Exposure Management (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-10-05 09:38 UTC
-Articles in this file: 202
+Generated: 2026-12-28 10:19 UTC
+Articles in this file: 192
 
 ---
 
@@ -10,7 +10,7 @@ Articles in this file: 202
 ## About Assets in AEM
 
 - Source: https://help.zscaler.com/aem/about-assets-aem
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Remediate for AEM > About Assets in AEM
 - Last modified: 2026-09-16T10:07Z
 - Summary: Information on the Assets page in the Zscaler Asset Exposure Management (AEM) application of the SecOps platform.
@@ -71,7 +71,7 @@ The Assets page includes system views with predefined filter selections, providi
 ## About Policy Violations
 
 - Source: https://help.zscaler.com/aem/about-policy-violations
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Remediate for AEM > About Policy Violations
 - Last modified: 2025-11-19T14:58Z
 - Summary: Information on the Policy Violations page in the Asset Exposure Management (AEM) application in the SecOps platform.
@@ -125,7 +125,7 @@ On the Policy Violations page (Assets > Policy Violations), you can do the follo
 ## About Violation Tickets
 
 - Source: https://help.zscaler.com/aem/about-violation-tickets
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Remediate for AEM > About Violation Tickets
 - Last modified: 2025-11-11T13:49Z
 - Summary: Information on the Violation Tickets page in the Asset Exposure Management (AEM) application in the SecOps platform.
@@ -175,7 +175,7 @@ On the Violation Tickets page (Assets > Violation Tickets), you can do the follo
 ## Configuring Asset Compliance Policies
 
 - Source: https://help.zscaler.com/aem/configuring-asset-compliance-policies
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Settings for AEM > Configuring Asset Compliance Policies
 - Last modified: 2025-11-11T14:07Z
 - Summary: How to configure asset compliance policies in Zscaler Asset Exposure Management (AEM).
@@ -317,7 +317,7 @@ In the **Policy Violation Findings**section, set the title and description of th
 ## Configuring Discovery Settings
 
 - Source: https://help.zscaler.com/aem/configuring-discovery-settings
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > External Attack Surface Management for AEM > Configuring Discovery Settings
 - Last modified: 2026-05-17T07:06Z
 - Summary: How to configure asset discovery settings in Zscaler's AEM and UVM apps to identify and manage your internet-exposed assets using Zscaler's External Attack Surface Management (EASM) capabilities.
@@ -417,7 +417,7 @@ After scanning is completed, you can view the ingested assets on the [Assets](ht
 ## Configuring Grouping Rules in AEM
 
 - Source: https://help.zscaler.com/aem/configuring-grouping-rules-aem
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Settings for AEM > Configuring Grouping Rules in AEM
 - Last modified: 2026-02-17T06:06Z
 - Summary: How to configure grouping rules in the Assets app.
@@ -508,7 +508,7 @@ The rules within a grouping rule set are run sequentially by their order of appe
 ## Configuring Violation Ticket Workflows
 
 - Source: https://help.zscaler.com/aem/configuring-violation-ticket-workflows
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Settings for AEM > Configuring Violation Ticket Workflows
 - Last modified: 2026-05-22T07:06Z
 - Summary: How to configure ticket workflows in AEM.
@@ -683,7 +683,7 @@ To configure automated rules for creating third-party work management items and 
 ## Exporting Reports for Discovery Profiles
 
 - Source: https://help.zscaler.com/aem/exporting-reports-discovery-profiles
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > External Attack Surface Management for AEM > Exporting Reports for Discovery Profiles
 - Last modified: 2026-05-22T07:06Z
 - Summary: How to generate and export reports for EASM asset discovery profiles, which present key aggregated data and insights into the organization's external security posture.
@@ -712,7 +712,7 @@ To export a report:
 ## Managing Asset Compliance Policies
 
 - Source: https://help.zscaler.com/aem/managing-asset-compliance-policies
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Settings for AEM > Managing Asset Compliance Policies
 - Last modified: 2025-11-11T14:11Z
 - Summary: How to manage configured asset compliance policies in the AEM app of the SecOps platform.
@@ -785,7 +785,7 @@ To manually process a policy:
 ## Managing Discovery Profiles
 
 - Source: https://help.zscaler.com/aem/managing-discovery-profiles
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > External Attack Surface Management for AEM > Managing Discovery Profiles
 - Last modified: 2026-05-17T07:06Z
 - Summary: How to edit and delete discovery profiles created for Zscaler's External Attack Surface Management (EASM) capabilities.
@@ -828,7 +828,7 @@ To delete multiple discovery profiles:
 ## Managing Grouping Rules in AEM
 
 - Source: https://help.zscaler.com/aem/managing-grouping-rules-aem
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Settings for AEM > Managing Grouping Rules in AEM
 - Last modified: 2026-01-26T06:06Z
 - Summary: How to manage grouping rule sets and rules in the Assets app.
@@ -958,11 +958,71 @@ To delete a rule:
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/aem/managing-manual-ticket-grouping","lastmod":"2026-12-11T06:06Z","nid":"1546666"} -->
+## Managing Manual Ticket Grouping
+
+- Source: https://help.zscaler.com/aem/managing-manual-ticket-grouping
+- Product: Asset Exposure Management (AEM)
+- Path: Asset Exposure Management (AEM) Help > Remediate for AEM > Managing Manual Ticket Grouping
+- Last modified: 2026-12-11T06:06Z
+- Summary: How to manage ticket grouping in Asset Exposure Management (AEM).
+
+Violation tickets help track, investigate, and resolve policy violations discovered in Asset Exposure Management (AEM). To support different remediation workflows, you can manage violation tickets in several ways, including splitting unrelated policy violations from an existing violation ticket into one or more new tickets, and merging multiple violation tickets into a single ticket. These actions help you organize the remediation work and keep all related context in one place.
+
+## Splitting Policy Violations
+
+You can split policy violations from a violation ticket into one or more new tickets. For example, if a violation ticket contains multiple unrelated policy violations, you can split them into separate tickets so each violation is tracked and resolved independently.
+
+To split violations from an existing violation ticket into a new ticket:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Assets**in the top navigation bar.
+2. In the left-side navigation, click **Violation Tickets**. The **Violation Tickets** page appears. See image.
+3. Click the violation ticket you want to split. The ticket details drawer opens.
+4. Click the **Policy Violations**tab.
+5. Select the policy violations you want to split. See image. To select all the policy violations on the current page, select the checkbox at the top of the list. Use the pagination controls to move to other pages and select additional policy violations. At least one of the selected policy violations must be active; inactive selections cannot be split. The **Split Into a New Violation Ticket** drop-down menu appears.
+6. From the drop-down menu, select one of the following options: See image. A dialog window appears.
+  - **Split Into a New Violation Ticket**: Split all policy violations into one ticket.
+  - **Split Into**<#>**New Violation Tickets**: Create separate tickets for each policy violation.
+7. In the dialog window: See image.
+  1. **Assignee**: Enter the user responsible for reviewing or resolving the violation ticket.
+  2. **Status**: Select the current state of the ticket (e.g., **New**, **Open**, **In Progress**, etc.).
+8. Click **Split**. A dialog window appears in the bottom-right corner of the page, where you can click and view the split ticket when processing is complete. When the process is complete, click **View Ticket** to review your newly split ticket. You can view the original ticket from which policy violations were split on the Related Ticketstab of your newly created ticket.
+
+[Image: The Violation Tickets page in the Assets app]
+
+[Image: List of policy violations]
+
+[Image: Split all policy violations into one ticket]
+
+[Image: Split the selected policy violations into multiple tickets]
+
+## Merging Violation Tickets
+
+You can merge violation tickets when you want to combine tickets with related findings into a single ticket. A common use case for merging violation tickets is when multiple violation tickets contain similar policy violations that can be resolved with the same fix. Merging them creates a single work item that is easier to assign, track, and remediate.
+
+To merge multiple violation tickets into one single ticket:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Assets**in the top navigation bar.
+2. In the left-side navigation, click **Violation Tickets**. The **Violation Tickets** page appears.
+3. Select the violation tickets you want to merge.
+4. Click **Merge**. See image. A dialog window opens.
+5. In the dialog window: See image.
+  1. **Assignee**: Enter the name of the user responsible for reviewing or resolving the violation ticket.
+  2. **Status**: Select a status for the new ticket (e.g., **New**, **Open**, **In Progress**, etc.).
+6. Click **Merge**. A dialog window appears in the bottom-right corner of the page, indicating the merge process. When the process is complete, click **View Ticket** to review your newly merged ticket.
+
+[Image: Select violation tickets to merge]
+
+**[Image: Merge the selected violation tickets into a single ticket]**
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/aem/managing-violation-ticket-statuses-aem","lastmod":"2026-05-17T07:06Z","nid":"1539573"} -->
 ## Managing Violation Ticket Statuses in AEM
 
 - Source: https://help.zscaler.com/aem/managing-violation-ticket-statuses-aem
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Settings for AEM > Managing Violation Ticket Statuses in AEM
 - Last modified: 2026-05-17T07:06Z
 - Summary: How to manage ticket statuses in AEM.
@@ -1062,13 +1122,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/aem/release-upgrade-summary-2025","lastmod":"2026-07-22T10:45Z","nid":"1532347"} -->
+<!-- ZS-ARTICLE {"url":"/aem/release-upgrade-summary-2025","lastmod":"2026-12-19T07:45Z","nid":"1532347"} -->
 ## Release Upgrade Summary (2025)
 
 - Source: https://help.zscaler.com/aem/release-upgrade-summary-2025
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > 	Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-07-22T10:45Z
+- Last modified: 2026-12-19T07:45Z
 - Summary: Asset Exposure Management Release Upgrade Summary for service updates deployed in 2025.
 
 This article provides a summary of all new features and enhancements for Asset Exposure Management.
@@ -1076,13 +1136,13 @@ This article provides a summary of all new features and enhancements for Asset E
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/aem/release-upgrade-summary-2026","lastmod":"2026-09-22T08:06Z","nid":"1534298"} -->
+<!-- ZS-ARTICLE {"url":"/aem/release-upgrade-summary-2026","lastmod":"2026-12-22T03:34Z","nid":"1534298"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/aem/release-upgrade-summary-2026
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > 	Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-09-22T08:06Z
+- Last modified: 2026-12-22T03:34Z
 - Summary: Asset Exposure Management Release Upgrade Summary for commercial service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for Asset Exposure Management.
@@ -1094,7 +1154,7 @@ This article provides a summary of all new features and enhancements for Asset E
 ## Understanding Asset Discovery with Zscaler EASM
 
 - Source: https://help.zscaler.com/aem/understanding-asset-discovery-zscaler-easm
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > External Attack Surface Management for AEM > Understanding Asset Discovery with Zscaler EASM
 - Last modified: 2026-05-17T07:06Z
 - Summary: Information on EASM asset discovery capabilities and benefits offered within AEM and UVM apps.
@@ -1138,7 +1198,7 @@ To learn how to set up asset discovery for EASM, see [Configuring Discovery Sett
 ## Understanding Zscaler EASM Capabilities
 
 - Source: https://help.zscaler.com/aem/understanding-zscaler-easm-capabilities
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > External Attack Surface Management for AEM > Understanding Zscaler EASM Capabilities
 - Last modified: 2026-05-17T07:06Z
 - Summary: Information on Zscaler's External Attack Surface Management (EASM) capabilities—features, benefits, and use cases for securing internet-facing assets—built into the Zscaler SecOps platform within AEM and UVM apps.
@@ -1180,7 +1240,7 @@ The following use cases highlight how EASM capabilities empower organizations in
 ## Updating Asset Records in the CMDB
 
 - Source: https://help.zscaler.com/aem/updating-asset-records-cmdb
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Remediate for AEM > Updating Asset Records in the CMDB
 - Last modified: 2026-01-09T06:06Z
 - Summary: How to update an asset in your CMDB.
@@ -1225,7 +1285,7 @@ The CMDB update process time might vary, especially during bulk updates.
 ## Using the CMDB Hygiene Policy
 
 - Source: https://help.zscaler.com/aem/using-cmdb-hygiene-policy
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Settings for AEM > Using the CMDB Hygiene Policy
 - Last modified: 2025-11-11T14:15Z
 - Summary: How to use the CMDB hygiene asset compliance policy for the AEM app in the SecOps platform.
@@ -1269,7 +1329,7 @@ See image.
 ## Using the OS End of Life Policy
 
 - Source: https://help.zscaler.com/aem/using-os-end-life-policy
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Settings for AEM > Using the OS End of Life Policy
 - Last modified: 2026-02-24T06:06Z
 - Summary: How to use the OS End of Life asset compliance policy for the AEM app in the SecOps platform.
@@ -1340,7 +1400,7 @@ Each option targets a specific stage of the OS lifecycle, requiring a separate p
 ## Using the Tool Coverage Policy
 
 - Source: https://help.zscaler.com/aem/using-tool-coverage-policy
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Settings for AEM > Using the Tool Coverage Policy
 - Last modified: 2025-11-11T14:13Z
 - Summary: How to use the tool coverage system asset compliance policy for the AEM app in the SecOps platform.
@@ -1375,13 +1435,13 @@ For more complex policy scenarios not supported by the template, use the Advance
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/aem/viewing-managing-assets-aem","lastmod":"2026-09-16T10:26Z","nid":"1538663"} -->
+<!-- ZS-ARTICLE {"url":"/aem/viewing-managing-assets-aem","lastmod":"2026-12-01T20:06Z","nid":"1538663"} -->
 ## Viewing & Managing Assets in AEM
 
 - Source: https://help.zscaler.com/aem/viewing-managing-assets-aem
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Remediate for AEM > Viewing & Managing Assets in AEM
-- Last modified: 2026-09-16T10:26Z
+- Last modified: 2026-12-01T20:06Z
 - Summary: How to view and manage asset details in the Zscaler Asset Exposure Management (AEM) application in the SecOps platform.
 
 An asset in Asset Exposure Management (AEM) represents a single asset in your environment, unified (i.e., merged) and enriched with information from multiple sources. Selecting an asset on the Assets page opens its drawer, where you can view detailed information and perform multiple actions for the asset. To learn more, see [About Assets in AEM](https://help.zscaler.com/aem/about-assets-aem).
@@ -1392,12 +1452,13 @@ The asset drawer can be configured by admins and might look different in your ac
 
 To view the asset drawer:
 
-1. In the [SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Assets**. See image.
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Assets**. See image.
 2. Click the asset you want to view. See image. A drawer appears with the following details and tabs:
   - Top Panel
   - Details
   - Asset Merging
   - Findings
+  - Child Resources
   - Tickets
 3. Click **Apply Changes** after making changes to the asset, or close the drawer.
 
@@ -1429,26 +1490,34 @@ On the **Asset Merging**tab, you can view the original source records that the a
 Additionally, you can perform the following actions:
 
 - Apply filters to adjust the displayed assets by relevant attributes (e.g., filtering the original source records owner ID or first seen date).
-- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/aem/managing-table-columns).
+- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/unified/managing-table-columns).
 - Click the **Export as CSV**icon to export the list of assets that the current asset was merged from as a CSV file.
 
-On the **Findings**tab, you can explore the findings that were detected on the asset.
-
-To view the finding's details (e.g., descriptions and score calculation logic), you can either expand the finding or drill down to the finding drawer.
+On the **Findings**tab, you can explore the findings that were detected on the asset. To view the finding's details (e.g., descriptions and score calculation logic), you can either expand the finding or drill down to the finding drawer.
 
 Additionally, you can perform the following actions:
 
 - Apply filters to adjust the displayed findings by relevant attributes and to explore the asset's risk portfolio (e.g., filtering the findings by a particular state, title, or severity score).
-- To update key finding details, select the findings and click **Update**. The fields available to update include fields that were enabled for manual override in Configure > Data Model.
+- To update key finding details, select the findings and click **Update**. The fields available to update include fields that were enabled for manual override on the [Data Model](https://help.zscaler.com/unified/about-data-model-management) page.
 - Click the**Export as CSV**icon to export findings on the asset to a CSV file.
-- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/aem/managing-table-columns).
+- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/unified/managing-table-columns).
+
+On the **Child Resources** tab, you can view the resources associated with the selected asset. This helps you understand the relationships between cloud resources and investigate related assets. For example, a virtual machine can have associated network interfaces and disks. You can view these child resources and use available filters to find specific resources.
+
+Additionally, you can perform the following actions:
+
+- Apply filters to adjust the displayed assets by relevant attributes (e.g., filtering the asset by child asset name).
+- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/unified/managing-table-columns).
+- Click the **Export as CSV**icon to export the list of child assets as a CSV file.
+- Select and update the child asset.
+- Click the **Drilldown**icon for a child asset to view the parent asset information.
 
 On the **Tickets**tab, you can view all tickets related to the asset and a summary of their details, sources, status, and remediation percentage.
 
 Additionally, you can perform the following actions:
 
 - Apply filters to adjust the displayed tickets by relevant attributes (e.g., filtering the tickets by type, title, or severity score).
-- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/aem/managing-table-columns).
+- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/unified/managing-table-columns).
 
 Clicking a ticket opens its drawer. To return to the asset drawer, click the asset name in the top-left corner of the ticket drawer.
 
@@ -1459,11 +1528,59 @@ Clicking a ticket opens its drawer. To return to the asset drawer, click the ass
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/aem/viewing-managing-tickets-aem","lastmod":"2026-12-11T06:06Z","nid":"1546667"} -->
+## Viewing & Managing Tickets in AEM
+
+- Source: https://help.zscaler.com/aem/viewing-managing-tickets-aem
+- Product: Asset Exposure Management (AEM)
+- Path: Asset Exposure Management (AEM) Help > Remediate for AEM > Viewing & Managing Tickets in AEM
+- Last modified: 2026-12-11T06:06Z
+- Summary: How to view and manage ticket details in Asset Exposure Management (AEM) in the Agentic Security Operations Platform.
+
+Violation tickets help track, investigate, and resolve policy violations discovered in Asset Exposure Management (AEM). To support different remediation workflows, you can manage violation tickets in several ways, including adding comments and attachments and reviewing the activity tab for ticket history. These actions help you organize the remediation work and keep all related context in one place.
+
+## Adding Comments for a Violation Ticket
+
+You can add comments and view discussions related to a violation ticket. This helps teams collaborate, share updates, document findings, and maintain a record of communication and progress in one place.
+
+To add a comment to a violation ticket:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Assets** in the top navigation bar.
+2. In the left-side navigation, click **Violation Tickets**. The **Violation Tickets** page appears.
+3. Click a violation ticket. The ticket details drawer opens.
+4. Click the **Comments**tab.
+5. Enter a comment in the field. See image.
+
+[Image: Comments Tab]
+
+You can also add supporting information to a violation ticket comment. This enables the security team to attach evidence related to the policy violation, providing additional context and making the violation easier to review.
+
+Click the **Add Attachment** icon and add the required attachment.
+See image.
+
+[Image: Add an attachment to the comment]
+
+## Viewing the Activity Log
+
+The Activity tab displays the history of actions performed on the violation ticket. It provides an audit trail of violation ticket activities such as status changes, assignment changes, ticket updates, system-recorded events, who performed each action, and when each action occurred. This helps track the history of the violation ticket and understand how the ticket has been handled over time.
+
+To view the activity log:
+
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Assets** in the top navigation bar.
+2. In the left-side navigation, click **Violation Tickets**. The **Violation Tickets** page appears.
+3. Click a violation ticket. The ticket details drawer opens.
+4. Click the **Activity**tab. See image.
+
+[Image: View history of changes made to the violation ticket]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/aem/viewing-os-end-life-dashboard","lastmod":"2026-08-07T05:17Z","nid":"1535440"} -->
 ## Viewing the OS End of Life Dashboard
 
 - Source: https://help.zscaler.com/aem/viewing-os-end-life-dashboard
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Analyze for AEM > Viewing the OS End of Life Dashboard
 - Last modified: 2026-08-07T05:17Z
 - Summary: How to view the OS End of Life dashboard in the Zscaler Security Operations (SecOps) platform.
@@ -1629,7 +1746,7 @@ See image.
 ## Viewing Policy Violations in AEM
 
 - Source: https://help.zscaler.com/aem/viewing-policy-violations-aem
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Remediate for AEM > Viewing Policy Violations in AEM
 - Last modified: 2025-11-11T13:58Z
 - Summary: Information about the policy violation drawer details and actions in the Asset Exposure Management (AEM) application in the SecOps platform.
@@ -1688,13 +1805,13 @@ On the **Asset Info**tab, you can view:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/aem/viewing-tool-coverage-and-gap-dashboard","lastmod":"2026-08-26T23:16Z","nid":"1542198"} -->
+<!-- ZS-ARTICLE {"url":"/aem/viewing-tool-coverage-and-gap-dashboard","lastmod":"2026-10-09T07:06Z","nid":"1542198"} -->
 ## Viewing the Tool Coverage and Gap Dashboard
 
 - Source: https://help.zscaler.com/aem/viewing-tool-coverage-and-gap-dashboard
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Analyze for AEM > Viewing the Tool Coverage and Gap Dashboard
-- Last modified: 2026-08-26T23:16Z
+- Last modified: 2026-10-09T07:06Z
 - Summary: How to view and interpret the Tool Coverage and Gap dashboard in Asset Exposure Management (AEM).
 
 The Tool Coverage and Gap dashboard provides a consolidated view of asset discovery across integrated asset sources in Asset Exposure Management (AEM). You can identify coverage gaps, compare asset discovery between sources, and understand where multiple sources detect the same assets.
@@ -1765,22 +1882,22 @@ For each asset, you can see:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/aem/viewing-violation-tickets-aem","lastmod":"2026-02-17T06:06Z","nid":"1533685"} -->
+<!-- ZS-ARTICLE {"url":"/aem/viewing-violation-tickets-aem","lastmod":"2026-11-13T01:49Z","nid":"1533685"} -->
 ## Viewing Violation Tickets in AEM
 
 - Source: https://help.zscaler.com/aem/viewing-violation-tickets-aem
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Remediate for AEM > Viewing Violation Tickets in AEM
-- Last modified: 2026-02-17T06:06Z
+- Last modified: 2026-11-13T01:49Z
 - Summary: Information about the violation ticket drawer details and actions in the Asset Exposure Management (AEM) application in the SecOps platform.
 
-Zscaler Asset Exposure Management (AEM) violation tickets aggregate related policy violations into a single work item that can be fixed as one task. Selecting a violation ticket from the Violation Tickets page opens the violation ticket's drawer, where you can view detailed information and perform multiple actions for the violation ticket. To learn more, see [About Violation Tickets](https://help.zscaler.com/uvm/about-violation-tickets-operational-view-aem).
+Asset Exposure Management (AEM) violation tickets aggregate related policy violations into a single work item that can be fixed as one task. Selecting a violation ticket from the Violation Tickets page opens the violation ticket's drawer, where you can view detailed information and perform multiple actions for the violation ticket. To learn more, see [About Violation Tickets](https://help.zscaler.com/uvm/about-violation-tickets-operational-view-aem).
 
 The actions you can perform in the violation ticket drawer depend on your user role in AEM. To learn more, see [Understanding System Roles](https://help.zscaler.com/uvm/understanding-system-roles) and [Creating Custom Roles](https://help.zscaler.com/uvm/creating-custom-roles).
 
 To view the violation ticket drawer:
 
-1. Go to the AEM app.
+1. In the [Agentic SecOps Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal#navigating-secops-platform), click **Assets**in the top navigation bar.
 2. In the left-side navigation, click **Violation Tickets**. See image.
 3. Click the violation ticket you want to view. See image. A drawer appears with the following details:
   - Top Panel
@@ -1789,9 +1906,9 @@ To view the violation ticket drawer:
   - Assets
 4. Click **Apply Changes** after making updates to the violation ticket.
 
-[Image: Violation Tickets table in UVM]
+[Image: Violation Tickets table in AEM]
 
-[Image: violation ticket drawer]
+[Image: Violation Ticket Details page]
 
 In the top panel of the violation ticket drawer, you can view:
 
@@ -1809,26 +1926,27 @@ Additionally, you can perform the following actions:
 
 On the **Details**tab, you can view:
 
+- **AI Summary** **icon**: Click the **AI summary**icon to generate a summary of ticket violations and affected assets. To enable this icon in your tenant, you must enable [AI Capabilities](https://help.zscaler.com/unified/managing-ai-capabilities-agentic-secops-platform) from the Account Settings page.
 - **SLA:** The service-level agreement (SLA) date that the violation ticket must be remediated by.
 - **Assignee:** The user or team assigned to handle the violation ticket.
 - **Policy Violations Count:** The total number of policy violations aggregated into the violation ticket.
-- **Update CMDB**: Update asset records in your CMDB. This drop-down menu only appears if assets with incomplete, inaccurate, or inconsistent data are detected within your CMDB (ServiceNow CMDB).
-- **Grouping Details**: Specifies the grouping rule and the rule set that grouped the findings into the violation ticket. This is useful when investigating whether your account's grouping logic needs to be adjusted. To learn more, see Configuring Grouping Rules.
+- **Update CMDB**: Update asset records in your CMDB (e.g., ServiceNow CMDB). This drop-down menu only appears if assets with incomplete, inaccurate, or inconsistent data are detected within your CMDB.
+- **Grouping Details**: Specifies the grouping rule and the rule set that grouped the findings into the violation ticket. This is useful when investigating whether your account's grouping logic needs to be adjusted. To learn more, see [Configuring Grouping Rules](https://help.zscaler.com/aem/configuring-grouping-rules-aem).
 
 On the **Policy Violations**tab, you can view all the policy violations aggregated into the violation ticket. You can:
 
 - Apply filters to adjust the displayed policy violations by relevant attributes (e.g., **Severity**, **Policy Name**).
 - Drill down into individual policy violations to view additional details in the policy violation drawer.
 - Click the **Export as CSV**icon to export policy violations in the violation ticket to a CSV file.
-- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/uvm/managing-table-columns).
+- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/unified/managing-table-columns).
 
 On the **Assets**tab, you can view the list of assets affected by the policy violations contained in the violation ticket. You can perform the following actions:
 
 - Apply filters to adjust the displayed assets by relevant attributes (e.g., **Asset Type**, **Last Seen**).
 - Drill down into individual assets to view additional details in the asset drawer.
-- Select an asset and click **Update**to update the asset's details. The fields available to update include fields that have been enabled for manual override in Configure > Data Model.
+- Select an asset and click **Update**to update the asset's details. The fields available to update include fields that have been enabled for manual override on the [Data Model](https://help.zscaler.com/unified/about-data-model-management) page.
 - Click the **Export as CSV**icon to export assets in the violation ticket to a CSV file.
-- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/uvm/managing-table-columns).
+- Adjust the displayed columns and their sorting settings. To learn more, see [Managing Table Columns](https://help.zscaler.com/unified/managing-table-columns).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -1837,7 +1955,7 @@ On the **Assets**tab, you can view the list of assets affected by the policy vio
 ## Viewing the Violation Tickets Dashboard
 
 - Source: https://help.zscaler.com/aem/viewing-violation-tickets-dashboard
-- Product: Asset Exposure Management
+- Product: Asset Exposure Management (AEM)
 - Path: Asset Exposure Management (AEM) Help > Analyze for AEM > Viewing the Violation Tickets Dashboard
 - Last modified: 2026-08-07T05:17Z
 - Summary: How to view the Violation Tickets Dashboard in the Zscaler Security Operations (SecOps) platform.
@@ -2444,6 +2562,84 @@ The assessment result provides an overview of issues detected in the security te
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/about-ai-resources-code-repositories","lastmod":"2026-12-02T04:07Z","nid":"1541631"} -->
+## About AI Resources - Code Repositories
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/about-ai-resources-code-repositories
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Asset Discovery > AI Resources > About AI Resources - Code Repositories
+- Last modified: 2026-12-02T04:07Z
+- Summary: Information about the code repositories in the AI Resources page in the AI Security Admin Portal, which lists all code repositories within the cloud environment, along with details about the type and number of data stores that a user has access to.
+
+Zscaler AI Security provides centralized visibility into AI Code Repositories, a consolidated view of all code-based AI assets discovered across your cloud and source code environments. As organizations build and deploy containerized AI microservices and AI-powered applications across teams, security and IT administrators often lack a unified view of what AI models, packages, and frameworks are embedded in repositories, which versions are in use, what licenses apply, and whether known vulnerabilities are present.
+
+The Code Repositories page under AI Asset Management automatically discovers and inventories repositories across AWS (ECR), Azure (ACR), GCP, GitHub, and GitLab giving security, compliance, and engineering teams end-to-end visibility into the AI assets embedded in their container images and source code. This feature extends Zscaler's Shadow AI and AI SBOM capabilities to deliver continuous governance across containerized and code-based AI workloads.
+
+The AI Resources - Code Repositories Page provides the following benefits and enables you to:
+
+- Discover and inventory AI models, packages, and frameworks embedded across container registries and source code repositories spanning AWS, Azure, GCP, GitHub, and GitLab from a single unified view.
+- Perform CVE scanning on discovered container images and source code repositories to identify vulnerable AI components before they reach production.
+- Track open-source and commercial licensing across containerized and code-based AI workloads to proactively manage provenance and compliance risk.
+- View sensitive data types such as PII and PHI detected within repositories, enabling teams to assess data exposure risk across their AI asset inventory.
+- Identify repositories with public network exposure, missing encryption keys, or no logging enabled, so teams can remediate misconfigurations before they become security incidents.
+- Configure scan rules to target specific registries, repositories, subscriptions, regions, or image tags — with scheduling options to keep inventory continuously up to date.
+- Correlate AI models, software libraries, container images, agents, workflows, and MCP servers within a single resource graph, providing security teams full context across all code-based AI deployments.
+
+## About the AI Resources - Code Repositories Page
+
+On the AI Resources Code Repositories page (AI Infrastructure > AI Resources > Code Repositories), you can do the following:
+
+1. Filter by **Business Units**.
+2. View the following widgets for a quick, at-a-glance summary of your code repositories:
+  - **Code Repositories by Status**: Distribution of the code repositories by their governance status, e.g., **Sanctioned**(reviewed and approved), **Unsanctioned**(reviewed and not approved), or **Pending**(awaiting review).
+  - **Code Repositories by Risk Posture**: Distribution of code repositories by security posture risk category, Exposed to AI Service, Partial Logging, and AI/ML Tools and Libraries
+3. Search for specific data in the searchable columns.
+4. Show or hide columns.
+5. Show or hide filters.
+6. Apply filters to view specific data.
+7. View the list of code repositories. For each code repository, you can see:
+  - **Name**: The name of the entity. Click the entity name to view additional details.
+  - **Environment**: The cloud service provider in which the identity is present.
+  - **Source**: Resource type.
+  - **Status**: Governance status of the identity.
+  - **Asset Risk:** The score or level (critical, high, medium, low) assigned to an individual asset based on evaluated risk factors.
+  - **Last Discovered/Scanned**: Timestamp when the asset was last discovered or scanned.
+  - **Actions:**Available actions are as follows:
+    - Sanction
+    - Unsanction
+
+[Image: The Code Repositories Page provides a summary of all the code repository information in your organization.]
+
+- **General Information:** Information such as Provider, URL, Default Branch, Files Scanned, Visibility, Scan Source, Last Scanned, Scan Status. etc. Click **More Details** to view a graphical summary.
+- **Actions:** Select from the available options of **Sanction** or **Unsanction**.
+- **Lifecycle:** Timeline of key milestones from discovery to deployment, monitoring, and updates.
+- Graph View
+- Issues
+
+The graphs consist of interactive nodes that provide contextual information, e.g., cloud account name, region, type, account ID, account name, file path, risk score, about the primary AI identity and the associated secondary resources. The graphs also include attack paths that show how the resource is compromised either through public exposure, malware, by an IAM entity (user, service, role) with access privileges, vulnerabilities, etc. This information helps you analyze the issues in detail and remediate them immediately.
+
+Click the nodes to view additional details of each entity.
+
+- **Environment:** Returns code repositories based on the cloud environment in which they are hosted, such as AWS, Azure, or GCP.
+- **Regions:** Returns code repositories based on the geographic region in which they are deployed.
+- **Accounts:** Returns code repositories associated with the specified cloud accounts.
+- **Status:** Returns code repositories based on their current status, such as active or inactive.
+- **Source:** Returns code repositories based on the source from which they were discovered.
+- **Asset Risk:** Returns code repositories based on their assigned asset risk level, such as critical, high, medium, or low.
+
+View a list of issues that were discovered. For each issue, you can view:
+
+- **Issue ID:** The unique identifier for the issue.
+- **Policy Name:**The policy title.
+- **Policy Category:** The threat category, e.g., public exposure, data loss, etc., that the policy belongs to.
+- **Risk Level:**The risk level, i.e., Critical, High, Medium, or Low.
+- **Cloud Account:** The unique identifier of the cloud account in which the model is located.
+- **Created On:** The date and time the issue was created.
+- **Last Updated:** The date and time the issue was last updated.
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/about-ai-resources-data-stores","lastmod":"2026-07-13T07:13Z","nid":"1540912"} -->
 ## About AI Resources - Data Stores
 
@@ -2535,36 +2731,35 @@ Use this tab to view a list of issues that were discovered. For each issue, you 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/about-ai-resources-identities","lastmod":"2026-07-30T03:50Z","nid":"1540215"} -->
-## About AI Resources - Identities
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/about-ai-resources-identities","lastmod":"2026-10-27T22:48Z","nid":"1540215"} -->
+## About Identities
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/about-ai-resources-identities
 - Product: AI Asset Management
-- Path: AI Asset Management Help > Asset Discovery > AI Resources > About AI Resources - Identities
-- Last modified: 2026-07-30T03:50Z
+- Path: AI Asset Management Help > Asset Discovery > About Identities
+- Last modified: 2026-10-27T22:48Z
 - Summary: Information about the Identities in the AI Resources page in the AI Security Admin Portal, which lists all identities within the cloud environment, along with details about the type and number of data stores that a user has access to.
 
 An identity represents a user, device, application, or service that can access data stores containing sensitive data in the cloud environment. While securing sensitive data, it is crucial to control and manage the permissions assigned to identities, as excessive permissions and insecure configurations could lead to security breaches. AI Security detects identities in all the onboarded cloud accounts (AWS, Azure, and GCP), including managed and unmanaged databases, and Snowflake.
 
-The AI Assets - Identities Page provides the following benefits and enables you to:
+The Identities Page provides the following benefits and enables you to:
 
 - View the identities that can access resources containing sensitive data within your cloud environment.
 - View the data stores accessed by an identity.
 - View the type of sensitive data accessed by each identity.
 - View the security posture of the identity.
 
-## About the AI Resources - Identities Page
+## About the Identities Page
 
-On the AI Resources Identities page (AI Infrastructure > AI Resources > Identities), you can do the following:
+On the Identities page (AI Infrastructure > Identities), you can do the following:
 
-1. Filter by **Business Units**.
-2. View the following widgets for a quick, at-a-glance summary of your identities:
+1. View the following widgets for a quick, at-a-glance summary of your identities:
   - **Identities by Type**: Distribution of identity types that access AI resources, eg., AWS IAM User, AWS IAM Role, AWS IAM Policy, GCP Service Account, Azure, etc.
   - **Identities by Status**: Distribution of the software libraries by their governance status, e.g., **Sanctioned**(reviewed and approved), **Unsanctioned**(reviewed and not approved), or **Pending**(awaiting review).
   - **Identities by Risk Posture**: Distribution of identities by security posture risk category, e.g., privileged access, Inactive Certificate, MFA disabled, or Dual Authentication Disabled.
-3. Search for specific data in the searchable columns.
-4. Apply [filters](https://help.zscaler.com/ai-asset-mgmt/using-filters) to view specific data.
-5. View the list of identities. For each identity, you can see:
+2. Search for specific data in the searchable columns.
+3. Apply [filters](https://help.zscaler.com/ai-asset-mgmt/using-filters) to view specific data.
+4. View the list of identities. For each identity, you can see:
   - **Name**: The name of the entity. Click the entity name to view additional details.
   - **Environment**: The cloud service provider in which the identity is present.
   - **Access Type**: The permission level granted to the entity for the selected resource, e.g., **Read**, **Edit**, or **Full Access**.
@@ -3143,16 +3338,16 @@ On the Public AI-Overview page (Public AI > Overview), you can do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/about-scan-settings","lastmod":"2026-06-05T21:06Z","nid":"1540171"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/about-scan-settings","lastmod":"2026-12-22T16:57Z","nid":"1540171"} -->
 ## About Scan Settings
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/about-scan-settings
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Administration > Scan Rules > About Scan Settings
-- Last modified: 2026-06-05T21:06Z
+- Last modified: 2026-12-22T16:57Z
 - Summary: Information about configuring the scan settings in the AI Security Admin Portal.
 
-AI Security regularly scans the cloud resources (data stores) such as cloud storage devices, databases, virtual machines. etc., within your cloud accounts and detects sensitive data and vulnerabilities. AI Security performs the scan by leveraging the [local scan orchestrator](https://help.zscaler.com/ai-asset-mgmt/understanding-orchestrator) that is deployed in your AWS, Azure, Google Cloud Platform (GCP), or On-Premises Data Centers account during the [onboarding process](https://help.zscaler.com/ai-asset-mgmt/about-cloud-accounts). The resources are scanned against a set of standard [security policies](https://help.zscaler.com/ai-asset-mgmt/about-ai-posture-policies) and a scan schedule. In the scan rules, you can select the resources you want to scan, the scan type, and set the scan frequency.
+AI Security regularly scans the cloud resources (data stores) such as cloud storage devices, databases, virtual machines. etc., within your cloud accounts and detects sensitive data and vulnerabilities. AI Security performs the scan by leveraging the [local scan orchestrator](https://help.zscaler.com/ai-asset-mgmt/understanding-orchestrator) that is deployed in your AWS, Azure, Google Cloud Platform (GCP), or On-Premises Service Locations account during the [onboarding process](https://help.zscaler.com/ai-asset-mgmt/about-cloud-accounts). The resources are scanned against a set of standard [security policies](https://help.zscaler.com/ai-asset-mgmt/about-ai-posture-policies) and a scan schedule. In the scan rules, you can select the resources you want to scan, the scan type, and set the scan frequency.
 
 The scan rule provides granular control over scan configurations. You can define custom scan types and schedules for individual data stores based on:
 
@@ -3231,12 +3426,12 @@ See image.
 
 On the Scan Rule tab, you can do the following:
 
-1. Add new scan rule for AWS, GCP, Azure, On-Premises, or Snowflake data center accounts.
+1. Add new scan rule for AWS, GCP, Azure, On-Premises, or Snowflake service location accounts.
 2. View the scan rule configurations for various resources. For each rule configuration, you can view:
   - **Scan Rule**: Name of the scan rule. Click the scan rule name to view the following details.
     - Scan Rule Details
   - **Description**: Optional summary that explains the purpose of the scan rule.
-  - **Cloud**: The name of the cloud service (AWS, Azure, GCP, or On-Premises Data Centers).
+  - **Cloud**: The name of the cloud service (AWS, Azure, GCP, or On-Premises Service Locations).
   - **Resource Type**: The type of resource or data store (cloud storage, database, or virtual machine).
   - **Scan Scope**: Information on whether the scan rule is linked to any specific scan scope.
   - **Scan Status**: The scan status indicates the state of the scanning process. To learn more, see [Understanding Scan Status](https://help.zscaler.com/ai-asset-mgmt/understanding-scan-status).
@@ -3257,7 +3452,7 @@ For each scan rule configuration, you can view:
 - **Name**: Name of the scan rule.
 - **Description**: Optional summary that explains the purpose of the scan rule.
 - **Status**: The scan status indicates whether the scan is enabled or disabled.
-- **Cloud**: The name of the cloud service (AWS, Azure, GCP, or On-Premises Data Centers).
+- **Cloud**: The name of the cloud service (AWS, Azure, GCP, or On-Premises Service Locations).
 - **Resource Type**: The type of resource or data store (cloud storage, database, or virtual machine).
 - **Scan Scope**: Information on whether the scan rule is linked to any specific scan scope.
 - **Scan Type**: The method used to scan the resource.
@@ -4089,6 +4284,79 @@ Update and run the template in the gcloud using the CLI app:
   1. To initialize the working directory and apply the Terraform configuration: `terraform init`
   2. To verify the changes in the Terraform configuration: `terraform plan`For **Enter a value**, enter the regions where you want AI Security to monitor and scan data in the following format: `["region name1", "region name2", "region name3", and so on.]`AI Security creates resources required for data scanning only in these specified regions.
   3. To run the Terraform script: `terraform apply`For **Enter a value**, enter the regions where you want to deploy the template in the following format: `["region name1", "region name2", "region name3", and so on.]`For **Do you want to perform these actions?**, enter `yes` and then press `Enter`.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/completing-configuration-zscaler","lastmod":"2026-11-26T20:23Z","nid":"1546989"} -->
+## Completing Configuration in Zscaler
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/completing-configuration-zscaler
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > AWS Organization > Completing Configuration in Zscaler
+- Last modified: 2026-11-26T20:23Z
+- Summary: Information about completing the configuration steps in Zscaler.
+
+After [Configuring Tree Discovery in Zscaler and Deploying to AWS](https://help.zscaler.com/ai-asset-mgmt/configuring-tree-discovery-zscalerand-deploying-aws), do the following steps to complete the configuration:
+
+- 1. Select Accounts
+- 2. Map Business Units
+- 3. Select Services
+- 4. Configure Settings
+
+In the **Add to Monitoring Scope** section, select the OUs or individual AWS accounts to monitor and click **Next**.
+
+1. Click **Select All**to select all accounts, specific OUs, or individual accounts as required.
+2. Enable the **Autodetection**toggle on for any OU to automatically discover and include new accounts added to that OU in the future.
+
+In the **Business Unit Mapping** section, select the AWS accounts and assign them to a business unit and click **Next**.
+
+1. Use the column header checkbox to select all accounts at once.
+2. Select **Default**if no custom business units are configured.
+
+[Image: Map the AWS accounts and assign them to a business unit in the Business Unit Mapping page.]
+
+In the **Service Selection** section, select the scanning services to enable and click **Next**. Metadata Scanning is enabled by default and is required. Select the following additional services as required:
+
+- **Data Scanning:** To enable scanning of data in cloud storage resources
+- **Repository Scanning:** To enable scanning of code repositories
+- **Workload Scanning:** To enable scanning of virtual machines and workloads
+- **Enable Scanning of Encrypted Resources** is enabled by default. Disable this option if you do not want Zscaler to scan encrypted resources.
+
+In the **Configuration** section, enter the following details and click **Next**.
+
+- **For Automated Role Creation:**
+  - **IAM Role Names:** These role names are created across all monitored AWS accounts:
+    - **Asset Discovery Role Name:** The name of the IAM role Zscaler creates for asset discovery.
+    - **Asset Scanning Role Name:** The name of the IAM role Zscaler creates for asset scanning.
+  - **Role Tags (Optional):** Add AWS tag key-value pairs to the IAM roles and policies, if required.
+  - **Manage CloudTrail Integration (Optional)**
+    - **Trail S3 Bucket ARN:** The ARN of the S3 bucket associated with your organization-level CloudTrail
+    - **Log Archive Account ID:** The AWS Account ID where the CloudTrail S3 bucket resides
+  - **Evidence Storage (Optional)** See image.
+    - **Evidence S3 Bucket ARN:**The ARN of the S3 bucket where evidence is stored.
+    - **Evidence Role Name:** The name of the IAM role Zscaler creates to access the evidence S3 bucket.
+    - **Bucket Account ID:**The AWS Account ID where the evidence S3 bucket resides.
+- **For Manual Role Creation:**
+  1. **Provide pre-created IAM Role names:**Enter the role names you've already created in each member account. Using the account IDs selected in **Account Selection**, the ARN is automatically constructed in the format `arn:aws:iam::<memberAccountId>:role/<name>`. Each role's trust policy must permit `sts:AssumeRole` from Zscaler, scoped to the provided External ID.
+  2. **Asset Discovery Role Name:** Enter the Asset Discovery Role Name.
+    1. Create the IAM role in the AWS console with the same name you entered for **Asset Discovery Role Name**.
+    2. Copy policy details available in the **View Example Asset Discovery Role Configuration**section in AI Security Console and paste them in the corresponding fields in the AWS Console while creating the IAM Role. To learn more, see [Creating IAM Roles](https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-asset-discovery-scanning). See image.
+  3. **Scanning Role Name:** Enter the scanning role name.
+    1. Create the IAM role in the AWS console with the same name you entered for **Asset Discovery Role Name**.
+    2. Copy policy details available in the **View Example Scanning Role Configuration**section in AI Security Console and paste them in the corresponding fields in the AWS Console while creating the IAM Role. To learn more, see [Creating IAM Roles](https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-asset-discovery-scanning).
+  4. **Role Tags (Optional):** Custom AWS tags applied to every generated IAM role. To add custom tags, do the following:
+    1. Click **Add Tag** to enter a key and value pair for the tag.
+    2. Ensure to follow the [guidelines](https://help.zscaler.com/ai-asset-mgmt/managing-custom-tags) while entering key-value pairs for custom tags.
+    3. Click **Add Tag**, and enter key-value pairs to add more tags.
+  5. **Manage CloudTrail Integration (Optional but Recommended)**: Select the checkbox to enable this section. Enter the following information:
+    1. **Organization Trail S3 Bucket ARN:** Enter the S3 Bucket ARN used for Cloudtrail. See image.
+    2. **Log Archive Account ID:**Enter the Log Archive Account ID.
+    3. Create the IAM role in the AWS console with the same name you entered for **Asset Discovery Role Name**.
+    4. Copy policy details available in the **View Example CloudTrail Role Configuration**section in AI Security Console and paste them in the corresponding fields in the AWS Console while creating the IAM Role. To learn more, see [Creating IAM Roles](https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-asset-discovery-scanning). See image.
+  6. Click **Next**. See image.
+
+After completing these steps, you are redirected to [Deploying CloudFormation Templates in AWS & Validating in Zscaler](https://help.zscaler.com/ai-asset-mgmt/deploying-cloudformation-templates-aws-validating-zscaler).
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -5886,6 +6154,94 @@ If a full scan is already initiated or completed, the bucket or folder is exclud
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/configuring-scan-rule-azure-devops","lastmod":"2026-11-17T21:41Z","nid":"1546230"} -->
+## Configuring Scan Rule for Azure DevOps
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/configuring-scan-rule-azure-devops
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Administration > Scan Rules > Scan Rules for SaaS > Configuring Scan Rule for Azure DevOps
+- Last modified: 2026-11-17T21:41Z
+- Summary: How to configure the scan rule for Azure DevOps in the AI Security Admin Portal.
+
+You can configure the scan rule to scan Azure DevOps repositories after onboarding the Azure DevOps repositories. To learn more, see [Onboarding an Azure DevOps Organization](https://help.zscaler.com/ai-asset-mgmt/onboarding-azure-devops-organization).
+
+To configure a scan rule for Azure DevOps repositories, complete the following steps in the AI Security Admin Portal:
+
+- 1. Provide the general information.
+- 2. Select the cloud and resource type.
+- 3. Select the repositories that must be scanned.
+- 4. Exclude repository path.
+- 5. Select the scan type.
+- 6. Select the scan schedule.
+- 7. Review and complete the configuration.
+
+The scan rule must be enabled on the **Overview**page to initiate the scan.
+
+1. Go to **Administration** > **Scan Settings**.
+2. Select the **Scan Rules**tab.
+3. Click **Add Scan Rule**. See image. The **General Information** page appears.
+4. On the **General Information**page: See image.
+  1. **Scan Rule Name**: Enter a unique and descriptive name for the scan rule.
+  2. **Scan Rule Description (Optional)**: Enter a description for the scan rule (maximum is 500 characters).
+5. Click **Next**.
+
+1. On the **Select Cloud and Resource Type** page: See image.
+  - For **Cloud Type**, select **SaaS**.
+  - For **Service Type**, select **Azure DevOps**.
+2. Click **Next**.
+
+1. On the **Select Repositories** page, select one of the following: See image.
+  - **Scan All Repositories**: To scan all current and future repositories from your connected account.
+  - **Scan Specific Repositories**: To scan the specific repositories that you want to include in the scan rule.
+2. Click **Next**.
+
+On the **Exclusions** page, you can specify the paths in the repositories that must be excluded from the scan.
+
+Define the path exclusion rules per repository.
+
+1. Select the repositories you would like to set an exclusion for the scan rule.
+2. Set rules: To set the rules, do the following:
+  - **Path field**: Enter the file path or pattern you want to exclude. For example, src/**/*.ts excludes all TypeScript files inside the src folder and its subfolders.
+  - **Regex toggle (</> Regex):** Switch to Regex mode if you need more advanced pattern matching instead of glob patterns.
+3. Click **Add** to add the entered path rule to the exclusion list. See image.
+4. Click **Next**.
+
+On the **Scan Type** page, choose how scans are triggered and what type of scan to run.
+
+1. Select **Scheduled Full Scan**to run a complete scan of all files across every selected repository on a recurring schedule. See image.
+2. Click **Next**.
+
+On the **Scan Schedule** page, choose one of the following options:
+
+- **Daily:** To scan the data every day.
+- **Weekly:** To scan the data every week.
+- **Monthly:** To scan the data once a month.
+- **On Demand:**To scan the data on demand.
+
+See image.
+
+1. Review the scan rule. Click the **Edit** icon to change any values, if required. See image.
+2. Click **Finish**.
+
+[Image: Add Scan Rules in the Scan Setting Page.]
+
+[Image: Add scan rule name and description in the General Information Window.]
+
+[Image: Select SaaS as Cloud Type and GitHub as the Service Type in the Select Cloud and Resource Type Window.]
+
+[Image: Select repositories that you wish to include in the scan rule.]
+
+[Image: Select the scan type you would like to configure.]
+
+[Image: Define exclusions for repositories in the Exclusion Window.]
+
+[Image: Select the scan frequency you wish to set.]
+
+[Image: Review the scan rules you have configured.]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/configuring-scan-rule-azure-file-shares","lastmod":"2026-06-05T21:06Z","nid":"1540302"} -->
 ## Configuring Scan Rule for Azure File Shares
 
@@ -6303,13 +6659,13 @@ On the **Exclude Virtual Machines (Optional)** page, you can specify the VMs tha
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/configuring-scan-rule-github","lastmod":"2026-08-29T07:06Z","nid":"1541470"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/configuring-scan-rule-github","lastmod":"2026-11-17T21:01Z","nid":"1541470"} -->
 ## Configuring Scan Rule for GitHub
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/configuring-scan-rule-github
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Administration > Scan Rules > Scan Rules for SaaS > Configuring Scan Rule for GitHub
-- Last modified: 2026-08-29T07:06Z
+- Last modified: 2026-11-17T21:01Z
 - Summary: How to configure the scan rule for GitHub resources in the AI Security Admin Portal.
 
 You can configure the scan rule to scan GitHub resources and repositories after onboarding the GitHub repositories. To learn more, see [Onboarding GitHub Tenant](https://help.zscaler.com/ai-asset-mgmt/onboarding-github-tenant).
@@ -6319,7 +6675,7 @@ To configure a scan rule for GitHub repositories, complete the following steps i
 - 1. Provide the general information.
 - 2. Select the cloud and resource type.
 - 3. Select the repositories that must be scanned.
-- 4. Exclude repositories
+- 4. Exclude repository paths.
 - 5. Select the scan type.
 - 6. Select the scan schedule.
 - 7. Review and complete the configuration.
@@ -6339,7 +6695,9 @@ The scan rule must be enabled on the Overview page to initiate the scan.
   - For **Service Type**, select **GitHub**.
 2. Click **Next**.
 
-1. On the **Select Repositories** page, select the repositories from GitHub that you want to include in the scan rule. See image.
+1. On the **Select Repositories** page, choose one of the following: See image.
+  - **Scan All Repositories**: To scan all current and future repositories from your connected account.
+  - **Scan Specific Repositories**: To scan the specific repositories that you want to include in the scan rule.
 2. Click **Next**.
 
 On the **Exclusions** page, you can specify the paths in the repositories that must be excluded from the scan.
@@ -6385,6 +6743,110 @@ See image.
 [Image: Select the scan frequency you wish to set.]
 
 [Image: Review the scan rules you have configured.]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/configuring-scan-rule-gitlab","lastmod":"2026-11-17T20:53Z","nid":"1541629"} -->
+## Configuring Scan Rule for GitLab
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/configuring-scan-rule-gitlab
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Administration > Scan Rules > Scan Rules for SaaS > Configuring Scan Rule for GitLab
+- Last modified: 2026-11-17T20:53Z
+- Summary: How to configure the scan rule for GitLab resources in the AI Security Admin Portal.
+
+You can configure the scan rule to scan GitLab resources and repositories after onboarding the GitLab repositories. When a code repository is configured with a pull request (PR) scan rule and a merge request (MR) is created against it, an Agentic Radar scan runs automatically and posts findings directly to the MR. To learn more, see [Onboarding GitLab Group](https://help.zscaler.com/ai-asset-mgmt/onboarding-gitlab-group).
+
+To configure a scan rule for GitLab repositories, complete the following steps in the AI Security Admin Portal:
+
+- 1. Provide the general information.
+- 2. Select the cloud and resource type.
+- 3. Select the repositories that must be scanned.
+- 4. Exclude repository paths.
+- 5. Select the scan type.
+- 6. Select the scan schedule (applicable if Scheduled Full Scan is selected as scan type).
+- 7. Review and complete the configuration.
+
+The scan rule must be enabled on the Overview page to initiate the scan.
+
+1. Go to **Administration** > **Scan Settings**.
+2. Select the **Scan Rules**tab.
+3. Click **Add Scan Rule**. See image. The **General Information** page appears.
+4. On the **General Information**page: See image.
+  1. **Scan Rule Name**: Enter a unique and descriptive name for the scan rule.
+  2. **Scan Rule Description (Optional)**: Enter a description for the scan rule (maximum is 500 characters).
+5. Click **Next**.
+
+1. On the **Select Cloud and Resource Type** page: See image.
+  - For **Cloud Type**, select **SaaS**.
+  - For **Service Type**, select **GitLab**.
+2. Click **Next**.
+
+1. On the **Select Repositories** page, choose one of the following: See image.
+  - **Scan All Repositories**: To scan all current and future repositories from your connected account.
+  - **Scan Specific Repositories**: To scan the specific repositories that you want to include in the scan rule.
+2. Click **Next**.
+
+On the **Exclusions** page, you can specify the repositories that must be excluded from the scan.
+
+Define the path exclusion rules per repository.
+
+1. Select the repositories you would like to set an exclusion for the scan rule.
+2. Set rules: To set the rules, do the following:
+  - **Path field**: Enter the file path or pattern you want to exclude. For example, src/**/*.ts excludes all TypeScript files inside the src folder and its subfolders.
+  - **Regex toggle (</> Regex):** Switch to Regex mode if you need more advanced pattern matching instead of glob patterns.
+3. Click **Add** to add the entered path rule to the exclusion list. See image.
+4. Click **Next**.
+
+On the **Configure** **Scan Type** page, choose how scans are triggered and what type of scan to run.
+
+1. Select one of the following: See image.
+  - Scheduled Full Scan
+  - Automated PR Scanning
+2. Click **Next**.
+
+On the **Configure** **Scan Schedule** page, choose one of the following options:
+
+- **Daily:** To scan the data every day.
+- **Weekly:** To scan the data every week.
+- **Monthly:** To scan the data once a month.
+- **On Demand:**To scan the data on demand.
+
+See image.
+
+1. Review the scan rule. Click the **Edit** icon to change any values, if required. See image.
+2. Click **Finish**.
+
+To run a complete scan of all files across every selected repository on a recurring schedule is performed.
+
+To automatically scan files that have changed whenever a pull or merge request targeting the main branch is created or updated in the selected repositories.
+
+In the **PR Scan Mode** section, select one of the following:
+
+- **Monitor Mode (Scan Only):** To scan pull requests and report findings without blocking the merge.
+- **Monitor and Block Mode:**To monitor the PR against the fail criteria and block the merge if any fail condition meets the configured threshold). If the fail condition is not met, then the PR passes.
+  - **Fail Criteria:** Set the severity-based thresholds that determine pass or fail outcomes for a PR check. The check fails and blocks the merge when any of the conditions defined by severity level and finding count is met.
+
+See image.
+
+[Image: Add Scan Rules in the Scan Setting Page.]
+
+[Image: Add scan rule name and description in the General Information Window.]
+
+[Image: Select SaaS as Cloud Type and GitHub as the Service Type in the Select Cloud and Resource Type Window.]
+
+[Image: Select repositories that you wish to include in the scan rule.]
+
+[Image: Select the scan type you would like to configure.]
+
+[Image: Define exclusions for repositories in the Exclusion Window.]
+
+[Image: Select the scan frequency you wish to set.]
+
+[Image: Review the scan rules you have configured.]
+
+[Image: Select the PR Scan mode you wish to perform.]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -6523,6 +6985,111 @@ You can apply the scan scope while configuring the scan settings.
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/configuring-tree-discovery-zscalerand-deploying-aws","lastmod":"2026-11-23T07:15Z","nid":"1546986"} -->
+## Configuring Tree Discovery in Zscaler and Deploying to AWS
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/configuring-tree-discovery-zscalerand-deploying-aws
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > AWS Organization > Configuring Tree Discovery in Zscaler and Deploying to AWS
+- Last modified: 2026-11-23T07:15Z
+- Summary: Information about configuring Tree Discovery in Zscaler and deploying to AWS using the Zscaler hosted method of deployment.
+
+The first step in [Onboarding an AWS Organization](https://help.zscaler.com/ai-asset-mgmt/onboarding-zscaler-hosted-aws-organization), is to configure and deploy a Tree Discovery template that allows Zscaler to discover all the organizational units (OUs) and accounts in your AWS Organization.
+
+To configure and deploy a Tree Discovery template, do the following:
+
+- 1. Define the discovery scope and settings in Zscaler.
+- 2. Deploy the generated template to the target AWS accounts (for automated role creation).
+- 3. Confirm the deployed accounts appear and are discovered in Zscaler.
+
+To define the discovery scope and settings in Zscaler, do the following:
+
+1. In the **AI Security Admin Portal**, go to **Administration > Account Onboarding**.
+2. Click **+ Add New**.
+3. In the **Start Onboarding** window, select **Cloud Providers**.
+4. In the **Select Cloud Provider**window, select the**AWS**tile and click **Next**.
+5. In the **Select Deployment Mode**section, select **Zscaler Hosted** **(Recommended)** and click**Next**. See image.
+6. In the **Select Onboarding Type**window, select **AWS Organization** and click **Next**.
+7. In the **Configuration Creation Mode**, select **Automated Role Creation (Recommended)**and click**Next**. Select **Manual Role Creation** if your environment requires your team to create the IAM roles and policies manually. See image.
+8. In the **Tree Discovery** section, enter the following details from your **AWS Management Account**:
+  1. **Integration Alias:** Enter a user-friendly name for the AWS Organization.
+  2. **Organization ID:** Enter the AWS Organization ID, for example, o-abc1234567
+  3. **External ID:**Enter any alphanumeric value between 2 and 1224 characcters.
+  4. **Management Account ID:** Enter the AWS Account ID of the organization’s root or management account
+  5. **Tree Discovery Role Name:** Enter the name of the IAM role Zscaler creates in the management account.
+  6. **Email IDs (Optional):** Enter the email addresses of the recipients who must be notified of any configuration or permissions issues encountered with the onboarded tenant. You can add up to 30 email addresses to receive notifications about the issues. You can also add email addresses after completing the onboarding process.
+  7. Click **Save Integration**. The next steps vary depending on the type of role creation you choose during **Configuration Creation Mode.**
+    - For Automated Role Creation
+    - For Manual Role Creation
+
+1. A prompt appears to download the Tree Discovery template. See image.
+2. In the**Deploy Tree Discovery** section, select one of the following:
+  - **Download Template:** To download the CloudFormation (CFT) or Terraform template to your local machine.
+  - **Quick Deploy:**You are redirected to the **AWS Portal**. Ensure you have logged into the correct **Management Account**.
+    1. Copy the **External ID** that is generated in the AI Security console. See image.
+    2. Paste the copied text into the **External ID** field in the **AWS Portal**, under **CloudFormation** > **Stacks** > **Quick create stack**. See image.
+    3. Click **Save**.
+
+Before creating the Tree Discovery IAM role in AWS, you need the exact trust policy and permissions policy JSON provided by the AI Security Console that define what the role trusts (the AssumeRolePolicyDocument) and what it is permitted to do (both the managed and inline permissions policies). In the**Tree Discovery** **Role Reference** section, do the following:
+
+1. Click **Copy**next to the **Trust Policy** (AssumeRolePolicyDocument) to copy its JSON text, then paste it into the corresponding field in the AWS Console. To learn more, see [Creating IAM Roles for Tree Discovery](https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-and-scanning-aws-zscaler-hosted-deployment).
+2. Click **Copy** next to the **Permissions Policy (managed)** to copy the JSON text, then paste it into the corresponding field in the AWS Console. To learn more, see [Creating IAM Roles for Tree Discovery](https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-and-scanning-aws-zscaler-hosted-deployment).
+3. Click **Copy** next to the **Permissions Policy (inline)** to copy the JSON text, then paste it into the corresponding field in the AWS Console. To learn more, see [Creating IAM Roles for Tree Discovery](https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-and-scanning-aws-zscaler-hosted-deployment).
+4. Click **Next**.
+
+[Image: Set the Tree Discovery Role Reference for the manual role creation option.]
+
+To deploy the tree discovery template, do the following:
+
+- Deploy the CloudFormation template in AWS.
+- Deploy the Terraform template in AWS.
+
+AI Security validates the template deployment every hour by checking the IAM roles and permissions.
+
+1. Sign in to the [AWS Management Console](https://aws.amazon.com/console/) and go to **CloudFormation**.
+2. In the left-side navigation, select **Stacks**.
+3. Click **Create stack**.
+4. On the **Create stack** page:
+  1. **Prepare template**: Select **Template is ready**.
+  2. **Specify template**: Select **Upload a template file**to upload the template you downloaded from the AI Security Admin Portal
+  3. **Upload a template file**: Click **Choose file**, browse and select template, then click **Open**.
+5. Click **Next**.
+6. On the **Specify stack details**page, under **Stack name**, enter a unique stack name.
+7. Click **Next**.
+8. On the **Configure stack options** page, click **Next**.
+9. On the **Review and create** page, under **Capabilities**, select the **I acknowledge** checkbox to acknowledge AWS CloudFormation's creation of IAM resources with custom names.
+10. Click **Submit**.
+
+1. Update the `backend.tf` file with the name of the storage services where you want to store the Terraform state files. For example:
+  1. **bucket**: Enter the name of the S3 bucket.
+  2. **region**: Enter the region.
+  3. **dynamodb_table**: Enter the name of the dynamoDB table.
+2. Open the **Command Prompt**or any other CLI app in your local system.
+3. Switch to the directory that contains the Terraform template.
+4. Copy and paste the access keys of the target account and press `Enter`.
+5. Run the following commands:
+  1. To initialize the Terraform working directory: `terraform init`
+  2. To verify the changes in the Terraform configuration: `terraform plan`
+  3. To run the Terraform script: `terraform apply`For **Do you want to perform these actions?**, enter `yes`and press `Enter`.
+
+To discover accounts in Zscaler, do the following:
+
+1. Return to the AI Security console, and in the **Discover Member Accounts** section, click **Discover Accounts**. Zscaler uses the cross-account role deployed in the previous step to discover all AWS accounts in the organization. The total number of discovered accounts is displayed.
+2. Click **Next**.
+
+After configuring and deploying the tree template and discovering accounts, you are directed to [Complete the Configuration in Zscaler](https://help.zscaler.com/ai-asset-mgmt/completing-configuration-zscaler).
+
+[Image: Select Configuration Creation Mode]
+
+[Image: Enter the External ID in the AWS Portal.]
+
+[Image: Click the Quick Deploy Option in the Deploy Tree Discovery Template section.]
+
+[Image: Select Deployment Mode as Zscaler Hosted]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/creating-custom-policies","lastmod":"2026-06-10T21:06Z","nid":"1540891"} -->
 ## Creating Custom Policies
 
@@ -6572,6 +7139,74 @@ You can now view the policy listed on the **Policy**page.
 [Image: Query result]
 
 [Image: Add the remediation steps]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/creating-iam-roles-tree-discovery-asset-discovery-scanning","lastmod":"2026-11-23T07:16Z","nid":"1547784"} -->
+## Creating IAM Roles for AWS: Tree Discovery, Asset Discovery, and Scanning
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/creating-iam-roles-tree-discovery-asset-discovery-scanning
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > AWS Organization > Creating IAM Roles for AWS: Tree Discovery, Asset Discovery, and Scanning
+- Last modified: 2026-11-23T07:16Z
+- Summary: Information about how to create IAM Roles for Tree Discovery and Scanning in AWS.
+
+To enable Tree Discovery, asset discovery, and scanning for your AWS accounts, you must create dedicated IAM roles that grant the necessary read-only and discovery permissions. This section explains how to set up these roles from the AWS Portal, defining the trust policy, attaching the required inline policy, and assigning a consistent role name, so each role is correctly recognized during configuration.
+
+If you are onboarding multiple AWS accounts, repeat the full procedure manually for each one.
+
+## Prerequisites
+
+Ensure you have the following information before you start creating roles:
+
+- Have access to the AWS Portal with permissions to create IAM roles and policies.
+- Keep the trust policy and inline policy JSON ready to copy and paste (provided separately per role type).
+- Know which target accounts you are configuring. If you are configuring multiple accounts, this entire procedure must be repeated manually in each one.
+
+To create IAM Role in AWS IAM Console, do the following:
+
+- 1. Create the IAM Role with a Custom Trust Policy.
+- 2. Attach the Policy.
+- 3. Create the Role.
+- 4. Add the Inline Permissions Policy.
+
+To create IAM roles in the AWS IAM console, do the following:
+
+1. Sign in to the [**AWS IAM Console**](https://aws.amazon.com/console/).
+2. In the left navigation pane, go to **IAM**> **Roles**>**Create role**.
+3. Under **Select trusted entity**, choose **Custom trust policy**.
+4. Paste the **Trust Policy** JSON text copied from your AI Security Console into the **Policy Editor**and click **Next**. See image.
+
+To attach the policy, do the following:
+
+1. On the **Add permissions** page, look under **Permissions policies**.
+2. Use the **Filter by Type** drop-down menu and select the required policy type, e.g., AWS managed - job function.
+3. Search for and select the checkbox next to the **Policy Name**, e.g., ReadOnlyAccess, and then click **Next**.
+
+[Image: Select Policy Name based on the type.]
+
+To create a role, do the following:
+
+1. On the **Name, review, and create** page, do the following:
+  - **Role Name:** Enter the exact role name required by your AI Security Console. Ensure there are no trailing spaces or typos, as this name must match your discovery configuration later.
+  - **Description:** Add a brief description for the role.
+2. Click **Create role**.
+
+To add the inline permissions policy, do the following:
+
+1. Click **View role** in the confirmation banner (or search for the role name in **Roles** and click it).
+2. Copy the**Inline Permissions Policy JSON** from your AI Security Console.
+3. Under the **Permissions policies**tab, click the **Add permissions** drop-down menu on the right and select **Create inline policy**. See image.
+4. In the **Policy editor**, switch to the **JSON** tab.
+5. Paste the copied inline policy JSON (replacing any default placeholder text) and click **Next**. See image.
+6. On the **Review and create** page, enter a descriptive Policy name (e.g., AISecurityDiscoveryInlinePolicy) and click **Create policy.** See image.
+
+[Image: Create the IAM Role with a Custom Trust Policy]
+
+[Image: Review and create policy in the AWS IAM console.]
+
+[Image: Specify Permissions in the Policy Editor.]
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -7524,13 +8159,13 @@ The scan rule is enabled or disabled per its status.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/iam-roles-and-permissions-aws","lastmod":"2026-09-03T04:26Z","nid":"1539939"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/iam-roles-and-permissions-aws","lastmod":"2026-10-30T06:46Z","nid":"1539939"} -->
 ## IAM Roles and Permissions for AWS
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/iam-roles-and-permissions-aws
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Account Onboarding > Cloud Accounts Onboarding > AWS Cloud Accounts > AWS Organization > IAM Roles and Permissions for AWS
-- Last modified: 2026-09-03T04:26Z
+- Last modified: 2026-10-30T06:46Z
 - Summary: Information about the roles created and permissions while onboarding AWS accounts.
 
 As part of the [onboarding](https://help.zscaler.com/ai-asset-mgmt/onboarding-aws-organization) process, you need to deploy the AI Security templates that create roles and permissions in the AWS organization. These templates create multiple IAM roles with the required permissions to establish a trust relationship between AI Security, the [orchestrator account](https://help.zscaler.com/ai-asset-mgmt/understanding-orchestrator), and target accounts. Each role has permissions for various services and actions such as resource discovery, CloudTrail log collection, etc.
@@ -7540,7 +8175,6 @@ As part of the [onboarding](https://help.zscaler.com/ai-asset-mgmt/onboarding-aw
 AI Security creates the following IAM roles to access the AWS accounts:
 
 - Resource Discovery Role
-- Zscaler Access Role
 - Orchestrator Instance Profile Role
 - Scanner Instance Profile Role
 - Target Role
@@ -7568,40 +8202,21 @@ The resource discovery role is required for AI Security to discover resources wi
 | Permission | Effect | Scope | Purpose |
 | --- | --- | --- | --- |
 | `logs:ListLogDeliveries` | Allow | Monitored Accounts | To list the log delivery settings for a specific log group |
-| `memorydb:DescribeAcls` | Allow | Monitored Accounts | To describe the access control lists (ACLs) associated with a MemoryDB cluster |
-| `memorydb:DescribeUsers` | Allow | Monitored Accounts | To describe the users associated with a MemoryDB cluster |
-| `redshift-serverless:GetWorkgroup` | Allow | Monitored Accounts | To retrieve information about a specific Amazon Redshift Serverless workgroup |
-| `redshift-serverless:ListNamespaces` | Allow | Monitored Accounts | To list all the namespaces in an Amazon Redshift Serverless account |
-| `redshift-serverless:GetNamespace` | Allow | Monitored Accounts | To retrieve information about a specific namespace in Amazon Redshift Serverless |
-| `redshift-serverless:GetWorkgroup` | Allow | Monitored Accounts | To retrieve information about a specific workgroup in Amazon Redshift Serverless |
-| `redshift-serverless:ListWorkgroups` | Allow | Monitored Accounts | To list all the workgroups in an Amazon Redshift Serverless account |
-| `elasticache:DescribeReplicationGroups` | Allow | Monitored Accounts | To describe the replication groups associated with an Amazon ElastiCache cluster |
 | `wafv2:ListResourcesForWebACL` | Allow | Monitored Accounts | To list all the resources that are associated with a specific AWS WAFv2 web ACL |
+| `bedrock:List*` | Allow | Monitored Accounts | To list all Amazon Bedrock resources such as models, agents, and knowledge bases |
+| `bedrock:Get*` | Allow | Monitored Accounts | To retrieve detailed configuration and metadata for Amazon Bedrock resources |
+| `s3:GetReplicationConfiguration` | Allow | Monitored Accounts | To retrieve the replication configuration set on an S3 bucket |
 | `s3:GetObject` | Deny | Monitored Accounts |  |
 | `dynamodb:BatchGetItem` | Deny | Monitored Accounts |  |
 | `dynamodb:GetItem` | Deny | Monitored Accounts |  |
 | `dynamodb:Query` | Deny | Monitored Accounts |  |
 | `dynamodb:Scan` | Deny | Monitored Accounts |  |
 
-The AI Security access role is required for AI Security to perform operations in Simple Queue Service (SQS) that is created as part of the template deployment. The role has the following permissions:
-
-| Permission | Effect | Scope | Purpose |
-| --- | --- | --- | --- |
-| `sts:AssumeRole` | Allow | Orchestrator Account | To assume a role in AWS |
-| `autoscaling:Describe*` | Allow | Orchestrator Account | To retrieve information about Auto Scaling resources |
-| `ec2:Describe*` | Allow | Orchestrator Account | To retrieve information about Amazon EC2 resources |
-| `ec2:CreateLaunchTemplateVersion` | Allow | Orchestrator Account | To create a new version of a launch template |
-| `autoscaling:UpdateAutoScalingGroup` | Allow | Only resources created by AI Security (based on tags) | To update Zscaler AI Security’s Auto Scaling group |
-| `ec2:TerminateInstances` | Allow | Only resources created by AI Security (based on tags) | To terminate one or more Zscaler AI Security’s Amazon EC2 instances |
-| `kms:GenerateDataKey` | Allow | Only resources created by AI Security (based on tags) | To generate a data key for Zscaler AI Security’s key that can be used to encrypt data |
-| `kms:Decrypt` | Allow | Only resources created by AI Security (based on tags) | To decrypt ciphertext that was encrypted using Zscaler AI Security’s key in the AWS Key Management Service (KMS) |
-
 The orchestrator instance profile role is used by the orchestrator instance present in the primary region to organize data scanning. The role has the following permissions:
 
 | Permission | Effect | Scope | Purpose |
 | --- | --- | --- | --- |
 | `sqs:ReceiveMessage` | Allow | Orchestrator Account | To retrieve one or more messages from an SQS queue |
-| `sqs:Get*` | Allow | Orchestrator Account | To retrieve information about an SQS queue, including its attributes and permissions |
 | `sqs:List*` | Allow | Orchestrator Account | To list SQS queues and their attributes |
 | `rds:RestoreDBClusterFromSnapshot` | Allow | Orchestrator Account | To restore database cluster from a snapshot of an RDS database cluster |
 | `rds:RestoreDBInstanceFromDBSnapshot` | Allow | Orchestrator Account | To restore database instance from a snapshot of an RDS database instance |
@@ -7626,7 +8241,6 @@ The orchestrator instance profile role is used by the orchestrator instance pres
 | `s3:DeleteObjectVersion` | Allow | Only resources created by AI Security (based on tags) | To delete the specific version of the S3 object from resources created by AI Security (based on tags) |
 | `s3:ListBucket` | Allow | Only resources created by AI Security (based on tags) | To list the objects in resources created by AI Security (based on tags) |
 | `s3:DeleteObject` | Allow | Only resources created by AI Security (based on tags) | To delete an S3 object from resources created by AI Security (based on tags) |
-| `sts:AssumeRole` | Allow | Orchestrator Account | To assume a role in AWS |
 | `iam:PassRole` | Allow | Orchestrator Account | To pass an IAM role |
 | `ec2:RunInstance*` | Allow | Only resources created by AI Security (based on tags) | To start the scanner instance |
 | `ec2:StartInstances` | Allow | Only resources created by AI Security (based on tags) | To start the scanner instance |
@@ -7634,7 +8248,6 @@ The orchestrator instance profile role is used by the orchestrator instance pres
 | `ec2:CreateTags` | Allow | Orchestrator Account | To create tags for EC2 resources |
 | `ec2:CreateSnapshot*` | Allow | Orchestrator Account | To create snapshot of EC2 volumes |
 | `ec2:List*` | Allow | Orchestrator Account | To list the EC2 resources |
-| `ec2:Describe*` | Allow | Orchestrator Account | To describe the EC2 resources |
 | `ec2:Get*` | Allow | Orchestrator Account | To get EC2 resources |
 | `kms:Decrypt` | Allow | Orchestrator Account | To decrypt ciphertext that was encrypted using a KMS key |
 | `kms:Encrypt` | Allow | Orchestrator Account | To encrypt plaintext using a KMS key |
@@ -7669,16 +8282,20 @@ The orchestrator instance profile role is used by the orchestrator instance pres
 | `tiros:GetQueryAnswer` | Allow | Orchestrator Account | To get the VPC reachability query answer This permission is conditional and only required if Custom Network is used. |
 | `tiros:GetQueryExplanation` | Allow | Orchestrator Account | To get the VPC reachability query explanation This permission is conditional and only required if Custom Network is used. |
 | `tiros:GetQueryExtensionAccounts` | Allow | Orchestrator Account | To list accounts that might be useful in a new query This permission is conditional and only required if Custom Network is used. |
+| `ec2:CreateLaunchTemplateVersion` | Allow | Orchestrator Account | To create a new version of a launch template |
+| `autoscaling:UpdateAutoScalingGroup` | Allow | Only resources created by AI Security (based on tags) | To update Zscaler AI Security’s Auto Scaling group |
+| `ec2:TerminateInstances` | Allow | Only resources created by AI Security (based on tags) | To terminate one or more Zscaler AI Security’s Amazon EC2 instances |
+| `kms:GenerateDataKey` | Allow | Only resources created by AI Security (based on tags) | To generate a data key for Zscaler AI Security’s key that can be used to encrypt data |
+| `kms:Decrypt` | Allow | Only resources created by AI Security (based on tags) | To decrypt ciphertext that was encrypted using Zscaler AI Security’s key in the AWS Key Management Service (KMS) |
+| `sqs:PurgeQueue` | Allow | Only resources created by AI Security (based on tags) | To purge the messages from AI Security-created queues |
 
 The scanner instance profile role is used by the scanner instances to perform data scanning and has the following permissions:
 
 | Permission | Allow | Scope | Purpose |
 | --- | --- | --- | --- |
-| `sts:AssumeRole` | Allow | All resources | To assume a role in AWS |
 | `secretsmanager:GetSecretValue` | Allow | Only resources created by AI Security (based on tags) | To get the value of a secret |
 | `sqs:ReceiveMessage` | Allow | AI Security Queues | To retrieve one or more messages from an SQS queue |
 | `sqs:DeleteMessage` | Allow | Only resources created by AI Security (based on tags) | To delete a message from an SQS queue |
-| `sqs:Get*` | Allow | AI Security Queues | To retrieve information about an SQS queue, including its attributes and permissions |
 | `sqs:List*` | Allow | AI Security Queues | To list SQS queues and their attributes |
 | `kms:Decrypt` | Allow | All resources | To decrypt ciphertext that was encrypted using a KMS key |
 | `s3:GetObjectAcl` | Allow | Only resources created by AI Security (based on tags) | To retrieve the access control list (ACL) of an S3 object from AI Security export bucket |
@@ -7730,7 +8347,6 @@ The target role is an IAM role created in the target accounts containing permiss
 | `ec2:CreateSnapshot*` | Workload | Monitored Accounts | To create a snapshot of an EC2 instance's root volume or a specific volume |
 | `ec2:CreateTags` | Workload | Monitored Accounts | To create tags for EC2 resources |
 | `ec2:List*` | Workload | Monitored Accounts | To list various EC2 resources |
-| `ec2:Describe*` | Workload | Monitored Accounts | To describe various EC2 resources |
 | `ec2:Get*` | Workload | Monitored Accounts | To retrieve various EC2 resources |
 | `ec2:CopySnapshot` | Workload | Monitored Accounts | To copy an EC2 snapshot |
 | `kms:Decrypt` | Workload | Monitored Accounts | To decrypt ciphertext that was encrypted using a KMS key |
@@ -7918,13 +8534,13 @@ This service account is used by AI Security to discover resources in the GCP pro
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/iam-roles-and-permissions-microsoft-azure","lastmod":"2026-07-14T08:44Z","nid":"1540254"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/iam-roles-and-permissions-microsoft-azure","lastmod":"2026-10-15T08:36Z","nid":"1540254"} -->
 ## IAM Roles and Permissions for Microsoft Azure
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/iam-roles-and-permissions-microsoft-azure
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Account Onboarding > Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > IAM Roles and Permissions for Microsoft Azure
-- Last modified: 2026-07-14T08:44Z
+- Last modified: 2026-10-15T08:36Z
 - Summary: Information about the roles created and permissions assigned while onboarding Azure subscriptions.
 
 As part of the [onboarding](https://help.zscaler.com/ai-asset-mgmt/onboarding-microsoft-entra-tenant) process, you need to deploy the AI Security templates in the Microsoft Entra tenant. These templates create a service principal (enterprise application), custom roles, and managed identities in Microsoft Entra ID. AI Security requires these roles to connect to the Microsoft Entra tenant, discover the resources, and collect metadata.
@@ -7941,6 +8557,32 @@ AI Security creates the following IAM roles to access the Azure subscriptions:
 - Custom Network Configuration Role
 - Encryption Role
 - Custom Role (AI Agent)
+- Service Principal API Permissions
+
+The following API permissions are required for the AI Security service principal registered in Microsoft Entra ID:
+
+| Permission | Type | Purpose |
+| --- | --- | --- |
+| `Application.Read.All` | Application | To read all applications |
+| `AuditLog.Read.All` | Application | To read all audit log data |
+| `Directory.Read.All` | Application | To read directory data |
+| `Organization.Read.All` | Application | To read organization information |
+| `Reports.Read.All` | Application | To read all usage reports |
+| `RoleManagement.Read.Directory` | Application | To read all directory RBAC settings |
+| `RoleManagementPolicy.Read.Directory` | Application | To read all policies for privileged role assignments of your company's directory |
+| `User.Read` | Delegate | To sign in and read user profile |
+| `UserAuthenticationMethod.Read.All` | Application | To read all users' authentication methods |
+
+This role is used by the Local Scanner Platform to perform the CMK encryption related tasks on instances.
+
+| Permission | Scope | Type | Purpose |
+| --- | --- | --- | --- |
+| `Microsoft.KeyVault/vaults/keys/read` | AI Security resource group | Actions | To list the keys in a specified vault |
+| `Microsoft.KeyVault/vaults/keys/unwrap/action` | AI Security resource group | DataActions | To unwrap a symmetric key with a Key Vault key |
+| `Microsoft.KeyVault/vaults/keys/wrap/action` | AI Security resource group | DataActions | To wrap a symmetric key with a Key Vault key |
+| `Microsoft.KeyVault/vaults/keys/read` | AI Security resource group | DataActions | To list the keys in a specified vault |
+| `Microsoft.KeyVault/vaults/keys/decrypt/action` | AI Security resource group | DataActions | To decrypt ciphertext with a key |
+| `Microsoft.KeyVault/vaults/keys/encrypt/action` | AI Security resource group | DataActions | To encrypt plaintext with a key |
 
 This role is used by the Local Scanner Platform to perform the CMK encryption related tasks on instances.
 
@@ -8064,7 +8706,6 @@ The following API permissions are required for MIP labeling:
 | --- | --- | --- | --- | --- |
 | Azure Rights Management Services | `Content.Writer` | Orchestrator Managed Identity | Application | To create protected content |
 | Microsoft Information Protection Sync Service | `UnifiedPolicy.Tenant.Read` | Orchestrator Managed Identity | Application | To read all unified policies of the tenant |
-| Microsoft Graph | `InformationProtectionPolicy.Read.All` | Orchestrator Managed Identity | Application | To read all published labels and label policies for an organization |
 
 The custom role is required to collect data from AI services. Assign this role to the Tree Discovery service principal, created by the [Tree Discovery template](https://help.zscaler.com/ai-asset-mgmt/deploying-tree-discovery-template), for each subscription.
 
@@ -8084,6 +8725,76 @@ The custom role is required to collect data from AI services. Assign this role t
 | `Microsoft.CognitiveServices/accounts/OpenAI/assistants/vector_stores/file_batches/read` | Service Principal | DataActions | To read vector store file batches |
 | `Microsoft.CognitiveServices/accounts/OpenAI/assistants/vector_stores/files/read` | Service Principal | DataActions | To read vector store files |
 | `Microsoft.CognitiveServices/accounts/AIServices/agents/read` | Service Principal | DataActions | To read AI services metadata |
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/iam-roles-and-permissions-zscaler-hosted-deployment-aws","lastmod":"2026-12-07T20:06Z","nid":"1547856"} -->
+## IAM Roles and Permissions for Zscaler-Hosted Deployment on AWS
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/iam-roles-and-permissions-zscaler-hosted-deployment-aws
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > AWS Organization > IAM Roles and Permissions for Zscaler-Hosted Deployment on AWS
+- Last modified: 2026-12-07T20:06Z
+- Summary: Information about the roles created and permissions assigned while onboarding AWS organizations via the Zscaler-Hosted deployment method.
+
+As part of the onboarding process, you must deploy the AI Security templates in AWS. These templates create custom roles in AWS. AI Security requires these roles to connect to the AWS, discover resources, and collect metadata.
+
+AI Security creates the following IAM roles to access the AWS accounts:
+
+- Scanning
+- Metadatascan
+- Tree Discovery
+- CloudTrail
+- Evidence
+
+The scanning role is used to initiate and manage data scanning operations across AWS resources and has the following permissions:
+
+| Services | Effect | Action | Resource | Purpose |
+| --- | --- | --- | --- | --- |
+| ECR | Allow | `ecr:GetAuthorizationToken`; `ecr:DescribeRepositories`; `ecr:ListImages`; `ecr:DescribeImages`; `ecr:BatchGetImage`; `ecr:GetDownloadUrlForLayer`; `ecr:BatchCheckLayerAvailability`; `ecr:GetRepositoryPolicy` | * | To authenticate to ECR and read and pull image metadata and layers, so scanners can access container images for inspection (read-only, pull, no push). |
+| S3 | Allow | `s3:GetObject`; `s3:GetObjectVersion`; `s3:GetObjectVersionForReplication`; `s3:GetBucketLocation`; `s3:GetBucketAcl`; `s3:GetBucketPolicys3:ListBucket` | * | To discover buckets and read S3 objects/versions for scanning, and to inspect bucket policy or ACL and determine region during assessment. |
+| DYNAMODB | Allow | `dynamodb:ExportTableToPointInTime`; `dynamodb:DescribeExport` | * | To export DynamoDB table data to S3 (PITR export) so it can be scanned without direct table reads. |
+| DYNAMODB | Allow | `s3:AbortMultipartUpload`; `s3:PutObjectAc`; `s3:PutObject` | `arn:aws:s3:::z-ais-export-*`; `arn:aws:s3:::z-ais-export-*/*` | To write DynamoDB export output into the designated export bucket(s) (including multipart upload handling). |
+| RDS | Allow | `rds:CreateDBClusterSnapshot,` `rds:CreateDBSnapshot`; `rds:CopyDBSnapsho`t; `rds:CopyDBClusterSnapshot`; `rds:RestoreDBInstanceFromDBSnapshot`; `rds:AddTagsToResource`; `rds:List*`; `rds:Describe*` | * | To create, copy, or restore from RDS snapshots for scanning, plus list or describe RDS inventory and tag resources used by the workflow. |
+| RDS | Allow | `rds:ModifyDBClusterSnapshotAttribute`; `rds:ModifyDBSnapshotAttribute`; `rds:DeleteDBClusterSnapshot`; `rds:DeleteDBSnapshot`; `rds:DeleteDBInstance` | `"Condition": {` `"StringEquals": {` `"aws:ResourceTag/z-aisecurity-resource": "true"` `}` `},` `"Resource": "*"` | To modify sharing attributes and clean up only the scanner-created (tagged) snapshots or instances, preventing deletion of customer resources. |
+| EC2 | Allow | `ec2:CreateSnapshot*`; `ec2:CreateTags`; `ec2:List*`; `ec2:Describe*`; `ec2:Get*`; `ec2:CopySnapshot` | * | To discover EBS volumes/instances and create/copy snapshots used for scanning, and tag scanner-created artifacts. |
+| EC2 |  | `ec2:ModifySnapshotAttribute`; `ec2:DeleteSnapshot` | `"Condition": {` `"StringEquals": {` `"aws:ResourceTag/z-aisecurity-resource": "true"` `}` `},` `"Resource": "*"` | To set snapshot attributes and delete snapshots created by the scanner (tag-scoped cleanup). |
+| Required for Encrypted Resources |  | `kms:List*`; `kms:Get*`; `kms:Describe*`; `kms:Decrypt`; `kms:Encrypt`; `kms:ReEncrypt*`; `kms:CreateGrant`; `kms:RetireGrant`; `kms:GenerateDataKeyWithoutPlaintext`; `kms:GenerateDataKey` | * | To access encrypted data during scanning: decrypt/encrypt as needed, and create grants/data keys so services (RDS/EC2/S3 exports) can use KMS-protected data. |
+| Required for RDS Encrypted Resources |  | `kms:CreateKey` | `"Condition": {` `"StringEquals": {` `"aws:RequestTag/z-aisecurity-resource": "true"` `}` `},` `"Resource": "*"` | To create KMS keys specifically for scanner-created (tagged) resources when required by the RDS encrypted snapshot/restore workflow. |
+| Required for RDS Encrypted Resources |  | `kms:TagResource` | `"Condition": {` `"StringEquals": {` `"aws:RequestTag/z-aisecurity-resource": "true"` `}` `},` `"Resource": "*"` | To tag newly created KMS keys so they’re identifiable/manageable and restricted to scanner workflow resources. |
+
+The Tree Discovery role is used to discover and map the structure of AWS resources — such as accounts, S3 buckets, and folder/prefix hierarchies — within the organization and has the following permissions:
+
+| Effect | Action | Resource | Purpose |
+| --- | --- | --- | --- |
+| Allow | `logs:ListLogDeliveries` | * | To list the log delivery settings for a specific log group. |
+| Allow | `ReadOnlyAccess` | Managed Policy | To retrieve resource configuration and status across AWS services in console/CLI without allowing changes. |
+| Deny | `s3:GetObject` | "NotResource": [ "*" ]" | To prevent downloading/reading any objects (files) from S3 buckets (blocks access to state files, templates, artifacts). |
+| Deny | `"dynamodb:BatchGetItem"`; `"dynamodb:GetItem"`; `"dynamodb:Query"`; `"dynamodb:Scan"` |  | To prevent reading any records from DynamoDB tables (blocks data reads, including common backend or locking reads if DynamoDB is used). |
+
+The CloudTrail role is used to access and read AWS CloudTrail activity logs for auditing data access and usage and has the following permissions:
+
+| Effect | Action | Resource | Purpose |
+| --- | --- | --- | --- |
+| Allow | `kms:Decrypt` | `arn:aws:kms:*:<bucket-account>:key*` | To decrypt KMS-encrypted objects (SSE-KMS) stored in the S3 bucket so the user/service can read the file contents. |
+| `Allow` | `s3:GetObject`; `s3:GetObjectAcl`; `s3:ListBucket`; `s3:GetBucketLocation` | `arn:aws:s3:::cloudtrail-bucket` `arn:aws:s3:::cloudtrail-bucket/*"` | To download/read CloudTrail log files from the bucket and (if needed) read the object ACL metadata.; To list objects under the CloudTrail bucke or prefix and to determine the bucket’s region (used by console/SDKs before fetching objects) |
+
+The metadata scan role is used to retrieve object and bucket metadata, such as size, creation date, encryption status, and tags without accessing actual file content and has the following permissions:
+
+| Effect | Action | Resource | Purpose |
+| --- | --- | --- | --- |
+| Allow | `logs:ListLogDeliveries`; `bedrock:List*`; `bedrock:Get*`; `bedrock-agentcore:List*`; `bedrock-agentcore:Get*`; `s3:GetReplicationConfiguration*` | * | To list the log delivery settings for a specific log group.; To view Amazon Bedrock resources and configuration (list or get only; no create or update).; To view Bedrock AgentCore resources and configuration (list or get only; no create or update).; To view an S3 bucket’s replication configuration (needed for inventory/assessment of replication settings). |
+| Allow | `ReadOnlyAccess` | Managed Policy | To retrieve resource configuration and status across AWS services in console/CLI without allowing changes. |
+| Deny | `s3:GetObject` | `"NotResource": [` `"*"` `]"` | To explicitly block reading/downloading S3 objects (prevents access to any file contents in S3). |
+| Deny | `dynamodb:BatchGetItem`; `dynamodb:GetItem`; `dynamodb:Query`; `dynamodb:Scan` |  | To explicitly block reading data from DynamoDB tables (prevents item reads/queries/scans). |
+
+The evidence role is used to store, retrieve, and manage scan findings (evidence) generated during data scanning and has the following permissions:
+
+| Effect | Action | Resource | Purpose |
+| --- | --- | --- | --- |
+| Allow | `s3:GetObject`; `s3:GetObjectAcl`; `s3:GetBucketAcl`; `s3:GetBucketLocation`; `s3:ListBucket`; `s3:PutObject`; `s3:PutObjectAcl`; `s3:DeleteObject` | `"arn:aws:s3:::evidence-bucket" "arn:aws:s3:::evidence-bucket"/*"` | To manage evidence files in the evidence bucket: list the bucket, read/download objects, upload/write objects, update object ACLs (if required), and delete objects; also to read bucket/object ACL and determine bucket region for correct access. |
+|  | `iam:GetRole`; `iam:GetPolicy`; `iam:GetRolePolicy`; `iam:ListRolePolicies`; `iam:ListAttachedRolePolicies` | * | To read IAM role and policy configuration: retrieve role details and inspect inline/attached policies for validation/auditing/troubleshooting (read-only; no IAM modifications). |
 <!-- /ZS-ARTICLE -->
 
 ---
@@ -8665,6 +9376,175 @@ See image.
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/managing-code-repository-integrations","lastmod":"2026-11-17T20:15Z","nid":"1546952"} -->
+## Managing Code Repository Integrations
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/managing-code-repository-integrations
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Code Repository Onboarding > Managing Code Repository Integrations
+- Last modified: 2026-11-17T20:15Z
+- Summary: Information about how to manage code repository integrations in AI Security
+
+After onboarding a code repository, you can manage the integration using the available actions in the Manage menu. These actions allow you to validate the integration configuration, rotate the client secret or certificate used for authentication (for Azure DevOps integrations only), update an access token (for GitLab), and delete any integration if it is no longer needed.
+
+To manage a code repository integration, do the following:
+
+1. Go to **Administration**> **Account Onboarding**.
+2. Select a code repository (GitHub, GitLab, or Azure DevOps) from the **Configured Integrations** section.
+3. Click **Manage**, and choose one of the following options:
+  - On-Demand Validation
+  - Delete Integration
+  - Update Token (GitLab only)
+  - Rotate Secret (Azure DevOps only)
+  - Rotate Certificate (Azure DevOps only)
+  - Download Certificate (Azure DevOps only)
+
+Click **On-Demand Validation** to trigger a manual validation of the integration. You can use this when:
+
+- A new repository has been added to the integration.
+- A configuration issue has been fixed and needs to be verified.
+
+When triggered, the on-demand validation:
+
+- Validates the integration configuration, including setup and permissions.
+- Fetches any newly added repositories.
+- Identifies repositories that have been deleted.
+- Updates the UI with the latest repository information.
+
+Click **Delete Integration** to permanently remove an integration. This action is irreversible and a deleted integration cannot be recovered.
+
+Click **Update Token** to update a token if the **Issues**tab displays an error such as an expired or invalid access token. You can generate the token in the GitLab portal. To learn more, see [Onboarding a GitLab Tenant](https://help.zscaler.com/ai-asset-mgmt/onboarding-gitlab-tenant).
+
+To update a token, enter the following information and click **Update.**
+
+- Token Type: By default, **Group Access Token** is set.
+- Access Token: Enter the token generated in the GitLab portal.
+
+Click **Download Certificate** to download the existing certificate without rotating it. This option is available only if you selected **Client Certificate** as the authentication method during onboarding, and is applicable only for Azure DevOps integrations. Use this option if the original certificate was misplaced. After downloading the certificate, re-upload it to the Azure portal.
+
+Click **Rotate Certificate** to generate a new key pair for the Microsoft Entra app registration associated with your current integration. To rotate the certificate, do the following:
+
+1. Under **Rotate App Credentials**, click **Rotate** to generate a new client certificate. The credentials are rotated.
+2. Click **Download Certificate**.
+3. Upload the downloaded certificate to the Microsoft Entra app registration associated with this integration.
+4. Click **Validate**to confirm that Zscaler can authenticate using the new certificate.
+
+A client secret expires based on the expiry date set during service principal creation in the Azure portal. You can rotate a client secret if it expires or is compromised. To rotate a client secret:
+
+1. Regenerate the secret in the **Azure portal** under **Certificates & secrets > New client secret**. To learn more, see [Onboarding Azure DevOps Organization](https://help.zscaler.com/ai-asset-mgmt/onboarding-azure-devops-organization).
+2. Copy the new secret value and enter it in the **Rotate Secret** window.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/managing-custom-tags","lastmod":"2026-11-23T07:17Z","nid":"1543019"} -->
+## Managing Custom Tags
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/managing-custom-tags
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Cloud Accounts Onboarding > Cloud Account Management > Managing Custom Tags
+- Last modified: 2026-11-23T07:17Z
+- Summary: Information about how to manage custom tags in the AI Security Admin Portal.
+
+Custom tags are key-value pairs that allow you to organize, identify, and distinguish the resources created and deployed by AI Security in your cloud environment. Custom tags are created and applied to the AI Security resources while deploying the templates.
+
+You can add, edit, or delete the custom tags, as required.
+
+You must be assigned either an [Administrator role](https://help.zscaler.com/ai-asset-mgmt/predefined-ai-security-roles-and-permissions) or a custom role with the Configure Monitoring Scope permission in the AI Security Admin Portal.
+
+Custom tags must match the syntax used by cloud service providers to prevent errors while reading the tags. Follow these guidelines while adding custom tags:
+
+- AWS
+- Azure
+- GCP
+
+- Keys and values are case-sensitive.
+- Custom tags can start with any supported character, including lowercase letters, uppercase letters, numbers, spaces, or special characters (`+ = @ _ / : . -`).
+- Custom tags shouldn't start with `aws`.
+- Keys must have a minimum of 1 character and not exceed 127 characters, and values must not exceed 256 characters.
+- The values field can be empty.
+
+- Keys are case-insensitive.
+- Keys can include lowercase letters, uppercase letters, numbers, spaces, or special characters (`! @ # ^ * () _ {} : ; ' | . , [] ` ~ + = @ _ -`).
+- Keys must have a minimum of 1 character and not exceed 128 characters.
+- Values cannot exceed 256 characters.
+- Values can include lowercase letters, uppercase letters, numbers, spaces, or special characters (`% & ? / > <`)
+
+- Keys and values must include only lowercase letters, numbers, or special characters (`_ or -)`.
+- Keys must start with a lowercase letter.
+- Keys must have a minimum of 1 character and not exceed 63 characters.
+- The values field can be empty.
+
+Do not use the following predefined tags that are automatically assigned to the AI Security resources:
+
+- z-ai-security-tenant-id
+- z-ai-security-tenant-name
+- z-ai-security-resource
+- z-lp-resource-type
+- z-ai-security-integration-id
+- z-ai-security-scanner-resource
+- z-ai-security-scan-id
+- azure
+- aws
+- microsoft
+- windows
+
+## Adding Custom Tags
+
+To add custom tags:
+
+1. Go to **Administration**> **Account Onboarding**.
+2. Select the cloud account.
+3. Click **Manage**, and then select **Manage Custom Tags** from the drop-down menu. See image.
+4. On the **Manage Custom Tags** page, enter the key and value for the tag. See image.
+5. Click **Add More**, and enter key-value pairs to add more tags.
+6. Click **Next**.
+7. On the **Apply Changes** page, download and deploy the template.
+8. Click **Done**. See image. You can see the number of custom tags added on the [Overview](https://help.zscaler.com/ai-asset-mgmt/viewing-onboarding-status)page.
+
+## Editing Custom Tags
+
+When you modify a custom tag and deploy the templates, the new custom tag overrides the existing custom tag, and the resources are updated with the modified tags.
+
+To edit custom tags:
+
+1. Go to **Administration**> **Account Onboarding**.
+2. Select the cloud account.
+3. Click **Manage**, and then select **Manage Custom Tags** from the drop-down menu. See image.
+4. On the **Manage Custom Tags** page, modify the key and value for the required tag. See image.
+5. Click **Next**.
+6. On the **Apply Changes** page, download and deploy the templates.
+7. Click **Done**.
+
+## Deleting Custom Tags
+
+When you delete custom tags, the tags are removed from the resources after you deploy the templates.
+
+To delete custom tags:
+
+1. Go to **Administration**> **Account Onboarding**.
+2. Select the cloud account.
+3. Click **Manage**, and then select **Manage Custom Tags** from the drop-down menu.
+4. On the **Manage Custom Tags** page, click the **Delete** icon for the custom tag that you want to delete. See image.
+5. Click **Next**.
+6. On the **Apply Changes** page, download and deploy the templates.
+7. Click **Done**.
+
+[Image: Manage Custom Tags]
+
+[Image: Manage Custom Tags page]
+
+[Image: Modify custom tags]
+
+[Image: Manage Custom Tags]
+
+[Image: Delete custom tags]
+
+[Image: The Apply Changes page with the template that must be deployed.]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/managing-issues","lastmod":"2026-06-05T21:06Z","nid":"1540787"} -->
 ## Managing Issues
 
@@ -9234,13 +10114,13 @@ AI Security supports the vulnerability scanning of Azure accounts located in the
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-aws-organization","lastmod":"2026-08-20T04:54Z","nid":"1539734"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-aws-organization","lastmod":"2026-12-02T12:00Z","nid":"1539734"} -->
 ## Onboarding an AWS Organization
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/onboarding-aws-organization
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Account Onboarding > Cloud Accounts Onboarding > AWS Cloud Accounts > AWS Organization > Onboarding an AWS Organization
-- Last modified: 2026-08-20T04:54Z
+- Last modified: 2026-12-02T12:00Z
 - Summary: Information on how to onboard an AWS organization in the AI Security Admin Portal.
 
 You can onboard an AWS organization and its associated accounts. AI Security monitors and [scans](https://help.zscaler.com/ai-asset-mgmt/about-scan-settings) the [data stores](https://help.zscaler.com/ai-asset-mgmt/supported-data-stores-file-types-and-regions) (e.g., S3, EC2 instances, RDS instances and clusters) in the onboarded accounts to identify sensitive data and vulnerabilities.
@@ -9281,7 +10161,7 @@ To use the CloudFormation template:
   - **Stacks**: A collection of AWS resources that can be managed as a single unit. They are required to run the AI Security templates. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacks.html).
   - **StackSets**: An entity that allows you to create, update, or delete stacks across multiple AWS accounts and regions using a CloudFormation template. StackSets are required to run the AI Security templates. It also allows you to add a new region to an existing StackSet (e.g., add secondary regions for orchestrator setup). To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stackinstances-create.html).
   - **Identity and Access Management (IAM) Roles**: IAM roles are entities that assign specific permissions to allow trusted identities to perform actions in AWS. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html).
-  - **Subnet**: A subnet is a range of IP addresses in your VPC that can be connected to the internet, other VPCs, or data centers. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html).
+  - **Subnet**: A subnet is a range of IP addresses in your VPC that can be connected to the internet, other VPCs, or service locations. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html).
 - Create the following IAM roles in the orchestrator account to establish a trust relationship between the orchestrator account and target accounts. The IAM roles are required to create stacks and StackSets that are used to deploy the AI Security template in the AWS organization.
   - AWSCloudFormationStackSetAdministrationRole
   - AWSCloudFormationStackSetExecutionRole
@@ -9358,13 +10238,138 @@ To create the AWSCloudFormationStackSetExecutionRole role:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-azure-subscription","lastmod":"2026-08-31T22:10Z","nid":"1542892"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-azure-devops-organization","lastmod":"2026-11-17T20:12Z","nid":"1546182"} -->
+## Onboarding an Azure DevOps Organization
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/onboarding-azure-devops-organization
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Code Repository Onboarding > Onboarding an Azure DevOps Organization
+- Last modified: 2026-11-17T20:12Z
+- Summary: Information about adding Azure DevOps organizations and select repositories to scan in the AI Security Admin Portal.
+
+Onboarding an Azure DevOps organization to AI Security Admin Portal connects your organization’s Azure DevOps environment (organizations and projects) to the AI Security Admin Portal. This connection enables AI Security to discover, assess, and help you govern AI-related activity and risks across your codebase.
+
+When onboarding, you must select an authentication type to establish a secure connection between Zscaler and Azure DevOps. You can choose either Client Secret, which uses a shared secret key generated in your Azure app registration, or Certificate, which uses a PEM file for certificate-based authentication. The authentication type you select determines the credentials you need to provide during the onboarding process.
+
+## Prerequisites
+
+Before onboarding a Azure DevOps organization, ensure you have completed the following:
+
+- 1. Registered an app in the Azure Portal.
+- 2. Granted access to your organization.
+
+## Onboarding Azure DevOps Organization
+
+To onboard an Azure DevOps organization, do the following:
+
+1. Go to **Administration**> **Account Onboarding**.
+2. Click + **Add New**. The **Start Onboarding** window appears.
+3. Select **Code Repository**. See image.
+4. In the **Select Code Repository** window, select the **Azure DevOps**tile. See image. The **Add Azure DevOps Organization**page appears.
+5. In the **Configuration**window, do the following:
+  1. **Tenant Alias:**Enter a unique name for the tenant as registered in the Azure DevOps Portal.
+  2. **Tenant ID:** Enter the Microsoft Entra tenant ID.
+  3. **Organization Name**: Enter the name of the organization that you created in the Azure DevOps Portal.
+  4. **Authentication Type:**Select one of the following from the drop-down menu.
+    - Client Secret
+    - Client Certificate
+6. Return to the **Account Onboarding** page to verify onboarding.
+
+### Limitations
+
+After successful onboarding, access to any projects created subsequently is not granted automatically. The user or service principal must be manually granted access to each new project. You can also run an **On-Demand Validation** if you require your projects to be discovered immediately.
+
+To grant access to a newly created project, do the following:
+
+1. Go to **Azure DevOps** > **Organization Settings** > **Users**.
+2. Select the user or service principal created during onboarding.
+3. Click **Manage Access Level**.
+4. Under **Projects**, select the newly created project. You can select more than one project at a time.
+5. Click **Save**.
+
+To discover newly added projects immediately in Zscaler, do the following:
+
+1. In the AI Security portal, go to **Administration**> **Account Onboarding**.
+2. Select the Azure DevOps integration.
+3. Click **Manage**.
+4. Select **On-Demand Validation** to initiate immediate discovery of newly added projects. To learn more, see [Managing Code Repository Integrations](https://help.zscaler.com/ai-asset-mgmt/managing-code-repository-integrations).
+
+If immediate discovery is not required, Zscaler automatically checks for new repositories twice a day, at 12:00 AM and 12:00 PM UTC.
+
+To create an app in Entra ID:
+
+1. Sign in to the [Azure portal](https://portal.azure.com).
+2. Go to **App Registrations**.
+3. Click **+ New registration**. See image.
+4. In the **Register an application** page:
+  1. **Name:** Enter a unique name for the application.
+  2. **Supported account types:** Retain the default selection.
+5. Click **Register**. See image.
+
+The application is registered and details are displayed in the **Essentials** section of the **Overview**page. Copy the **Application (client) ID** details, **Directory (Tenant ID)**, and ensure you have saved the details. The client ID is required while updating the Configuration Details in the AI Security Admin Portal.
+
+See image.
+
+Enter the following information:
+
+1. **Client ID**: The Application (client) ID you copied and saved from the **Overview**page in the Azure portal.
+2. **Client Secret**: The client secret created for the app registration. To create a client secret, do the following:
+  1. In the [Microsoft Entra admin center](https://entra.microsoft.com) or [Azure portal](https://portal.azure.com), click the newly created application.
+  2. In the left-side navigation, go to **Manage**> **Certificates & secrets**.
+  3. In the **Client secrets** tab, click **+ New client secret**.
+  4. In the **Add a client secret** drawer:
+    1. **Description**: Enter a description for the client secret.
+    2. **Expires**: Select the expiration time from the drop-down menu. By default, 180 days (6 months) is selected.
+  5. Click **Add**. See image. The client secret is generated and displayed. See image.
+  6. Copy the secret immediately and paste it in the Client Secret field in the Configuration window in AI Security.
+  7. Click **Save**.
+
+See image.
+
+Enter the following information:
+
+1. **Client ID**: The Application (client) ID you copied and saved from the **Overview**page in the Azure portal. See image.
+2. Click **Save & Next**. The system generates a PEM file.
+3. Click **Download Certificate**to download the certificate as a PEM file.
+4. In the **Azure portal**, go to**App registration > Certificates & secrets > Certificates** and upload the certificate. See image.
+5. Click **Validate**to confirm that Zscaler can successfully authenticate with the connection. See image.
+
+To grant an organization access, do the following:
+
+1. In **Azure DevOps**, go to **Organization Settings > Users**.
+2. Select **Organization Settings > Users > Add new users.** See image.
+3. Click **Add new users.**
+4. In the **Add new users**drawer, enter the following:
+  1. **Users or Service Principals:** Select the User or Service Principal created via the app registration.
+  2. **Access level:** Select the access level as **Basic**.
+  3. **Add to Projects:** Select the projects you want to add.
+  4. **Azure DevOps Groups:** Assign the user to the required projects with **Project Reader**permissions (minimum required).
+5. Click **Add**. See image. The user is added to the organization. Use this while onboarding your Azure DevOps organization.
+
+[Image: Select Code Repository in the Start Onboarding Window.]
+
+[Image: Create an app registration in the Microsoft Azure registrations page.]
+
+[Image: Enter details to register an app.]
+
+[Image: Steps to illustrate how to add Client secrets]
+
+[Image: The added Client Secret is displayed.]
+
+[Image: Add users to your organization in the Azure DevOps.]
+
+[Image: Select client secret as a method to authenticate your organization with Zscaler.]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-azure-subscription","lastmod":"2026-10-29T23:40Z","nid":"1542892"} -->
 ## Onboarding an Azure Subscription
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/onboarding-azure-subscription
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Account Onboarding > Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Microsoft Azure Subscription > Onboarding an Azure Subscription
-- Last modified: 2026-08-31T22:10Z
+- Last modified: 2026-10-29T23:40Z
 - Summary: Information on how to onboard a single Azure subscription.
 
 You can onboard a single Azure subscription for AI Security to monitor and scan the data stores to identify sensitive data, misconfigurations, and vulnerabilities.
@@ -9378,14 +10383,7 @@ Before onboarding an Azure subscription, ensure you have completed the following
   2. Client secret: A confidential string that is used as a password for the application created. See instructions.
   3. API permissions: Add API permissions and grant admin consent to the application to access resources within the subscription. See instructions.
 - Identify an Azure subscription as the orchestrator account. The AI Security template is deployed in this account to scan the data in the target accounts.
-- Assign the User Access Administrator role to the created application or service principal on the orchestrator and target subscriptions. This is required for the application to manage user permissions and role assignments for Azure resources. See instructions.
-- You must have the following roles to deploy the templates:
-  | Scope | Role |
-  | --- | --- |
-  | Orchestrator subscription | User Access Administrator; Contributor; Key Vault Administrator |
-  | Target subscriptions | User Access Administrator |
-  | Storage account | Storage Account Contributor |
-  | Microsoft Entra ID | Application Administrator |
+- Ensure you have the following roles to deploy the templates.
 - Install the latest versions of Terraform and Azure CLIs to run the templates. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli).
 - Identify the storage containers where Terraform state files must be stored. The state files are required to manage resources created by the AI Security Terraform templates and to [upgrade to new templates](https://help.zscaler.com/dspm/viewing-roles-and-templates). You can also create the following new storage containers to store the state files:
   - Resource Group
@@ -9431,21 +10429,6 @@ See image.
 7. Click **Add**.
 8. In the **Client secrets** table, under **Value**, click the **Copy**icon to copy the string to the clipboard. See image.
 
-1. Sign in to the Azure portal and go to **Subscriptions**. The **Subscriptions**page with the list of subscriptions appears.
-2. On the **Subscriptions**page, select the subscription you want AI Security to monitor.
-3. In the left-side navigation, go to **Access control (IAM)**. The **Access control (IAM)**page appears.
-4. On the **Access control (IAM)**page, click **+ Add** and select **Add role assignment**. The **Add role assignment**page appears.
-5. On the **Add role assignment**page, under the **Role**tab, select the **Privileged administrator roles**tab.
-6. Search for and select the **User Access Administrator** role and click **Next**. See image.
-7. On the **Members**tab: See image.
-  1. **Assign access to**: Select **User, group, or service principal**.
-  2. **Members**: Click **+ Select members**. The **Select members**drawer appears.
-  3. In the **Select members**drawer, search and select the applicationyou created and click **Select**. See image.
-  4. Click **Next**.
-8. On the **Conditions**tab, for **What users can do**, select **Allow user to assign all roles (highly privileged)**and click **Review + assign**. See image.
-
-Repeat this for all the subscriptions that you want AI Security to monitor.
-
 1. Sign in to the Azure portal and go to **Microsoft Entra ID**.
 2. In the left-side navigation, go to **Manage**> **App registrations**. The **App registrations** page appears.
 3. On the **App registrations** page, search for and select the applicationyou created.
@@ -9463,7 +10446,7 @@ Repeat this for all the subscriptions that you want AI Security to monitor.
   | RoleManagement.Read.Directory | Optional | Application | Read all directory RBAC settings |
   | RoleManagementPolicy.Read.Directory | Optional | Application | Read all policies for privileged role assignments of your company's directory |
   | UserAuthenticationMethod.Read.All | Optional | Application | Read all users' authentication methods |
-7. On the **API permissions** page, click **Grant admin consent for <application name>**.
+7. On the **API permissions** page, click **Grant admin consent for <application name>**. You must have the Privileged Role Administrator role in the Microsoft Entra ID to grant API permissions.
 8. In the **Grand admin consent confirmation** window, click **Yes**.
 
 Resource groups are logical containers that comprises a group of Azure resources. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal).
@@ -9591,6 +10574,8 @@ In the **Resource Tags** section, configure custom tags to identify the resource
 
 Download and deploy the orchestrator templates. Orchestrator template includes policies and permissions to create custom roles that provide AI Security with access to the resources in the tenant.
 
+If you select a private endpoint, run `terraform apply` from a VM that has network access to the key vaults.
+
 To deploy the templates:
 
 - a. Download and modify the template.
@@ -9676,6 +10661,13 @@ Click **Validate** to verify if the template is deployed. This process takes a c
 
 If the templates are successfully deployed, you are directed to the [Overview](https://help.zscaler.com/dspm/viewing-onboarding-status)page to view the status of the onboarded subscription.
 
+| Scope | Role |
+| --- | --- |
+| Orchestrator subscription | User Access Administrator; Contributor; Key Vault Administrator |
+| Target subscriptions | User Access Administrator |
+| Storage account | Storage Account Contributor |
+| Microsoft Entra ID | Application Administrator |
+
 [Image: Welcome to Azure Cloud Shell window with Bash and PowerShell options]
 
 [Image: The Getting started window in the Azure portal to select a subscription and storage account]
@@ -9737,25 +10729,17 @@ If the templates are successfully deployed, you are directed to the [Overview](h
 [Image: The output of Terraform apply command to confirm the IP address]
 
 [Image: The output of Terraform apply command to confirm the actions]
-
-[Image: The Add role assignment page with Members tab selected]
-
-[Image: The Select members drawer with the application selected for User Access Administrator role]
-
-[Image: The Add role assignment page with Conditions tab selected]
-
-[Image: The Add role assignment page with the Role tab selected]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-gcp-organization","lastmod":"2026-07-30T09:34Z","nid":"1539955"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-gcp-organization","lastmod":"2026-11-20T00:01Z","nid":"1539955"} -->
 ## Onboarding a GCP Organization
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/onboarding-gcp-organization
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Account Onboarding > Cloud Accounts Onboarding > GCP Cloud Accounts > Onboarding a GCP Organization
-- Last modified: 2026-07-30T09:34Z
+- Last modified: 2026-11-20T00:01Z
 - Summary: Information about how to onboard a GCP organization in the Zscaler Admin Console.
 
 You can onboard a Google Cloud Platform (GCP) account and its associated projects to AI Security. AI Security monitors and scans the Cloud Storage buckets in the onboarded projects to identify sensitive data, misconfigurations, vulnerabilities, and more.
@@ -9988,11 +10972,11 @@ Custom tags are assigned to the resources created by AI Security that enable you
 To add custom tags:
 
 1. Click **Add Custom Tags**.
-2. On the **Add Custom Tags** page, enter a key and value pair for the tag. Ensure to [follow the guidelines](https://help.zscaler.com/dspm/managing-custom-tags) while entering key-value pairs for custom tags.
+2. On the **Add Custom Tags** page, enter a key and value pair for the tag. Ensure to [follow the guidelines](https://help.zscaler.com/ai-asset-mgmt/managing-custom-tags) while entering key-value pairs for custom tags.
 3. Click **Add More**, to add additional tags.
 4. Click **Done**.
 
-ai-security discovers files and tables containing sensitive data and generates snippets of evidence data to investigate and validate the findings. You can choose an existing bucket or add a new one to store these evidence snippets.
+AI Security discovers files and tables containing sensitive data and generates snippets of evidence data to investigate and validate the findings. You can choose an existing bucket or add a new one to store these evidence snippets.
 
 To add evidence storage:
 
@@ -10089,18 +11073,18 @@ Run the following commands to initialize the template. This is required to manag
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-github-tenant","lastmod":"2026-08-15T07:06Z","nid":"1541396"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-github-tenant","lastmod":"2026-10-11T22:14Z","nid":"1541396"} -->
 ## Onboarding GitHub Tenant
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/onboarding-github-tenant
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Account Onboarding > Code Repository Onboarding > Onboarding GitHub Tenant
-- Last modified: 2026-08-15T07:06Z
+- Last modified: 2026-10-11T22:14Z
 - Summary: Information about adding GitHub tenant and select repositories in the AI Security Admin Portal.
 
 Onboarding a GitHub tenant to AI Security Admin Portal connects your organization’s GitHub environment (enterprise, organizations, and repositories) to the AI Security Admin Portal. This connection enables AI Security to discover, assess, and help you govern AI-related activity and risks across your codebase and developer workflows. The system checks for new repositories twice daily, at 12:00 AM and 12:00 PM UTC.
 
-The supported agentic frameworks are CrewAI, n8n, OpenAI Agents, Langchain, and Pydantic AI.
+The following agentic frameworks are supported: CrewAI, n8n, OpenAI Agents, Langchain, Pydantic AI, Google ADK, LlamaIndex, DeepAgents, Strands, Microsoft Agent Framework and Haystack.
 
 To onboard a GitHub tenant, do the following:
 
@@ -10131,20 +11115,86 @@ To onboard a GitHub tenant, do the following:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-microsoft-copilot-studio-tenant","lastmod":"2026-08-29T07:06Z","nid":"1541053"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-gitlab-group","lastmod":"2026-11-17T20:30Z","nid":"1541544"} -->
+## Onboarding GitLab Group
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/onboarding-gitlab-group
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Code Repository Onboarding > Onboarding GitLab Group
+- Last modified: 2026-11-17T20:30Z
+- Summary: Information about adding GitLab group and selecting repositories in the AI Security Admin Portal to enable discovery of AI-related activity and risks across your organization.
+
+Onboarding a GitLab group to AI Security Admin Portal connects your organization’s GitLab environment (enterprise, organizations, and projects) to the AI Security Admin Portal. This connection enables AI Security to discover, assess, and help you govern AI-related activity and risks across your codebase.
+
+## Prerequisites
+
+Before you begin, create a GitLab access token based on your use case. You can create the following types of tokens:
+
+- Personal Access Token
+- Group Access Token
+
+To onboard a GitLab group, do the following:
+
+1. Go to **Administration**> **Account Onboarding**.
+2. Click + **Add New**. The **Start Onboarding** window appears.
+3. Select **Code Repository**. See image.
+4. In the **Select Code Repository** window, select the **GitLab** tile. See image.
+5. In the **Add GitLab Group**window, enter the following details. See image.
+  - **Integration Alias:** Enter a user-friendly name to identify this integration.
+  - **GitLab Host:** Displays gitlab.com by default. This field is non-editable, as only public GitLab is supported.
+  - **Token Type:** Select one of the following:
+    - **Personal Access Token:** To provide access to repositories the token owner has access to.
+    - **Group Access Token:**To create a group access token that is tied to a specific GitLab group and to provide access to all repositories within that group.
+  - **Access Token:** Enter the group access token created in your GitLab Group in the GitLab portal.
+6. Click **Save**. Zscaler creates the integration and begins discovering repositories under the configured group.
+
+A group access token is tied to a specific GitLab group and provides access to all repositories within that group. This is the recommended authentication method. If the token is created at the parent group level, it provides access to all underlying subgroups and their repositories. If the token is created at a subgroup level, access is limited to repositories within that subgroup only. To create a group access token, do the following:
+
+1. Log in to [Gitlab portal](https://about.gitlab.com/).
+2. Go to your **Group**,and select **Settings > Access tokens**. See image.
+3. Click **Add Group Access** token.
+4. In the **Group access tokens**page, enter the following:
+  1. **Token name:** Enter a suitable name.
+  2. **Token description:** Provide a suitable description for the token.
+  3. **Expiration date:** Set the expiration date.
+  4. **Select Roles:**Select the following from the drop-down menu.
+    - **For SCM Scanning:** Reporter.
+    - **For PR-Based Scanning:** Maintainer.
+  5. **Select Scopes:** Set the scope to define the token's permission levels: See image.
+    - **For SCM Scanning: read_api** and **read_repository**.
+    - **For PR-Based Scanning: api, read_api, read_repository**,and **write_repository**.
+5. Click **Create group access token**.
+6. Copy the token and paste in the AI Security Admin Portal Onboarding GitLab - Access Token field.
+
+Personal token access is suitable for demos or proof-of-concept use only. It provides access to repositories the token owner has access to. To learn more, refer to [GitLab Docs](https://docs.gitlab.com/user/profile/personal_access_tokens/#create-a-personal-access-token).
+
+[Image: Select GitLab as the Code Repository in the Account Onboarding page.]
+
+[Image: Select Code Repository in the Start Onboarding Page.]
+
+[Image: Select Token Type from the drop-down menu.]
+
+[Image: Select Access tokens from Settings in the Group Access Tokens Page.]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-microsoft-copilot-studio-tenant","lastmod":"2026-11-02T08:49Z","nid":"1541053"} -->
 ## Onboarding Microsoft Copilot Studio Tenant
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/onboarding-microsoft-copilot-studio-tenant
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Account Onboarding > SaaS Platforms Onboarding > Microsoft Copilot Studio > Onboarding Microsoft Copilot Studio Tenant
-- Last modified: 2026-08-29T07:06Z
+- Last modified: 2026-11-02T08:49Z
 - Summary: Information about adding Microsoft Copilot Studio tenant details in the AI Security Admin Portal.
 
 Microsoft Copilot Studio onboarding in AI Security lets you quickly connect your Microsoft tenant so AI Security can discover and inventory Copilot Studio–related AI assets and surface security relevant findings in a centralized view. Using Account Onboarding, you authorize access to your Copilot Studio environment, assign a friendly tenant alias for identification, and complete the integration so AI Security can begin discovering agents and associated resources for monitoring and investigation.
 
+When onboarding, you must select an authentication type to establish a secure connection between AI Security and Microsoft Copilot. You can choose either Client Secret, which uses a shared secret key generated in your Azure app registration, or Certificate, which uses a PEM file for certificate-based authentication. The authentication type you select determines the credentials you need to provide during the onboarding process.
+
 ## Prerequisites
 
-Before onboarding a Microsoft Copilot Studio tenant, ensure you have completed the following:
+Before onboarding a Microsoft Copilot Studio tenant, ensure user permissions are in place and complete the following:
 
 1. Registered an app in the Azure Portal
 2. Power Platform Admin Portal Setup
@@ -10163,16 +11213,9 @@ To onboard a Microsoft Copilot Studio Tenant, do the following:
   - **Tenant ID:** Enter the Microsoft Entra tenant ID.
   - **Tenant Name**: Enter the name of the tenant that you want to onboard.
   - **Configuration Details:**
-    - **Authentication Type:**Select one of the following from the drop-down menu.
+    - **Authentication Type:**Select one of the following from the drop-down menu:
       - Client Secret
       - Client Certificate
-  - **Power Platform Environment URL:** Enter the environment URL available in the **Details**section of your environment in the [Power Platform admin center](https://admin.powerplatform.microsoft.com/manage/environments).
-  - **Power Platform Environment ID:**Enter the environment ID available in the **Details** section of your environment in the [Power Platform admin center](https://admin.powerplatform.microsoft.com/manage/environments).
-  - **Power Platform Region:**Enter the region name available in the **Details** section of your environment in the [Power Platform admin center](https://admin.powerplatform.microsoft.com/manage/environments).
-  - **Business Units:**Select the business unit from the drop-down menu.
-  - **Flow URL:**Enter the flow URL that is generated in Power Automate Flow.
-  - Click **Add**to add multiple flows.
-6. Click **Save**. See image.
 
 The tenant is onboarded and is displayed on the [Account Onboarding](https://help.zscaler.com/ai-asset-mgmt/about-account-onboarding) page.
 
@@ -10181,7 +11224,7 @@ The tenant is onboarded and is displayed on the [Account Onboarding](https://hel
 To register an app in the Azure Portal, do the following:
 
 - 1. Create an app in Entra ID
-- 2. Add a Client Secret or Client Certificate
+- 2. Add a Client Secret
 - 3. Add API Permissions
 - 4. Configure token
 
@@ -10253,7 +11296,8 @@ To create an instant cloud flow:
 5. Click **Create**. See image.
 6. Click the **manual** trigger node.
 7. In the **Parameters**tab, select **Specific user from my tenant**in the **Who can trigger the flow** field. See image.
-8. Go to your Enterprise App, click **Overview > Managed Applications**, andcopy the **Object ID** of the application, and paste it into the **Allowed users** field in the flow. See image.
+8. Go to your **Enterprise Application** in Microsoft Entra ID and search for your application name. See image.
+9. Copy the **Object ID** of the application and paste it into the **Allowed users** field in the flow. See image.
 
 The Power Automate flow must be created in the same environment where you are onboarding to ensure that the connection details are discovered correctly.
 
@@ -10263,21 +11307,39 @@ To add Get Connections as an Admin action:
 2. In the **Add an action** window, under the **Power Apps for Admins**section, locate and select the **Get Connections as Admin** option. See image. The **Get Connection as Admin** step is added.
 3. Enter the **Environment ID** fetched from **Manage > Environments > Details** in the **Power Platform Admin Center**. See image.
 4. To configure the **Response**step, search and add **Response** from the **Request** section. See image.
-5. Copy the response body from the **Get Connections as Admin**output. See image.
-6. Paste it into the response body field. See image.
-7. Click **Save** to save the flow. A flow URL is generated.
+5. In the **Body** field, click the **Insert Dynamic Content** icon. See image.
+6. Search with body text and select the body response content under **Get Connections as admin** field. See image. The response gets inserted in the **Body** field. See image.
+7. Click **Save** to save the flow. A flow URL is generated. See image.
 8. Get the **Flow URL**from the Manual node. See image.
 9. Click **Save**to save the flow.
 
-Enter the following information:
+1. **Client ID**: The Application (client) ID you copied and saved from the **Overview**page in the Azure portal.
+2. **Power Platform Environment URL:** Enter the environment URL available in the **Details**section of your environment in the [Power Platform admin center](https://admin.powerplatform.microsoft.com/manage/environments).
+3. **Power Platform Environment ID:**Enter the environment ID available in the **Details** section of your environment in the [Power Platform admin center](https://admin.powerplatform.microsoft.com/manage/environments).
+4. **Power Platform Region:**Enter the region name available in the **Details** section of your environment in the [Power Platform admin center](https://admin.powerplatform.microsoft.com/manage/environments).
+5. **Business Units:**Select the business unit from the drop-down menu.
+6. **Flow URL:**Enter the flow URL that is generated in Power Automate Flow.
+7. Click **Add**to add multiple flows.
+8. Click **Save & Next**. See image.
+9. In the **Download Certificate** drawer, click the **Download Certificate** tab to download the certificate. See image.
+10. Upload the certificate to your Copilot Studio app registration (Service Principal).
+  1. In the **Azure Portal**, open the app registration for your Copilot Studio tenant (Service Principal).
+  2. Go to**Certificates & secrets > Certificates > Upload Certificate**.
+  3. Upload the downloaded PEM file and click **Add**. See image.
+11. Return to the **Download Certificate** section in AI Security and click **Validate**.
 
-- **Client ID**: The Application (client) ID you copied and saved from the **Overview**page in the Azure portal.
-- **Client Secret**: The client secret created for the app registration.
+1. Enter the following information:
+  - **Client ID:**The Application (client) ID you copied and saved from the **Overview**page in the Azure portal.
+  - **Client Secret:**The client secret created for the app registration.
+2. **Power Platform Environment URL:** Enter the environment URL available in the **Details**section of your environment in the [Power Platform admin center](https://admin.powerplatform.microsoft.com/manage/environments).
+3. **Power Platform Environment ID:**Enter the environment ID available in the **Details** section of your environment in the [Power Platform admin center](https://admin.powerplatform.microsoft.com/manage/environments).
+4. **Power Platform Region:**Enter the region name available in the **Details** section of your environment in the [Power Platform admin center](https://admin.powerplatform.microsoft.com/manage/environments).
+5. **Business Units:**Select the business unit from the drop-down menu.
+6. **Flow URL:**Enter the flow URL that is generated in Power Automate Flow.
+7. Click **Add**to add multiple flows.
+8. Click **Save**.
 
 [Image: Enter all the Client Secret fields.]
-
-- Client secret
-- Certificate
 
 1. In the [Microsoft Entra admin center](https://entra.microsoft.com) or [Azure portal](https://portal.azure.com), click the newly created application.
 2. In the left-side navigation, go to **Manage**> **Certificates & secrets**.
@@ -10288,35 +11350,16 @@ Enter the following information:
 5. Click **Add**. See image. The client secret is generated and displayed. See image.
 6. Copy the secret immediately and save it for later use.
 
-1. Run any of the following commands in a CLI application:
-  1. To generate an encrypted file
-  2. To generate an unencrypted file
-2. In the [Microsoft Entra admin center](https://entra.microsoft.com) or [Azure portal](https://portal.azure.com), click the newly created application.
-3. In the left-side navigation, go to **Manage**> **Certificates & secrets**.
-4. In the **Certificates**tab, click **Upload certificate**.
-5. In the **Upload certificate** drawer:
-  - **Upload a certificate**: Upload the CER certificate file from your local folder.
-  - **Description**: Enter a description.
-6. Click **Add**.
+| Scope | Role | Purpose |
+| --- | --- | --- |
+| Entra ID | Application Developer | To create app registrations (creator becomes owner, enabling secret/cert/token/API config) |
+| Entra ID | Cloud Application Administrator | To grant admin consent on API permissions |
+| Entra ID | Power Platform Administrator | To manage Power Platform environments, add S2S app users, use admin connectors in flows |
+| Power Platform Environment | System Administrator | To assign security roles (Service Reader) to app user in Dataverse |
+| Power Platform Environment | Environment Maker | To create flows in the target environment |
+| Licensing | Power Automate license | To create and run Power Automate flows |
 
-1. To generate a private key (in 2048 bits) and save it to a specific file: `openssl genrsa -out <filename> 2048`
-2. To generate a self-signed X.509 certificate using an existing private key that is valid for 365 days: `openssl req -new -x509 -key <filename>.key -out <filename>.crt -days 365 -subj "/CN=<filename>"`
-3. To export the password for the newly created certificate: `openssl pkcs12 -export -out <filename>.pfx -inkey <filename>.key -in <filename>.crt`After you run the command, the following prompt appears: `Enter Export Password: Enter the export password`
-4. To convert the CRT file type to CER and upload to the Azure portal or Microsoft Entra admin center: `openssl x509 -in <filename>.crt -out <filename>.cer -outform DER`
-5. To create a PEM file from the CER file and upload it to the AI Security Admin Portal: `cat <filename>.key <filename>.crt > file.pem`
-
-1. To generate a certificate and a corresponding RSA private key: `openssl req -x509 -newkey rsa:2048 -days 365 \ -keyout private.key \ -out certificate.crt \ -subj "/CN=my-sp-cert-password" \ -passout pass:*<password>*`
-2. To combine the private key and certificate into a single PEM file: `cat private.key certificate.crt > combined.pem`
-
-Enter the following information:
-
-- **Client ID**: The Application (client) ID you copied and saved from the **Overview**page in the Azure portal.
-- **Client Password**: The export password for the certificate.
-- **Certificate File**: Upload the certificate file (PEM file) from your local folder or drag and drop the file.
-
-[Image: Enter all the Client Certificate details and upload the certificate file.]
-
-[Image: Enter all the fields in the Add Microsoft Copilot Studio Tenant onboarding window.]
+**[Image: Enter all the Client Certificate details and upload the certificate file.]**
 
 [Image: Create an app registration in the Microsoft Azure registrations page.]
 
@@ -10500,6 +11543,270 @@ To assign the Key Vault Administrator role:
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-single-gcp-project","lastmod":"2026-11-12T04:20Z","nid":"1543174"} -->
+## Onboarding a Single GCP Project
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/onboarding-single-gcp-project
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Cloud Accounts Onboarding > GCP Cloud Accounts > Onboarding a Single GCP Project
+- Last modified: 2026-11-12T04:20Z
+- Summary: Information on how to onboard a GCP project.
+
+You can onboard a single Google Cloud Platform (GCP) project for AI Security to monitor and scan the data stores to identify sensitive data, misconfigurations, and vulnerabilities.
+
+## Prerequisites
+
+Before onboarding the GCP project, ensure you have completed the following:
+
+- You must have the following roles:
+  | Role Name | Role ID | Scope | State | Description |
+  | --- | --- | --- | --- | --- |
+  | GCP Owner | roles/owner | Orchestrator project | Mandatory | To create, modify, and delete any resource or service within the assigned scope. |
+  | Project IAM Admin | roles/resourcemanager.projectIamAdmin | Target project | Mandatory | To access and administer project IAM policies. |
+  | Role Administrator | roles/iam.roleAdmin | Target project | Mandatory | To provide AI Security access to create, update, delete, and manage custom IAM roles at the project level. |
+  | Logs Configuration Writer | roles/logging.configWriter | Target project | Mandatory | To provide permissions to create and modify Cloud Logging configurations. |
+  | Service Usage Consumer | roles/serviceusage.serviceUsageConsumer | All projects (Target and state file) | Mandatory | To inspect service states and operations for quota and billing of a project. |
+  | Storage Object Admin | roles/storage.objectAdmin | Terraform state file GCP bucket project | Mandatory | To store the Terraform state files. |
+  | Organization Policy Administrator | roles/orgpolicy.policyAdmin | Orchestrator project | Optional | To override the service account key creation policy. |
+  | Super Admin | - | Admin portal | Optional | To create a custom role in the Google Admin Console to assign permissions to user, group, and domain resources. This is required for AI Security to gain read-only access to resource data. |
+- Override the service account key creation policy. See instructions.
+- Create a custom role in the Google Admin Console. See instructions.
+- Enable the required GCP APIs in the selected GCP project. Click to view the list of required APIs.
+- Identify a GCP project that has the required roles and which is linked to a billing account to deploy the orchestrator template.
+- Install the following tools:
+  - gcloud CLI to connect to the Google Cloud project and deploy the template using gcloud CLI. To learn more, refer to the [Google Cloud documentation](https://cloud.google.com/sdk/docs/install).
+  - Terraform CLI v1.7.5 or later to run Terraform on a Windows system. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/developer/terraform/quickstart-configure).
+- Enable debug logging (optional but recommended for troubleshooting). See instructions.
+
+## Onboarding a Single GCP Project
+
+To onboard a GCP project:
+
+- 1. Select GCP project.
+- 2. Provide GCP project details.
+- 3. Add orchestrator details and select the network configuration.
+- 4. Select services to monitor.
+- 5. Select regions to monitor.
+- 6. Select the target projects to monitor.
+- 7. Configure evidence.
+- 8. Configure custom tags.
+- 9. Deploy orchestrator.
+
+1. In the Zscaler Admin Console, go to **Administration**> **Account Onboarding**.
+2. Click **Add New**.
+3. In the **Start Onboarding** window, select **Cloud Providers**.
+4. In the **Select Cloud Provider** window: See image.
+  1. For **Select Cloud Type**, click the**GCP**tile.
+  2. For **Select Onboarding Type**, click the **Project**tile.
+5. Click **Save &** **Next**.
+
+Provide the following details and click **Save &** **Next**.
+
+- **AI Security Alias**: Enter a user-friendly name for the project.
+- **Custom Role Name Prefix**: Enter a unique role name. This role name is added as a prefix to all the custom roles that are created during the onboarding process.
+- **Service Account Prefix:**Enter a unique name for the service account. This is added as a prefix to the service account created during the onboarding process.
+- **Notification Emails (Optional)**: Enter the email addresses of the recipients who must be notified of any configuration or permissions issues encountered with the onboarded project. You can add up to 30 email addresses to receive notifications about the issues. You can also add email addresses after completing the onboarding process.
+
+See image.
+
+In the **Orchestrator Configuration** section, provide the following GCP project details to deploy the AI Security orchestrator scanner and click **Apply**:
+
+- **Orchestrator Project ID**: Enter the project ID.
+- **Select the Orchestrator Region**: Select the region.
+- **Orchestrator Network Configuration**:
+  - **VPC Selflink**: Enter the selflink of the VPC network where you want to deploy the orchestrator. The VPC selflink is the unique identifier for your VPC network in the selected region. To find the VPC and subnet selflink, run the following command on Google Cloud Shell: `gcloud compute networks describe <vpc-network-name>`See image.
+  - **Subnet Selflink**: Enter the selflink of the subnet within the selected VPC where you want to deploy the orchestrator. The subnet selflink identifies the specific subnet network that is used for deployment.
+
+See image.
+
+In the **Configure Services** section, select the services that AI Security must monitor and click **Save &** **Next**. AI Security permissions are restricted to monitor and scan the data only in the selected services.
+
+See image.
+
+In the **Configure Regions**section, select the regions that AI Security must monitor. AI Security creates and deploys resources required for scanning only in the selected regions.
+
+See image.
+
+AI Security discovers files and tables containing sensitive data and generates snippets of evidence data to investigate and validate the findings. You can choose an existing storage account or add a new one to store these evidence snippets. In the **Evidence**section, select one of the following and click **Save & Next**:
+
+- **Custom**: Enter the name of the storage account present in the orchestrator project.
+- **Automated**: AI Security creates a storage container in the orchestrator project to upload the snippet of evidence data.
+
+See image.
+
+In the **Add Target Projects**section, add the target projects that you want AI Security to monitor:
+
+1. In the **Add Target Projects**window, enter the following information:
+  - **Project ID**: Enter the project ID.
+  - **Project Name** **(Optional)**: Enter the project name.
+  - **Business Unit**: Select a business unit for the project.
+2. Click **+ Add Project**to add more projects to monitor. See image.
+3. Click **Save & Next**.
+
+In the **Resource Tags** section, configure custom tags to identify the resources created by AI Security.
+
+1. In the **Resource Tags** window, enter a key and value pair for the tag.
+2. Click **Add More**, and enter key-value pairs to add more tags. See image.
+3. Click **Next**.
+
+Download and deploy the GCP onboarding template:
+
+- a. Download and modify the GCP onboarding template.
+- b. Deploy the GCP onboarding template.
+- c. Initialize the GCP onboarding template.
+
+After the onboarding template is successfully deployed, copy the generated JSON file in the **Generated JSON** section and click **Validate & Finish**. The required resources are created in the GCP orchestrator project.
+
+See image.
+
+1. In the **Deploy Orchestrator** section, click **GCP Onboarding** to download the template as a ZIP file and extract it to a folder on your system.
+2. Locate the `backend.tf` file and open it in a text editor.
+3. Add the name of the storage bucket and a preferred prefix where you want to store the Terraform state files, then save and close the `backend.tf` file. See image.
+
+Use any of the following methods:
+
+- Google Cloud Shell (Recommended)
+- gcloud CLI
+
+By default, the `disable service account key` creation policy prevents you from creating a service account key. Override the `disable service account key`creation policy for the project where you want to create the service account:
+
+1. Sign in to the Google Cloud Console and go to [Organization policies](https://console.cloud.google.com/iam-admin/orgpolicies).
+2. Select the organization from the project picker. See image.
+3. Search for `Disable service account key creation` and click **Disable service account key creation**. See image.
+4. On the **Policy for Disable service account key creation** page, click **MANAGE POLICY**. See image.
+5. Under the **Policy source** section, select **Override parent's policy**.
+6. Under the **Rules** section, click **ADD A RULE**. See image.
+7. In the **New rule** window, under the **Enforcement** section, select **Off**.
+8. Click **Done**. See image.
+9. Click **SET POLICY** to apply the changes. See image.
+
+Ensure the status of `Disable service account key creation` policy is set to **Not enforced**.
+
+See image.
+
+Run the following commands to enable the debug logs:
+
+- PowerShell `$env:TF_LOG="TRACE" $env:TF_LOG_PATH="<filepath>filename.log"`
+- Bash `export TF_LOG="TRACE" $ export TF_LOG_PATH="<filepath>filename.log"`
+
+| API | Description | Project to Enable On |
+| --- | --- | --- |
+| admin.googleapis.com | Discover Google Workspace account resources | Orchestrator, Target |
+| cloudresourcemanager.googleapis.com | Discover Google Cloud Platform resource containers | Orchestrator, Target |
+| cloudasset.googleapis.com | Discover the history and inventory of Google Cloud resources | Orchestrator, Target |
+| monitoring.googleapis.com | Discover cloud monitoring data and configurations | Orchestrator, Target |
+| orgpolicy.googleapis.com | Discover governance rules on GCP resources | Orchestrator, Target |
+| apikeys.googleapis.com | Manage and use API keys for Google Cloud services and APIs | Orchestrator, Target |
+| bigquery.googleapis.com | Discover and classify sensitive data in BigQuery tables | Orchestrator, Target |
+| serviceusage.googleapis.com | Consume quota for a project | Orchestrator, Target |
+| iam.googleapis.com | Discover identity and access control for Google Cloud resources | Orchestrator, Target |
+| networkmanagement.googleapis.com | Check connections between the virtual private cloud (VPC) network and AI Security. It is required for BYON. | Orchestrator |
+| logging.googleapis.com | Discover logs resources and perform logging operations | Orchestrator |
+| secretmanager.googleapis.com | Discover secret manager resources and perform operations | Orchestrator |
+| servicenetworking.googleapis.com | Enable private connections between the virtual private cloud (VPC) network and AI Security | Orchestrator |
+| cloudkms.googleapis.com | Discover Key Management Service (KMS) resources and perform KMS-related operations | Orchestrator, Target |
+| storage.googleapis.com | Discover storage resources and read data from storage | Orchestrator, Target |
+| sqladmin.googleapis.com | Manage Cloud SQL instances | Orchestrator, Target |
+| compute.googleapis.com | Discover compute resources and perform compute-related operations This is required to enable notebooks.googleapis.com and compute resources on the target project. | Orchestrator, Target To enable this API, the project must be linked to billing. |
+| aiplatform.googleapis.com | Interact with Google's unified artificial intelligence and machine learning platform for AI Security to scan the AI models for vulnerabilities | Target |
+| notebooks.googleapis.com | Manage Vertex AI resources | Target compute.googleapis.com must be enabled on the target project to enable notebooks.googleapis.com. |
+
+Run the following commands in the gcloud CLI:
+
+- To set your project ID: `gcloud config set project <PROJECT_ID>`Replace <PROJECT_ID> with your project ID, which is required to authenticate your API requests and associate them with the correct project.
+- To enable the required API: `gcloud services enable <API_SERVICE_NAME>`Replace <API_SERVICE_NAME> with the API you want to enable. For example, if your project ID is `812345678902`, you can enable the `admin.googleapis.com` API by running: `gcloud config set project 812345678902``gcloud services enable admin.googleapis.com`
+
+1. Run the following command on Google Cloud Shell or gcloud CLI: `gcloud organizations describe <ORG_ID>`Replace `<ORG_ID>` with your organization ID, which is required to get the `directoryCustomerId`.
+2. Copy the `directoryCustomerId` value from the output. See image.
+3. Go to the [Google Admin SDK Directory](https://developers.google.com/admin-sdk/directory/reference/rest/v1/roles/insert).
+4. Click the **API** tag in the right panel and paste the copied `directoryCustomerId` into the **customer** string.
+5. Copy the following request provided and paste it into the **Request body** field. `{ "roleName": "role_name", "rolePrivileges": [ { "privilegeName": "DOMAIN_MANAGEMENT", "serviceId": "00haapch16h1ysv" }, { "privilegeName": "GROUPS_RETRIEVE", "serviceId": "00haapch16h1ysv" }, { "privilegeName": "USERS_RETRIEVE", "serviceId": "00haapch16h1ysv" } ] }`Replace `role_name` with a desired name for the new role.
+6. Click **Execute**. You are prompted to log in again. You can see the JSON output that includes the newly created role. `{ "kind": "admin#directory#role", "etag": "\"0A0Bc2deFgHi\"", "roleId": "4123456782", "roleName": "role_name", "roleDescription": "", "rolePrivileges": [ { "privilegeName": "DOMAIN_MANAGEMENT", "serviceId": "00abcdef16g1hij" } , { "privilegeName": "GROUPS_RETRIEVE", "serviceId": "00abcdef16g1hij" } , { "privilegeName": "USERS_RETRIEVE", "serviceId": "00abcdef16g1hij" } ], "isSystemRole": false, "isSuperAdminRole": false }`See image.
+7. Sign in to the [Google Admin Console](https://admin.google.com/ac/roles), search for the newly created role, then click **View privileges** to see the assigned permissions. See image. The following roles are created and permissions are assigned:
+  | Role | Permission | Description |
+  | --- | --- | --- |
+  | User | Read | To collect the user data |
+  | Group | Read | To collect the group and member data |
+  | Domain Management | Read | To collect domain resources |
+
+1. Sign in to the [Google Cloud Console](http://console.cloud.google.com/).
+2. On the **Project Selector**, select the Google Cloud project where you want to apply the Terraform configuration. See image.
+3. Click **Activate Cloud Shell** at the top. This launches a session in the bottom pane. It can take a few seconds for the session to initialize. See image.
+4. From the **More** menu, click **Upload**, then select the **Folder** option. Click **Choose Folder** to select the folder containing the modified Terraform file from your system, and click the **Upload** button. See image.
+5. Run the commands to initialize the template.
+
+1. Open the Command Prompt or any other CLI app on your local system.
+2. Change the current working directory to the folder containing the modified Terraform file from your system.
+3. Run the commands to initialize the template.
+
+Run the following commands to initialize the template. This is required to manage your infrastructure resources.
+
+1. To initialize the Terraform configuration: `terraform init`See image.
+2. To verify the changes in the Terraform configuration: `terraform plan`When you run the `terraform plan` or `terraform apply` command, Terraform verifies that all the required APIs are enabled. If any necessary API is missing, an error message is displayed to enable it to continue. To avoid this, ensure that the required APIs are enabled in your project. To enable the necessary APIs, see Enable APIs.
+3. For **Enter a value**, enter the regions where you want AI Security to monitor and scan data in the following format: `["region name1", "region name2", "region name3", and so on.]`AI Security creates resources required for data scanning only in these specified regions. See image.
+4. To run the Terraform script and deploy resources with network analysis enabled: `terraform apply -var=‘enable_test_connectivity=true’`To deploy resources with network analysis disabled: `terraform apply -var=‘enable_test_connectivity=false’`
+5. For **Enter a value**, enter the regions where you want to deploy the template in the following format: `["region name1", "region name2", "region name3", and so on.]`See image.
+6. For **Do you want to perform these actions?**, enter `yes` and then press `Enter`. See image.
+
+[Image: The Select Cloud Provider window with Google Cloud and Project selected for onboarding]
+
+[Image: The GCP Project Registration section with project details]
+
+[Image: The Orchestrator Configuration section with orchestrator project details and network configuration]
+
+[Image: The Configure Services section with the GCP services selected for monitoring]
+
+[Image: The Configure Regions section with the regions selected for monitoring]
+
+[Image: The Evidence section with the available storage configuration]
+
+[Image: The Add Target Projects window with the list of GCP target projects added]
+
+[Image: The Add Custom Tags window with the list of key value pairs added]
+
+[Image: The Deploy Orchestrator section with the GCP Onboarding template]
+
+[Image: Modify the backend.tf file]
+
+[Image: The Select a resource window with annotation around the required resource]
+
+[Image: Activate the cloud shell in the GCP console]
+
+[Image: Upload the terraform template folder to the GCP Cloud Shell]
+
+[Image: The command prompt with the output of terraform apply command]
+
+[Image: The command prompt window with the output of terraform plan command]
+
+[Image: The command prompt window with the output of terraform init command]
+
+[Image: The command prompt window with the output of terraform apply command]
+
+[Image: The Google Admin Console page with annotation around Admin API privileges]
+
+[Image: Google Admin SDK Directory API]
+
+[Image: The Google Cloud Shell Terminal with the welcome message]
+
+[Image: The Policy for Disable service account key creation window with annotation around Status]
+
+[Image: The Disable service account key creation window with annotation around set policy]
+
+[Image: New rule window to turn off the policy]
+
+[Image: The disable service account key creation window with annotation around override parent's policy]
+
+[Image: The Policy for disable service account key creation window with annotation around manage policy]
+
+[Image: The Organization policies page with annotation around disable service account key creation policy]
+
+[Image: The output of running selflink command in the Google Cloud Shell]
+
+[Image: The Organization policies page with annotation around the selected organization and policies applicable]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-standalone-aws-account","lastmod":"2026-06-15T07:09Z","nid":"1539940"} -->
 ## Onboarding a Standalone AWS Account
 
@@ -10545,13 +11852,640 @@ To onboard an AWS account:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/release-upgrade-summary-2026","lastmod":"2026-09-22T21:15Z","nid":"1539122"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-zscaler-hosted-aws-organization","lastmod":"2026-11-23T07:19Z","nid":"1546984"} -->
+## Onboarding a Zscaler-Hosted AWS Organization
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/onboarding-zscaler-hosted-aws-organization
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > AWS Organization > Onboarding a Zscaler-Hosted AWS Organization
+- Last modified: 2026-11-23T07:19Z
+- Summary: Information about how to onboard an AWS Organization through the Zscaler Hosted method of integration.
+
+Onboarding an AWS Organization into Zscaler's AI Security by using the Zscaler Hosted deployment mode requires you to configure and deploy a Tree Discovery template in the AWS management account, and then deploy the Discovery and Scanning roles across child accounts by using CloudFormation or Terraform StackSets.
+
+## Prerequisites
+
+Before onboarding an AWS account, ensure you have the following information ready:
+
+- **AWS Organization details:**
+  - AWS Organization ID in the format o-XXXXXXXXXX, is available in the AWS Organizations service console
+  - AWS Account ID of the organization’s root or management account.
+- **CloudTrail (Recommended):** Ensure you have an existing organization-level CloudTrail with Management Events enabled. You must have:
+  - CloudTrail S3 bucket ARN
+  - AWS Account ID where the CloudTrail S3 bucket resides.
+- **Evidence Storage (Optional):** If you are storing data protection evidence in your AWS account, you must have:
+  - Evidence S3 bucket ARN
+  - AWS Account ID where the S3 bucket resides.
+- To execute the template, the user must be assigned either an Administrator role or a role with the minimum required permissions
+  - `IAMFullAccess`
+  - `AccessAnalyzerFullAccess`
+  - `AmazonS3ReadOnlyAccess`
+- Additional permissions based on the templates you choose:
+  - **CloudFormation (CFT):** `AWSCloudFormationFullAccess`
+  - **Terraform:**
+    - `AmazonS3FullAccess`
+    - `AmazonDynamoDBFullAccess`
+- Identify the template type you want to use:
+  - CloudFormation Template
+  - Terraform Template
+
+## Onboarding an AWS Organization
+
+To onboard an AWS organization:
+
+1. [Configure Tree Discovery in Zscaler and Deploy it to AWS.](https://help.zscaler.com/ai-asset-mgmt/configuring-tree-discovery-zscalerand-deploying-aws)
+2. [Complete Configuration in Zscaler](https://help.zscaler.com/ai-asset-mgmt/completing-configuration-zscaler).
+3. [Reviewing & Deploying the AWS Tree Discovery Templates in AWS.](https://help.zscaler.com/ai-asset-mgmt/reviewing-deploying-tree-discovery-templates-aws)
+
+To use the CloudFormation template:
+
+- Understand the following AWS concepts:
+  - **Stacks**: A collection of AWS resources that can be managed as a single unit. They are required to run the AI Security templates. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacks.html).
+  - **StackSets**: An entity that allows you to create, update, or delete stacks across multiple AWS accounts and regions using a CloudFormation template. StackSets are required to run the AI Security templates. It also allows you to add a new region to an existing StackSet (e.g., add secondary regions for management setup). To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stackinstances-create.html).
+  - **Identity and Access Management (IAM) Roles**: IAM roles are entities that assign specific permissions to allow trusted identities to perform actions in AWS. To learn more, refer to the [AWS documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html).
+- Create the following IAM roles in the management account to establish a trust relationship between the management account and target accounts. The IAM roles are required to create stacks and StackSets that are used to deploy the AI Security template in the AWS organization.
+  - AWSCloudFormationStackSetAdministrationRole
+  - AWSCloudFormationStackSetExecutionRole
+- Create the AWSCloudFormationStackSetExecutionRole IAM role on all the target accounts with a trust relationship with the root account and the AWSCloudFormationStackSetAdministrationRole role. This is required to deploy the AI Security templates on the target accounts via the root account.
+
+To use the Terraform template:
+
+- Install the following on your local system:
+  - Terraform CLI to run the Terraform templates.
+  - AWS CLI 2.22 version or later to connect to the AWS organization. For instructions on installing or updating AWS CLI, refer to the [AWS documentation](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
+- Identify the storage services in the primary region of the management or target account to store the Terraform state files. You can use an existing storage service or create a new one. For example:
+  - AWS S3 Bucket
+  - DynamoDB Table
+
+To create an AWS S3 bucket:
+
+1. Sign in to the [AWS Management Console](https://aws.amazon.com/console/) and go to **S3**.
+2. Click **Create bucket**.
+3. Under **Bucket name**, enter a unique name to the S3 bucket.
+4. Click **Create bucket**.
+
+To create a DynamoDB table:
+
+1. Sign in to the [AWS Management Console](https://aws.amazon.com/console/) and go to **DynamoDB**.
+2. Click **Create table**.
+3. On the **Table details** page:
+  - **Table name**: Enter a unique name to the table.
+  - **Partition key**: Enter **LockID**.
+4. Click **Create table**.
+
+This IAM role with admin permissions creates a trust relationship with the CloudFormation service.
+
+To create the AWSCloudFormationStackSetAdministrationRole role:
+
+1. Sign in to the [AWS Management Console](https://aws.amazon.com/console/) and go to **IAM**.
+2. In the left-side navigation, select **Roles**.
+3. Click **Create Role**.
+4. In the **Select trusted entity** page:
+  - **Trusted entity type**: Select the **AWS account** tile.
+  - **An AWS account**: Select **This account (<root account ID>).**
+5. Click **Next**.
+6. In the **Add permissions**page, select the **AdministratorAccess** policy from the table and click **Next**.
+7. In the **Name, review, and create**page, under **Role name**, enter the role name as **AWSCloudFormationStackSetAdministrationRole**.
+8. Click **Create role**.
+9. On the **Permissions** tab, click **Add permissions** and then select **Create inline policy** from the drop-down menu.
+  1. On the **Specify permissions** page, under **Policy editor**, select **JSON**.
+  2. Copy the following JSON text and paste it in the **Policy editor** text box. `{ "Version": "2012-10-17", "Statement": [ { "Action": [ "sts:AssumeRole" ], "Resource": [ "arn:aws:iam::*:role/AWSCloudFormationStackSetExecutionRole" ], "Effect": "Allow" } ] }`
+10. Click **Next**.
+11. On the **Review and create** page, under **Policy name**, enter `AWSCloudFormationStackSetAdministrationPolicy`.
+12. Click **Create policy**.
+
+This IAM role creates a trust relationship with the administrator account and the AWSCloudFormationStackSetAdministrationRole IAM role.
+
+To create the AWSCloudFormationStackSetExecutionRole role:
+
+1. Sign in to the [AWS Management Console](https://aws.amazon.com/console/) and go to **IAM**.
+2. In the left-side navigation, select **Roles**.
+3. Click **Create Role**.
+4. In the **Select trusted entity** page:
+  - **Trusted entity type**: Select the **AWS account** tile.
+  - **An AWS account**: Select **This account (<root account ID>)**.
+5. Click **Next**.
+6. In the **Add permissions**page, select **AdministratorAccess**and **SystemAdministrator** policy from the table and click **Next**.
+7. In the **Name, review, and create**page, under **Role name**, enter the role name as **AWSCloudFormationStackSetExecutionRole**.
+8. Click **Create role**.
+9. On the **Permissions** tab, click **Add permissions** and then select **Create inline policy**to provide additional permissions from the drop-down menu.
+  1. On the **Specify permissions** page, under **Policy editor**, select **JSON**.
+  2. Copy the following JSON text and paste it in the **Policy editor** text box. `{ "Version": "2012-10-17", "Statement": [ { "Effect": "Allow", "Action": [ "cloudformation:*" ], "Resource": "*" } ] }`
+  3. Click **Next**.
+  4. On the **Review and create** page, under **Policy name**, enter `ScannerCFT`.
+  5. Click **Create policy**.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-zscaler-hosted-azure-tenant-or-management-group","lastmod":"2026-11-12T23:37Z","nid":"1546645"} -->
+## Onboarding Zscaler Hosted Azure Tenant or Management Group
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/onboarding-zscaler-hosted-azure-tenant-or-management-group
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Onboarding Zscaler Hosted Azure Tenant or Management Group
+- Last modified: 2026-11-12T23:37Z
+- Summary: Information on how to onboard an Azure tenant and management group.
+
+You can onboard an Azure tenant or management group and their associated subscriptions. AI Security monitors and scans the data stores (e.g., virtual machines, storage accounts) in the onboarded subscriptions to identify sensitive data, misconfigurations, and vulnerabilities.
+
+## Prerequisites
+
+Before onboarding an Azure tenant or management group, ensure you have completed the following:
+
+- Create the following in the Microsoft Entra ID:
+  1. Azure application or service principal: To provide AI Security access to the resources within the target subscriptions. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals?tabs=browser). See instructions.
+  2. Client secret: If you want to create an integration using client secret which is a confidential string that is used as a password for the application created. See instructions.
+  3. API permissions: Add API permissions and grant admin consent to the application to access resources within the subscription. See instructions.
+- Ensure you have the following roles to deploy the templates and grant API permissions.
+- Install the latest versions of Terraform and Azure CLIs to run the templates. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli).
+- Identify the storage containers where Terraform state files must be stored. The state files are required to manage resources created by the AI Security Terraform templates and to [upgrade to new templates](https://help.zscaler.com/dspm/viewing-roles-and-templates). You can also create the following new storage containers to store the state files:
+  - Resource Group
+  - Storage Account
+  - Storage Account Container
+
+## Onboarding an Azure Tenant or Management Group
+
+To onboard an Azure tenant or management group:
+
+- 1. Select a Deployment Mode.
+- 2. Select an Onboarding Scope.
+- 3. Select a Configuration Creation Mode.
+- 4. Complete Tenant Discovery.
+- 5. Define Scope Selection.
+- 6. Configure Business Unit Mapping.
+- 7. Select Services.
+- 8. Provide Configuration Details.
+- 9. Review & Deploy.
+
+1. Sign in to the Azure portal and go to **Microsoft Entra ID**.
+2. In the left-side navigation, go to **Manage**> **App registrations**. The **App registrations** page appears.
+3. On the **App registrations** page, click **+ New registration**. The **Register an application** page appears.
+4. On the **Register an application** page, provide the following details and click **Register**.
+  - **Name**: Enter a unique name for the application.
+  - **Supported account types**: Select the subscription.
+
+The application is created in the Entra ID. Copy the **Application (client) ID** and save them on your system as this is required while onboarding.
+
+See image.
+
+1. Sign in to the Azure portal and go to **Microsoft Entra ID**.
+2. In the left-side navigation, go to **Manage**> **App registrations**. The **App registrations** page appears.
+3. On the **App registrations** page, search for and select the applicationyou created.
+4. In the left-side navigation, go to **Manage**> **Certificates & Secrets**.
+5. On the **Client secrets** tab, click **+ New client secret**. See image. The **Add a client secret** drawer appears.
+6. In the **Add a client secret** drawer:
+  - **Description**: Enter a description for the client secret.
+  - **Expires**: Select the expiration date from the drop-down menu.
+7. Click **Add**.
+8. In the **Client secrets** table, under **Value**, click the **Copy**icon to copy the string to the clipboard. See image.
+
+1. Sign in to the Azure portal and go to **Microsoft Entra ID**.
+2. In the left-side navigation, go to **Manage**> **App registrations**. The **App registrations** page appears.
+3. On the **App registrations** page, search for and select the applicationyou created.
+4. In the left-side navigation, go to **Manage**> **API permissions**.
+5. Click **+ Add a permissions**. The **Request API permissions** drawer appears.
+6. On the **Request API permissions** drawer, select **Microsoft Graph** and add the following permissions: See image. Entitlements are affected if the optional API permissions are not configured.
+  | API or Permissions Name | State | Type | Description |
+  | --- | --- | --- | --- |
+  | Application.Read.All | Mandatory | Application | Read all applications |
+  | User.Read | Mandatory | Delegated | Sign in and read user profile |
+  | AuditLog.Read.All | Optional | Application | Read all audit log data |
+  | Directory.Read.All | Optional | Application | Read directory data |
+  | Organization.Read.All | Optional | Application | Read organization information |
+  | Reports.Read.All | Optional | Application | Read all usage reports |
+  | RoleManagement.Read.Directory | Optional | Application | Read all directory RBAC settings |
+  | RoleManagementPolicy.Read.Directory | Optional | Application | Read all policies for privileged role assignments of your company's directory |
+  | UserAuthenticationMethod.Read.All | Optional | Application | Read all users' authentication methods |
+7. On the **API permissions** page, click **Grant admin consent for <application name>**.
+8. In the **Grand admin consent confirmation** window, click **Yes**.
+
+Resource groups are logical containers that comprises a group of Azure resources. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal).
+
+To create a resource group:
+
+1. Sign in to the [Azure portal](https://portal.azure.com/) and go to **Resource groups**.
+2. Click **+Create**. See image. The **Create a resource group** drawer appears
+3. In the **Create a resource group** drawer, on the **Basics** tab:
+  1. **Subscription**: Select the orchestrator subscription from the drop-down menu.
+  2. **Resource group**: Enter a unique name for the resource group.
+  3. **Region**: Select a region where the resource group must be created.
+4. Click **Review + create**. See image.
+
+Storage accounts store data objects such as files, queues, tables, and Terraform state files. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview).
+
+To create a storage account:
+
+1. Sign in to the [Azure portal](https://portal.azure.com/) and go to **Storage account**.
+2. Click **+Create**. See image. The **Create a storage account** drawer appears.
+3. In the **Create a storage account** window, on the **Basics** tab:
+  1. **Subscription**: Select your Azure subscription.
+  2. **Resource group**: Select the resource group that you created.
+  3. **Storage account name**: Enter a unique name for the storage account.
+  4. **Region**: Select location where the storage account must be created.
+4. Click **Review + create**. See image.
+
+A storage account container is a set of blobs similar to a directory in a file system. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction).
+
+To create a storage account container:
+
+1. Sign in to the [Azure portal](https://portal.azure.com/) and go to **Storage account**.
+2. Locate the storage account you created and click the storage account.
+3. In the left-side navigation, under **Data storage**, select **Containers**. See image.
+4. Click **+Container**. See image.
+5. In the **New container** drawer: See image.
+  1. **Name**: Enter a unique name for the container.
+  2. **Anonymous access level**: Select the access level for the container.
+6. Click **Create**.
+
+| Environment | Terraform Version | Azure CLI Version | PowerShell or Bash Version |
+| --- | --- | --- | --- |
+| Mac | v1.10.3 | 2.65.0 | version 3.2.57(1)-release (arm64-apple-darwin23) |
+| Cloud Shell - Bash | v1.9.5 | 2.65.0 | version 5.1.8(1)-release (x86_64-pc-linux-gnu) |
+| Cloud Shell - PowerShell | v1.9.5 | 2.65.0 | 7.4.5 |
+| Windows - Command line | v1.7.5 | 2.67.0 | NA |
+| Windows - PowerShell | v1.9.8 | 2.67.0 | 7.4.6 |
+
+| Scope | Role |
+| --- | --- |
+| Root Tenant Management Group Target Subscription | User Access Administrator (Based on your onboarding scope) |
+| Storage account | Storage Account Contributor (For Terraform State File) |
+| Microsoft Entra ID | Privileged Role Administrator (For granting the API permission) |
+
+To onboard an Azure tenant or management group, you must first select the deployment mode.
+
+1. In the Zscaler Admin Console, go to **Administration**> **Account Onboarding**.
+2. Click **Add New**.
+3. In the **Select Cloud Provider** window, for **Select Cloud Type**, click the**Azure** tile. See image.
+4. Click **Next**.
+5. In the **Select Deployment Mode** window, choose Zscaler Hosted. See image.
+6. Click **Next**.
+
+In the **Select Onboarding Scope** section, select one of the following and click **Next**.
+
+- **Tenant:** To onboard the entire Azure AD tenant. A role assignment is created at the tenant root management group, enabling discovery of every subscription in the tenant.
+- **Management Group:** To onboard subscriptions under a specific management group and its descendants. This is the recommended approach when Zscaler coverage is needed for only part of the tenant.
+- **Subscription:**To onboard a single Azure subscription without requiring tenant enumeration. See image.
+
+In the **Configuration Creation Mode** section, select one of the following and click **Next**.
+
+- **Automated Role Creation:** To allow Zscaler to generate Terraform modules for the custom role and role assignment using the `azurerm` provider. See image.
+- **Manual Role Creation:** To create a custom role and assign roles using the existing workflow.
+
+In the **Tenant Discovery** section, provide the following Azure AD tenant details so Zscaler can enumerate management groups and subscriptions in scope and click **Next**.
+
+1. **Azure Tenant Details:**
+  - **Integration Alias:** Enter a user-friendly name for the subscription.
+  - **Tenant ID:** Enter the Microsoft Entra tenant ID. You can find the tenant ID in the Azure portal in multiple ways. For example:
+    1. Sign in to the **Azure portal**.
+    2. On the top right, select your account and then click **Switch directory**.
+    3. On the **Portal Settings | Directories + subscriptions** page, under **All Directories**, copy the **Directory ID** of the corresponding tenant that you want to onboard.
+  - **Zscaler App (Client) ID:** Enter the application or client ID.
+  - **Management Group ID:** Enter the Management Group ID. This field appears if you have selected **Management Group** as an option in the **Select Onboarding Scope** section. You can find the management group ID under **Resource Manager > Organization > Management groups**in Azure Portal. See image.
+  - **Notification Emails (Optional):** Enter the email addresses of the recipients who must be notified of any configuration or permissions issues encountered with the onboarded tenant. You can add up to 30 email addresses to receive notifications about the issues. You can also add email addresses after completing the onboarding process.
+2. **App Registration Credentials:** This is required for Zscaler to authenticate your Azure AD app registration before the tenant enumeration begins. Select from one of the following
+  - Client Secret
+  - Certificate
+3. **Grant Reader Role to Zscaler:** Copy the PowerShell one-liner and run it in the **Azure Portal** to assign the built-in **Reader** role to the Zscaler service principal at the tenant root scope. See image. Discovery in the next step fails if this step is not completed. Ensure the Az PowerShell module is installed, and you are signed in with Connect-AzAccount as a User Access Administrator or Owner on the target scope. The Zscaler app must also have admin consent granted in your Azure AD.
+4. **Discover Tenant Hierarchy:** Click **Discover** to enumerate the management groups and subscriptions that Zscaler has read access to. If discovery fails, click **Re-Discover.**
+
+In the **Scope selection** section, select the management groups and subscriptions to include in the scan. Enable autodetection on any management group where all current subscriptions are selected to automatically onboard future subscriptions.
+
+See image.
+
+Custom role definitions are created at the tenant root level and propagate to the selected subscriptions. You can add or remove subscriptions from the integration's Accounts tab with re-onboarding required.
+
+To use client secret as authentication for app registration, do the following:
+
+1. **Client Secret:** Enter the client secret generated as a pre-requisite in the Azure portal.
+2. **Save Integration:** To register the integration in the Zscaler backend. Subsequent onboarding steps reference the returned integration ID. See image.
+
+Zscaler Generate the client certificate to use a certificate-based authentication for app registration. To generate a client certificate, do the following:
+
+1. **Save Integration:** To register the integration in the Zscaler backend. Subsequent onboarding steps reference the returned integration ID.
+2. **Download and Validate the Certificate:** Download the client certificate generated by Zscaler for this integration. Upload it to your **Azure AD app registration** under **Certificates & secrets > Certificates**.
+
+See image.
+
+In the **Business Unit Mapping** section, you can do the following and click **Next**.
+
+1. Select a subscription to map a subscription to a business unit for filtering and reporting inside Zscaler.
+2. Click **+ New Business Unit** to add a new business unit.
+3. All subscriptions are assigned to a business unit. If no mapping is specified, then the **Default** option is applied. See image.
+
+In the **Service Selection** section, select the scanning services you want to enable for this integration. Each service you enable adds a specific, scoped set of Azure permissions to the Scanning custom role, ensuring that only the permissions required for the selected services are granted.
+
+See image.
+
+In the **Configuration**section, provide the following details and click **Next**.
+
+1. **Integration and Identity**:
+  - **Integration Alias:** User name set at the time of tenant discovery is autopopulated.
+  - **Application (Client ID):**The application or client ID set at the time of tenant discovery is autopopulated.
+2. **Custom Roles**
+  - **If you choose automated role creation:** The following role names are used for the Azure custom role by the Terraform modules: See image.
+    - Asset Discovery Role Name
+    - Scanning Role Name
+  - **If you choose manual role creation:**Assign a custom role definition with the required Azure permissions to the Zscaler service principal at your target scope. Use the Application (Client) ID name as the `principalld`. Ensure your custom role is defined at the Management Group or Tenant scope depending on your onboarding scope. The role assignment is performed at the Subscription scope. See image.
+3. **Evidence Storage (Optional):** AI Security discovers files and tables containing sensitive data and generates snippets of evidence data to investigate and validate the findings. You can choose an existing storage account container or add a new one to store these evidence snippets. See image.
+  - **Evidence Role Name:**The name of the evidence role.
+  - **Storage Account Resource ID:**The resource ID of the storage account.
+  - **Container Name:** The name of the container.
+  - **In case of manual role creation:**Assign a custom role definition with the required Azure permissions to the Zscaler service principal at your target scope so it can write evidence collected during scans. Use the **Application (Client) ID** above as the principalId. Ensure your custom role is defined at the Storage account Subscription scope and the role assignment is performed at the evidence Storage accoun
+4. **Tags (Optional):** Configure custom tags to identify the resources created by AI Security.
+  - **Click Add Tag**, and enter key-value pairs to add more tags.
+
+In the **Review & Deploy**section, do the following:
+
+- If you have selected **Automated Role Creation**option**:**Download and deploy the Terraform modules in your Azure environment and then validate that Zscaler can access the scoped APIs before completing onboarding. See image. After deploying the Terraform module against the target scope, click **Save & Complete Onboarding**.
+- If you have selected the **Manual Role Creation** option: Zscaler authenticates using the Application (Client) ID and validates that each custom role assignment grants the required permissions. See image. After creating the custom roles and assigning them at the target scope, click **Save & Complete Onboarding**.
+
+[Image: Resource groups page showing a list of resource groups and an annotation around the Create option]
+
+[Image: Create a resource group page showing the Basics tab with annotation around Review + create button]
+
+[Image: Storage accounts page showing a list of storage accounts and an annotation around the Create option]
+
+[Image: Create a storage account page showing the Basics tab with annotation around Review + create button]
+
+[Image: A storage account page with the left-side navigation that shows an annotation around the Containers page]
+
+[Image: A storage account page with the annotation around the Container option]
+
+[Image: New container drawer with fields filled out]
+
+[Image: The app registrations page with annotation around Application ID]
+
+[Image: The Certificate and Secrets page with annotations around New client secret]
+
+[Image: The Client secrets page with annotation around value]
+
+[Image: Select the Cloud Type]
+
+[Image: Select Zscaler Hosted in the Deployment Mode window]
+
+[Image: Select the Onboarding Scope as Tenant.]
+
+[Image: Select Automated Role Creation to allow Zscaler to generate the Terraform modules.]
+
+[Image: Add Azure Tenant Details in the Tenant Discovery section.]
+
+[Image: Select Certificate if you want to perform tenant discovery using client certificate.]
+
+[Image: The Request API permissions drawer with the list of Application permissions]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/onboarding-zscaler-hosted-single-azure-subscription","lastmod":"2026-10-14T06:37Z","nid":"1546717"} -->
+## Onboarding Zscaler Hosted Single Azure Subscription
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/onboarding-zscaler-hosted-single-azure-subscription
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Onboarding Zscaler Hosted Single Azure Subscription
+- Last modified: 2026-10-14T06:37Z
+- Summary: Information on how to onboard a Zscaler Hosted single Azure subscription.
+
+You can onboard a single Azure subscription.
+
+## Prerequisites
+
+Before onboarding a single Azure subscription, ensure you have completed the following:
+
+- Create the following in the Microsoft Entra ID:
+  1. Azure application or service principal: To provide AI Security access to the resources within the target subscriptions. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals?tabs=browser). See instructions.
+  2. Client secret: If you want to create an integration using client secret which is a confidential string that is used as a password for the application created. See instructions.
+  3. API permissions: Add API permissions and grant admin consent to the application to access resources within the subscription. See instructions.
+- Ensure you have the following roles to deploy the templates and grant API permissions.
+- Install the latest versions of Terraform and Azure CLIs to run the templates. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli).
+- Identify the storage containers where Terraform state files must be stored. The state files are required to manage resources created by the AI Security Terraform templates and to [upgrade to new templates](https://help.zscaler.com/dspm/viewing-roles-and-templates). You can also create the following new storage containers to store the state files:
+  - Resource Group
+  - Storage Account
+  - Storage Account Container
+
+## Onboarding a Zscaler Hosted Single Azure Subscription
+
+To onboard a single Azure subscription:
+
+- 1. Select a Deployment Mode.
+- 2. Select an Onboarding Scope.
+- 3. Select a Configuration Creation Mode.
+- 4. Select Services.
+- 5. Provide Configuration Details.
+- 6. Configure Business Unit Mapping.
+- 7. Review & Deploy.
+
+1. Sign in to the Azure portal and go to **Microsoft Entra ID**.
+2. In the left-side navigation, go to **Manage**> **App registrations**. The **App registrations** page appears.
+3. On the **App registrations** page, click **+ New registration**. The **Register an application** page appears.
+4. On the **Register an application** page, provide the following details and click **Register**.
+  - **Name**: Enter a unique name for the application.
+  - **Supported account types**: Select the subscription.
+
+The application is created in the Entra ID. Copy the **Application (client) ID** and save them on your system as this is required while onboarding.
+
+See image.
+
+1. Sign in to the Azure portal and go to **Microsoft Entra ID**.
+2. In the left-side navigation, go to **Manage**> **App registrations**. The **App registrations** page appears.
+3. On the **App registrations** page, search for and select the applicationyou created.
+4. In the left-side navigation, go to **Manage**> **Certificates & Secrets**.
+5. On the **Client secrets** tab, click **+ New client secret**. See image. The **Add a client secret** drawer appears.
+6. In the **Add a client secret** drawer:
+  - **Description**: Enter a description for the client secret.
+  - **Expires**: Select the expiration date from the drop-down menu.
+7. Click **Add**.
+8. In the **Client secrets** table, under **Value**, click the **Copy**icon to copy the string to the clipboard. See image.
+
+1. Sign in to the Azure portal and go to **Microsoft Entra ID**.
+2. In the left-side navigation, go to **Manage**> **App registrations**. The **App registrations** page appears.
+3. On the **App registrations** page, search for and select the applicationyou created.
+4. In the left-side navigation, go to **Manage**> **API permissions**.
+5. Click **+ Add a permissions**. The **Request API permissions** drawer appears.
+6. On the **Request API permissions** drawer, select **Microsoft Graph** and add the following permissions: See image. Entitlements are affected if the optional API permissions are not configured.
+  | API or Permissions Name | State | Type | Description |
+  | --- | --- | --- | --- |
+  | Application.Read.All | Mandatory | Application | Read all applications |
+  | User.Read | Mandatory | Delegated | Sign in and read user profile |
+  | AuditLog.Read.All | Optional | Application | Read all audit log data |
+  | Directory.Read.All | Optional | Application | Read directory data |
+  | Organization.Read.All | Optional | Application | Read organization information |
+  | Reports.Read.All | Optional | Application | Read all usage reports |
+  | RoleManagement.Read.Directory | Optional | Application | Read all directory RBAC settings |
+  | RoleManagementPolicy.Read.Directory | Optional | Application | Read all policies for privileged role assignments of your company's directory |
+  | UserAuthenticationMethod.Read.All | Optional | Application | Read all users' authentication methods |
+7. On the **API permissions** page, click **Grant admin consent for <application name>**. You must have the Privileged Role Administrator role in the Microsoft Entra ID to grant API permissions.
+8. In the **Grand admin consent confirmation** window, click **Yes**.
+
+Resource groups are logical containers that comprises a group of Azure resources. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal).
+
+To create a resource group:
+
+1. Sign in to the [Azure portal](https://portal.azure.com/) and go to **Resource groups**.
+2. Click **+Create**. See image. The **Create a resource group** drawer appears
+3. In the **Create a resource group** drawer, on the **Basics** tab:
+  1. **Subscription**: Select the orchestrator subscription from the drop-down menu.
+  2. **Resource group**: Enter a unique name for the resource group.
+  3. **Region**: Select a region where the resource group must be created.
+4. Click **Review + create**. See image.
+
+Storage accounts store data objects such as files, queues, tables, and Terraform state files. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview).
+
+To create a storage account:
+
+1. Sign in to the [Azure portal](https://portal.azure.com/) and go to **Storage account**.
+2. Click **+Create**. See image. The **Create a storage account** drawer appears.
+3. In the **Create a storage account** window, on the **Basics** tab:
+  1. **Subscription**: Select your Azure subscription.
+  2. **Resource group**: Select the resource group that you created.
+  3. **Storage account name**: Enter a unique name for the storage account.
+  4. **Region**: Select location where the storage account must be created.
+4. Click **Review + create**. See image.
+
+A storage account container is a set of blobs similar to a directory in a file system. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction).
+
+To create a storage account container:
+
+1. Sign in to the [Azure portal](https://portal.azure.com/) and go to **Storage account**.
+2. Locate the storage account you created and click the storage account.
+3. In the left-side navigation, under **Data storage**, select **Containers**. See image.
+4. Click **+Container**. See image.
+5. In the **New container** drawer: See image.
+  1. **Name**: Enter a unique name for the container.
+  2. **Anonymous access level**: Select the access level for the container.
+6. Click **Create**.
+
+| Environment | Terraform Version | Azure CLI Version | PowerShell or Bash Version |
+| --- | --- | --- | --- |
+| Mac | v1.10.3 | 2.65.0 | version 3.2.57(1)-release (arm64-apple-darwin23) |
+| Cloud Shell - Bash | v1.9.5 | 2.65.0 | version 5.1.8(1)-release (x86_64-pc-linux-gnu) |
+| Cloud Shell - PowerShell | v1.9.5 | 2.65.0 | 7.4.5 |
+| Windows - Command line | v1.7.5 | 2.67.0 | NA |
+| Windows - PowerShell | v1.9.8 | 2.67.0 | 7.4.6 |
+
+| Scope | Role |
+| --- | --- |
+| Root Tenant Management Group Target Subscription | User Access Administrator (Based on your onboarding scope) |
+| Storage account | Storage Account Contributor (For Terraform State File) |
+| Microsoft Entra ID | Privileged Role Administrator (For granting the API permission) |
+
+To onboard an Azure single subscription, you must first select the deployment mode.
+
+1. In the Zscaler Admin Console, go to **Administration**> **Account Onboarding**.
+2. Click **Add New**.
+3. In the **Select Cloud Provider** window, for **Select Cloud Type**, click the**Azure** tile. See image.
+4. Click **Next**.
+5. In the **Select Deployment Mode** section, choose **Zscaler Hosted**. See image.
+6. Click **Next**.
+
+In the **Select Onboarding Scope** section, select **Subscription**to onboard a single Azure subscription without requiring tenant enumeration and click **Next**.
+
+See image.
+
+In the **Configuration Creation Mode** section, select one of the following and click **Next**.
+
+- **Automated Role Creation:** To allow Zscaler to generate Terraform modules for the custom role and role assignment using the `azurerm` provider.
+- **Manual Role Creation:** To create a custom role and assign roles using the existing workflow. See image.
+
+In the **Business Unit Mapping** section, you can do the following and click **Next**.
+
+1. Select a subscription to map a subscription to a business unit for filtering and reporting inside Zscaler.
+2. Click **+ New Business Unit** to add a new business unit.
+3. All subscriptions are assigned to a business unit. If no mapping is specified, then the **Default** option is applied. See image.
+
+In the **Service Selection** section, select the scanning services you want to enable for this integration. Each service you enable adds a specific, scoped set of Azure permissions to the Scanning custom role, ensuring that only the permissions required for the selected services are granted.
+
+See image.
+
+In the **Configuration**section, provide the following details and click **Next**.
+
+1. **Azure Tenant Details:**
+  1. **Integration Alias:** Enter a user-friendly name for the subscription.
+  2. **Tenant ID:** Enter the Microsoft Entra tenant ID. You can find the tenant ID in the Azure portal in multiple ways. For example:
+    1. Sign in to the **Azure portal**.
+    2. On the top right, select your account and then click **Switch directory**.
+    3. On the **Portal Settings | Directories + subscriptions** page, under **All Directories**, copy the **Directory ID** of the corresponding tenant that you want to onboard.
+  3. **Zscaler App (Client) ID:** Enter the application or client ID.
+  4. **Subscription ID:** Enter the Subscription ID. You can find the **Subscription ID** under **Subscriptions**in the **Azure Portal**. See image.
+  5. **Subscription Name (Optional):** Enter a subscription name.
+  6. **Notification Emails (Optional):** Enter the email addresses of the recipients who must be notified of any configuration or permissions issues encountered with the onboarded tenant. You can add up to 30 email addresses to receive notifications about the issues. You can also add email addresses after completing the onboarding process.
+2. **App Registration Credentials:** This is required for Zscaler to authenticate your Azure AD app registration before the tenant enumeration begins. Select from one of the following
+  - Client Secret
+  - Certificate
+3. **Custom Roles**
+  - **If you choose automated role creation:**The following role names are used for the Azure custom role by the Terraform modules:
+    - Asset Discovery Role Name
+    - Scanning Role Name See image.
+  - **If you choose manual role creation:**Assign a custom role definition with the required Azure permissions to the Zscalerservice principal at your target scope. Use the Application (Client) ID name as the `principalld`. Ensure your custom role is defined at the subscription scope depending on your onboarding scope. The role assignment is performed at the Subscription scope. See image.
+4. **Evidence Storage (Optional):** AI Security discovers files and tables containing sensitive data and generates snippets of evidence data to investigate and validate the findings. You can choose an existing storage account container or add a new one to store these evidence snippets. See image.
+  - **Evidence Role Name:**The name of the evidence role.
+  - **Storage Account Resource ID:**The resource ID of the storage account.
+  - **Container Name:** The name of the container.
+  - **In case of manual role creation:**Assign a custom role definition with the required Azure permissions to the Zscaler service principal at your target scope so it can write evidence collected during scans. Use the **Application (Client) ID** above as the principalId. Ensure your custom role is defined in the Storage account Subscription scope and the role assignment is performed at the evidence Storage account.
+5. **Tags (Optional):** Configure custom tags to identify the resources created by AI Security.
+  - **Click Add Tag**, and enter key-value pairs to add more tags.
+
+In the **Review & Deploy**section, do the following:
+
+- If you have selected **Automated Role Creation**option**:**Download and deploy the Terraform modules in your Azure environment and then validate that Zscaler can access the scoped APIs before completing onboarding. See image. After deploying the Terraform module against the target scope, click **Save & Complete Onboarding**.
+- If you have selected the **Manual Role Creation** option: Zscaler authenticates using the **Application (Client) ID** and validates that each custom role assignment grants the required permissions. See image. After creating the custom roles and assigning them at the target scope, click **Save & Complete Onboarding**.
+
+To use client secret as authentication for app registration, do the following:
+
+1. **Client Secret:** Enter the client secret generated as a pre-requisite in the Azure portal.
+2. **Save Integration:** To register the integration in the Zscaler backend. Subsequent onboarding steps reference the returned integration ID. See image.
+
+Zscaler generates the client certificate to use a certificate-based authentication for app registration. To generate a client certificate, do the following:
+
+1. **Save Integration:** To register the integration in the Zscaler backend. Subsequent onboarding steps reference the returned integration ID.
+2. **Download and Validate the Certificate:** Download the client certificate generated by Zscaler for this integration. Upload it to your **Azure AD app registration** under **Certificates & secrets > Certificates**.
+
+See image.
+
+[Image: Resource groups page showing a list of resource groups and an annotation around the Create option]
+
+[Image: Create a resource group page showing the Basics tab with annotation around Review + create button]
+
+[Image: Storage accounts page showing a list of storage accounts and an annotation around the Create option]
+
+[Image: Create a storage account page showing the Basics tab with annotation around Review + create button]
+
+[Image: A storage account page with the left-side navigation that shows an annotation around the Containers page]
+
+[Image: A storage account page with the annotation around the Container option]
+
+[Image: New container drawer with fields filled out]
+
+[Image: The app registrations page with annotation around Application ID]
+
+[Image: The Certificate and Secrets page with annotations around New client secret]
+
+[Image: The Client secrets page with annotation around value]
+
+[Image: Select the Cloud Type]
+
+[Image: Select Zscaler Hosted in the Deployment Mode window]
+
+[Image: Select the Onboarding Scope as Tenant.]
+
+[Image: Select Automated Role Creation to allow Zscaler to generate the Terraform modules.]
+
+[Image: Add Azure Tenant Details in the Tenant Discovery section.]
+
+[Image: Select Certificate if you want to perform tenant discovery using client certificate.]
+
+[Image: The Request API permissions drawer with the list of Application permissions]
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/release-upgrade-summary-2026","lastmod":"2026-11-04T09:55Z","nid":"1539122"} -->
 ## Release Upgrade Summary (2026)
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/release-upgrade-summary-2026
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-09-22T21:15Z
+- Last modified: 2026-11-04T09:55Z
 - Summary: AI Asset Management Release Upgrade Summary for service updates deployed in 2026.
 
 This article provides a summary of all new features and enhancements for AI Asset Management.
@@ -10664,6 +12598,86 @@ You might encounter any of the following error messages while onboarding:
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/reviewing-deploying-tree-discovery-templates-aws","lastmod":"2026-11-23T07:20Z","nid":"1546999"} -->
+## Reviewing & Deploying the AWS Tree Discovery Templates in AWS
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/reviewing-deploying-tree-discovery-templates-aws
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Zscaler Hosted Cloud Accounts Onboarding > AWS Organization > Reviewing & Deploying the AWS Tree Discovery Templates in AWS
+- Last modified: 2026-11-23T07:20Z
+- Summary: Information about deploying the Tree Discovery templates in AWS and validating them in Zscaler.
+
+After [Completing Configuration in Zscaler](https://help.zscaler.com/ai-asset-mgmt/completing-configuration-zscaler), you must do the following to successfully integrate your accounts:
+
+- 1. Review & Deploy the Tree Discovery templates in AWS
+- 2. Validate the integration in Zscaler
+
+The deployment mode varies based on the type of role creation chosen during Configuration Creation Mode:
+
+- Automated Role Creation
+- Manual Role Creation
+
+In the **Review & Deploy** page, select one of the following:
+
+- Download Template
+- Quick Deploy See image. Click **Save & Complete Onboarding** to complete the onboarding.
+
+To download all displayed templates to your local machine. The templates displayed vary based on the selected options.
+
+- Deploy the CloudFormation template in AWS.
+- Deploy the Terraform template in AWS.
+
+You are redirected to the **AWS Portal**. Ensure you have logged into the correct **Management Account**.
+
+1. Copy the **External ID** that is generated in the AI Security console.
+2. Paste the copied text into the **External ID** field in the **AWS Portal**, under **CloudFormation** > **Stacks** > **Quick create stack**. See image.
+3. Click **Save**.
+
+The **Validate Manual Configuration** page displays the Tree Discovery Role and Asset Discovery Role details.
+
+See image.
+
+After you have reviewed and validated the details, click **Save & Complete Onboarding**. If validation fails, you can update the role names, External ID, or trust policy and re-validate
+
+1. Sign in to the [AWS Management Console](https://aws.amazon.com/console/) and go to **CloudFormation**.
+2. In the left-side navigation, select **Stacks**.
+3. Click **Create stack**.
+4. On the **Create stack** page:
+  1. **Prepare template**: Select **Template is ready**.
+  2. **Specify template**: Select **Upload a template file**to upload the template you downloaded from the AI Security Admin Portal
+  3. **Upload a template file**: Click **Choose file**, browse and select template, then click **Open**.
+5. Click **Next**.
+6. On the **Specify stack details**page, under **Stack name**, enter a unique stack name.
+7. Click **Next**.
+8. On the **Configure stack options** page, click **Next**.
+9. On the **Review and create** page, under **Capabilities**, select the **I acknowledge** checkbox to acknowledge AWS CloudFormation's creation of IAM resources with custom names.
+10. Click **Submit**.
+
+1. Update the `backend.tf` file with the name of the storage services where you want to store the Terraform state files. For example:
+  1. **bucket**: Enter the name of the S3 bucket.
+  2. **region**: Enter the region.
+  3. **dynamodb_table**: Enter the name of the dynamoDB table.
+2. Open the **Command Prompt** or any other CLI app in your local system.
+3. Switch to the directory that contains the Terraform template.
+4. Copy and paste the access keys of the target account and press `Enter`.
+5. Run the following commands:
+  1. To initialize the Terraform working directory: `terraform init`
+  2. To verify the changes in the Terraform configuration: `terraform plan`
+  3. To run the Terraform script: `terraform apply`For **Do you want to perform these actions?**, enter `yes`and press `Enter`.
+
+After deploying all CloudFormation templates, validate the integration in the Zscaler console.
+
+1. Log back into the AI Security Admin Portal.
+2. Go to **Administration > Account Onboarding**.
+3. Locate the AWS Organization integration in the list. If the Health shows Healthy (green), the integration is validated and no further action is required.
+4. If the status has not yet been updated, click on the integration to open the **Overview**page.
+5. Click **Manage**(top-right) and select **On-Demand Validation**. To validate individual accounts within the organization, navigate to the **Accounts** tab and run **On-Demand Validation** for each account.
+
+[Image: Enter the External ID in the AWS Portal.]
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/running-demand-scan","lastmod":"2026-06-05T21:06Z","nid":"1540313"} -->
 ## Running an On-Demand Scan
 
@@ -10690,13 +12704,105 @@ To run an On-Demand scan, complete the following steps in the AI Security Admin 
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/selecting-orchestrator-and-monitoring-scope","lastmod":"2026-06-18T21:06Z","nid":"1540184"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/selecting-aws-orchestrator-and-monitoring-scope","lastmod":"2026-11-20T05:05Z","nid":"1539925"} -->
+## Selecting the AWS Orchestrator and Monitoring Scope
+
+- Source: https://help.zscaler.com/ai-asset-mgmt/selecting-aws-orchestrator-and-monitoring-scope
+- Product: AI Asset Management
+- Path: AI Asset Management Help > Account Onboarding > Cloud Accounts Onboarding > AWS Cloud Accounts > AWS Organization > Selecting the AWS Orchestrator and Monitoring Scope
+- Last modified: 2026-11-20T05:05Z
+- Summary: Information about how to select the network configuration, AWS orchestrator account, and AWS target accounts that must be monitored.
+
+After deploying the [tree discovery](https://help.zscaler.com/ai-asset-mgmt/deploying-aws-tree-discovery-template) template for the [onboarding process](https://help.zscaler.com/ai-asset-mgmt/onboarding-aws-organization), select the network configuration, orchestrator, and monitoring scope in the AI Security Admin Portal.
+
+Before you select the AWS orchestrator and monitoring scopes, ensure you have configured the AWS network. To learn more, see [Configuring AWS Network](https://help.zscaler.com/ai-asset-mgmt/configuring-aws-network).
+
+Under the **Orchestrator & Monitoring Scope** section:
+
+- 1. Select the network configuration.
+- 2. Configure the orchestrator.
+- 3. Set a monitoring scope.
+
+To modify the configured accounts, click **Reset.**
+
+When you have configured the network and scopes successfully, you are directed to the Additional Configuration section.
+
+In the **Additional Configuration**section, you can configure custom tags, evidence storage, and data events. Click **Skip This Step** to configure the additional details after completing the onboarding process and go to the [Grant Permissions section](https://help.zscaler.com/ai-asset-mgmt/deploying-orchestrator-and-monitoring-scope-templates).
+
+- Custom Tags
+- Evidence Storage
+
+After the configuration is completed, you are directed to the [Grant Permissions](https://help.zscaler.com/ai-asset-mgmt/deploying-orchestrator-and-monitoring-scope-templates) section to deploy the orchestrator and monitoring scope templates.
+
+You can choose the custom network configurations:
+
+- **Custom**: Use your organization's resources to deploy the orchestrator and monitoring scope.
+
+By default, the custom configuration is selected. Changing the network configuration resets the existing configurations.
+
+To configure the orchestrator, click **Configure Orchestrator**.
+
+The orchestrator configuration depends on the network configuration you chose earlier.
+
+- If you selected the Zscaler network configuration
+- If you selected the custom network configuration
+
+1. On the **Configure an Orchestrator Account** page, select an account and the primary region where you want to deploy the orchestrator template and click **Next**. You need to specify this primary region while creating the StackSets.
+2. On the **Select which services to monitor** page, select the services that AI Security must monitor. By default, all the services are selected. AI Security permissions are restricted to monitor and scan the data only in the selected services. The Unmanaged Database service is disabled for Zscaler network configuration.; AI Security automatically excludes Amazon S3 buckets used for storing logs.
+3. On the **Configure Regions** **for monitoring and scanner's configuration**page, select the regions that AI Security must monitor. AI Security creates and deploys resources required for scanning only in the selected regions. You need to specify these regions while deploying the orchestrator template.
+4. Click **Done**.
+
+1. On the **Configure an Orchestrator Account** page, select an account and the primary region where you want to deploy the orchestrator template, and then provide the following details for that selected region: You need to specify this primary region while creating StackSets.
+  1. **Subnet ARN**: Enter the private subnet ARN for the orchestrator instance.
+  2. **Security Group ID**: Enter the secruity group ID for the orchestrator instance.
+2. Click **Next**.
+3. On the **Select which services to monitor** page, select the services that AI Security must monitor. By default, all the services are selected. AI Security permissions are restricted to monitor and scan the data only in the selected services. AI Security automatically excludes Amazon S3 buckets used for storing logs.
+4. On the **Configure regions for monitoring and scanner configuration** page, select the regions that AI Security must monitor, and enter the following for each selected region: You need to specify these regions while deploying the orchestrator template.
+  1. **Subnet ARN**: Enter the subnet where the scanner instances must be launched.
+  2. **Security Group ID**: Enter the ID of the security group that controls network traffic to and from the scanner instances.
+  3. **DB Subnet Group ARN**: Enter the ARN of the database subnet group. This is required for AI Security to scan the RDS databases.
+5. Click **Done**.
+
+1. Click **Set Monitoring Scope**.
+2. On the **Configure Monitoring Scope** page, select the target accounts that AI Security must monitor, then click **Next**. If you want all the accounts in an organizational unit (OU) to be scanned, select the OU. An OU is a logical group of accounts that perform similar or related functions. To learn more about OUs, refer to the [AWS documentation](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_ous.html). Select **Autodetection** at the OU level if you want AI Security to automatically include and scan new accounts that are added to the OU in the future. This eliminates the need to manually onboard the new accounts. You must activate automatic deployment in AWS to automatically deploy stack instances for newly added accounts in the future.
+3. On the **Assign Business Units** page, assign a business unit to the OU. All the accounts in the OU are mapped to the selected business unit. The default business unit is assigned to the OU. You can change the business units for the OU if required, after completing the onboarding process.
+4. Click **Done.**
+
+AI Security discovers files and tables containing sensitive data and generates evidence data to investigate and validate the findings. You can choose an existing S3 bucket or configure a new one to store these evidence snippets.
+
+1. Click **Add Evidence Storage**.
+2. On the **Evidence Configuratio**n, select one of the following: When configured, the S3 bucket cannot be modified. You can only enable or disable the evidence configuration.
+  - Custom S3 bucket
+  - Zscaler Managed S3 bucket
+3. Click **Done**.
+
+Custom tags are attached to the resources created by AI Security that enable you to distinguish resources in the organization.
+
+To add custom tags:
+
+1. Click **Add Custom Tags**.
+2. On the **Add Custom Tags** page, enter a key and value pair for the tag. Ensure to follow the guidelines while entering key-value pairs for custom tags.
+3. Click **Add More**, and enter key-value pairs to add more tags.
+4. Click **Done**.
+
+You can use an existing S3 bucket to configure evidence data. AI Security uploads the classified data into the specified S3 bucket.
+
+- **S3 Bucket Name**: The name of the S3 bucket name.
+- **S3 Bucket Account ID**: The 12-digit account ID.
+- **KMS Key ARN**: The KMS key ARN. This key is used to encrypt the evidence data in the S3 bucket.
+
+AI Security creates an S3 bucket in the orchestrator account to upload the classified data.
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/selecting-orchestrator-and-monitoring-scope","lastmod":"2026-10-16T02:13Z","nid":"1540184"} -->
 ## Selecting the Orchestrator and Monitoring Scope
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/selecting-orchestrator-and-monitoring-scope
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Account Onboarding > Cloud Accounts Onboarding > Microsoft Azure Cloud Accounts > Selecting the Orchestrator and Monitoring Scope
-- Last modified: 2026-06-18T21:06Z
+- Last modified: 2026-10-16T02:13Z
 - Summary: Information on how to select the orchestrator and monitoring scope in the AI Security Admin Portal.
 
 After deploying the [tree discovery template](https://help.zscaler.com/ai-asset-mgmt/deploying-tree-discovery-template) when [onboarding a Microsoft Entra tenant](https://help.zscaler.com/ai-asset-mgmt/onboarding-microsoft-entra-tenant), select orchestrator and monitoring scope.
@@ -10756,7 +12862,7 @@ To configure the orchestrator, click **Configure Orchestrator**.
   - **Subnet ID**: Enter the subnet where the orchestrator instances must be launched.
   - **Network Security Group ID**: Enter the network security group for the orchestrator instance.
   - **Storage Account Name**: Enter a unique name for the storage account. This storage account is created while deploying the onboarding template and is used to store the activity logs of the target subscriptions. AI Security validates the uniqueness of the storage account name if Microsoft.Storage is registered. If the storage account name already exists, AI Security displays an error message. The storage account name cannot exceed 16 characters.
-  - Select the **Deploy private endpoint for secure communication** checkbox to establish a private connection between AI Security and Azure resources. This restricts communication over public IP addresses. You can also establish or remove the private connection after onboarding the tenant. On the **Overview**page, select **Manage Private Endpoint** from the **Manage**drop-down menu, and then select or deselect the checkbox.
+  - Select the **Deploy private endpoint for secure communication** checkbox to establish a private connection between AI Security and Azure resources. This restricts communication over public IP addresses. You can also establish or remove the private connection after onboarding the tenant. On the **Overview**page, select **Manage Private Endpoint** from the **Manage**drop-down menu, and then select or deselect the checkbox. If you select a private endpoint, ensure that `terraform apply` is executed from a VM with a network line-of-sight to the key vaults.
 2. Click **Next**.
 3. On the **Select which services to monitor** page, select the services that AI Security must monitor. By default, all the services are selected. AI Security permissions are restricted to monitor and scan the data only in the selected services. Select the **Leverage MIP Label** checkbox to allow AI Security to apply Microsoft Information Protection (MIP) sensitivity labels to Azure File Share. AI Security automatically excludes Azure Storage accounts used for storing logs.
 4. On the **Configure Regions for monitoring and scanner's configuration** page: Remember the regionsthat you selected as you need to specify them while deploying the orchestrator template.
@@ -11119,19 +13225,19 @@ Vulnerability scanning is supported for file types and file extensions in the fo
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/system-logs-error-codes","lastmod":"2026-09-28T22:22Z","nid":"1545403"} -->
+<!-- ZS-ARTICLE {"url":"/ai-asset-mgmt/system-logs-error-codes","lastmod":"2026-12-11T00:19Z","nid":"1545403"} -->
 ## System Logs Error Codes
 
 - Source: https://help.zscaler.com/ai-asset-mgmt/system-logs-error-codes
 - Product: AI Asset Management
 - Path: AI Asset Management Help > Monitoring & Investigation > System Logs Error Codes
-- Last modified: 2026-09-28T22:22Z
+- Last modified: 2026-12-11T00:19Z
 - Summary: Information on the authentication error codes for system logs.
 
 This page lists all system log error codes for the AI Security scanning platform. This page also documents all the system log error codes generated by the following:
 
-- Data Collectors (DC): Error codes are grouped by their error category. The DC subsystem collects cloud resource metadata and activity logs from AWS, Azure, GCP, and other cloud providers.
-- Cloud Service Provider: Error codes generated by the onboarding platform (ai-csp-processor, subsystem onboarding). Most non-success onboarding events are categorized as CONFIGURATION_ERROR. The default successful-validation event is INFORMATION.
+- **Data Collectors:** Error codes are grouped by their error category. The data collector subsystem collects cloud resource metadata and activity logs from AWS, Azure, GCP, Microsoft Copilot, and other cloud providers.
+- **Cloud Service Provider:** Error codes generated by the onboarding platform (ai-csp-processor, subsystem onboarding). Most unsuccessful onboarding events are categorized as CONFIGURATION_ERROR. The default successful-validation event is INFORMATION.
 
 The following are the error codes:
 
@@ -14416,1484 +16522,4 @@ After the integration is configured, admins can create Jira tickets for the find
 [Image: Configuring Jira integration in EASM]
 
 [Image: Finished setup of EASM-Jira integration]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/creating-jira-tickets-findings","lastmod":"2026-02-17T06:06Z","nid":"1534125"} -->
-## Creating Jira Tickets for Findings
-
-- Source: https://help.zscaler.com/easm/creating-jira-tickets-findings
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Findings > Creating Jira Tickets for Findings
-- Last modified: 2026-02-17T06:06Z
-- Summary: Information on how to create and view Jira tickets for EASM findings.
-
-You can integrate your Jira instance with one or more EASM organizations to create and track Jira tickets for the organization's [findings](https://help.zscaler.com/easm/about-findings) directly from the EASM Admin Portal. Admins with full permission to the organization can create Jira tickets for different projects and different issue types (e.g., Task, Story, and Bug) that exist in your Jira environment. To learn how to set up this integration, see [Configuring the Jira Integration](https://help.zscaler.com/easm/configuring-jira-integration). After an authenticated connection is established between an EASM organization and Jira through a valid personal access token (retrieved from Jira), admins can start creating Jira tickets for the corresponding findings.
-
-When creating the tickets, you can fill out a set of predefined Jira fields, such as Project, Issue Type, Component, Priority, and Assignee. After you create the ticket, the record is added to Jira along with data fetched from EASM such as the finding details and any attachment files present for the finding. The ticket details automatically synchronize between Jira and EASM until token expiration.
-
-To create Jira tickets for your findings:
-
-1. Go to **Insights** > **Findings** from the left-side navigation.
-2. Select the required organization using the drop-down menu in the top-right corner.
-3. Locate the finding for which you want to create a Jira ticket and click the finding. The **Finding Details** drawer appears.
-4. In the **Finding Details** drawer, click **Tickets**. Alternatively, you can click **View more details** on the drawer to go to the **Finding Details** page and then click the **Tickets** tab. The **Create Jira Ticket** window appears.
-5. In the **Create Jira Ticket** window, provide information for the following fields that correspond to Jira: Fields that have predefined values are automatically populated from Jira. See image.
-  1. **Ticket Name**: Enter a name that identifies your ticket.
-  2. **Project**: Select the Jira project to which the ticket must be added.
-  3. **Issue Type**: Select the issue type from the drop-down menu.
-  4. **Component**: Select the component that you want to associate with the ticket.
-  5. **Assignee**: Enter the name or email address of the Jira user who you want to assign to the ticket. As you type, EASM suggests matching user results, and you can select the required user from the populated list.
-  6. **Priority**: Select a priority for the ticket from the drop-down menu.
-  7. **Description**: Enter a description for the ticket.
-6. Click **Create**.
-
-The Jira ticket is created, and the record is added to Jira along with the finding details and any attachment files present for the finding in EASM. On the **Tickets** tab, the newly created ticket is listed. This tabulated list includes additional information about the ticket fetched from Jira, such as the ticket ID (labeled as **ID**), status (e.g., Open), and created and updated times. You can click the Jira ID to access the ticket details page in Jira.
-
-See image.
-
-Admins can create Jira tickets and the ticket records are synchronized between Jira and EASM until the Jira token expires. When the token expires, you need to [reconfigure the integration](https://help.zscaler.com/easm/configuring-jira-integration) using a new token generated in Jira.
-
-[Image: Adding Jira ticket in the EASM Admin Portal]
-
-[Image: Jira ticket listing in EASM for associated finding]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/creating-managing-discovery-profiles","lastmod":"2024-11-29T06:06Z","nid":"1503561"} -->
-## Creating & Managing Discovery Profiles
-
-- Source: https://help.zscaler.com/easm/creating-managing-discovery-profiles
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Asset Discovery > Creating & Managing Discovery Profiles
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to create and manage discovery profiles in Zscaler EASM Admin Portal.
-
-While setting up asset discovery, EASM allows you to configure seeds by creating a discovery profile. A discovery profile adds a layer of granular control to build the attack surface by including specific seeds. For each custom organization that you add, you can configure discovery profiles by adding seeds. To learn more, see [About Discovery Profiles](https://help.zscaler.com/easm/about-discovery-profiles).
-
-Only admins with full access permissions can create and manage discovery profiles. To learn more, see [Creating and Managing Roles](https://help.zscaler.com/easm/creating-and-managing-roles).
-
-The following sections explain how you can create and manage discovery profiles in the EASM Admin Portal. To learn how to configure and initiate asset discovery in EASM, see [Setting Up Asset Discovery](https://help.zscaler.com/easm/setting-up-asset-discovery).
-
-## Creating a Discovery Profile
-
-1. Go to **Administration** > **Organizations**. The **Organization** window appears.
-2. In the **Organization**window:
-  1. Locate and click the organization for which you want to create a discovery profile on the left pane.
-  2. Click the **Add Discovery Profile** button. See image. The **Profile Details** window appears.
-3. In the **Profile Details** window:
-  1. **Name**: Enter a name for the discovery profile.
-  2. **Description**: Enter a brief description for the profile.
-  3. The **Scan Frequency** is automatically set to **Weekly** and is non-editable.
-  4. Under **Manage Seeds** section:
-    - Select the type of the seed asset by clicking the respective tab. Currently, you can configure domains, IP addresses, and IP blocks as seed assets.
-    - When you are in the respective tab for adding seeds of a specific asset type, you can add seeds for that particular asset type. To add the list of seeds that must be included in the discovery profile, enter the seed name in the text box provided under the **Include** section. To add multiple seeds manually, press `Enter` or click **Add** after specifying each item. Alternatively, you can import a list of seeds from a CSV file by using the **Upload File** option. When you add the seeds manually, the seeds are displayed in a list under the **Include** section. To remove any seeds from the list, use the **Delete** icon that appears next to the seed name.
-4. Click **Save**. See image.
-
-The discovery profile is saved and displayed under a new **Discovery Profile** tab created for the organization. Additionally, an **Included Seeds**tab, appears for the organization where you can view the list of seeds configured for the entire organization. You can view the list of seeds along with their name, domain type, and the discovery profile to which they are mapped.
-
-See image.
-
-When you submit the discovery profile, EASM starts scanning the internet for asset connections using the seeds to map your organization’s attack surface and build an inventory of the internet-exposed assets. This process typically takes 24–48 hours and then you can view the asset inventory and the associated risks identified for the assets within the EASM Admin Portal.
-
-## Managing a Discovery Profile
-
-You can perform actions such as editing, disabling or enabling, and deleting discovery profiles within an organization. You can disable a discovery profile if you no longer want to monitor the inventoried assets or continue mapping the attack surface for a specific set of seeds. When a discovery profile is disabled, periodic scans for the inventoried assets are discontinued and the asset data and the associated risk information are no longer updated. Also, the asset discovery process using the seeds and their connections is suspended and no new asset links in the attack surface are identified.
-
-After disabling a discovery profile, you can still view the asset and findings data reported henceforth via the discovery profile in the EASM Admin Portal. However, you cannot perform any actions on the data (e.g., changing asset status) or modify the discovery profile configuration, including the seeds.
-
-If you no longer require the assets and findings data reported via a disabled discovery profile, you can take a further step to delete the discovery profile if needed. However, this action of deleting a discovery profile requires careful consideration about data backup and restoration before implementation. EASM allows you to download the list of assets and findings for an organization on the respective [Assets](https://help.zscaler.com/easm/about-asset-inventory) and [Findings](https://help.zscaler.com/easm/about-findings) page.
-
-Zscaler recommends exercising great caution when disabling or deleting a discovery profile for the following reasons:
-
-- If you disable a discovery profile, all scans defined within the profile are disabled. Only an admin user can re-enable the discovery profile.
-- If you delete a discovery profile, all associated assets and findings data are permanently removed. This action cannot be reversed and the deleted data cannot be restored.
-
-### Editing a Discovery Profile
-
-To edit a discovery profile:
-
-1. Go to **Administration** > **Organizations**. The **Organization** window appears.
-2. In the **Organization** window, under the **Discovery Profile** tab:
-  1. Locate the discovery profile that you want to modify and click the **Edit** icon displayed under the **Actions** column.
-  2. Under **Profile Details**, you can make changes to the **Name** and **Description** fields as needed.
-  3. Under **Manage Seeds**, you can select the respective tab for the seeds that you want to modify to add or remove seeds. To learn more about how to perform these actions, see Creating a Discovery Profile.
-3. Click **Save**.
-
-### Deleting a Discovery Profile
-
-Exercise caution when deleting a discovery profile because this permanently deletes all associated components, including the historical assets and findings discovered and inventoried via the discovery profile. This action cannot be reversed and the deleted data cannot be restored.
-
-You can delete only discovery profiles that have been disabled.
-
-To delete a discovery profile:
-
-1. Go to **Administration** > **Organizations**. The **Organization** window appears.
-2. In the **Organization** window under the **Discovery Profile** tab, locate the discovery profile that you want to delete and click the **Delete** icon displayed under the **Actions** column.
-
-[Image: The Add Discovery Profile button is annotated in EASM Admin Portal]
-
-[Image: The discovery profile configuration details in EASM Admin Portal]
-
-[Image: The discovery profile list view with discovery profile configuration details in EASM]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/creating-managing-organizations","lastmod":"2024-11-29T06:06Z","nid":"1503551"} -->
-## Creating & Managing Organizations
-
-- Source: https://help.zscaler.com/easm/creating-managing-organizations
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Asset Discovery > Creating & Managing Organizations
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to create and manage organizations in Zscaler EASM Admin Portal.
-
-EASM allows you to add custom organizations to help keep your attack surface discovery and inventory management separate for distinct entities, subsidiaries, or business verticals that are part of your company. For each custom organization, you can configure distinct discovery profiles by adding seeds, which are known legitimate assets belonging to that specific organization. A discovery profile adds a layer of granular control to build the attack surface by including specific seeds. To learn more, see [Understanding Asset Discovery](https://help.zscaler.com/easm/understanding-asset-discovery).
-
-EASM provides a default organization out of the box, which you can configure to set up your discovery profile. Additionally, if your organization uses Zscaler's Risk Management platform, Risk360, and if you have a Risk360 tenant, an organization is created for you in the EASM Admin Portal through the seamless integration between Risk360 and EASM. To learn more, see [What is Risk360?](https://help.zscaler.com/risk360/what-risk360)
-
-Only super admins can create and manage organization-specific configurations.
-
-The following sections explain how you can add and manage organizations in the EASM Admin Portal. To learn more about how to configure asset discovery in EASM, see [Setting Up Asset Discovery](https://help.zscaler.com/easm/setting-up-asset-discovery).
-
-## Adding an Organization
-
-To add a new organization:
-
-1. Go to **Administration** > **Organizations**. The **Organization** window appears.
-2. In the **Organization** window: A new organization is added with options to configure the discovery profile and other details for the organization shown on the right side. By default, the organization is enabled and this is required to initiate the asset discovery scan. To learn about discovery profiles, see [About Discovery Profiles](https://help.zscaler.com/easm/about-discovery-profiles). See image.
-  1. Click the **Add** icon on the left pane. If this is your first organization, you can alternatively use the **Add Organization** button. A text box to enter the name for the organization appears on the left pane.
-  2. Enter a name for the organization in the text box and click the **Tick** icon. See image.
-
-## Managing an Organization
-
-You can perform actions such as editing, disabling or enabling, and deleting the organizations added to the EASM Admin Portal. You can disable an organization if you no longer want to monitor the inventoried assets or continue mapping the organization's attack surface. When an organization is disabled:
-
-- all discovery profiles configured for the organization are disabled.
-- periodic scans for the inventoried assets performed via the discovery profiles are also discontinued and the asset data and the associated risk information are no longer updated.
-- the asset discovery process using the seeds within the discovery profiles and their connections is suspended, and no new asset links in the organization’s attack surface are identified.
-
-After disabling an organization, you can still view the assets and findings data reported henceforth for the organization in the EASM Admin Portal. However, you cannot perform any actions on the data (e.g., changing asset status) or modify any organization details. If you want to disable scans performed through specific discovery profiles, you can disable that discovery profile instead. To learn more, see [Creating & Managing Discovery Profiles](https://help.zscaler.com/easm/creating-managing-discovery-profiles).
-
-If you no longer require the historical assets and findings data reported for a disabled organization, you can take a further step to delete the organization if needed. However, this action of deleting an organization requires careful consideration about data backup and restoration before implementation. EASM allows you to download the list of assets and findings for an organization on the respective [Assets](https://help.zscaler.com/easm/about-asset-inventory) and [Findings](https://help.zscaler.com/easm/about-findings) pages.
-
-Zscaler recommends exercising great caution when disabling or deleting an organization for the following reasons:
-
-- If you disable an organization, all associated discovery profile scans are disabled and the admins are locked out of the organization.
-- If you delete an organization, all associated components, including the historical assets and findings that were discovered and inventoried for that organization, are permanently removed. This action cannot be reversed and the deleted data cannot be restored.
-
-### Editing an Organization
-
-To modify the name or the status of an organization:
-
-1. Go to **Administration** > **Organizations**. The **Organization** window appears.
-2. In the Organization window, locate and click the organization for which you want to make changes.
-3. You can make the following changes to the organization:
-  - To modify the name of the organization, click the **Edit** icon, modify the name in the text box, and click the **Tick** icon to save the changes.
-  - To disable or re-enable the organization, use the **Enabled** slider provided and confirm your action in the confirmation pop-up window.
-
-### Deleting an Organization
-
-Exercise caution when deleting an organization because this would permanently delete all associated components, including historical assets and findings discovered and inventoried for the organization. This action cannot be reversed and the data deleted cannot be restored.
-
-You can only delete organizations that have been disabled. To delete an organization:
-
-1. Go to **Administration** > **Organizations**. The **Organization** window appears.
-2. In the Organization window, locate and click the organization for which you want to make changes.
-3. Click the **More** icon on the top-right corner of the page and click **Delete**. A confirmation window appears.
-4. In the confirmation window, click **Delete**.
-
-[Image: Add EASM organization for attack surface discovery and management]
-
-[Image: EASM organization added for attack surface discovery and management]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/downloading-assets","lastmod":"2024-12-02T06:06Z","nid":"1503581"} -->
-## Downloading Assets
-
-- Source: https://help.zscaler.com/easm/downloading-assets
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Asset Inventory > Downloading Assets
-- Last modified: 2024-12-02T06:06Z
-- Summary: How to download the list of assets from the Assets page in Zscaler EASM Admin Portal.
-
-You can download the list of all assets that are part of your organization's external attack surface from the [Assets page](https://help.zscaler.com/easm/about-asset-inventory) as a CSV file. The data captured in the file directly replicates the table as it is displayed on the Assets page, reflecting any customization made through sorting, filtering, and selecting columns. This ensures that the downloaded file precisely mirrors the current view of the assets as seen on the page.
-
-To download a list of assets in the CSV format:
-
-1. Go to the **Assets** page.
-2. To customize the asset list:
-  - Apply filters to display the assets that must be downloaded.
-  - Select the required columns from the **Column Chooser** to include the respective data of the assets in the downloaded file.
-  - Sort the list of asset records by a specific column using the **Sorting** icon in the column header.
-3. Click the **Download** icon on the top-right corner of the page. The assets are downloaded as a CSV file.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/downloading-findings","lastmod":"2024-12-02T06:06Z","nid":"1503606"} -->
-## Downloading Findings
-
-- Source: https://help.zscaler.com/easm/downloading-findings
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Findings > Downloading Findings
-- Last modified: 2024-12-02T06:06Z
-- Summary: Information on how to download the list of findings from the Findings page in Zscaler EASM Admin Portal.
-
-You can download the list of all findings that are tracked in the discovered assets as part of your organization's external attack surface from the [Findings page](https://help.zscaler.com/easm/about-findings) as a CSV file. The data captured in the file directly replicates the table as it is displayed on the Findings page, reflecting any customization made through sorting, filtering, and selecting columns. This ensures that the downloaded file precisely mirrors the current view of the findings as seen on the page.
-
-To download a list of findings in the CSV format:
-
-1. Go to **Insights**> **Findings**.
-2. Customize the list as required using the following options:
-  - Apply filters to display the findings that must be downloaded.
-  - Select the required columns from the **Column Chooser** to include the respective data of the findings in the downloaded file.
-  - Sort the list of finding records by a specific column using the **Sorting** icon in the column header.
-3. Click the **Download**icon on the top-right corner of the page. The findings are downloaded as a CSV file.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/downloading-lookalike-domains","lastmod":"2024-12-19T06:06Z","nid":"1508156"} -->
-## Downloading Lookalike Domains
-
-- Source: https://help.zscaler.com/easm/downloading-lookalike-domains
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Downloading Lookalike Domains
-- Last modified: 2024-12-19T06:06Z
-- Summary: Information on how to download lookalike domains detected for an organization as a CSV file in the EASM Admin Portal.
-
-You can download the list of all lookalike domains that are tracked for your seed domains as a CSV file from the [Lookalike Domains](https://help.zscaler.com/easm/about-lookalike-domains) page. The data captured in the file directly replicates the table as it is displayed on the Lookalike Domains page, reflecting any customization made through sorting, filtering, and selecting columns. This ensures that the downloaded file precisely mirrors the current view of the lookalike domains as seen on the page.
-
-To download a list of lookalike domains in the CSV format:
-
-1. Go to **Insights** > **Lookalike Domains**.
-2. Customize the list as required using the following options:
-  - Apply filters to display the lookalike domains that must be downloaded.
-  - Select the required columns from the **Column Chooser** to include the respective data of the lookalike domains in the downloaded file.
-  - Sort the list of lookalike domain records by a specific column using the **Sorting** icon in the column header.
-3. Click the **Download** icon on the top-right corner of the page. The lookalike domains are downloaded as a CSV file.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/filtering-customizing-assets-page","lastmod":"2024-11-29T06:06Z","nid":"1503586"} -->
-## Filtering & Customizing the Assets Page
-
-- Source: https://help.zscaler.com/easm/filtering-customizing-assets-page
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Asset Inventory > Filtering & Customizing the Assets Page
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to download the list of inventoried assets from the Assets page in Zscaler EASM Admin Portal.
-
-The [Assets page](https://help.zscaler.com/easm/about-asset-inventory) includes a set of filtering options that allows you to view a subset of data that matches specified criteria. You can set the criteria based on specific parameters of assets such as risk level, last seen, and type. These parameters can be applied individually or together to the Assets table to filter the data. After building a search query using the filters, you can optionally save the query as a custom filter to reuse it in the future for routine tasks. In addition, you can customize the table columns by choosing to show or hide specific columns from the table and by reordering and sorting the columns.
-
-The following sections describe how to apply filters on assets and how to customize the Assets table columns.
-
-The data on the Assets page corresponds to your organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
-
-## Applying Filters
-
-On the Assets page, you can select the required filters and select appropriate values to apply the filters. The mode of selection varies across the filters with some filters using a single select drop-down, while other filters support multiple select drop-downs from a predefined set of options. Some filters also support the use of logical operators to build more specific queries by manually entering the required values for match criteria.
-
-The following filters are available:
-
-- **Status**: Filters the assets based on their status. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The following statuses are available for assets: Approved, Candidate, and Archived.
-- **Risk Level**: Filters the assets based on their criticality into Minimal, Low, Medium, High, and Critical risk levels, depending on the values chosen. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The risk level assigned to an asset is based on the dynamic risk score generated for the asset. Mapping between Risk Level and Risk Score
-- **Last Seen**: Filters the assets based on when they were last detected in the EASM asset scan. This filter allows you to obtain the list of exposed assets that were observed in the most recent scans (within the last 7 days or 30 days) to a much greater range of timeline of 1 year. This filter supports single value selection using a drop-down menu and comes with the following options: Within 7 Days, Within 30 Days, Within 90 Days, and Within 1 Year.
-- **Type**: Filters the assets based on the type into which the asset is classified by EASM. The assets are classified into one or more of the following types: This filter allows you to select multiple values simultaneously by using the respective checkboxes.
-  - Domains
-  - Hosts
-  - Web Pages
-  - Certificates
-  - ASNs
-  - IP Addresses
-  - IP Blocks
-
-See image.
-
-## Customizing Table Columns
-
-You can customize the columns that appear within the Assets table by using the following options on the Assets page:
-
-- Select the columns that must be shown within the table by clicking the **Settings** icon in the top-right corner. In the **Column Chooser** window that appears, you can select or deselect columns by clicking on them to add or remove them from the table respectively. The table refreshes and displays the new column set. The **Name** column is always shown and cannot be modified.
-- Sort the list by a specific column in an alphabetical or numerical order by using the **Sort** icon shown in the column header. The sorting option is available only for specific columns, indicated by the **Sort** icon displayed next to the column name. To appropriately sort the columns, ensure that only one column is sorted at a time and deselect the Sort icon for other columns which use the functionality simultaneously.
-
-| Risk Level | Risk Score Range |
-| --- | --- |
-| Minimal | 0 |
-| Low | 1–39 |
-| Medium | 40–69 |
-| High | 70–89 |
-| Critical | 90–100 |
-
-[Image: Asset filters in EASM to view a subset of the asset data]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/filtering-customizing-findings-page","lastmod":"2024-11-29T06:06Z","nid":"1503611"} -->
-## Filtering & Customizing the Findings Page
-
-- Source: https://help.zscaler.com/easm/filtering-customizing-findings-page
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Findings > Filtering & Customizing the Findings Page
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to filter findings data and customize the Findings page in Zscaler EASM Admin Portal.
-
-The [Findings page](https://help.zscaler.com/easm/about-findings) includes a set of filtering options that allows you to view a subset of data that match a specified criteria. You can set the criteria based on specific parameters of findings such as risk level, last seen, category, and type. These parameters can be applied individually or together to the Findings table to filter the data. After building a search query using the filters, you can optionally save the query as a custom filter to reuse it in the future for routine tasks. In addition, you can customize the table columns by choosing to show or hide specific columns in the table and by reordering and sorting the columns.
-
-The following sections describe how to apply filters on findings and how to customize the Findings table columns.
-
-The data on the Findings page corresponds to your organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
-
-## Applying Filters
-
-On the Findings page (Insights > Findings), you can select the required filters and select appropriate values to apply the filters. The mode of selection varies across the filters with some filters using single select drop-down, while other filters support multiple select drop-down from a predefined set of options. Some filters also support the use of logical operators to build more specific queries by manually entering the required values for match criteria.
-
-The following filters are available:
-
-- **Status**: Filters the findings based on their status. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The following statuses are available for findings: Not Verified, Verified, and Risk Accepted, Resolved, and Disputed.
-- **Risk Level**: Filters the findings based on their criticality into Low, Medium, High, and Critical risk levels, depending on the values chosen. This filter allows you to select multiple values simultaneously by using the respective checkboxes. The risk level assigned to a finding is based on the dynamic risk score generated for the finding. Mapping between Risk Level and Risk Score
-- **Last Seen**: Filters the findings based on when they were last detected in the EASM asset scan. This filter allows you to obtain the list of findings that were observed in the most recent scans (within the last 7 days or 30 days) to a much greater range of timeline of 1 year. This filter supports single value selection using a drop-down menu and comes with the following options: Within 7 Days, Within 30 Days, Within 90 Days, and Within 1 Year.
-- **Category**: Filters the findings based on the category assigned to them by EASM, allowing you to view the findings based on context. For example, you can get a list of all findings classified as vulnerabilities or misconfigurations using this filter. The categories available are: This filter supports single value selection using a drop-down menu.
-  - **Exposure**: Shows the percentage of business-critical services, such as SSH, FTP, Telnet, and VPN services, MySQL data stores, revealing hostnames, etc.
-  - **Misconfiguration**: Shows the percentage of outdated SSL/TLS versions, SSL/TLS certificate expirations, domain registration expiration, usage of self-signed certificates, absence of common security headers in HTTP requests including but not limited to HTTP Strict Transport Security (HSTS), X-XSS-Protection, Set-Cookie, Cross-Origin-Opener-Policy (COOP), Permissions-Policy, etc.
-  - **Vulnerability**: Shows the percentage of vulnerabilities that are part of the CVE database.
-- **Type**: Filters the findings based on the type into which the finding is classified by EASM. While Categories are broader classifications of findings, Types are sub-classifications of findings within specific Categories which enables a more specific categorization of findings. For example, if you want to view misconfigurations of a specific kind, such as expired SSL/TLS certificate, you can simply choose the type filter as Expired SSL/TLS Certificate. Zscaler uses a number of types to classify the findings, and this list is constantly updated based on new vulnerability and exploit discoveries and threat intelligence information. You can view the current list of filtering options available within Type by clicking this filter on the Findings page of the EASM Admin Portal.
-
-See image.
-
-## Customizing Table Columns
-
-You can customize the columns that appear within the Findings table by using the following options:
-
-- Choose the columns that must be shown within the table by clicking the **Settings** icon in the top-right corner. In the **Column Chooser** window that appears, you can click on the columns to add or remove them from the table. The table refreshes and displays the new column set. The **Name** column is always shown and cannot be modified.
-- Sort the list by a specific column in an alphabetical or numerical order by using the **Sort** icon shown in the column header. The sorting option is available only for specific columns, indicated by the **Sort** icon displayed next to the column name. To appropriately sort the columns, ensure that only one column is sorted at a time and deselect the **Sort** icon for other columns which use the functionality simultaneously.
-
-| Risk Level | Risk Score |
-| --- | --- |
-| Low | 1–39 |
-| Medium | 40–69 |
-| High | 70–89 |
-| Critical | 90–100 |
-
-[Image: Finding filters to view a subset of findings data in the EASM Admin Portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/filtering-customizing-lookalike-domains-page","lastmod":"2024-11-29T06:06Z","nid":"1508161"} -->
-## Filtering & Customizing the Lookalike Domains Page
-
-- Source: https://help.zscaler.com/easm/filtering-customizing-lookalike-domains-page
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Filtering & Customizing the Lookalike Domains Page
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to filter lookalike domain data and customize the Lookalike Domains page in Zscaler EASM Admin Portal.
-
-The [Lookalike Domains](https://help.zscaler.com/easm/about-lookalike-domains) page includes a set of filtering options that allows you to view a subset of data that matches specified criteria. You can set the criteria based on specific parameters of lookalike domains such as status, exposure score, risk category, and deception method. These parameters can be applied individually or together to the Lookalike Domains table to filter the data. You can customize the table columns by choosing to show or hide specific columns in the table and by reordering and sorting the columns.
-
-The following sections describe how to apply filters on lookalike domains and how to customize the Lookalike Domains table columns.
-
-The data on the Lookalike Domains page corresponds to your organization selected on the top-right corner.
-
-## Applying Filters
-
-On the Lookalike Domains page (Insights > Lookalike Domains), you can select one or more filters along with appropriate values and apply the filters.
-
-The following filters are available:
-
-- **Status**: Filters the lookalike domains based on their [status](https://help.zscaler.com/easm/modifying-lookalike-domain-status). This filter allows you to select multiple values simultaneously by using the respective checkboxes. The following statuses are available for lookalike domains: Not Verified, Verified, and Risk Accepted, Resolved, and Disputed.
-- **Exposure Score**: Filters the lookalike domains based on their exposure score and categorization into Low, Medium, High, and Critical, depending on the values chosen. This filter allows you to select multiple values simultaneously by using the respective checkboxes.
-- **Risk Category**: Filters the lookalike domains based on the risk category assigned. This filter allows you to select multiple values simultaneously by using the respective checkboxes. Available Risk Categories
-- **Deception Method**: Filters the lookalike domains based on the deception tactic used in the domain name. Examples of deception techniques include the use of homograph (i.e., by exploiting similar-looking characters or homoglyphs), substituting letters with numbers, hyphenation, intentional typos, adding, removing, or transposing letters, etc. This filter allows you to select multiple values simultaneously by using the respective checkboxes.
-
-See image.
-
-## Customizing Table Columns
-
-You can customize the columns that appear within the Lookalike Domains table by using the following options:
-
-- Choose the columns that must be shown within the table by clicking the **Settings** icon on the top-right corner. In the **Column Chooser** window that appears, you can select or deselect the columns by clicking on them to add or remove them from the table respectively. The table refreshes and displays the new column set. The **Lookalike Domain** column is always shown and cannot be modified.
-- Sort the list by a specific column in an alphabetical or numerical order by using the **Sort** icon shown in the column header. The sorting option is available only for specific columns, indicated by the **Sort** icon displayed next to the column name. To appropriately sort the columns, ensure that only one column is sorted at a time and deselect the **Sort** icon for other columns which use the functionality simultaneously.
-
-- **Verified Phishing**: Indicates that the domain is verified to be a phishing site by Zscaler's web risk analyzer service.
-- **Registered Lookalike**: Indicates that the domain is registered through an internet company that provides domain registration services (i.e., registrar).
-- **Preventative Lookalike**: Indicates that the domain is not registered with a registrar.
-
-[Image: Applying filters on the lookalike domains list to view a subset of data in EASM Admin Portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/generating-reports","lastmod":"2026-02-17T06:06Z","nid":"1534364"} -->
-## Generating Reports
-
-- Source: https://help.zscaler.com/easm/generating-reports
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Dashboards & Analytics > Generating Reports
-- Last modified: 2026-02-17T06:06Z
-- Summary: Information on how to generate reports for EASM organizations, presenting key aggregated data and insights into the organization's external security posture.
-
-EASM allows you to generate reports aggregating key analytic data and insights into an organization's exposure to cyber risk. You can generate reports for individual EASM organizations in the PPTX format, translating real-time technical security data from automated discovery findings into actionable strategic insights for diverse stakeholders. These reports consolidate critical asset findings along with their mitigation strategies, which helps organizations assess the resulting business and financial impact and focus on high-impact risk remediation. The report data varies across EASM organizations depending on the available discoveries, and some key metrics included are known vulnerabilities, exposed servers and public cloud instances, outdated SSL/TLS, domain expiration, and registered lookalike domains, emphasizing phishing domains for virtual takedown.
-
-These presentations can be used in executive- and board-level communication to report on the organization's external posture across dimensions, such as vulnerabilities, exposures, and compliance, aiding in key business decision-making and strategic management and governance. They can also be used in mergers and acquisitions to summarize the inherited risks of a target company, providing visibility into vulnerabilities and misconfigurations without requiring invasive internal scans. These reports also serve auditing purposes to demonstrate continuous monitoring and adherence to regulatory frameworks.
-
-Admins require full permission to an EASM organization to generate reports.
-
-To generate a report:
-
-1. Go to **Administration** > **Organization**.
-2. Select the required organization from the left pane. The organization page appears.
-3. On the organization page, click **Generate Report** displayed in the top-right corner. See image. The report is generated and downloaded to your system as a PPTX file.
-
-[Image: Generating reports for EASM organizations]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/modifying-asset-status","lastmod":"2025-10-23T03:52Z","nid":"1503576"} -->
-## Modifying Asset Status
-
-- Source: https://help.zscaler.com/easm/modifying-asset-status
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Asset Inventory > Modifying Asset Status
-- Last modified: 2025-10-23T03:52Z
-- Summary: Information on how to change the asset status in Zscaler EASM Admin Portal.
-
-When your organization's assets are discovered, EASM maps them to your external attack surface by assigning the Approved status to the assets. The asset status allows you to manage your external attack surface by reviewing whether the assets should be included as part of the particular organization's external attack surface. Additionally, EASM offers a distinct advantage by uniquely monitoring and processing assets across various statuses. This enables your organization to maintain clear visibility into the most critical assets that are directly under your responsibility. The following three statuses are supported for assets, and assets can be transitioned from one status to any other status depending on the requirements:
-
-- Approved
-- Candidate
-- Archived
-
-You can view and manage all assets across all statuses from the Assets page. By default, the assets page is filtered to show only the approved assets. You can use the Status filter to include Candidate and Archived assets. To learn more, see [Filtering & Customizing the Assets Page](https://help.zscaler.com/easm/filtering-customizing-assets-page). You can modify the status of individual assets from the Asset Details drawer or the Asset Details page.
-
-To modify the status of an asset:
-
-The data on the Assets page corresponds to your organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
-
-1. Go to the **Assets** page.
-2. Click the asset record for which you want to modify the status. The Asset Details drawer opens on the right side.
-3. In the Asset Details drawer, under the **Asset Details** tab, you can modify the asset's status by using the **Status** drop-down menu. Alternatively, you can click the **View More Details** button to go to the asset details page and modify the status from there. See image. A **Status Update Confirmation** window appears.
-4. In the **Status Update Confirmation** window, enter the reason for modifying the asset's status which can be useful for auditing trails and general tracking purposes.
-5. Click **Accept**.
-
-**Approved**: Indicates that the asset comes under the responsibility or management of your organization. Assets in this state are periodically scanned to update their inventory details and their connections are also scanned. After assets are attributed to your organization through the discovery process, they are validated by EASM and the verified assets are marked with this status. Approved assets that are identified as forming your external attack surface are closely monitored and are given higher visibility in the EASM Admin Portal to help you easily identify, prioritize, and manage them. This is reflected in the [Assets Overview dashboard](https://help.zscaler.com/easm/accessing-interacting-assets-overview-dashboard), which provides insights into critical assets on the attack surface by highlighting key metrics on approved assets and the [Assets page](https://help.zscaler.com/easm/about-asset-inventory) that lists the approved assets by default.
-
-All seed assets are marked as approved by default.
-
-**Candidate**: Indicates that the asset needs further review and investigation into whether it comes under your organization's responsibility. This is the default status for all attributed assets before they are validated and marked as approved. Attributed assets are automatically validated by EASM after discovery. However, specific assets that are not validated by EASM need to be manually verified by admins. Additionally, you can review approved assets and manually change the status to Candidate if you want to investigate the asset's link to your organization or if the asset is not established to have a strong connection with your organization. Candidate assets are not included in periodic scans and are no longer part of the discovery chain that's established by its initial connection to the seed. Scanning of assets in this state is temporarily suspended, and the asset's successive connections are also not scanned.
-
-**Archived**: Assets that are reviewed confirmed to have no relationship with your organization or that no longer require monitoring can be marked as Archived. Assets in this state and their successive connections are removed from the scanning process. Archived assets are also not included in scanning and are not part of the discovery chain established by their original connection to the seed. Archived assets and their successive connections are permanently removed from the scanning process.
-
-[Image: Asset status change from Asset Details drawer and Asset Details page in EASM]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/modifying-finding-status","lastmod":"2024-11-29T06:06Z","nid":"1503601"} -->
-## Modifying Finding Status
-
-- Source: https://help.zscaler.com/easm/modifying-finding-status
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Findings > Modifying Finding Status
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to change the finding status in Zscaler EASM Admin Portal.
-
-[Findings](https://help.zscaler.com/easm/about-findings) offer deeper insights into your external attack surface, enabling you to identify, prioritize, and remediate business-critical risks and vulnerabilities. EASM supports various statuses for findings to help you effectively manage findings from discovery to closure, with different types of processing and management options based on the findings' statuses. For example, only findings in specific statuses relevant to the management of risks are highlighted on the [Insights Overview dashboard](https://help.zscaler.com/accessing-interacting-insights-overview-dashboard).
-
-When the risk parameters are initially detected in assets, they are populated in the EASM Admin Portal, automatically tagged with the label "Not Verified". You can validate the findings reported by EASM individually and mark them as "Verified" if they need to be managed as risks. The available finding statuses are:
-
-- **Not Verified**: All the risk findings identified by EASM in your organization's attack surface are tagged with the label "Not Verified".
-- **Verified**: Risk findings are investigated manually and it's verified that the risk is present (e.g., verifying an open port flagged on a host).
-- **Risk Accepted**: Represents risk findings that are deemed acceptable. For example, a jump server with port 22 open and exposed to the internet might be for intended use.
-- **Resolved**: Risk findings for which remediation steps are taken or are planned can be marked as resolved. With the previous example, if the server is decided to be moved behind Zscaler Private Access (ZPA) for example, then it could be marked as resolved. However, if the finding is discovered again in a subsequent scan, then it is marked as "Not Verified".
-- **Disputed**: If the manual verification of the finding turns out differently from the risk finding, the finding can be moved to the Disputed status, indicating that it might be a false positive.
-
-The Insights Overview dashboard focuses on findings that are in Not Verified and Verified statuses, highlighting risks that need immediate attention to prevent threats and penetration by bad actors into your network. Findings that are in Risk Accepted, Resolved, or Disputed statuses are excluded from the dashboard, as these risks are considered as not requiring any further actions from your security team. However, risks in these statuses can be moved to Not Verified or Verified if they require further examination.
-
-To modify the status of a finding:
-
-The data on the Findings page is specific to the organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
-
-1. Go to the **Findings** page.
-2. Click the finding record for which you want to modify the status. The **Finding Details** drawer opens on the right side.
-3. In the **Finding Details** drawer, under the **Finding Details** tab, you can modify the finding's status by using the **Status** drop-down menu. Alternatively, you can click the **View More Details** button to go to the finding details page and modify the status from there. See image. A **Status Update Confirmation** window appears.
-4. In the **Status Update Confirmation** window, enter the reason for modifying the finding's status which can be useful for auditing trails and general tracking purposes.
-5. Click **Accept**.
-
-[Image: Changing finding status from Finding Details drawer and Finding Details page in EASM Admin Portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/modifying-lookalike-domain-status","lastmod":"2024-11-29T06:06Z","nid":"1508151"} -->
-## Modifying Lookalike Domain Status
-
-- Source: https://help.zscaler.com/easm/modifying-lookalike-domain-status
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Modifying Lookalike Domain Status
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to change the status of lookalike domains in the EASM Admin Portal.
-
-EASM supports various statuses for [lookalike domains](https://help.zscaler.com/easm/about-lookalike-domains) to help you effectively track and manage these domains and gain visibility into the threats posed by phishing domains detected for your legitimate domains. The following statuses are supported for lookalike domains:
-
-- **Not Verified**: All lookalike domains initially detected by EASM for your legitimate seed domains are automatically tagged with the label "Not Verified".
-- **Verified**: Lookalike domains are manually investigated and verified for risks. An example could be a high-risk domain that is verified to be a phishing site.
-- **Risk Accepted**: Represents that the risk is deemed acceptable. An example could be a domain that is not registered yet and can be put on the watchlist.
-- **Resolved**: Lookalike domains for which remediation steps are taken or are planned can be marked as resolved. For example, if a fake domain is taken offline or suspended by the registrar after reporting and the threat is eliminated, it can be marked as resolved. However, if the lookalike domain is discovered again in a subsequent scan, then it is marked as "Not Verified".
-- **Disputed**: If the manual verification of a lookalike domain turns out differently from the original detection, the lookalike domain can be moved to the Disputed status, indicating that it might be a false positive.
-
-To modify the status of a lookalike domain:
-
-The data on the Lookalike Domains page is specific to the organization selected on the top-right corner. Before you begin, ensure that the desired organization is selected.
-
-1. Go to the Lookalike Domains page.
-2. Click the lookalike domain record for which you want to modify the status. The **Lookalike Domain Details** drawer opens on the right side.
-3. In the **Lookalike Domain Details** drawer, you can modify the domain's status by using the **Status** drop-down menu. See image. A **Status Update Confirmation** window appears.
-4. In the **Status Update Confirmation** window, enter the reason for modifying the lookalike domain's status which can be useful for auditing trails and general tracking purposes.
-5. Click **Accept**.
-
-[Image: Changing lookalike domain status in the EASM Admin Portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/release-upgrade-summary-2025","lastmod":"2026-01-04T00:33Z","nid":"1516016"} -->
-## Release Upgrade Summary (2025)
-
-- Source: https://help.zscaler.com/easm/release-upgrade-summary-2025
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Release Notes > Release Upgrade Summary (2025)
-- Last modified: 2026-01-04T00:33Z
-- Summary: EASM Release Upgrade Summary for service updates deployed in 2025.
-
-This article provides a summary of all new features and enhancements for EASM.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/setting-up-asset-discovery","lastmod":"2024-11-29T06:06Z","nid":"1503546"} -->
-## Setting Up Asset Discovery
-
-- Source: https://help.zscaler.com/easm/setting-up-asset-discovery
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Asset Discovery > Setting Up Asset Discovery
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on how to configure and initiate the Asset Discovery process in Zscaler External Attack Surface Management (EASM).
-
-Asset Discovery, a core function of EASM, enables an organization to identify and inventory all their internet-facing assets and gain insights into an organization's external attack surface. To initiate a scan and discover assets, EASM requires seeds. A seed is a known legitimate asset of your organization. Domains, IP addresses, and IP blocks are assets that can be configured as seeds. While setting up asset discovery, EASM allows you to configure seeds by creating a [discovery profile](https://help.zscaler.com/easm/about-discovery-profiles). A discovery profile adds a layer of granular control to build the attack surface by including specific seeds. In addition, EASM allows you to set up [organizations](https://help.zscaler.com/easm/creating-managing-organizations) to help keep your attack surface discovery and inventory management separate for distinct entities, such as parent companies, subsidiaries, or acquisitions that are part of your company. For each organization, you can configure distinct discovery profiles with seeds for known legitimate assets of that specific organization.
-
-When a discovery profile is created and submitted, EASM initially scans the configured seeds to discover assets that are immediately connected to the seeds. Then the first level of connections are scanned further to discover a second level of connected assets, followed by each consecutive level of connections being recursively scanned, leading up to the formation of a discovery chain and ultimately mapping the organization's attack surface. The assets discovered in each level of connections are evaluated to determine if their relationship with the previous seed is strong enough before being recursively scanned to discover subsequent connections. This recursive scanning continues until the weak links exposed in your online infrastructure, including unknown and unmonitored assets, are discovered. The scanning stops when all the internet-facing assets which your organization is responsible for managing are identified and tracked.
-
-After discovering and inventorying the assets, EASM investigates a number of asset parameters to identify the associated risks, such as known vulnerabilities, misconfigurations, exposed credentials, sensitive enterprise information, etc. that can be potentially exploited as attack vectors. EASM continuously monitors the discovered assets and the changing attack landscape using periodic scans to provide real-time visibility into the risk exposure of your internet-facing asset infrastructure and to help prioritize risks with contextual and actionable information for risk remediation.
-
-You need to complete the following steps to enable EASM to start discovering your internet-facing assets and building visibility into the attack surface:
-
-- 1. Set up an organization.
-- 2. Create a discovery profile for the organization by including seeds.
-
-EASM provides a default organization out of the box, which you can configure to set up your discovery profile. Additionally, if your organization uses Zscaler's Risk Management platform, [Risk360](https://help.zscaler.com/risk360/what-risk360), and if you have a Risk360 tenant, an organization is created for you in the EASM Admin Portal through the seamless integration between Risk360 and EASM. You can also add custom organizations per your requirements.
-
-To add a custom organization:
-
-Only super admins can create and manage organization-specific configurations.
-
-1. Go to **Administration** > **Organizations**. The Organization window appears.
-2. In the **Organization** window: A new organization is added with options to configure the discovery profile and other details for the organization shown on the right side. By default, the organization is enabled and this is required to initiate the asset discovery scan. See image.
-  1. Click the **Add** icon on the left pane. If this is your first organization, you can alternatively use the **Add Organization** button. A text box to enter the name for the organization appears on the left pane.
-  2. Enter a name for the organization in the text box and click the **Tick** icon. See image.
-
-After creating an organization, you can set up a discovery profile for the organization. To learn more, see [Creating & Managing Organizations](https://help.zscaler.com/easm/creating-managing-organizations).
-
-To create a discovery profile for an organization:
-
-Only admins with full access permission to the target organization can perform this action.
-
-1. Go to **Administration** > **Organizations**. The **Organization** window appears.
-2. In the **Organization** window:
-  1. Locate and click the organization for which you want to create a discovery profile on the left pane.
-  2. Click the **Add Discovery Profile** button. See image. The **Profile Details** window appears.
-3. In the **Profile Details** window:
-  1. **Name**: Enter a name for the discovery profile.
-  2. **Description**: Enter a brief description for the profile.
-  3. The **Scan Frequency** is automatically set to **Weekly** and is non-editable.
-  4. Under **Manage Seeds** section:
-    1. Select the type of the seed asset by clicking the respective tab. Currently, you can configure domains, IP addresses, and IP blocks as seed assets.
-    2. When you are in the respective tab for adding seeds of a specific asset type, you can add seeds for that particular asset type. To add the list of seeds that must be included in the discovery profile, enter the seed name in the text box provided under the **Include** section. To add multiple seeds manually, press `Enter` or click **Add** after specifying each item. Alternatively, you can import a list of seeds from a CSV file by using the **Upload File** option. When you add the seeds manually, the seeds are displayed in a list under the **Include**section. To remove any seeds from the list, use the **Delete** icon that appears next to the seed name.
-4. Click **Save**. See image.
-
-When you save the discovery profile, EASM starts scanning the internet for asset connections using the seeds to map your organization's attack surface and build an inventory of the internet-exposed assets. This process typically takes 24–48 hours and then you can view the asset inventory and the associated risks identified for the assets within the EASM Admin Portal.
-
-The discovery profile is saved and displayed under a new **Discovery Profile** tab created for the organization. Additionally, an **Included Seeds** tab appears for the organization where you can view the list of seeds configured for the entire organization. To learn more, see [Configuring & Managing Discovery Profiles](https://help.zscaler.com/easm/creating-managing-discovery-profiles).
-
-See image.
-
-[Image: Adding a new organization for attack surface discovery and management]
-
-[Image: New organization added for attack surface discovery and management]
-
-[Image: The Add Discovery Profile button is annotated]
-
-[Image: Creating discovery profile by configuring seeds in EASM]
-
-[Image: Discovery profile details in EASM Admin Portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/step-step-configuration-guide-easm","lastmod":"2024-11-29T06:06Z","nid":"1503641"} -->
-## Step-by-Step Configuration Guide for EASM
-
-- Source: https://help.zscaler.com/easm/step-step-configuration-guide-easm
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Getting Started > Step-by-Step Configuration Guide for EASM
-- Last modified: 2024-11-29T06:06Z
-- Summary: A step-by-step guide to set up and configure Zscaler EASM for your organization.
-
-This guide takes you through the configuration steps you need to complete to begin using EASM for your organization. Each step guides you through essential tasks, ensuring you are fully equipped to start securing and monitoring your external attack surface efficiently.
-
-Zscaler recommends reviewing the following articles to learn more about the EASM configuration:
-
-- [What is Zscaler EASM?](https://help.zscaler.com/easm/what-zscaler-easm)
-- [Understanding Asset Discovery](https://help.zscaler.com/easm/understanding-asset-discovery)
-- [Accessing and Navigating the EASM Admin Portal](https://help.zscaler.com/easm/accessing-navigating-easm-admin-portal)
-
-## Configuring EASM
-
-To configure EASM, complete the following steps:
-
-- Step 1: Set Up Your Account
-- Step 2: Create Your Organization
-- Step 3: Configure a Discovery Profile
-- Step 4: Get Your Asset Inventory Information
-- Step 5: Monitor Your Attack Surface Using Dashboards
-
-After Zscaler provisions an EASM tenant for your organization, an email with instructions to complete your account registration is sent to you. To gain access to the EASM Admin Portal, you need to complete the account registration process by following the instructions in the email. To learn more, see [Accessing and Navigating the EASM Admin Portal](https://help.zscaler.com/easm/accessing-and-navigating-easm-admin-portal).
-
-Following your account setup, you can provision users on Authentication Service, Zscaler's centralized identity management platform, to provide them access to EASM. To do this, ensure that you have Authentication Service enabled for your organization. After provisioning is complete, you can assign roles to users to manage controlled access to specific organizations within the EASM Admin Portal. To learn more, see [Creating & Managing Roles](https://help.zscaler.com/easm/creating-managing-roles).
-
-The first step in setting up your attack surface discovery is to create an organization and configure a discovery profile for the organization. EASM offers a default organization out of the box, which you can configure to set up your discovery profile. Additionally, if your organization uses Zscaler's Risk Management platform, [Risk360](https://help.zscaler.com/risk360/what-risk360), and if you have a Risk360 tenant, an organization is created for you in the EASM Admin Portal through the seamless integration between Risk360 and EASM.
-
-In addition, you can create new organizations to discover and distinctly monitor the attack surface associated with different entities of your enterprise. To learn more, see [Creating & Managing Organizations](https://help.zscaler.com/easm/creating-managing-organizations).
-
-To begin the discovery process for your internet-facing assets, EASM requires a known, legitimate asset from your organization, referred to as a "seed". This seed acts as the central node to discover connected assets in your digital asset infrastructure that are exposed to the internet, using various open-source intelligence (OSINT) methods employed by EASM. A discovery profile allows you to group multiple seeds and submit them for scanning. You can configure different types of assets as seeds, including domains, IP addresses, and IP blocks. To learn more, see [Creating & Managing Discovery Profiles](https://help.zscaler.com/easm/creating-managing-discovery-profiles).
-
-After the initial scan, EASM compiles extensive data on the internet-facing assets that are discovered and inventoried as part of your organization's digital attack surface. This asset inventory consists of a vast amount of data that includes critical information such as asset details, key insights into vulnerabilities and risks, and the asset's relationship to your organization. The asset inventory is continuously updated through periodic scans, ensuring it reflects your evolving digital landscape with the latest data in the EASM Admin Portal.
-
-To get a high-level view of your threat landscape and assess your organization's security posture, you can start with the key metrics presented in EASM's dashboards. These dashboards summarize key information about your digital attack surface in highly interactive, visual representations that are easy to understand. Using these dashboards, you can identify the most critical threats in your asset infrastructure and then drill down on the individual assets or risk findings for further analysis. The dashboards essentially serve as the starting points for understanding your asset infrastructure, identifying key areas of concerns, and efficiently planning risk-mitigation strategies. To learn more, see [Accessing & Interacting with Insights Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-insights-overview-dashboard) and [Accessing & Interacting with Assets Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-assets-overview-dashboard).
-
-To analyze the individual assets in your inventory, EASM offers a customizable, tabulated list of the assets on the Assets page. You can customize the list by using filters to view specific asset data and further access detailed information to investigate each asset from this page. To learn more, see [About Asset Inventory](https://help.zscaler.com/easm/about-asset-inventory) and [Understanding Assets Details](https://help.zscaler.com/easm/understanding-asset-details).
-
-EASM also catalogs the risk findings discovered for the assets in a separate, highly customizable Findings page (Insights > Findings). This page provides essential information to help you assess the severity of risks, prioritize them, and plan mitigation strategies. To learn more, see [About Findings](https://help.zscaler.com/easm/about-findings) and [Understanding Finding Details](https://help.zscaler.com/easm/understanding-finding-details).
-
-EASM continuously monitors your asset infrastructure through periodic scans, ensuring your asset inventory is always up to date with the latest information. These scans can detect changes such as new assets detected in your attack surface through connections to existing assets or removal of previously discovered assets. You can track and monitor these changes in your digital attack surface and take remediation actions by using the key metrics presented on assets and risk findings in EASM's dashboards. To learn more, see [Accessing & Interacting with Insights Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-insights-overview-dashboard) and [Accessing & Interacting with Assets Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-assets-overview-dashboard).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/understanding-asset-details","lastmod":"2025-10-23T03:47Z","nid":"1503571"} -->
-## Understanding Asset Details
-
-- Source: https://help.zscaler.com/easm/understanding-asset-details
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Asset Inventory > Understanding Asset Details
-- Last modified: 2025-10-23T03:47Z
-- Summary: Information on understanding and analyzing asset inventory details in Zscaler External Attack Surface Management (EASM).
-
-The assets discovered as part of your digital attack surface are automatically added to your inventory and appear on the Assets page. These assets are continuously monitored through periodic scans, and they are subsequently used as targets to identify other linked assets that can be attributed to your organization. This process involves scanning across the internet recursively to uncover connected assets. Your external attack surface is constantly monitored and any changes to the attack surface, including new assets discovered and changes in the inventoried assets and their risk associations, are promptly reflected on the Assets page.
-
-The Assets page offers a highly customizable, tabulated list of assets, where you can click on each record to access detailed information and perform specific actions on a per-asset basis. The asset details consist of contextual information tailored to each asset type, helping you understand key aspects such as the technologies and services running on the asset, SSL/TLS certificates used, the asset's risk score and risk level, vulnerabilities and risks associated with the asset, and the asset's relationship to your organization through the discovery chain. The vulnerabilities and risks are evaluated based on a wide range of factors, including the technologies and services running on the asset, digital certificates used by the asset, domain registration, host names, HTTP headers used, other exposures, etc. The assets are mapped to their risk findings in a many-to-many relationship (i.e., one asset can have multiple risk findings and vice-versa). The discovered assets are categorized into one or more of the following types, with the details varying across asset types to ensure relevant and actionable insights for each category.
-
-- Domain
-- Host
-- Web Page
-- Certificate
-- ASN
-- IP Address
-- IP Block
-
-The asset details are presented in two different views, offering users the flexibility to drill down on the asset details as required. When you click on a row of the assets table, a right-side drawer referred to as the Asset Details drawer, opens, providing a quick overview of essential information. This drawer features a tabbed interface for the asset details and its associated findings. To further drill down on the asset information, from the Asset Details drawer, you can access a comprehensive, full-page view, referred to as the Asset Details page. This page offers more extensive details compared to the Asset Details drawer. To access the full-page view, click the View More Details button on the Asset Details tab of the Asset Details drawer.
-
-See image.
-
-The Asset Details page provides extensive information about the asset and also mirrors the tabbed interface for the asset details and findings, as seen in the Asset Details drawer. The Asset Details drawer serves as a streamlined, condensed version of the Asset Details page, allowing you to quickly switch between different assets to view their details from the list view with ease. On the other hand, the Asset Details page is designed for deeper analysis of a specific asset, offering full access to the complete data set available. This makes it particularly useful when a more thorough examination of the asset details is required. When you are in the Asset Details page, you can go back to the assets list view to access details of other assets.
-
-See image.
-
-The following sections provide a detailed overview of all the asset details that are available, following the presentation layout and the comprehensive information tracked in the Asset Details page. On the Asset Details page (Insights > [Asset record] > Asset Details > View More Details), the asset name is displayed at the top along with the asset's overview, details, and risks.
-
-Some of the following documented fields under each section are exclusive to the Asset Details page and might not appear in the Asset Details drawer and vice-versa. Additionally, the content organization differs between the two views to optimize the user experience for each.
-
-## Asset Overview
-
-This section provides the following high-level information about the asset:
-
-- **Type**: The type of the asset categorized into Domain, Host, Web Page, Certificate, ASN, IP Address, or IP Block. Depending on the type, the asset details presented in the inventory differ.
-- **Risk Level**: The risk level quantifies the amount of risk posed by an asset, and it is derived from the risk score calculated for the associated findings. The risk level ranges from Minimum to Critical, giving users an immediate sense of asset's criticality and providing guidance in prioritizing business-critical or concerning assets. For example, a critical or high risk level indicates that an asset poses significant risk without mitigation controls, whereas a low risk level might indicate an acceptable risk or commonly found issues. A medium risk level might indicate that the asset should be safeguarded but might have a lower priority compared to higher-risk assets. Available risk levels: Minimum, Low, Medium, High, and Critical.
-- **ID**: A Universally Unique Identifier (UUID) generated and assigned to the asset by EASM.
-- **First Seen**: The timestamp when the asset was first discovered in a scan.
-- **Last Seen**: The timestamp when the asset was last observed in a scan.
-- **Status**: Indicates the status of the asset's relationship with your organization and allows you to review and determine whether an asset must be included in the inventory. You can modify the status of the asset using the drop-down menu. The following three statuses are supported for assets, and assets can be transitioned from one status to any other status depending on the requirements: Available Statuses
-
-See image.
-
-## Asset Details
-
-On the Details tab, you can access extensive information including the asset metadata, comprehensive information about the asset registry obtained from the Whois database, technologies and services observed to be running on the asset, and the digital certificates associated with it. This tab includes the following sections:
-
-- **General Information**: This section provides basic information about the asset, which varies across the different types of asset, as captured in the following table. Available Fields for Each Asset Type
-- **Whois**: The Whois protocol is a query-and-response system used to retrieve registration and ownership data of internet resources. EASM uses this protocol to provide detailed information about the registry of an asset using Whois for different types of assets including domains, hosts, web pages, ASNs, IP addresses, and IP blocks. Available Fields
-- **Discovery Chain**: This section presents the full path of asset discovery in a sequential link chain, originating from the seed asset and interconnected to a series of assets identified in the subsequent mapping, leading up to the discovery of the current asset. It enables asset source traceability and provides attestation of auto-attributed assets based on a seed, allowing you to self-validate your assets using the investigative trail provided. The discovery path is presented as a link chain, featuring the seed asset, intermediate nodes, and the current asset in a sequence, along with the services and attributes used to identify assets in each discovery hop as applicable. See Examples The following actions are supported: When an asset is discovered in more than one way, the discovery path with the highest confidence is shown.
-  - Each asset node in the discovery chain is clickable and takes you to the corresponding asset page for further investigation.
-  - To view the asset link with more contextual text, you can turn off the toggle button on the top right of this section. This displays the asset links in a series of steps with additional information about each asset node.
-  - You can zoom in and out of the discovery chain when viewing it in the link chain view and move it around the canvas.
-- **Technologies**: This section provides a tabulated list of technologies used on the asset and their associated details, such as the version number, CVE ID for any associated vulnerabilities or exploits, and more. This data highlights risky technologies used on the asset, such as those with known vulnerabilities or deprecated technologies (e.g., ISC BIND, Apache HTTP Server, etc.). This data helps you quickly identify potential weakness in your external attack surface.
-- **Services**: This section provides a tabulated list of services that are observed to be running on the asset. It includes details such as open ports and their associated services, allowing you to identify any risky or unsecured ports that should not be accessible from the internet (e.g., insecure remote services commonly targeted by attackers). Information such as port number, protocol, and dates when the open port was first and last observed is available.
-- **SSL/TLS Certificates**: This section provides a tabulated list of SSL/TLS certificates used by the asset, highlighting old or outdated certificate versions that are often targeted by nefarious actors or versions that can be reverted to a previous version. The information provided includes SSL/TLS version, the server name protected by the certificate, issued date and expiration date for the certificate, and dates when the certificate was first and last observed in a scan.
-
-See image.
-
-## Risk Insights
-
-On the Risk tab, you can access information about the vulnerabilities and risks identified in the asset. This information helps you identify and remediate these issues by applying patches to mitigate the CVEs, retiring old technologies and services that are not in commission anymore, and adopting an access solution that can avoid exposure to unauthorized parties.
-
-This tab includes an overview of the asset's risk metrics and a list of risk findings associated with the asset, as explained in the following sections:
-
-- **Findings by Risk Level**: The findings associated with the asset plotted against risk levels in a bar graph, providing an overview of the distribution of findings across the risk levels. You can hover over each bar to view the number of findings marked with that specific risk level.
-- **Findings**: A tabulated list of all risk findings identified in the asset along with the number of findings indicated in the table header. This information provides visibility into all vulnerabilities, misconfigurations, and exposures detected in the asset, helping you assess the asset's potential threat vectors and address the issues. Available Fields
-
-You can use the **Settings** icon to select the columns that must be shown or hidden from the asset table. In addition, you can sort the list by specific table columns using the **Sort** icon that appears in the column header.
-
-See image.
-
-- **Approved**: Indicates that the asset comes under your organization's responsibility or management. Assets in this state are periodically scanned to update their inventory details and their connections are also scanned. After assets are attributed to your organization through the discovery process, they are validated by EASM and the verified assets are marked with this status. All seed assets are marked as Approved by default.
-- **Candidate**: Indicates that the asset needs further investigation into whether it comes under the responsibility of your organization. This is the default status for all attributed assets before they are validated and marked as Approved. Attributed assets are automatically validated by EASM after discovery. However, specific assets that are not validated by EASM need to be manually verified by admins. Additionally, if an asset's connection with your organization needs to be reviewed, you can change the asset's status to Candidate. Scanning of assets in this state is temporarily suspended, and the asset's successive connections are also not scanned.
-- **Archived**: Indicates that the assets are reviewed and are confirmed to have no link to your organization, or can be permanently removed from scanning for other reasons. Assets in this state and their successive connections are removed from the scanning process.
-
-See image.
-
-Approved assets are continuously monitored and are given higher visibility in the EASM Admin Portal to help you easily identify, prioritize, and manage them. This is reflected in the [Assets Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-assets-overview-dashboard) that highlights key metrics on approved assets and the Assets page that lists the approved assets by default.
-
-- **Name**: An identifier for the finding sourced from the scan or assigned by EASM. Depending on the type of finding, this field can contain a wide variety of identifiers, such as CVE ID, VPN, Self-Signed Certificate, etc.
-- **Risk Level**: The amount of risk quantified for the finding using one of the following values: Low, Medium, High, and Critical.
-- **Category**: The classification of the finding as Exposure, Vulnerability, or Misconfiguration, which provides context about the finding instantly.
-- **Scan Type**: The scanning service that was used to uncover the risk finding. The available scan types are Web, Network, Certificate, and DNS scans.
-- **First Seen**: The timestamp when the finding was first detected in the asset.
-- **Last Seen**: The timestamp when the finding was last observed in the asset.
-
-You can access detailed information about each finding from the Findings page. To learn more, see [Understanding Finding Details](https://help.zscaler.com/easm/understanding-finding-details).
-
-| Asset Type | Field Name | Description |
-| --- | --- | --- |
-| **Domain** | No of Subdomains | The number of subdomains associated with the asset. |
-| Registration Expiration | The date when the asset's registration expires. |  |
-| WHOIS Registrar | The registrar listed in the Whois record. |  |
-| **Host** | Revealing Hostname | A Boolean value indicating whether the hostname exposes sensitive information about your asset infrastructure. |
-| TLS Versions Supported | The TLS versions supported by the asset. |  |
-| Country | The country of origin detected for the asset. |  |
-| IP Address | The IP address detected for the asset. |  |
-| **Web Page** | Revealing Hostname | A Boolean value indicating whether the hostname exposes sensitive information about your asset infrastructure. |
-| TLS Versions Supported | The TLS versions supported by the asset. |  |
-| **Certificate** | Certificate Issued | The date when the certificate was issued. |
-| Certificate Expires | The date when the certificate expires. |  |
-| Issuer Organization Name | The name of the entity (i.e., Certificate Authority) that was responsible for issuing the certificate. |  |
-| Country | The country where the subject's organization is located. |  |
-| Signature Algorithm | The signature key algorithm used to encrypt the certificate. |  |
-| Subject Common Name | The server name protected by the SSL certificate. |  |
-| Subject Organization Name | The name of the organization to which the certificate is issued. |  |
-| **ASN** | Allocation Date | The date when the Internet Assigned Numbers Authority (IANA) allocated an Autonomous System Number (ASN). |
-| Registry | The IANA registry which is responsible for overseeing the global coordination of the internet's unique identifiers, such as IP addresses, domain names, and protocol parameters. |  |
-| IPv4 Addresses | The IPv4 address space controlled by the AS. |  |
-| IPv6 Prefixes | The IPv6 prefix owned by the AS. |  |
-| Registrant Organization | The organization that owns the registered entity. |  |
-| AS Full Name | The full name of ASN. |  |
-| **IP Address** | Country | The country of origin detected for the asset. |
-| ASN | The ASN associated with the asset. |  |
-| WHOIS Registrant Organization | The organization that owns the registered entity as listed in the Whois record. |  |
-| WHOIS Registrar | The internet company whose service was used to register the entity as listed in the Whois record. |  |
-
-- **Registrant Organization**: The organization that owns the registered entity.
-- **Registrant Email**: Any contact email addresses provided by the registrant.
-- **Registrar**: The internet company that was used to register the asset. Popular registrars include GoDaddy, Namecheap, Bluehost, Domain.com, etc.
-
-These fields are available for all asset types except for certificates.
-
-- **Web Page**: In this example, the source is a seed domain configured by the admin. A Whois query for the registrant organization reveals a domain, and subsequently, a web page is discovered via the HTTP header for URL redirection. See image.
-- **IP Address**: The source is a seed domain. The domain host is identified, and the IP address is obtained using DNS records. See image.
-- **TLS Certificate**: The source is a seed domain. The domain host is identified, and then the host certificate is obtained through TLS discovery. See image.
-
-[Image: Accessing asset details page from the list view in EASM]
-
-[Image: Going back to the list view from asset details page in EASM]
-
-[Image: Asset overview section providing general information]
-
-[Image: Asset details tab providing extensive information about the asset in EASM]
-
-[Image: Risk findings associated with asset in EASM]
-
-[Image: Asset status change from the asset details page in EASM]
-
-[Image: Asset discovery chain for a web page]
-
-[Image: Asset discovery chain for an IP address]
-
-[Image: Asset discovery chain for a TLS certificate]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/understanding-asset-discovery","lastmod":"2024-11-29T06:06Z","nid":"1503541"} -->
-## Understanding Asset Discovery
-
-- Source: https://help.zscaler.com/easm/understanding-asset-discovery
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Asset Discovery > Understanding Asset Discovery
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on Zscaler EASM asset discovery, its features, benefits and use cases for securing internet-facing assets.
-
-In the modern digital landscape, organizations deal with increasingly complex external attack surfaces, driven by their expanding online presence. As organizations expand digitally, their attack surfaces grow, introducing new potential vulnerabilities. Unknown or unmonitored assets are particularly dangerous because they might not be regularly updated or secured, leaving them exposed to attacks. This expansion includes assets resulting from mergers and acquisitions or third-party services that were once used but have since been forgotten.
-
-Asset discovery, a core function of EASM, helps organizations identify, inventory, and continuously monitor their internet-facing assets. This capability provides critical visibility into risks and potential vulnerabilities. Asset discovery involves identifying and inventorying all internet-facing assets an organization owns or manages. These assets include domains, hosts, web pages, certificates, ASNs, IP addresses, and IP blocks exposed to the public internet. In EASM, asset discovery provides organizations with a clear view of their external attack surface by mapping out these assets and any risks associated with them. The discovery process ensures that even unknown, unmanaged, or forgotten assets—often referred to as "shadow IT"—are identified and brought under security management.
-
-Effective asset discovery enables organizations to:
-
-- **Gain Visibility**: Establish a complete inventory of all internet-facing assets, which is critical for managing external threats.
-- **Identify Risks**: Proactively uncover and address risks from both known and unknown assets.
-- **Prioritize Remediation**: Prioritize actions to mitigate vulnerabilities, based on the risks associated with each asset.
-- **Monitor Changes**: Continuously track changes in the asset inventory, allowing security teams to respond quickly to new risks.
-
-To learn more about the use cases of EASM, see [What is Zscaler EASM?](https://help.zscaler.com/easm/what-zscaler-easm)
-
-## How Asset Discovery Works in EASM
-
-EASM's asset discovery process starts with the use of seeds. A seed is a legitimate asset provided by the organization, such as a known domain, IP address, or IP block, which serves as the starting point for discovery. EASM then uses this seed to begin mapping the organization’s external attack surface through a recursive process.
-
-Seeds are part of the discovery profile and EASM allows you to create distinct discovery profiles for different business entities (e.g., parent companies, subsidiaries), allowing organizations to have granular control over how they manage their attack surface.
-
-The following sections outline the key steps in EASM's asset discovery and monitoring process:
-
-1. **Seed-based Scanning**: EASM starts by scanning the seed, mapping its direct connections and discovering related assets.
-2. **Discovery Chain**: When the first level of assets connected to the seed is found, EASM recursively scans subsequent levels of connections, ultimately building a comprehensive map of the organization's attack surface.
-3. **Risk Evaluation**: After assets are discovered, EASM evaluates each asset against a set of risk parameters. This includes identifying known vulnerabilities, misconfigurations, and exposed sensitive services. Risks are continuously monitored as part of the asset inventory to provide real-time updates on the organization's external exposure.
-4. **Automated Monitoring**: After the discovery process is complete, EASM continues to monitor the organization's external attack surface through periodic scans. This ensures that any new risks are detected promptly and that any changes to existing assets are tracked.
-
-To learn how to set up asset discovery in EASM, see [Step-by-Step Configuration Guide for EASM](https://help.zscaler.com/easm/step-step-configuration-guide-easm).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/understanding-dashboards","lastmod":"2025-01-28T00:36Z","nid":"1503521"} -->
-## Understanding Dashboards
-
-- Source: https://help.zscaler.com/easm/understanding-dashboards
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Dashboards & Analytics > Understanding Dashboards
-- Last modified: 2025-01-28T00:36Z
-- Summary: Information on dashboards in Zscaler External Attack Surface Management (EASM), their features, and how they help in monitoring digital assets and assessing risk insights.
-
-Dashboards are essential tools for presenting key information from related data sources in a format that is easy to interpret, using various data visualization elements, such as graphs, tables, and charts. Zscaler EASM provides two dynamic and interactive dashboards, namely Assets Overview and Insights Overview. The Assets Overview dashboard provides a summary of the approved asset inventory that constitutes your organization's external attack surface, while the Insights Overview dashboard provides information on the vulnerabilities and risks associated with those assets. These dashboards are designed to aggregate and display key metrics related to assets and risk insights, helping you quickly identify areas of concern. By offering a near real-time view of your organization's evolving attack surface, these dashboards enable you to prioritize and address business-critical vulnerabilities, ensuring the protection of your internet-exposed asset infrastructure from potential threats.
-
-The Assets Overview and Insights Overview dashboards serve as valuable starting points for identifying and understanding the threat landscape of your digital assets. Each dashboard features a collection of widgets specifically designed to present key metrics relating to assets or risk findings. These dashboards are highly interactive, allowing you to perform various actions within each widget, such as adjusting time frames, hovering over data points to view detailed information, and clicking on specific data points to access a filtered view of relevant entities on a different page in EASM. After identifying the most critical threats in your infrastructure using the information presented on the dashboard, you can drill down on the assets or risk findings for further analysis.
-
-The following sections provide a detailed breakdown of each dashboard.
-
-## Insights Overview Dashboard
-
-The Insights Overview dashboard provides a comprehensive summary of risk findings within your organization's digital attack surface, using clear graphical representations to highlight critical risk metrics. These findings include undetected vulnerabilities, misconfigurations, and compliance violations across your internet-exposed digital assets, which have been discovered and inventoried by EASM.
-
-The dashboard presents key metrics across various parameters, such as risk trends, distribution of findings by risk levels and predefined categories, and the top locations with the highest concentration of risks. Additionally, it summarizes critical findings in specific areas, such as exposed sensitive services, VPN appliances, and risks associated with SSL/TLS certificate expiration and domain registration expiration. Specific examples of risk findings include Common Vulnerabilities and Exposures (CVEs), SSL/TLS misconfigurations or outdated versions, expired digital certificates, domain registration expiration, insecure HTTP headers, exposed VPN appliances, and sensitive services such as RDP, SSH, VNC, Telnet, and SNMP.
-
-The dashboard also monitors lookalike domains—fraudulent domains created by bad actors to resemble legitimate domain names associated with your organization, which are often used to deceive users into downloading malware, divulging sensitive information, and perpetrating other forms of cyberattacks.
-
-Each of these key metrics is displayed within an interactive widget on the dashboard, allowing you to drill down into specific data points for further analysis. You can easily switch between different EASM organizations by selecting the desired organization within the user interface, enabling you to effectively monitor and address the most critical threats to your infrastructure.
-
-See image.
-
-To learn more about this dashboard and how to interact with the dashboard widgets, see [Accessing & Interacting with the Insights Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-insights-overview-dashboard).
-
-## Assets Overview Dashboard
-
-The Assets Overview dashboard provides a comprehensive summary of your organization's internet-facing digital assets, which have been verified as part of your digital infrastructure. This dashboard offers visibility into your external attack surface, presenting key metrics related to the risks and vulnerabilities associated with these assets. EASM uses advanced scanning techniques and intelligence-gathering tools to identify and analyze exposed assets across the internet, including unknown or forgotten assets. When discovered, these assets are inventoried, classified, and monitored through periodic scans. The latest data is then presented on the Assets Overview dashboard using graphical representations.
-
-This dashboard allows you to quickly assess the security posture of your asset infrastructure, providing real-time updates on vulnerabilities, misconfigurations, and compliance violations. By offering a high-level view of your organization's external attack surface, the dashboard enables timely identification of business-critical assets and the remediation of vulnerabilities, helping to prevent potential exploits.
-
-See image.
-
-To learn more about this dashboard and how to interact with the dashboard widgets, see [Accessing & Interacting with the Assets Overview Dashboard](https://help.zscaler.com/easm/accessing-interacting-assets-overview-dashboard).
-
-[Image: Insights Overview dashboard that provides a summary of risks and vulnerabilities discovered in the digital attack surface]
-
-[Image: Assets Overview dashboard that provides a summary of most concerning assets discovered in the digital attack surface]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/understanding-finding-details","lastmod":"2025-12-16T03:22Z","nid":"1503596"} -->
-## Understanding Finding Details
-
-- Source: https://help.zscaler.com/easm/understanding-finding-details
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Findings > Understanding Finding Details
-- Last modified: 2025-12-16T03:22Z
-- Summary: Information on understanding and analyzing finding details in Zscaler External Attack Surface Management (EASM), including risk assessment, impacted assets, and remediation insights.
-
-EASM investigates the security risks (or findings) that are uncovered in your organization's digital attack surface and catalogs them on the [Findings page](https://help.zscaler.com/easm/about-findings) (Insights > Findings). This page features a highly customizable, tabulated list of findings, allowing you to click each record to access detailed information about the finding and perform specific actions on a per-finding basis. The details provided for each finding are crucial for assessing the severity of risks, prioritizing them, and planning mitigation strategies. Additionally, each finding is also mapped to the assets affected by the finding in a many-to-many relationship (i.e., one finding can impact multiple assets and vice-versa).
-
-The finding details are presented in two distinct views, offering users the flexibility to drill down on the finding details as required. When you click a row in the findings table, a quick view of essential information about the finding opens in a right-side drawer (referred to as "Finding Details drawer" henceforth). This drawer features a tabbed interface for finding details, impacted assets, status change history, and Jira tickets. To view more detailed finding information, from the Finding Details drawer, you can access a full-page view of comprehensive details about the finding (referred to as "Finding Details page" henceforth). To do this, you need to click the View More Details button on the Finding Details tab of the Finding Details drawer.
-
-See image.
-
-The Finding Details page provides extensive information about the finding and also mirrors the tabbed interface for finding details, impacted assets, and tickets as seen in the Finding Details drawer. The Finding Details drawer is essentially a limited version of the Finding Details page and allows you to easily switch between different findings to view their details from the list view. On the other hand, the Finding Details page is more useful when analyzing a specific finding, and you need to access the complete data available for the finding. When you are on the Finding Details page, you can go back to the findings list view to access details of other findings.
-
-See image.
-
-The next sections cover all the finding details that are available, following the presentation layout and the comprehensive information tracked on the Finding Details page. On the Finding Details page (Insights > [Finding] > Finding Details > View More Details), the finding name is displayed at the top along with the finding's overview, details, and impacted assets.
-
-Some of the following documented fields are only available on the Finding Details page and are not present in the Finding Details drawer. Additionally, the organization of the content differs between the two views.
-
-## Finding Overview
-
-This section contains high-level information about the finding to help users get a baseline of the finding at a glance. This section includes:
-
-- **Category/Type**: The classification of the finding as **Exposure**, **Vulnerability**, or **Misconfiguration**, which provides context about the finding instantly. Each category of findings is uniquely processed and has slightly varying information presented for the findings within that category based on relevance. For example, the NVD CVSS Severity, CISA KEV Likelihood, and EPSS Likelihood are all most relevant to vulnerability findings rather than exposures or misconfigurations.
-- **Risk Level**: The risk level quantifies the amount of risk associated with a finding, and it is derived from the risk score computed for the finding. The risk level ranges from **Low**, **Medium**, **High**, and **Critical**. Risk levels help you with instant information about prioritizing business-critical findings. For example, a critical or high risk level indicates that the finding poses significant risk without mitigation controls, whereas a low risk level might indicate an acceptable risk. A medium risk level might indicate that the issue needs to be resolved to improve your security defenses but might have a lower priority compared to serious risks.
-- **Impacted Asset**: The asset impacted by the risk finding. Assets and findings can have many-to-many relationships (i.e., one finding can impact multiple assets and an asset can have multiple findings), and the complete list of assets impacted by the finding is listed under the **Other Impacted Assets** tab along with the count of assets displayed in the tab name.
-- **First Seen**: The timestamp of when the finding was first detected during scanning, adding more context to understanding the interaction with the finding.
-- **Last Seen**: The timestamp when the finding was last detected during scanning, adding more context to understanding the interaction with the finding.
-- **Finding Age**: The number of days elapsed since the first encounter with the finding until it was last seen, indicating how long the finding has been present in your asset infrastructure.
-- **Status**: Indicates the current stage in which the finding is present from discovery to closure. You can modify the status of the finding using the drop-down menu. List of Available Statuses
-
-See image.
-
-## Finding Details
-
-On the Details tab, you can find crucial information about the finding that provides more context about the finding to help you understand and analyze the finding more in depth. This section includes:
-
-- **Finding Risk Score**: A risk score computed for the finding based on multiple vectors such as threat severity, likelihood, and impact using a combination of open source intelligence (OSINT) on vulnerability risk computation and Zscaler's proprietary risk computation techniques. The risk score is a numerical value ranging from 1 to 100. The risk score is shown in a half donut chart with the risk score and risk level presented at the center and an indicator used to point towards the color-coded risk score meter in the donut chart.
-- **Scan Type**: The scanning service that was used to uncover the risk. The available scan types are **Web**, **Network**, **Certificate**, and **DNS** scans. For example, domain expiration is likely to be detected in a DNS scan, SSL/TLS outdated version might be detected in a web scan, and a CVE vulnerability might be detected in a web, DNS, or network scan.
-- **NVD CVSS Severity**: The Common Vulnerability Scoring System (CVSS) score that indicates the qualitative measure of severity of a vulnerability using a numerical value ranging from 1 to 10, if applicable.
-- **CISA KEV Likelihood**: Indicates whether a vulnerability is listed in the [Known Exploited Vulnerabilities (KEV) catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) using a Boolean value, if applicable.
-- **EPSS Likelihood**: The Exploit Prediction Scoring System (EPSS) likelihood indicates the probability that a vulnerability can be exploited in the wild, if applicable. The value is represented in a percentage.
-- **Description**: A detailed description of the finding gathered from an open-source intelligence, such as [National Vulnerability Database (NVD)](https://nvd.nist.gov/), and Zscaler's research team.
-- **[Scan Output]**: This section contains the complete output of the scan that was used to identify the finding. This section is labeled differently for assets depending on their type and the corresponding scan performed (e.g., HTTP Response, Nmap Response, and Certificate Response).
-- **Matched Evidence**: This section contains specific portions of the scan results that attest to the finding. This information provides attestation of detected findings and enables organizations to self-validate their findings using the investigative trail provided.
-
-See image.
-
-Specific finding details, such as NVD CVSS Severity, CISA KEV Likelihood, and EPSS Likelihood are only applicable to vulnerability findings which group Common Vulnerabilities and Exposures (CVE). CVE is a list of publicly disclosed vulnerabilities maintained by MITRE.
-
-## Impacted Assets
-
-On the **Other Impacted Assets** tab, you can access the list of all assets that are impacted by the risk, excluding the asset that's already displayed in the Overview section. This section provides visibility into how widely the risk is spread within your asset infrastructure by aggregating the risk impact. The assets are tabulated, and the following information is available for each asset.
-
-Available Fields
-
-The number of assets that are impacted by the risk is included in the tab name. You can use the **Settings** icon to select the columns that must be shown or hidden from the asset table. In addition, you can sort the list by specific table columns using the **Sort** icon that appears in the column header.
-
-See image.
-
-## Tickets
-
-This tab is available if [Jira integration is enabled](https://help.zscaler.com/easm/configuring-jira-integration) for the organization with the finding is associated. On this tab, you can create and view Jira tickets for this finding. When creating the tickets, you can fill out a set of predefined Jira fields, such as Project, Issue Type, Component, Priority, and Assignee.
-
-Jira ticket creation in EASM and ticket synchronization between Jira and EASM requires an active connection established between your Jira instance and EASM organization through a valid personal access token retrieved from Jira.
-
-To add a new ticket, click **Create**, provide the required information, and submit the details. To learn more, see [Creating Jira Tickets for Findings](https://help.zscaler.com/easm/creating-jira-tickets-findings). After the ticket is created, the record is added to Jira along with data fetched from EASM such as the finding details and any attachment files. The Jira ticket ID and status are reflected in EASM immediately along with other information submitted. The ticket record details automatically synchronize between Jira and EASM.
-
-See image.
-
-- **Not Verified**: All the risk findings identified by EASM in your organization's attack surface are tagged with the label, Not Verified.
-- **Verified**: Risk findings are investigated manually and are verified to be present (e.g., verifying an open port flagged on a host).
-- **Risk Accepted**: Represents risk findings that are deemed acceptable. For example, a jump server with port 22 open and exposed to the internet might be for intended use.
-- **Resolved**: Risk findings for which remediation steps are taken or are planned can be marked as resolved. With the previous example, if the server is planned to be moved behind Zscaler Private Access (ZPA) as a resolution, then it could be marked as resolved. However, if the finding is discovered again in a subsequent scan, then it is marked as Not Verified.
-- **Disputed**: If the manual verification of the finding turns out different from the risk finding, the finding can be moved to the Disputed status, indicating that it might be a false positive.
-
-See image.
-
-The Insights Overview dashboard presents data on findings that are in Not Verified and Verified statuses to highlight risks that need to be addressed to eliminate threats and penetration by bad actors into your network. Findings that are in Risk Accepted, Resolved, or Disputed statuses are not presented in the dashboard, as these risks are considered as not requiring any further actions from your security team. However, risks in these statuses can be moved to Not Verified or Verified if they require further examination. To learn more, see [Modifying Finding Status](https://help.zscaler.com/easm/modifying-finding-status).
-
-- **Name**: The name of the asset.
-- **Risk Level**: The risk level assigned to the asset.
-- **Scan Type**: The type of scan through which the asset was discovered, such as Web, DNS, or Network type scans.
-- **Status**: The [status](https://help.zscaler.com/easm/changing-asset-status) of the asset from Approved, Candidate, or Archived.
-- **First Seen**: The timestamp when the finding was first detected in the asset.
-- **Last Seen**: The timestamp when the finding was last observed in the asset.
-
-You can access detailed information about each asset from the Assets page. To learn more, see [Understanding Asset Details](https://help.zscaler.com/easm/understanding-asset-details).
-
-[Image: Accessing finding details page from list view in EASM]
-
-[Image: Navigating to findings list view from details page in the EASM Admin Portal]
-
-[Image: Finding overview section in EASM showing basic information about the finding]
-
-[Image: Finding status drop-down menu in the finding details page in EASM Admin Portal]
-
-[Image: Finding details tab in EASM Admin Portal showing key information about the finding]
-
-[Image: List of assets impacted by a finding shown in the EASM Admin Portal]
-
-[Image: Creating and linking Jira ticket with EASM finding from the EASM Admin Portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/understanding-lookalike-domain-details","lastmod":"2024-11-29T06:06Z","nid":"1508146"} -->
-## Understanding Lookalike Domain Details
-
-- Source: https://help.zscaler.com/easm/understanding-lookalike-domain-details
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Insights > Lookalike Domains > Understanding Lookalike Domain Details
-- Last modified: 2024-11-29T06:06Z
-- Summary: Information on lookalike or phishing domains along with their details populated in EASM which can be analyzed for enforcing threat mitigation controls.
-
-The lookalike domains that are detected for your seed domains are investigated and cataloged on the [Lookalike Domains page](https://help.zscaler.com/easm/about-lookalike-domains) (Insights > Lookalike Domains). This page provides a customizable, tabulated list where you can click each domain entry to access more detailed information and take specific actions. The lookalike domain details consist of contextual information, helping you understand key aspects, such as the original domain forged by the lookalike domain, domain registration details, risk category and risk score, deception tactics used in the domain name, domain detection timeline, and status.
-
-To view comprehensive information about a lookalike domain, click on an entry in the table. A right-side drawer referred to as the Lookalike Domain Details drawer opens. In this drawer, you can access the following information about the lookalike domain:
-
-- **Original Domain**: The legitimate domain mimicked by the lookalike domain.
-- **Lookalike Domain Annotation**: A label for the lookalike domain.
-- **Risk Category**: The risk categorization of the lookalike domain. Available Risk Categories
-- **Risk Score**: A risk score assigned for the lookalike domain.
-- **Deception Method**: The deception tactic used in the lookalike domain name to impersonate a legitimate domain. Examples of deception techniques include the use of homograph (i.e., by exploiting similar-looking characters or homoglyphs), substituting letters with numbers, hyphenation, intentional typos, adding, removing, or transposing letters, etc.
-- **Lookalike Domain Registrar**: The internet company that was used to register the domain, if available. Popular registrars include GoDaddy, Namecheap, Bluehost, Domain.com, etc.
-- **Lookalike Domain Registered**: Indicates whether the domain is registered with a registrar or not.
-- **Lookalike Registrant Organization**: An individual or entity that owns the registered domain, if available.
-- **Lookalike Registration Expiration**: The domain registration expiration date, if available.
-- **First Seen**: The timestamp when the lookalike domain was first identified in a scan.
-- **Last Seen**: The timestamp when the lookalike domain was last observed in a scan.
-- **Status**: The status assigned to the lookalike domain entry from Not Verified, Verified, Risk Accepted, Resolved, and Disputed. You can modify the status using the drop-down menu as needed. Available Statuses
-- **Description**: A description of the lookalike domain, why it is suspicious, and the deception tactics used.
-
-See image.
-
-- **Verified Phishing**: Indicates that the domain is verified to be a phishing site by Zscaler's web risk analyzer service.
-- **Registered Lookalike**: Indicates that the domain is registered through an internet company that provides domain registration services (i.e., registrar).
-- **Preventative Lookalike**: Indicates that the domain is not registered with a registrar.
-
-- **Not Verified**: All lookalike domains initially detected by EASM for your legitimate seed domains are automatically tagged with the label "Not Verified".
-- **Verified**: Lookalike domains are manually investigated and verified for risks. An example could be a high-risk domain that is verified to be a phishing site.
-- **Risk Accepted**: Represents that the risk is deemed acceptable. An example could be a domain that is not registered yet and can be put on the watch list.
-- **Resolved**: Lookalike domains for which remediation steps are taken or are planned can be marked as resolved. For example, if a fake domain is taken offline or suspended by the registrar after reporting and the threat is eliminated, it can be marked as resolved. However, if the lookalike domain is discovered again in a subsequent scan, then it is marked as "Not Verified".
-- **Disputed**: If the manual verification of a lookalike domain turns out differently from the original detection, the lookalike domain can be moved to the Disputed status, indicating that it might be a false positive.
-
-See image.
-
-[Image: Lookalike domain details page showing key information in the EASM Admin Portal]
-
-[Image: Lookalike domain status change in the EASM Admin Portal]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/easm/what-zscaler-easm","lastmod":"2025-01-06T23:56Z","nid":"1503636"} -->
-## What Is Zscaler EASM?
-
-- Source: https://help.zscaler.com/easm/what-zscaler-easm
-- Product: External Attack Surface Management
-- Path: External Attack Surface Management Help > Getting Started > What Is Zscaler EASM?
-- Last modified: 2025-01-06T23:56Z
-- Summary: Information on Zscaler External Attack Surface Management (EASM), its features, benefits, and use cases for securing internet-facing assets.
-
-In today's digital landscape, organizations face an ever-expanding attack surface due to rapid cloud adoption, the proliferation of shadow IT, and the continuous evolution of cyber threats. Zscaler External Attack Surface Management (EASM) addresses these challenges to help organizations gain visibility into and protect their internet-facing digital assets.
-
-External Attack Surface Management refers to the continuous discovery, inventory, classification, and monitoring of an organization's digital assets that are exposed to the internet. These assets include domains, IP addresses, subdomains, SSL/TLS certificates, and more. EASM tools are crucial because they provide a real-time view of the external attack surface, helping organizations identify and mitigate vulnerabilities before they can be exploited by malicious actors.
-
-Zscaler EASM distinguishes itself by integrating advanced scanning techniques and intelligence gathering with Zscaler's Zero Trust Exchange (ZTE) platform. This integration allows the tool to not only identify exposed assets but also prioritize vulnerabilities based on the likelihood of exploitation and the potential impact on the organization.
-
-## Key Features and Benefits
-
-The key features and benefits offered by EASM for managing and securing your external attack surface are as follows:
-
-- **Comprehensive Asset Discovery**: EASM uses both passive and active scanning methods to continuously discover and inventory all internet-facing assets. This includes not only known assets but also forgotten or unknown assets in your digital infrastructure that might have been overlooked.
-- **Risk-Based Prioritization**: Unlike traditional vulnerability management tools that focus solely on severity, EASM employs a risk-based approach. It considers factors such as exploit likelihood, derived from sources like the CISA KEV catalog, to prioritize remediation efforts.
-- **Real-Time Monitoring**: EASM continuously monitors the discovered assets for changes or new vulnerabilities, providing real-time alerts to security teams. This proactive approach ensures that organizations can respond swiftly to emerging threats.
-- **Actionable Insights**: EASM not only identifies vulnerabilities but also provides detailed remediation guidance. This includes suggestions for mitigating risks associated with misconfigurations, outdated software, and other security issues.
-
-## EASM Use Cases
-
-The following use cases highlight how EASM empowers organizations in different scenarios to enhance their security posture:
-
-- **Security Posture Management**: By providing a complete view of the external attack surface, EASM helps organizations manage their security posture effectively, ensuring that all internet-facing assets are secure and compliant.
-- **M&A Diligence**: During mergers and acquisitions, EASM can be used to assess the security posture of the target company's digital footprint, identifying any potential risks that need to be addressed.
-- **Continuous Compliance Monitoring**: EASM supports compliance efforts by continuously monitoring and reporting on the organization's external assets, helping to meet regulatory requirements.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/identity-protection/about-alerts","lastmod":"2026-07-12T07:06Z","nid":"1538787"} -->
-## About Alerts
-
-- Source: https://help.zscaler.com/identity-protection/about-alerts
-- Product: Identity Protection
-- Path: Identity Protection Help > Alerts > About Alerts
-- Last modified: 2026-07-12T07:06Z
-- Summary: Information on how the Alerts page in Identity Protection helps you monitor alert activity.
-
-Alerts are triggered to notify you about anomalous activities related to identities. Alerts provide details about the detected activity, associated user or entity, and the risk level. Alerts for similar kinds of anomalous activities are correlated and grouped into incidents to help security teams investigate potential threats and remediate issues. Alerts aggregate data from different sources such as [ITDR Change Detection AD](https://help.zscaler.com/itdr/about-active-directory-change-detection) and [ITDR Change Detection Entra](https://help.zscaler.com/itdr/about-entra-id-change-detection).
-
-Alerts provide the following benefits and enable you to:
-
-- Review alerts aggregated from different sources to get in-depth insights about identity-related threats across your organization.
-- Review the alert details and remediate the issues.
-
-## About the Alerts Page
-
-On the Alerts page (Identities > Alerts), you can do the following:
-
-1. Select from system-saved views or [views you previously saved](https://help.zscaler.com/identity-protection/managing-saved-views).
-2. Search for an alert.
-3. [Save the current view](https://help.zscaler.com/identity-protection/managing-saved-views).
-4. [Filter](https://help.zscaler.com/identity-protection/using-filters) the alert information.
-5. See the number of alerts triggered for each integrated product.
-6. View the distribution of alerts across different severity score ranges, and identify the overall risk level to prioritize high severity alerts and remediate the issue.
-7. View the number of alerts detected, the number of incidents created by grouping the alerts, and the number of active incidents. This overview depicts the alert volume versus the actual investigated incidents.
-8. Select alerts from the list, and click **Update**to change the following settings:
-  - **Severity**: Select the severity level for the alert (**Critical**, **High**, **Low**, **Medium**, or **None**).
-  - **Status**: Select the status for the alert (**Remediated**, **Acknowledged**, **Confirmed**, or **Discovered**).
-  - **Title**: Enter the title for the alert.
-  - **Verdict**: Select the verdict for the alert (**Accepted**, **Executed**, **Partial**, **Proposed**, **Scheduled**, **Success**, **Under Review**, or **Recommendation Status Unspecified**).
-9. Select alerts from the list, and click **Create Incident**to create an incident based on the selected alerts.
-10. Group the alerts by category (e.g., alert first seen, alert last seen, alert tags).
-11. Refresh the alerts table to reflect the most current information.
-12. Export the list of alerts and their associated details as a CSV file.
-13. Modify the columns displayed in the table.
-14. Click an alert to view its details. For each alert, you can see:
-  - **ID**: The unique identifier of the alert.
-  - **Severity**: The severity level of the alert (**Critical**, **High**, **Low**, **Medium**, or **None**).
-  - **Severity Score**: The severity score of the alert.
-  - **Title**: The title of the alert.
-  - **Created**: The date the alert was created.
-  - **Sources**: The source of the alert (e.g., alerts triggered by Zscaler have the Zscaler logo).
-  - **Tactic**: The MITRE ATT&CK tactic for which the alert is triggered.
-  - **Technique**: The MITRE ATT&CK technique for which the alert is triggered.
-
-[Image: The Alerts page in the Identities app]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/identity-protection/about-identity-findings","lastmod":"2026-05-17T07:06Z","nid":"1538792"} -->
-## About Identity Findings
-
-- Source: https://help.zscaler.com/identity-protection/about-identity-findings
-- Product: Identity Protection
-- Path: Identity Protection Help > Identity Findings > About Identity Findings
-- Last modified: 2026-05-17T07:06Z
-- Summary: Information about identity findings in Identity Protection.
-
-Identity Findings provide visibility into identity-related security issues detected across connected identity providers and directories. These findings highlight misconfigurations, insecure authentication methods, exposed credentials, and other identity risks that attackers could exploit. Security teams can review the security risks and prioritize remediation based on severity.
-
-Identity Findings provides the following benefits and enables you to:
-
-- Identify identity-related security risks such as exposed credentials, insecure authentication methods, and misconfigured settings.
-- Prioritize remediation based on severity.
-- Monitor identity security posture over time using severity trends and distribution insights.
-- Investigate affected identity entities such as users, groups, or applications associated with each finding.
-- Understand potential attack paths through mapped adversary tactics and techniques associated with identity risks.
-
-## About the Identity Findings Page
-
-On the Identity Findings page (Identities > Identity Findings), you can do the following:
-
-1. [Filter identity findings based on different parameters](https://help.zscaler.com/identity-protection/using-filters) (e.g., **Title**, **Tenant Name**, and **MITRE ATT&CK ID**).
-2. Search for an identity finding based on keywords.
-3. View the summary of identity findings in the following widgets:
-  - **Identity Findings Severity Over Time**: Displays the trend of identity findings across severity levels (**Critical**, **High**, **Medium**, or **Low**) over a period of time.
-  - **Identity Findings Severity**: Displays the distribution of identity findings by severity level (**Critical**, **High**, **Medium**, or **Low**).
-4. View the list of identity findings across tenants of identity providers and directories. For each finding, you can see:
-  - **ID:**The unique identifier for the identity finding.
-  - **Severity Score**: The risk level of the finding based on the severity score.
-  - **Title**: The title of the finding.
-  - **Tenant**: The tenant where the finding was detected.
-  - **Affected Entities**: The count and type of the impacted entities.
-  - **Vulnerability Exploit Ease**: How easily an attacker can exploit the vulnerability based on required skills, conditions, and available tools.
-  - **Techniques**: The relevant MITRE techniques associated with the risk.
-  - **Last Seen**: When the finding was first and most recently detected.
-  - **Vulnerability Remediate Ease**: How easily the vulnerability can be fixed based on required effort, changes, and potential impact on systems and operations.
-5. Group the list of identity findings based on specific parameters (e.g., **Identity Finding ID**, **Identity Finding First Seen**, **Identity Finding Last Seen**).
-6. Refresh the data in the identity findings list.
-7. Export the identity findings list as a CSV file.
-8. Customize the identity findings list by including or excluding specific columns.
-9. [View detailed information for each identity finding](https://help.zscaler.com/identity-protection/viewing-identity-finding-details).
-10. Display a different page of the identity findings list.
-
-[Image: About the Identity Findings page]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/identity-protection/about-remediation-dashboard","lastmod":"2026-09-30T06:36Z","nid":"1545650"} -->
-## About the Remediation Dashboard
-
-- Source: https://help.zscaler.com/identity-protection/about-remediation-dashboard
-- Product: Identity Protection
-- Path: Identity Protection Help > Analytics > About the Remediation Dashboard
-- Last modified: 2026-09-30T06:36Z
-- Summary: Information on the Remediation dashboard in Identity Protection.
-
-The Remediation dashboard in Identity Protection provides insights into critical identity risks such as insecure account management, credential exposure, etc. You can view metrics related to severity distribution, exploitability, remediation ease, and findings across tenant, type, and identities. This helps security teams to assess the risks, prioritize recurring issues, and remediate quickly.
-
-The Remediation dashboard provides the following benefits and enables you to:
-
-- Have consolidated visibility into identity risks across tenants, categories, and user types.
-- Prioritize vulnerabilities based on exploit and remediation ease.
-- Strengthen security posture with actionable insights, including configuration changes, privilege adjustments, and alternative control applications.
-
-## About the Remediation Dashboard
-
-On the Remediation dashboard (Identities > Remediation), you can do the following:
-
-1. [Apply filters](https://help.zscaler.com/unified/using-filters) to view specific data and [save a view](https://help.zscaler.com/unified/creating-managing-saved-views).
-2. Click the **Export** icon to download the data as a PDF.
-3. View statistics of critical findings in the following widgets:
-  - Statistics
-  - Critical Findings By Tenant
-  - Critical Findings By Type
-  - Critical Findings By Remediation Ease
-  - Critical Findings By Exploit Ease
-  - Critical Findings By Admin
-  - Findings By User Type
-  - Admin Related Critical Findings By Exploit Ease
-
-View the total critical findings that can be easily exploited and remediated, and newly detected critical findings.
-
-See image.
-
-[Image: Critical identity findings overview]
-
-View the distribution of identity risks across tenants in a bar chart. Each bar represents tenants and the number of critical findings detected.
-
-See image.
-
-[Image: Critical findings distribution across tenants]
-
-View the identity risks categorized by vulnerability type, such as insecure password and group management, weak authentication measures, insecure permissions, etc.
-
-See image.
-
-[Image: Critical findings based on type]
-
-View the identity risks based on the effort required to fix them. The donut chart divides critical findings into easy, moderate, and difficult. This breakdown helps you understand both the scale of critical issues and the effort required to address them.
-
-The chart shows the proportion of findings in each category, while the table lists vulnerabilities, such as exposed passwords, legacy authentication, or missing MFA, along with their remediation ease.
-
-See image.
-
-[Image: Critical findings based on remediation ease and vulnerability]
-
-View identity vulnerabilities based on how easily an attacker can exploit them. The donut chart divides critical findings into exploitable levels, such as easy, moderate, and difficult. The chart shows the distribution across these categories, while the table lists specific vulnerabilities, such as excessive access groups, exposed passwords, or legacy authentication, along with their exploit ease rating. Easily exploitable represents the highest risk because these findings require minimal attacker effort, where difficulty demands more advanced attack techniques.
-
-See image.
-
-View the distribution of critical identity findings across different categories of users. The donut chart provides a quick visual breakdown of internal users, external users, and other identities, with the total number of findings displayed at the center.
-
-See image.
-
-[Image: Critical findings based on exploit ease and severity]
-
-View the identity vulnerabilities associated with administrative accounts. The donut chart shows the proportion of admin accounts with active critical findings, indicating risk spread. The table breaks down the type of vulnerabilities detected, such as weak authentication measures, insecure permissions, privilege management issues, etc.
-
-See image.
-
-[Image: Critical findings based on admin account and vulnerability]
-
-[Image: Remediation Dashboard with critical findings, filters, downloads, and widgets]
-
-[Image: Critical findings based on user type]
-
-View vulnerabilities associated with administrative accounts, indicating ease level of attack and number of active critical findings. The table helps security teams identify which admin-related risks are most susceptible to attack by categorizing issues into exploitability levels, such as Easy or Moderate, and pairing them with severity and counts.
-
-See image.
-
-[Image: Critical findings for admins based on exploit ease]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/identity-protection/about-tenants","lastmod":"2026-10-02T21:06Z","nid":"1538950"} -->
-## About Tenants
-
-- Source: https://help.zscaler.com/identity-protection/about-tenants
-- Product: Identity Protection
-- Path: Identity Protection Help > Tenants > About Tenants
-- Last modified: 2026-10-02T21:06Z
-- Summary: Information on how the Tenants page helps you monitor a tenant's activity in Identity Protection.
-
-You can view a consolidated list of tenant accounts and their identities on the Tenants page. You can also review the [identity findings](https://help.zscaler.com/identity-protection/about-identity-findings) for each tenant and the total number of critical or high-severity findings so that you can take the necessary action. Only tenants in an active state are displayed on the Tenants page.
-
-Managing tenants provides the following benefits and enables you to:
-
-- Identify high-risk tenants and impacted identities.
-- View tenant details and identity findings for each tenant.
-
-## About the Tenants Page
-
-On the Tenants page (Identities > Tenants), you can do the following:
-
-1. Select from system-saved views or [views you previously saved](https://help.zscaler.com/identity-protection/managing-saved-views).
-2. Search for a tenant.
-3. [Save the current view](https://help.zscaler.com/identity-protection/managing-saved-views).
-4. [Apply filters](https://help.zscaler.com/unified/using-filters) to view specific information.
-5. View the number of tenants grouped by severity level (e.g., **Critical**, **High**, **Medium**, and **Low**).
-6. View the total identity findings across all tenants.
-7. View the total active identity providers with identity findings.
-8. Group tenants by category (e.g., **Tenant First Seen**, **Tenant Last Seen**, **Tenant Tags**, etc).
-9. Refresh the table to reflect the most current information.
-10. Export the list of tenants and their associated details as a CSV file.
-11. [Modify the columns displayed in the table](https://help.zscaler.com/unified/managing-table-columns).
-12. View the list of tenants. Click a tenant to [view detailed information](https://help.zscaler.com/identity-protection/viewing-tenant-details). For each tenant in the list, you can see:
-  - **ID**: The unique identifier of the tenant.
-  - **Name**: The name of the tenant.
-  - **Severity Score**: The severity score of the tenant.
-  - **Total Identity Findings**: The total number of critical, high, medium, and low identity findings for the tenant.
-  - **Sources**: The source of the identity finding (e.g., **ITDR Change Detection AD**, **ITDR Domains AD**, etc.).
-  - **Last Seen**: The date of the most recent activity.
-  - **State**: The state of the tenant's account (**Active**or **Inactive**).
-  - **Identity Provider**: The identity provider configured for the tenant (e.g., **AD**, **Entra ID**, etc.).
-  - **Next Scan**: The date and time of the next scan for a data sync.
-
-[Image: Tenants page in the Identities app.]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/identity-protection/managing-itdr-configurations","lastmod":"2026-09-07T03:55Z","nid":"1538791"} -->
-## Managing ITDR Configurations
-
-- Source: https://help.zscaler.com/identity-protection/managing-itdr-configurations
-- Product: Identity Protection
-- Path: Identity Protection Help > Managing ITDR Configurations
-- Last modified: 2026-09-07T03:55Z
-- Summary: How to manage ITDR Configurations from the Zscaler Security Operations (SecOps) platform.
-
-You can access the ITDR settings for Identity Protection within the Zscaler Security Operations (SecOps) platform (Identities > ITDR Config). While the ITDR Config page is available on the SecOps platform, the detailed configuration is managed in the legacy Zscaler ITDR Admin Portal.
-
-The ITDR Config page is organized into the following sections:
-
-- ITDR Manage
-- ITDR Settings
-- Endpoint Settings
-- Server Agent Settings
-
-Configure identity scans and policies for posture, change detection, credential exposure, and identity threats across AD, Entra ID, and Okta.
-
-- **Active Directory (AD) Posture Scan**: You can configure AD posture scans by choosing attributes, selecting domain controllers, defining scan timeouts, and running scans on demand. To learn more, see [About Active Directory Posture Scan](https://help.zscaler.com/itdr/about-active-directory-posture-scan).
-- **Active Directory Privileged Account Tracking**: Track high-risk AD accounts by defining which privileged users to monitor for misuse and threats. This enables monitoring of sensitive accounts to detect suspicious activity or privilege abuse. To learn more, see [About Active Directory Privileged Account Tracking](https://help.zscaler.com/itdr/about-active-directory-privileged-account-tracking).
-- **Endpoint Credential Exposure Scan**: Scan endpoints for exposed credentials and secrets to uncover theft and privilege-escalation risks. This feature strengthens detection of credential harvesting from user systems. To learn more, see [About Endpoint Credential Exposure Scan](https://help.zscaler.com/itdr/about-endpoint-credential-exposure-scan).
-- **Entra ID Posture Scan**: Connect Entra ID tenants, deploy scanners, and run posture checks on identities and configurations. This provides visibility into misconfigurations and risky identity settings within Entra ID environments. To learn more, see [About Entra ID Posture Scan](https://help.zscaler.com/itdr/about-entra-id-posture-scan).
-- **Threat Detection Policies**: Configure and tune threat detection policies to monitor identity attacks, define detection scope, evaluate findings, and protect Active Directory. These policies determine how identity threats are identified and evaluated across the environment. To learn more, see [About Threat Detection Policies](https://help.zscaler.com/itdr/about-threat-detection-policies).
-- **Okta**: Integrate with Okta to enrich the identity metadata, identify real-time changes to an Okta identity, and perform actions on an Okta identity like activate user, suspend user, clear user sessions, etc. To learn more, see [Integrating with Okta](https://help.zscaler.com/itdr/integrating-itdr-okta).
-- **Active Directory Change Detection**: Configure and manage AD change detection policies to monitor critical directory changes and trigger security alerts. This helps track risky modifications in AD objects and configurations. To learn more, see [About Active Directory Change Detection Policies](https://help.zscaler.com/itdr/about-active-directory-change-detection-policies).
-- **Entra Change Detection**: Configure Entra ID change detection policies to track critical directory changes, apply custom rules, and trigger alerts on risky activities. This provides real-time visibility into high-impact changes within Entra ID. To learn more, see [About Entra ID Change Detection Policies](https://help.zscaler.com/itdr/about-entra-id-change-detection-policies).
-
-You can use the ITDR Settings section to configure safelists for AD and Entra ID issues and objects. Safelists allow you to exclude known, trusted, or accepted issues and objects from being accounted for risk scores and reduce alert noise.
-
-- **Active Directory Issue Safelist:** Exclude known, accepted AD issues from posture scans and alerts. To learn more, see [About the Active Directory Issue Safelist](https://help.zscaler.com/itdr/about-active-directory-issue-safelist).
-- **Active Directory Object Safelist**: Exclude trusted AD objects from identity issues, alerts, and posture findings. To learn more, see [About the Active Directory Object Safelist](https://help.zscaler.com/itdr/about-active-directory-object-safelist).
-- **Active Directory Change Detection Issue Safelist**: Add, view, and manage safelisted change-detection issues to suppress expected alerts and focus on real identity risks. To learn more, see [Adding a Change Detection Issue to the Safelist](https://help.zscaler.com/itdr/adding-change-detection-issue-safelist).
-- **Active Directory Change Detection Object Safelist**: Exclude specific AD objects from change detection issues to reduce alert noise. To learn more, see [About the AD Change Detection Object Safelist](https://help.zscaler.com/itdr/about-ad-change-detection-object-safelist).
-- **Entra ID Issue Safelist**: Suppress known Entra ID findings so change detection focuses on relevant identity risks. To learn more, see [About the Entra ID Issue Safelist](https://help.zscaler.com/itdr/about-entra-id-issue-safelist).
-- **Entra ID Object Safelist**: Exclude known safe Entra ID objects from detection to reduce false positives. To learn more, see [About the Entra ID Object Safelist](https://help.zscaler.com/itdr/about-entra-id-object-safelist).
-- **Entra ID Change Detection Issue Safelist:** Suppress alerts for known Entra ID change-detection issues while maintaining visibility into real threats. To learn more, see [About the Entra ID Change Detection Issue Safelist](https://help.zscaler.com/itdr/about-entra-id-change-detection-issue-safelist).
-- **Entra ID Change Detection Object Safelist**: Exclude trusted objects from Entra ID change detection so expected changes do not trigger issues. To learn more, see [About the Entra ID Change Detection Object Safelist](https://help.zscaler.com/itdr/about-entra-id-change-detection-object-safelist).
-
-You can use the Endpoint Settings section to configure and control endpoint agents, monitor user systems, run targeted scans, and detect identity threats.
-
-- Agents: Monitor and manage all endpoint agents. You can view device details, check policy status, review logs, and take action directly when needed.
-- Agent Configuration: Customize how agents behave by renaming services, adding descriptions, automatically cleaning up duplicates. This improves manageability of deployed agents.
-- Agent Update Groups: Control agent updates by, grouping endpoints, rolling out updates in phases, tracking update progress, and exporting update details. This allows controlled and phased deployment of endpoint agent updates.
-
-To learn more, see [About Endpoint Settings](https://help.zscaler.com/itdr/about-endpoint-settings).
-
-You can use the Server Agent Settings section to configure and control server agents, manage domain settings, monitor authentication activity, and detect identity threats.
-
-- **Domains**: Manage domains and controllers to track domain health, monitor logons, identify weak or compromised passwords. This provides centralized visibility into domain-level identity security.
-- **Agents**: Monitor and manage server agents. You can view system's status, review policies and logs, take action directly when needed.
-- **Agent Update Groups**: Control server agent updates by grouping servers, managing phased rollouts, monitoring update status, etc.
-- **Configuration**: Configure server agents to detect weak passwords, set custom keywords, simulate attacks, strengthen password security locally. This enhances detection capabilities within domain infrastructure.
-
-To learn more, see [About Server Agent Settings](https://help.zscaler.com/itdr/about-server-agent-settings).
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/identity-protection/release-upgrade-summary-2026","lastmod":"2026-09-23T01:49Z","nid":"1539537"} -->
-## Release Upgrade Summary (2026)
-
-- Source: https://help.zscaler.com/identity-protection/release-upgrade-summary-2026
-- Product: Identity Protection
-- Path: Identity Protection Help > Release Notes > Release Upgrade Summary (2026)
-- Last modified: 2026-09-23T01:49Z
-- Summary: Identity Protection Release Upgrade Summary for service updates deployed in 2026.
-
-This article provides a summary of all new features and enhancements for Identity Protection.
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/identity-protection/step-step-configuration-guide-identity-protection","lastmod":"2026-09-24T23:24Z","nid":"1543189"} -->
-## Step-by-Step Configuration Guide for Identity Protection
-
-- Source: https://help.zscaler.com/identity-protection/step-step-configuration-guide-identity-protection
-- Product: Identity Protection
-- Path: Identity Protection Help > Step-by-Step Configuration Guide for Identity Protection
-- Last modified: 2026-09-24T23:24Z
-- Summary: How to configure Identity Protection, set up identity scans, and configure threat detection.
-
-This guide explains the configuration steps that you need to complete to begin using Identity Protection for your organization.
-
-Before you begin configuring Identity Protection, Zscaler recommends reading the following articles:
-
-- [What Is Identity Protection?](https://help.zscaler.com/identity-protection/what-identity-protection)
-- [Understanding Identity Protection Architecture](https://help.zscaler.com/identity-protection/understanding-identity-protection-architecture)
-- [What Is the Agentic Security Operations Platform?](https://help.zscaler.com/unified/what-security-operations-platform)
-- [MITRE ATT&CK Overview](https://attack.mitre.org/)
-
-## Configuring Identity Protection
-
-To configure Identity Protection, complete the following steps:
-
-- Step 1: Set Up Your Account
-- Step 2: Configure Users & Roles
-- Step 3: Assess the Security Threats
-- Step 4: Monitor Threats Using Dashboards and Reports
-- Step 5: Remediate Identity Risks
-
-After your organization is provisioned for the Agentic Security Operations Platform (SecOps Platform), you will receive an email at your registered email address with a username and password to sign in to the Agentic SecOps Platform Admin Portal. To learn more, see [Signing In to the Agentic Security Operations Platform Admin Portal](https://help.zscaler.com/unified/signing-security-operations-platform-admin-portal).
-
-Add users and assign roles to control their level of access to the SecOps Platform. To learn more, see [User Management](https://help.zscaler.com/unified/getting-started-security-operations-platform/security-operations-platform-administration/account-management/user-management).
-
-Identity Protection includes comprehensive charts, tables, and graphs that provide visibility into the identity threats in your organization. You can use the interconnected data points to easily switch from macro to micro views, and drill down to view granular details (e.g., click identity findings on the dashboard to show the identity details).
-
-Use the following basic workflow to assess threat risks:
-
-- a. Evaluate overall findings.
-- b. View a list of users.
-- c. View a list of tenants.
-- d. Assess identity‑related security risks.
-- e. Review the alerts associated with identity findings.
-
-TheFindings Overview dashboard provides a high-level view of the identity findings and their overall security posture in your organization. Findings are categorized by severity, type, affected tenants, identity providers, remediation ease, exploitability, and impacted assets. This helps security teams prioritize the most critical and easily exploitable findings and remediate them immediately.
-
-View a list of users, their identity types, and the total number of critical or high-severity findings to take the necessary action. To learn more, see [About Users in the Agentic Security Operations Platform](https://help.zscaler.com/unified/about-users-security-operations-platform).
-
-View a list of tenant accounts and the total identity findings with their severity levels for all active tenants. To learn more, see [About Tenants](https://help.zscaler.com/identity-protection/about-tenants).
-
-View a list of identity-related security issues detected across connected identity sources, such as Active Directory or Entra ID. These findings help you analyze misconfigurations, exposed credentials, and other risks. To learn more, see [About Identity Findings](https://help.zscaler.com/identity-protection/about-identity-findings).
-
-View alerts from all source applications on the Alerts page. To learn more, see [About Alerts](https://help.zscaler.com/identity-protection/about-alerts).
-
-After you've examined the identity data, you can set up custom [dashboards and reports](https://help.zscaler.com/unified/getting-started-security-operations-platform/security-operations-platform-analytics) to better analyze threat data in your organization.
-
-View the identity findings categorized by tenant, admins, user types, ease of remediation, etc. To learn more, see [About the Remediation Dashboard](https://help.zscaler.com/identity-protection/viewing-remediation-dashboard).
 <!-- /ZS-ARTICLE -->

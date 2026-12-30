@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — API / 自動化 (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-10-05 10:48 UTC
-Posts in this file: 73
+Generated: 2026-12-21 11:05 UTC
+Posts in this file: 78
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -1549,6 +1549,294 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 Article Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000iHB0AY/shaping-the-new-agentic-secops-certification-curriculum-share-your-input","lastmod":"2026-10-27T16:27:43.000Z","id":"aSnPJ0000000iHB0AY"} -->
+## Shaping the New Agentic SecOps Certification & Curriculum: Share Your Input
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000iHB0AY/shaping-the-new-agentic-secops-certification-curriculum-share-your-input
+- Type: Blog
+- Last activity: 2026-10-27T16:27:43.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Certification
+
+Alejandro Knudsen
+
+(Employee) posted a Blog
+
+1h ago
+
+Shaping the New Agentic SecOps Certification & Curriculum: Share Your Input
+
+Hello Zenith Community,
+
+As modern threats compress attack lifecycles and adversaries exploit vectors like ClickFix, TDS, and OAuth device code phishing, SecOps teams face growing challenges with alert fatigue, machine-speed attacks, and fragmented tools.
+
+To address these challenges, Zscaler is developing an Agentic SecOps course and certification built around unified exposure management, 50+ specialized AI agents, inline threat detection across 750B+ daily transactions, and closed-loop dynamic remediation.
+
+To make sure this program delivers practical value for SOC analysts, security engineers, architects, and delivery partners, we are conducting a curriculum needs assessment.
+
+📋 Take the Needs Assessment Survey (8–10 Minutes)
+
+The survey is open through November 9, 2026:
+
+Take the Agentic SecOps Survey
+
+Key Areas Covered in the Survey:
+
+Target Persona & Prerequisites: What baseline technical background is required (from cybersecurity graduates to expert architects in multi-cloud detection)?
+
+Core Technical Topics: Prioritizing focus areas across the Zscaler Data Fabric for Security, SaaS and cloud persistence defense (Entra ID, AWS, Azure, GCP), deception tripwires, and specialized AI agents.
+
+Emerging Vectors: Feedback on integrating topics such as Enterprise AI model protection, Mythos scanning, RMM tool abuse, and SIEM/XDR co-existence.
+
+Hands-on Labs: Choosing practical tasks such as executing user quarantine and session revocation, configuring app connector policies, deploying decoys and landmines, and root cause analysis.
+
+Certification Exam Blueprint: Setting the weighting (from 5–10% up to 25–30%) across the five core exam domains.
+
+Join the Discussion:
+
+While completing the
+
+survey
+
+, feel free to drop your thoughts below:
+
+What is the primary SecOps challenge (e.g., alert fatigue, machine-speed threats, fragmented toolsets) you want this training to address?
+
+How critical is a proctored, hands-on practical exam component to validate real-world operational ability?
+
+Submissions close on November 9, 2026. We appreciate your insights as we develop the next generation of Zscaler certifications!
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000kVt0AI/lets-talk-realworld-ai-security-why-we-expanded-the-learning-path","lastmod":"2026-12-18T16:05:23.000Z","id":"aSnPJ0000000kVt0AI"} -->
+## Last Edited: 10h ago
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000kVt0AI/lets-talk-realworld-ai-security-why-we-expanded-the-learning-path
+- Type: Blog
+- Last activity: 2026-12-18T16:05:23.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Training Portfolio
+
+Alejandro Knudsen
+
+(Employee) posted a Blog
+
+Created: 12/18/2026
+
+Last Edited: 10h ago
+
+Let’s Talk Real-World AI Security: Why We Expanded the Learning Path
+
+Hey Zenith Community,
+
+When we first introduced
+
+Fundamentals of AI (EDU-110)
+
+and
+
+Fundamentals of AI Security (EDU-111)
+
+earlier this year, our goal was simple: give everyone a clear, vendor-neutral understanding of machine learning architectures and the emergent threat landscape.
+
+From the feedback we received—especially following our first live sessions at the Public Sector Summit and Zenith Live—one thing became crystal clear:
+
+Understanding the theory of AI risks is critical, but security teams are desperate for hands-on, operational tools to defend against them today.
+
+Every practitioner is facing the same real-world dilemmas:
+
+“How do we get visibility into the 50+ shadow AI tools our developers and marketers are testing?”
+
+“How do we stop an employee from accidentally pasting customer PII or proprietary code into a public model prompt without crippling their workflow?”
+
+“How do we protect production LLM APIs and local endpoint models from adversarial prompt injection?”
+
+To help you answer those questions, our team at the Zscaler Cyber Academy—partnering closely with Michael Schofield, Zoltan Kovacs, Blanco Lam, and engineering teams across Product Management—has officially released our newest lineup of advanced courses on the AI Security Learning Path!
+
+How the Learning Path Has Evolved
+
+With this latest release, the AI Security Learning Path has grown from a foundational pilot into a full, 8-course operational curriculum:
+
+Foundations You Know:
+
+Fundamentals of AI (EDU-110) and Fundamentals of AI Security (EDU-111) remain your universal vendor-neutral baseline, covering ML pipelines, prompt injection mechanics, and data poisoning.
+
+NEW • Platform Integration:
+
+In Introduction to AI Security Platform (EDU-112), we translate concepts into real architecture. You’ll spend 2 hours in hands-on mitigation labs configuring live Zero Trust policies.
+
+NEW • Operational Capabilities:
+
+We’ve launched specialized modules tackling specific enterprise attack surfaces:
+
+AI Asset Management (EDU-214): Uncover shadow AI and establish continuous asset governance.
+
+Secure Access to AI Apps (EDU-215): Implement real-time prompt inspection and dynamic DLP controls.
+
+Runtime Protection for AI Apps and Infrastructure (EDU-216) & AI Red Teaming and Model Hardening (EDU-217): Deploy runtime protection for production AI workloads and practice automated red teaming to harden prompt boundaries against jailbreaks.
+
+Endpoint AI Security (EDU-219): Secure client-side models, host telemetry, and endpoint execution boundaries.
+
+Each of these new capability courses includes a standardized 10-question evaluation check so you can validate your technical proficiency.
+
+What We’re Building Next
+
+We’re keeping our foot on the gas. On the horizon, look out for Zscaler AI Gateway (EDU-218) in Q3, 4-hour immersive instructor-led workshops combining live instruction with SDC virtual labs, and the upcoming Zscaler AI Security Associate Certificate (targeted for Q3 ’27).
+
+Let’s Open the Floor: What’s Your AI Reality?
+
+This curriculum is built for you, and we want to ensure it reflects the challenges you’re dealing with on the ground.
+
+Explore the newly expanded AI Security Learning Path on the LMS
+
+Once you’ve had a chance to check out the new courses, join the conversation below:
+
+What is the #1 AI security challenge keeping your team up at night right now? (Is it shadow AI discovery, data leakage via prompts, runtime API security, or endpoint SLMs?)
+
+If you already finished Fundamentals of AI (EDU-110) and Fundamentals of AI Security (EDU-111), which newly added course are you diving into first?
+
+What specific hands-on lab scenario would you like to see us build into future workshops?
+
+Drop your thoughts, questions, and feedback in the comments. Let’s build the future of secure AI together!
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
 <!-- /ZS-POST -->
 
 ---
@@ -3478,6 +3766,363 @@ If the steps are completed successfully, Claude Desktop can start the Zscaler MC
 Read more in the
 
 Zscaler MCP server GitHub repository
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006zGv0AI/copying-the-azure-nss-vhd-file-using-powershell-scripts","lastmod":"2026-12-07T16:11:31.000Z","id":"aSoPJ0000006zGv0AI"} -->
+## Copying the Azure NSS VHD File Using Powershell Scripts
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006zGv0AI/copying-the-azure-nss-vhd-file-using-powershell-scripts
+- Type: Guide
+- Last activity: 2026-12-07T16:11:31.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+Edited 11h ago
+
+Copying the Azure NSS VHD File Using Powershell Scripts
+
+Note:
+
+Special thanks to
+
+Akshat Sinha
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This article explains how to copy the Zscaler Nanolog Streaming Service (NSS) virtual hard disk (VHD) file from the Zscaler Azure storage account to your Microsoft Azure storage account by using a PowerShell script. After the copy completes, the script creates an Azure Managed Image from the copied operating system disk.
+
+The blob_copy.ps1 script copies the VHD file (approximately 500 GB) from Zscaler's Azure storage account to a general-purpose storage account that you specify in copyconfig.txt. Once the copy completes, the script creates an Azure Managed Image based on the OS disk.
+
+Storage account requirements
+
+Before you start, create two storage accounts with NSS blob containers in the Azure Portal:
+
+Storage account
+
+Purpose
+
+Template storage account
+
+Keep this on hand if you want to deploy another NSS in the future.
+
+Final destination storage account
+
+Zscaler recommends cloning the VHD file here, since this is the account associated with the VM.
+
+Before you begin
+
+Install the Azure PowerShell modules.
+
+Install-Module -Name Az -Repository PSGallery -Force
+
+Launch PowerShell with administrator privileges. (Run as Administrator)
+
+Allow PowerShell to run unsigned scripts for the current session using below command:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+Download the VHD copy package files:
+
+blob_copy.ps1 (
+
+https://help.zscaler.com/downloads/zia/documentation-knowledgebase/analytics/nss/nss-deployment-guides/nss-deployment-guide-microsoft-azure/blob_copy.ps1)
+
+copyconfig.txt (
+
+https://help.zscaler.com/downloads/zia/documentation-knowledgebase/analytics/nss/nss-deployment-guides/nss-deployment-guide-microsoft-azure/copyconfig.txt)
+
+Solution
+
+Prepare the Destination Storage Account
+
+Pre-create (or select) the following in the Azure Portal:
+
+A storage account
+
+A blob container
+
+A location/region
+
+This is where the OS disk VHD file will be copied to.
+
+Populate copyconfig.txt
+
+Open copyconfig.txt and populate the following values:
+
+Value
+
+Description
+
+sastok
+
+Contact Zscaler Support or your account team to receive the SAS token.
+
+store
+
+Destination Azure general-purpose storage account.
+
+name
+
+Prefix for the destination VHD file name.
+
+dest
+
+Destination blob container name in the destination storage account.
+
+rgname
+
+Creates or selects a resource group with this name.
+
+location
+
+The Azure location for the destination container (see table below).
+
+For example (For East US):
+
+osdisk=https://znssprod.blob.core.windows.net/nss/znss_5_2_osdisk.vhd
+
+sastok=?sv=2026-02-06&ss=b&srt=sco&sp=rltf&se=2027-10-31T02:03:47Z&st=2026-10-29T17:48:47Z&spr=https&sig=%2Fubj5WD1WsbV02i2JL%2FdRTpYgHEwcYSqiMzgbtCK3bw%3D
+
+store=
+
+name=
+
+dest=
+
+rgname=
+
+location=centralus
+
+Valid location values:
+
+To get the most current list of supported Azure locations, run:
+
+Get-AzureRmLocation | Format-Table
+
+Location
+
+Display Name
+
+australiacentral
+
+Australia Central
+
+australiacentral2
+
+Australia Central 2
+
+australiaeast
+
+Australia East
+
+australiasoutheast
+
+Australia Southeast
+
+brazilsouth
+
+Brazil South
+
+canadacentral
+
+Canada Central
+
+canadaeast
+
+Canada East
+
+centralindia
+
+Central India
+
+centralus
+
+Central US
+
+eastasia
+
+East Asia
+
+eastus
+
+East US
+
+eastus2
+
+East US 2
+
+francecentral
+
+France Central
+
+francesouth
+
+France South
+
+japaneast
+
+Japan East
+
+japanwest
+
+Japan West
+
+koreacentral
+
+Korea Central
+
+koreasouth
+
+Korea South
+
+northcentralus
+
+North Central US
+
+northeurope
+
+North Europe
+
+southcentralus
+
+South Central US
+
+southeastasia
+
+Southeast Asia
+
+southindia
+
+South India
+
+westus2
+
+West Central US 2
+
+uksouth
+
+UK South
+
+ukwest
+
+UK West
+
+westcentralus
+
+West Central US
+
+westeurope
+
+West Europe
+
+westindia
+
+West India
+
+westus
+
+West US
+
+westus2
+
+West US 2
+
+Run the Script
+
+From the directory containing the downloaded files, run:
+
+powershell.exe .\blob_copy.ps1 '.\copyconfig.txt'
+
+When the Microsoft Azure sign-in window appears, enter your Azure credentials to start the script.
+
+Wait a few minutes for the VHD file to finish copying (the file is approximately 500 GB, so copy time will vary based on your connection and Azure region).
+
+Verify the Copy
+
+Once the script completes successfully, check the destination blob container in the Azure Portal — the copied VHD file should appear there.
+
+At this point, the script has also created an Azure Managed Image based on the copied OS disk, ready for use in deploying your NSS VM.
 
 Please reach out to us in the comments if you have any questions.
 
@@ -12192,12 +12837,12 @@ Microsoft Sentinel Playbooks - OneAPI Integration
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000013ReKW0A0/planning-ahead-managing-ubuntu-laptops-ansible-push-behind-zscaler","lastmod":"2026-09-28T15:00:55.000Z","id":"0D5PJ000013ReKW0A0"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000013ReKW0A0/planning-ahead-managing-ubuntu-laptops-ansible-push-behind-zscaler","lastmod":"2026-10-16T16:54:51.000Z","id":"0D5PJ000013ReKW0A0"} -->
 ## Planning Ahead: Managing Ubuntu Laptops & Ansible Push Behind Zscaler
 
 - Source: https://community.zscaler.com/s/question/0D5PJ000013ReKW0A0/planning-ahead-managing-ubuntu-laptops-ansible-push-behind-zscaler
 - Type: Q&A
-- Last activity: 2026-09-28T15:00:55.000Z
+- Last activity: 2026-10-16T16:54:51.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 ZPA - Forwarding
@@ -12206,7 +12851,7 @@ godevils89
 
 (Customer) asked a question
 
-Edited 4h ago
+Edited October 7, 2026 at 4:20 PM
 
 Planning Ahead: Managing Ubuntu Laptops & Ansible Push Behind Zscaler
 
@@ -12242,6 +12887,18 @@ architecture before the Zscaler rollout hits?
 
 ZPA - Forwarding
 
+mmckinley4810
+
+(Employee)
+
+9 days ago
+
+TLDR; Consider abandoning the push model and migrating to an ansible-pull architecture. While using ZPA Client-to-Client for Ansible push is conceptually possible, it is fraught with operational challenges and runs contrary to modern endpoint management principles, especially for a remote/roaming fleet. The ansible-pull model aligns perfectly with the Zero Trust, inside-out connection model of ZPA and will be far more reliable and scalable in the long run. Detailed Analysis Here is a breakdown of the two options. Option 1: Using ZPA Client-to-Client for Management (The "Keep Push" Model) Your understanding of how this would be configured is correct: Install the Zscaler Client Connector on the Ansible/admin server. Define a broad Application Segment for the target laptops (e.g., using a wildcard for hostnames). Create an Access Policy rule allowing the Ansible server (as a source) to connect to the laptop Application Segment (as the destination). However, your concerns about "major gotchas" are not only valid but are likely to be showstoppers for reliable, at-scale automation. Major Gotchas & Why This Is a Bad Idea for Automation: The #1 Problem: DNS & Dynamic IPs: This is the biggest hurdle. When an endpoint connects to ZPA, it is assigned a virtual IP address from within the Zscaler cloud. This IP is what ZPA uses to route traffic. Your Ansible server has no native way to know the current ZPA-assigned IP for
+
+laptop-123.company.com
+
+. Traditional DNS resolves to a public or corporate IP, which ZPA blocks. You cannot use it. To make this work, you would need to build a complex, fragile system that: Continuously queries the ZPA API to get a real-time list of connected clients and their assigned ZPA IPs. Dynamically updates a local hosts file or a custom DNS resolver that your Ansible server uses. Triggers Ansible runs immediately after an IP update. This is a brittle, custom-built solution that is likely to break and create a significant management burden. Idle Timeouts & Session Drops: ZPA policies have configurable timeouts for idle sessions. A long-running Ansible play or an SSH session left open could be terminated unexpectedly. While the Zscaler Client Connector is resilient in re-establishing its primary connection to the cloud, the brokered client-to-client session is not guaranteed to survive network flaps (e.g., a laptop switching from Wi-Fi to cellular). This makes the connection model unreliable for long or critical tasks. Performance and Scalability: All traffic is hair-pinned through the Zscaler cloud. While performance is generally excellent, it's not designed to be a high-throughput backbone for fleet-wide configuration management. Running simultaneous Ansible pushes to hundreds or thousands of clients via this method would introduce unnecessary latency and load on the Zscaler infrastructure. Ad-Hoc SSH vs. Automation: For its intended purpose—a single admin needing temporary, ad-hoc SSH access to a specific user's machine for troubleshooting—the Client-to-Client model can work (albeit with the manual step of looking up the client's ZPA IP in the admin portal). It does not scale to automated, multi-node management. Option 2: Migrating to an ansible-pull Architecture (The "Abandon Push" Model) This approach is the industry-standard best practice for managing a modern, distributed fleet of endpoints. It aligns perfectly with a Zero Trust security posture. How it Works: A Git repository hosts the Ansible playbooks and configuration manifests. Each Ubuntu laptop has a scheduled task (e.g., a systemd timer or cron job) that runs ansible-pull at a regular interval. The ansible-pull command initiates an outbound connection from the laptop to the Git repository, clones the latest configuration, and executes it locally. Why This Is the Recommended Solution: Aligns with Zero Trust (ZPA): The connection is initiated from the client outbound to a defined service (the Git repo). This is exactly the model ZPA is built to secure. You simply create an Application Segment for your Git server (e.g., git.company.com) and allow all clients to access it. It's clean, secure, and simple. Resilience and Reliability: This model is inherently resilient. If a laptop is offline, it simply misses a check-in. The next time it's online and the scheduled task runs, it will pull down the latest configuration and bring itself into compliance. It doesn't matter what network the laptop is on or what its IP address is. Scalability: This architecture scales almost infinitely. The central Ansible server is no longer a bottleneck initiating thousands of connections. The management load is distributed across the endpoints themselves. Asynchronous Operation: It's a perfect fit for a fleet that isn't always online. You don't need to worry about whether a laptop is reachable right now. It will get its updates when it's able. Recommendation Invest in migrating to an ansible-pull architecture before the Zscaler rollout. Phrase it as an opportunity to modernize your endpoint management strategy to align with a Zero Trust world. The "push" model is a legacy concept from a network-centric, castle-and-moat security era. The work to switch to ansible-pull will be far less than the work required to build and maintain a fragile, custom solution to force the push model over ZPA. You can retain the Client-to-Client connectivity model as a secondary, "break-glass" tool for manual, ad-hoc SSH troubleshooting by your administrators, but it should not be the foundation of your automated management strategy.
+
 Associated Tags
 
 automation
@@ -12270,9 +12927,9 @@ ZPA - Forwarding
 
 User16182582818315999266
 
-483
+516
 
-483 Views
+516 Views
 
 0 Likes
 
@@ -12290,9 +12947,9 @@ ZPA - Forwarding
 
 Athees
 
-374
+393
 
-374 Views
+393 Views
 
 0 Likes
 
@@ -12310,9 +12967,9 @@ ZPA - Forwarding
 
 jaicybersec
 
-374
+411
 
-374 Views
+411 Views
 
 0 Likes
 
@@ -12330,9 +12987,9 @@ ZPA - Forwarding
 
 Dhananjay_Bhakte
 
-1,107
+1,158
 
-1107 Views
+1158 Views
 
 0 Likes
 
@@ -12350,9 +13007,9 @@ ZPA - Forwarding
 
 BlueSocks
 
-361
+398
 
-361 Views
+398 Views
 
 0 Likes
 
@@ -12411,4 +13068,368 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 Planning Ahead: Managing Ubuntu Laptops & Ansible Push Behind Zscaler
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000014nqXU0AY/oneapi-credentials-for-the-zscaler-mcp-server","lastmod":"2026-12-09T21:06:49.000Z","id":"0D5PJ000014nqXU0AY"} -->
+## OneAPI credentials for the Zscaler MCP Server
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000014nqXU0AY/oneapi-credentials-for-the-zscaler-mcp-server
+- Type: Q&A
+- Last activity: 2026-12-09T21:06:49.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+skywalker
+
+(Partner) asked a question
+
+October 20, 2026 at 7:51 AM
+
+OneAPI credentials for the Zscaler MCP Server
+
+Hi People
+
+While setting up the Zscaler MCP Server in my lab, every single call failed with a generic “Error executing tool” message. It turned out to be two simple mistakes in my credentials file, and the error message gave no hint about either. Sharing what each value means and how to test them, in case someone else hits the same wall.
+
+The four values the server needs
+
+ZSCALER_CLIENT_ID:
+
+the ID of a OneAPI API client, created in ZIdentity under Administration → API → OneAPI → API Clients.
+
+ZSCALER_CLIENT_SECRET:
+
+that client’s secret. It’s only shown once when you create it, so save it right away.
+
+ZSCALER_VANITY_DOMAIN:
+
+your organisation’s ZIdentity short name, taken from your ZIdentity login URL.
+
+ZSCALER_CUSTOMER_ID:
+
+your
+
+ZPA
+
+tenant ID.
+
+Mistake 1: the vanity domain was not just the short name
+
+If your ZIdentity login page is
+
+https://acme.zslogin.net
+
+, the vanity domain is simply
+
+acme
+
+I had put two values in that line: our Entra ID domain (something.onmicrosoft.com) and the full
+
+zslogin.net
+
+hostname. The Entra domain has nothing to do with this setting, and the variable must hold exactly one value. So all of these are wrong:
+
+acme.zslogin.net
+
+https://acme.zslogin.net
+
+acme.onmicrosoft.com
+
+acme.zslogin.net
+
+Symptom:
+
+every product fails, because the server can’t get a token at all.
+
+Mistake 2: the wrong customer ID
+
+ZSCALER_CUSTOMER_ID is only used for ZPA, and it has to be the ZPA tenant ID. My ZIA and ZPA tenants have different IDs, and I wasn’t sure which one to use or whether I needed both. You only need the ZPA one: ZIA doesn’t need an ID in the config at all, because the OneAPI token already identifies your ZIA tenant through ZIdentity.
+
+Symptom:
+
+ZIA works (once it has a role, see below) but every ZPA call fails. After I put the correct ZPA ID in, ZPA immediately listed all my application segments.
+
+Test your credentials without the MCP server
+
+This separates credential problems from everything else:
+
+curl -s -X POST "https://<vanity>.zslogin.net/oauth2/v1/token" \
+
+-d grant_type=client_credentials \
+
+-d client_id=<client_id> \
+
+-d client_secret=<client_secret> \
+
+-d audience=https://api.zscaler.com
+
+An
+
+access_token
+
+in the reply means the client ID, secret and vanity domain are good.
+
+invalid_client
+
+means the ID or secret is wrong.
+
+No reply at all usually means a wrong vanity domain, or the machine can’t reach
+
+zslogin.net
+
+Check your .env without showing secrets
+
+sed 's/=.*/=<hidden>/' .env
+
+shows the variable names only.
+
+grep VANITY .env
+
+shows the vanity domain, which isn’t a secret.
+
+Also make sure each line has one value, with no quotes and no spaces around the
+
+. And after any change, restart your MCP client so the server reloads the file.
+
+One more related gotcha:
+
+even with correct credentials, ZIA kept failing for me while ZPA worked. In ZIdentity, the API client showed “No scopes available” under ZIA. Creating an API role in the ZIA portal, activating it, and then assigning it to the API client fixed it.
+
+My question:
+
+How are you structuring your OneAPI API clients? I’m using a single client for ZIA, ZPA and ZDX for the MCP server. Are others creating separate clients per product, or a read-only client for day-to-day use and a separate one with write roles? Curious what’s working in practice, especially in larger tenants.
+
+Thanks!
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+10/17/2024
+
+at
+
+06:58 AM
+
+Misspelled  "Zscaler" Footer in Communication Emails
+
+ozanogur
+
+351
+
+351 Views
+
+3 Likes
+
+1 Comment
+
+1/28/2025
+
+at
+
+09:23 AM
+
+Direct certain countries to different SE for a URL
+
+danbro185
+
+666
+
+666 Views
+
+1 Like
+
+5 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+OneAPI credentials for the Zscaler MCP Server
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000015L1Hm0AK/oneapi-and-dspm","lastmod":"2026-11-05T15:50:41.000Z","id":"0D5PJ000015L1Hm0AK"} -->
+## OneAPI and DSPM
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000015L1Hm0AK/oneapi-and-dspm
+- Type: Q&A
+- Last activity: 2026-11-05T15:50:41.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Danielo
+
+(Partner) asked a question
+
+3h ago
+
+OneAPI and DSPM
+
+Hi,
+
+Does someone know if it is possible to use OneAPI and DSPM?
+
+We would like to get information from the DSPM dashboards like Top Risk Data Stores, Incidents, Compliance, etc.
+
+Associated Tags
+
+data-protection
+
+api
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+10/17/2024
+
+at
+
+06:58 AM
+
+Misspelled  "Zscaler" Footer in Communication Emails
+
+ozanogur
+
+301
+
+301 Views
+
+3 Likes
+
+1 Comment
+
+1/28/2025
+
+at
+
+09:23 AM
+
+Direct certain countries to different SE for a URL
+
+danbro185
+
+592
+
+592 Views
+
+1 Like
+
+5 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+OneAPI and DSPM
 <!-- /ZS-POST -->

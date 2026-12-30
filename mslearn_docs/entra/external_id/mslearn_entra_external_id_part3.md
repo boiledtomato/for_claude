@@ -1,7 +1,1150 @@
 # Microsoft Learn — Microsoft Entra / External ID・Verified ID (part 3)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 53
+Pages in this file: 60
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/self-service-sign-up-add-api-connector"} -->
+## セルフサービスのサインアップ フローに API コネクタを追加する - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-add-api-connector
+- Service: entra-external-id / external
+- Article date: 2025-04-15
+- Summary: ユーザー フローで使用するように Web API を構成します。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+[API コネクタ](https://learn.microsoft.com/ja-jp/entra/external-id/api-connectors-overview)を使用するには、まず API コネクタを作成してから、ユーザー フローで有効にします。
+
+重要
+
+- **2021 年 7 月 12 日の時点**で、Microsoft Entra B2B のお客様がカスタムまたは基幹業務アプリケーションのセルフサービス サインアップで使用する新しい Google 統合を設定した場合、認証がシステム Web ビューに移動されるまで、Google ID による認証は機能しません。 [詳細については、こちらをご覧ください](https://learn.microsoft.com/ja-jp/entra/external-id/google-federation#deprecation-of-web-view-sign-in-support)。
+- **2021 年 9 月 30 日**、Google は [埋め込み Web ビュー サインインのサポートを非推奨にしました](https://developers.googleblog.com/2016/08/modernizing-oauth-interactions-in-native-apps.html)。 アプリで Web ビューが埋め込まれたユーザーを認証し、[外部ユーザーの招待](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/identity-provider-google)または[セルフサービス サインアップ](https://learn.microsoft.com/ja-jp/entra/external-id/google-federation)に [Azure AD B2C](https://learn.microsoft.com/ja-jp/entra/external-id/identity-providers) または Microsoft Entra B2B との Google フェデレーションを使用している場合、Google Gmail ユーザーは認証できません。 [詳細については、こちらをご覧ください](https://learn.microsoft.com/ja-jp/entra/external-id/google-federation#deprecation-of-web-view-sign-in-support)。
+
+### API コネクタを作成する
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
+2. **[Entra ID]**&gt;**[外部 ID]**&gt;**[概要]** に移動します。
+3. **[すべての API コネクタ**] を選択し、[**新しい API コネクタ**] を選択します。
+
+    [Image: 外部 ID に新しい API コネクタを追加するスクリーンショット。]
+4. 呼び出しの表示名を指定します。 たとえば、 **承認の状態を確認します**。
+5. API 呼び出しの **エンドポイント URL を** 指定します。
+6. 認証の **種類** を選択し、API を呼び出すための認証情報を構成します。 [API コネクタをセキュリティで保護](https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-secure-api-connector)する方法について説明します。
+
+    [Image: API コネクタの構成のスクリーンショット。]
+7. **[保存] を選択します**。
+
+### API に送信される要求
+
+API コネクタは **HTTP POST** 要求として具体化され、JSON 本文でキーと値のペアとしてユーザー属性 ('claims') を送信します。 属性は、 [Microsoft Graph](https://learn.microsoft.com/ja-jp/graph/api/resources/user#properties) のユーザー プロパティと同様にシリアル化されます。
+
+**要求の例**
+
+```http
+POST <API-endpoint>
+Content-type: application/json
+
+{
+ "email": "johnsmith@fabrikam.onmicrosoft.com",
+ "identities": [ // Sent for Google, Facebook, and Email One Time Passcode identity providers 
+     {
+     "signInType":"federated",
+     "issuer":"facebook.com",
+     "issuerAssignedId":"0123456789"
+     }
+ ],
+ "displayName": "John Smith",
+ "givenName":"John",
+ "surname":"Smith",
+ "jobTitle":"Supplier",
+ "streetAddress":"1000 Microsoft Way",
+ "city":"Seattle",
+ "postalCode": "12345",
+ "state":"Washington",
+ "country":"United States",
+ "extension_<extensions-app-id>_CustomAttribute1": "custom attribute value",
+ "extension_<extensions-app-id>_CustomAttribute2": "custom attribute value",
+ "ui_locales":"en-US"
+}
+```
+
+**[Entra ID]**&gt;**[外部ID]**&gt;**[概要]**&gt;**[カスタムのユーザー属性]** のエクスペリエンスで一覧表示されるユーザー プロパティとカスタム属性だけが、要求で送信できます。
+
+カスタム属性は、ディレクトリ内の **extension\_&lt;extensions-app-id&gt;\_AttributeName** 形式に存在します。 API では、これと同じシリアル化された形式で要求を受け取ることを想定しています。 カスタム属性の詳細については、 [セルフサービス サインアップ フローのカスタム属性の定義](https://learn.microsoft.com/ja-jp/entra/external-id/user-flow-add-custom-attributes)に関するページを参照してください。
+
+さらに、通常、要求はすべての要求で送信されます。
+
+- **UI ロケール ('ui\_locales')** - デバイスで構成されているエンドユーザーのロケール。API は、国際化された応答を返すために使用できます。
+
+- **電子メール アドレス ('email')** または [**ID ('id')**](https://learn.microsoft.com/ja-jp/graph/api/resources/objectidentity) - これらの要求は、アプリケーションに対して認証されているエンド ユーザーを識別するために API によって使用できます。
+
+重要
+
+API エンドポイントが呼び出された時点でクレームに値がない場合、その要求は API に送信されません。 要求が要求に含まれていないケースを明示的にチェックして処理するように API を設計する必要があります。
+
+### ユーザー フローで API コネクタを有効にする
+
+セルフサービス サインアップ ユーザー フローに API コネクタを追加するには、次の手順を実行します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
+2. **[Entra ID]**&gt;**[外部 ID]**&gt;**[概要]** に移動します。
+3. [ **ユーザー フロー**] を選択し、API コネクタを追加するユーザー フローを選択します。
+4. **API コネクタを**選択し、ユーザー フローの次の手順で呼び出す API エンドポイントを選択します。
+
+    - **サインアップ中に ID プロバイダーとフェデレーションした後**
+    - **ユーザーを作成する前に**
+
+    [Image: ユーザー フローのステップに使用する API コネクタを選択します (例:]
+5. **[保存] を選択します**。
+
+### サインアップ時に ID プロバイダーとのフェデレーションを行った後
+
+サインアップ プロセスのこのステップでの API コネクタは、ID プロバイダー (Google、Facebook、Microsoft Entra ID など) でユーザーが認証された直後に呼び出されます。 この手順は、 ***ユーザー属性を収集***するためにユーザーに表示されるフォームである属性コレクション ページの前にあります。
+
+#### この手順で API に送信される要求の例
+
+```http
+POST <API-endpoint>
+Content-type: application/json
+
+{
+ "email": "johnsmith@fabrikam.onmicrosoft.com",
+ "identities": [ // Sent for Google, Facebook, and Email One Time Passcode identity providers 
+     {
+     "signInType":"federated",
+     "issuer":"facebook.com",
+     "issuerAssignedId":"0123456789"
+     }
+ ],
+ "displayName": "John Smith",
+ "givenName":"John",
+ "lastName":"Smith",
+ "ui_locales":"en-US"
+}
+```
+
+API に送信される正確な要求は、ID プロバイダーによって提供される情報によって異なります。 "email" は常に送信されます。
+
+#### この手順での Web API からの予期される応答の種類
+
+ユーザー フロー中に Web API で Microsoft Entra ID から HTTP 要求を受信すると、次の応答が返されることがあります。
+
+- 継続応答
+- ブロック応答
+
+##### 継続応答
+
+継続応答は、ユーザー フローが次の手順 (属性収集ページ) に進む必要があることを示します。
+
+継続応答では、API は次の要求を返すことができます。
+
+- 属性収集ページの入力フィールドに事前入力します。
+
+継続応答の例を参照してください。
+
+##### ブロック応答
+
+ブロック応答によって、ユーザー フローは終了します。 API は意図的にブロック応答を発行し、ブロック ページをユーザーに表示することで、ユーザー フローの継続を停止できます。 ブロック ページには、API によって提供された `userMessage` が表示されます。
+
+ブロック応答の例を参照してください。
+
+### ユーザーを作成する前
+
+サインアップ プロセスのこのステップでの API コネクタは、属性コレクション ページが含まれている場合、その後に呼び出されます。 このステップは、Microsoft Entra ID でユーザー アカウントが作成される前に必ず呼び出されます。
+
+#### この手順で API に送信される要求の例
+
+```http
+POST <API-endpoint>
+Content-type: application/json
+
+{
+ "email": "johnsmith@fabrikam.onmicrosoft.com",
+ "identities": [ // Sent for Google, Facebook, and Email One Time Passcode identity providers 
+     {
+     "signInType":"federated",
+     "issuer":"facebook.com",
+     "issuerAssignedId":"0123456789"
+     }
+ ],
+ "displayName": "John Smith",
+ "givenName":"John",
+ "surname":"Smith",
+ "jobTitle":"Supplier",
+ "streetAddress":"1000 Microsoft Way",
+ "city":"Seattle",
+ "postalCode": "12345",
+ "state":"Washington",
+ "country":"United States",
+ "extension_<extensions-app-id>_CustomAttribute1": "custom attribute value",
+ "extension_<extensions-app-id>_CustomAttribute2": "custom attribute value",
+ "ui_locales":"en-US"
+}
+```
+
+API に送信される正確な要求は、ユーザーから収集される情報または ID プロバイダーによって提供される情報によって異なります。
+
+#### この手順での Web API からの予期される応答の種類
+
+ユーザー フロー中に Web API で Microsoft Entra ID から HTTP 要求を受信すると、次の応答が返されることがあります。
+
+- 継続応答
+- ブロック応答
+- 検証応答
+
+##### 継続応答
+
+継続応答は、ユーザー フローが次の手順 (ディレクトリでのユーザーの作成) に進む必要があることを示します。
+
+継続応答では、API は次の要求を返すことができます。
+
+- 属性コレクション ページから要求に既に割り当てられている値をオーバーライドします。
+
+継続応答の例を参照してください。
+
+##### ブロック応答
+
+ブロック応答によって、ユーザー フローは終了します。 API は意図的にブロック応答を発行し、ブロック ページをユーザーに表示することで、ユーザー フローの継続を停止できます。 ブロック ページには、API によって提供された `userMessage` が表示されます。
+
+ブロック応答の例を参照してください。
+
+#### 検証エラー応答
+
+API が検証エラー応答で応答すると、ユーザー フローは属性収集ページにとどまり、`userMessage` がユーザーに表示されます。 これで、ユーザーはフォームを編集して再送信することができます。 この種類の応答は、入力の検証に使用できます。
+
+検証エラー応答の例を参照してください。
+
+### 応答の例
+
+#### 継続応答の例
+
+```http
+HTTP/1.1 200 OK
+Content-type: application/json
+
+{
+    "version": "1.0.0",
+    "action": "Continue",
+    "postalCode": "12349", // return claim
+    "extension_<extensions-app-id>_CustomAttribute": "value" // return claim
+}
+```
+
+| パラメーター | タイプ | 必須 | 説明 |
+| --- | --- | --- | --- |
+| バージョン | 糸 | あり | API のバージョン。 |
+| アクション | 糸 | あり | 値は `Continue` とする必要があります。 |
+| &lt;組み込みユーザー属性&gt; | &lt;属性タイプ&gt; | いいえ | 値は、API コネクタ構成で **受信する要求** として選択され、ユーザー フローの **ユーザー属性** として選択されている場合は、ディレクトリに格納できます。 値は、 **アプリケーション要求**として選択されている場合、トークンで返すことができます。 |
+| &lt;extension\_{extensions-app-id}\_CustomAttribute&gt; | &lt;属性タイプ&gt; | いいえ | `_<extensions-app-id>_` は "省略可能" であり、要求に含める必要はありません。 戻り値を使用すると、ユーザーから収集された値を上書きすることができます。 |
+
+#### ブロック応答の例
+
+```http
+HTTP/1.1 200 OK
+Content-type: application/json
+
+{
+    "version": "1.0.0",
+    "action": "ShowBlockPage",
+    "userMessage": "There was an error with your request. Please try again or contact support.",
+}
+
+```
+
+| パラメーター | タイプ | 必須 | 説明 |
+| --- | --- | --- | --- |
+| バージョン | 糸 | あり | API のバージョン。 |
+| アクション | 糸 | あり | 値は `ShowBlockPage` とする必要があります |
+| ユーザーメッセージ | 糸 | あり | ユーザーに表示するメッセージ。 |
+
+**ブロック応答を使用したエンド ユーザー エクスペリエンス**
+
+[Image: API がブロック応答を返した後のエンド ユーザー エクスペリエンスの例。]
+
+#### 検証エラー応答の例
+
+```http
+HTTP/1.1 400 Bad Request
+Content-type: application/json
+
+{
+    "version": "1.0.0",
+    "status": 400,
+    "action": "ValidationError",
+    "userMessage": "Please enter a valid Postal Code.",
+}
+```
+
+| パラメーター | タイプ | 必須 | 説明 |
+| --- | --- | --- | --- |
+| バージョン | 糸 | あり | API のバージョン。 |
+| アクション | 糸 | あり | 値は `ValidationError` とする必要があります。 |
+| 状態 | Integer/String | あり | ValidationError 応答の値は、`400` または `"400"` である必要があります。 |
+| ユーザーメッセージ | 糸 | あり | ユーザーに表示するメッセージ。 |
+
+Note
+
+HTTP 状態コードは、応答の本文で、"status" 値であることに加え、"400" である必要があります。
+
+**検証エラー応答を使用したエンド ユーザー エクスペリエンス**
+
+[Image: API が検証エラー応答を返した後のエンド ユーザー エクスペリエンスの例。]
+
+### ベスト プラクティスとトラブルシューティングの方法
+
+#### サーバーレス クラウド機能の使用
+
+[Azure Functions の HTTP トリガー](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-bindings-http-webhook-trigger)などのサーバーレス関数は、API コネクタで使用する API エンドポイントを作成する方法を提供します。 たとえば [、サーバー](https://learn.microsoft.com/ja-jp/entra/external-id/code-samples-self-service-sign-up#api-connector-azure-function-quickstarts)レス クラウド関数を使用して検証ロジックを実行し、サインアップを特定の電子メール ドメインに制限することができます。 複雑なシナリオには、サーバーレス クラウド機能を使用して、他の Web API、データ ストア、および他のクラウド サービスを呼び出して起動することもできます。
+
+#### ベスト プラクティス
+
+次のことを確認します。
+
+- API は、前に説明したように API 要求と応答のコントラクトに従います。
+- API コネクタの **エンドポイント URL** は、正しい API エンドポイントを指します。
+- API によって、それが依存する受信済み要求の null 値が明示的に確認されます。
+- API には、セキュリティで [保護された API コネクタ](https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-secure-api-connector)に記載されている認証方法が実装されています。
+- API が可能な限り迅速に応答することで、スムーズなユーザー エクスペリエンスが保証されます。
+    - Microsoft Entra ID 側は、応答を受信するために最大 *20 秒間*待機します。 何も受信しない場合は、API の呼び出しが *もう一度実行 (再試行)* されます。
+    - サーバーレス機能またはスケーラブルな Web サービスを使用している場合は、API を運用環境で "起動状態" または "ウォーム状態" に保つホスティング プランを使用します。 Azure Functions の場合は、少なくとも [Premium プラン](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-scale#overview-of-plans)を使用することをお勧めします。
+- API の高可用性を保証します。
+- ダウンストリームの API、データベース、または API のその他の依存関係のパフォーマンスを監視し、最適化します。
+- エンドポイントは、Microsoft Entra TLS と暗号のセキュリティ要件に準拠している必要があります。 詳細については、「 [TLS と暗号スイートの要件](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/https-cipher-tls-requirements)」を参照してください。
+
+#### ログの使用
+
+一般に、 [Application Insights](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-monitoring) などの Web API サービスによって有効になっているログ ツールを使用して、API で予期しないエラー コード、例外、パフォーマンス低下を監視すると便利です。
+
+- HTTP 200 または 400 以外の HTTP 状態コードを監視します。
+- 401 または 403 HTTP 状態コードは、通常、認証に問題があることを示しています。 API コネクタで API の認証レイヤーとそれに対応する構成を再確認します。
+- 開発では、必要に応じて、より積極的なログ レベル ("トレース" や "デバッグ" など) を使用します。
+- 長い応答時間について API を監視します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/self-service-sign-up-add-approvals"} -->
+## セルフサービス サインアップ フローにカスタム承認を追加する - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-add-approvals
+- Service: entra-external-id / external
+- Article date: 2025-05-20
+- Summary: 外部 ID セルフサービス サインアップにカスタム承認ワークフローの API コネクタを追加する
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+[API コネクタ](https://learn.microsoft.com/ja-jp/entra/external-id/api-connectors-overview)を使用すると、セルフサービス サインアップを使用して独自のカスタム承認ワークフローと統合できるため、テナントに作成されるゲスト ユーザー アカウントを管理できます。
+
+この記事では、承認システムと統合する方法の例を示します。 この例では、セルフサービス サインアップ ユーザー フローがサインアップ プロセス中にユーザー データを収集し、データを承認システムに渡します。 承認システムでは、次のことが可能です。
+
+- ユーザーを自動的に承認し、Microsoft Entra ID にユーザー アカウントの作成を許可します。
+- 手動レビューをトリガーします。 要求が承認された場合、承認システムは Microsoft Graph を使用してユーザー アカウントをプロビジョニングします。 承認システムは、アカウントが作成されたことをユーザーに通知することもできます。
+
+### 承認システム用のアプリケーションを登録する
+
+承認システムは Microsoft Entra テナントのアプリケーションとして登録する必要があります。登録すると、そのシステムは Microsoft Entra ID で認証されて、ユーザーを作成するアクセス許可が付与されます。 [Microsoft Graph の認証と承認の基本について](https://learn.microsoft.com/ja-jp/graph/auth/auth-concepts)詳しく説明します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
+2. **Entra ID**&gt;**App registrations** に移動し、[**新規登録**] を選択します。
+3. アプリケーションの **名前** (サインアップ承認など) を入力 *します*。
+4. [ **登録**] を選択します。 他のすべてのフィールドは既定値のままにすることができます。
+
+[Image: [登録] ボタンが強調表示されているスクリーンショット。]
+
+1. 左側のメニューの [ **管理** ] で 、[ **API のアクセス許可**] を選択し、[ **アクセス許可の追加]** を選択します。
+2. [ **API のアクセス許可の要求** ] ページ **で、Microsoft Graph** を選択し、[ **アプリケーションのアクセス許可**] を選択します。
+3. [ **アクセス許可の選択**] で [ **ユーザー**] を展開し、[ **User.ReadWrite.All** ] チェック ボックスをオンにします。 このアクセス許可は、承認システムが承認時にユーザーを作成することを許可します。 次に、[ **アクセス許可の追加]** を選択します。
+
+[Image: API アクセス許可の要求のスクリーンショット。]
+
+1. **[API のアクセス許可**] ページで、[**管理者の同意を付与する (テナント名)]** を選択し、[**はい**] を選択します。
+2. 左側のメニューの [ **管理** ] で[ **証明書とシークレット**] を選択し、[ **新しいクライアント シークレット**] を選択します。
+3. シークレットの **説明** ( *承認クライアント シークレット*など) を入力し、クライアント シークレットの有効期限を選択 **します**。 次に、[ **追加]** を選択します。
+4. クライアント シークレットの値をコピーします。 クライアント シークレットの値を表示できるのは、作成直後のみです。 シークレットを作成したら、ページを離れる前に必ず保存してください。
+
+[Image: クライアント シークレットのコピーのスクリーンショット。]
+
+1. **アプリケーション ID をクライアント ID** として使用し、Microsoft Entra ID で認証するために生成した**クライアント シークレット**を使用するように承認システムを構成します。
+
+### API コネクタを作成する
+
+次に、セルフサービス サインアップ ユーザー フロー用 [の API コネクタを作成](https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-add-api-connector#create-an-api-connector) します。 承認システム API には、次に示す例のように、2 つのコネクタとそれに対応するエンドポイントが必要です。 これらの API コネクタは次の処理を実行します。
+
+- **承認の状態を確認します**。 ユーザーが既存の承認要求を持っているか、既に拒否されているかどうかを確認するために、ユーザーが ID プロバイダーでサインインした直後に承認システムに呼び出しを送信します。 承認システムが自動承認の決定のみを行う場合、この API コネクタは必要ないことがあります。 "承認状態の確認" API コネクタの例。
+
+[Image: 承認状態の確認 API コネクタ構成のスクリーンショット。]
+
+- **承認の要求** - ユーザーが属性コレクション ページを完了した後、ユーザー アカウントが作成される前に承認システムに呼び出しを送信して、承認を要求します。 承認要求は、自動的に許可したり手動で確認したりすることができます。 "要求の承認" API コネクタの例。
+
+[Image: 要求承認 API コネクタの構成のスクリーンショット。]
+
+これらのコネクタを作成するには、 [API コネクタを作成する手順に](https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-add-api-connector#create-an-api-connector)従います。
+
+### ユーザー フローで API コネクタを有効にする
+
+ここで、次の手順を使用して、セルフサービス サインアップ ユーザー フローに API コネクタを追加します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
+2. **Entra ID**&gt;**External Identities**&gt;**User フロー**を参照し、API コネクタを有効にするユーザー フローを選択します。
+3. **API コネクタを**選択し、ユーザー フローの次の手順で呼び出す API エンドポイントを選択します。
+
+    - **サインアップ中に ID プロバイダーとフェデレーションした後**: 承認状態 API コネクタを選択します (承認 *状態の確認*など)。
+    - **ユーザーを作成する前に**:承認要求 API コネクタ (承認 *要求*など) を選択します。
+
+[Image: ユーザー フローの API コネクタのスクリーンショット。]
+
+1. **[保存] を選択します**。
+
+### API 応答を使用してサインアップ フローを制御する
+
+承認システムでは、呼び出し時にその応答を使用して、サインアップ フローを制御できます。
+
+#### "承認状態の確認" API コネクタの要求と応答
+
+API によって "承認状態の確認" API コネクタから受信した要求の例:
+
+```http
+POST <API-endpoint>
+Content-type: application/json
+
+{
+ "email": "johnsmith@fabrikam.onmicrosoft.com",
+ "identities": [ //Sent for Google, Facebook, and Email One Time Passcode identity providers 
+     {
+     "signInType":"federated",
+     "issuer":"facebook.com",
+     "issuerAssignedId":"0123456789"
+     }
+ ],
+ "displayName": "John Smith",
+ "givenName":"John",
+ "lastName":"Smith",
+ "ui_locales":"en-US"
+}
+```
+
+API に送信される正確な要求は、ID プロバイダーによって提供される情報によって異なります。 "email" は常に送信されます。
+
+##### "承認状態の確認" の継続応答
+
+**承認状態の確認** API エンドポイントは、次の場合に継続応答を返す必要があります。
+
+- ユーザーが以前承認を要求していない。
+
+継続応答の例:
+
+```http
+HTTP/1.1 200 OK
+Content-type: application/json
+
+{
+    "version": "1.0.0",
+    "action": "Continue"
+}
+```
+
+##### "承認状態の確認" のブロック応答
+
+**承認状態の確認** API エンドポイントは、次の場合にブロック応答を返す必要があります。
+
+- ユーザー承認が保留されている。
+- ユーザーが拒否され、再度承認を要求することができない。
+
+ブロック応答の例は次のとおりです。
+
+```http
+HTTP/1.1 200 OK
+Content-type: application/json
+
+{
+    "version": "1.0.0",
+    "action": "ShowBlockPage",
+    "userMessage": "Your access request is already processing. You'll be notified when your request has been approved.",
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-type: application/json
+
+{
+    "version": "1.0.0",
+    "action": "ShowBlockPage",
+    "userMessage": "Your sign up request has been denied. Please contact an administrator if you believe this is an error",
+}
+```
+
+#### "要求の承認" API コネクタの要求と応答
+
+API によって受信された "要求の承認" API コネクタからの HTTP 要求の例:
+
+```http
+POST <API-endpoint>
+Content-type: application/json
+
+{
+ "email": "johnsmith@fabrikam.onmicrosoft.com",
+ "identities": [ // Sent for Google, Facebook, and Email One Time Passcode identity providers 
+     {
+     "signInType":"federated",
+     "issuer":"facebook.com",
+     "issuerAssignedId":"0123456789"
+     }
+ ],
+ "displayName": "John Smith",
+ "givenName":"John",
+ "surname":"Smith",
+ "jobTitle":"Supplier",
+ "streetAddress":"1000 Microsoft Way",
+ "city":"Seattle",
+ "postalCode": "12345",
+ "state":"Washington",
+ "country":"United States",
+ "extension_<extensions-app-id>_CustomAttribute1": "custom attribute value",
+ "extension_<extensions-app-id>_CustomAttribute2": "custom attribute value",
+ "ui_locales":"en-US"
+}
+```
+
+API に送信される正確な要求は、ユーザーから収集される情報または ID プロバイダーによって提供される情報によって異なります。
+
+##### "要求の承認" の継続応答
+
+**要求承認** API エンドポイントは、次の場合に継続応答を返す必要があります。
+
+- ユーザーは ***自動的に承認できます***。
+
+継続応答の例:
+
+```http
+HTTP/1.1 200 OK
+Content-type: application/json
+
+{
+    "version": "1.0.0",
+    "action": "Continue"
+}
+```
+
+重要
+
+継続応答を受信すると、Microsoft Entra ID によってユーザー アカウントが作成され、そのユーザーがアプリケーションに送られます。
+
+##### "要求の承認" のブロック応答
+
+**要求承認** API エンドポイントは、次の場合にブロック応答を返す必要があります。
+
+- ユーザー承認要求が作成されて現在保留になっている。
+- ユーザー承認要求が自動的に拒否された。
+
+ブロック応答の例は次のとおりです。
+
+```http
+HTTP/1.1 200 OK
+Content-type: application/json
+
+{
+    "version": "1.0.0",
+    "action": "ShowBlockPage",
+    "userMessage": "Your account is now waiting for approval. You'll be notified when your request has been approved.",
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-type: application/json
+
+{
+    "version": "1.0.0",
+    "action": "ShowBlockPage",
+    "userMessage": "Your sign up request has been denied. Please contact an administrator if you believe this is an error",
+}
+```
+
+応答内の `userMessage` がユーザーに表示されます。次に例を示します。
+
+[Image: 承認待ちのページの例]
+
+### 手動承認後のユーザー アカウントの作成
+
+カスタム承認システムは、手動承認を取得した後、[Microsoft Graph](https://learn.microsoft.com/ja-jp/graph/azuread-users-concept-overview) を使用して[ユーザー](https://learn.microsoft.com/ja-jp/graph/use-the-api) アカウントを作成します。 承認システムがユーザー アカウントをプロビジョニングする方法は、ユーザーによって使用された ID プロバイダーによって異なります。
+
+#### Google または Facebook のフェデレーション ユーザーおよび電子メール ワンタイム パスコードの場合
+
+重要
+
+この方法を使用するには、承認システムは、`identities`、`identities[0]`、および `identities[0].issuer` が存在し、`identities[0].issuer` が 'facebook'、'google'、または 'mail' に一致することを明示的に確認する必要があります。
+
+ユーザーが Google または Facebook アカウントでサインインした場合、またはワンタイム パスコードを電子メールで送信する場合は、 [ユーザー作成 API](https://learn.microsoft.com/ja-jp/graph/api/user-post-users?tabs=http) を使用できます。
+
+1. 承認システムはユーザー フローから HTTP 要求を受信します。
+
+```http
+POST <Approvals-API-endpoint>
+Content-type: application/json
+
+{
+ "email": "johnsmith@outlook.com",
+ "identities": [
+     {
+     "signInType":"federated",
+     "issuer":"facebook.com",
+     "issuerAssignedId":"0123456789"
+     }
+ ],
+ "displayName": "John Smith",
+ "city": "Redmond",
+ "extension_<extensions-app-id>_CustomAttribute": "custom attribute value",
+ "ui_locales":"en-US"
+}
+```
+
+1. 承認システムは、Microsoft Graph を使用してユーザー アカウントを作成します。
+
+```http
+POST https://graph.microsoft.com/v1.0/users
+Content-type: application/json
+
+{
+ "userPrincipalName": "johnsmith_outlook.com#EXT@contoso.onmicrosoft.com",
+ "accountEnabled": true,
+ "mail": "johnsmith@outlook.com",
+ "userType": "Guest",
+ "identities": [
+     {
+     "signInType":"federated",
+     "issuer":"facebook.com",
+     "issuerAssignedId":"0123456789"
+     }
+ ],
+ "displayName": "John Smith",
+ "city": "Redmond",
+ "extension_<extensions-app-id>_CustomAttribute": "custom attribute value"
+}
+```
+
+| パラメーター | 必須 | 説明 |
+| --- | --- | --- |
+| userPrincipalName | あり | API に送信された `email` 要求を取得し、`@` 文字を `_` に置き換え、これを `#EXT@<tenant-name>.onmicrosoft.com` の先頭に追加することによって生成できます。 |
+| accountEnabled | あり | `true` に設定する必要があります。 |
+| メール | あり | API に送信される `email` 要求と同じです。 |
+| ユーザータイプ | あり | `Guest`である必要があります。 このユーザーをゲスト ユーザーとして指定します。 |
+| ID | あり | フェデレーション ID 情報。 |
+| &lt;その他の組み込み属性&gt; | いいえ | `displayName`、`city` などの他の組み込み属性。 パラメーター名は、API コネクタによって送信されるパラメーターと同じです。 |
+| &lt;extension\_{extensions-app-id}\_CustomAttribute&gt; | いいえ | ユーザーに関するカスタム属性。 パラメーター名は、API コネクタによって送信されるパラメーターと同じです。 |
+
+#### フェデレーションされた Microsoft Entra ユーザーまたは Microsoft アカウントユーザーの場合
+
+ユーザーがフェデレーション Microsoft Entra アカウントまたは Microsoft アカウントでサインインする場合は、 [招待 API を](https://learn.microsoft.com/ja-jp/graph/api/invitation-post) 使用してユーザーを作成し、必要に応じて [ユーザー更新 API](https://learn.microsoft.com/ja-jp/graph/api/user-update) を使用してユーザーに属性を割り当てる必要があります。
+
+1. 承認システムはユーザー フローから HTTP 要求を受信します。
+
+```http
+POST <Approvals-API-endpoint>
+Content-type: application/json
+
+{
+ "email": "johnsmith@fabrikam.onmicrosoft.com",
+ "displayName": "John Smith",
+ "city": "Redmond",
+ "extension_<extensions-app-id>_CustomAttribute": "custom attribute value",
+ "ui_locales":"en-US"
+}
+```
+
+1. 承認システムは、API コネクタによって提供される `email` を使用して招待を作成します。
+
+```http
+POST https://graph.microsoft.com/v1.0/invitations
+Content-type: application/json
+
+{
+    "invitedUserEmailAddress": "johnsmith@fabrikam.onmicrosoft.com",
+    "inviteRedirectUrl" : "https://myapp.com"
+}
+```
+
+応答の例:
+
+```http
+HTTP/1.1 201 OK
+Content-type: application/json
+
+{
+    ...
+    "invitedUser": {
+        "id": "<generated-user-guid>"
+    }
+}
+```
+
+1. 承認システムは、招待されたユーザーの ID を使用して、収集されたユーザー属性でユーザーのアカウントを更新します (省略可能)。
+
+```http
+PATCH https://graph.microsoft.com/v1.0/users/<generated-user-guid>
+Content-type: application/json
+
+{
+    "displayName": "John Smith",
+    "city": "Redmond",
+    "extension_<extensions-app-id>_AttributeName": "custom attribute value"
+}
+```
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/self-service-sign-up-overview"} -->
+## セルフサービス サインアップ - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-overview
+- Service: entra-external-id / external
+- Article date: 2024-10-21
+- Summary: Microsoft Entra External ID のセルフサービス サインアップを有効にする方法について説明します。 外部ユーザーが自分でアプリケーションにサインアップし、サインアップ エクスペリエンスをカスタマイズし、ユーザー フローを管理できるようにします。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 従業員テナント [Image: :次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+セルフサービス サインアップは、外部 ID の従業員と顧客シナリオに不可欠な機能です。 これは、パートナーやコンシューマー、その他の外部ユーザーが、ユーザーの介入なしにサインアップしてアプリにアクセスするための円滑な方法を提供します。
+
+- B2B コラボレーション シナリオでは、共有するアプリケーションにアクセスする必要があるユーザーが必ずしも事前にわかっているとは限りません。 セルフサービス サインアップを有効にすることで、個人に招待を直接送信する代わりに、外部ユーザーが自分で特定のアプリケーションにサインアップするようにできます。 方法については、「[B2B コラボレーションのためのセルフサービス サインアップ ユーザー フローを作成する](https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-user-flow)」を参照してください。
+- 顧客 ID とアクセス管理 (CIAM) のシナリオでは、コンシューマー向けに構築したアプリに、セルフサービス サインアップ エクスペリエンスを追加することが重要です。 これを行うには、セルフサービス サインアップ ユーザー フローを構成します。 「[カスタマー エクスペリエンスの計画](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-planning-your-solution)」、または「[顧客向けのサインアップとサインインのユーザー フローを作成する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers)」を参照してください。
+
+どちらのシナリオでも、外観をカスタマイズしてソーシャル ID プロバイダーでサインインを提供し、サインアップ プロセス中にユーザーに関する情報を収集することで、パーソナライズされたサインアップ エクスペリエンスを作成できます。
+
+注
+
+組織によって構築されたアプリにユーザー フローを関連付けることができます。 ユーザー フローは、SharePoint や Teams などの Microsoft アプリには使用できません。
+
+### セルフサービス サインアップのユーザー フロー
+
+セルフサービス サインアップ のユーザー フローでは、外部ユーザーに提供するアプリケーションのサインアップ エクスペリエンスを作成します。 ユーザー フローの設定を構成して、ユーザーがアプリケーションにサインアップする方法を制御できます。
+
+- サインインに使用するアカウントの種類 (Facebook などのソーシャル アカウント、または Microsoft Entra アカウント)
+- ユーザー サインアップから収集する属性 (名、郵便番号、居住国/地域など)
+
+ユーザーは、Web、モバイル、デスクトップ、またはシングルページ アプリケーション (SPA) を使用して、アプリケーションにサインインできます。 アプリケーションは、ユーザー フローによって提供されるエンドポイントに対する認可要求を開始します。 ユーザー フローによって、ユーザーのエクスペリエンスが定義および制御されます。 ユーザーがサインアップ ユーザー フローが完了すると、Microsoft Entra ID によってトークンが生成され、ユーザーはアプリケーションにリダイレクトされます。 サインアップが完了すると、ディレクトリ内のユーザーに対してアカウントがプロビジョニングされます。 複数のアプリケーションで同じユーザー フローを使用できます。
+
+### セルフサービス サインアップの例
+
+次の B2B コラボレーションの例は、ゲスト ユーザー向けのセルフサービス サインアップ機能を示しています。 Woodgrove のパートナーが Woodgrove アプリを開きます。 ユーザーがサプライヤー アカウントにサインアップすることを決定して、サプライヤー アカウントの要求を選択すると、セルフサービス サインアップのフローが開始されます。
+
+[Image: セルフサービス サインアップの開始ページの例]
+
+ユーザーは、選択した電子メールを使用してサインアップを行います。
+
+[Image: Facebook を選択してサインインする例]
+
+Microsoft Entra ID により、パートナーの Facebook アカウントを使用して Woodgrove との関係が作成され、サインアップした後にユーザーの新しいゲスト アカウントが作成されます。
+
+Woodgrove は、氏名、勤務先名、ビジネス登録コード、電話番号など、ユーザーの詳細を知りたいと考えています。
+
+[Image: ユーザーのサインアップ属性を示す例]
+
+ユーザーは情報を入力し、サインアップ フローを続行して、必要なリソースにアクセスできるようになります。
+
+[Image: サインインしたユーザーを示す例]
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/self-service-sign-up-secure-api-connector"} -->
+## Microsoft Entra External ID セルフサービス サインアップのユーザー フローで API コネクタとして使用される API をセキュリティで保護する - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-secure-api-connector
+- Service: entra-external-id / external
+- Article date: 2025-04-15
+- Summary: セルフサービス サインアップのユーザー フローで API コネクタとして使用されるカスタム RESTful API をセキュリティで保護します。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+Microsoft Entra External ID セルフサービス サインアップのユーザー フロー内で REST API を統合する場合は、認証を使用して REST API エンドポイントを保護する必要があります。 REST API 認証により、Microsoft Entra ID などの適切な資格情報を備えたサービスだけが REST API エンドポイントを呼び出すことができます。 この記事では、REST API をセキュリティで保護する方法について説明します。
+
+### 必須コンポーネント
+
+「 [チュートリアル: サインアップ ユーザー フロー ガイドに API コネクタを追加する](https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-add-api-connector) 」の手順を完了します。
+
+API エンドポイントを保護するには、HTTP 基本認証または HTTPS クライアント証明書認証を使用します。 どちらの場合も、API エンドポイントを呼び出すときに Microsoft Entra ID によって使用される資格情報を指定します。 次に、API エンドポイントは資格情報を確認し、承認の決定を行います。
+
+### HTTP 基本認証
+
+HTTP 基本認証は [RFC 2617](https://tools.ietf.org/html/rfc2617) で定義されています。 基本認証は、次のように動作します。Microsoft Entra ID によって、クライアントの資格情報 (`username` と `password`) が `Authorization` ヘッダーに含まれた HTTP 要求が送信されます。 資格情報は、Base64 でエンコードされた文字列 `username:password` として書式設定されます。 その後、お使いの API によってこれらの値がチェックされ、他の承認決定が実行されます。
+
+HTTP 基本認証を使用して API コネクタを構成するには、次の手順を実行します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
+2. **Entra ID**&gt;**外部ID**&gt;**概要** に移動します。
+3. **[すべての API コネクタ**] を選択し、構成する **API コネクタ**を選択します。
+4. **[認証の種類] で** 、[**基本**] を選択します。
+5. REST API エンドポイントの **ユーザー名**と **パスワード** を指定します。 [Image: API コネクタの基本的な認証構成のスクリーンショット。]
+6. **[保存] を選択します**。
+
+### HTTPS クライアント証明書認証
+
+クライアント証明書認証は、相互証明書ベースの認証です。 クライアントである Microsoft Entra ID は、SSL ハンドシェイクの一部として ID を証明するクライアント証明書をサーバーに提供します。 お使いの API によって、証明書が有効なクライアント (Microsoft Entra ID など) に属していることが確認され、承認の決定が実行されます。 クライアント証明書は、X.509 デジタル証明書です。
+
+重要
+
+運用環境では、この証明書は証明機関によって署名されている必要があります。
+
+#### 証明書を作成する
+
+##### オプション 1: Azure Key Vault を使用する (推奨)
+
+証明書を作成するには、 [Azure Key Vault](https://learn.microsoft.com/ja-jp/azure/key-vault/certificates/create-certificate) を使用できます。このコンテナーには、自己署名証明書のオプションと、署名された証明書の証明書発行者プロバイダーとの統合が含まれています。 推奨設定には次が含まれます。
+
+- **件名**: `CN=<yourapiname>.<tenantname>.onmicrosoft.com`
+- **コンテンツ タイプ**: `PKCS #12`
+- **有効期間の種類**: `Email all contacts at a given percentage lifetime` または `Email all contacts a given number of days before expiry`
+- **キーの種類**: `RSA`
+- **キー サイズ**: `2048`
+- **エクスポート可能な秘密キー**: `Yes` ( `.pfx` ファイルをエクスポートできるようにするため)
+
+その後、 [証明書をエクスポート](https://learn.microsoft.com/ja-jp/azure/key-vault/certificates/how-to-export-certificate)できます。
+
+##### オプション 2: PowerShell を使用して自己署名証明書を準備する
+
+証明書をまだ持っていない場合は、自己署名証明書を使用できます。 自己署名証明書は、証明機関 (CA) によって署名されていないセキュリティ証明書であり、CA によって署名された証明書のセキュリティ保証を提供するものではありません。
+
+## [ウィンドウズ](#tab/windows)
+Windows では、PowerShell の [New-SelfSignedCertificate](https://learn.microsoft.com/ja-jp/powershell/module/pki/new-selfsignedcertificate) コマンドレットを使用して証明書を生成します。
+
+1. この PowerShell コマンドを実行して、自己署名証明書を生成します。 `-Subject` などのアプリケーションと Azure AD B2C のテナント名に合わせて `contosowebapp.contoso.onmicrosoft.com` 引数を変更します。 また、証明書に別の有効期限を指定するように `-NotAfter` 日付を調整することもできます。
+
+    ```PowerShell
+    New-SelfSignedCertificate `
+        -KeyExportPolicy Exportable `
+        -Subject "CN=yourappname.yourtenant.onmicrosoft.com" `
+        -KeyAlgorithm RSA `
+        -KeyLength 2048 `
+        -KeyUsage DigitalSignature `
+        -NotAfter (Get-Date).AddMonths(12) `
+        -CertStoreLocation "Cert:\CurrentUser\My"
+    ```
+2. Windows コンピューターで、[**ユーザー証明書の管理**] を検索して選択します
+3. [ **証明書 - 現在のユーザー**] で、[ **個人用**&gt;**Certificates**&gt;*yourappname.yourtenant.onmicrosoft.com* を選択します。
+4. 証明書を選択し、 **アクション**&gt;**すべてのタスク**&gt;**Export** を選択します。
+5. [**次へ**&gt;次へ] を選択し**、秘密キーをエクスポート**します&gt;**次へ**。
+6. [ **ファイル形式のエクスポート**] の既定値をそのまま使用し、[ **次へ**] を選択します。
+7. **[パスワード**] オプションを有効にし、証明書のパスワードを入力して、[**次へ**] を選択します。
+8. 証明書を保存する場所を指定するには、[ **参照** ] を選択し、任意のディレクトリに移動します。
+9. [ **名前を付けて保存** ] ウィンドウで、 **ファイル名**を入力し、[保存] を選択 **します**。
+10. [ **次へ**&gt;**完了] を選択**します。
+
+Azure AD B2C で .pfx ファイルのパスワードを受け入れるには、Windows 証明書ストアのエクスポート ユーティリティで、AES256-SHA256 ではなく、TripleDES-SHA1 オプションを使用してパスワードを暗号化する必要があります。
+
+## [macOS](#tab/macos)
+macOS では、キーチェーン アクセスの [証明書アシスタント](https://support.apple.com/guide/keychain-access/aside/glosa3ed0609/11.0/mac/11.0) を使用して証明書を生成します。
+
+1. Mac 上の [キーチェーン アクセスで自己署名証明書を作成](https://support.apple.com/guide/keychain-access/kyca8916/mac)する方法の手順に従います。
+2. Mac 上のキーチェーン アクセス アプリで、作成した証明書を選択します。
+3. [**ファイル**] &gt;**[アイテムのエクスポート] を選択します**。
+4. 証明書を保存するファイル名を選択します。 例: **自己署名証明書.p12**。
+5. **[ファイル形式**] で、[**Personal Information Exchange (.p12)]** を選択します。
+6. **[保存] を選択します**。
+7. [パスワード] ボックスと [**確認**] ボックスに**パスワード**を入力します。
+8. ファイル拡張子を .pfx に置き換えます。 例: **自己署名証明書.pfx**。
+
+---
+
+#### API コネクタを構成する
+
+クライアント証明書認証を使用して API コネクタを構成するには、次の手順を実行します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
+2. **Entra ID**&gt;**外部ID**&gt;**概要** に移動します。
+3. **[すべての API コネクタ**] を選択し、構成する **API コネクタ**を選択します。
+4. **[認証の種類] で** [**証明書**] を選択します。
+5. [ **証明書のアップロード** ] ボックスで、秘密キーを含む証明書の .pfx ファイルを選択します。
+6. [ **パスワードの入力** ] ボックスに、証明書のパスワードを入力します。 [Image: API コネクタの証明書認証構成のスクリーンショット。]
+7. **[保存] を選択します**。
+
+#### 承認の決定を実行する
+
+API エンドポイントを保護するために、API では、送信されたクライアント証明書に基づいて承認が実装される必要があります。 Azure App Service と Azure Functions については、[API コードから証明書](https://learn.microsoft.com/ja-jp/azure/app-service/app-service-web-configure-tls-mutual-auth)を有効にして検証する方法については、*TLS 相互認証の構成*に関するページを参照してください。 または、任意の API サービスの前のレイヤーとして Azure API Management を使用して、 [クライアント証明書のプロパティ](https://learn.microsoft.com/ja-jp/azure/api-management/api-management-howto-mutual-certificates-for-clients) を目的の値と照合することもできます。
+
+#### 証明書を書き換える
+
+証明書の有効期限が切れたときのアラーム アラートを設定することをお勧めします。 新しい証明書を生成し、使用されている証明書の有効期限が切れそうになったら、この記事の手順を繰り返す必要があります。 新しい証明書の使用を "ロール" するために、新しい証明書がデプロイされている間、一時的に、お使いの API サービスで引き続き古い証明書と新しい証明書を受け入れることができます。
+
+既存の API コネクタに新しい証明書をアップロードするには、API **コネクタで API** コネクタを選択し、[ **新しい証明書のアップロード**] を選択します。 Microsoft Entra ID は、有効期限が切れていない、および開始日が経過した、最近アップロードされた証明書を自動的に使用します。
+
+[Image: 新しい証明書が既に存在する場合のスクリーンショット。]
+
+### API キー認証
+
+一部のサービスは、"API キー" メカニズムを使用して、呼び出し元に HTTP ヘッダーまたは HTTP クエリ パラメーターとして一意のキーを含めることを要求することにより、開発中に HTTP エンドポイントへのアクセスを難読化します。 [Azure Functions](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-bindings-http-webhook-trigger#authorization-keys) の場合は、API コネクタの`code` にクエリ パラメーターとしてを含めます。 たとえば、`https://contoso.azurewebsites.net/api/endpoint`**`?code=0123456789`** です。
+
+運用環境では、このメカニズムを単独で使用しないでください。 そのため、基本認証または証明書認証の構成は常に必要です。 開発上の目的により、いずれの認証方法も実装しない場合 (推奨されません)、API コネクタの構成で "基本" 認証を選択し、適切な承認を実装する間、API が無視できる一時的な値を `username` と `password` に使用します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/self-service-sign-up-user-flow"} -->
+## B2B ゲスト サインインを追加する - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-user-flow
+- Service: entra-external-id / external
+- Article date: 2026-03-27
+- Summary: 作成するアプリのサインアップとサインインのユーザー フローを作成します。 外部 ID を持つユーザーは、サインアップ、ユーザー属性の送信、B2B Collaboration ゲスト アカウントの作成を行うことができます。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+ヒント
+
+この記事の対象は、従業員テナントでの B2B コラボレーションのユーザー フローです。 外部テナントの詳細については、「 [サインアップとサインインのユーザー フローの作成](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers)」を参照してください。
+
+構築するアプリケーションのために、ユーザーがアプリにサインアップして新しいゲスト アカウントを作成できるようにするユーザー フローを作成できます。 セルフサービス サインアップ ユーザー フローでは、サインアップ時にユーザーが従う一連の手順、使用を許可する [ID プロバイダー](https://learn.microsoft.com/ja-jp/entra/external-id/identity-providers) 、および収集するユーザー属性を定義します。 1 つのユーザー フローに、1 つ以上のアプリケーションを関連付けることができます。
+
+注
+
+組織によって構築されたアプリにユーザー フローを関連付けることができます。 ユーザー フローは、SharePoint や Teams などの Microsoft アプリには使用できません。
+
+### 前提条件
+
+開始する前に、ID プロバイダーを追加し、カスタム属性を定義することが必要になる場合があります。
+
+#### ID プロバイダーを追加する (省略可能)
+
+Microsoft Entra ID は、セルフサービス サインアップ用の既定の ID プロバイダーです。 つまり、ユーザーは既定で Microsoft Entra アカウントでサインアップできます。 セルフサービス サインアップのユーザー フローに、Google や Facebook などのソーシャル ID プロバイダー、Microsoft アカウント、メールのワンタイム パスコード機能を含めることもできます。 詳細と例については、次の記事をご覧ください。
+
+- [ソーシャル ID プロバイダーの一覧に Google を追加する](https://learn.microsoft.com/ja-jp/entra/external-id/google-federation)
+- [ソーシャル ID プロバイダーの一覧に Facebook を追加する](https://learn.microsoft.com/ja-jp/entra/external-id/facebook-federation)
+- [ID プロバイダーとして Microsoft アカウントを追加する](https://learn.microsoft.com/ja-jp/entra/external-id/microsoft-account)
+- [電子メール ワンタイム パスコード認証](https://learn.microsoft.com/ja-jp/entra/external-id/one-time-passcode)
+
+#### カスタム属性を定義する (省略可能)
+
+ユーザー属性は、セルフサービス サインアップ時にユーザーから収集される値です。 Microsoft Entra External ID には組み込みで一連の属性が付属していますが、ユーザー フローで使用するカスタム属性を作成することもできます。 また、Microsoft Graph API を使用してこれらの属性を読み書きすることもできます。 [ユーザー フローのカスタム属性の定義を](https://learn.microsoft.com/ja-jp/entra/external-id/user-flow-add-custom-attributes)参照してください。
+
+### テナントのセルフサービス サインアップを有効にする
+
+セルフサービス サインアップのユーザー フローをアプリケーションに追加する前に、テナントに対してこの機能を有効にする必要があります。 その後、コントロールを使用できるようになり、これによってユーザー フローをアプリケーションに関連付けることができます。
+
+注
+
+この設定は、Microsoft Graph API の [authenticationFlowsPolicy](https://learn.microsoft.com/ja-jp/graph/api/resources/authenticationflowspolicy?view=graph-rest-1.0&preserve-view=true) リソースの種類を使用して構成することもできます。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
+2. **Entra ID**&gt;**外部 ID**&gt;**外部コラボレーション設定**に移動します。
+3. [ **ユーザー フローによるゲスト セルフサービス サインアップを有効にする]** トグルを **[はい**] に設定します。
+
+    [Image: [ゲストセルフサービスサインアップを有効にする] トグルのスクリーンショット。]
+4. **[保存] を選択します**。
+
+### セルフサービス サインアップのユーザー フローを作成する
+
+次に、セルフサービス サインアップのユーザー フローを作成し、アプリケーションに追加します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
+2. **Entra ID**&gt;**External Identities**&gt;**ユーザーフロー**に移動し、[**新しいユーザーフロー**] を選択します。
+
+    [Image: 新しいユーザー フロー ボタンのスクリーンショット。]
+3. [ **作成** ] ページで、ユーザー フローの名前を入力 **します** 。 名前の先頭に B2X\_1\_ が自動的 **に付けられます**。
+4. **ID プロバイダー**の一覧で、外部ユーザーがアプリケーションへのログインに使用できる 1 つ以上の ID プロバイダーを選択します。 (ID プロバイダーを追加する方法については、この記事の前半で *始める前* に参照してください)。
+5. [ **ユーザー属性**] で、ユーザーから収集する属性を選択します。 その他の属性については、[ **さらに表示**] を選択します。 たとえば、[ **詳細を表示**] を選択し、[ **国/地域**]、[ **表示名]**、[郵便番号] の属性と要求を選択 **します**。 [ **OK] を選択します**。
+
+    [Image: 新しいユーザー フロー作成ページのスクリーンショット。]
+
+    注
+
+    初回のみ、ユーザーの新規登録時に属性を収集できます。 ユーザーがサインアップした後、ユーザー フローを変更した場合でも、属性情報の収集を求めるメッセージは表示されなくなります。
+6. **作成**を選択します。
+7. 新しいユーザー フローがユーザー **フロー** の一覧に表示されます。 必要に応じて、ページを更新してください。
+
+### 属性コレクション フォームのレイアウトを選択する
+
+サインアップ ページに属性を表示する順序を選択できます。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
+2. **Entra ID**&gt;**外部 ID**&gt;**ユーザーフロー**を参照します。
+3. 一覧から、セルフサービス サインアップのユーザー フローを選択します。
+4. [ **カスタマイズ**] で、[ **ページ レイアウト**] を選択します。
+5. 収集することを選択した属性が一覧表示されます。 表示順序を変更するには、属性を選択し、[ **上へ移動**]、[ **下へ移動**]、[ **上へ移動**]、または **[下へ移動**] を選択します。
+6. **[保存] を選択します**。
+
+### セルフサービス サインアップのユーザー フローにアプリケーションを追加する
+
+これで、アプリケーションをユーザー フローに関連付けて、このようなアプリケーションにサインアップできるようになります。 関連付けられているアプリケーションにアクセスする新しいユーザーには、新しいセルフサービス サインアップ エクスペリエンスが表示されます。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
+2. **Entra ID**&gt;**External Identities**&gt;**ユーザーフロー**に移動します
+3. 一覧から、セルフサービス サインアップのユーザー フローを選択します。
+4. 左側のメニューの [ **使用**] で、[ **アプリケーション**] を選択します。
+5. [ **アプリケーションの追加] を選択します**。
+
+    [Image: ユーザー フローにアプリケーションを追加するスクリーンショット。]
+6. 一覧からアプリケーションを選択します。 または、検索ボックスを使用してアプリケーションを検索し、それを選択します。
+7. **選択**を選択します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/tenant-configurations"} -->
+## テナント構成 - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations
+- Service: entra-external-id / external
+- Article date: 2025-05-20
+- Summary: 従業員と外部テナントの違いなど、Microsoft Entra External ID のテナント構成について説明します。
+
+*テナント*は、Microsoft Entra ID 専用および信頼されたインスタンスです。 これには、登録済みのアプリやユーザーのディレクトリなど、組織のリソースが含まれています。 テナントを構成する方法は、組織がテナントを使用する方法と、管理するリソースに応じて 2 とおりあります。
+
+- *従業員*テナント構成は、従業員、社内ビジネス アプリ、およびその他の組織リソース向けです。 外部のビジネス パートナーとゲストを従業員テナントに招待できます。
+- *外部*テナント構成は、コンシューマーまたはビジネスユーザーにアプリを発行する Microsoft Entra 外部 ID シナリオ専用です。 [外部テナントの外部 ID についてさらに知る](https://learn.microsoft.com/ja-jp/entra/external-id/customers/overview-customers-ciam)。
+
+各テナント構成は、組織外のユーザーと連携するための異なるシナリオを表します。
+
+[Image: 外部 ID テナントの構成を示す図。]
+
+### 従業員テナント
+
+従業員テナントは、1 つの組織を表します。 これを使用して、従業員、ビジネス アプリ、およびその他の内部リソースを管理します。 Microsoft Entra ID を使用したことがあれば、すでに職場テナントを知っていることでしょう。 これは、組織が Microsoft Azure、Microsoft Intune、Microsoft 365 などの Microsoft クラウド サービス サブスクリプションにサインアップしたときに自動的に作成される標準テナントです。
+
+従業員テナントでは、外部 ID 機能である [B2B コラボレーション](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b)を使用して、従業員は外部のビジネス パートナーやゲストと共同作業することができます。
+
+Microsoft Entra 管理センターまたは Azure portal のいずれかで、追加の従業員テナントを作成できます。
+
+### 外部テナント
+
+外部 ID を使用してアプリに顧客の ID 管理とアクセス管理 (CIAM) を追加する場合は、*外部*構成で新しいテナントを作成します。 このテナントは従業員テナントとは別個のものであり、分離しています。 また、Microsoft Entra の標準的なテナント モデルに従っていますが、コンシューマーとビジネス顧客のシナリオに合わせて構成されています。
+
+外部テナントは、アプリの登録、サインアップとサインインのユーザー フローの作成、アプリのユーザーの管理を行う場所です。 アプリにサインアップしたコンシューマーとビジネス顧客はテナント ディレクトリに追加されますが、[制限付きの既定のアクセス許可](https://learn.microsoft.com/ja-jp/entra/external-id/customers/reference-user-permissions)が付与されます。
+
+#### 外部テナントの作成が必要なタイミング
+
+コンシューマーまたはビジネスのお客様向けのアプリに外部 ID を使用する予定の場合、最初に作成する必要があるリソースは、外部構成を持つ新しいテナントです。
+
+外部テナントは、次の 2 つの方法で作成できます。
+
+- Azure サブスクリプションが既にある場合は、Microsoft Entra 管理センターで[新しいテナントを作成](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-customer-tenant-portal)できます。 テナントを作成するときに、外部構成を選択します。 従業員テナントの作成のみをサポートする Azure portal を使用して外部テナントを作成することはできません。
+- まだ Microsoft Entra テナントを持っていなくても、外部テナントで外部 ID 機能を試したい場合は、get-started エクスペリエンスを使用して無料試用版を開始することをお勧めします。
+
+テナントを作成するときに、正しい地理的な場所とドメイン名を設定できます。 現在 Azure Active Directory B2C (Azure AD B2C) を使用している場合、新しい従業員と顧客のテナント モデルは、既存の Azure AD B2C テナントには影響しません。
+
+Von Bedeutung
+
+2025 年 5 月 1 日より、Azure AD B2C は新規のお客様向けに購入できなくなります。 詳細については、FAQ で [Azure AD B2C を引き続き購入できますか](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) ? を参照してください。
+
+### 従業員と外部テナントの比較
+
+従業員テナントと外部テナントは基になる同じ Microsoft Entra プラットフォーム上に構築されていますが、いくつかの機能の違いがあります。 テナントの機能の詳細な比較については、「 [従業員と外部テナントでサポートされる機能](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-supported-features-customers)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/tenant-restrictions-migration"} -->
+## テナント制限の計画 v1 テナント制限への移行 v2 - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/tenant-restrictions-migration
+- Service: entra-external-id / external
+- Article date: 2024-02-12
+- Summary: ユーザー、グループ、アプリケーションのテナント レベルの制限と制御、およびクラウドベースのポータルでのポリシー管理について説明します。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+管理者は、[テナント制限 v1](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/tenant-restrictions) を使用して、ネットワーク上の外部テナントへのユーザー アクセスを制御します。 ただし、テナント間アクセス設定 [を使用するテナント制限 v2](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-restrictions-v2) では、テナント レベルの制限が追加されます。 テナント制限 v2 では、個々のユーザー、グループ、アプリケーションの制御など、細分性も高くなります。
+
+テナント制限 v2 は、ポリシー管理をネットワーク プロキシからクラウドベースのポータルに移動します。 プロキシ ヘッダーのサイズ制限により、組織がターゲットテナントの最大数に達しなくなりました。
+
+テナント制限 v1 からテナント制限 v2 への移行は、その他のライセンス要件のない 1 回限りのプロセスです。 移行を計画する際に、ネットワーク チームと ID チームの利害関係者を含めます。
+
+### 前提条件
+
+- テナント制限 v1 ヘッダーを挿入するプロキシへの管理者アクセス。 プロキシは、オンプレミスでもクラウドベースのサービスからでもかまいません。
+- [Microsoft Entra ID P1 または P2](https://learn.microsoft.com/ja-jp/entra/fundamentals/get-started-premium) ライセンス。
+- 移行の実現可能性の検証。 [テナント制限 v2 については、サポートされていないシナリオを](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-restrictions-v2#unsupported-scenarios)参照してください。
+
+### 必要なロール
+
+このセクションでは、デプロイに必要な最小限の権限ロールを示します。 セキュリティ管理者ロールを使用するか、 `Microsoft.directory/crossTenantAccessPolicy/`で少なくとも次のアクセス許可を持つカスタム ロールを使用します。
+
+- `Standard/read`
+- `Partners/standard/read`
+- `Default/standard/read`
+- `Basic/update`
+- `Default/tenantRestrictions/update`
+- `Partners/tenantRestrictions/update`
+- `Partners/create`
+- `Partners/b2bCollaboration/update`
+- `Default/b2bCollaboration/update`
+
+### 新しいテナント制限ポリシーを作成して指定する
+
+プロキシが挿入している現在のヘッダー文字列を取得します。 現在のポリシーを評価し、不要なテナント ID または許可されている宛先を削除します。 評価後、外部テナント ID または外部ドメイン、あるいはその両方の一覧を作成します。
+
+移行用のテナント間アクセス設定とテナント制限 v2 ポリシーを構成します。 テナント間アクセスの送信設定は、内部 ID がアクセスするテナントを定義します。 テナント間アクセス設定では、テナント制限 v2 によって、他の外部 ID がマネージド ネットワーク上にある間にアクセスするテナントが定義されます。
+
+### 技術的な考慮事項
+
+テナント間アクセスの送信設定を構成すると、ポリシーは 1 時間以内に有効になり、テナント制限 v1 ポリシーに加えて評価されます。 テナント間アクセス設定とテナント制限 v1 が評価され、より制限の厳しいオプションが適用されます。
+
+ユーザーに悪影響を与えないようにするには、新しいポリシーでテナント制限 v1 ポリシーを可能な限りミラー化します。 クロステナント アクセス設定で構成するテナント制限 v2 ポリシーは、プロキシを新しいヘッダーで更新した後に有効になります。
+
+次のセクションでは、一般的なシナリオに合った移行と構成の管理を設定します。 このガイダンスを使用して、組織に必要なポリシーを作成します。
+
+#### 特定の外部テナントへのアクセスを内部 ID だけに許可する
+
+従業員などの内部 ID がマネージド ネットワーク上の特定の外部テナントにアクセスすることを許可します。 内部 ID の許可リストにないテナントへのアクセスをブロックします。 請負業者やベンダーなどの外部 ID による外部テナントへのアクセスをすべてブロックします。
+
+1. **テナント間アクセス設定の** [**組織設定**] タブで、[各ドメインまたはテナントを組織として追加](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-settings-b2b-collaboration#add-an-organization)します。
+2. すべてのユーザーとグループを許可し、すべてのアプリケーションを許可するには、追加された組織ごとに、 [企業間 (B2B) コラボレーションの送信アクセスを構成](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-settings-b2b-collaboration#modify-outbound-access-settings)します。
+
+    [Image: [クロステナント アクセス設定] の下の組織設定のタブのスクリーンショット。]
+3. すべてのユーザーとグループ、および B2B コラボレーションのすべてのアプリケーションをブロックするには、 [テナント間アクセスの既定の送信設定を構成](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-settings-b2b-collaboration#configure-default-settings)します。 このアクションは、手順 1 で追加しなかったテナントにのみ適用されます。
+
+    [Image: [クロステナント アクセス設定] の既定の設定のタブのスクリーンショット。]
+4. **テナント制限の**既定値で、ポリシー ID を作成します (まだ作成していない場合)。 次 [に、すべてのユーザー、グループ、および外部アプリケーションをブロックするようにポリシーを構成します](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-restrictions-v2#configure-a-server-side-cloud-policy-for-tenant-restrictions-v2)。 このアクションは、手順 1 で追加しなかったテナントにのみ適用されます。
+
+    [Image: テナント制限の既定値のスクリーンショット。]
+
+#### 特定の外部テナントへのアクセスを内部 ID と外部 ID に許可する
+
+従業員などの内部 ID と、請負業者やベンダーなどの外部 ID が、マネージド ネットワーク上の特定の外部テナントにアクセスできるようにします。 すべての ID の許可リストにないテナントへのアクセスをブロックします。
+
+1. **テナント間アクセス設定の** [**組織設定**] タブで、[各ドメインまたはテナント ID を組織として追加](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-settings-b2b-collaboration#add-an-organization)します。
+2. 追加された組織ごとに、内部 ID を有効にするには、すべてのユーザー、グループ、およびアプリケーションを許可するように [B2B コラボレーションの送信アクセスを構成](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-settings-b2b-collaboration#modify-outbound-access-settings) します。
+3. 追加された組織ごとに、外部 ID を有効にするには、すべてのユーザー、グループ、およびアプリケーションを許可するように [組織のテナント制限を構成](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-restrictions-v2#step-2-configure-tenant-restrictions-v2-for-specific-partners) します。
+
+    [Image: [組織の設定] の下の送信アクセスとテナント制限の詳細のスクリーンショット。]
+4. B2B コラボレーションのすべてのユーザー、グループ、アプリケーションをブロックするには、 [テナント間アクセスの既定の送信設定を構成](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-settings-b2b-collaboration#configure-default-settings)します。 このアクションは、手順 1 で追加しなかったテナントにのみ適用されます。
+
+    [Image: 既定の設定の下の送信アクセス設定のスクリーンショット。]
+5. **テナント制限の**既定値で、ポリシー ID を作成します (まだ作成していない場合)。 次 [に、すべてのユーザー、グループ、および外部アプリケーションをブロックするようにポリシーを構成します](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-restrictions-v2#configure-a-server-side-cloud-policy-for-tenant-restrictions-v2)。 このアクションは、手順 1 で追加しなかったテナントにのみ適用されます。
+
+    [Image: 外部ユーザーとグループ、および外部アプリケーションがブロックされているテナント制限のスクリーンショット。]
+
+注
+
+- コンシューマー Microsoft アカウントを対象にするには、テナント ID: `9188040d-6c67-4c5b-b112-36a304b66dad`を持つ組織を追加します。
+- テナント制限 v2 ポリシーは作成されますが、有効ではありません。
+
+### テナント制限 v2 を有効にする
+
+[テナント ID とポリシー ID の値を使用して](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-restrictions-v2#option-2-set-up-tenant-restrictions-v2-on-your-corporate-proxy)、新しいヘッダーを作成します。 ネットワーク プロキシを更新して、新しいヘッダーを挿入します。
+
+新しい `sec-Restrict-Tenant-Access-Policy` ヘッダーを挿入するようにネットワーク プロキシを更新する場合は、2 つのテナント制限 v1 ヘッダー ( `Restrict-Access-To-Tenants` と `Restrict-Access-Context`) を削除します。
+
+ヒント
+
+- フェーズ ロールアウトでネットワーク プロキシを更新します。 現在のテナント制限 v1 のヘッダーと値を保存します。
+- 潜在的な問題のナビゲートに役立つロールバック計画を作成します。
+
+以下のいずれかのパターンを使用して、プロキシ構成を移行します。 プロキシが選択したパターンをサポートしていることを確認します。
+
+- **テナント制限 v2 ヘッダーを使用して一度に 1 つのプロキシをアップグレード**します。このプロキシを経由するユーザーは更新されたヘッダーを受け取り、新しいポリシーが適用されます。 問題を監視します。 問題が発生しない場合は、次のプロキシを更新し、すべてのプロキシを更新するまで続行します。
+- **ユーザーに基づいてヘッダーの挿入を更新**する: 一部のプロキシでは認証されたユーザーが必要であり、ユーザーとグループに基づいて挿入するヘッダーを選択する場合があります。 新しいテナント制限 v2 ヘッダーをテスト グループのユーザーにロールアウトします。 問題を監視します。 問題が発生しない場合は、トラフィックの 100% がスコープ内になるまで、段階的にユーザーを追加します。
+- **新しいテナント制限 v2 ヘッダーを一度に適用するようにサービスを更新**します。このオプションはお勧めしません。
+
+新しいヘッダーの更新をロールアウトする際には、ユーザーが経験しているのが期待される動作であることをテストして検証します。
+
+### モニター
+
+テナント間アクセスのテナント制限 v2 と送信設定を展開する場合は、サインイン ログを監視します。 また、 [クロステナント アクセス アクティビティ ブック](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/workbook-cross-tenant-access-activity) を使用して、ユーザーが承認されていないテナントにアクセスしていないことを確認することもできます。 これらのツールは、誰がどの外部アプリケーションにアクセスしているかを特定するのに役立ちます。
+
+テナント間アクセスとテナント制限の送信設定を構成して、グループ メンバーシップや特定のアプリケーションに基づいて送信アクセスを制限できます。
+<!-- /MSL-PAGE -->
 
 ---
 
@@ -10,7 +1153,7 @@ Pages in this file: 53
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/tenant-restrictions-v2
 - Service: entra-external-id / external
-- Article date: 2026-03-20
+- Article date: 2026-11-23
 - Summary: テナントの制限を使用して、ユーザーがネットワークと管理するデバイスで使用できる外部アカウントの種類を制御します。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -31,8 +1174,8 @@ Pages in this file: 53
 | --- | --- |
 | **1** | Contoso は、テナント間アクセス設定でテナント制限を構成して、すべての外部アカウントと外部アプリをブロックします。 Contoso は、ユニバーサル テナント制限 v2 または 企業プロキシを通じてテナント制限 v2 ヘッダーを使用して強制シグナル通知を追加します。 Microsoft Entra ID は、要求にヘッダーが存在する場合に、テナント制限 v2 ポリシーを適用します。 |
 | **2** | Contoso が管理するデバイスのユーザーは、不明なテナントのアカウントを使用して外部アプリにサインインしようとします。 テナント制限 v2 HTTP ヘッダー (Contoso のテナント ID とテナント制限のポリシー ID) が認証要求に追加されます。 |
-| **3** | *認証プレーンの保護:* Microsoft Entra ID は、Contoso のテナント制限 v2 ポリシーを適用し、認証中に外部アカウントが外部テナントにアクセスするのをブロックします。 |
-| **4** | *データ プレーン保護 (プレビュー):* Microsoft Entra ID は、Microsoft Forms、SharePoint ファイル、またはMicrosoft Teams会議への匿名アクセスをブロックします。 Microsoft Entra ID は、侵入トークンを使用してリソースへのユーザー アクセスもブロックします。 |
+| **3** | *認証プレーンの保護:* Microsoft Entra IDは Contoso のテナント制限 v2 ポリシーを適用し、認証中に外部アカウントが外部テナントにアクセスするのをブロックします。 |
+| **4** | *データ プレーン保護 (プレビュー):* Microsoft Entra IDは、Microsoft Forms、SharePoint ファイル、またはMicrosoft Teams会議への匿名アクセスをブロックします。 Microsoft Entra ID は、侵入トークンを使用してリソースへのユーザー アクセスもブロックします。 |
 |  |  |
 
 テナント制限 v2 には、次の両方の保護の種類のオプションが用意されています。
@@ -40,13 +1183,13 @@ Pages in this file: 53
 - *認証プレーン保護* とは、テナント制限 v2 ポリシーを使用して、外部 ID を使用するサインインをブロックすることを指します。 たとえば、攻撃者が悪意のあるテナントにサインインできないようにすることで、悪意のある内部者が外部メールを介してデータを漏洩するのを防ぐことができます。 テナント制限 v2 での認証プレーンの保護が一般提供されています。
 - *データ プレーン保護* とは、認証をバイパスする攻撃を防ぐことを意味します。 たとえば、攻撃者は、Teams 会議に匿名で参加したり、SharePoint ファイルに匿名でアクセスしたりして、悪意のあるテナントのアプリへのアクセスを許可しようとする可能性があります。 または、攻撃者が悪意のあるテナントのデバイスからアクセス トークンをコピーし、それを組織のデバイスにインポートする可能性もあります。 テナント制限 v2 でのデータ プレーン保護により、ユーザーはリソースへのアクセスの試行に対して認証を強制されます。 データ プレーン保護は、認証に失敗した場合にアクセスをブロックします。
 
-[テナント制限 v1](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/tenant-restrictions) は、企業プロキシで構成されたテナント許可リストを通じて認証層の保護を提供します。 テナント制限 v2 では、企業プロキシの有無に関係なく、きめ細かな認証とデータ プレーン保護のオプションが提供されます。 ヘッダーの挿入に会社のプロキシを使用している場合、オプションには認証プレーン保護のみが含まれます。
+[テナント制限 v1 は、](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/tenant-restrictions) 企業プロキシで構成されたテナント許可リストを介して認証プレーン保護を提供します。 テナント制限 v2 では、企業プロキシの有無に関係なく、きめ細かな認証とデータ プレーン保護のオプションが提供されます。 ヘッダーの挿入に会社のプロキシを使用している場合、オプションには認証プレーン保護のみが含まれます。
 
 ### テナント制限 v2 の概要
 
 組織の [クロステナント アクセス設定](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-overview)では、テナント制限 v2 ポリシーを構成できます。 ポリシーを作成した後、組織内でポリシーを適用するには、次の 3 つの方法があります。
 
-- **共通のテナント制限**。 このオプションは、企業プロキシなしで認証プレーン保護を提供します。 [ユニバーサル テナントの制限では、](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-universal-tenant-restrictions) オペレーティング システム、ブラウザー、またはデバイスのフォーム ファクターに関係なく、グローバル セキュリティで保護されたアクセスを使用してすべてのトラフィックにタグを付けます。 このオプションを使用すると、クライアントとリモートの両方のネットワーク接続をサポートできます。
+- **ユニバーサル テナント制限**。 このオプションは、企業プロキシなしで認証プレーン保護を提供します。 [ユニバーサル テナントの制限では、](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-universal-tenant-restrictions)オペレーティング システム、ブラウザー、またはデバイスのフォーム ファクターに関係なく、Global Secure Access を使用してすべてのトラフィックにタグを付けます。 このオプションを使用すると、クライアントとリモートの両方のネットワーク接続をサポートできます。
 - **認証プレーン**。 組織に会社のプロキシを展開し、Microsoft Entra ID と Microsoft アカウントへのすべてのトラフィックに 対してテナント制限 v2 シグナルを設定するようにプロキシを構成 できます。
 - **Windows**。 企業所有の Windows デバイスでは、デバイスに直接テナント制限を適用することで、認証プレーンとデータ プレーンの両方の保護を適用できます。 テナントの制限は、データ パスのカバレッジとトークン侵入に対する保護を提供するために、リソース アクセス時に適用されます。 ポリシーの適用には、企業プロキシは必要ありません。 デバイスは Microsoft Entra ID で管理することも、グループ ポリシーを使用してドメインに参加して管理することもできます。
 
@@ -84,15 +1227,15 @@ Pages in this file: 53
 
 | 特徴 | テナント制限 v1 | テナント制限 v2 |
 | --- | --- | --- |
-| **ポリシーの適用** | 企業プロキシは、Microsoft Entra ID コントロール プレーンにテナント制限ポリシーを適用します。 | オプション:- グローバル セキュア アクセスのユニバーサル テナント制限により、すべてのプラットフォームで認証プレーンのサポートが提供されます。 - 企業プロキシ ヘッダーインジェクションでは、企業プロキシはすべてのトラフィックにテナント制限 v2 シグナルを設定します。 - Windows デバイス管理では、認証プレーンとデータ プレーン保護の両方が提供されます。 デバイスは、Microsoft トラフィックをテナント制限ポリシーへ指示するように構成されます。 ポリシーはクラウドで適用されます。 |
+| **ポリシーの適用** | 企業プロキシは、Microsoft Entra ID コントロール プレーンにテナント制限ポリシーを適用します。 | オプション:- グローバル セキュア アクセスのユニバーサル テナント制限により、すべてのプラットフォームで認証プレーンのサポートが提供されます。 - 企業プロキシ ヘッダーインジェクションでは、企業プロキシはすべてのトラフィックにテナント制限 v2 シグナルを設定します。 - Windowsデバイス管理では、認証プレーンとデータ プレーン保護の両方が提供されます。 デバイスは、Microsoft トラフィックをテナント制限ポリシーへ指示するように構成されます。 ポリシーはクラウドで適用されます。 |
 | **ポリシーの適用の制限** | Microsoft Entra トラフィック許可リストにテナントを追加することで、企業プロキシを管理できます。 `Restrict-Access-To-Tenants: <allowed-tenant-list>`のヘッダー値の文字制限により、追加できるテナントの数が制限されます。 | この機能は、テナント間アクセス ポリシーのクラウド ポリシーによって管理されます。 既定のポリシーはテナント レベルで作成され、外部テナントごとにパートナー ポリシーが作成されます。 |
-| **悪意のあるテナント要求** | Microsoft Entra ID は、悪意のあるテナント認証要求をブロックして、認証プレーンの保護を提供します。 | Microsoft Entra ID は、悪意のあるテナント認証要求をブロックして、認証プレーンの保護を提供します。 |
+| **悪意のあるテナントからの要求** | Microsoft Entra ID は、悪意のあるテナント認証要求をブロックして、認証プレーンの保護を提供します。 | Microsoft Entra ID は、悪意のあるテナント認証要求をブロックして、認証プレーンの保護を提供します。 |
 | **粒度** | この機能は、テナントとすべての Microsoft アカウントに限定されます。 | この機能には、テナント、ユーザー、グループ、アプリケーションの細分性が含まれます。 (ユーザー レベルの細分性は、Microsoft アカウントではサポートされていません)。 |
 | **匿名アクセス** | Teams 会議とファイル共有への匿名アクセスは許可されます。 | Teams 会議への匿名アクセスはブロックされます。 匿名で共有されたリソース (リンクを持つすべてのユーザー) へのアクセスがブロックされます。 フォームへの匿名アクセスがブロックされます。 |
-| **Microsoft アカウント** | この機能では、 `Restrict-MSA` ヘッダーを使用してコンシューマー アカウントへのアクセスをブロックします。 | この機能により、ID プレーンとデータ プレーンの両方で Microsoft アカウント認証を制御できます。たとえば、既定でテナント制限を適用する場合、ユーザーが Microsoft アカウントで次の特定のアプリにアクセスできるようにするポリシーを作成できます。  Microsoft Learn (アプリ ID `18fbca16-2224-45f6-85b0-f7bf2b39b3f3`) または  Microsoft Enterprise Skills Initiative (アプリ ID `195e7f27-02f9-4045-9a91-cd2fa1c2af2f`)。 |
+| **Microsoft アカウント** | この機能では、 `Restrict-MSA` ヘッダーを使用してコンシューマー アカウントへのアクセスをブロックします。 | この機能により、ID プレーンとデータ プレーンの両方で Microsoft アカウント認証を制御できます。たとえば、既定でテナント制限を適用する場合、ユーザーが自分のMicrosoft アカウントを使用して次の特定のアプリにアクセスできるようにするポリシーを作成できます。 Microsoft Learn (アプリ ID `18fbca16-2224-45f6-85b0-f7bf2b39b3f3`) または  Microsoft Enterprise Skills Initiative (アプリ ID `195e7f27-02f9-4045-9a91-cd2fa1c2af2f`)。 |
 | **プロキシ管理** | Microsoft Entra トラフィック許可リストにテナントを追加することで、企業プロキシを管理できます。 | 企業プロキシでの認証プレーン保護の場合は、すべてのトラフィックにテナント制限 v2 シグナルを設定するようにプロキシを構成します。 |
-| **プラットフォームのサポート** | この機能は、すべてのプラットフォームでサポートされています。 認証プレーンの保護のみを提供します。 | グローバル セキュア アクセスのユニバーサル テナント制限では、すべてのオペレーティング システム、ブラウザー、またはデバイス フォーム ファクターがサポートされています。企業プロキシでの認証プレーン保護では、macOS、Chrome ブラウザー、および .NET アプリケーションがサポートされます。Windows デバイス管理では、Windows オペレーティング システムと Microsoft Edge がサポートされています。 |
-| **ポータルのサポート** | ポリシーを構成するためのユーザー インターフェイスが Microsoft Entra 管理センターにありません。 | ユーザー インターフェイスは、Microsoft Entra 管理センターでクラウド ポリシーを設定するために使用できます。 |
+| **プラットフォームのサポート** | この機能は、すべてのプラットフォームでサポートされています。 認証プレーンの保護のみを提供します。 | グローバル セキュア アクセスのユニバーサル テナント制限では、すべてのオペレーティング システム、ブラウザー、またはデバイス フォーム ファクターがサポートされています。企業プロキシ上の認証プレーン保護は、macOS、Chrome ブラウザー、および.NET アプリケーションをサポートします。Windows デバイス管理では、Windows オペレーティング システムと Microsoft Edge がサポートされます。 |
+| **ポータル対応** | ポリシーを構成するためのユーザー インターフェイスが Microsoft Entra 管理センターにありません。 | ユーザー インターフェイスは、Microsoft Entra 管理センターでクラウド ポリシーを設定するために使用できます。 |
 | **サポートされていないアプリ** | 適用されません。 | Windows の App Control for Business (旧称 Windows Defender Application Control [WDAC]) または Windows ファイアウォール (Chrome や Firefox など) を使用して、Microsoft エンドポイントでのサポートされていないアプリの使用をブロックします。 この記事で後述する 「PowerShell のような Chrome、Firefox、.NET アプリケーションをブロック する」を参照してください。 |
 
 ### プロキシでテナント制限 v1 のポリシーを v2 に移行する
@@ -191,7 +1334,7 @@ Microsoft アカウント テナントをブロックしても、次のような
 
     注
 
-    既定の設定は個々のアカウントまたはグループにスコープを設定できないため、**適用対象**は常にすべての**&lt;テナント&gt;ユーザーとグループと**等しくなります。 すべてのユーザーとグループのアクセスをブロックする場合は、([ **外部** アプリケーション] タブで) すべての外部アプリケーションへのアクセスをブロックする必要があることに注意してください。
+    既定の設定の適用範囲を個々のユーザーまたはグループに限定することはできません。 すべての外部アプリケーションをブロックするには、両方のタブで **アクセスをブロック** と **すべての外部アプリケーション** を選択します。 特定のアプリケーションのみをブロックするには、両方のタブで **アクセスをブロック** と **外部アプリケーションの選択** を選択します。
 9. [ **外部アプリケーション** ] タブを選択します。[ **アクセスの状態]** で、次のいずれかのオプションを選択します。
 
     - **アクセスを許可**する: 外部アカウントでサインインしているすべてのユーザーが、[適用対象] セクションで指定されたアプリ **に** アクセスできるようにします。
@@ -200,8 +1343,8 @@ Microsoft アカウント テナントをブロックしても、次のような
     [Image: 外部アプリケーションのタブのアクセス状態のオプションを示すスクリーンショット。]
 10. [ **適用対象**] で、次のいずれかのオプションを選択します。
 
-    - **すべての外部アプリケーション**: **[アクセスの状態** ] で選択したアクションをすべての外部アプリケーションに適用します。 すべての外部アプリケーションへのアクセスをブロックする場合は、([ **外部** ユーザーとグループ] タブで) すべてのユーザーとグループのアクセスをブロックする必要もあります。
-    - **外部アプリケーションの選択**: **[アクセスの状態** ] でアクションを適用する外部アプリケーションを選択できます。
+    - **すべての外部アプリケーション**: **アクセスの状態** で選択したアクションをすべての外部アプリケーションに適用します。 すべての外部アプリケーションへのアクセスをブロックする場合は、([ **外部** ユーザーとグループ] タブで) すべてのユーザーとグループのアクセスをブロックする必要もあります。
+    - **外部アプリケーションの選択**: **アクセス状態** でのアクションを適用する外部アプリケーションを選択できます。
 
         アプリケーションを選択するには、[ **Microsoft アプリケーションの追加]** または **[他のアプリケーションの追加]** を選択します。 次に、アプリケーション名またはアプリケーション ID ( *クライアント アプリ ID* または *リソース アプリ ID*) で検索し、アプリを選択します。 ([一般的に使用される Microsoft アプリケーションの ID の一覧を参照してください](https://learn.microsoft.com/ja-jp/troubleshoot/azure/active-directory/verify-first-party-apps-sign-in))。アプリをさらに追加する場合は、[ **追加** ] ボタンを使用します。 完了したら、[ **送信]** を選択します。
 
@@ -238,7 +1381,7 @@ Microsoft アカウント テナントをブロックしても、次のような
     [Image: テナント ID とポリシー ID を示すスクリーンショット。]
 9. [ **設定のカスタマイズ**] を選択し、[ **外部ユーザーとグループ** ] タブを選択します。[ **アクセスの状態]** で、オプションを選択します。
 
-    - **アクセスを許可**する: [外部アカウントでサインインしているユーザー **に適用]** で指定されたユーザーとグループが外部アプリにアクセスできるようにします ([ **外部アプリケーション** ] タブで指定)。
+    - **アクセスを許可**する: 外部アカウントで **サインインしているユーザー** とグループに、外部アプリへのアクセスを許可します ([ **外部アプリケーション** ] タブで指定)。
     - **アクセスをブロック**する: [外部アカウントでサインインしているユーザー **に適用** ] で指定されたユーザーとグループが外部アプリにアクセスできないようにします ([ **外部アプリケーション** ] タブで指定)。
 
     この記事の Microsoft アカウントの例では、[ **アクセスを許可する]** を選択します。
@@ -258,16 +1401,16 @@ Microsoft アカウント テナントをブロックしても、次のような
     4. さらに追加する場合は、[ **追加** ] を選択し、これらの手順を繰り返します。 追加するユーザーとグループの入力が完了したら、[ **送信]** を選択します。
 11. [ **外部アプリケーション** ] タブを選択します。[ **アクセスの状態]** で、外部アプリケーションへのアクセスを許可またはブロックするかどうかを選択します。
 
-    - **アクセスの許可**: ユーザーが外部アカウントを使用している場合、[適用対象] で指定された外部アプリケーション **への** アクセスをユーザーに許可します。
-    - **アクセスをブロック**する: ユーザーが外部アカウントを使用している場合に[ **適用** 対象]で指定された外部アプリケーションへのアクセスをユーザーがブロックします。
+    - **アクセスの許可**: ユーザーが外部アカウントを使用している場合、ユーザーに **[適用対象]** で指定された外部アプリケーションへのアクセスを許可します。
+    - **アクセスをブロック**する: ユーザーが外部アカウントを使用している場合に、[**適用** 対象] で指定された外部アプリケーションへのユーザーによるアクセスをブロックします。
 
     この記事の Microsoft アカウントの例では、[ **アクセスを許可する]** を選択します。
 
     [Image: アクセス状態の選択を示すスクリーンショット。]
 12. [ **適用対象**] で、次のいずれかのオプションを選択します。
 
-    - **すべての外部アプリケーション**: **[アクセスの状態** ] で選択したアクションをすべての外部アプリケーションに適用します。
-    - **外部アプリケーションの選択**: **[アクセスの状態** ] で選択したアクションをすべての外部アプリケーションに適用します。
+    - **すべての外部アプリケーション**: **アクセスの状態** で選択したアクションをすべての外部アプリケーションに適用します。
+    - **外部アプリケーションの選択**: [ **アクセスの状態** ] で選択したアクションを、選択した外部アプリケーションに適用します。
 
     この記事の Microsoft アカウントの例では、[ **外部アプリケーションの選択] を選択します**。
 
@@ -297,13 +1440,55 @@ Microsoft アカウント テナントをブロックしても、ブロックさ
 - コンシューマー アカウントの B2B 認証。
 - 多くの Azure アプリと Office.com で使用されるパススルー認証。アプリでは Microsoft Entra ID を使用してコンシューマー コンテキストでコンシューマー ユーザーをサインインします。
 
+##### Microsoft Copilotへの個人用Microsoft アカウント アクセスをブロックする
+
+テナント制限 v2 を使用して、他のアプリケーションへのアクセスを許可しながら、Microsoft Copilotへの個人Microsoft アカウントアクセスをブロックします。 この例では、Microsoft アカウント テナントの組織固有の設定を構成します。 他の組織の既定のテナント制限は変更されません。
+
+この構成は、ブロック リストにないアプリケーションへの個人用Microsoft アカウントアクセスを許可する場合にのみ使用します。 政府機関向けクラウド サポートについては、「 既知の制限事項」を参照してください。
+
+1. 特定のパートナーの手順に従って、テナント ID `9188040d-6c67-4c5b-b112-36a304b66dad`を持つMicrosoft アカウント組織を追加または選択し、その**テナント制限設定を**開きます。
+2. **設定のカスタマイズ** を選択します。 [ **外部ユーザーとグループ** ] タブで、次の設定を構成します。
+
+    1. **アクセス状態**: **アクセスをブロック**
+    2. **適用対象**: **すべてのMicrosoft アカウントのユーザーとグループ**
+
+    ユーザー レベルの制限は、Microsoft アカウントではサポートされていません。
+3. [ **外部アプリケーション** ] タブで、変更を行う前に、現在の **アクセス状態** と選択したアプリケーションを確認します。 次に、次の設定を構成します。
+
+    1. **アクセス状態**: **アクセスをブロック**
+    2. **適用対象**: **外部アプリケーションを選択します**
+4. 以下に示す 3 つのMicrosoft Copilot アプリケーションをすべて追加します。 一致するエントリが [**Microsoft アプリケーションの追加**] の下に表示される場合は、それらを選択します。 一覧にないアプリの場合は、[**他のアプリケーションの追加**] を選択し、そのアプリケーション ID を手動で入力します。
+
+    | Microsoft Copilot アプリケーション | アプリケーション ID |
+    | --- | --- |
+    | Web | `4765445b-32c6-49b0-83e6-1d93765276ca` |
+    | デスクトップ | `0ec893e0-5785-4de6-99da-4ed124e5296c` |
+    | Mobile | `d3590ed6-52b3-4102-aeff-aad2292ab01c` |
+
+    [Image: 3 つのMicrosoft Copilot アプリケーション ID が入力された [その他の外部アプリケーションの追加] ウィンドウのスクリーンショット。]
+
+    注
+
+    Copilot モバイル アプリ ID `d3590ed6-52b3-4102-aeff-aad2292ab01c`は、Office や OneDrive など、他のMicrosoft アプリと共有されます。 この ID をブロックすると、これらのアプリへの個人アカウントのサインインにも影響する可能性があります。
+5. **送信** を選択し、選択したアプリケーションを確認します。
+
+    1. **アクセスを許可**から**アクセスをブロック**に変更する場合は、ブロックしたくない、以前に許可していたアプリケーションをすべて削除してください。
+    2. 既存のブロック リストを更新する場合は、ブロックするすべてのアプリケーションが含まれていることを確認します。
+6. **[保存] を選択します**。
+
+重要
+
+これらの手順では、サーバー側のクラウド ポリシーのみを構成します。 ポリシーを適用するには、 クライアント側でテナント制限 v2 も構成する必要があります。 適用方法によって、保護されるデバイス、ブラウザー、アプリケーションが決まります。
+
+Microsoft Copilotでは、個人アカウント向けに*Apple でのサインイン*と *Google でのサインイン*もサポートされています。 テナント制限 v2 が適用されている場合、Microsoft Copilotへの個人アカウントアクセスをブロックすると、これらのサインイン オプションを介したアクセスもブロックされます。
+
 ### クライアント側でテナント制限 v2 を構成する
 
 クライアントに対してテナント制限 v2 を適用するには、以下の 3 つのオプションがあります。
 
-- Microsoft Entra Global Secure Access の一部としてユニバーサル テナント制限 v2 を使用する
+- Microsoft Entra Global Secure Access の一部として、ユニバーサル テナント制限 v2 を使用する
 - 企業プロキシでテナント制限 v2 を設定する
-- Windows マネージド デバイスでテナント制限を有効にする (プレビュー)
+- Windowsマネージド デバイスでテナント制限を有効にする (プレビュー)
 
 #### オプション 1: Microsoft Entra Global Secure Access の一部としてユニバーサル テナント制限 v2 を使用する
 
@@ -323,20 +1508,33 @@ Microsoft アカウント テナントをブロックしても、ブロックさ
     | --- | --- | --- |
     | `sec-Restrict-Tenant-Access-Policy` | `<TenantId>:<policyGuid>` | `aaaabbbb-0000-cccc-1111-dddd2222eeee:1aaaaaa1-2bb2-3cc3-4dd4-5eeeeeeeeee5` |
 
-    - `TenantID` は、Microsoft Entra テナント ID です。 この値を見つけるには、 [Microsoft Entra 管理センター](https://entra.microsoft.com) にサインインし、 **Entra ID**&gt;**Overview**&gt;**Properties** を参照します。
+    - `TenantID`は、Microsoft Entra テナント ID です。 この値を見つけるには、 [Microsoft Entra 管理センター](https://entra.microsoft.com) にサインインし、 **Entra ID**&gt;**Overview**&gt;**Properties** を参照します。
     - `policyGUID` は、テナント間アクセス ポリシーのオブジェクト ID です。 この値を見つけるには、 `/crosstenantaccesspolicy/default` を呼び出し、返された `id` フィールドを使用します。
 2. 会社のプロキシで、テナント制限 v2 ヘッダーを次の Microsoft サインイン ドメインに送信します。
 
+    - accounts.accesscontrol.windows.net
+    - autologon.microsoftazuread-sso.com
+    - clientconfig.microsoftonline-p.net
+    - login-us.microsoftonline.com
     - login.live.com
     - login.microsoft.com
+    - login.microsoftonline-p.com
     - login.microsoftonline.com
     - login.windows.net
+    - logincert.microsoftonline.com
+    - loginex.microsoftonline.com
+    - nexus.microsoftonline-p.com
+    - sts.windows.net
 
-    このヘッダーにより、ネットワーク上のすべてのサインインでテナント制限 v2 ポリシーが適用されます。 このヘッダーは、Teams 会議、SharePoint ファイル、または認証を必要としないその他のリソースへの匿名アクセスはブロックしません。
+    環境で他のMicrosoftサインイン ホスト名を使用している場合は、テナント制限 v2 ヘッダーをそれらのホスト名にも送信するようにプロキシを構成します。
+
+    プロキシベースの適用では、ヘッダーを含まないサインイン要求では、テナント制限 v2 ポリシーは適用されません。 このヘッダーは、Teams 会議、SharePoint ファイル、または認証を必要としないその他のリソースへの匿名アクセスはブロックしません。
 
 重要
 
 プロキシのテナント制限 v1 と v2 では、login.microsoftonline.com などのサインイン URL への要求の暗号化解除が必要です。 Microsoft では、テナント制限のヘッダー挿入を目的として、これらのサインイン ドメインのトラフィックの暗号化解除をサポートしています。 この暗号化解除は、「 [Microsoft 365 でサードパーティのネットワーク デバイスまたはソリューションを使用](https://learn.microsoft.com/ja-jp/microsoft-365/troubleshoot/miscellaneous/office-365-third-party-network-devices)する」のポリシーに対する有効な例外です。
+
+TLS 検査とヘッダーの挿入は、クライアント証明書を使用する認証フローに干渉する可能性があります。 プロキシ構成をテストして、テナントの制限 v2 が適用され、デバイス認証や証明書ベースの認証などの認証フローが引き続き機能することを確認します。
 
 ##### 中断と検査をサポートしないテナント制限 v2
 
@@ -344,7 +1542,7 @@ Windows 以外のプラットフォームの場合、トラフィックを中断
 
 - [条件付きアクセス: 管理対象デバイスまたは準拠デバイスのみの使用を許可する](https://learn.microsoft.com/ja-jp/mem/intune/protect/conditional-access-intune-common-ways-use#device-based-conditional-access)
 - [条件付きアクセス: ゲスト ユーザーまたは外部ユーザーのアクセスを管理する](https://learn.microsoft.com/ja-jp/microsoft-365/security/office-365-security/identity-access-policies-guest-access)
-- [B2B コラボレーション: パラメーター Restrict-Access-To-Tenants に記載されているのと同じテナントに対するテナント間アクセスによって送信規則を制限する](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-settings-b2b-collaboration)
+- [B2B コラボレーション: パラメーター Restrict-Access-To-Tenants に記載されているのと同じテナントに対するテナント間アクセスによってアウトバウンド ルールを制限する](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-settings-b2b-collaboration)
 - [B2B コラボレーション: Restrict-Access-To-Tenants パラメーターにリストされているのと同じドメインに B2B ユーザーへの招待を制限する](https://learn.microsoft.com/ja-jp/entra/external-id/allow-deny-list)
 - [アプリケーション管理: ユーザーがアプリケーションに同意する方法を制限する](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-user-consent)
 - [Intune: Intune を介してアプリ ポリシーを適用して、管理対象アプリの使用を、デバイスを登録したアカウントの UPN のみに制限](https://learn.microsoft.com/ja-jp/mem/intune/apps/app-configuration-policies-use-android) します ([ **アプリで構成された組織アカウントのみを許可する**] の下)
@@ -365,7 +1563,7 @@ Windows のテナント制限 v2 は、一部のシナリオで認証プレー�
 
 グループ ポリシーを使って、テナント制限の構成を Windows デバイスに展開できます。 次のリソースを参照してください。
 
-- [Windows 10 November 2021 Update の管理用テンプレート (21H2)](https://www.microsoft.com/download/details.aspx?id=104042)
+- [Windows 10 2021 年 11 月更新プログラム (21H2) の管理用テンプレート](https://www.microsoft.com/download/details.aspx?id=104042)
 - [Windows 10 November 2021 Update (21H2) のグループ ポリシー設定リファレンス スプレッドシート](https://www.microsoft.com/download/details.aspx?id=104043)
 
 ##### デバイスでポリシーをテストする
@@ -381,10 +1579,10 @@ Windows のテナント制限 v2 は、一部のシナリオで認証プレー�
 3. 右側のウィンドウで [ **クラウド ポリシーの詳細** ] を右クリックし、[ **編集**] を選択します。
 4. 前に記録した **テナント ID** と **ポリシー ID の** 値 (手順 7 の 手順 1: 既定のテナント制限の構成) を取得し、次のフィールドに入力します。 その他のフィールドはすべて空白のままにしておきます。
 
-    - **Microsoft Entra ディレクトリ ID**: **Microsoft Entra 管理センター**にサインインし、[Entra ID](https://entra.microsoft.com)&gt;&gt; を参照して、前に記録した**テナント** ID の値を入力します。
+    - **Microsoft Entraディレクトリ ID**: &gt; にサインインし、**Entra ID**&gt;**Overview** **Properties** を参照して前に記録した [Tenant ID](https://entra.microsoft.com) の値を入力します。
     - **ポリシー GUID**: テナント間アクセス ポリシーの ID。 これは、前に記録した **ポリシー ID 値** です。
 
-        [Image: Windows のクラウド ポリシーの詳細のスクリーンショット。]
+        [Image: Windowsのクラウド ポリシーの詳細のスクリーンショット。]
 5. [ **OK] を選択します**。
 
 ##### テナント制限 v2 のイベントを表示する
@@ -514,9 +1712,9 @@ Microsoft Teams アプリは、SharePoint Online アプリと Exchange Online �
 
 | 認証 ID | 認証されたセッション | 結果 |
 | --- | --- | --- |
-| テナント メンバー ユーザー 例: ユーザーは、ホーム ID をメンバー ユーザー ( `user@<mytenant>.com` など) として使用します。 | 認証済み | テナント制限 v2 は Teams 会議へのアクセスを許可します。 テナント制限 v2 は、テナント メンバー ユーザーには適用されません。 テナント間アクセスの受信/送信ポリシーが適用されます。 |
+| テナント メンバー ユーザー 例: ユーザーは、自身のホーム ID アカウントをメンバー ユーザー (`user@<mytenant>.com` など) として使用します。 | 認証済み | テナント制限 v2 は Teams 会議へのアクセスを許可します。 テナント制限 v2 は、テナント メンバー ユーザーには適用されません。 テナント間アクセスの受信/送信ポリシーが適用されます。 |
 | 匿名  例: ユーザーは、InPrivate ブラウザー ウィンドウで認証されていないセッションを使用して Teams 会議にアクセスしようとします。 | 未認証 | テナント制限 v2 は、Teams 会議へのアクセスをブロックします。 |
-| 外部から発行された ID 例: ユーザーは、自宅の ID ( `user@<externaltenant>.com` など) 以外の ID を使用します。 | 外部発行の ID として認証 | テナント制限 v2 ポリシーは、Teams 会議へのアクセスを許可またはブロックします。 ポリシーで許可されている場合、ユーザーは会議に参加できます。 それ以外の場合、アクセスはブロックされます。 |
+| 外部から発行された ID 例: ユーザーが、自身のホーム ID 以外の ID (`user@<externaltenant>.com`など) を使用します。 | 外部発行の ID として認証 | テナント制限 v2 ポリシーは、Teams 会議へのアクセスを許可またはブロックします。 ポリシーで許可されている場合、ユーザーは会議に参加できます。 それ以外の場合、アクセスはブロックされます。 |
 
 ### テナント制限 v2 と SharePoint Online (プレビュー)
 
@@ -656,6 +1854,7 @@ Microsoft Graph を使用してポリシー情報を取得します。
 
 - テナント制限 v2 は、すべてのクラウドでサポートされています。
 - TRv2 は認証プレーンでのクラウド間要求に制限を適用しないため、認証時にアクセスが許可されます。 ただし、TRv2 はデータ プレーンでのクラウド間要求をブロックします。 その結果、Windows グループ ポリシー (GPO) を使用すると、ユーザーはクラウド境界を越えて TRv2 対応リソースにアクセスできなくなります。
+- Microsoft Copilotなど、個人のMicrosoft アカウントサインインのアプリケーション固有のブロックは、Entra パブリック クラウド (ワールドワイドおよび Office 365 GCC) のテナントに対してのみサポートされます。 他のクラウドのテナントでは、テナント制限 v2 ポリシーを使用して、Microsoft アカウントへのこのようなクラウド間のサインインをブロックできません。 代わりに、[テナント制限 v1 を](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/tenant-restrictions#blocking-consumer-applications)使用して、パブリック クラウド アプリケーションへの個人用Microsoft アカウントサインインをブロックします。
 - 企業プロキシが Apple システムルート証明書の外部で証明書信頼チェーンを使用している場合、テナント制限 v2 は、企業プロキシ経由のクライアント シグナリングを使用する [macOS Platform SSO](https://learn.microsoft.com/ja-jp/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension) 機能では機能しません。 これは、Appleの制限であり、プラットフォームSSOがテナントの制限と互換性がなく、信頼されていない証明書を使用して中間ネットワークソリューションがヘッダーを挿入するときに発生します。 Apple は、Apple システムの信頼されたルート証明書ストアに独自の PKI 証明書を追加する顧客をサポートしていません。 テナント制限 v2 とプラットフォーム SSO を使用するお客様は、Apple システムによって信頼されている証明書を使用するグローバル Secure Access クライアント シグナリングでユニバーサル テナント制限 v2 を使用する必要があります。
 - TRv2 が有効になっている場合、Microsoft Entra 管理センターにアクセスすると、"アクセスが拒否されました" というエラーが発生する可能性があります。 この問題を解決するには、Microsoft Entra 管理センターの URL に次の機能フラグを追加します: `?feature.msaljs=true&exp.msaljsexp=true`。 パートナー テナント (Fabrikam など) の管理センターにアクセスしていて、 `https://entra.microsoft.com/`でエラーが発生した場合は、URL を次のように更新します: `https://entra.microsoft.com/?feature.msaljs=true&exp.msaljsexp=true#home`。 これにより、必要なフラグが有効になり、アクセスが復元されます。
 <!-- /MSL-PAGE -->
@@ -3099,7 +4298,7 @@ Microsoft Entra Verified ID には、ブランドを反映するために使用�
 
 分散型 ID ウォレットである Microsoft Authenticator は、ユーザーに発行された検証可能な資格情報をカードとして表示します。 VC 管理者は、組織のブランドに合わせてカードの色、アイコン、テキスト文字列を選択できます。
 
-[Image: Authenticator の検証済み資格情報カードのスクリーンショット。キー要素が呼び出されています。]
+[Image: Authenticator の検証済み資格情報カードのスクリーンショット。主要な要素を示したものです。]
 
 カードには、カスタマイズ可能なフィールドも含まれています。 これらのフィールドを使用すると、カードの目的、カードに含まれる属性などをユーザーに知らせることができます。
 
@@ -3170,10 +4369,10 @@ Microsoft Entra Verified ID には、ブランドを反映するために使用�
 
 現在、ルール定義で構成できる構成証明の種類は、次の 4 種類です。 これらは、Microsoft Entra 検証済み ID 発行サービスによって使用される要求を検証可能な資格情報に挿入し、その情報を分散型識別子 (DID) で証明するさまざまな方法です。 ルールの定義では、複数の構成証明の種類を使用できます。
 
-- **ID トークン**: このオプションを構成する場合は、OpenID Connect 構成 URI を指定し、検証可能な資格情報に含める必要がある要求を含める必要があります。 ユーザーは、この要件を満たすために **Authenticator** アプリに**サインイン**し、関連付けられている要求を自分のアカウントから追加するように求められます。 このオプションを構成するには、この [ハウツー ガイドを](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-idtoken)参照してください。
+- **ID トークン**: このオプションが構成されている場合は、OpenID Connect 構成 URI を指定し、検証可能な資格情報に含める必要がある要求を含める必要があります。 ユーザーは、この要件を満たすために **Authenticator** アプリに**サインイン**し、関連付けられている要求を自分のアカウントから追加するように求められます。 このオプションを構成するには、この [ハウツー ガイドを](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-idtoken)参照してください。
 - **ID トークン ヒント**: サンプル アプリとチュートリアルでは、ID トークン ヒントを使用します。 このオプションが構成されている場合、証明書利用者アプリは、要求サービス API 発行要求の検証可能な資格情報に含める必要がある要求を提供する必要があります。 証明書利用者のアプリがクレームを取得する方法はアプリ次第ですが、現在のサインインセッション、バックエンドのCRMシステム、または自己主張されたユーザー入力からも取得できます。 このオプションを構成するには、この [ハウツー ガイドを](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart)参照してください。
 - **検証可能な資格情報**: 発行フローの最終的な結果は、検証可能な資格情報を生成することですが、検証可能な資格情報を発行するためにユーザーに提示を求めることもできます。 ルール定義では、提示された検証可能な資格情報から特定の要求を取得し、それらの要求を組織から新しく発行された検証可能な資格情報に含めることができます。 このオプションを構成するには、この [ハウツー ガイドを](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-presentation)参照してください。
-- **自己証明要求**: このオプションを選択すると、ユーザーは **Authenticator** に情報を直接入力できます。 現時点では、自己証明クレームでサポートされている唯一の入力は文字列です。 このオプションを構成するには、この [ハウツー ガイドを](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-selfissued)参照してください。
+- **自己証明クレーム**: このオプションを選択すると、ユーザーは **Authenticator** に情報を直接入力できます。 現時点では、自己証明クレームでサポートされている唯一の入力は文字列です。 このオプションを構成するには、この [ハウツー ガイドを](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-selfissued)参照してください。
 
 ルール JSON モデルの詳細については、「[rulesModel 型](https://learn.microsoft.com/ja-jp/entra/verified-id/rules-and-display-definitions-model#rulesmodel-type)」をご覧ください。
 
@@ -3183,7 +4382,7 @@ Microsoft Entra Verified ID には、ブランドを反映するために使用�
 
 | タイプ | 目的 |
 | --- | --- |
-| `https://schema.org/EducationalCredential` | Contoso University によって発行された卒業証明書に、schema.org `EducationaCredential` オブジェクトによって定義された属性が含まれていることを宣言します。 |
+| `https://schema.org/EducationalCredential` | Contoso University によって発行された卒業証明書に、schema.org `EducationalCredential` オブジェクトによって定義された属性が含まれていることを宣言します。 |
 | `https://schemas.ed.gov/universityDiploma2020` | Contoso University によって発行された卒業証明書に、米国教育省によって定義された属性が含まれていることを宣言します。 |
 | `https://schemas.contoso.edu/diploma2020` | Contoso University によって発行された卒業証明書に、Contoso University によって定義された属性が含まれていることを宣言します。 |
 
@@ -5670,8 +6869,8 @@ Microsoft Entra 確認済み ID ネットワークを使用すると、このプ
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/idv-partners
 - Service: entra-verified-id
-- Article date: 2026-04-22
-- Summary: Microsoft Entra Verified IDの ID 検証 (IDV) パートナーについて調べる。 リモート オンボード、セキュリティで保護されたアクセス、アカウントの回復のためのパートナー ソリューションを統合する方法について説明します。
+- Article date: 2026-11-13
+- Summary: Microsoft Entra Verified ID の本人確認パートナーと、リモート オンボード、セキュア アクセス、アカウント回復のための統合の詳細を確認します。
 
 ### 概要
 
@@ -5681,8 +6880,8 @@ ID 検証 (IDV) パートナー ネットワークは、シームレスなエン
 
 検証済み ID では、次の 2 種類の IDV 統合がサポートされます。
 
-- **ストアベースの統合**: Security Store を通じて購入、購読、取引できるクリックで設定可能なオファー。 この統合は、Microsoft Entra ID Account Recovery と Microsoft Entra ID ガバナンス Access Packages の製品内エクスペリエンスと連携します。 このパターンでは、カスタム請求契約は必要ありません。 顧客は、IDV パートナーとの Government ID チェック用の製品内機能ページMicrosoft Entraからパートナー オファーを選択できます。
-- **検証済み ID API ベースの統合**: Microsoft Entra Verified ID は、IDV パートナーからの ID 検証と証明サービス統合に顧客とパートナーが使用できる REST API を提供します。 このパターンでは、顧客は IDV パートナーと直接課金契約を設定し、統合に REST API を使用する必要があります。 統合ガイダンス ページでは、発行者と検証者の統合に関するステップ バイ ステップのプロセスとフローについて説明します。
+- **ストアベースの統合**: Security Storeを通じて購入、購読、取引ができる、クリックするだけで簡単に構成できるオファーです。 この統合機能は、[Microsoft Entra ID のアカウント復旧](https://aka.ms/entraaccountrecovery)、[Microsoft Entra ID ガバナンス アクセス パッケージ](https://aka.ms/elmvc)、[ID 検証を必須とする付与制御](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification)を使用する条件付きアクセスポリシー、[ライフサイクル ワークフロー (プレビュー) による ID 検証オンボーディング](https://learn.microsoft.com/ja-jp/entra/id-governance/how-to-onboard-users-with-identity-verification)などの、製品内の機能と連携します。 共有プロファイルの構成については、「 [ID 検証プロファイルの作成」を](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-create-id-verification-profile)参照してください。 このパターンでは、カスタム請求契約は必要ありません。 顧客は、IDV パートナーとの Government ID チェック用の製品内機能ページMicrosoft Entraからパートナー オファーを選択できます。
+- **Verified ID API ベースの統合**: Microsoft Entra Verified ID は、顧客やパートナーが IDV パートナーの ID 検証と証明サービスと統合するために利用できる REST API を提供しています。 このパターンでは、顧客は IDV パートナーと直接課金契約を設定し、統合に REST API を使用する必要があります。 統合ガイダンス ページでは、発行者と検証者の統合に関するステップ バイ ステップのプロセスとフローについて説明します。
 
 ### Partners
 
@@ -5694,8 +6893,10 @@ ID 検証 (IDV) パートナー ネットワークは、シームレスなエン
 | --- | --- | --- | --- |
 | 1Kosmos | [1Kosmos オファー](https://aka.ms/1kosmos) | [VerifiedIdentity](https://verifiedid.did.msidentity.com/v1.0/tenants/8108e610-606c-4dc3-ae95-d3ad8be3b24c/verifiableCredentials/contracts/1197e066-a9a2-2dc5-f245-4c31d1f4b456/manifest) | 1Kosmos と Microsoft Entra Verified ID が統合され、エコシステム全体の安全でパスワードなしのアクセスを可能にする、信頼されたプライバシーを保持する ID 検証が提供されます。 |
 | AU10TIX | [AU10TIX オファー](https://securitystore.microsoft.com/solutions/au10tix1662380672540.au10tixverifiedid) | [VerifiedIdentity](https://verifiedid.did.msidentity.com/v1.0/tenants/7e3c5dae-db64-4f71-8eed-e9608f62da12/verifiableCredentials/contracts/370f04a8-c259-5ef7-b61a-a4302ddb2a78/manifest) | AU10TIXにより、検証可能性が向上し、企業、従業員、請負業者、ベンダー、顧客のプライバシーが保護されます。 |
-| CLEAR | [CLEARのキャンペーン](https://aka.ms/clear1) | [VerifiedIdentity](https://verifiedid.did.msidentity.com/v1.0/tenants/ff8690d2-858e-4cc1-927e-a9d79dfe86df/verifiableCredentials/contracts/cbbfeb49-aae3-faab-7f8d-13ac0c2d23a4/manifest) | CLEAR はMicrosoftと共同作業を行い、検証資格情報を使用して、より安全なデジタル エクスペリエンスを作成します。 |
-| IDEMIA | [IDEMIA プラン](https://securitystore.microsoft.com/solutions/idemia.idverification-global-payasugo) | [VerifiedIdentity](https://verifiedid.did.msidentity.com/v1.0/tenants/927eef35-435d-482f-be37-477c1a5164d4/verifiableCredentials/contracts/e5d08171-4b52-63ae-a586-d8490f7d1d3d/manifest) | IDEMIA と Microsoft Entra Verified ID の統合により、"Verify once, use everywhere" 機能が有効になります。 |
+| CLEAR | [CLEAR オファー](https://aka.ms/clear1) | [VerifiedIdentity](https://verifiedid.did.msidentity.com/v1.0/tenants/ff8690d2-858e-4cc1-927e-a9d79dfe86df/verifiableCredentials/contracts/cbbfeb49-aae3-faab-7f8d-13ac0c2d23a4/manifest) | CLEAR はMicrosoftと共同作業を行い、検証資格情報を使用して、より安全なデジタル エクスペリエンスを作成します。 |
+| 任せる | [Entrust オファー](https://securitystore.microsoft.com/solutions/entrustdatacard.entrust_identity_verification_prod) | [VerifiedIdentity](https://verifiedid.did.msidentity.com/v1.0/tenants/a65f79f0-2b45-4e21-a1a7-dec2970ea505/verifiableCredentials/contracts/949ee04c-1b98-879d-2b82-c7341483d0df/manifest) | Entrust は、高保証の ID 検証を Microsoft Entra Verified ID にネイティブ統合されたディープフェイク対策と不正対策と組み合わせることで、従業員アクセスのシナリオ向けに、組織がユーザー ID への信頼を回復できるよう支援します。 |
+| IDEMIA | [IDEMIA オファー](https://securitystore.microsoft.com/solutions/idemia.idverification-global-payasugo) | [VerifiedIdentity](https://verifiedid.did.msidentity.com/v1.0/tenants/927eef35-435d-482f-be37-477c1a5164d4/verifiableCredentials/contracts/e5d08171-4b52-63ae-a586-d8490f7d1d3d/manifest) | IDEMIA と Microsoft Entra Verified ID の統合により、"Verify once, use everywhere" 機能が有効になります。 |
+| ペルソナ | [ペルソナ オファー](https://securitystore.microsoft.com/solutions/persona-identities.persona_idv) | [VerifiedIdentity](https://verifiedid.did.msidentity.com/v1.0/tenants/3e1fc3e8-c84b-4707-a9d4-837757230e08/verifiableCredentials/contracts/f54e2725-c456-b69a-2f3f-f2045e2737be/manifest) | Persona は Microsoft と連携し、プライバシーを保護する資格情報の発行と検証を行っているため、ユーザーはオンボーディングの初日から、アクセスや復旧に至るまで、自身の ID を安全に再利用できます。 |
 | TrueCredential (LexisNexis) | [TrueCredential オファー](https://securitystore.microsoft.com/solutions/whoiamai1647469237981.truecredential) | [VerifiedIdentity](https://verifiedid.did.msidentity.com/v1.0/tenants/1dd3b364-3147-4083-96ac-e66b1e1f7b5f/verifiableCredentials/contracts/ac0bf718-61fe-2d72-f7ef-3131699bc9ed/manifest) | TrueCredential は、LexisNexis Risk Solutions を利用したセキュリティで保護された ID 検証ソリューションであり、Microsoft Entra Verified ID を利用して、信頼された分散資格情報を提供します。 |
 
 #### 検証済み ID API ベースの統合パートナー
@@ -5707,12 +6908,13 @@ ID 検証 (IDV) パートナー ネットワークは、シームレスなエン
 | AU10TIX | [AU10TIXドキュメント](https://info.au10tix.com/hubfs/PDFs/AU10TIX-Verified-ID-Deployment-Guide.pdf) | AU10TIXにより、検証可能性が向上し、企業、従業員、請負業者、ベンダー、顧客のプライバシーが保護されます。 |
 | CLEAR | [CLEAR ドキュメント](https://ir.clearme.com/news-events/press-releases/detail/25/clear-collaborates-with-microsoft-to-create-more-secure) | CLEAR はMicrosoftと共同作業を行い、検証資格情報を使用して、より安全なデジタル エクスペリエンスを作成します。 |
 | Entrust (旧オンフィド) | [Entrust のドキュメント](https://www.entrust.com/blog/2025/11/verify-every-user-and-empower-your-workforce-with-entrust-and-microsoft-entra-verified-id) | Entrust は、高保証のフィッシング耐性のある ID 検証を Microsoft Entra Verified ID と統合して、信頼できるユーザー所有の資格情報のロックを解除し、高度なセキュリティとシームレスで摩擦のないユーザー エクスペリエンスを実現します。 |
+| HYPR | [HYPR のドキュメント](https://www.hypr.com/integrations/microsoft-verified-id) | HYPR は、多要素 ID 検証と、Microsoft Entra Verified IDによる分散資格情報検証を組み合わせたものです。 この統合により、企業は手間を最小限に抑えて、信頼できるワークフォース ID を安全に発行して確認できます。 |
 | ID Dataweb | [ID Dataweb デプロイ ガイド](https://docs.iddataweb.com/docs/microsoft) | ID Dataweb では、Microsoft Entra の検証済み ID 資格情報の有効性を保証するために、セキュリティで保護された低摩擦の ID 検証プロセスが提供されます。 統合が容易で、ユーザーにとって簡単で、企業向けに安全です。 |
-| IDEMIA | [IDEMIA のドキュメント](https://na.idemia.com/identity/verifiable-credentials/) | IDEMIA と Microsoft Entra Verified ID の統合により、"Verify once, use everywhere" 機能が有効になります。 |
-| Jumio | [Jumio デプロイ ガイド](https://www.jumio.com/microsoft-verifiable-credentials/) | Jumio は、検証可能な資格情報と分散型識別子標準に基づいて、Microsoft による新しい形式のデジタル ID をサポートし、コンシューマーが一度検証してどこでも使用できるように支援しています。 |
+| IDEMIA | [IDEMIAのドキュメント](https://na.idemia.com/identity/verifiable-credentials/) | IDEMIA と Microsoft Entra Verified ID の統合により、"Verify once, use everywhere" 機能が有効になります。 |
+| Jumio | [Jumio デプロイガイド](https://www.jumio.com/microsoft-verifiable-credentials/) | Jumio は、検証可能な資格情報と分散型識別子標準に基づいて、Microsoft による新しい形式のデジタル ID をサポートし、コンシューマーが一度検証してどこでも使用できるように支援しています。 |
 | LexisNexis | [LexisNexis のドキュメント](https://solutions.risk.lexisnexis.com/did-microsoft) | LexisNexis リスク ソリューションの検証可能な資格情報により、従業員、学生、市民、またはその他のユーザーがサービスにアクセスするための迅速なオンボードが可能になります。 |
-| ペルソナ | [ペルソナ展開ガイド](https://help.withpersona.com/articles/2sjBNj9gDT6ea7kShXVb5q/) | Persona は Microsoft Entra Verified ID と統合して ID 検証プロセスのロックを解除し、信頼されたユーザー所有の資格情報と摩擦のないオンボーディングを可能にします。 |
-| Transmit Security | [Transmit Security 展開ガイド](https://developer.transmitsecurity.com/guides/verify/integrate_idv_with_endtraid/) | Mosaic by Transmit Security は Microsoft Entra Verified ID と統合され、検証可能な資格情報を使用して、シームレスで安全で正確な ID 検証を実現します。 |
+| ペルソナ | [Persona展開ガイド](https://help.withpersona.com/articles/2sjBNj9gDT6ea7kShXVb5q/) | Persona は Microsoft Entra Verified ID と統合して ID 検証プロセスのロックを解除し、信頼されたユーザー所有の資格情報と摩擦のないオンボーディングを可能にします。 |
+| Transmit Security | [Transmit Security 導入ガイド](https://developer.transmitsecurity.com/guides/verify/integrate_idv_with_endtraid/) | Mosaic by Transmit Security は Microsoft Entra Verified ID と統合され、検証可能な資格情報を使用して、シームレスで安全で正確な ID 検証を実現します。 |
 | Vu | [Vu のドキュメント](https://www.vusecurity.com/en) | Vuの検証可能な資格情報を、スマホでの自分撮りとIDだけで取得できます。 |
 | ZealID | [ZealID デプロイ ガイド](https://developer.zealid.com/docs/zealid-vc) | Microsoft Entra Verified ID を利用した ZealID Verified Credential Wallet は、さまざまなワークフローの識別と署名の完全なサイクルを完了します。 |
 <!-- /MSL-PAGE -->
@@ -6460,13 +7662,13 @@ Microsoft Entra 検証済み ID をホストするには、Microsoft Entra テ�
 
 #### Microsoft Azure サービス
 
-[Image: Azure サービスに重点を置いた発行ソリューションのコンポーネントを示す図。]
+[Image: Azure サービスに焦点を当てた発行ソリューションのコンポーネントを示す図。]
 
 Microsoft Entra 確認済み ID 発行サービスを開始すると生成される発行者キーは、**Azure Key Vault** サービスに格納されます。 このキーとメタデータを使用して、資格情報の管理操作が実行され、メッセージのセキュリティが提供されます。
 
 各発行者は、署名、更新、回復に使用する 1 つのキー セットを所有します。 このキー セットは、生成するすべての検証可能な資格情報のすべての発行に使用されます。
 
-**Microsoft Entra 確認済み ID サービス**は、資格情報のメタデータと定義 (具体的には、資格情報のルールと表示の定義) を保存するために使用されます。
+**Microsoft Entra Verified ID サービス**は、資格情報のメタデータと定義 (具体的には、資格情報の規則と表示定義) を格納するために使用されます。
 
 - 表示定義は、ホルダーのウォレットに要求を表示する方法を決定します。この定義には、ブランドやその他の要素も含まれます。 表示定義は、複数の言語にローカライズできます。 「[検証可能な資格情報をカスタマイズする方法](https://learn.microsoft.com/ja-jp/entra/verified-id/credential-design)」を参照してください。
 - ルールは、発行者定義モデルであり、検証可能な資格情報の必須入力について記述します。 ルールでは、信頼できる入力ソースと、VC に格納されている出力要求への入力要求のマッピングも定義されます。 ルール定義で定められた証明の種類に応じて、入力クレームは異なるプロバイダーから提供されることがあります。 入力クレームは、OIDC アイデンティティプロバイダから、id\_token\_hint から、またはウォレット内でのユーザー入力を介した発行時の自己主張クレームから取得できます。
@@ -6475,7 +7677,7 @@ Microsoft Entra 確認済み ID 発行サービスを開始すると生成され
 
 #### Microsoft Entra 確認済み ID サービス
 
-[Image: Microsoft Entra によって検証された ID サービスの図。]
+[Image: Microsoft Entra Verified ID サービスの図。]
 
 Microsoft Entra 確認済み ID サービスを使用すると、構成に基づいて VC を発行したり、取り消したりすることができます。 サービス:
 
@@ -6486,19 +7688,19 @@ Microsoft Entra 確認済み ID サービスを使用すると、構成に基づ
 
 #### 信頼システム
 
-[Image: アーキテクチャ内の信頼システムが強調表示されているスクリーンショット。]
+[Image: アーキテクチャの信頼システムが強調表示されているスクリーンショット。]
 
 Microsoft Entra Verified ID は現在、信頼システム DID [Web](https://w3c-ccg.github.io/did-method-web/) として Web をサポートしています。DID ドキュメントは発行者の Web サーバーでホストされています。
 
 #### Microsoft Authenticator アプリケーション
 
-[Image: 検証可能な資格情報ソリューションのウォレットとしての Microsoft Authenticator を示す図。]
+[Image: 検証可能な資格情報ソリューションのウォレットとしてMicrosoft Authenticatorを示す図。]
 
 Microsoft Authenticator はそのモバイル アプリケーションです。 Authenticator は、ユーザー、Microsoft Entra 確認済み ID サービス、および VC の発行に使用されるコントラクトの間の相互作用を調整します。 これは、VC の所有者が VC (VC のサブジェクトの秘密キーを含む) を保存するデジタル ウォレットとして機能します。 Authenticator は、検証対象の VC を提示するために使用されるメカニズムでもあります。
 
-#### 発行のビジネスロジック
+#### 発行ビジネス ロジック
 
-[Image: 検証された ID 発行ビジネス ロジックを示す図。]
+[Image: 検証済み ID 発行ビジネス ロジックを示す図。]
 
 発行ソリューションには、Web フロントエンドが含まれます。ここで、ユーザーは VC、ID ストア、その他の属性ストアを要求して、サブジェクトやその他のバックエンド サービスに関するクレームの値を取得します。
 
@@ -6506,9 +7708,9 @@ Web フロントエンドは、ディープ リンクや QR コードを生成�
 
 これらのサービスにより、Microsoft Entra 確認済み ID 発行サービスと必ずしも統合する必要のないサポート ロールが提供されます。 通常、このレイヤーには次のものが含まれます。
 
-- **OpenID Connect (OIDC) 準拠の 1 つ以上のサービス** – VC を発行するために必要な id\_tokens を取得するために使用されます。 Identity Server などのカスタム ソリューションで OIDC 準拠のサービスを提供できるように、Microsoft Entra ID や Azure AD B2C などの既存の ID システムでも OIDC 準拠のサービスを提供できます。
-- **属性ストア** - 属性ストアはディレクトリ サービスの外部にある場合があり、VC を発行するために必要な属性を提供します。 たとえば、学生情報システムで、取得済みの学位に関するクレームを提供する場合があります。
-- **追加の中間層サービス** – これには、検索、検証、課金に関するビジネス ルール、および資格情報を発行するために必要なその他のランタイム チェックとワークフローが含まれます。
+- **OpenID Connect (OIDC) 準拠のサービスまたはサービス** は、VC の発行に必要なid\_tokensを取得するために使用されます。 Identity Server などのカスタム ソリューションで OIDC 準拠のサービスを提供できるように、Microsoft Entra ID や Azure AD B2C などの既存の ID システムでも OIDC 準拠のサービスを提供できます。
+- **属性ストア** - 属性ストアはディレクトリ サービスの外部にある可能性があり、VC を発行するために必要な属性を提供します。 たとえば、学生情報システムで、取得済みの学位に関するクレームを提供する場合があります。
+- **ルックアップ、検証、課金、および資格情報の発行に必要なその他のランタイム チェックやワークフローに関するビジネス ルールを含む追加の中間層サービス**
 
 Web フロントエンドの設定の詳細については、[検証可能な資格情報を発行するための Microsoft Entra ID の構成](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant)に関するチュートリアルを参照してください。
 
@@ -6518,7 +7720,7 @@ Web フロントエンドの設定の詳細については、[検証可能な資
 
 - 相互運用性の要件。
 - ユーザーが VC を取得するために自分の ID を証明する必要がある方法。
-- 資格情報に必要な要求。
+- 資格情報に必要なクレーム。
 - 資格情報を取り消す必要がある場合。
 
 #### 資格情報のユース ケース
@@ -6532,11 +7734,11 @@ Microsoft Entra 確認済み ID では、最も一般的な資格情報のユー
 
 この種の資格情報は、新しい従業員、パートナー、サービス プロバイダー、学生、および本人確認が必要なその他の場合の ID オンボード シナリオに適しています。
 
-[Image: 本人確認のユース ケースを示す図。]
+[Image: ID 検証のユース ケースを示す図。]
 
-**雇用/メンバーシップの証明**: ユーザーと機関の間の関係を証明するために資格情報が発行されます。 この種の資格情報は、従業員や学生に割引を提供する小売業者など、疎結合企業間アプリケーションにアクセスする場合に適しています。 VC の主な価値の 1 つはポータビリティです。発行後、ユーザーは多くのシナリオで VC を使用できます。
+**雇用/メンバーシップの証明**: ユーザーと機関の間の関係を証明するための資格情報が発行されます。 この種の資格情報は、従業員や学生に割引を提供する小売業者など、疎結合企業間アプリケーションにアクセスする場合に適しています。 VC の主な価値の 1 つはポータビリティです。発行後、ユーザーは多くのシナリオで VC を使用できます。
 
-[Image: 雇用証明のユース ケースを示す図。]
+[Image: 雇用証明のユースケースを示す図。]
 
 その他のユース ケースについては、[検証可能な資格情報のユース ケース (w3.org)](https://www.w3.org/TR/vc-use-cases/) に関する記事を参照してください。
 
@@ -6552,17 +7754,17 @@ Microsoft Entra 確認済み ID では、最も一般的な資格情報のユー
 
 検証可能な資格情報のすべてにおいて、*ルール定義*で "[type](https://learn.microsoft.com/ja-jp/entra/verified-id/rules-and-display-definitions-model#rulesmodel-type)" を宣言する必要があります。 資格情報の種類によって、検証可能な資格情報のスキーマが他の資格情報と区別され、発行者と検証者の間の相互運用性が確保されます。 資格情報の種類を示すには、資格情報が満たす 1 つまたは複数の資格情報の種類を指定します。 それぞれの種類は一意の文字列です。 多くの場合、グローバルな一意性を確保するために URI が使用されます。 この場合、アドレス指定可能な URI でなくてもかまいません。 文字列として扱われます。 例として、Contoso 大学によって発行された卒業証書の資格は、次の種類が宣言されることがあります。
 
-| **タイプ** | **目的** |
+| **Type** | **Purpose** |
 | --- | --- |
-| `https://schema.org/EducationalCredential` | Contoso 大学によって発行された卒業証書に、schema.org の `EducationaCredential` オブジェクトによって定義された属性が含まれていることを宣言します。 |
+| `https://schema.org/EducationalCredential` | Contoso 大学によって発行された卒業証書に、schema.org の `EducationalCredential` オブジェクトによって定義された属性が含まれていることを宣言します。 |
 | `https://schemas.ed.gov/universityDiploma2020` | Contoso 大学によって発行された卒業証書に、米国教育省によって定義された属性が含まれていることを宣言します。 |
 | `https://schemas.contoso.edu/diploma2020` | Contoso 大学によって発行された卒業証書に、Contoso 大学によって定義された属性が含まれていることを宣言します。 |
 
 シナリオに適用できる可能性のある業界固有の標準とスキーマに加えて、次の点を考慮します。
 
-- **個人情報を最小限にする**: 必要最小限の個人情報でユース ケースに対処します。 たとえば、従業員や卒業生に割引を提供するeコマースWebサイトで使用されるバーチャルクレデンシャルは、名と姓の情報のみを提供することで処理できます。 入社日、役職、部署などの追加情報は必要ありません。
+- **個人情報を最小限に抑える**: 必要最小限の個人情報でユース ケースを満たします。 たとえば、従業員と退職者に割引を提供する e コマース Web サイトで使用される VC は、名と姓のクレームのみで資格情報を提示することで実現できます。 入社日、役職、部署などの追加情報は必要ありません。
 - **抽象クレームを優先する**: 詳細を最小限に抑える一方で、各クレームでニーズを満たす必要があります。 たとえば、13、21、60 といった離散的な値を持つ "ageOver" というクレームは、生年月日のクレームよりも抽象的です。
-- **取り消し可能性の計画**: 資格情報を検索および取り消すメカニズムを有効にするインデックス要求を定義します。 コントラクトごとに定義できるインデックス クレームは 1 つのみです。 インデックス クレームの値はバックエンドに保存されず、クレーム値のハッシュのみが保存されることに注意することが重要です。 詳細については、「[以前に発行された検証可能な資格情報を失効させる](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-issuer-revoke)」を参照してください。
+- **失効可能性を考慮した設計**: メカニズムが資格情報を見つけて失効できるようにするインデックス クレームを定義します。 コントラクトごとに定義できるインデックス クレームは 1 つのみです。 インデックス クレームの値はバックエンドに保存されず、クレーム値のハッシュのみが保存されることに注意することが重要です。 詳細については、「[以前に発行された検証可能な資格情報を失効させる](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-issuer-revoke)」を参照してください。
 
 資格情報の属性に関するその他の考慮事項については、「[検証可能な資格情報のデータ モデル 1.0 (w3.org)](https://www.w3.org/TR/vc-data-model/)」の仕様を参照してください。
 
@@ -6623,11 +7825,11 @@ Microsoft Entra 確認済み ID では、最も一般的な資格情報のユー
 
 組織には、業界、トランザクションの種類、または運用する国/リージョンに関連する特定のコンプライアンス ニーズがある場合があります。
 
-**データ所在地**: Microsoft Entra 確認済み ID 発行サービスは、Azure リージョンのサブセットにデプロイされます。 このサービスは、コンピューティング機能のためにのみ使用されます。 検証可能な資格情報の値は、Microsoft システムには格納されません。 ただし、発行プロセスの一環として、VC の発行時に個人データが送信され、使用されます。 VC サービスを使用しても、データ所在地の要件には影響しません。 ID 検証の一環として個人情報を保存する場合は、コンプライアンス要件を満たす方法とリージョンで保存してください。 Azure 関連のガイダンスについては、 [Microsoft セキュリティ センター](https://www.microsoft.com/trust-center/product-overview?msockid=2ce50c5bc6a76e4f228818f9c7c66f79)を参照してください。
+**データ所在地**: Microsoft Entra Verified ID発行サービスは、Azure リージョンのサブセットにデプロイされます。 このサービスは、コンピューティング機能のためにのみ使用されます。 検証可能な資格情報の値は、Microsoft システムには格納されません。 ただし、発行プロセスの一環として、VC の発行時に個人データが送信され、使用されます。 VC サービスを使用しても、データ所在地の要件には影響しません。 ID 検証の一環として個人情報を保存する場合は、コンプライアンス要件を満たす方法とリージョンで保存してください。 Azure 関連のガイダンスについては、 [Microsoft セキュリティ センター](https://www.microsoft.com/trust-center/product-overview?msockid=2ce50c5bc6a76e4f228818f9c7c66f79)を参照してください。
 
-**資格情報の取り消し**: 組織で資格情報を取り消す必要があるかどうかを決定します。 たとえば、従業員が退職するとき、管理者は資格情報を取り消す必要がある場合があります。 詳細については、「[以前に発行された検証可能な資格情報を失効させる](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-issuer-revoke)」を参照してください。
+**資格情報の取り消し**: 組織が資格情報を取り消す必要があるかどうかを判断します。 たとえば、従業員が退職するとき、管理者は資格情報を取り消す必要がある場合があります。 詳細については、「[以前に発行された検証可能な資格情報を失効させる](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-issuer-revoke)」を参照してください。
 
-**資格情報の失効**: 資格情報の有効期限を決定します。 たとえば、運転免許証を所持していることの証明として VC を発行した場合、数年後に有効期限切れになる可能性があります。 他の VC では、ユーザーが定期的に VC を更新するのに戻ってくるように、有効期間を短くすることができます。
+**資格情報の期限切れ**: 資格情報の有効期限を確認します。 たとえば、運転免許証を所持していることの証明として VC を発行した場合、数年後に有効期限切れになる可能性があります。 他の VC では、ユーザーが定期的に VC を更新するのに戻ってくるように、有効期間を短くすることができます。
 
 ### 運用を計画する
 
@@ -7219,50 +8421,67 @@ faceCheck 型には、資格情報の提示中にライブネス チェックを
 ---
 
 <!-- MSL-PAGE {"url":"entra/verified-id/remote-onboarding-new-employees-id-verification"} -->
-## ID 検証を使用して新しいリモート従業員をオンボードする - Microsoft Entra Verified ID
+## Microsoft Entra Verified IDによるリモート オンボードの概要 - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/remote-onboarding-new-employees-id-verification
 - Service: entra-verified-id
-- Article date: 2024-12-17
-- Summary: 新しい従業員をリモートでオンボードする方法を説明する設計パターン
+- Article date: 2026-11-03
+- Summary: 組み込みの ID 検証と、ライフサイクル ワークフローと、Microsoft Entra Verified ID REST API を使用するカスタム オンボード ポータルを比較します。
 
-### 概要
+Microsoft Entra Verified IDを使用したリモート オンボードでは、政府発行の ID ベースの構成証明を使用して、組織の信頼境界内にまだいないユーザーとの信頼を確立するのに役立ちます。
 
-ユーザーをオンボードする企業は、まだ信頼境界内にいないリモート ユーザーのオンボードに大きな課題を抱えています。 Microsoft Entra Verified ID は、信頼を確立する方法として政府発行の ID ベースの構成証明を使用できるため、これらのシナリオに直面しているお客様を支援できます。
+2 つのオンボード パターンから選択します。 組織がMicrosoft Entra ID ガバナンスでライフサイクル ワークフローを使用している場合は、組み込みの ID 検証テンプレートとタスクを使用します。 独自のオンボーディング ポータルまたはソリューションがあり、エクスペリエンスをカスタマイズする必要がある場合は、Verified ID REST API と統合してください。
 
-### このパターンを使用する場合
+### パターン 1: ライフサイクル ワークフローを使用した組み込みの ID 検証タスク
 
-- API をサポートする最新の人事 (HR) システムがあります。
-- 人事システムを使用すると、プログラムによる統合で HR システムにクエリを実行し、正確なユーザー プロファイル照合を実行できます。
-- 組織は、パスワードレス テクノロジを採用中です。
+カスタム ポータルで検証体験を実装するのではなく、ライフサイクル ワークフローの事前採用と新規採用の ID 検証テンプレートとタスクを使用してオンボードを構成するには、このパターンを使用します。
 
-### 解決策
+このパターンは、採用前の ID 検証と新規採用資格情報の登録を接続します。 ID 検証プロファイルは検証体験を定義し、ワークフローはそのプロファイルを ID 検証タスクに使用します。
 
-1. 新しい従業員のオンボーディング用のカスタム ポータル。
-2. バックエンド ジョブは、新入社員の特定のプロセスを表す (A) から従業員のオンボーディング ポータルへの一意に識別可能なリンクを新入社員に提供します。 このユース ケースでは、新規採用者のアカウントは既に Microsoft Entra ID でプロビジョニングされている必要があります。 [ライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/what-are-lifecycle-workflows) をこのフローのトリガー ポイントとして使用することを検討してください。
-3. 新規採用者は、(A) でポータルへのリンクを選択すると、ウィザードのようなプロセスで案内されます。
+このパターンでは、**Security Store ベースの統合**を備えた ID 検証 (IDV) パートナー オファーを使用します。 [IDV パートナー ギャラリー](https://aka.ms/verifiedidisv)には、検証済み ID API ベースの統合パートナーとは別に、Security Store 統合パートナーが一覧表示されます。 プロバイダーを選択するときに、関連する統合の種類を確認します。
 
-    1. 新入社員は、ID 検証パートナーから確認済み ID を取得するようにリダイレクトされます。 ID 検証パートナーの詳細については、以下を参照してください。 https://aka.ms/verifiedidisv
-    2. 新規採用者は、手順 1 で取得した確認済み ID を提示します。
-    3. システムは、ID 検証パートナーから要求を受け取り、新しい採用ユーザー アカウントの検索を実行し、情報を検証します。
-    4. システムはオンボード ロジックを実行してユーザーの Microsoft Entra アカウントを検索し、MS Graphを使用して一時的なアクセス パスを生成 。
+構成と完全なユーザー体験については、「 [ID 検証を使用してユーザーをオンボードする (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/id-governance/how-to-onboard-users-with-identity-verification)を参照してください。 このガイドでは、次の内容について説明します。
 
-    [Image: 大まかな流れを示すダイアグラム。]
+- 雇用前および新入社員向けワークフローの構成。
+- インライン パスキー登録と、条件付きアクセスで保護された登録で一時アクセス パス (TAP) を使用する代替方法。
+- デバイス、パスキー ポリシー、ゲスト アカウントの適格性に関する考慮事項。
 
-### 問題と考慮事項
+### パターン 2: Verified ID REST API を使用したカスタム オンボード ポータル
 
-- プロセスの開始に使用されるリンクは、いくつかの条件を満たす必要があります。
-    - このリンクは、各リモート従業員に固有である必要があります。
-    - このリンクは、短期間だけ有効である必要があります。
-    - ユーザーがフローを完了したら、それは無効になります。
-    - リンクは、一意の HR レコード識別子に関連付けるために設計されている必要があります。
-- Microsoft Entra アカウントは、すべてのユーザーに対して事前に作成する必要があります。 このアカウントは、サイトの要求検証プロセスの一部として使用する必要があります。
-- 管理者は、人事アプリケーションや ID 管理ソリューションなど、会社の IT システムに保持されているユーザーの情報と、ユーザーが提供する情報との間の不一致に頻繁に対処します。 たとえば、従業員の名は "James" ですが、プロファイルの名前は "Jim" です。 これらのシナリオの場合:
-    - 人事プロセスの開始時に、候補者は政府発行の文書に表示されるとおりに自分の名前を使用する必要があります。 このアプローチを使用すると、検証ロジックが簡略化されます。
-    - HR システムと完全に一致する可能性が高い属性を含むように検証ロジックを設計します。 一般的な属性には、姓に加えて、住所、生年月日、国籍、国/地域の識別番号 (該当する場合) が含まれます。
-    - 代替手段として、あいまいな結果や非確定的な結果を確認するために人間のレビューを準備します。 このプロセスには、VC に表示される属性の一時的な格納や、ユーザーとの電話呼び出しが含まれる場合があります。
-- 多国籍組織は、ユーザーの地域に基づいて、さまざまな ID 証明パートナーと連携することが必要になる場合があります。
-- ユーザーとオンボード パートナーの間の最初の対話が信頼されていないと仮定します。 オンボード ポータルでは、監査目的で使用できる、処理されたすべての要求の詳細なログを生成する必要があります。
+独自のオンボード ポータルまたはソリューションがあり、Microsoft Entra Verified ID REST API を使用してエクスペリエンスをカスタマイズする場合は、このパターンを使用します。 アプリケーションは、ID 検証、資格情報のプレゼンテーション、ユーザー照合、残りのオンボード ロジックを調整します。
+
+このパターンでは、[IDV パートナー ギャラリー](https://aka.ms/verifiedidisv)から**検証済み ID API ベースの統合**をサポートするプロバイダーを選択し、そのパートナーの統合ガイダンスに従います。 ギャラリーに表示されるという理由だけで、パートナーが両方の統合の種類をサポートしていると想定しないでください。
+
+#### カスタムポータルの例
+
+次の従業員オンボーディングの例では、レコードのクエリと一致するユーザー プロファイルに対する API サポートを備えた人事 (HR) システムを想定しています。 新規採用者のアカウントは既に Microsoft Entra ID でプロビジョニングされており、組織はパスワードなしのオンボーディングの一環として TAP を使用しています。
+
+バックエンド ジョブは、新入社員にオンボード プロセスへのリンクを送信します。 [ライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/what-are-lifecycle-workflows) はこの招待をトリガーできますが、カスタム ポータルではここで説明する API ベースのフローを引き続き実装しています。
+
+| Stage | カスタムポータルの動作 |
+| --- | --- |
+| **招待** | バックエンドは、従業員固有のリンクを送信します。 新規採用者がそれを開き、オンボード ポータルによってリンクが検証されます。 |
+| **本人確認と発行** | ポータルは、新規採用者を IDV パートナーにリダイレクトし、検証を完了してウォレットで検証済み ID を受け取れるようにします。 |
+| **資格情報の提示** | 新入社員はオンボーディング ポータルに戻り、Verified ID を提示します。 ポータルでは、検証済み ID サービスを使用して提示を要求し、資格情報クレームを受け取ります。 |
+| **アカウントの照合** | アプリケーションでは、HR レコードに対するクレームを検証して、新入社員の Microsoft Entra アカウントを見つけます。 |
+| **TAP の生成** | アプリケーションでは、Microsoft Graphを使用して [TAP を生成](https://learn.microsoft.com/ja-jp/graph/api/resources/temporaryaccesspassauthenticationmethod?view=graph-rest-1.0&preserve-view=true)し、新規採用者に提示してオンボードを続行します。 |
+
+シーケンス図は、組み込みのライフサイクル ワークフロー テンプレートではなく、このカスタム ポータルの例を示しています。
+
+[!\[Microsoft Entra IDでのカスタム ポータルの ID 検証、人事照合、TAP 生成のシーケンス図。\](media/remote-onboarding-new-employees-id-verification/high-level-flow-diagram.png)
+ パートナーは、新入社員をオンボード ポータルにリダイレクトします。 新入社員がプレゼンテーション リンクを選択すると、ポータルでは検証済み ID サービスを使用して提示要求を作成します。 Microsoft Authenticatorは要求を処理し、新しい採用者は資格情報の提示に同意します。 このサービスは、プレゼンテーションの応答をオンボード ポータルに返します。 ポータルは、HR システムを介して資格情報要求に対してユーザー レコードを検証し、Microsoft Graphを呼び出してMicrosoft Entra IDで TAP を生成し、オンボーディングを続行できるように新規採用者に TAP を提示します。](media/remote-onboarding-new-employees-id-verification/high-level-flow-diagram.png#lightbox)
+
+#### カスタム ポータルの設計に関する考慮事項
+
+これらの考慮事項は、パターン 2 のカスタム アプリケーションと HR の照合に適用されます。
+
+- **招待リンク:** 各リンクを 1 人のリモート従業員に固有にし、短期間だけ有効にして、フローの完了後に無効にします。 それを一意の HR レコード識別子と関連付けます。
+- **アカウントの検証:**Microsoft Entra アカウントを事前に作成し、ポータルの要求検証の一部として使用します。
+- **名前の違い:** HR レコードと政府発行のドキュメントには、"Jim" や "James" などの異なる名前を含めることができます。検証を簡略化するために、人事プロセスの開始時に政府発行のドキュメントにその名前を使用するように候補者に依頼します。
+- **一致する属性:** HR レコードと正確に一致する可能性が高い属性に関する検証を設計します。 姓と名に加えて、住所、生年月日、国籍、国または地域の識別番号 (該当する場合) も含まれます。
+- **目視レビュー:** ユーザーとの電話でのやり取りなど、あいまい一致または結論の出ない一致のフォールバックを計画します。
+- **地域の対象範囲:** 多国籍組織では、ユーザーリージョンごとに異なる ID 検証パートナーが必要になる場合があります。
+- **監査:** 最初のユーザー操作を信頼されていないものとして扱います。 オンボード ポータルによって処理された要求の詳細な監査ログを生成します。 TAP 値、招待リンク、または不要な資格情報クレームをログに記録しないでください。
 <!-- /MSL-PAGE -->
 
 ---
@@ -8488,7 +9707,7 @@ public async Task<ActionResult> issuanceRequest()
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant
 - Service: entra-verified-id
-- Article date: 2025-04-30
+- Article date: 2026-11-23
 - Summary: このチュートリアルでは、検証済み ID サービスをサポートするようにテナントを手動で構成する方法について説明します。
 
 ### 概要
@@ -8497,9 +9716,9 @@ public async Task<ActionResult> issuanceRequest()
 
 詳細設定には、次の手順が含まれます。
 
-1. **Azure Key Vault の構成**: 資格情報の署名と検証に使用されるキーを安全に格納して管理します。
-2. **分散 ID の登録**: 分散化識別子 (DID) を作成して登録し、信頼できる ID を確立します。
-3. **ドメインの検証**: ドメインが DID に正しくリンクされていることを確認し、資格情報の信頼できるソースを提供します。
+1. **Azure Key Vaultの構成**: 資格情報の署名と検証に使用されるキーを安全に格納および管理します。
+2. **分散 ID の登録**: 分散型識別子 (DID) を作成して登録し、信頼できる ID を確立します。
+3. **ドメインの確認**: ドメインが DID に正しくリンクされていることを確認し、認証情報の信頼できるソースを提供します。
 
 このチュートリアルでは、次の方法について説明します。
 
@@ -8509,7 +9728,7 @@ public async Task<ActionResult> issuanceRequest()
 
 次の図は、確認済み ID のアーキテクチャと、構成するコンポーネントです。
 
-[Image: Microsoft Entra 確認済み ID アーキテクチャを表す図。]
+[Image: Microsoft Entra Verified ID アーキテクチャを示す図。]
 
 ### 前提条件
 
@@ -8519,17 +9738,13 @@ public async Task<ActionResult> issuanceRequest()
 
 ### Key Vault を作成します
 
-注
+[Azure Key Vault](https://learn.microsoft.com/ja-jp/azure/key-vault/general/basic-concepts)は、シークレットとキーのセキュリティで保護されたストレージとアクセス管理を可能にするクラウド サービスです。 確認済み ID サービスでは、公開キーと秘密キーが Azure Key Vault に格納されます。 これらのキーは、資格情報の署名と検証に使用されます。
 
-検証済み ID サービスの設定に使用する Azure Key Vault には、アクセス許可モデルの [Key Vault アクセス ポリシー](https://learn.microsoft.com/ja-jp/azure/key-vault/general/assign-access-policy) が必要です。 Key Vault に Azure ロールベースのアクセス制御がある場合、現在制限があります。
-
-[Azure Key Vault](https://learn.microsoft.com/ja-jp/azure/key-vault/general/basic-concepts) は、シークレットとキーを安全に保管してアクセスを管理できるようにするクラウド サービスです。 確認済み ID サービスでは、公開キーと秘密キーが Azure Key Vault に格納されます。 これらのキーは、資格情報の署名と検証に使用されます。
-
-使用できる Azure Key Vault インスタンスがない場合は、[こちらの手順](https://learn.microsoft.com/ja-jp/azure/key-vault/general/quick-create-portal)に従って、Azure portal を使用してキー コンテナーを作成します。 検証済み ID サービスの設定に使用する Azure Key Vault には、Azure ロールベースのアクセス制御ではなく、権限モデルとして [Key Vault アクセス ポリシー](https://learn.microsoft.com/ja-jp/azure/key-vault/general/assign-access-policy) が必要です。
+使用できる Azure Key Vault インスタンスがない場合は、[こちらの手順](https://learn.microsoft.com/ja-jp/azure/key-vault/general/quick-create-portal)に従って、Azure portal を使用してキー コンテナーを作成します。
 
 注
 
-既定では、ボールトの作成者アカウントのみがアクセスできます。 確認済み ID サービスはキー ボールトにアクセスする必要があります。 [キー コンテナーで認証](https://learn.microsoft.com/ja-jp/azure/key-vault/general/basic-concepts)を行って、構成時に使われるアカウントがキーを作成および削除できるようにする必要があります。 構成中に使われるアカウントには、確認済み ID のドメイン バインドを作成できるように、署名のためのアクセス許可も必要です。 テスト中に同じアカウントを使用する場合は、コンテナーの作成者に既定で付与されるアクセス許可のほかに、署名するためのアクセス許可をそのアカウントに付与するように既定のポリシーを変更してください。
+検証済み ID サービスには [、キー コンテナーへのアクセス権が必要です](https://learn.microsoft.com/ja-jp/azure/key-vault/general/basic-concepts)。 ボールトの作成者アカウントには、キーを作成および削除するためのアクセス許可が必要です。 また、検証済み ID のドメイン バインドを作成できるように、署名するアクセス許可も必要です。
 
 #### キーボールトへのアクセスを管理する
 
@@ -8549,16 +9764,16 @@ public async Task<ActionResult> issuanceRequest()
 4. [ **Configure organization settings]\(組織設定の構成\) を選択します**。
 5. 次の情報を指定して、組織を設定します。
 
-    1. **組織名**: 検証済み ID で自分のビジネスを参照する名前を入力します。 顧客にこの名前は表示されません。
-    2. **信頼される側のドメイン**: ドメイン名を入力します。 指定した名前は、分散化 ID (DID) ドキュメントのサービス エンドポイントに追加されます。 ドメインは、ユーザーがお客様のビジネスについて知っている具体的な何かに DID をバインドするものです。 Microsoft Authenticator とその他のデジタル ウォレットでは、DID がドメインにリンクされていることを検証するために、この情報を使用します。 DID を検証できる場合、ウォレットには検証済み記号が表示されます。 ウォレットが DID を確認できない場合、資格情報の発行者が、検証できなかった組織であることをユーザーに通知します。
+    1. **組織名**: 検証済み ID 内でビジネスを参照する名前を入力します。 顧客にこの名前は表示されません。
+    2. **信頼されたドメイン**: ドメイン名を入力します。 指定した名前は、分散化 ID (DID) ドキュメントのサービス エンドポイントに追加されます。 ドメインは、ユーザーがお客様のビジネスについて知っている具体的な何かに DID をバインドするものです。 Microsoft Authenticator とその他のデジタル ウォレットでは、DID がドメインにリンクされていることを検証するために、この情報を使用します。 DID を検証できる場合、ウォレットには検証済み記号が表示されます。 ウォレットが DID を確認できない場合、資格情報の発行者が、検証できなかった組織であることをユーザーに通知します。
 
         重要
 
-        ドメインはリダイレクトとして使用できません。 そうしないと、DID とドメインはリンクできません。 ドメインに HTTPS を使用してください。 (例: `https://did.woodgrove.com`)。 また、Key Vault のアクセス許可モデルが Vault アクセス ポリシーに設定されていることを確認します。
-    3. **キー コンテナー**: 前に作成したキー コンテナーを選択します。
+        ドメインはリダイレクトとして使用できません。 そうしないと、DID とドメインはリンクできません。 ドメインに HTTPS を使用してください。 (例: `https://did.woodgrove.com`)。
+    3. **Key vault**: 前に作成した Key vault を選択します。
 6. **[保存]** を選択します。
 
-    [Image: 検証可能な資格情報を設定する方法の最初の手順を示すスクリーンショット。]
+    [Image: 検証可能な資格情報の最初の手順を設定する方法を示すスクリーンショット。]
 
 ### アプリケーションを Microsoft Entra ID に登録します
 
@@ -8568,7 +9783,7 @@ public async Task<ActionResult> issuanceRequest()
 2. **[Microsoft Entra ID]** を選びます。
 3. **[アプリケーション]** で **[アプリの登録]**&gt;**[新規登録]** の順に選択します。
 
-    [Image: 新しいアプリケーションの登録を選択する方法を示すスクリーンショット。]
+    [Image: 新しいアプリケーション登録を選択する方法を示すスクリーンショット。]
 4. アプリケーションの表示名を入力します。 たとえば、*verifiable-credentials-app* と指定します。
 5. **[サポートされているアカウントの種類]** で、 **[Accounts in this organizational directory only (Default Directory only - Single tenant)](この組織ディレクトリのアカウントのみ (既定のディレクトリのみ - シングル テナント))** を選択します。
 6. **[登録]** を選択して、アプリケーションを作成します。
@@ -8602,7 +9817,7 @@ public async Task<ActionResult> issuanceRequest()
 
 Azure Key Vault が設定され、サービスに署名キーが設定されたら、セットアップの手順 2 と 3 を完了する必要があります。
 
-[Image: 検証可能な資格情報を設定する方法の手順 2 と 3 示すスクリーンショット。]
+[Image: 検証可能な資格情報のセットアップ手順 2 と 3 を示すスクリーンショット。]
 
 1. [認証ポリシー管理者](https://entra.microsoft.com)ロールを使用して [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator)にサインインします。
 2. **[確認済 ID]** を選択します。
@@ -9118,18 +10333,31 @@ Microsoft Entra の検証済み ID では、信頼できる発行者機関から
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/whats-new
 - Service: entra-verified-id
-- Article date: 2026-04-22
-- Summary: Microsoft Entra 確認済み ID の最新の更新
+- Article date: 2026-11-26
+- Summary: 更新プログラムを計画し、新しい機能を使用できるように、最近の Microsoft Entra Verified ID の機能、機能強化、サービスの変更を確認しましょう。
 
 ### 概要
 
-この記事では、Microsoft Entra 確認済み ID サービスの最新の機能、機能強化、および変更について説明します。
+この記事では、Microsoft Entra Verified IDの最新の機能、機能強化、およびサービスの変更についてまとめます。 これを使用して、新しい機能を理解し、発行者または検証者の実装の更新を計画します。
+
+### 2026 年 11 月
+
+- **Teams 会議の ID 検証** (プレビュー): ID 検証を必要とする条件付きアクセス ポリシーを使用して、機密性の高い Teams 会議を保護します。 [「条件付きアクセスを使用してMicrosoft Teams会議を保護する」](https://learn.microsoft.com/ja-jp/microsoftteams/granular-conditional-access-meetings)を参照してください。
+- **Azure Key Vaultアクセス許可モデルの詳細設定**: [高度なセットアップ](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant#create-a-key-vault)では、Azure ロールベースのアクセス制御 (RBAC) またはボールトのアクセス ポリシーを使用した Azure Key Vault がサポートされるようになりました。
+- **ID 検証プロファイル**: アカウントの回復、オンボーディング、サインイン時の確認に使用する [ID 検証プロファイルを作成および管理](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-create-id-verification-profile) する方法について説明します。
+- **マイ アカウントの検証済み ID の発行**: プロファイル ベースのセルフサービス発行など、[マイ アカウントからMicrosoft Entra Verified IDを取得](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-get-verified-id-my-account)する方法について説明します。
+- **本人確認 (IDV) パートナー ギャラリー: 2 つの新規 Security Store 統合**: [Entrust](https://securitystore.microsoft.com/solutions/entrustdatacard.entrust_identity_verification_prod) と [Persona](https://securitystore.microsoft.com/solutions/persona-identities.persona_idv) を [Security Store 連携パートナー](https://learn.microsoft.com/ja-jp/entra/verified-id/idv-partners#security-store-integration-partners)として追加しました。
+- **高アシュアランスの概要 (プレビュー)**: 本人確認済みのオンボード、リソース アクセス、リスクの修復、アカウントの回復に関するガイダンスについては、「[Microsoft Entra の高アシュアランスの概要](https://learn.microsoft.com/ja-jp/entra/verified-id/high-assurance)」を参照してください。
+
+### 2026 年 10 月
+
+- **IDV パートナー ギャラリーの更新**: [Verified ID API ベースの統合パートナー](https://www.hypr.com/integrations/microsoft-verified-id) セクションに、新しいパートナーとして [HYPR](https://learn.microsoft.com/ja-jp/entra/verified-id/idv-partners#verified-id-api-based-integration-partners) を追加しました。
 
 ### 2026 年 5 月
 
-- **非 FIPS 準拠の署名キー (P-256K) の廃止**: FIPS に準拠していない署名キー (P-256K) は、2026 年 7 月 1 日に廃止されます。 署名キーをまだアップグレードしていない場合は、FIPS に準拠するように [アップグレードします](https://learn.microsoft.com/ja-jp/entra/verified-id/signing-key-upgrade) 。
+- **FIPS に準拠していない署名キー (P-256K) の廃止**: FIPS 準拠していない署名キー (P-256K) は、2026 年 7 月 1 日に廃止されます。 署名キーをまだアップグレードしていない場合は、FIPS に準拠するように [アップグレードします](https://learn.microsoft.com/ja-jp/entra/verified-id/signing-key-upgrade) 。
 - **Face Check デバイスのセキュリティに**関する FAQ: Android および iOS デバイスでの Face Check のデバイス セキュリティ要件に関して [よく寄せられる質問](https://learn.microsoft.com/ja-jp/entra/verified-id/using-facecheck#what-device-security-requirements-are-needed-to-support-verified-id-face-check) が追加されました。
-- **Microsoft Entra ID アカウントの回復**: 検証済み ID を使用したMicrosoft Entra IDアカウントの回復が一般公開されました。 詳細については、「 [確認ソリューションの計画」を参照してください](https://learn.microsoft.com/ja-jp/entra/verified-id/plan-verification-solution)。
+- **Microsoft Entra IDアカウントの回復**: 検証済み ID を使用した Microsoft Entra ID アカウントの回復が一般公開されました。 詳細については、「 [確認ソリューションの計画」を参照してください](https://learn.microsoft.com/ja-jp/entra/verified-id/plan-verification-solution)。
 - **IDV パートナー ギャラリー: 2 つの新しいセキュリティ ストア パートナー**: [1Kosmos](https://aka.ms/1kosmos) と [CLEAR](https://aka.ms/clear1) を Security Store 統合パートナーとして [IDV パートナー ギャラリー](https://learn.microsoft.com/ja-jp/entra/verified-id/idv-partners) に追加しました。
 
 ### 2025 年 11 月
@@ -9180,7 +10408,7 @@ Microsoft Entra の検証済み ID では、信頼できる発行者機関から
 ### 2024 年 3 月
 
 - 2024 年 2 月から、Verified ID は [NIST 準拠の P-256 曲線をサポート](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-standards#supported-algorithms)します。
-- [Wallet Library 1.0.1](https://learn.microsoft.com/ja-jp/entra/verified-id/decentralized-identifier-overview) は P-256 をサポートします。
+- [ウォレットライブラリ1.0.1](https://learn.microsoft.com/ja-jp/entra/verified-id/decentralized-identifier-overview) はP-256をサポートしています。
 
 ### 2024 年 2 月
 
@@ -9189,21 +10417,21 @@ Microsoft Entra の検証済み ID では、信頼できる発行者機関から
 
 ### 2024 年 1 月
 
-- [FaceCheck](https://learn.microsoft.com/ja-jp/entra/verified-id/using-facecheck) はパブリック プレビュー段階になりました。 これにより、企業はユーザーのリアルタイムの自撮り写真と Verified ID 資格情報内の写真の顔照合を実行することで、信頼性の高い検証を実行できます。 FaceCheck は、パブリック プレビュー期間中は無料で提供され、任意の検証済み ID プロジェクトで使用できます。
+- [FaceCheck](https://learn.microsoft.com/ja-jp/entra/verified-id/using-facecheck) はパブリック プレビューの段階です。 これにより、企業はユーザーのリアルタイムの自撮り写真と Verified ID 資格情報内の写真の顔照合を実行することで、信頼性の高い検証を実行できます。 FaceCheck は、パブリック プレビュー期間中は無料で提供され、任意の検証済み ID プロジェクトで使用できます。
 
 ### 2023 年 12 月
 
-- 要求サービス API は、[idTokenHint フロー](https://learn.microsoft.com/ja-jp/entra/verified-id/issuance-request-api#issuance-request-payload)を使用している場合、発行アプリケーションが発行要求中に資格情報の有効期限を設定できることをサポートするようになりました。
+- [要求サービス API](https://learn.microsoft.com/ja-jp/entra/verified-id/issuance-request-api#issuance-request-payload) では、[idTokenHint フロー](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart)を用いた証明において、発行申請を行うアプリケーションが、発行要求時にクレデンシャルの有効期限を設定できるようになりました。
 - 信頼システムとして `did:ion` を選択するオプションは削除されます。 使用できる唯一の信頼システムは `did:web` です。
 
 ### 2023 年 11 月
 
-[要求サービス API](https://learn.microsoft.com/ja-jp/entra/verified-id/presentation-request-api#constraints-type) では、プレゼンテーション要求を行うときにクレーム制約がサポートされるようになりました。 クレーム制約を使用すると、検証ツールが提示を求めている Verified ID 資格情報に対する制約を指定できます。 使用可能な制約は、direct match、contains、startsWith です。
+[Request Service API](https://learn.microsoft.com/ja-jp/entra/verified-id/presentation-request-api#constraints-type) で、プレゼンテーション要求を行うときにクレーム制約がサポートされるようになりました。 クレーム制約を使用すると、検証ツールが提示を求めている Verified ID 資格情報に対する制約を指定できます。 使用可能な制約は、direct match、contains、startsWith です。
 
 ### 2023 年 10 月
 
-- [クイック セットアップ](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick) プレビューとして導入され、管理者はボタンを 1 つだけ選択するだけで Microsoft Entra テナントをオンボードできます。
-- [MyAccount が利用可能になり、ワークプレース資格情報の発行が簡素化される](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick#myaccount-available-now-to-simplify-issuance-of-workplace-credentials)
+- [クイック セットアップ](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick) がプレビューとして導入され、管理者はボタンを 1 回クリックするだけで Microsoft Entra テナントをオンボードできるようになりました。
+- [職場の資格情報の発行を簡略化するために MyAccount を使用できるようになりました](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick#myaccount-available-now-to-simplify-issuance-of-workplace-credentials)
 - [詳細設定](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant)は、`Quick setup` のオプションとして引き続き利用可能です。
 
 ### 2023 年 9 月
@@ -9256,7 +10484,7 @@ LinkedIn で勤務地の確認を設定する手順については、 [LinkedIn 
 
 ### 2023 年 2 月
 
-- *パブリック プレビュー* - エンタイトルメント管理のお客様は、Microsoft Entra の検証済み ID を使用するアクセス パッケージを作成できるようになりました [詳細については、](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-verified-id-settings)
+- *パブリック プレビュー* - エンタイトルメント管理のお客様は、Microsoft Entra Verified ID を利用するアクセス パッケージを作成できるようになりました。[詳細情報](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-verified-id-settings)
 - 要求サービス API は、 [StatusList2021 または RevocationList2020](https://www.w3.org/TR/vc-status-list/) 状態リストの種類で発行された検証可能な提示された資格情報の [失効](https://w3c-ccg.github.io/vc-status-rl-2020/) チェックを実行できるようになりました。
 
 ### 2023 年 1 月
@@ -9270,12 +10498,12 @@ LinkedIn で勤務地の確認を設定する手順については、 [LinkedIn 
 ### 2022 年 9 月 9 日
 
 - 要求サービス API には[詳細なアプリのアクセス許可](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant#grant-permissions-to-get-access-tokens)が与えられるようになり、**VerifiableCredential.Create.IssueRequest** と **VerifiableCredential.Create.PresentRequest** を個別に付与して、発行とプレゼンテーションの職務を個別のアプリケーションに分離できるようになりました。
-- Microsoft の ID 検証パートナーとの統合方法を説明するドキュメントで、[IDV パートナー ギャラリー](https://learn.microsoft.com/ja-jp/entra/verified-id/idv-partners)が利用できるようになりました。
+- [IDV パートナー ギャラリー](https://learn.microsoft.com/ja-jp/entra/verified-id/idv-partners)が公開され、Microsoftの ID 検証パートナーと統合する方法を案内するドキュメントを利用できるようになりました。
 - 発行時に検証可能な資格情報を提示する必要がある[プレゼンテーションの構成証明フロー](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-presentation)を実装するための攻略ガイド。
 
 ### 2022 年 8 月
 
-Microsoft Entra 確認済み IDは、Microsoft Entra ポートフォリオの新しいメンバーとして一般提供 (GA) されるようになりました。 [詳細については、こちらを参照してください](https://techcommunity.microsoft.com/t5/microsoft-entra-azure-ad-blog/microsoft-entra-verified-id-now-generally-available/ba-p/3295506)。
+Microsoft Entra 確認済み IDは、Microsoft Entra ポートフォリオの新しいメンバーとして一般提供 (GA) されるようになりました。 [詳細はこちら](https://techcommunity.microsoft.com/t5/microsoft-entra-azure-ad-blog/microsoft-entra-verified-id-now-generally-available/ba-p/3295506)。
 
 #### 既知の問題
 
@@ -9327,7 +10555,7 @@ Microsoft Entra Verified ID は、すべての Microsoft Entra ID のお客様�
 ### 2022 年 3 月
 
 - Microsoft Entra 確認済み ID のお客様は、自分の DID に[リンクされたドメイン](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-dnsbind)を Azure portal から簡単に変更できるようになりました。
-- Microsoft Authenticator の更新により、検証可能な資格情報の発行者と、検証可能な資格情報を提示するユーザーとの間の相互作用が変更されます。 この更新により、iOS用のMicrosoft Authenticatorでは、すべての検証可能な資格情報が強制的に再発行されます。 [その他の情報](https://learn.microsoft.com/ja-jp/entra/verified-id/whats-new#microsoft-authenticator-did-generation-update)
+- Microsoft Authenticator の更新により、検証可能な資格情報の発行者と、検証可能な資格情報を提示するユーザーとの間の相互作用が変更されます。 この更新により、iOS用のMicrosoft Authenticatorでは、すべての検証可能な資格情報が強制的に再発行されます。 [詳細](https://learn.microsoft.com/ja-jp/entra/verified-id/whats-new#microsoft-authenticator-did-generation-update)
 
 ### 2022 年 2 月
 
@@ -9335,7 +10563,7 @@ Microsoft Entra Verified ID は、すべての Microsoft Entra ID のお客様�
 
 - Microsoft Entra 確認済み ID サービスは、Azure ヨーロッパ リージョンでデータの処理と保存が可能になりました。
 - Microsoft Entra 確認済み ID のお客様は、資格情報の失効に対する拡張機能を利用できます。 これらの変更により、[W3C Status List 2021](https://w3c-ccg.github.io/vc-status-list-2021/) 標準の実装を通して、より高いレベルのプライバシーが追加されます。
-- Microsoft Authenticator の更新により、検証可能な資格情報の発行者と、検証可能な資格情報を提示するユーザーとの間の相互作用が変更されます。 この更新により、Android 用の Microsoft Authenticator では、すべての検証可能な資格情報が強制的に再発行されます。 [その他の情報](https://learn.microsoft.com/ja-jp/entra/verified-id/whats-new#microsoft-authenticator-did-generation-update)
+- Microsoft Authenticator の更新により、検証可能な資格情報の発行者と、検証可能な資格情報を提示するユーザーとの間の相互作用が変更されます。 この更新により、Android 用の Microsoft Authenticator では、すべての検証可能な資格情報が強制的に再発行されます。 [詳細](https://learn.microsoft.com/ja-jp/entra/verified-id/whats-new#microsoft-authenticator-did-generation-update)
 
 #### ヨーロッパで利用可能な Microsoft Entra 確認済み ID
 
@@ -9347,14 +10575,14 @@ Microsoft Entra Verified ID サービスパブリック プレビューの開始
 
 ヨーロッパで検証可能な資格情報サービスを構成するには、次の手順に従います。
 
-1. Microsoft Entra ID の[場所を確認](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-faq#how-can-i-check-my-microsoft-entra-tenants-region)して、ヨーロッパにあることを確認します。
-2. テナントの[検証可能な資格情報サービスを再構成](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-faq#how-do-i-reset-the-microsoft-entra-verified-id-service)します。
+1. Microsoft Entra IDの[場所を確認](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-faq#how-can-i-check-my-microsoft-entra-tenants-region)して、ヨーロッパにあることを確認します。
+2. テナント[で検証可能な資格情報サービスを再構成](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-faq#how-do-i-reset-the-microsoft-entra-verified-id-service)します。
 
 ##### この移動の結果として Request API を使用する方法に変更はありますか?
 
 Microsoft Entra Verified ID サービスを使用するアプリケーションでは、Microsoft Entra テナントのリージョンに対応する要求 API エンドポイントを使用する必要があります。
 
-| **テナント リージョン** | **API エンドポイント POST を要求する** |
+| **テナント リージョン** | **POST リクエスト API エンドポイント** |
 | --- | --- |
 | ヨーロッパ | `https://beta.eu.did.msidentity.com/v1.0/{tenantID}/verifiablecredentials/request` |
 | ヨーロッパ以外 | `https://beta.did.msidentity.com/v1.0/{tenantID}/verifiablecredentials/request` |

@@ -1,10 +1,1156 @@
 # Zscaler Zenith Community — ZCC — Zscaler Client Connector (part 4)
 
 Source: https://community.zscaler.com
-Generated: 2026-10-05 10:48 UTC
-Posts in this file: 57
+Generated: 2026-12-28 12:16 UTC
+Posts in this file: 67
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000Watzo0AB/zscaler-cloud-name-retention-for-zcc-cleint","lastmod":"2025-04-28T05:13:11.000Z","id":"0D5PJ00000Watzo0AB"} -->
+## Zscaler cloud  name retention for ZCC cleint
+
+- Source: https://community.zscaler.com/s/question/0D5PJ00000Watzo0AB/zscaler-cloud-name-retention-for-zcc-cleint
+- Type: Q&A
+- Last activity: 2025-04-28T05:13:11.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZPA - Authentication
+
+avshch
+
+(Customer) asked a question.
+
+April 24, 2025 at 10:16 PM
+
+Zscaler cloud  name retention for ZCC cleint
+
+Hi All,
+
+We have the following issue with ZCC
+
+A user have to provide Zscaler cloud name every time after a user logs out from ZCC client. Is there a way to retain Zscaler Cloud name for ZCC client?
+
+Thanks,
+
+ZPA - Authentication
+
+3 answers
+
+328 views
+
+Danielo
+
+(Partner)
+
+a year ago
+
+Hi,
+
+what do you mean by "Zscaler Cloud name"?
+
+Does he need to specify "
+
+zscaler.net
+
+",
+
+zscalertwo.net
+
+", etc.?
+
+How have you deployed the ZCC?
+
+I am not sure but I'm thinking that it might be related to how you have specified the cloud when installing the ZCC:
+
+https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-exe
+
+2 likes
+
+Osho_Dwivedi
+
+(Employee)
+
+a year ago
+
+This occurs due to the reason that you have the same domain provisioned on two different zscaler clouds, hence to send the user to the correct IDP associated with the tenant we pop this up.
+
+As Danielo mentioned above, this can be solved by installing the ZCC with Cloudname switch, the recommendation is to have both CLOUDNAME and USERDOMAIN atleast pushed as a part of the ZCC package.
+
+Depending on which device management tool and platform you deploy ZCC to user's machine from, you can refer to deployment options
+
+here
+
+2 likes
+
+Jainil_G
+
+(Employee)
+
+a year ago
+
+Hello @Alex Shchukin​ A recently published article highlights both options: pre-configuring ZCC to automatically connect to the intended cloud as highlighted in the above post
+
+OR
+
+addressing what to do if the cloud information is incorrect.
+
+How to Remove Unused Zscaler Clouds from ZCC Login Options -
+
+https://community.zscaler.com/s/question/0D5PJ00000V6Op20AF/how-to-remove-unused-zscaler-clouds-from-zcc-login-options
+
+BR
+
+Jainil_G
+
+If a
+
+post
+
+solves your
+
+question
+
+please use the '
+
+Select as Best
+
+option
+
+1 like
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+5/27/2022
+
+at
+
+03:55 PM
+
+ZPA Authentication Timeout
+
+ZPA - Authentication
+
+katlyn.gallo
+
+8 Views
+
+0 Likes
+
+4 Comments
+
+12/18/2021
+
+at
+
+04:06 AM
+
+ZPA Authentication timers
+
+ZPA - Authentication
+
+xavi1
+
+3 Views
+
+0 Likes
+
+4 Comments
+
+10/1/2020
+
+at
+
+02:18 PM
+
+Accessing AWS Workspaces
+
+ZPA - Authentication
+
+Gordon Wright
+
+4,342
+
+4342 Views
+
+0 Likes
+
+5 Comments
+
+8/22/2024
+
+at
+
+08:03 PM
+
+ZPA device authentication
+
+ZPA - Authentication
+
+avshch
+
+680
+
+680 Views
+
+0 Likes
+
+3 Comments
+
+1/28/2025
+
+at
+
+07:02 AM
+
+PSE can't connect to APC
+
+ZPA - Authentication
+
+Vinod
+
+270
+
+270 Views
+
+0 Likes
+
+2 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Zscaler cloud  name retention for ZCC cleint
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000XRoe40AD/t64-libs-version-selected-instead-of-required-by-linux-connector-installer","lastmod":"2025-05-21T10:56:26.000Z","id":"0D5PJ00000XRoe40AD"} -->
+## t64 libs version selected instead of required by Linux connector installer
+
+- Source: https://community.zscaler.com/s/question/0D5PJ00000XRoe40AD/t64-libs-version-selected-instead-of-required-by-linux-connector-installer
+- Type: Q&A
+- Last activity: 2025-05-21T10:56:26.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+peter_misovic_dsm
+
+(Customer) asked a question.
+
+Edited May 13, 2025 at 5:38 AM
+
+t64 libs version selected instead of required by Linux connector installer
+
+Hello, I have downloaded Linux Zscaler client installer (as run file:
+
+Zscaler-linux-1.5.1.27-installer.run
+
+).
+
+I run installer following the process described here https://help.zscaler.com/zscaler-client-connector/customizing-zscaler-client-connector-install-options-linux.
+
+Installation process is done for 99%, when I get following
+
+error
+
+: "
+
+libglib2.0-0, libqt5dbus5, libqt5core5a, libqt5gui5, libqt5opengl5, libqt5widgets5, libpcap0.8 Failed installation due to missing dependency : , libglib2.0-0, libqt5dbus5, libqt5core5a, libqt5gui5, libqt5opengl5, libqt5widgets5, libpcap0.8"
+
+If I execute installation of ZScaler dependencies (as descibed in link posted above) or I run "
+
+apt-get install
+
+" for all those libraries I can clearly see in output I have *t64 libs versions of libraries already installed - apt output:
+
+Note, selecting 'libglib2.0-0t64' instead of 'libglib2.0-0', Note, selecting 'libqt5core5t64' instead of 'libqt5core5a', Note, selecting 'libqt5sql5t64' instead of 'libqt5sql5', Note, selecting 'libpcap0.8t64' instead of 'libpcap0.8' etc
+
+I have
+
+Ubuntu 24.04.2 LTS
+
+(noble), here is
+
+uname -a
+
+command output: 6.11.0-25-generic #25~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Apr 15 17:20:50 UTC 2 x86_64 x86_64 x86_64 GNU/Linux.
+
+Could you please help me somehow?
+
+Thanks & regards,
+
+Peter
+
+Client Connector
+
+4 answers
+
+900 views
+
+Top Rated Answers
+
+Ramesh Mani
+
+(Partner)
+
+a year ago
+
+Look at this guide for supported versions,
+
+https://help.zscaler.com/eos-eol/supported-versions
+
+Selected as Best
+
+All Answers
+
+Ramesh Mani
+
+(Partner)
+
+a year ago
+
+Look at this guide for supported versions,
+
+https://help.zscaler.com/eos-eol/supported-versions
+
+Selected as Best
+
+peter_misovic_dsm
+
+(Customer)
+
+a year ago
+
+Great, I asked for 3.7.1 and it does work, thanks!
+
+Ramesh Mani
+
+(Partner)
+
+a year ago
+
+Great News,
+
+If a
+
+post
+
+solves your
+
+question;
+
+please use the '
+
+Select as Best
+
+option.
+
+1 like
+
+peter_misovic_dsm
+
+(Customer)
+
+a year ago
+
+Done.
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+2,886
+
+2886 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,379
+
+1379 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+704
+
+704 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+3,575
+
+3575 Views
+
+0 Likes
+
+1 Comment
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+t64 libs version selected instead of required by Linux connector installer
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000XZsr50AD/3-years-and-counting-zscaler-slow-internet-for-pldt-users-in-philippines-january-2022-until-may-2025","lastmod":"2025-05-16T19:07:40.000Z","id":"0D5PJ00000XZsr50AD"} -->
+## 3 years and counting. Zscaler Slow Internet for PLDT users in Philippines January 2022 until May 2025
+
+- Source: https://community.zscaler.com/s/question/0D5PJ00000XZsr50AD/3-years-and-counting-zscaler-slow-internet-for-pldt-users-in-philippines-january-2022-until-may-2025
+- Type: Q&A
+- Last activity: 2025-05-16T19:07:40.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+Bruno
+
+(Customer) asked a question.
+
+May 13, 2025 at 12:42 PM
+
+3 years and counting. Zscaler Slow Internet for PLDT users in Philippines January 2022 until May 2025
+
+Almost four years now.
+
+The issue kept recurring whenever there was an ISP problem, but it was resolved by disabling Zscaler. This has been going on for about four years now, with no definitive solution other than to disable Zscaler.
+
+Since this issue is isolated to PLDT users and has persisted for four years, doesn't it make sense to consider that Zscaler might not be optimized for PLDT (or vice versa)? And yet, it seems like no one is taking any action.
+
+Client Connector
+
+4 answers
+
+758 views
+
+Ben_Garrison
+
+(Employee)
+
+a year ago
+
+Let me get someone with ZCC internally to take a look here and see what we can uncover.
+
+Ramesh Mani
+
+(Partner)
+
+a year ago
+
+I would suggest the ZCC logs check and validate the logs at the time of issues. There could be multiple reasons for this failure.
+
+Osho_Dwivedi
+
+(Employee)
+
+a year ago
+
+What are the ZS Public Service Edges that you're using to connect to?
+
+As referenced above there can be numerous reasons for this, one being ZS not having a POP nearby and peering issues with PLDT.
+
+Have there been a discussion of deploying a ZIA VSE/Private SE in Philippines in order to bring the POP home?
+
+Gianluca.bastia
+
+(Partner)
+
+a year ago
+
+Since there's no POP available, I'd suggest deploying a private service edge and that should help
+
+Log In to Answer
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+2,895
+
+2895 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,385
+
+1385 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+704
+
+704 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+3,578
+
+3578 Views
+
+0 Likes
+
+1 Comment
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+3 years and counting. Zscaler Slow Internet for PLDT users in Philippines January 2022 until May 2025
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000XaAJV0A3/verifying-zscaler-client-connector-installation-via-registry","lastmod":"2025-05-15T11:02:49.000Z","id":"0D5PJ00000XaAJV0A3"} -->
+## Verifying Zscaler Client Connector Installation via Registry
+
+- Source: https://community.zscaler.com/s/question/0D5PJ00000XaAJV0A3/verifying-zscaler-client-connector-installation-via-registry
+- Type: Q&A
+- Last activity: 2025-05-15T11:02:49.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+jiri.pesik
+
+(Customer) asked a question.
+
+May 13, 2025 at 1:50 PM
+
+Verifying Zscaler Client Connector Installation via Registry
+
+Hello,
+
+I am currently developing an automated verification process to check whether the Zscaler Client Connector is installed on our Windows computers and to confirm the installed version. I plan to utilize registry keys located under:
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall
+
+Could someone please clarify exactly what values I should expect for the following registry fields when Zscaler Client Connector is installed?
+
+DisplayName
+
+DisplayVersion
+
+Publisher
+
+Specifically, I'm interested in real-world examples of these fields to accurately detect the presence and exact version of the Zscaler Client Connector. If there are variations based on different versions or deployment methods, please mention that as well. If you have some general knowledge or experience with Zscaler Client Connector values in that registry keys, I will be happy to hear about it.
+
+Thank you very much! :-)
+
+Client Connector
+
+2 answers
+
+922 views
+
+Top Rated Answers
+
+Osho_Dwivedi
+
+(Employee)
+
+a year ago
+
+You can use the following with
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall
+
+DisplayName       -    Zscaler
+
+DisplayVersion   -    Rolled Out ZCC Version (eg. 4.6.0.200)
+
+Publisher                -    Zscaler Inc.
+
+Also check for
+
+Computer\HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Zscaler Inc.\Zscaler
+
+which let's you know that the Zscaler Client Connector exists on the Machine.
+
+If this response
+
+solves your
+
+question
+
+please use the
+
+Select as Best
+
+option
+
+.﻿
+
+Selected as Best
+
+2 likes
+
+All Answers
+
+Ramesh Mani
+
+(Partner)
+
+a year ago
+
+Check these registry values ,
+
+https://help.zscaler.com/zscaler-client-connector/zscaler-app-registry-keys
+
+, this would help you.
+
+Also , See this path, Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Zscaler Inc.\Zscaler . Install the ZCC on few test machines and capture the reg value as bench mark. Then decide which is more convenient option for you.
+
+2 likes
+
+Osho_Dwivedi
+
+(Employee)
+
+a year ago
+
+You can use the following with
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall
+
+DisplayName       -    Zscaler
+
+DisplayVersion   -    Rolled Out ZCC Version (eg. 4.6.0.200)
+
+Publisher                -    Zscaler Inc.
+
+Also check for
+
+Computer\HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Zscaler Inc.\Zscaler
+
+which let's you know that the Zscaler Client Connector exists on the Machine.
+
+If this response
+
+solves your
+
+question
+
+please use the
+
+Select as Best
+
+option
+
+.﻿
+
+Selected as Best
+
+2 likes
+
+Log In to Answer
+
+Associated Tags
+
+windows
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+2,881
+
+2881 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,377
+
+1377 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+701
+
+701 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+3,565
+
+3565 Views
+
+0 Likes
+
+1 Comment
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Verifying Zscaler Client Connector Installation via Registry
+<!-- /ZS-POST -->
 
 ---
 
@@ -7682,21 +8828,21 @@ App stuck in white screen after entering credentials
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000nN0uh0AC/search-functionality-within-zoom-workplace-not-functional-when-zscaler-is-used","lastmod":"2026-01-14T19:02:09.000Z","id":"0D5PJ00000nN0uh0AC"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000nN0uh0AC/search-functionality-within-zoom-workplace-not-functional-when-zscaler-is-used","lastmod":"2026-12-07T01:13:24.000Z","id":"0D5PJ00000nN0uh0AC"} -->
 ## Search Functionality within Zoom workplace not functional when Zscaler is used
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000nN0uh0AC/search-functionality-within-zoom-workplace-not-functional-when-zscaler-is-used
 - Type: Q&A
-- Last activity: 2026-01-14T19:02:09.000Z
+- Last activity: 2026-12-07T01:13:24.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Client Connector
 
 jby_dw_top
 
-(Customer) asked a question.
+(Customer) asked a question
 
-January 12, 2026 at 1:12 PM
+Edited January 14, 2026 at 7:02 PM
 
 Search Functionality within Zoom workplace not functional when Zscaler is used
 
@@ -7707,10 +8853,6 @@ We have waited for the latest Zoom version 6.6.6 to see if anything changed but 
 Thanks for all ideas.
 
 Client Connector
-
-194 views
-
-Log In to Answer
 
 Associated Tags
 
@@ -7738,9 +8880,9 @@ Client Connector
 
 cburge97
 
-2,888
+3,120
 
-2888 Views
+3120 Views
 
 0 Likes
 
@@ -7760,9 +8902,9 @@ Client Connector
 
 Mk001
 
-1,379
+1,547
 
-1379 Views
+1547 Views
 
 0 Likes
 
@@ -7780,9 +8922,9 @@ Client Connector
 
 hukel
 
-704
+855
 
-704 Views
+855 Views
 
 0 Likes
 
@@ -7800,13 +8942,13 @@ Client Connector
 
 brad
 
-3,575
+4,052
 
-3575 Views
+4052 Views
 
 0 Likes
 
-1 Comment
+2 Comments
 
 3/7/2022
 
@@ -12298,21 +13440,21 @@ How to get access to Public Previews for Zscaler Client Connector
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000w0O1Z0AU/zscaler-client-connector-audit","lastmod":"2026-06-27T12:09:08.000Z","id":"0D5PJ00000w0O1Z0AU"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000w0O1Z0AU/zscaler-client-connector-audit","lastmod":"2026-10-18T16:12:18.000Z","id":"0D5PJ00000w0O1Z0AU"} -->
 ## Zscaler client connector Audit
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000w0O1Z0AU/zscaler-client-connector-audit
 - Type: Q&A
-- Last activity: 2026-06-27T12:09:08.000Z
+- Last activity: 2026-10-18T16:12:18.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Client Connector
 
 skywalker
 
-(Partner) asked a question.
+(Partner) asked a question
 
-June 5, 2026 at 4:42 PM
+Edited June 10, 2026 at 9:10 PM
 
 Zscaler client connector Audit
 
@@ -12320,19 +13462,11 @@ hello , I am looking for some best practices guide for Zscaler client connector 
 
 Client Connector
 
-1 answer
-
-537 views
-
-avshch
-
-likes this.
-
 Ecruz lZ30030
 
 (Employee)
 
-a month ago
+4 months ago
 
 Hello @Anupam Gaur​ ,
 
@@ -12340,29 +13474,19 @@ Hope you are doing well!
 
 It may depend on your environment and requirements, but below are some general recommendations to consider regarding Z-Tunnel 2.0 setup:
 
-Z‑Tunnel 2.0 intercepts packets and sends them directly on the data channel:
-
-It does not act as a proxy, so App Profile PAC rules are not evaluated for that traffic by default. When you need domain-based decisions (for example, send certain domains DIRECT or to a different proxy), you must first route those web requests to the ZCC listening proxy. The way to do that in Z‑Tunnel 2.0 is via the Forwarding Profile PAC returning the Z-Tunnel 2.0 bypass micro (PROXY ${ZAPP_TUNNEL2_BYPASS}), which directs the flow to the local listener so the App Profile PAC can then apply the desired action (often DIRECT).
+*Z‑Tunnel 2.0 intercepts packets and sends them directly on the data channel:* It does not act as a proxy, so App Profile PAC rules are not evaluated for that traffic by default. When you need domain-based decisions (for example, send certain domains DIRECT or to a different proxy), you must first route those web requests to the ZCC listening proxy. The way to do that in Z‑Tunnel 2.0 is via the Forwarding Profile PAC returning the Z-Tunnel 2.0 bypass micro (PROXY ${ZAPP_TUNNEL2_BYPASS}), which directs the flow to the local listener so the App Profile PAC can then apply the desired action (often DIRECT).
 
 You need a Forwarding Profile PAC in Z-Tunnel 2.0 for the Domain-based bypasses for non-standard ports or traffic that is not automatically redirected to the listener require entries in both the Forwarding Profile PAC (to steer to the listener) and the App Profile PAC (to send DIRECT or to the desired destination).
 
-Prefer VPN Gateway Bypasses for highest priority/direct routing:
+*Prefer VPN Gateway Bypasses for highest priority/direct routing: * If you plan to add hostnames make sure they do not resolve to Dynamic IP Addresses. VPN Gateway Bypass works by resolving an FQDN to IPs once and then bypassing those IPs; when the FQDN later resolves to different IPs, traffic won’t be bypassed reliably. This leads to intermittent behavior and unintended side effects. This is because Zscaler Client Connector resolves each FQDN you add to VPN Gateway Bypass and creates bypass filters for the IPs returned at tunnel start or policy refresh. If the FQDN later resolves to new IPs, those new IPs are not covered, so traffic still goes through Zscaler instead of being bypassed, causing inconsistent results.
 
-If you plan to add hostnames make sure they do not resolve to Dynamic IP Addresses. VPN Gateway Bypass works by resolving an FQDN to IPs once and then bypassing those IPs; when the FQDN later resolves to different IPs, traffic won’t be bypassed reliably. This leads to intermittent behavior and unintended side effects. This is because Zscaler Client Connector resolves each FQDN you add to VPN Gateway Bypass and creates bypass filters for the IPs returned at tunnel start or policy refresh. If the FQDN later resolves to new IPs, those new IPs are not covered, so traffic still goes through Zscaler instead of being bypassed, causing inconsistent results.
+*Z-Tunnel 2.0 and GRE: * Avoid sending Z-Tunnel 2.0 through GRE in case you have or plans to configure GRE tunnels. This is because it adds double encapsulation and forces sub‑optimal processing at the Zscaler data center, which can degrade performance and even cause fragmentation.
 
-Z-Tunnel 2.0 and GRE:
+*DTLS vs TLS: *By default Z-Tunnel 2.0 uses DTLS as transport method to establish the connection. DTLS generally delivers better performance (lower latency/overhead), however, in case the network degrades UDP due to some ISPs or firewalls throttle/block UDP 443, in which case TLS will be more reliable. This can be configured in the Forwarding Profile.
 
-Avoid sending Z-Tunnel 2.0 through GRE in case you have or plans to configure GRE tunnels. This is because it adds double encapsulation and forces sub‑optimal processing at the Zscaler data center, which can degrade performance and even cause fragmentation.
+*Process-Based & IP-Based Bypasses:* You can also apply the built-in and also custom IP-Based Application bypasses for Tunnel 2.0 for specific services and enable built-in Process-Based bypass for services like ZOOM and Teams and also you can create you custom process-based bypass.
 
-DTLS vs TLS:
-
-By default Z-Tunnel 2.0 uses DTLS as transport method to establish the connection. DTLS generally delivers better performance (lower latency/overhead), however, in case the network degrades UDP due to some ISPs or firewalls throttle/block UDP 443, in which case TLS will be more reliable. This can be configured in the Forwarding Profile.
-
-Process-Based & IP-Based Bypasses:
-
-You can also apply the built-in and also custom IP-Based Application bypasses for Tunnel 2.0 for specific services and enable built-in Process-Based bypass for services like ZOOM and Teams and also you can create you custom process-based bypass.
-
-Belo aresome links for reference regarding the Best Practices for Deploying Z-Tunnel 2.0:
+*Belo aresome links for reference regarding the Best Practices for Deploying Z-Tunnel 2.0:*
 
 https://help.zscaler.com/zscaler-client-connector/best-practices-deploying-z-tunnel-2.0
 
@@ -12373,10 +13497,6 @@ https://help.zscaler.com/zscaler-client-connector/adding-ip-based-applications-b
 https://help.zscaler.com/zscaler-client-connector/adding-process-based-applications-bypass-traffic
 
 In case you have any questions, please let me know.
-
-1 like
-
-Log In to Answer
 
 Associated Tags
 
@@ -12404,9 +13524,9 @@ Client Connector
 
 cburge97
 
-2,886
+3,010
 
-2886 Views
+3010 Views
 
 0 Likes
 
@@ -12426,9 +13546,9 @@ Client Connector
 
 Mk001
 
-1,379
+1,464
 
-1379 Views
+1464 Views
 
 0 Likes
 
@@ -12446,9 +13566,9 @@ Client Connector
 
 hukel
 
-704
+767
 
-704 Views
+767 Views
 
 0 Likes
 
@@ -12466,13 +13586,13 @@ Client Connector
 
 brad
 
-3,572
+3,924
 
-3572 Views
+3924 Views
 
 0 Likes
 
-1 Comment
+2 Comments
 
 3/7/2022
 
@@ -13654,31 +14774,27 @@ On-demand ZCC/ZPA for 3rd Party Vendors
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000zAVVt0AO/zcc-v-48-macos-golden-gate-testing","lastmod":"2026-07-28T17:04:18.000Z","id":"0D5PJ00000zAVVt0AO"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ00000zAVVt0AO/zcc-v-48-macos-golden-gate-testing","lastmod":"2026-12-07T16:12:35.000Z","id":"0D5PJ00000zAVVt0AO"} -->
 ## ZCC v 4.8 + MacOS Golden Gate testing
 
 - Source: https://community.zscaler.com/s/question/0D5PJ00000zAVVt0AO/zcc-v-48-macos-golden-gate-testing
 - Type: Q&A
-- Last activity: 2026-07-28T17:04:18.000Z
+- Last activity: 2026-12-07T16:12:35.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Client Connector
 
 Akanksha.bakshi
 
-(Customer) asked a question.
+(Customer) asked a question
 
-July 24, 2026 at 9:53 PM
+Edited July 28, 2026 at 5:04 PM
 
 ZCC v 4.8 + MacOS Golden Gate testing
 
 Would like to know best practices for ZCC and Golden Gate testing. Beta testing reveals ZCC connection instability for some users. Are there recommended ZCC versions to test with.
 
 Client Connector
-
-8 views
-
-Log In to Answer
 
 Associated Tags
 
@@ -13706,9 +14822,9 @@ Client Connector
 
 cburge97
 
-2,889
+3,135
 
-2889 Views
+3135 Views
 
 0 Likes
 
@@ -13728,9 +14844,9 @@ Client Connector
 
 Mk001
 
-1,381
+1,556
 
-1381 Views
+1556 Views
 
 0 Likes
 
@@ -13748,9 +14864,9 @@ Client Connector
 
 hukel
 
-704
+862
 
-704 Views
+862 Views
 
 0 Likes
 
@@ -13768,13 +14884,13 @@ Client Connector
 
 brad
 
-3,577
+4,073
 
-3577 Views
+4073 Views
 
 0 Likes
 
-1 Comment
+2 Comments
 
 3/7/2022
 
@@ -14343,4 +15459,1268 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 ZCC vs GRE performance for ZIA
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ0000143lUL0AY/disable-authenticate-early-option-in-zcc","lastmod":"2026-12-07T16:12:27.000Z","id":"0D5PJ0000143lUL0AY"} -->
+## Disable "Authenticate Early" option in ZCC
+
+- Source: https://community.zscaler.com/s/question/0D5PJ0000143lUL0AY/disable-authenticate-early-option-in-zcc
+- Type: Q&A
+- Last activity: 2026-12-07T16:12:27.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+to-ol-r
+
+(Prospect) asked a question
+
+October 8, 2026 at 10:20 AM
+
+Disable "Authenticate Early" option in ZCC
+
+Hi,
+
+Is there any way to disable the "Authenticate Early" option in ZCC?
+
+This would be a pretty useful feature if it's not available....
+
+Client Connector
+
+Andres Garcia
+
+(Employee)
+
+2 months ago
+
+No. The “Authenticate Early” control can’t be hidden or disabled through a supported ZCC setting.
+
+Arun Goyal
+
+(Employee)
+
+4 days ago
+
+As of today, No, The "Authenticate Early" option in Zscaler Client Connectoris a built-in UI element in both the Private Access tab and the system tray Quick Actions menu that cannot be hidden, disabled, or removed via App Profiles or installation parameters; however, you can control and suppress the associated ZPA pre-expiration pop-up notifications and enable silent background ZPA reauthentication so users never need to interact with it.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+3,147
+
+3147 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,571
+
+1571 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+878
+
+878 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+4,093
+
+4093 Views
+
+0 Likes
+
+2 Comments
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Disable "Authenticate Early" option in ZCC
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000014tAlW0AU/client-connector-posture-type-using-process-check","lastmod":"2026-12-08T00:34:05.000Z","id":"0D5PJ000014tAlW0AU"} -->
+## Client Connector: Posture Type using Process Check
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000014tAlW0AU/client-connector-posture-type-using-process-check
+- Type: Q&A
+- Last activity: 2026-12-08T00:34:05.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZPA - Posture
+
+sam.mohan
+
+(Prospect) asked a question
+
+October 21, 2026 at 9:03 AM
+
+Client Connector: Posture Type using Process Check
+
+I have few questions regarding this post
+
+Finding a Signer Certificate Thumbprint for Process Check posture profiles in Windows and MacOS
+
+Some binaries are signed by multiple issuers. If we enter the thumbprint of any one of them, will the check pass? I referred this
+
+documentation
+
+, but i was not able to get this clarified.
+
+Azure Artifact Sign
+
+ed
+
+binaries appear to receive new certificates almost daily, causing the certificate thumbprint to change with each application upgrade. Is there a recommended approach to handle these short-lived certificates without relying on a fixed thumbprint? We would prefer to validate the certificate using more stable attributes, such as the Custom Extended Key Usage (EKU) and other Subject attributes, rather than the thumbprint. Could you suggest a suitable solution for reliably validating these binaries across application upgrades?
+
+Appreciate if someone could clarify them.
+
+ZPA - Posture
+
+Arun Goyal
+
+(Employee)
+
+3 days ago
+
+Hi Sam,
+
+For binaries with multiple issuers, ideally you should enter the multiple thumbprints.
+
+*Configuring Comma-Separated Thumbprints in a Single Process Check Profile:*
+
+•Navigate to *Zscaler Admin Console (Experience Center) > Infrastructure > Client Connector > Device Posture > Add Device Posture* (or Legacy ZCC Portal: *Administration > Device Posture > Add Device Posture*).
+
+•Select *Platform: Windows* (or macOS/Linux) and *Posture Type: Process Check*.
+
+•In *Process Path*, enter the full path without quotes (e.g., C:\Program Files\Vendor\App\agent.exe).
+
+•In *Signer Certificate Thumbprint*, enter each 40-character hexadecimal SHA-1 thumbprint separated by a comma with no spaces or colons (e.g., 226facbdc52c7a6f7e4e140cba0e2ef4ac5e60dc,678abc123def456789012345678901234567890a).
+
+For the 2nd case, since its a short-lived certificate, you cant match against the thumprint. You can look at other alternatives for posture check such as:
+
+•*Use Registry Key or File Path Posture Check Instead of Process Check:* Navigate to *Infrastructure > Client Connector > Device Posture > Add Device Posture* and configure a *Registry Key* check (validating the application's service state or installation keys under HKLM\SYSTEM\CurrentControlSet\Services\...) or a *File Path* check. Unlike Process Check, File Path and Registry Key checks do not require a static leaf certificate thumbprint.
+
+•*Use CrowdStrike / SentinelOne / Carbon Black / Microsoft Defender Native Posture Types (If Applicable):* If the binary is a supported EDR agent, use the dedicated vendor posture type in *Device Posture* rather than a generic Process Check.
+
+Associated Tags
+
+windows
+
+certificate
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+11/18/2021
+
+at
+
+04:45 PM
+
+Posture checks on Chromebooks
+
+ZPA - Posture
+
+mags
+
+6 Views
+
+0 Likes
+
+6 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Client Connector: Posture Type using Process Check
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017hh2X0AQ/zcc-for-mobile-devices-best-practices-and-recommendations","lastmod":"2026-12-10T04:00:31.000Z","id":"0D5PJ000017hh2X0AQ"} -->
+## ZCC for Mobile Devices - best practices and recommendations
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000017hh2X0AQ/zcc-for-mobile-devices-best-practices-and-recommendations
+- Type: Q&A
+- Last activity: 2026-12-10T04:00:31.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+Raj909
+
+(Customer) asked a question
+
+December 7, 2026 at 2:21 PM
+
+ZCC for Mobile Devices - best practices and recommendations
+
+We are looking to expand ZCC to mobile devices (iOS & Android) and would like to know how you've tailored policies, especially with respect to SSL inspection and blocking of threats.   Certificate pinning is a big issue which bypasses required.
+
+Any recommendations, gotchas, etc..  would love to hear.
+
+Thanks
+
+Client Connector
+
+Arun Goyal
+
+(Employee)
+
+4h ago
+
+When expanding Zscaler Client Connector (ZCC) to iOS and Android devices, Zscaler's recommended best practice is to deploy ZCC and the Zscaler Root CA via MDM/UEM,
+
+initially disable SSL Inspection for mobile traffic (or scope it strictly to a pilot group)*
+
+, rely on ZIA Threat Protection, DNS Control, and Firewall policies for baseline mobile protection, and selectively enable mobile SSL Inspection alongside dedicated Certificate Pinning bypasses once application behavior is baselined.
+
+You could look into following the below steps:
+
+•*Step 1 — Deploy Root CA & ZCC via MDM (Intune / Jamf / Workspace ONE):*
+
+•Download your Zscaler Root CA (or custom intermediate CA root) from *Zscaler Admin Console (Experience Center) > Internet Access > Resources > SSL Intermediate Certificate* (or Legacy ZIA Portal: *Administration > SSL Certificate*) and push it as a *Trusted Certificate* profile via MDM.
+
+•Push ZCC with managed app config parameters (cloudName, userDomain, strictEnforcement) and configure *Excluded URLs* in the MDM VPN payload for your IdP login domains, MDM servers, and
+
+authsp.prod.zpath.net
+
+(if using ZPA) so enrollment and reauthentication never deadlock under Strict Enforcement.
+
+•*Step 2 — Configure Mobile App Profiles (iOS & Android):*
+
+•Navigate to *Infrastructure > Client Connector > iOS > App Profiles* and *Infrastructure > Client Connector > Android > App Profiles* (or Legacy ZCC Portal: *App Profiles > iOS / Android*).
+
+•For Android, enable *Bypass Traffic for MMS Applications* (and configure any required package-level *Custom Application Bypass* entries for internal/pinned Android apps so they bypass the local ZCC VPN tunnel if necessary).
+
+•Enable *Captive Portal Detection* so mobile users on hotel/airport Wi-Fi can complete splash-page authentication before ZCC enforces tunneling.
+
+•*Step 3 — Tailor ZIA SSL Inspection Policies Using Device Groups:*
+
+•Navigate to *Internet Access > Policy > SSL/TLS Inspection* (or Legacy ZIA Portal: *Policy > SSL Inspection*).
+
+•Ensure the *Policy for Zscaler Client Connector* toggle is enabled for mobile platforms only when you are ready to inspect.
+
+•Create a high-priority SSL Inspection rule scoped to *Device Groups: iOS, Android* paired with a Custom URL Category containing known certificate-pinned mobile domains (Apple iOS system endpoints, mobile app APIs, UCaaS) and Cloud Applications, with Action set to *Do Not Inspect* and *Evaluate Other Policies*.
+
+•Verify the predefined *Zscaler Recommended Exemptions* rule is enabled (logs will show _"Not inspected because of Zscaler best practices"_).
+
+•_Gotcha to Watch Out For:_ In your general ZIA SSL Inspection rule, avoid enabling *Block Undecryptable Traffic* for mobile Device Groups, as pinned or non-standard TLS mobile app flows will be hard-blocked rather than gracefully bypassed.
+
+•*Step 4 — Inspect Web Insights Logs During Pilot Rollout:*
+
+•During Phase 1 pilot testing, filter *Analytics > Internet & SaaS > Web Insights Logs* by *Device Group (iOS / Android)* and check the *Client SSL Handshake Failure Reason* and *SSL Policy Reason* columns to proactively spot and exempt newly discovered pinned mobile app FQDNs before broad deployment.
+
+Have a go through this article (https://help.zscaler.com/zia/certificate-pinning-and-ssltls-inspection) which has a comprehensive list of most used certificate-pinned applications that you could look into creating a custom URL category and bypassing SSL Inspection for.
+
+Associated Tags
+
+ios
+
+android
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+3,139
+
+3139 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,562
+
+1562 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+869
+
+869 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+4,083
+
+4083 Views
+
+0 Likes
+
+2 Comments
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+ZCC for Mobile Devices - best practices and recommendations
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017nbyC0AQ/idea-for-support-portal","lastmod":"2026-12-21T16:45:05.000Z","id":"0D5PJ000017nbyC0AQ"} -->
+## Idea for support portal
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000017nbyC0AQ/idea-for-support-portal
+- Type: Q&A
+- Last activity: 2026-12-21T16:45:05.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+kerry_knight_wwg
+
+(Customer) asked a question
+
+December 9, 2026 at 1:42 AM
+
+Idea for support portal
+
+Users have the ability to automatically upload log files, and admins can also request them through the portal.
+
+But, they are encrypted and as admins we can't do anything directly with them, without assistance from support.
+
+Would it be possible to add an AI feature to these uploaded logs? Let us do a chat like session against the encrypted log files.
+
+Like "User is having issues with the site
+
+chatgpt.com
+
+in last two hours, do the logs identify any issues?"
+
+"User is seeing disconnections in last 24 hours, any indicators of a cause?"
+
+Client Connector
+
+Ben_Garrison
+
+(Employee)
+
+16 days ago
+
+If I am not mistaken I think ZDX can already do this before uploading the logs to support.
+
+mahantr
+
+(Employee)
+
+14 days ago
+
+Ben, can you share more details on this?
+
+kerry_knight_wwg
+
+(Customer)
+
+4 days ago
+
+My understanding...
+
+If you have ZDX Advanced Plus, there are some AI capabilities, that will try to identify issues based on probes you've defined. My original question is about a deeper dive into the client logs, also would allow for digging into sites you may not have probes for.
+
+Actual chat like functionaltiy, hopefully with a model with training on the internal Zscaler documentation for even better results. Take it to the next level.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+3,190
+
+3190 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,604
+
+1604 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+906
+
+906 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+4,154
+
+4154 Views
+
+0 Likes
+
+2 Comments
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Idea for support portal
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320","lastmod":"2026-12-21T17:39:29.000Z","id":"0D5PJ000017pkme0AA"} -->
+## ZCC V5.0.0.1320
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000017pkme0AA/zcc-v5001320
+- Type: Q&A
+- Last activity: 2026-12-21T17:39:29.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Client Connector
+
+Middle_Dependent7134
+
+(Customer) asked a question
+
+December 9, 2026 at 2:29 PM
+
+ZCC V5.0.0.1320
+
+So we recently, inadvertently, deployed this major update to around 250 Win11Ent laptops, mostly with ill-effect. Fast forward a few hours and we start getting noise from the shop floor file transfers are failing.
+
+Narrowed the issue down to files <4MiB would copy fine from laptop to an Azure VM file share (not storage account) via our Sonicwalls. Any, literally *any* file above 4MiB would result in peculiar Windows errors suggesting the network resource was not available. Yet, two mins before, a 3.5MiB file copied fine, as did countless others. Above 4...forget it.
+
+Prior to the major ZCC update, the fleet of laptops were all on V4.10.0.496 with no ill-effects copying any size file over the same network path - Windows11Ent -> Aruba APs (with Clearpass auth) -> Sonicwalls -> vpn -> Azure -> VM.
+
+Anyone clueful enough behind the scenes to have a deeper understanding of what could've been changed in the connector client? I did try a test traffic forwarding policy to use the 'new' Z-Tunnel 2.0 config, since the advanced config of 2.0 allows you to specify DTLS timeouts and MTU values.
+
+Tried a combination of settings, to no avail. Each file copy process goes into error approximately 9 seconds each time, irrespective of how large the file is above 4MiB.
+
+Ideas what to try next, gratefully received.
+
+TIA.
+
+Client Connector
+
+mreiche
+
+(Prospect)
+
+7 days ago
+
+We started getting getting "Broken pipe" on SCP after upgrading from 4.x to 5.x . This was from MacOS to aws ec2. Issue was remediated by rolling back to 4.x
+
+% scp lassen-4.4.11.zip x.x.x.x:/home/mreiche
+
+Authorized uses only. All activity may be monitored and reported.
+
+mreiche@x.x.x.x's password:
+
+lassen-4.4.11.zip                                                        0%  0  0.0KB/s --:-- ETARead from remote host x.x.x.x: Connection reset by peer
+
+client_loop: send disconnect: Broken pipe
+
+lost connection
+
+------ smaller files work fine
+
+% scp test.txt x.x.x.x:/home/mreiche
+
+Authorized uses only. All activity may be monitored and reported.
+
+mreiche@x.x.x.x's password:
+
+test.txt                                                            100% 29  1.0KB/s 00:00
+
+------- Oddly, after successfully copying the small file, copying the large file works.
+
+% scp lassen-4.4.11.zip x.x.x.x:/home/mreiche
+
+Authorized uses only. All activity may be monitored and reported.
+
+mreiche@x.x.x.x's password:
+
+lassen-4.4.11.zip                  100% 93MB 40.8MB/s 00:02
+
+scp lassen-4.4.11.zip x.x.x.x:/home/mreiche 0.12s user 0.38s system 7% cpu 6.544 tota
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/7/2020
+
+at
+
+04:05 AM
+
+Z-App -8 Network Error when users log in on Windows 10
+
+Client Connector
+
+cburge97
+
+3,190
+
+3190 Views
+
+0 Likes
+
+11
+
+11 Comments
+
+7/3/2020
+
+at
+
+11:55 AM
+
+ZAPP intune deployment
+
+Client Connector
+
+Mk001
+
+1,604
+
+1604 Views
+
+0 Likes
+
+4 Comments
+
+1/28/2021
+
+at
+
+03:42 PM
+
+Compare ezAgent and ZCC - when to use which?
+
+Client Connector
+
+hukel
+
+906
+
+906 Views
+
+0 Likes
+
+2 Comments
+
+8/18/2020
+
+at
+
+12:15 PM
+
+MacOS Zscaler App Log Location
+
+Client Connector
+
+brad
+
+4,153
+
+4153 Views
+
+0 Likes
+
+2 Comments
+
+3/7/2022
+
+at
+
+03:41 PM
+
+Can a User with multiple devices use them simultaneously whilst logged in using that same single account
+
+Client Connector
+
+michael.makombe
+
+4 Views
+
+0 Likes
+
+12
+
+12 Comments
+
+See More >>
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+ZCC V5.0.0.1320
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D5PJ000018e7u20AA/app-segment-common-config-client-connector-can-receive-cname-what-does-it-do","lastmod":"2026-12-23T18:08:52.000Z","id":"0D5PJ000018e7u20AA"} -->
+## App Segment common config: Client Connector can receive CNAME, what does it do?
+
+- Source: https://community.zscaler.com/s/question/0D5PJ000018e7u20AA/app-segment-common-config-client-connector-can-receive-cname-what-does-it-do
+- Type: Q&A
+- Last activity: 2026-12-23T18:08:52.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+ZPA - Admin Portal
+
+ericnute
+
+(Prospect) asked a question
+
+December 23, 2026 at 6:08 PM
+
+App Segment common config: Client Connector can receive CNAME, what does it do?
+
+When creating/modifying an App Segment, there is an option that by default is enabled:
+
+Client Connector can receive CNAME
+
+In the documentation, the only information is:
+
+This setting is not applicable for Browser Access applications, and Private Access functions as if the option is disabled. If Zscaler Client Connector is on a macOS or an iOS device and the application needs to be accessed by CNAME, it is best to disable this setting.
+
+What does this setting change under the hood?
+
+If MacOS and iOS devices need/want the setting disabled, why is it enabled by default?
+
+ZPA - Admin Portal
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Solutions
+
+7/5/2024
+
+at
+
+12:52 PM
+
+Agent version report
+
+ZPA - Admin Portal
+
+Chandram81
+
+526
+
+526 Views
+
+0 Likes
+
+3 Comments
+
+1/24/2025
+
+at
+
+11:09 AM
+
+App connector Enrollment issue
+
+ZPA - Admin Portal
+
+Vinod Ola
+
+542
+
+542 Views
+
+0 Likes
+
+3 Comments
+
+8/26/2025
+
+at
+
+09:00 AM
+
+Short name on ZPA on Macs don't work
+
+ZPA - Admin Portal
+
+Diode
+
+593
+
+593 Views
+
+0 Likes
+
+3 Comments
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+App Segment common config: Client Connector can receive CNAME, what does it do?
 <!-- /ZS-POST -->

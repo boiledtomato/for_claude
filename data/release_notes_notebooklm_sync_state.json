@@ -171,7 +171,73 @@
    "rel": "2026-10-09/Zscaler_release_20261003-20261009.md",
    "sha256": "ac950f47bef74c6deeffd5de82acaa4ba6c8065c8eeb8d0456f6778d465bc8b8",
    "source_id": "e83a48b6-8d3b-42fc-9184-5c0fd9e91c39"
+  },
+  "Zscaler_release_20261010-20261016.md": {
+   "added_at": "2026-10-16T00:01:35Z",
+   "rel": "2026-10-16/Zscaler_release_20261010-20261016.md",
+   "sha256": "33e49fca3286193823170730e732f2d77e8963ab629e09b444422042305d8915",
+   "source_id": "3631e9bd-dfe6-40ca-a889-5f27787b1e8b"
+  },
+  "Zscaler_release_20261017-20261023.md": {
+   "added_at": "2026-10-23T00:21:35Z",
+   "rel": "2026-10-23/Zscaler_release_20261017-20261023.md",
+   "sha256": "d77aee31e4de1b26787c9a7f64fb2b72bd8cd82d418ac7ce9bf46d695ec5b3fe",
+   "source_id": "e2b6ae31-bda8-4b36-909e-2dafc563a75b"
+  },
+  "Zscaler_release_20261024-20261030.md": {
+   "added_at": "2026-11-02T13:38:12Z",
+   "rel": "2026-10-30/Zscaler_release_20261024-20261030.md",
+   "sha256": "95a3555d8bedacf64b64787f08a9e8e5318ab701e4c5dbe5aba561684dfd089a",
+   "source_id": "aa3a1e14-db70-42bb-b7b7-4b468f80b6ab"
+  },
+  "Zscaler_release_20261031-20261106.md": {
+   "added_at": "2026-11-06T01:58:53Z",
+   "rel": "2026-11-06/Zscaler_release_20261031-20261106.md",
+   "sha256": "d06ac5a605a2a9edc613104bb9fe501631cf8aaec399e45209591df40e0a168a",
+   "source_id": "01a9fe23-dfcf-4dbc-894f-2bb699711187"
+  },
+  "Zscaler_release_20261107-20261113.md": {
+   "added_at": "2026-11-13T02:21:09Z",
+   "rel": "2026-11-13/Zscaler_release_20261107-20261113.md",
+   "sha256": "c41df5831c91f9a1c3496183f05af84bac368dad83768c41c61f33c1f3b40f6a",
+   "source_id": "b3dd5446-61b1-43ce-9fc3-ed6ac1be1edb"
+  },
+  "Zscaler_release_20261114-20261120.md": {
+   "added_at": "2026-11-20T02:49:00Z",
+   "rel": "2026-11-20/Zscaler_release_20261114-20261120.md",
+   "sha256": "1141eb836280789821fa0afc09826670cadbfe94891060c1f498abb0add380ae",
+   "source_id": "2b5eec85-85ae-43ef-b6f4-326ee266422a"
+  },
+  "Zscaler_release_20261121-20261127.md": {
+   "added_at": "2026-11-27T03:55:07Z",
+   "rel": "2026-11-27/Zscaler_release_20261121-20261127.md",
+   "sha256": "cb50d21dca3d8c41e4b2d9efab112fea941fb1dc0a1300a778fb62d79f459d62",
+   "source_id": "25d62219-0d7c-4dd6-a1f4-55c4b992a1d5"
+  },
+  "Zscaler_release_20261128-20261204.md": {
+   "added_at": "2026-12-04T00:53:16Z",
+   "rel": "2026-12-04/Zscaler_release_20261128-20261204.md",
+   "sha256": "a31f581101b1e6d81e51fdd3930b27fa0f883b3e8596b3f30043071e091fa307",
+   "source_id": "f80a4b93-8c0c-4e5f-8b72-a0315005f8d9"
+  },
+  "Zscaler_release_20261205-20261211.md": {
+   "added_at": "2026-12-11T02:50:47Z",
+   "rel": "2026-12-11/Zscaler_release_20261205-20261211.md",
+   "sha256": "eb0166a14a798551cc91cd3da8aebb69bc1a7a3ce01ce4bff77efeb3347bae3f",
+   "source_id": "71d25721-9a5b-4449-9bb9-beab96b5a616"
+  },
+  "Zscaler_release_20261212-20261218.md": {
+   "added_at": "2026-12-18T01:56:50Z",
+   "rel": "2026-12-18/Zscaler_release_20261212-20261218.md",
+   "sha256": "8cfdfbefd2d2c43c1c910f9486ef529abfbe4376ffc05af7cbd592971edfa784",
+   "source_id": "eea9b9d5-643a-4a18-941b-3382abff0586"
+  },
+  "Zscaler_release_20261219-20261225.md": {
+   "added_at": "2026-12-25T02:54:19Z",
+   "rel": "2026-12-25/Zscaler_release_20261219-20261225.md",
+   "sha256": "128784c92266a107c343b0f54b31c7d7562890057fbe0da61ed85ab101684eaf",
+   "source_id": "2ed829ea-1ed1-41c6-ab24-94073340eaa3"
   }
  },
- "synced_at": "2026-10-09T11:29:42Z"
+ "synced_at": "2026-12-25T02:54:19Z"
 }

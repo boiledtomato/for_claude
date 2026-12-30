@@ -412,7 +412,7 @@ Same shape as `notebooklm-weekly.yml`, with the doc-set-specific values.
 
 ### `scripts/weekly_release_digest.py` / `.github/workflows/weekly-release-digest.yml`
 
-Every Friday morning (`cron: "0 22 * * 4"` = Thursday 22:00 UTC = Friday 07:00 JST;
+Every Friday morning (`cron: "0 23 * * 4"` = Thursday 23:00 UTC = Friday 08:00 JST;
 the cron day is Thursday because of the UTC offset) collects the release notes of
 **every** Zscaler service deployed in the week Saturday–Friday (JST) and mails a
 digest to `ciderred1239@gmail.com` (override with the `NOTIFY_EMAIL_TO` secret).
@@ -444,7 +444,7 @@ digest to `ciderred1239@gmail.com` (override with the `NOTIFY_EMAIL_TO` secret).
   The `.md` files are always the untranslated original.
 - **Late-posted entries:** `data/release_digest_seen.json` records every entry id seen.
   An unseen entry whose deployment dates are all before the window is included as
-  「遅れて掲載」 — that Friday's own deployments are usually not posted yet at 07:00 JST,
+  「遅れて掲載」 — that Friday's own deployments are usually not posted yet at 08:00 JST,
   so they normally arrive in the following week's mail this way. A missing state
   file disables this for one run. The state is saved only after the mail is sent.
 - **A mail is sent every week, even with zero updates**, and lists any page that
@@ -517,8 +517,8 @@ versus `zscaler.net`* does not otherwise exist.
 
 ### `scripts/build_mslearn_docs.py` / `.github/workflows/mslearn-monthly.yml`
 
-Builds NotebookLM-ready Markdown from a Microsoft Learn **docset** (default `entra`,
-Japanese `ja-jp`, ~4,800 pages) and refreshes it **monthly** (`cron: "30 4 1 * *"`,
+Builds NotebookLM-ready Markdown from Microsoft Learn — `DEFAULT_DOCSETS: "entra
+security_network"`, Japanese `ja-jp`; Entra alone is ~4,800 pages — and refreshes it **monthly** (`cron: "30 4 1 * *"`,
 1st of the month 13:30 JST). Same marker/part-file design as `build_help_docs.py`.
 
 - **Page list:** `/_sitemaps/sitemapindex.xml` → every `<docset>_<locale>_N.xml`.
@@ -537,6 +537,17 @@ Japanese `ja-jp`, ~4,800 pages) and refreshes it **monthly** (`cron: "30 4 1 * *
   取得失敗); pages are removed only when they leave the sitemap; if the sitemap has
   < 50 % of the recorded pages the run aborts without touching anything; > 20 % fetch
   failures fail the step.
+- **Collections (`"sources"`):** a `DOCSETS` entry with `sources` is not a sitemap
+  name but a hand-picked bundle from several sitemaps — `(sitemap, [path prefixes])`,
+  empty prefixes = the whole sitemap. Its category prefixes are **full paths**
+  (`windows/win32/fwp`), not docset-relative. `security_network` (notebook
+  `MSLearn_security_network`, ~3,000 pages) bundles every Defender docset with the WFP
+  guide + API reference, Windows Firewall and the Windows Server networking / AD
+  troubleshooting pages — one notebook because NotebookLM cannot search across
+  notebooks and questions like "Defender vs. Zscaler Client Connector on WFP" span both.
+  Every source sitemap must yield ≥ 1 page or the run aborts, so a vanished sitemap
+  cannot be read as "every page removed". Whole `windows` / `azure` docsets (130k /
+  84k pages) never fit one notebook (~5,000 pages ≈ 85 sources ≈ the 100-source cap).
 - **Categories:** `DOCSETS[<docset>]["categories"]` — `(stem, 表示名, [path prefixes])`,
   first match wins (so `identity/` catch-all sits after the specific `identity/*`
   entries). A docset not in `DOCSETS` is bucketed by its first path segment, so adding
@@ -799,6 +810,7 @@ Work profile apps appear in the drawer grid with badged icons.
 - **Categories cannot share a name**, and one of them can collect what the others do not. `CategoryRules.nameTaken` compares names trimmed and case-folded — `Work` and `work ` as separate rows are indistinguishable on the rail — and is enforced in the add/rename dialog (inline error, Save dimmed), in `CategoryRepository.create`/`rename` as the last line of defence, and in the catalog bulk-add; a rename never collides with itself. The **Collect uncategorized apps** toggle in the Overview settings card adds a `Miscellaneous / Unknown` category whose membership is **derived, never stored**: `CategoryRules.catchAllPackages` computes "installed minus everything the other categories claim" on every emission, so putting an app elsewhere drops it from the list and taking it out puts it back, with no second write to keep in step — stored membership would need that write and would show the app in two places when it was missed. Because of that the catch-all hides `Select apps` and `Remove apps` and is marked `Automatic`; renaming, recolouring and deleting it still work (deleting flips the toggle off). Enabling it promotes an existing same-named category rather than adding a second one. `CategoryRulesTest` pins both rules, since neither failure raises an error — they just look like a duplicate row or an app in two places. **Web Insights reads the catch-all through `InsightCategories`, not through `packages`** — the flip side of derived membership is that a traffic-to-category map built from `AppCategory.packages` matches nothing for that category, which is how the log came to record those apps under a separate `Uncategorized` name while the toggle was on. The rules are pure: the catch-all is excluded from the explicit owner map (stale stored `packages` included), unclaimed rows take the catch-all itself as their bucket — its rail name and colour, a rename carried through — and `Uncategorized` is used only when the toggle is off; the fallback bucket always sorts last, or it buries the deliberate categories under the pile. `InsightCategoriesTest` pins it, since nothing throws: the only symptom is the name on a log row
 - **The home-app row must not request a role it already holds.** `createRequestRoleIntent(ROLE_HOME)` for a role the app already has resolves, starts and finishes with no dialog, so on device the `Open home app settings` row did nothing at all. `DefaultLauncher.requestIntent` now returns `Settings.ACTION_HOME_SETTINGS` when `isDefault` is true, and `ConsoleViewModel.openHomeSettings` falls back to that screen and reports into the settings card rather than swallowing the failure — that row is the way back out when a broken build is the default home, so it failing silently is the worst case
 - The category colour swatches are **one `CategoryColorPicker`** (`ConsoleDialogs.kt`) used by both the add dialog and rename/recolor. They used to be two implementations and the rename one was a plain `Row`: 15 swatches at 28dp do not fit on one line, so everything past the dialog's width was simply clipped and the colours looked fewer when changing than when adding. The `FlowRow` wrap is what makes all 15 reachable, not a cosmetic choice
+- **The Party pane is a handheld-RPG-style game layered on normal use**: each rail category has one companion that gains EXP whenever one of that category's apps is launched *from the launcher* (`ConsoleViewModel.launch`, `AppDrawerViewModel.launch`, `GameViewModel.launch` — recorded only when `LauncherAppsDataSource.launch` returns true). Lv. n needs n³ EXP, evolution at 16/36, HP drains to "fainted" after 7 idle days and one launch revives it, the first 6 met companions form the party, the rest sit in the BOX, the status screen lists up to 4 of the category's apps as "moves" that launch them, and the trainer card's HP is the real battery level. **No real-game assets, names or type names** — they are someone else's IP; names come from a syllable table and sprites are generated from the category id (`domain/model/game/MonsterSpecies.kt`, `MonsterSprite.kt`), so neither is stored and a rename keeps the same companion. State lives in its **own DataStore** (`data/game/GameRepository.kt`, `game`) because it is written on every launch; membership is derived from the stored categories via `GameRules.categoriesOf` (catch-all included) rather than the installed-apps Flow, which reads empty while nothing subscribes. All rules are pure and pinned by `GameRulesTest` / `MonsterSpeciesTest`
 - See `android-app/README.md` for the placement model, the Japanese app-name sorting
   limitation, and the launcher-specific manifest flags
 

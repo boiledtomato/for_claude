@@ -5,6 +5,136 @@ Pages in this file: 69
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/harmony-tutorial"} -->
+## Microsoft Entra ID で Harmony for Single sign-on を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/harmony-tutorial
+- Service: entra-id / saas-apps
+- Article date: 2025-03-25
+- Summary: Microsoft Entra ID と Harmony との間でシングル サインオンを構成する方法について説明します。
+
+この記事では、Harmony と Microsoft Entra ID を統合する方法について説明します。 Harmony を Microsoft Entra ID と統合すると、次のことが可能になります。
+
+- Harmony にアクセスできるユーザーを Microsoft Entra ID で管理する。
+- ユーザーが自分の Microsoft Entra アカウントで Harmony に自動的にサインインできるように設定する。
+- 1 つの中央の場所でアカウントを管理します。
+
+### [前提条件]
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
+- 次のいずれかのロール:
+    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
+    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
+    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
+
+- Harmony でのシングル サインオン (SSO) が有効なサブスクリプション。
+
+注
+
+このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
+
+- Harmony では、**IDP** Initiated SSO がサポートされます。
+
+### ギャラリーからの Harmony の追加
+
+Microsoft Entra ID への Harmony の統合を構成するには、ギャラリーからマネージド SaaS アプリの一覧に Harmony を追加する必要があります。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
+3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**Harmony**」と入力します。
+4. 結果のパネルから **[Harmony]** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細を確認します](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)。
+
+### Harmony 用の Microsoft Entra SSO を構成およびテストする
+
+**B.Simon** というテスト ユーザーを使用して、Harmony に対する Microsoft Entra SSO を構成およびテストします。 SSO が機能するには、Microsoft Entra ユーザーと Harmony の関連ユーザー間にリンク関係を確立する必要があります。
+
+Harmony に対して Microsoft Entra SSO を構成およびテストするには、次の手順を実行します。
+
+1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **Harmony の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
+    1. **Harmony のテスト ユーザーの作成** - Harmony で、Microsoft Entra 内のユーザー B.Simon に対応するユーザーを作成し、Microsoft Entra の B.Simon にリンクさせます。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra SSO を有効にするには、次の手順に従います。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;**Enterprise apps**&gt;**Harmony**&gt;**シングルサインオン**にアクセスします。
+3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
+
+    [Image: 基本的なSAML構成の編集]
+5. **基本的な SAML 構成** セクションでは、アプリケーションは事前に構成されており、必要な URL は既に Azure に事前に設定されています。 ユーザーは、[保存] ボタンを選択して構成を **保存** する必要があります。
+6. Harmony アプリケーションは、特定の形式の SAML アサーションを使用するため、カスタム属性のマッピングを SAML トークンの属性の構成に追加する必要があります。 次のスクリーンショットは、既定の属性の一覧を示しています。
+
+    [Image: 画像]
+7. その他に、Harmony アプリケーションでは、いくつかの属性が SAML 応答で返されることが想定されています。それらの属性を次に示します。 これらの属性も事前に設定されていますが、要件に従って確認できます。
+
+    | 名前 | ソース属性 |
+    | --- | --- |
+    | Email | user.userprincipalname |
+8. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、 **証明書 (Base64)** を探し、[ **ダウンロード** ] を選択して証明書をダウンロードし、コンピューターに保存します。
+
+    [Image: 証明書のダウンロード リンク]
+9. **[Harmony のセットアップ]** セクションで、要件に基づいて適切な URL をコピーします。
+
+    [Image: 構成 URL をコピーする]
+
+#### Microsoft Entra テスト ユーザーを作成する
+
+このセクションでは、B.Simon というテスト ユーザーを作成します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)以上でサインインしてください。
+2. **Entra ID**&gt;**Users** に移動します。
+3. 画面の上部で **[新しいユーザー]**&gt;**[新しいユーザーの作成]** を選択します。
+4. **[ユーザー]**プロパティで、以下の手順を実行します。
+    1. [ **表示名** ] フィールドに「 `B.Simon`」と入力します。
+    2. **[ユーザー プリンシパル名]** フィールドに「username@companydomain.extension」と入力します。 たとえば、`B.Simon@contoso.com` のようにします。
+    3. **[パスワードを表示]** チェック ボックスをオンにし、 **[パスワード]** ボックスに表示された値を書き留めます。
+    4. **[Review + create](レビュー + 作成)** を選択します。
+5. **を選択して**を作成します。
+
+#### Microsoft Entra テスト ユーザーを割り当てる
+
+このセクションでは、B.Simon に Harmony へのアクセスを許可することで、このユーザーがシングル サインオンを使用できるようにします。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;**エンタープライズ アプリケーション**&gt;**Harmony** を参照してください。
+3. アプリの概要ページで、 **[管理]** セクションを見つけて、 **[ユーザーとグループ]** を選択します。
+4. **[ユーザーの追加]** を選択し、 **[割り当ての追加]** ダイアログで **[ユーザーとグループ]** を選択します。
+5. [ **ユーザーとグループ** ] ダイアログで、[ユーザー] の一覧から **B.Simon** を選択し、画面の下部にある **[選択** ] ボタンを選択します。
+6. SAML アサーションにロール値が必要な場合は、[ **ロールの選択** ] ダイアログで、一覧からユーザーに適したロールを選択し、画面の下部にある **[選択** ] ボタンを選択します。
+7. **[割り当ての追加]** ダイアログで、 **[割り当て]** ボタンを選択します。
+
+### Harmony の SSO の構成
+
+**Harmony** 側でシングル サインオンを構成するには、ダウンロードした**証明書 (Base64)** とアプリケーション構成からコピーした適切な URL を [Harmony サポート チーム](https://us.moodmedia.com/contact-us/)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
+
+#### Harmony のテスト ユーザーの作成
+
+このセクションでは、Harmony で Britta Simon というユーザーを作成します。 [Harmony サポート チーム](https://us.moodmedia.com/contact-us/)と連携して、Harmony プラットフォームにユーザーを追加してください。 シングル サインオンを使用する前に、ユーザーを作成してアクティブ化する必要があります。
+
+### SSO のテスト
+
+このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
+
+- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した Harmony に自動的にサインインします。
+- Microsoft マイ アプリを使用できます。 マイ アプリで [Harmony] タイルを選択すると、SSO を設定した Harmony に自動的にサインインします。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity/saas-apps/harness-provisioning-tutorial"} -->
 ## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用に Harness を構成する - Microsoft Entra ID
 
@@ -9393,125 +9523,4 @@ iCIMS では、Corporate SSO 経由で iCIMS ATS にアクセスする前に、M
 
 - iCIMS サポートが SSO 統合を設定すると、テスト URL が提供されます。
 - URL は、 [https://iam-federated-testing-bff.production.env.icims.tools/login/hs-#####-azure](https://iam-federated-testing-bff.production.env.icims.tools/login/hs-#####-azure)形式です。 URL の数字は、一意の ICIMS ATS 顧客 ID です。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/idc-tutorial"} -->
-## Microsoft Entra ID でシングル サインオン用に IDC を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/idc-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
-- Summary: Microsoft Entra ID と IDC の間でシングル サインオンを構成する方法について説明します。
-
-この記事では、IDC と Microsoft Entra ID を統合する方法について説明します。 IDC と Microsoft Entra ID を統合すると、次のことができます。
-
-- Microsoft Entra ID で IDC へのアクセス権を制御します。
-- ユーザーが自分の Microsoft Entra アカウントを使用して IDC に自動的にサインインできるように設定できます。
-- 1 つの中央の場所でアカウントを管理します。
-
-### 前提 条件
-
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
-
-- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)できます。
-- 次のいずれかのロール:
-    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-
-- IDC でのシングル サインオン (SSO) が有効なサブスクリプション。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
-
-- IDCでは、**SP開始SSO**と**IDP開始SSO**がサポートされます。
-
-手記
-
-このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
-
-### ギャラリーからの IDC の追加
-
-Microsoft Entra ID への IDC の統合を構成するには、ギャラリーからマネージド SaaS アプリの一覧に IDC を追加する必要があります。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **Entra ID**&gt;の**エンタープライズ アプリ**&gt;と**新規アプリケーション**に移動します。
-3. **[ギャラリーからの追加**] セクションで、検索ボックスに**「IDC**」と入力します。
-4. 結果パネルから **IDC** を選択し、アプリを追加します。 アプリがテナントに追加されるまで数秒待ちます。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細を確認します](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)。
-
-### IDC の Microsoft Entra SSO の構成とテスト
-
-**B.Simon** というテスト ユーザーを使用して、IDC に対する Microsoft Entra SSO を構成してテストします。 SSO を機能させるには、Microsoft Entra ユーザーと IDC の関連ユーザーとの間にリンク関係を確立する必要があります。
-
-IDC に対する Microsoft Entra SSO を構成してテストするには、次の手順に従います。
-
-1. **Microsoft Entra SSO を構成**する - ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
-    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **IDC SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
-    1. **IDCテストユーザーの作成** - B.Simonに対応するユーザーをIDC内で作成し、そのユーザーをMicrosoft Entraの表現にリンクさせます。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **Entra ID**&gt;**Enterprise apps**&gt;**IDC**&gt;**シングルサインオン**を参照してください。
-3. [ **シングル サインオン方法の選択** ] ページで、[SAML] を選択 **します**。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: 基本的な SAML 構成の編集]
-5. [ **基本的な SAML 構成]** セクションで、 **IDP** 開始モードでアプリケーションを構成する場合は、次のフィールドの値を入力します。
-
-    a。 [ **識別子** ] テキスト ボックスに、URL を入力します。 `https://www.idc.com/sp`
-
-    b。 [ **応答 URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://cas.idc.com:443/login?client_name=<ClientName>`
-
-    c. [ **リレー状態** ] テキスト ボックスに、URL を入力します。 `https://www.idc.com/j_spring_cas_security_check`
-6. **SP** 開始モードでアプリケーションを構成する場合は、[**追加の URL の設定] を**選択し、次の手順を実行します。
-
-    [ **サインオン URL** ] テキスト ボックスに、URL を入力します。 `https://www.idc.com/saml-welcome/<SamlWelcomeCode>`
-
-    手記
-
-    応答 URL は、実際の値ではありません。 実際の応答 URL で値を更新します。 この値を取得するには、 [IDC クライアント サポート チーム](mailto:idc_support@idc.com) に問い合わせてください。 「 **基本的な SAML 構成** 」セクションに示されているパターンを参照することもできます。
-7. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、 **フェデレーション メタデータ XML** を探し、[ **ダウンロード** ] を選択して証明書をダウンロードし、コンピューターに保存します。
-
-    [Image: 証明書のダウンロード リンク]
-8. [ **IDC のセットアップ** ] セクションで、要件に基づいて適切な URL をコピーします。
-
-    [Image: 構成 URL のコピー]
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-### IDC SSO の構成
-
-**IDC** 側でシングル サインオンを構成するには、ダウンロードした**フェデレーション メタデータ XML** とコピーした適切な URL を [IDC サポート チーム](mailto:idc_support@idc.com)に送信します。 IDC は、SAML SSO 接続が両方の側で正しく設定されるように、この設定を構成します。
-
-#### IDC テスト ユーザーの作成
-
-ユーザーを IDC で事前に作成する必要はありません。 ユーザーが初めてシングル サインオンを使用すると、自動的に作成されます。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して、Microsoft Entra のシングル サインオン構成をテストします。
-
-##### SP 開始:
-
-- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる IDC サインオン URL にリダイレクトされます。
-- IDC サインオン URL に直接移動し、そこからログイン フローを開始します。
-
-##### IDP Initiated:
-
-- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した IDC に自動的にサインインします
-
-Microsoft マイ アプリを使用して、任意のモードでアプリケーションをテストすることもできます。 マイ アプリで [IDC] タイルを選択すると、SP モードで構成されている場合は、ログイン フローを開始するためのアプリケーション サインオン ページにリダイレクトされます。IDP モードで構成されている場合は、SSO を設定した IDC に自動的にサインインされます。 マイ アプリの詳細については、「マイ アプリ 概要」を参照してください。
 <!-- /MSL-PAGE -->

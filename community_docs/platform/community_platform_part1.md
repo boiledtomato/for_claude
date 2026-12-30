@@ -1,8 +1,8 @@
 # Zscaler Zenith Community — Platform / 認証 / 管理 / ログ (part 1)
 
 Source: https://community.zscaler.com
-Generated: 2026-10-05 10:48 UTC
-Posts in this file: 406
+Generated: 2026-12-21 11:05 UTC
+Posts in this file: 394
 
 > これはユーザー投稿のコミュニティフォーラムの内容であり、Zscaler の公式ドキュメントではない。
 
@@ -5603,6 +5603,103 @@ Article Details
 
 ---
 
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Articles/aSmPJ00000GfZbh0AF/ai-data-security-agentic-governance-strategy-ep-16","lastmod":"2026-12-09T16:42:13.000Z","id":"aSmPJ00000GfZbh0AF"} -->
+## AI Data Security & Agentic Governance Strategy | Ep. 16
+
+- Source: https://community.zscaler.com/s/Articles/aSmPJ00000GfZbh0AF/ai-data-security-agentic-governance-strategy-ep-16
+- Type: Article
+- Last activity: 2026-12-09T16:42:13.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Article Details
+
+Zscaler Pulse Podcast
+
+Ben_Garrison
+
+(Employee) posted an Article
+
+December 9, 2026 at 4:42 PM
+
+AI Data Security & Agentic Governance Strategy | Ep. 16
+
+Discover how to manage overprivileged AI agents, establish runtime boundary controls, and leverage DSPM to govern AI usage and protect enterprise data
+
+Anand Singh - Global CISO -
+
+https://www.linkedin.com/in/anandsinghciso/
+
+Book:
+
+Data Security in the Age of AI: A Guide to Protecting Data and Reducing Risk in an AI-Driven World
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Article Details
+<!-- /ZS-POST -->
+
+---
+
 <!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ00000000b70AA/zscaler-certification-at-pub-sec-in-march","lastmod":"2025-03-04T16:04:40.000Z","id":"aSnPJ00000000b70AA"} -->
 ## Zscaler Certification at Pub Sec in March!
 
@@ -7462,6 +7559,1176 @@ Check out our FAQ for more information:
 Customer FAQ
 
 Partner FAQ
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000hJV0AY/beyond-the-badge-what-zscaler-certification-validates","lastmod":"2026-10-07T19:42:29.000Z","id":"aSnPJ0000000hJV0AY"} -->
+## Beyond the Badge: What Zscaler Certification Validates
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000hJV0AY/beyond-the-badge-what-zscaler-certification-validates
+- Type: Blog
+- Last activity: 2026-10-07T19:42:29.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Certification
+
+Alejandro Knudsen
+
+(Employee) posted a Blog
+
+5m ago
+
+Beyond the Badge: What Zscaler Certification Validates
+
+Verified Zero Trust expertise for IT professionals and modern organizations.
+
+As enterprises shift from perimeter security to cloud-native Zero Trust architectures, demand for verified Zscaler expertise has never been higher.
+
+Earning a
+
+Zscaler certification (ZDTA, ZDTE, or ZDXA)
+
+is more than passing an exam—it provides structured proof of practical capability:
+
+Verified Technical Mastery: Validates hands-on knowledge in configuring, managing, and troubleshooting Zscaler platforms.
+
+Structured Skill Progression: Clear pathways starting from foundational learning (EDU-200/202/310) to instructor-led prep (CertJamZ) and Pearson VUE certification.
+
+Industry Recognition: Shareable Credly badges and official alignment with the ISC2 partnership for CISSP experience pathways.
+
+Real-World Champion Stories: Read our
+
+Certified Champions Community Spotlight series on Zenith Community
+
+to hear firsthand how certified professionals prepared, passed, and transformed their daily work.
+
+Explore Certification Paths
+
+Register for an upcoming CertJamZ session:
+
+Customer:
+
+https://customer.zscaler.com/certjamz-course
+
+Partner:
+
+https://partneracademy.zscaler.com/certjamz-course
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000hOL0AY/pearson-vue-promotion-how-to-get-a-free-retake-on-your-next-zscaler-exam","lastmod":"2026-10-09T15:55:58.000Z","id":"aSnPJ0000000hOL0AY"} -->
+## Pearson VUE Promotion: How to Get a Free Retake on Your Next Zscaler Exam
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000hOL0AY/pearson-vue-promotion-how-to-get-a-free-retake-on-your-next-zscaler-exam
+- Type: Blog
+- Last activity: 2026-10-09T15:55:58.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Certification
+
+Alejandro Knudsen
+
+(Employee) posted a Blog
+
+Edited 14h ago
+
+Pearson VUE Promotion: How to Get a Free Retake on Your Next Zscaler Exam
+
+A step-by-step breakdown of Pearson VUE’s global campaign dates and rules
+
+Hi Zenith Community! 👋
+
+If you are planning to sit for a Zscaler certification exam soon, we wanted to flag a highly valuable promotion being run directly by our testing partner, Pearson VUE. They are hosting a global "Free Retake" campaign, and Zscaler exams are fully eligible.
+
+Because the rules and dates are very specific, we have mapped out exactly how you can participate:
+
+🛠️ Step 1: Enroll to Get Your Promo Code (Required First Step)
+
+You must sign up on Pearson VUE's landing page before booking your test. Once enrolled, you will receive a specific promo code.
+
+Click here to enroll in the Pearson VUE Promotion
+
+📅 Step 2: Book & Take Your First Attempt
+
+Timeframe: Between September 29, 2026, and November 17, 2026.
+
+Action: Schedule, purchase, and complete your exam using the promo code you received from Pearson VUE.
+
+🔄 Step 3: Your Free Retake (If Needed)
+
+Timeframe: Between January 4, 2027, and April 7, 2027.
+
+Action: If you did not pass your first attempt, you can log back into Pearson VUE during this designated window to schedule and take your retake completely free. No promo code is required when scheduling your retake during these dates.
+
+⚠️ Crucial Fine Print to Keep in Mind:
+
+Retake Window Constraint: The free second attempt is only available between January 4 and April 7, 2027.
+
+Standard Retakes: You are always welcome to retake your exam sooner than January 4, 2027, under standard Zscaler retake policies; however, this will be at your own expense.
+
+Take advantage of this promotion to tackle your certification goals with an extra layer of reassurance!
+
+Best of luck with your preparation.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000hwD0AQ/planning-your-next-certification-use-this-pearson-vue-free-retake-promotion","lastmod":"2026-10-22T19:15:33.000Z","id":"aSnPJ0000000hwD0AQ"} -->
+## Planning Your Next Certification? Use This Pearson VUE Free Retake Promotion!
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000hwD0AQ/planning-your-next-certification-use-this-pearson-vue-free-retake-promotion
+- Type: Blog
+- Last activity: 2026-10-22T19:15:33.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Certification
+
+Alejandro Knudsen
+
+(Employee) posted a Blog
+
+Edited 12h ago
+
+Planning Your Next Certification? Use This Pearson VUE Free Retake Promotion!
+
+Make sure you don't miss the strict enrollment and testing windows.
+
+Hey Champions! 🌟
+
+If you are planning to take a Zscaler certification exam soon, please be aware of a global promotion currently being offered directly by our exam delivery provider, Pearson VUE.
+
+Candidates who register for this promotion can receive a second exam attempt at no additional cost if they do not pass on their first try.
+
+This promotion requires you to enroll before you schedule your exam. Please review the official timeline and requirements carefully:
+
+⏱️ The Timeline Checklist:
+
+Step 1: Sign up immediately
+
+Head over to the
+
+Pearson VUE Global Retake Page
+
+to register. You must complete this registration step to receive the qualifying promo code.
+
+Step 2: Sit for your first exam
+
+You must purchase and complete your initial exam attempt between September 29, 2026, and November 17, 2026, applying your Pearson VUE code at checkout.
+
+Step 3: Keep the free retake window in mind
+
+If you need to use the free retake option, your second exam must be scheduled and taken between January 4, 2027, and April 7, 2027. No promo code is required for the second attempt if scheduled in this window.
+
+🛑 Important Reminder:
+
+If you decide to retake your exam at any other time outside of the January 4 – April 7, 2027 window, you will have to pay standard exam fees.
+
+Align your study schedule with these dates to make the most of this Pearson VUE promotion!
+
+Let us know in the comments which certification you're targeting next! ⬇️
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000iKP0AY/get-zscaler-certified-certjamz-exam-onsite-india-sessions","lastmod":"2026-11-02T18:30:42.000Z","id":"aSnPJ0000000iKP0AY"} -->
+## Get Zscaler Certified: CertJamZ + Exam On-Site India Sessions
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000iKP0AY/get-zscaler-certified-certjamz-exam-onsite-india-sessions
+- Type: Blog
+- Last activity: 2026-11-02T18:30:42.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Certification
+
+Alejandro Knudsen
+
+(Employee) posted a Blog
+
+1h ago
+
+Get Zscaler Certified: CertJamZ + Exam On-Site India Sessions
+
+Join us for our CertJamZ + Exam On-Site India Sessions—a comprehensive, dual-format event designed to accelerate your Zscaler certification journey.
+
+This program features an in-person morning prep session led by a Zscaler Cyber Academy instructor, covering key concepts, exam guidance, and practice questions. In the afternoon, you will sit for your official Zscaler certification exam (ZDTA or ZDTE) in a proctored, on-site setting. Attendees will be responsible for paying a discounted exam fee on-site
+
+Sessions & Locations
+
+There are 4 sessions planned, with 2 locations currently confirmed:
+
+Session 1: Nov. 2 in Delhi
+
+Session 2: Nov. 16 in Bengaluru
+
+More sessions will be available soon!
+
+Seats are limited for the on-site training and testing session—
+
+reserve your spot today
+
+Payment Details
+
+Preregistration is strictly required: You must complete your registration in advance to secure a seat for both the virtual prep and the on-site testing session.
+
+Payment Timing & Discount Codes: Payment is completed on-site directly with guidance by the instructor through the PVUE platform. Exclusive discount codes will be provided on-site prior to sitting for your exam.
+
+Payment Methods: Any Visa or MasterCard works for the payment.
+
+International Transactions: Please ensure international transactions are enabled on your card with a limit of at least INR 5,000.
+
+Discount Codes: Discount codes will be provided on-site, and payment will be completed directly with the instructor.
+
+Seats are limited for the on-site training and testing sessions. Reserve your spot today:
+
+https://info.zscaler.com/zscaler-cyber-academy
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000iNd0AI/what-made-certification-worth-pursuing-for-you","lastmod":"2026-10-29T17:07:13.000Z","id":"aSnPJ0000000iNd0AI"} -->
+## What made certification worth pursuing for you?
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000iNd0AI/what-made-certification-worth-pursuing-for-you
+- Type: Blog
+- Last activity: 2026-10-29T17:07:13.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Certification
+
+Alejandro Knudsen
+
+(Employee) posted a Blog
+
+10h ago
+
+What made certification worth pursuing for you?
+
+Discover Certified Champion stories and share your certification journey.
+
+Have you read the recent
+
+Certified Champions Community Spotlight series
+
+? In every spotlight, we share the real-world certification journeys of our community members—highlighting what motivated them to get certified, how they prepared, and how validating their expertise impacted their careers.
+
+Certification journeys start for many reasons: validating hands-on skills, unlocking career advancement, preparing for new architectural projects, or building team credibility.
+
+💬 For Certified Members: What was the turning point that motivated you to earn your ZDTA, ZDTE, or ZDXA credential? What advice would you give to someone studying right now?
+
+❓ For Certification Candidates: What is the primary goal driving your preparation today?
+
+Read our latest Champion Spotlights on Zenith Community, join the conversation below, and connect with fellow Zero Trust experts!
+
+From "Aha!" Moments to Real Impact: Meet Certified Champion Laura Thaqi
+
+Chaotic, Caffeinated, and Community Powered: David Gillot Spotlight
+
+Certification Community Spotlight: John Buxbaum’s Zero Trust Journey
+
+Explore Zscaler Certifications & Resources
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Blog Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Blogs/aSnPJ0000000j1x0AA/how-zscaler-perimeter-policies-cut-policy-bloat","lastmod":"2026-11-10T18:22:40.000Z","id":"aSnPJ0000000j1x0AA"} -->
+## How Zscaler Perimeter Policies Cut Policy Bloat
+
+- Source: https://community.zscaler.com/s/Blogs/aSnPJ0000000j1x0AA/how-zscaler-perimeter-policies-cut-policy-bloat
+- Type: Blog
+- Last activity: 2026-11-10T18:22:40.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Blog Details
+
+Zscaler Microsegmentation (ZMS)
+
+ssingla
+
+(Employee) posted a Blog
+
+Edited 14h ago
+
+How Zscaler Perimeter Policies Cut Policy Bloat
+
+Taming Microsegmentation Complexity:
+
+How Zscaler Perimeter Policies Cut Policy Bloat
+
+Decouple boundary protection from business access intent to build resilient, ring-fenced workload perimeters without operational paralysis.
+
+1. The Microsegmentation Paradox: Strategic Mandate Meets Operational Gridlock
+
+Microsegmentation is widely recognized as the definitive architectural strategy for neutralizing lateral threat movement and achieving Zero Trust across enterprise cloud and data center estates. By confining workloads to strictly isolated communication boundaries, security teams can prevent an initial compromise on a public-facing frontend server from escalating into an enterprise-wide catastrophic breach.
+
+Yet for network engineers and security architects tasked with deploying it, traditional microsegmentation frequently stalls. The fundamental bottleneck is operational friction. In legacy access control architectures, administrators must write and maintain dozens of discrete rules for every single workload: explicit allows for inter-tier application traffic, intra-tier clustering rules, administrative jump box exceptions, infrastructure service dependencies, and sprawling catch-all deny rules to block lateral traversal.
+
+As enterprise workloads multiply across hybrid and multi-cloud environments, central rule bases explode into an unmanageable web of conflicting priorities. Security teams become paralyzed by the very real fear that enforcing a perimeter block will inadvertently sever an undocumented production dependency. To break this operational gridlock, Zscaler Microsegmentation introduces Perimeter Policies —a streamlined policy abstraction that binds boundary containment directly to Resource Group, cutting explicit rule requirements significantly while guaranteeing safe, validated enforcement.
+
+Figure 1
+
+: Anatomy of a typical 3-tier web workload showing communication vectors across user, admin, infrastructure, and application tiers.
+
+2. Anatomy of the Challenge: 14 Rules for a Single 3-Tier Application
+
+To appreciate the operational complexity Perimeter Policies eliminate, consider securing a standard enterprise 3-tier web application deployed across a public cloud (AWS, Azure, GCP) or private virtualized datacenter. The application is internal (intranet-only) and comprises three distinct Resource Groups: Web RG (frontend Linux VMs), Middleware RG (business logic Linux VMs), and DB RG (clustered MySQL database servers).
+
+Let us catalog the legitimate operational access requirements for this application stack:
+
+Frontend User Access: Corporate users originating from unmanaged intranet networks must access the Web tier on TCP 8090.
+
+Inter-Tier Application Traffic: The Web tier must communicate with the Middleware tier on TCP 8091. The Middleware tier must query the MySQL Database tier on TCP 3306. Crucially, the Web tier must have zero direct access to the Database tier.
+
+Database Replication: MySQL database servers replicate state to ensure high availability, requiring unrestricted intra-tier database communication across TCP 3306.
+
+Infrastructure Core Services: All workloads (Web, Middleware, and DB) require outbound access to core infrastructure services: Active Directory, Kerberos authentication (TCP 88), DNS (UDP/TCP 53), LDAP (TCP 389/636), and NTP (UDP 123).
+
+Maintenance & Telemetry: Underlying Linux VMs and host-based Endpoint Detection and Response (EDR) agents require outbound HTTPS (TCP 443) to reach vendor update servers. Systems administrators require SSH (TCP 22) access originating strictly from a Bastion host Resource Group. Database administrators require direct access to MySQL on TCP 3306.
+
+Zero Trust Boundary Isolation: All other inbound and outbound traffic to and from the Web, Middleware, and Database Resource Groups must be explicitly blocked.
+
+When translated into traditional, Microsegmentation Resource Policy rules, satisfying these requirements demands an overwhelming 14 discrete policy rules for a single application stack:
+
+Rule Name
+
+Action
+
+Source
+
+Destination
+
+Ports / Service
+
+WEB-To-WEB
+
+ALLOW
+
+WEB
+
+TCP/UDP 1-65535
+
+MIDDLEWARE-To-MIDDLEWARE
+
+ALLOW
+
+Middleware
+
+TCP/UDP 1-65535
+
+DB-To-DB
+
+ALLOW
+
+DB
+
+TCP/UDP 1-65535
+
+USERS-To-WEB
+
+ALLOW
+
+URG-INTRANET-ACCESS
+
+WEB
+
+TCP 8090
+
+WEB-To-MIDDLEWARE
+
+ALLOW
+
+WEB
+
+Middleware
+
+TCP 8091
+
+MIDDLEWARE-To-DB
+
+ALLOW
+
+Middleware
+
+DB
+
+TCP 3306
+
+BASTION-To-APP
+
+ALLOW
+
+Bastion
+
+WEB, Middleware, DB
+
+TCP 22 (SSH)
+
+MYSQL-ADMIN-ACCESS-To-DB
+
+ALLOW
+
+URG-MYSQL-ADMIN
+
+DB
+
+TCP 3306
+
+APP-To-INFRA
+
+ALLOW
+
+WEB, Middleware, DB
+
+Infrastructure
+
+AD, Kerberos, DNS, NTP
+
+10
+
+APP-To-INTERNET
+
+ALLOW
+
+WEB, Middleware, DB
+
+URG-EXT-PUBLIC-IP
+
+TCP 443 (HTTPS)
+
+11
+
+BLOCK-OUTBOUND-To-INTERNET
+
+BLOCK
+
+WEB, Middleware, DB
+
+URG-EXT-PUBLIC-IP
+
+TCP/UDP 1-65535
+
+12
+
+BLOCK-OUTBOUND-To-RFC1918
+
+BLOCK
+
+WEB, Middleware, DB
+
+URG-INT-PRIVATE-IP
+
+TCP/UDP 1-65535
+
+13
+
+BLOCK-INBOUND-From-INTERNET
+
+BLOCK
+
+URG-EXT-PUBLIC-IP
+
+WEB, Middleware, DB
+
+TCP/UDP 1-65535
+
+14
+
+BLOCK-INBOUND-From-RFC1918
+
+BLOCK
+
+URG-INT-PRIVATE-IP
+
+WEB, Middleware, DB
+
+TCP/UDP 1-65535
+
+Writing 14 rules for a single application is tedious; managing it across hundreds of enterprise applications is untenable. Notice rules 11 through 14: these are coarse, blunt block rules targeting broad IP subnets (RFC 1918 and external ranges) designed solely to enforce a boundary. If an engineer incorrectly positions a single rule or misconfigures an exception, legitimate traffic drops, triggering urgent outage bridges. Consequently, many organizations leave boundary enforcement disabled, defeating the entire purpose of microsegmentation.
+
+3. The Architectural Solution: Introducing Zscaler Perimeter Policies
+
+To eliminate this architectural friction, Zscaler Microsegmentation introduces Perimeter Policies. A Perimeter Policy decouples affirmative business access intent from boundary containment by binding a cohesive, 3-dimensional perimeter directly to the Resource Group (RG) container object.
+
+Rather than cluttering the central Resource Policy table with dozens of repetitive intra-group allow rules and blunt RFC 1918 deny statements, every Resource Group can now govern its own boundary across three native traffic vectors:
+
+Internal Traffic Enforcement (Workload-to-Workload)
+
+: Controls whether workloads inside the same Resource Group can communicate with one another. Set to Allow by default, this natively accommodates database clustering, web node sync, and container peer traffic without requiring manual intra-tier allow rules. It can also be set to Disable to prevent lateral infection across identical tier nodes.
+
+Inbound Traffic Enforcement (Outside-to-Workload)
+
+: Defines what happens to traffic entering the Resource Group that is not explicitly permitted by a higher-priority Resource Policy. Configurable as Sim Block, Block, or Disable (default: Sim Block).
+
+Outbound Traffic Enforcement (Workload-to-Outside)
+
+: Defines what happens to traffic originating from within the Resource Group destined for external destinations that does not match an explicit allow rule. Configurable as Sim Block, Block, or Disable (default: Disable).
+
+Figure 2
+
+: With Perimeter Policies attached to each Resource Group, explicit policies define what is allowed; the perimeter stops everything else.
+
+4. The 50% Rule Reduction: From 14 Rules Down to 7
+
+When we re-architect our 3-tier application using a combination of explicit Resource Policies and native Perimeter Policies, the explicit ruleset shrinks from 14 rules down to 7—an immediate 50% reduction in policy volume and cognitive complexity.
+
+The 4 blunt, dangerous block rules (rules 11–14) and the 3 repetitive intra-group allow rules (rules 1–3) are completely removed from the central policy table. Instead, each tier Resource Group (Web, Middleware, DB) is assigned a Perimeter Policy where:
+
+Internal Traffic
+
+: Allow (enables native MySQL replication and intra-tier health checks).
+
+Inbound Traffic
+
+: Block (drops any incoming connection not explicitly matched by an allow rule).
+
+Outbound Traffic
+
+: Block (drops any outbound egress not explicitly authorized for infrastructure or updates).
+
+Figure 3
+
+: The streamlined ruleset: 7 affirmative Resource Policy rules governing business connectivity, backed by automated Perimeter Policies on each Resource Group.
+
+Rule Name
+
+Action
+
+Source
+
+Destination
+
+Ports / Service
+
+USERS-To-WEB
+
+ALLOW
+
+URG-INTRANET-ACCESS
+
+WEB
+
+TCP 8090
+
+WEB-To-MIDDLEWARE
+
+ALLOW
+
+WEB
+
+Middleware
+
+TCP 8091
+
+MIDDLEWARE-To-DB
+
+ALLOW
+
+Middleware
+
+DB
+
+TCP 3306
+
+BASTION-To-APP
+
+ALLOW
+
+Bastion
+
+WEB, Middleware, DB
+
+TCP 22 (SSH)
+
+MYSQL-ADMIN-ACCESS-To-DB
+
+ALLOW
+
+URG-MYSQL-ADMIN
+
+DB
+
+TCP 3306
+
+APP-To-INFRA
+
+ALLOW
+
+WEB, Middleware, DB
+
+Infrastructure
+
+AD, Kerberos, DNS, NTP
+
+APP-To-INTERNET
+
+ALLOW
+
+WEB, Middleware, DB
+
+URG-EXT-PUBLIC-IP
+
+TCP 443 (HTTPS)
+
+The Architectural Payoff: Security architects now write rules exclusively to define affirmative business intent . The central policy engine remains clean, auditable, and easily understood by cross-functional teams. Boundary isolation is inherently managed at the Resource Group layer, eliminating rule sprawl forever.
+
+5. Policy Hierarchy and Evaluation Order
+
+A frequent question from network engineers is:
+
+How do Perimeter Policies interact with explicit Resource Policy rules?
+
+Zscaler Microsegmentation enforces a strict, deterministic 4-stage evaluation hierarchy, evaluated top-down:
+
+Implicit / Infrastructure Policy (Highest Precedence)
+
+: These system-level policies are automatically provisioned and managed by Zscaler. They guarantee that the local Zscaler agent can always communicate with core network primitives (local DNS, DHCP, default gateways) and reach Zscaler Cloud control planes upon system boot. They cannot be accidentally overridden by user policies.
+
+Resource Policy (Explicit Rules)
+
+: These are custom, user-defined explicit allow or deny rules. If a connection matches an affirmative Resource Policy (e.g., Web-to-Middleware on TCP 8091), the packet is immediately permitted, bypassing downstream perimeter checks.
+
+Perimeter Policy
+
+: If a connection does not match an explicit Resource Policy rule, it is evaluated against the destination or source Resource Group's Perimeter Policy in the following order: Internal Traffic Enforcement first, Inbound Traffic Enforcement second, Outbound Traffic Enforcement third.
+
+Default Resource Policy Rule (Fallback)
+
+: If traffic matches neither an explicit Resource Policy nor a Perimeter Policy, it falls through to the tenant-wide Default Resource Policy Rule. Note: Zscaler is considering changing the default policy to Allow only. The architectural rationale is clear: setting tenant-wide default to Block can catastrophically sever unmodeled services, whereas Perimeter Policies localize blocking safely to specific Resource Groups.
+
+Figure 4:
+
+Zscaler Policy Hierarchy showing the deterministic evaluation path from Infrastructure Policies down to Perimeter Policies.
+
+6. Eliminating Deployment Fear: Phased Rollout with 'Sim Block'
+
+In enterprise networking, the greatest impediment to zero trust microsegmentation is the dread of the unintended outage—the fear that enforcing a strict block policy will inadvertently sever an undocumented, legacy business dependency. Zscaler Perimeter Policies directly solve this with Sim Block (Simulated Block).
+
+When Inbound or Outbound Enforcement is configured to Sim Block, Zscaler allows traffic to pass normally without interruption, while logging full telemetry indicating that the packet would have been blocked under active enforcement. This empowers teams to execute a proven, zero-risk 3-stage rollout framework:
+
+Stage 1 Discover & Group (Visibility):
+
+Deploy the lightweight Zscaler agent or cloud connectors. Group workloads into logical Resource Groups based on application roles and environment tags. Observe ambient communication patterns without enforcing any restrictions.
+
+Stage 2 Validate with Sim Block:
+
+Define explicit Resource Policies for known business paths. Attach Perimeter Policies to your Resource Groups with Inbound and Outbound set to Sim Block. Audit telemetry logs: if legitimate operational traffic triggers a simulated block, simply craft a granular allow rule to authorize it. Continue tuning until simulated violations drop to zero.
+
+Stage 3 Enforce with Confidence (Block):
+
+Transition the Perimeter Policy from Sim Block to active Block, one Resource Group at a time. Best practice is to enforce from the inside out: start with the most sensitive backend tier (DB RG), move outward to Middleware, and finalize on the frontend Web RG.
+
+7. Advanced Architecture: Multi-Layer Ring Fencing, AppZones & Overlapping Rules
+
+Multi-Environment Ring Fencing
+
+Perimeter Policies provide effortless environment isolation. By placing all production assets into a PROD Resource Group, staging assets into UAT RG, and development assets into DEV RG, security teams can enforce perimeter blocks at the environment boundary. Cross-environment lateral traversal between DEV, UAT, and PROD is stopped dead at the perimeter, even if internal workloads share physical subnets or VPC peering links.
+
+Two Layers of Ring Fencing
+
+Enterprise architectures often require layered containment. For example, a virtual machine may belong to both the broader PROD Resource Group (environment boundary) and the granular Web Resource Group (application tier boundary). The PROD RG provides coarse perimeter protection against external networks and staging environments, while the nested Web RG provides micro-level isolation against other production tiers.
+
+Rule Order for Perimeter Policies
+
+Like Resource Policies, Perimeter Policies support deterministic Rule Ordering. Perimeter Policies are evaluated sequentially from top to bottom, stopping at the first matching rule.
+
+Rule ordering becomes crucial when resources belong to overlapping Resource Groups. Consider a Linux VM tagged both with Environment: Prod and Role: Web. If the broader PROD Perimeter Policy is positioned above the Web Perimeter Policy, an incoming packet might hit the PROD perimeter's block rule before reaching granular Web tier exceptions. Network architects should place more granular tier-level Perimeter Policies higher in the evaluation list than broad environment-level perimeter policies, ensuring specific application permissions take precedence before general environment boundaries apply.
+
+Controlling Blast Radius with AppZones
+
+When Resource Groups are dynamically populated using cloud provider tags (e.g., AWS EC2 tags Role: Web), member instances may be distributed across multiple distinct cloud regions (e.g., us-east-1, eu-west-3) or separate VPCs. Applying a single unconstrained perimeter policy across all of them could inadvertently bridge or misalign disparate network zones.
+
+AppZones solve this by establishing geographic or administrative boundaries. By scoping a Perimeter Policy to specific AppZones, architects ensure that the perimeter enforcement applies exclusively to workloads residing within that defined administrative zone, preventing unintended cross-region or cross-cloud scope expansion.
+
+In cloud environments such as AWS, this discovery happens automatically based on VPC metadata. For environments like Microsoft Azure and Google Cloud Platform (GCP), customers specify the VPC/VNet and Subnet specifically when creating the Agent Group.
+
+8. Step-by-Step Configuration Workflows
+
+Configuring Perimeter Policies in the Zscaler Admin Console is designed to be frictionless. Administrators can define perimeters either during initial Resource Group provisioning or attach them to existing Resource Groups.
+
+Workflow 1: Enable Perimeter for a New Resource Group
+
+In the Zscaler Admin Console, navigate to: Zero Trust Cloud > Microsegmentation > Resource Groups.
+
+Click Add Resource Group to launch the creation wizard.
+
+In General Information, enter the Resource Group Name and optional Description.
+
+In the Criteria step, select Managed , and configure either Static Membership or Dynamic Membership (example: tag-based criteria).
+
+Notice that the Create Perimeter option is selected by default.
+
+In Review & Perimeter: configure AppZones, Inbound Traffic Enforcement (Sim Block / Block / Disable), Outbound Traffic Enforcement, and Internal Traffic Enforcement (Allow / Disable).
+
+Click Save to commit the Resource Group and its perimeter.
+
+Workflow 2: Enable Perimeter for an Existing Resource Group
+
+Navigate to: Zero Trust Cloud > Microsegmentation > Perimeter Policies.
+
+Click Add Perimeter Policy to open the configuration drawer.
+
+Select the target Resource Group from the dropdown list.
+
+Configure Order (defaults to last; adjust if prioritizing overlapping memberships).
+
+Select target AppZones.
+
+Define Inbound, Outbound, and Internal Traffic Enforcement modes.
+
+Click Create to activate the perimeter.
+
+FAQ
+
+The following 8 questions represent the most critical technical, operational, and evaluative inquiries security architects and network engineers will ask after reading this post:
+
+Customer Question
+
+Category
+
+Disposition & Action
+
+Are Perimeter Policies mandatory for all existing Resource Groups?
+
+Operational
+
+Addressed Inline (FAQ): No. Standard Resource Policies maintain higher evaluation priority. Workloads operate unchanged until an admin explicitly adds a Perimeter Policy.
+
+What happens if a packet matches an explicit Resource Policy Allow AND a Perimeter Policy Block?
+
+Technical
+
+Addressed Inline: Explicit Resource Policies evaluate before Perimeter Policies. The affirmative allow wins, and the perimeter block is bypassed.
+
+Why is Internal Traffic Enforcement set to 'Allow' by default?
+
+Architecture
+
+Addressed Inline: Most application tiers require intra-group communication for clustering, database replication, or cache sync. Default Allow prevents outage.
+
+Can I enforce intra-tier isolation (e.g., prevent web-01 from talking to web-02)?
+
+Technical
+
+Addressed Inline: Yes. Simply switch Internal Traffic Enforcement to Disable to block all peer-to-peer lateral traversal within the group. Use Resource Policy to allow required traffic between intra-tier.
+
+How does Perimeter Policy handle egress to SaaS or internet services?
+
+Network
+
+Addressed Inline: Explicit Resource Policies handle authorized egress (e.g. HTTPS 443). The Perimeter Outbound Block catches all unauthorized egress.
+
+Can we manage Perimeter Policies via API?
+
+Automation
+
+Addressed Inline / Follow-Up: Yes. Perimeter Policies are fully exposed via the Zscaler Microsegmentation GraphQL API.
+
+What happens if a workload matches two different Resource Groups with conflicting Perimeter Policies?
+
+Architecture
+
+Addressed Inline: Handled via top-down Rule Order. The Perimeter Policy positioned highest in the rule list evaluates first and terminates on match.
+
+Why should the tenant-wide Default Resource Policy Rule stay set to 'Allow'?
+
+Best Practice
+
+Addressed Inline: Setting a global fallback to Block creates severe outage risks for unmodeled services. Perimeter Policies localize blocking safely to specific groups. Note that Zscaler is considering changing the default policy to Allow only.
 
 Associated Tags
 
@@ -13215,12 +14482,12 @@ Guide Details
 
 ---
 
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ00000066U90AI/how-to-add-management-ip-for-nss-on-nutanix","lastmod":"2026-04-28T13:58:55.000Z","id":"aSoPJ00000066U90AI"} -->
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ00000066U90AI/how-to-add-management-ip-for-nss-on-nutanix","lastmod":"2026-11-09T17:30:04.000Z","id":"aSoPJ00000066U90AI"} -->
 ## How to add Management IP for NSS on Nutanix
 
 - Source: https://community.zscaler.com/s/Guides/aSoPJ00000066U90AI/how-to-add-management-ip-for-nss-on-nutanix
 - Type: Guide
-- Last activity: 2026-04-28T13:58:55.000Z
+- Last activity: 2026-11-09T17:30:04.000Z
 - Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
 
 Guide Details
@@ -14119,6 +15386,518 @@ Save the isolation profile.
 The custom message will now appear as part of the watermark displayed during isolated browsing sessions.
 
 Note: The Message field is intended for custom or company-specific text. It operates independently of the User ID and Date and Timestamp watermark elements, all of which can be enabled or disabled individually within the isolation profile.
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006q0j0AA/zscaler-experience-center-a-practical-guide-for-customer-administrators","lastmod":"2026-10-30T19:37:12.000Z","id":"aSoPJ0000006q0j0AA"} -->
+## Zscaler Experience Center: A Practical Guide for Customer Administrators
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006q0j0AA/zscaler-experience-center-a-practical-guide-for-customer-administrators
+- Type: Guide
+- Last activity: 2026-10-30T19:37:12.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+6h ago
+
+Zscaler Experience Center: A Practical Guide for Customer Administrators
+
+Note:
+
+Special thanks to
+
+Prateek Arora
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+1. What is Experience Center?
+
+Zscaler Experience Center—the Zscaler Admin Console—is the central interface for administering and monitoring Zscaler services. It brings service areas such as Internet & SaaS, Private Access, and Digital Experience into one console, with shared navigation, analytics, and onboarding experiences. Existing configurations, reports, and dashboards remain available through the new interface after migration.
+
+Think of the console as your starting point for administrative work across the services enabled for your organization. What appears in the console depends on the cloud or tenant you’re using and the access assigned to your administrator account.
+
+2. Before you begin
+
+Your organization must be provisioned, and your admin account must be set up for the applicable Zscaler authentication service. The upgrade guide says admins can sign in with their existing Authentication Service credentials after receiving the migration notification.
+
+If your organization uses multiple clouds or tenants, select the correct one during sign-in. You can change the default selection in Account Settings.
+
+An admin account may not have access to every service or setting. Role-based administration supports different levels of access, and integrated applications are shown in role configuration only when the organization has access to or a subscription for them. Ask your organization’s authorized administrator to verify your access when something is missing.
+
+3. Sign in and select the right environment
+
+Go to
+
+console.zscaler.com
+
+. Use
+
+beta.console.zscaler.com
+
+only if your organization is set up for the beta environment.
+
+Enter your Login ID and follow your organization’s sign-in prompts, including any required multi-factor authentication.
+
+If prompted, select the cloud or tenant you intend to manage. You can review or change the default in Account Settings.
+
+To sign out, open the Account menu and select Sign Out.
+
+If you’ve forgotten your password, use Having trouble signing in? on the sign-in page and follow the reset instructions. For help changing your MFA method, contact your organization’s Authentication Service administrator.
+
+4. Set up a useful home page
+
+The home page is a customizable workspace. Depending on the cards available to you, it can provide analytics snapshots, recently visited pages, product information, security news, and links to documentation and product tours.
+
+To tailor it:
+
+Select Customize.
+
+Use Add card to choose a card.
+
+Drag cards to rearrange them, resize them, or remove ones you don’t need.
+
+Select Save to keep the layout.
+
+Select Go to Full View on an analytics card to open its dashboard.
+
+Use the home page for quick visibility; open the full dashboard when you need to investigate a trend or inspect more detail.
+
+5. Navigate to services and settings
+
+The navigation menu groups console pages by administrative area. Depending on your access, you may see areas such as Analytics, Administration, Internet Access, Private Access, Digital Experience, Data Security, Infrastructure, and Data Explorer.
+
+Use the categories to explore related configuration and reporting pages. For example, Analytics contains dashboards and reports, while service areas contain their respective configuration and policy pages. The exact pages and actions available can vary by service and admin permissions.
+
+Use Search to find console pages
+
+The Admin Console Search is designed to help you locate pages in the console:
+
+Select Search in the top banner, or press Ctrl+K.
+
+Enter a page-related term and review the suggestions.
+
+Select a result to open that page.
+
+Search results cover Admin Console pages, with some exceptions. Search does not find Help-menu items, tabs, field names, toggle names, or tooltips. If you’re looking for a specific policy, user, or setting and Search doesn’t return it, navigate to the relevant service area and use that page’s own controls.
+
+6. Use dashboards to investigate service experience
+
+Analytics cards are a convenient starting point for dashboards. The home page documentation lists cards for Networking, Digital Experience, Cybersecurity, Devices, and Appliances; selecting Go to Full View opens the corresponding dashboard.
+
+For example, the Digital Experience dashboard provides an overview of user, device, application, unified communications, network activity, and latency information. Its time-range control lets you view a period between two and 48 hours, and filters let you narrow the data. Select Apply to update the view or Reset to remove the selected filters.
+
+When a chart looks empty or unexpected, first check the dashboard’s selected time range and filters. Confirm you’re looking at the intended cloud or tenant before drawing conclusions from the data.
+
+7. Understand what you can see and do
+
+A successful sign-in doesn’t necessarily mean every service, page, or action is available to that admin account. Access can vary by assigned role and by the services available to the organization. In multi-organization environments, access may also depend on the organization or tenant in use.
+
+If something is missing, check in this order:
+
+Environment: Are you in the expected cloud and tenant?
+
+Organization context: If your environment provides an organization selector, confirm the intended organization is active.
+
+Admin access: Ask your organization’s authorized administrator to confirm that your account has the intended access for that service.
+
+Service availability: Ask the administrator to confirm that the organization has access to the relevant service or application.
+
+The names and exact permissions for admin roles can vary by product. Use the relevant product documentation or your organization’s administrator for role-specific guidance.
+
+8. Common issues and customer-side checks
+
+What you notice
+
+Checks to try
+
+You can’t sign in
+
+Confirm the Login ID and console URL, complete the sign-in steps required by your organization, and use the sign-in page’s password recovery option if needed. For MFA changes, contact your Authentication Service administrator.
+
+You see the wrong tenant or cloud
+
+Select the intended tenant or cloud when prompted, or review the default in Account Settings.
+
+A service or setting is missing
+
+Check the selected cloud and tenant. Ask your organization’s admin to confirm your role and whether the organization has access to that service. If available, also confirm the active organization context.
+
+A page or dashboard is blank or incomplete
+
+Refresh the page and confirm you’re using a supported browser. Zscaler actively tests the two most recent versions of Chrome, Firefox, and Edge on Windows 10 or later; on macOS 10 or later, it actively tests the two most recent versions of Chrome and Firefox.
+
+A dashboard has no expected data
+
+Review the time range and filters, then apply or reset them. Confirm the selected cloud or tenant is correct.
+
+Search doesn’t find what you need
+
+Search for the name of a console page. Search does not cover tabs, field names, toggle names, tooltips, or Help-menu items. For product objects, go to the related product area.
+
+You’re signed out unexpectedly
+
+Sign in again. The session may end after a configurable period of inactivity; if sign-outs happen repeatedly during active work, ask your administrator for help.
+
+The console is temporarily read-only
+
+During scheduled maintenance or upgrades, the console may allow viewing but not editing. Try again after the maintenance period.
+
+9. When contacting Support
+
+Use the Support Portal link under Help → Tools & Resources. To help describe the issue, include:
+
+The service or page affected.
+
+The cloud or tenant selected.
+
+What you expected to happen and what happened instead.
+
+The approximate time and time zone.
+
+Your browser and operating system.
+
+Any visible error text and the steps you already tried.
+
+Share screenshots or diagnostic information only through an approved support channel, and remove sensitive customer information where appropriate. Never send passwords, MFA codes, cookies, or session tokens.
+
+NAV 2.0 menu guide
+
+Menu area
+
+What admins can look for
+
+Analytics
+
+Product overviews, reports, custom dashboards, and areas such as Health360 and Risk360.
+
+Internet Access
+
+Internet & SaaS dashboards, policies, resources, traffic capture, and tools.
+
+Private Access
+
+Private applications, policies and steering, infrastructure, dashboards, B2B exchange, and legacy VPN options.
+
+Digital Experience
+
+Application, user, and device views; alerts, reports, and configuration settings.
+
+Data Security
+
+DSPM, Email and Endpoint DLP, Inline CASB, and SaaS Security.
+
+Cybersecurity
+
+Security insights, threat views, and security policies.
+
+Infrastructure
+
+Client Connector, location management, connectors, and business-continuity settings.
+
+Zero Trust Cloud and Zero Trust Branch
+
+Cloud Connector, gateways, microsegmentation, branch deployments, and related security settings.
+
+Zero Trust Browser
+
+Browser isolation, web access, privileged remote access, and credential management.
+
+Data Explorer
+
+Service logs, insights, and audit logs.
+
+Administration
+
+Organization and subscription settings, role management, authentication, APIs, alerts, and notifications.
+
+10. Related resources
+
+Signing in to the Zscaler Admin Console
+
+Upgrading to Zscaler Experience Center
+
+Viewing the Experience Center Home Page
+
+Searching in the Zscaler Admin Console
+
+Supported Browsers
+
+This version adds practical admin workflows and access troubleshooting. It deliberately leaves out internal service architecture, token and session implementation details, engineering escalation steps, and support-team diagnostics.
+
+Please reach out to us in the comments if you have any questions.
+
+Associated Tags
+
+No tags associated with this post!!
+
+Do you like what
+
+you read?
+
+Please show your appreciation if you like the content on this post.
+
+Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
+
+Zenith Community
+
+An open, collaborative knowledge base for customers, users, and partners
+
+Community
+
+Tech Thoughts
+
+Support
+
+Support plans
+
+Best practices
+
+Service Level Agreement
+
+Zscaler
+
+Zscaler.com
+
+Zenith Live
+
+Zscaler Zero Trust
+
+CXO REvolutionaries
+
+CXO Home
+
+Insights
+
+CXO Knowledge Base
+
+Sign up for our Community Newsletter
+
+Click below to stay up to date on all things community activities
+
+Subscribe
+
+Top
+
+Privacy
+
+Terms of service
+
+About
+
+FAQ
+
+Copyright 2008-2026 Zscaler
+
+Guide Details
+<!-- /ZS-POST -->
+
+---
+
+<!-- ZS-POST {"url":"https://community.zscaler.com/s/Guides/aSoPJ0000006zK90AI/copying-the-azure-nss-vhd-file-using-azure-storage-explorer","lastmod":"2026-12-07T16:11:27.000Z","id":"aSoPJ0000006zK90AI"} -->
+## Copying the Azure NSS VHD File Using Azure Storage Explorer
+
+- Source: https://community.zscaler.com/s/Guides/aSoPJ0000006zK90AI/copying-the-azure-nss-vhd-file-using-azure-storage-explorer
+- Type: Guide
+- Last activity: 2026-12-07T16:11:27.000Z
+- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
+
+Guide Details
+
+Technical Guides
+
+Yashraj Singha
+
+(Employee) posted a Guide
+
+Edited 11h ago
+
+Copying the Azure NSS VHD File Using Azure Storage Explorer
+
+Note:
+
+Special thanks to
+
+Akshat Sinha
+
+for their contributions to this guide. If you require help with the implementation of your specific configuration, please contact our
+
+Zscaler Deployment Services team for assistance.
+
+_______________________________________________________________________________________
+
+Introduction
+
+This article explains how to copy the Nanolog Streaming Service (NSS) virtual hard disk (VHD) file from a Zscaler-hosted Azure storage account to your Azure storage account using Azure Storage Explorer. The copied VHD file is required to deploy an NSS virtual machine (VM) in Microsoft Azure.
+
+Prerequisites
+
+Before you begin, ensure the following are in place:
+
+Two Azure storage accounts, each with an NSS blob container already created in the Azure Portal:
+
+A template storage account
+
+— retained for deploying additional NSS instances in the future.
+
+A final destination storage account
+
+— the account associated with the VM where NSS will be deployed.
+
+Recommendation
+
+: Zscaler recommends cloning the VHD file directly to your final destination storage account (the one tied to the VM). Retain the template storage account separately in case you need to deploy another NSS later.
+
+Azure Storage Explorer application downloaded and installed on your machine. Use following link to download Azure Storage Explorer:
+
+https://azure.microsoft.com/en-us/features/storage-explorer/
+
+A Service URL and SAS token, provided by the Zscaler Support team, for accessing the Zscaler-hosted storage account containing the VHD file.
+
+Solution
+
+Launch Azure Storage Explorer
+
+Download and launch Azure Storage Explorer on your local machine.
+
+Add a New Account Connection
+
+Click the Add Account icon (plug icon) in the toolbar.
+
+The Select Resource window appears. Select Storage account or service.
+
+Click Next.
+
+Select the Connection Method
+
+In the next window, select Shared access signature URL (SAS).
+
+Click Next.
+
+Enter Connection Information
+
+On the Enter Connection Info page, enter the Service URL and SAS token received from the Zscaler Support team.
+
+The remaining fields on this page automatically populate once the Service URL and SAS token are entered.
+
+Click Next.
+
+Confirm the Connection
+
+A connection summary page appears. Review the details.
+
+Click Connect.
+
+Locate the VHD File
+
+Once the connection is established, in the left-side navigation pane, go to:
+
+Storage Accounts > Zscaler Storage (SAS) > Blob Containers > nss
+
+The VHD file is located in this blob container.
+
+Copy the VHD File
+
+Highlight the VHD file.
+
+Click Copy.
+
+Paste the VHD File into Your Storage Account(s)
+
+In the left-side navigation pane, navigate to each of your personal storage accounts (template and/or final destination). Connect the personal storage account using Subscriptions option to populate all the containers using the Plug icon:
+
+Click Paste to add the VHD file to the corresponding blob container.
+
+Note
+
+: The transfer may take some time depending on file size and network speed. Check the Activities tab at the bottom of the Azure Storage Explorer window to monitor transfer progress and confirm completion.
+
+Verify the Transfer in the Azure Portal
+
+Log in to the Azure Portal.
+
+Navigate to your destination blob container.
+
+Confirm that the VHD file now appears in the blob container
+
+Upon completion, the VHD file is available in your final destination (and optionally template) storage account, ready for use in NSS VM deployment.
 
 Please reach out to us in the comments if you have any questions.
 
@@ -69359,3045 +71138,4 @@ FAQ
 Copyright 2008-2026 Zscaler
 
 Zscaler Academy is coming to New York and Chicago on April 16!
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000APdAaJCQV/we-are-coming-to-bangalore-on-april-18-join-us","lastmod":"2024-04-03T18:23:25.000Z","id":"0D54u0000APdAaJCQV"} -->
-## We are coming to Bangalore on April 18. Join us!
-
-- Source: https://community.zscaler.com/s/question/0D54u0000APdAaJCQV/we-are-coming-to-bangalore-on-april-18-join-us
-- Type: Q&A
-- Last activity: 2024-04-03T18:23:25.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Events
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-April 3, 2024 at 6:23 PM
-
-We are coming to Bangalore on April 18. Join us!
-
-Are you all set to attend the in-person training happening in Bangalore on April 18? It is a great opportunity to get trained in the Zscaler for Users- Essentials by our expert instructors and boost your expertise to leverage Zscaler's capabilities. Hurry up and register now! Only a few seats left.
-
-https://lnkd.in/gUVnApe5
-
-Training Events
-
-243 views
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-We are coming to Bangalore on April 18. Join us!
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000APdAkACQV/zscaler-for-usersessentials-inperson-training-happening-in-chicago-april-16","lastmod":"2024-04-03T18:24:59.000Z","id":"0D54u0000APdAkACQV"} -->
-## Zscaler for Users-Essentials in-person training happening in Chicago- April 16!
-
-- Source: https://community.zscaler.com/s/question/0D54u0000APdAkACQV/zscaler-for-usersessentials-inperson-training-happening-in-chicago-april-16
-- Type: Q&A
-- Last activity: 2024-04-03T18:24:59.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Events
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-April 3, 2024 at 6:24 PM
-
-Zscaler for Users-Essentials in-person training happening in Chicago- April 16!
-
-We are coming to Chicago very soon. Don't forget to book your seat for the in-person hands-on lab on Zscaler for Users-Essentials led by our experts. Register now!
-
-https://lnkd.in/gUVnApe5
-
-Training Events
-
-246 views
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Zscaler for Users-Essentials in-person training happening in Chicago- April 16!
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AQReJHCQ1/not-sure-about-taking-the-zdta-certification-yet","lastmod":"2024-04-12T14:09:55.000Z","id":"0D54u0000AQReJHCQ1"} -->
-## Not sure about taking the ZDTA certification yet?
-
-- Source: https://community.zscaler.com/s/question/0D54u0000AQReJHCQ1/not-sure-about-taking-the-zdta-certification-yet
-- Type: Q&A
-- Last activity: 2024-04-12T14:09:55.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Portfolio
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-April 12, 2024 at 2:09 PM
-
-Not sure about taking the ZDTA certification yet?
-
-The Zscaler Digital Transformation Administrator Certification exam helps you focus on practical skills. The exam emphasises real-world scenarios, ensuring you have the practical knowledge to implement Zscaler solutions effectively. This is just one more reason to get certified now.
-
-Know more
-
-Training Portfolio
-
-277 views
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Not sure about taking the ZDTA certification yet?
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AQTl4ICQT/zscaler-academy-trainings-and-cpes","lastmod":"2024-04-17T11:52:53.000Z","id":"0D54u0000AQTl4ICQT"} -->
-## Zscaler Academy trainings and CPEs
-
-- Source: https://community.zscaler.com/s/question/0D54u0000AQTl4ICQT/zscaler-academy-trainings-and-cpes
-- Type: Q&A
-- Last activity: 2024-04-17T11:52:53.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Certification
-
-lucaberta
-
-(Partner) asked a question.
-
-April 17, 2024 at 11:52 AM
-
-Zscaler Academy trainings and CPEs
-
-Hi all, and especially the Zscaler Academy training team,
-
-I have embarked in a number of training courses over the last couple of months, which allowed me to refresh my knowledge of ZIA and ZPA, by reaching the Zscaler Certified Delivery Specialist (ZCDS) status which I earned just now!
-
-I had to also go thru the new EDU-200 and EDU-202 plus the ZIA and ZPA Delivery labs and exams, and spent quite some time perfecting my skills, something which is very useful to me in my delivery specialist role.
-
-My question is on the CPEs, as I am not clear how to show the fact that I have effectively perform these activities to allow ISC2 to grant me the CPEs for my CISSP renewal.
-
-Here is what I mean. If I take a look at the ZPA Delivery Specialist Practical exam I have 8 CPEs and a certificate which proves the achievement:
-
-I presume that simply sending the certificate as a proof for my CPEs would be enough.
-
-For what concerns ZIA Delivery Specialist Practical exam, which is listed at 9 CPEs, I do not see that link to download a certificate:
-
-Is this an error on the Academy website?
-
-Moreover, for what concerns EDU-200 and EDU-202 labs and exams, from the Academy website I see that they should provide 30 CPEs, which is a very high number, so I am prone to believe that this is an error:
-
-Can anyone from the Zscaler Academy team clarify the matter?
-
-Hopefully this can also be useful to other Zscaler technicians who can benefit from the CPEs accrued during the Zscaler Academy trainings.
-
-Many thanks,
-
-Luca Bertagnolio
-
-Certification
-
-391 views
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-1/12/2024
-
-at
-
-04:57 AM
-
-ZIA administrator certification
-
-Certification
-
-User16739629112679781823
-
-1,211
-
-1211 Views
-
-0 Likes
-
-2 Comments
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Zscaler Academy trainings and CPEs
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AQTqX3CQL/we-are-coming-to-boston-on-may-9-book-your-seat-now","lastmod":"2024-04-17T14:39:54.000Z","id":"0D54u0000AQTqX3CQL"} -->
-## We are coming to Boston on May 9. Book your seat now!
-
-- Source: https://community.zscaler.com/s/question/0D54u0000AQTqX3CQL/we-are-coming-to-boston-on-may-9-book-your-seat-now
-- Type: Q&A
-- Last activity: 2024-04-17T14:39:54.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Events
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-April 17, 2024 at 2:39 PM
-
-We are coming to Boston on May 9. Book your seat now!
-
-Are you ready Boston? Zscaler Academy Training Roadshows are coming to Boston on May 9 for a NO-COST in-person training session led by our expert instructors. We would love to see you there. We only have a few seats. Go ahead and
-
-book your seat now
-
-Training Events
-
-200 views
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-We are coming to Boston on May 9. Book your seat now!
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AQUNswCQH/browser-isolation-edu233-course-is-now-here-check-out-now","lastmod":"2024-04-18T13:43:24.000Z","id":"0D54u0000AQUNswCQH"} -->
-## Browser Isolation (EDU-233) course is now here! Check out now
-
-- Source: https://community.zscaler.com/s/question/0D54u0000AQUNswCQH/browser-isolation-edu233-course-is-now-here-check-out-now
-- Type: Q&A
-- Last activity: 2024-04-18T13:43:24.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Portfolio
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-April 18, 2024 at 1:43 PM
-
-Browser Isolation (EDU-233) course is now here! Check out now
-
-The all-new Browser Isolation (EDU-233) course that offers a comprehensive exploration of Browser Isolation technology is here. You can now delve into the ways in which Browser Isolation effectively safeguards against various threats and much more. Learn More:
-
-Customer:
-
-https://lnkd.in/gqY_9N9k
-
-Partner:
-
-https://lnkd.in/gmeuZ3zN
-
-Training Portfolio
-
-256 views
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Browser Isolation (EDU-233) course is now here! Check out now
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AROXZ4CQP/havent-checked-out-our-new-browser-isolation-training-yet","lastmod":"2024-04-22T18:42:55.000Z","id":"0D54u0000AROXZ4CQP"} -->
-## Haven't checked out our new Browser Isolation training yet?
-
-- Source: https://community.zscaler.com/s/question/0D54u0000AROXZ4CQP/havent-checked-out-our-new-browser-isolation-training-yet
-- Type: Q&A
-- Last activity: 2024-04-22T18:42:55.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Portfolio
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-April 22, 2024 at 6:42 PM
-
-Haven't checked out our new Browser Isolation training yet?
-
-If you haven't checked out our new Browser Isolation training yet, we bet you should. It will help you learn how Browser Isolation helps to enhance protection and boost user productivity. It also helps you identify the isolation browser experience for ZIA and ZPA users and much more. Enroll Now!
-
-Customer:
-
-https://lnkd.in/gqY_9N9k
-
-Partner:
-
-https://lnkd.in/gmeuZ3zN
-
-Training Portfolio
-
-277 views
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Haven't checked out our new Browser Isolation training yet?
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AROYgYCQX/all-set-for-our-upcoming-zsync-with-experts-training-workshops","lastmod":"2024-04-22T18:40:09.000Z","id":"0D54u0000AROYgYCQX"} -->
-## All set for our upcoming Z-sync with Experts training workshops?
-
-- Source: https://community.zscaler.com/s/question/0D54u0000AROYgYCQX/all-set-for-our-upcoming-zsync-with-experts-training-workshops
-- Type: Q&A
-- Last activity: 2024-04-22T18:40:09.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Events
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-April 22, 2024 at 6:40 PM
-
-All set for our upcoming Z-sync with Experts training workshops?
-
-After an overwhelming response on our recent virtual training sessions led by our expert instructors, we are back with more sessions and more seats this time. We also have dedicated sessions for our APJ learners on Data and Cyberthreat Protection. Check out the below links and register for your preferred workshop now.
-
-Customers:
-
-https://lnkd.in/gMKuqyfQ
-
-Partners:
-
-https://lnkd.in/gy6CdZmU
-
-Training Events
-
-213 views
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-All set for our upcoming Z-sync with Experts training workshops?
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AROZKjCQP/no-cost-interactive-training-session-in-mumbai-on-may-6","lastmod":"2024-04-22T18:41:35.000Z","id":"0D54u0000AROZKjCQP"} -->
-## No cost, interactive training session in Mumbai on May 6!
-
-- Source: https://community.zscaler.com/s/question/0D54u0000AROZKjCQP/no-cost-interactive-training-session-in-mumbai-on-may-6
-- Type: Q&A
-- Last activity: 2024-04-22T18:41:35.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Events
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-April 22, 2024 at 6:41 PM
-
-No cost, interactive training session in Mumbai on May 6!
-
-Mumbai, here we come on May 6 for an exclusive in-person training roadshow led by our expert instructors. We would want you to jump to this no cost, interactive training session opportunity. Limited seats left. Book your seat now!
-
-Training Events
-
-226 views
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-No cost, interactive training session in Mumbai on May 6!
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AROol0CQD/zscaler-certificate-error-in-android-emulator","lastmod":"2024-04-23T09:07:46.000Z","id":"0D54u0000AROol0CQD"} -->
-## Zscaler certificate error in Android Emulator
-
-- Source: https://community.zscaler.com/s/question/0D54u0000AROol0CQD/zscaler-certificate-error-in-android-emulator
-- Type: Q&A
-- Last activity: 2024-04-23T09:07:46.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZUG - India
-
-sheetalM18
-
-(Customer) asked a question.
-
-Edited April 23, 2024 at 9:07 AM
-
-Zscaler certificate error in Android Emulator
-
-We are unable to download some plugins (maven , gradle etc) for android studio. Also We are unable to access internet inside android app in an emulator even after Zscaler is installed CA certificate. even local host urls also not working. Its throwing SSL error.
-
-android emulator issue -
-
-1. primary error: 3 certificate: Issued to: CN=www.google.com;Issued by: CN=Zscaler Intermediate Root CA (zscaler.net) (t)\ ,OU=Zscaler Inc.,O=Zscaler Inc.,ST=California,C=US;   on URL:
-
-https://www.google.com/
-
-2.
-
-ssl_client_socket_impl.cc(996) handshake failed
-
-Even zscaler is not allowing to download NPM modules.
-
-Do we need to bypass the zscaler ? if yes, can anybody help us?
-
-Or is there any alternate solution for the above issues.
-
-ZUG - India
-
-1.11K views
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/21/2025
-
-at
-
-07:29 AM
-
-Zscaler Learning Path for Zscaler Private Access
-
-ZUG - India
-
-TechExeprt
-
-220
-
-220 Views
-
-0 Likes
-
-2 Comments
-
-7/7/2026
-
-at
-
-07:26 AM
-
-Guided Tour asking Enter your username or email to sign in -Solution Demo Center
-
-ZUG - India
-
-neerajkumar.jagetia
-
-264
-
-264 Views
-
-2 Likes
-
-5 Comments
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Zscaler certificate error in Android Emulator
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000ARReyhCQD/new-community-achievements-and-leaderboards","lastmod":"2024-10-09T17:25:06.000Z","id":"0D54u0000ARReyhCQD"} -->
-## **NEW** Community Achievements and Leaderboards
-
-- Source: https://community.zscaler.com/s/question/0D54u0000ARReyhCQD/new-community-achievements-and-leaderboards
-- Type: Q&A
-- Last activity: 2024-10-09T17:25:06.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Community Highlights
-
-Ben_Garrison
-
-(Employee) asked a question.
-
-April 26, 2024 at 3:29 PM
-
-**NEW** Community Achievements and Leaderboards
-
-We are happy to announce our community achievements program. This is designed to recognize and celebrate your engagement and activity within the community. You will be able to earn badges, reputation, and achievements.
-
-We will begin deployment on Saturday, April 27th at 7:30PM PT
-
-Starting on Sunday, April 28th at 2:30AM PT, you will be able to enjoy:
-
-Leaderboards
-
-showcasing our top contributors.
-
-Missions
-
-which will help you earn new badges.
-
-Activity awards
-
-for liking, commenting on topics and posts.
-
-Reputation points
-
-to highlight your contributions as a reliable source.
-
-You will earn reputation by posting topics, commenting, receiving likes, and being an active member of the community. We have 13 ranks starting at Copper I and going all the way to Champion. We will add more information about the ranks soon.
-
-Missions will provide specific badges for completing actions, such as updating your profile or engaging with certain posts.
-
-Commenting, liking, or posting new topics, you will earn achievements to showcase your active participation.
-
-Badges will be earned through various activities, both in and outside of our community. Whether you attend Zenith Live or earn a new certification, there are badges to be earned.
-
-We have more to come after launch, including incorporating swag and redeemable items earned via badges and achievements. So be sure to keep checking back for those updates.
-
-We hope you enjoy this new feature and look forward to hearing your feedback and your engagement!
-
-Community Highlights
-
-6 answers
-
-736 views
-
-Manasi Saha
-
-Sumanta Saha
-
-, and
-
-7 others
-
-like this.
-
-Omar
-
-(Customer)
-
-2 years ago
-
-Amazing feature, can't wait :D
-
-Naman
-
-(Employee)
-
-2 years ago
-
-yay excited to see the new upcoming features.
-
-johnsonto
-
-(Customer)
-
-2 years ago
-
-This is cool!!
-
-1 like
-
-Omar
-
-(Customer)
-
-2 years ago
-
-Is there an indicator what is required to achieve each level and what are the available badges.
-
-Ben_Garrison
-
-(Employee)
-
-2 years ago
-
-We are working on a missions detail page that will display all available missions as well as a badge detail that will display this as well. This will be implemented shortly.
-
-Manasi Saha
-
-(Partner)
-
-2 years ago
-
-Nice to hear. Awaiting.
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-9/29/2023
-
-at
-
-02:27 AM
-
-Image Not Available?
-
-Community Highlights
-
-Shojiro Otani
-
-514
-
-514 Views
-
-0 Likes
-
-6 Comments
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-**NEW** Community Achievements and Leaderboards
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000ARS0DBCQ1/certification","lastmod":"2024-04-29T14:49:59.000Z","id":"0D54u0000ARS0DBCQ1"} -->
-## Certification
-
-- Source: https://community.zscaler.com/s/question/0D54u0000ARS0DBCQ1/certification
-- Type: Q&A
-- Last activity: 2024-04-29T14:49:59.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ankitnkgpt
-
-(Customer) asked a question.
-
-April 28, 2024 at 9:35 AM
-
-Certification
-
-Any Free training and Certification Available for Zscalar Product
-
-Please Guide
-
-Certification
-
-1 answer
-
-346 views
-
-Ben_Garrison
-
-(Employee)
-
-2 years ago
-
-There are several resources available on the Zscaler Academy site. There are often promotions as well for our certifications to receive the certification at zero or at a discounted rate. Be sure to check back here, as well as the academy site for any promotions.
-
-Please check the academy site for more information.
-
-https://www.zscaler.com/zscaler-academy
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-1/12/2024
-
-at
-
-04:57 AM
-
-ZIA administrator certification
-
-Certification
-
-User16739629112679781823
-
-1,205
-
-1205 Views
-
-0 Likes
-
-2 Comments
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Certification
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000ARS9KzCQL/fundamentals-of-cybersecurity-edu102","lastmod":"2024-07-17T12:11:17.000Z","id":"0D54u0000ARS9KzCQL"} -->
-## Fundamentals of Cybersecurity (EDU-102)
-
-- Source: https://community.zscaler.com/s/question/0D54u0000ARS9KzCQL/fundamentals-of-cybersecurity-edu102
-- Type: Q&A
-- Last activity: 2024-07-17T12:11:17.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Portfolio
-
-radhakishan
-
-(Customer) asked a question.
-
-April 29, 2024 at 6:42 AM
-
-Fundamentals of Cybersecurity (EDU-102)
-
-is this course free ?
-
-Training Portfolio
-
-2 answers
-
-457 views
-
-Omar
-
-(Customer)
-
-2 years ago
-
-The course is free but the Exam is 1 Credit or 300$.
-
-If you are a Zscaler Partner then most likely you have free credits to use them on the Exam.
-
-3 likes
-
-sanjaey2842
-
-(Customer)
-
-2 years ago
-
-how to be zscaler partnet?
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Fundamentals of Cybersecurity (EDU-102)
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000ASPEZWCQ5/get-certified-with-one-of-the-industrys-most-comprehensive-zero-trust-certification","lastmod":"2024-06-12T23:08:59.000Z","id":"0D54u0000ASPEZWCQ5"} -->
-## Get certified with one of the industry's most comprehensive Zero Trust Certification!
-
-- Source: https://community.zscaler.com/s/question/0D54u0000ASPEZWCQ5/get-certified-with-one-of-the-industrys-most-comprehensive-zero-trust-certification
-- Type: Q&A
-- Last activity: 2024-06-12T23:08:59.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Certification
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-May 6, 2024 at 10:25 AM
-
-Get certified with one of the industry's most comprehensive Zero Trust Certification!
-
-Zscaler Zero Trust Certified Associate (ZTCA), one of the industry’s most comprehensive zero trust certifications, helps network and security professionals attest expertise in establishing a holistic, layered security approach based on zero trust principles.
-
-Start your journey now to earn the Zero Trust credential.
-
-Certification
-
-369 views
-
-victor.loredoMX
-
-and
-
-johnsonto
-
-like this.
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-1/12/2024
-
-at
-
-04:57 AM
-
-ZIA administrator certification
-
-Certification
-
-User16739629112679781823
-
-1,215
-
-1215 Views
-
-0 Likes
-
-2 Comments
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Get certified with one of the industry's most comprehensive Zero Trust Certification!
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000ASPEb0CQH/start-your-journey-with-the-zscaler-for-users-essentials-learning-path-and-get-certified-now","lastmod":"2024-05-16T08:18:49.000Z","id":"0D54u0000ASPEb0CQH"} -->
-## Start your journey with the Zscaler for Users- Essentials learning path and get certified now.
-
-- Source: https://community.zscaler.com/s/question/0D54u0000ASPEb0CQH/start-your-journey-with-the-zscaler-for-users-essentials-learning-path-and-get-certified-now
-- Type: Q&A
-- Last activity: 2024-05-16T08:18:49.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Portfolio
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-May 6, 2024 at 10:26 AM
-
-Start your journey with the Zscaler for Users- Essentials learning path and get certified now.
-
-It's time you validate your learning and grow your career by taking the flagship industry-standard Zscaler Digital Transformation Certification third-party proctored exam. Start your journey with the Zscaler for Users- Essentials learning path and
-
-get certified now
-
-Training Portfolio
-
-336 views
-
-Omar
-
-likes this.
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Start your journey with the Zscaler for Users- Essentials learning path and get certified now.
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000ASPWkKCQX/read-our-latest-blog-about-the-groundbreaking-zscaler-for-users-essentials-learning-path","lastmod":"2024-05-22T02:46:39.000Z","id":"0D54u0000ASPWkKCQX"} -->
-## Read our latest blog about the groundbreaking Zscaler for Users- Essentials learning path!
-
-- Source: https://community.zscaler.com/s/question/0D54u0000ASPWkKCQX/read-our-latest-blog-about-the-groundbreaking-zscaler-for-users-essentials-learning-path
-- Type: Q&A
-- Last activity: 2024-05-22T02:46:39.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Training Portfolio
-
-Deepti Gupta
-
-(Employee) asked a question.
-
-May 6, 2024 at 4:33 PM
-
-Read our latest blog about the groundbreaking Zscaler for Users- Essentials learning path!
-
-Want to know why Zscaler came up with the groundbreaking Zscaler for Users- Essentials learning path? Not just that, but the step-by-step approach used to design the training for learners, the industry-leading certification and much more.
-
-Read our latest blog now!
-
-Training Portfolio
-
-271 views
-
-johnsonto
-
-John Buxbaum
-
-, and
-
-vcotton17
-
-like this.
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-No posts to show.
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Read our latest blog about the groundbreaking Zscaler for Users- Essentials learning path!
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000ATG5TBCQ1/unmanaged-devices-limit-connection-to-every-restart","lastmod":"2024-05-28T11:10:10.000Z","id":"0D54u0000ATG5TBCQ1"} -->
-## unmanaged devices - limit connection to every restart
-
-- Source: https://community.zscaler.com/s/question/0D54u0000ATG5TBCQ1/unmanaged-devices-limit-connection-to-every-restart
-- Type: Q&A
-- Last activity: 2024-05-28T11:10:10.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZPA - Authentication
-
-SharonCM
-
-(Partner) asked a question.
-
-May 20, 2024 at 10:32 PM
-
-unmanaged devices - limit connection to every restart
-
-When we install the agent on unmanaged device, it gets username and password authentication.
-
-How can we limit the connection to 1 time, and every restart or disconnect he will need to enter his credentials?
-
-Limitation of timeout – can we set it to every restart the agent will need to login?
-
-ZPA - Authentication
-
-3 answers
-
-351 views
-
-saquibrais09
-
-likes this.
-
-G-Man8
-
-(Customer)
-
-2 years ago
-
-Hi Sharon.
-
-Do you only want this daily timeout policy to apply to unmanaged devices?
-
-Are you using the additional
-
-SAML attributes
-
-of "is_device_compliant", "is_device_known" and "is_device_managed" ?
-
-We use EntraID as our idp with a predefined timeout of x hours.
-
-We've configured a ZPA 'AUTHENTICATION TIMEOUT' of x hours along with App Profile option of 'FORCE ZPA AUTHENTICATION TO EXPIRE' on 'SYSTEM RESTART'.
-
-This ensures our ZPA users always need to re-authenticate fully !
-
-BUT the App Profile option does create some additional issues, zero ZPA connectivity (cannot access any App seg when using this option) until the user authenticates for ZPA. This does breaks some our management tools ....so the general ZPA Timeout Policy offers more flexibility.
-
-SharonCM
-
-(Partner)
-
-2 years ago
-
-thank you for the detailed answer. very helpful
-
-1 like
-
-catherinejohn3
-
-(Customer)
-
-2 years ago
-
-Unmanaged devices limiting connection after each restart? This recurring issue might indicate a lack of device management protocols or network configuration settings.
-
-best bundle deals for tv internet and cell phone
-
-To address it, consider implementing access control lists (ACLs) or network segmentation to regulate device access. Additionally, deploying network monitoring tools can help identify unauthorized devices and prevent them from disrupting network functionality. Regular audits and updates to network policies can mitigate such connectivity issues in the future.
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-5/27/2022
-
-at
-
-03:55 PM
-
-ZPA Authentication Timeout
-
-ZPA - Authentication
-
-katlyn.gallo
-
-8 Views
-
-0 Likes
-
-4 Comments
-
-12/18/2021
-
-at
-
-04:06 AM
-
-ZPA Authentication timers
-
-ZPA - Authentication
-
-xavi1
-
-3 Views
-
-0 Likes
-
-4 Comments
-
-10/1/2020
-
-at
-
-02:18 PM
-
-Accessing AWS Workspaces
-
-ZPA - Authentication
-
-Gordon Wright
-
-4,366
-
-4366 Views
-
-0 Likes
-
-5 Comments
-
-8/22/2024
-
-at
-
-08:03 PM
-
-ZPA device authentication
-
-ZPA - Authentication
-
-avshch
-
-683
-
-683 Views
-
-0 Likes
-
-3 Comments
-
-1/28/2025
-
-at
-
-07:02 AM
-
-PSE can't connect to APC
-
-ZPA - Authentication
-
-Vinod
-
-274
-
-274 Views
-
-0 Likes
-
-2 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-unmanaged devices - limit connection to every restart
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000ATH6zDCQT/nssweb","lastmod":"2025-11-17T23:06:31.000Z","id":"0D54u0000ATH6zDCQT"} -->
-## NSS-Web
-
-- Source: https://community.zscaler.com/s/question/0D54u0000ATH6zDCQT/nssweb
-- Type: Q&A
-- Last activity: 2025-11-17T23:06:31.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-Naushad
-
-(Partner) asked a question.
-
-May 22, 2024 at 11:12 AM
-
-NSS-Web
-
-Hi Team,
-
-I was trying to deployed NSS server on our premises but we are getting error missing SSL Client Certificate/Key
-
-and also i am trying to enable to SSH in server but i can't
-
-find the error snapshot below
-
-1 answer
-
-352 views
-
-saquibrais09
-
-likes this.
-
-rmiranda
-
-(Employee)
-
-8 months ago
-
-Hello @Naushad Shaikh​
-
-This error always shows when the SSL Certificate that you get from the AdminUI (Zscaler Administration Portal) has not been installed in the NSS server, or its installation failed.
-
-This is a link to that specific step from the configuration guide for NSS in VMWare
-
-https://help.zscaler.com/zia/nss-deployment-guide-vmware-vsphere#installssl
-
-1 like
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-10/17/2024
-
-at
-
-06:58 AM
-
-Misspelled  "Zscaler" Footer in Communication Emails
-
-ozanogur
-
-236
-
-236 Views
-
-3 Likes
-
-1 Comment
-
-1/28/2025
-
-at
-
-09:23 AM
-
-Direct certain countries to different SE for a URL
-
-danbro185
-
-495
-
-495 Views
-
-1 Like
-
-5 Comments
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-NSS-Web
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AVMC2GCQX/single-zscaler-client-for-multiple-enterprise-vpn-connection-possible-or-not","lastmod":"2024-07-01T14:35:37.000Z","id":"0D54u0000AVMC2GCQX"} -->
-## Single  Zscaler client for multiple enterprise VPN connection possible or not?
-
-- Source: https://community.zscaler.com/s/question/0D54u0000AVMC2GCQX/single-zscaler-client-for-multiple-enterprise-vpn-connection-possible-or-not
-- Type: Q&A
-- Last activity: 2024-07-01T14:35:37.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZIA - Authentication
-
-anurag.srivastava02
-
-(Customer) asked a question.
-
-June 13, 2024 at 1:00 PM
-
-Single  Zscaler client for multiple enterprise VPN connection possible or not?
-
-Hello All,
-
-I have a query regarding VPN authentication.
-
-Suppose i am employee in company A and working on a project for company B and company C
-
-All companies are using Zscaler for VPN authentication . Is it possible that i can switch my VPN connection from A to B and C to access the infra for company B and C ?
-
-Please advise if there is some solution available.
-
-Thanks
-
-ZIA - Authentication
-
-2 answers
-
-329 views
-
-G-Man8
-
-(Customer)
-
-2 years ago
-
-Hi Anurag,
-
-Apologies but I assume by VPN you mean Zscaler Private Access (ZPA) ?
-
-If so then
-
-Multi-tenant
-
-is possible but relatively 'new' as doesn't support device posture (yet).
-
-Hope this helps
-
-Ramesh Mani
-
-(Partner)
-
-2 years ago
-
-You can leverage partner login options.
-
-Log In to Answer
-
-Associated Tags
-
-best-practice
-
-accesspolicy
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/15/2022
-
-at
-
-12:39 PM
-
-Onprem Active directory integrate with Zscaler cloud ZIA
-
-ZIA - Authentication
-
-aravindhan.m
-
-3 Views
-
-0 Likes
-
-3 Comments
-
-7/11/2022
-
-at
-
-07:26 AM
-
-Zscaler IDP authentication issue
-
-ZIA - Authentication
-
-aravindhan.m
-
-4 Views
-
-0 Likes
-
-2 Comments
-
-5/27/2022
-
-at
-
-01:49 PM
-
-Zscaler ZIA O365 Apps not authenticating
-
-ZIA - Authentication
-
-abmaclean
-
-4 Views
-
-0 Likes
-
-6 Comments
-
-10/4/2021
-
-at
-
-10:43 PM
-
-Automatic de-provisioning using SCIM with Azure AD
-
-ZIA - Authentication
-
-Paul_Wineberg
-
-4 Views
-
-0 Likes
-
-4 Comments
-
-6/27/2020
-
-at
-
-03:01 PM
-
-Zscaler public preview
-
-ZIA - Authentication
-
-Muhammad
-
-364
-
-364 Views
-
-0 Likes
-
-2 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Single  Zscaler client for multiple enterprise VPN connection possible or not?
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AW0ucpCQB/customize-sign-in-page-at-gatewayzscalerxxxnet","lastmod":"2024-07-01T14:02:12.000Z","id":"0D54u0000AW0ucpCQB"} -->
-## Customize sign in page at gateway.zscalerxxx.net
-
-- Source: https://community.zscaler.com/s/question/0D54u0000AW0ucpCQB/customize-sign-in-page-at-gatewayzscalerxxxnet
-- Type: Q&A
-- Last activity: 2024-07-01T14:02:12.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZIA - Authentication
-
-hukel
-
-(Customer) asked a question.
-
-June 20, 2024 at 2:37 PM
-
-Customize sign in page at gateway.zscalerxxx.net
-
-Is there any way to customize the sign in page for end users (even just the language) so that it is not so generic?
-
-To keep you safe from internet threats, please sign in to your company's security service.
-
-ZIA - Authentication
-
-1 answer
-
-534 views
-
-Ramesh Mani
-
-(Partner)
-
-2 years ago
-
-I dont't see any customisation  options  for login page.
-
-For End user notification customisation :
-
-https://help.zscaler.com/zia/configuring-end-user-notifications
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-7/15/2022
-
-at
-
-12:39 PM
-
-Onprem Active directory integrate with Zscaler cloud ZIA
-
-ZIA - Authentication
-
-aravindhan.m
-
-3 Views
-
-0 Likes
-
-3 Comments
-
-7/11/2022
-
-at
-
-07:26 AM
-
-Zscaler IDP authentication issue
-
-ZIA - Authentication
-
-aravindhan.m
-
-4 Views
-
-0 Likes
-
-2 Comments
-
-5/27/2022
-
-at
-
-01:49 PM
-
-Zscaler ZIA O365 Apps not authenticating
-
-ZIA - Authentication
-
-abmaclean
-
-4 Views
-
-0 Likes
-
-6 Comments
-
-10/4/2021
-
-at
-
-10:43 PM
-
-Automatic de-provisioning using SCIM with Azure AD
-
-ZIA - Authentication
-
-Paul_Wineberg
-
-4 Views
-
-0 Likes
-
-4 Comments
-
-6/27/2020
-
-at
-
-03:01 PM
-
-Zscaler public preview
-
-ZIA - Authentication
-
-Muhammad
-
-364
-
-364 Views
-
-0 Likes
-
-2 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Customize sign in page at gateway.zscalerxxx.net
-<!-- /ZS-POST -->
-
----
-
-<!-- ZS-POST {"url":"https://community.zscaler.com/s/question/0D54u0000AW1WKlCQN/randomly-getting-zscaler-root-certificate-not-installed-browser-errors-for-some-users","lastmod":"2025-06-16T14:48:44.000Z","id":"0D54u0000AW1WKlCQN"} -->
-## Randomly getting 'ZScaler root certificate not installed' browser errors for some users
-
-- Source: https://community.zscaler.com/s/question/0D54u0000AW1WKlCQN/randomly-getting-zscaler-root-certificate-not-installed-browser-errors-for-some-users
-- Type: Q&A
-- Last activity: 2025-06-16T14:48:44.000Z
-- Note: ユーザー投稿であり Zscaler の公式見解ではない。内容が古い場合があるため投稿日を確認すること。
-
-ZIA - Forwarding
-
-Cows_with_JetPacks
-
-(Customer) asked a question.
-
-June 21, 2024 at 3:53 PM
-
-Randomly getting 'ZScaler root certificate not installed' browser errors for some users
-
-Every now and then we will get a user that runs into this issue when trying to browse to a website (see screenshot below). The same issue would happen at my previous employer as well - completely different environment. This occurs with random users at random times - maybe 2 -3 users per month out of 1000.
-
-We have verified that the ZScaler root certificate is installed in the Trusted Root Certification Authorities store and up-to-date.
-
-Manually reinstalling the ZScaler root certificate and rebooting the machine resolves the issue.
-
-Has anyone else encountered this issue? If so, have you found a permanent fix?
-
-Thanks in advance.
-
-ZIA - Forwarding
-
-8 answers
-
-4.66K views
-
-G-Man8
-
-(Customer)
-
-2 years ago
-
-Hi
-
-Is ZCC running on the endpoint OR is this using Auth-cookie via GRE?
-
-If ZCC is running, which version and device OS please ?
-
-FYI, awesome handle 'Cows_with_Jetpacks' ! 😂
-
-Cows_with_JetPacks
-
-(Customer)
-
-2 years ago
-
-LOL thanks! 😋
-
-ZCC is running on the endpoint.  v4.4.0.300
-
-Windows 11 but I've seen it happen on Windows 10 as well.
-
-CKAIJA
-
-(Employee)
-
-2 years ago
-
-I would look to the Browser cache ---- and SSL state setting --- it is providing the old SSL interception certificate from the browser cache more then likely ---- for this site ---
-
-Go into incognito or InPrivate Browsing --- open
-
-cnn.com
-
--------- look at the SSL cert for the site  ---- it should show two and they should be signed by the Zscaler intermediate   --- one the top one is certificate signing for your client browser -- the second it --- certificate emulating --- hence the (t)  at the end of the Cert --  check the validity dates for the Certs in play ===== if it is working right it should be valid for 14 days ---- Issued OnFriday, June 14, 2024 at 11:45:07 PM          Expires OnFriday, June 28, 2024 at 11:45:07 PM ------ if you want to test is clear the browser cache  ---- cookies and site data /  cached images and files /  and set the time frame all time -----
-
-1 like
-
-CKAIJA
-
-(Employee)
-
-2 years ago
-
-All modern browsers have management options to Delete this data in the browsers on a timer--- or on action say close browser -------
-
-There is no cache for you to worry about since the CACHE is on on Data Center Proxies and not your DC so why save this data on your browser
-
-1 like
-
-Ramesh Mani
-
-(Partner)
-
-2 years ago
-
-Hi team,
-
-I used to see this error message, but its started working after reboot the machine.
-
-Regards
-
-Ramesh M
-
-hyminameisderek
-
-(Customer)
-
-a year ago
-
-It's been a year but was there any ever resolution found for this? We experience this exact issue and it is very random. The user can open ZCC, do a restart service and update policy and the issue is resolved.
-
-It happens randomly so it is hard to repeat and identify root cause.
-
-hyminameisderek
-
-(Customer)
-
-a year ago
-
-for what it's worth. This happened to a user today and I was able to dig in a little bit before our Support Team resolved it.
-
-Error appeared in Chrome.
-
-Browsing was fine in Edge
-
-Validated ZScaler cert was in root store
-
-Validated issued certificate, intermediate cert (t), root cert - all valid in the Chrome session that was reporting the error
-
-cleared browser cache, tried incognito.
-
-Validated user had proper App Profile
-
-Error persists in Chrome until a Policy Update and Restart Service is issued in ZCC.
-
-We are working with our TAM on this as well but thought I'd share some insight based on what I was able to capture today.
-
-Cows_with_JetPacks
-
-(Customer)
-
-a year ago
-
-We were never able to determine the root cause of the issue, but we did find @Christopher Kaija​ 's suggestion regarding the SSL State helpful.
-
-We work around the issue by clearing the SSL State in Internet Options > Content > Clear SSL State. After that, the issue is resolved.
-
-Log In to Answer
-
-Associated Tags
-
-No tags associated with this post!!
-
-Do you like what
-
-you read?
-
-Please show your appreciation if you like the content on this post.
-
-Click the Like icon if you find the content of this post useful and you would like to show your appreciation.
-
-Solutions
-
-2/15/2023
-
-at
-
-10:07 PM
-
-Initial login to Azure VDI gets struck for few minutes with ZCC (Tunnel 2.0)
-
-ZIA - Forwarding
-
-rajk5
-
-3 Views
-
-0 Likes
-
-6 Comments
-
-2/14/2023
-
-at
-
-04:13 PM
-
-Forwarding Port 8443 through GRE Tunnel
-
-ZIA - Forwarding
-
-Omar
-
-9 Views
-
-0 Likes
-
-2 Comments
-
-10/23/2022
-
-at
-
-02:29 PM
-
-PZEN localized content
-
-ZIA - Forwarding
-
-mohammad.rummaneh
-
-3 Views
-
-0 Likes
-
-2 Comments
-
-2/18/2022
-
-at
-
-08:24 AM
-
-Premium DC in China
-
-ZIA - Forwarding
-
-Ezzzzh
-
-6 Views
-
-0 Likes
-
-6 Comments
-
-2/15/2021
-
-at
-
-11:58 PM
-
-Disney Circle + Zscaler blocking internet access
-
-ZIA - Forwarding
-
-JamesK
-
-492
-
-492 Views
-
-0 Likes
-
-5 Comments
-
-See More >>
-
-Zenith Community
-
-An open, collaborative knowledge base for customers, users, and partners
-
-Community
-
-Tech Thoughts
-
-Support
-
-Support plans
-
-Best practices
-
-Service Level Agreement
-
-Zscaler
-
-Zscaler.com
-
-Zenith Live
-
-Zscaler Zero Trust
-
-CXO REvolutionaries
-
-CXO Home
-
-Insights
-
-CXO Knowledge Base
-
-Sign up for our Community Newsletter
-
-Click below to stay up to date on all things community activities
-
-Subscribe
-
-Top
-
-Privacy
-
-Terms of service
-
-About
-
-FAQ
-
-Copyright 2008-2026 Zscaler
-
-Randomly getting 'ZScaler root certificate not installed' browser errors for some users
 <!-- /ZS-POST -->

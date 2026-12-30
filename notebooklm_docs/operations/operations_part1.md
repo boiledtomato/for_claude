@@ -1,8 +1,8 @@
 # Zscaler Help — Deployment / Operations / Terms (part 1)
 
 Source: https://help.zscaler.com / help.zscaler.com
-Generated: 2026-10-05 09:38 UTC
-Articles in this file: 94
+Generated: 2026-12-28 10:19 UTC
+Articles in this file: 95
 
 ---
 
@@ -434,6 +434,65 @@ Announcement date: Jun 11, 2026
 
 ---
 
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/end-support-client-certificate-posture-type-all-android-devices-end-february-2027","lastmod":"2026-12-15T08:57Z","nid":"1548150"} -->
+## End-of-Support for the Client Certificate Posture Type for All Android Devices by the end of February 2027
+
+- Source: https://help.zscaler.com/product-usage-terms/end-support-client-certificate-posture-type-all-android-devices-end-february-2027
+- Product: Product Usage Terms & Policies
+- Path: Product Usage Terms & Policies > EOS & EOL Announcements > End-of-Support for the Client Certificate Posture Type for All Android Devices by the end of February 2027
+- Last modified: 2026-12-15T08:57Z
+- Summary: Announcement of End-of-Support for the Client Certificate Posture Type for Android
+
+This announcement updates and supersedes the [End-of-Support for the Client Certificate Posture Type for All Android Devices](https://help.zscaler.com/product-usage-terms/end-support-client-certificate-posture-type-all-android-devices) announcement, published on June 11, 2026, which stated support would end beginning with Zscaler Client Connector version 5.0 for Android.
+
+The end-of-support date for the Client Certificate posture check on Android has been extended to February 28, 2027. If your organization uses this posture type for Android, update your Private Access access policies to remove the Client Certificate posture check as soon as possible.
+
+The Client Certificate posture check is already nonfunctional for Android, even if it remains enabled in [Device Posture](https://help.zscaler.com/zscaler-client-connector/configuring-device-posture-profiles) or in a Private Access access policy.
+
+Announcement date: December 15, 2026
+<!-- /ZS-ARTICLE -->
+
+---
+
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/end-support-cloud-connector-repository-certificate","lastmod":"2026-11-27T06:06Z","nid":"1546096"} -->
+## End-of-Support for Cloud Connector Repository Certificate
+
+- Source: https://help.zscaler.com/product-usage-terms/end-support-cloud-connector-repository-certificate
+- Product: Product Usage Terms & Policies
+- Path: Product Usage Terms & Policies > EOS & EOL Announcements > End-of-Support for Cloud Connector Repository Certificate
+- Last modified: 2026-11-27T06:06Z
+- Summary: End-of-Support (EOS) for Cloud Connector TLS repository certificate.
+
+The TLS certificate for the Zscaler Cloud Connector software update repository will expire on March 18, 2027. To preserve software update functionality and avoid deployment failures, customers must update their virtual machines or use the latest marketplace images. Zscaler recommends that all customers complete these updates by December 31, 2026:
+
+- Existing Cloud Connector Deployments: No action is required. Zscaler is deploying an automatic update to patch the CA trust bundle. No restart is required.
+- New Cloud Connector Deployments: The updated marketplace image is required when deploying new Cloud Connectors after March 18, 2027.
+
+You are impacted if you are running Cloud Connector or Branch Connector virtual machines with versions lower than 1.146. These versions lack the DigiCert G2 certificate chain required to validate the newly updated software packages published to the package repo after March 18, 2027. Zscaler published an automatic software patch in March 2026 that recognizes the new DigiCert G2 certificate chain. It is included in the following software versions:
+
+- Cloud Connector: Version 1.146.5 or higher
+- Branch Connector: Version 1.146.0 or higher
+
+If you do not take action before March 18, 2027:
+
+- Existing Cloud Connector Deployments: If the automatic fix is not applied, existing Cloud Connectors lose the ability to receive future software updates, including critical security patches and bug fixes.
+- New Cloud Connector Deployments: Deployments using older marketplace images after March 18, 2027 are unable to connect to the update repository and come online.
+- Autoscaling Group (ASG) and/or Custom Deployment Templates: ASGs using old launch templates, warm pool (Amazon Web Services (AWS)), or instance templates (Microsoft Azure/Google Cloud Platform (GCP)) spin up new instances that cannot connect to the update repository, resulting in scale out failures.
+
+To determine whether you are impacted, check your Cloud Connector software version:
+
+1. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console), go to **Zero Trust Cloud** > **Cloud Connector** > **Cloud Connector Groups**. The **Cloud Connector Groups** page appears.
+2. On the **Cloud Connector Groups** page, expand a Cloud Connector group and click the **Edit** icon. The **Edit Cloud Connector** window appears.
+3. In the **Edit Cloud Connector** window, click the **Upgrade Status** tab.
+4. On the **Upgrade Status** tab, in the **Upgrade Information** section, locate the **Current Version**.
+
+To learn more, see [Understanding Cloud Connector Repository Certificate Expiry and Renewal](https://help.zscaler.com/cloud-branch-connector/understanding-cloud-connector-repository-certificate-expiry-and-renewal).
+
+Announcement date: October 8, 2026
+<!-- /ZS-ARTICLE -->
+
+---
+
 <!-- ZS-ARTICLE {"url":"/product-usage-terms/end-support-macos-catalina","lastmod":"2025-08-19T22:49Z","nid":"1457621"} -->
 ## End-of-Support for macOS Catalina
 
@@ -608,13 +667,13 @@ Announcement date: August 30, 2026
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/product-usage-terms/end-support-zsos24-cloud-connector-deployments","lastmod":"2026-09-08T08:18Z","nid":"1543209"} -->
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/end-support-zsos24-cloud-connector-deployments","lastmod":"2026-11-07T06:06Z","nid":"1543209"} -->
 ## End-of-Support for ZscalerOS 24 for Cloud Connector Deployments
 
 - Source: https://help.zscaler.com/product-usage-terms/end-support-zsos24-cloud-connector-deployments
 - Product: Product Usage Terms & Policies
 - Path: Product Usage Terms & Policies > EOS & EOL Announcements > End-of-Support for ZscalerOS 24 for Cloud Connector Deployments
-- Last modified: 2026-09-08T08:18Z
+- Last modified: 2026-11-07T06:06Z
 - Summary: End-of-Support (EOS) for ZscalerOS 24 on Amazon Web Services, Microsoft Azure, and Google Cloud Platform Cloud Connector deployments.
 
 Zscaler deployments with ZscalerOS 24 and earlier are no longer supported on Amazon Web Services (AWS), Microsoft Azure, and Google Cloud Platform (GCP). If your organization is running a Cloud Connector deployment with ZscalerOS 24 or earlier, migrate to ZscalerOS 42 or higher by November 30, 2026 to ensure service continuity. No action is required for customers with Cloud Connectors running ZscalerOS 42.
@@ -624,22 +683,22 @@ Announcement date: August 30, 2026
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/product-usage-terms/eos-and-eol-policy","lastmod":"2025-02-03T07:01Z","nid":"1269766"} -->
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/eos-and-eol-policy","lastmod":"2026-12-01T08:09Z","nid":"1269766"} -->
 ## EOS and EOL Policy
 
 - Source: https://help.zscaler.com/product-usage-terms/eos-and-eol-policy
 - Product: Product Usage Terms & Policies
-- Path: Product Usage Terms & Policies > Software Policy & Support > EOS and EOL Policy
-- Last modified: 2025-02-03T07:01Z
+- Path: Product Usage Terms & Policies > Product Policy & Support > EOS and EOL Policy
+- Last modified: 2026-12-01T08:09Z
 - Summary: Description of the Zscaler End-of-Sale (EOS) and End-of-Life (EOL) policies.
 
-This policy is effective as of August 1st, 2017.
+This policy is effective as of November 25th, 2026.
 
 Zscaler services and products (collectively the “Products”) are continuously improved and earlier versions of the Products may reach their End-of-Life (EOL) as new versions of the Products supersede them. This policy is a guide for customers and partners regarding the milestones and timeframes for when a Product reaches EOL. This policy is provided to assist customers and partners in planning and successfully transitioning to current versions of the Products or new Products, and covers the following three areas:
 
 1. Zscaler SaaS Products
 2. Zscaler Software Products
-3. Zscaler Hardware
+3. Zscaler Hardware Products
 
 ## Zscaler SaaS Products
 
@@ -647,7 +706,7 @@ Zscaler SaaS Products are upgraded regularly with the current version replacing 
 
 | SaaS Products Milestones | Timeframe | Description |
 | --- | --- | --- |
-| End-of-Sale (EOS) | Zscaler notification at least 90 days before EOS | SaaS Product is no longer available for new orders. However, the SaaS Product may be renewed to extend an existing contract or to add more users through its EOL date. Zscaler will continue to provide support for the Product until the EOL for the Product. |
+| End-of-Sale (EOS) | Zscaler notification at least 90 days before EOS date | SaaS Product is no longer available for new orders. However, the SaaS Product may be renewed to extend an existing contract or to add more users through its EOL date. Zscaler will continue to provide support for the Product until the EOL for the Product. |
 | End-of-Life (EOL) | EOL at least 1 year after the EOS date | After EOL, the SaaS Product will no longer be available and customers with existing contracts that extend beyond the EOL date will be offered either an upgrade path or replacement or Zscaler will support the current Product until the end of the then-current contract term without renewal. |
 
 ## Zscaler Software Products
@@ -664,20 +723,22 @@ In some cases, an organization may elect to use a Software Product version that 
 
 | Software Products Milestones | Timeframe | Description |
 | --- | --- | --- |
-| End-of-Sale (EOS) | Zscaler notification at least 60 days before EOS | EOS Software Products are no longer available for purchase or download by customers or partners. Supported Versions of EOS Software Products are eligible for patch and maintenance upgrades until the EOL of the Product. |
+| End-of-Sale (EOS) | Zscaler notification at least 60 days before EOS date | EOS Software Products are no longer available for purchase or download by customers or partners. Supported Versions of EOS Software Products are eligible for patch and maintenance upgrades until the EOL of the Product. |
 | End-of-Life (EOL) | EOL at least 6 months after the EOS date | After EOL, the Software Product is no longer eligible for patch or maintenance upgrades or support, and no longer has any supported versions. Existing contracts for Software Products that extend beyond the EOL date will be offered either an upgrade path to a replacement Software Product or Zscaler will support the EOL Software Product through the end of the then-current contract term without renewal. |
 
-## Zscaler Hardware
+## Zscaler Hardware Products
 
-To maintain cloud standards and support new technologies for customers and partners that lease hardware as part of the Zscaler solution, Zscaler initiates the replacement of Zscaler-owned hardware, whether it is in a third party datacenter or on-premises at a customer or partner site. This is called Hardware Refresh. Hardware Refresh is a necessary component of maintaining the operation of Zscaler Products and is done in coordination with customers and partners as part of the Zscaler Hardware Refresh Lifecycle described below. Customers and partners are notified of hardware refresh dates according the following table.
+To maintain cloud standards and support new technologies for customers and partners that use hardware as part of the Zscaler solution, Zscaler may, at its discretion, replace Zscaler-owned hardware, whether it is in a third party datacenter or on-premises at a customer or partner site. Hardware replacement is done in coordination with customers and partners as part of the Zscaler Hardware Replacement Lifecycle described below. Customers and partners are notified of hardware lifecycle dates according to the following table:
 
-| Hardware Refresh Cycle | Timeframe | Description |
+| Hardware Replacement Lifecycle | Timeframe | Description |
 | --- | --- | --- |
-| Refresh Date | In most cases, about 5 years from the subscription start date for the Zscaler-owned hardware | The Refresh Date is the date by which Zscaler-owned hardware is to be replaced. Usually this is about 5 years from the subscription start date; however, Zscaler may refresh hardware at any time to support new innovations. |
-| Refresh Notification | Zscaler notification at least 90 days before Refresh Date | Refresh Notification is a communication from Zscaler to customers and partners with the recommended Zscaler-owned new hardware shipment date and prior hardware return date. The specific shipment and return dates are then determined in consultation with the customer or partners. In some cases, upgrades may be expedited in order to support new functionality. |
-| Refresh Shipment Date | Date new Zscaler-owned hardware is shipped | Date new Zscaler-owned equipment is shipped. It is recommended that the Refresh Shipment Date be prior to the Refresh Date of the hardware to be replaced. |
-| Hardware Return Date | Unless otherwise agreed to by Zscaler, a maximum of 90 days after the Refresh Shipment Date | The Hardware Return Date is the date by which the replaced hardware is due to be received by Zscaler. Zscaler Service Level Agreements (SLAs) will not be available to Products running on hardware being used after its Hardware Return Date. At Zscaler’s option, hardware not returned to Zscaler within 90 days from the Hardware Return Date may be subject to additional asset recovery mitigation. |
-| End-of-Life (EOL) | EOL 1 year after Refresh Date | Specific hardware may have an EOL date, which is the latest date the hardware can be used in production. SLAs are not available to Products running on hardware being used after its EOL date. Unless there is an urgent reason to refresh sooner, the EOL date will be 1 year after the Refresh Date. |
+| End-of-Sale (EOS) | Zscaler notification at least 90 days before EOS date | Zscaler no longer produces the hardware, and it is no longer available for new orders. Zscaler will provide a comparable product for future orders and expansions. The EOS notification will identify the affected hardware, the EOS date, and the comparable product. |
+| End-of-Support | Determined by Zscaler; Zscaler notification at least 6 months before the End-of-Support date | The End-of-Support Date is the date after which Zscaler can no longer support the hardware in accordance with Zscaler’s support obligations. Zscaler determines End-of-Support dates based on hardware supportability, operational requirements, and the availability of current technologies. Zscaler will continue to support hardware throughout its useful life during the applicable subscription term. Provided the customer maintains a current subscription for the applicable hardware, Zscaler will provide a supported replacement product for existing deployments solely to maintain the functional equivalency and performance specifications of the applicable Products. In its sole discretion, Zscaler may also replace hardware at any time to support new innovations. The End-of-Support notification will identify the End-of-Support Date, the replacement product, the recommended shipment date for the replacement hardware, and the Hardware Return Date (described below). |
+| End-of-Life (EOL) | Determined by Zscaler; Zscaler notification at least 6 months before the End-of-Life (EOL) date | The EOL date is the date on which Zscaler no longer produces and no longer supports the hardware, and is the latest date the hardware can be used in production. Zscaler Service Level Agreements (SLAs) are not available for Products running on hardware being used after its EOL date. Provided the customer maintains a current subscription for the applicable hardware, Zscaler will provide a replacement product for existing deployments. The replacement product is provided solely to maintain the functional equivalency and performance specifications of the applicable Products and is selected by Zscaler in its sole discretion. A comparable product will be available for future orders and expansions. |
+
+### Replacement and Return of Hardware
+
+The specific shipment date for replacement hardware and the Hardware Return Date are determined in consultation with the customer or partner. Unless otherwise agreed to by Zscaler, the Hardware Return Date is a maximum of 90 days after the replacement hardware is shipped. The Hardware Return Date is the date by which the replaced hardware is due to be received by Zscaler. Zscaler SLAs will not be available to Products running on hardware being used after its Hardware Return Date. At Zscaler’s option, hardware not returned to Zscaler within 90 days from the Hardware Return Date may be subject to additional asset recovery mitigation.
 
 ## General Disclaimer for All Products
 
@@ -819,16 +880,16 @@ You acknowledge and agree that it is your responsibility to remove any and all d
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/product-usage-terms/hardware-usage-terms-policy","lastmod":"2026-08-12T17:15Z","nid":"1539906"} -->
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/hardware-usage-terms-policy","lastmod":"2026-12-23T07:54Z","nid":"1539906"} -->
 ## Hardware Usage Terms
 
 - Source: https://help.zscaler.com/product-usage-terms/hardware-usage-terms-policy
 - Product: Product Usage Terms & Policies
 - Path: Product Usage Terms & Policies > Hardware Usage Terms > Hardware Usage Terms
-- Last modified: 2026-08-12T17:15Z
+- Last modified: 2026-12-23T07:54Z
 - Summary: Information about Zscaler Hardware Usage Terms.
 
-If your Order includes Hardware, the following terms apply. For product-specific requirements, refer to the applicable Product-Specific Hardware Terms below.
+If your Order includes Hardware, the following terms apply. These terms do not apply to Zscaler SIMs, which are provided as part of the Zscaler Cellular subscription and governed by the applicable Documentation for Zscaler Cellular. For product-specific requirements, refer to the applicable Product-Specific Hardware Terms below.
 
 ###### 1. Ownership and Use Rights
 
@@ -1003,13 +1064,13 @@ As designed, Offerings may produce Outputs that reveal latent security vulnerabi
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/product-usage-terms/supported-versions","lastmod":"2026-10-02T13:21Z","nid":"1269771"} -->
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/supported-versions","lastmod":"2026-12-09T13:36Z","nid":"1269771"} -->
 ## Supported Versions
 
 - Source: https://help.zscaler.com/product-usage-terms/supported-versions
 - Product: Product Usage Terms & Policies
-- Path: Product Usage Terms & Policies > Software Policy & Support > Supported Versions
-- Last modified: 2026-10-02T13:21Z
+- Path: Product Usage Terms & Policies > Product Policy & Support > Supported Versions
+- Last modified: 2026-12-09T13:36Z
 - Summary: Matrix of the supported endpoint application versions for Zscaler.
 
 ## Zscaler Client Connector Supported Versions
@@ -1031,12 +1092,12 @@ Zscaler limits the enrollment of devices or the transmission to the Zscaler clou
 
 These versions of Zscaler Client Connector for Windows are supported by Zscaler, and the following table indicates the Windows versions compatible with each supported version of Zscaler Client Connector.
 
-| Compatible OS | Supported Zscaler Client Connector Versions | Notes |  |  |  |
-| --- | --- | --- | --- | --- | --- |
-| OS Version | [4.7 (LTS)](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=Windows&applicable_version=4.7) | [4.8](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=Windows&applicable_version=4.8) | [4.9](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&applicable_version=4.9) | [4.10](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&applicable_version=4.10) |  |
-| Windows 10 | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | Windows 10 is supported by Zscaler for a limited time. To learn more, see [Zscaler Client Connector Support of Windows 10](https://trust.zscaler.com/zscaler.net/posts/31736). |
-| Windows 11 | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Amazon Workspaces | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Compatible OS | Supported Zscaler Client Connector Versions | Notes |  |  |  |  |
+| --- | --- | --- | --- | --- | --- | --- |
+| OS Version | [4.7 (LTS)](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=Windows&applicable_version=4.7) | [4.8](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=Windows&applicable_version=4.8) | [4.9](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&applicable_version=4.9) | [4.10](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&applicable_version=4.10) | [5.0](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Windows&applicable_version=5.0) |  |
+| Windows 10 | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Not supported] | Windows 10 is supported by Zscaler for a limited time. To learn more, see [Zscaler Client Connector Support of Windows 10](https://trust.zscaler.com/zscaler.net/posts/31736). |
+| Windows 11 | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Amazon Workspaces | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
 
 These versions of Zscaler Client Connector for macOS are supported by Zscaler, and the following table indicates the macOS versions compatible with each supported version of Zscaler Client Connector.
 
@@ -1050,41 +1111,42 @@ These versions of Zscaler Client Connector for macOS are supported by Zscaler, a
 
 These versions of Zscaler Client Connector for Linux are supported by Zscaler, and the following table indicates the distributions compatible with each supported version of Zscaler Client Connector.
 
-| Compatible Distribution | Supported Zscaler Client Connector Versions | Notes |  |  |  |
-| --- | --- | --- | --- | --- | --- |
-| Distribution (Version) | [3.7.2 (LTS)](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=Linux&applicable_version=3.7.2) | [4.2](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=Linux&applicable_version=4.2) | [4.2.1](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&applicable_version=4.2.1) | [4.2.2](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&applicable_version=4.2.2) |  |
-| AlmaLinux 9 (GNOME 40) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] |  |
-| AlmaLinux 10 (GNOME 47) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] |  |
-| Arch Linux (GNOME 47) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Arch Linux (KDE Plasma 6.2.5) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| CentOS 9 Stream (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Debian 11 (GNOME 43.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Debian 12 (GNOME 43.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Debian 13 (GNOME 48) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] |  |
-| Fedora 40 (GNOME 46) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Fedora 41 (GNOME 47) | [Image: Not supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Fedora 42 (GNOME 48) | [Image: Not supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Maya OS (GNOME 42.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | Zscaler Client Connector doesn't have access to the Maya OS, so verification for Maya OS (GNOME 42.9) is done on Ubuntu 22.04. |
-| openSUSE (KDE Plasma 5.27.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| openSUSE 15.6 (GNOME 45.3) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Red Hat (RHEL) 9.3 (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Red Hat (RHEL) 9.4 (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Red Hat (RHEL) 9.5 (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Rocky Linux 9 (GNOME 40) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] |  |
-| Rocky Linux 9.7 (GNOME 40.4) | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
-| Rocky Linux 10 (GNOME 47) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] |  |
-| Rocky Linux 10.01 (GNOME 40.4) | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
-| Ubuntu 20.04 (GNOME 3.36) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Ubuntu 22.04 (GNOME 42.9)/(KDE 5.24) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Ubuntu 23.04 (GNOME 44)/(KDE 5.27) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Ubuntu 24.04 (GNOME 46)/(KDE 5.27) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
-| Ubuntu 26 (GNOME 50) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | Only the Zscaler Client Connector .run installer is supported. The .deb package is not compatible due to Qt5/Qt6 conflicts. |
+| Compatible Distribution | Supported Zscaler Client Connector Versions | Notes |  |  |  |  |
+| --- | --- | --- | --- | --- | --- | --- |
+| Distribution (Version) | [3.7.2 (LTS)](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=Linux&applicable_version=3.7.2) | [4.2](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=Linux&applicable_version=4.2) | [4.2.1](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&applicable_version=4.2.1) | [4.2.2](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&applicable_version=4.2.2) | [5.0](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Linux&applicable_version=5.0) |  |
+| AlmaLinux 9 (GNOME 40) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
+| AlmaLinux 10 (GNOME 47) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
+| Arch Linux (GNOME 47) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Arch Linux (KDE Plasma 6.2.5) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| CentOS 9 Stream (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Debian 11 (GNOME 43.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Debian 12 (GNOME 43.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Debian 13 (GNOME 48) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
+| Fedora 40 (GNOME 46) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Fedora 41 (GNOME 47) | [Image: Not supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Fedora 42 (GNOME 48) | [Image: Not supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Maya OS (GNOME 42.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | Zscaler Client Connector doesn't have access to the Maya OS, so verification for Maya OS (GNOME 42.9) is done on Ubuntu 22.04. |
+| openSUSE (KDE Plasma 5.27.9) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| openSUSE 15.6 (GNOME 45.3) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Red Hat (RHEL) 9.3 (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Red Hat (RHEL) 9.4 (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Red Hat (RHEL) 9.5 (GNOME 40.4) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Red Hat (RHEL) 10 (GNOME 49) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
+| Rocky Linux 9 (GNOME 40) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
+| Rocky Linux 9.7 (GNOME 40.4) | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Rocky Linux 10 (GNOME 47) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
+| Rocky Linux 10.01 (GNOME 40.4) | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Ubuntu 20.04 (GNOME 3.36) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Ubuntu 22.04 (GNOME 42.9)/(KDE 5.24) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Ubuntu 23.04 (GNOME 44)/(KDE 5.27) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Ubuntu 24.04 (GNOME 46)/(KDE 5.27) | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] | [Image: Supported] |  |
+| Ubuntu 26 (GNOME 50) | [Image: Not supported] | [Image: Not supported] | [Image: Not supported] | [Image: Supported] | [Image: Supported] |  |
 
 These versions of Zscaler Client Connector for iOS are supported by Zscaler, and the following table indicates the iOS versions compatible with each supported version of Zscaler Client Connector.
 
 | Compatible OS |  |  |  |
 | --- | --- | --- | --- |
-| OS Version | [4.4.4](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=iOS&applicable_version=4.4.4) | [4.5](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=iOS&applicable_version=4.5) | [4.5.1](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=iOS&applicable_version=4.5.1) |
+| OS Version | [4.5](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=iOS&applicable_version=4.5) | [4.5.1](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=iOS&applicable_version=4.5.1) | [5.0](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=iOS&applicable_version=5.0%20) |
 | iOS (17) | [Image: Supported] | [Image: Supported] | [Image: Supported] |
 | iOS (18) | [Image: Supported] | [Image: Supported] | [Image: Supported] |
 | iOS (26) | [Image: Supported] | [Image: Supported] | [Image: Supported] |
@@ -1094,7 +1156,8 @@ These versions of Zscaler Client Connector for Android are supported by Zscaler,
 
 | Compatible OS | Supported Zscaler Client Connector Versions |  |  |
 | --- | --- | --- | --- |
-| OS Version | [4.0](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=Android&applicable_version=4.0) | [4.1](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Android&applicable_version=4.1) | [4.2](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Android&applicable_version=4.2) |
+| OS Version | [4.1](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Android&applicable_version=4.1) | [4.2](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Android&applicable_version=4.2) | [5.0](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=Android&applicable_version=5.0) |
+| Android 17 (Android SDK37) | [Image: Not supported] | [Image: Not supported] | [Image: Supported] |
 | Android v9.0+ (Android SDK36) | [Image: Supported] | [Image: Supported] | [Image: Supported] |
 | Android v9.0+ (Android SDK26 - 35) | [Image: Supported] | [Image: Supported] | [Image: Supported] |
 
@@ -1102,7 +1165,8 @@ These versions of Zscaler Client Connector for Android on ChromeOS are supported
 
 | Compatible OS | Supported Zscaler Client Connector Versions |  |  |
 | --- | --- | --- | --- |
-| OS Version | [4.0](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2025?applicable_category=ChromeOS&applicable_version=4.0) | [4.1](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=ChromeOS&applicable_version=4.1) | [4.2](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=ChromeOS&applicable_version=4.2) |
+| OS Version | [4.1](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=ChromeOS&applicable_version=4.1) | [4.2](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=ChromeOS&applicable_version=4.2) | [5.0](https://help.zscaler.com/zscaler-client-connector/client-connector-app-release-summary-2026?applicable_category=ChromeOS&applicable_version=5.0) |
+| Android 17 (Android SDK37) | [Image: Not supported] | [Image: Not supported] | [Image: Supported] |
 | ChromeOS v137+ (Android SDK36) | [Image: Supported] | [Image: Supported] | [Image: Supported] |
 | ChromeOS v139+ (Android SDK28 - 35) | [Image: Supported] | [Image: Supported] | [Image: Supported] |
 
@@ -1184,13 +1248,13 @@ This does not apply to Zero Trust Branch appliances.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/product-usage-terms/zscaler-client-connector-long-term-support","lastmod":"2025-12-10T15:52Z","nid":"1528461"} -->
+<!-- ZS-ARTICLE {"url":"/product-usage-terms/zscaler-client-connector-long-term-support","lastmod":"2026-10-27T16:29Z","nid":"1528461"} -->
 ## Zscaler Client Connector Long-Term Support
 
 - Source: https://help.zscaler.com/product-usage-terms/zscaler-client-connector-long-term-support
 - Product: Product Usage Terms & Policies
-- Path: Product Usage Terms & Policies > Software Policy & Support > Zscaler Client Connector Long-Term Support
-- Last modified: 2025-12-10T15:52Z
+- Path: Product Usage Terms & Policies > Product Policy & Support > Zscaler Client Connector Long-Term Support
+- Last modified: 2026-10-27T16:29Z
 - Summary: Long-Term Support for Zscaler Client Connector
 
 This policy is effective as of January 31, 2025.
@@ -1217,20 +1281,20 @@ In general, no. LTS is intended to give Zscaler customers a stable version to ru
 
 ## How will changes to future LTS versions happen?
 
-Two months prior to the next LTS version, the projected next version is announced, giving time for customers to migrate to the latest LTS version.
+At least 6 months prior to the next LTS version, the projected next version is announced, giving time for customers to migrate to the latest LTS version.
 
 As LTS is chosen from existing versions, the next LTS is a version already available for tenants.
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/access-denied-due-bad-server-certificate","lastmod":"2026-09-12T07:06Z","nid":"1538845"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/access-denied-due-bad-server-certificate","lastmod":"2026-12-02T09:55Z","nid":"1538845"} -->
 ## Access Denied Due to Bad Server Certificate
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/access-denied-due-bad-server-certificate
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > Access Denied Due to Bad Server Certificate
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > Access Denied Due to Bad Server Certificate
+- Last modified: 2026-12-02T09:55Z
 - Summary: This article describes how to check why Internet & SaaS access policies deny a URL due to a bad server certificate.
 
 This issue implies the following scenarios for the website's server certificate:
@@ -1264,7 +1328,7 @@ The following are troubleshooting steps:
 2. Use an external tool to validate the server's SSL configuration.
 3. When the Zscaler Service Edge either cannot complete the handshake with a web server or detects the certificate as untrusted or bad, it's best to cross-validate certain attributes of the public website's SSL configuration. To learn more, see [How to Validate the SSL Configuration of a Web Server](https://help.zscaler.com/troubleshooting-runbooks/how-validate-ssl-configuration-web-server).
 4. Look at the Web log values for the following columns:
-  - **Certificate Chain Validity**: If the value is **Fail**, then it's very likely that this web server is not serving the complete chain during the SSL handshake. Typically, these issues can be fixed at the source if the web server's configuration can be rectified to send the complete chain from all the applicable servers. If you see that some transactions for the same domain show **Pass**or **Fail**in this column when passing through the same DC, it could be due to one of the following reasons :
+  - **Certificate Chain Validity**: If the value is **Fail**, then it's very likely that this web server is not serving the complete chain during the SSL handshake. Typically, these issues can be fixed at the source if the web server's configuration can be rectified to send the complete chain from all the applicable servers. If you see that some transactions for the same domain show **Pass**or **Fail**in this column when passing through the same service location, it could be due to one of the following reasons :
     - When the full chain is not presented by the server, if you have the intermediate certificate present in our intermediate CA cert cache, you verify the chain and allow the connection.
     - Sometimes the web service is served by multiple physical servers hidden behind a single VIP. If some of those physical servers are configured to serve the complete chain while some are not, you might also see this behavior.
     - How do I validate the server certificate configured in one specific physical server? You can specify the server IP using a syntax similar to this: `https://www.ssllabs.com/ssltest/analyze.html?d=xyz.com&s=11.11.11.11&latest.`In this case, the tool validates the certificates configured in the server at 11.11.11.11 for the website xyz.com.
@@ -1288,13 +1352,13 @@ The following steps provide solution options:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/access-denied-due-domain-fronting","lastmod":"2026-09-12T07:06Z","nid":"1538961"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/access-denied-due-domain-fronting","lastmod":"2026-10-13T07:06Z","nid":"1538961"} -->
 ## Access Denied Due to Domain Fronting
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/access-denied-due-domain-fronting
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Access Denied Due to Domain Fronting
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Access Denied Due to Domain Fronting
+- Last modified: 2026-10-13T07:06Z
 - Summary: In a domain fronting attack, the domain used in the Server Name Indication (SNI) extension or in the Connect request is different from the one supplied later in the Host header. In other words, an attacker hides an HTTP request for a bad website inside a TLS connection to a good website.
 
 In a domain fronting attack, the domain used in Server Name Indication (SNI) extension or in the Connect request is different from the one supplied later in the Host header. In other words, an attacker hides an HTTP request to a bad website inside a TLS connection to a good website.
@@ -1336,13 +1400,13 @@ If none of the above steps help, submit a case to [Zscaler Support](https://help
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/allow-due-insufficient-app-data","lastmod":"2026-09-12T07:06Z","nid":"1539078"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/allow-due-insufficient-app-data","lastmod":"2026-10-13T07:06Z","nid":"1539078"} -->
 ## Allow Due to Insufficient App Data
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/allow-due-insufficient-app-data
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Firewall Issues > Allow Due to Insufficient App Data
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Firewall Issues > Allow Due to Insufficient App Data
+- Last modified: 2026-10-13T07:06Z
 - Summary: This action is logged by the Service Edge when its Deep Packet Inspection (DPI) engine could not identify the network application. This typically happens when the connection gets terminated before enough packets can be processed to extract the required data.
 
 This action is logged by the Service Edge when its Deep Packet Inspection (DPI) engine could not identify the network application. This typically happens when the connection gets terminated before enough packets can be processed to extract the required data.
@@ -1414,13 +1478,13 @@ If none of the above steps help, submit a case to [Zscaler Support](https://help
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/block-policy-configured-access-gets-allowed","lastmod":"2026-09-12T07:06Z","nid":"1538981"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/block-policy-configured-access-gets-allowed","lastmod":"2026-10-13T07:06Z","nid":"1538981"} -->
 ## Block Policy Configured but Access Gets Allowed
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/block-policy-configured-access-gets-allowed
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Block Policy Configured but Access Gets Allowed
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Block Policy Configured but Access Gets Allowed
+- Last modified: 2026-10-13T07:06Z
 - Summary: This runbook articles describes how to determine and what steps to take when a block policy is configured but access is allowed anyway.
 
 This runbook article describes how to determine that a block policy is configured but access is allowed anyway, and what steps to take.
@@ -1507,13 +1571,13 @@ If none of these steps help, submit a case to [Zscaler Support](https://help.zsc
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/blocked-due-bad-ssl-record","lastmod":"2026-09-12T07:06Z","nid":"1538846"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/blocked-due-bad-ssl-record","lastmod":"2026-10-13T07:06Z","nid":"1538846"} -->
 ## Blocked Due to Bad SSL Record
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/blocked-due-bad-ssl-record
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > Blocked Due to Bad SSL Record
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > Blocked Due to Bad SSL Record
+- Last modified: 2026-10-13T07:06Z
 - Summary: This article describes how to check why Internet & SaaS access policies deny a URL due to a bad SSL record.
 
 In the following case, the SSL connection is blocked due to the forwarding of non-SSL traffic to the [ports configured for HTTPS Services](https://help.zscaler.com/zia/configuring-advanced-settings?referer=admin.zscaler.net#HTTP-Web-Proxy). This typically means either non-HTTP traffic encrypted using SSL or non-SSL traffic was sent to port 443.
@@ -1546,13 +1610,13 @@ The following are solution options:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/blocked-due-server-probe-failure","lastmod":"2026-09-12T07:06Z","nid":"1538943"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/blocked-due-server-probe-failure","lastmod":"2026-10-13T07:06Z","nid":"1538943"} -->
 ## Blocked Due to Server Probe Failure
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/blocked-due-server-probe-failure
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Blocked Due to Server Probe Failure
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Blocked Due to Server Probe Failure
+- Last modified: 2026-10-13T07:06Z
 - Summary: This runbook article describes if a policy action is triggered and the Zscaler Service Edge cannot make a successful TCP or TLS connection to the target web server. This happens when a web server either does not tolerate SSL Inspection or doesn't complete the TCP handshake with the ZZscaler Service Edge.
 
 This runbook article describes how to resolve a triggered policy action when the Zscaler Service Edge cannot successfully connect to the target website that triggered the policy action via TCP or TLS. This happens when a web server either does not tolerate SSL Inspection or doesn't complete the TCP handshake with the Zscaler Service Edge.
@@ -1582,13 +1646,13 @@ The following items are possible solutions for the issue:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/bypassed-due-missing-config","lastmod":"2026-09-12T07:06Z","nid":"1539088"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/bypassed-due-missing-config","lastmod":"2026-10-13T07:06Z","nid":"1539088"} -->
 ## Bypassed Due to Missing Config
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/bypassed-due-missing-config
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Firewall Issues > Bypassed Due to Missing Config
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Firewall Issues > Bypassed Due to Missing Config
+- Last modified: 2026-10-13T07:06Z
 - Summary: This action is logged in the rare circumstances when the Zscaler Service Edge fails to establish a connection with the Central Authority and consequently some traffic is allowed through Zscaler Firewall without policy enforcement.
 
 This action is logged in the rare circumstances when the Public Service Edge fails to establish a connection with the Zscaler Central Authority (CA) and consequently some traffic is allowed through Zscaler Firewall without policy enforcement.
@@ -1626,13 +1690,13 @@ The Zscaler Engineering team is working on providing a solution to control these
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/cloud-app-block-action-configured-one-activity-all-activities-get-allowed-confirmed-web-logs","lastmod":"2026-09-12T07:06Z","nid":"1538970"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/cloud-app-block-action-configured-one-activity-all-activities-get-allowed-confirmed-web-logs","lastmod":"2026-10-13T07:06Z","nid":"1538970"} -->
 ## Cloud App: Block Action Is Configured for One Activity but All Activities Get Allowed as Confirmed by the Web Logs
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/cloud-app-block-action-configured-one-activity-all-activities-get-allowed-confirmed-web-logs
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Cloud App: Block Action Is Configured for One Activity but All Activities Get Allowed as Confirmed by the Web Logs
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Cloud App: Block Action Is Configured for One Activity but All Activities Get Allowed as Confirmed by the Web Logs
+- Last modified: 2026-10-13T07:06Z
 - Summary: This help article describes how to determine if a Block action is configured for one activity, but all activities get allowed as Confirmed by the Web logs.
 
 This help article describes how to determine whether a Block action is configured for one activity, but all activities get allowed as Confirmed by the Web logs.
@@ -1673,13 +1737,13 @@ The following is a list of troubleshooting options:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/how-analyze-http-headers","lastmod":"2026-09-12T07:06Z","nid":"1539096"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/how-analyze-http-headers","lastmod":"2026-10-13T07:06Z","nid":"1539096"} -->
 ## How to Analyze HTTP Headers
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/how-analyze-http-headers
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Analyze HTTP Headers
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Analyze HTTP Headers
+- Last modified: 2026-10-13T07:06Z
 - Summary: Although most browsers allow exporting HTTP headers with or without data to a .har file, Fiddler typically saves them to a .saz file.
 
 Although most browsers allow exporting HTTP headers with or without data to a `.har` file, Fiddler typically saves them to a `.saz` file.
@@ -1723,13 +1787,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/how-capture-http-headers-har-file-client-system","lastmod":"2026-09-12T07:06Z","nid":"1538962"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/how-capture-http-headers-har-file-client-system","lastmod":"2026-10-13T07:06Z","nid":"1538962"} -->
 ## How to Capture HTTP Headers (HAR file) on the Client System
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/how-capture-http-headers-har-file-client-system
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Capture HTTP Headers (HAR file) on the Client System
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Capture HTTP Headers (HAR file) on the Client System
+- Last modified: 2026-10-13T07:06Z
 - Summary: The method to capture HTTP headers depends on how an end user accesses the website or the web application.
 
 The method to capture HTTP headers depends on how an end user accesses the website or the web application.
@@ -1793,13 +1857,13 @@ For instructions on what to do if Zscaler Client Connector is enabled on the sys
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/how-determine-if-website-using-quic","lastmod":"2026-09-12T07:06Z","nid":"1539099"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/how-determine-if-website-using-quic","lastmod":"2026-10-13T07:06Z","nid":"1539099"} -->
 ## How to Determine Whether a Website Is Using QUIC
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/how-determine-if-website-using-quic
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Determine Whether a Website Is Using QUIC
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Determine Whether a Website Is Using QUIC
+- Last modified: 2026-10-13T07:06Z
 - Summary: You can use any of the following approaches to determine if a website is using QUIC: Browser Developer tools, Firewall Insights logs, and Client packet capture.
 
 ## Make Sure No Transaction Uses QUIC
@@ -1848,13 +1912,13 @@ To use a client packet capture to verify QUIC:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/how-resolve-user-defined-category-conflicts","lastmod":"2026-09-12T07:06Z","nid":"1539100"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/how-resolve-user-defined-category-conflicts","lastmod":"2026-10-13T07:06Z","nid":"1539100"} -->
 ## How to Resolve User-Defined Category Conflicts
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/how-resolve-user-defined-category-conflicts
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Resolve User-Defined Category Conflicts
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Resolve User-Defined Category Conflicts
+- Last modified: 2026-10-13T07:06Z
 - Summary: Sometimes you might notice that you have configured a URL or a keyword under a specific category but the expected category does not show up in the Web Insights logs for the URL even though the URL matches.
 
 Sometimes you might see that you have configured a URL or a keyword under a specific category, but the expected category does not show up in the Web Insights logs for the URL even though the URL matches.
@@ -1916,13 +1980,13 @@ Sometimes, the correct category gets selected for policy enforcement, but a diff
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/how-test-if-website-does-not-work-xff-header","lastmod":"2026-09-12T07:06Z","nid":"1539103"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/how-test-if-website-does-not-work-xff-header","lastmod":"2026-10-13T07:06Z","nid":"1539103"} -->
 ## How to Test Whether a Website Works with the XFF Header
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/how-test-if-website-does-not-work-xff-header
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Test Whether a Website Works with the XFF Header
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Test Whether a Website Works with the XFF Header
+- Last modified: 2026-10-13T07:06Z
 - Summary: X-Forwarded-For is an HTTP header. This header indicates to the destination web server that the web request is forwarded by a proxy on behalf of another IP. If the website is accessible only when SSL inspection is disabled, verify whether the website works well with the XFF header.
 
 If the website is accessible only when SSL inspection is disabled, verify whether the website works well with the XFF header.
@@ -2001,13 +2065,13 @@ Because XFF is a standard header, most web applications should fix their logic t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/how-validate-ssl-configuration-web-server","lastmod":"2026-09-12T07:06Z","nid":"1539104"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/how-validate-ssl-configuration-web-server","lastmod":"2026-10-13T07:06Z","nid":"1539104"} -->
 ## How to Validate the SSL Configuration of a Web Server
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/how-validate-ssl-configuration-web-server
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Validate the SSL Configuration of a Web Server
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Debugging Tools > How to Validate the SSL Configuration of a Web Server
+- Last modified: 2026-10-13T07:06Z
 - Summary: This runbook article describes how to validate the SSL configuration of a web server.
 
 When the Internet & SaaS (ZIA) Public Service Edge either cannot complete the handshake with a web server or detects the certificate as untrusted or bad, it's best to cross-validate certain attributes of the public website's SSL configuration.
@@ -2058,13 +2122,13 @@ When the Internet & SaaS (ZIA) Public Service Edge either cannot complete the ha
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/inspected-despite-do-not-inspect-action","lastmod":"2026-09-12T07:06Z","nid":"1538871"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/inspected-despite-do-not-inspect-action","lastmod":"2026-10-13T07:06Z","nid":"1538871"} -->
 ## Inspected Despite a Do Not Inspect Action
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/inspected-despite-do-not-inspect-action
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > Inspected Despite a Do Not Inspect Action
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > Inspected Despite a Do Not Inspect Action
+- Last modified: 2026-10-13T07:06Z
 - Summary: This article describes how to check why Internet & SaaS access policies inspected a URL despite a configured Do Not Inspect action.
 
 This article describes how to check why Internet & SaaS (ZIA) access policies inspected a URL despite a configured Do Not Inspect action.
@@ -2128,13 +2192,13 @@ If none of the above steps help, please submit a case to [Zscaler Support](https
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-access-control-policies-support-troubleshooting-runbook-0","lastmod":"2026-09-20T07:06Z","nid":"1539484"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-access-control-policies-support-troubleshooting-runbook-0","lastmod":"2026-10-21T07:06Z","nid":"1539484"} -->
 ## Internet & SaaS Access Control Policies Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/internet-saas-access-control-policies-support-troubleshooting-runbook-0
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Internet & SaaS Access Control Policies Support Troubleshooting Runbook
-- Last modified: 2026-09-20T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Internet & SaaS Access Control Policies Support Troubleshooting Runbook
+- Last modified: 2026-10-21T07:06Z
 - Summary: This Zscaler runbook outlines troubleshooting steps for Internet & SaaS access control policies.
 
 The Internet & SaaS Access Control Policies Support Troubleshooting Runbook provides comprehensive guidance for troubleshooting requests related to scenarios involving URL, domain, IP address, file analysis, and related vulnerabilities. It highlights various checks on third-party websites and Zscaler's tools that help you achieve clarity on the security verdicts. By following these structured steps, users can efficiently address issues related to Zscaler's access control policies and ensure proper handling of security threats.
@@ -2219,8 +2283,8 @@ Alternatively, if remote assistance cannot be enabled, download the Web Insights
 ## Internet & SaaS DLP Policies Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/internet-saas-dlp-policies-support-troubleshooting-runbook
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS DLP Policies Support Troubleshooting Runbook
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS DLP Policies Support Troubleshooting Runbook
 - Last modified: 2026-09-20T07:06Z
 - Summary: This Zscaler runbook outlines troubleshooting steps for Internet & SaaS Data Loss Prevention (DLP) policies.
 
@@ -2537,8 +2601,8 @@ At this point, you can compile the issue summary with the data and open a suppor
 ## Internet & SaaS File Type Control Policy Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/internet-saas-filetype-control-policy-support-troubleshooting-runbook
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS File Type Control Policy Support Troubleshooting Runbook
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS File Type Control Policy Support Troubleshooting Runbook
 - Last modified: 2026-08-17T07:06Z
 - Summary: The Internet & SaaS File Type Control Policy Support Troubleshooting Runbook provides step-by-step troubleshooting instructions for resolving common File Type Control issues encountered in Internet & SaaS.
 
@@ -2731,13 +2795,13 @@ Compare the identified file type with the policy rules. If the true type is bloc
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-nanolog-streaming-service-nss-support-troubleshooting-runbook","lastmod":"2026-09-20T07:06Z","nid":"1533716"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-nanolog-streaming-service-nss-support-troubleshooting-runbook","lastmod":"2026-10-21T07:06Z","nid":"1533716"} -->
 ## Internet & SaaS Nanolog Streaming Service Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/internet-saas-nanolog-streaming-service-nss-support-troubleshooting-runbook
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Nanolog Streaming Service Support Troubleshooting Runbook
-- Last modified: 2026-09-20T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Nanolog Streaming Service Support Troubleshooting Runbook
+- Last modified: 2026-10-21T07:06Z
 - Summary: The Internet & SaaS Nanolog Streaming Service (NSS) Support Troubleshooting Runbook outlines troubleshooting steps for diagnosing issues with Nanolog Streaming Service (NSS) deployment.
 
 Zscaler's Nanolog Streaming Service (NSS) is a family of products that enable Zscaler cloud communication with third-party security solution devices for exchanging event logs.
@@ -3710,16 +3774,16 @@ Avoid fetching bulk logs and leverage SIEM (NSS) tools for bulk logs. The time t
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-performance-support-troubleshooting-runbook","lastmod":"2026-09-20T07:06Z","nid":"1532325"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-performance-support-troubleshooting-runbook","lastmod":"2026-12-10T12:35Z","nid":"1532325"} -->
 ## Internet & SaaS Performance Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/internet-saas-performance-support-troubleshooting-runbook
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Performance Support Troubleshooting Runbook
-- Last modified: 2026-09-20T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Performance Support Troubleshooting Runbook
+- Last modified: 2026-12-10T12:35Z
 - Summary: This Zscaler runbook outlines troubleshooting steps for general Internet & SaaS performance issues, categorized into three scopes: the type of traffic impacted, whether Z-Tunnel is affected, and if the Public Service Edge is affected.
 
-The Internet & SaaS Performance Support Troubleshooting Runbook outlines a systematic approach to troubleshooting performance slowness experienced by users. It emphasizes understanding the scope of issues, including differentiating between affected traffic types and assessing user connections to the nearest Zscaler data centers. The troubleshooting steps involve validating traffic forwarding methods, configurations, collecting and analyzing data through performance tests and network diagnostic tools. By following this methodology, you can effectively identify the root causes of performance issues and implement corrective actions to optimize user experience.
+The Internet & SaaS Performance Support Troubleshooting Runbook outlines a systematic approach to troubleshooting performance slowness experienced by users. It emphasizes understanding the scope of issues, including differentiating between affected traffic types and assessing user connections to the nearest Zscaler service locations. The troubleshooting steps involve validating traffic forwarding methods, configurations, collecting and analyzing data through performance tests and network diagnostic tools. By following this methodology, you can effectively identify the root causes of performance issues and implement corrective actions to optimize user experience.
 
 ## Improving Internet & SaaS Performance
 
@@ -3754,7 +3818,7 @@ Non-web traffic can be forwarded to Zscaler using Generic Routing Encapsulation 
 
 Web Only or All Traffic
 
-Check if the user is connected to the nearest Zscaler data center. The syntax is:
+Check if the user is connected to the nearest Zscaler service location. The syntax is:
 
 `https://pac.``<cloudname>``.net/getGatewayEndpoints?srcip=x.x.x.x`
 
@@ -3762,22 +3826,22 @@ Replace `<cloudname>` with your production Zscaler cloud and `x.x.x.x` as Egress
 
 See image.
 
-The output shows the three nearest Zscaler public data centers (excluding regional surcharge data centers).
+The output shows the three nearest Zscaler public service locations (excluding regional surcharge service locations).
 
-There could be a few reasons why the user is not connected to the nearest Zscaler data center:
+There could be a few reasons why the user is not connected to the nearest Zscaler service location:
 
 - Incorrect geo IP mapping in MaxMind.
 - Incorrect subcloud configuration.
 
 ##### Incorrect Geo IP Mapping in MaxMind
 
-Zscaler uses MaxMind for geo IP tagging. When the user turns on Zscaler Client Connector for the first time, it presents its public Egress IP to the Zscaler PAC server. The PAC server performs a lookup for the geolocation of the IP address against MaxMind's database and assigns the nearest Zscaler data center to it.
+Zscaler uses MaxMind for geo IP tagging. When the user turns on Zscaler Client Connector for the first time, it presents its public Egress IP to the Zscaler PAC server. The PAC server performs a lookup for the geolocation of the IP address against MaxMind's database and assigns the nearest Zscaler service location to it.
 
-There could be instances where a user's public IP is mapped to an incorrect location on MaxMind. In such cases, Zscaler can't return the nearest Zscaler data center to the user, which results in Zscaler Client Connector connecting to a location other than the nearest Zscaler data center, thereby causing suboptimal performance.
+There could be instances where a user's public IP is mapped to an incorrect location on MaxMind. In such cases, Zscaler can't return the nearest Zscaler service location to the user, which results in Zscaler Client Connector connecting to a location other than the nearest Zscaler service location, thereby causing suboptimal performance.
 
 As part of troubleshooting, go to [https://www.maxmind.com/en/geoip-demo](https://www.maxmind.com/en/geoip-demo) and search for the egress IP of the user (obtained fromand Your Gateway IP Address section).
 
-If MaxMind returns an incorrect location against a user's public IP, this often means that the user isn't connecting to the nearest Zscaler data center. This inaccuracy must be corrected as soon as possible. The customer or Zscaler can rectify the inaccuracy with MaxMind mapping.
+If MaxMind returns an incorrect location against a user's public IP, this often means that the user isn't connecting to the nearest Zscaler service location. This inaccuracy must be corrected as soon as possible. The customer or Zscaler can rectify the inaccuracy with MaxMind mapping.
 
 Customer initiated:
 
@@ -3787,35 +3851,35 @@ Customer initiated:
 Zscaler initiated:
 
 - Zscaler can perform a geo IP Override of a given IP address upon the customer's request.
-- After Zscaler performs a manual geo IP override, Zscaler stops using the MaxMind geo tags to determine the nearest Zscaler data center, but bases the IP mapping on the data from the local database to determine the nearest Zscaler data center.
+- After Zscaler performs a manual geo IP override, Zscaler stops using the MaxMind geo tags to determine the nearest Zscaler service location, but bases the IP mapping on the data from the local database to determine the nearest Zscaler service location.
 
 If you would like to raise a request to perform a geo IP override, open a Zscaler Support case.
 
 ##### Incorrect Subcloud Configuration
 
-A [subcloud](https://help.zscaler.com/zia/understanding-subclouds) is a subset of Internet & SaaS public data centers or Private Service Edges, where you can pick and choose to which data centers users should connect.
+A [subcloud](https://help.zscaler.com/zia/understanding-subclouds) is a subset of Internet & SaaS public service locations or Private Service Edges, where you can pick and choose to which service locations users should connect.
 
-If there is a misconfiguration in the subcloud, users might connect to a location other than the nearest Zscaler data center.
+If there is a misconfiguration in the subcloud, users might connect to a location other than the nearest Zscaler service location.
 
-If you already have a subcloud provisioned in the Zscaler Admin Console, check to see if the desired Zscaler data center is part of the subcloud.
-
-See image.
-
-Check the App Profile PAC file and confirm that users have no special PAC statements to forward the traffic (from a specific country or a specific egress IP) to a specific Zscaler data center.
-
-If you would like to request that a missing data center be added to your subcloud, or request a new subcloud, contact [Zscaler Support](https://help.zscaler.com/contact-support) with details of your subcloud name.
-
-##### Check if the Nearest Data Center is Enabled with Auto Geo Proximity
-
-To identify a data center with the **Auto Geo Proximity** option enabled, go to [config.zscaler.com](https://config.zscaler.com) and locate the green checkbox next to the **Proxy Hostname** of a data center.
+If you already have a subcloud provisioned in the Zscaler Admin Console, check to see if the desired Zscaler service location is part of the subcloud.
 
 See image.
 
-For content localization, if users are connected from a location which is closer to a Zscaler data center in the neighboring countries, users should leverage the Country Gateway Variable to connect with an in-country Zscaler data center (if available). The Country Gateway Variable supports auto geo proximity and the subcloud.
+Check the App Profile PAC file and confirm that users have no special PAC statements to forward the traffic (from a specific country or a specific egress IP) to a specific Zscaler service location.
 
-Data centers that do not have the Auto Geo Proximity flag enabled are not part of ${GATEWAY} and ${COUNTRY_GATEWAY} PAC resolution by default. The Auto Geo Proximity flags are not enabled for a few Regional Surcharge data centers and some newly provisioned data centers. If a user wants to connect to a data center by proximity, they either must use a subcloud (and include the non-auto proximity data center in it), or must manually add a PAC statement in the App Profile PAC file to connect to that particular data center.
+If you would like to request that a missing service location be added to your subcloud, or request a new subcloud, contact [Zscaler Support](https://help.zscaler.com/contact-support) with details of your subcloud name.
 
-Here are the PAC samples if not using subcloud, where users in Taiwan would like to connect to Zscaler Taipei data center.
+##### Check if the Nearest Service Location is Enabled with Auto Geo Proximity
+
+To identify a service location with the **Auto Geo Proximity** option enabled, go to [config.zscaler.com](https://config.zscaler.com) and locate the green checkbox next to the **Proxy Hostname** of a service location.
+
+See image.
+
+For content localization, if users are connected from a location which is closer to a Zscaler service location in the neighboring countries, users should leverage the Country Gateway Variable to connect with an in-country Zscaler service location (if available). The Country Gateway Variable supports auto geo proximity and the subcloud.
+
+Service locations that do not have the Auto Geo Proximity flag enabled are not part of ${GATEWAY} and ${COUNTRY_GATEWAY} PAC resolution by default. The Auto Geo Proximity flags are not enabled for a few Regional Surcharge service locations and some newly provisioned service locations. If a user wants to connect to a service location by proximity, they either must use a subcloud (and include the non-auto proximity service location in it), or must manually add a PAC statement in the App Profile PAC file to connect to that particular service location.
+
+Here are the PAC samples if not using subcloud, where users in Taiwan would like to connect to Zscaler Taipei service location.
 
 Z-Tunnel 1.0:
 
@@ -3840,7 +3904,7 @@ return "PROXY <SVPN VIP>:443; PROXY ${SECONDARY_GATEWAY}:443;DIRECT";
 }
 ```
 
-If the nearest Zscaler data center has **Auto Geo Proximity**enabled, but a user still can't connect to it, Zscaler uses MaxMind's services to learn the geotagging of an IP address. The most probable cause of this issue is that MaxMind has incorrectly geotagged the user's IP address. Submit a correction request by following the instructions in this section to initiate a correction to the geo IP mapping of the user's egress IP Address.
+If the nearest Zscaler service location has **Auto Geo Proximity**enabled, but a user still can't connect to it, Zscaler uses MaxMind's services to learn the geotagging of an IP address. The most probable cause of this issue is that MaxMind has incorrectly geotagged the user's IP address. Submit a correction request by following the instructions in this section to initiate a correction to the geo IP mapping of the user's egress IP Address.
 
 ### Does the Issue Affect Z-Tunnel 2.0 Only, a Specific Destination, or a Poor Speedtest Result?
 
@@ -3858,16 +3922,16 @@ Compare performance of Z-Tunnel 2.0, PAC, or Manual proxy to find if any slownes
 
 ##### How to Perform a Manual Proxy Test
 
-1. Go to [http://ip.zscaler.com](http://ip.zscaler.com) to find which data center the customer is connected to.
+1. Go to [http://ip.zscaler.com](http://ip.zscaler.com) to find which service location the customer is connected to.
 
 See image.
 
 1. Logout from Zscaler Client Connector.
-2. Then go to [https://config.zscaler.com](https://config.zscaler.com) to find the FQDN of PAC VIP for the data center.
+2. Then go to [https://config.zscaler.com](https://config.zscaler.com) to find the FQDN of PAC VIP for the service location.
 
 See image.
 
-1. Go to the browser's **Internet Options** > **Connections**> **LAN Settings**, set a manual proxy server to FQDN of data center with port 80/443. Add the relevant IdP authentication domains in the proxy bypass.
+1. Go to the browser's **Internet Options** > **Connections**> **LAN Settings**, set a manual proxy server to FQDN of service location with port 80/443. Add the relevant IdP authentication domains in the proxy bypass.
 
 See image.
 
@@ -3880,7 +3944,7 @@ If you observe slowness only with Z-Tunnel 2.0, see [Zscaler Client Connector Pe
 
 Specific Destination
 
-If only specific destinations are affected, first check to which public data centers the specific destinations are routed. Based on this information, you can then determine the appropriate next course of action.
+If only specific destinations are affected, first check to which public service locations the specific destinations are routed. Based on this information, you can then determine the appropriate next course of action.
 
 You can ask the user to provide [ip.zscaler.com](https://ip.zscaler.com) output to verify traffic forwarding information.
 
@@ -3893,9 +3957,9 @@ Find an affected user who is connected to a non-Zscaler environment, such as Gue
 
 ##### Check for Any Active Cloud Incidents on the Zscaler Trust Portal
 
-Check for any open cloud incidents for the affected domain or Zscaler data center on the Trust Portal. If an active incident Trust Post is found, check if the affected website is working through a different Zscaler data center.
+Check for any open cloud incidents for the affected domain or Zscaler service location on the Trust Portal. If an active incident Trust Post is found, check if the affected website is working through a different Zscaler service location.
 
-Potential Workaround: Redirect the impacted traffic to another Zscaler data center (PAC Modification or Policy Based Routing modification), or bypass Zscaler (PAC Modification or Policy Based Routing modification).
+Potential Workaround: Redirect the impacted traffic to another Zscaler service location (PAC Modification or Policy Based Routing modification), or bypass Zscaler (PAC Modification or Policy Based Routing modification).
 
 Compile all the data collected and open a support case with [Zscaler Support](https://help.zscaler.com/contact-support).
 
@@ -3907,7 +3971,7 @@ Assess user impact in terms of performance, or if the user complaint is about po
 
 Relying solely on Speedtest results is insufficient to determine performance issues. It is important to determine if the issue is about performance and if the user experience is impacted.
 
-If there is an actual impact on end user performance, go to Zscaler Public Data Center to continue with the troubleshooting.
+If there is an actual impact on end user performance, go to Zscaler Public Service Location to continue with the troubleshooting.
 
 ##### Only Poor Speedtest Result
 
@@ -3921,7 +3985,7 @@ Run the Zscaler Cloud Performance Test Tool to get the Download and Upload speed
 
 See image.
 
-Study the output indicators, such as a map view of the user's location, user location, and the Zscaler data center, latency, jitter, and packet loss that can contribute to slow speeds.
+Study the output indicators, such as a map view of the user's location, user location, and the Zscaler service location, latency, jitter, and packet loss that can contribute to slow speeds.
 
 The More Diagnostics tab can give a comparison between Zscaler Client Connector and Direct speed results (Z-Tunnel 2.0 only).
 
@@ -3944,9 +4008,9 @@ See image.
 
 See image.
 
-### Zscaler Public Data Center
+### Zscaler Public Service Location
 
-This section assumes that all customer traffic is being affected by specific locations. This runbook focuses on user traffic forwarded to Zscaler public data center only.
+This section assumes that all customer traffic is being affected by specific locations. This runbook focuses on user traffic forwarded to Zscaler public service location only.
 
 All Destinations
 
@@ -3962,11 +4026,11 @@ If the result is `Normal Loading with Direct Access`, then continue to collect W
 
 ##### Check for Any Active Cloud Incidents on Zscaler Admin Console
 
-Check for any open cloud incidents for the affected domain or Zscaler data center on Trust Portal.
+Check for any open cloud incidents for the affected domain or Zscaler service location on Trust Portal.
 
 If an active incident Trust Post is found, complete the following:
 
-- Check if the performance improves when using a different Zscaler Data Center and perform traffic failover according to Traffic Forwarding methods.
+- Check if the performance improves when using a different Zscaler Service Location and perform traffic failover according to Traffic Forwarding methods.
 - Compile all the data collected and open a support case with [Zscaler Support](https://help.zscaler.com/contact-support).
 
 ##### Check for Traffic Imbalance
@@ -4024,9 +4088,9 @@ Recommendation:
 - Add more IP address in the NAT pool for better load distribution per Proxy instance.
 - Zscaler recommends adopting Z-Tunnel 2.0 and ensure the Egress IP is associated to a Known Location.
 
-##### Review Client and Zscaler Data Center MTR
+##### Review Client and Zscaler Service Location MTR
 
-The following sections describe reviewing data center MTR.
+The following sections describe reviewing service location MTR.
 
 ###### Collecting Forward MTR
 
@@ -4074,7 +4138,7 @@ See image.
 
 ##### Evaluating ZDX Data
 
-Use this section when your organization has a Zscaler Digital Experience (ZDX) subscription, and you must narrow down performance issues using user‑level experience, network path, and device metrics.
+Use this section when your organization has a Digital Experience (ZDX) subscription, and you must narrow down performance issues using user‑level experience, network path, and device metrics.
 
 Confirm ZDX probes are configured for at least one of the impacted applications before proceeding. See [About Probes](https://help.zscaler.com/zdx/about-probes) for probe and feature availability by subscription level.
 
@@ -4161,13 +4225,13 @@ Compile all the data collected and open a support case with [Zscaler Support](ht
 
 [Image: FQDN of PAC VIP]
 
-[Image: Data Center]
+[Image: Service Location]
 
 [Image: Auto Geo Proximity]
 
 [Image: Edit Subcloud]
 
-[Image: Nearest Zscaler Data Center]
+[Image: Nearest Zscaler Service Location]
 
 [Image: Firewall Insights]
 <!-- /ZS-ARTICLE -->
@@ -4178,8 +4242,8 @@ Compile all the data collected and open a support case with [Zscaler Support](ht
 ## Internet & SaaS Security Policies Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/internet-saas-security-policies-support-troubleshooting-runbook
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Security Policies Support Troubleshooting Runbook
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Security Policies Support Troubleshooting Runbook
 - Last modified: 2026-09-20T07:06Z
 - Summary: This Zscaler runbook outlines troubleshooting steps for Internet & SaaS security policies.
 
@@ -4549,13 +4613,13 @@ Provide the following data:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-traffic-forwarding-support-troubleshooting-runbook","lastmod":"2026-09-20T07:06Z","nid":"1532271"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/internet-saas-traffic-forwarding-support-troubleshooting-runbook","lastmod":"2026-12-02T09:59Z","nid":"1532271"} -->
 ## Internet & SaaS Traffic Forwarding Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/internet-saas-traffic-forwarding-support-troubleshooting-runbook
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Traffic Forwarding Support Troubleshooting Runbook
-- Last modified: 2026-09-20T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Traffic Forwarding Support Troubleshooting Runbook
+- Last modified: 2026-12-02T09:59Z
 - Summary: The Internet & SaaS Traffic Forwarding Support Troubleshooting Runbook outlines troubleshooting steps for Internet & SaaS traffic forwarding performance issues.
 
 The Internet & SaaS Traffic Forwarding Support Troubleshooting Runbook provides troubleshooting steps for improving Internet & SaaS's traffic forwarding performance.
@@ -4596,17 +4660,17 @@ If Zscaler Client Connector is showing a specific error message, see the [Zscale
 
 When there is an incident with a complete internet outage (affecting all destinations), you must gather information to determine whether the issue likely originates from Zscaler's platform or your infrastructure.
 
-After the scope of the affected traffic is understood for all destinations, you can troubleshoot the issue based on the Zscaler data center (DC) platform and the specific traffic forwarding method in use.
+After the scope of the affected traffic is understood for all destinations, you can troubleshoot the issue based on the Zscaler service location platform and the specific traffic forwarding method in use.
 
 Check for Active Incidents on the Zscaler Trust Portal
 
-Check for any open cloud incidents for the affected domain or Zscaler DC on the Zscaler Trust Portal.
+Check for any open cloud incidents for the affected domain or Zscaler on the Zscaler Trust Portal.
 
-If an active incident trust post is found, the potential workaround is to fail over the traffic to another Zscaler DC (PAC Modification or Tunnel Failover).
+If an active incident trust post is found, the potential workaround is to fail over the traffic to another Zscaler (PAC Modification or Tunnel Failover).
 
-Zscaler Public Data Center
+Zscaler Public Service Location
 
-The following sections describe how to troubleshoot Zscaler public DC issues.
+The following sections describe how to troubleshoot Zscaler public issues.
 
 PAC File, Explicit Proxy, and DPP
 
@@ -4631,7 +4695,7 @@ Validate the connection on 80/443/DPP, using ping and Telnet tools to validate t
 
 In addition, copy the PAC URL from the Zscaler Admin Console and confirm if the impacted user device can download the PAC file successfully.
 
-If the user device can download the PAC file, open the downloaded PAC file to identify the primary and secondary DC. Run reachability tests (ping and Telnet) towards the primary and secondary DC.
+If the user device can download the PAC file, open the downloaded PAC file to identify the primary and secondary . Run reachability tests (ping and Telnet) towards the primary and secondary .
 
 ##### Successful PING
 
@@ -4653,7 +4717,7 @@ In addition, you can copy the PAC URL used by the Zscaler Admin Console and conf
 
 See image.
 
-If the user device can download the PAC file, open the downloaded PAC file to identify the primary and secondary DC. Run reachability tests (ping and Telnet) for the primary and secondary DC.
+If the user device can download the PAC file, open the downloaded PAC file to identify the primary and secondary . Run reachability tests (ping and Telnet) for the primary and secondary .
 
 See image.
 
@@ -4685,11 +4749,11 @@ In order to avoid IP fragmentation, determine the size of the IP packets that th
 
 Perform a test with a manual proxy to confirm if the issue is PAC-related. To perform a manual proxy text:
 
-1. Go to [http://ip.zscaler.com](http://ip.zscaler.com) to find the DC the customer is connected to. See image.
+1. Go to [http://ip.zscaler.com](http://ip.zscaler.com) to find the the customer is connected to. See image.
 
-1. Log out of Zscaler Client Connector, then go to https://config.zscaler.com to find the FQDN of PAC VIP for the DC. See image.
+1. Log out of Zscaler Client Connector, then go to https://config.zscaler.com to find the FQDN of PAC VIP for the . See image.
 
-1. In the browser's**Internet Options**, go to **Connections**> **LAN Settings** and set a manual proxy server to the FQDN of the DC, with port 80/443. Add the relevant IdP authentication domains in the proxy bypass. See image.
+1. In the browser's**Internet Options**, go to **Connections**> **LAN Settings** and set a manual proxy server to the FQDN of the , with port 80/443. Add the relevant IdP authentication domains in the proxy bypass. See image.
 
 1. Visit an HTTP website (e.g., [http://isitfridayyet.net](http://isitfridayyet.net)) to complete the Zscaler cookie authentication process. If the test page loads, focus your troubleshooting on the PAC file.
 
@@ -4733,9 +4797,9 @@ The following sections describe how to troubleshoot GRE tunnels.
 
 When the GRE tunnel is not coming up, take the following steps:
 
-Confirm network connectivity between the customer gateway and the Zscaler DC:
+Confirm network connectivity between the customer gateway and the Zscaler :
 
-1. From the customer gateway, ping the Zscaler DC GRE VIP: `ping <Zscaler GRE VIP>`If the GRE VIP is not reachable, check the network infrastructure for potential firewalls, access control lists (ACLs), or any other rules restricting access:
+1. From the customer gateway, ping the Zscaler GRE VIP: `ping <Zscaler GRE VIP>`If the GRE VIP is not reachable, check the network infrastructure for potential firewalls, access control lists (ACLs), or any other rules restricting access:
   - Perform a packet capture on the edge device to verify that traffic is leaving the customer network.
   - Engage with the ISP to ensure there are no restrictions on GRE traffic.
 2. If network reachability is confirmed, validate tunnel connectivity by testing the GRE tunnel. Ping the Zscaler GRE internal IP from the GRE gateway: `ping <Zscaler GRE Internal IP> source <tunnel-interface>`Example: ping 172.21.37.162 source tun1
@@ -4799,11 +4863,11 @@ To validate the Tunnel Monitoring configuration, verify if proper health monitor
 
 To learn more, see [Best Practices for Deploying GRE Tunnels](https://help.zscaler.com/zia/best-practices-deploying-gre-tunnels).
 
-#### Check for Maintenance Activities on Zscaler Data Center
+#### Check for Maintenance Activities on Zscaler Service Location
 
-Scheduled maintenance or events on the Zscaler DC might temporarily affect GRE tunnels. Verify whether there were any ongoing activities for the given time period.
+Scheduled maintenance or events on the Zscaler might temporarily affect GRE tunnels. Verify whether there were any ongoing activities for the given time period.
 
-Zscaler recommends configuring Failover tunnel and IP SLA monitoring to seamlessly switch the traffic to secondary DC in cases of any issue with the primary DC.
+Zscaler recommends configuring Failover tunnel and IP SLA monitoring to seamlessly switch the traffic to secondary in cases of any issue with the primary .
 
 #### Validate the Network Path
 
@@ -4906,7 +4970,7 @@ When the IPSec tunnel is not coming up, take the following steps.
 
 New tenants of an organization can no longer establish IKEv1 IPSec tunnels. If you are trying to set up an IPSec tunnel for the first time and your device only supports IKEv1, you must raise a support case with Zscaler to enable IKEv1 for your organization. Otherwise, configure the tunnel using IKEv2, which is recommended for all new deployments.
 
-1. Validate the network reachability. Confirm network connectivity between the customer gateway and the Zscaler DC. Ping the Zscaler DC IPSec VIP from the customer gateway: `ping <Zscaler IPSec VIP>`To learn more, see [Locating the Hostnames and IP Addresses for Public Service Edges for Internet & SaaS](https://help.zscaler.com/zia/locating-hostnames-and-ip-addresses-zia-public-service-edges).
+1. Validate the network reachability. Confirm network connectivity between the customer gateway and the Zscaler . Ping the Zscaler IPSec VIP from the customer gateway: `ping <Zscaler IPSec VIP>`To learn more, see [Locating the Hostnames and IP Addresses for Public Service Edges for Internet & SaaS](https://help.zscaler.com/zia/locating-hostnames-and-ip-addresses-zia-public-service-edges).
 2. If the IPSec VIP is not reachable:
   1. Check the network infrastructure for potential firewalls, access control lists, or any other rules restricting access.
   2. Perform a packet capture on the edge device to verify that traffic is leaving the customer network.
@@ -4954,20 +5018,20 @@ Perform the following checks to rule out issues caused by misconfiguration or un
 
 Zscaler recommends customers configure an Active/Standby pair of IPSec tunnels with automatic failover based on application-layer health monitoring. When the IPSec tunnel alternates between up and down states frequently, take the following steps:
 
-1. Validate Tunnel Monitoring Configuration. Verify if proper health monitoring is in place. Zscaler recommends configuring HTTP probes for GRE tunnels to monitor health.
+1. Validate Tunnel Monitoring Configuration. Verify if proper health monitoring is in place. Zscaler recommends configuring HTTP probes for IPSec tunnels to monitor health.
 2. You can use ICMP probes if HTTP probes are not supported by the gateway device.
 3. Confirm that the health probes are targeting gateway.<cloudname>.net/vpntest.
-4. Test automatic failover by ensuring traffic shifts seamlessly to the secondary GRE tunnel if the primary fails.
+4. Test automatic failover by ensuring traffic shifts seamlessly to the secondary IPSec tunnel if the primary fails.
 5. Enter `show ip sla summary` on a Cisco gateway to confirm the status of IP SLA probes. `IP SLAs Latest Operation Summary Codes: * active, ^ inactive, ~ pending ID Type Destination Stats Return Last (ms) Code Run ----------------------------------------------------------------------- *1 http 172.17.27.2 RTT=619 OK 3 seconds ago *2 http 172.17.27.6 RTT=1377 OK 3 seconds ago`
 6. Enter `show ip sla statistics` command to see operation statistics information. `IP SLAs Latest Operation Statistics IP SLA operation id: 1 Latest RTT: NoConnection/Busy/Timeout Latest operation start time: *02:29:07.511 UTC Sat May 19 2012 Latest operation return code: Timeout Number of successes: 0 Number of failures: 2 Operation time to live: Forever`
 
 To learn more, see [Configuring an IPSec VPN Tunnel](https://help.zscaler.com/zia/configuring-ipsec-vpn-tunnel).
 
-#### Check for Maintenance Activities on Zscaler DC.
+#### Check for Maintenance Activities on Zscaler .
 
-Scheduled maintenance or events on the Zscaler DC might temporarily affect GRE tunnels. Verify whether there were any ongoing activities for the given time period.
+Scheduled maintenance or events on the Zscaler might temporarily affect IPSec tunnels. Verify whether there were any ongoing activities for the given time period.
 
-Zscaler recommends configuring Failover tunnel and IP SLA monitoring to seamlessly switch the traffic to secondary DC in cases of any issue with the primary DC.
+Zscaler recommends configuring Failover tunnel and IP SLA monitoring to seamlessly switch the traffic to secondary in cases of any issue with the primary .
 
 ##### Validate the Network Path
 
@@ -5153,13 +5217,13 @@ Note that Zscaler supports up to 8 Security Protection Data per direction, and a
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/not-allowed-browse-category","lastmod":"2026-09-12T07:06Z","nid":"1538928"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/not-allowed-browse-category","lastmod":"2026-12-02T09:59Z","nid":"1538928"} -->
 ## Not Allowed to Browse this Category
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/not-allowed-browse-category
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Not Allowed to Browse this Category
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Not Allowed to Browse this Category
+- Last modified: 2026-12-02T09:59Z
 - Summary: This runbook article describes what to do if you get a message saying that Zscaler blocked the site because its content falls into a category that your organization has restricted.
 
 This runbook article describes what to do if you get a message saying that the Zscaler service blocked the site because its content falls into a category that your organization has restricted.
@@ -5177,7 +5241,7 @@ The following sections describe troubleshooting options.
 Review the Web Insights logs related to these transactions:
 
 - You must set the web log filter **Blocked Policy Type** to **URL Filtering** to show all the transactions blocked because the Zscaler service is not allowed to browse this category. Additional filters for username or client IP and URL search must also be specified.
-- Review the following important columns in the Web Insights logs: Event Time, SSL Policy Reason, Protocol, URL, URL Category, URL Categorization Method, Blocked Policy Name, and Data Center.
+- Review the following important columns in the Web Insights logs: Event Time, SSL Policy Reason, Protocol, URL, URL Category, URL Categorization Method, Blocked Policy Name, and Service Location.
 - The **Blocked Policy Name** column shows the policy name. Note down the set of URL Categories configured in this rule.
 - If the **Protocol**column shows **SSL**, then the URL column only shows the FQDN part of the URL. Make sure that the URL category in question is not defined with a URL path or keywords. If you wish to apply a URL filtering policy based on the URL path or keywords, you must configure SSL Inspection for this traffic. Review the value in [SSL Policy Reason](https://help.zscaler.com/troubleshooting-runbooks/ssl-policy-reason-runbook) and configure SSL Inspection if your business permits SSL Inspection for this domain.
 
@@ -5189,7 +5253,7 @@ The following section describes how to review two different URL categories.
 
 If yes:
 
-1. If only the first request going through a data center shows the **URL Category** as **Miscellaneous**or **Newly Registered** **and Observed Domains**, but the subsequent transactions show a more specific category, it could be due to [AI/ML-Based Content Categorization](https://help.zscaler.com/zia/configuring-advanced-policy-settings#Dynamic).
+1. If only the first request going through a service location shows the **URL Category** as **Miscellaneous**or **Newly Registered** **and Observed Domains**, but the subsequent transactions show a more specific category, it could be due to [AI/ML-Based Content Categorization](https://help.zscaler.com/zia/configuring-advanced-policy-settings#Dynamic).
 2. If **AI/ML-Based Categorization** is enabled, and you have configured SSL inspection for the **Miscellaneous URL** category, the transaction initially gets inspected. However, the Service Edge can determine a specific URL category based on the content in the server's response due to AI/ML-based content categorization. Because the Service Edge has already decrypted the transaction, it can't enforce the SSL inspection bypass for the dynamically determined category. But it applies any other policies based on the rules for this category. This dynamic category also gets logged in the Web Insights log for such transactions. As a result, it can appear in the web logs that the transaction to a URL (e.g., Finance) was inspected, but in this particular case it was inspected because the URL was initially categorized as **Miscellaneous**.
 
 ##### Is There a URL Filtering Policy Rule that Should Have Allowed This Transaction?
@@ -5241,13 +5305,13 @@ If none of the above steps help, submit a case to [Zscaler Support](https://help
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/not-allowed-use-http-tunnel","lastmod":"2026-09-12T07:06Z","nid":"1538960"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/not-allowed-use-http-tunnel","lastmod":"2026-10-13T07:06Z","nid":"1538960"} -->
 ## Not Allowed to Use HTTP Tunnel
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/not-allowed-use-http-tunnel
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Not Allowed to Use HTTP Tunnel
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Not Allowed to Use HTTP Tunnel
+- Last modified: 2026-10-13T07:06Z
 - Summary: This runbook describes how to deal with URLs when they they are rejected by a policy action due to a Not allowed to user HTTP tunnel response.
 
 An HTTP tunneling attempt on a non-HTTP port was detected and blocked because the organization has enabled the option to Block tunneling to non-web ports.
@@ -5294,8 +5358,8 @@ If none of the above steps help, submit a case to [Zscaler Support](https://help
 ## Private Access App Connector Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/private-access-app-connector-support-troubleshooting-runbook
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Private Access App Connector Support Troubleshooting Runbook
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Private Access App Connector Support Troubleshooting Runbook
 - Last modified: 2026-09-20T07:06Z
 - Summary: The Private Access App Connector Support Troubleshooting Runbook is designed to assist in troubleshooting issues with the Private Access App Connector to maintain seamless connectivity and service. It offers clear, actionable steps for diagnosing and resolving problems while highlighting the importance of following Zscaler best practices.
 
@@ -6773,8 +6837,8 @@ To learn more, see [Monitoring App Connector Performance](https://help.zscaler.c
 ## Private Access Log Streaming Service (LSS) Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/private-access-log-streaming-service-lss-support-troubleshooting-runbook
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Private Access Log Streaming Service (LSS) Support Troubleshooting Runbook
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Private Access Log Streaming Service (LSS) Support Troubleshooting Runbook
 - Last modified: 2026-09-20T07:06Z
 - Summary: The Private Access Log Streaming Service (LSS) Support Troubleshooting Runbook outlines troubleshooting steps for LSS performance issues.
 
@@ -6946,525 +7010,13 @@ The following section describes resolutions.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/private-access-performance-support-troubleshooting-runbook","lastmod":"2026-10-02T14:39Z","nid":"1533933"} -->
-## Private Access Performance Support Troubleshooting Runbook
-
-- Source: https://help.zscaler.com/troubleshooting-runbooks/private-access-performance-support-troubleshooting-runbook
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Private Access Performance Support Troubleshooting Runbook
-- Last modified: 2026-10-02T14:39Z
-- Summary: This Zscaler runbook outlines troubleshooting steps for general Private Access performance issues, categorized into four scopes: issues accessing a applications, issues with all applications from a specific App Connector, issues that affect a specific location or locations, or an issue with a single broker or the whole data center.
-
-The Private Access Performance Support Troubleshooting Runbook outlines a systematic approach to troubleshooting performance slowness experienced by users. It emphasizes understanding the scope of issues, including isolating between affected applications types. The troubleshooting steps involve validating Private Access slowness check points, configurations, collecting and analyzing data through network diagnostic tools and Digital Experience (ZDX) (if available). By following this methodology, engineers can effectively identify the root causes of performance issues and implement corrective actions to optimize the user experience.
-
-## Review ZDX Information
-
-The ZDX service is built as a multi-tenant, cloud-based monitoring platform to probe, benchmark, and measure the digital experiences for every single user within your organization. ZDX lets you monitor granular details for users, devices, applications, and more.
-
-If your organization has a ZDX subscription, the following sections describe how to check for performance issues.
-
-Log In to the Zscaler Admin Console to View the ZDX probes
-
-Check the score of the Application that is having an issue.
-
-See image.
-
-If you observe [a low ZDX Score](https://help.zscaler.com/zdx/about-zdx-score), then verify the following:
-
-1. Ensure the [probes](https://help.zscaler.com/zdx/configuration/probes) are configured correctly. See image.
-2. Check the Path between the Client and the Application. See image.
-3. If any of the paths show an anomaly (e.g., high latency), then find the problematic hop and perform the following actions:
-  1. If the problematic hop is either one hop before Zscaler or on the Zscaler hop itself, then compile all the data evidence and open a [Zscaler Support](https://help.zscaler.com/contact-support) ticket.
-  2. If the problematic hop is before your egress gateway or on the intermediate hop to Zscaler, then work with your network team to investigate further. You can engage your ISP to check for path optimization.
-  3. If the Web probe is configured, then check the DNS resolution and time taken to load the page. See image.
-4. Check client health as provided by the ZDX dashboard if there is any potential issue on the client's workstation. See image.
-
-Take note of the details along with screenshots if you find any unusual data points on the ZDX.
-
-#### Using the ZDX Deep Tracing Feature
-
-If your organization has a [ZDX subscription that supports Diagnostics](https://help.zscaler.com/zdx/about-probes), you can enable [Deep Tracing](https://help.zscaler.com/zdx/about-deep-tracing) for the reported application.
-
-See image.
-
-You can configure the diagnostics between 5 and 60 mins.
-
-See image.
-
-The collected diagnostics data gives more insights that help in narrowing down the issue.
-
-See image.
-
-Slowness Accessing a Specific Application
-
-Follow the SMB Application or Other Applications section to start the troubleshooting on different checkpoints.
-
-#### SMB Application
-
-The Server Message Block (SMB) protocol is a client-server communication protocol used for sharing access to files, printers, serial ports, and other resources on a network. Known as a response-request protocol, the SMB protocol is one of the most common methods used for network communications. In this model, the client sends an SMB request to the server to initiate the connection. When the server receives the request, it replies by sending an SMB response back to the client, establishing the communication channel necessary for a two-way conversation.
-
-SMB as a protocol is extremely sensitive to latency. Introduction of additional hops in the network path can degrade performance.
-
-To learn more, see [Configuring Access to Distributed File Servers](https://help.zscaler.com/zpa/configuring-access-distributed-file-servers).
-
-#### Recommendations for Zscaler Client Connector
-
-The following sections describe recommendations for users with Zscaler Client Connector.
-
-##### Zscaler Client Connector Version Check
-
-Ensure Zscaler Client Connector version is 3.6.1.21 or later for Windows is configured in Windows Lightweight Filter (LWF) mode. You can change the Zscaler Client Connector log mode to Info.
-
-See image.
-
-##### Zscaler Client Connector Tunnel Protocol Check
-
-Ensure DTLS is not enabled and Zscaler Client Connector is running in TLS mode.
-
-See image.
-
-#### Recommendations for Private Access App Connectors
-
-The following sections describe recommendations for Private Access App Connectors.
-
-##### Enable Private Access App Connector’s TCP Quick Acknowledgment
-
-TCP Quick Acknowledgment is used to improve performance of applications that use specific protocols (e.g., SMB protocol). You should enable TCP Quick Acknowledgment for the App Connector group to perform TCP Quick Acknowledgment for applications.
-
-See image.
-
-If you don’t find this configuration on the [App Connector Groups](https://help.zscaler.com/zpa/editing-connector-groups), you can request for the feature by opening a [Zscaler Support](https://help.zscaler.com/contact-support) provisioning ticket.
-
-##### Recommendation for App Connector Groups
-
-The following sections describe recommendations for users with App Connector Groups.
-
-###### Enable TCP Quick Acknowledgment
-
-See the previous Enable Private Access App Connector’s TCP Quick Acknowledgment section.
-
-###### Adding Specific Private Infrastructure
-
-- App Connectors: Adding App Connectors specifically for the SMB traffic helps reduce congestion. This also helps to enable Quick Acknowledgment only for specific traffic rather than all traffic on the App Connectors
-- Private Service Edge: Consult with Zscaler Support where adding Private Service Edge might help reduce the latency compared with a Zscaler public data center.
-
-###### Recommendation for Windows Defender
-
-Microsoft Windows Defender is commonly used to protect endpoints against malware and viruses. By default, Microsoft Windows Defender scans all files acquired over the network. When it scans SMB transfers, it can add a lot of delay, likely due to the chatty nature of SMB protocol.
-
-To address this issue or to determine whether it is a contributing factor to slow performance, you can add an exclusion for the network share drive in the Defender settings. Remember that adding exclusions creates a potential security risk, so only exclude items you are certain are safe.
-
-The following are the steps to add an exclusion in the Defender settings:
-
-1. Search for `Windows Security` in the **Start Menu**. See image.
-2. Go to the **Virus and Threat Protection** menu and select **Manage settings** See image.
-3. Go to **Exclusions**and click **Add or remove exclusions**. See image.
-4. From the available options, select **Add an exclusion** and enter the drive letter of the network drive. See image.
-
-###### Recommendation from Microsoft
-
-SMB2 is a verbose protocol with many small TCP messages traversing back and forth. It offers room to enable request pipelining to improve latency. To learn more, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/windows-server/administration/performance-tuning/role/file-server/).
-
-##### Other Applications
-
-The next section applies to other application performance issues reported for Private Access. Follow the troubleshooting steps based on each check point.
-
-###### Client Side
-
-It is important to find out the location of the application and user.
-
-From the Zscaler Admin Console:
-
-1. From the navigation menu, go to **Data Explorer**> **Private Access** > **Private Diagnostics**and select **User Activity**from the **Log Type**drop-down menu to identify the data path for a Private Access connection based on the following fields:
-  - User Location and Public IP address.
-  - Public Service Edge Name (Format: AA-AA-NNNN) or Private Service Edge Name (the format is dictated by your [Private Service Edge for Private Access Configuration](https://help.zscaler.com/zpa/about-zpa-private-service-edges)). See image.
-2. From Zscaler Client Connector, go to the **Private Access** tab, then take note of the **Broker IP address**. See image.
-
-You can collect My Traceroute (MTR) from the client workstation towards the Private Access Broker IP address.
-
-###### Review Client and Zscaler Data Center MTR
-
-The followings sections describe how to review client and Zscaler data center MTR.
-
-**Collecting MTR**
-
-From Zscaler Client Connector towards the Private Access Broker IP address:
-
-1. Use the WinMTR tool, which you can download from sites such as [sourceforge.net](https://sourceforge.net)or[winmtr.en.uptodown.com](https://winmtr.en.uptodown.com).
-2. Get the **Service Edge for Private Access IP address** from Zscaler Client Connector's **Private Access** tab. See image.
-3. Enter the **Service Edge for Private Access IP address** in the **Host**option in the WinMTR tool.
-4. Click **Start**. See image. Remember to deselect **Resolves names** before collecting this data so that you can see the IP addresses of all the **Hops**. See image.
-5. After the MTR is started, keep it running for at least 300 packets. You might run it for more packets as well. However, 300 is the minimum count needed. After it is complete, you can stop it. See image.
-6. Next, you must save this output. To do so, click **Export Text**. The following image is an example. See image. For Zscaler Client Connector in Zscaler Tunnel (Z-Tunnel) 2.0 mode, log out of Zscaler Client Connector first before you collect the MTR.
-
-**Analyzing MTR**
-
-When analyzing MTR:
-
-1. Verify latency. ICMP rate limiting can also create the appearance of latency. The latency between hops 4 and 5 draws attention. However, after the 5th hop, the latency drops drastically. The actual latency measured here is about 40ms. In cases like this, MTR draws attention to an issue that does not affect the service. Consider the latency to the final hop when evaluating an MTR report. See image.
-2. The amount of latency jumps significantly between hops 3 and 4 remains high. This might point to a network latency issue as round trip times (RTTs) remain high after the 4th hop. While there is a large jump in latency between hosts 3 and 4, the latency does not increase unusually in any subsequent hops. From this, it is logical to assume that there is some issue with the 4th hop. See image.
-3. Verify packet loss. The loss reported between hops 1 and 2 is likely due to rate limiting on the second hop. If the loss continues for more than one hop, then it is possible that there are packet loss or routing issues. See image.
-4. There is 60% loss between hops 2 and 3 as well as between hops 3 and 4. You can assume that the 3rd and 4th hop are likely to lose some amount of traffic because no subsequent host reports zero loss. However, some of the losses are due to rate limiting as several of the final hops are only experiencing 40% loss. When different amounts of loss are reported, always trust the reports from later hops. Some loss is due to problems with the return route. Packets reach their destination without error but have a difficult time making the return trip. See image.
-
-**App Connector Side**
-
-From the Zscaler Admin Console:
-
-1. From the navigation menu, go to **Data Explorer**> **Private Access** > **Private Diagnostics**and select **User Activity**from the **Log Type** drop-down menu to identify the App Connector for a Private Access connection based on the App Connector Name and IP address that is serving the traffic for that particular Private Access connection. See image.
-2. Based on all the App Connectors configured, observe if the App Connector that are serving the traffic is the best for serving this traffic in terms of Geo location and latency aspect.
-3. Go to **Private Access**> **Private Infrastructure** > **App Connectors** and select the App Connector **Name**. Scroll down to note the Public IP address of the particular App Connector. See image.
-
-###### Review App Connector and Zscaler Data Center and Application Server MTR
-
-The following sections describe how to review the App Connector and Zscaler data center and application server MTR.
-
-**Collecting MTR**
-
-You can collect MTR:
-
-- From the App Connector towards the Private Access Broker IP address.
-- From the App Connector towards the Application IP address.
-
-To collect MTR:
-
-1. Access the App Connector identified earlier using CLI or SSH.
-2. Run the following command to collect 300 packets of MTR towards the Private Service Edge for Private Access (Broker) IP address (in x.x.x.x format): `mtr -nrzc 300 x.x.x.x`
-3. After the MTR report is ready, take a screenshot or save the MTR output in a text file. See image.
-4. Run the following command to collect 300 packets of MTR towards the application server IP address (in y.y.y.y format): `mtr -nrzc 300 y.y.y.y`
-5. After the MTR report is ready, take a screenshot or save the MTR output in a text file. See image.
-
-**Analyzing MTR**
-
-To analyze the MTR:
-
-1. Verify latency. ICMP rate limiting can also create the appearance of latency. The latency between hops 4 and 5 draws attention. However, after the 5th hop, the latency drops drastically. The actual latency measured here is about 40ms. In cases like this, MTR draws attention to an issue that does not affect the service. Consider the latency to the final hop when evaluating an MTR report. See image.
-2. The amount of latency jumps significantly between hops 3 and 4 remains high. This might point to a network latency issue as round trip times remain high after the 4th hop. While there is a large jump in latency between hosts 3 and 4, the latency does not increase unusually in any subsequent hops. From this, it is logical to assume that there is some issue with the 4th hop. See image.
-3. Verify packet loss. The loss reported between hops 1 and 2 is likely due to rate limiting on the second hop. If the loss continues for more than one hop, then it is possible that there are packet loss or routing issues. See image.
-4. There is 60% loss between hops 2 and 3 as well as between hops 3 and 4. We can assume that the 3rd and 4th hop is likely to lose some amount of traffic because no subsequent host reports zero loss. However, some of the losses are due to rate limiting as several of the final hops are only experiencing 40% loss. When different amounts of loss are reported, always trust the reports from later hops. Some loss can is explained by problems in the return route. Packets reach their destination without error but have a difficult time making the return trip. See image.
-5. From the navigation menu, go to **Data Explorer**>**Private Access**>**Private Diagnostics**, and select **Events**from the **Log Type** drop-down menuto find any error reported for App Connectors. See image.
-6. Go to **Private Access > Private Infrastructure**> **App Connectors**, then select the App Connector name to see the **App Connector Details**and find any high utilization for Bandwidth Trends, CPU Trends, and Memory Utilization Trends. See image.
-7. Go to **Private Access**>**Private Infrastructure**> **App Connectors**, then select the App Connector name to see the **App Connector** **Details**and find any high TCP latency between the App Connectors and Service Edge for Private Access (Broker). See image.
-
-To learn more, see [App Connector Details](https://help.zscaler.com/zpa/viewing-app-connectors-dashboard).
-
-There are different types of RTTs:
-
-- App Connector to Service Edge Latency (app_rtt) corresponds to the RTT that is calculated at the start of a TCP connection (i.e., during TCP three-way handshake),
-- App Connector to Service Edge TCP Latency (tcp_rtt) corresponds to the continued RTT that is calculated after the said connection is established (i.e., as the connection progresses after the three-way handshake).
-- Connection Setup Time available under diagnostics is used to check the latency values.
-
-###### Application Side
-
-Check if all users connecting to this application are experiencing the same poor performance.
-
-Check with the Application team if the application service is present in optimal health.
-
-Issue Seen with All Applications from a Specific App Connector
-
-If the issue symptom resides on a specific App Connector, review the following troubleshooting guide on App Connector.
-
-#### App Connector Side
-
-From the Zscaler Admin Console:
-
-1. From the navigation menu, go to **Data Explorer**> **Private Diagnostics**and select **User Activity**from the **Log Type** to identify the App Connector for a Private Access connection based on the App Connector Name and IP address that is serving the traffic for that particular Private Access connection. See image.
-2. Based on all the App Connectors configured, observe if the App Connector that is serving the traffic is the best for serving this traffic in terms of Geo location and latency aspect.
-3. From the navigation menu, go to **Private Access**> **Private Infrastructure** > **App Connector** and select the configuration name, and note the Public IP address of the particular App Connector. See image.
-
-##### Review App Connector and Zscaler Data Center and Application Server MTR
-
-You can collect MTR:
-
-- From the App Connector towards the Private Access Broker IP address.
-- From the App Connector towards the Application IP address.
-
-To access the App Connector identified earlier using the CLI or SSH:
-
-1. Run the following command to collect 300 packets of MTR towards the Private Service Edge for Private Access (Broker) IP address (using the format x.x.x.x): `mtr -nrzc 300 x.x.x.x`
-2. After the MTR report is ready, take a screenshot or save the MTR output in a text file. See image.
-3. Run the following command to collect 300 packets of MTR towards Application server IP address (using the format y.y.y.y): `mtr -nrzc 300 y.y.y.y`
-4. After the MTR report is ready, take a screenshot or save the MTR output in a text file. See image.
-
-##### Analyzing MTR
-
-To analyze the MTR:
-
-1. Verify latency. ICMP rate limiting can also create the appearance of latency. The latency between hops 4 and 5 draws attention. However, after the 5th hop, the latency drops drastically. The actual latency measured here is about 40ms. In cases like this, MTR draws attention to an issue that does not affect the service. Consider the latency to the final hop when evaluating an MTR report. See image.
-2. The amount of latency jumps significantly between hops 3 and 4 remains high. This might point to a network latency issue as round trip times remain high after the 4th hop. While there is a large jump in latency between hosts 3 and 4, the latency does not increase unusually in any subsequent hops. From this, it is logical to assume that there is some issue with the 4th hop. See image.
-3. Verify packet loss. The loss reported between hops 1 and 2 is likely due to rate limiting on the second hop. If the loss continues for more than one hop, then it is possible that there are packet loss or routing issues. See image.
-4. There is a 60% loss between hops 2 and 3, as well as between hops 3 and 4. We can assume that the third and fourth hop is likely to lose some amount of traffic because no subsequent host reports zero loss. However, some of the losses are due to rate limiting as several of the final hops are only experiencing a 40% loss. When different amounts of loss are reported, always trust the reports from later hops. Some loss is explained by problems with the return route. Packets reach their destination without error, but have a dificult time making the return trip. See image.
-5. From the navigation menu, go to **Data Explorer**> **Private Access**> **Private Diagnostics**and select **Events**from the **Log Type**drop-down menu to find any errors reported for App Connectors. See image. To learn more, see [Viewing and Managing Events Diagnostics](https://help.zscaler.com/zpa/viewing-and-managing-events-diagnostics).
-6. Go to the **Private Access**> **Private Infrastructure**> **App Connectors** and go to **App Connector Details** and find any high utilization for Bandwidth Trends, CPU Trends, or Memory Utilization Trends. See image.
-7. Go to **Private Access**>**Private Infrastructure**> **App Connectors**, then click the App Connector name to see the **App Connectors Details**and find any high TCP latency between the App Connectors and the Private Service Edge for Private Access (Broker). See image. To learn more, see [Viewing the App Connectors Dashboard](https://help.zscaler.com/zpa/viewing-app-connectors-dashboard).
-
-There are different types of RTTs:
-
-- App Connector to Service Edge Latency (app_rtt) corresponds to the RTT that is calculated at the start of a TCP connection (i.e., during TCP three-way handshake),
-- App Connector to Service Edge TCP Latency (tcp_rtt) corresponds to the continued RTT that is calculated after the said connection is established (i.e., as the connection progresses after the three-way handshake).
-- Connection Setup Time available under diagnostics are used to check the latency values.
-
-Does the Issue Affect All Locations or a Specific Location
-
-Follow the All Location or Specific Location section below to start the troubleshooting.
-
-#### All Locations
-
-If the Traffic Forwarding method is Z-Tunnel 2.0, you must first rule out if the performance issue is related to a specific Traffic Forwarding method. If the issue is only observed with Z-Tunnel 2.0, then focus the investigation and debugging on Zscaler Client Connector.
-
-To learn more, see the [Zscaler Client Connector Performance Support Troubleshooting Runbook](https://help.zscaler.com/troubleshooting-runbooks/zscaler-client-connector-performance-troubleshooting-runbook).
-
-#### Specific Location
-
-If the performance issue is only reported for specific locations, you must first validate if the Private Access traffic is routed over a private or public data center. After the data center type is identified, see Steps to Validate if Traffic is Routed to Private Infrastructure to start troubleshooting.
-
-##### Steps to Validate if Traffic is Routed to Private Infrastructure
-
-Review the Diagnostics log for an affected user and check the Service Edge Name (Public/Private) field. In the following image, the Service Edge is a Private Infrastructure. Enter the **Public Service Edge Name** (in the format AA-AA-NNNN) or **Private Service Edge Name** (in the format per your Private Service Edge for Private Access configuration).
-
-See image.
-
-###### Zscaler Public Data Center
-
-Assess the application access performance without Zscaler.
-
-Have an affected user connect to the non-Zscaler environment, such as direct LAN or a VPN Network connection and test the application access performance. This step helps isolate whether the performance problem is related to Zscaler or the destination application server.
-
-If the result is Slow Loading without Zscaler, then you can involve the application owner to investigate any ongoing issues with the application server.
-
-If the result is Normal Loading without Zscaler, then continue to collect Wireshark capture, browser's header trace, and MTR to the impacted application server for baseline measurements while accessing the domain directly.
-
-###### Check for Any Active Cloud Incidents on the Zscaler Trust Portal
-
-Check for any open cloud incidents for the affected domain or Zscaler data center on the [Trust Portal](https://trust.zscaler.com/zscaler.net). If an active incident trust post is found, check if the affected application server is working for a user who is able to access the applications through a different Zscaler data center.
-
-Potential Workaround: Request *Negative Constellation* for the impacted Zscaler data center which redirects the users to another Zscaler data center. Contact [Zscaler Support](https://help.zscaler.com/contact-support) to request a *Negative Constellation*.
-
-###### Review Client / App Connector and Zscaler Data Center MTR
-
-Collecting Forward MTR from Zscaler Client Connector towards the Private Access Broker IP address.
-
-1. Use a tool called WinMTR, which you can download from sites such as [sourceforge.net](https://sourceforge.net) or [winmtr.en.uptodown.com](https://winmtr.en.uptodown.com).
-2. Get the Service Edge for Private Access (Broker) IP address from Zscaler Client Connector’s **Private Access** tab. See image.
-3. Take note of the **Service Edge for Private Access (Broker) IP address** and enter this IP address in the **Host** option in the WinMTR tool. Then click **Start**. See image. Remember to deselect **Resolve names**before collecting this data so that you can see the IP addresses of all the **Hops**. See image.
-4. After the MTR is started, keep it running for at least 300 packets. You might run it for more packets as well. However, 300 is the minimum count needed. After it is complete, you can stop it. See image.
-5. Next, you must save this output. To do so, click **Export Text**. The sample output snippet is as follows: See image.
-6. For Zscaler Client Connector in Z-Tunnel 2.0 mode, log out of Zscaler Client Connector first before collecting the MTR.
-  - From the App Connector towards the Private Access Broker IP address.
-  - From the App Connector towards the Application IP address.
-7. Access the App Connector identified earlier using the CLI or SSH.
-8. Run the following command to collect 300 packets of MTR towards the Service Edge for Private Access (Broker) IP address (in the format x.x.x.x). `mtr -nrzc 300 x.x.x.x`
-9. After the MTR report is ready, take a screenshot or save the MTR output in a text file. See image.
-
-##### Analyzing MTR
-
-1. Verify latency. ICMP rate limiting can also create the appearance of latency. The latency between hops 4 and 5 draws attention. However, after the 5th hop, the latency drops drastically. The actual latency measured here is about 40ms. In cases like this, MTR draws attention to an issue that does not affect the service. Consider the latency to the final hop when evaluating an MTR report. See image.
-2. The amount of latency jumps significantly between hops 3 and 4 remains high. This might point to a network latency issue as round trip times remain high after the 4th hop. While there is a large jump in latency between hosts 3 and 4, the latency does not increase unusually in any subsequent hops. From this, it is logical to assume that there is some issue with the 4th hop. See image.
-3. Verify packet loss. The loss reported between hops 1 and 2 is likely due to rate limiting on the second hop. If the loss continues for more than one hop, then it is possible that there are packet loss or routing issues. See image.
-4. There is 60% loss between hops 2 and 3 as well as between hops 3 and 4. We can assume that the third and fourth hop is likely to lose some amount of traffic because no subsequent host reports zero loss. However, some of the losses are due to rate limiting as several of the final hops are only experiencing 40% loss. When different amounts of loss are reported, always trust the reports from later hops. Some loss is explained by problems in the return route. Packets reach their destination without error but have a difficult time making the return trip. See image.
-5. If there are consistent high latency and packet loss between Zscaler and App Connector or between Zscaler and the User, compile all the data collected so far and contact [Zscaler Support](https://help.zscaler.com/contact-support).
-6. A potential workaround is to request *Negative Constellation* for the impacted Zscaler data center, which redirects the users to another Zscaler data center. Contact [Zscaler Support](https://help.zscaler.com/contact-support) to request for *Negative Constellation*.
-
-###### Private Infrastructure
-
-Assess the application access performance without Zscaler.
-
-1. Have an affected user connect to the non-Zscaler environment, such as direct LAN or a VPN connection and test the application access performance. This step helps isolate whether the performance problem is related to Zscaler or the destination application server.
-2. If the result is `Slow Loading without Zscaler`, then involve the application owner to investigate any ongoing issues with the application server.
-3. If the result is `Normal Loading without Zscaler`, then continue to collect Wireshark capture, browser's header trace, and MTR to the impacted application server for baseline measurements while accessing the domain directly.
-
-###### Review Client / App Connector and Private Service Edge for Private Access MTR
-
-The following sections describe reviewing client, Zscaler, and Private Service Edge for Private Access MTR.
-
-###### Collecting MTR
-
-From Zscaler Client Connector towards the Private Service Edge for Private Access Public IP address:
-
-1. Use a tool called WinMTR, which you can download from sites such as [sourceforge.net](https://sourceforge.net) or [winmtr.en.uptodown.com](https://winmtr.en.uptodown.com).
-2. Find out the Private Service Edge for Private Access Public IP address by going to **Private Access** > **Private Infrastructure** > **Private Service Edges**. Click the Private Service Edge**name**and scroll to the **Public IP**address. See image. To learn more, see [About Private Service Edges for Private Access](https://help.zscaler.com/zpa/about-zpa-private-service-edges).
-3. Take note of the Private Service Edge for Private Access Public IP address and enter this IP address in the Host option in the WinMTR tool. Then click **Start**. See image. Remember to deselect **Resolve names**before collecting this data so that you can see the IP addresses of all the Hops. See image.
-4. After the MTR is started, keep it running for at least 300 packets. You might run it for more packets as well. However, 300 is the minimum count needed. After it is complete, you can stop it. See image.
-5. Next, you must save this output. To do so, click **Export Text**. The sample output snippet is as follows: See image. For Zscaler Client Connector in Zscaler Tunnel (Z-Tunnel) 2.0 mode, log out of Zscaler Client Connector first before collecting the MTR.
-
-From Private Service Edge for Private Access (Broker) towards the App Connector Public IP address:
-
-1. Access the Private Service Edge for Private Access using the CLI or SSH.
-2. Run the following command to collect 300 packets of MTR towards App Connector Public IP address x.x.x.x. `mtr -nrzc 300 x.x.x.x`
-3. After the MTR report is ready, take a screenshot or save the MTR output in a text file. See image.
-
-From App Connector towards the Private Service Edge for Private Access (Broker) Public IP address, ore from App Connector towards the Application IP address:
-
-1. Access the App Connector identified earlier using the CLI or SSH.
-2. Run the following command to collect 300 packets of MTR towards Service Edge for Private Access IP address x.x.x.x. `mtr -nrzc 300 x.x.x.x`
-3. After the MTR report is ready, take a screenshot or save the MTR output in a text file. See image.
-4. Run the following command to collect 300 packets of MTR towards Application server IP address y.y.y.y. `mtr -nrzc 300 y.y.y.y`
-5. After the MTR report is ready, take a screenshot or save the MTR output in a text file. See image.
-
-###### Analyzing MTR
-
-1. Verify latency. ICMP rate limiting can also create the appearance of latency. The latency between hops 4 and 5 draws attention. However, after the 5th hop, the latency drops drastically. The actual latency measured here is about 40ms. In cases like this, MTR draws attention to an issue that does not affect the service. Consider the latency to the final hop when evaluating an MTR report. See image.
-2. The amount of latency jumps significantly between hops 3 and 4 remains high. This might point to a network latency issue as round trip times remain high after the 4th hop. While there is a large jump in latency between hosts 3 and 4, the latency does not increase unusually in any subsequent hops. From this, it is logical to assume that there is some issue with the 4th hop. See image.
-3. Verify packet loss. The loss reported between hops 1 and 2 is likely due to rate limiting on the second hop. If the loss continues for more than one hop, then it is possible that there are packet loss or routing issues. See image.
-4. There is 60% loss between hops 2 and 3 as well as between hops 3 and 4. We can assume that the third and fourth hop is likely to lose some amount of traffic because no subsequent host reports zero loss. However, some of the losses are due to rate limiting as several of the final hops are only experiencing 40% loss. When different amounts of loss are reported, always trust the reports from later hops. Some loss is explained by problems in the return route. Packets reach their destination without error but have a difficult time making the return trip. See image.
-
-If there are consistent high latency and packet loss between the App Connector and Private Service Edge for Private Access or App Connector and Application, work with your network team or the application owner to investigate further.
-
-## Further Steps
-
-Compile all the data collected and open a [Zscaler Support](https://help.zscaler.com/contact-support) ticket.
-
-[Image: Application ZDX Score][Image: Users Overview]
-
-[Image: Probes][Image: Probes]
-
-[Image: Client and Application Path][Image: Client and Application Path][Image: Client and Application Path]
-
-[Image: DNS Resolution Time]
-
-[Image: ZDX Dashboard]
-
-[Image: Deep Tracing]
-
-[Image: Start New Diagnostics Session]
-
-[Image: Deep Tracing Probe]
-
-[Image: Zscaler Client Connector App Version]
-
-[Image: Tunnel Protocol Check]
-
-[Image: Edit App Connector Group]
-
-[Image: Windows Security]
-
-[Image: Virus and Threat Protection]
-
-[Image: Exclusions]
-
-[Image: Exclude Folder]
-
-[Image: User Activity]
-
-[Image: Zscaler Client Connector Broker]
-
-[Image: WinMTR Start]
-
-[Image: WinMTR Options]
-
-[Image: WinMTR Resolve]
-
-[Image: WinMTR Sent]
-
-[Image: WinMTR Export Text]
-
-[Image: MTR Latency]
-
-[Image: MTR 4th Hop]
-
-[Image: MTR Packet Loss]
-
-[Image: MTR Return Trip]
-
-[Image: User Activity]
-
-[Image: App Connector IP]
-
-[Image: MTR Report]
-
-[Image: MTR Output]
-
-[Image: MTR Latency]
-
-[Image: MTR 4th Hop]
-
-[Image: MTR Packet Loss]
-
-[Image: MTR Return]
-
-[Image: Events]
-
-[Image: App Connector Details]
-
-[Image: App Connector Latency]
-
-[Image: User Activity]
-
-[Image: App Connector IP]
-
-[Image: MTR Latency]
-
-[Image: MTR 4th Hop]
-
-[Image: MTR Packet Loss]
-
-[Image: MTR Return]
-
-[Image: Events]
-
-[Image: App Connectors Details]
-
-[Image: App Connector Latency]
-
-[Image: Diagnostics]
-
-[Image: Zscaler Client Connector Broker]
-
-[Image: Win MTR Start]
-
-[Image: WinMTR Options]
-
-[Image: WinMTR Resolve]
-
-[Image: WinMTR Sent]
-
-[Image: WinMTR Text]
-
-[Image: MTR Latency]
-
-[Image: MTR 4th Hop]
-
-[Image: MTR Packet Loss]
-
-[Image: MTR Return]
-
-[Image: Private Service Edge]
-
-[Image: WinMTR Start]
-
-[Image: WinMTR Options][Image: WinMTR Resolve Names]
-
-[Image: WinMTR Sent]
-
-[Image: WinMTR Text]
-
-[Image: MTR Output]
-
-[Image: MTR Report]
-
-[Image: MTR Output]
-
-[Image: MTR Latency]
-
-[Image: MTR 4th Hop]
-
-[Image: MTR Packet Loss]
-
-[Image: MTR Return]
-
-[Image: MTR Report]
-
-[Image: MTR Output]
-<!-- /ZS-ARTICLE -->
-
----
-
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/specific-criteria-access-control-policy-do-not-match","lastmod":"2026-09-12T07:06Z","nid":"1538973"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/specific-criteria-access-control-policy-do-not-match","lastmod":"2026-10-13T07:06Z","nid":"1538973"} -->
 ## Specific Criteria in the Access Control Policy Do Not Match
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/specific-criteria-access-control-policy-do-not-match
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Specific Criteria in the Access Control Policy Do Not Match
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Specific Criteria in the Access Control Policy Do Not Match
+- Last modified: 2026-10-13T07:06Z
 - Summary: This help article defines how a URL gets rejected if the specific criteria in the access control policy do not match.
 
 This help article defines how a URL might get blocked if the specific criteria in the access control policy do not match.
@@ -7518,13 +7070,13 @@ If none of the above steps help, submit a case to [Zscaler Support](https://help
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/ssl-policy-reason-runbook","lastmod":"2026-09-12T07:06Z","nid":"1538875"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/ssl-policy-reason-runbook","lastmod":"2026-12-02T09:58Z","nid":"1538875"} -->
 ## SSL Policy Reason Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/ssl-policy-reason-runbook
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > SSL Policy Reason Runbook
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > SSL Policy Reason Runbook
+- Last modified: 2026-12-02T09:58Z
 - Summary: This Zscaler runbook discusses various SSL policies and how they are applied to URLs.
 
 The following sections of this Zscaler runbook discuss various SSL policies and how they are applied to URLs:
@@ -7597,7 +7149,7 @@ When Office 365 traffic is sent to the firewall, the service fingerprints the ap
 
 See image.
 
-The Zscaler service overrides the destination IP of Office 365 traffic with the closest CDN destination for the Office 365 application and leverages DNS servers at each of our data centers to provide a better user experience and improved application performance.
+The Zscaler service overrides the destination IP of Office 365 traffic with the closest CDN destination for the Office 365 application and leverages DNS servers at each of our service locations to provide a better user experience and improved application performance.
 
 - DNS optimization occurs automatically when the **Microsoft-Recommended Office 365 One Click Configuration** option is enabled.
 - Microsoft's peering partnership with Zscaler allows for minimal hops into the Microsoft backbone for Office 365 traffic, resulting in a better user experience.
@@ -7750,13 +7302,13 @@ You can add a new SSL Inspection rule with the action **Inspect**and more specif
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/unable-access-specific-websites-or-applications","lastmod":"2026-09-12T07:06Z","nid":"1539012"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/unable-access-specific-websites-or-applications","lastmod":"2026-12-02T09:59Z","nid":"1539012"} -->
 ## Unable to Access Specific Websites or Applications
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/unable-access-specific-websites-or-applications
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Unable to Access Specific Websites or Applications
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > Web Access Issues > Unable to Access Specific Websites or Applications
+- Last modified: 2026-12-02T09:59Z
 - Summary: This runbook article describes how to determine if a URL was blocked because the Zscaler service was unable to access specific websites or applications.
 
 This runbook article describes how to determine if a URL was blocked because the Zscaler service was unable to access specific websites or applications.
@@ -7765,9 +7317,9 @@ This runbook article describes how to determine if a URL was blocked because the
 
 The following sections describe how to access the website from an isolated test system when bypassing the Zscaler service.
 
-1. Find out the data center to which the user forwards traffic:
+1. Find out the service location to which the user forwards traffic:
   - **Approach 1**: Go to [ip.zscaler.com](https://ip.zscaler.com).
-  - **Approach 2**: Look at the **Data Center** column in **Web Insights**.
+  - **Approach 2**: Look at the **Service Location** column in **Web Insights**.
 2. If the website isn't accessible from your own system while bypassing the Zscaler service, it implies that the website uses some sort of access control based on the source IP. Here is a list of potential solutions for this problem:
   1. If traffic isn't inspected, enable SSL inspection for this website on the Zscaler service. You might also need to request the website owner to consider the XFF IP for allowlist evaluation. When configured to allow connections for specific source IPs, standard web servers use the following process:
     - They check whether there's an XFF header in the web request. If it is present, they match this IP against the configured allowlist.
@@ -7778,7 +7330,7 @@ The following sections describe how to access the website from an isolated test 
   3. Contact your Zscaler Account team to enable the [Dedicated IP feature](https://help.zscaler.com/zia/understanding-zscaler-managed-dedicated-ip) for your Internet & SaaS tenant.
   4. Send this traffic via a Private Service Edge or Virtual Service Edge, if applicable.
   5. Request the website owner to allowlist subnets of the relevant Zscaler Service Edges as mentioned for your cloud on the [Config Portal](https://config.zscaler.com/).
-3. Is the website inaccessible specifically from one data center? If yes, see the [Internet & SaaS Traffic Forwarding Troubleshooting Runbook](https://help.zscaler.com/troubleshooting-runbooks/zia-traffic-forwarding-troubleshooting-runbook).
+3. Is the website inaccessible specifically from one service location? If yes, see the [Internet & SaaS Traffic Forwarding Troubleshooting Runbook](https://help.zscaler.com/troubleshooting-runbooks/zia-traffic-forwarding-troubleshooting-runbook).
 4. If the website is accessible only when SSL inspection is disabled, check whether the website works well with the XFF header. To learn more, see [How to Test if a Website Does Not Work with the XFF Header](https://help.zscaler.com/troubleshooting-runbooks/how-test-if-website-does-not-work-xff-header).
 
 ## Does the User’s System Send DNS Traffic to the Zscaler Service?
@@ -7842,13 +7394,13 @@ If none of the previous steps help, submit a case to [Zscaler Support](https://h
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/undecryptable-traffic-block","lastmod":"2026-09-12T07:06Z","nid":"1538901"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/undecryptable-traffic-block","lastmod":"2026-10-13T07:06Z","nid":"1538901"} -->
 ## Undecryptable Traffic Block
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/undecryptable-traffic-block
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > Undecryptable Traffic Block
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > Undecryptable Traffic Block
+- Last modified: 2026-10-13T07:06Z
 - Summary: This article describes how to determine whether a URL wasn't inspected due to an undecryptable traffic block.
 
 This article describes how to determine whether a URL wasn't inspected due to an undecryptable traffic block.
@@ -7881,13 +7433,13 @@ Possible solutions include:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/untrusted-server-certificate-gets-allowed","lastmod":"2026-09-12T07:06Z","nid":"1538902"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/untrusted-server-certificate-gets-allowed","lastmod":"2026-10-13T07:06Z","nid":"1538902"} -->
 ## Untrusted Server Certificate Gets Allowed
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/untrusted-server-certificate-gets-allowed
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > Untrusted Server Certificate Gets Allowed
-- Last modified: 2026-09-12T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Internet & SaaS Access Control Policies Troubleshooting Runbook > SSL Inspection Issues > Untrusted Server Certificate Gets Allowed
+- Last modified: 2026-10-13T07:06Z
 - Summary: This article describes how to determine if URLs weren't inspected due to an untrusted server certificate that was allowed.
 
 This article describes how to determine whether URLs weren't inspected because an untrusted server certificate was allowed.
@@ -7924,13 +7476,13 @@ Possible solutions include:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/zscaler-client-connector-performance-support-troubleshooting-runbook","lastmod":"2026-09-20T07:06Z","nid":"1532324"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/zscaler-client-connector-performance-support-troubleshooting-runbook","lastmod":"2026-12-02T09:57Z","nid":"1532324"} -->
 ## Zscaler Client Connector Performance Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/zscaler-client-connector-performance-support-troubleshooting-runbook
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Zscaler Client Connector Performance Support Troubleshooting Runbook
-- Last modified: 2026-09-20T07:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Zscaler Client Connector Performance Support Troubleshooting Runbook
+- Last modified: 2026-12-02T09:57Z
 - Summary: This Zscaler Client Connector runbook outlines troubleshooting steps for general Internet & SaaS with Zscaler Client Connector performance issues, categorized into three scopes: the type of traffic impacted, whether Zscaler Tunnel (Z-Tunnel) is affected, and if the Public Service Edge is affected.
 
 The Zscaler Client Connector Performance Support Troubleshooting Runbook is a comprehensive guide designed to address and resolve reported slowness issues when using Zscaler Client Connector for traffic forwarding to the Zscaler cloud. As Zscaler Client Connector is a recommended forwarding method, maintaining its optimal performance is crucial for a seamless user experience. This runbook outlines essential steps for diagnosing performance bottlenecks, starting with client-side and intermediate network checks, before escalating to deeper Zscaler troubleshooting. Furthermore, it details various Zscaler Client Connector configuration modes and adjustments that you can leverage to significantly improve Internet & SaaS performance in Zscaler Client Connector deployments.
@@ -8056,7 +7608,7 @@ This section covers the most common patterns to help decide the next troubleshoo
 
 Slowness Observed With a Particular OS Type
 
-Slowness might be observed with a particular OS type, at office or at home, or when connected to any Zscaler data center.
+Slowness might be observed with a particular OS type, at office or at home, or when connected to any Zscaler service location.
 
 Review the following events to understand the pattern. Understand when the issue started and try to note all the changes that happened during that time.
 
@@ -8091,8 +7643,8 @@ Here are some potential issues and next steps:
 
 | Events | Next Steps |
 | --- | --- |
-| Ongoing issue or maintenance at the Zscaler data center. | Collect the Zscaler Client Connector logs from the location and escalate to [Zscaler Support](https://help.zscaler.com/contact-support). |
-| Path congestion between office location and the Zscaler data center. | Collect the Zscaler Client Connector logs the location and escalate to [Zscaler Support](https://help.zscaler.com/contact-support). |
+| Ongoing issue or maintenance at the Zscaler service location. | Collect the Zscaler Client Connector logs from the location and escalate to [Zscaler Support](https://help.zscaler.com/contact-support). |
+| Path congestion between office location and the Zscaler service location. | Collect the Zscaler Client Connector logs the location and escalate to [Zscaler Support](https://help.zscaler.com/contact-support). |
 | Issues with office networking components such as router, switch, or firewall. | Check the general health parameters (e.g., CPU, memory, throttling policies, etc.), and check any network monitoring tools. |
 
 ### Further Steps
@@ -8120,13 +7672,13 @@ Compile all the relevant collected data and open a support case with [Zscaler Su
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/zscaler-client-connector-traffic-forwarding-support-troubleshooting-runbook","lastmod":"2026-08-05T21:06Z","nid":"1532445"} -->
+<!-- ZS-ARTICLE {"url":"/troubleshooting-runbooks/zscaler-client-connector-traffic-forwarding-support-troubleshooting-runbook","lastmod":"2026-12-02T09:58Z","nid":"1532445"} -->
 ## Zscaler Client Connector Traffic Forwarding Support Troubleshooting Runbook
 
 - Source: https://help.zscaler.com/troubleshooting-runbooks/zscaler-client-connector-traffic-forwarding-support-troubleshooting-runbook
-- Product: Zscaler Support Troubleshooting Runbooks
-- Path: Zscaler Support Troubleshooting Runbooks > Zscaler Client Connector Traffic Forwarding Support Troubleshooting Runbook
-- Last modified: 2026-08-05T21:06Z
+- Product: Support Troubleshooting Runbooks
+- Path: Support Troubleshooting Runbooks > Zscaler Client Connector Traffic Forwarding Support Troubleshooting Runbook
+- Last modified: 2026-12-02T09:58Z
 - Summary: The Zscaler Client Connector Traffic Forwarding Support Troubleshooting Runbook assists customers in identifying and resolving common Zscaler Client Connector issues and errors. It serves as a guide to troubleshoot problems, minimize downtime, and restore connectivity independently.
 
 The Zscaler Client Connector Traffic Forwarding Support Troubleshooting Runbook is designed to assist customers in identifying and resolving common Zscaler Client Connector issues and errors. It serves as a guide to troubleshoot problems, minimize downtime, and restore connectivity independently. It outlines:
@@ -8183,7 +7735,7 @@ Connection Error
 
 #### Issue
 
-Zscaler Client Connector shows a connection error when it fails to establish a connection to Internet & SaaS or Private Access services due to unreachable Zscaler data centers.
+Zscaler Client Connector shows a connection error when it fails to establish a connection to Internet & SaaS or Private Access services due to unreachable Zscaler service locations.
 
 See image.
 
@@ -8203,7 +7755,7 @@ The following sections show examples of Zscaler Client Connector logs.
 
 ###### Zscaler Client Connector Tunnel 1.0
 
-Zscaler Client Connector parses the PAC file and lists the primary and secondary data centers:
+Zscaler Client Connector parses the PAC file and lists the primary and secondary service locations:
 
 ```
 PAC Parsing - ZSATunnel Log 
@@ -8224,7 +7776,7 @@ PAC Parsing - ZSATunnel Log
 
 - Zscaler Client Connector performs monitoring for primary proxy IP every 30 seconds. See image.
 
-- If the keepalives fail with all the data centers returned from the PAC file, Zscaler Client Connector goes into connection error state. You can search for keyword `getSmeProxyState` in ZSATunnel logs to review the state of the connection over time.
+- If the keepalives fail with all the service locations returned from the PAC file, Zscaler Client Connector goes into connection error state. You can search for keyword `getSmeProxyState` in ZSATunnel logs to review the state of the connection over time.
 - Here, you'll see four statuses: TUNNEL_FORWARDING, CONNECTING, SERVER_DOWN_ERROR, LOCAL_PROXY_FORWARDING.
 
 ```
@@ -8269,7 +7821,7 @@ If any device intercepts SSL connections, it is highlighted with the following l
 
 #### Key Steps Zscaler Client Connector Follows
 
-- Zscaler Client Connector retrieves primary and secondary data center addresses from the PAC file and attempts to connect sequentially using the fallback mechanism (ports 80, 443, etc.).
+- Zscaler Client Connector retrieves primary and secondary service location addresses from the PAC file and attempts to connect sequentially using the fallback mechanism (ports 80, 443, etc.).
 - Logs show connection attempts results such as TUNNEL_FORWARDING or SERVER_DOWN_ERROR.
 
 #### Possible Causes
@@ -8293,7 +7845,7 @@ If any device intercepts SSL connections, it is highlighted with the following l
 5. Fallback mechanism check:
   - For Z-Tunnel 2.0, make sure there is no restriction on UDP traffic as Z-Tunnel 2.0 uses UDP protocol for DTLS communication.
   - Switch the tunnel protocol to TLS and test if that helps improve the situation.
-6. Perform connectivity tests: Use `ping`or `traceroute` commands to test reachability of Zscaler IP and data center ranges.
+6. Perform connectivity tests: Use `ping`or `traceroute` commands to test reachability of Zscaler IP and service location ranges.
 7. Update Zscaler Client Connector version: Upgrade Zscaler Client Connector to the latest version in case of persistent errors.
 
 Endpoint Firewall or Antivirus Error
@@ -8588,13 +8140,13 @@ On the API Keys page (Administration > API > Workflow Automation API), you can d
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/about-audit-logs","lastmod":"2026-09-24T11:28Z","nid":"1455406"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/about-audit-logs","lastmod":"2026-11-26T02:18Z","nid":"1455406"} -->
 ## About Audit Logs
 
 - Source: https://help.zscaler.com/workflow-automation/about-audit-logs
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Alerts and Settings > About Audit Logs
-- Last modified: 2026-09-24T11:28Z
+- Last modified: 2026-11-26T02:18Z
 - Summary: Information regarding audit logs within Workflow Automation.
 
 The Audit Logs page records and displays the actions that every admin performs in Workflow Automation and the actions that occur through the Workflow Automation APIs.
@@ -8642,7 +8194,7 @@ On the Audit Logs page (Data Explorer > Audit Logs > Workflow Automation), you c
     - Template Mapping
     - Workflow Definition
     - Workflow Definition Mapping
-  - **Admin ID**: The login ID of the admin who performed the actions in Workflow Automation. If the admin has a shared login ID, this field displays no value.
+  - **Admin**: The login ID of the admin who performed the actions in Workflow Automation. This field records the admin ID as **System** for actions performed by the Zscaler service (e.g., product update-related changes). See image.
   - **Change Notes**: The metadata of the configuration changes that occurred in Workflow Automation.
 6. View configuration changes.
 
@@ -8653,6 +8205,8 @@ There are three types of actions you can view:
 - Insert. The following image displays an example of a CSV upload insert: See image.
 - Update. The following image displays an example of an update to an incident group: See image.
 - Delete. The following image displays an example of a deleted API key: See image.
+
+[Image: The Audit Logs table displaying System as the Admin ID for actions performed by the Zscaler service]
 
 [Image: Audit Logs page]
 
@@ -8665,13 +8219,13 @@ There are three types of actions you can view:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/adding-email-notification-templates","lastmod":"2026-08-11T08:16Z","nid":"1495191"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/adding-email-notification-templates","lastmod":"2026-11-27T06:06Z","nid":"1495191"} -->
 ## Adding Email Notification Templates
 
 - Source: https://help.zscaler.com/workflow-automation/adding-email-notification-templates
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Notifications > Adding Email Notification Templates
-- Last modified: 2026-08-11T08:16Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on how to configure various email notification templates on the Notification Template page in Workflow Automation.
 
 Workflow Automation allows you to create various email notification templates using the email template builder to send notifications to the DLP admins, managers, approvers, and end users. The email template builder ensures that the email notification template displays properly to all email clients.
@@ -8956,7 +8510,7 @@ To add headings:
       - Format it using one or more of the format options. Format options are **Bold**, **Italic**, **Underline**, **Strikethrough**, **Superscript**, and **Subscript**.
       - Enter a link in the heading using the **Insert Link** option. When you click the **Insert Link** option, the **Insert/Edit Link** dialog window appears. In the **Insert/Edit Link** dialog window, configure the link using one of the following options:
         - Open Website
-          1. **Action Type**: From the drop-down menu, Select **Open Website**. The **URL**, **Target**, and **Special Links** fields appear.
+          1. **Action Type**: From the drop-down menu, select **Open Website**. The **URL**, **Target**, and **Special Links** fields appear.
           2. **URL**: Enter the URL for the website.
           3. **Target**: From the drop-down menu, select where the website opens when the link is selected. The targets are **New Tab** and **Same Tab**.
           4. (Optional) **Special Links**: From the drop-down menu, select a special link. The following are special links: After you select a special link, the special link appears in the **URL** field.
@@ -9524,6 +9078,7 @@ To duplicate column content:
 - **Protocol**
 - **Recipient Email** A notification can contain a maximum of 10 recipient emails. You can view the full list of recipient emails for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.
 - **Referral URL**
+- **Rules and Recipients** A combination of rules and recipients is displayed together in the notification for incidents of Source DLP type Email. A notification can contain a maximum of 5 rules. Each rule can contain a maximum of 10 recipients. If there are more than 5 rules associated with the incident, after the rules and recipients are displayed in the notification, the **Partial list of rules and recipients** statement is displayed. If there are more than 10 recipients for any rule in the notification, after the recipients are displayed, the **Partial list of recipients** statement is displayed. You can view the full list of rules and recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.
 - **Sender Email**
 - **Severity**
 - **Source**
@@ -9608,6 +9163,7 @@ To duplicate column content:
 - **Protocol**
 - **Recipient Email** A notification can contain a maximum of 10 recipient emails. You can view the full list of recipient emails for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.
 - **Referral URL**
+- **Rules and Recipients** A combination of rules and recipients is displayed together in the notification for incidents of Source DLP type Email. A notification can contain a maximum of 5 rules. Each rule can contain a maximum of 10 recipients. If there are more than 5 rules associated with the incident, after the rules and recipients are displayed in the notification, the **Partial list of rules and recipients** statement is displayed. If there are more than 10 recipients for any rule in the notification, after the recipients are displayed, the **Partial list of recipients** statement is displayed. You can view the full list of rules and recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.
 - **Sender Email**
 - **Severity**
 - **Source**
@@ -9692,6 +9248,7 @@ To duplicate column content:
 - **Protocol**
 - **Recipient Email** A notification can contain a maximum of 10 recipient emails. You can view the full list of recipient emails for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.
 - **Referral URL**
+- **Rules and Recipients** A combination of rules and recipients is displayed together in the notification for incidents of Source DLP type Email. A notification can contain a maximum of 5 rules. Each rule can contain a maximum of 10 recipients. If there are more than 5 rules associated with the incident, after the rules and recipients are displayed in the notification, the **Partial list of rules and recipients** statement is displayed. If there are more than 10 recipients for any rule in the notification, after the recipients are displayed, the **Partial list of recipients** statement is displayed. You can view the full list of rules and recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.
 - **Sender Email**
 - **Severity**
 - **Source**
@@ -9776,6 +9333,7 @@ To duplicate column content:
 - **Protocol**
 - **Recipient Email** A notification can contain a maximum of 10 recipient emails. You can view the full list of recipient emails for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.
 - **Referral URL**
+- **Rules and Recipients** A combination of rules and recipients is displayed together in the notification for incidents of Source DLP type Email. A notification can contain a maximum of 5 rules. Each rule can contain a maximum of 10 recipients. If there are more than 5 rules associated with the incident, after the rules and recipients are displayed in the notification, the **Partial list of rules and recipients** statement is displayed. If there are more than 10 recipients for any rule in the notification, after the recipients are displayed, the **Partial list of recipients** statement is displayed. You can view the full list of rules and recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.
 - **Sender Email**
 - **Severity**
 - **Source**
@@ -9837,13 +9395,13 @@ You can also integrate Workflow Automation with SaaS applications sanctioned for
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/adding-microsoft-teams-notification-templates","lastmod":"2026-09-07T07:06Z","nid":"1495211"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/adding-microsoft-teams-notification-templates","lastmod":"2026-11-17T06:06Z","nid":"1495211"} -->
 ## Adding Microsoft Teams Notification Templates
 
 - Source: https://help.zscaler.com/workflow-automation/adding-microsoft-teams-notification-templates
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Notifications > Adding Microsoft Teams Notification Templates
-- Last modified: 2026-09-07T07:06Z
+- Last modified: 2026-11-17T06:06Z
 - Summary: Information on how to configure various Microsoft Teams notification templates on the Notification Template page in Workflow Automation.
 
 Workflow Automation allows you to create various Microsoft Teams notification templates using the notification template builder to send notifications to the Data Loss Prevention (DLP) admins, managers, approvers, and end users. The notification template builder ensures that the notification template displays properly to all Microsoft Teams clients.
@@ -9866,7 +9424,7 @@ To add a Microsoft Teams notification template:
   - **HTML**: Add custom HTML.
   - **Lists**: Add a numbered list or a bulleted list.
   - **Link**: Apply a link to the text that you have entered.
-  - **Select Merge Tag**: From the drop-down menu, select a merge tag. You can use the merge tags that are provided by Workflow Automation to include incident attribute values in the notifications. Merge tags are: End User and Escalation Notification Templates; End User Digest Notification Templates; DLP Admin Digest Notification Templates; Digest Notification Templates (Type Not Specified) **Action**; **Activity Type**; **Category**; **Channel**; **Client IP**; **Component**; **Confirm Action**; **Content Location**; **Current Time**; **Customer ID**; **Date**; **Department**; **Destination**; **Destination Location**; **Destination Type**; **Device Name**; **Device OS**; **Device Trust Level**; **DLP Admin**; **Document Name**; **Document Type**; **Domains**; **Email Quarantine Status**; **Email Subject**; **Expected Action**; **External Collaborators** A notification can contain a maximum of 10 collaborators. You can view the full list of collaborators for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **External Recipients** A notification can contain a maximum of 10 recipients. You can view the full list of recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **File Link Expiry**; **File MD5**; **File Modified By**; **File Shared At**; **File Shared By**; **File Size**; **File Source Location**; **File Type**; **Hostname or Application**; **Incident ID**; **Internal Collaborators** A notification can contain a maximum of 10 collaborators. You can view the full list of collaborators for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Internal Recipients** A notification can contain a maximum of 10 recipients. You can view the full list of recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Is Copilot Accessible**; **Manager Email**; **Manager Name**; **Matched Files** A combination of file name and file size. A notification can contain a maximum of 10 files. You can view the full list of files for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Note to the User**; **Other Recipients**; **Priority**; **Protocol**; **Recipient Email** A notification can contain a maximum of 10 recipient emails. You can view the full list of recipient emails for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Referral URL**; **Sender Email**; **Severity**; **Source**; **Source DLP Type**; **Source Location**; **Source Type**; **Subject**; **Time**; **URL**; **User Name**; **Violated Policy**; **Workspace** **All Incidents Waiting For Feedback Count**; **Current Time**; **Customer ID**; **High Priority Incidents Waiting For Feedback Count**; **User Name** **Current Time**; **Customer ID**; **New Incidents Count**; **Open Incidents Count**; **State Changes Count**; **User Name** **All Incidents Waiting For Feedback Count**; **Current Time**; **Customer ID**; **High Priority Incidents Waiting For Feedback Count**; **New Incidents Count**; **Open Incidents Count**; **State Changes Count**; **User Name**
+  - **Select Merge Tag**: From the drop-down menu, select a merge tag. You can use the merge tags that are provided by Workflow Automation to include incident attribute values in the notifications. Merge tags are: End User and Escalation Notification Templates; End User Digest Notification Templates; DLP Admin Digest Notification Templates; Digest Notification Templates (Type Not Specified) **Action**; **Activity Type**; **Category**; **Channel**; **Client IP**; **Component**; **Confirm Action**; **Content Location**; **Current Time**; **Customer ID**; **Date**; **Department**; **Destination**; **Destination Location**; **Destination Type**; **Device Name**; **Device OS**; **Device Trust Level**; **DLP Admin**; **Document Name**; **Document Type**; **Domains**; **Email Quarantine Status**; **Email Subject**; **Expected Action**; **External Collaborators** A notification can contain a maximum of 10 collaborators. You can view the full list of collaborators for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **External Recipients** A notification can contain a maximum of 10 recipients. You can view the full list of recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **File Link Expiry**; **File MD5**; **File Modified By**; **File Shared At**; **File Shared By**; **File Size**; **File Source Location**; **File Type**; **Hostname or Application**; **Incident ID**; **Internal Collaborators** A notification can contain a maximum of 10 collaborators. You can view the full list of collaborators for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Internal Recipients** A notification can contain a maximum of 10 recipients. You can view the full list of recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Is Copilot Accessible**; **Manager Email**; **Manager Name**; **Matched Files** A combination of file name and file size. A notification can contain a maximum of 10 files. You can view the full list of files for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Note to the User**; **Other Recipients**; **Priority**; **Protocol**; **Recipient Email** A notification can contain a maximum of 10 recipient emails. You can view the full list of recipient emails for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Referral URL**; **Rules and Recipients** A combination of rules and recipients is displayed together in the notification for incidents of Source DLP type Email. A notification can contain a maximum of 5 rules. Each rule can contain a maximum of 10 recipients. If there are more than 5 rules associated with the incident, after the rules and recipients are displayed in the notification, the **Partial list of rules and recipients** statement is displayed. If there are more than 10 recipients for any rule in the notification, after the recipients are displayed, the **Partial list of recipients** statement is displayed. You can view the full list of rules and recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Sender Email**; **Severity**; **Source**; **Source DLP Type**; **Source Location**; **Source Type**; **Subject**; **Time**; **URL**; **User Name**; **Violated Policy**; **Workspace** **All Incidents Waiting For Feedback Count**; **Current Time**; **Customer ID**; **High Priority Incidents Waiting For Feedback Count**; **User Name** **Current Time**; **Customer ID**; **New Incidents Count**; **Open Incidents Count**; **State Changes Count**; **User Name** **All Incidents Waiting For Feedback Count**; **Current Time**; **Customer ID**; **High Priority Incidents Waiting For Feedback Count**; **New Incidents Count**; **Open Incidents Count**; **State Changes Count**; **User Name**
   - **Select Special Link**: From the drop-down menu, select a special link. The following are special links:
     - **Incident Justification Magic Link**: Redirects the user to the Incident page, where they can view and enter justification details for an incident.
     - **Incident Escalation Magic Link**: Redirects the manager or approver to the Incident page, where they can view and enter justification details for an incident.
@@ -9883,13 +9441,13 @@ To add a Microsoft Teams notification template:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/adding-slack-notification-templates","lastmod":"2026-09-07T07:06Z","nid":"1495206"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/adding-slack-notification-templates","lastmod":"2026-11-17T06:06Z","nid":"1495206"} -->
 ## Adding Slack Notification Templates
 
 - Source: https://help.zscaler.com/workflow-automation/adding-slack-notification-templates
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Notifications > Adding Slack Notification Templates
-- Last modified: 2026-09-07T07:06Z
+- Last modified: 2026-11-17T06:06Z
 - Summary: Information on how to configure various Slack notification templates on the Notification Template page in Workflow Automation.
 
 Workflow Automation allows you to create various Slack notification templates using the notification template builder to send notifications to the Data Loss Prevention (DLP) admins, managers, approvers, and end users. The notification template builder ensures that the notification template displays properly to all Slack clients.
@@ -9912,7 +9470,7 @@ To add a Slack notification template:
   - **HTML**: Add custom HTML.
   - **Lists**: Add a numbered list or a bulleted list.
   - **Link**: Apply a link to the text that you have entered.
-  - **Select Merge Tag**: From the drop-down menu, select a merge tag. You can use the merge tags that are provided by Workflow Automation to include incident attribute values in the notifications. Merge tags are: End User and Escalation Notification Templates; End User Digest Notification Templates; DLP Admin Digest Notification Templates; Digest Notification Templates (Type Not Specified) **Action**; **Activity Type**; **Category**; **Channel**; **Client IP**; **Component**; **Confirm Action**; **Content Location**; **Current Time**; **Customer ID**; **Date**; **Department**; **Destination**; **Destination Location**; **Destination Type**; **Device Name**; **Device OS**; **Device Trust Level**; **DLP Admin**; **Document Name**; **Document Type**; **Domains**; **Email Quarantine Status**; **Email Subject**; **Expected Action**; **External Collaborators** A notification can contain a maximum of 10 collaborators. You can view the full list of collaborators for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **External Recipients** A notification can contain a maximum of 10 recipients. You can view the full list of recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **File Link Expiry**; **File MD5**; **File Modified By**; **File Shared At**; **File Shared By**; **File Size**; **File Source Location**; **File Type**; **Hostname or Application**; **Incident ID**; **Internal Collaborators** A notification can contain a maximum of 10 collaborators. You can view the full list of collaborators for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Internal Recipients** A notification can contain a maximum of 10 recipients. You can view the full list of recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Is Copilot Accessible**; **Manager Email**; **Manager Name**; **Matched Files** A combination of file name and file size. A notification can contain a maximum of 10 files. You can view the full list of files for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Note to the User**; **Other Recipients**; **Priority**; **Protocol**; **Recipient Email** A notification can contain a maximum of 10 recipient emails. You can view the full list of recipient emails for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Referral URL**; **Sender Email**; **Severity**; **Source**; **Source DLP Type**; **Source Location**; **Source Type**; **Subject**; **Time**; **URL**; **User Name**; **Violated Policy**; **Workspace** **All Incidents Waiting For Feedback Count**; **Current Time**; **Customer ID**; **High Priority Incidents Waiting For Feedback Count**; **User Name** **Current Time**; **Customer ID**; **New Incidents Count**; **Open Incidents Count**; **State Changes Count**; **User Name** **All Incidents Waiting For Feedback Count**; **Current Time**; **Customer ID**; **High Priority Incidents Waiting For Feedback Count**; **New Incidents Count**; **Open Incidents Count**; **State Changes Count**; **User Name**
+  - **Select Merge Tag**: From the drop-down menu, select a merge tag. You can use the merge tags that are provided by Workflow Automation to include incident attribute values in the notifications. Merge tags are: End User and Escalation Notification Templates; End User Digest Notification Templates; DLP Admin Digest Notification Templates; Digest Notification Templates (Type Not Specified) **Action**; **Activity Type**; **Category**; **Channel**; **Client IP**; **Component**; **Confirm Action**; **Content Location**; **Current Time**; **Customer ID**; **Date**; **Department**; **Destination**; **Destination Location**; **Destination Type**; **Device Name**; **Device OS**; **Device Trust Level**; **DLP Admin**; **Document Name**; **Document Type**; **Domains**; **Email Quarantine Status**; **Email Subject**; **Expected Action**; **External Collaborators** A notification can contain a maximum of 10 collaborators. You can view the full list of collaborators for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **External Recipients** A notification can contain a maximum of 10 recipients. You can view the full list of recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **File Link Expiry**; **File MD5**; **File Modified By**; **File Shared At**; **File Shared By**; **File Size**; **File Source Location**; **File Type**; **Hostname or Application**; **Incident ID**; **Internal Collaborators** A notification can contain a maximum of 10 collaborators. You can view the full list of collaborators for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Internal Recipients** A notification can contain a maximum of 10 recipients. You can view the full list of recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Is Copilot Accessible**; **Manager Email**; **Manager Name**; **Matched Files** A combination of file name and file size. A notification can contain a maximum of 10 files. You can view the full list of files for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Note to the User**; **Other Recipients**; **Priority**; **Protocol**; **Recipient Email** A notification can contain a maximum of 10 recipient emails. You can view the full list of recipient emails for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Referral URL**; **Rules and Recipients** A combination of rules and recipients is displayed together in the notification for incidents of Source DLP type Email. A notification can contain a maximum of 5 rules. Each rule can contain a maximum of 10 recipients. If there are more than 5 rules associated with the incident, after the rules and recipients are displayed in the notification, the **Partial list of rules and recipients** statement is displayed. If there are more than 10 recipients for any rule in the notification, after the recipients are displayed, the **Partial list of recipients** statement is displayed. You can view the full list of rules and recipients for an incident in the [Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details) drawer.; **Sender Email**; **Severity**; **Source**; **Source DLP Type**; **Source Location**; **Source Type**; **Subject**; **Time**; **URL**; **User Name**; **Violated Policy**; **Workspace** **All Incidents Waiting For Feedback Count**; **Current Time**; **Customer ID**; **High Priority Incidents Waiting For Feedback Count**; **User Name** **Current Time**; **Customer ID**; **New Incidents Count**; **Open Incidents Count**; **State Changes Count**; **User Name** **All Incidents Waiting For Feedback Count**; **Current Time**; **Customer ID**; **High Priority Incidents Waiting For Feedback Count**; **New Incidents Count**; **Open Incidents Count**; **State Changes Count**; **User Name**
   - **Select Special Link**: From the drop-down menu, select a special link. The following are special links:
     - **Incident Justification Magic Link**: Redirects the user to the Incident page, where they can view and enter justification details for an incident.
     - **Incident Escalation Magic Link**: Redirects the manager or approver to the Incident page, where they can view and enter justification details for an incident.
@@ -9929,13 +9487,13 @@ To add a Slack notification template:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-amazon-web-services-dlp-application-integration-using-cloud-cloud-incident-forwarding","lastmod":"2026-10-01T21:06Z","nid":"1531125"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-amazon-web-services-dlp-application-integration-using-cloud-cloud-incident-forwarding","lastmod":"2026-11-27T06:06Z","nid":"1531125"} -->
 ## Configuring the Amazon Web Services DLP Application Integration Using Cloud-to-Cloud Incident Forwarding
 
 - Source: https://help.zscaler.com/workflow-automation/configuring-amazon-web-services-dlp-application-integration-using-cloud-cloud-incident-forwarding
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Configuring the Amazon Web Services DLP Application Integration Using Cloud-to-Cloud Incident Forwarding
-- Last modified: 2026-10-01T21:06Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on integrating Workflow Automation DLP Application with AWS using Zscaler Cloud-to-Cloud Incident Forwarding.
 
 Workflow Automation DLP application integration with an Amazon Web Services (AWS) EC2 instance using Zscaler Cloud-to-Cloud Incident Forwarding enables your organization to send Data Loss Prevention (DLP) incident metadata and evidence files to your organization's AWS Simple Storage Service (S3) buckets in your AWS account without deploying appliances.
@@ -10045,7 +9603,7 @@ You can also use encryption on S3 and SNS with Customer Managed Keys (CMK) throu
 Zscaler recommends that the metadata bucket and SNS topic are always in the same region. If you want to grant S3 data bucket access so that Workflow Automation can generate presigned links, the data buckets must also be in the same region.
 
 1. Decide on the S3 bucket name prefix to use. The names of the S3 buckets are `<bucketNamePrefix>-data` and `<bucketNamePrefix>-metadata`. The bucket name prefix is also used as a property when adding a DLP Application Integration in Workflow Automation.
-2. Find your Workflow Automation environment information (Workflow Automation AWS Account ID and Role Name) and customer GUID. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Workflow Automation** > **Advanced Account Settings** in the Zscaler Admin Console and expand the **Customer Information** section to see the **AWS Account**, **Role Name**, and **Customer GUID**. To learn more, see [Managing Account Settings](https://help.zscaler.com/workflow-automation/managing-account-settings). The AWS account, role name, and customer GUID are used when creating an IAM cross-account role that Workflow Automation uses to read DLP incidents. The AWS account is also used as the source owner when creating a standard SNS topic.
+2. Find your Workflow Automation environment information (Workflow Automation AWS Account ID and Role Name) and customer GUID. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Workflow Automation** > **Advanced Account Settings**and expand the **Customer Information** section to see the **AWS Account**, **Role Name**, and **Customer GUID**. To learn more, see [Managing Account Settings](https://help.zscaler.com/workflow-automation/managing-account-settings). The AWS account, role name, and customer GUID are used when creating an IAM cross-account role that Workflow Automation uses to read DLP incidents. The AWS account is also used as the source owner when creating a standard SNS topic.
 3. On the **Create topic** page in the AWS console, create a standard SNS topic.
   1. Log in to the AWS console.
   2. In the AWS console, search for `**sns**`.
@@ -10246,7 +9804,7 @@ You can use the following resource creation template to manually create the supp
 6. In the **Zscaler DLP Integration** section:
   - **S3 Bucket Name Prefix**: Copy the S3 Bucket Name Prefix output of the CloudFormation stack and enter it here or enter the S3 Bucket Name Prefix that you manually created.
   - **SNS Topic ARN**: Copy the SNS Topic ARN output of the CloudFormation stack and enter it here or enter the SNS Topic ARN that you manually created.
-7. In the Privacy Settings section: See image. If you disable Hide Evidence Data or Hide Trigger Data in the integration, but you did not enable read access to the S3 bucket when creating the CloudFormation stack, no one can generate evidence links or view trigger data in the Zscaler Admin Console.
+7. In the **Privacy Settings** section: See image. If you disable Hide Evidence Data or Hide Trigger Data in the integration, but you did not enable read access to the S3 bucket when creating the CloudFormation stack, no one can generate evidence links or view trigger data in the Zscaler Admin Console.
   - **Hide Evidence Data - Admin**: Select if you do not want admins to be able to generate presigned evidence links for an incident on the **Violation Content** tab of the**Incident Details** drawer. Otherwise, they can generate evidence links. This checkbox is selected by default.
   - **Hide Trigger Data - Admin**: Select if you do not want admins to be able to see the trigger data for an incident on the **Violation Content** tab of the **Incident Details** drawer. Otherwise, they can see the trigger data. This checkbox is selected by default.
   - **Hide Policy Details - Admin**: Select if you do not want the admins to be able to view any of the policy details for the incident on the **Violation Details** tab of the **Incident Details** drawer. Otherwise, they can view the policy details for the incident. This checkbox is not selected by default.
@@ -10266,7 +9824,7 @@ To learn more, see [Managing DLP AWS Application Integrations in Workflow Automa
 
 Configure the DLP Cloud-to-Cloud Incident Forwarding on an AWS EC2 instance for Workflow Automation. Zscaler recommends that you use the AWS S3 storage bucket when configuring Cloud-to-Cloud Incident Forwarding in AWS.
 
-To learn more, see [Configuring DLP Cloud-to-Cloud Incident Forwarding](https://help.zscaler.com/zia/configuring-dlp-cloud-cloud-incident-forwarding).
+To learn more, see [Configuring DLP Cloud-to-Cloud Incident Forwarding for AWS](https://help.zscaler.com/zia/configuring-dlp-cloud-cloud-incident-forwarding-aws).
 
 [Image: Viewing the AWS DLP tile in the tile view on the Integrations dashboard]
 
@@ -10399,13 +9957,13 @@ To learn more, see [Configuring DLP Cloud-to-Cloud Incident Forwarding](https://
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-amazon-web-services-dlp-application-integration-using-zscaler-incident-receiver","lastmod":"2026-10-01T21:06Z","nid":"1531124"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-amazon-web-services-dlp-application-integration-using-zscaler-incident-receiver","lastmod":"2026-10-14T12:30Z","nid":"1531124"} -->
 ## Configuring the Amazon Web Services DLP Application Integration Using Zscaler Incident Receiver
 
 - Source: https://help.zscaler.com/workflow-automation/configuring-amazon-web-services-dlp-application-integration-using-zscaler-incident-receiver
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Configuring the Amazon Web Services DLP Application Integration Using Zscaler Incident Receiver
-- Last modified: 2026-10-01T21:06Z
+- Last modified: 2026-10-14T12:30Z
 - Summary: Information on integrating Workflow Automation DLP Application with AWS using Zscaler Incident Receiver.
 
 To configure Workflow Automation DLP application integration using Zscaler Incident Receiver, you must deploy a Zscaler Incident Receiver (ZIR) Amazon Web Services (AWS) EC2 instance. Doing so enables your organization to receive Data Loss Prevention (DLP) incident metadata files and the evidence file from ZIR and upload them to your organization's AWS Simple Storage Service (S3) buckets.
@@ -10515,7 +10073,7 @@ You can also use encryption on S3 and SNS with Customer Managed Keys (CMK) throu
 Zscaler recommends that the metadata bucket and SNS topic are always in the same region. If you want to grant S3 data bucket access so that Workflow Automation can generate presigned links, the data buckets must also be in the same region.
 
 1. Decide on the S3 bucket name prefix to use. The names of the S3 buckets are `<bucketNamePrefix>-data` and `<bucketNamePrefix>-metadata`. The bucket name prefix is also used as a property when adding a DLP Application Integration in Workflow Automation.
-2. Find your Workflow Automation environment information (Workflow Automation AWS Account ID and Role Name) and customer GUID. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Workflow Automation**> **Advanced Account Settings** in the Zscaler Admin Console and expand the **Customer Information** section to see the **AWS Account**, **Role Name**, and **Customer GUID**. To learn more, see [Managing Account Settings](https://help.zscaler.com/workflow-automation/managing-account-settings). The AWS account, role name, and customer GUID are used when creating an IAM cross-account role that Workflow Automation uses to read DLP incidents. The AWS account is also used as the source owner when creating a standard SNS topic.
+2. Find your Workflow Automation environment information (Workflow Automation AWS Account ID and Role Name) and customer GUID. In the Zscaler Admin Console, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Workflow Automation**> **Advanced Account Settings**and expand the **Customer Information** section to see the **AWS Account**, **Role Name**, and **Customer GUID**. To learn more, see [Managing Account Settings](https://help.zscaler.com/workflow-automation/managing-account-settings). The AWS account, role name, and customer GUID are used when creating an IAM cross-account role that Workflow Automation uses to read DLP incidents. The AWS account is also used as the source owner when creating a standard SNS topic.
 3. On the **Create topic** page in the AWS console, create a standard SNS topic.
   1. Log in to the AWS console.
   2. In the AWS console, search for `**sns**`.
@@ -10716,7 +10274,7 @@ You can use the following resource creation template to manually create the supp
 6. In the **Zscaler DLP Integration** section:
   - **S3 Bucket Name Prefix**: Copy the `S3 Bucket Name Prefix` output of the CloudFormation stack and enter it here or enter the `S3 Bucket Name Prefix` that you manually created.
   - **SNS Topic ARN**: Copy the `SNS Topic ARN` output of the CloudFormation stack and enter it here or enter the `SNS Topic ARN` that you manually created.
-7. In the Privacy Settings section: See image. If you disable Hide Evidence Data or Hide Trigger Data in the integration, but you did not enable read access to the S3 bucket when creating the CloudFormation stack, no one can generate evidence links or view trigger data in the Zscaler Admin Console.
+7. In the **Privacy Settings** section: See image. If you disable Hide Evidence Data or Hide Trigger Data in the integration, but you did not enable read access to the S3 bucket when creating the CloudFormation stack, no one can generate evidence links or view trigger data in the Zscaler Admin Console.
   - **Hide Evidence Data - Admin**: Select if you do not want admins to be able to generate presigned evidence links for an incident on the **Violation Content** tab of the**Incident Details** drawer. Otherwise, they can generate evidence links. This checkbox is selected by default.
   - **Hide Trigger Data - Admin**: Select if you do not want admins to be able to see the trigger data for an incident on the **Violation Content** tab of the **Incident Details** drawer. Otherwise, they can see the trigger data. This checkbox is selected by default.
   - **Hide Policy Details - Admin**: Select if you do not want the admins to be able to view any of the policy details for the incident on the **Violation Details** tab of the **Incident Details** drawer. Otherwise, they can view the policy details for the incident. This checkbox is not selected by default.
@@ -10869,33 +10427,36 @@ To learn more about configuring the ZIR in AWS, see [Configuring the Zscaler Inc
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-azure-dlp-application-integration-using-cloud-cloud-incident-forwarding","lastmod":"2026-10-01T21:06Z","nid":"1531120"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-azure-dlp-application-integration-using-cloud-cloud-incident-forwarding","lastmod":"2026-11-27T06:06Z","nid":"1531120"} -->
 ## Configuring the Azure DLP Application Integration Using Cloud-to-Cloud Incident Forwarding
 
 - Source: https://help.zscaler.com/workflow-automation/configuring-azure-dlp-application-integration-using-cloud-cloud-incident-forwarding
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Configuring the Azure DLP Application Integration Using Cloud-to-Cloud Incident Forwarding
-- Last modified: 2026-10-01T21:06Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: Information on how to configure Workflow Automation Azure DLP application integration using Cloud-to-Cloud Incident Forwarding.
 
 Workflow Automation DLP application integration with an Azure instance using Zscaler Cloud-to-Cloud Incident Forwarding enables your organization to send Data Loss Prevention (DLP) incident metadata and evidence files to your organization's Azure storage containers in your Azure account without deploying appliances.
 
+You can configure the Workflow Automation DLP application integration to use separate service principals for Internet & SaaS (ZIA) and Workflow Automation, or to use shared credentials between Internet & SaaS and Workflow Automation (i.e., certificate-based authentication).
+
 To configure the DLP application integration using Cloud-to-Cloud Incident Forwarding:
 
-- 1. Create a resource in Microsoft Azure.
-- 2. (Optional) Set up Azure Front Door to access the storage account through a private endpoint.
-- 3. Add a DLP Azure application integration in Workflow Automation using the output from the bash script and the Azure resource manager stack.
+- 1. (Optional) Generate the Azure client certificate using the aes_certificate.sh shell script in Azure.
+- 2. Create a resource in Microsoft Azure.
+- 3. (Optional) Set up Azure Front Door to access the storage account through a private endpoint.
 - 4. Set Up the DLP Cloud-to-Cloud Incident Forwarding.
+- 5. Add or Edit a DLP Azure application integration in Workflow Automation using the output from the Bash script and the Azure resource manager stack.
 
-You can create Microsoft Azure resources automatically by using a bash script in Azure, or you can create them manually.
+You can create Microsoft Azure resources automatically by using a Bash script in Azure, or you can create them manually.
 
-- Creating resources automatically using a bash script
+- Creating resources automatically using a Bash script
 - Creating resources manually using the Azure console
 
-- a. Download the Zscaler bash script and the Azure resource manager template files from the Zscaler Admin Console.
+- a. Download the Zscaler Bash script and the Azure resource manager template files from the Zscaler Admin Console.
 - b. Set up the resource manager stack in Azure using the script and template files that Zscaler provides.
 
-You can set up the resource manager stack in the Azure portal using the bash script and the template files you previously downloaded from the Zscaler Admin Console.
+You can set up the resource manager stack in the Azure portal using the Bash script and the template files you previously downloaded from the Zscaler Admin Console.
 
 To set up the resource manager stack:
 
@@ -10911,27 +10472,29 @@ You must complete the following steps to deploy the resource manager template fo
 - Create Role Assignments
 - Create Event Grid System Topics
 
-Configure the DLP Cloud-to-Cloud Incident Forwarding on an Azure instance for Workflow Automation. To learn more about configuring Cloud-to-Cloud Forwarding in Azure, see [Configuring DLP Cloud-to-Cloud Incident Forwarding](https://help.zscaler.com/zia/configure-dlp-cloud-cloud-incident-forwarding).
+If you want to use shared credentials between Internet & SaaS and Workflow Automation (i.e., certificate-based authentication), you must generate a private key and self-signed certificate in Azure. Otherwise, this step is not required. To learn more, see [Configuring DLP Cloud-to-Cloud Incident Forwarding for Microsoft Azure](https://help.zscaler.com/zia/configuring-dlp-cloud-cloud-incident-forwarding-microsoft-azure).
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Workflow Automation** > **Integrations**. The **Integrations** dashboard appears, displaying a **DLP Azure** application tile. The **Tile View** icon is selected by default. See image.
+Configure the DLP Cloud-to-Cloud Incident Forwarding on an Azure instance for Workflow Automation. To learn more about configuring Cloud-to-Cloud Forwarding in Azure, see [Configuring DLP Cloud-to-Cloud Incident Forwarding for Microsoft Azure](https://help.zscaler.com/zia/configuring-dlp-cloud-cloud-incident-forwarding-microsoft-azure).
+
+1. Go to **Administration**>**Workflow Automation** > **Integrations**. The **Integrations** dashboard appears, displaying a **DLP Azure** application tile. The **Tile View** icon is selected by default. See image.
 2. Click anywhere within the **DLP Azure** application tile. The **Zscaler DLP Azure Integration** details page appears, displaying a **Configuration Steps** tab and a **Configuration** tab. See image.
-3. Click the **Configuration Steps** tab. Under **Azure Resource Stack Setup**, click the following links:
-  1. Click the **create-app-registration-c2c.sh**link to download the Zscaler bash script.
-  2. Click the **ZscalerAzureIntegrationRM_C2C.json** link to download the Azure DLP Integration resource manager template.
+3. Click the **Configuration Steps** tab. Under **Azure Resource Stack Setup**:
+  1. Click the **create-app-registration-c2c.sh**link to download the Zscaler Bash script.
+  2. If you want to use separate service principals for Internet & SaaS and Workflow Automation, click the **ZscalerAzureIntegrationRM_C2C.json** link to download the Azure DLP Integration resource manager template. Otherwise, if you want to use shared credentials between Internet & SaaS and Workflow Automation (i.e., certificate-based authentication), click the **ZscalerAzureIntegrationRM_C2C_shared.json** link.
 
 See image.
 
 1. Log in to the Azure portal as a user with Owner permission in Azure.
 2. In the top right of the Azure portal, click the **Cloud Shell** icon and select **Bash** as a shell. The Cloud Shell virtual terminal appears at the bottom of the page. See image.
 3. At the top of the Cloud Shell virtual terminal, click the **Upload/Download**icon. See image.
-4. Click **Upload** and select the bash script file (create-app-registration-c2c.sh) that you previously downloaded from the Zscaler Admin Console. A message appears at the bottom right when the upload is complete. See image.
+4. Click **Upload** and select the Bash script file (create-app-registration-c2c.sh) that you previously downloaded from the Zscaler Admin Console. A message appears at the bottom right when the upload is complete. See image.
 5. Enter the following command and press `Enter`: `bash create-app-registration-c2c.sh -d <customer display name> -y <number of years in which the secret is valid>`For example, `bash create-app-registration-c2c.sh -d zscaler-Azure-Integration - y 3`. This script creates the app registrations for both the DLP Integration, along with the client secrets for those apps. By default, the script creates a password/secret with one-year validity for the service principal, but you can change the number of years. The customer display name value that you enter in the command is used for the containers and storage accounts in Azure.
-6. Copy and save the output values you receive from the script for the DLP Integration app registration. You use the output values for the DLP Integration app registration later when you set up the integration in Workflow Automation. The following is an example of output received from the DLP Integration app registration: `{ "applicationClientSecret": "bwY8Q~jvE61AxBxxx-xxx-xxxxxx", "tenantId": "aa698f79-a76e-4d05-xxx-xxx-xxxxxx", "appName": "zscaler-Azure-Integration", "applicationObjectId": "c7d48793-63c5-xxx-xxx-xxxxxx", "applicationClientId": "9092c4c9-bd8b-xxx-xxx-xxxxxx", "servicePrincipalObjectId": "1c2d7d35-b1a9-xxx-xxx-xxxxxx" }`The system enters the customer display name value that you entered in the bash command as the `appName` for the registration. The output values from the script include credentials that you must protect and keep secure.
+6. Copy and save the output values you receive from the script for the DLP Integration app registration. You use the output values for the DLP Integration app registration later when you set up the integration in Workflow Automation. The following is an example of output received from the DLP Integration app registration: `{ "applicationClientSecret": "bwY8Q~jvE61AxBxxx-xxx-xxxxxx", "tenantId": "aa698f79-a76e-4d05-xxx-xxx-xxxxxx", "appName": "zscaler-Azure-Integration", "applicationObjectId": "c7d48793-63c5-xxx-xxx-xxxxxx", "applicationClientId": "9092c4c9-bd8b-xxx-xxx-xxxxxx", "servicePrincipalObjectId": "1c2d7d35-b1a9-xxx-xxx-xxxxxx" }`The system enters the customer display name value that you entered in the Bash command as the `appName` for the registration. The output values from the script include credentials that you must protect and keep secure.
 
 1. Log in to the Azure portal as a user with Owner permission in Azure. Owner permission is required because you add role definitions and assignments during this procedure.
 2. In the Azure portal, under Azure services, click the **Deploy a custom template** icon. The **Custom deployment** page appears. See image.
 3. On the **Custom deployment** page, click **Build your own template in the editor**. The **Edit template** page appears. See image.
-4. On the **Edit template** page, click the **Load file** icon at the top of the page and select the DLP Integration resource manager template (ZscalerAzureIntegrationRM_C2C.json) you previously downloaded from Workflow Automation. The template file is displayed on the **Edit template** page. See image.
+4. On the **Edit template** page, click the **Load file** icon at the top of the page and select the DLP Integration resource manager template (ZscalerAzureIntegrationRM_C2C.json or ZscalerAzureIntegrationRM_C2C_shared.json) you previously downloaded from Workflow Automation. The template file is displayed on the **Edit template** page. The following image is an example of the ZscalerAzureIntegrationRM_C2C.json file. See image.
 5. Click **Save**. The **Custom deployment** page reappears. See image.
 6. On the **Custom deployment** page:
   - In the **Project details** section:
@@ -10960,7 +10523,7 @@ For more information about the app registration process on the Microsoft Azure c
   - **Supported account types**: Select **Accounts in any organizational directory and personal Microsoft accounts**. This option allows you to register a multitenant application that can support users who have organizational and personal Microsoft accounts.
   - **Redirect URI (optional)**: From the drop-down menu, select **Web**.
 4. Click **Register** to complete the app registration. The new application's overview page appears. See image.
-5. On the overview page, copy and save the following details for future use: See image.
+5. On the overview page, copy and save the following details for future use: See image. If you want to use shared credentials between Internet & SaaS and Workflow Automation (i.e., certificate-based authentication), then the remaining steps are not required.
   - Display name
   - Application (client) ID
   - Object ID
@@ -11022,7 +10585,9 @@ To create a role for DLP:
 3. On the **Access control (IAM)**page, select**Add** > **Add custom role**. The **Create a custom role** page appears. See image.
 4. On the **Create a custom role** page:
   - On the **Basics** tab, enter a name for the role in the **Custom role name** field. You can leave the other default settings on the page. See image.
-  - On the **JSON** tab, click**Edit** and replace the action parameters that appear by default with the following JSON. Then click **Save**. "actions": [ "Microsoft.Storage/storageAccounts/blobServices/containers/read", "Microsoft.Storage/storageAccounts/blobServices/generateUserDelegationKey/action", "Microsoft.EventGrid/systemTopics/eventSubscriptions/write", "Microsoft.EventGrid/systemTopics/eventSubscriptions/read", "Microsoft.EventGrid/systemTopics/eventSubscriptions/delete" ] "dataActions": [ "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read" ]See image.
+  - On the **JSON** tab:
+    - If you are using separate service principals for Internet & SaaS and Workflow Automation, click**Edit** and replace the action parameters that appear by default with the following JSON. Then click **Save**. `"actions": [ "Microsoft.Storage/storageAccounts/blobServices/containers/read", "Microsoft.Storage/storageAccounts/blobServices/generateUserDelegationKey/action", "Microsoft.EventGrid/systemTopics/eventSubscriptions/write", "Microsoft.EventGrid/systemTopics/eventSubscriptions/read", "Microsoft.EventGrid/systemTopics/eventSubscriptions/delete" ], "dataActions": [ "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read" ]`See image.
+    - If you are using shared credentials between Internet & SaaS andWorkflow Automation, click**Edit** and replace the action parameters that appear by default with the following JSON. Then click **Save.** `"actions": [ "Microsoft.Storage/storageAccounts/blobServices/containers/read", "Microsoft.Storage/storageAccounts/blobServices/containers/write", "Microsoft.Storage/storageAccounts/blobServices/generateUserDelegationKey/action", "Microsoft.EventGrid/systemTopics/eventSubscriptions/write", "Microsoft.EventGrid/systemTopics/eventSubscriptions/read", "Microsoft.EventGrid/systemTopics/eventSubscriptions/delete" ], "dataActions": [ "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read", "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write" ]`
 5. Click **Create**. The **Review + create** tab appears.
 6. On the **Review + create** tab, review the values and settings you entered, and then click **Create**. See image.
 
@@ -11084,23 +10649,29 @@ To set up private endpoints to access the storage account:
 
 Similarly, you can create additional private endpoints.
 
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Workflow Automation** > **Integrations**. The **Integrations** dashboard appears, displaying a **DLP** **Azure** application tile. The **Tile View** icon is selected by default. See image.
+1. Go to **Administration**>**Workflow Automation** > **Integrations**. The **Integrations** dashboard appears, displaying a **DLP** **Azure** application tile. The **Tile View** icon is selected by default. See image.
 2. (Optional) On the **Integrations**dashboard, change the format for the dashboard. Click the **List View** icon to view the integrations in a list. See image.
-3. After you select a view option, perform one of the following procedures:
-  - In the tile view: In the DLP Azure application tile, click the **Add** icon. The add **Zscaler DLP Azure Integration** page appears.
+3. After you select a view option, perform one of the following procedures. If you are using separate service principals for Internet & SaaS and Workflow Automation, you need to add a new DLP Azure integration. If you are using shared credentials between Internet & SaaS and Workflow Automation, after you onboard an Azure tenant in Internet & SaaS, a new DLP Azure integration in disabled state is automatically added for you. In this case, edit that DLP Azure integration instead of adding a new integration.
+  - Adding a DLP Azure Application Integration
+  - Editing a DLP Azure Application Integration
+
+To add a DLP Azure application integration:
+
+1. Go to the add **Zscaler DLP Azure Integration** page by performing one of the following steps:
+  - In the tile view: In the DLP Azure application tile, click the **Add** icon.
   - In the list view:
-    1. Next to the DLP Azure application integration, click **Connect**. The **Zscaler DLP Azure Integration** details page appears, displaying a **Configuration Steps** tab and a **Configuration** tab. See image. The **Configuration Steps** tab provides the instructions for configuring a DLP Azure application integration, a link to download the bash script, and links to download the Zscaler resource manager template files.
-    2. On the **Configuration** tab, click **Add New**. The add **Zscaler DLP Azure Integration** page appears.
-4. On the add **Zscaler DLP Azure Integration** page, in the **Zscaler Azure DLP Integration** section, enter an **Integration Name**.
-5. In the **Account Credentials** section:
-  - **Tenant ID**: Copy the `tenantId` output from the bash script for the DLP integration and enter it here.
-  - **Client ID**: Copy the `applicationClientId` output from the bash script for the DLP integration and enter it here.
-  - **Client Secret**: Copy the `applicationClientSecret` output from the bash script for the DLP integration and enter it here.
-6. In the **Zscaler Azure DLP Integration** section:
+    1. Next to the DLP Azure application integration, click **Connect**. The **Zscaler DLP Azure Integration** details page appears, displaying a **Configuration Steps** tab and a **Configuration** tab. See image. The **Configuration Steps** tab provides the instructions for configuring a DLP Azure application integration, a link to download the Bash script, and links to download the Zscaler resource manager template files.
+    2. On the **Configuration** tab, click **Add New**.
+2. On the add **Zscaler DLP Azure Integration** page, in the **Zscaler Azure DLP Integration** section, enter an **Integration Name**.
+3. In the **Account Credentials** section: If you manually created resources, in this section, enter the values that were created through that procedure.
+  - **Tenant ID**: Copy the `tenantId` output from the Bash script for the DLP integration and enter it here.
+  - **Client ID**: Copy the `applicationClientId` output from the Bash script for the DLP integration and enter it here.
+  - **Client Secret**: Copy the `applicationClientSecret` output from the Bash script for the DLP integration and enter it here.
+4. In the **Zscaler Azure DLP Integration** section:
   - **Storage Account Name**: Copy the `storageAccountName` output from the deployment of the resource manager template for DLP integration and enter it here.
   - **Custom Storage Endpoint URL**: (Optional) If you do not want Workflow Automation to access the storage account through a default public endpoint, enter a custom storage endpoint URL in the format `https://<custom endpoint>`. If you want to use a public endpoint, leave the field blank.
   - **Event Grid System Topic Resource ID**: Copy the `systemTopicResourceID` output from the deployment of the resource manager template for DLP integration and enter it here.
-7. In the **Privacy Settings** section: See image. If you disable **Hide Evidence Data** or **Hide Trigger Data** in the integration, but you did not enable read access to the data blob when creating the resource manager stack, no one can generate evidence links or view trigger data in the Zscaler Admin Console.
+5. In the **Privacy Settings** section: See image. If you disable **Hide Evidence Data** or **Hide Trigger Data** in the integration, but you did not enable read access to the data blob when creating the resource manager stack, no one can generate evidence links or view trigger data in the Zscaler Admin Console.
   - **Hide Evidence Data - Admin**: Select if you do not want admins to be able to generate presigned evidence links for an incident on the **Violation Content** tab of the**Incident Details** drawer. Otherwise, they can generate evidence links. This checkbox is selected by default.
   - **Hide Trigger Data - Admin**: Select if you do not want admins to be able to see the trigger data for an incident on the **Violation Content** tab of the **Incident Details** drawer. Otherwise, they can see the trigger data. This checkbox is selected by default.
   - **Hide Policy Details - Admin**: Select if you do not want the admins to be able to view any of the policy details for the incident on the **Violation Details** tab of the **Incident Details** drawer. Otherwise, they can view the policy details for the incident. This checkbox is not selected by default.
@@ -11113,10 +10684,43 @@ Similarly, you can create additional private endpoints.
   - **Hide Trigger Data - Manager/Approver**: Select if you do not want the approvers or managers responding to an incident escalation notification to be able to see the trigger data for the incident. Otherwise, they can see the trigger data. This checkbox is selected by default.
   - **Hide Policy Details - Manager/Approver**: Select if you do not want the approvers or managers responding to an incident escalation notification to be able to view the policy details for the incident. Otherwise, they can view the policy details for the incident. This checkbox is selected by default.
   - **Hide Policy Details for Non-Triggered Matches - Manager/Approver**: Select if you do not want the approvers or managers responding to an incident escalation notification to be able to view the **Non-Triggered Engines and Dictionaries** section and the **Other Matched Rules** section of the policy details for the incident. Otherwise, they can view these sections of the policy details for the incident. This checkbox is only available if you do not select the **Hide Policy Details - Manager/Approver** checkbox.
-8. Click **Validate**. The system validates the account credentials that are entered with the Azure integration. It also checks whether the format is correct for the **Event Grid System Topic Resource ID** You can only add the integration if it passes validation. If the validation fails for any reason, or if the configuration has been created or updated with the wrong values, you must disable the integration, correct the values for the integration, and re-enable it.
-9. Click **Add**. The **Zscaler DLP Azure Integration** details page appears, displaying the DLP integration under **Connected Accounts** with an **Enabled** status. See image.
+6. Click **Validate**. The system validates the account credentials that are entered with the Azure integration. It also checks whether the format is correct for the **Event Grid System Topic Resource ID** You can only add the integration if it passes validation. If the validation fails for any reason, or if the configuration has been created or updated with the wrong values, you must disable the integration, correct the values for the integration, and re-enable it.
+7. Click **Add**. The **Zscaler DLP Azure Integration** details page appears, displaying the DLP integration under **Connected Accounts** with an **Enabled** status. See image.
 
 To learn more, see [Managing DLP Azure Application Integrations in Workflow Automation](https://help.zscaler.com/workflow-automation/managing-dlp-azure-application-integrations-workflow-automation).
+
+To edit a DLP Azure application integration:
+
+1. Go to the **Zscaler DLP Azure Integration** details page by performing one of the following steps: The **Zscaler DLP Azure Integration** details page appears, displaying all the DLP Azure application integrations on the **Configuration** tab along with their specific statuses (**Enabled**, **Disabled**, and **Failed**) in the **Connected Accounts** section. The integrations that Internet & SaaS automatically creates use the tenant name as the DLP application integration name.
+  - In the tile view, click anywhere on the **DLP Azure** tile under **Connected Apps**.
+  - In the list view, click **View Details** next to the **DLP Azure** app integration in the **Connected Apps** section.
+2. On the **Zscaler DLP Azure Integration** details page, click the **Edit** icon next to the connected account that Internet & SaaS automatically created for you with a status of **Disabled**. The edit **Zscaler DLP Azure Integration** page appears. See image.
+3. On the edit **Zscaler DLP Azure Integration** page, in the **Zscaler Azure DLP Integration** section, the **Integration Name**that appears is synced from Internet & SaaS. You can edit the name.
+4. In the **ZIA Tenant Information** section:
+  - **Enterprise Tenant ID**: The tenant ID that is created when configuring DLP cloud-to-cloud incident forwarding in Internet & SaaS appears. This value is synced from Internet & SaaS.
+  - **Tenant Name**: The tenant name that was used when configuring DLP cloud-to-cloud incident forwarding in Internet & SaaS appears. This value that appears is synced from Internet & SaaS.
+5. In the **Zscaler Azure DLP Integration** section:
+  - **Storage Account Name**: Copy the `storageAccountName` output from the deployment of the resource manager template for DLP integration and enter it here.
+  - **Custom Storage Endpoint URL**: (Optional) If you do not want Workflow Automation to access the storage account through a default public endpoint, enter a custom storage endpoint URL in the format `https://<custom endpoint>`. If you want to use a public endpoint, leave the field blank.
+  - **Event Grid System Topic Resource ID**: Copy the `systemTopicResourceID` output from the deployment of the resource manager template for DLP integration and enter it here.
+6. In the **Privacy Settings** section: See image. If you disable **Hide Evidence Data** or **Hide Trigger Data** in the integration, but you did not enable read access to the data blob when creating the resource manager stack, no one can generate evidence links or view trigger data in the Zscaler Admin Console.
+  - **Hide Evidence Data - Admin**: Select if you do not want admins to be able to generate presigned evidence links for an incident on the **Violation Content** tab of the**Incident Details** drawer. Otherwise, they can generate evidence links. This checkbox is selected by default.
+  - **Hide Trigger Data - Admin**: Select if you do not want admins to be able to see the trigger data for an incident on the **Violation Content** tab of the **Incident Details** drawer. Otherwise, they can see the trigger data. This checkbox is selected by default.
+  - **Hide Policy Details - Admin**: Select if you do not want the admins to be able to view any of the policy details for the incident on the **Violation Details** tab of the **Incident Details** drawer. Otherwise, they can view the policy details for the incident. This checkbox is not selected by default.
+  - **Hide Policy Details for Non-Triggered Matches - Admin**: Select if you do not want the admins to be able to view the **Non-Triggered Engines and Dictionaries** section and the **Other Matched Rules** section of the policy details for the incident on the **Violation Details** tab of the **Incident Details** drawer. Otherwise, they can view these sections of the policy details for the incident. This checkbox is only available if you do not select the **Hide Policy Details - Admin** checkbox. This checkbox is not selected by default.
+  - **Hide Evidence Data - End User**: Select if you do not want the end users responding to an incident notification to be able to generate presigned evidence links for an incident. Otherwise, they can generate evidence links. This checkbox is selected by default.
+  - **Hide Trigger Data - End User**: Select if you do not want the end users responding to an incident notification to be able to see the trigger data for an incident. Otherwise, they can see the trigger data. This checkbox is selected by default.
+  - **Hide Policy Details - End User**: Select if you do not want the end users responding to an incident notification to be able to view any of the policy details for the incident. Otherwise, they can view the policy details for the incident. This checkbox is selected by default.
+  - **Hide Policy Details for Non-Triggered Matches - End User**: Select if you do not want the end users responding to an incident notification to be able to view the **Non-Triggered Engines and Dictionaries** section and the **Other Matched Rules** section of the policy details for the incident. Otherwise, they can view these sections of the policy details for the incident. This checkbox is only available if you do not select the **Hide Policy Details - End User** checkbox.
+  - **Hide Evidence Data - Manager/Approver**: Select if you do not want the approvers or managers responding to an incident escalation notification to be able to generate presigned evidence links for the incident. Otherwise, they can generate evidence links. This checkbox is selected by default.
+  - **Hide Trigger Data - Manager/Approver**: Select if you do not want the approvers or managers responding to an incident escalation notification to be able to see the trigger data for the incident. Otherwise, they can see the trigger data. This checkbox is selected by default.
+  - **Hide Policy Details - Manager/Approver**: Select if you do not want the approvers or managers responding to an incident escalation notification to be able to view the policy details for the incident. Otherwise, they can view the policy details for the incident. This checkbox is selected by default.
+  - **Hide Policy Details for Non-Triggered Matches - Manager/Approver**: Select if you do not want the approvers or managers responding to an incident escalation notification to be able to view the **Non-Triggered Engines and Dictionaries** section and the **Other Matched Rules** section of the policy details for the incident. Otherwise, they can view these sections of the policy details for the incident. This checkbox is only available if you do not select the **Hide Policy Details - Manager/Approver** checkbox.
+7. Click **Validate**. The system validates the account credentials that are entered with the Azure integration. It also checks whether the format is correct for the **Event Grid System Topic Resource ID**. You can only add the integration if it passes validation. If the validation fails for any reason, or if the configuration has been created or updated with the wrong values, you must disable the integration, correct the values for the integration, and re-enable it.
+8. Click **Save Changes.**
+9. Click **Enable Integration**. The status of the integration changes to **Enabled**.
+
+To learn more, see [Managing DLP Azure Application Integrations in Workflow Automation](https://help.zscaler.com/workflow-automation/managing-dlp-azure-application-integrations-workflow-automation) and [Configuring DLP Cloud-to-Cloud Incident Forwarding for Microsoft Azure](https://help.zscaler.com/zia/configuring-dlp-cloud-cloud-incident-forwarding-microsoft-azure).
 
 [Image: Viewing the App registrations option in the Azure console]
 
@@ -11167,6 +10771,10 @@ To learn more, see [Managing DLP Azure Application Integrations in Workflow Auto
 [Image: Adding a Zscaler DLP Azure integration on the add Zscaler Azure DLP Integration page]
 
 [Image: Viewing the Zscaler DLP Azure Integration details page with an integration enabled]
+
+[Image: Viewing the Zscaler DLP Azure Integration details page with an integration that was automatically created with shared credentials from Internet & SaaS. The edit icon is highlighted next to the integration.]
+
+[Image: Editing a Zscaler DLP Azure integration that was automatically created from Internet & SaaS on the edit Zscaler Azure DLP Integration page]
 
 [Image: Viewing the Create icon on the Storage accounts page]
 
@@ -11223,13 +10831,13 @@ To learn more, see [Managing DLP Azure Application Integrations in Workflow Auto
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-azure-dlp-application-integration-using-zscaler-incident-receiver","lastmod":"2026-09-29T09:13Z","nid":"1531119"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-azure-dlp-application-integration-using-zscaler-incident-receiver","lastmod":"2026-11-20T06:06Z","nid":"1531119"} -->
 ## Configuring the Azure DLP Application Integration Using Zscaler Incident Receiver
 
 - Source: https://help.zscaler.com/workflow-automation/configuring-azure-dlp-application-integration-using-zscaler-incident-receiver
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Configuring the Azure DLP Application Integration Using Zscaler Incident Receiver
-- Last modified: 2026-09-29T09:13Z
+- Last modified: 2026-11-20T06:06Z
 - Summary: Information on how to configure Workflow Automation Azure DLP application integration using Zscaler Incident Receiver.
 
 To configure Workflow Automation DLP application integration using Zscaler Incident Receiver (ZIR), you must deploy a ZIR Azure instance. Doing so enables your organization to receive Data Loss Prevention (DLP) incident metadata files and the evidence file from ZIR and upload them to your organization's Azure storage containers in your Azure account.
@@ -11239,15 +10847,15 @@ To configure DLP application integration using Zscaler Incident Receiver:
 - 1. Create a resource in Microsoft Azure.
 - 2. (Optional) Set up Azure Front Door to access the storage account through a private endpoint.
 - 3. Install a container or upgrade the container in the Filewatcher VM.
-- 4. Add a DLP Azure application integration in Workflow Automation using the output from the bash script and the Azure resource manager stack.
+- 4. Add a DLP Azure application integration in Workflow Automation using the output from the Bash script and the Azure resource manager stack.
 - 5. Set Up the Zscaler Incident Receiver.
 
-You can create Microsoft Azure resources automatically by using a bash script in Azure, or you can create them manually.
+You can create Microsoft Azure resources automatically by using a Bash script in Azure, or you can create them manually.
 
-- Creating resources automatically using a bash script
+- Creating resources automatically using a Bash script
 - Creating resources manually using the Azure console
 
-- a. Download the Zscaler bash script and the Azure resource manager template files from the Zscaler Admin Console.
+- a. Download the Zscaler Bash script and the Azure resource manager template files from the Zscaler Admin Console.
 - b. Set up the resource manager stack in Azure using the script and template files that Zscaler provides.
 
 - a. Create the app registrations for the DLP Integration and the Filewatcher using Azure console.
@@ -11478,12 +11086,12 @@ You can view the newly created system topic on the **Events** tab of your storag
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Workflow Automation** > **Integrations**. The **Integrations** dashboard appears, displaying a **DLP Azure** application tile. The **Tile View** icon is selected by default. See image.
 2. Click anywhere within the **DLP Azure** application tile. The **Zscaler DLP Azure Integration** details page appears, displaying a **Configuration Steps** tab and a **Configuration** tab. See image.
-3. Click the **Configuration Steps** tab. Under **Azure Resource Stack Setup**, click the following links: The **run-filewatcher.sh** bash script is used when installing or upgrading the container in the Filewatcher VM. See image.
-  1. Click the **create-app-registration.sh**link to download the Zscaler bash script.
+3. Click the **Configuration Steps** tab. Under **Azure Resource Stack Setup**, click the following links: The **run-filewatcher.sh** Bash script is used when installing or upgrading the container in the Filewatcher VM. See image.
+  1. Click the **create-app-registration.sh**link to download the Zscaler Bash script.
   2. Click the **ZscalerAzureIntegrationRM.json** link to download the Azure DLP Integration resource manager template.
   3. Click the **FileWatcherVM.json** link to download the Azure Filewatcher resource manager template.
 
-You can set up the resource manager stack in the Azure portal using the bash script and the template files you previously downloaded from the Zscaler Admin Console.
+You can set up the resource manager stack in the Azure portal using the Bash script and the template files you previously downloaded from the Zscaler Admin Console.
 
 To set up the resource manager stack:
 
@@ -11494,9 +11102,9 @@ To set up the resource manager stack:
 1. Log in to the Azure portal as a user with Owner permission in Azure.
 2. In the top right of the Azure portal, click the **Cloud Shell** icon and select **Bash** as a shell. The Cloud Shell virtual terminal appears at the bottom of the page. See image.
 3. At the top of Cloud Shell virtual terminal, click the **Upload/Download**icon. See image.
-4. Click **Upload** and select the bash script file (create-app-registration.sh) that you previously downloaded from the Zscaler Admin Console. A message appears in the bottom right when the upload is complete. See image.
+4. Click **Upload** and select the Bash script file (create-app-registration.sh) that you previously downloaded from the Zscaler Admin Console. A message appears in the bottom right when the upload is complete. See image.
 5. Enter the following command and press `Enter`: `bash create-app-registration.sh -d <customer display name> -y <number of years in which the secret is valid>`For example, `bash create-app-registration.sh -d zscaler-Azure-Integration - y 3`. This script creates the app registrations for both the DLP Integration and the Filewatcher, along with the client secrets for those apps. By default, the script creates a password/secret with one-year validity for the service principal, but you can change the number of years. The customer display name value that you enter in the command is used for the containers and storage accounts in Azure.
-6. Copy and save the output values you receive from the script for both the DLP Integration app registration and the Filewatcher registration. You use the output values for the DLP Integration app registration later when you set up the integration in Workflow Automation. You use the output values for the Filewatcher later when you set up the Docker container in the Filewatcher. The following is an example of output received from the DLP Integration app registration: `{ "applicationClientSecret": "k1r8Q~xxxxxxxxxxxxxxxxx.xxxxxxxxxxx", "tenantId": "aa698f79-a76e-4d05-8330-xxxxxxxxxx", "appName": "zscaler-Azure-Integration", "applicationObjectId": "929cbf20-c9ce-418b-xxxx-xxxxxxxxxx", "servicePrincipalObjectId": "5c4de7fb-xxxx-4b69-xxxx-xxxxxxxxxxx" }`The system enters the customer display name value that you entered in the bash command as the `appName` for the registration. The following is an example of the output received from the Filewatcher app registration: `{ "applicationClientSecret": "xxxx~xxxxxxxxxx_xxxxxxxxxxx", "tenantId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx", "appName": "zscaler-Azure-Integration-filewatcher", "applicationObjectId": "0d7e2f75-79a0-43e3-b5f9-xxxxxxxx", "applicationClientId": "28dfa6aa-3456-404f-b5da-xxxxxxxxx", "servicePrincipalObjectId": "xxxxxx-75d7-48f1-be7f-xxxxxxxxx" }`The system enters the customer display name value that you entered in the bash command as the `appName` for the registration along with the Filewatcher appended at the end. The output values from the script include credentials that you must protect and keep secure.
+6. Copy and save the output values you receive from the script for both the DLP Integration app registration and the Filewatcher registration. You use the output values for the DLP Integration app registration later when you set up the integration in Workflow Automation. You use the output values for the Filewatcher later when you set up the Docker container in the Filewatcher. The following is an example of output received from the DLP Integration app registration: `{ "applicationClientSecret": "k1r8Q~xxxxxxxxxxxxxxxxx.xxxxxxxxxxx", "tenantId": "aa698f79-a76e-4d05-8330-xxxxxxxxxx", "appName": "zscaler-Azure-Integration", "applicationObjectId": "929cbf20-c9ce-418b-xxxx-xxxxxxxxxx", "servicePrincipalObjectId": "5c4de7fb-xxxx-4b69-xxxx-xxxxxxxxxxx" }`The system enters the customer display name value that you entered in the Bash command as the `appName` for the registration. The following is an example of the output received from the Filewatcher app registration: `{ "applicationClientSecret": "xxxx~xxxxxxxxxx_xxxxxxxxxxx", "tenantId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxx", "appName": "zscaler-Azure-Integration-filewatcher", "applicationObjectId": "0d7e2f75-79a0-43e3-b5f9-xxxxxxxx", "applicationClientId": "28dfa6aa-3456-404f-b5da-xxxxxxxxx", "servicePrincipalObjectId": "xxxxxx-75d7-48f1-be7f-xxxxxxxxx" }`The system enters the customer display name value that you entered in the Bash command as the `appName` for the registration along with the Filewatcher appended at the end. The output values from the script include credentials that you must protect and keep secure.
 
 1. Log in to the Azure portal as a user with Contributor permission in Azure.
 2. In the Azure portal, under Azure services, click the **Deploy a custom template**icon. The **Custom deployment** page appears. See image.
@@ -11630,16 +11238,16 @@ To install a new container:
 1. Download the `run-filewatcher.sh` script from the Zscaler Admin Console.
   1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Workflow Automation** > **Integrations**. The **Integrations** dashboard appears, displaying a **DLP Azure** application tile. The **Tile View** icon is selected by default. See image.
   2. Click anywhere within the **DLP Azure** application tile. The **Zscaler DLP Azure Integration** details page appears, displaying a **Configuration Steps** tab and a **Configuration** tab. See image.
-  3. Click the **Configuration Steps** tab. Under **Azure Resource Stack Setup**, click the **run-filewatcher.sh** link to download the Zscaler bash script. See image.
+  3. Click the **Configuration Steps** tab. Under **Azure Resource Stack Setup**, click the **run-filewatcher.sh** link to download the Zscaler Bash script. See image.
 2. In Azure, go to the Filewatcher server by pasting the **hostPublicIP** field value (if created) or **hostPrivateIP** field value that you copied from the **Outputs** page when you deployed the Filewatcher template on the command line. Then press `Enter`.
 3. Enter the admin password you used when you deployed the Filewatcher template and press `Enter`.
-4. Copy the `run-filewatcher.sh` bash script that you previously downloaded to the Filewatcher VM in the user's home directory. This script assumes that the current user has permission to run Podman or Docker.
+4. Copy the `run-filewatcher.sh` Bash script that you previously downloaded to the Filewatcher VM in the user's home directory. This script assumes that the current user has permission to run Podman or Docker.
 5. Enter the following command and press `Enter`: `azure-user@filewatcher-vm:~$ bash run-filewatcher.sh`
-6. The script asks you for the following information: The script does the following: The following images are examples of the bash script using Podman and Docker. See image.
+6. The script asks you for the following information: The script does the following: The following images are examples of the Bash script using Podman and Docker. See image.
   - container_name_prefix=<`Storage Account Name`>
-  - AZURE_CLIENT_ID=<`applicationClientId`>: The value from the bash script output for the Filewatcher App registration.
-  - AZURE_CLIENT_SECRET=<`applicationClientSecret`>: The value from the bash script output for the Filewatcher App registration.
-  - AZURE_TENANT_ID=<`tenantID`>: The value from the bash script output for the Filewatcher App registration.
+  - AZURE_CLIENT_ID=<`applicationClientId`>: The value from the Bash script output for the Filewatcher App registration.
+  - AZURE_CLIENT_SECRET=<`applicationClientSecret`>: The value from the Bash script output for the Filewatcher App registration.
+  - AZURE_TENANT_ID=<`tenantID`>: The value from the Bash script output for the Filewatcher App registration.
   - image-version=`1.80.0`: The latest image version for the Filewatcher container.
   - source_folder=`/var/data`: Use the default value.
   - file_processor_thread_pool_size=`8`: The number of files that can be uploaded at a time. Use the default value.
@@ -11678,17 +11286,17 @@ To upgrade a container:
 1. Download the `run-filewatcher.sh` script from the Zscaler Admin Console.
   1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration**>**Workflow Automation** > **Integrations**. The **Integrations** dashboard appears, displaying a **DLP Azure** application tile. The **Tile View** icon is selected by default. See image.
   2. Click anywhere within the **DLP Azure** application tile. The **Zscaler DLP Azure Integration** details page appears, displaying a **Configuration Steps** tab and a **Configuration** tab. See image.
-  3. Click the **Configuration Steps** tab. Under **Azure Resource Stack Setup**, click the **run-filewatcher.sh** link to download the Zscaler bash script. See image.
+  3. Click the **Configuration Steps** tab. Under **Azure Resource Stack Setup**, click the **run-filewatcher.sh** link to download the Zscaler Bash script. See image.
 2. In Azure, go to the Filewatcher server by pasting the **hostPublicIP** field value (if created) or **hostPrivateIP** field value that you copied from the **Outputs** page when you deployed the Filewatcher template on the command line. Then press `Enter`.
 3. Enter the admin password you used when you deployed the Filewatcher template and press `Enter`.
-4. Copy the `run-filewatcher.sh` bash script that you previously downloaded to the Filewatcher VM in the user's home directory. This script assumes that the current user has permission to run Podman or Docker.
+4. Copy the `run-filewatcher.sh` Bash script that you previously downloaded to the Filewatcher VM in the user's home directory. This script assumes that the current user has permission to run Podman or Docker.
 5. Enter the following command and press `Enter`: `azure-user@filewatcher-vm:~$ bash run-filewatcher.sh`
 6. Ensure that your current directory contents looks similar to the following: [Image: Viewing the Current Directory Content in Azure]
-7. The script asks you for the following information: This script does the following: The following images are examples of the bash script using Podman and Docker. See image.
+7. The script asks you for the following information: This script does the following: The following images are examples of the Bash script using Podman and Docker. See image.
   - container_name_prefix=<`Storage Account Name`>
-  - AZURE_CLIENT_ID=<`applicationClientId`>: The value from the bash script output for the Filewatcher App registration.
-  - AZURE_CLIENT_SECRET=<`applicationClientSecret`>: The value from the bash script output for the Filewatcher App registration.
-  - AZURE_TENANT_ID=<`tenantID`>: The value from the bash script output for the Filewatcher App registration.
+  - AZURE_CLIENT_ID=<`applicationClientId`>: The value from the Bash script output for the Filewatcher App registration.
+  - AZURE_CLIENT_SECRET=<`applicationClientSecret`>: The value from the Bash script output for the Filewatcher App registration.
+  - AZURE_TENANT_ID=<`tenantID`>: The value from the Bash script output for the Filewatcher App registration.
   - image-version=`1.80.0`: The latest image version for the Filewatcher container.
   - source_folder=`/var/data`: Use the default value.
   - file_processor_thread_pool_size=`8`: The number of files that can be uploaded at a time. Use the default value.
@@ -11706,13 +11314,13 @@ To upgrade a container:
 3. After you select a view option, perform one of the following procedures:
   - In the tile view: In the DLP Azure application tile, click the **Add** icon. The add **Zscaler DLP Azure Integration** page appears.
   - In the list view:
-    1. Next to the DLP Azure application integration, click **Connect**. The **Zscaler DLP Azure Integration** details page appears, displaying a **Configuration Steps** tab and a **Configuration** tab. See image. The **Configuration Steps** tab provides the instructions for configuring a DLP Azure application integration, a link to download the bash script, and links to download the Zscaler resource manager template files.
+    1. Next to the DLP Azure application integration, click **Connect**. The **Zscaler DLP Azure Integration** details page appears, displaying a **Configuration Steps** tab and a **Configuration** tab. See image. The **Configuration Steps** tab provides the instructions for configuring a DLP Azure application integration, a link to download the Bash script, and links to download the Zscaler resource manager template files.
     2. On the **Configuration** tab, click **Add New**. The add **Zscaler DLP Azure Integration** page appears.
 4. On the add **Zscaler DLP Azure Integration** page, in the **Zscaler Azure DLP Integration** section, enter an **Integration Name**.
 5. In the **Account Credentials** section:
-  - **Tenant ID**: Copy the `TenantId` output from the bash script for the DLP integration and enter it here.
-  - **Client ID**: Copy the `applicationClientId` output from the bash script for the DLP integration and enter it here.
-  - **Client Secret**: Copy the `applicationClientSecret` output from the bash script for the DLP integration and enter it here.
+  - **Tenant ID**: Copy the `TenantId` output from the Bash script for the DLP integration and enter it here.
+  - **Client ID**: Copy the `applicationClientId` output from the Bash script for the DLP integration and enter it here.
+  - **Client Secret**: Copy the `applicationClientSecret` output from the Bash script for the DLP integration and enter it here.
 6. In the **Zscaler Azure DLP Integration** section:
   - **Storage Account Name**: Copy the `storageAccountName` output from the deployment of the resource manager template for DLP integration and enter it here.
   - **Custom Storage Endpoint URL**: (Optional) If you do not want Workflow Automation to access the storage account through a default public endpoint, enter a custom storage endpoint URL in the format `https://<custom endpoint>`. If you want to use a public endpoint, leave the field blank.
@@ -11974,13 +11582,13 @@ After you configure the DLP application integration, the DLP incidents that occu
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-dlp-application-integration-using-google-cloud-platform","lastmod":"2026-10-01T21:06Z","nid":"1532057"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/configuring-dlp-application-integration-using-google-cloud-platform","lastmod":"2026-11-27T06:06Z","nid":"1532057"} -->
 ## Configuring the DLP Application Integration Using Google Cloud Platform
 
 - Source: https://help.zscaler.com/workflow-automation/configuring-dlp-application-integration-using-google-cloud-platform
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Configuring the DLP Application Integration Using Google Cloud Platform
-- Last modified: 2026-10-01T21:06Z
+- Last modified: 2026-11-27T06:06Z
 - Summary: How to configure DLP application integration using Google Cloud Platform.
 
 Google Cloud Platform (GCP) only supports the Cloud-to-Cloud Incident Forwarding method for DLP application integration in Workflow Automation.
@@ -12138,7 +11746,7 @@ Create a dedicated service account for the Zscaler integration. Zscaler uses thi
 - Using Google Cloud Console
 - Using Google Cloud CLI
 
-1. Log in to the Google Cloud console, go to **IAM & Admin** > **Service Accounts**. The **Service accounts** page appears, listing all the service accounts. See image.
+1. In to the Google Cloud console, go to **IAM & Admin** > **Service Accounts**. The **Service accounts** page appears, listing all the service accounts. See image.
 2. On the **Service accounts** page, click **Create service account**. The **Create service account** page appears.
 3. On the **Create service account** page, in the **Create service account** section: Skip granting project-level roles and access to the service account on this page. Later, in the Assign IAM Permissions step, you grant more specific permissions. See image.
   - **Service account name**: Enter a name for the service account—for example, `zscaler-sa-<``PREFIX``>`.
@@ -12333,7 +11941,7 @@ Configure the metadata bucket to send a notification to the Pub/Sub topic whenev
 - Using Google Cloud Console
 - Using Google Cloud CLI
 
-1. In the GCP Console, go to **Cloud Storage** > **Buckets**. The **Buckets** page appears, listing all the buckets.
+1. In the Google Cloud console, go to **Cloud Storage** > **Buckets**. The **Buckets** page appears, listing all the buckets.
 2. On the **Buckets** page, in the list of buckets, click the name of your metadata bucket. This corresponds to the METADATA_BUCKET_NAME environment value as indicated in the Prerequisites section. The **Bucket details** page appears.
 3. On the **Bucket details** page, click the **Notifications** tab. If this tab is not available, create the notification using the Google Cloud CLI.
 4. Click **Create Notification**. A configuration pane appears on the right side of the page.
@@ -12462,9 +12070,9 @@ To add a DLP GCP application integration using the GCP service account private k
     2. On the **Configuration** tab, click **Add New**. The add **Zscaler DLP GCP Integration** page appears.
 4. On the add **Zscaler DLP GCP Integration** page, in the **Zscaler GCP DLP Integration** section:
   - **Integration Name**: Enter a name for the integration.
-  - **Project ID**: From the JSON key downloaded from the GCP console, copy the `project_id` for the DLP integration and enter it here.
-  - **Private Key**: From the JSON key downloaded from the GCP console, copy the `private_key` for the DLP integration and enter it here.
-  - **Client Email**: From the JSON key downloaded from the GCP console, copy the `client_email` for the DLP integration and enter it here.
+  - **Project ID**: From the JSON key downloaded from the Google Cloud console, copy the `project_id` for the DLP integration and enter it here.
+  - **Private Key**: From the JSON key downloaded from the Google Cloud console, copy the `private_key` for the DLP integration and enter it here.
+  - **Client Email**: From the JSON key downloaded from the Google Cloud console, copy the `client_email` for the DLP integration and enter it here.
   - **Prefix for Bucket and Topic**: Enter a prefix for the storage bucket and topic.
 5. In the **Privacy Settings** section: See image. If you disable **Hide Evidence Data** or **Hide Trigger Data** in the integration, but you did not enable read access to the storage accounts when creating the cloud resources, no one can generate evidence links or view trigger data in the Zscaler Admin Console.
   - **Hide Evidence Data - Admin**: Select if you do not want admins to be able to generate presigned evidence links for an incident on the **Violation Content** tab of the**Incident Details** drawer. Otherwise, they can generate evidence links. This checkbox is selected by default.
@@ -12484,7 +12092,7 @@ To add a DLP GCP application integration using the GCP service account private k
 
 To learn more, see [Managing DLP GCP Application Integrations in Workflow Automation](https://help.zscaler.com/workflow-automation/managing-dlp-gcp-application-integrations-workflow-automation).
 
-After you add the DLP GCP application integration in Zscaler Admin Console, you can verify whether the DLP application integration was successful in the GCP Console.
+After you add the DLP GCP application integration in Zscaler Admin Console, you can verify whether the DLP application integration was successful in the Google Cloud console.
 
 To view the integration:
 
@@ -12498,7 +12106,7 @@ See image.
 
 You can view the DLP GCP integration you added in the Zscaler Admin Console.
 
-Configure the DLP Cloud-to-Cloud Incident Forwarding on a GCP instance for Workflow Automation. To learn more about configuring Cloud-to-Cloud Incident Forwarding in GCP, see [Configuring DLP Cloud-to-Cloud Incident Forwarding](https://help.zscaler.com/zia/configure-dlp-cloud-cloud-incident-forwarding).
+Configure the DLP Cloud-to-Cloud Incident Forwarding on a GCP instance for Workflow Automation. To learn more about configuring Cloud-to-Cloud Incident Forwarding in GCP, see [Configuring DLP Cloud-to-Cloud Incident Forwarding for Google Cloud](https://help.zscaler.com/zia/configuring-dlp-cloud-cloud-incident-forwarding-google-cloud-0).
 
 [Image: Viewing the Integrations dashboard in tile view with no integrations configured]
 
@@ -12537,13 +12145,13 @@ Configure the DLP Cloud-to-Cloud Incident Forwarding on a GCP instance for Workf
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-account-settings","lastmod":"2026-09-23T21:06Z","nid":"1418021"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-account-settings","lastmod":"2026-11-20T10:54Z","nid":"1418021"} -->
 ## Managing Account Settings
 
 - Source: https://help.zscaler.com/workflow-automation/managing-account-settings
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Alerts and Settings > Managing Account Settings
-- Last modified: 2026-09-23T21:06Z
+- Last modified: 2026-11-20T10:54Z
 - Summary: How to manage account settings for Workflow Automation.
 
 Managing account settings is one of the tasks for configuring Workflow Automation. Admins with access to Workflow Automation can manage the account settings for Workflow Automation. In account settings, admins can:
@@ -12562,9 +12170,8 @@ Managing account settings is one of the tasks for configuring Workflow Automatio
 
 On the Account Settings page, you can do the following:
 
-- Enter Expiration Periods for Justification Links on User and Escalation Notifications
+- Enter Justification Links Expiration Periods and Notification Reminders for End Users, Managers, and Approvers
 - Enable Digest Notifications and Enter Expiration Periods for Justification Links in Digest Notifications
-- Enable Notification Reminders and Specify Their Frequency for End Users, Managers, and Approvers
 - Add Trusted Email Domains for Approvers
 - Copy Customer Information
 - Select a Primary User Data Source
@@ -12589,17 +12196,41 @@ To delete all unsaved changes, click **Reset**.
 
 See image.
 
-Workflow Automation generates user and escalation notifications that contain links for users, managers, and approvers to provide justification for an incident. You can set the number of days after which the justification links expire.
+Workflow Automation generates user and escalation notifications that contain links for users, managers, and approvers to provide justification for an incident. It also allows you to enable or disable notification reminders and specify their frequency for end users, managers, and approvers. To learn more, see [Understanding Notification Reminders](https://help.zscaler.com/workflow-automation/understanding-notification-reminders).
 
-To enter expiration periods for justification links on user and escalation notifications:
+To enter expiration periods for justification links and specify frequency for notification reminders:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation** > **Advanced Account Settings**. The **Account Settings** page appears.
-2. On the **Account Settings**page, expand the **Notifications**section.
-3. Click the **End User Notifications** tab.
-4. In the **Expiration Period** field for the**End User**, **Manager**, and **Approver**, enter the number of days before the justification link expires for recipients in the user and escalation (manager and approver) notifications. If you do not enter an expiration period, one day appears by default. The maximum number of days for an expiration period is 30 days. If you enter a value greater than 30 days, the system automatically changes it to 30 days.
-5. Click **Save**.
-
-See image.
+2. On the **Account Settings**page, expand the **Notifications**section and click the **User Notifications** tab.
+3. On the **User Notifications** tab, do the following:
+  - End User: See image.
+    - **Expiration Period**: Enter the number of days before the justification link expires for recipients of the user notifications. If you do not enter an expiration period, one day appears by default. The maximum number of days for an expiration period is 30 days. If you enter a value greater than 30 days, the system automatically changes it to 30 days.
+    - **Quarantine Release Confirmation**: Enable this option to view the **Quarantine Release Confirmation** details on the **State Changes** tab in the **Incident Details** drawer. This option is available for end users only when **Email Quarantine Release for End Users** is enabled in the **Incident Management**section.
+    - **Enable Reminders**: Enable or disable reminders for the end user and enter the frequency for the reminders. To enter the frequency:
+      - In the **Interval field**, enter the interval number for the reminders. The minimum number you can enter is 1, and 99 is the maximum number.
+      - In the **Frequency** drop-down menu, select the frequency for the reminders. Frequencies are Hours, Days, and Weeks.
+      - In the **Max Reminder** Count field, enter the maximum number of reminders to be sent to an end user. The minimum number you can enter is 1, and 99 is the maximum number.
+  - Manager: See image.
+    - **Expiration Period**: Enter the number of days before the justification link expires for manager escalation notifications. If you do not enter an expiration period, one day appears by default. The maximum number of days for an expiration period is 30 days. If you enter a value greater than 30 days, the system automatically changes it to 30 days.
+    - **Quarantine Release Confirmation**: Enable this option to update the **Channel**, **Template Family**, and **Language** for the manager notifications.
+      - Select a **Channel**, Email, Teams, or Slack. You can select one or more than one channel.
+      - Select a **Template Family** from the drop-down menu for success and failure notifications. The drop-down menu lists template families based on the channel selection. If more than one channel is selected, the drop-down menu lists the template families that are common to selected channels.
+      - Select a **Language** from the drop-down menu for success and failure notifications.
+    - **Enable Reminders**: Enable or disable reminders for the end user and enter the frequency for the reminders. To enter the frequency:
+      - In the **Interval field**, enter the interval number for the reminders. The minimum number you can enter is 1, and 99 is the maximum number.
+      - In the **Frequency** drop-down menu, select the frequency for the reminders. Frequencies are Hours, Days, and Weeks.
+      - In the **Max Reminder** Count field, enter the maximum number of reminders to be sent to an end user. The minimum number you can enter is 1, and 99 is the maximum number.
+  - Approver: See image.
+    - **Expiration Period**: Enter the number of days before the justification link expires for approver escalation notifications. If you do not enter an expiration period, one day appears by default. The maximum number of days for an expiration period is 30 days. If you enter a value greater than 30 days, the system automatically changes it to 30 days.
+    - **Quarantine Release Confirmation**: Enable this option to update the **Channel**, **Template Family**, and **Language** for the manager notifications.
+      - Select a **Channel**, Email, Teams, or Slack. You can select one or more than one channel.
+      - Select a **Template Family** from the drop-down menu for success and failure notifications. The drop-down menu lists template families based on the channel selection. If more than one channel is selected, the drop-down menu lists the template families that are common to selected channels.
+      - Select a **Language** from the drop-down menu for success and failure notifications.
+    - **Enable Reminders**: Enable or disable reminders for the end user and enter the frequency for the reminders. To enter the frequency:
+      - In the **Interval field**, enter the interval number for the reminders. The minimum number you can enter is 1, and 99 is the maximum number.
+      - In the **Frequency** drop-down menu, select the frequency for the reminders. Frequencies are Hours, Days, and Weeks.
+      - In the **Max Reminder** Count field, enter the maximum number of reminders to be sent to an end user. The minimum number you can enter is 1, and 99 is the maximum number.
+4. Click **Save**.
 
 Workflow Automation allows you to enable or disable digest notifications by channel (i.e., email, Slack, or Microsoft Teams) for the end users and the DLP admins:
 
@@ -12641,35 +12272,6 @@ If you enable the DLP admin digest notification by channel, Workflow Automation 
 To learn more, see [Managing Notification Templates](https://help.zscaler.com/workflow-automation/managing-notification-templates), [Managing Incident and Digest Template Mappings](https://help.zscaler.com/workflow-automation/managing-incident-and-digest-template-mappings), and [Managing Admin Assignments](https://help.zscaler.com/workflow-automation/managing-admin-assignments).
 
 All system default DLP admin digest notifications provide the number of all new incidents, the number of all open incidents, and the number of state changes. They also provide a justification link to the Incident page where the admins can view and manage these incidents. To learn more, see [Responding to a DLP Admin Digest Notification](https://help.zscaler.com/workflow-automation/responding-dlp-admin-digest-notification).
-
-Workflow Automation allows you to enable or disable notification reminders and specify their frequency for end users, managers, and approvers. To learn more, see [Understanding Notification Reminders](https://help.zscaler.com/workflow-automation/understanding-notification-reminders).
-
-To enable or disable notification reminders:
-
-1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation** > **Advanced Account Settings**. The **Account Settings** page appears.
-2. On the **Account Settings**page, expand the **Notifications**section.
-3. Click the **Notification Reminders** tab and do the following:
-  - End User:
-    1. Enable or disable reminders for the end user.
-    2. Enter the frequency for the reminders. To enter the frequency:
-      1. In the **Interval** field, enter the interval number for the reminders. The minimum number you can enter is 1, and 99 is the maximum number.
-      2. In the **Frequency** drop-down menu, select the frequency for the reminders. Frequencies are **Hours**, **Days**, and **Weeks**.
-    3. In the **Max Reminder Count** field, enter the maximum number of reminders to be sent to an end user. The minimum number you can enter is 1, and 99 is the maximum number.
-  - Manager:
-    1. Enable or disable reminders for managers.
-    2. Enter the frequency for the reminders. To enter the frequency:
-      1. In the **Interval** field, enter the interval number for the reminders. The minimum number you can enter is 1, and 99 is the maximum number.
-      2. In the **Frequency** drop-down menu, select the frequency for the reminders. Frequencies are **Hours**, **Days**, and **Weeks**.
-    3. In the **Max Reminder Count** field, enter the maximum number of reminders to be sent to a manager. The minimum number you can enter is 1, and 99 is the maximum number.
-  - Approver:
-    1. Enable or disable reminders for approvers.
-    2. Enter the frequency for the reminders. To enter the frequency:
-      1. In the **Interval** field, enter the interval number for the reminders. The minimum number you can enter is 1, and 99 is the maximum number.
-      2. In the **Frequency** drop-down menu, select the frequency for the reminders. Frequencies are **Hours**, **Days**, and **Weeks**.
-    3. In the **Max Reminder Count** field, enter the maximum number of reminders to be sent to an approver. The minimum number you can enter is 1, and 99 is the maximum number.
-4. Click **Save**.
-
-See image.
 
 When you configure the DLP application integration in Amazon Web Services (AWS), you create a CloudFormation stack in AWS. On the Account Settings page, the required parameters include the Customer GUID and the AWS environment information fields under the Customer Information section. To learn more, see [Configuring the DLP Application Integration Using Amazon Web Services.](https://help.zscaler.com/workflow-automation/configuring-dlp-application-integration-using-amazon-web-services)
 
@@ -12739,19 +12341,19 @@ To select release email quarantine settings:
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Administration** > **Workflow Automation** > **Advanced Account Settings**. The **Account Settings** page appears.
 2. On the **Account Settings**page, expand the **Incident Management** section.
 3. In the **Incident Management**section: See image.
-  - If you want the end user of a quarantined email incident to be able to release one or more of its recipients from quarantine through an end user notification, enable **Enable Email Quarantine for End User Notification**.
-  - If you want the **False Positive** checkbox to be automatically selected for the incident by default when the user releases the email to all recipients, enable **Mark Incident as False Positive for All Recipients**. After you enable this option, the **Mark Incident as False Positive for One or More Recipients** option becomes available.
-  - If you want the **False Positive** checkbox to be automatically selected for the incident by default when the user releases the email to one or more recipients, enable **Mark Incident as False Positive for One or More Recipients**.
+  - If you want the end user of a quarantined email incident to be able to release its recipients from quarantine through an end user notification, enable **Email Quarantine Release for End Users**.
+  - If you want the **False Positive** checkbox to be automatically selected for the incident by default when a user closes an incident where the email was released from quarantine to all recipients, enable **Mark Incident as False Positive When Releasing Email to All Recipients**. After you enable this option, the **Mark Incident as False Positive When Releasing Email to One or More Recipients** option becomes available.
+  - If you want the **False Positive** checkbox to be automatically selected for the incident by default when the user closes an incident where the email was released from quarantine to one or more recipients, enable **Mark Incident as False Positive When Releasing Email to One or More Recipients**.
 
 To learn more, see [Viewing & Managing Incident Details](https://help.zscaler.com/workflow-automation/viewing-managing-incident-details), [Responding to an End User Notification](https://help.zscaler.com/workflow-automation/responding-end-user-notification), and [Responding to an Escalation Notification](https://help.zscaler.com/workflow-automation/responding-escalation-notification).
 
-[Image: Viewing the Account Settings page with the Notifications section expanded and displaying the information on the End User Notifications tab. This tab contains expiration period fields for the justification links on the user and escalation (manager and approver) notifications.]
+[Image: The Account Settings page with the User Notifications - End User tab displaying the information on the end user Justification Link Expiration and Notification Reminder Frequency.]
+
+[Image: The Account Settings page with the User Notifications - Manager tab displaying the information on the end user Justification Link Expiration, Channel, and Notification Reminder Frequency.]
 
 [Image: Viewing the Account Settings page with the Notifications section expanded and displaying the information on the Digest Notifications tab. This tab contains channel options (email, Slack, and Teams) that can be enabled for user and DLP admin digest notifications. It also contains expiration period fields for the justification links on the user and DLP admin digest notifications and a Digest Frequency field for user digest notifications.]
 
-[Image: Viewing the Account Settings page with the Notifications section expanded and displaying the information on the Notification Reminders tab. This tab contains options to enable or disable notification reminders for End Users, Managers, and Approvers. It also contains fields where you can specify the frequency of these notification reminders.]
-
-[Image: Viewing the Account Settings page with the Customer Information section expanded]
+[Image: The Account Settings page with the User Notifications - Approver tab displaying the information on the end user Justification Link Expiration and Notification Reminder Frequency.]
 
 [Image: Viewing the Account Settings page with the Primary User Data Source section expanded]
 
@@ -12768,13 +12370,13 @@ To learn more, see [Viewing & Managing Incident Details](https://help.zscaler.co
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-admin-assignments","lastmod":"2026-09-16T06:37Z","nid":"1418066"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-admin-assignments","lastmod":"2026-11-08T06:06Z","nid":"1418066"} -->
 ## Managing Admin Assignments
 
 - Source: https://help.zscaler.com/workflow-automation/managing-admin-assignments
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Alerts and Settings > Managing Admin Assignments
-- Last modified: 2026-09-16T06:37Z
+- Last modified: 2026-11-08T06:06Z
 - Summary: How to manage admin assignments in Workflow Automation.
 
 You provision admins in the Zscaler Admin Console with either full or restricted workflow access permission to Workflow Automation. An admin with full workflow access can access certain incident groups or all incident groups based on their assignment. An admin with restricted workflow access is restricted to certain incident groups in Workflow Automation. To learn more, see [Adding Admin Roles](https://help.zscaler.com/zia/adding-admin-roles) and [Adding ZIA Admins.](https://help.zscaler.com/zia/adding-zia-admins)
@@ -12927,13 +12529,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-bulk-actions","lastmod":"2026-09-23T21:06Z","nid":"1487351"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-bulk-actions","lastmod":"2026-10-12T09:14Z","nid":"1487351"} -->
 ## Managing Bulk Actions
 
 - Source: https://help.zscaler.com/workflow-automation/managing-bulk-actions
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Alerts and Settings > Managing Bulk Actions
-- Last modified: 2026-09-23T21:06Z
+- Last modified: 2026-10-12T09:14Z
 - Summary: Information on the Bulk Actions page in Workflow Automation and managing Bulk Actions performed on the Incidents page.
 
 The Bulk Actions page allows you to monitor the progress of the bulk actions that Data Loss Prevention (DLP) admins perform on the incidents assigned to them. DLP admins with full access to Workflow Automation can perform bulk actions for all incidents that are available on the [Incidents](https://help.zscaler.com/workflow-automation/managing-incidents) page. This activity is recorded on the Bulk Actions page, where you can view the status of your bulk action in real time.
@@ -12975,26 +12577,26 @@ To restart a bulk action:
   - For a partially complete bulk action, in the **Actions** column, click the**Resume** icon to restart the bulk action. The bulk action restarts, and the progress displays in the **Status** column. See image.
   - For a failed bulk action, in the **Actions** column, click the**Retry** icon to restart the bulk action. The bulk action restarts, and the progress displays in the **Status** column. See image.
 
-[Image: Viewing the Information icon for a failed bulk action on the My Activity page]
+[Image: Viewing the Information icon for a Failed bulk action on the Bulk Actions tab]
 
-[Image: Viewing the Resume icon for a partially complete bulk action on the Bulk Actions page. This page lists the bulk actions in a table. The table has columns for Status, Notes, and Actions.]
+[Image: Viewing the Resume icon for a Partially Complete bulk action on the Bulk Actions tab. This tab lists the bulk actions in a table. The table has columns for Status, Notes, and Actions.]
 
-[Image: Viewing the Retry icon for a failed bulk action on the Bulk Actions page. This page lists the bulk actions in a table. The table has columns for Status, Notes, and Actions.]
+[Image: Viewing the Retry icon for a Failed bulk action on the Bulk Actions tab. This tab lists the bulk actions in a table. The table has columns for Status, Notes, and Actions.]
 
-[Image: Bulk Actions page displaying the following message for a partially complete bulk action that has reached its maximum attempts: You have reached the maximum number of attempts to resume bulk action. Go to the Incidents page and perform the bulk action again.]
+[Image: Bulk Actions tab displaying the following message for a Partially Complete bulk action that has reached its maximum attempts: You have reached the maximum number of attempts to resume bulk action. Go to the Incidents page and perform the bulk action again.]
 
-[Image: Viewing the bulk actions on the My Activity page]
+[Image: Viewing the bulk actions on the Bulk Actions tab]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-custom-email-domains","lastmod":"2026-09-24T21:06Z","nid":"1517456"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-custom-email-domains","lastmod":"2026-10-12T09:35Z","nid":"1517456"} -->
 ## Managing Custom Email Domains
 
 - Source: https://help.zscaler.com/workflow-automation/managing-custom-email-domains
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Alerts and Settings > Managing Custom Email Domains
-- Last modified: 2026-09-24T21:06Z
+- Last modified: 2026-10-12T09:35Z
 - Summary: How to manage custom email domains in Workflow Automation.
 
 Adding custom email domains is optional when configuring Workflow Automation. Admins with access to Workflow Automation can manage custom email domains. Workflow Automation generates and sends email notifications for the various actions that you can perform, such as notifying the user of an incident, escalating an incident to an approver or manager, and performing bulk actions. By default, Workflow Automation uses notifications@zsworkflow.net as the sender for these email notifications. After you add a custom email domain, Workflow Automation can use that custom email domain as the sender.
@@ -13112,13 +12714,13 @@ To view the details for a custom email domain:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-dlp-aws-application-integrations-workflow-automation","lastmod":"2026-10-01T21:06Z","nid":"1417866"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-dlp-aws-application-integrations-workflow-automation","lastmod":"2026-11-26T01:56Z","nid":"1417866"} -->
 ## Managing DLP Amazon Web Services Application Integrations in Workflow Automation
 
 - Source: https://help.zscaler.com/workflow-automation/managing-dlp-aws-application-integrations-workflow-automation
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Managing DLP Amazon Web Services Application Integrations in Workflow Automation
-- Last modified: 2026-10-01T21:06Z
+- Last modified: 2026-11-26T01:56Z
 - Summary: How to manage Data Loss Prevention (DLP) Amazon Web Services application integrations in Workflow Automation.
 
 Application integration is the step required to connect the source of the DLP incidents (i.e., Internet & SaaS (ZIA)) to Workflow Automation. Super admins or admins with Full or Restricted access to Workflow Automation can configure the DLP application integration. Before your organization's DLP incidents are available for review and remediation on the Incidents page in the Zscaler Admin Console, the DLP Amazon Web Services (AWS) application integration must be configured. To learn more, see [Configuring the DLP Application Integration Using Amazon Web Services](https://help.zscaler.com/workflow-automation/configuring-dlp-application-integration-using-amazon-web-services).
@@ -13180,7 +12782,7 @@ To edit a DLP AWS application integration in Workflow Automation:
   - In the tile view, under **Connected Apps,**click anywhere on the **DLP** AWS tile.
   - In the list view, in the **Connected Apps** section, click **View Details**next to the DLP AWS app integration.
 5. On the **Zscaler DLP Integration** details page, click the **Edit** icon next to the connected account you want to edit. The edit **Zscaler DLP Integration** page appears. See image.
-6. On the edit **Zscaler DLP Integration** page, edit any of the fields that are displayed except for the **IAM-Cross-Account Role External ID** field. For integrations with a Deleted status, you can only edit the data privacy field settings.
+6. On the edit **Zscaler DLP Integration** page, edit any of the fields that are displayed except for the **IAM-Cross-Account Role External ID** field. For integrations with a Deleted status, you can only edit the data privacy field settings. If you have overridden privacy settings for end users, managers, and approvers on the **User Portal** page, a banner appears at the top of the **Privacy Settings** section stating that the privacy setting override is currently active. You cannot edit those privacy settings on this page. You can edit or reset those privacy settings on the [User Portal](https://help.zscaler.com/workflow-automation/managing-privacy-settings-end-users-managers-and-approvers) page. See image.
 7. Click **Validate**.The system validates the account credentials that are entered with the AWS integration. It verifies that the IAM Cross-Account Role ARN entry is valid, and it also checks if the format is correct for the SNS Topic ARN. The integration can only be changed if it passes validation. If the validation fails for any reason or if the configuration has been created or updated with the wrong values, the admin must disable and re-enable the integration after they have corrected the values for the integration.
 8. Click **Save Changes**.
 
@@ -13267,17 +12869,19 @@ See image.
 [Image: Viewing information that displays for the AWS DLP integrations in the list view on the Integrations dashboard]
 
 [Image: Viewing details for all the existing Zscaler DLP integrations on the Zscaler DLP Integration details page]
+
+[Image: Viewing the privacy settings banner on the edit Zscaler DLP Integration page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-dlp-azure-application-integrations-workflow-automation","lastmod":"2026-10-01T21:06Z","nid":"1452631"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-dlp-azure-application-integrations-workflow-automation","lastmod":"2026-11-26T02:00Z","nid":"1452631"} -->
 ## Managing DLP Azure Application Integrations in Workflow Automation
 
 - Source: https://help.zscaler.com/workflow-automation/managing-dlp-azure-application-integrations-workflow-automation
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Managing DLP Azure Application Integrations in Workflow Automation
-- Last modified: 2026-10-01T21:06Z
+- Last modified: 2026-11-26T02:00Z
 - Summary: How to manage Data Loss Prevention (DLP) Azure application integrations in Workflow Automation.
 
 Application integration is the step required to connect the source of the DLP incidents (i.e., Internet & SaaS (ZIA)) to Workflow Automation. Super admins or admins with Full or Restricted access to Workflow Automation can configure the DLP Azure application integration. Before your organization's DLP incidents are available for review and remediation on the Incidents page in the Zscaler Admin Console, the DLP Azure application integration must be configured. To learn more, see [Configuring the DLP Application Integration Using Azure](https://help.zscaler.com/workflow-automation/configuring-dlp-application-integration-using-azure).
@@ -13340,7 +12944,7 @@ To edit a DLP Azure application integration in Workflow Automation:
   - In the tile view, under **Connected Apps,**click anywhere on the **DLP Azure** tile.
   - In the list view, in the **Connected Apps** section, click **View Details**next to the DLP Azure app integration.
 5. On the **Zscaler DLP Azure Integration** details page, click the **Edit** icon next to the connected account you want to edit. The edit **Zscaler DLP Azure Integration** page appears. See image.
-6. On the edit **Zscaler DLP Azure Integration** page, edit any of the fields that are displayed. For integrations with a Deleted status, you can only edit the data privacy field settings.
+6. On the edit **Zscaler DLP Azure Integration** page, edit any of the fields that are displayed. For integrations with a Deleted status, you can only edit the data privacy field settings. If you have overridden privacy settings for end users, managers, and approvers on the **User Portal** page, a banner appears at the top of the **Privacy Settings** section stating that the privacy setting override is currently active. You cannot edit those privacy settings on this page. You can edit or reset those privacy settings on the [User Portal](https://help.zscaler.com/workflow-automation/managing-privacy-settings-end-users-managers-and-approvers) page. See image.
 7. Click **Validate**. The system validates the account credentials that are entered with the Azure integration. It also checks whether the format is correct for the **Event Grid System Topic Resource ID** You can only add the integration if it passes validation. If the validation fails for any reason, or if the configuration has been created or updated with the wrong values, you must disable and re-enable the integration after you correct the values for the integration.
 8. Click **Save Changes**.
 
@@ -13427,17 +13031,19 @@ See image.
 [Image: Viewing all the DLP Azure integrations in the list view on the Integrations dashboard]
 
 [Image: Viewing last modified details for DLP Azure integrations on the Zscaler DLP Azure Integration details page]
+
+[Image: Viewing the privacy settings banner on the edit Zscaler DLP Azure Integration page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-dlp-gcp-application-integrations-workflow-automation","lastmod":"2026-10-01T21:06Z","nid":"1532120"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-dlp-gcp-application-integrations-workflow-automation","lastmod":"2026-11-26T01:57Z","nid":"1532120"} -->
 ## Managing DLP GCP Application Integrations in Workflow Automation
 
 - Source: https://help.zscaler.com/workflow-automation/managing-dlp-gcp-application-integrations-workflow-automation
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Integrations > Managing DLP GCP Application Integrations in Workflow Automation
-- Last modified: 2026-10-01T21:06Z
+- Last modified: 2026-11-26T01:57Z
 - Summary: How to manage Data Loss Prevention (DLP) GCP application integrations in Workflow Automation.
 
 Application integration connects the source of Data Loss Prevention (DLP) incidents (i.e., Internet & SaaS (ZIA)) to Workflow Automation. Super admins or admins with Full or Restricted access to Workflow Automation can configure the DLP Google Cloud Platform (GCP) application integration. Before your organization's DLP incidents are available for review and remediation on the Incidents page in the Zscaler Admin Console, you must configure DLP GCP application integration. To learn more, see [Configuring the DLP Application Integration Using Google Cloud Platform](https://help.zscaler.com/workflow-automation/configuring-dlp-application-integration-using-google-cloud-platform).
@@ -13497,7 +13103,7 @@ To edit a DLP GCP application integration in Workflow Automation:
   - In the tile view, click anywhere on the **DLP GCP** tile under **Connected Apps**.
   - In the list view, click **View Details**next to the DLP GCP app integration in the **Connected Apps** section.
 5. On the **Zscaler DLP GCP Integration** details page, click the **Edit** icon next to the connected account you want to edit. The edit **Zscaler DLP GCP Integration** page appears. See image.
-6. On the edit **Zscaler DLP GCP Integration** page, edit any of the fields. For integrations with a Deleted status, you can only edit the data privacy field settings. See image.
+6. On the edit **Zscaler DLP GCP Integration** page, edit any of the fields. For integrations with a Deleted status, you can only edit the data privacy field settings. If you have overridden privacy settings for end users, managers, and approvers on the **User Portal** page, a banner appears at the top of the **Privacy Settings** section stating that the privacy setting override is currently active. You cannot edit those privacy settings on this page. You can edit or reset those privacy settings on the [User Portal](https://help.zscaler.com/workflow-automation/managing-privacy-settings-end-users-managers-and-approvers) page. See image.
 7. Click **Validate**. The system validates the account credentials that are entered with the GCP integration. You can only add the integration if it passes validation. If the validation fails for any reason, or if the configuration has been created or updated with the wrong values, you must disable and re-enable the integration after you correct the values for the integration.
 8. Click **Save Changes**.
 
@@ -13556,8 +13162,6 @@ To view DLP GCP application integrations in Workflow Automation:
 
 [Image: Zscaler DLP GCP Integration details page displaying the Edit icon]
 
-[Image: Editing a Zscaler DLP GCP integration on the edit Zscaler GCP DLP Integration page]
-
 [Image: Editing an integration to delete the integration on the Zscaler DLP GCP Integration details page]
 
 [Image: Deleting a Zscaler DLP GCP integration on the edit Zscaler GCP DLP Integration page]
@@ -13575,17 +13179,19 @@ To view DLP GCP application integrations in Workflow Automation:
 [Image: Viewing all the DLP GCP integrations in the list view on the Integrations dashboard]
 
 [Image: Viewing last modified details for DLP GCP integrations on the Zscaler DLP GCP Integration details page]
+
+[Image: Viewing the privacy settings banner on the edit Zscaler DLP GCP Integration page]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-downloads","lastmod":"2026-09-23T21:06Z","nid":"1488336"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-downloads","lastmod":"2026-10-12T09:04Z","nid":"1488336"} -->
 ## Managing Downloads
 
 - Source: https://help.zscaler.com/workflow-automation/managing-downloads
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Alerts and Settings > Managing Downloads
-- Last modified: 2026-09-23T21:06Z
+- Last modified: 2026-10-12T09:04Z
 - Summary: Information on the Downloads page in Workflow Automation.
 
 The Downloads page allows you to download the incidents that you export on the Incidents page to a CSV file. When you export incidents from the Incidents page, the activity is transferred to the Downloads page, which logs the activity and displays the status of your download in real time. After the download process is completed, the incident file becomes a downloadable file. You can download it as a CSV file to your local system. The incident file is available to download for up to 7 days. To learn more, see [Managing Incidents](https://help.zscaler.com/workflow-automation/managing-incidents).
@@ -13626,28 +13232,28 @@ To restart a download:
   - For a partially complete download, click the **Resume** icon in the **Actions** column to restart downloading the pending incidents. The download restarts, and the progress is displayed in the **Status** column. See image.
   - For a failed download, click the **Retry** icon in the **Actions** column to restart the download. The download restarts, and the progress is displayed in the **Status** column. See image.
 
-[Image: Viewing the My Activity Page - Downloads page in Workflow Automation]
+[Image: Viewing the My Activity page - Downloads tab]
 
-[Image: Viewing the Download icon in the My Activity > Downloads page]
+[Image: Viewing the Download icon on the Downloads tab]
 
-[Image: Viewing the Downloads page showing the Information icon for a Partially Complete download]
+[Image: Viewing the Downloads tab showing the Information icon for a Partially Complete download]
 
-[Image: Viewing the Downloads page showing the Resume icon for a Partially Complete download]
+[Image: Viewing the Downloads tab showing the Resume icon for a Partially Complete download]
 
-[Image: Viewing the Downloads page showing the Retry icon for Failed downloads]
+[Image: Viewing the Downloads tab showing the Retry icon for Failed downloads]
 
-[Image: Downloads page displaying the following message: You have reached the maximum number of attempts to resume download. Go to the Incidents page and perform the bulk action again.]
+[Image: Downloads tab displaying the following message: You have reached the maximum number of attempts to resume download. Go to the Incidents page and perform the bulk action again.]
 <!-- /ZS-ARTICLE -->
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-and-digest-template-mappings","lastmod":"2026-09-23T21:06Z","nid":"1418216"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-and-digest-template-mappings","lastmod":"2026-12-06T06:06Z","nid":"1418216"} -->
 ## Managing Incident and Digest Template Mappings
 
 - Source: https://help.zscaler.com/workflow-automation/managing-incident-and-digest-template-mappings
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Notifications > Managing Incident and Digest Template Mappings
-- Last modified: 2026-09-23T21:06Z
+- Last modified: 2026-12-06T06:06Z
 - Summary: How to manage incident and digest template mappings in Workflow Automation.
 
 Mapping incident and digest templates in Workflow Automation is one of the tasks for configuring Workflow Automation. Admins with access to Workflow Automation must configure the template mappings. Incident template mappings determine which notification and survey templates Workflow Automation uses when it generates the notifications for the different notification types (end user notification and escalation). The digest template mapping determines which templates Workflow Automation uses when it generates the digest notifications for your organization.
@@ -13731,6 +13337,12 @@ See image.
 - **Quarantine To User Root Folder**
 
 - **Default**
+- **Quarantine**
+- **Allow**
+- **Block**
+- **Custom Header Insertion**
+- **Justify**
+- **Caution**
 
 To edit an incident template mapping:
 
@@ -13795,13 +13407,13 @@ See image.
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-group-mappings","lastmod":"2026-10-04T07:06Z","nid":"1418161"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-group-mappings","lastmod":"2026-12-27T06:06Z","nid":"1418161"} -->
 ## Managing Incident Group Mappings
 
 - Source: https://help.zscaler.com/workflow-automation/managing-incident-group-mappings
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Managing Incident Group Mappings
-- Last modified: 2026-10-04T07:06Z
+- Last modified: 2026-12-27T06:06Z
 - Summary: How to manage incident group mappings in Workflow Automation.
 
 An incident group mapping specifies the incidents that are associated with the incident group. Only admins with full access to Workflow Automation can map the incident groups. Incident groups are mapped to one or more of the attributes available in an incident transaction. These mappings can be simple or more complex to meet your requirements. After incident groups are configured, admins with full access can then assign these incident groups to the admins with restricted access who will be responsible for them. They do these assignments in the Zscaler Admin Console, on the Admin Assignment page. To learn more, see [Managing Admin Assignments](https://help.zscaler.com/workflow-automation/managing-admin-assignments).
@@ -13939,8 +13551,7 @@ The following is a list of the incident group mapping properties:
 - **Referrer URL**
 - **Url**
 
-- **Additional Info**
-  - **SaaS Tenant Name**
+- **Additional Info**:**SaaS Tenant Name**
 - **Category**
 - **Component**
 - **Content Location**
@@ -13952,15 +13563,13 @@ The following is a list of the incident group mapping properties:
 - **Url**
 - **Workspace**
 
-- **Additional Info**
-  - **Tenant**
+- **Additional Info**:**Tenant**
 - **Category**
 - **Hostname Or Application**
 - **Name**
 - **Url**
 
-- **Additional Info**
-  - **DLP MD5**
+- **Additional Info**:**DLP MD5**
 - **File Name**
 - **File Type**
 
@@ -13970,8 +13579,7 @@ The following is a list of the incident group mapping properties:
   - **Bucket Owner**
   - **Channel Name**
   - **Code Repository**
-  - **Collaboration Scope**
-    - **Values**
+  - **Collaboration Scope**:**Values**
   - **DLP MD5**
   - **Email Sender**
   - **External Collaborators**
@@ -14033,11 +13641,9 @@ The following is a list of the incident group mapping properties:
   - **Name**
   - **Rule**
 - **Other Rules**
-  - **Other Rules**
-    - **Rule Name**
+  - **Other Rules**:**Rule Name**
   - **Total Other Rules**
-- **Rules**
-  - **Name**
+- **Rules**:**Name**
 
 - **Dictionaries**
   - **Match Count**
@@ -14046,8 +13652,7 @@ The following is a list of the incident group mapping properties:
 - **Engines**
   - **Name**
   - **Rule**
-- **Rules**
-  - **Name**
+- **Rules**:**Name**
 
 - **Dictionaries**
   - **Assigned To Hit Rule**
@@ -14063,8 +13668,7 @@ The following is a list of the incident group mapping properties:
     - **Rule ID**
     - **Rule Name**
   - **Total Other Rules**
-- **Rules**
-  - **Name**
+- **Rules**:**Name**
 
 - **Dictionaries**
   - **Assigned To Hit Rule**
@@ -14093,10 +13697,8 @@ The following is a list of the incident group mapping properties:
   - **Match Count**
   - **Name**
   - **Name Match Count**
-- **Engines**
-  - **Name**
-- **Rules**
-  - **Name**
+- **Engines**:**Name**
+- **Rules**:**Name**
 
 The following table lists the operations and their descriptions:
 
@@ -14191,13 +13793,13 @@ To specify the default incident group:
 
 ---
 
-<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-groups","lastmod":"2026-09-24T21:06Z","nid":"1418041"} -->
+<!-- ZS-ARTICLE {"url":"/workflow-automation/managing-incident-groups","lastmod":"2026-10-15T13:24Z","nid":"1418041"} -->
 ## Managing Incident Groups
 
 - Source: https://help.zscaler.com/workflow-automation/managing-incident-groups
 - Product: Workflow Automation
 - Path: Workflow Automation Help > Workflow Automation for Data Protection > Incident Management > Managing Incident Groups
-- Last modified: 2026-09-24T21:06Z
+- Last modified: 2026-10-15T13:24Z
 - Summary: How to manage incident groups in Workflow Automation.
 
 Incident groups enable admins to group individual incidents together so that all of them can be managed together. Admins with Full or Restricted access to Workflow Automation can add incident groups, but only admins with Full access to Workflow Automation can map those incident groups. Incident groups are mapped to one or more of the incident attributes available in an incident transaction. After incident groups are configured, admins with Full access can then assign these incident groups to the various Restricted access admins that are going to be responsible for them on the Admins page in the Zscaler Admin Console. To learn more, see [Managing Admin Assignments.](https://help.zscaler.com/workflow-automation/managing-admin-assignments)
@@ -14217,7 +13819,7 @@ To add an incident group:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **Workflow Automation** > **Incident Group**.The **Incident Group** page appears, listing all the incident groups for your organization.
 2. On the **Incident Group** page, click **Add More**.
-3. On the **Add Incident Group** page:
+3. In the **Add Incident Group** window:
 
 - **Type**: From the drop-down menu, select an existing type or enter a new type for the incident group. To enter a new type:
   1. Select the **Type** drop-down menu.
@@ -14242,7 +13844,7 @@ To edit an incident group:
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **Workflow Automation** > **Incident Group**. The **Incident Group** page appears, listing all the incident groups for your organization.
 2. (Optional) On the **Incident Group** page, use the **Search** field to locate the incident group you want to edit.
 3. Click the **Edit** icon for an incident group. See image.
-4. On the **Edit Incident Group** page, change any of the fields.
+4. In the **Edit Incident Group** window, change any of the fields.
 5. Click **Save**.
 
 To delete the incident group, click **Delete**on the **Edit Incident Group** page.
@@ -14251,8 +13853,8 @@ If the incident group is mapped, the incident group mappings must be deleted fir
 
 To view incident groups, from the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **Workflow Automation** > **Incident Group**. The **Incident Group** page appears, listing all the incident groups for your organization. For incident groups, you can view the following information:
 
-- **Incident Group Type**: The type of incident group.
-- **Incident Group Name**: The name of the incident group.
+- **Incident Group Type**: The type of incident group
+- **Incident Group Name**: The name of the incident group
 
 See image.
 
@@ -14264,17 +13866,17 @@ To view the mapping for an incident group:
 To view incident group details:
 
 1. From the [navigation menu](https://help.zscaler.com/unified/signing-zscaler-admin-console#navigating-admin-portal), go to **Data Security** > **Workflow Automation** > **Incident Group**.The **Incident Group** page appears, listing all the incident groups for your organization.
-2. On the **Incident Group** page, click anywhere in an incident group row. The **View Incident Group** page appears, displaying the details for the incident group. See image.
+2. On the **Incident Group** page, click anywhere in an incident group row. The **View Incident Group** window appears, displaying the details for the incident group. See image.
 
-[Image: Adding a new incident group type on the Add Incident Group page]
+[Image: Adding a new incident group type on the Add Incident Group window]
 
-[Image: Adding an incident group on the Incident Group page]
+[Image: Adding an incident group on the Add Incident Group window]
 
 [Image: Clicking the Add New Incident Group Mapping icon on the Incident Group page]
 
 [Image: Adding a mapping to an incident group using the Incident Group Mapping page]
 
-[Image: Editing an incident group on the Incident Group page]
+[Image: Viewing the Incident Group page with the Edit Incident Group icon highlighted]
 
 [Image: Viewing all incident groups on the Incident Group page]
 

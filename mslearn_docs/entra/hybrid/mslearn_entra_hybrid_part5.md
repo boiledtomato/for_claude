@@ -252,27 +252,26 @@ Microsoft Entra Connect Sync に移行する前に、代わりにクラウド同
 ## Microsoft Entra ID との統合を開始する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/get-started
-- Service: entra-id / hybrid
-- Article date: 2025-04-09
-- Summary: この記事では、Active Directory と統合するために必要な手順について説明します。
+- Service: entra-id
+- Article date: 2026-10-06
+- Summary: ユーザー、グループ、デバイスの Cloud Sync または Connect Sync を選択して構成することで、オンプレミスの Active DirectoryとMicrosoft Entra IDの統合を開始します。
 
-ハイブリッド ID を初めて使用する場合は、このドキュメントを開始する必要があります。 まだ行っていない場合は、[ハイブリッド ID とは何ですか？](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/whatis-hybrid-identity) のドキュメントをよく読んで理解してください。先に進む前に必ず参照しましょう。
+このガイドを使用して、オンプレミスの Active DirectoryとMicrosoft Entra IDを統合します。 Microsoft Entra Cloud Sync と Microsoft Entra Connect Sync のどちらを選択し、ユーザー、グループ、デバイスの同期を構成する方法について説明します。
 
-このドキュメントでは、オンプレミスの Active Directory と Microsoft Entra ID を統合するために必要な手順について説明します。 Active Directory との統合は、Microsoft Entra ID を使用してユーザーとグループの同期を設定するプロセスです。 これらの手順は、使用するツールによって若干異なります。
-
-最初に [\[適切な同期ツールの選択\]](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/common-scenarios) を使用して、適切な同期ツールを指定します。 推奨されたツールについては、次のセクションを使用してください。
+まず、[適切な同期ツールを選択する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/common-scenarios) を使用して、同期ツールを選択します。 次に、そのツールのセクションに進みます。
 
 ### クラウド同期
 
-Active Directory と統合するためにクラウド同期をデプロイする場合は、これらのタスクを使用します。
+これらのタスクを使用して、Cloud Sync をデプロイし、Active DirectoryをMicrosoft Entra IDと統合します。
 
 | タスク | 説明 |
 | --- | --- |
-| [どの同期ツールが正しいかを判断](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/common-scenarios) | ウィザードを使用して、クラウド同期と Microsoft Entra Connect のどちらを適切なツールにするかを判断します。 |
-| [クラウド同期の前提条件を確認する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-prerequisites) | 作業を開始する前に、必要な前提条件を確認してください。 |
+| [適切な同期ツールを選択する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/common-scenarios) | ウィザードを使用して、Cloud Sync または Connect Sync が適切かどうかを判断します。 |
+| [クラウド同期の前提条件を確認する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-prerequisites) | 開始する前に、前提条件を確認してください。 |
 | [プロビジョニング エージェント](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-install) をダウンロードしてインストールする | Microsoft Entra プロビジョニング エージェントをダウンロードしてインストールします。 |
-| [クラウド同期](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure) を構成する | 組織の同期を構成して調整します。 |
-| [ユーザーが](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-single-forest#verify-users-are-created-and-synchronization-is-occurring) を同期していることを確認する | 動作していることを確認します。 |
+| [クラウド同期を設定](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure) | 組織の同期を設定します。 |
+| [デバイスの同期を構成する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/device-sync) | Microsoft Entra ハイブリッド参加に向けて、Active Directory のコンピュータ オブジェクトを Microsoft Entra ID と同期します。 |
+| [ユーザーが同期することを確認する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-single-forest#verify-users-are-created-and-synchronization-is-occurring) | 同期が機能していることを確認してください。 |
 
 ### Microsoft Entra Connect
 
@@ -280,7 +279,7 @@ Microsoft Entra Connect を展開して Active Directory と統合する場合�
 
 | タスク | 説明 |
 | --- | --- |
-| [どの同期ツールが正しいかを判断](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/common-scenarios) | ウィザードを使用して、クラウド同期と Microsoft Entra Connect のどちらを適切なツールにするかを判断します。 |
+| [適切な同期ツールを選択する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/common-scenarios) | ウィザードを使用して、Cloud Sync または Connect Sync が適切かどうかを判断します。 |
 | [Microsoft Entra Connect の前提条件を確認](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-prerequisites) | 作業を開始する前に、必要な前提条件を確認してください。 |
 | [インストールの種類を確認して選択](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-select-installation) | 高速インストールとカスタム インストールのどちらを使用するかを決定します。 |
 | [Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594) をダウンロードする | Microsoft Entra Connect をダウンロードします。 |
@@ -841,7 +840,7 @@ Kerberos の絶叫テストを実行するには、次の手順に従います�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/how-to-group-source-of-authority-configure
 - Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-10-13
+- Article date: 2026-11-02
 - Summary: グループソースオブオーソリティ (SOA) を使用して、グループ管理を Active Directory Domain Services から Microsoft Entra ID に変換する方法について説明します。
 
 この記事では、Group Source of Authority (SOA) を構成するための前提条件と手順、変更を元に戻す方法、および制限について説明します。 グループ SOA の詳細については、「 [クラウド優先の体制を採用する: グループの権限ソースをクラウドに変換する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/concept-source-of-authority-overview)」を参照してください。
@@ -894,6 +893,23 @@ Microsoft Entra 管理センターまたは Graph Explorer でアクセス許可
 
 [Image: Group-OnPremisesSyncBehavior.ReadWrite アクセス許可に同意する方法のスクリーンショット。]
 
+#### Microsoft Graph PowerShell を使用して接続する
+
+Graph エクスプローラーの代わりに、Microsoft Graph PowerShell を使用します。 最初に、`Microsoft.Graph.Groups` モジュールを含む [Microsoft Graph PowerShell をインストール](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/installation)します。
+
+Microsoft Graphを呼び出すアプリケーションにアクセス許可が付与されます。 Graph Explorer に付与された同意は、Microsoft Graph PowerShell アプリケーションへのアクセス許可を付与しません。 アプリケーション管理者またはクラウド アプリケーション管理者に依頼し、`Group-OnPremisesSyncBehavior.ReadWrite.All` という委任されたアクセス許可を、同意手順を使用して PowerShell アプリケーションに付与してもらいます。
+
+ハイブリッド管理者としてサインインして、SOA 操作を実行してください。 `<tenant-id>` を実際のテナント ID に置き換えます。
+
+```powershell
+Import-Module Microsoft.Graph.Groups
+Connect-MgGraph -TenantId "<tenant-id>" -Scopes "Group-OnPremisesSyncBehavior.ReadWrite.All"
+```
+
+既定では、接続はグローバル クラウドを対象としています。 別のクラウドの場合は、必要に応じて、 `-Environment China`、 `-Environment USGov`、または `-Environment USGovDoD`を追加します。 再接続するたびに、同じテナントとクラウドの設定を使用します。 詳細については、[Microsoft Graph PowerShell のクラウド認証](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/authentication-commands#use-get-mgenvironment)を参照してください。
+
+SOA アクセス許可では、 `displayName`などのグループ プロパティを更新するアクセス許可は付与されません。 次の手順の表示名テストでは、これらのテストに使用するアプリケーションに同意が付与された `Group.ReadWrite.All` も必要です。
+
 ### グループ SOA の変換とプロビジョニングのためのグループの準備
 
 グループを AD DS にプロビジョニングし直す場合は、次の手順を実行して OU パスを保持し、適切なマッピングを使用 **してグループの AD へのプロビジョニング** 構成に設定します。
@@ -918,7 +934,7 @@ Microsoft Entra 管理センターまたは Graph Explorer でアクセス許可
     Start-ADSyncSyncCycle
     ```
 3. グループが Microsoft Entra 管理センターに同期されたグループとして表示されることを確認します。
-4. Microsoft Graph API を使用して、グループ オブジェクトの SOA を変換します (*isCloudManaged*=true)。 [Microsoft Graph エクスプローラー](https://developer.microsoft.com/graph/graph-explorer)を開き、グループ管理者などの適切なユーザー ロールでサインインします。
+4. Microsoft Graph API を使用して、グループ オブジェクトの SOA を変換します (*isCloudManaged*=true)。 [Microsoft Graph エクスプローラーを](https://developer.microsoft.com/graph/graph-explorer)開き、[ハイブリッド管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-administrator)としてサインインします。 または、Microsoft Graph PowerShell を使用して、関連コンテンツにリンクされているコマンドレットを使用して次の操作を実行します。
 5. 既存の SOA の状態を確認してみましょう。 SOA はまだ更新していないので、 *isCloudManaged* 属性値は false にする必要があります。 次の例の *{ID} を* グループのオブジェクト ID に置き換えます。 この API の詳細については、「 [Get onPremisesSyncBehavior](https://learn.microsoft.com/ja-jp/graph/api/onpremisessyncbehavior-get)」を参照してください。
 
     ```https
@@ -930,7 +946,7 @@ Microsoft Entra 管理センターまたは Graph Explorer でアクセス許可
 
     注
 
-    この API が 403 で失敗した場合は、[ **アクセス許可の変更** ] タブを使用して、必要な Group.ReadWrite.All アクセス許可に同意を付与します。
+    この API が 403 で失敗した場合、raph エクスプローラーで **[アクセス許可の変更]** タブを使用して、`Group.ReadWrite.All` に同意を与えます。 Microsoft Graph PowerShell の場合は、管理者に PowerShell アプリケーションに対する `Group.ReadWrite.All` への同意を付与してもらう必要があります。 次に、`Disconnect-MgGraph` を実行し、該当する場合は同じ `-Environment` 設定を含めて `Connect-MgGraph -TenantId "<tenant-id>" -Scopes "Group-OnPremisesSyncBehavior.ReadWrite.All", "Group.ReadWrite.All"` に再接続します。 これらのアクセス許可により、表示名テストを実行できるようになります。オンプレミスで管理されているグループの更新に関する制限は削除されません。
 
     ```https
     PATCH https://graph.microsoft.com/v1.0/groups/{ID}/
@@ -945,7 +961,7 @@ Microsoft Entra 管理センターまたは Graph Explorer でアクセス許可
     [Image: 基本的なグループ プロパティのスクリーンショット。]
 
     [Image: 高度なグループ プロパティのスクリーンショット。]
-8. これで、グループの SOA をクラウドで管理するように更新できます。 クラウドに変換するグループ オブジェクトに対して、Microsoft Graph Explorer で次の操作を実行します。 この API の詳細については、「 [Update onPremisesSyncBehavior](https://learn.microsoft.com/ja-jp/graph/api/onpremisessyncbehavior-update)」を参照してください。
+8. これで、グループの SOA をクラウド管理に更新できます。 Microsoft Graph エクスプローラーで次の HTTP 操作を実行するか、Microsoft Graph PowerShell で`Update-MgGroupOnPremiseSyncBehavior -GroupId "<group-object-id>" -BodyParameter @{ isCloudManaged = $true }`を使用してください。 `<group-object-id>` は、クラウドに変換するグループのオブジェクト ID に置き換えてください。 この API の詳細については、「 [Update onPremisesSyncBehavior](https://learn.microsoft.com/ja-jp/graph/api/onpremisessyncbehavior-update)」を参照してください。
 
     ```https
     PATCH https://graph.microsoft.com/v1.0/groups/{ID}/onPremisesSyncBehavior
@@ -1535,7 +1551,7 @@ Microsoft Entra のセキュリティ グループは、ガバナンス機能と
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/how-to-user-source-of-authority-configure
 - Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-04-15
+- Article date: 2026-11-02
 - Summary: ユーザー Source of Authority (SOA) を使用して、管理を Active Directory Domain Services (AD DS) から Microsoft Entra ID に移行する方法について説明します。
 
 この記事では、権限ソース (SOA) のユーザーと連絡先の両方を構成するための前提条件と手順について説明します。 この記事では、変更を元に戻す方法と、現在の機能制限についても説明します。 ユーザー SOA の完全な概要については、「 [クラウド優先の体制を採用する: ユーザーの権限ソースをクラウドに転送する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/user-source-of-authority-overview)」を参照してください。
@@ -1596,6 +1612,23 @@ Microsoft Entra 管理センターでアクセス許可を同意できます。 
 2. プロファイル アイコンを選択し、[ **アクセス許可に同意する**] を選択します。
 3. User-OnPremisesSyncBehavior を検索し、アクセス許可の **[同意** ] を選択します。 [Image: グラフのアクセス許可のスクリーンショット。]
 
+#### Microsoft Graph PowerShell を使用して接続する
+
+Graph エクスプローラーの代わりに、Microsoft Graph PowerShell を使用します。 まず、`Microsoft.Graph.Users`します。
+
+Microsoft Graphを呼び出すアプリケーションにアクセス許可が付与されます。 Graph Explorer に付与された同意は、Microsoft Graph PowerShell アプリケーションへのアクセス許可を付与しません。 アプリケーション管理者またはクラウド アプリケーション管理者に依頼し、`User-OnPremisesSyncBehavior.ReadWrite.All` という委任されたアクセス許可を、同意手順を使用して PowerShell アプリケーションに付与してもらいます。
+
+ハイブリッド管理者としてサインインし、SOA 操作を実行します。 `<tenant-id>` を実際のテナント ID に置き換えます。
+
+```powershell
+Import-Module Microsoft.Graph.Users
+Connect-MgGraph -TenantId "<tenant-id>" -Scopes "User-OnPremisesSyncBehavior.ReadWrite.All"
+```
+
+既定では、接続はグローバル クラウドを対象としています。 別のクラウドの場合は、必要に応じて、 `-Environment China`、 `-Environment USGov`、または `-Environment USGovDoD`を追加します。 再接続するたびに、同じテナントとクラウドの設定を使用してください。 詳細については、[Microsoft Graph PowerShell クラウド認証](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/authentication-commands#use-get-mgenvironment)を参照してください。
+
+SOA アクセス許可は、 `displayName`などのユーザー プロパティを更新するアクセス許可を付与しません。 次の手順の表示名テストでは、これらのテストに使用するアプリケーションに同意が付与された `User.ReadWrite.All` も必要です。
+
 ### テスト ユーザーの SOA の転送
 
 注
@@ -1611,7 +1644,7 @@ Microsoft Entra 管理センターでアクセス許可を同意できます。 
     Start-ADSyncSyncCycle
     ```
 3. ユーザーが Microsoft Entra 管理センターに同期されたユーザーとして表示されることを確認します。
-4. Microsoft Graph API を使用して、ユーザー オブジェクトの SOA を転送します (*isCloudManaged*=true)。 [Microsoft Graph エクスプローラー](https://developer.microsoft.com/graph/graph-explorer)を開き、ユーザー管理者などの適切なユーザー ロールでサインインします。
+4. Microsoft Graph API を使用して、ユーザー オブジェクトの SOA を転送します (*isCloudManaged*=true)。 [Microsoft Graph エクスプローラーを](https://developer.microsoft.com/graph/graph-explorer)開き、[ハイブリッド管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-administrator)としてサインインします。 または、Microsoft Graph PowerShell を使用して、関連コンテンツにリンクされているコマンドレットで次の操作を実行します。
 5. 既存の SOA の状態を確認してみましょう。 SOA はまだ更新していないので、 *isCloudManaged* 属性値は false にする必要があります。 次の例の *{ID} を* 、ユーザーのオブジェクト ID に置き換えます。 この API の詳細については、「 [Get onPremisesSyncBehavior](https://learn.microsoft.com/ja-jp/graph/api/onpremisessyncbehavior-get)」を参照してください。 /graph/api/onpremisessyncbehavior-update
 
     ```https
@@ -1623,7 +1656,7 @@ Microsoft Entra 管理センターでアクセス許可を同意できます。 
 
     注
 
-    この API が 403 で失敗した場合は、[ **アクセス許可の変更** ] タブを使用して、必要な User.ReadWrite.All アクセス許可に同意を付与します。
+    この API が 403 で失敗した場合、raph エクスプローラーで **[アクセス許可の変更]** タブを使用して、`User.ReadWrite.All` に同意を与えます。 Microsoft Graph PowerShell の場合は、管理者に PowerShell アプリケーションに対する `User.ReadWrite.All` への同意を付与してもらう必要があります。 次に、`Disconnect-MgGraph` を実行し、該当する場合は同じ `-Environment` 設定を含めて `Connect-MgGraph -TenantId "<tenant-id>" -Scopes "User-OnPremisesSyncBehavior.ReadWrite.All", "User.ReadWrite.All"` に再接続します。 これらのアクセス許可により、表示名テストを実行できるようになります。オンプレミスで管理されているユーザーの更新に関する制限は削除されません。
 
     ```https
     PATCH https://graph.microsoft.com/v1.0/users/{ID}/
@@ -1634,7 +1667,7 @@ Microsoft Entra 管理センターでアクセス許可を同意できます。 
 
     [Image: 読み取り専用であることを確認するためにユーザーを更新しようとする試みのスクリーンショット。]
 7. Microsoft Entra 管理センターでユーザーを検索します。 すべてのユーザー フィールドがグレー表示されていること、およびソースが Windows Server AD DS であることを確認します。
-8. これで、クラウドで管理されるようにユーザーの SOA を更新できます。 クラウドに転送するユーザー オブジェクトに対して、Microsoft Graph Explorer で次の操作を実行します。 この API の詳細については、「 [Update onPremisesSyncBehavior](https://learn.microsoft.com/ja-jp/graph/api/onpremisessyncbehavior-update)」を参照してください。
+8. これで、クラウドで管理されるようにユーザーの SOA を更新できます。 Microsoft Graph エクスプローラーで次の HTTP 操作を実行するか、Microsoft Graph PowerShell で`Update-MgUserOnPremiseSyncBehavior -UserId "<user-object-id>" -BodyParameter @{ isCloudManaged = $true }`を使用します。 `<user-object-id>`を、クラウドに転送したいユーザーのオブジェクト ID に置き換えます。 この API の詳細については、「 [Update onPremisesSyncBehavior](https://learn.microsoft.com/ja-jp/graph/api/onpremisessyncbehavior-update)」を参照してください。
 
     ```https
     PATCH https://graph.microsoft.com/v1.0/users/{ID}/onPremisesSyncBehavior
@@ -2128,22 +2161,22 @@ Microsoft Entra シームレス シングル サインオン (シームレス �
 ## 同期に使用されるツール - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/sync-tools
-- Service: entra-id / hybrid
-- Article date: 2025-04-09
-- Summary: この記事では、クラウド環境とオンプレミス環境の同期に使用できるさまざまなツールについて説明します。
+- Service: entra-id
+- Article date: 2026-10-06
+- Summary: ユーザー、グループ、連絡先、デバイス向けの Microsoft ID 同期ツールを比較して、Active Directory を使用したハイブリッド ID のアプローチを選択します。
 
-以下の記事では、同期を行うために現在使用できる Microsoft ツールについて簡単に説明しています。
+この記事では、Microsoft Entra Cloud Sync、Connect Sync、Microsoft Identity Manager (MIM)、および ECMA ホスト コネクタを比較します。 比較を使用して、ID を同期したり、ユーザーをオンプレミスのアプリケーションにプロビジョニングしたりするツールを選択します。
 
 ### ツールの一覧
 
-- **クラウド同期とプロビジョニング エージェント** - Microsoft Entra クラウド同期は、ユーザー、グループ、連絡先を Microsoft Entra ID に同期するというハイブリッド ID の目標を実現するように設計された Microsoft の最新のオファリングです。 軽量のプロビジョニング エージェントを使用しており、ポータルから完全に構成できます。 詳細については、[クラウド同期](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/what-is-cloud-sync)に関するページと[プロビジョニング エージェント](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/what-is-provisioning-agent)に関するページを参照してください。
-- **Connect 同期** - Microsoft Entra Connect は、ハイブリッド ID の目標を達成するために設計されたオンプレミスの Microsoft アプリケーションです。 詳細については、「[Microsoft Sentinel Connect とは?](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/whatis-azure-ad-connect-v2)」を参照してください。
+- **Cloud Sync とプロビジョニング エージェント** - Microsoft Entra Cloud Sync は、ユーザー、グループ、および連絡先をActive DirectoryからMicrosoft Entra IDに同期します。 デバイスの同期が有効になっている場合、Microsoft Entra ハイブリッド参加用のコンピューター オブジェクトも同期できます。 Cloud Sync は軽量プロビジョニング エージェントを使用し、Microsoft Entra 管理センターを使用して構成できます。 詳細については、「[Microsoft Entra Cloud Sync とは](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/what-is-cloud-sync)」、「[プロビジョニング エージェントとは](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/what-is-provisioning-agent)」、および「[Microsoft Entra Cloud Sync を使用したデバイス同期の構成](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/device-sync)」を参照してください。
+- **Connect Sync** - Microsoft Entra Connect は、ID を Microsoft Entra ID と同期するためのオンプレミス アプリケーションです。 詳細については、「[Microsoft Sentinel Connect とは?](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/whatis-azure-ad-connect-v2)」を参照してください。
 - **Graph コネクタを使用した Microsoft Identity Manager** - Active Directory や Microsoft Entra ID などのディレクトリのためのハイブリッド ID 環境を実現する高度なディレクトリ間プロビジョニングを提供する、Microsoft のオンプレミス ID およびアクセス管理ソリューションです。 詳細については、[Microsoft Identity Manager](https://learn.microsoft.com/ja-jp/microsoft-identity-manager/microsoft-identity-manager-2016) に関するページを参照してください。 MIM は徐々に非推奨になるため、高度なシナリオでのみ使用するようにしてください。 詳細については、「[非推奨の機能と将来の計画](https://learn.microsoft.com/ja-jp/microsoft-identity-manager/microsoft-identity-manager-2016-deprecated-features)」を参照してください。
 - **ECMA ホスト コネクタ** - ECMA ホストはプロビジョニング エージェントと連携して、クラウドから SQL や LDAP などのオンプレミス アプリケーションにユーザーをプロビジョニングおよび同期します。 詳細については、「[Microsoft Entra オンプレミス アプリケーション ID プロビジョニングのアーキテクチャ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-application-provisioning-architecture)」と「[プロビジョニング エージェントとは?](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/what-is-provisioning-agent)」に関するページを参照してください。
 
 ### 適切なツールを選択する
 
-これらのツールを使用することで得られる結果は、それぞれ似通っています。 そのため、適切なツールを選択することが不可欠です。 ほとんどのシナリオでは、クラウド同期が推奨されるツールになります。 その後、同期を接続し、高度で複雑なシナリオには MIM を使用します。 オンプレミスアプリケーションに適しているツールは、ECMA ホストになります。 詳細については、[サポートされている同期シナリオの表を参照](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/common-scenarios#supported-sync-scenarios)してください。 適切なツールを特定するには、[適切な同期ツールの選択](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/common-scenarios)サイトにあるウィザードを使用する必要があります。
+これらのツールは、さまざまなハイブリッド ID シナリオをサポートします。 [サポートされている同期シナリオの表](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/common-scenarios#supported-sync-scenarios)でそれらの機能を比較し、[同期ツールの選択ウィザード](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/common-scenarios)を使用してツールを選択します。
 <!-- /MSL-PAGE -->
 
 ---

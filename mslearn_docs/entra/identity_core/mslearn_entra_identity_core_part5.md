@@ -1,7 +1,138 @@
 # Microsoft Learn — Microsoft Entra / ユーザー・デバイス・ロール・マネージド ID (part 5)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 46
+Pages in this file: 47
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/role-based-access-control/protected-actions-overview"} -->
+## Microsoft Entra ID の保護されたアクションとは - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/protected-actions-overview
+- Service: entra-id / role-based-access-control
+- Article date: 2025-11-03
+- Summary: Microsoft Entra ID で保護されたアクションについて説明します。
+
+Microsoft Entra ID の保護されたアクションは、[条件付きアクセス ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/overview)に割り当てられている権限です。 ユーザーが保護されたアクションを実行しようとすると、まず、必要なアクセス許可に割り当てられている条件付きアクセス ポリシーを満たす必要があります。 たとえば、管理者が条件付きアクセス ポリシーを更新できるようにするには、最初にフィッシング詐欺に強い MFA [ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-strengths#built-in-authentication-strengths) 満たす必要があります。
+
+この記事では、保護されたアクションの概要と、それらの使用を開始する方法について説明します。
+
+### 保護されたアクションを使用する理由
+
+保護のレイヤーを追加する場合は、保護されたアクションを使用します。 保護されたアクションは、使用されているロールやユーザーにアクセス許可が与えられた方法に関係なく、強力な条件付きアクセス ポリシー保護を必要とするアクセス許可に適用できます。 ポリシーの適用は、ユーザーがユーザーのサインインまたはルールのアクティブ化中ではなく、保護されたアクションを実行しようとしたときに行われるため、ユーザーは必要な場合にのみプロンプトが表示されます。
+
+### 保護されたアクションで通常使用されるポリシーは何ですか?
+
+すべてのアカウント (特に特権ロールを持つアカウント) で多要素認証を使用することをお勧めします。 保護されたアクションを使用して、追加のセキュリティを要求できます。 一般的な強力な条件付きアクセス ポリシーを次に示します。
+
+- [パスワードレス MFA](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-strengths#built-in-authentication-strengths) やフィッシングに強い MFA など、より強力な MFA 認証の強度
+- 特権アクセスワークステーションは、条件付きアクセスポリシー[とデバイスフィルター](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-condition-filters-for-devices)を使用して管理されます。
+- 条件付きアクセス [サインイン頻度セッション制御を使用して、セッションタイムアウトを短縮](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-session-lifetime#user-sign-in-frequency)。
+
+### 保護されたアクションで使用できるアクセス許可は何ですか？
+
+条件付きアクセス ポリシーは、制限されたアクセス許可のセットに適用できます。 保護されたアクションは、次の領域で使用できます。
+
+- 条件付きアクセス ポリシーの管理
+- テナント間アクセス設定の管理
+- 一部のディレクトリ オブジェクトのハード削除
+- ネットワークの場所を定義するカスタム ルール
+- 保護されたアクション管理
+
+アクセス許可の初期セットを次に示します。
+
+| 許可 | 説明 |
+| --- | --- |
+| microsoft.directory/conditionalAccessPolicies/basic/update | 条件付きアクセス ポリシーの基本プロパティを更新する |
+| microsoft.directory/conditionalAccessPolicies/create | 条件付きアクセス ポリシーを作成する |
+| microsoft.directory/conditionalAccessPolicies/delete (条件付きアクセス ポリシー削除) | 条件付きアクセス ポリシーを削除する |
+| microsoft.directory/conditionalAccessPolicies/basic/update | 条件付きアクセス ポリシーの基本プロパティを更新する |
+| microsoft.directory/conditionalAccessPolicies/create | 条件付きアクセス ポリシーを作成する |
+| microsoft.directory/conditionalAccessPolicies/delete (条件付きアクセス ポリシー削除) | 条件付きアクセス ポリシーを削除する |
+| microsoft.directory/crossTenantAccessPolicy/allowedCloudEndpoints/update | テナント間アクセス ポリシーの許可されたクラウド エンドポイントを更新する |
+| microsoft.directory/crossTenantAccessPolicy/default/b2bCollaboration/update | 既定のテナント間アクセス ポリシーの Microsoft Entra B2B コラボレーション設定を更新する |
+| microsoft.directory/crossTenantAccessPolicy/default/b2bDirectConnect/update | 既定のテナント間アクセス ポリシーの Microsoft Entra B2B 直接接続設定を更新する |
+| microsoft.directory/crossTenantAccessPolicy/default/crossCloudMeetings/update | 既定のテナント間アクセス ポリシーのクラウド間 Teams 会議設定を更新します。 |
+| microsoft.directory/crossTenantAccessPolicy/default/tenantRestrictions/update | 既定のテナント間アクセス ポリシーのテナント制限を更新します。 |
+| microsoft.directory/crossTenantAccessPolicy/partners/b2bCollaboration/update | パートナーのテナント間アクセス ポリシーの Microsoft Entra B2B コラボレーション設定を更新します。 |
+| microsoft.directory/crossTenantAccessPolicy/partners/b2bDirectConnect/update | パートナー向けのテナント間アクセス ポリシーの Microsoft Entra B2B 直接接続設定を更新します。 |
+| microsoft.directory/crossTenantAccessPolicy/partners/create | パートナーのテナント間アクセス ポリシーを作成します。 |
+| microsoft.directory/crossTenantAccessPolicy/partners/crossCloudMeetings/update | パートナーのテナント間アクセス ポリシーのクラウド間 Teams 会議設定を更新します。 |
+| microsoft.directory/crossTenantAccessPolicy/partners/delete | パートナーのテナント間アクセス ポリシーを削除します。 |
+| microsoft.directory/crossTenantAccessPolicy/partners/tenantRestrictions/update | パートナーのテナント間アクセス ポリシーのテナント制限を更新します。 |
+| microsoft.directory/deletedItems/delete | 復元できなくなったオブジェクトを完全に削除する |
+| microsoft.directory/namedLocations/basic/update | ネットワークの場所を定義するカスタム 規則の基本プロパティを更新する |
+| microsoft.directory/namedLocations/create | ネットワークの場所を定義するカスタム ルールを作成する |
+| microsoft.directory/namedLocations/delete | ネットワークの場所を定義するカスタム ルールを削除する |
+| microsoft.directory/resourceNamespaces/resourceActions/authenticationContext/update | Microsoft 365 ロールベースのアクセス制御 (RBAC) リソース アクションの条件付きアクセス認証コンテキストを更新する |
+
+### ディレクトリ オブジェクトの削除
+
+Microsoft Entra ID では、ほとんどのディレクトリ オブジェクトに対して、論理的な削除とハード削除という 2 種類の削除がサポートされています。 ディレクトリ オブジェクトが論理的に削除されると、そのオブジェクトのプロパティ値とリレーションシップはごみ箱に 30 日間保持されます。 論理的に削除されたオブジェクトは、同じ ID とすべてのプロパティ値とリレーションシップをそのまま使用して復元できます。 論理的に削除されたオブジェクトがハード削除されると、オブジェクトは完全に削除され、同じオブジェクト ID で再作成することはできません。
+
+ごみ箱からソフト削除されたディレクトリ オブジェクトが偶発的または悪意のあるハード削除や永続的なデータ損失から保護されるようにするため、次のアクセス許可に保護アクションを追加できます。 この削除は、ユーザー、Microsoft 365 グループ、クラウド セキュリティ グループ、アプリケーションに適用されます。
+
+- microsoft.directory/deletedItems/delete
+
+### 保護されたアクションと Privileged Identity Management ロールのアクティブ化の比較
+
+[Privileged Identity Management ロールのアクティブ化](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings) には、条件付きアクセス ポリシーを割り当てることもできます。 この機能を使用すると、ユーザーがロールをアクティブ化した場合にのみポリシーを適用でき、最も包括的な保護が提供されます。 保護されたアクションは、条件付きアクセス ポリシーが割り当てられているアクセス許可を必要とするアクションをユーザーが実行した場合にのみ適用されます。 保護されたアクションを使用すると、ユーザー ロールに関係なく、影響の大きいアクセス許可を保護できます。 Privileged Identity Management ロールのアクティブ化と保護されたアクションを一緒に使用して、より強力なカバレッジを実現できます。
+
+### 保護されたアクションを使用する手順
+
+手記
+
+保護されたアクションが適切に構成され、適用されるようにするには、次の順序でこれらの手順を実行する必要があります。 この順序に従わないと、[を再認証する要求を繰り返し受け取る](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/protected-actions-add#symptom---policy-is-never-satisfied)など、予期しない動作が発生する可能性があります。
+
+1. **アクセス許可を調べる**
+
+    [条件付きアクセス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator) または [セキュリティ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-administrator) のロールが割り当てられていることを確認します。 そうでない場合は、管理者に確認して適切なロールを割り当てます。
+2. 条件付きアクセス ポリシー **を構成する**
+
+    条件付きアクセス認証コンテキストと、関連付けられている条件付きアクセス ポリシーを構成します。 保護されたアクションは認証コンテキストを使用します。これにより、Microsoft Entra のアクセス許可など、サービス内のきめ細かなリソースに対するポリシーの適用が可能になります。 最初に、パスワードなしの MFA を要求し、緊急アカウントを除外することをお勧めします。 [詳細情報](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/protected-actions-add#step-1-configure-conditional-access-policy)
+3. **保護されたアクション** を追加する
+
+    選択したアクセス許可に条件付きアクセス認証コンテキスト値を割り当てることで、保護されたアクションを追加します。 [詳細情報](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/protected-actions-add#step-2-add-protected-actions)
+4. **保護されたアクション** をテストする
+
+    ユーザーとしてサインインし、保護されたアクションを実行してユーザー エクスペリエンスをテストします。 条件付きアクセス ポリシーの要件を満たすように求められます。 たとえば、ポリシーで多要素認証が必要な場合は、サインイン ページにリダイレクトされ、強力な認証を求められます。 [詳細情報](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/protected-actions-add#step-3-test-protected-actions)
+
+### 保護されたアクションとアプリケーションはどうなりますか?
+
+アプリケーションまたはサービスが保護アクションを実行しようとすると、必要な条件付きアクセス ポリシーを処理できる必要があります。 場合によっては、ユーザーが介入してポリシーを満たす必要がある場合があります。 たとえば、多要素認証を完了するために必要な場合があります。 次のアプリケーションでは、保護されたアクションのステップアップ認証がサポートされています。
+
+- [Microsoft Entra 管理センターの操作における管理者向けのエクスペリエンス](https://entra.microsoft.com)
+- [Microsoft Graph PowerShell](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/overview?branch=main)
+- [グラフ エクスプローラー](https://learn.microsoft.com/ja-jp/graph/graph-explorer/graph-explorer-overview?branch=main)
+
+既知の制限事項と予想される制限事項がいくつかあります。 次のアプリケーションは、保護されたアクションを実行しようとすると失敗します。
+
+- [Azure PowerShell](https://learn.microsoft.com/ja-jp/powershell/azure/what-is-azure-powershell?branch=main)
+- 新しい [使用条件](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/terms-of-use) ページを作成するか、Microsoft Entra 管理センターで [カスタム コントロール](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/controls) を作成します。 新しい利用規約ページまたはカスタム コントロールは条件付きアクセスに登録されるため、条件付きアクセスによる保護されたアクションの作成、更新、削除の対象となります。 条件付きアクセスの作成、更新、および削除アクションからポリシー要件を一時的に削除すると、新しい利用規約ページまたはカスタム コントロールを作成できます。
+
+組織で Microsoft Graph API を呼び出して保護されたアクションを実行するアプリケーションを開発している場合は、ステップアップ認証を使用して要求チャレンジを処理する方法のコード サンプルを確認する必要があります。 詳細については、「条件付きアクセス認証コンテキストの [に関する開発者ガイド](https://learn.microsoft.com/ja-jp/entra/identity-platform/developer-guide-conditional-access-authentication-context)参照してください。
+
+### ベスト プラクティス
+
+保護されたアクションを使用するためのベスト プラクティスを次に示します。
+
+- **緊急アカウント** がある
+
+    保護されたアクションに対して条件付きアクセス ポリシーを構成する場合は、ポリシーから除外される緊急アカウントがあることを確認してください。 これにより、偶発的なロックアウトに対する軽減策が提供されます。
+- **ユーザーとサインインのリスク ポリシーを条件付きアクセス** に移動する
+
+    条件付きアクセスのアクセス許可は、Microsoft Entra ID Protection リスク ポリシーを管理するときに使用されません。 ユーザーとサインインのリスク ポリシーを条件付きアクセスに移行することをお勧めします。
+- **名前付きネットワークの場所を使用する**
+
+    多要素認証の信頼できる IP を管理する場合、名前付きネットワークの場所のアクセス許可は使用されません。 [名前付きのネットワークの場所](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-assignment-network)を使用することをお勧めします。
+- **保護されたアクションを使用して、ID またはグループ メンバーシップの** に基づいてアクセスをブロックしない
+
+    保護されたアクションは、保護されたアクションを実行するためのアクセス要件を適用するために使用されます。 ユーザー ID またはグループ メンバーシップのみに基づいてアクセス許可の使用をブロックすることを目的としていません。 特定のアクセス許可にアクセスできるユーザーは承認の決定であり、ロールの割り当てによって制御する必要があります。
+
+### ライセンス要件
+
+この機能を使用するには、Microsoft Entra ID P1 ライセンスが必要です。 要件に適したライセンスを見つけるには、「[Microsoft Entra ID](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing)の一般公開機能を比較する」を参照してください。
+<!-- /MSL-PAGE -->
 
 ---
 
@@ -2172,7 +2303,7 @@ Get-MgPolicyAuthorizationPolicy | Select-Object AllowedToSignUpEmailBasedSubscri
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/directory-service-limits-restrictions
 - Service: entra-id / users
-- Article date: 2026-10-01
+- Article date: 2026-11-13
 - Summary: Microsoft Entra サービスの使用上の制約およびその他のサービスの制限
 
 ### 概要
@@ -2190,7 +2321,7 @@ Microsoft Entra サービスの使用上の制約とその他のサービスの�
 | アプリ ロールと公開されているアクセス許可スコープ | アプリケーションまたはサービス プリンシパルごとに最大 700 個の既定のアクセス許可定義。アプリ ロール (`appRoles`) と公開された委任されたアクセス許可スコープ間で共有されます。 有効な定義と無効な定義の両方がカウントされます。 この制限は、1,200 エントリのアプリケーション マニフェストの制限と、アプリ ロールの割り当ての制限とは別です。 ルールのカウント、制限を超える既存のオブジェクトの動作、および設計ガイダンスについては、「 [アプリ ロールの制限](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps#app-role-limits)」を参照してください。 |
 | Applications | - 最大 100 人のユーザーおよびサービス プリンシパルが 1 つのアプリケーションの所有者になれます。<br>- ユーザー、グループ、またはサービス プリンシパルに割り当てることのできるアプリ ロールは 1,500 までです。 この制限は、すべてのアプリ ロールにわたる割り当て済みサービス プリンシパル、ユーザー、グループが対象です。1 つのアプリ ロールの割り当ての数に対するものではありません。 この制限には、リソース サービス プリンシパルが論理的に削除されたアプリ ロールの割り当てが含まれます。<br>- ユーザーは、パスワードベースのシングル サインオンを使用して、最大 48 個のアプリに対して資格情報を構成できます。 この制限は、ユーザーが割り当てられているグループのメンバーである場合ではなく、ユーザーがアプリに直接割り当てられているときに構成された資格情報にのみ適用されます。<br>- 1 つのグループでは、パスワードベースのシングル サインオンを使用して、最大 48 個のアプリに対して資格情報を構成できます。<br>- 追加の制限については、[サポートされているアカウントの種類別の検証の相違点](https://learn.microsoft.com/ja-jp/entra/identity-platform/supported-accounts-validation)に関するページをご覧ください。 |
 | アプリケーション マニフェスト | アプリケーション マニフェストには、最大で 1200 のエントリを追加できます。追加の制限については、[サポートされているアカウントの種類別の検証の相違点](https://learn.microsoft.com/ja-jp/entra/identity-platform/supported-accounts-validation)に関するページをご覧ください。 |
-| Groups | - 管理者以外のユーザーは、Microsoft Entra 組織に最大 250 個のグループを作成できます。 このクォータは、他の Entra リソースと共有されます。 組織内のグループを管理できる Microsoft Entra 管理者であれば、グループを無制限に作成することもできます (Microsoft Entra オブジェクトの上限まで)。 ユーザーにロールを割り当ててそのユーザーの制限を削除するには、ユーザー管理者やグループ管理者など、特権の低い組み込みロールを割り当ててください。<br>- Microsoft Entra 組織は、最大 15,000 個の動的グループ (Microsoft Entra エンタイトルメント管理の自動割り当てポリシーからのグループを含む) と動的管理単位を組み合わせることができます。<br>- 1 つの Microsoft Entra 組織 (テナント) には、最大 500 個の[ロール割り当て可能なグループ](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/groups-concept)を作成できます。<br>- 最大 100 人のユーザーが 1 つのグループの所有者になれます。<br>- [Entra Kerberos](https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/windows-security/logging-on-user-account-fails)では、トークンあたり 1010 グループの制限があります。<br>- 任意の数の Microsoft Entra リソースが 1 つのグループのメンバーになることができます。<br>- ユーザー (またはグループ) が 2,048 を超えるグループ (直接および入れ子) のメンバーである場合、アクセスがブロックされる可能性があります。 この制限は、直接グループ メンバーシップと入れ子になったグループ メンバーシップの両方に適用されます。 [条件付きアクセスのユーザー、グループ、およびワークロード ID の割り当てを](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-users-groups)参照してください。<br>- ユーザーは任意の数のグループのメンバーになることができます。 認証または承認でグループ メンバーシップを使用する場合 (直接メンバーシップと間接メンバーシップを含む) には、次のサービス固有の制限が適用されます。<br>    - **SharePoint Online:** SharePoint Online でセキュリティ グループを使用する場合、ユーザーは、直接メンバーシップと間接メンバーシップを含め、合計で最大 2,047 のセキュリティ グループの一部にすることができます。 この制限を超えると、認証と検索結果が予測不能になる可能性があります。 [SharePoint の制限を](https://learn.microsoft.com/ja-jp/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits)参照してください。<br>    - **SAML トークン:** オプションのグループ要求が有効になっている場合、最大 150 個のグループ メンバーシップ (入れ子になったグループを含む) が SAML アサーションに含まれます。 ユーザーが 150 を超えるグループに含まれている場合、グループ要求は省略され、代わりに超過分要求が送信されます。 Microsoft Entra ID では、ユーザーが 1,000 以下のグループ (ダイレクト メンバーシップや推移メンバーシップを含む) に属している場合にのみ、グループ のフィルター処理がサポートされます。 この制限を超えた場合、フィルター処理は適用されません。代わりに超過分の要求が送信されます。 実装ガイダンスについては、 [オプションの要求の構成](https://learn.microsoft.com/ja-jp/entra/identity-platform/optional-claims) と [SAML トークン要求のリファレンスを参照](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-saml-tokens#claims-in-saml-tokens) してください。<br>    - **JWT/OIDC トークン:** オプションのグループ要求が有効になっている場合、JWT トークンには最大 200 個のグループ メンバーシップ (入れ子になったグループを含む) が含まれます。 ユーザーが 200 を超えるグループに含まれている場合、グループ要求は省略され、代わりに超過分要求が送信されます。 実装ガイダンスについては、 [オプションの要求の構成](https://learn.microsoft.com/ja-jp/entra/identity-platform/optional-claims) と [アクセス トークン要求のリファレンスを参照](https://learn.microsoft.com/ja-jp/entra/identity-platform/access-token-claims-reference#payload-claims) してください。<br>    - **条件付きアクセス ポリシー:** ポリシー評価では、ユーザーあたり最大 4,096 個のグループ メンバーシップ (直接および間接) がサポートされます。 この制限を超えると、ポリシーの適用が失敗する可能性があります。 [条件付きアクセスのユーザー、グループ、およびワークロード ID の割り当てを](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-users-groups)参照してください。<br>- Microsoft Entra Connect v2.0 以降、V2 エンドポイントが既定の API になりました。 Microsoft Entra Connect を使ってオンプレミスの Active Directory から Microsoft Entra ID に同期できるグループ内のメンバーの数は、250,000 ユーザーに制限されています。 詳細については、[Microsoft Entra Connect 同期 V2](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sync-endpoint-api-v2) に関するページを参照してください。<br>- グループのリストを選択すると、グループの有効期限ポリシーを最大 500 の Microsoft 365 グループに割り当てることができます。 ポリシーがすべての Microsoft 365 グループに適用される場合、制限はありません。<br><br>現時点では、入れ子になったグループでは次のシナリオがサポートされています。<br>- 1 つのグループを別のグループのメンバーとして追加することができるため、グループの入れ子を実現できます。<br>- グループ メンバーシップ クレーム アプリがトークンでグループ メンバーシップ クレームを受信するように構成されている場合は、サインインしているユーザーがメンバーになっている入れ子になったグループが含まれます。<br>- 条件付きアクセス (条件付きアクセス ポリシーにグループのスコープが設定されている場合)<br>- セルフサービスのパスワード リセットへのアクセスの制限。<br>- Microsoft Entra 参加とデバイス登録を実行できるユーザーの制限。<br><br>次のシナリオは、入れ子になったグループではサポート "されません"。<br>- アクセスとプロビジョニングの両方を対象としたアプリ ロールの割り当て。 アプリへのグループの割り当てはサポートされますが、直接割り当てられたグループ内に入れ子になったグループにはアクセスできません。<br>- グループベースのライセンス (グループのすべてのメンバーにライセンスを自動的に割り当てます)。<br>- Microsoft 365 グループ。 |
+| Groups | - 管理者以外のユーザーは、Microsoft Entra 組織に最大 250 個のグループを作成できます。 このクォータは、他の Entra リソースと共有されます。 組織内のグループを管理できる Microsoft Entra 管理者であれば、グループを無制限に作成することもできます (Microsoft Entra オブジェクトの上限まで)。 ユーザーにロールを割り当ててそのユーザーの制限を削除するには、ユーザー管理者やグループ管理者など、特権の低い組み込みロールを割り当ててください。<br>- Microsoft Entra 組織は、最大 15,000 個の動的グループ (Microsoft Entra エンタイトルメント管理の自動割り当てポリシーからのグループを含む) と動的管理単位を組み合わせることができます。<br>- 1 つの Microsoft Entra 組織 (テナント) には、最大 500 個の[ロール割り当て可能なグループ](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/groups-concept)を作成できます。<br>- 最大 100 人のユーザーが 1 つのグループの所有者になれます。<br>- [Entra Kerberos](https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/windows-security/logging-on-user-account-fails)では、トークンあたり 1010 グループの制限があります。<br>- 任意の数の Microsoft Entra リソースが 1 つのグループのメンバーになることができます。<br>- ユーザー (またはグループ) が 2,048 を超えるグループ (直接および入れ子) のメンバーである場合、アクセスがブロックされる可能性があります。 この制限は、直接グループ メンバーシップと入れ子になったグループ メンバーシップの両方に適用されます。 [条件付きアクセスのユーザー、グループ、およびワークロード ID の割り当てを](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-users-groups)参照してください。<br>- ユーザーは任意の数のグループのメンバーになることができます。 認証または承認でグループ メンバーシップを使用する場合 (直接メンバーシップと間接メンバーシップを含む) には、次のサービス固有の制限が適用されます。<br>    - **SharePoint Online:** SharePoint Online でセキュリティ グループを使用する場合、ユーザーは、直接メンバーシップと間接メンバーシップを含め、合計で最大 2,047 のセキュリティ グループの一部にすることができます。 この制限を超えると、認証と検索結果が予測不能になる可能性があります。 [SharePoint の制限を](https://learn.microsoft.com/ja-jp/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits)参照してください。<br>    - **SAML トークン:** オプションのグループ要求が有効になっている場合、最大 150 個のグループ メンバーシップ (入れ子になったグループを含む) が SAML アサーションに含まれます。 ユーザーが 150 を超えるグループに含まれている場合、グループ要求は省略され、代わりに超過分要求が送信されます。 Microsoft Entra ID では、ユーザーが 1,000 以下のグループ (ダイレクト メンバーシップや推移メンバーシップを含む) に属している場合にのみ、グループ のフィルター処理がサポートされます。 この制限を超えた場合、フィルター処理は適用されません。代わりに超過分の要求が送信されます。 実装ガイダンスについては、 [オプションの要求の構成](https://learn.microsoft.com/ja-jp/entra/identity-platform/optional-claims) と [SAML トークン要求のリファレンスを参照](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-saml-tokens#claims-in-saml-tokens) してください。<br>    - **JWT/OIDC トークン:** オプションのグループ要求が有効になっている場合、JWT トークンには最大 200 個のグループ メンバーシップ (入れ子になったグループを含む) が含まれます。 ユーザーが 200 を超えるグループに含まれている場合、グループ要求は省略され、代わりに超過分要求が送信されます。 実装ガイダンスについては、 [オプションの要求の構成](https://learn.microsoft.com/ja-jp/entra/identity-platform/optional-claims) と [アクセス トークン要求のリファレンスを参照](https://learn.microsoft.com/ja-jp/entra/identity-platform/access-token-claims-reference#payload-claims) してください。<br>    - **条件付きアクセス ポリシー:** ポリシー評価では、ユーザーあたり最大 2,048 個のグループ メンバーシップ (直接および間接) がサポートされます。 この制限を超えると、ポリシーの適用が失敗する可能性があります。 [条件付きアクセスのユーザー、グループ、およびワークロード ID の割り当てを](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-users-groups)参照してください。<br>- Microsoft Entra Connect v2.0 以降、V2 エンドポイントが既定の API になりました。 Microsoft Entra Connect を使ってオンプレミスの Active Directory から Microsoft Entra ID に同期できるグループ内のメンバーの数は、250,000 ユーザーに制限されています。 詳細については、[Microsoft Entra Connect 同期 V2](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sync-endpoint-api-v2) に関するページを参照してください。<br>- グループのリストを選択すると、グループの有効期限ポリシーを最大 500 の Microsoft 365 グループに割り当てることができます。 ポリシーがすべての Microsoft 365 グループに適用される場合、制限はありません。<br><br>現時点では、入れ子になったグループでは次のシナリオがサポートされています。<br>- 1 つのグループを別のグループのメンバーとして追加することができるため、グループの入れ子を実現できます。<br>- グループ メンバーシップ クレーム アプリがトークンでグループ メンバーシップ クレームを受信するように構成されている場合は、サインインしているユーザーがメンバーになっている入れ子になったグループが含まれます。<br>- 条件付きアクセス (条件付きアクセス ポリシーにグループのスコープが設定されている場合)<br>- セルフサービスのパスワード リセットへのアクセスの制限。<br>- Microsoft Entra 参加とデバイス登録を実行できるユーザーの制限。<br><br>次のシナリオは、入れ子になったグループではサポート "されません"。<br>- アクセスとプロビジョニングの両方を対象としたアプリ ロールの割り当て。 アプリへのグループの割り当てはサポートされますが、直接割り当てられたグループ内に入れ子になったグループにはアクセスできません。<br>- グループベースのライセンス (グループのすべてのメンバーにライセンスを自動的に割り当てます)。<br>- Microsoft 365 グループ。 |
 | アプリケーション プロキシ | - アプリケーション プロキシ アプリケーションごとに 1 秒あたり最大 500 件のトランザクション。<br>- Microsoft Entra 組織に対する 1 秒あたり最大 750 件のトランザクション。<br><br>\*トランザクションは、単一の HTTP 要求と一意のリソースの応答として定義されます。 クライアントは調整された場合、429 応答を受け取ることになります (要求が多すぎます)。 トランザクション メトリックは各コネクタで収集され、オブジェクト名 `Microsoft Entra private network connector` の下のパフォーマンス カウンターを使用して監視できます。 |
 | アクセス パネル | 割り当てられたライセンス数に関係なく、アクセス パネルに表示できる、各ユーザーのアプリケーション数に制限はありません。 |
 | Reports | いずれのレポートでも、最大 1,000 行を表示またはダウンロードできます。 それを超えるデータは切り捨てられます。 |
@@ -2200,8 +2331,8 @@ Microsoft Entra サービスの使用上の制約とその他のサービスの�
 | 使用条件 | 1 つの Microsoft Entra 組織 (テナント) には 40 件以下の条件を追加できます。 |
 | マルチテナント組織 | - 所有者テナントを含め、最大 100 のアクティブなテナント。 所有者テナントは 100 を超える保留中のテナントを追加できますが、制限を超えると、マルチテナント組織に参加できなくなります。 この制限は、保留中のテナントがマルチテナント組織に参加する時点で適用されます。<br>この制限は、マルチテナント組織内のテナント数に固有です。 テナント間同期自体には適用されません。 |
 | Microsoft Entra テナントガバナンス | - **構成管理:**<br>    - 監視: 1 日に 800 個のリソース インスタンス。<br>    - 監視スケジュール: 6 時間ごと。<br>    - テナントあたりのモニターの最大数: 30。<br>    - スナップショット: 毎月 20,000 個のリソース インスタンス。<br>    - スナップショットの保持期間: 7 日間。<br>    - テナントあたりのスナップショットの最大数: 13。<br>    - テナントMicrosoft 365 E7、Microsoft Entra ID ガバナンス、またはMicrosoft Entra スイート ライセンスごとに、監視制限は毎日 10 リソース インスタンスずつ増加し、スナップショットの制限は毎月 35 リソース インスタンスずつ増加します。<br>- **関連するテナント:**<br>    - 関連するテナント検出は、テナントごとに 6 時間ごとに最大 1 回更新できます。<br>    - 検出シグナルは 1 日に 1 回集計されます。 変更が表示されるまでに最大 36 時間かかることがあります。<br>    - 関連するテナント API は、既定でページあたり最大 1,000 件の結果を返します。 `$top`を使用して、ページ サイズを小さくし、結果をページングする`@odata.nextLink`を要求します。<br>- **ガバナンス関係:** ガバナンス ポリシー テンプレートでは、テンプレートあたり最大 10 個のマルチテナント アプリケーション、マルチテナント アプリケーションあたり 100 のアクセス許可、およびテンプレートごとに 10 個のロールの割り当てがサポートされます。 詳細については、「 [ガバナンス ポリシー テンプレートの制限事項](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/governance-policy-templates#limitations)」を参照してください。 |
-| エージェント ID ブループリント | - 管理者以外のユーザーは、最大 250 個のエージェント ID ブループリントの作成に制限されます。 アクティブなブループリントと論理的に削除されたブループリントの両方がこのクォータに影響します。 このクォータは、他のMicrosoft Entra リソースと共有されます。<br>- ブループリントは、テナントの全体的なリソース クォータの 95% 以下を占めることができます ( **リソース**を参照)。 |
-| エージェントアイデンティティ (エージェントID) | - テナントでは、Microsoftが所有していないプラットフォームによって管理される各エージェント ブループリントは、最大 250 個のエージェント ID に制限されます。 この制限は、Foundry や Copilot Studio などの Microsoft が所有するプラットフォームによって管理されるブループリントには適用されません。<br>- 管理者以外のユーザーの場合、エージェント ID の作成もエージェント ブループリントごとに 250 に制限されます。 アクティブなエージェント ID と論理的に削除されたエージェント ID の両方がこの制限にカウントされます。 このクォータは、他の Entra リソースと共有されます。<br>- エージェント ID は、テナントの全体的なリソース クォータの 95% 以下を占めることができます ( **リソース**を参照)。 |
+| エージェント ID ブループリント | - 管理者以外のユーザーは、最大 250 個のエージェント ID ブループリントの作成に制限されます。 アクティブなブループリントと論理的に削除されたブループリントの両方がこのクォータに影響します。 このクォータは、他のMicrosoft Entra リソースと共有されます。<br>- 既定では、ブループリントはテナントの全体的なリソース クォータの 80% 以下を占めることができます ( **リソース**を参照)。 ディレクトリ オブジェクトの合計使用量がテナントのクォータの 95% に達すると、別のチェックによって新しいブループリントがブロックされます。 |
+| エージェントアイデンティティ (エージェントID) | - テナントでは、Microsoftが所有していないプラットフォームによって管理される各エージェント ブループリントは、最大 250 個のエージェント ID に制限されます。 この制限は、Foundry や Copilot Studio などの Microsoft が所有するプラットフォームによって管理されるブループリントには適用されません。<br>- 管理者以外のユーザーの場合、エージェント ID の作成もエージェント ブループリントごとに 250 に制限されます。 アクティブなエージェント ID と論理的に削除されたエージェント ID の両方がこの制限にカウントされます。 このクォータは、他の Entra リソースと共有されます。<br>- 既定では、エージェント ID はテナントの全体的なリソース クォータの 80% 以下を占めることができます ( **リソース**を参照)。 ディレクトリ オブジェクトの合計使用量がテナントのクォータの 95% に達すると、別のチェックによって新しいエージェント ID がブロックされます。 |
 | B2B の招待 | - **有料ライセンスを持つ従業員と外部テナント**<br>    - 30 日未満のテナント: 1 日あたり 200 件の招待<br>    - 30 日を超えるテナント: Microsoft Entra サービス クォータによって制限されます<br>- **有料ライセンスのない従業員と外部テナント**<br>    - 30 日未満のテナント: 1 日あたり 10 件の招待<br>    - 30 日を超えるテナント: 1 日あたり 100 件の招待 |
 | テナント間アクセス ポリシー | - 各クロステナント アクセス ポリシー パートナー テナント関係に対応する [crossTenantAccessPolicyConfigurationPartner](https://learn.microsoft.com/ja-jp/graph/api/resources/crosstenantaccesspolicyconfigurationpartner) オブジェクトは、4 KB に制限されています。オーバーヘッドと JSON BLOB データの内容の両方を含む各 [crossTenantAccessPolicyConfigurationPartner](https://learn.microsoft.com/ja-jp/graph/api/resources/crosstenantaccesspolicyconfigurationpartner) オブジェクトは、この制限を超えてはなりません。 パートナー ポリシーを最適化するには、スコープに明示的なユーザー ID ではなくグループを使用することを検討してください。 |
 <!-- /MSL-PAGE -->
@@ -3466,7 +3597,7 @@ Microsoft Entra ID には、重要なルールをすばやく作成したり更�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-membership
 - Service: entra-id / users
-- Article date: 2026-08-13
+- Article date: 2026-11-16
 - Summary: 動的メンバーシップ グループのルールを管理して、グループ メンバーとルール参照を自動的に設定する方法について説明します。
 
 ### 概要
@@ -3477,7 +3608,7 @@ Microsoft Entra ID には、重要なルールをすばやく作成したり更�
 
 エージェントのユーザー アカウントは、Microsoft Entra内のユーザー ID のサブタイプです。 エージェントのユーザー アカウントは、ユーザー ベースのメンバーシップ ルールによって評価され、ルールを満たす場合に動的ユーザー グループに含めることができます。
 
-既定では、エージェントのユーザー アカウントは他のユーザー ID と区別されません。 これらのアカウントを除外するには、メンバーシップ ルールに条件を含めます。 また、特定のエージェント ID ブループリントに関連付けられているエージェントのユーザー アカウントまたはターゲット アカウントのみを含むルールを作成することもできます。 エージェント ID (サービス プリンシパル) は、動的メンバーシップ グループのメンバーとしてサポートされていません。
+既定では、エージェントのユーザー アカウントは他のユーザー ID と区別されません。 これらのアカウントを除外するには、メンバーシップ ルールに条件を含めます。 また、特定のエージェント ID ブループリントに関連付けられているエージェントのユーザー アカウントまたはターゲット アカウントのみを含むルールを作成することもできます。 エージェント ID 情報 (サービス プリンシパル) は、動的メンバーシップ グループのメンバーとしてサポートされていません。
 
 注
 
@@ -3533,7 +3664,7 @@ Microsoft Entra IDでは、重要なルールをより迅速に作成および�
 - 直属の部下に関する規則
 - `-contains`演算子または`-notContains`演算子を含む規則
 - 演算子の優先順位の設定
-- 複雑な式を含むルール。例えば `(user.proxyAddresses -any (_ -startsWith "contoso"))`
+- 複雑な式を含むルール。たとえば、次のようになります。 `(user.proxyAddresses -any (_ -startsWith "contoso"))`
 
 注
 
@@ -3633,7 +3764,7 @@ user.department -eq "Sales"
 
 注意
 
-最良の結果を得るには、できるだけ `Match` または `Contains` の使用を最小限に抑えます。 動的 [メンバーシップ グループのよりシンプルで効率的なルールの作成](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-more-efficient) に関する記事では、動的グループの処理時間を短縮するルールを作成する方法に関するガイダンスを提供します。 [`memberOf`](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-member-of)オペレーターはプレビュー段階であり、いくつかの制限があるため、注意して使用してください。
+最良の結果を得るには、できるだけ `Match` または `Contains` の使用を最小限に抑えます。 動的 [メンバーシップ グループのよりシンプルで効率的なルールの作成](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-more-efficient) に関する記事では、動的グループの処理時間を短縮するルールを作成する方法に関するガイダンスを提供します。 以前の [`memberOf` プレビュー](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-member-of) は非推奨となりました。 現在の機能と移行のガイダンスについては、[MemberOf Next and Transitive Reports To](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-advanced) を参照してください。
 
 | オペレーター | 構文 |
 | --- | --- |
@@ -3683,7 +3814,7 @@ user.employeehiredate -le 2020-06-10T18:13:20Z
 user.displayName -match "^Da.*"   
 ```
 
-次の例では、 `David` は `true`に評価されます。 `Da` は `false` に評価されます。
+次の例では、 `David` は `true`に評価されます。 `Da` は `false` と評価されます。
 
 ```
 user.displayName -match ".*vid"
@@ -3914,7 +4045,7 @@ device.objectId -ne null
 
 カスタム拡張機能のプロパティは、 `user.extension_[GUID]_[Attribute]`の形式を受け取ります。ここで、
 
-- `[GUID]` は、プロパティを作成したアプリケーションの Microsoft Entra ID の一意の識別子の一意識別子を簡略化したものです。 0 ~ 9 文字と A ~ Z 文字のみが含まれます。
+- `[GUID]`は、プロパティを作成したアプリケーションのMicrosoft Entra IDにおける一意識別子を簡略化した形式です。 0 ~ 9 文字と A ~ Z 文字のみが含まれます。
 - `[Attribute]` は、作成されたプロパティの名前です。
 
 カスタム拡張機能プロパティを使用するルールの例を次に示します。
@@ -3952,7 +4083,7 @@ Get-MgDevice -Search "displayName:YourMachineNameHere" -ConsistencyLevel eventua
 | `accountEnabled` | `true`、`false` | `device.accountEnabled -eq true` |
 | `deviceCategory` | 有効なデバイス カテゴリ名 | `device.deviceCategory -eq "BYOD"` |
 | `deviceId` | 有効なMicrosoft Entraデバイス ID | `device.deviceId -eq "d4fe7726-5966-431c-b3b8-cddc8fdb717d"` |
-| `deviceManagementAppId` | Microsoft Entra IDでのモバイル デバイス管理の有効なアプリケーション ID | `device.deviceManagementAppId -eq "0000000a-0000-0000-c000-000000000000"`Microsoft Intune 管理対象デバイス用 System Center Configuration Manager の共同管理デバイス向け `"54b943f8-d761-4f8d-951e-9cea1846db5a"` |
+| `deviceManagementAppId` | Microsoft Entra IDでのモバイル デバイス管理の有効なアプリケーション ID | Microsoft Intune のマネージド デバイスの `device.deviceManagementAppId -eq "0000000a-0000-0000-c000-000000000000"``"54b943f8-d761-4f8d-951e-9cea1846db5a"`System Center Configuration Manager 共同管理デバイス用 |
 | `deviceManufacturer` | 任意の文字列値 | `device.deviceManufacturer -eq "Samsung"` |
 | `deviceModel` | 任意の文字列値 | `device.deviceModel -eq "iPad Air"` |
 | `displayName` | 任意の文字列値 | `device.displayName -eq "Rob iPhone"` |
@@ -3986,11 +4117,11 @@ Get-MgDevice -Search "displayName:YourMachineNameHere" -ConsistencyLevel eventua
 
 ^1^`deviceOwnership` を使用してデバイスの動的メンバーシップ グループを作成する場合は、値を `Company` に設定する必要があります。 Intune では、デバイスの所有権は代わりに `Corporate`として表されます。 詳細については、[`ownerTypes`](https://learn.microsoft.com/ja-jp/mem/intune/developer/reports-ref-devices#ownertypes)を参照してください。
 
-^2^`deviceTrustType` を使用してデバイスの動的メンバーシップ グループを作成する場合は、Microsoft Entra 参加済みデバイスを表すために `AzureAD` を設定し、Microsoft Entra ハイブリッド参加済みデバイスを表すために `ServerAD` を、または Microsoft Entra 登録済みデバイスを表すために `Workplace` を設定する必要があります。
+^2^`deviceTrustType`を使用してデバイスの動的メンバーシップ グループを作成する場合は、Microsoft Entra 参加済みデバイスを表す`AzureAD`、Microsoft Entra ハイブリッド参加済みデバイスを表す`ServerAD`、または Microsoft Entra 登録済みデバイスを表す`Workplace`に値を設定する必要があります。
 
-^3^`extensionAttribute1-15` を使用してデバイスの動的メンバーシップ グループを作成する場合は、デバイスの `extensionAttribute1-15` の値を設定する必要があります。 [Microsoft Entra デバイス オブジェクトに`extensionAttributes`を書き込む方法の詳細](https://learn.microsoft.com/ja-jp/graph/api/device-update?view=graph-rest-1.0&tabs=http&preserve-view=true#example-2--write-extensionattributes-on-a-device)。
+^3^`extensionAttribute1-15` を使用してデバイスの動的メンバーシップ グループを作成する場合は、デバイスの `extensionAttribute1-15` の値を設定する必要があります。 [Microsoft Entra デバイス オブジェクトに`extensionAttributes`を記述する方法について説明します](https://learn.microsoft.com/ja-jp/graph/api/device-update?view=graph-rest-1.0&tabs=http&preserve-view=true#example-2--write-extensionattributes-on-a-device)。
 
-^4^`systemLabels`を使用する場合、さまざまなコンテキストで使用される読み取り専用属性 (デバイス管理や機密ラベル付けなど) は、Intune で編集できません。
+^4^`systemLabels`を使用する場合、さまざまなコンテキストで使用される読み取り専用属性 (デバイス管理や秘密度ラベル付けなど) は、Intune では編集できません。
 <!-- /MSL-PAGE -->
 
 ---
@@ -4048,77 +4179,47 @@ Note
 ---
 
 <!-- MSL-PAGE {"url":"entra/identity/users/groups-dynamic-rule-member-of"} -->
-## Azure portal で memberOf 属性を使用して動的メンバーシップ グループを構成する (プレビュー) - Microsoft Entra ID
+## 動的メンバーシップ グループの非推奨の memberOf プレビュー - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-member-of
 - Service: entra-id / users
-- Article date: 2026-01-27
-- Summary: Microsoft Entra ID で他のグループのメンバーを含められる動的メンバーシップ グループを作成する方法について説明します。
+- Article date: 2026-11-16
+- Summary: Microsoft Entra IDの動的メンバーシップ グループの非推奨の memberOf プレビューについて説明し、MemberOf Next に移行するためのガイダンスを見つけます。
 
-### 概要
+Important
 
-Microsoft Entra ID のこの機能プレビューを使用すると、管理者は、`memberOf` 属性を使用して他のグループのメンバーを追加することで設定される動的メンバーシップ グループと管理単位を作成できます。 これまで Microsoft Entra ID でグループベースのメンバーシップを読み取ることができなかったアプリは、これらの新しい `memberOf` グループのメンバーシップ全体を読み取れるようになりました。 これらのグループは、アプリに使用できるだけでなく、ライセンスの割り当てにも使用できます。
+以前の `memberOf` プレビューは非推奨となり、**MemberOf Next** に置き換えられました。 以前のプレビューは **2026 年 11 月 3 日**に終了しました。 以前のプレビューをまだ使用していた動的メンバーシップ グループ、動的管理単位、エンタイトルメント管理の自動割り当てポリシーは更新を停止し、最後の既知の状態のままでした。
 
-Warnung
+現在の機能、要件、およびセットアップ手順については、「 [動的メンバーシップ グループでの MemberOf Next および Transitive Reports To の使用 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-advanced)」を参照してください。 既存のグループを MemberOf Next に移動するには、「 [既存の MemberOf グループを MemberOf Next に移動する](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-advanced#move-existing-memberof-groups-to-memberof-next)」を参照してください。
 
-これはプレビュー機能であり、運用環境での使用を目的としたものではありません。 この機能の使用には、テナントでの動的なグループ処理に影響する可能性がある制限があります。 この機能を使用する前に 、「プレビューの制限事項」 セクションを確認してください。
+Microsoft Entra IDの以前の`memberOf` プレビューでは、管理者は、他のグループのメンバーを追加して設定された動的メンバーシップ グループと管理単位を作成できるようになりました。 以前にグループベースのメンバーシップを読み取ることができなかったアプリは、これらの `memberOf` グループのフラット化されたメンバーシップを読み取ることができました。 これらのグループは、ライセンスの割り当てにも使用できます。
 
-次の図は、Security-Group-X と Security-Group-Y のメンバーからなる Dynamic-Group-A を作成する方法を示しています。 Security-Group-X および Security-Group-Y 内のグループのメンバーは、Dynamic-Group-A のメンバーにはなりません。
+次の図は、以前のプレビューで Security-Group-X と Security-Group-Y の直接のメンバーを Dynamic-Group-A に追加していた仕組みを示しています。 Security-Group-X および Security-Group-Y 内の入れ子になったグループのメンバーは、Dynamic-Group-A には含まれていませんでした。
 
-[Image: memberOf 属性のしくみを示す図。]
+[Image: 非推奨のプレビューで memberOf 属性がどのように機能したかを示す図。]
 
-このプレビューを使用すると、管理者は Azure portal、Microsoft Graph、PowerShell で `memberOf` 属性を使用して動的メンバーシップ グループを構成できます。 セキュリティ グループ、Microsoft 365 グループ、オンプレミスの Active Directory から同期されるグループはすべて、これらの動的メンバーシップ グループのメンバーとして追加できます。 これらはすべて 1 つのグループに追加することもできます。 たとえば、その動的グループがセキュリティ グループであっても、Microsoft 365 グループ、セキュリティ グループ、オンプレミスから同期されるグループを使用してメンバーシップを定義できます。
-
-### 前提条件
-
- 属性を使って Microsoft Entra 動的グループを作成するには、少なくとも`memberOf`である必要があります。 Microsoft Entra テナントに Microsoft Entra ID P1 または P2 ライセンスが必要です。
+以前のプレビューは、Azure ポータル、Microsoft Graph、PowerShell で利用できました。 ソース グループには、セキュリティ グループ、Microsoft 365 グループ、またはオンプレミスの Active Directory から同期されたグループがあります。
 
 ### プレビューの制限事項
 
-- このプレビューは、テナントでの動的なグループ処理に影響を与える可能性があるため、テスト環境でのみ使用する必要があります。 これらの制限に対処中であり、利用可能になると更新プログラムが提供されます。
-- 各 Microsoft Entra テナントは、 `memberOf` 属性を使用して 500 個の動的グループに制限されます。 `memberOf` グループは、15,000 の動的グループ クォータの合計にカウントされます。
-- 各動的グループには、最大 50 個のメンバー グループを含めることができます。
-- セキュリティ グループのメンバーを `memberOf` 動的メンバーシップ グループに追加する場合、セキュリティ グループの直接メンバーのみが動的グループのメンバーになります。
-- ある `memberOf` 動的グループを使用して、別の `memberOf` 動的グループのメンバーシップを定義することはできません。 たとえば、グループ B と C のメンバーが含まれる動的グループ A は、動的グループ D のメンバーにすることはできません。
-- `memberOf` 属性を他のルールと共に使用することはできません。 たとえば、動的グループ A にグループ B のメンバーを含める、かつレドモンドにいるユーザーのみを含めるというルールは失敗します。
-- 動的グループ ルール ビルダーと検証機能は、現時点では `memberOf` には使用できません。
-- この `memberOf` 属性は、他の演算子では使用できません。 たとえば、"グループ A のメンバーを動的グループ B に含めることはできない" というルールは作成できません。
-- `memberOf`動的メンバーシップ グループに含まれるユーザーは、テナントに多数のグループまたは頻繁な動的メンバーシップ グループの更新がある場合、テナントの処理時間が遅くなる可能性があります。
-- memberOf 動的グループのメンバーシップは、子グループが削除されたとき、またはメンバーが子グループから削除されたときに自動的に更新されることはありません。 影響を受けるユーザーまたはデバイスは、ルールが変更されるまで memberOf 動的グループのメンバーのままです。
-- パブリック クラウドでのみ使用できます。
+非推奨のプレビューには、次の制限事項が適用されていました。 置き換えの制限事項については、[MemberOf Next および Transitive Reports To のプレビューの制限事項](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-advanced#preview-limitations)を参照してください。
 
-### 概要
+- 以前のプレビューは、テナント全体の動的なグループ処理に影響を与える可能性があるため、テスト環境のみを対象としていました。
+- 各Microsoft Entraテナントは、`memberOf`属性を使用する 500 個の動的グループに制限されていました。 これらのグループは、15,000 の動的グループ クォータの合計にカウントされます。
+- 各動的グループは、最大 50 個のソースグループを参照可能です。
+- ソース グループの直接メンバーのみが含まれていました。 入れ子になったグループのメンバーは含まれていませんでした。
+- `memberOf`動的グループは、別の`memberOf`動的グループのメンバーシップを定義できません。
+- `memberOf`属性を他のルールまたは演算子と組み合わせることができませんでした。
+- 動的グループ ルール ビルダーとルール検証は、`memberOf` ではサポートされていません。
+- 多数のグループまたは頻繁にメンバーシップを更新すると、テナントの動的メンバーシップ処理が遅くなる可能性があります。
+- ソース グループが削除されたときにメンバーシップが自動的に更新されませんでした。 影響を受けるユーザーまたはデバイスは、ルールが変更されるまでメンバーのままでした。
+- 以前のプレビューは、パブリック クラウドでのみ使用できました。
 
-この機能は、Azure portal、Microsoft Graph、PowerShell で使用できます。 ただし、 `memberOf` 属性は、ルール ビルダー UI では現在サポートされていません。 Azure portal で `memberOf` を使用するには、ルール エディター (高度な構文) を使用してルールを定義する必要があります。
+### MemberOf Next に移動する
 
-#### memberOf 属性による動的グループを作成する
+MemberOf Next は、1 日 2 回のスケジュールでの個別処理によって以前のプレビューを置き換えます。 Microsoft Entra ID ガバナンス と Standard priority が必要です。 製品に表示される名前とルールの構文は変更されません。
 
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
-2. **[Entra ID]**&gt;**[グループ]**&gt;**[すべてのグループ]** に移動します。
-3. [ **新しいグループ]** を選択します。
-4. グループの詳細を入力します。 グループの種類は **Security** または **Microsoft 365** で、メンバーシップの種類は **動的ユーザー** または **動的デバイス**に設定できます。
-5. [ **動的クエリの追加]** を選択します。
-6. MemberOf は、ルール ビルダー UI ではまだサポートされていません。 [ルール**構文**] ボックスでルールを書き込むには、[**編集] を**選択します。
-
-    1. ユーザー ルールの例: `user.memberof -any (group.objectId -in ['groupId'])`
-    2. デバイス ルールの例: `device.memberof -any (group.objectId -in ['groupId'])`
-
-    注
-
-    `'groupId'`を、動的**グループにメンバーを含めるソース グループのオブジェクト ID** に置き換えます。
-
-    次の 2 つの例が代替手段です。
-
-    - 動的 **ユーザー** グループを作成するときは、 **ユーザー** ルールを使用します。
-    - 動的 **デバイス** グループを作成するときは、 **デバイス** ルールを使用します。
-
-    複数のソース グループを含めるには、複数のグループ オブジェクト ID を指定します。 例えば次が挙げられます。
-
-    ```text
-    user.memberof -any (group.objectId -in ['<groupObjectId1>', '<groupObjectId2>'])
-    ```
-7. [ **OK] を選択します**。
-8. [ **グループの作成] を選択します**。
+移行の要件と手順については、「 [既存の MemberOf グループを MemberOf Next に移動する](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-advanced#move-existing-memberof-groups-to-memberof-next)」を参照してください。 現在のセットアップ手順および動的管理単位のガイダンスについては、「[動的メンバーシップ グループでのMemberOf Next と Transitive Reports To を使用する (プレビュー)](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-advanced)」を参照してください。
 <!-- /MSL-PAGE -->
 
 ---

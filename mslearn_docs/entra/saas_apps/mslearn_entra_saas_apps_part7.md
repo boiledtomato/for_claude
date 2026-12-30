@@ -7128,7 +7128,7 @@ Microsoft Entra ID への DriveLock の統合を構成するには、ギャラ�
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/dropboxforbusiness-provisioning-tutorial
 - Service: entra-id / saas-apps
-- Article date: 2026-04-06
+- Article date: 2026-10-30
 - Summary: ユーザー アカウントを Dropbox for Business に自動的にプロビジョニングおよびプロビジョニング解除するよう Microsoft Entra ID を構成する方法について説明します。
 
 この記事の目的は、Dropbox for Business と Microsoft Entra ID で実行する手順を示して、ユーザーやグループを Dropbox for Business に自動的にプロビジョニングおよびプロビジョニング解除するように Microsoft Entra ID を構成することです。
@@ -7188,8 +7188,8 @@ Dropbox for Business のシングル サインオンに関する記事に記載�
 
 #### Microsoft Entra ID で Dropbox for Business の自動ユーザー プロビジョニングを構成するには、次の手順に従います。
 
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **Entra ID**&gt;**エンタープライズ アプリ**に移動する
+1. [Azure ポータル](https://portal.azure.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Microsoft Entra ID**&gt;**Enterprise アプリケーション** に移動します。
 
     [Image: [エンタープライズ アプリケーション] ブレードのスクリーンショット。]
 3. アプリケーションの一覧で **Dropbox for Business** を選択します。
@@ -7204,6 +7204,10 @@ Dropbox for Business のシングル サインオンに関する記事に記載�
 6. [ **テナント URL** ] フィールドに、Dropbox テナントの URL とシークレット トークンを入力します。 **Test Connection** を選択して、Microsoft Entra ID Dropbox に接続できることを確認します。 接続に失敗した場合は、Dropbox アカウントに必要な管理者アクセス許可があることを確認してから、もう一度やり直してください。
 
     [Image: プロビジョニング テスト接続のスクリーンショット。]
+
+    重要
+
+    [Azure ポータル](https://portal.azure.com)で対話型の同意を必要とする OAuth ベースのプロビジョニング管理者資格情報を構成します。 Microsoft Entra 管理センターは現在、この承認フローをサポートしていません。 Azure ポータルで、**Microsoft Entra ID**&gt;**Enterprise アプリケーション**に移動し、アプリケーションを選択し、アクセスを承認する前に **[プロビジョニング**] を選択します。
 7. **[Dropbox for Business にサインインして Microsoft Entra ID にリンクする**] ダイアログで、Dropbox for Business テナントにサインインし、ID を確認します。
 
     [Image: Dropbox for Business サインインのスクリーンショット。]
@@ -7223,7 +7227,7 @@ Dropbox for Business のシングル サインオンに関する記事に記載�
 15. 左側のパネルで **[属性マッピング** ] を選択し、[グループ] を選択 **します**。
 16. [属性マッピング] セクションで、Microsoft Entra ID から Dropbox に同期されるグループ **属性** を確認します。 **[照合**プロパティ] として選択されている属性は、更新操作で Dropbox のグループとの照合に使用されます。 [ **保存** ] ボタンを選択して変更をコミットします。
 
-    [Image: Dropbox グループ属性のスクリーンショット。]
+    [Image: Dropbox グループの属性のスクリーンショット。]
 17. スコープ フィルターを構成するには、スコープ フィルターに関する記事に記載されている手順 [を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)参照してください。
 18. [オンデマンド プロビジョニングを](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provision-on-demand)使用して、少数のユーザーとの同期を検証してから、組織内でより広範にデプロイします。
 19. プロビジョニングの準備ができたら、[**概要**] ページから [**プロビジョニングの開始**] を選択します。
