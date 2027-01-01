@@ -7,255 +7,261 @@
   "mslearn_security_network_defender_cloud_apps_part1.md": {
    "added_at": "2026-12-01T23:39:12Z",
    "rel": "defender_cloud_apps/mslearn_security_network_defender_cloud_apps_part1.md",
-   "sha256": "eb56c1326d48d68d74cebb1e6b7db90570e50dba5ce02b9d1de6df20554f9c95",
-   "source_id": "fac8d906-2157-49c8-8a27-f784eabdafd4"
+   "sha256": "31edcda0757131adbca932f0e04fa06d2948634be276b493396319d33442cd0f",
+   "source_id": "2cb61128-9411-4904-a79c-2e2a126a8822"
   },
   "mslearn_security_network_defender_cloud_apps_part2.md": {
    "added_at": "2026-12-01T23:39:30Z",
    "rel": "defender_cloud_apps/mslearn_security_network_defender_cloud_apps_part2.md",
-   "sha256": "a487128615ad6c236a2fcda24d64d3b46d6325810f8d7d09629416093632f7a5",
-   "source_id": "7a3e42f2-5864-4d38-9957-d815bdea0ec5"
+   "sha256": "4068a921014b748e51e58a0b8fa3bf9ddc0e680fff574a02d4d42809721bd4fe",
+   "source_id": "45b1c6ba-5a6d-40a3-9eb8-4b435251dd4e"
   },
   "mslearn_security_network_defender_cloud_apps_part3.md": {
    "added_at": "2026-12-01T23:39:43Z",
    "rel": "defender_cloud_apps/mslearn_security_network_defender_cloud_apps_part3.md",
-   "sha256": "8269a0302d2cf4fb70e966c29c63eb15d0179d511ba81991c9659a38004fdcc3",
-   "source_id": "6b31d05f-774e-4923-87c0-56b623cb2edd"
+   "sha256": "7094ae2538d1d7757c39eddaa9cf3985c105fcbcf98a5213442f16b8f66e32fc",
+   "source_id": "992149ab-87ff-4e79-bf74-ad33ff273a97"
   },
   "mslearn_security_network_defender_endpoint_part1.md": {
    "added_at": "2026-12-01T23:40:02Z",
    "rel": "defender_endpoint/mslearn_security_network_defender_endpoint_part1.md",
-   "sha256": "29c9ae82d1b70087907f6d69fa7d406d63bee9b22d6b340f5cd5283321743300",
-   "source_id": "7b12b361-a743-4f0d-b651-e411d5c5ed48"
+   "sha256": "d99a128e5cace39701e283f62100d667ee9e6aaa6886fedf4cbd4a11ade175ee",
+   "source_id": "a34ca3de-ef86-4890-88c4-bf21ef221871"
   },
   "mslearn_security_network_defender_endpoint_part2.md": {
    "added_at": "2026-12-01T23:40:21Z",
    "rel": "defender_endpoint/mslearn_security_network_defender_endpoint_part2.md",
-   "sha256": "66d25a2d4f010f3540bb59cb795932723eb947496cb560b8b0bb983a4f69bbf9",
-   "source_id": "8517cb5b-7a9f-45bc-b2f9-d0efd61b46d3"
+   "sha256": "be64b3f47fa181b7f65d1dbb47888480e97408a53b9d2c51628253651d46eaed",
+   "source_id": "5dafd61c-cd11-457b-8514-b2840efcafc1"
   },
   "mslearn_security_network_defender_endpoint_part3.md": {
    "added_at": "2026-12-01T23:40:40Z",
    "rel": "defender_endpoint/mslearn_security_network_defender_endpoint_part3.md",
-   "sha256": "c15052c374fa4b190e53996b61088b1055dbd00b658a3a1ddd6b3eb0921e41b2",
-   "source_id": "ee2075d1-8f2a-4db1-b047-53cc01aa1ee9"
+   "sha256": "d79a978343e33d74c07d06f483c568eb4c5afcd14c7133384d1ac521b54e89e8",
+   "source_id": "196f9a66-4421-431c-b131-1c9be1c77586"
   },
   "mslearn_security_network_defender_endpoint_part4.md": {
    "added_at": "2026-12-01T23:40:54Z",
    "rel": "defender_endpoint/mslearn_security_network_defender_endpoint_part4.md",
-   "sha256": "ec71a80a50fbb197b598cb5aba21994405ea15b91fc019d685939f29bed3689f",
-   "source_id": "76ab08cb-ddc5-40f9-8956-2a9821b89829"
+   "sha256": "d81c671ae0cfca5226b76d00ce112c7daf6fc5180bab66f91dc7433232c99ecd",
+   "source_id": "8b427b02-a076-4c66-8f9a-54ff650629f2"
   },
   "mslearn_security_network_defender_endpoint_part5.md": {
    "added_at": "2026-12-01T23:41:20Z",
    "rel": "defender_endpoint/mslearn_security_network_defender_endpoint_part5.md",
-   "sha256": "c1d7c7aea8b8cf0fbc6fe8011318400ecdd46ea20c747aa6ca2aa6bb7ba03a9a",
-   "source_id": "134a6d82-0d77-42c7-bd6a-50fa9cbf428e"
+   "sha256": "242881011ad8a0bd416d95b2bed1dd06c583e9f3a59a4e114bb73e93c0d412ef",
+   "source_id": "472cbf03-1482-4a0e-bff7-93b4d2681e7d"
   },
   "mslearn_security_network_defender_endpoint_part6.md": {
    "added_at": "2026-12-01T23:41:34Z",
    "rel": "defender_endpoint/mslearn_security_network_defender_endpoint_part6.md",
-   "sha256": "5005cb8a2eaa0ec4ae5fc0f53a9cd57d3104dc957da5b22571a9deec944b0dd1",
-   "source_id": "33e45367-d772-4599-a527-9403460bab3b"
+   "sha256": "438ac93b87d22ab834d89bc9bb92ec040043dc33350255820eaeb3e11d8a852d",
+   "source_id": "fae49b95-5fe7-45cf-8de2-ed15d7ed3059"
   },
   "mslearn_security_network_defender_endpoint_part7.md": {
    "added_at": "2026-12-01T23:41:52Z",
    "rel": "defender_endpoint/mslearn_security_network_defender_endpoint_part7.md",
-   "sha256": "8e2a0a1c07999149ee186ffb4af064a15f992944d5a4c1383be032f42adc9f77",
-   "source_id": "bd098e31-ba79-4b6b-860d-54fcb3e41918"
+   "sha256": "cbb50e5416afa17bac8b2cc8a3cb5a3544e3859729443c8f56c4abb86167c27e",
+   "source_id": "816d6da5-f844-49af-b0ea-48a3b84fd73b"
   },
   "mslearn_security_network_defender_endpoint_part8.md": {
    "added_at": "2026-12-01T23:42:12Z",
    "rel": "defender_endpoint/mslearn_security_network_defender_endpoint_part8.md",
-   "sha256": "a68a56830d273fcef3f3ffd53c1174d96cdf1ffd201e2edb9d3cd97afa9075a1",
-   "source_id": "50e2f16e-ecda-4aaf-b9c0-12aeacfe67d1"
+   "sha256": "8bcc3029e9283e6f20eef5256b754add72635a875761fab11b4049cf24a4f28f",
+   "source_id": "2fc53cf0-a1d9-4a8a-bbec-8e5eb2d5e92d"
   },
   "mslearn_security_network_defender_endpoint_part9.md": {
    "added_at": "2026-12-01T23:42:25Z",
    "rel": "defender_endpoint/mslearn_security_network_defender_endpoint_part9.md",
-   "sha256": "4c0b07953118682490d68850a2a78275a3177c6ada374051ca79a32f70bf41cf",
-   "source_id": "a0c439ef-396c-4517-a38e-ea36574033ea"
+   "sha256": "d93c875dbe16d723141cb7bd1294af60b0bab75e6645bdea0acb57cfe5a345c9",
+   "source_id": "c8cb7093-1fb1-47e3-860e-b0828714fb4c"
   },
   "mslearn_security_network_defender_identity_part1.md": {
    "added_at": "2026-12-01T23:42:44Z",
    "rel": "defender_identity/mslearn_security_network_defender_identity_part1.md",
-   "sha256": "22c7c4ed49410bdef82f63c3c51911e36b63361d27d662bcc3d14ce6c9995fcd",
-   "source_id": "c96a4a83-22a9-4bdb-a38c-1df8656b15bc"
+   "sha256": "97709967c9d152d5cbde0b62782fe278c65425b84f04b44d69ee1f8583225d6e",
+   "source_id": "0d831b26-172e-4cf6-8832-3dabce796944"
   },
   "mslearn_security_network_defender_identity_part2.md": {
    "added_at": "2026-12-01T23:42:54Z",
    "rel": "defender_identity/mslearn_security_network_defender_identity_part2.md",
-   "sha256": "a55edb505e2743a9510b6cb8be54663b868ef164c5ba5f627ae05c0e25b853ec",
-   "source_id": "cba68b41-5b8c-45e0-8848-6e8e56a9c521"
+   "sha256": "eaf49bdfc1b5ef49152fe360967ad84705e0f1d4fb55f19dc78afd5268f7e35d",
+   "source_id": "f83a8079-df4b-4ac5-b665-68e2f3724c30"
   },
   "mslearn_security_network_defender_office365_part1.md": {
    "added_at": "2026-12-01T23:43:21Z",
    "rel": "defender_office365/mslearn_security_network_defender_office365_part1.md",
-   "sha256": "813967c3f323cc2d4027745b371b907121e871d80a3e4607500c82e30abc5853",
-   "source_id": "d4bc4e48-48ea-4633-b8b5-52d2c917d62f"
+   "sha256": "d7fc893eb1d13c79800586806feab829851379d7c40db6c1d24dcb964da0c2ef",
+   "source_id": "ed6f019a-63b4-4ca2-90ef-3c339ff00666"
   },
   "mslearn_security_network_defender_office365_part2.md": {
    "added_at": "2026-12-01T23:43:48Z",
    "rel": "defender_office365/mslearn_security_network_defender_office365_part2.md",
-   "sha256": "0abe07b40299fe3b6aaefde810651aaa765890fcaa270b0f74531958aac335f2",
-   "source_id": "a21cd421-ed7d-44be-a0bd-212d97ed46d1"
+   "sha256": "1e15acab66d117c8258231fa824c6efcd868865cb54c088ea780dedbe87580a2",
+   "source_id": "69e819a2-c4a1-4c2d-a0d9-a4bc18dbefcf"
   },
   "mslearn_security_network_defender_office365_part3.md": {
    "added_at": "2026-12-01T23:44:07Z",
    "rel": "defender_office365/mslearn_security_network_defender_office365_part3.md",
-   "sha256": "c11ce4350c1384ed9f2e42d09fb5faa0e80282dd78a31756fc57930bcb6f4646",
-   "source_id": "ff1ce52c-ad33-4945-acdf-1ced21017578"
+   "sha256": "f00fd1faac9ed92f2bde010dd796a2ade2ab6cd9e03f147874482627583bba6e",
+   "source_id": "3686bbd0-e817-41be-b2a9-499656e4b076"
+  },
+  "mslearn_security_network_defender_office365_part4.md": {
+   "added_at": "2027-01-01T14:07:05Z",
+   "rel": "defender_office365/mslearn_security_network_defender_office365_part4.md",
+   "sha256": "199f6a6f59a4df0e9d6cc9a6fef487f513ab00df1f348d8ce11f4596f7dc9e81",
+   "source_id": "129e8128-b150-4505-8f91-9722d14eb529"
   },
   "mslearn_security_network_defender_office365_part5.md": {
    "added_at": "2026-12-01T23:44:29Z",
    "rel": "defender_office365/mslearn_security_network_defender_office365_part5.md",
-   "sha256": "9a425f61112eb92bc8ab59d5da79578dc1d519a97199d20575075b1789209e4c",
-   "source_id": "54966fbb-d6b8-4850-8b46-0e7f753389c6"
+   "sha256": "487ee9fd873aff10a364f8fed97b818b822fe85d566e5f7578f36f19a8235ac5",
+   "source_id": "a827771b-495e-48b1-93a5-de3860d58765"
   },
   "mslearn_security_network_defender_office365_part6.md": {
    "added_at": "2026-12-01T23:44:39Z",
    "rel": "defender_office365/mslearn_security_network_defender_office365_part6.md",
-   "sha256": "c2d73eb26ae77b8676351dfc6cd02a761d1054cbdf33e18be9064f64e58bbe5c",
-   "source_id": "99d8f34c-47c1-441e-90d2-04427e6b22e5"
+   "sha256": "50ae97e301ce12992580c1fe29bf80c4731347d3496b74462cf6de9e09c20806",
+   "source_id": "39bf6bb5-4abc-4cca-9c87-f9aea3b3cc8f"
   },
   "mslearn_security_network_defender_vm_business_part1.md": {
    "added_at": "2026-12-01T23:44:59Z",
    "rel": "defender_vm_business/mslearn_security_network_defender_vm_business_part1.md",
-   "sha256": "d47f1502ebf09d4a78e814670ed88ee3acba75dad9a2046fa8fdb418d94debca",
-   "source_id": "93149cba-6d6f-4427-ac78-a451b6a6c564"
+   "sha256": "4702fc51df3da899df900ce59c0f7f333e6c5c5e0e096c91c44164f6b05a5504",
+   "source_id": "8e9e3d21-c8f4-43f7-9a3d-be23c3e21842"
   },
   "mslearn_security_network_defender_xdr_part1.md": {
    "added_at": "2026-12-01T23:45:18Z",
    "rel": "defender_xdr/mslearn_security_network_defender_xdr_part1.md",
-   "sha256": "8aa010fd1353941dae7c670b8e758169b29e035638699b5fb944fbf956635ffb",
-   "source_id": "8697a4dc-261f-42df-88da-042778acdef0"
+   "sha256": "31775f603b3e09438107170c82a0e8370615caa85e08fcf5c275c1a6beb62f87",
+   "source_id": "83a56e17-7563-4401-9071-4efb2bf7d61c"
   },
   "mslearn_security_network_defender_xdr_part2.md": {
    "added_at": "2026-12-01T23:45:37Z",
    "rel": "defender_xdr/mslearn_security_network_defender_xdr_part2.md",
-   "sha256": "4532d40caaf0ab9874845eabcdc17d2d64d5f09baef1ee92884baa5b1694e27c",
-   "source_id": "33b68228-96de-4fbc-b521-2f8e919e4233"
+   "sha256": "0e83ad3c2c4a5fa50d18fd8e4f612607b723b01a34faa15f22bb5f1e69128866",
+   "source_id": "79f08f10-85af-4644-bbcd-5a7b183d0619"
   },
   "mslearn_security_network_defender_xdr_part3.md": {
    "added_at": "2026-12-01T23:45:56Z",
    "rel": "defender_xdr/mslearn_security_network_defender_xdr_part3.md",
-   "sha256": "11bebc4449fcc362e5ec6591140b7a8d533bd217ece4de92daefb64d42dadcaa",
-   "source_id": "9a2614d3-5923-4cdd-8b62-74d14844723e"
+   "sha256": "643f5a125adf4d7bcfbf32cc289aad98842453491dcaea00042e82bdf62e93b6",
+   "source_id": "059deea3-00a9-4031-a3d1-8ded5aff3166"
   },
   "mslearn_security_network_defender_xdr_part4.md": {
    "added_at": "2026-12-01T23:46:15Z",
    "rel": "defender_xdr/mslearn_security_network_defender_xdr_part4.md",
-   "sha256": "7256218a80e78ad986995823ee9dcad012b63b448290405356f1da286ed96a74",
-   "source_id": "5c80e8eb-fc8b-4d19-9d19-85273d877d5a"
+   "sha256": "875225a9d4c3c65a57195847791f5c52a79853b6d45de4fdaeed56d6b665efc7",
+   "source_id": "81916526-66a0-4ee1-a890-3767d1058eb7"
   },
   "mslearn_security_network_defender_xdr_part5.md": {
    "added_at": "2026-12-01T23:46:35Z",
    "rel": "defender_xdr/mslearn_security_network_defender_xdr_part5.md",
-   "sha256": "a51c72bf5738b5a55b416c254385fa7d2da88174f950fa081da4db577b24c622",
-   "source_id": "64620447-d243-4165-8142-f6d5d05f3a77"
+   "sha256": "e17d6cc147f7474551b4ed6f54cb715088e70dd5f3b051eb3c7e82852a7155ed",
+   "source_id": "8c4a2347-016f-4cc7-b3b3-f29ffe005c25"
   },
   "mslearn_security_network_wfp_api_part1.md": {
    "added_at": "2026-12-01T23:46:45Z",
    "rel": "wfp_api/mslearn_security_network_wfp_api_part1.md",
-   "sha256": "af8d9376412c3be9f245e8bba44c4098eaa60ce3cf0165dedad92288d600416f",
-   "source_id": "1f5184d7-61e4-472e-b222-2ba315c79111"
+   "sha256": "2ae4d2e446d76e7cb5277c596217bef35ef55242458528f471a0fda7bf43839d",
+   "source_id": "424500ce-5592-4cea-8f60-01e874cc5303"
   },
   "mslearn_security_network_wfp_api_part2.md": {
    "added_at": "2026-12-01T23:47:08Z",
    "rel": "wfp_api/mslearn_security_network_wfp_api_part2.md",
-   "sha256": "02f525c706345e4efd8b7dd7e86487fef051c67af064de69cbb595e7c1b013c7",
-   "source_id": "a8389abf-c87b-42d2-a0be-1a5b72b11504"
+   "sha256": "4ce7c12c93e883ab6df5767355516b6ecc06c8147e79523978227b9d1b629b97",
+   "source_id": "053c58d2-b49e-4e27-9750-7688d564f57a"
   },
   "mslearn_security_network_wfp_api_part3.md": {
    "added_at": "2026-12-01T23:47:21Z",
    "rel": "wfp_api/mslearn_security_network_wfp_api_part3.md",
-   "sha256": "ec12255bb03647bdd337934714086120900dc2edf8a1f7b3847351b31e462142",
-   "source_id": "32c553b6-46b8-4fa5-b109-143cdf008fde"
+   "sha256": "fe76ec589be9537f5ae32919d5970ebf80b61f353ee80fb393fc5f402f51affd",
+   "source_id": "a09ce589-ee59-4881-9a8a-35fe641dab9e"
   },
   "mslearn_security_network_wfp_api_part4.md": {
    "added_at": "2026-12-01T23:47:28Z",
    "rel": "wfp_api/mslearn_security_network_wfp_api_part4.md",
-   "sha256": "c4163f35544fc414e354f340495dfaa28b6f357189b24615a1d774fc05ca0e00",
-   "source_id": "0ce58522-0945-4973-9e8b-992cbe75920a"
+   "sha256": "bf822f31157bd0fd15012f144d12c332f40eaf6fc06dc76adcc9c622217c0cf6",
+   "source_id": "e5674e36-5465-427d-a5a9-b2d0d54ab8b7"
   },
   "mslearn_security_network_wfp_part1.md": {
    "added_at": "2026-12-01T23:47:38Z",
    "rel": "wfp/mslearn_security_network_wfp_part1.md",
-   "sha256": "dca6a902b6351f9e405fb39bdfefc3d43b7a1ca9e6c167191722015c3d8f80a1",
-   "source_id": "f073a64b-c11a-4f83-a992-f514a7c26281"
+   "sha256": "7032587423ae5cfdb271a366447f5b45ee9e1a034b0d06952b357b067a85bd03",
+   "source_id": "fd6079cd-d7ac-44b9-a0df-38b4729b400a"
   },
   "mslearn_security_network_wfp_part2.md": {
    "added_at": "2026-12-01T23:47:52Z",
    "rel": "wfp/mslearn_security_network_wfp_part2.md",
-   "sha256": "a184cdf64119d211dd17f3f7f31b03ce1c72c1bff7cc4a328504a9ce4975e11d",
-   "source_id": "6e70c982-585b-42eb-8bfb-2660e451ee68"
+   "sha256": "9e5a15e99880a8f0f461387524c935c5b5b5f3510236fbf33fdebe4e4239e675",
+   "source_id": "1ba340af-5242-438a-86dc-b88635ff3cae"
   },
   "mslearn_security_network_wfp_part3.md": {
    "added_at": "2026-12-01T23:48:11Z",
    "rel": "wfp/mslearn_security_network_wfp_part3.md",
-   "sha256": "27724c92cd0a70a6fda57e53f0a880645a9842332f21737fd072a4b3e3cc316e",
-   "source_id": "080c0d63-82b6-447a-9cbd-3c10ffeb5652"
+   "sha256": "f2efaae1376efca6b596d309d6a35387c49862b7b47f202a9cedb1664f1bdc40",
+   "source_id": "b5cb6068-e9f0-4401-859f-88c2742fe621"
   },
   "mslearn_security_network_wfp_part4.md": {
    "added_at": "2026-12-01T23:48:25Z",
    "rel": "wfp/mslearn_security_network_wfp_part4.md",
-   "sha256": "117dd3a08ab588d469ec89925fa6c7337df90539632ade5fce878f828692de6c",
-   "source_id": "211cc95c-6232-438e-8d31-7e6ea33dede9"
+   "sha256": "44b2402413afdfcf3a31d529b845a364813548ca105c8902d936984b32776ea3",
+   "source_id": "bce1daf8-daca-4559-8271-ab3e6082f104"
   },
   "mslearn_security_network_wfp_part5.md": {
    "added_at": "2026-12-01T23:48:34Z",
    "rel": "wfp/mslearn_security_network_wfp_part5.md",
-   "sha256": "8f81a49476e4c85e501dbcc0d411920b68ec26e0b0ac35b8b93874bc6c10131a",
-   "source_id": "9ec03c2d-af21-4db0-bf2b-545af7fe9f22"
+   "sha256": "91a8cf5278d8aa24ea5a9f6be413f37fdbb2262e114c48fdd75786b8af2aa84c",
+   "source_id": "ed100390-5816-47bd-b33e-3a53fdddbe49"
   },
   "mslearn_security_network_windows_firewall_part1.md": {
    "added_at": "2026-12-01T23:48:41Z",
    "rel": "windows_firewall/mslearn_security_network_windows_firewall_part1.md",
-   "sha256": "3a421a53c9ad0e838bce0c188ce3dfb92f457988c9bdc2e5359d049067908895",
-   "source_id": "1cabc58a-0696-4c0e-866a-337946b18e75"
+   "sha256": "22e50135a09696f8f67b5faf7fe8069d617013fb63ea948c41221852bc918e6c",
+   "source_id": "247e1fc7-224d-4881-bcd1-79d79282bbd8"
   },
   "mslearn_security_network_ws_ad_ts_part1.md": {
    "added_at": "2026-12-01T23:48:55Z",
    "rel": "ws_ad_ts/mslearn_security_network_ws_ad_ts_part1.md",
-   "sha256": "3cce437e30d682d1f1267ce32a1b9dfc0056a54707e6e16b56ddcec4064ba747",
-   "source_id": "bb641c00-94dc-47b1-ac07-39898b354257"
+   "sha256": "91ce864819d03f534a8c767e23875c1f2eb46eb1aa4fc0b243825037aa0959c6",
+   "source_id": "be3c8969-1ace-4656-87e1-6656a6d9330d"
   },
   "mslearn_security_network_ws_ad_ts_part2.md": {
    "added_at": "2026-12-01T23:49:10Z",
    "rel": "ws_ad_ts/mslearn_security_network_ws_ad_ts_part2.md",
-   "sha256": "b0e4952d787165c9104e6ab579ca062171d9873e3a57f5e59559b241a3a96dc4",
-   "source_id": "6835efc2-4f27-4977-8787-bf035064490c"
+   "sha256": "779248f9db8217b52a77a9ea17225888c2e79f201997c2ae288aa1b9c0cd50e3",
+   "source_id": "c8360435-ccca-42a3-ab60-f359e51f3fc6"
   },
   "mslearn_security_network_ws_ad_ts_part3.md": {
    "added_at": "2026-12-01T23:49:24Z",
    "rel": "ws_ad_ts/mslearn_security_network_ws_ad_ts_part3.md",
-   "sha256": "cd635558bd550129ba5d06d4cb25c22eab7fee3d0d2e340af105b66015a6fde3",
-   "source_id": "814ab22c-5271-4cc4-8c36-176348e7f933"
+   "sha256": "de262935c3f7b401cc4737906bddb14681891efc4f0b6d93b50400dac1cf9f13",
+   "source_id": "4a78a499-1d4b-4e2c-ba81-02c59457e904"
   },
   "mslearn_security_network_ws_ad_ts_part4.md": {
    "added_at": "2026-12-01T23:49:31Z",
    "rel": "ws_ad_ts/mslearn_security_network_ws_ad_ts_part4.md",
-   "sha256": "edd93b4d21eed77c7d08444c1e40c546f952c86ae6dfd3aa0667e5b2bee10b8e",
-   "source_id": "5204a2b4-bf26-4e34-bf8e-8197b3a22998"
+   "sha256": "5cf3691b07f2a7990242243655597da23f839ef991f15a39778d41e9e4ab7fc9",
+   "source_id": "7c996a4a-f01f-4f95-bb5f-fa7010918d15"
   },
   "mslearn_security_network_ws_networking_ts_part1.md": {
    "added_at": "2026-12-01T23:50:00Z",
    "rel": "ws_networking_ts/mslearn_security_network_ws_networking_ts_part1.md",
-   "sha256": "504a80a0ddc3c7ab9b8ef094351d46e6e1da581ad6861eb36b52c1eee2031d28",
-   "source_id": "1f7ba1aa-b075-4e33-b810-1acf908093a4"
+   "sha256": "9c42f4e07f47da5f783304d6bd62bbaf39632a377a7ec87b44f628e300991c7b",
+   "source_id": "166bb981-ba9b-451d-b2da-b55a53ac82d0"
   },
   "mslearn_security_network_ws_networking_ts_part2.md": {
    "added_at": "2026-12-01T23:50:21Z",
    "rel": "ws_networking_ts/mslearn_security_network_ws_networking_ts_part2.md",
-   "sha256": "8cce93ea7b8d3dfeb2139875c0101fac262db460849795035d23e901244972da",
-   "source_id": "274cd472-b09f-48db-a069-7ffdb92fc0a9"
+   "sha256": "622582ea696d453c61872a06e3c0ecfb7e996701e55fd93f11aa9923e9d7beed",
+   "source_id": "68a24cd1-2c6e-4051-9396-1e9a76b0451c"
   },
   "mslearn_security_network_ws_networking_ts_part3.md": {
    "added_at": "2026-12-01T23:50:31Z",
    "rel": "ws_networking_ts/mslearn_security_network_ws_networking_ts_part3.md",
-   "sha256": "7eb0e4a73bdd0cc2a1414ba228c7fb77ab13a0760de4708a4f088a1eda0b1759",
-   "source_id": "92c675b1-45fd-49cb-8cf9-a8b8130925f3"
+   "sha256": "a39af4036f0f0aa736048d07933c726291769a565a4fb70e77340311adf4bf0a",
+   "source_id": "4514e6c0-eaac-4582-8a91-d6aa4db564e6"
   }
  },
- "synced_at": "2026-12-01T23:50:31Z"
+ "synced_at": "2027-01-01T14:14:51Z"
 }
