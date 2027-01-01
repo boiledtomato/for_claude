@@ -7,603 +7,519 @@
   "mslearn_entra_applications_part1.md": {
    "added_at": "2026-10-07T00:53:33Z",
    "rel": "applications/mslearn_entra_applications_part1.md",
-   "sha256": "49d12638189d9074a0912148673da1597dcd2acfb56c51c6f8896b07e3c4ac0a",
-   "source_id": "a3dd7bcc-897e-4788-9fdf-83d7076ac630"
+   "sha256": "4499335690bec54d562d04b4c8af0816658289e23fb102ab2bc4704efab5beba",
+   "source_id": "decceea9-befa-4c9e-b7ac-4fa2ef456f39"
   },
   "mslearn_entra_applications_part2.md": {
    "added_at": "2026-10-07T00:53:58Z",
    "rel": "applications/mslearn_entra_applications_part2.md",
-   "sha256": "0ad661670eb464895c69f4908c05c4d33fb027150ceb57d3713483236a92ce77",
-   "source_id": "61bc40c4-bbd0-4296-be87-eb4b7827b659"
+   "sha256": "cb17e39a8b67eee3a8a4e1c06e05c7027fcc0ca4a1ce76c0f9dead11b30d0852",
+   "source_id": "4da0a530-eb2f-41bd-ab81-dc0afeebfa0e"
   },
   "mslearn_entra_applications_part3.md": {
    "added_at": "2026-10-07T00:54:23Z",
    "rel": "applications/mslearn_entra_applications_part3.md",
-   "sha256": "256944bb0a74b78a51b883446263c5068460babba6154000862749a1fd5209a9",
-   "source_id": "7c616e74-fc68-4ba1-b96e-b35b83ccd8e3"
+   "sha256": "16dd3f98de61025c809468af0893bcfa728423fa69f17d66ba9c258787cda352",
+   "source_id": "5e53b5d6-9f4f-424c-b807-11d1daf5d604"
   },
   "mslearn_entra_applications_part4.md": {
    "added_at": "2026-10-07T00:54:49Z",
    "rel": "applications/mslearn_entra_applications_part4.md",
-   "sha256": "33e8ec8840a2b3f98be14fa8ff87e48a02ef3851515f68c136d0ac441e2c760d",
-   "source_id": "9c722913-f3ef-42da-ae4b-621f4eda3a04"
+   "sha256": "7c4454fe714a82979d985f3454fdf80e43af3f9553297dcd8b3195662b48344f",
+   "source_id": "703e4713-bfd0-4452-b64c-c4951327bfbb"
   },
   "mslearn_entra_applications_part5.md": {
    "added_at": "2026-10-07T00:55:14Z",
    "rel": "applications/mslearn_entra_applications_part5.md",
-   "sha256": "8d5c2d40d3a05c95acb7d43f021771d91dfdd62ab46e12b3fd9e1f023277433c",
-   "source_id": "b4cbbe68-fd7c-4b63-8c48-33da1158ef6b"
+   "sha256": "ce34798411208194d0a24ac4aa308e6e06cdb2e77db25ab1521e9175d3cc253d",
+   "source_id": "d5a7a23c-0648-49ae-981f-04605e3370d0"
   },
   "mslearn_entra_applications_part6.md": {
    "added_at": "2026-10-07T00:55:26Z",
    "rel": "applications/mslearn_entra_applications_part6.md",
-   "sha256": "ef37ffe33b001715064de5627f1bce4f703175d96fa897602cbb6474457227c1",
-   "source_id": "ae306d39-3357-4f42-865f-6c34dfd23cb7"
+   "sha256": "ab74421f2c7a747eca64dcc2b1ad7b4e9cd08e188fb289ede78fefd9e6e77933",
+   "source_id": "31abdf60-5fd0-4581-905b-d3a4c645bf29"
   },
   "mslearn_entra_authentication_part1.md": {
    "added_at": "2026-10-07T00:55:51Z",
    "rel": "authentication/mslearn_entra_authentication_part1.md",
-   "sha256": "97a69b716b60f895da225506066c1c730e1edd1f407e5a69fd72f669b295ffb1",
-   "source_id": "9daa2567-aef6-41e2-8fa4-286feaf8ffe3"
+   "sha256": "38ca94ecb70c552bf2738050781af4034a32461f23e2b2cdeaa453753a3e7cdc",
+   "source_id": "c024b6da-f9eb-4b88-8d60-dcd779b26786"
   },
   "mslearn_entra_authentication_part2.md": {
    "added_at": "2026-10-07T00:56:17Z",
    "rel": "authentication/mslearn_entra_authentication_part2.md",
-   "sha256": "c7cc2a0f13edec1aa03d2a9026636f87596c60e3397fd871136d2704aa85ead7",
-   "source_id": "bccc0588-b94b-446f-8d22-ba39cec5ffb5"
+   "sha256": "0e88fb9f54dd29a0a18c0c54222c99525aa26d9a4202d6d06bf59d883f1a2989",
+   "source_id": "c21cd5cc-7bf5-4a18-a225-c1cdc131fa1f"
   },
   "mslearn_entra_authentication_part3.md": {
    "added_at": "2026-10-07T00:56:43Z",
    "rel": "authentication/mslearn_entra_authentication_part3.md",
-   "sha256": "f42fc0a12b795f4741a5fc599ed1be0bd53b4e02c20c3caffa3a0bad3942af15",
-   "source_id": "db9f1127-0be6-4028-815d-d0560f526a14"
+   "sha256": "73a8b674b2a7a177fd97ff7e45edc530323be870b7721d97eb8987ed936415ef",
+   "source_id": "de426f25-1d40-4ecd-b5a7-e9ea93af3585"
   },
   "mslearn_entra_authentication_part4.md": {
    "added_at": "2026-12-01T23:10:12Z",
    "rel": "authentication/mslearn_entra_authentication_part4.md",
-   "sha256": "b4d38969f98ef41ecc01adc61c318893bd26aa2011583547f2ffbdd057a5ce38",
-   "source_id": "0f60affa-2099-44de-8f1f-7fb3136d6c69"
+   "sha256": "3a2a9f1ad7b5c6cb319cf2117640e9d9312e05e427bf4e459d0cf73d874015dc",
+   "source_id": "f25bd942-5232-466b-9b6c-08906327b8a0"
   },
   "mslearn_entra_conditional_access_part1.md": {
    "added_at": "2026-10-07T00:57:09Z",
    "rel": "conditional_access/mslearn_entra_conditional_access_part1.md",
-   "sha256": "4b65567c25ce5082d8f44c04861ac529f9534098aa3a120196aebc66bc19dfeb",
-   "source_id": "66ba23da-2fd8-49e7-a0a4-b42c38d04458"
+   "sha256": "0062168147125ba3a0bece0b3aa7dc08648dcfa9761bd370bdc5e600d91d5af0",
+   "source_id": "dc71c989-95a1-46d5-a7c4-5e4187ff5298"
   },
   "mslearn_entra_conditional_access_part2.md": {
    "added_at": "2026-10-07T00:57:12Z",
    "rel": "conditional_access/mslearn_entra_conditional_access_part2.md",
-   "sha256": "e7f838785a65387aafed7c13b2e1b4c274d2d4a0eafd18ec70606f99c0c354b2",
-   "source_id": "c545bbdf-b9fe-4100-b712-5505702f26d2"
+   "sha256": "49094f490e4cc068d32dae9d6f3b6718756d7ef80a8054ba6eded03eb7e766f1",
+   "source_id": "7917344b-f7b6-4230-972f-f9f2121f6c13"
   },
   "mslearn_entra_developer_part1.md": {
    "added_at": "2026-10-07T00:57:48Z",
    "rel": "developer/mslearn_entra_developer_part1.md",
-   "sha256": "7c63813be1b3242b120eeb2ae02ccb325eeb519ecea2c46c6a9913215c8b52d1",
-   "source_id": "5fa0c849-789c-4bb7-8809-0bab5d5d09d1"
+   "sha256": "2030ab51c443241168439e96f10c509e938748048425ec71d4647e4dafb63b74",
+   "source_id": "63e53882-13bf-49e3-b6e7-8a77c28aba39"
   },
   "mslearn_entra_developer_part10.md": {
    "added_at": "2026-10-07T00:58:06Z",
    "rel": "developer/mslearn_entra_developer_part10.md",
-   "sha256": "d03330e460814f2a485d1a8efd7c9bd9a64c56e0a771a6006021521fac51514a",
-   "source_id": "f8478144-9eca-4c3b-942c-51ebf30f85ae"
-  },
-  "mslearn_entra_developer_part11.md": {
-   "added_at": "2026-10-07T00:58:24Z",
-   "rel": "developer/mslearn_entra_developer_part11.md",
-   "sha256": "0cc0bf97128a11da962f4a187b33f0b294039ea7bdae68ef3f12c50f951ec561",
-   "source_id": "df1c1b05-acef-4675-9aa9-187d83584a8b"
+   "sha256": "f88184fa700364cb02fc3f474e62c1f8d51e35f240777eb63b16b42ea374980f",
+   "source_id": "2450b6e5-4390-49df-a7a5-65aa8ee1a188"
   },
   "mslearn_entra_developer_part12.md": {
    "added_at": "2026-10-07T00:58:42Z",
    "rel": "developer/mslearn_entra_developer_part12.md",
-   "sha256": "95728569511de522bba469d2dae65720b40888673c9f2ba821234d2129c0f455",
-   "source_id": "708aca7f-6e4f-4c32-8976-1b16609bf054"
+   "sha256": "e60117c5f039e5147315a4d11234f4fb9b4dac4de84c02021aa63c75a1b2b581",
+   "source_id": "498a0ae2-9f9e-40fd-b618-9405a8db5832"
   },
   "mslearn_entra_developer_part13.md": {
    "added_at": "2026-10-07T00:59:00Z",
    "rel": "developer/mslearn_entra_developer_part13.md",
-   "sha256": "263b90c4e8de0b7078596112a64dbda4df26cc95540618c519a342e6c214086e",
-   "source_id": "231499be-e5bc-4bc9-a660-071e7f8d90dd"
-  },
-  "mslearn_entra_developer_part14.md": {
-   "added_at": "2026-12-01T23:12:03Z",
-   "rel": "developer/mslearn_entra_developer_part14.md",
-   "sha256": "774d1219845d92d4f0fdaa6e54ee3b069e58be3ef671ee0dd9fe9266c7d24259",
-   "source_id": "173b3f53-e6fa-411a-b133-4acabca7dc9d"
-  },
-  "mslearn_entra_developer_part15.md": {
-   "added_at": "2026-12-01T23:12:15Z",
-   "rel": "developer/mslearn_entra_developer_part15.md",
-   "sha256": "d5ce3195f7f26f3b9a28dcafa66a5c89d968373710fdb5172139ed9ce20b8fe4",
-   "source_id": "fcae3c1b-6a73-4018-8d55-e7a426bb79f1"
-  },
-  "mslearn_entra_developer_part16.md": {
-   "added_at": "2026-12-01T23:12:27Z",
-   "rel": "developer/mslearn_entra_developer_part16.md",
-   "sha256": "de85900e8883285974ff9f916a4e925f0a05fcf2bac0b880d51463f35790d7ff",
-   "source_id": "86927fdd-f1cf-4520-8f44-51658887078d"
-  },
-  "mslearn_entra_developer_part17.md": {
-   "added_at": "2026-12-01T23:12:42Z",
-   "rel": "developer/mslearn_entra_developer_part17.md",
-   "sha256": "64eb76da179dc25b293ee17ff1e45ffd48e446c56ba499f6bc00eded2c613a5b",
-   "source_id": "c26b33d3-e752-483e-9c30-d42fc803a7e0"
-  },
-  "mslearn_entra_developer_part18.md": {
-   "added_at": "2026-12-01T23:13:05Z",
-   "rel": "developer/mslearn_entra_developer_part18.md",
-   "sha256": "0c090fcc3170746b496add5f37eee1089c5907e0ef88ce2b7d23466d92d0d99b",
-   "source_id": "9b16960d-40a9-457d-9b57-a2750d58a1f2"
-  },
-  "mslearn_entra_developer_part19.md": {
-   "added_at": "2026-12-01T23:13:21Z",
-   "rel": "developer/mslearn_entra_developer_part19.md",
-   "sha256": "5733eed1de1a8572df52131827274c506dc45c7776b906d77ff9a49b8ebcf4bc",
-   "source_id": "d3d46960-89b3-430d-9fa7-2a39d96639b4"
+   "sha256": "400081cf28f6749072d957d46e47e1363e0d7b90f894ef8a055697c1e49db592",
+   "source_id": "b9994d14-249c-4b4a-9c75-5ac3bb477a8a"
   },
   "mslearn_entra_developer_part2.md": {
    "added_at": "2026-10-07T00:59:19Z",
    "rel": "developer/mslearn_entra_developer_part2.md",
-   "sha256": "a83761259425c15c6aa3650173d12c6e9eb7d0727e326460cdd10a2551e69052",
-   "source_id": "10e624b5-dc46-4748-9611-26627640ea9f"
-  },
-  "mslearn_entra_developer_part20.md": {
-   "added_at": "2026-12-01T23:14:01Z",
-   "rel": "developer/mslearn_entra_developer_part20.md",
-   "sha256": "0c820eab4c0620624e2303a7072d8fc1601f11bc12831c6b9eea38367cfa719d",
-   "source_id": "93187e68-b859-4e14-8bf3-f9e28ab7fcf0"
-  },
-  "mslearn_entra_developer_part21.md": {
-   "added_at": "2026-12-01T23:14:13Z",
-   "rel": "developer/mslearn_entra_developer_part21.md",
-   "sha256": "ccfed70bc129d919e2f3066e411cf27fb578711c61bd9df6930277c35ca84be3",
-   "source_id": "8ba8d228-c6d1-4eb9-bd59-82e9f9c45c0a"
-  },
-  "mslearn_entra_developer_part22.md": {
-   "added_at": "2026-12-01T23:14:24Z",
-   "rel": "developer/mslearn_entra_developer_part22.md",
-   "sha256": "d420f368a6058b77b483b1d32bae61a51f288add571c9d08e34141b5691fa07b",
-   "source_id": "29c2ba64-cc40-4997-80a4-9d5ee52141f6"
-  },
-  "mslearn_entra_developer_part23.md": {
-   "added_at": "2026-12-01T23:14:40Z",
-   "rel": "developer/mslearn_entra_developer_part23.md",
-   "sha256": "6405ba34ffdcb8077506d183bc89d3b1e2783b19b192a81c9132eef665fb8fb2",
-   "source_id": "32ebe2e6-f4d1-4a34-bae9-56338501f335"
-  },
-  "mslearn_entra_developer_part24.md": {
-   "added_at": "2026-12-01T23:15:02Z",
-   "rel": "developer/mslearn_entra_developer_part24.md",
-   "sha256": "8b534fe4d4535877fbe5205fd74a97f5045544c1a1ba19f1f6bd55f5ea625729",
-   "source_id": "7ad3dda0-0b16-4279-a15e-c5702ec448e8"
-  },
-  "mslearn_entra_developer_part25.md": {
-   "added_at": "2026-12-01T23:15:18Z",
-   "rel": "developer/mslearn_entra_developer_part25.md",
-   "sha256": "27ec7ea807462423e59b69a00b7ff74721d08fb2858988aa0494aca5e55ae4ec",
-   "source_id": "e4eb4209-2319-4479-a0c7-d5522c615751"
+   "sha256": "630dc119e474c32fcc1ba954d5786c564514cc49075cbcd3709f40779d977729",
+   "source_id": "7bc53213-08eb-42c8-a2fb-985e25fc97b5"
   },
   "mslearn_entra_developer_part3.md": {
    "added_at": "2026-10-07T00:59:45Z",
    "rel": "developer/mslearn_entra_developer_part3.md",
-   "sha256": "4732f6876dc17d72760f634bc5557cd6ada6e05f6fc24340f4b695116ae5cd19",
-   "source_id": "bc523da9-286e-4fcd-874c-b8153278a6a8"
+   "sha256": "10bc8c08ae053d6224484569651210232e6ab457f64c2011da58c82f2443c956",
+   "source_id": "83e1edf1-e577-4942-a7dc-024eed241ee6"
   },
   "mslearn_entra_developer_part4.md": {
    "added_at": "2026-10-07T01:00:04Z",
    "rel": "developer/mslearn_entra_developer_part4.md",
-   "sha256": "d74427fd23f1d83c610695752e02f94297cf24068cd0339555d7eca150951694",
-   "source_id": "de6d888a-212f-417e-a25a-4ed920fa4a9f"
+   "sha256": "c99c385b53cf0f3c97b9d807260120961d3380bda92796bd1e3b418fb23253bd",
+   "source_id": "cd506909-f455-4a50-86ed-7357159f1203"
   },
   "mslearn_entra_developer_part5.md": {
    "added_at": "2026-10-07T01:00:22Z",
    "rel": "developer/mslearn_entra_developer_part5.md",
-   "sha256": "43d40d3bb9347784d2bd12be20e105fceb83d380922af4104d025f46bb108e3a",
-   "source_id": "6d34da7a-c784-41d4-9c03-184c35f2cced"
+   "sha256": "04068c21f3924d5db7dc83e135e278d2aced63a391a5f1b77f9ad36fcf55889b",
+   "source_id": "5d33d273-25ae-4c49-92fa-475344a087e6"
   },
   "mslearn_entra_developer_part6.md": {
    "added_at": "2026-10-07T01:00:49Z",
    "rel": "developer/mslearn_entra_developer_part6.md",
-   "sha256": "e07a8232b66c3c4c11eb215da4d227c08c198597027e4ccef10ef7d3d7a3e7df",
-   "source_id": "8bf1bba6-de60-413d-9b89-9dd437c4f982"
+   "sha256": "986010538a49b349305fddb29657fac44089b52a5fc0e902ca112d987c03928a",
+   "source_id": "d9f1f35c-3cb0-4fd1-8d4e-baaf29ea28f7"
   },
   "mslearn_entra_developer_part7.md": {
    "added_at": "2026-10-07T01:01:07Z",
    "rel": "developer/mslearn_entra_developer_part7.md",
-   "sha256": "e1c866945ed755831dffa224f0c3efc91dc468def5df64e7885ca3f4434d8a8f",
-   "source_id": "120b3b8c-b456-482a-9599-6e0306dce89d"
+   "sha256": "06cd2a352671e07764d07cf59a35092eb8c5dee557ff9a1d08f823d901235668",
+   "source_id": "361d038c-42e5-4d88-8cf9-a23b345e8f88"
   },
   "mslearn_entra_developer_part8.md": {
    "added_at": "2026-10-07T01:01:35Z",
    "rel": "developer/mslearn_entra_developer_part8.md",
-   "sha256": "bdb88b4c38523fa6c8c93d50478fd034cb502c44d6fa34e0773dcec6059b2cf5",
-   "source_id": "d27b5f7e-bb84-4303-b7ba-bfa532ecf745"
+   "sha256": "7ae53ce29f5abcb72bda093728583007eef653f174080f590b5c753220c30f14",
+   "source_id": "858bf34d-2f11-43f5-8875-b84139986bbe"
   },
   "mslearn_entra_developer_part9.md": {
    "added_at": "2026-10-07T01:02:02Z",
    "rel": "developer/mslearn_entra_developer_part9.md",
-   "sha256": "deb541ff65c6950d263da29b64def53105644ed65140a95172a771119e4ed97e",
-   "source_id": "e23c2d6b-9a6c-444c-8f1e-e90d7aa3ac9a"
+   "sha256": "c896a152b1b6c21b230fb125306f1a52558f590f4e91f62e7b11b06983dce082",
+   "source_id": "641f2b1b-aacb-422a-9149-f358a946e5b0"
   },
   "mslearn_entra_domain_services_part1.md": {
    "added_at": "2026-10-07T01:02:29Z",
    "rel": "domain_services/mslearn_entra_domain_services_part1.md",
-   "sha256": "dcafd508cf90833ba339696b601dc6129e00bb3255a7a454291d128382498c26",
-   "source_id": "4ee065fd-1ef5-4c95-9d84-fe81c8dd0061"
+   "sha256": "1ba5e6f0ba3563f2755000249fc803ce0c5aa5beafea5d7cd9c08f31948b44e8",
+   "source_id": "fbbfa333-9178-4c1f-a43d-d4cadc70141e"
   },
   "mslearn_entra_domain_services_part2.md": {
    "added_at": "2026-10-07T01:02:39Z",
    "rel": "domain_services/mslearn_entra_domain_services_part2.md",
-   "sha256": "62b2b4f3498ea9866d11d369f047cbb5b2e54696426259c385c802e0b95c5bfd",
-   "source_id": "3062cc09-bbdb-4d03-ad45-387675a86cee"
+   "sha256": "ce552bf6dcfbb9c389ded9e90b2039c7d6745b66f581cd0221c3e37bf6f55c49",
+   "source_id": "d3362eff-3820-48c2-8742-8af1472775b2"
   },
   "mslearn_entra_external_id_part1.md": {
    "added_at": "2026-10-07T01:02:58Z",
    "rel": "external_id/mslearn_entra_external_id_part1.md",
-   "sha256": "7180c8d2131c03d1a6f72e33c93ce39cbeea9c8ff412375b7f9298ab579c3562",
-   "source_id": "6c401a05-84d1-4e72-b86c-053ab16b1643"
+   "sha256": "33a565f94c02e9c6aac388b1445de297c6e69e4b83b2fe99b17f79107b003c19",
+   "source_id": "6878bf6f-7d8d-4dd5-bd03-35ba86e034ee"
   },
   "mslearn_entra_external_id_part2.md": {
    "added_at": "2026-10-07T01:03:26Z",
    "rel": "external_id/mslearn_entra_external_id_part2.md",
-   "sha256": "e111166337223ecb1cd1488206941ff84abd2fff80b023394b21ac91298a9654",
-   "source_id": "cbe05b7a-95a6-48e8-9389-de30a906b5bb"
+   "sha256": "4cfb19cf5577c82491e7e3521ec8ed65528bd32f7edffd21f6c4b169da585342",
+   "source_id": "68302aa8-a20c-42a6-9135-d85572e4a695"
   },
   "mslearn_entra_external_id_part3.md": {
    "added_at": "2026-10-07T01:03:45Z",
    "rel": "external_id/mslearn_entra_external_id_part3.md",
-   "sha256": "12e04b163e9876669fccd97caa89f83bdd554974bbf09b22e55cf9e0722a1471",
-   "source_id": "aa0c658e-4b3d-4894-b837-416a2886308b"
+   "sha256": "cf4d3b55e7ffb1375dc7cb38f33427ce3e0d910a7b5e984db3f441baccd4b091",
+   "source_id": "9a560d04-a176-40b0-8fca-77bcad094c84"
   },
   "mslearn_entra_fundamentals_part1.md": {
    "added_at": "2026-10-07T01:04:04Z",
    "rel": "fundamentals/mslearn_entra_fundamentals_part1.md",
-   "sha256": "f277fefd5c2a94908f8d47466ae58821f01ac1a35acc2a1798981ab915b776b7",
-   "source_id": "69964384-6dac-4557-b91c-a1639705dea6"
+   "sha256": "4df14c29756718a8a35f7f99dacb363b33851896db63d44b61ed991ab40b883a",
+   "source_id": "3ed5c673-201c-4209-b4dc-45b82fdd3240"
   },
   "mslearn_entra_fundamentals_part2.md": {
    "added_at": "2026-10-07T01:04:32Z",
    "rel": "fundamentals/mslearn_entra_fundamentals_part2.md",
-   "sha256": "32b0dda0c7cf2fff78af6695c8dc8bcc7cad06f1dc0c7977e2a3a8982f283ee0",
-   "source_id": "3ae1569e-5f09-4ec1-a8fb-5bea10c10725"
+   "sha256": "adc75e0249d15f936706aa4848d0e47762d916bcc1975001e717c78932b16421",
+   "source_id": "e8814bb7-b1eb-41ce-aa9c-09288f892734"
   },
   "mslearn_entra_fundamentals_part3.md": {
    "added_at": "2026-10-07T01:05:10Z",
    "rel": "fundamentals/mslearn_entra_fundamentals_part3.md",
-   "sha256": "7d3e7f8671ef5620200fd997fb8fdf466d20a4fb477af450b6130a4dbe2662ae",
-   "source_id": "8037962b-36a0-4a88-8363-3c409db44765"
+   "sha256": "1df12b7c7722c2fe02fc0b030e36da00842526749e262d754826fde702580f70",
+   "source_id": "7288553c-4507-44ac-88e1-77db0bb70c9c"
   },
   "mslearn_entra_fundamentals_part4.md": {
    "added_at": "2026-10-07T01:05:29Z",
    "rel": "fundamentals/mslearn_entra_fundamentals_part4.md",
-   "sha256": "1022644ea89d125009ed35110546421be93fba604173892506d178ba54a97cc2",
-   "source_id": "6b8a5c92-15c0-4f5d-b375-e470565d02b0"
+   "sha256": "cb8015fa26985a57ec55976e82d4538c6fc152c6550cf21abc84c11feadbe823",
+   "source_id": "50b1fada-bbba-41e7-b98f-1eee56018053"
   },
   "mslearn_entra_fundamentals_part5.md": {
    "added_at": "2026-10-07T01:05:49Z",
    "rel": "fundamentals/mslearn_entra_fundamentals_part5.md",
-   "sha256": "50572da7f6c37ff5492e337da5d7a2d05f765bd8595cc7a3c9b5fa2e0e3b8def",
-   "source_id": "9b5132c4-610c-4c3e-ad1c-bc06cd50d92e"
+   "sha256": "116d41547822d7824e211fd0c51b7b850b082827abcd74107d14c07adfdc7bf9",
+   "source_id": "a15358bd-8cf2-4ff7-9399-c6b87f05f358"
   },
   "mslearn_entra_fundamentals_part6.md": {
    "added_at": "2026-10-07T01:06:03Z",
    "rel": "fundamentals/mslearn_entra_fundamentals_part6.md",
-   "sha256": "1620eaa4822c8a791301c383786faa0646e7f7a9cc41ead55f03ee525003a6a3",
-   "source_id": "c14916c5-b789-4d2a-92f7-aea2175ae28b"
+   "sha256": "3e56caabdb19d8f2cfbcf537614fc728e178e912adfdf27d2de2f1f7003616f8",
+   "source_id": "1cbfcb0c-8d5d-4c22-b23e-41ed7c02dadf"
   },
   "mslearn_entra_global_secure_access_part1.md": {
    "added_at": "2026-10-07T01:06:30Z",
    "rel": "global_secure_access/mslearn_entra_global_secure_access_part1.md",
-   "sha256": "e0150f5a70958d8160243cf5219887edb134496598cac692a870dd20d21f0098",
-   "source_id": "0d4e0fa4-8de3-4516-ab68-5837fecf7d95"
+   "sha256": "7591bb3913e3fffea1f0dbb468f8f830cd67fdf92eaaae6ffe732ad05b1394a7",
+   "source_id": "9b00cdb9-b203-4ea6-b496-fcb5f98c5925"
   },
   "mslearn_entra_global_secure_access_part2.md": {
    "added_at": "2026-10-07T01:06:58Z",
    "rel": "global_secure_access/mslearn_entra_global_secure_access_part2.md",
-   "sha256": "e4eac25b84b1f2bb7c74f0850a01f7713297ecf7f7feedc318ac3b1e4f770a9c",
-   "source_id": "858ed288-fca7-4f36-8a79-6e7bbde48236"
+   "sha256": "93552713ca9d258cbb409dd244f11cc40321dad9ed19116ab8a5fb8c3584d5c4",
+   "source_id": "7af9c063-1166-4831-bf08-5428555350c4"
   },
   "mslearn_entra_global_secure_access_part3.md": {
    "added_at": "2026-10-07T01:07:26Z",
    "rel": "global_secure_access/mslearn_entra_global_secure_access_part3.md",
-   "sha256": "b88be4080e8a0806b1ad54e8c6d82a4d565bd16d1c6232cb68dca5e0c55f977a",
-   "source_id": "bed5d6e7-d625-45c1-b89f-a542b2b1d3ff"
+   "sha256": "5b67898322dbccd9e6d0905967adf30e5dcd96acc4c83f63558950a6d42d219f",
+   "source_id": "f78cb9fe-d500-4d07-8d88-0237676c4cf4"
   },
   "mslearn_entra_global_secure_access_part4.md": {
    "added_at": "2026-12-01T23:21:02Z",
    "rel": "global_secure_access/mslearn_entra_global_secure_access_part4.md",
-   "sha256": "07cdcf79f1b0be1a40b1cb7203adece34dc1498d9f80634a4ddde0339a92613f",
-   "source_id": "912097f2-f0b5-4ac5-9426-0528fa69ffb4"
+   "sha256": "d1737a6483c6d31ed3a89a7da908ca802df3c04771a904ddb60380f9e59487e2",
+   "source_id": "8953b84b-2095-4275-8453-3520a3f7d43d"
   },
   "mslearn_entra_hybrid_part1.md": {
    "added_at": "2026-10-07T01:07:55Z",
    "rel": "hybrid/mslearn_entra_hybrid_part1.md",
-   "sha256": "73ca9e44044086abbbdd2c02e6f15ef3cfe1a26a4930431750e0c74986a8ebae",
-   "source_id": "e48e8a8d-8c98-4cac-a049-39e9f9877812"
+   "sha256": "58adfc202d578592fc16d54b64e0f4bef77b0a55c7a47e15989aad41614e8bf1",
+   "source_id": "7392dd25-133b-4be0-9e11-b5c84d0643f4"
   },
   "mslearn_entra_hybrid_part2.md": {
    "added_at": "2026-10-07T01:08:22Z",
    "rel": "hybrid/mslearn_entra_hybrid_part2.md",
-   "sha256": "290f8fc83340a0f6555dc5441306a97ff310d972cfb4de74322b51735c0b46fa",
-   "source_id": "d1283b50-5ecb-4e43-aecf-239662df7b8a"
+   "sha256": "bed7e713f360973df56c08f9529f8fd9045ace53032df323fd54b10a7da52186",
+   "source_id": "d5a7588b-dc6e-476f-9b8a-41a073428f4c"
   },
   "mslearn_entra_hybrid_part3.md": {
    "added_at": "2026-10-07T01:09:02Z",
    "rel": "hybrid/mslearn_entra_hybrid_part3.md",
-   "sha256": "2742a2a455bc7c44c0507c3006dd4406072f2be0d29e3d37ed50fca9eeab301d",
-   "source_id": "421bafb3-d0e1-4180-96ab-3983b490093a"
+   "sha256": "ca414a9dd0981acfdb85df350d40b9f38a34495547099f013c56937486cc9ad0",
+   "source_id": "7a711914-ef0c-484c-81d9-3823a67758a3"
   },
   "mslearn_entra_hybrid_part4.md": {
    "added_at": "2026-10-07T01:09:41Z",
    "rel": "hybrid/mslearn_entra_hybrid_part4.md",
-   "sha256": "fc36c5ed878c0769ec776146b48240046e114b8b05f764e662ed56995691e5e1",
-   "source_id": "a49209ca-af20-4f48-8980-b2eefb04ed39"
+   "sha256": "f82b349dc887414110175d1e6ed7157d19a0fa7627acc054a3e73f7e36f01c3f",
+   "source_id": "09462910-ae37-43df-93e9-55408c14afae"
   },
   "mslearn_entra_hybrid_part5.md": {
    "added_at": "2026-10-07T01:09:55Z",
    "rel": "hybrid/mslearn_entra_hybrid_part5.md",
-   "sha256": "cd429e6f0ff52edf7d3a7df3833a07582637f01d4a83bb6e0618f3ff179729d6",
-   "source_id": "00f12784-e955-4657-85ed-80c36e41654e"
+   "sha256": "185e8cb423eff8f11bbcdbd2c3c71beae002a20654fb4bf950342335fd8be839",
+   "source_id": "e8fd0415-f7e1-4898-b481-549e63955058"
   },
   "mslearn_entra_id_governance_part1.md": {
    "added_at": "2026-10-07T01:10:15Z",
    "rel": "id_governance/mslearn_entra_id_governance_part1.md",
-   "sha256": "4e35c2dbc6855cc6f51bb86bfa0e6666eeac3750189e28fa4cd31d1864748cf8",
-   "source_id": "f90cea04-efde-4773-a757-503e6e3431e5"
+   "sha256": "4c9669b134aad71ac12d4d4cf9dea2caa57733b6b900ac45e5f5795b3bb6ab58",
+   "source_id": "8951912d-4953-4c42-8de3-7e5bc72b4dcf"
   },
   "mslearn_entra_id_governance_part2.md": {
    "added_at": "2026-10-07T01:10:35Z",
    "rel": "id_governance/mslearn_entra_id_governance_part2.md",
-   "sha256": "f71b033268685fb0d5f3cc48c1b7a82550c05ec0a4fcaab395f0bdc166403f8c",
-   "source_id": "3cf10ca5-8ae8-4ef0-9511-b172b4693727"
+   "sha256": "42c5ab3160fd63ce8248d6cf5ce9d04e70afca1dbeff13c88528f12b5f99f076",
+   "source_id": "5dfd1e7e-8349-4a98-b3be-097a8b42df82"
   },
   "mslearn_entra_id_governance_part3.md": {
    "added_at": "2026-10-07T01:11:03Z",
    "rel": "id_governance/mslearn_entra_id_governance_part3.md",
-   "sha256": "6d344c7165fb40c3223cd8fea5da4515688c93678d0a3f311e74e01f1318409b",
-   "source_id": "4e26fe19-e6d3-4f6e-9730-feb822868afc"
+   "sha256": "6b5d12acaf81744e5ee0fb3ccc4f76d66ba95358aed2d187f26ccfd1b17c7c1b",
+   "source_id": "d2f83458-9b20-420b-838e-d389160033e1"
   },
   "mslearn_entra_id_governance_part4.md": {
    "added_at": "2026-10-07T01:11:24Z",
    "rel": "id_governance/mslearn_entra_id_governance_part4.md",
-   "sha256": "9a1dda80b39f3121a45ebff789d282faef7c0e4de74741702a02fb66c7a2e461",
-   "source_id": "9789da28-0fee-47a3-be15-9eae586dcdba"
+   "sha256": "053590e22f6969c3b512ed678aafcd9c775a57ccd99fa89167ebfe42b7b49ab0",
+   "source_id": "59145488-677f-4474-b9d5-f768f925edd4"
   },
   "mslearn_entra_id_governance_part5.md": {
    "added_at": "2026-12-01T23:23:46Z",
    "rel": "id_governance/mslearn_entra_id_governance_part5.md",
-   "sha256": "0fd2bf5a1655b4be9af455be6e285a22a7d9c66b0a7f6aaca01d13ff3debbbff",
-   "source_id": "7722ee19-7f6a-4330-a080-3adc2b4d2e50"
+   "sha256": "70b1717f11adde6d1a36175497e8e8a62a2c7af9f2e133e7d6a4f01f1e0a8030",
+   "source_id": "9b21e4c5-ff89-4223-a9ac-4536bb3677a4"
   },
   "mslearn_entra_id_protection_part1.md": {
    "added_at": "2026-10-07T01:11:38Z",
    "rel": "id_protection/mslearn_entra_id_protection_part1.md",
-   "sha256": "1288c31734c87ff6a54ece17d98e05da8bf16a76009c21aa0fef6b3a2491939c",
-   "source_id": "648c5fbb-5fce-4c25-b788-b79da64df8a1"
+   "sha256": "26e5ce616a4919ae8a8898a2f427acfaee3e8c8594410f88980475c7b302e36a",
+   "source_id": "5d2ebe21-3e47-4de6-b7c9-f9665861f028"
   },
   "mslearn_entra_identity_core_part1.md": {
    "added_at": "2026-10-07T01:11:59Z",
    "rel": "identity_core/mslearn_entra_identity_core_part1.md",
-   "sha256": "e03546a2fdf5ae1954c641482901eacf669648df841eb4a1406a961d62843306",
-   "source_id": "6d2ba02d-41b6-4c74-88c6-62c01af3823e"
+   "sha256": "f8f766f9d2fadd753acdba242db890cb8ff8e51adb8314a16eca6fa5f449f97f",
+   "source_id": "47447df2-b51e-4393-a8a4-8c322e938be9"
   },
   "mslearn_entra_identity_core_part2.md": {
    "added_at": "2026-10-07T01:12:19Z",
    "rel": "identity_core/mslearn_entra_identity_core_part2.md",
-   "sha256": "b82a86a6264ad3c33ae0735240746367e0d57e2ad28f72887d9f77173b6f8814",
-   "source_id": "78399769-5d72-4888-8036-2fc30d9d22fa"
+   "sha256": "28654cbe12826d0b4c6decda45e6178eb612ca20e1decddf9d16d0109b6e46e9",
+   "source_id": "172c81b5-430b-4268-80b7-fb765b429801"
   },
   "mslearn_entra_identity_core_part3.md": {
    "added_at": "2026-10-07T01:12:48Z",
    "rel": "identity_core/mslearn_entra_identity_core_part3.md",
-   "sha256": "4be9623c19b65c5347d1e1792d4d1a91eb8bddda3b370a1c975e862140fe3ed7",
-   "source_id": "d2e6d621-0acd-441a-afe9-60e345eba558"
+   "sha256": "f87443d5340031eaa869a739e8a8534a31cc0be1c0fabf29cbed1b33c09fc61c",
+   "source_id": "5f5e56f3-63f0-4358-8079-1266a333b8ca"
   },
   "mslearn_entra_identity_core_part4.md": {
    "added_at": "2026-10-07T01:13:09Z",
    "rel": "identity_core/mslearn_entra_identity_core_part4.md",
-   "sha256": "2382be675f9e4fddb7c267725d54e6d4c5c9ca853a23c4e659aee9b52e090fe2",
-   "source_id": "bc9ba1a3-e657-4d14-b189-b832f8d64f62"
+   "sha256": "c2ad55a0dc1a5dab8b5c6fef2eb111f0a320753fca91255d73c901adfe9fbaf0",
+   "source_id": "0fc94edb-772b-4d36-aaed-253a1d7effeb"
   },
   "mslearn_entra_identity_core_part5.md": {
    "added_at": "2026-10-07T01:13:30Z",
    "rel": "identity_core/mslearn_entra_identity_core_part5.md",
-   "sha256": "4dc63328f5becd17a4bf3890dc9b3760425bbcd6cb1e0584f8a6160a428dde33",
-   "source_id": "ca719924-4711-4be3-9d19-ada27a51628a"
+   "sha256": "87c1afc8fa3fbeace224df33074f003cd89980e32fbf46c1c2c990095dec2e19",
+   "source_id": "7974082c-685f-4423-97fd-e6c6571508d9"
   },
   "mslearn_entra_identity_core_part6.md": {
    "added_at": "2026-10-07T01:13:37Z",
    "rel": "identity_core/mslearn_entra_identity_core_part6.md",
-   "sha256": "c0ab66f37e0cfeb14188d40916e4aa3e29653132dc4429d99c0955e68d36c7bc",
-   "source_id": "1b78ac49-15ba-413e-a5f8-1ffb2096c3a1"
+   "sha256": "862150b2fa238ee3cac4c6fcd20e98022b3ef1cb380f712e139e030c01d5e340",
+   "source_id": "e342800f-e23f-4278-ba4d-ab01bd6739c5"
   },
   "mslearn_entra_identity_core_part7.md": {
    "added_at": "2026-10-07T01:13:53Z",
    "rel": "identity_core/mslearn_entra_identity_core_part7.md",
-   "sha256": "34e6fb7fb603aeec5aad66b9e927e2ccd62e61c09cd5736090963e515a60aee0",
-   "source_id": "22b67c76-085d-4cad-926a-7c222cf86175"
+   "sha256": "21a3676d67c6abc7f03757b2e2ced100b4492c0ad0637ce3a79a380b72bba4cb",
+   "source_id": "878fa48c-22ac-4972-aaa8-7f6024c4df44"
   },
   "mslearn_entra_monitoring_part1.md": {
    "added_at": "2026-10-07T01:14:14Z",
    "rel": "monitoring/mslearn_entra_monitoring_part1.md",
-   "sha256": "2d73d55df4de1e4d68faaf8d49657ea6e9a4cfea90e1d40830ca7d63fa2bba3e",
-   "source_id": "caa4d0c2-1cb6-489e-b9c3-46eed33615c1"
+   "sha256": "f6b2beeb4cc0969025e35553812b7a7aa9d768228cc7cb5893696a1dc7622b22",
+   "source_id": "90e0a0b3-6272-43bb-ae30-00cb5aba31f6"
   },
   "mslearn_entra_monitoring_part2.md": {
    "added_at": "2026-11-02T14:04:26Z",
    "rel": "monitoring/mslearn_entra_monitoring_part2.md",
-   "sha256": "09e22faea6db94c9b769b1174c42258c65e7eeecd0a7e381121abb077b40ffe3",
-   "source_id": "2030c8d3-e4c8-47fa-9cdb-45d5b20ac7f8"
+   "sha256": "4a3ab4f93233e4c9057c3cd3118ef113bd630509e02480ae3cf7627b646aaaff",
+   "source_id": "30b767e6-c2d0-458b-9b34-858a60cce549"
   },
   "mslearn_entra_saas_apps_part1.md": {
    "added_at": "2026-10-07T01:14:44Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part1.md",
-   "sha256": "62bbb8b78e67f0964e6e5389aeaba2e36b056600c4d50d6156cd844595725a22",
-   "source_id": "80920eb7-841b-41fe-b39b-b72efa4e2154"
+   "sha256": "8f3cb714913e66ec914fb5ff2574d8c34b70f1b151ffb2c2fe62931ce4a62ed4",
+   "source_id": "bc0c50f9-83d5-4e6c-a3b2-fc171efbc07e"
   },
   "mslearn_entra_saas_apps_part10.md": {
    "added_at": "2026-10-07T01:15:05Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part10.md",
-   "sha256": "249eede99b74b276e2ee117a2bba62a5c8fe9df6e33b2d6ecc469e3a24b1303f",
-   "source_id": "a49d0744-2842-4c29-9d4a-cfc134d6b276"
+   "sha256": "44164cd247b81eb0310f0b817ecdce3e1a3fbde7a731e029b4910d96b7016581",
+   "source_id": "18becad0-a500-43b1-af02-b0b031866de4"
   },
   "mslearn_entra_saas_apps_part11.md": {
    "added_at": "2026-10-07T01:15:26Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part11.md",
-   "sha256": "641d8eaa4a011f1e643c1d0eabe2c25a8d57b65a15834e719939645d4336cbe4",
-   "source_id": "41f7b1d5-fe56-4d83-833d-93eaffed96c5"
+   "sha256": "f88aab88b1a1bb6baf77f5f45f6ff51f960ca77ee09592bb31e8446fd83a089a",
+   "source_id": "ad49761e-6be7-44d7-bd96-1abc76fa394c"
   },
   "mslearn_entra_saas_apps_part12.md": {
    "added_at": "2026-10-07T01:15:56Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part12.md",
-   "sha256": "1e42ab7484e0ee8eb2197a1d30b93ae8dc9efd9b1c762a4b377f59d0019489b6",
-   "source_id": "f19ef74a-df06-4b45-97cf-306420d10cdf"
+   "sha256": "3bafd247e7eb363bd22e7286e1ea1f01b2b1551aa8f5ee2b12aea78a30689776",
+   "source_id": "60ba5780-8e8a-434a-98c5-3f1cd6e7d15d"
   },
   "mslearn_entra_saas_apps_part13.md": {
    "added_at": "2026-10-07T01:16:37Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part13.md",
-   "sha256": "7eff4e15b08c1dcabf60b3b785c1e898e15705f03b20a35a4acbd4e728061053",
-   "source_id": "9fb824b5-df93-4efb-8878-ff2d25105b5e"
+   "sha256": "add761d81e256a7ddc0b3384c5f7eea60d8dd8b22598ba85d75c2b9a91ef30d7",
+   "source_id": "c771fc4c-fe1f-4931-a9f0-96ae010583c9"
   },
   "mslearn_entra_saas_apps_part14.md": {
    "added_at": "2026-10-07T01:17:07Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part14.md",
-   "sha256": "8ccb2968676d67ae710f90c683282429dc623ddd1fea7e2ab36a9195176a9b4b",
-   "source_id": "15663292-57a9-48b0-808e-68f120657fcb"
+   "sha256": "066f83e4830d8981f778740f207ea3cc4abfdc76f1667e38b34a709b3c80b31b",
+   "source_id": "27bcd344-cf82-42bb-b13c-75d071dbbcec"
   },
   "mslearn_entra_saas_apps_part15.md": {
    "added_at": "2026-10-07T01:17:49Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part15.md",
-   "sha256": "5ebe5cc72b01dd8fd70dddefe3a1342053c76069cfba4abb31a8c69fd6725565",
-   "source_id": "25cbebbf-22ef-4153-b78d-840d88e6696b"
+   "sha256": "929cdb53d815aef5096808051877e016e121ba858d9484dc14a651aa9aafa10b",
+   "source_id": "c1245f03-a19c-4452-9e3b-b7befccd8903"
   },
   "mslearn_entra_saas_apps_part16.md": {
    "added_at": "2026-10-07T01:18:19Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part16.md",
-   "sha256": "71923afac268e6d669afb7302d7512fb1c3413ff0b4364ed9b0eaea214ea0b3a",
-   "source_id": "ab6c4186-4a0d-4420-81c2-eda939a4f811"
+   "sha256": "0d6ffb44682a940e00118d0018e9e2816ac559b461041c151c0a7ffc42d804e7",
+   "source_id": "0cc56521-279a-4c47-882f-ff13eacd4d8c"
   },
   "mslearn_entra_saas_apps_part17.md": {
    "added_at": "2026-10-07T01:18:50Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part17.md",
-   "sha256": "543dba807a0565408a4d85916853fbbded21cfd2066d4d8313a75ff6c04b3e2d",
-   "source_id": "ee0b742c-c7a5-4d8b-b2e6-2a503bd92399"
+   "sha256": "9bab0d11f47696dcb1d75695b9e1cfb0edb70c83cbbcc469b6594ab9c739d605",
+   "source_id": "7f98cb24-7446-44c5-bfe0-de705d727c39"
   },
   "mslearn_entra_saas_apps_part18.md": {
    "added_at": "2026-10-07T01:19:20Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part18.md",
-   "sha256": "efe122889b715f3dad161238f1616d4b60b594ebaae71a9687e4d0122363e83f",
-   "source_id": "cfc5799a-248e-4d83-a358-836afa7462da"
+   "sha256": "00ce98bc4c5b8de49449e0f8cf6443985f4266392904383ba6044453633e1a77",
+   "source_id": "90c31ce7-8d8b-43d9-ae4a-2aac3216ba9f"
   },
   "mslearn_entra_saas_apps_part19.md": {
    "added_at": "2026-10-07T01:19:51Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part19.md",
-   "sha256": "3b52bd62506b17d9810d76b736a0ff8a2bdaf9a9d9ce7ad0767f5b8bb53875f3",
-   "source_id": "e93e18e1-c9dd-45f2-bb0e-ef75b02bf210"
+   "sha256": "ec29ab082e0bc783395a33af985743eb251fc323c49758ea13cfa24fefbb9407",
+   "source_id": "0abac303-8127-4ca5-9406-cf64a7497f49"
   },
   "mslearn_entra_saas_apps_part2.md": {
    "added_at": "2026-10-07T01:20:22Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part2.md",
-   "sha256": "ce8c907817e125dfab56d732f2447f6b6adae8fecb07959b2423d4db93fbb44a",
-   "source_id": "12c61166-1ab5-4da5-abab-fccc081c5f97"
+   "sha256": "2d20dd868e1050cde999a6a3da48add6c690f920977b8e5e67069ca46144db01",
+   "source_id": "5575f64f-c11d-4fd5-b865-59f726f70cb7"
   },
   "mslearn_entra_saas_apps_part20.md": {
    "added_at": "2026-10-07T01:20:53Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part20.md",
-   "sha256": "7f4660b932386ed3a28f5e7423e8918b37cf7e13be49e4592a60290ed864bc50",
-   "source_id": "69895817-78a4-4c6f-b45f-f4ab97362a40"
+   "sha256": "809ea406bd132b7e6c2423995a37437d71c9d4c67823b66e80e98959f46b489b",
+   "source_id": "31c4a931-86a9-4ebe-af0c-2c6760bb5cf9"
   },
   "mslearn_entra_saas_apps_part21.md": {
    "added_at": "2026-10-07T01:21:34Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part21.md",
-   "sha256": "9bc776a6507989f2c9bb8d7068ad3600a550be72016f0c62f62f12beeaa75e13",
-   "source_id": "83478a66-3fd3-494f-b701-dedf5b60d2a0"
+   "sha256": "dd1c2ff05a3336fb7269edc146c492c9d78f606dd2b71eb2d0cd756b0746dbe2",
+   "source_id": "4e659dc7-ca04-4dc0-8ab6-05587ef39992"
   },
   "mslearn_entra_saas_apps_part22.md": {
    "added_at": "2026-10-07T01:22:05Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part22.md",
-   "sha256": "ea4902a846708930965711942be085c397f90d19a92c87940eb62c903788d721",
-   "source_id": "bd71f507-66b8-4254-bc51-3c6baac588f8"
+   "sha256": "fdfdf8582fbdf7f0edc4c59ba0188868a1af2967eb1b1008d242d51957909efe",
+   "source_id": "b58ca506-c519-48dd-bc8f-28883e677347"
   },
   "mslearn_entra_saas_apps_part23.md": {
    "added_at": "2026-10-07T01:22:27Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part23.md",
-   "sha256": "cb01ef80ebb2d50194587317f161218cc3af7bcfbea371d2473e64427207572b",
-   "source_id": "21aae7ac-594a-4422-8531-41cb0f5bd279"
+   "sha256": "60b7e3ff86b8e51282ac3284583414736d5def9bc504d73ec8c735b1477506fd",
+   "source_id": "0590ed9a-15a0-4f9a-bf36-48d1feb9e41d"
   },
   "mslearn_entra_saas_apps_part24.md": {
    "added_at": "2026-10-07T01:22:50Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part24.md",
-   "sha256": "9c34153d1a256823c9d1f228340f0f3db4c64c1be63fbfbd0b5690732f68f043",
-   "source_id": "5fb47595-a32a-4a8b-8945-350d4113da03"
+   "sha256": "281821695e7e028c1a40af7a412784f77e50771c52e5c645004e2544858638c1",
+   "source_id": "70a1bc2b-8ace-437a-91ec-1343804b1fc7"
   },
   "mslearn_entra_saas_apps_part25.md": {
    "added_at": "2026-10-07T01:23:21Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part25.md",
-   "sha256": "4d15cda1b5015560fa61e033189a1c1dc9eb949c5a33b19612c8bccf4a384c8e",
-   "source_id": "c394a11e-87c4-48af-9d82-2bbdaaeb9bbc"
+   "sha256": "a4542d319a850d19e7a6e4ec9dbcb59529dbc7ee7a48c4a08ad2411f4b8bcd46",
+   "source_id": "1adca709-96c3-4002-bea5-199040c93739"
   },
   "mslearn_entra_saas_apps_part26.md": {
    "added_at": "2026-10-07T01:23:53Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part26.md",
-   "sha256": "2e4ed7b61c923c9f65473c19b782682ad11261f595829575f859d836870d4a77",
-   "source_id": "ac29106c-3b21-4c11-bdcc-323a5642c27a"
+   "sha256": "fcfbc2eb541e44955770f605aafca9013c7b3a97d9316e77ad8bd950f2fe0ac4",
+   "source_id": "895c22e0-3a63-446b-a4ba-cfbeffb737e8"
   },
   "mslearn_entra_saas_apps_part27.md": {
    "added_at": "2026-10-07T01:24:16Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part27.md",
-   "sha256": "61b03e37a3498bfb6661228d437459e0ab0996bea6d9de875e6a4124e4cb9c2c",
-   "source_id": "86ea3241-da67-4758-8517-b420c676f42c"
-  },
-  "mslearn_entra_saas_apps_part28.md": {
-   "added_at": "2026-11-02T14:08:20Z",
-   "rel": "saas_apps/mslearn_entra_saas_apps_part28.md",
-   "sha256": "bf0ddab60501fdc5e830fea913758459c33dd8b941f9de83634bf2e7fc5d2db9",
-   "source_id": "13d32a40-04de-449b-a874-49c977c83814"
+   "sha256": "3f51a6607671a940f6e906a8fcf0fc7427a38e401ec87a0dcbc76bc972d905c0",
+   "source_id": "58137a24-6f0d-4b96-a59f-6a7d4e182f51"
   },
   "mslearn_entra_saas_apps_part3.md": {
    "added_at": "2026-10-07T01:24:47Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part3.md",
-   "sha256": "422d7b209ff58c539d294e318d039222fbf96a6507f5ded2dd33f3aa850b56f9",
-   "source_id": "7d727175-0777-400a-ac2f-1486b27eaf14"
+   "sha256": "333ec6b631540168f0ae99ff76774d21aa16c2a029662ca9983a4816c79166cc",
+   "source_id": "7e567288-1e19-468c-9478-ddfdbabafd4d"
   },
   "mslearn_entra_saas_apps_part4.md": {
    "added_at": "2026-10-07T01:25:09Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part4.md",
-   "sha256": "371379517e7ffb070340379e0b78ade3c52a2e627b9bcafe9d01bcb28e2f906c",
-   "source_id": "e75b705a-9224-45db-a763-b554210f868e"
+   "sha256": "c769197bdb7bb6914604d7e0dae32f5e06148e4e46db9aae2bd38ce6fa002705",
+   "source_id": "c2c9ab7a-ecc4-4765-8bb9-e05948f1a55d"
   },
   "mslearn_entra_saas_apps_part5.md": {
    "added_at": "2026-10-07T01:25:51Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part5.md",
-   "sha256": "4d488c81d4ba012f755ad22b2fd13c61646fa7c60c790f61aa5947a3f9357178",
-   "source_id": "8e97fad7-60e4-4a56-92f1-5a47afda2b6b"
+   "sha256": "77e8de4490419d2bf8a1ec7ee6f4547346013bbbec9ac50fe8fe808ace185dae",
+   "source_id": "f99581f6-f377-433c-9c8f-3b74f91050b4"
   },
   "mslearn_entra_saas_apps_part6.md": {
    "added_at": "2026-10-07T01:26:23Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part6.md",
-   "sha256": "c9f73a766734977e38732d3580472bc81544e6389296e7e260c5de841fa0552b",
-   "source_id": "84c37958-2d96-4f6d-9109-3801214ac285"
+   "sha256": "f2945bf8502c74f4d3e413e2e8ed618f42c1bb14bd9e192481613e05f60ad191",
+   "source_id": "e56b00cd-fe65-4521-b1ff-c770eb337347"
   },
   "mslearn_entra_saas_apps_part7.md": {
    "added_at": "2026-10-07T01:27:07Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part7.md",
-   "sha256": "1cd153f77c8e76cd64aad99b1a2c0f2254fe053e4a054ac62ba7d38e574d777f",
-   "source_id": "10b0e0d0-06ea-4ed3-abb1-c0232105b898"
+   "sha256": "709ab48363437fb9bffaeb25005ca8be9c40b9b663d7882ad098d9fa72336a9f",
+   "source_id": "361f2273-f550-4e86-8916-3d42161a3d5a"
   },
   "mslearn_entra_saas_apps_part8.md": {
    "added_at": "2026-10-07T01:27:30Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part8.md",
-   "sha256": "e64652a08bc36994d4808d23dd4dc03e226eab3390ba0dbadee5069faa9a6cb8",
-   "source_id": "cf1fd857-bb72-49f1-b447-8eb9fd55338d"
+   "sha256": "07fa6fa2ad1abca4ea2752afee1678c3286e23fb7e9264efd0aa59beb4669a7d",
+   "source_id": "7e81dc16-407f-4425-82e5-399d3cac16da"
   },
   "mslearn_entra_saas_apps_part9.md": {
    "added_at": "2026-10-07T01:27:53Z",
    "rel": "saas_apps/mslearn_entra_saas_apps_part9.md",
-   "sha256": "450d5dd6081b3b3de0df450e68e4627b17cc8a3dcd58764f943230d6ce3c9b11",
-   "source_id": "e7c3fc63-ea80-4236-96c7-dd52f6e8d41e"
+   "sha256": "9f352f3d9f2b647ec809f57aa0a79bd860c7c338d75ba5bba1d9314bba8b0b65",
+   "source_id": "5c5e808e-1d0e-48c8-ba7b-dc08ee73a290"
   }
  },
- "synced_at": "2026-12-01T23:32:32Z"
+ "synced_at": "2027-01-01T13:52:05Z"
 }
