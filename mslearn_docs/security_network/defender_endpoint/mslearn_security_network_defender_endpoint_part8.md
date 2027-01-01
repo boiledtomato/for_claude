@@ -9,8 +9,6 @@ Pages in this file: 42
 ## Microsoft Defender for Endpoint のリリース ノート アーカイブ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/release-notes-mde-archive
-- Service: defender-endpoint / reference
-- Article date: 2026-08-25
 - Summary: Windows、macOS、Linux上のMicrosoft Defender for Endpointのアーカイブされたプラットフォーム固有のビルドとバージョン履歴。
 
 このページには、Microsoft Defender for Endpoint コンポーネントのアーカイブされたプラットフォーム固有のビルドとバージョン履歴が含まれています。 現在のリリースについては、「[Microsoft Defender for Endpoint のリリース ノート](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-releases)」を参照してください。 アーカイブされた機能のお知らせについては、「Microsoft Defender for Endpoint[アーカイブの新機能](https://learn.microsoft.com/ja-jp/defender-endpoint/whats-new-mde-archive)」を参照してください。
@@ -2810,8 +2808,6 @@ sudo systemctl disable mdatp
 ## Microsoft Defender for Endpoint内のファイルに対して応答アクションを実行する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/respond-file-alerts
-- Service: defender-endpoint / edr
-- Article date: 2026-07-02
 - Summary: ファイルを停止して検疫するか、ファイルをブロックしてアクティビティの詳細を確認することで、ファイル関連のアラートに対する応答アクションを実行します。
 
 重要
@@ -3021,7 +3017,7 @@ Microsoft Defender ウイルス対策またはセキュリティ チームによ
 
 - ブロック**または許可**機能は、組織で Microsoft Defender ウイルス対策とクラウドによる保護が有効になっている場合に使用できます。 詳細については、「 [クラウド提供の保護を管理する](https://learn.microsoft.com/ja-jp/defender-endpoint/deploy-manage-report-microsoft-defender-antivirus)」を参照してください。
 - マルウェア対策クライアントのバージョンは、4.18.1901.x 以降である必要があります。
-- **ブロックまたは許可**機能は、疑わしいマルウェア (または悪意のある可能性のあるファイル) が Web からダウンロードされないように設計されています。 .exe* ファイルや * *.dll* ファイルなど、移植可能な実行可能ファイル (PE) ファイルをサポートします。 追加のファイルの種類のサポートは、時間の経過と同時に拡張されます。
+- **ブロックまたは許可**機能は、疑わしいマルウェア (または悪意のある可能性のあるファイル) が Web からダウンロードされないように設計されています。 .exe *ファイルや* *.dll* ファイルなど、移植可能な実行可能ファイル (PE) ファイルをサポートします。 追加のファイルの種類のサポートは、時間の経過と同時に拡張されます。
 - [**ブロックまたは許可**] 応答アクションは、Windows 10、バージョン 1703 以降、およびWindows 11上のデバイスで使用できます。
 - 許可またはブロックアクションの前にファイルの分類がデバイスのキャッシュに存在する場合、許可またはブロック関数はファイルに対して実行できません。
 
@@ -3064,7 +3060,7 @@ Microsoft Defender ウイルス対策またはセキュリティ チームによ
 
 サイバー セキュリティ調査は通常、アラートによってトリガーされます。 アラートは、多くの場合、新しいファイルまたは不明な 1 つ以上の監視されたファイルに関連しています。 ファイルを選択すると、ファイルのメタデータを確認できるファイル ビューに移動します。 ファイルに関連するデータをエンリッチするには、ファイルを送信して詳細な分析を行うことができます。
 
-ディープ分析機能は、セキュリティで保護された完全にインストルメント化されたクラウド環境でファイルを実行します。 詳細な分析結果は、ファイルのアクティビティ、観察された動作、および関連する成果物 (ドロップされたファイル、レジストリの変更、IP との通信など) を示します。 ディープ分析では、ポータブル実行可能ファイル (PE) ファイル (.exeファイルや *.dll* ファイルを含む) の広範な分析 * が * サポートされています。
+ディープ分析機能は、セキュリティで保護された完全にインストルメント化されたクラウド環境でファイルを実行します。 詳細な分析結果は、ファイルのアクティビティ、観察された動作、および関連する成果物 (ドロップされたファイル、レジストリの変更、IP との通信など) を示します。 ディープ分析では、ポータブル実行可能ファイル (PE) ファイル (.exeファイルや *.dll* ファイルを含む) の広範な分析  *が*  サポートされています。
 
 ファイルの詳細な分析には数分かかります。 ファイル分析が完了すると、[ディープ分析] タブが更新され、利用可能な最新の結果の概要と日時が表示されます。
 
@@ -3156,8 +3152,6 @@ Microsoft Defender ポータルのバックエンド処理フローにより、�
 ## Microsoft Defender for Endpointのデバイスで応答アクションを実行する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/respond-machine-alerts
-- Service: defender-endpoint / edr
-- Article date: 2026-07-23
 - Summary: デバイスの分離、調査パッケージの収集、スキャンの実行、アプリの制限によって、Microsoft Defender for Endpoint内のデバイスに対する攻撃に対応します。
 
 重要
@@ -3179,26 +3173,26 @@ Microsoft Defender ポータルのバックエンド処理フローにより、�
 - 脅威のエキスパートに相談する
 - アクション センター
 
-[Image: Microsoft Defender ポータルのデバイス ページの上部にある応答アクションを示すスクリーンショット。]
+[Image: Microsoft Defender ポータルのデバイスページ上部に表示された応答アクションのスクリーンショット。]
 
 注:
 
-[Defender for Endpoint Plan 1](https://learn.microsoft.com/ja-jp/defender-endpoint/defender-endpoint-plan-1) には、次の手動応答アクションのみが含まれています。
+[Defender for Endpoint Plan 1](https://learn.microsoft.com/ja-jp/defender-endpoint/defender-endpoint-plan-1) には、以下の手動対応アクションのみが含まれます:
 
 - ウイルス対策スキャンの実行
 - デバイスの分離
 - ファイルを停止して隔離する
 - ファイルのブロックまたは許可するインジケーターの追加
 
-[Microsoft Defender for Business](https://learn.microsoft.com/ja-jp/defender-business/mdb-overview)には、現時点では "ファイルの停止と検疫" アクションは含まれていません。
+[Microsoft Defender for Business](https://learn.microsoft.com/ja-jp/defender-business/mdb-overview) には現時点で「ファイルの実行を停止して隔離する」アクションは含まれていません。
 
 この記事で説明するすべての応答アクションを使用するには、サブスクリプションに Defender for Endpoint Plan 2 が含まれている必要があります。
 
 デバイス ページは、次のいずれかのビューから見つけることができます。
 
-- **アラート キュー: アラート キュー**からデバイス アイコンの横にあるデバイス名を選択します。
-- **デバイスの一覧**: デバイスの一覧からデバイス名の見出しを選択します。
-- **検索ボックス**: ドロップダウン メニューから [ **デバイス** ] を選択し、デバイス名を入力します。
+- **アラートキュー**:アラートキューからデバイスアイコン横のデバイス名を選択します。
+- **デバイスリスト**:デバイスリストからデバイス名の見出しを選択します。
+- **検索ボックス**:ドロップダウンメニューから **「デバイス** 」を選択し、デバイス名を入力します。
 
 重要
 
@@ -3244,16 +3238,16 @@ Microsoft Defender ポータルのバックエンド処理フローにより、�
 
 1. デバイス ページの応答アクション セクションから [ **調査パッケージの収集** ] を選択します。
 
-    [Image: 調査パッケージを収集するデバイス ページ オプションのスクリーンショット。]
+    [Image: 調査パッケージを収集するためのデバイスページオプションのスクリーンショット。]
 2. コメントを追加し、[ **確認**] を選択します。
 
-    [Image: アクションにコメントを追加するための確認ダイアログのスクリーンショット。]
+    [Image: アクションにコメントを追加する確認ダイアログのスクリーンショット。]
 3. デバイス ページの応答アクション セクションから [ **アクション センター** ] を選択します。
 
-    [Image: デバイス ページの [応答アクション] セクションで選択されているアクション センターのスクリーンショット。]
+    [Image: デバイスページの応答アクションセクションで選択されているアクションセンターのスクリーンショット。]
 4. **使用可能なパッケージ コレクション パッケージ** を選択して、コレクション パッケージをダウンロードします。
 
-    [Image: アクション センターから収集した調査パッケージをダウンロードするオプションのスクリーンショット。]
+    [Image: アクションセンターから収集された調査パッケージをダウンロードするオプションのスクリーンショット。]
 
     注:
 
@@ -3267,8 +3261,8 @@ Windows デバイスの場合、パッケージには次の表で説明するフ
 | --- | --- |
 | Autoruns | 既知の自動開始エントリ ポイント (ASEP) のレジストリの内容を表す一連のファイルが含まれています。これは、デバイスでの攻撃者の永続化を識別するのに役立ちます。 レジストリ キーが見つからない場合、ファイルには次のメッセージが含まれます。 "ERROR: システムは、指定されたレジストリ キーまたは値を見つけることができませんでした。 |
 | インストールされているプログラム | この .CSV ファイルには、デバイスに現在インストールされている内容を識別するのに役立つインストールされているプログラムの一覧が含まれています。 詳細については、「 [Win32_Product クラス](https://go.microsoft.com/fwlink/?linkid=841509)」を参照してください。 |
-| ネットワーク接続 | このフォルダーには、疑わしい URL、攻撃者のコマンドと制御 (C&C) インフラストラクチャ、任意の横移動、またはリモート接続への接続を識別するのに役立つ、接続情報に関連する一連のデータ ポイントが含まれています。  - `ActiveNetConnections.txt`: プロトコルの統計情報と現在の TCP/IP ネットワーク接続を表示します。 プロセスによって行われた疑わしい接続を検索できます。 - `Arp.txt`: すべてのインターフェイスの現在のアドレス解決プロトコル (ARP) キャッシュ テーブルを表示します。 ARP キャッシュは、侵害されたネットワーク上の他のホストや、内部攻撃の実行に使用される可能性があるネットワーク上の疑わしいシステムを明らかにすることができます。 - `DnsCache.txt`: DNS クライアント リゾルバー キャッシュの内容を表示します。これには、ローカル ホスト ファイルから事前に読み込まれたエントリと、コンピューターによって解決された名前クエリの最近取得したリソース レコードの両方が含まれます。 DNS キャッシュを確認すると、疑わしい接続を特定するのに役立ちます。 - `IpConfig.txt`: すべてのアダプターの完全な TCP/IP 構成を表示します。 アダプターは、インストールされているネットワーク アダプターなどの物理インターフェイス、またはダイヤルアップ接続などの論理インターフェイスを表すことができます。 - `FirewallExecutionLog.txt` そして `pfirewall.log``pfirewall.log` ファイルは、`%windir%\system32\logfiles\firewall\pfirewall.log`に存在する必要があります。 調査パッケージに含まれています。 ファイアウォール ログ ファイルの作成の詳細については、「セキュリティ ログを [使用して Windows ファイアウォールを構成](https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/configure-logging)する」を参照してください。 |
-| プリフェッチ ファイル | Windows プリフェッチ ファイルは、アプリケーションの起動プロセスを高速化するように設計されています。 これを使用して、システムで最近使用されたすべてのファイルを追跡し、削除される可能性があるがプリフェッチ ファイルの一覧で見つけることができるアプリケーションのトレースを見つけることができます。  - `Prefetch folder`: `%SystemRoot%\Prefetch`からのプリフェッチ ファイルのコピーが含まれます。 プリフェッチ ファイル ビューアーをダウンロードしてプリフェッチ ファイルを表示することをお勧めします。 - `PrefetchFilesList.txt`: プリフェッチ フォルダーへのコピーエラーが発生したかどうかを追跡するために使用できる、コピーされたすべてのファイルの一覧が含まれます。 |
+| ネットワーク接続 | このフォルダーには、疑わしい URL、攻撃者のコマンドと制御 (C&C) インフラストラクチャ、任意の横移動、またはリモート接続への接続を識別するのに役立つ、接続情報に関連する一連のデータ ポイントが含まれています。  - `ActiveNetConnections.txt`: プロトコル統計および現在のTCP/IPネットワーク接続を表示します。 プロセスによって行われた疑わしい接続を検索できます。 - `Arp.txt`: すべてのインターフェースに対して現在のアドレス解決プロトコル(ARP)キャッシュテーブルを表示します。 ARP キャッシュは、侵害されたネットワーク上の他のホストや、内部攻撃の実行に使用される可能性があるネットワーク上の疑わしいシステムを明らかにすることができます。 - `DnsCache.txt`: DNS クライアント リゾルバキャッシュの内容を表示します。これにはローカル Hosts ファイルからプリロードされたエントリと、コンピュータが解決した名前クエリの最近取得したリソースレコードの両方が含まれます。 DNS キャッシュを確認すると、疑わしい接続を特定するのに役立ちます。 - `IpConfig.txt`: すべてのアダプターの完全なTCP/IP構成を表示します。 アダプターは、インストールされているネットワーク アダプターなどの物理インターフェイス、またはダイヤルアップ接続などの論理インターフェイスを表すことができます。 - `FirewallExecutionLog.txt` および `pfirewall.log``pfirewall.log` ファイルは、`%windir%\system32\logfiles\firewall\pfirewall.log`に存在する必要があります。 調査パッケージに含まれています。 ファイアウォール ログ ファイルの作成の詳細については、「セキュリティ ログを [使用して Windows ファイアウォールを構成](https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/configure-logging)する」を参照してください。 |
+| プリフェッチ ファイル | Windows プリフェッチ ファイルは、アプリケーションの起動プロセスを高速化するように設計されています。 これを使用して、システムで最近使用されたすべてのファイルを追跡し、削除される可能性があるがプリフェッチ ファイルの一覧で見つけることができるアプリケーションのトレースを見つけることができます。  - `Prefetch folder`: `%SystemRoot%\Prefetch` からのプリフェッチファイルのコピーを含みます。 プリフェッチ ファイル ビューアーをダウンロードしてプリフェッチ ファイルを表示することをお勧めします。 - `PrefetchFilesList.txt`: プリフェッチフォルダーへのコピー失敗があったかどうかを追跡するために使用できる、コピーされたすべてのファイルの一覧を含みます。 |
 | プロセス | デバイスで現在実行されているプロセスを一覧表示する .CSV ファイルが含まれています。 このプロセス リストは、疑わしいプロセスとその状態を識別するときに役立ちます。 |
 | スケジュールされたタスク | スケジュールされたタスクを一覧表示する .CSV ファイルが含まれています。これにより、選択したデバイスで自動的に実行されるルーチンを識別して、自動的に実行するように設定された不審なコードを検索できます。 |
 | セキュリティ イベント ログ | サインインまたはサインアウト アクティビティのレコード、またはシステムの監査ポリシーで指定されたその他のセキュリティ関連イベントを含むセキュリティ イベント ログが含まれます。 イベント ビューアーを使用してイベント ログ ファイルを開きます。 |
@@ -3313,7 +3307,7 @@ Linuxでは、調査パッケージにはシステム情報に加え、Microsoft
 
 [ **ウイルス対策スキャンの実行**] を選択したら、実行するスキャンの種類 (クイックまたはフル) を選択し、スキャンを確認する前にコメントを追加します。
 
-[Image: クイック スキャンまたはフル スキャンを選択し、コメントを追加する通知のスクリーンショット。]
+[Image: クイックスキャンまたはフルスキャンを選択してコメントを追加する通知のスクリーンショット。]
 
 アクション センターにウイルス対策スキャンの詳細が表示されます。 デバイスタイムラインには、デバイスでスキャン アクションが送信されたことを示す新しいイベントが含まれています。 Microsoft Defenderウイルス対策アラートには、スキャン中に検出されたすべての脅威が表示されます。
 
@@ -3339,13 +3333,13 @@ Defender for Endpoint 応答アクションを使用してスキャンをトリ�
 
 [デバイス] ページで [ **アプリの実行を制限** する] を選択したら、コメントを入力して [確認] を選択 **します**。 アクション センターにはアプリの制限の詳細が表示され、デバイスのタイムラインには新しいイベントが含まれています。
 
-[Image: アプリ制限の確認通知のスクリーンショット。]
+[Image: アプリの制限確認通知のスクリーンショット。]
 
 #### アプリの制限に関するデバイス ユーザー通知
 
 アプリが制限されている場合、アプリの実行が制限されていることをユーザーに通知するために、次の通知が表示されます。
 
-[Image: デバイス ユーザーに表示されるアプリ制限メッセージのスクリーンショット。]
+[Image: デバイスユーザーに表示されたアプリ制限メッセージのスクリーンショット。]
 
 注:
 
@@ -3355,7 +3349,7 @@ Defender for Endpoint 応答アクションを使用してスキャンをトリ�
 
 攻撃の重大度とデバイスの機密性に応じて、デバイスをネットワークから分離できます。 デバイスの分離は、攻撃者が侵害されたデバイスを制御し、データ流出や横移動などのさらなるアクティビティを実行するのを防ぐのに役立ちます。
 
-**留意すべき重要な点**:
+**覚えておくべき重要なポイント**:
 
 - Web プロキシ (プロキシ自動構成 (PAC)、WPAD、静的/直接プロキシ構成を含む) を使用する環境では、デバイスがネットワーク分離から回復できない可能性があります。 このような場合は、選択的分離を使用します。 選択的分離を使用する場合、このシナリオを回避するために除外設定は必要ありません。
 - ネットワークからのデバイスの分離は、クライアント バージョン 101.98.84 以降の macOS でサポートされています。 ライブ応答を使用してアクションを実行することもできます。 ライブ応答の詳細については、「ライブ応答を[使用してデバイス上のエンティティを調査する](https://learn.microsoft.com/ja-jp/defender-endpoint/live-response)」を参照してください。
@@ -3374,7 +3368,7 @@ Defender for Endpoint 応答アクションを使用してスキャンをトリ�
 - メール、メッセージング アプリケーション、macOS と Linux 分離の両方のその他のアプリケーションなどの除外はサポートされていません。
 - 分離されたデバイスは、管理者が分離されたデバイスに新しい `iptable` 規則を変更または追加すると、分離から削除されます。
 - Microsoft Hyper-Vで実行されているサーバーを分離すると、サーバーのすべての子仮想マシンへのネットワーク トラフィックがブロックされます。
-- デバイスの分離は、7 日後に自動的に解除されます。
+- デバイス隔離は、自動攻撃中断によって分離がトリガーされた場合にのみ7日後に自動的に解除されます。
 
 デバイス分離機能は、侵害されたデバイスをネットワークから切断し、Defender for Endpoint サービスへの接続を維持しながら、デバイスの監視を継続します。 バージョン 1709 以降Windows 10では、選択的分離を使用して、ネットワーク分離レベルをより詳細に制御できます。 Outlook とMicrosoft Teams接続を有効にすることもできます。
 
@@ -3386,7 +3380,7 @@ Defender for Endpoint 応答アクションを使用してスキャンをトリ�
 
 [デバイス] ページで [ **デバイスの分離** ] を選択したら、コメントを入力して [確認] を選択 **します**。 アクション センターにはスキャン情報が表示され、デバイスのタイムラインには新しいイベントが含まれます。
 
-[Image: 分離デバイスの詳細ページ]
+[Image: 孤立したデバイス詳細ページ]
 
 注:
 
@@ -3401,7 +3395,7 @@ Defender for Endpoint 応答アクションを使用してスキャンをトリ�
 
 注:
 
-自動デバイス分離は、Microsoft Defender for Endpointによってオンボードおよび管理されているエンド ユーザー ワークステーションでのみ機能します。
+自動攻撃中断は通常、Microsoft Defender for Endpointにオンボーディングされ管理されているエンドユーザーワークステーションのみを隔離します。 Defenderは攻撃者の進行を阻止するためにサーバーを隔離することもありますが、それは侵害がエージェント的攻撃フレームワーク(AOF)を含んでいると判断した場合に限ります。
 
 デバイスを手動で分離するには、「 ネットワークからデバイスを分離する」を参照してください。
 
@@ -3411,26 +3405,26 @@ Defender for Endpoint 応答アクションを使用してスキャンをトリ�
 
 - 関連するインシデントを開き、[ **アクティビティ** ] タブを確認します。
 
-    [Image: [アクティビティ] タブで自動デバイス分離を表示する方法を示すスクリーンショット。]
+    [Image: アクティビティタブで自動デバイス隔離を表示する方法を示すスクリーンショット。]
 - 影響を受けるデバイス ページを開き、デバイスの分離状態を確認します。
 - **アクション センター**を開き、アクション履歴と現在の状態を確認します。
 
-    [Image: アクション センターで自動デバイス分離を表示する方法を示すスクリーンショット。]
+    [Image: アクションセンターで自動デバイス隔離を表示する方法を示すスクリーンショット。]
 
 #### セーフガードとビジネスへの影響
 
 自動デバイス分離をデプロイまたは応答する前に、次の点を考慮してください。
 
-- **スコープ付きアクション**: 分離は、環境全体ではなく、インシデントに関係する特定のデバイスを対象とします。
-- **時間制限付き分離**: 定義された時間枠の後に分離が自動的に元に戻されます。 調査と修復の完了後に、隔離を早めに解除することもできます。
-- **顧客制御**: セキュリティオペレーターは、インシデント コンテキストを確認し、安全な場合に分離を解放するなど、フォローアップアクションを実行できます。
+- **範囲限定アクション**:隔離は、環境全体を対象とするのではなく、インシデントに関与した特定の機器を対象とする。
+- **時間制限隔離**:定められた時間枠の後に自動的に隔離解除されます。 調査と修復の完了後に、隔離を早めに解除することもできます。
+- **顧客管理**:セキュリティオペレーターはインシデントの状況を確認し、安全と判断された際に隔離解除を行うなどフォローアップ措置を講じることができます。
 
 #### 分離の除外と自動攻撃の中断の除外
 
 自動デバイス分離に関連する除外には、次の 2 種類があります。
 
-- [選択的分離の除外](https://learn.microsoft.com/ja-jp/defender-endpoint/network-isolation-exclusions): 分離されたデバイスでアクセス可能なプロセスとネットワークの宛先を定義します。 これらは、デバイスが分離されている間に重要な通信 (管理ツールやビジネス アプリケーションなど) を保持するために使用します。 選択的分離の除外は、Windows 11、Windows 10 バージョン 1703 以降、Windows Server 2012 R2 以降、Azure Stack HCI OS、バージョン 23H2 以降、および macOS で実行されているデバイスで使用できます。
-- [自動攻撃中断の除外](https://learn.microsoft.com/ja-jp/defender-xdr/automatic-attack-disruption-exclusions): 自動中断アクションから完全に除外されるデバイスまたはエンティティを定義します。 これらを使用して、ビジネスクリティカルなデバイスが最初に分離されないようにします。
+- [選択的隔離除外](https://learn.microsoft.com/ja-jp/defender-endpoint/network-isolation-exclusions):分離されたデバイス上でアクセス可能なプロセスやネットワーク宛先を定義します。 これらは、デバイスが分離されている間に重要な通信 (管理ツールやビジネス アプリケーションなど) を保持するために使用します。 選択的分離の除外は、Windows 11、Windows 10 バージョン 1703 以降、Windows Server 2012 R2 以降、Azure Stack HCI OS、バージョン 23H2 以降、および macOS で実行されているデバイスで使用できます。
+- [自動攻撃中断の除外](https://learn.microsoft.com/ja-jp/defender-xdr/automatic-attack-disruption-exclusions): 自動中断アクションから完全に除外するデバイスやエンティティを定義します。 これらを使用して、ビジネスクリティカルなデバイスが最初に分離されないようにします。
 
 注:
 
@@ -3467,11 +3461,11 @@ Defender for Endpoint 応答アクションを使用してスキャンをトリ�
 
 詳細な指示については、 [ポリシーの適用と除外事項(プレビュー)](https://learn.microsoft.com/ja-jp/defender-xdr/automatic-attack-disruption-exclusions#policy-applications-and-exclusions-preview)をご覧ください。
 
-[Image: Isolate デバイスアクションを除外した「除外構成」ステップのスクリーンショットです。]
+[Image: 「デバイスの分離」アクションが除外された「除外の構成」ステップのスクリーンショット。]
 
 自動攻撃妨害によって除外対象のデバイスが侵害されていると判断された場合、**デバイスの分離**アクションは実行されません。 アクションはアクションセンターでス **キップ** 状態のまま表示され、デバイスは通常通り動作します。
 
-[Image: アクションセンターでスキップされたIsolateデバイスアクションのスクリーンショットです。]
+[Image: アクションセンターでスキップされた「隔離デバイス」アクションのスクリーンショット。]
 
 重要
 
@@ -3506,7 +3500,7 @@ Defender for Endpoint 応答アクションを使用してスキャンをトリ�
 
 デバイスが分離されると、次の通知が表示され、デバイスがネットワークから分離されていることをユーザーに通知します。
 
-[Image: デバイス ユーザーに表示されるネットワーク接続なしメッセージのスクリーンショット。]
+[Image: デバイスユーザーに表示されたネットワーク接続なしメッセージのスクリーンショット。]
 
 注:
 
@@ -3537,10 +3531,10 @@ Defender for Endpoint 応答アクションを使用してスキャンをトリ�
 1. [ **デバイス インベントリ** ] ページに移動し、含めるデバイスを選択します。
 2. デバイス ポップアップの [アクション] メニューから [デバイスを **含む** ] を選択します。
 
-    [Image: デバイスを含むポップアップ メッセージのスクリーンショット。]
+    [Image: 「デバイスの隔離」ポップアップ メッセージのスクリーンショット。]
 3. [デバイスを含む] ポップアップでコメントを入力し、[確認] を選択 **します**。
 
-    [Image: [デバイスを含む] メニュー項目のスクリーンショット。]
+    [Image: 「デバイスの隔離」メニュー項目のスクリーンショット。]
 
 重要
 
@@ -3550,7 +3544,7 @@ Defender for Endpoint 応答アクションを使用してスキャンをトリ�
 
 デバイス ページで、アクション バーの **[デバイスを隔離する]** を選択して、デバイスを隔離することもできます。
 
-[Image: [デバイス] ページの [デバイスを含む] メニュー項目のスクリーンショット。]
+[Image: デバイス ページにある [デバイスを隔離] メニュー項目のスクリーンショット。]
 
 注:
 
@@ -3573,10 +3567,6 @@ Defender for Endpoint 応答アクションを使用してスキャンをトリ�
 
 ### 検出されていないデバイスの IP アドレスを含む
 
-重要
-
-この記事の一部の情報は、リリース前の製品に関連しており、商用リリース前に大幅に変更される可能性があります。 Microsoft は、ここに記載された情報に関して、明示または黙示を問わず、いかなる保証も行いません。
-
 エンドポイントのDefenderには、検出されていないデバイスまたはオンボードされていないデバイスにリンクされた IP アドレスを含めることもできます。 IP アドレスを含む場合、攻撃者は他のデバイスに攻撃を拡散できなくなります。 IP アドレスが含まれている場合、オンボードされているすべてのデバイスは、その IP アドレスを使用するデバイスとの送受信トラフィックをブロックします。
 
 注:
@@ -3587,15 +3577,15 @@ Defender for Endpoint 応答アクションを使用してスキャンをトリ�
 
 アクションが適用されたことを示すメッセージが、該当するインシデント、デバイス、または IP ページに表示されます。 例を次に示します。
 
-[Image: インシデント グラフに含まれている IP アドレスが強調表示されているスクリーンショット。]
+[Image: インシデント グラフ内で封じ込められた IP アドレスを強調表示するスクリーンショット。]
 
 IP アドレスが含まれると、アクション センターの履歴ビューでアクションを表示できます。 アクションが発生したタイミングを確認し、含まれていた IP アドレスを特定できます。
 
-[Image: アクション センターに含まれている IP アドレスのスクリーンショット。]
+[Image: アクションセンター内の含まれているIPアドレスのスクリーンショット。]
 
 包含 IP アドレスがインシデントの一部である場合は、 [インシデント グラフとインシデント](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-incidents#attack-story) の [証拠と応答](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-incidents#evidence-and-response) タブにインジケーターが表示されます。例を次に示します。
 
-[Image: インシデントの [証拠と応答] タブに含まれている IP アドレスが強調表示されているスクリーンショット。]
+[Image: インシデントの「証拠と対応」タブで、指定されたIPアドレスをハイライトするスクリーンショット。]
 
 IP アドレスの包含はいつでも停止できます。 包含を停止するには、**アクション センター**で **[IP を含める**] アクションを選択します。 ポップアップで、[ **元に戻す**] を選択します。 この操作により、IP アドレスのネットワークへの接続が復元されます。
 
@@ -3609,7 +3599,7 @@ IP アドレスの包含はいつでも停止できます。 包含を停止す�
 - 包含ユーザー アクションが [予測シールド](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats) (プレビュー) によってトリガーされると、包含ユーザー アクションは、予測ロジックによって高リスクとして識別されたユーザーに焦点を当てて、より選択的に制限を適用します。 予測シールドでのユーザーの包含アクションは、既存のセッションを終了するのではなく、新しいセッションを防ぎます。
 - 予測シールド機能全体はプレビュー段階ですが、このアクションは、攻撃の中断と予測シールドによってトリガーされる場合の両方で一般公開されています。
 - 「隔離された」ユーザーとの受信通信をブロックすることは、Microsoft Defender for Endpoint にオンボード済みの Windows 10 および 11 デバイス（Sense バージョン 8740 以降）、Windows Server 2019 以降のデバイス、およびモダン エージェントを使用する Windows Server 2012 R2 および 2016 でサポートされています。
-- **重要**: ドメイン コントローラーに **対してユーザーを含める** アクションが適用されると、既定のドメイン コントローラー ポリシーで GPO の更新が開始されます。 GPO を変更すると、環境内のドメイン コントローラー間で同期が開始されます。 これは想定される動作であり、環境で AD GPO の変更を監視すると、このような変更が通知される可能性があります。 **[ユーザーを含める**] アクションを元に戻すと、GPO の変更が以前の状態に戻り、環境内で別の AD GPO 同期が開始されます。 [ドメイン コントローラーでのセキュリティ ポリシーのマージについて](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/jj966251%28v=ws.11%29#merging-of-security-policies-on-domain-controllers)詳しくは、こちらをご覧ください。
+- **重要:** ドメインコントローラーに対して **Contain ユーザー** アクションが適用されると、デフォルトドメインコントローラーポリシーの GPO 更新が開始されます。 GPO を変更すると、環境内のドメイン コントローラー間で同期が開始されます。 これは想定される動作であり、環境で AD GPO の変更を監視すると、このような変更が通知される可能性があります。 **[ユーザーを含める**] アクションを元に戻すと、GPO の変更が以前の状態に戻り、環境内で別の AD GPO 同期が開始されます。 [ドメイン コントローラーでのセキュリティ ポリシーのマージについて](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/jj966251%28v=ws.11%29#merging-of-security-policies-on-domain-controllers)詳しくは、こちらをご覧ください。
 
 #### ユーザーを隔離する方法
 
@@ -3619,11 +3609,11 @@ IP アドレスの包含はいつでも停止できます。 包含を停止す�
 
 ユーザーが隔離されると、アクション センターの履歴ビューでそのアクションを表示できます。 アクション センターの履歴ビューでは、アクションがいつ発生し、組織内のどのユーザーが含まれていたかを確認できます。
 
-[Image: アクション センターのアクションが含まれているユーザーのスクリーンショット。]
+[Image: アクション センターでのユーザー封じ込めアクションのスクリーンショット。]
 
 さらに、ID が "包含" と見なされた後、そのユーザーは Defender for Endpoint によってブロックされ、サポートされている Defender for Endpoint オンボード デバイスに対して悪意のある横移動やリモート暗号化を実行することはできません。 これらのブロックは、侵害されたユーザーがアクセスを試みたデバイスと潜在的な攻撃手法をすばやく確認するのに役立つアラートとして表示されます。
 
-[Image: 横移動ブロック イベントを含むユーザーのスクリーンショット。]
+[Image: ユーザー封じ込めの横方向移動ブロック イベントのスクリーンショット]
 
 contain ユーザー アクションやその他のアクションの現在のステータスを確認するには、[\[アクティビティ\] タブでアクションの状態を追跡する (プレビュー)](https://learn.microsoft.com/ja-jp/defender-xdr/autoad-results#track-the-action-status-in-the-activities-tab-preview)を参照してください。
 
@@ -3642,35 +3632,51 @@ contain ユーザー アクションを元に戻すには、**Global Administrat
 
 このアクションにより、ユーザーのネットワークへの接続が復元されます。
 
-[Image: アクション センターの [元に戻す] オプションが表示されているユーザーのスクリーンショット。]
+[Image: アクション センターのユーザー隔離解除オプションのスクリーンショット。]
 
 #### Contain User を使用した調査機能
 
 ユーザーが隔離された後、侵害されたユーザーによるブロック済みの操作を確認することで、潜在的な脅威を調査できます。 デバイス タイムライン ビューでは、プロトコルとインターフェイスの細分性、関連する MITRE 手法の関連付けなど、特定のイベントに関する情報を確認できます。
 
-[Image: コンテインされたユーザーのブロックされたイベント詳細のスクリーンショット。]
+[Image: 封じ込められたユーザーのブロックされたイベント詳細のスクリーンショット。]
 
 さらに、高度なハンティングを使用して調査を拡張できます。 テーブルで、`DeviceEvents`で始まるアクションタイプを探します。 次に、組織内の Contain User に関連して、異なる単一のブロック イベントをすべて表示し、各ブロックのコンテキストを詳しく調べ、それらのイベントに関連付けられているさまざまなエンティティと手法を抽出できます。
 
-[Image: ユーザーを含むイベントの高度なハンティングのスクリーンショット。]
+[Image: ユーザーの contain イベントに関する高度なハンティングのスクリーンショット。]
 
-### GPO の強化 - 予測シールド (プレビュー)
+### GPO のセキュリティ強化
 
-[予測防御](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats) (プレビュー) 機能では、Defender for Endpoint で GPO の強化アクションを適用できます。 GPO のセキュリティ強化により、危険度の高いデバイス上の新しいグループ ポリシー オブジェクト ポリシーが一時的にブロックされます。 これにより、キー設定の変更を制限することで、侵害を防ぐことができます。
+Defender for Endpoint は[predictive shielding](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats)の一環として GPO ハードニングを適用します。 GPO のセキュリティ強化により、危険度の高いデバイス上の新しいグループ ポリシー オブジェクト ポリシーが一時的にブロックされます。 これにより、キー設定の変更を制限することで、侵害を防ぐことができます。
 
 予測シールドからより良い結果を得るには、Microsoft Defender for Identity センサーを使用します。 詳細については、「[Microsoft Defender for Identityを使用した予測シールドのエンリッチ」](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats-manage#enrich-predictive-shielding-data)を参照してください。
 
 アクションが適用されると、その影響をインシデント グラフに表示し、アクション センターで追跡し、高度なハンティングを使用して調査できます。 詳細については、「 [予測シールド アクションの管理](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats-manage)」を参照してください。
 
-### セーフブートの強化 - 予測シールド (プレビュー)
+### セーフブートのセキュリティ強化
 
-[予測シールド](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats) (プレビュー) 機能の一部として、Defender for Endpoint は Safeboot のセキュリティ強化アクションを自動的に適用します。 セーフブートの強化は、侵害のリスクが高いと予測されるデバイスに対して、より厳格なブート設定を適用することで、デバイスが侵害されないように保護するのに役立ちます。
+Defender for Endpointは[、予測シールド](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats)の一環としてSafebootの強化を自動的に適用します。 セーフブートの強化は、侵害のリスクが高いと予測されるデバイスに対して、より厳格なブート設定を適用することで、デバイスが侵害されないように保護するのに役立ちます。
 
 予測シールド アクションを強化するには、環境内で Microsoft Defender for Identity センサーを使用することをお勧めします。 詳細については、「[Microsoft Defender for Identityを使用した予測シールドのエンリッチ」](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats-manage#enrich-predictive-shielding-data)を参照してください。
 
 アクションが適用されたら、インシデント グラフでアクションの影響を表示し、アクション センターでアクションを追跡し、高度なハンティングを使用してさらに調査できます。 詳細については、「 [予測シールド アクションの管理](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats-manage)」を参照してください。
 
 セーフブートの強化アクションとその他のアクションの現在の状態を表示するには、「 [アクティビティ\] タブ (プレビュー)でアクションの状態を追跡する](https://learn.microsoft.com/ja-jp/defender-xdr/autoad-results#track-the-action-status-in-the-activities-tab-preview)」を参照してください。
+
+### リモートレジストリのハードニング
+
+[予測シールド](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats)によって認証情報盗難の危険があるWindowsデバイスが特定された場合、Defender for Endpointはリモートコンピュータがそのデバイスのレジストリハイブを保存するのをブロックできます。 このポリシーは予測対象を保護しますが、その予測対象はアラートを引き起こしたデバイスとは異なる場合があります。
+
+このアクションはリモートレジストリ保存操作を制限します。 リモートレジストリサービスを無効にしたり、ローカルレジストリ操作を変更したりするわけではありません。
+
+トリガーアラートとシールドアクションの影響を受けるデバイスを確認するには、「 [予測シールドの管理](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats-manage#review-predictive-shielding-details-and-results)」を参照してください。
+
+### アプリケーション攻撃経路シールド - 予測シールド(プレビュー)
+
+[予測シールド](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats)(プレビュー)機能の一環として、Defender for Endpoint はアプリケーション攻撃経路シールドを自動的に適用します。 このアクションは、侵害されたデバイスからネットワーク到達可能なターゲット上の特定の脆弱なプロセスへの通信をブロックします。 これは、重大またはカスタムの脆弱性の悪用を防ぎつつ、他の接続には影響を与えません。
+
+アクションが適用された後、インシデントグラフでその影響を確認し、アクションセンターで追跡できます。 Advanced hunting で調査することもできます。 詳細については、「 [予測シールド アクションの管理](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats-manage)」を参照してください。
+
+アプリケーション攻撃経路シールドおよびその他のアクションの現在の状況を確認するには、[「アクティビティ」タブでアクションのステータスを追跡する (プレビュー)](https://learn.microsoft.com/ja-jp/defender-xdr/autoad-results#track-the-action-status-in-the-activities-tab-preview)を参照してください。
 
 ### 脅威のエキスパートに相談する
 
@@ -3689,7 +3695,7 @@ contain ユーザー アクションを元に戻すには、**Global Administrat
 
 その他の関連する詳細 (送信日時、ユーザーの送信、アクションが成功または失敗した場合など) も表示されます。
 
-[Image: アクションの詳細を含むアクション センターのスクリーンショット。]
+[Image: アクションセンターのスクリーンショット(アクション詳細付き)。]
 
 [インシデント] ページの [ **アクティビティ** ] タブには、 **インシデント** 対応の一部として実行されたアクションの詳細と状態が表示されます。 詳細については、「 [アクティビティ タブ (プレビュー)」でアクションの状態を追跡する方法に関するページを](https://learn.microsoft.com/ja-jp/defender-xdr/autoad-results#track-the-action-status-in-the-activities-tab-preview)参照してください。
 <!-- /MSL-PAGE -->
@@ -3700,8 +3706,6 @@ contain ユーザー アクションを元に戻すには、**Global Administrat
 ## Microsoft Defender ウイルス対策で検疫済みファイルを復元する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/restore-quarantined-files-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-02
 - Summary: 検疫されたファイルとフォルダーは、Microsoft Defenderウイルス対策で復元できます。
 
 Microsoft Defender Antivirus の構成によっては、疑わしいファイルを隔離します。 検疫されたファイルが脅威でないと確信している場合は、Windows デバイスで復元できます。 この記事では、Windows セキュリティ アプリ、MpCmdRun コマンド ライン ユーティリティ、または Microsoft Defender for Endpoint ポータルを使用して検疫済みファイルを復元する方法について説明します。
@@ -3768,8 +3772,6 @@ Microsoft Defender for Endpoint ポータルでは、デバイスのファイル
 ## Microsoft Defender for Endpointの重要な資産に対する選択的応答アクション - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/restrict-response-actions-high-value-assets
-- Service: defender-endpoint
-- Article date: 2026-06-15
 - Summary: 運用リスクを軽減するために、Microsoft Defender for Endpointでセキュリティ運用が制限された階層 0 と価値の高い資産をオンボードする方法について説明します。
 
 この記事では、Microsoft Defender for Endpointの選択的応答アクション機能の概要について説明します。 対象となるのは、ドメイン コントローラー、ADFS サーバー、その他の重要なインフラストラクチャなどの Tier-0 システムと価値の高い資産 (HVA) を含む環境でのMicrosoft Defender for Endpointの管理を担当するセキュリティ管理者と IT 運用チームです。
@@ -3922,8 +3924,6 @@ Microsoft Defender for Endpoint ポータルでは、デバイスのファイル
 ## Microsoft Defender for Endpointでアラートを確認する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/review-alerts
-- Service: defender-endpoint / edr
-- Article date: 2026-07-03
 - Summary: 視覚化されたアラート ストーリーやチェーンの各ステップの詳細など、アラート情報を確認します。
 
 Microsoft Defender for Endpointのアラート ページでは、選択したアラートに関連する攻撃シグナルとアラートを組み合わせてアラートに完全なコンテキストを提供し、詳細なアラート ストーリーを構築します。
@@ -3979,8 +3979,6 @@ organizationに影響するアラートをすばやくトリアージし、調�
 ## Microsoft Defender for Endpoint ウイルス対策とIntune統合を使用して検出された脅威を確認する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/review-detected-threats
-- Service: defender-endpoint / edr
-- Article date: 2026-09-15
 - Summary: Microsoft Defender for Endpoint のウイルス対策と Intune との統合を使用して、脅威の検出結果を表示および管理できます。
 
 この記事では、Microsoft Defender for Endpointウイルス対策とMicrosoft Intuneの統合を使用して、登録済みデバイスの脅威検出を確認および管理する方法について説明します。 Microsoft Defender ポータルでアクティブなマルウェア レポートを表示し、Microsoft Intune管理センターから修復アクションを実行できます。
@@ -4106,8 +4104,6 @@ MpCmdRun の詳細については、「[MpCmdRun コマンド ライン ツー�
 ## Microsoft Defenderウイルス対策スキャンの結果を確認する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/review-scan-results-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-15
 - Summary: Microsoft Defender ポータル、Intune、Configuration Manager、PowerShell、WMI、またはWindows セキュリティ アプリを使用して、Microsoft Defenderウイルス対策スキャンの結果と検出された脅威を確認します。
 
 Microsoft Defenderウイルス対策スキャンが完了すると、[オンデマンド スキャン](https://learn.microsoft.com/ja-jp/defender-endpoint/run-scan-microsoft-defender-antivirus)でも[スケジュールされたウイルス対策スキャン](https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scans)でも、結果が記録され、結果を表示できます。 この記事では、Microsoft Defender ポータル、Microsoft Intune、Configuration Manager、PowerShell、または Windows Management Instrumentation (WMI) を使用して、検出された脅威とその詳細を含むスキャン結果を確認する方法について説明します。
@@ -4184,8 +4180,6 @@ Microsoft Defender ウイルス対策で PowerShell を使用する方法の詳�
 ## Linuxでクライアント アナライザーを実行する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/run-analyzer-linux
-- Service: defender-endpoint / linux
-- Article date: 2026-04-09
 - Summary: Linuxで Defender for Endpoint クライアント アナライザーを実行する
 
 LinuxのMicrosoft Defender for Endpointに問題があり、サポートが必要な場合は、クライアント アナライザー ツールからの出力を提供するように求められる場合があります。 これは、管理者とサポート チームがMicrosoft Defender for Endpointに関する問題のトラブルシューティングを行うのに役立つ診断ツールです。 インストール、構成、サービス正常性、ログ、接続状態などに関する詳細情報が収集されます。このツールは、主にシステムの正常性の確認、構成の検証、潜在的な問題のトラブルシューティングに使用されます。
@@ -4672,8 +4666,6 @@ Windows では、キャリッジ リターン文字とライン フィード文�
 ## macOS でクライアント アナライザーを実行する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/run-analyzer-macos
-- Service: defender-endpoint / macos
-- Article date: 2026-02-05
 - Summary: Mac 上の Defender for Endpoint Client Analyzer を使用して、正常性またはパフォーマンスの問題の原因を特定する方法について説明します。
 
 macOS でMicrosoft Defender for Endpointで信頼性またはデバイスの正常性の問題が発生している場合は、XMDE クライアント アナライザーを使用してこれらの問題を診断できます。 この記事では、クライアント アナライザー ツールを使用する 2 つの方法について説明します。
@@ -4887,8 +4879,6 @@ OS トレース機能を使用して、Defender for Endpoint パフォーマン�
 ## Windows でクライアント アナライザーを実行する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/run-analyzer-windows
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-02
 - Summary: Windows で Microsoft Defender for Endpoint クライアント アナライザーを実行する方法について説明します。
 
 ヒント
@@ -4997,8 +4987,6 @@ Windows 8.1、Windows Server 2016、または Microsoft Monitoring Agent (MMA) �
 ## Microsoft Defender for Endpointに最近オンボードされたデバイスで検出テストを実行する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/run-detection-test
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-02
 - Summary: Microsoft Defender for Endpoint サービスに最近オンボードされたデバイスで検出テスト スクリプトを実行し、適切に追加されていることを確認します。
 
 管理用のMicrosoft Defender for Endpoint サービスにデバイスを追加すると、オンボードと呼ばれます。 オンボーディングを行うと、デバイスは正常性に関するシグナルを Microsoft Defender for Endpoint に報告できるようになります。
@@ -5041,8 +5029,6 @@ Windows 8.1、Windows Server 2016、または Microsoft Monitoring Agent (MMA) �
 ## Microsoft Defender ウイルス対策でオンデマンド スキャンを実行してカスタマイズする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/run-scan-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-15
 - Summary: Windows セキュリティ アプリを使用して、PowerShell、Windows Management Instrumentation、またはエンドポイントで個別にオンデマンド スキャンを実行して構成する
 
 個々のエンドポイントでオンデマンド スキャンを実行できます。 これらのスキャンはすぐに開始され、スキャンのパラメーター (場所や種類など) を定義できます。 スキャンを実行するときは、クイック スキャン、フル スキャン、カスタム スキャンの 3 種類から選択できます。 ほとんどの場合、クイック スキャンを使用します。 クイック スキャンでは、レジストリ キーや既知の Windows スタートアップ フォルダーなど、システムで起動するためにマルウェアが登録されている可能性があるすべての場所を確認します。
@@ -5165,8 +5151,6 @@ MpCmdRun とさまざまな`-ScanType`値の詳細については、「[MpCmdRun
 ## Microsoft セーフティ スキャナー ダウンロード - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/safety-scanner-download
-- Service: defender-endpoint / reference
-- Article date: 2025-04-04
 - Summary: Microsoft Safety Scannerをダウンロードして、Windows上で手動でマルウェアスキャンを行い、特定された脅威による変更を元に戻しましょう。 要件とスキャン方法をご覧ください。
 
 Microsoft セーフティ スキャナーは、Windows コンピューターからマルウェアを見つけて削除するように設計されたスキャン ツールです。 それをダウンロードしてスキャンを実行してマルウェアを見つけ、特定された脅威によって行われた変更を元に戻そうとします。
@@ -5214,8 +5198,6 @@ Safety Scanner は、Windows 11、Windows 10、Windows 10 Tech Preview、Windows
 ## サンドボックス環境Microsoft Defenderウイルス対策を実行する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/sandbox-mdav
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-02
 - Summary: この記事では、サンドボックスでMicrosoft Defenderウイルス対策を実行して、改ざんに対してさらに強化する方法について説明します。
 
 この記事では、サンドボックス環境でMicrosoft Defenderウイルス対策を実行して、改ざんに対する保護を強化する方法について説明します。
@@ -5314,8 +5296,6 @@ Microsoft Defenderウイルス対策は、不要な I/O を回避するために
 ## LinuxでMicrosoft Defender for Endpointを使用して Anacron を使用してウイルス対策スキャンをスケジュールする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scan-anacron
-- Service: defender-endpoint / linux
-- Article date: 2025-05-15
 - Summary: organizationの資産をより適切に保護するために、LinuxのMicrosoft Defender for Endpointでウイルス対策スキャンをスケジュールする方法について説明します。
 
 LinuxのMicrosoft Defenderウイルス対策のスキャンを実行するには、「[サポートされているコマンド](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-resources#supported-commands)」を参照してください。
@@ -5491,8 +5471,6 @@ Linux 上の Microsoft Defender Endpoint で Microsoft Defender Antivirus のス
 ## LinuxでMicrosoft Defender for Endpointを使用して crontab を使用してウイルス対策スキャンをスケジュールする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scan-crontab
-- Service: defender-endpoint / linux
-- Article date: 2025-05-04
 - Summary: organizationの資産をより適切に保護するために、Microsoft Defender for Endpoint (Linux) の自動スキャン時間をスケジュールする方法について説明します。
 
 Linuxのスキャンを実行するには、「[サポートされているコマンド](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-resources#supported-commands)」を参照してください。
@@ -5763,8 +5741,6 @@ crontab -u username -r
 ## Microsoft Defenderウイルス対策を使用した定期的なクイック スキャンとフル スキャンについて - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scans
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-02
 - Summary: 定期的な (スケジュールされた) スキャンについて説明します。実行するタイミングや、完全スキャンとクイック スキャンのどちらを実行するかなど
 
 デバイスで定期的にスケジュールされたウイルス対策スキャンを設定できます。 これらのスケジュールされたスキャンは、常時オン、リアルタイム保護、オンデマンド [ウイルス対策スキャンに](https://learn.microsoft.com/ja-jp/defender-endpoint/run-scan-microsoft-defender-antivirus) 加えて行われます。 スキャンのスケジュールを設定するときに、スキャンの種類、スキャンを実行するタイミング、Microsoft Defender[ウイルス対策保護の更新](https://learn.microsoft.com/ja-jp/defender-endpoint/manage-protection-updates-microsoft-defender-antivirus)後、またはデバイスが使用されていない場合にスキャンを実行するかどうかを指定できます。 必要に応じて、修復アクションを完了するように特別なスキャンを設定することもできます。
@@ -5857,8 +5833,6 @@ Network-Attached ストレージ (NAS) または記憶域ネットワーク (SAN
 ## グループ ポリシーを使用してウイルス対策スキャンをスケジュールする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scans-group-policy
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-02
 - Summary: グループ ポリシーを使用してウイルス対策スキャンを設定する
 
 この記事では、グループ ポリシーを使用してスケジュールされたスキャンを構成する方法について説明します。 Active Directory ドメインでWindows エンドポイントを管理し、スキャンのタイミング、頻度、CPU 使用率を一元的に制御する場合は、グループ ポリシーを使用します。 対象となる設定には、毎日および毎週のスキャン スケジュール、CPU 調整、ランダム化、修復スキャンが含まれます。 スキャンのスケジュール設定とスキャンの種類の詳細については、「[スケジュールされたクイックスキャンまたは完全なMicrosoft Defenderウイルス対策スキャンについて](https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scans)」を参照してください。
@@ -5986,8 +5960,6 @@ Network-Attached ストレージ (NAS) または記憶域ネットワーク (SAN
 ## Microsoft Intuneを使用してウイルス対策スキャンをスケジュールする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scans-intune
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-15
 - Summary: IntuneでスケジュールされたMicrosoft Defenderアンチウイルススキャンを設定し、日次および週次スケジュール、CPU使用率、Windowsデバイスへのキャッチアップスキャンを含みます。
 
 セキュリティ管理者はMicrosoft Intuneを使って、管理型WindowsデバイスでMicrosoft Defenderアンチウイルススキャンをスケジュールできます。 この記事では、アンチウイルスポリシーの作成方法、日次および週次スキャンのスケジュール、CPU使用率やキャッチアップスキャン設定の設定方法について説明します。 スキャンの種類の選択については、「[スケジュールされたクイックまたはフルのMicrosoft Defenderアンチウイルススキャンについて](https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scans)」をご覧ください。
@@ -6123,8 +6095,6 @@ Microsoftは、常にリアルタイムで保護されたクイックスキャ�
 ## Linux上でMicrosoft Defender for Endpointのウイルス対策スキャンをスケジューリングする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scans-linux
-- Service: defender-endpoint
-- Article date: 2026-09-10
 - Summary: Microsoft Defenderポータル、Microsoft Intune、マネージドJSON、またはコマンドラインを使って、Linux上でMicrosoft Defender for Endpointのウイルス対策スキャンをスケジュールする方法を学びましょう。
 
 Linux版Microsoft Defender for Endpointに内蔵されたスケジュールされたアンチウイルススキャンは、ITおよびセキュリティ管理者がカスタムcronジョブなしで一貫したスキャンスケジュールを適用するのに役立ちます。 日次および間隔ベースのクイックスキャン、週次クイックまたはフルスキャン、パフォーマンス、アイドルステート挙動、セキュリティインテリジェンスの更新、除外、ランダムな開始時間を制御するオプションを設定できます。
@@ -6247,24 +6217,24 @@ Intuneに登録されていないデバイスについては、まず[Defender f
 
 ```json
 {
-  "antivirusEngine": {
-    "scheduledScan": "enabled"
-  },
-  "scheduledScan": {
-    "weeklyConfiguration": {
-      "dayOfWeek": 7,
-      "scanType": "full",
-      "timeOfDay": 180
-    },
-    "dailyConfiguration": {
-      "timeOfDay": 180
-    },
-    "runScanWhenIdle": true,
-    "lowPriorityScheduledScan": true,
-    "checkForDefinitionsUpdate": true,
-    "ignoreExclusions": true,
-    "randomizeScanStartTime": 3
-  }
+  "antivirusEngine": {
+    "scheduledScan": "enabled"
+  },
+  "scheduledScan": {
+    "weeklyConfiguration": {
+      "dayOfWeek": 7,
+      "scanType": "full",
+      "timeOfDay": 180
+    },
+    "dailyConfiguration": {
+      "timeOfDay": 180
+    },
+    "runScanWhenIdle": true,
+    "lowPriorityScheduledScan": true,
+    "checkForDefinitionsUpdate": true,
+    "ignoreExclusions": true,
+    "randomizeScanStartTime": 3
+  }
 }
 ```
 
@@ -6371,8 +6341,6 @@ mdatp scan list
 ## PowerShell を使用してウイルス対策スキャンをスケジュールする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scans-powershell
-- Service: defender-endpoint / ngp
-- Article date: 2026-08-21
 - Summary: Set-MpPreference PowerShell コマンドレットを使用して、スキャンのタイミング、スキャンの種類、CPU 使用率の設定など、スケジュールされたMicrosoft Defenderウイルス対策スキャンを構成します。
 
 この記事では、[Set-MpPreference](https://learn.microsoft.com/ja-jp/powershell/module/defender/set-mppreference) PowerShell コマンドレットを使用して、Windows デバイスでスケジュールされたスキャンを構成する方法について説明します。 セキュリティ管理者は、これらのパラメーターを使用して、Microsoft Defender ウイルス対策のスキャンの種類、タイミング、頻度、CPU 使用率、キャッチアップ動作を制御できます。 スキャンのスケジュール設定とスキャンの種類の詳細については、「[スケジュールされたクイックスキャンまたは完全なMicrosoft Defenderウイルス対策スキャンについて](https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scans)」を参照してください。
@@ -6512,8 +6480,6 @@ Set-MpPreference -ScanParameters FullScan -ScanScheduleDay Wednesday -ScanSchedu
 ## Windows Management Instrumentation を使用してウイルス対策スキャンをスケジュールする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scans-wmi
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-02
 - Summary: Windows Management Instrumentation (WMI) を使用して、スキャンのタイミング、アイドルのみのスキャン、修復スケジュール、毎日のクイック スキャン設定など、スケジュールされたMicrosoft Defenderウイルス対策スキャンを構成します。
 
 この記事では、Windows Management Instrumentation (WMI) を使用して、スケジュールされた Microsoft Defender ウイルス対策スキャンを構成する方法について説明します。 WMI は、プログラムによって、またはグループ ポリシーが使用できない環境でスキャン スケジュールを管理する管理者に役立ちます。 スキャンのタイミングの設定、アイドルのみのスキャンの構成、修復のスケジュール設定、毎日のクイック スキャン時間の定義を行う方法について説明します。 スキャンのスケジュール設定とスキャンの種類の詳細については、「[スケジュールされたクイックスキャンまたは完全なMicrosoft Defenderウイルス対策スキャンを構成する](https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scans)」を参照してください。
@@ -6602,8 +6568,6 @@ ScanScheduleQuickScanTime
 ## Microsoft Defender for Endpoint における設定保護 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/secure-controlled-configuration
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-29
 - Summary: 構成保護がクラウド管理のMicrosoft Defenderアンチウイルス設定をどのように強制し、設定のドリフトやポリシーの競合を防止するかを学びましょう。
 
 Important
@@ -6773,8 +6737,6 @@ MpCmdRun.exe -Config -ResetControlledConfiguration
 ## Microsoft Update ソースからのセキュリティ インテリジェンス更新プログラムのトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/security-intelligence-update-tshoot
-- Service: defender-endpoint / ngp
-- Article date: 2025-05-08
 - Summary: Microsoft Update ソースからセキュリティ インテリジェンス更新プログラムのトラブルシューティングを行う方法について説明します。
 
 この記事では、最初のソースが Microsoft Update (旧称 Windows Update) の場合に、Microsoft Defender ウイルス対策のセキュリティ インテリジェンス更新プログラムのトラブルシューティングを行う方法について説明します。 セキュリティ インテリジェンス更新プログラムの入手に関する問題をトラブルシューティングするには、次の手順に従います。
@@ -6832,8 +6794,6 @@ MpCmdRun.exe -Config -ResetControlledConfiguration
 ## 新しいバージョンのMicrosoft Defender for Endpointのサーバー移行シナリオ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/server-migration
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-02
 - Summary: 以前の MMA ベースのソリューションから現在の Defender for Endpoint 統合ソリューション パッケージにサーバーを移行する方法の概要については、この記事を参照してください。
 
 注:
@@ -6933,8 +6893,6 @@ Microsoft Defender for Cloud を使用している場合は、自動アップグ
 ## Microsoft Defender for Endpoint の標準接続用 URL - 商用版 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/standard-device-connectivity-urls-commercial
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-03
 - Summary: 米国の商用クラウド環境のMicrosoft Defender for Endpointでデバイスのオンボードと保守に必要な標準接続 URL の一覧を取得します。
 
 この記事では、商用クラウド環境でデバイスをMicrosoft Defender for Endpointにオンボードおよび保守するために必要な URL の一覧を示します。 この一覧を使用して、デバイスが必要なサービスに到達できるようにファイアウォールまたはプロキシの許可規則を設定します。
@@ -7133,8 +7091,6 @@ Linux サーバーの場合、次の表に、Microsoft 以外のウイルス対�
 ## Microsoft Defender for Endpoint の標準接続用 URL - 米国政府向け - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/standard-device-connectivity-urls-gov
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-03
 - Summary: 米国政府機関向けクラウド環境のMicrosoft Defender for Endpointでデバイスのオンボードと保守に必要な標準接続 URL の一覧を取得します。
 
 この記事では、GCC、GCC High、DoD など、米国政府のクラウド環境でデバイスをMicrosoft Defender for Endpointにオンボードおよび保守するために必要な標準の接続 URL を示します。 ネットワーク管理者とセキュリティ管理者は、エンドポイント サービスのDefenderが正しく通信できるように、ファイアウォールとプロキシ サーバーを介してこれらの URL を許可する必要があります。
@@ -7294,8 +7250,6 @@ Linux サーバーの場合、次の表に、Microsoft 以外のウイルス対�
 ## Microsoft Defender for Endpoint の簡素化された接続 URL - commercial - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/streamlined-device-connectivity-urls-commercial
-- Service: defender-endpoint / onboard
-- Article date: 2026-09-03
 - Summary: 米国の商用クラウド環境のMicrosoft Defender for Endpointでデバイスのオンボードと保守に必要な合理化された接続 URL の一覧を取得します。
 
 この記事の簡略化された接続URLを使って、商用クラウド環境のMicrosoft Defender for Endpointでデバイスをオンボーディングし、保守してください。 これらのURLでネットワークファイアウォールやプロキシの設定を設定し、デバイスがDefender for Endpointクラウドサービスと通信できるようにします。
@@ -7545,8 +7499,6 @@ Linux サーバーの場合、次の表に、Microsoft 以外のウイルス対�
 ## Microsoft Defender for Endpoint の簡素化された接続 URL - 米国政府向け環境 (プレビュー) - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/streamlined-device-connectivity-urls-gov
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-03
 - Summary: 米国政府機関向けクラウド環境 (GCC、GCC High、DoD) のMicrosoft Defender for Endpointでデバイスのオンボードと保守に必要な合理化された接続 URL の一覧を取得します。
 
 重要
@@ -7709,8 +7661,6 @@ Linux サーバーの場合、次の表に、Microsoft 以外のウイルス対�
 ## Microsoft 以外のエンドポイント保護からMicrosoft Defender for Endpointに移行する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/switch-to-mde-overview
-- Service: defender-endpoint / onboard
-- Article date: 2024-09-21
 - Summary: Microsoft Defender for Endpointに移動します。これには、エンドポイント保護ソリューションのMicrosoft Defenderウイルス対策が含まれます。
 
 Microsoft 以外のエンドポイント保護ソリューションから[Microsoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint)に移行する準備ができている場合、またはプロセスに関係するものに関心がある場合は、この記事をガイドとして使用してください。 この記事では、 [Defender for Endpoint Plan 1 またはプラン 2](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint) に移行する全体的なプロセスについて説明します。 次の図は、移行プロセスの概要を示しています。
@@ -7744,8 +7694,6 @@ Defender for Endpoint に移行するプロセスは、次の表に示すよう�
 ## Microsoft Defender for Endpointへの移行 - 準備 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/switch-to-mde-phase-1
-- Service: defender-endpoint / onboard
-- Article date: 2026-09-15
 - Summary: Microsoft Defender for Endpointへの移行準備をし、デバイスの更新、ライセンスの確認、ポータルアクセスの設定、接続要件の確認を行ってください。
 
 オンボーディング前にデバイスの更新、ライセンスの確認、ポータルアクセスの設定、接続の確認、ベースラインパフォーマンスデータの取得などを行い、組織をDefender for Endpointへの移行に備えましょう。
@@ -7857,8 +7805,6 @@ Windows パフォーマンス モニター(`perfmon`)を使って、Windowsク�
 ## 移行中にMicrosoft Defender for Endpointを設定する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/switch-to-mde-phase-2
-- Service: defender-endpoint / onboard
-- Article date: 2026-09-15
 - Summary: Defender for Endpoint に移動します。 セットアップ プロセスを確認します。これには、Microsoft Defenderウイルス対策のインストールが含まれます。
 
 | [Image: 移行フェーズ 1 の図: エンドポイントのDefenderに移行するための環境を準備します。][フェーズ 1: 環境を準備する](https://learn.microsoft.com/ja-jp/defender-endpoint/switch-to-mde-phase-1) | [Image: 移行フェーズ 2 の図: エンドポイント環境のDefenderを設定します。]フェーズ 2: 設定 | [Image: 移行フェーズ 3: デバイスをMicrosoft Defender for Endpointにオンボードする図。][フェーズ 3: エンドポイントのDefenderにデバイスをオンボードする](https://learn.microsoft.com/ja-jp/defender-endpoint/switch-to-mde-phase-3) |
@@ -8060,8 +8006,6 @@ Microsoft Defenderウイルス対策の除外を構成する場合は、既存�
 ## Microsoft Defender for Endpoint への移行 - 導入 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/switch-to-mde-phase-3
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-02
 - Summary: デバイスをMicrosoft Defender for Endpointにオンボードし、検出テストを実行し、ウイルス対策パッシブ モードMicrosoft Defender確認し、ウイルス対策の更新プログラムを取得し、Microsoft以外のソリューションをアンインストールします。
 
 | [Image: フェーズ 1 の準備が強調表示されている移行フェーズの図。][フェーズ 1: 準備](https://learn.microsoft.com/ja-jp/defender-endpoint/switch-to-mde-phase-1) | [Image: フェーズ 2 のセットアップが強調表示されている移行フェーズの図。][フェーズ 2: 設定](https://learn.microsoft.com/ja-jp/defender-endpoint/switch-to-mde-phase-2) | [Image: フェーズ 3 オンボードが現在の手順として強調表示されている移行フェーズの図。]フェーズ 3: 導入 |
@@ -8105,7 +8049,7 @@ Microsoft Defender for Endpointへのデバイスのオンボードを開始す�
 | Windows 10 以降Windows Server 2016以降Windows Server バージョン 1803 以降Windows Server 2012 R2 | [Microsoft Intuneまたはモバイル デバイス管理](https://learn.microsoft.com/ja-jp/defender-endpoint/configure-endpoints-mdm)[Microsoft Configuration Manager](https://learn.microsoft.com/ja-jp/defender-endpoint/configure-endpoints-sccm)[グループ ポリシー](https://learn.microsoft.com/ja-jp/defender-endpoint/configure-endpoints-gp)[VDI スクリプト](https://learn.microsoft.com/ja-jp/defender-endpoint/configure-endpoints-vdi)[ローカル スクリプト (最大 10 台のデバイス)](https://learn.microsoft.com/ja-jp/defender-endpoint/configure-endpoints-script) ローカル スクリプトメソッドは概念実証に適していますが、運用環境のデプロイには使用しないでください。 運用環境のデプロイでは、グループ ポリシー、Microsoft Configuration Manager、またはIntuneを使用することをお勧めします。 |
 | Windows Server 2008 R2 SP1 | [Microsoft Monitoring Agent (MMA)](https://learn.microsoft.com/ja-jp/defender-endpoint/onboard-downlevel#install-and-configure-microsoft-monitoring-agent-windows-81-only) または [Microsoft Defender for Cloud](https://learn.microsoft.com/ja-jp/azure/security-center/security-center-wdatp) Microsoft Monitoring Agent が Log Analytics エージェントAzureになりました。 詳細については、「 [Log Analytics エージェントの概要](https://learn.microsoft.com/ja-jp/azure/azure-monitor/platform/log-analytics-agent)」を参照してください。 |
 | Windows 8.1 エンタープライズWindows 8.1 ProWindows 7 SP1 ProWINDOWS 7 SP1 | [Microsoft監視エージェント (MMA)](https://learn.microsoft.com/ja-jp/defender-endpoint/onboard-downlevel)Microsoft Monitoring Agent が Log Analytics エージェントAzureになりました。 詳細については、「 [Log Analytics エージェントの概要](https://learn.microsoft.com/ja-jp/azure/azure-monitor/platform/log-analytics-agent)」を参照してください。 |
-| ** Windows サーバーLinux サーバー** | [Microsoft Defender for Cloudとの統合](https://learn.microsoft.com/ja-jp/defender-endpoint/azure-server-integration) |
+| **Windows サーバーLinux サーバー** | [Microsoft Defender for Cloudとの統合](https://learn.microsoft.com/ja-jp/defender-endpoint/azure-server-integration) |
 | macOS | [ローカル スクリプト](https://learn.microsoft.com/ja-jp/defender-endpoint/mac-install-manually)[Microsoft Intune](https://learn.microsoft.com/ja-jp/defender-endpoint/mac-install-with-intune)[JAMF Pro](https://learn.microsoft.com/ja-jp/defender-endpoint/mac-install-with-jamf)[モバイル デバイス管理](https://learn.microsoft.com/ja-jp/defender-endpoint/mac-install-with-other-mdm) |
 | Linux | [ローカル スクリプト](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-install-manually)[人形](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-install-with-puppet)[アンシブル](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-install-with-ansible)[シェフ](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-deploy-defender-for-endpoint-with-chef) |
 | Android | [Microsoft Intune](https://learn.microsoft.com/ja-jp/intune/intune-service/protect/microsoft-defender-deploy-android) |
@@ -8221,8 +8165,6 @@ Defender for Endpoint にオンボードし、以前の Microsoft 以外のソ�
 ## Microsoft Defender for Endpointに移行するときの問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/switch-to-mde-troubleshooting
-- Service: defender-endpoint / onboard
-- Article date: 2025-02-12
 - Summary: Microsoft Defender for Endpointに移行するときに問題のトラブルシューティングを行う方法について説明します。
 
 この記事では、Microsoft 以外のエンドポイント保護ソリューションからMicrosoft Defender for Endpointに移行するときに問題が発生しているセキュリティ管理者のトラブルシューティング情報について説明します。
@@ -8326,8 +8268,6 @@ Windows Server 2016で Microsoft 以外のウイルス対策/マルウェア対�
 ## Microsoft Defenderウイルス対策の除外を保護する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-antivirus-exclusions
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-08
 - Summary: 改ざん防止を使用して Microsoft Defender ウイルス対策の除外を保護するための要件を確認し、Windows デバイスで保護が有効になっていることを確認してください。
 
 Windowsデバイスでは、改ざん防止により組織管理の[Microsoft Defenderアンチウイルス除外への](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-exclusions-configure)不正な変更を防ぐことができます。 除外保護の要件を確認し、Registry Editorを使って保護が有効かどうかを確認してください。 改ざん防止除外事項がWindowsとmacOSでどのように異なるかの概要については、「[タンパー保護除外」](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-overview#tamper-protection-exclusions)を参照してください。
@@ -8387,8 +8327,6 @@ Caution
 ## 改ざん防止についてよく寄せられる質問 (FAQ) - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-faq
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-08
 - Summary: WindowsおよびmacOSデバイスでのMicrosoft Defender for Endpoint改ざん防止の設定と管理に関するよくある質問への回答が得られます。
 
 改ざん防止の要件、対応プラットフォーム、設定方法、ポリシーの優先順位、除外事項、アラートについての回答が得られます。
@@ -8481,13 +8419,7 @@ Yes. Configuration Managerは、Intune管理センターからテナントアタ
 ## LinuxのMicrosoft Defender for Endpointで監査モードで改ざん保護を使用 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-linux-audit-mode
-- Service: defender-endpoint / linux
-- Article date: 2026-09-09
 - Summary: サポートされているLinuxデバイス上で、Microsoft Defender for Endpointの監査モードで改ざん防止の検証、テスト、調査方法を学びましょう。
-
-Important
-
-この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。
 
 Linux版Microsoft Defender for Endpointの監査モードでのタンパー保護は、設定ファイル、ディレクトリ、プロセス、サービスなどのDefender for Endpointの資産に対する不正な変更を検出します。 rootユーザーを含む任意のユーザーによる変更を検出し、活動をブロックせずにアラートを生成します。
 
@@ -8506,7 +8438,7 @@ Linuxデバイスでは、 **監査** モードは以下の改ざん行為を検
 
 監査モードで改ざん防止を使用する前に、デバイスが以下の要件を満たしているか確認してください:
 
-- Insiders-Slow リングの Defender for Endpoint バージョン `101.26072.0004`（2026 年 9 月）以降。
+- Defender Endpoint バージョン `101.26102.0001` (2026 年 12 月) 以降。 監査モードでのタンパー保護はデフォルトで有効化され、2026年12月初旬から段階的に展開されます。
 - `https://config.edge.skype.com/config/v1`へのアクセスを許可してください。 詳細については、[Microsoft Defender for Endpoint streamlined connectivity URLs - commercial](https://learn.microsoft.com/ja-jp/defender-endpoint/streamlined-device-connectivity-urls-commercial#urls-used-for-core-functionality)をご覧ください。
 - タンパー保護には、BPFタイプフォーマット(BTF)を備えた拡張バークレーパケットフィルター(eBPF)をサポートするLinuxカーネルが必要です。 BTFは、Defender for Endpointが改ざん未遂を検出するために使用するファイルおよびプロセスコンテキストを提供します。 以下のLinuxディストリビューションおよびカーネルバージョンがサポートされています:
 
@@ -8548,13 +8480,11 @@ Linuxデバイスでは、 **監査** モードは以下の改ざん行為を検
 
     Important
 
-    ^\*^ Ubuntu 20.04およびUbuntu 22.04では、以下の汎用カーネルバージョンはサポートされていません: `5.15.0-144`、 `5.15.0-150`、 `5.15.0-151`、 `5.15.0-152`。
+    ^\*^ Ubuntu 20.04 および Ubuntu 22.04 では、 `5.15.0-144`、 `5.15.0-150`、 `5.15.0-151`、 `5.15.0-152` の汎用カーネルバージョンはサポートされていません。
 
 ### 監査モードで改ざん保護を有効にする
 
-プレビュー中は監査モードで改ざん保護がデフォルトで有効です。 構成は必要ありません。
-
-この機能は、条件を満たす Insiders-Slow リング内の対象デバイスに対して、2週間かけて段階的に展開されます。
+監査モードでのタンパー保護はデフォルトで有効になっています。 顧客の設定は不要です。
 
 ### 監査モード有効化の検証
 
@@ -8599,6 +8529,8 @@ sudo vim /etc/opt/microsoft/mdatp/managed/mdatp_managed.json
 
 ファイルを編集して保存してください。 この試みはMicrosoft Defenderポータルに改ざん警告を発生させます。 アラートには開始プロセスやターゲットファイルに関する情報が含まれています。
 
+### 正当な改ざん活動のアラートを調整する
+
 既知の承認済みアクティビティに起因するアラート ノイズを減らすには、[正当な改ざんアクティビティに対してアラートを調整する](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-overview#tune-alerts-for-legitimate-tampering-activity)を参照してください。
 <!-- /MSL-PAGE -->
 
@@ -8608,8 +8540,6 @@ sudo vim /etc/opt/microsoft/mdatp/managed/mdatp_managed.json
 ## macOS上のMicrosoft Defender for Endpointの改ざん防止設定 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-macos-configure
-- Service: defender-endpoint / macos
-- Article date: 2026-09-15
 - Summary: Intune、Jamf、またはmdatpコマンドラインツールを使ってmacOSのMicrosoft Defender for Endpointの改ざん防止設定方法を学びましょう。
 
 Microsoft Defender for Endpointのタンパー保護は、macOSデバイス上のセキュリティ設定、ファイル、プロセスへの不正な変更を防ぐのに役立ちます。 また、不正ユーザーによるDefender for Endpointの削除を防ぐ助けにもなります。
@@ -8974,8 +8904,6 @@ Warning
 ## 改ざん防止の概要 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-overview
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-09
 - Summary: 改ざん防止がWindowsおよびmacOSデバイスでの不正な変更を防ぎ、Linuxデバイスでの改ざん検出をプレビューで学びましょう。
 
 Microsoft Defender for Endpointのタンパー保護は、重要なセキュリティ設定が無効化または変更されるのを防ぐのに役立ちます。 サイバー攻撃の際、攻撃者はしばしばデバイスのセキュリティ機能を無効化しようとし、データにアクセスしたり、マルウェアをインストールしたり、データや身元、デバイスを悪用しようとします。
@@ -8998,8 +8926,8 @@ Note
 
 Windowsデバイスでは、改ざん防止には以下のモードがあります。
 
-- **無効**: タンパー保護はオフになっています。
-- **有効:**タンパー保護が有効で、以下の改ざん防止設定は変更できません。
+- **無効化**: タンパー保護がオフになっています。
+- **有効:**タンパー保護が有効で、以下の改ざん保護設定は変更できません。
     - ウイルスと脅威の保護は引き続き有効です。
     - リアルタイム保護はオンのままです。
     - 動作の監視はオンのままです。
@@ -9024,24 +8952,20 @@ Note
 
 Windowsデバイスでは、改ざん防止は[標準的な攻撃面削減(ASR)ルール](https://learn.microsoft.com/ja-jp/defender-endpoint/attack-surface-reduction-rules-overview#asr-rules)を含む改ざん防止機能の一部です。 タンパー保護も [組み込み保護](https://learn.microsoft.com/ja-jp/defender-endpoint/built-in-protection) の重要な一部です。 詳細については、以下を参照してください:
 
-- [組み込みの保護はランサムウェアから保護するのに役立ちます](https://learn.microsoft.com/ja-jp/defender-endpoint/built-in-protection) (記事)
-- [すべてのエンタープライズ顧客に対して改ざん防止が有効になっている](https://techcommunity.microsoft.com/t5/microsoft-defender-for-endpoint/tamper-protection-will-be-turned-on-for-all-enterprise-customers/ba-p/3616478) (Tech Community のブログ投稿)
+- [内蔵の保護機能がランサムウェアから守るのに役立ちます](https://learn.microsoft.com/ja-jp/defender-endpoint/built-in-protection) (記事)
+- [タンパー保護はすべてのエンタープライズ顧客向けに有効になっています](https://techcommunity.microsoft.com/t5/microsoft-defender-for-endpoint/tamper-protection-will-be-turned-on-for-all-enterprise-customers/ba-p/3616478)(Tech Community ブログ記事)
 
 #### macOS デバイスの改ざん防止モード
 
 macOSデバイスでは、改ざん防止には以下のモードがあります:
 
-- **無効**: 改ざん防止は無効になっています。
-- **監査**: 改ざん防止機能は、Defender for Endpoint エージェントをアンインストールしようとする試行や、Defender for Endpoint ファイルを作成、削除、名前の変更、または変更しようとする試行をログに記録します。 試みをブロックするわけではありません。 監査モードはDefender for Endpointのインストール後のデフォルトです。
-- **ブロック**:Tamper Protection は、Defender for Endpointエージェントのアンインストールや、Defender for Endpointファイルの作成、削除、名前変更、変更を阻止します。 `wdavdaemon`プロセスを停止しようとするコマンドも失敗します。
+- **無効化**: タンパー保護がオフになっています。
+- **監査**: 改ざん防止は、Defender for Endpoint エージェントのアンインストールや、Defender for Endpoint ファイルの作成、削除、名前変更、変更の試行をログに記録します。 試みをブロックするわけではありません。 監査モードはDefender for Endpointのインストール後のデフォルトです。
+- **ブロック**: Tamper Protection は、Defender for Endpoint エージェントのアンインストールや Defender for Endpoint ファイルの作成、削除、名前変更、変更をブロックします。 `wdavdaemon`プロセスを停止しようとするコマンドも失敗します。
 
 設定方法および優先順位については、[macOSの「Microsoft Defender for Endpointの改ざん保護の設定](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-macos-configure)」をご覧ください。
 
 #### Linuxデバイスにおけるタンパー保護モード
-
-Important
-
-Linux デバイスのタンパー保護は現在、プレビュー段階です。
 
 Linuxデバイスでは、改ざん保護は現在 **監査モードでのみ** 利用可能です。 監査モードは、rootユーザーが変更を加えた場合でも、Defender for Endpointの資産に対する不正な変更を検出・報告します。 アクティビティをブロックするわけではありません。
 
@@ -9059,8 +8983,8 @@ Linuxデバイスでは、改ざん保護は現在 **監査モードでのみ** 
 
 改ざん防止は、次のいずれかのオペレーティング システムを実行しているデバイスで使用できます。
 
-- 監査モードで改ざん防止が現在プレビュー段階にある[対応Linuxディストリビューションおよびカーネルバージョン](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-linux-audit-mode#prerequisites)。
-- [MacOSデバイス](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-macos-configure)では、改ざん防止がプラットフォーム固有のモードや動作を使用します。
+- [対応Linuxディストリビューションおよびカーネル バージョン](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-linux-audit-mode#prerequisites)。改ざん防止の監査モードは現在プレビューです。
+- [macOSデバイス](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-macos-configure)では、改ざん防止がプラットフォーム固有のモードや挙動を使用します。
 - Windows 10以降、エンタープライズマルチセッションも含まれます。
 - Windows Server 2016以降のバージョンです。
 - Windows Server、バージョン1803以降。
@@ -9085,13 +9009,13 @@ Windows Server 2016では、改ざん保護が有効になっていると、Wind
 
 必要な権限は、改ざん防止の設定方法によって異なります:
 
-- **Microsoft Intune**:あなたのアカウントは、組み込みの**Intuneエンドポイントセキュリティマネージャー**の役割に相当するRBAC権限を持っています。 [Endpoint Security Manager](https://learn.microsoft.com/ja-jp/intune/fundamentals/role-based-access-control/ref-built-in-roles#endpoint-security-manager)を参照してください。
-- **Microsoft Defenderポータル**:あなたのアカウントは[、Microsoft Defender XDR統合ロールベースアクセス制御(RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac)において、**認証および設定/セキュリティ設定/コアセキュリティ設定(管理)**権限を持っています。 **グローバル管理者**^\*^、**セキュリティ管理者**、**セキュリティオペレーター**の各Microsoft Entra役割にこの権限が付与されます。 [Microsoft Defender unified RBACのパーミッション](https://learn.microsoft.com/ja-jp/defender-xdr/custom-permissions-details#authorization-and-settings)を参照してください。
-- **Windows セキュリティアプリ**:Windowsデバイスには管理者権限があります。
+- **Microsoft Intune**:あなたのアカウントには、組み込みの Intune **Endpoint Security Manager** ロールと同等の RBAC 権限があります。 [Endpoint Security Manager](https://learn.microsoft.com/ja-jp/intune/fundamentals/role-based-access-control/ref-built-in-roles#endpoint-security-manager)を参照してください。
+- **Microsoft Defender ポータル**:あなたのアカウントは、[Microsoft Defender XDR 統一ロールベースアクセス制御(RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac)において、**認証および設定/セキュリティ設定/コアセキュリティ設定(管理)**権限を持っています。 **グローバル管理者**^\*^、**セキュリティ管理者**、**セキュリティオペレーター**の各Microsoft Entra役割にこの権限が付与されます。 [Microsoft Defender unified RBACのパーミッション](https://learn.microsoft.com/ja-jp/defender-xdr/custom-permissions-details#authorization-and-settings)を参照してください。
+- **Windows セキュリティ アプリ**:Windows デバイスに管理者権限があります。
 
 Important
 
-^\*^ 最小権限の原則に従い、必要な権限だけを割り当ててください。 グローバル管理者の役割は非常に特権的です。 緊急時や、あまり特権のない役割が使えない状況に限定してください。
+^\*^ 最小権限の原則に従い、アカウントに必要な権限のみを割り当ててください。 グローバル管理者の役割は非常に特権的です。 緊急時や、あまり特権のない役割が使えない状況に限定してください。
 
 #### デバイスオンボーディング要件
 
@@ -9105,23 +9029,23 @@ IntuneやMicrosoft Defenderポータルを使って改ざん防止を設定す�
 
     - あなたはIntuneのライセンスを持っています。 Intuneは別の製品で、すべてのDefender for Endpointサブスクリプションに含まれているわけではありません。 [「Microsoft Intune ライセンス」を](https://learn.microsoft.com/ja-jp/intune/intune-service/fundamentals/licenses)参照してください。
     - 組織は [Intune を使用してデバイスを管理します](https://learn.microsoft.com/ja-jp/intune/intune-service/fundamentals/manage-devices)。 この機能では、共同管理デバイスはサポートされていません。
-    - **Windows 10の要件**:バージョン1709(2017年10月)以降。
-    - **Microsoft Defender アンチウイルスの要件**:
-        - **プラットフォーム更新**: `4.18.1906.3` 年(2019年6月)以降。
-        - **エンジンアップデート**: `1.1.15500.X` 年(2019年3月)以降。
+    - **Windows 10 の要件**:バージョン 1709(2017 年 10 月)以降。
+    - **Microsoft Defender Antivirus の要件**:
+        - **プラットフォーム更新**: `4.18.1906.3` (2019年6月)以降。
+        - **エンジンアップデート**: `1.1.15500.X` (2019年3月)以降。
     - IntuneとDefender for Endpointは同じMicrosoft Entraインフラを使っています。
     - デバイスで [DisableLocalAdminMerge](https://learn.microsoft.com/ja-jp/windows/client-management/mdm/defender-csp#configurationdisablelocaladminmerge) を `true` に設定してください。
 - **Microsoft Defender ポータル**:
 
-    - **Microsoft Defender アンチウイルスの要件**:
+    - **Microsoft Defender Antivirus の要件**:
 
-        - **プラットフォーム更新**:2020年10月 `4.18.2010.7` 日以降。
-        - **エンジンアップデート**:2020年10月 `1.1.17600.5` 日以降。
-    - [クラウド配信](https://learn.microsoft.com/ja-jp/defender-endpoint/cloud-protection-configure) 保護がオンになり、有効状態を制御できます。
+        - **プラットフォーム更新**: `4.18.2010.7` (2020年10月)以降。
+        - **エンジンアップデート**: `1.1.17600.5` (2020年10月)以降。
+    - [クラウド配信による保護](https://learn.microsoft.com/ja-jp/defender-endpoint/cloud-protection-configure)が有効になっているため、有効な状態を制御できます。
 
         プラットフォームアップデート `4.18.2111.5` (2021年11月)以降、改ざん保護を有効にすると、デバイス上でまだ有効になっていなければ自動的にクラウド配信保護が有効になります。
-- **Microsoft Configuration Manager**: [set tenant attach(テナントアタッチ](https://learn.microsoft.com/ja-jp/intune/configmgr/tenant-attach/endpoint-security-get-started))を設定。 Tenant AttachはオンプレミスのConfiguration ManagerデバイスをMicrosoft Intune管理センターと同期させ、デバイスコレクションにエンドポイントのセキュリティポリシーを展開できるようにします。
-- **Windows セキュリティアプリ**:Windowsデバイスはセキュリティチームによって管理されていません。
+- **Microsoft Configuration Manager**: [テナントアタッチの設定を行います](https://learn.microsoft.com/ja-jp/intune/configmgr/tenant-attach/endpoint-security-get-started)。 Tenant AttachはオンプレミスのConfiguration ManagerデバイスをMicrosoft Intune管理センターと同期させ、デバイスコレクションにエンドポイントのセキュリティポリシーを展開できるようにします。
+- **Windows セキュリティ アプリ**:Windows デバイスはセキュリティチームによって管理されていません。
 
 Note
 
@@ -9184,11 +9108,11 @@ AlertInfo
 
 #### 正当な改ざん活動のアラートを調整する
 
-既知および承認された活動によるアラートノイズを減らすために、Microsoft Defenderポータルでアラートチューニングルールを作成しましょう。 詳細については、「 [アラートの調整](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-alerts#tune-an-alert)」を参照してください。
+既知および承認された活動によるアラートノイズを減らすために、Microsoft Defenderポータルでアラートチューニングルールを作成しましょう。 詳細については、「 [アラートの調整](https://learn.microsoft.com/ja-jp/defender-xdr/alert-tuning)」を参照してください。
 
 ### セキュリティに関する推奨事項を確認する
 
-タンパー保護は[Microsoft Defender 脆弱性の管理](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/defender-vulnerability-management)と統合されています。 [セキュリティ推奨事項は](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-security-recommendation) 、改ざん防止が有効でないデバイスを特定します。 [脆弱性管理ダッシュボード](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-dashboard-insights#vulnerability-management-dashboard)で「*タンパー*」を検索し、結果で**「タンパー保護をオンに**する」を選択してください。 詳細については、[Defender 脆弱性の管理ダッシュボードのインサイト](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-dashboard-insights#dashboard-insights---threat-and-vulnerability-management)をご覧ください。
+タンパー保護は[Microsoft Defender 脆弱性の管理](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/defender-vulnerability-management)と統合されています。 [セキュリティ推奨事項では](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-security-recommendation) 、改ざん防止が有効になっていないデバイスを特定できます。 [脆弱性管理ダッシュボード](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-dashboard-insights#vulnerability-management-dashboard)で「*タンパー*」を検索し、結果で**「タンパー保護をオンに**する」を選択してください。 詳細については、[Defender 脆弱性の管理ダッシュボードのインサイト](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-dashboard-insights#dashboard-insights---threat-and-vulnerability-management)をご覧ください。
 <!-- /MSL-PAGE -->
 
 ---
@@ -9197,11 +9121,9 @@ AlertInfo
 ## 改ざん防止に関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-troubleshoot
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-09
-- Summary: WindowsおよびmacOSおよびLinuxのプレビュー機能でMicrosoft Defender for Endpointの改ざん防止問題を解決します。
+- Summary: Windows、macOS、Linux における Microsoft Defender for Endpoint の改ざん保護問題を解決します。
 
-WindowsおよびmacOSおよびLinuxのプレビュー機能でよくある改ざん防止の問題を解決します。 保護された設定の概要については、 [タンパー保護の概要](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-overview)をご覧ください。 セットアップ手順については、「[Windowsデバイスでのタンパープロテクションの設定](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-windows-configure)」、「[macOSのMicrosoft Defender for Endpointのタンパープロテクション](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-macos-configure)の設定」、「Linux[のMicrosoft Defender for Endpointの監査モードでのタンパープロテクション](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-linux-audit-mode)の設定」をご覧ください。 一般的な質問については、「 [改ざん防止に関するよくある質問](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-faq)」をご覧ください。
+Windows、macOS、Linux でよくある改ざん防止の問題を解決します。 保護された設定の概要については、 [タンパー保護の概要](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-overview)をご覧ください。 セットアップ手順については、「[Windowsデバイスでのタンパープロテクションの設定](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-windows-configure)」、「[macOSのMicrosoft Defender for Endpointのタンパープロテクション](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-macos-configure)の設定」、「Linux[のMicrosoft Defender for Endpointの監査モードでのタンパープロテクション](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-linux-audit-mode)の設定」をご覧ください。 一般的な質問については、「 [改ざん防止に関するよくある質問](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-faq)」をご覧ください。
 
 ### タンパー保護とは、管理されたWindowsデバイスで必要な変更をブロックすることです。 どうすればよいですか。
 
@@ -9251,15 +9173,15 @@ configuration_default                       : "audit"
 configuration_is_managed                    : false
 ```
 
-- `tamper_protection` は *有効* モードです。 値が意図されたモードと一致すれば、改ざん防止が正しく設定されています。
-- `configuration_source` 効果的な執行レベルを設定するソースを特定します。 その値は改ざん防止設定に使った方法と一致するはずです。 管理プロファイルを使っていて値が `mdm`ない場合は、プロファイル設定を確認してください。
-    - `mdm`管理プロファイルがモードを設定します。 プロファイルを更新することでモードを変更できるのはセキュリティ管理者だけです。
+- `tamper_protection` は *有効な* モードです。 値が意図されたモードと一致すれば、改ざん防止が正しく設定されています。
+- `configuration_source` 有効な強制レベルを設定するソースを特定します。 その値は改ざん防止設定に使った方法と一致するはずです。 管理プロファイルを使っていて値が `mdm`ない場合は、プロファイル設定を確認してください。
+    - `mdm`: 管理対象プロファイルはモードを設定します。 プロファイルを更新することでモードを変更できるのはセキュリティ管理者だけです。
     - `local`: `mdatp config` コマンドはモードを設定します。
-    - `portal`:Microsoft Defenderポータルはデフォルトの強制レベルを設定します。
-    - `defaults`: ソースはモードを設定しないため、Defender for Endpointはデフォルトのモードを使用します。
+    - `portal`: Microsoft Defender ポータルはデフォルトの適用レベルを設定します。
+    - `defaults`: モードを構成するソースはないため、Defender for Endpoint はデフォルトモードを使用します。
 - `feature_enabled_protection``false`されている場合、組織の改ざん防止は有効化されません。 この値は、Defender for Endpointがデバイスをライセンスとして報告しない場合に発生します。
 - もし`feature_enabled_portal``false`なら、Microsoft Defenderポータルのデフォルトモードの設定は組織で有効になっていません。
-- `configuration_local`、 `configuration_portal`、 `configuration_default` は各構成ソースが適用するモードを示します。 例えば、MDMプロファイルは `configuration_default` 監査モードを報告している間にブロックモードを設定することができます。 MDMプロファイルを削除し、ローカルやポータル設定が適用されない場合、Defender for Endpointは報告されたデフォルトモードを使用します。
+- `configuration_local`、 `configuration_portal`、 `configuration_default` は、各構成ソースが適用するモードを示します。 例えば、MDMプロファイルは `configuration_default` 監査モードを報告している間にブロックモードを設定することができます。 MDMプロファイルを削除し、ローカルやポータル設定が適用されない場合、Defender for Endpointは報告されたデフォルトモードを使用します。
 
 Note
 
@@ -9271,11 +9193,7 @@ sudo grep -F '[{tamperProtection}]: Feature state:' /Library/Logs/Microsoft/mdat
 
 ### Linuxデバイスではタンパー保護監査モードが無効と報告されています。 どうやってトラブルシューティングすればいいですか?
 
-Important
-
-Linuxのタンパー保護は現在プレビュー段階です。
-
-プレビュー中は、Insiders-Slow リング内の対象デバイスでデフォルトで監査モードが有効になっています。 この特集は2週間かけて段階的に展開されます。 デバイスが[Linuxの改ざん防止の前提条件](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-linux-audit-mode#prerequisites)を満たしているか、Defender for Endpointのバージョン、配布、カーネル要件を満たしているか確認してください。
+デバイスが[Linuxの改ざん防止の前提条件](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-linux-audit-mode#prerequisites)を満たしているか、Defender for Endpointのバージョン、配布、カーネル要件を満たしているか確認してください。
 
 改ざん防止の状態とエラーを確認するために、以下のコマンドを実行してください:
 
@@ -9295,7 +9213,6 @@ tamper_protection_errors            : []
 | エラー | Description |
 | --- | --- |
 | `tamper_protection_unsupported_kernel_version` | デバイスカーネルバージョンは改ざん保護をサポートしていません。 |
-| `not_supported_in_the_current_configuration` | タンパー保護は、必要な内部構成が存在しないため有効化できません。 |
 
 デバイスが前提条件を満たしているのに監査モードが無効のままの場合、以下のコマンドを実行してクラウド構成を確認してください:
 
@@ -9318,8 +9235,6 @@ ecs_configuration_version : unavailable
 ## WindowsのMicrosoft Defender Antivirusの改ざん防止設定 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-windows-configure
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-08
 - Summary: Defenderポータル、Intune、Configuration Manager、またはWindows セキュリティを使って、Windowsデバイスで改ざん防止の設定方法を学びましょう。
 
 [タンパー保護](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-overview) は、ウイルスや脅威保護などの特定のセキュリティ設定が無効化または変更されるのを防ぐのに役立ちます。 この記事で説明した方法を使って、Windowsデバイス上のMicrosoft Defender Antivirusの改ざん防止設定をしてください。

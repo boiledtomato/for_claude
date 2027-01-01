@@ -1,7 +1,165 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Defender for Endpoint (part 5)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 53
+Pages in this file: 54
+
+---
+
+<!-- MSL-PAGE {"url":"defender-endpoint/ios-troubleshoot"} -->
+## iOS でのMicrosoft Defender for Endpointに関する問題のトラブルシューティングと FAQ の検索 - Microsoft Defender for Endpoint
+
+- Source: https://learn.microsoft.com/ja-jp/defender-endpoint/ios-troubleshoot
+- Summary: トラブルシューティングと FAQ - iOS でのMicrosoft Defender for Endpoint
+
+この記事では、iOS のMicrosoft Defender for Endpointで発生する可能性がある問題に対処するのに役立つトラブルシューティング情報を提供します。
+
+注:
+
+- iOS 上の Defender for Endpoint では、Web Protection 機能をアクティブ化し、アプリがバックグラウンドで動作している間に定期的な状態シグナルを送信するように VPN を構成する必要があります。 この VPN はローカルおよびパススルーです。つまり、リモート VPN サーバー経由でトラフィックをルーティングしません。
+- Defender for Endpoint VPN を設定しないことを選択したお客様は、Web Protection を無効にし、Defender for Endpoint を引き続き展開できます。 このような場合、Defender for Endpoint は、ユーザーがアプリを開いたときに、Microsoft Defender ポータルにのみ状態シグナルを送信します。 アプリを 7 日間開かない場合、Microsoft Defender ポータルでデバイスが非アクティブとしてマークされることがあります。
+
+### VPN が有効になっているとアプリが動作しない
+
+アクティブな VPN が検出されると機能を停止するアプリがいくつかあります。 このようなアプリを使用している間は、VPN を無効にすることができます。
+
+既定では、iOS 上の Defender for Endpoint には Web 保護機能が含まれており、有効になっています。 [Web 保護](https://learn.microsoft.com/ja-jp/defender-endpoint/web-protection-overview)は、Web の脅威からデバイスを保護し、フィッシング攻撃からユーザーを保護するのに役立ちます。 iOS 上の Defender for Endpoint では、この保護を提供するために VPN が使用されます。 これはローカル VPN であり、従来の VPN とは異なり、ネットワーク トラフィックはデバイスの外部に送信されません。
+
+既定では有効になっていますが、VPN を無効にする必要がある場合があります。 たとえば、VPN が構成されている場合に機能しないアプリをいくつか実行する必要があります。 このような場合は、Defender for Endpoint アプリから直接 VPN を無効にするか、次の手順を使用して無効にできます。
+
+1. iOS デバイスで **、設定** アプリを開き、[ **全般**] を選択し、[ **VPN**] を選択します。
+2. Defender for Endpoint の **[i** ] ボタンを選択します。
+3. [ **オンデマンド接続** ] をオフにして VPN を無効にします。
+
+[Image: [オンデマンド接続] オプション]
+
+注:
+
+VPN が無効になっている場合、Web Protection は使用できません。 Web Protection を再度有効にするには、デバイスで Defender for Endpoint アプリを開き、Web Protection を有効にします。
+
+### 複数の VPN プロファイルとの共存
+
+Apple iOS では、複数の **デバイス全体の** VPN を同時にアクティブにすることはできません。 デバイスには複数の VPN プロファイルを存在させることができますが、一度にアクティブにできる VPN は 1 つだけです。 デバイスで別の VPN を使用する必要がある場合は、他の VPN を使用しているときに Defender for Endpoint VPN を無効にすることができます。
+
+### バッテリー消費量
+
+Web ベースの脅威からの保護を確実にアクティブにするには、Defender for Endpoint を常にバックグラウンドで実行する必要があります。 これにより、デバイスの全体的なバッテリー消費量が少し増加する可能性があります。 バッテリーの消耗が大きい場合は、 [フィードバックをお送りください](https://learn.microsoft.com/ja-jp/defender-endpoint/ios-troubleshoot#send-in-app-feedback) 。調査します。
+
+また、 **設定** アプリでは、iOS では、特定の期間、ユーザーに表示されるアプリのバッテリー使用量のみが表示されます。 画面に表示されるアプリによるバッテリー使用量は、その期間に対してのみであり、CPU やネットワーク使用率など、さまざまな要因に基づいて iOS によって計算されます。 Microsoft Defender for Endpointは、バックグラウンドでローカル/ループバック VPN を使用して、悪意のある Web サイトや接続の Web トラフィックをチェックします。 任意のアプリからのネットワーク パケットは、このチェックを通過します。これにより、Microsoft Defender for Endpointのバッテリ使用量が不正確に計算されます。 Microsoft Defender for Endpointの実際のバッテリー消費量は、デバイスの [バッテリーの設定] ページに表示されるバッテリーの消費量よりも少なくなります。
+
+使用される VPN はローカル VPN であり、従来の VPN とは異なり、ネットワーク トラフィックはデバイスの外部に送信されません。
+
+### データ使用状況
+
+Microsoft Defender for Endpointは、ローカル/ループバック VPN を使用して、悪意のある Web サイトまたは接続の Web トラフィックをチェックします。 このため、Microsoft Defender for Endpointデータ使用量が不正確に考慮される可能性があります。 また、デバイスが携帯ネットワーク上にある場合、サービス プロバイダーによって報告されるデータ使用量は実際の使用量に非常に近い一方、設定アプリでは数値が不正確になる可能性があります。
+
+他の VPN サービスでも同様の観察が行われます。
+
+さらに、より優れた保護を提供するために、Microsoft Defender for Endpointバックエンド サービスを最新の状態にすることが重要です。
+
+### 安全でないサイトを報告する
+
+フィッシング詐欺の Web サイトは、お客様の個人情報または財務情報を取得するための信頼できる Web サイトを偽装します。 フィッシング サイトである可能性がある Web サイトを報告するには、 [ネットワーク保護に関するフィードバックの提供に関](https://www.microsoft.com/wdsi/support/report-unsafe-site) するページを参照してください。
+
+### 悪意のあるサイトが検出されました
+
+Microsoft Defender for Endpointは、フィッシングやその他の Web ベースの攻撃からユーザーを保護します。 悪意のあるサイトが検出されると、接続がブロックされ、organizationのMicrosoft Defender ポータルにアラートが送信されます。 このアラートには、接続のドメイン名、リモート IP アドレス、デバイスの詳細が含まれます。
+
+さらに、通知が iOS デバイスに表示されます。 通知をタップすると、ユーザーが詳細を確認するための次の画面が開きます。
+
+[Image: 安全でない通知として報告されたサイト]
+
+### オンボード後にMicrosoft Defender ポータルにデバイスが表示されない
+
+オンボード後、Microsoft Defender ポータルの [デバイス インベントリ] にデバイスが表示されるまでに数時間かかります。 また、デバイスがMicrosoft Entra IDに正しく登録され、デバイスにインターネット接続があることを確認します。 オンボードを成功させるには、デバイスを Microsoft Authenticator またはIntune ポータル サイト経由で登録する必要があり、ユーザーはデバイスがMicrosoft Entra IDに登録されているのと同じアカウントを使用してサインインする必要があります。
+
+注:
+
+場合によっては、デバイス名が管理センターの名前Microsoft Intune一致しないことがあります。 Microsoft Defender ポータルのデバイス名は、&lt;username\_iPhone/iPad\*&gt; の形式です。 Microsoft Entraデバイス ID を使用して、Microsoft Defender ポータルでデバイスを識別することもできます。
+
+注:
+
+モバイル デバイスの時刻を手動で変更するユーザーは、認証トークンを処理するクライアントとブローカー サービスの間で不一致が発生するリスクがあります。 これにより、トークンが期限切れと見なされる意図しない動作が発生する可能性があります。 これを回避するには、[] でエンド ユーザーが [&gt;] フィールドを有効にしていることを確認します
+
+### データとプライバシー
+
+収集されたデータとプライバシーの詳細については、「[プライバシー情報 - iOS のMicrosoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/defender-endpoint/ios-privacy)」を参照してください。
+
+### 携帯ネットワークでの接続の問題
+
+携帯ネットワークでインターネット接続の問題に直面している場合は、携帯ネットワークが有効になっているMicrosoft Defender for Endpoint場合はチェックします。MS Defender &gt;設定アプリを開く&gt;、MS Defender で "携帯ネットワーク データ" が有効になっていることを確認します。
+
+接続に関する問題が解決しない場合は、機内モードをオンまたはオフにするかどうかをチェックすると、問題の解決に役立ちます。 問題が解決しない場合は、 [ログを送信してください](https://learn.microsoft.com/ja-jp/defender-endpoint/ios-troubleshoot#send-in-app-feedback)。
+
+### アプリ ストアからのアプリの更新中の問題
+
+既定では、アプリ ストアからダウンロードされたアプリは自動的に更新されます。
+
+ただし、問題が発生した場合は、アプリを手動で更新できます。
+
+- iOS デバイスで、App Storeを開きます。
+- 左上隅にある [メニュー] (プロファイル アイコン) をタップします。
+- スクロールすると、保留中の更新プログラムとリリース ノートが表示されます。 アプリの横にある [ **更新]** をタップして、そのアプリのみを更新するか、[ **すべて更新**] をタップします。
+
+自動更新をオフにすることもできます。 iOS デバイスで**[設定]** アプリを開き、[App Storeに移動**&gt;**&gt;**アプリのUpdates**をオフにして自動更新をオフにします。
+
+アプリ ストア (自動更新または手動更新プログラム) を通じてアプリが更新されたときに問題が発生した場合は、デバイスの再起動が必要になる場合があります。 それでも問題が解決しない場合は、Defender VPN を無効にしてアプリの更新を実行できます。 アプリ内フィードバックを提供して、この問題を報告することもできます。
+
+### アプリ内フィードバックを送信する
+
+ユーザーが上記のセクションでまだ対処されていない問題に直面した場合、または一覧に記載されている手順を使用して解決できない場合、ユーザーは診断データと共にアプリ内フィードバックを提供できます。 その後、チームはログを調査して適切なソリューションを提供します。
+
+1. ユーザーは、次の手順を使用して、アプリにサインインしている場合にフィードバックを送信し、[フィードバックの送信] オプションを表示できます。
+
+    1. iOS/iPadOS デバイスで MS Defender アプリを開きます。
+    2. 左上隅にあるメニュー (プロファイル アイコン) を選択し、[ **ヘルプとフィードバック**] を選択します。
+    3. 指定されたオプションから選択します。 [トラブルシューティング] で、[ **Microsoft にログを送信**] を選択します。
+    4. インシデント ID をサポート エンジニアに共有します。
+2. ユーザーは、サインインの問題が発生している場合、または [フィードバックの送信] オプションが無効になっている場合に、次の手順を使用して **フィードバックを送信** できます (GCC のお客様の例)。
+
+    1. MS Defender アプリからサインアウトします ([フィードバックの送信] オプションが無効になっている場合に適用されます)。
+    2. [ **別のアカウントでサインインする] を選択します**。
+    3. [ **ヘルプのサインインを取得する] を選択します**。
+    4. [ **問題の報告] を**選択し、直面している問題の詳細を指定します。 メール アカウントなどの個人情報は含めないでください。
+    5. 診断データを含めるトグルを選択し、フィードバックを送信します。
+    6. アプリにもう一度サインインします (ユーザーがサインアウトした場合に適用されます)。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-endpoint/limited-periodic-scanning-microsoft-defender-antivirus"} -->
+## 制限付き定期的なMicrosoft Defenderウイルス対策スキャン機能を有効にする - Microsoft Defender for Endpoint
+
+- Source: https://learn.microsoft.com/ja-jp/defender-endpoint/limited-periodic-scanning-microsoft-defender-antivirus
+- Summary: Windows 10またはWindows 11で限定的な定期的なスキャンを有効にして、Microsoft Defenderウイルス対策がインストールされている別のウイルス対策製品と共に脅威をチェックできるようにします。 エンタープライズでの使用に関する重要な制限事項が含まれます。
+
+### 概要
+
+注:
+
+**Microsoftは、エンタープライズ設定ではこの機能をサポートしていません。** この機能では、Microsoft Defender ウイルス対策のごく一部のみを使用して脅威を検出します。 ほとんどのマルウェアや不要なソフトウェアを検出することはできません。 この機能を管理したり、ポリシーを使用して制御したりすることはできません。 レポートも制限されます。 Microsoftは、企業が 1 つのウイルス対策製品を選択し、単独で使用することをお勧めします。
+
+限定的な定期的なスキャンは、別のウイルス対策製品がWindows 10またはWindows 11デバイスにインストールされている場合に機能する脅威検出モードです。 オンにできるのは、特定の場合のみです。 この記事では、デバイスで限定的な定期的なスキャンを有効にするための前提条件と手順について説明します。 詳細については、「[Microsoft Defender ウイルス対策の互換性](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-compatibility)」を参照してください。
+
+### 前提条件
+
+制限付きの定期的なスキャンを有効にする前に、デバイスが次の要件を満たしていることを確認します。
+
+#### サポートされるオペレーティング システム
+
+次のオペレーティング システムでは、制限付きの定期的なスキャンがサポートされています。
+
+- Windows
+
+### 限定的な定期的なスキャンを有効にする方法
+
+既定では、Windows 10またはWindows 11 デバイスに他のウイルス対策製品がインストールされていない場合、Microsoft Defenderウイルス対策がオンになります。 また、他の製品が古い、期限切れ、または動作していない場合にもオンになります。 Microsoft Defenderウイルス対策がオンになっている場合は、そのデバイスで通常どおりに構成できます。
+
+[Image: スキャン オプション、設定、更新オプションなど、Microsoft Defenderウイルス対策オプションを示すWindows セキュリティ アプリ]
+
+別のウイルス対策製品がインストールされ、動作している場合は、Microsoft Defenderウイルス対策がオフになります。 その後、Windows セキュリティ アプリの [**ウイルスと脅威の保護**] セクションに、他のウイルス対策製品の状態が表示されます。 また、その製品の設定へのリンクも提供します。
+
+Microsoft 以外のウイルス対策製品名の下にある **Microsoft Defender Antivirus オプション** を選択します。 トグルをオンにして、制限付きの定期的なスキャンを有効にします。 スイッチを **[オン**] にスライドすると、標準の Microsoft Defender ウイルス対策オプションが他の製品の下に表示されます。 制限付きの定期的なスキャン オプションは、ページの下部にあります。
+<!-- /MSL-PAGE -->
 
 ---
 
@@ -9,8 +167,6 @@ Pages in this file: 53
 ## カスタムの場所へのLinuxのMicrosoft Defender for Endpointのデプロイを有効にする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-custom-location-installation
-- Service: defender-endpoint / linux
-- Article date: 2025-08-18
 - Summary: 既定の場所ではなくカスタムの場所にLinuxにMicrosoft Defender for Endpointをデプロイする方法について説明します。
 
 >
@@ -163,8 +319,6 @@ lrwxrwxrwx 1 root root ... /opt/microsoft/mdatp -> /var/tmp/TestInstall/microsof
 ## ゴールデン イメージを使用してLinuxにMicrosoft Defender for Endpointをデプロイする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-deploy-defender-for-endpoint-using-golden-images
-- Service: defender-endpoint / linux
-- Article date: 2026-10-05
 - Summary: 構成済みの仮想マシン テンプレート (ゴールデン イメージ) を使用して、Linuxでの迅速で一貫性のあるMicrosoft Defender for Endpointデプロイを行う方法について説明します。
 
 ゴールデン イメージは、organization全体に複数の同一システムを迅速かつ一貫してデプロイするために使用される事前構成済みの仮想マシン テンプレートです。 LinuxのMicrosoft Defender for Endpointでは、クラウド環境とオンプレミス環境間でのゴールデン イメージのデプロイがサポートされ、マシン識別子とホスト名の処理が向上し、信頼性の高いテレメトリとデバイスの相関関係が確保されます。
@@ -358,8 +512,6 @@ sudo systemctl restart mdatp
 ## Chef を使用してLinuxに Defender for Endpoint を展開する方法 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-deploy-defender-for-endpoint-with-chef
-- Service: defender-endpoint / linux
-- Article date: 2026-05-21
 - Summary: Chef を使用してLinuxに Defender for Endpoint をデプロイする方法について説明します。
 
 重要
@@ -578,8 +730,6 @@ end
 ## Microsoft Defender for Endpoint のLinuxの除外事項 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-exclusions
-- Service: defender-endpoint / linux
-- Article date: 2026-09-16
 - Summary: Linux版のMicrosoft Defender for Endpointで、ファイル、フォルダ、プロセス、ファイル拡張子のアンチウイルスおよびグローバル除外の設定と検証方法を学びましょう。
 
 除外設定を使って、Linux版のMicrosoft Defender for Endpointが信頼されたファイル、フォルダ、プロセス、ファイル拡張子をスキャンまたは監視するのを防ぎましょう。 除外項目は、組織固有のファイルやソフトウェアの誤検出を防ぐのに役立ちます。
@@ -908,8 +1058,6 @@ EICARテストファイルは、検証したい除外事項とファイル名、
 ## Linux 用 Microsoft Defender for Endpoint を手動で展開する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-install-manually
-- Service: defender-endpoint / linux
-- Article date: 2026-03-20
 - Summary: コマンド ラインから手動で Linux 用 Microsoft Defender for Endpoint を展開する方法について説明します。
 
 さまざまなツールと方法を使用して[、Linuxに Defender for Endpoint](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-linux) を展開できます。 この記事では、手動で Defender for Endpoint をLinuxに展開する方法について説明します。 別の方法を使用するには、「 関連コンテンツ」セクションを参照してください。
@@ -1500,8 +1648,6 @@ Microsoft からサポートを受けるために、サポート チケットを
 ## Ansible を使用してLinuxにMicrosoft Defender for Endpointをデプロイする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-install-with-ansible
-- Service: defender-endpoint / linux
-- Article date: 2026-05-21
 - Summary: Ansible を使用してLinuxにMicrosoft Defender for Endpointをデプロイする方法について説明します。
 
 さまざまなツールと方法を使用して[、Linuxに Defender for Endpoint](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-linux) を展開できます。 この記事では、Ansible を使用してLinuxに Defender for Endpoint を展開する方法について説明します。 別の方法を使用するには、「 関連コンテンツ」セクションを参照してください。
@@ -1939,8 +2085,6 @@ Microsoft からサポートを受けるために、サポート チケットを
 ## Defender 展開ツールMicrosoft Defender使用してLinux デバイスにエンドポイント セキュリティを展開する (プレビュー) - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-install-with-defender-deployment-tool
-- Service: defender-endpoint / linux
-- Article date: 2026-09-03
 - Summary: Defenderのデプロイメントツールを使ってLinuxデバイスにMicrosoft Defender for Endpointをインストールし、オンボーディングし、展開を確認する方法を学びましょう。
 
 Defender デプロイ ツールを使用すると、Linux デバイス上のMicrosoft Defender for Endpointに対して効率的で使いやすいオンボード プロセスが提供されます。 これにより、ユーザーは、Microsoft Defender ポータルからダウンロードできる 1 つのパッケージを使用して、Microsoft Defender for Endpointをインストールしてオンボードできます。 これにより、インストーラー スクリプト/cli コマンドを使用して Defender をインストールし、ポータルからオンボード パッケージを使用してデバイスをオンボードする必要がなくなります。
@@ -2205,8 +2349,6 @@ Linux上の Defender for Endpoint は、次のいずれかのチャネルから�
 ## Puppet を使用してLinuxにMicrosoft Defender for Endpointをデプロイする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-install-with-puppet
-- Service: defender-endpoint / linux
-- Article date: 2026-05-21
 - Summary: Puppet を使用してLinuxにMicrosoft Defender for Endpointをデプロイする方法について説明します。
 
 さまざまなツールと方法を使用して[、Linuxに Defender for Endpoint](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-linux) を展開できます。 この記事では、Puppet を使用してLinuxに Defender for Endpoint を展開する方法について説明します。 別の方法を使用するには、「 関連コンテンツ」セクションを参照してください。
@@ -2529,8 +2671,6 @@ class remove_mdatp {
 ## SaltStack を使用してLinuxにMicrosoft Defender for Endpointをデプロイする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-install-with-saltack
-- Service: defender-endpoint / linux
-- Article date: 2026-05-21
 - Summary: SaltStack を使用してLinuxにMicrosoft Defender for Endpointをデプロイする方法について説明します。
 
 さまざまなツールと方法を使用して[、Linuxに Defender for Endpoint](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-linux) を展開できます。 この記事では、SaltStack を使用してLinuxに Defender for Endpoint をデプロイする方法について説明します。 デプロイが成功するには、この記事のすべての手順を完了する必要があります。 (別の方法を使用するには、「 関連コンテンツ」セクションを参照してください)。
@@ -2811,8 +2951,6 @@ Microsoft からサポートを受けるために、サポート チケットを
 ## LinuxでのMicrosoft Defender for Endpointのインストーラー スクリプト ベースのデプロイ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-installer-script
-- Service: defender-endpoint / linux
-- Article date: 2026-03-24
 - Summary: インストーラー スクリプトを使用してLinuxにMicrosoft Defender for Endpointをデプロイする方法について説明します。
 
 ### 概要
@@ -3061,8 +3199,6 @@ Linux上の Defender for Endpoint は、次のいずれかのチャネル ([チ�
 ## Linux 上の Microsoft Defender for Endpoint の登録解除 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-off-board-endpoints
-- Service: defender-endpoint / linux
-- Article date: 2026-08-11
 - Summary: Microsoft Defender for EndpointからLinux サーバーをオフボードし、必要に応じてエージェントをアンインストールする方法について説明します。
 
 この記事は、Linux サーバーからMicrosoft Defender for Endpointをオフボードまたはアンインストールする必要がある IT 管理者とセキュリティの専門家を対象としています。 オフボードとアンインストールの違いについて説明し、シナリオに適したオプションを決定するのに役立ち、各メソッドの詳細な手順を示します。 また、オフボードデバイスとアンインストールされたデバイスがMicrosoft Defenderポータルでどのように表示されるかについても説明します。
@@ -3082,8 +3218,8 @@ Defender for Endpoint からデバイスをオフボードするか、Defender �
 
 ### オフボード化とアンインストールのどちらを選ぶべきか
 
-- **オフボード** は、Defender アプリケーションを Linux サーバーにインストールしたまま、Defender サービスとの通信を一時的に停止したい場合に使用します。 このオプションは、後でエージェントを再インストールせずに Defender を再度有効にする場合に推奨されます。 たとえば、Defender アプリケーションに関する問題のトラブルシューティングを行う必要がある場合や、サーバーのメンテナンスの実行中に Defender を一時的に停止する場合は、オフボードにしたい場合があります。
-- インストール リング (Prod/Insider Slow/Insider Fast) の変更時など、Linux サーバーから Defender アプリケーションを完全に削除する場合、またはデバイスでMicrosoft Defenderを使用する予定がなくなった場合は**アンインストール**します。
+- LinuxサーバーにDefenderアプリケーションをインストールしたまま、Defender サービスとの通信を一時的に停止したい場合は、**Offboard**します。 このオプションは、後でエージェントを再インストールせずに Defender を再度有効にする場合に推奨されます。 たとえば、Defender アプリケーションに関する問題のトラブルシューティングを行う必要がある場合や、サーバーのメンテナンスの実行中に Defender を一時的に停止する場合は、オフボードにしたい場合があります。
+- インストールリングの変更時(Prod/Insider Slow/Insider Fast)や、デバイス上で Microsoft Defender を使用する予定がない場合など、Defender アプリケーションを完全に Linux サーバーから削除したい場合にアン**インストール**してください。
 
 ### オフボードデバイスとアンインストールされたデバイスはどのように動作しますか?
 
@@ -3104,9 +3240,9 @@ Defender for Endpoint からデバイスをオフボードするか、Defender �
 
 Microsoft Defender for EndpointからLinuxサーバーをオフボードする方法は3つあります。
 
-- スクリプトを使ってオフボードに出る。
+- スクリプトを使用してオフボードする。
 - オフボーディング用の JSON ファイルを使用してオフボードします。
-- APIを使ってオフボードで行います。
+- APIを使ってオフボードします。
 
 どの方法でも同じ結果が得られるので、自分の状況に最も合ったものを選べます。
 
@@ -3159,7 +3295,7 @@ Linux サーバーから Defender アプリケーションをアンインスト�
 
 Defender アプリケーションを手動で削除し、リポジトリをクリーンするには、次のいずれかのコマンドを実行します (Linuxディストリビューションに応じて適切なコマンドのいずれか)。
 
-**Red Hat Enterprise Linux (RHEL) とバリアント (CentOS および Oracle Linux)**
+**Red Hat Enterprise Linux(RHEL)およびそのバリエーション(CentOSおよびOracle Linux)**
 
 ```bash
 sudo yum remove mdatp
@@ -3171,7 +3307,7 @@ sudo yum remove mdatp
 sudo dnf remove mdatp
 ```
 
-**SUSE Linux Enterprise Server (SLES) とバリアント**
+**SUSE Linux Enterprise Server(SLES)およびそのバリエーション**
 
 ```bash
 sudo zypper remove mdatp
@@ -3183,7 +3319,7 @@ sudo zypper remove mdatp
 sudo apt-get purge mdatp
 ```
 
-**マリナー**
+**Mariner**
 
 ```bash
 sudo dnf remove mdatp
@@ -3212,8 +3348,6 @@ Defender アプリケーションは、手動でアンインストールされ�
 ## LinuxのMicrosoft Defender for Endpointでセキュリティ設定を構成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-preferences
-- Service: defender-endpoint / linux
-- Article date: 2026-07-02
 - Summary: 企業のLinuxでMicrosoft Defender for Endpointを構成する方法について説明します。
 
 LinuxのMicrosoft Defender for Endpointには、ウイルス対策、マルウェア対策保護、エンドポイント検出、応答機能が含まれます。 この記事では、構成するための重要なセキュリティ設定の概要と、他のリソースへのリンクが含まれています。
@@ -3221,8 +3355,8 @@ LinuxのMicrosoft Defender for Endpointには、ウイルス対策、マルウ�
 | 設定 | 説明 |
 | --- | --- |
 | 1. 静的プロキシ検出を構成します。 | 静的プロキシを構成すると、テレメトリが送信され、ネットワーク タイムアウトを回避するのに役立ちます。 Defender for Endpoint のインストール中とインストール後に、このタスクを実行します。  詳細については、「[静的プロキシ検出のLinuxでMicrosoft Defender for Endpointを構成する](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-static-proxy-configuration)」を参照してください。 |
-| 2. ウイルス対策スキャンを構成します。 | 自動ウイルス対策スキャンは、組み込みのスケジュールされたスキャン設定を使用するか、Anacron または Crontab を使用してスケジュールできます。  詳細については、次の記事を参照してください。 <br>- [Linuxでウイルス対策スキャンをスケジュールする (プレビュー)](https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scans-linux)<br>- [Anacron を使用して、LinuxのMicrosoft Defender for Endpointでウイルス対策スキャンをスケジュールする](https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scan-anacron)<br>- [crontab を使用して、LinuxのMicrosoft Defender for Endpointでウイルス対策スキャンをスケジュールする](https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scan-crontab) |
-| 3. セキュリティ設定とポリシーを構成します。 | Microsoft Defender ポータル (Defender for Endpoint Security Settings Management) または構成プロファイル (`.json` ファイル) を使用して、Linuxで Defender for Endpoint を構成できます。 または、コマンド ラインを使用して特定の設定を構成することもできます。  詳細については、次の記事を参照してください。 <br>- Microsoft Defender for Endpoint のセキュリティ設定管理<br>- 構成プロファイル<br>- [コマンド ライン](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-resources#configure-from-the-command-line) |
+| 2. ウイルス対策スキャンを構成します。 | 自動ウイルス対策スキャンは、組み込みのスケジュールされたスキャン設定を使用するか、Anacron または Crontab を使用してスケジュールできます。  詳細については、次の記事を参照してください。 <br>- [Linux でアンチウイルス スキャンをスケジュールする（プレビュー）](https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scans-linux)<br>- [Linux上のMicrosoft Defender for EndpointでAnacronを使用してウイルス対策スキャンをスケジュールする](https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scan-anacron)<br>- [Crontabを使用してLinux版Microsoft Defender for Endpointでウイルス対策スキャンをスケジュールする](https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-antivirus-scan-crontab) |
+| 3. セキュリティ設定とポリシーを構成します。 | Microsoft Defender ポータル (Defender for Endpoint Security Settings Management) または構成プロファイル (`.json` ファイル) を使用して、Linuxで Defender for Endpoint を構成できます。 または、コマンド ラインを使用して特定の設定を構成することもできます。  詳細については、次の記事を参照してください。 <br>- Defender for Endpoint セキュリティ設定管理<br>- 構成プロファイル<br>- [コマンド ライン](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-resources#configure-from-the-command-line) |
 | 4. 除外の構成と検証 (必要に応じて) | 特定のファイル、フォルダー、プロセス、プロセスで開かれたファイルは、Linuxの Defender for Endpoint から除外できます。 グローバル除外は、リアルタイム保護 (RTP)、動作監視 (BM)、エンドポイント検出と応答 (EDR) に適用されるため、関連するすべてのウイルス対策検出、EDR アラート、除外された項目の可視性を停止します。  詳細については、「[Linux 用の Microsoft Defender for Endpoint の除外を構成および検証する](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-exclusions)」 を参照してください。 |
 | 5. eBPF ベースのセンサーを構成します。 | LinuxのMicrosoft Defender for Endpointに対する拡張されたバークレイ パケット フィルター (eBPF) は、エージェント バージョン `101.23082.0006` 以降の場合、既定ですべての顧客に対して自動的に有効になります。 Linuxオペレーティング システムの補足イベント データを提供し、アプリケーション間の競合の可能性を減らすのに役立ちます。  詳細については、「[LinuxでのMicrosoft Defender for Endpointに eBPF ベースのセンサーを使用する](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-support-ebpf)」を参照してください。 |
 | 6. オフライン セキュリティ インテリジェンス更新プログラムを構成する (必要に応じて) | オフライン セキュリティ インテリジェンス更新プログラムを使用すると、インターネットへのアクセスが制限されているか、まったく公開されていないLinux サーバーのセキュリティ インテリジェンス更新プログラムを構成できます。 Microsoft クラウドに接続して署名をダウンロードできるローカル ホスティング サーバー ("ミラー サーバー" を設定できます。 他のLinux エンドポイントでは、定義済みの間隔でミラー サーバーから更新プログラムをプルできます。  詳細については、「Linux[でのMicrosoft Defender for Endpointのオフライン セキュリティ インテリジェンス更新プログラムの構成](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-support-offline-security-intelligence-update)」を参照してください。 |
@@ -3270,8 +3404,8 @@ Defender for Endpoint のセキュリティ設定の管理を使用して、([Mi
 
 次の推奨される構成プロファイル ガイダンスには、2 つの構成プロファイルの例が含まれています。
 
-- 推奨設定の使用を開始するのに役立つ**サンプル プロファイル**。
-- セキュリティ設定をより詳細に制御する組織の**完全な構成プロファイルの例**。
+- 推奨設定の開始に役立つ**サンプルプロファイル。**
+- セキュリティ設定をより細かく制御したい組織向けの**フル構成プロファイル例**。
 
 まずは、お客様の組織向けの最初のサンプル プロファイルを使用することをお勧めします。 より詳細な制御を行うには、代わりに 完全な構成プロファイルの例 を使用できます。
 
@@ -3461,7 +3595,7 @@ Defender for Endpoint のセキュリティ設定の管理を使用して、([Mi
 | --- | --- | --- |
 | **Key** | `enforcementLevel` | 実施レベル |
 | **データ型** | 文字列 | ドロップダウン |
-| **指定可能な値** | `real_time``audit``on_demand``passive` | 未構成リアルタイムAuditオンデマンドパッシブ |
+| **可能な値** | `real_time``audit``on_demand``passive` | 未構成リアルタイムAuditオンデマンドパッシブ |
 
 ディクショナリの内容とポリシーのプロパティの説明については、Microsoft Defender Antivirus の適用レベル、スキャンの除外、脅威の種類の設定、および 除外のマージ ポリシー を参照してください。
 
@@ -3507,7 +3641,7 @@ mdatp health --field antivirus_enforcement_level
 | --- | --- | --- |
 | **Key** | 動作監視 | 動作の監視を有効にする |
 | **データ型** | 文字列 | ドロップダウン |
-| **指定可能な値** | `disabled` (既定値) `enabled` | 未構成無効 (既定値)有効 |
+| **可能な値** | `disabled` (デフォルト) `enabled` | 未構成無効 (既定値)有効 |
 
 注:
 
@@ -3525,7 +3659,7 @@ Defender for Endpoint バージョン `101.45.00` 以降で使用できます。
 | --- | --- | --- |
 | **Key** | `scanAfterDefinitionUpdate` | 定義の更新後にスキャンを有効にする |
 | **データ型** | ブール値 | ドロップダウン |
-| **指定可能な値** | `true` (既定値) `false` | `Not configured``Disabled``Enabled` (既定値) |
+| **可能な値** | `true` (デフォルト) `false` | `Not configured``Disabled``Enabled` (デフォルト) |
 
 注:
 
@@ -3539,7 +3673,7 @@ Defender for Endpoint バージョン `101.45.00` 以降で使用できます。
 | --- | --- | --- |
 | **Key** | `scanArchives` | アーカイブのスキャンを有効にする |
 | **データ型** | ブール値 | ドロップダウン |
-| **指定可能な値** | `true` (既定値) `false` | 未構成無効有効 (既定値) |
+| **可能な値** | `true` (デフォルト) `false` | 未構成無効有効 (既定値) |
 
 注:
 
@@ -3554,7 +3688,7 @@ Defender for Endpoint バージョン `101.45.00` 以降で使用できます。
 | --- | --- | --- |
 | **Key** | `maximumOnDemandScanThreads` | オンデマンド スキャン スレッドの最大数 |
 | **データ型** | 整数 | トグルスイッチ & 整数 |
-| **指定可能な値** | `2` (既定値)。 使用できる値は、 `1` と `64`の間の整数です。 | `Not Configured` (既定のトグルオフの既定値は `2`)`Configured` (トグルオン) と `1` と `64` の間の整数。 |
+| **可能な値** | `2` (既定値)。 使用できる値は、 `1` と `64`の間の整数です。 | `Not Configured` (デフォルトではトグルはオフで、既定値は `2`)`Configured`（オン）および `1` と `64` の間の整数。 |
 
 注:
 
@@ -3568,14 +3702,14 @@ exclusionSettings で除外とマージ ポリシーを構成することをお�
 
 デバイスでユーザー定義の除外を使用するかどうかを指定します。 有効な値は次のとおりです。
 
-- `admin_only`: Defender for Endpoint ポリシーによって構成された管理者定義の除外のみを使用します。 ユーザーが独自の除外を定義できないようにするには、この値を使用します。
-- `merge`: 管理者定義の除外とユーザー定義の除外の組み合わせを使用します。
+- `admin_only`: Defender for Endpoint ポリシーで設定された管理者定義の除外のみを使用してください。 ユーザーが独自の除外を定義できないようにするには、この値を使用します。
+- `merge`: 管理者定義とユーザー定義の除外を組み合わせて使用してください。
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
 | **Key** | `exclusionsMergePolicy` | 除外のマージ |
 | **データ型** | 文字列 | ドロップダウン |
-| **指定可能な値** | `merge` (既定値)`admin_only` | `Not configured``merge` (既定値)`admin_only` |
+| **可能な値** | `merge` (既定値)`admin_only` | `Not configured``merge` (デフォルト)`admin_only` |
 
 注:
 
@@ -3600,7 +3734,7 @@ Defender for Endpoint バージョン `100.83.73` 以降で使用できます。
 | --- | --- | --- |
 | **Key** | `$type` | タイプ |
 | **データ型** | 文字列 | ドロップダウン |
-| **指定可能な値** | `excludedPath``excludedFileExtension``excludedFileName` | パスファイル拡張子プロセス名 |
+| **可能な値** | `excludedPath``excludedFileExtension``excludedFileName` | パスファイル拡張子プロセス名 |
 
 ##### 除外されたコンテンツへのパス
 
@@ -3610,7 +3744,7 @@ Defender for Endpoint バージョン `100.83.73` 以降で使用できます。
 | --- | --- | --- |
 | **Key** | パス | パス |
 | **データ型** | 文字列 | 文字列 |
-| **指定可能な値** | 有効なパス | 有効なパス |
+| **可能な値** | 有効なパス | 有効なパス |
 | **コメント** | `$type`が`excludedPath`の場合にのみ適用されます | *インスタンスの編集*ポップアップでアクセス |
 
 ##### パスの種類 (ファイル/ディレクトリ)
@@ -3621,7 +3755,7 @@ Defender for Endpoint バージョン `100.83.73` 以降で使用できます。
 | --- | --- | --- |
 | **Key** | `isDirectory` | ディレクトリである |
 | **データ型** | ブール値 | ドロップダウン |
-| **指定可能な値** | `false` (既定値) `true` | `Enabled``Disabled` |
+| **可能な値** | `false` (デフォルト) `true` | `Enabled``Disabled` |
 | **コメント** | `$type`が`excludedPath`の場合にのみ適用されます | *インスタンスの編集*ポップアップでアクセス |
 
 ##### スキャンから除外されたファイル拡張子
@@ -3632,7 +3766,7 @@ Defender for Endpoint バージョン `100.83.73` 以降で使用できます。
 | --- | --- | --- |
 | **Key** | 拡張子 | ファイル拡張子 |
 | **データ型** | 文字列 | 文字列 |
-| **指定可能な値** | 有効なファイル拡張子 | 有効なファイル拡張子 |
+| **可能な値** | 有効なファイル拡張子 | 有効なファイル拡張子 |
 | **コメント** | `$type`が`excludedFileExtension`の場合にのみ適用されます | *[インスタンスの構成]* ポップアップでアクセス |
 
 ##### スキャンから除外されたプロセス
@@ -3643,15 +3777,15 @@ Defender for Endpoint バージョン `100.83.73` 以降で使用できます。
 | --- | --- | --- |
 | **Key** | 名前 | ファイル名 |
 | **データ型** | 文字列 | 文字列 |
-| **指定可能な値** | 任意の文字列 | 任意の文字列 |
+| **可能な値** | 任意の文字列 | 任意の文字列 |
 | **コメント** | `$type`が`excludedFileName`の場合にのみ適用されます | *[インスタンスの構成]* ポップアップでアクセス |
 
 #### nonexec マウントの無効化
 
 `noexec`としてマークされたマウント ポイントでの RTP の動作を指定します。 有効な値は次のとおりです。
 
-- **ミュートなし** (`unmute`): すべてのマウント ポイントが RTP の一部としてスキャンされます。 この値が既定値です。
-- **ミュート** (`mute`): `noexec`としてマークされたマウント ポイントは RTP の一部としてスキャンされません。
+- **ミュート解除** (`unmute`): すべてのマウントポイントがRTPの一部としてスキャンされます。 この値が既定値です。
+- `mute` (): `noexec`としてマークされたマウントポイントはRTPの一部としてスキャンされません。
     - データベース サーバーはデータベース ファイルを保持できます。
     - ファイル サーバーは、データ ファイル マウント ポイントを保持できます。
     - バックアップでは、データ ファイルのマウント ポイントを保持できます。
@@ -3660,7 +3794,7 @@ Defender for Endpoint バージョン `100.83.73` 以降で使用できます。
 | --- | --- | --- |
 | **Key** | `nonExecMountPolicy` | `non execute mount mute` |
 | **データ型** | 文字列 | ドロップダウン |
-| **指定可能な値** | `unmute` (既定値) `mute` | `Not configured``unmute` (既定値) `mute` |
+| **可能な値** | `unmute` (デフォルト) `mute` | `Not configured``unmute` (デフォルト) `mute` |
 
 注:
 
@@ -3703,7 +3837,7 @@ RTP によって監視されない (除外される) ファイルシステムを
 
     これらのファイルシステムは、クイック スキャンとフル スキャンでは監視されませんが、カスタム スキャンではスキャン可能です。
 
-    ^\*^ 現在、このファイルシステムの RTP 監視はプレビュー段階です。
+    ^\*^ 現在、このファイルシステムのRTP監視はプレビュー中です。
 
 `unmonitoredFilesystems`設定を構成するには、マネージド構成ファイルの `antivirusEngine` セクションに追加します。 このアレイに含まれるファイルシステムは、リアルタイム保護 (RTP) 監視から除外されます。 たとえば、検証後に RTP で監視されるように、監視されていないリストから `nfs` と `nfs4` を削除するには、次のエントリを使用してマネージド構成ファイルを更新します。
 
@@ -3733,7 +3867,7 @@ Defender for Endpoint によってスキャンされたファイルのファイ�
 | --- | --- | --- |
 | **Key** | `enableFileHashComputation` | ファイル ハッシュ計算を有効にする |
 | **データ型** | ブール値 | ドロップダウン |
-| **指定可能な値** | `false` (既定値) `true` | `Not configured``Disabled` (既定値)`Enabled` |
+| **可能な値** | `false` (デフォルト) `true` | `Not configured``Disabled` (既定値)`Enabled` |
 
 注:
 
@@ -3756,7 +3890,7 @@ Defender for Endpoint によってブロックされない脅威の名前を指�
 | --- | --- | --- |
 | **Key** | `disallowedThreatActions` | 許可されていない脅威アクション |
 | **データ型** | 文字列の配列 | 動的文字列リスト |
-| **指定可能な値** | `allow` (ユーザーが脅威を許可できないように制限します) `restore` (ユーザーが検疫から脅威を復元できないように制限します) | `allow` (ユーザーが脅威を許可できないように制限します) `restore` (ユーザーが検疫から脅威を復元できないように制限します) |
+| **可能な値** | `allow` (ユーザーが脅威を許可することを制限します) `restore` (ユーザーが隔離から脅威を復元することを制限します) | `allow` (ユーザーが脅威を許可することを制限します) `restore` (ユーザーが隔離から脅威を復元することを制限します) |
 
 注:
 
@@ -3781,34 +3915,34 @@ Defender for Endpoint バージョン `100.83.73` 以降で使用できます。
 | --- | --- | --- |
 | **Key** | キー | 脅威の種類 |
 | **データ型** | 文字列 | ドロップダウン |
-| **指定可能な値** | `potentially_unwanted_application``archive_bomb` | 望ましくない可能性があるアプリケーション アーカイブ爆弾 |
+| **可能な値** | `potentially_unwanted_application``archive_bomb` | 望ましくない可能性があるアプリケーション アーカイブ爆弾 |
 
 ##### 実行する操作
 
 以前に指定した脅威の種類が検出された場合のアクションを指定します。 有効な値は次のとおりです。
 
-- **監査**: デバイスはこの種類の脅威から保護されていませんが、脅威に関するエントリがログに記録されます。 この値は既定値です。
-- **ブロック**: デバイスはこの種類の脅威から保護され、Microsoft Defender ポータルで通知されます。
-- **オフ**: デバイスはこの種類の脅威から保護されておらず、何もログに記録されません。
+- **監査**:デバイスはこの種の脅威から保護されていませんが、脅威に関するエントリーが記録されます。 この値は既定値です。
+- **ブロック**:このデバイスはこの種の脅威から保護されており、Microsoft Defenderポータルで通知されます。
+- **オフ**:デバイスはこの種の脅威から保護されておらず、何も記録されません。
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
 | **Key** | 値 | 実行する操作 |
 | **データ型** | 文字列 | ドロップダウン |
-| **指定可能な値** | `audit` (既定値) `block``off` | `audit``block`オフ |
+| **可能な値** | `audit` (デフォルト) `block``off` | `audit``block`オフ |
 
 #### 脅威の種類設定のマージ ポリシー
 
 デバイスでユーザー定義の脅威の種類の設定を使用するかどうかを指定します。 有効な値は次のとおりです。
 
-- `admin_only`: 管理者が定義した脅威の種類の設定のみを使用します。 この値を使用して、ユーザーが独自の脅威の種類の設定を定義できないようにします。
-- `merge`: 管理者定義とユーザー定義の脅威の種類の設定を組み合わせて使用します。
+- `admin_only`: 管理者が定義した脅威タイプ設定のみを使用してください。 この値を使用して、ユーザーが独自の脅威の種類の設定を定義できないようにします。
+- `merge`: 管理者定義とユーザー定義の脅威タイプ設定の組み合わせを使用してください。
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
 | **Key** | `threatTypeSettingsMergePolicy` | 脅威タイプ設定の統合 |
 | **データ型** | 文字列 | ドロップダウン |
-| **指定可能な値** | `merge` (既定値) `admin_only` | `Not configured``merge` (既定値)`admin_only` |
+| **可能な値** | `merge` (デフォルト) `admin_only` | `Not configured``merge` (デフォルト)`admin_only` |
 
 注:
 
@@ -3822,7 +3956,7 @@ Defender for Endpoint バージョン `100.83.73` 以降で使用できます。
 | --- | --- | --- |
 | **Key** | `scanResultsRetentionDays` | スキャン結果の保持 |
 | **データ型** | 文字列 | 切り替えスイッチと整数 |
-| **指定可能な値** | `90` (既定値)。 有効な値は 1 ~ 180 日です。 | `Not configured` (オフに切り替え、90 日間の既定値) `Configured`（オンに切り替え）で、有効な値は1～180日です。 |
+| **可能な値** | `90` (既定値)。 有効な値は 1 ~ 180 日です。 | `Not configured` (オフに切り替え; デフォルトは90日間) `Configured` (オンに切り替える) および有効な値は 1 日から 180 日です。 |
 
 注:
 
@@ -3836,7 +3970,7 @@ Defender for Endpoint バージョン `101.04.76` 以降で使用できます。
 | --- | --- | --- |
 | **Key** | `scanHistoryMaximumItems` | スキャン履歴のサイズ |
 | **データ型** | 文字列 | トグルと整数 |
-| **指定可能な値** | `10000` (既定値)。 使用できる値は、 `5000` 項目から `15000` 項目までです。 | 未構成 (トグルオフ - 10000 既定値)`Configured`（オン）、許容値は5000～15000項目です。 |
+| **可能な値** | `10000` (既定値)。 使用できる値は、 `5000` 項目から `15000` 項目までです。 | 未構成 (トグルオフ - 10000 既定値)`Configured` (オンに切り替える) および有効な値は 5000 項目から 15000 項目です。 |
 
 注:
 
@@ -3870,8 +4004,8 @@ Defender for Endpoint バージョン `101.04.76` 以降で使用できます。
 
 デバイスでユーザー定義の除外を使用するかどうかを指定します。 有効な値は次のとおりです。
 
-- `admin_only`: Defender for Endpoint ポリシーによって構成された管理者定義の除外のみを使用します。 ユーザーが独自の除外を定義できないようにするには、この値を使用します。
-- `merge`: 管理者定義の除外とユーザー定義の除外の組み合わせを使用します。
+- `admin_only`: Defender for Endpoint ポリシーで設定された管理者定義の除外のみを使用してください。 ユーザーが独自の除外を定義できないようにするには、この値を使用します。
+- `merge`: 管理者定義とユーザー定義の除外を組み合わせて使用してください。
 
 この設定は、すべてのスコープの除外に適用されます。
 
@@ -3879,7 +4013,7 @@ Defender for Endpoint バージョン `101.04.76` 以降で使用できます。
 | --- | --- |
 | **Key** | `mergePolicy` |
 | **データ型** | 文字列 |
-| **指定可能な値** | `merge` (既定値) `admin_only` |
+| **可能な値** | `merge` (デフォルト) `admin_only` |
 
 注:
 
@@ -3904,7 +4038,7 @@ Defender for Endpoint の 2023 年 9 月以降のバージョンで利用でき�
 | --- | --- |
 | **Key** | `$type` |
 | **データ型** | 文字列 |
-| **指定可能な値** | `excludedPath``excludedFileExtension``excludedFileName` |
+| **可能な値** | `excludedPath``excludedFileExtension``excludedFileName` |
 
 ##### 除外範囲 (省略可能)
 
@@ -3923,7 +4057,7 @@ Defender for Endpoint の 2023 年 9 月以降のバージョンで利用でき�
 | --- | --- |
 | **Key** | スコープ |
 | **データ型** | 文字列の集合 |
-| **指定可能な値** | `epp``global` |
+| **可能な値** | `epp``global` |
 
 注:
 
@@ -3937,8 +4071,8 @@ Defender for Endpoint の 2023 年 9 月以降のバージョンで利用でき�
 | --- | --- |
 | **Key** | パス |
 | **データ型** | 文字列 |
-| **指定可能な値** | 有効なパス |
-| **コメント** | *$type*が *excludedPath* の場合にのみ適用されます。*除外にグローバル スコープがある場合、ワイルドカードはサポートされません。* |
+| **可能な値** | 有効なパス |
+| **コメント** | *$type*が *excludedPath* の場合にのみ適用されます。*除外範囲がグローバルな範囲の場合はワイルドカードはサポートされません。* |
 
 ##### パスの種類 (ファイル/ディレクトリ)
 
@@ -3952,8 +4086,8 @@ Defender for Endpoint の 2023 年 9 月以降のバージョンで利用でき�
 | --- | --- |
 | **Key** | `isDirectory` |
 | **データ型** | ブール値 |
-| **指定可能な値** | `false` (既定値) `true` |
-| **コメント** | *$type*が *excludedPath* の場合にのみ適用されます。*除外にグローバル スコープがある場合、ワイルドカードはサポートされません。* |
+| **可能な値** | `false` (デフォルト) `true` |
+| **コメント** | *$type*が *excludedPath* の場合にのみ適用されます。*除外範囲がグローバルな範囲の場合はワイルドカードはサポートされません。* |
 
 ##### スキャンから除外されたファイル拡張子
 
@@ -3963,8 +4097,8 @@ Defender for Endpoint の 2023 年 9 月以降のバージョンで利用でき�
 | --- | --- |
 | **Key** | 拡張子 |
 | **データ型** | 文字列 |
-| **指定可能な値** | 有効なファイル拡張子 |
-| **コメント** | *$type*が *excludedFileExtension* の場合にのみ適用されます。*除外にグローバル スコープがある場合はサポートされません。* |
+| **可能な値** | 有効なファイル拡張子 |
+| **コメント** | *$type*が *excludedFileExtension* の場合にのみ適用されます。*除外がグローバルスコープの場合はサポートされません。* |
 
 ##### スキャンから除外されたプロセス
 
@@ -3977,8 +4111,8 @@ Defender for Endpoint の 2023 年 9 月以降のバージョンで利用でき�
 | --- | --- |
 | **Key** | 名前 |
 | **データ型** | 文字列 |
-| **指定可能な値** | 任意の文字列 |
-| **コメント** | *$type*が *excludedFileName* の場合にのみ適用されます。 * 除外にグローバル スコープがある場合、ワイルドカードとプロセス名はサポートされません。 完全なパスを指定する必要があります。* |
+| **可能な値** | 任意の文字列 |
+| **コメント** | *$type*が *excludedFileName* の場合にのみ適用されます。  *除外がグローバルスコープの場合、ワイルドカードやプロセス名はサポートされません。 完全なパスを指定する必要があります。* |
 
 #### 高度なスキャン オプション
 
@@ -3988,7 +4122,7 @@ Defender for Endpoint の 2023 年 9 月以降のバージョンで利用でき�
 
 これらの機能を有効にすると、デバイスのパフォーマンスに影響する可能性があります。 Microsoft サポートで特に推奨されない限り、既定値をお勧めします。
 
-#### メモリスキャンスキャンの設定(プレビュー)
+#### メモリ スキャンの設定
 
 Microsoft Defender for Endpointが処理メモリをスキャンし、既知の悪意ある行動やメモリ常駐の脅威を探すかどうかを規定します。
 
@@ -3996,23 +4130,37 @@ Microsoft Defender for Endpointが処理メモリをスキャンし、既知の�
 
 メモリスキャンによる保護レベルは、挙動監視およびアンチウイルス構成によって異なります。
 
-- **保護:**行動監視有効+ウイルス対策レベルをリアルタイムに設定
-- **検出(修復なし):**行動監視有効 + アンチウイルス強制レベルを監査に設定
-- **EDR可視性(AVスキャンなし):**アンチウイルス強制レベルは、行動監視の状態に関係なくパッシブまたはオンデマンドに設定
+- **保護**: 行動監視有効 + ウイルス対策の適用レベルがリアルタイムに設定されている
+- **検出(修復なし)**: 行動監視が有効+アンチウイルス適用レベルが監査に設定されている
+- **EDR可視性 (AV スキャンなし)**: アンチウイルス強制レベルが、行動監視の状態に関係なくパッシブまたはオンデマンドに設定されています
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
 | **Key** | `MemoryScan` | メモリスキャン(詳細設定内) |
 | **データ型** | ブール値 | ドロップダウン |
-| **指定可能な値** | `Disabled` (既定値) `Enabled` | 未設定無効化(デフォルト)有効 |
+| **可能な値** | `Disabled` (デフォルト) `Enabled` | 未設定無効化(デフォルト)有効 |
 
 注:
 
-Insiders-slow チャネルの Defender for Endpoint バージョン`101.26071.0005`以降で利用可能です。
+Defender for Endpoint バージョン `101.26071.0005` 以降で使用できます。
+
+**メモリスキャンに対応しているディストリビューションおよびカーネルバージョン**
+
+| ディストリビューション | Version | 最小 カーネル バージョン | Status |
+| --- | --- | --- | --- |
+| **RHEL / Rocky / Alma / CentOS** | 8.3+ | 4.18.0-240 | バックポート経由でサポートされています。 |
+| **Ubuntu** | 20.10+ | 5.15.0 |  |
+| **Debian** | 11歳以上 | 6.1.0 |  |
+| **Amazon Linux** | 2 (2022年アップデート) | 5.10.0 | 5.10+ AMIを使用する必要があります。 |
+| **Amazon Linux** | 2023 | 6.1.0 |  |
+| **Oracle Linux** | 8+ (UEK7) | 5.15.0 |  |
+| **SLES** | 15 SP3+ | 5.3.18-150300 | バックポート経由でサポートされています。 |
+| **Fedora** | 33+ | 5.8.0 |  |
+| **Azure Linux (CBL)** | 2.0+ | 5.15.0 |  |
 
 ##### ファイル変更アクセス許可イベントのスキャンを構成する
 
-実行されるビットを設定するためにアクセス許可が変更されたときに、Defender for Endpoint がファイルをスキャンするかどうかを指定します。 んんぐ
+実行されるビットを設定するためにアクセス許可が変更されたときに、Defender for Endpoint がファイルをスキャンするかどうかを指定します。
 
 注:
 
@@ -4022,7 +4170,7 @@ Insiders-slow チャネルの Defender for Endpoint バージョン`101.26071.00
 | --- | --- | --- |
 | **Key** | `scanFileModifyPermissions` | 使用不可 |
 | **データ型** | ブール値 | 該当なし |
-| **指定可能な値** | `false` (既定値) `true` | 該当なし |
+| **可能な値** | `false` (デフォルト) `true` | 該当なし |
 
 注:
 
@@ -4040,7 +4188,7 @@ Defender for Endpoint で所有権が変更されたファイルをスキャン�
 | --- | --- | --- |
 | **Key** | `scanFileModifyOwnership` | 使用不可 |
 | **データ型** | ブール値 | 該当なし |
-| **指定可能な値** | `false` (既定値) `true` | 該当なし |
+| **可能な値** | `false` (デフォルト) `true` | 該当なし |
 
 注:
 
@@ -4062,7 +4210,7 @@ Defender for Endpoint がネットワーク ソケット イベントをスキ�
 | --- | --- | --- |
 | **Key** | `scanNetworkSocketEvent` | 使用不可 |
 | **データ型** | ブール値 | 該当なし |
-| **指定可能な値** | `false` (既定値) `true` | 該当なし |
+| **可能な値** | `false` (デフォルト) `true` | 該当なし |
 
 注:
 
@@ -4093,7 +4241,7 @@ Defender for Endpoint バージョン `101.26032.0000` 以降で使用できま�
 | --- | --- |
 | **Key** | `antivirusEngine.scheduledScan` |
 | **データ型** | 文字列 |
-| **指定可能な値** | `disabled` (既定値) `enabled` |
+| **可能な値** | `disabled` (デフォルト) `enabled` |
 
 ##### 週単位のスキャン構成
 
@@ -4112,7 +4260,7 @@ Defender for Endpoint バージョン `101.26032.0000` 以降で使用できま�
 | --- | --- |
 | **Key** | `dayOfWeek` |
 | **データ型** | 整数 |
-| **指定可能な値** | `0` (無効、既定値) `1`–`7` (日曜日~土曜日) `8` (毎日) |
+| **可能な値** | `0` （無効、既定値） `1`–`7` (日曜〜土曜) `8` (毎日) |
 
 ###### スキャンの種類 (毎週)
 
@@ -4122,7 +4270,7 @@ Defender for Endpoint バージョン `101.26032.0000` 以降で使用できま�
 | --- | --- |
 | **Key** | `scanType` |
 | **データ型** | 文字列 |
-| **指定可能な値** | `quick` (既定値) `full` |
+| **可能な値** | `quick` (デフォルト) `full` |
 
 ###### 時間帯（毎週）
 
@@ -4132,7 +4280,7 @@ Defender for Endpoint バージョン `101.26032.0000` 以降で使用できま�
 | --- | --- |
 | **Key** | `timeOfDay` |
 | **データ型** | 整数 |
-| **指定可能な値** | `0`–`1440`。 既定値: `120` (午前 2:00) |
+| **可能な値** | `0`–`1440`。 既定値: `120` (午前 2:00) |
 
 ##### 毎日のスキャン構成
 
@@ -4151,7 +4299,7 @@ Defender for Endpoint バージョン `101.26032.0000` 以降で使用できま�
 | --- | --- |
 | **Key** | `timeOfDay` |
 | **データ型** | 整数 |
-| **指定可能な値** | `0`–`1440`。 既定: `0` |
+| **可能な値** | `0`–`1440`。 既定: `0` |
 
 ###### 間隔
 
@@ -4161,7 +4309,7 @@ N 時間ごとにクイック スキャンを実行します (間隔ベースの
 | --- | --- |
 | **Key** | `interval` |
 | **データ型** | 整数 |
-| **指定可能な値** | 整数 (時間)。 `0` = 無効 (既定値) |
+| **可能な値** | 整数 (時間)。 `0` = 無効（デフォルト） |
 
 注:
 
@@ -4179,7 +4327,7 @@ N 時間ごとにクイック スキャンを実行します (間隔ベースの
 | --- | --- |
 | **Key** | `runScanWhenIdle` |
 | **データ型** | ブール値 |
-| **指定可能な値** | `false` (既定値) `true` |
+| **可能な値** | `false` (デフォルト) `true` |
 
 ###### 低優先度のスケジュールされたスキャン
 
@@ -4189,7 +4337,7 @@ CPU の優先順位を下げ、スキャンを実行します。
 | --- | --- |
 | **Key** | `lowPriorityScheduledScan` |
 | **データ型** | ブール値 |
-| **指定可能な値** | `false` (既定値) `true` |
+| **可能な値** | `false` (デフォルト) `true` |
 
 ###### 定義の更新を確認する
 
@@ -4199,7 +4347,7 @@ CPU の優先順位を下げ、スキャンを実行します。
 | --- | --- |
 | **Key** | `checkForDefinitionsUpdate` |
 | **データ型** | ブール値 |
-| **指定可能な値** | `false` (既定値) `true` |
+| **可能な値** | `false` (デフォルト) `true` |
 
 ###### 除外を無視する
 
@@ -4209,7 +4357,7 @@ CPU の優先順位を下げ、スキャンを実行します。
 | --- | --- |
 | **Key** | `ignoreExclusions` |
 | **データ型** | ブール値 |
-| **指定可能な値** | `false` (既定値) `true` |
+| **可能な値** | `false` (デフォルト) `true` |
 
 ###### スキャン開始時刻をランダム化する
 
@@ -4219,7 +4367,7 @@ CPU の優先順位を下げ、スキャンを実行します。
 | --- | --- |
 | **Key** | `randomizeScanStartTime` |
 | **データ型** | 整数 |
-| **指定可能な値** | `0`–`23`。 既定値: `0` (ランダム化なし) |
+| **可能な値** | `0`–`23`。 既定値: `0` (ランダム化なし) |
 
 #### クラウドによる保護の基本設定を構成する
 
@@ -4244,7 +4392,7 @@ CPU の優先順位を下げ、スキャンを実行します。
 | --- | --- | --- |
 | **Key** | `enabled` | クラウド提供の保護を有効にする |
 | **データ型** | ブール値 | ドロップダウン |
-| **指定可能な値** | `true` (既定値) `false` | 未構成無効有効 (既定値) |
+| **可能な値** | `true` (デフォルト) `false` | 未構成無効有効 (既定値) |
 
 #### 診断収集のレベル
 
@@ -4256,17 +4404,17 @@ Microsoft に送信される診断情報のレベルを指定します。 詳細
 | --- | --- | --- |
 | **Key** | `diagnosticLevel` | 診断データ収集レベル |
 | **データ型** | 文字列 | ドロップダウン |
-| **指定可能な値** | `optional``required` (既定値) | `Not configured``optional` (既定値)`required` |
+| **可能な値** | `optional``required` (既定値) | `Not configured``optional` (デフォルト)`required` |
 
 #### クラウド ブロック レベルを構成する
 
 疑わしいファイルをブロックおよびスキャンする際の Defender for Endpoint の攻撃性を指定します。 有効な値は次のとおりです。
 
-- **標準** (`normal`): 値が既定値です。
-- **中程度** (`moderate`): 高信頼度の検出に対してのみ判定を配信します。
-- **高** (`high`): パフォーマンスを最適化しながら、不明なファイルを積極的にブロックします。 この値は、非ハルフル ファイルをブロックする可能性が高くなります。
-- **High Plus** (`high_plus`): 不明なファイルを積極的にブロックし、追加の保護対策を適用します。 この値は、クライアント デバイスのパフォーマンスに影響する可能性があります。
-- **ゼロ 許容値** (`zero_tolerance`): 不明なプログラムをすべてブロックします。
+- **通常** (`normal`): 値がデフォルトです。
+- **中程度** (`moderate`):高信頼度検出のみに結論を出します。
+- **高** (`high`):パフォーマンス最適化を行いながら、未知のファイルを積極的にブロックします。 この値は、非ハルフル ファイルをブロックする可能性が高くなります。
+- **ハイプラス** (`high_plus`):不明ファイルを積極的にブロックし、追加の保護対策を適用します。 この値は、クライアント デバイスのパフォーマンスに影響する可能性があります。
+- **ゼロトレランス** (`zero_tolerance`):不明なプログラムをすべてブロックしてください。
 
 この設定がオンの場合、Defender for Endpoint は、ブロックおよびスキャンする疑わしいファイルを特定するときに、より積極的になります。 そうでない場合は、動作がより穏やかになり、そのためブロックとスキャンの頻度が低くなります。
 
@@ -4274,7 +4422,7 @@ Microsoft に送信される診断情報のレベルを指定します。 詳細
 | --- | --- | --- |
 | **Key** | `cloudBlockLevel` | クラウド ブロック レベルを構成する |
 | **データ型** | 文字列 | ドロップダウン |
-| **指定可能な値** | `normal` (既定値) `moderate``high``high_plus``zero_tolerance` | `Not configured``Normal` (既定値) `Moderate``High``High_Plus``Zero_Tolerance` |
+| **可能な値** | `normal` (デフォルト) `moderate``high``high_plus``zero_tolerance` | `Not configured``Normal` (デフォルト) `Moderate``High``High_Plus``Zero_Tolerance` |
 
 注:
 
@@ -4284,15 +4432,15 @@ Defender for Endpoint バージョン `101.56.62` 以降で使用できます。
 
 疑わしいサンプル (脅威が含まれている可能性が高い) を Microsoft に送信するかどうかを指定します。 有効な値は次のとおりです。
 
-- **なし**: 疑わしいサンプルは Microsoft に送信されません。
-- **安全**: 個人情報を含まない疑わしいサンプルのみが自動的に送信されます。 この値が既定値です。
-- **すべて**: 疑わしいサンプルはすべて Microsoft に送信されます。
+- **なし**: Microsoftに疑わしいサンプルは提出されません。
+- **Safe**: 個人情報が含まれていない疑わしいサンプルのみが Microsoft に自動的に送信されます。 この値が既定値です。
+- **すべて**: 疑わしいサンプルはすべてMicrosoftに提出されます。
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
 | **Key** | `automaticSampleSubmissionConsent` | 自動サンプル送信を有効にする |
 | **データ型** | 文字列 | ドロップダウン |
-| **指定可能な値** | `none``safe` (既定値) `all` | `Not configured``None``Safe` (既定値)`All` |
+| **可能な値** | `none``safe` (デフォルト) `all` | `Not configured``None``Safe` (デフォルト)`All` |
 
 #### セキュリティ インテリジェンスの自動更新を有効または無効にする
 
@@ -4302,7 +4450,7 @@ Defender for Endpoint バージョン `101.56.62` 以降で使用できます。
 | --- | --- | --- |
 | **Key** | `automaticDefinitionUpdateEnabled` | セキュリティ インテリジェンスの自動更新 |
 | **データ型** | ブール値 | ドロップダウン |
-| **指定可能な値** | `true` (既定値) `false` | `Not configured``Disabled``Enabled` (既定値) |
+| **可能な値** | `true` (デフォルト) `false` | `Not configured``Disabled``Enabled` (デフォルト) |
 
 適用レベルに応じて、セキュリティ インテリジェンスの自動更新が異なる方法でインストールされます。 RTP モードでは、更新プログラムが定期的にインストールされます。 パッシブ モードまたはオンデマンド モードでは、すべてのスキャンの前に更新プログラムがインストールされます。
 
@@ -4316,7 +4464,7 @@ Defender for Endpoint バージョン `101.56.62` 以降で使用できます。
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | features | *利用不可* |
+| **Key** | features | *利用できません* |
 | **データ型** | 辞書 (入れ子の設定) | *該当なし* |
 
 ディクショナリの内容の説明については、 モジュールの読み込み機能、 感染ファイルの修復機能、および 補助センサーの構成に関するページを参照してください。
@@ -4331,9 +4479,9 @@ Defender for Endpoint バージョン `101.56.62` 以降で使用できます。
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `moduleLoad` | *利用不可* |
+| **Key** | `moduleLoad` | *利用できません* |
 | **データ型** | 文字列 | *該当なし* |
-| **指定可能な値** | `disabled` (既定値) `enabled` | *該当なし* |
+| **可能な値** | `disabled` (デフォルト) `enabled` | *該当なし* |
 
 注:
 
@@ -4349,9 +4497,9 @@ Defender for Endpoint バージョン `101.68.80` 以降で使用できます。
 
 | 説明 | JSON 値 | Defender Portal の値 |
 | --- | --- | --- |
-| **Key** | 感染ファイルを修復 | *利用不可* |
+| **Key** | 感染ファイルを修復 | *利用できません* |
 | **データ型** | 文字列 | *該当なし* |
-| **指定可能な値** | 無効 (既定値)  有効 | *該当なし* |
+| **可能な値** | 無効 (既定値)  有効 | *該当なし* |
 
 注:
 
@@ -4363,7 +4511,7 @@ Defender for Endpoint バージョン `101.24122.0001` 以降で使用できま�
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `supplementarySensorConfigurations` | *利用不可* |
+| **Key** | `supplementarySensorConfigurations` | *利用できません* |
 | **データ型** | 辞書 (入れ子の設定) | *該当なし* |
 
 ディクショナリの内容の説明については、「 ファイル変更アクセス許可イベントの監視の構成」、 ファイル変更所有権イベントの監視の構成、 未加工ソケット イベントの監視の構成、 および疑わしいウイルス対策イベントの EDR への報告を参照してください。
@@ -4378,9 +4526,9 @@ Defender for Endpoint バージョン `101.24122.0001` 以降で使用できま�
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `enableFilePermissionEvents` | *利用不可* |
+| **Key** | `enableFilePermissionEvents` | *利用できません* |
 | **データ型** | 文字列 | *該当なし* |
-| **指定可能な値** | `disabled` (既定値) `enabled` | *該当なし* |
+| **可能な値** | `disabled` (デフォルト) `enabled` | *該当なし* |
 
 注:
 
@@ -4396,9 +4544,9 @@ Defender for Endpoint バージョン `101.23062.0010` 以降で使用できま�
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `enableFileOwnershipEvents` | *利用不可* |
+| **Key** | `enableFileOwnershipEvents` | *利用できません* |
 | **データ型** | 文字列 | *該当なし* |
-| **指定可能な値** | `disabled` (既定値) `enabled` | *該当なし* |
+| **可能な値** | `disabled` (デフォルト) `enabled` | *該当なし* |
 
 注:
 
@@ -4415,9 +4563,9 @@ Defender for Endpoint バージョン `101.23062.0010` 以降で使用できま�
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `enableRawSocketEvent` | *利用不可* |
+| **Key** | `enableRawSocketEvent` | *利用できません* |
 | **データ型** | 文字列 | *該当なし* |
-| **指定可能な値** | `disabled` (既定値) `enabled` | *該当なし* |
+| **可能な値** | `disabled` (デフォルト) `enabled` | *該当なし* |
 
 注:
 
@@ -4433,9 +4581,9 @@ Defender for Endpoint バージョン `101.23062.0010` 以降で使用できま�
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `enableBootLoaderCalls` | *利用不可* |
+| **Key** | `enableBootLoaderCalls` | *利用できません* |
 | **データ型** | 文字列 | *該当なし* |
-| **指定可能な値** | `disabled` (既定値) `enabled` | *該当なし* |
+| **可能な値** | `disabled` (デフォルト) `enabled` | *該当なし* |
 
 注:
 
@@ -4451,9 +4599,9 @@ ptrace イベントを監視およびスキャンするかどうかを指定し�
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `enableProcessCalls` | *利用不可* |
+| **Key** | `enableProcessCalls` | *利用できません* |
 | **データ型** | 文字列 | *該当なし* |
-| **指定可能な値** | `disabled` (既定値) `enabled` | *該当なし* |
+| **可能な値** | `disabled` (デフォルト) `enabled` | *該当なし* |
 
 注:
 
@@ -4469,9 +4617,9 @@ Defender for Endpoint バージョン `101.68.80` 以降で使用できます。
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `enablePseudofsCalls` | *利用不可* |
+| **Key** | `enablePseudofsCalls` | *利用できません* |
 | **データ型** | 文字列 | *該当なし* |
-| **指定可能な値** | `disabled` (既定値) `enabled` | *該当なし* |
+| **可能な値** | `disabled` (デフォルト) `enabled` | *該当なし* |
 
 注:
 
@@ -4487,9 +4635,9 @@ Defender for Endpoint バージョン `101.68.80` 以降で使用できます。
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `enableEbpfModuleLoadEvents` | *利用不可* |
+| **Key** | `enableEbpfModuleLoadEvents` | *利用できません* |
 | **データ型** | 文字列 | *該当なし* |
-| **指定可能な値** | `disabled` (既定値) `enabled` | *該当なし* |
+| **可能な値** | `disabled` (デフォルト) `enabled` | *該当なし* |
 
 注:
 
@@ -4505,9 +4653,9 @@ procfs からのオープン・イベントを eBPF によってモニターす�
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `enableOtherFsOpenEvents` | *利用不可* |
+| **Key** | `enableOtherFsOpenEvents` | *利用できません* |
 | **データ型** | 文字列 | *該当なし* |
-| **指定可能な値** | `disabled` (既定値) `enabled` | *該当なし* |
+| **可能な値** | `disabled` (デフォルト) `enabled` | *該当なし* |
 
 注:
 
@@ -4519,9 +4667,9 @@ eBPF のソースでイベントをメタデータでエンリッチするかど
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `enableEbpfSourceEnrichment` | *利用不可* |
+| **Key** | `enableEbpfSourceEnrichment` | *利用できません* |
 | **データ型** | 文字列 | *該当なし* |
-| **指定可能な値** | `disabled` (既定値) `enabled` | *該当なし* |
+| **可能な値** | `disabled` (デフォルト) `enabled` | *該当なし* |
 
 注:
 
@@ -4533,9 +4681,9 @@ Defender for Endpoint バージョン `101.24072.0001` 以降で使用できま�
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `enableAntivirusEngineCache` | *利用不可* |
+| **Key** | `enableAntivirusEngineCache` | *利用できません* |
 | **データ型** | 文字列 | *該当なし* |
-| **指定可能な値** | `disabled` (既定値) `enabled` | *該当なし* |
+| **可能な値** | `disabled` (デフォルト) `enabled` | *該当なし* |
 
 注:
 
@@ -4547,9 +4695,9 @@ Defender for Endpoint バージョン `101.24072.0001` 以降で使用できま�
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `sendLowfiEvents` | *利用不可* |
+| **Key** | `sendLowfiEvents` | *利用できません* |
 | **データ型** | 文字列 | *該当なし* |
-| **指定可能な値** | `disabled` (既定値) `enabled` | *該当なし* |
+| **可能な値** | `disabled` (デフォルト) `enabled` | *該当なし* |
 
 注:
 
@@ -4579,7 +4727,7 @@ Defender for Endpoint バージョン `101.23062.0010` 以降で使用できま�
 | --- | --- | --- |
 | **Key** | `enforcementLevel` | 適用レベル |
 | **データ型** | 文字列 | ドロップダウン |
-| **指定可能な値** | `disabled` (既定値) `audit``block` | `Not configured``disabled` (既定値)`audit``block` |
+| **可能な値** | `disabled` (デフォルト) `audit``block` | `Not configured``disabled` (既定値)`audit``block` |
 
 ##### ICMP 検査を構成する
 
@@ -4591,9 +4739,9 @@ ICMP イベントを監視およびスキャンするかどうかを指定しま
 
 | 説明 | JSON 値 | Microsoft Defender ポータルの値 |
 | --- | --- | --- |
-| **Key** | `disableIcmpInspection` | *利用不可* |
+| **Key** | `disableIcmpInspection` | *利用できません* |
 | **データ型** | ブール値 | *該当なし* |
-| **指定可能な値** | `true` (既定値) `false` | *該当なし* |
+| **可能な値** | `true` (デフォルト) `false` | *該当なし* |
 
 注:
 
@@ -4679,8 +4827,6 @@ organizationの構成プロファイルを作成したら、現在の管理ツ�
 ## Linux 用 Microsoft Defender for Endpoint のプライバシー - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-privacy
-- Service: defender-endpoint / linux
-- Article date: 2024-10-11
 - Summary: プライバシー制御、プライバシーに影響を与えるポリシー設定を構成する方法、およびLinuxのMicrosoft Defender for Endpointで収集される診断データに関する情報。
 
 Microsoft は、Linuxで Defender for Endpoint を使用している場合にデータを収集および使用する方法について選択するために必要な情報と制御を提供するよう努めます。
@@ -4968,8 +5114,6 @@ IT 管理者の場合は、これらのコントロールをエンタープラ�
 ## LinuxでMicrosoft Defender for Endpointを使用して望ましくない可能性のあるアプリケーションを検出してブロックする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-pua
-- Service: defender-endpoint / linux
-- Article date: 2024-10-11
 - Summary: LinuxのMicrosoft Defender for Endpointを使用して、望ましくない可能性のあるアプリケーション (PUA) を検出してブロックします。
 
 Linux上の Defender for Endpoint の望ましくない可能性のあるアプリケーション (PUA) 保護機能は、ネットワーク内のエンドポイント上の PUA ファイルを検出してブロックできます。
@@ -5017,8 +5161,6 @@ mdatp threat policy set --type potentially_unwanted_application --action [off|au
 ## Linux リソースのMicrosoft Defender for Endpoint - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-resources
-- Service: defender-endpoint / linux
-- Article date: 2026-04-16
 - Summary: アンインストール方法、診断ログの収集方法、CLI コマンド、製品に関する既知の問題など、LinuxでのMicrosoft Defender for Endpointのリソースについて説明します。
 
 この記事では、問題を解決したり、LinuxでMicrosoft Defender for Endpointを構成したりするためのリソースについて説明します。 この記事では、診断情報を収集し、インストールの問題をログに記録し、コマンド ラインを使用してLinuxに Defender for Endpoint を構成する方法について説明します。 この記事では、Linuxで Defender for Endpoint をアンインストールする方法についても説明します。
@@ -5140,8 +5282,6 @@ MDATP によって検疫されたファイルの既定のディレクトリは `
 ## Linux でMicrosoft Defender for Endpointの静的プロキシ検出を構成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-static-proxy-configuration
-- Service: defender-endpoint / linux
-- Article date: 2026-07-02
 - Summary: インストール時およびデプロイ後にHTTPS_PROXY環境変数を使用して、linux 上のMicrosoft Defender for Endpointの静的プロキシ検出を構成します。
 
 Microsoft Defender for Endpoint`HTTPS_PROXY`環境変数を使用してプロキシ サーバーを検出できます。 `HTTPS_PROXY`環境変数は、インストール時と製品のインストール後の**両方**で構成する必要があります。
@@ -5211,8 +5351,6 @@ mdatp config proxy set --value http://address:port
 ## LinuxでのMicrosoft Defender for Endpointに関するクラウド接続の問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-support-connectivity
-- Service: defender-endpoint / linux
-- Article date: 2026-04-27
 - Summary: LinuxでのMicrosoft Defender for Endpointに関するクラウド接続の問題のトラブルシューティング方法について説明します。
 
 ### 接続テストを実行する
@@ -5330,8 +5468,6 @@ mdatp connectivity test
 ## LinuxでのMicrosoft Defender for Endpointに eBPF ベースのセンサーを使用する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-support-ebpf
-- Service: defender-endpoint / linux
-- Article date: 2026-07-02
 - Summary: linux 上の Microsoft Defender for Endpoint で eBPF ベースのセンサーを使用して補足イベント データを収集し、パフォーマンスとシステムの安定性を向上させる方法について説明します。
 
 注:
@@ -5556,8 +5692,6 @@ AuditD の除外を配置する一般的な理由を次に示します。
 ## LinuxでのMicrosoft Defender for Endpointのインストールに関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-support-install
-- Service: defender-endpoint / linux
-- Article date: 2024-10-11
 - Summary: LinuxでのMicrosoft Defender for Endpointのインストールに関する問題のトラブルシューティング。
 
 ### インストールが成功したことを確認する
@@ -5727,8 +5861,6 @@ service mdatp status
 ## LinuxでMicrosoft Defender for Endpointのオフライン セキュリティ インテリジェンス更新プログラムを構成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-support-offline-security-intelligence-update
-- Service: defender-endpoint / linux
-- Article date: 2026-09-08
 - Summary: インターネット接続が制限または全くないLinuxデバイス上で、Microsoft Defender for Endpointのオフラインセキュリティインテリジェンスアップデートを設定してください。
 
 オフラインのセキュリティインテリジェンスアップデートにより、インターネット接続が制限されているか全くないLinuxデバイス上のMicrosoft Defender for Endpointは最新の状態に保たれます。 この記事では、ミラーサーバーを設定してMicrosoftからアップデートをダウンロードし、Linuxエンドポイントでアップデートを取り出すように設定し、デプロイメントを検証します。 始める前に、環境がその 前提条件を満たしているか確認してください。
@@ -6081,8 +6213,6 @@ definitions_update_fail_reason              : ""
 ## LinuxでのMicrosoft Defender for Endpointのパフォーマンスに関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-support-perf
-- Service: defender-endpoint / linux
-- Article date: 2025-02-04
 - Summary: LinuxでのMicrosoft Defender for Endpointのパフォーマンスの問題のトラブルシューティング。
 
 この記事では、Linuxの Defender for Endpoint に関連するパフォーマンスの問題を絞り込む方法について説明します。 診断ツールは、パフォーマンスに影響を与える既存のリソース不足とプロセスを理解して軽減するのに役立ちます。 これらの診断ツールを使用して、Microsoft Defender ポータル内の可視性を高めることもできます。 1 つ以上のハードウェア サブシステムのボトルネックは、主にシステム上のリソース使用率のプロファイルに応じてパフォーマンスの問題を引き起こします。 場合によっては、アプリケーションがディスク I/O リソースに敏感であり、CPU 容量が増える必要がある場合や、一部の構成が持続可能でない場合や、新しいプロセスが多すぎるトリガーやファイル記述子のオープンが多すぎる場合があります。
@@ -6407,8 +6537,6 @@ Linuxでの Defender for Endpoint のパフォーマンスを向上させるに�
 ## LinuxでMicrosoft Defender for Endpointの更新プログラムをスケジュールする方法 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-update-mde-linux
-- Service: defender-endpoint / linux
-- Article date: 2026-07-02
 - Summary: crontab を使用して、RHEL、SLES、Ubuntu、および構成管理ツールの例を使用して、Linux でMicrosoft Defender for Endpoint更新プログラムをスケジュールします。
 
 LinuxのMicrosoft Defender for Endpointで更新プログラムを実行するには、「Linux[でのMicrosoft Defender for Endpointの更新プログラムの展開](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-updates)」を参照してください。
@@ -6683,8 +6811,6 @@ crontab -u username -r
 ## Linux 用 Microsoft Defender for Endpoint の更新プログラムを展開する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/linux-updates
-- Service: defender-endpoint / linux
-- Article date: 2024-12-16
 - Summary: エンタープライズ環境のLinuxにMicrosoft Defender for Endpointの更新プログラムを展開する方法について説明します。
 
 Microsoft では、パフォーマンス、セキュリティを向上させ、新機能を提供するためのソフトウェア更新プログラムを定期的に公開しています。
@@ -6747,8 +6873,6 @@ LinuxでMicrosoft Defender for Endpointの更新をスケジュールするに�
 ## Microsoft Defender for Endpoint でライブ応答を使用してデバイス上のエンティティを調査する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/live-response
-- Service: defender-endpoint / edr
-- Article date: 2026-07-28
 - Summary: セキュリティで保護されたリモート シェル接続を使用してデバイスにアクセスし、調査作業を行い、デバイスに対してリアルタイムで即座に対応アクションを実行します。
 
 ライブ応答により、セキュリティ運用チームはリモート シェル接続を使用してデバイス (マシンとも呼ばれます) に瞬時にアクセスできます。 ライブ応答を使用すると、詳細な調査作業を行い、即座に対応アクションを実行して、特定された脅威をリアルタイムで迅速に封じ込める機能が提供されます。
@@ -7091,8 +7215,6 @@ processes > output.txt
 ## ライブ応答コマンドの例 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/live-response-command-examples
-- Service: defender-endpoint / edr
-- Article date: 2025-01-24
 - Summary: Microsoft Defender for Endpointの基本的または高度なライブ応答コマンドを実行する方法と、その使用方法の例を参照してください。
 
 ライブ応答で使用される一般的なコマンドについて説明し、通常の使用方法の例を参照してください。
@@ -7327,8 +7449,6 @@ undo file c:\Users\user\Desktop\malware.exe
 ## ライブ応答ライブラリのメソッドとプロパティ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/live-response-library-methods
-- Service: defender-endpoint / edr
-- Article date: 2025-12-11
 - Summary: ライブ応答ライブラリのメソッドとプロパティを使用する方法について説明します。
 
 重要
@@ -7348,15 +7468,17 @@ undo file c:\Users\user\Desktop\malware.exe
 ## Microsoft Defender for EndpointによるローカルAIエージェント発見 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/local-agent-discovery-overview
-- Service: defender-endpoint
-- Article date: 2026-11-02
 - Summary: Microsoft Defenderインベントリと調査機能を使用して、デバイスに構成されたローカル AI エージェントと MCP サーバーを検出する方法について説明します。
 
 ローカル AI エージェントはユーザー レベルのアクセス許可で実行され、操作するデバイス上のファイル、ツール、サービスにアクセスできます。 どのエージェントが実行され、何に到達できるかを可視化しないと、セキュリティ チームは露出を評価したり、ガバナンスを適用したり、エージェント関連のインシデントに対応したりすることはできません。
 
 Microsoft Defenderは、オンボード済みデバイス上でローカルAIエージェントとその設定されたMCPサーバーを検出します。 これらのエージェントは Microsoft Defender ポータルに表示されます。 これにより、セキュリティチームは組織内に存在するAIエージェントを一元的に把握できます。
 
-[Image: 検出されたエージェントが一覧表示されたMicrosoft Defender ポータルのローカル AI エージェント インベントリを示すスクリーンショット。]
+ローカルAIエージェント検出機能は、Linux および Linux 用 Windows サブシステム (WSL) でプレビューとして利用できます。
+
+ディスカバリーがサポート対象エージェントをアイデンティティ、リスク、ガバナンスにどのように接続するかについては、「[Microsoft Entra エージェント IDとの統合](https://learn.microsoft.com/ja-jp/defender-xdr/security-for-ai/defender-security-for-ai#integration-with-microsoft-entra-agent-id)」を参照してください。
+
+[Image: Microsoft Defender ポータル内のローカル AI エージェントのインベントリ画面を示すスクリーンショット。検出されたエージェントが一覧表示されています。]
 
 ローカルAIエージェントの検出方法を学び、エージェントとMCPサーバー構成のカバレッジを確認し、Microsoft Defenderポータルで発見されたエージェントを閲覧できます。
 
@@ -7370,21 +7492,25 @@ Defender は、ローカル **エージェントの AI エージェント ラン
 
 WindowsおよびmacOSでは、オンボーディングされたDefender for Endpointクライアントも定期的にエンドポイント上でインストールされたVS Code拡張機能データを収集します。 クライアントが実行中で、レポートを送信している必要があります。 この収集方法でエージェント インベントリを検出する場合、ウイルス対策のアクティブ モードも拡張機能の実行も必要ありません。 [サポートマトリックス](https://learn.microsoft.com/ja-jp/defender-endpoint/ai-agent-support-matrix#ai-agent-discovery-support)で、脚注1が付いたエントリーとそのプレビュー状況をご確認ください。
 
-MCPサーバーの設定発見には依然としてアンチウイルスのアクティブモードとリアルタイム保護が必要です。 詳細および要件については、[ローカル AI エージェント探索の前提条件](https://learn.microsoft.com/ja-jp/defender-endpoint/discover-local-ai-agents#prerequisites)をご覧ください。
+Windows および macOS では、MCP サーバー構成の検出には、ウイルス対策のアクティブ モードとリアルタイム保護が必要です。
+
+Linux では、Microsoft Defender for Endpoint にオンボードされている対応デバイスで、ローカル AI エージェントの検出は自動的に機能します。 追加の機能の有効化や設定は必要ありません。 MCP サーバーの構成検出では、デバイスが Insiders-Slow 更新チャネルを使用している必要があります。
+
+詳細および要件については、[ローカル AI エージェント探索の前提条件](https://learn.microsoft.com/ja-jp/defender-endpoint/discover-local-ai-agents#prerequisites)をご覧ください。
 
 ローカルAIエージェントの発見はインストール済みソフトウェアの完全な在庫ではありません。 これは、Defender がエンドポイント上で監視するエージェントに対して、そのエージェントに関連付けられたデバイスとアカウントを含むセキュリティ コンテキストを提供します。 デバイスにインストールされている既知のソフトウェアを確認するには、[Microsoft Defender 脆弱性の管理のソフトウェアインベントリ](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-software-inventory)をご利用ください。
 
 Defender がローカル AI エージェントを識別すると、そのエージェントは Microsoft Defender ポータル上で以下の情報を確認できる検出可能な資産として表示されます:
 
-- **ローカル AI エージェント インベントリ**: デバイスとユーザーの関連付けと検出メタデータを含む、検出されたローカル AI エージェントの一元的なビュー。
-- **露出マップ**: 潜在的な影響を評価するために、ローカル AI エージェント、デバイス、ID、およびそれらの ID がアクセスできるリソース間の視覚的な関係。
-- **高度なハンティング**: Kusto 照会言語 (KQL) を使用して検出データを探索し、ローカル AI エージェントと、それらを実行しているユーザーのアクセス許可に基づいてアクセスできるリソースを調査します。
+- **ローカル AI エージェントの一覧**: デバイスとユーザーの関連付けや検出メタデータとともに、検出されたローカル AI エージェントを一元的に表示するビュー。
+- **エクスポージャー マップ**: ローカル AI エージェント、デバイス、ID、およびそれらの ID がアクセスできるリソース間の関係を視覚的に示し、潜在的な影響の評価に役立ちます。
+- **高度なハンティング:**Kusto クエリ言語(KQL)を用いて、ローカル AI エージェントと、それらを実行しているユーザーの権限に基づいてアクセス可能なリソースを調査するための検出データ検索。
 
 ### サポートされているローカル AI エージェントと MCP サーバー構成
 
-Defender は、ユーザー、デバイス、エージェントの種類の組み合わせとしてエージェントを定義します。 たとえば、Claudeコードが同じユーザーに対して同じデバイス上の 15 個の異なるプロジェクト フォルダーで実行されている場合、インベントリに 1 つのエージェント エントリとして表示されます。
+DefenderはWindowsおよびmacOSエンドポイントでローカルAIエージェントを検出し、LinuxおよびLinux 用 Windows サブシステム (WSL) ではプレビューとして提供されます。 これには、対応しているコマンドライン エージェント、デスクトップ アプリケーション、エージェント型 IDE、VS Code 拡張機能、Claw ベースのエージェント実装が含まれます。
 
-DefenderはWindowsやmacOSのエンドポイントでローカルAIエージェントを発見します。 これには、コマンド ライン、デスクトップ アプリ、エージェント IDE、VS Code 拡張機能、およびクローベースのローカル エージェント実装から実行されるエージェントが含まれます。 Microsoft Defenderはこれらのエージェントに関連するローカルおよびリモートのMCPサーバー設定も検出できます。
+Microsoft Defenderはこれらのエージェントに関連するローカルおよびリモートのMCPサーバー設定も検出できます。
 
 エージェント、オペレーティングシステム、MCPサーバー構成ごとのカバレッジについては、[Microsoft Defender for Endpoint AIエージェントサポートマトリックス](https://learn.microsoft.com/ja-jp/defender-endpoint/ai-agent-support-matrix)を参照してください。
 
@@ -7396,8 +7522,8 @@ Defender は、エージェントに関連付けられた MCP サーバーの構
 
 Microsoft Defenderの検出機能は、包括的な AI セキュリティ アプローチの一部です。 Microsoft Defenderは、貴組織のAIエコシステムにおいて次のような機能も備えています：
 
-- **クラウドおよびプラットフォーム エージェントの検出**: Microsoft Copilot Studio、Microsoft Foundry、Amazon Web Services (AWS) Bedrock、および Google Cloud Platform (GCP) Vertex AI を使用して構築されたエージェントを検索します。
-- **脅威の検出と調査**:アラートを関連付け、セキュリティインフラにおける不審なエージェントの行動を調査します。
+- **クラウドおよびプラットフォームエージェントを発見:**Microsoft Copilot Studio、Microsoft Foundry、Amazon Web Services (AWS) Bedrock、Google Cloud Platform (GCP) Vertex AI で構築されたエージェントを見つけましょう。
+- **脅威を検出して調査する**: アラートを相関分析し、セキュリティ インフラストラクチャ内の不審なエージェントの動作を調査します。
 
 これらの機能とその適用方法の詳細については、「[Microsoft Defenderを使用して新たな脅威や脆弱性から AI 資産を保護する](https://learn.microsoft.com/ja-jp/defender-xdr/security-for-ai/defender-security-for-ai)」を参照してください。
 <!-- /MSL-PAGE -->
@@ -7408,8 +7534,6 @@ Microsoft Defenderの検出機能は、包括的な AI セキュリティ アプ
 ## macOSでMicrosoft Defender for Endpoint Device Controlを設定 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-device-control-configure
-- Service: defender-endpoint / macos
-- Article date: 2026-09-17
 - Summary: Microsoft Intune、Jamf Pro、またはローカルテストポリシーを用いて、macOS上でMicrosoft Defender for Endpoint Device Controlポリシーを作成、検証、デプロイ、検証します。
 
 デバイス制御ポリシーを作成・検証し、Microsoft IntuneまたはJamf Proを使ってmacOSデバイスに展開します。 また、管理型デバイスにデプロイする前に、テストMacにローカルでポリシーを適用することもできます。 デバイス制御の機能、ポリシー設定、要件については、[macOSのMicrosoft Defender for Endpoint Device Control](https://learn.microsoft.com/ja-jp/defender-endpoint/mac-device-control-overview)をご覧ください。
@@ -7580,8 +7704,6 @@ mdatp config device-control policy reset
 ## Microsoft Defender for Endpoint の macOS 向けデバイス制御 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-device-control-overview
-- Service: defender-endpoint / macos
-- Article date: 2026-09-17
 - Summary: Device Control for macOSが、要件、ポリシー、ステータス、レポート、制限など、リムーバブルストレージや周辺機器の管理方法について学びましょう。
 
 macOS上のMicrosoft Defender for Endpointにおけるデバイス制御は、リムーバブルストレージや接続デバイスへのアクセスを管理することで組織データを保護します。 デバイスコントロールを使って以下にできます:
@@ -7821,8 +7943,6 @@ macOSのデバイス制御は、Xcodeで開発されたソフトウェアが外�
 ## macOS でのMicrosoft Defender for Endpointの除外の構成と検証 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-exclusions
-- Service: defender-endpoint / macos
-- Article date: 2026-09-16
 - Summary: macOS上のMicrosoft Defender for Endpointのファイル、フォルダ、プロセス、ファイル拡張子の除外設定と検証方法を学びましょう。
 
 除外機能を使って、macOS上のMicrosoft Defender for Endpointが信頼されたファイル、フォルダ、プロセス、ファイル拡張子をスキャンするのを防ぎましょう。 除外はオンデマンドスキャン、リアルタイム保護(RTP)、行動監視(BM)に適用されますが、エンドポイントの検出および応答(EDR)の可視性は保持されます。
@@ -8066,8 +8186,6 @@ EICARテストファイルは、検証したい除外事項とファイル名、
 ## macOS 上の Defender for Endpoint でのエージェントの正常性の問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-health-status
-- Service: defender-endpoint / macos
-- Article date: 2025-06-06
 - Summary: macOS Defender エージェントの正常性に関する問題を調査する
 
 ### Defender for Endpoint の正常性状態
@@ -8143,8 +8261,6 @@ mdatp health --details help
 ## macOS上でMicrosoft Defender for Endpointを手動でデプロイする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-install-manually
-- Service: defender-endpoint / macos
-- Article date: 2026-09-18
 - Summary: MDMソリューションを使わずに、個別のMacにMicrosoft Defender for Endpointを手動でインストールし、評価やテストを行う方法を学びましょう。
 
 >
@@ -8264,8 +8380,6 @@ macOSがMicrosoft Defenderがバックグラウンドアイテムを追加した
 ## IntuneでmacOS上でMicrosoft Defender for Endpointをデプロイ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-install-with-intune
-- Service: defender-endpoint / macos
-- Article date: 2026-09-17
 - Summary: Microsoft Intuneを使ってmacOSデバイス上でMicrosoft Defender for Endpointの展開、設定、オンボーディング、検証方法を学びましょう。
 
 Microsoft Intuneを使って、管理されたmacOSデバイスにMicrosoft Defender for Endpointを展開します。 必要な設定プロファイルを作成し、アプリとオンボーディングパッケージを展開し、デプロイを検証します。 始める前に、前提条件とシステム要件を確認しましょう。
@@ -8666,8 +8780,6 @@ Intune管理センターのポリシーレポートを使って、デバイス�
 ## Jamf ProでmacOS上でMicrosoft Defender for Endpointをデプロイ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-install-with-jamf
-- Service: defender-endpoint / macos
-- Article date: 2026-09-17
 - Summary: macOS上でMicrosoft Defender for EndpointをJamf Proで展開する方法、必要なプロファイルやポリシーの設定、デバイスの登録方法を学びましょう。
 
 Jamf Proを使って、組織所有のmacOSデバイスにMicrosoft Defender for Endpointのインストールパッケージおよび必要な設定プロファイルを展開できます。
@@ -8706,8 +8818,6 @@ Defender for Endpoint インストール パッケージの再パッケージ化
 ## macOS上で別のMDMソリューションでMicrosoft Defender for Endpointを展開する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-install-with-other-mdm
-- Service: defender-endpoint / macos
-- Article date: 2026-09-18
 - Summary: Microsoft IntuneやJamf Pro以外のMDMソリューションでmacOS上でMicrosoft Defender for Endpointを展開する方法を学びましょう。
 
 この記事のガイダンスを活用して、Microsoft IntuneやJamf Pro以外のモバイルデバイス管理(MDM)ソリューション向けに、Microsoft Defender for Endpointのインストールパッケージ、オンボーディング情報、Appleの設定プロファイルを適応させることができます。 MDMプロバイダーの用語や手順は異なる場合があります。
@@ -8839,8 +8949,6 @@ Macデバイスにインストールされたプロファイルに問題があ�
 ## Jamf ProでMicrosoft Defender for Endpointのデバイスグループを設定してください - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-jamfpro-device-groups
-- Service: defender-endpoint / macos
-- Article date: 2026-09-17
 - Summary: 特定のmacOSデバイス向けにMicrosoft Defender for EndpointのプロファイルやポリシーをターゲットにするJamf Proのコンピュータグループ作成方法を学びましょう。
 
 Jamf Pro内の静的またはスマートコンピュータグループを使って、特定のmacOSデバイスに対してMicrosoft Defender for Endpointの設定プロファイルや展開ポリシーをターゲットにしてください。
@@ -8881,8 +8989,6 @@ Defender for Endpointを展開する予定のmacOSデバイス用に、1つ以�
 ## macOS デバイスを Jamf Pro に登録して Microsoft Defender for Endpoint で管理する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-jamfpro-enroll-devices
-- Service: defender-endpoint / macos
-- Article date: 2026-09-17
 - Summary: macOSデバイスをJamf Proに登録し、Microsoft Defender for Endpointのプロファイルや展開ポリシーを受け取る方法を学びましょう。
 
 Jamf ProでmacOSデバイスを登録し、Jamf ProがMicrosoft Defender for Endpointで必要な設定プロファイルや展開ポリシーを提供できるようにします。 招待ベースのデバイス登録や自動デバイス登録をコンピュータPreStageで使うことができます。
@@ -8945,8 +9051,6 @@ Jamf Proデバイス登録は、自動化デバイス登録の対象外の機関
 ## macOSでJamf Proを使ってMicrosoft Defender for Endpointを設定 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-jamfpro-policies
-- Service: defender-endpoint / macos
-- Article date: 2026-09-17
 - Summary: macOS上でMicrosoft Defender for EndpointをJamf Proでデプロイし、オンボーディング、セキュリティ設定、権限、アップデートの設定方法を学びましょう。
 
 Appleデバイス向けのサードパーティ製モバイルデバイス管理(MDM)プラットフォームであるJamf Proを使い、組織所有のmacOSデバイス上でMicrosoft Defender for Endpointを展開・管理することができます。
@@ -9417,8 +9521,6 @@ Defender for Endpointはインストール時にすべての該当する設定�
 ## macOS 上で Microsoft Defender for Endpoint 用の基本設定を設定する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-preferences
-- Service: defender-endpoint / macos
-- Article date: 2026-09-18
 - Summary: エンタープライズ組織の macOS でMicrosoft Defender for Endpointを構成します。
 
 管理されたmacOSデバイス上で、Microsoft Defender for Endpointの設定設定プロファイルを使えば一貫して管理できます。 管理された設定は、デバイス上でローカル設定された設定よりも優先され、ローカルで変更するには管理者権限が必要です。
@@ -10593,8 +10695,6 @@ Intuneでカスタム設定プロファイルを作成・展開するには、�
 ## macOS 用 Microsoft Defender for Endpoint のプライバシー - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-privacy
-- Service: defender-endpoint / macos
-- Article date: 2025-04-16
 - Summary: プライバシーコントロール、macOS 上のMicrosoft Defender for Endpointで収集された診断データに関するプライバシーと情報に影響を与えるポリシー設定を構成する方法。
 
 Microsoft は、macOS でMicrosoft Defender for Endpointを使用しているときにデータを収集および使用する方法について選択するために必要な情報とコントロールを提供することに取り組んでいます。
@@ -10893,8 +10993,6 @@ IT 管理者の場合は、これらのコントロールをエンタープラ�
 ## macOS 上のMicrosoft Defender for Endpointを使用して望ましくない可能性のあるアプリケーションを検出してブロックする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-pua
-- Service: defender-endpoint / macos
-- Article date: 2025-04-16
 - Summary: macOS 上のMicrosoft Defender for Endpointを使用して、望ましくない可能性のあるアプリケーション (PUA) を検出してブロックします。
 
 macOS 上のMicrosoft Defender for Endpointの望ましくない可能性のあるアプリケーション (PUA) 保護機能は、ネットワーク内のエンドポイント上の PUA ファイルを検出してブロックできます。
@@ -10946,8 +11044,6 @@ mdatp threat policy set --type potentially_unwanted_application --action [off|au
 ## macOS 用 Microsoft Defender for Endpoint のリソース - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-resources
-- Service: defender-endpoint / macos
-- Article date: 2026-09-18
 - Summary: macOSでMicrosoft Defender for Endpointコマンドの使い方、診断データの収集、隔離管理、自動補完の有効化、アプリのアンインストール方法を学びましょう。
 
 `mdatp`コマンドラインツールを使って、Microsoft Defender for Endpointの設定、スキャンの実行、検出された脅威の管理、macOSデバイスでの製品健康状態の確認を行います。 診断情報の収集、コマンドの自動補完の有効化、隔離されたファイルの管理、Defender for Endpointのアンインストールも可能です。
@@ -11140,8 +11236,6 @@ Defender for Endpointのアンインストールに問題があり、報告に*M
 ## macOS でMicrosoft Defender for Endpointを使用してスキャンをスケジュールする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-schedule-scan
-- Service: defender-endpoint / macos
-- Article date: 2026-09-18
 - Summary: プロファイルやコマンドラインを使って、macOS上で毎時、日次、週ごとのMicrosoft Defender for Endpointアンチウイルススキャンをスケジュールする方法を学びましょう。
 
 スケジュールされたウイルス対策スキャンは、ユーザーがスキャンを開始するのを頼らずにmacOSデバイスが定期的にスキャンされることを保証します。 セキュリティ管理者は、1時間ごとまたは1日のクイックスキャン、週ごとのクイックスキャンやフルスキャンを設定でき、同じデバイス上で複数のスケジュールを利用できます。 このガイダンスを用いて、モバイルデバイス管理(MDM)プロファイルを通じてスキャンスケジュールを展開するか、 `mdatp` コマンドラインツールでローカル設定してください。
@@ -11550,8 +11644,6 @@ sudo mdatp config scheduled-scan weekly-scan --day-of-week <arg> --time-of-day <
 ## macOS でのMicrosoft Defender for Endpointの構成に関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-support-configuration
-- Service: defender-endpoint / macos
-- Article date: 2025-04-16
 - Summary: macOS でのMicrosoft Defender for Endpointの構成に関する問題のトラブルシューティング。
 
 ### 構成が期待どおりに適用されない
@@ -11651,8 +11743,6 @@ MDM 経由では配信されません。 トラブルシューティングMDE方
 ## macOS でのMicrosoft Defender for Endpointのインストールに関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-support-install
-- Service: defender-endpoint / macos
-- Article date: 2025-04-16
 - Summary: macOS でのMicrosoft Defender for Endpointのインストールに関する問題のトラブルシューティング。
 
 ### インストールに失敗しました
@@ -11694,8 +11784,6 @@ log show --start '2020-03-11 13:00:00' --end '2020-03-11 13:08:50' --info --debu
 ## macOS でのMicrosoft Defender for Endpointのライセンスに関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-support-license
-- Service: defender-endpoint / macos
-- Article date: 2025-05-24
 - Summary: macOS でのMicrosoft Defender for Endpointのライセンスに関する問題のトラブルシューティング。
 
 ### ライセンスが見つかりません
@@ -11829,8 +11917,6 @@ Microsoft アカウントでサインインして作業を開始します。
 ## macOS でMicrosoft Defender for Endpoint用のオフライン セキュリティ インテリジェンス更新プログラムを構成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-support-offline-security-intelligence-update
-- Service: defender-endpoint / macos
-- Article date: 2026-07-02
 - Summary: macOS 上のMicrosoft Defender for Endpointでオフライン セキュリティ インテリジェンス更新プログラムを設定する方法について説明します。
 
 ### Overview
@@ -12231,8 +12317,6 @@ definitions_update_fail_reason              : ""
 ## macOS でのMicrosoft Defender for Endpointのパフォーマンスに関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-support-perf
-- Service: defender-endpoint / macos
-- Article date: 2025-06-20
 - Summary: macOS でのMicrosoft Defender for Endpointでのパフォーマンスの問題のトラブルシューティング。
 
 この記事では、macOS 上の Defender for Endpoint に関連するパフォーマンスの問題を絞り込むために使用できる一般的な手順について説明します。
@@ -12379,8 +12463,6 @@ Microsoft Defender for Endpoint クライアント アナライザー ツール�
 ## macOS でのMicrosoft Defender for Endpointのパフォーマンスの問題をトラブルシューティングする方法の概要 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-support-perf-overview
-- Service: defender-endpoint / macos
-- Article date: 2025-04-16
 - Summary: macOS でのMicrosoft Defender for Endpointのパフォーマンスに関する問題の概要のトラブルシューティング。
 
 この記事では、macOS でのMicrosoft Defender for Endpointに関連するパフォーマンスの問題を特定するための一般的なガイドラインについて説明します。 詳細なガイダンスについては、「[macOS でのMicrosoft Defender for Endpointのパフォーマンスに関する問題のトラブルシューティング](https://learn.microsoft.com/ja-jp/defender-endpoint/mac-support-perf)」を参照してください。
@@ -12418,8 +12500,6 @@ macOS で他の Microsoft 以外のエンドポイント保護製品をMicrosoft
 ## Microsoft Defender for Endpoint macOS拡張のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-support-sys-ext
-- Service: defender-endpoint / macos
-- Article date: 2026-09-18
 - Summary: macOSデバイスにおけるMicrosoft Defender for Endpointのシステム拡張承認、プロファイル展開、権限の問題を診断・解決します。
 
 Microsoft Defender for Endpointは、macOSデバイスを保護するためにエンドポイントセキュリティおよびネットワークシステム拡張機能を使用します。 macOSが拡張機能を承認または開始しない場合、リアルタイム保護やネットワークイベント検査、関連機能が利用できなくなる可能性があります。
@@ -12596,8 +12676,6 @@ Microsoft `analyze_profiles.py`スクリプトは、インストール済みの�
 ## macOS でのMicrosoft Defender for Endpointのトラブルシューティング モード - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-troubleshoot-mode
-- Service: defender-endpoint / macos
-- Article date: 2026-07-28
 - Summary: この記事では、macOS でMicrosoft Defender for Endpointでトラブルシューティング モードを有効にする方法について説明します。
 
 この記事では、macOS のMicrosoft Defender for Endpointでトラブルシューティング モードを有効にして、組織のポリシーがデバイスを管理している場合でも、管理者がさまざまなMicrosoft Defenderウイルス対策機能を一時的にトラブルシューティングできるようにする方法について説明します。
@@ -12789,8 +12867,6 @@ sudo mdatp log level set --level info
 ## macOS上のMicrosoft Defender for Endpoint NetExtのトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-troubleshoot-netext-mde
-- Service: defender-endpoint / macos
-- Article date: 2026-09-18
 - Summary: macOSデバイスのネットワーク遅延を調査するために、Microsoft Defender for Endpointのネットワーク拡張機能を一時的に無効化・復元してください。
 
 Microsoft Defender for Endpointネットワーク拡張(NetExt)は、ネットワーク保護、ウェブコンテンツフィルタリング、カスタムインジケーター、ネットワークイベント、Microsoft Defender for Cloud Appsの統合を調査します。 ネットワーク遅延に寄与しているかどうかを確認するために、少数のテストデバイスでNetExtを一時的に無効化します。
@@ -12904,283 +12980,4 @@ mdatp health --field network_protection_status
 NetExtを無効にすることで遅延が解決または変化する場合は、拡張を復元する前に診断データを収集してください。 Defenderアプリからフィードバックを送信するには、「**ヘルプ」**を開き、「**フィードバックを送信**」を選択してください。
 
 https://security.microsoft.comのMicrosoft Defenderポータルで「**フィードバックを贈る**」を選択してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"defender-endpoint/mac-updates"} -->
-## macOS でMicrosoft Defender for Endpointの更新プログラムをデプロイする - Microsoft Defender for Endpoint
-
-- Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-updates
-- Service: defender-endpoint / macos
-- Article date: 2026-09-18
-- Summary: macOS上でMicrosoft AutoUpdateとmsupdateを使ってMicrosoft Defender for Endpointのソフトウェアアップデートやアップデートチャネルを管理する方法を学びましょう。
-
-macOS版のMicrosoft Defender for Endpointは、Microsoft AutoUpdate(MAU)を通じてソフトウェアアップデートを受け取ります。 セキュリティ管理者は、MAUの設定プロファイルを使って自動更新や更新チャネルを制御したり、 `msupdate` コマンドラインツールを使ってオンデマンドで更新を開始することができます。
-
-デフォルトでは、MAUは定期的にアップデートをチェックし、自動的にダウンロード・インストールを行います。 組織内のmacOSデバイスのアップデート動作を設定するために管理された設定を展開してください。
-
-警告
-
-macOS 上の Defender for Endpoint の各バージョンは、6 か月後に自動的に期限切れに設定されます。 期限切れのバージョンは引き続きセキュリティ インテリジェンス更新プログラムを受け取りますが、最新バージョンをインストールして、利用可能なすべての機能強化と機能強化を取得することをお勧めします。 インストール済みの製品バージョンの有効期限を確認するには、 `product_expiration` ヘルスフィールドを使ってください:
-
-```bash
-mdatp health --field product_expiration
-```
-
-### Msupdate の使用
-
-MAUには `msupdate` コマンドラインツールが含まれており、IT管理者が更新開始のタイミングをより正確に管理できます。 コマンドの完全な構文と要件については、「[msupdateを使ってMac用のMicrosoftアプリケーションを更新](https://learn.microsoft.com/ja-jp/deployoffice/mac/update-office-for-mac-using-msupdate)する」をご覧ください。
-
-エンドポイントのDefenderのMAUアプリケーション識別子は`WDAV00`です。 Terminalで以下のコマンドを実行して、最新のDefender for Endpointアップデートをダウンロード・インストールしてください:
-
-```bash
-cd /Library/Application\ Support/Microsoft/MAU2.0/Microsoft\ AutoUpdate.app/Contents/MacOS
-./msupdate --install --apps wdav00
-```
-
-### Microsoft AutoUpdate の基本設定を設定する
-
-モバイルデバイス管理(MDM)ソリューションを通じて、デバイスレベルの設定プロファイルでMAUの設定を展開します。 以下の設定は、アップデートチャネルおよびローカルユーザーが利用できる更新オプションを制御します。
-
-#### チャネル名を設定する
-
-完全な優先定義については [`ChannelName`](https://learn.microsoft.com/ja-jp/deployoffice/mac/mau-preferences#channelname)を参照してください。
-
-チャンネルはMAUを通じて提供される更新の種類と頻度を決定します。 `Beta`に割り当てられたデバイスは、`Preview`や`Current`に割り当てられたデバイスより先にエンドポイント機能の新しいDefenderを受け取ります。
-
-`Current`チャンネルは最も安定した製品バージョンを含み、デフォルトです。 `ChannelName`が欠落または無効であれば、MAUは`Current`を使用します。
-
-重要
-
-Microsoft AutoUpdate バージョン4.29(2020年11月)以前は、チャンネル名が異なっていました:
-
-- `Beta` は `InsiderFast` と名付けられました。
-- `Preview` は `External` と名付けられました。
-- `Current` は `Production` と名付けられました。
-
-ヒント
-
-`Beta`や`Preview`に少数のテストデバイスを割り当て、新機能を評価し、より広範な展開前に早期フィードバックを提供しましょう。
-
-- **ドメイン**: `com.microsoft.autoupdate2`
-- **キー**: `ChannelName`
-- **データ型:** 文字列
-- **Defender for Endpoint でサポートされている値**:
-    - `Beta`開発中の最新機能を受け取ります。 このチャンネルはテストおよび問題報告のみに使用されます。
-    - `Preview`公式リリースのプレビューを受け取る。
-    - `Current`公式リリースを受け取り、デフォルトのチャンネルです。
-
-警告
-
-グローバル `ChannelName` 設定は、MAUを通じて更新されたすべてのアプリケーションのチャンネルを変更します。 エンドポイントチャネルのDefenderのみを変更する場合は、`[channel-name]`を`Beta`、`Preview`、または`Current`に置き換え、以下のコマンドを実行します。
-
-```bash
-defaults write com.microsoft.autoupdate2 Applications -dict-add "/Applications/Microsoft Defender.app" " { 'Application ID' = 'WDAV00' ; 'App Domain' = 'com.microsoft.wdav' ; ChannelName = '[channel-name]' ; }"
-```
-
-管理者は、Deployの例設定プロファイル内のDefender固有の設定プロファイルを使用することで、アプリごとの設定を展開することもできます。
-
-#### 制御マニュアルの更新チェック
-
-完全な優先定義については [`EnableCheckForUpdatesButton`](https://learn.microsoft.com/ja-jp/deployoffice/mac/mau-preferences#enablecheckforupdatesbutton)を参照してください。
-
-`EnableCheckForUpdatesButton` 設定は、ローカルユーザーが MAU のユーザー インターフェイスで更新の確認を開始したり、**Update All** を選択したりできるかどうかを制御します。
-
-- **ドメイン**: `com.microsoft.autoupdate2`
-- **キー**: `EnableCheckForUpdatesButton`
-- **データ型**:ブール値
-- **使用可能な値**:
-    - `true` (デフォルト):手動更新制御を有効にします。
-    - `false`: 手動更新制御を無効にします。
-
-#### 更新チャネルの選択を制御
-
-完全な優先定義については [`DisableInsiderCheckbox`](https://learn.microsoft.com/ja-jp/deployoffice/mac/mau-preferences#disableinsidercheckbox)を参照してください。
-
-過去の `DisableInsiderCheckbox` の優先順位は、ローカルユーザーがMAUユーザーインターフェースで `Beta` チャネルか `Preview` チャネルを選択できるかを制御します。
-
-- **ドメイン**: `com.microsoft.autoupdate2`
-- **キー**: `DisableInsiderCheckbox`
-- **データ型**:ブール値
-- **使用可能な値**:
-    - `false` (デフォルト):ユーザーが更新チャネルを選択できます。
-    - `true`: チャンネル選択の更新を無効にします。
-
-### 設定プロファイルの例をデプロイする
-
-MDMソリューションやグローバルMAUチャネル、Defender専用チャネルの設定に基づき、以下の例プロファイルのいずれかをご利用ください。 世界的な例:
-
-- デバイスを `Current` チャンネルに割り当ててください。
-- 自動的にアップデートをダウンロード・インストールします。
-- MAUユーザーインターフェースで手動更新コントロールを有効にしてください。
-- ユーザーが更新チャンネルを選択できるようにしましょう。
-
-警告
-
-本番環境でプロファイルをデプロイする前に、これらの例設定を確認してカスタマイズしてください。
-
-#### JAMF Pro
-
->
-> Jamf Proは別のサードパーティ製品で、Defender for Endpointの一部ではなく、Defender for Endpointのサブスクリプションにも含まれていません。 Jamf Proを使用するには、組織内で別のJamf Proサブスクリプションが必要です。 製品およびサブスクリプション情報については、 [Jamf Pro](https://www.jamf.com/products/jamf-pro/)をご覧ください。 もし御社でJamf Proを使用していない場合は、この記事の別の設定方法を使ってください。
-
-Jamf Proの場合、以下のプロパティリストを使って `com.microsoft.autoupdate2` 好みドメイン内のグローバルMAU設定を設定します:
-
-```XML
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>ChannelName</key>
-    <string>Current</string>
-    <key>HowToCheck</key>
-    <string>AutomaticDownload</string>
-    <key>EnableCheckForUpdatesButton</key>
-    <true/>
-    <key>DisableInsiderCheckbox</key>
-    <false/>
-</dict>
-</plist>
-```
-
-#### Intune
-
->
-> Microsoft Intuneは、エンドポイント機能のDefenderを構成してデバイスに配布するための推奨ツールです。 ただし、Intune はエンドポイントのDefenderの一部ではない別個の製品であり、すべてのサブスクリプションに含まれているわけではありません。 Intune を使用するには、Intune を含むサブスクリプションが必要です。または、スタンドアロン サブスクリプションまたはアドオンとして個別に購入することもできます。 Intune をお持ちでない場合は、この記事の他の方法のいずれかを使用できます。 詳細については、「[Microsoft Intune のライセンス](https://learn.microsoft.com/ja-jp/intune/intune-service/fundamentals/licenses)」を参照してください。
-
-Intuneの場合は、以下の完全な構成プロファイルを使用してグローバルMAU設定を設定できます:
-
-```XML
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1">
-    <dict>
-        <key>PayloadUUID</key>
-        <string>B762FF60-6ACB-4A72-9E72-459D00C936F3</string>
-        <key>PayloadType</key>
-        <string>Configuration</string>
-        <key>PayloadOrganization</key>
-        <string>Microsoft</string>
-        <key>PayloadIdentifier</key>
-        <string>com.microsoft.autoupdate2</string>
-        <key>PayloadDisplayName</key>
-        <string>Microsoft AutoUpdate settings</string>
-        <key>PayloadDescription</key>
-        <string>Microsoft AutoUpdate configuration settings</string>
-        <key>PayloadVersion</key>
-        <integer>1</integer>
-        <key>PayloadEnabled</key>
-        <true/>
-        <key>PayloadRemovalDisallowed</key>
-        <true/>
-        <key>PayloadScope</key>
-        <string>System</string>
-        <key>PayloadContent</key>
-        <array>
-            <dict>
-            <key>PayloadUUID</key>
-            <string>5A6F350A-CC2C-440B-A074-68E3F34EBAE9</string>
-            <key>PayloadType</key>
-            <string>com.microsoft.autoupdate2</string>
-            <key>PayloadOrganization</key>
-            <string>Microsoft</string>
-            <key>PayloadIdentifier</key>
-            <string>com.microsoft.autoupdate2</string>
-            <key>PayloadDisplayName</key>
-            <string>Microsoft AutoUpdate configuration settings</string>
-            <key>PayloadDescription</key>
-            <string/>
-            <key>PayloadVersion</key>
-            <integer>1</integer>
-            <key>PayloadEnabled</key>
-            <true/>
-            <key>ChannelName</key>
-            <string>Current</string>
-            <key>HowToCheck</key>
-            <string>AutomaticDownload</string>
-            <key>EnableCheckForUpdatesButton</key>
-            <true/>
-            <key>DisableInsiderCheckbox</key>
-            <false/>
-            </dict>
-        </array>
-    </dict>
-</plist>
-```
-
-#### IntuneでDefender専用チャンネルを設定する
-
-他のMicrosoftアプリケーションを既存のチャネルに残し、エンドポイントに`Current`Defenderを割り当てるには、前のグローバルプロファイルの代わりに以下のプロファイルを使用してください。 グローバルチャネルとDefender専用オーバーライドを設定するには、両方の設定を1つの管理プロファイルに統合してください。
-
-```XML
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1">
-    <dict>
-        <key>PayloadUUID</key>
-        <string>B762FF60-6ACB-4A72-9E72-459D00C936F3</string>
-        <key>PayloadType</key>
-        <string>Configuration</string>
-        <key>PayloadOrganization</key>
-        <string>Microsoft</string>
-        <key>PayloadIdentifier</key>
-        <string>com.microsoft.autoupdate2</string>
-        <key>PayloadDisplayName</key>
-        <string>Microsoft AutoUpdate settings</string>
-        <key>PayloadDescription</key>
-        <string>Microsoft AutoUpdate configuration settings</string>
-        <key>PayloadVersion</key>
-        <integer>1</integer>
-        <key>PayloadEnabled</key>
-        <true/>
-        <key>PayloadRemovalDisallowed</key>
-        <true/>
-        <key>PayloadScope</key>
-        <string>System</string>
-        <key>PayloadContent</key>
-        <array>
-            <dict>
-            <key>PayloadUUID</key>
-            <string>5A6F350A-CC2C-440B-A074-68E3F34EBAE9</string>
-            <key>PayloadType</key>
-            <string>com.microsoft.autoupdate2</string>
-            <key>PayloadOrganization</key>
-            <string>Microsoft</string>
-            <key>PayloadIdentifier</key>
-            <string>com.microsoft.autoupdate2</string>
-            <key>PayloadDisplayName</key>
-            <string>Microsoft AutoUpdate configuration settings</string>
-            <key>PayloadDescription</key>
-            <string/>
-            <key>PayloadVersion</key>
-            <integer>1</integer>
-            <key>PayloadEnabled</key>
-            <true/>
-            <key>Applications</key>
-            <dict>
-                <key>/Applications/Microsoft Defender.app</key>
-                <dict>
-                    <key>App Domain</key>
-                    <string>com.microsoft.wdav</string>
-                    <key>Application ID</key>
-                    <string>WDAV00</string>
-                    <key>ChannelName</key>
-                    <string>Current</string>
-                </dict>
-            </dict>
-            </dict>
-        </array>
-    </dict>
-</plist>
-```
-
-管理方法の維持手順を用いて適切なプロファイルを展開します:
-
-- **Jamf Pro**: [カスタムコンピュータ構成プロファイルを展開](https://learn.jamf.com/r/technical-articles/Deploying_Custom_Computer_Configuration_Profiles_Using_the_Application_and_Custom_Settings_Payload)する手順に従ってください。 Jamf Proプロパティリストをアップロードし、 **プリファレンスドメイン** を `com.microsoft.autoupdate2`に設定してください。
-- **Microsoft Intune**:[ステップ8:Microsoft AutoUpdate](https://learn.microsoft.com/ja-jp/defender-endpoint/mac-install-with-intune#step-8-microsoft-autoupdate)に従い、選択した完全な構成プロファイルをデバイスチャネルカスタムプロファイルとして展開します。
-
-Endpointの別チャンネルをDefenderに割り当てるには、`Applications`辞書のDefenderエントリの下に`ChannelName`キーを追加してください。 エンドポイント値の対応Defenderは`Beta`、`Preview`、`Current`です。
-
-設定の詳細については、「[Microsoft AutoUpdate](https://learn.microsoft.com/ja-jp/deployoffice/mac/mau-preferences#howtocheck)の設定設定」をご覧ください。
 <!-- /MSL-PAGE -->

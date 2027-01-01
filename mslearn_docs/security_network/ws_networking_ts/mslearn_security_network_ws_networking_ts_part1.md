@@ -9,8 +9,6 @@ Pages in this file: 113
 ## ホストの A レコードが DNS に登録されている - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/a-record-registered-host-dns
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: IP アドレスは、ホスト名の A レコードをプライマリ DNS サフィックス ゾーンに登録します。 これは、[この接続のアドレスを DNS に登録する] チェック ボックスをオフにした後に発生します。
 
 この記事では、IP アドレスがホスト名の A レコードをプライマリ DNS サフィックス ゾーンに登録する問題を解決する方法について説明します。 この問題は、 **[DNS でこの接続のアドレスを登録する** ] チェック ボックスをオフにした後に発生します。
@@ -109,8 +107,6 @@ DNS サーバーのリッスン インターフェイスの一覧から IP ア�
 ## Akamai CDN でホストされている Microsoft Web サイトにアクセスするとアクセスが拒否される - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/access-denied-visit-website-hosted-akamai-cdn
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 特定の Microsoft Web サイトにアクセスすると、ユーザーまたは組織が接続をあまりに早く試行した場合、アクセスが拒否される可能性があります。 この記事では、この問題の解決策を説明します。
 
 この記事では、Akamai コンテンツ配信ネットワーク (CDN) によってホストされている特定の Microsoft Web サイトに移動したときに "アクセス拒否" メッセージが表示される問題の解決策を示します。
@@ -166,8 +162,6 @@ CDN でホストされる一般的な Microsoft Web サイトの例を次に示�
 ## Windows Server 2003 Service Pack 1 をインストールした後、FQDN またはその CNAME エイリアスを使用してサーバーにローカルでアクセスしようとするときのエラー メッセージ - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/accessing-server-locally-with-fqdn-cname-alias-denied
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2003 Service Pack 1 をインストールした後、FQDN またはその CNAME エイリアスを使用してサーバーにローカルでアクセスしようとすると、エラー メッセージが表示される可能性がある問題について説明します。
 
 この記事では、FQDN またはその CNAME エイリアスを使用してサーバーにローカルでアクセスしようとしたときに発生するエラーの解決策を示します。
@@ -267,8 +261,6 @@ Microsoft は、この記事の冒頭に記載されている Microsoft 製品�
 ## 共有に接続するときのシステム エラー 1331 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/account-currently-disabled-system-error-1331
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 共有に接続するときに発生するシステム エラー 1331 を修正するのに役立ちます。
 
 この記事では、共有に接続するときに発生するシステム エラー 1331 の解決策を示します。
@@ -316,8 +308,6 @@ Microsoft は、この記事の冒頭に記載されている Microsoft 製品�
 ## AD 統合 DNS ゾーンのシリアル番号。振舞い - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/ad-integrated-dns-zone-serial-no-dot-behavior
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory 統合ドメイン ネーム システム (DNS) ゾーンのシリアル番号の動作について説明します。
 
 この記事では、Active Directory 統合ドメイン ネーム システム (DNS) ゾーンのシリアル番号の動作について説明します。
@@ -353,8 +343,6 @@ Active Directory 統合ドメイン ネーム システム (DNS) ゾーンのマ
 ## アドレス解決プロトコルのキャッシュ動作 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/address-resolution-protocol-arp-caching-behavior
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Vista TCP/IP 実装での ARP キャッシュ動作について説明します。
 
 この記事では、TCP/IP 実装でのアドレス解決プロトコル (ARP) のキャッシュ動作について説明します。
@@ -457,8 +445,6 @@ Microsoft からは、テクニカル サポートを検索するのに役立つ
 ## IPv4 ルートの自動メトリック機能 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/automatic-metric-for-ipv4-routes
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows for IPv4 ルートの自動メトリック機能について説明します。
 
 この記事では、Windows for Internet Protocol IPv4 ルートで使用される自動メトリック機能について説明します。
@@ -566,8 +552,6 @@ Note
 ## ドメイン ネーム システム (DNS) クライアント設定の推奨事項 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/best-practices-for-dns-client-settings
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS クライアント設定を構成するための推奨事項について説明します。
 
 この記事では、ドメイン ネーム システム (DNS) クライアント設定の構成に関するベスト プラクティスについて説明します。 この記事の推奨事項は、以前に定義された DNS インフラストラクチャがない、サポートされている Windows Server 環境をインストールするためのものです。
@@ -658,8 +642,6 @@ Windows Server メンバー サーバーでは、次の仕様に従って DNS �
 ## Windows 7 および Server 2008 R2 でネットワーク ドライバーのアップグレード後に静的 IP アドレスを構成した後、空の既定のゲートウェイが発生する可能性があります - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/blank-default-gateway-configure-static-ip-address
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows 7 Service Pack 1 または Windows Server 2008 R2 Service Pack 1 システムが静的 IPv4 アドレスで構成されていて、基になるネットワーク ドライバーをアンインストールして再インストールした場合、同じ静的 IPv4 アドレス情報を再構成すると、空の既定のゲートウェイになる可能性があります。 静的 IP アドレス情報は、情報がレジストリに保持される前に 2 回再入力する必要があります。
 
 この記事では、Windows 7 Service Pack 1 および Server 2008 R2 Service Pack 1 でネットワーク ドライバーのアップグレード後に静的 IP アドレスを構成した後に、空の既定のゲートウェイが発生する可能性がある問題の解決策を示します。
@@ -683,7 +665,7 @@ Windows Server メンバー サーバーでは、次の仕様に従って DNS �
 
 コンピューターでこの問題が発生したら、値を正しく保存するために、静的 IP アドレス、サブネット マスク、および既定のゲートウェイを 2 回再入力する必要があります。
 
-1. **ローカル エリア接続のプロパティ**/**インターネット プロトコル バージョン 4 (TCP/IPv4) のプロパティ** ダイアログ ボックスを開き、 ** IP アドレスを自動的に保存**を選択し、 **OK**を選択します。 [ **ローカル エリア接続プロパティ** ダイアログ ボックスで、 **OK** を選択します。
+1. **ローカル エリア接続のプロパティ**/**インターネット プロトコル バージョン 4 (TCP/IPv4) のプロパティ** ダイアログ ボックスを開き、  **IP アドレスを自動的に保存**を選択し、 **OK**を選択します。 [ **ローカル エリア接続プロパティ** ダイアログ ボックスで、 **OK** を選択します。
 2. **ローカルエリア接続プロパティ**/**Internet Protocol Version 4 (TCP/IPv4) プロパティ** ダイアログ ボックスを再入力し、**次の IP アドレスを使用します**を選択します。
 3. IP アドレスが正しく表示されている場合でも、最初の 2 つの手順をもう一度実行します。 または、管理者コンテキストでコマンド プロンプトを開き、目的の静的アドレス情報を使用して次のコマンドを TWICE を実行します。 例えば次が挙げられます。
 
@@ -710,8 +692,6 @@ Windows Server メンバー サーバーでは、次の仕様に従って DNS �
 ## 仮想プライベート ネットワーク (VPN) サーバーでインターネットに接続できない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/cannot-connect-to-internet-vpn-server
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: VPN を使用してルーティングとリモート アクセスを実行しているサーバーにログオンした後にインターネットに接続できない問題を修正します。
 
 この記事では、VPN を使用してルーティングとリモート アクセスを実行しているサーバーにログオンした後にインターネットに接続できない問題を修正します。
@@ -821,8 +801,6 @@ Note
 ## ネットワーク共有に異なる資格情報を使用できない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/cannot-connect-to-network-share
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ユーザー資格情報を使用して Windows ベースのコンピューターからネットワーク共有に接続しようとすると、エラー メッセージが表示される問題について説明します。 回避策が用意されています。
 
 この記事では、別のユーザー資格情報を使用して他のネットワーク共有に接続しようとしたときに発生するエラー メッセージを解決するための回避策について説明します。
@@ -868,8 +846,6 @@ Note
 ## BITS を使用してファイルをダウンロードできない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/cannot-download-file-background-intelligent-transfer-service
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: プロキシ サーバーの背後にある場合、または HTTP 1.1 範囲要求をサポートしていないファイアウォールの背後にある場合に発生する問題について説明します。
 
 この記事では、プロキシ サーバーの背後にいる場合、または HTTP 1.1 範囲要求をサポートしていないファイアウォールの背後にある場合に発生する問題について説明します。
@@ -949,8 +925,6 @@ Microsoft からは、テクニカル サポートを検索するのに役立つ
 ## Hosts または Lmhosts ファイルを変更できません - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/cannot-modify-hosts-lmhosts-files
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: この記事では、Hosts ファイルまたは Lmhosts ファイルを変更できなくなる問題の回避策について説明します。
 
 この記事では、Hosts ファイルまたは Lmhosts ファイルを変更できない問題の回避策について説明します。
@@ -986,8 +960,6 @@ Hosts ファイルまたは Lmhosts ファイルを変更しようとすると�
 ## ファイル共有またはグループ ポリシー スナップインを開けませんでした - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/cannot-open-file-shares-group-policy-snap-ins
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ドメイン コントローラー上のワークステーションまたはサーバー サービスで SMB 署名が無効になっているが、同じドメイン コントローラー上のサーバーまたはワークステーション サービスに SMB 署名が必要な場合に発生する問題を解決する方法について説明します。 この問題は、Windows Small Business Server 2003、Windows Server 2003、および Windows 2000 Server で発生します。
 
 この記事では、ドメイン コントローラー上のワークステーションまたはサーバー サービスで SMB 署名が無効になっている場合に発生する問題を解決する方法について説明します。
@@ -1126,15 +1098,15 @@ Note
 
 1. [ **スタート**をクリックし、 **Programs** をポイントし、 **Administrative Tools** をポイントして、[ドメイン コントローラーのセキュリティ ポリシー **] をクリック**。
 2. 左側のウィンドウで **ローカル ポリシー**を展開し、 **セキュリティ オプション**をクリックします。
-3. 右側のウィンドウで、 **Microsoft ネットワーク サーバー: 通信にデジタル署名 (常に) **をダブルクリックします。
+3. 右側のウィンドウで、 **Microsoft ネットワーク サーバー: 通信にデジタル署名 (常に)** をダブルクリックします。
 
     Note
 
-    Windows 2000 Server では、同等のポリシー設定は **サーバー通信 (常に) **にデジタル署名します。
+    Windows 2000 Server では、同等のポリシー設定は **サーバー通信 (常に)** にデジタル署名します。
 
     重要
 
-    SMB 署名をサポートしていないクライアント コンピューターがネットワーク上にある場合は、 **Microsoft ネットワーク サーバー: デジタル署名通信 (常に) ** ポリシー設定を有効にしないでください。 この設定を有効にした場合、すべてのクライアント通信に SMB 署名が必要であり、SMB 署名をサポートしていないクライアント コンピューターは他のコンピューターに接続できません。 たとえば、Apple Macintosh OS X または Microsoft Windows 95 を実行しているクライアントは、SMB 署名をサポートしていません。 ネットワークに SMB 署名をサポートしていないクライアントが含まれている場合は、このポリシーを無効に設定します。
+    SMB 署名をサポートしていないクライアント コンピューターがネットワーク上にある場合は、 **Microsoft ネットワーク サーバー: デジタル署名通信 (常に)**  ポリシー設定を有効にしないでください。 この設定を有効にした場合、すべてのクライアント通信に SMB 署名が必要であり、SMB 署名をサポートしていないクライアント コンピューターは他のコンピューターに接続できません。 たとえば、Apple Macintosh OS X または Microsoft Windows 95 を実行しているクライアントは、SMB 署名をサポートしていません。 ネットワークに SMB 署名をサポートしていないクライアントが含まれている場合は、このポリシーを無効に設定します。
 
     [Image: [セキュリティ オプション] が選択されている [既定のドメイン コントローラーのセキュリティ設定] ウィンドウのスクリーンショット。]
 4. **[このポリシー設定を定義するを選択] チェック ボックスをオンにし、[有効] をクリックし、[OK] をクリック**。
@@ -1144,14 +1116,14 @@ Note
 
     Note
 
-    Windows 2000 Server の場合、同等のポリシー設定は **サーバー通信 (可能な場合) **にデジタル署名します。
+    Windows 2000 Server の場合、同等のポリシー設定は **サーバー通信 (可能な場合)** にデジタル署名します。
 6. [このポリシー設定を定義する **を選択** ] チェック ボックスをオンにし、[ **Enabled** をクリックします。
 7. **[OK]** をクリックします。
-8. [ **Microsoft ネットワーク クライアント: 通信にデジタル署名する (常に) **をダブルクリックします。
+8. [ **Microsoft ネットワーク クライアント: 通信にデジタル署名する (常に)** をダブルクリックします。
 9. [このポリシー設定を定義する **をオフにする** ] チェック ボックスをオフにし、[ **OK] をクリック**。
 
     [Image: [このポリシー設定の定義] チェック ボックスがオフの [Microsoft ネットワーク サーバー] ウィンドウのスクリーンショット。]
-10. [ **Microsoft ネットワーク クライアント: 通信にデジタル署名する (サーバーが同意する場合)) **をダブルクリックします。
+10. [ **Microsoft ネットワーク クライアント: 通信にデジタル署名する (サーバーが同意する場合))** をダブルクリックします。
 11. [このポリシー設定を定義する **をオフにする** ] チェック ボックスをオフにし、[ **OK] をクリック**。
 
 手順 5 - グループ ポリシー更新ユーティリティを実行する
@@ -1213,8 +1185,6 @@ Note
 ## ネットワーク アダプターの TCP/IP プロパティを開けませんでした - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/cannot-open-network-adapter-tcp-ip-properties
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ネットワーク アダプターの TCP/IP プロパティを開いたときに発生するエラーを解決します。
 
 この記事では、ネットワーク アダプターの TCP/IP プロパティを開いたときに発生するエラーを解決するためのヘルプを提供します。
@@ -1247,8 +1217,6 @@ Note
 ## スコープ配布範囲外の DHCP 予約を追加できない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/cant-add-dhcp-reservation
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: スコープの配布範囲外の DHCP 予約を追加できない問題の解決策を提供します。
 
 この記事では、スコープの配布範囲外の DHCP 予約を追加できない問題の解決策を示します。
@@ -1289,8 +1257,6 @@ Windows Server 2003 および Windows Server 2008 では、スコープの配布
 ## ドメイン ベースの DFS 名前空間を作成できない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/cant-create-domain-based-dfs-namespace
-- Service: windows-client
-- Article date: 2026-02-12
 - Summary: ドメイン ベースの名前空間を作成しようとしたときにアクセス拒否エラーが表示される問題を解決する方法について説明します。
 
 この記事では、ドメイン ベースの名前空間を作成しようとしたときにアクセス拒否エラーが発生する問題を解決する方法について説明します。
@@ -1392,8 +1358,6 @@ Note
 ## EAP-TLS を使用する場合の証明書の要件 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/certificate-requirements-eap-tls-peap
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server で拡張認証プロトコル (EAP) トランスポート層セキュリティ (TLS) または保護された拡張認証プロトコル (PEAP)-EAP-TLS を使用する場合の要件について説明します。
 
 EAP-TLS で拡張認証プロトコル トランスポート層セキュリティ (EAP-TLS) または Protected Extensible Authentication Protocol (PEAP) を使用する場合は、クライアント証明書とサーバー証明書が特定の要件を満たしている必要があります。
@@ -1457,8 +1421,6 @@ PEAP または EAP-TLS 認証を使用すると、サーバーは証明書スナ
 ## DFSR ログを構成する方法 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/change-dfsr-debug-log-settings
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: WMI コマンド ライン インターフェイス WMIC を使用して、これらの DFSR デバッグ ログ設定を変更する方法について説明します。
 
 この記事では、WMI コマンド ライン インターフェイス WMIC を使用して、これらの DFSR デバッグ ログ設定を変更する方法について説明します。
@@ -1611,8 +1573,6 @@ Microsoft および/またはそのサプライヤーは、この Web サイト�
 ## ネットワーク アダプターの IP アドレスを変更する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/change-ip-address-network-adapter
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ネットワーク アダプターの IP アドレスを変更する方法について説明します。
 
 この記事では、ネットワーク アダプターの IP アドレスを変更する方法について説明します。
@@ -1689,8 +1649,6 @@ DHCP サーバーから IP アドレスを取得するようにコンピュー�
 ## サブネット上の IP アドレスの数を増やす - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/change-ip-hosts-amount-on-subnet
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 特定のサブネット上の IP ホストの数を変更するために使用できる 3 つの方法について説明します。
 
 この記事では、動的ホスト構成プロトコル (DHCP) サーバー内のサブネット上の IP ホストの数を変更する方法について説明します。
@@ -1807,8 +1765,6 @@ DHCP スコープ パラメーターを変更するだけでは、リースが�
 ## クライアント マシンが DDNS 更新プログラムを送信しない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/client-ddns-updates-dhcp-option-81
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DHCP サーバーが DHCP 応答の REQ-ACK パケットでオプション 81 の送信を停止したときに、Windows クライアント マシンが DDNS 更新プログラムを送信しない問題を解決するのに役立ちます。
 
 この記事は、動的ホスト構成プロトコル (DHCP) サーバーが DHCP 応答の DHCPREQUEST (REQ) パケットと DHCPACK (ACK) パケットのオプション 81 (クライアント完全修飾ドメイン名 (FQDN) オプションとも呼ばれます) の送信を停止したときに、Windows クライアント マシンが動的ドメイン ネーム システム (DNS) 更新プログラムを送信しない問題を解決するのに役立ちます。
@@ -1906,8 +1862,6 @@ DHCP サーバーがオプション 81 の送信を停止すると、クライ�
 ## ドメイン名を使用するように DFS を構成する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/configure-dfs-use-domain-names
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS 専用環境で動作するように DFSN サーバーを構成する方法について説明します。
 
 この記事では、その環境で動作するように DFSN サーバーを構成する方法について説明します。
@@ -2073,8 +2027,6 @@ Note
 ## Windows Server で DNS 署名を有効にする方法 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/configure-dns-dynamic-updates-windows-server-2003
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server で DNS 動的更新プログラムを構成する方法と、DNS 更新プログラムを DHCP と統合する方法について説明します。
 
 この記事では、Windows でドメイン ネーム システム (DNS) 更新機能を構成する方法について説明します。
@@ -2368,7 +2320,7 @@ Windows Server ベースの DHCP サーバーの DNS 動的更新プログラム
 
 1. [スタート] ボタンをクリックし、[管理ツール] をポイントしてから、[コンピューターの管理] をクリックします。
 2. 適切な DHCP サーバー(IPv4 または IPv6)を右クリックし、 **Properties** をクリックします。
-3. [**Advanced** をクリックし、[Credentials** を**します。
+3. [**Advanced** をクリックし、[Credentials **を**します。
 4. 作成した専用ユーザー アカウントの **User name**、 **Domain** および **Password** を追加します
 5. [**OK**] をクリックします。
 
@@ -2419,8 +2371,6 @@ DHCP サーバーがクライアントの DNS レコードを動的に更新で�
 ## 高度なユーザー向けの IPv6 の構成 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/configure-ipv6-in-windows
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows レジストリを使用して、Windowsで IPv6 または特定の IPv6 コンポーネントを無効にする方法の詳細なガイダンスを提供します。
 
 Windows Vista、Windows Server 2008 以降のバージョンの Windows は RFC 3484 を実装し、プレフィックス テーブルを使用して、ドメイン ネーム システム (DNS) 名で複数のアドレスを使用できる場合に使用するアドレスを決定します。
@@ -2529,7 +2479,7 @@ IPv6 は、正当な必要なしにイーサネットまたは WiFi ネットワ
 
 次のいずれかの方法を使用して、ネットワーク インターフェイスから IPv6 のバインドを解除できます。
 
-- ネットワーク プロパティ GUI で **Internet Protocol Version 6 (TCP/IPv6) ** の選択を解除します。 先のスクリーンショットをご覧ください。
+- ネットワーク プロパティ GUI で **Internet Protocol Version 6 (TCP/IPv6)**  の選択を解除します。 先のスクリーンショットをご覧ください。
 - PowerShell コマンドを実行する `Disable-NetAdapterBinding -Name "<MyAdapter>" -ComponentID ms_tcpip[6]`
 
 ### IPv6 トンネル インターフェイス
@@ -2578,8 +2528,6 @@ Netmon 3.4 は、LBFO NIC チーミングが有効になっている場合、Win
 ## NAT-T デバイスの背後にある L2TP/IPsec サーバーを構成する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/configure-l2tp-ipsec-server-behind-nat-t-device
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Vista および Windows Server 2008 で NAT-T デバイスの背後に L2TP/IPsec サーバーを構成する方法について説明します。
 
 この記事では、NAT-T デバイスの背後で L2TP/IPsec サーバーを構成する方法について説明します。
@@ -2638,8 +2586,6 @@ NAT デバイスがネットワーク トラフィックを変換する方法に
 ## NLB 操作モードをサポートするようにネットワーク インフラストラクチャを構成する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/configure-network-to-support-nlb-operation-mode
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: さまざまな NLB 操作モードがネットワーク インフラストラクチャに与える影響と、ネットワークが各モードをサポートできる最適な方法について説明します。
 
 この記事では、さまざまなネットワーク負荷分散 (NLB) 操作モードがネットワーク インフラストラクチャに与える影響と、ネットワークが各モードをサポートできる最適な方法について説明します。
@@ -2717,7 +2663,7 @@ netsh interface ipv4 show interface <Cluster Idx> l=verbose
 
 既定では、通常、仮想環境の仮想スイッチによってユニキャスト フラッディングが防止されます。 構成の詳細については、次のリソースを参照してください。
 
-- Hyper-V を使用して仮想環境を実行する場合は、Hyper-V 管理コンソールを開きます。 仮想マシンの設定を選択し、NIC の設定を選択し、 ** MAC アドレスのスプーフィングが可能**を選択します。 **[OK]** を選択します。 詳細については、「 [Tip: 仮想ネットワーク アダプターの MAC アドレス スプーフィングを構成する](https://learn.microsoft.com/ja-jp/previous-versions/technet-magazine/ff458341%28v=msdn.10%29)を参照してください。
+- Hyper-V を使用して仮想環境を実行する場合は、Hyper-V 管理コンソールを開きます。 仮想マシンの設定を選択し、NIC の設定を選択し、  **MAC アドレスのスプーフィングが可能**を選択します。 **[OK]** を選択します。 詳細については、「 [Tip: 仮想ネットワーク アダプターの MAC アドレス スプーフィングを構成する](https://learn.microsoft.com/ja-jp/previous-versions/technet-magazine/ff458341%28v=msdn.10%29)を参照してください。
 - VMware を使用して仮想環境を実行する場合は、VMware の記事「 [Microsoft NLB がユニキャスト モード (1556)](https://kb.vmware.com/s/article/1556)で正常に動作しない」を参照してください。 この記事では、仮想ネットワーク インフラストラクチャを構成する方法について説明します。 ドキュメントについてご質問がある場合は、必ず VMware にお問い合わせください。
 - 別の仮想環境 (XenServer や VirtualBox など) を使用していて、同様の問題が発生している場合は、製造元に問い合わせてください。
 
@@ -2811,8 +2757,6 @@ NLB を展開および保守する方法の詳細については、次のリソ�
 ## プロキシ サーバーの設定を構成する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/configure-proxy-server-settings
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows でプロキシ サーバーの設定を構成する方法について説明します。
 
 プロキシ サーバーを使用してインターネットに接続するように Windows を構成するには、いくつかの方法を使用できます。 最適に動作する方法は、使用しているアプリの種類によって異なります。
@@ -2863,8 +2807,6 @@ WPAD の使用方法の詳細については、次の記事を参照してくだ
 ## リモート アクセス クライアント アカウントのロックアウトを構成する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/configure-remote-access-client-account-lockout
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: このステップ バイ ステップの記事では、リモート アクセス クライアント アカウントロックアウト機能を構成する方法について説明します。
 
 この記事では、リモート アクセス クライアント アカウントロックアウト機能を構成する方法について説明します。
@@ -2951,8 +2893,6 @@ WPAD の使用方法の詳細については、次の記事を参照してくだ
 ## リモート プロシージャ コール (RPC) 動的ポートがファイアウォールで動作する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/configure-rpc-dynamic-port-allocation-with-firewalls
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: この記事では、RPC 動的ポート割り当てを構成するときに、ソリューションをファイアウォールと共に使用する方法について説明します。
 
 この記事では、RPC 動的ポート割り当てがファイアウォールで動作することを確認するために、レジストリのリモート プロシージャ コール (RPC) パラメーターを変更する方法について説明します。
@@ -3052,8 +2992,6 @@ The Netlogon service could not add the AuthZ RPC interface. The service was term
 ## セカンダリ ネーム サーバーを構成する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/configure-secondary-name-server
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: セカンダリ DNS サーバーを構成する方法について説明します。
 
 この記事では、セカンダリ DNS サーバーを構成する方法について説明します。
@@ -3173,8 +3111,6 @@ DNS をインストールして構成する方法の詳細については、「 
 ## SNMP サービスを構成する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/configure-snmp-service
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2003 で簡易ネットワーク管理プロトコル (SNMP) サービスを構成する方法について説明します。
 
 この記事では、Windows Server 2003 で簡易ネットワーク管理プロトコル (SNMP) サービスを構成する方法について説明します。 この記事では、SNMP エージェントのプロパティ、SNMP トラップ、および SNMP セキュリティを構成する方法について説明します。
@@ -3250,8 +3186,6 @@ Microsoft からは、テクニカル サポートを検索するのに役立つ
 ## サブネット化された逆引き参照ゾーンを構成する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/configure-subnetted-reverse-lookup-zone
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: サブネット化された逆引き参照ゾーンを構成する方法について説明します。
 
 この記事では、サブネット化された逆引き参照ゾーンを構成する方法について説明します。
@@ -3430,8 +3364,6 @@ Note
 ## TCP/IP フィルタリングの構成 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/configure-tcp-ip-filtering
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Microsoft Windows 2003 ベースのコンピューターで TCP/IP フィルター処理を構成する方法について説明します。
 
 この記事では、Microsoft Windows 2003 ベースのコンピューターで TCP/IP フィルター処理を構成する方法について説明します。
@@ -3526,8 +3458,6 @@ TCP ポート番号と UDP ポート番号の詳細については、「 [Servic
 ## Windows Server 2003 を実行しているサーバーで NetBIOS がオフになっているときに TCP/IP ネットワークを構成する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/configure-tcpip-networking-netbios-turn-off
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: NetBIOS がオフになっている間に、Windows Server 2003 を実行するコンピューターを TCP/IP ネットワークで構成する方法について説明します。
 
 この記事では、NetBIOS がオフになっている間に、Windows Server 2003 を実行しているコンピューターを TCP/IP ネットワークで構成する方法について説明します。
@@ -3552,7 +3482,7 @@ WINS/NetBT の名前解決を無効にするには、次の手順に従います
 5. **[OK**&gt;**OK**&gt;**OK** をクリックします。
     Note
 
-    必要に応じて、DHCP オプションの種類を使用して NetBIOS 構成を選択的に有効にしてオフにできる DHCP サーバーを使用する場合は、動的ホスト構成プロトコル (DHCP) サーバーから ** [NetBIO** S を使用する] 設定を選択できます。 Windows Server 2003 DHCP Server サービスでサポートされている DHCP オプションの種類を使用する場合は、Windows Server 2003 を実行するコンピューターの TCP/IP 経由で NetBIOS をオフにすることができます。
+    必要に応じて、DHCP オプションの種類を使用して NetBIOS 構成を選択的に有効にしてオフにできる DHCP サーバーを使用する場合は、動的ホスト構成プロトコル (DHCP) サーバーから  **[NetBIO** S を使用する] 設定を選択できます。 Windows Server 2003 DHCP Server サービスでサポートされている DHCP オプションの種類を使用する場合は、Windows Server 2003 を実行するコンピューターの TCP/IP 経由で NetBIOS をオフにすることができます。
 
 #### トラブルシューティング
 
@@ -3589,8 +3519,6 @@ WINS/NetBT の名前解決を無効にするには、次の手順に従います
 ## ConflictAndDeleted フォルダーのサイズが超えています - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/conflictanddeleted-folder-size-exceed-configured-limitation
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server DFSR を使用するときに ConflictAndDeleted フォルダーとConflictandDeletedManifest.xmlのサイズを小さくする方法について説明します。
 
 この記事では、ConflictAndDeleted フォルダーのサイズが構成された制限を超える可能性がある問題の解決策を示します。
@@ -3648,8 +3576,6 @@ Microsoft は、「適用対象」セクションに記載されている Micros
 ## 複数のデフォルト ゲートウェイが原因で接続の問題が発生する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/connectivity-issues-multiple-default-gateways
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: TCP/IP 構成オプションで複数の既定のゲートウェイが使用されている場合に発生する接続の問題について説明します。
 
 この記事では、TCP/IP 構成オプションで複数の既定のゲートウェイが使用されている場合に発生する接続の問題について説明します。
@@ -3694,8 +3620,6 @@ route add 22.101.0.0 MASK 255.255.0.0 11.200.0.1
 ## Active Directory 統合 DNS ゾーンでカスタム アプリケーション ディレクトリ パーティションを作成して適用する方法 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/create-apply-custom-application-directory-partition
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DnsCmd.exe コマンドを使用してカスタム アプリケーション ディレクトリ パーティションを作成する方法について説明します。
 
 この記事では、DnsCmd.exe コマンドを使用してカスタム アプリケーション ディレクトリ パーティションを作成する方法について説明します。
@@ -3884,8 +3808,6 @@ DNS 管理ツール Dnsmgmt.msc を使用して、Active Directory 統合 DNS �
 ## リモート コンピューター上のフォルダーに既存の Web サイトに仮想ディレクトリを作成する方法 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/create-virtual-directory-folder-remote-computer
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: リモート コンピューター上のフォルダーに既存の Web サイトに仮想ディレクトリを作成する手順について説明します。
 
 この記事では、既存の Web サイト上の仮想ディレクトリをリモート コンピューター上のフォルダーに作成、テスト、および削除する方法について説明します。
@@ -3978,8 +3900,6 @@ Note
 ## Windows で WebDav ベースの FQDN サイトにアクセスするときに資格情報の入力を求める - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/credentials-prompt-access-webdav-fqdn-sites
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: プロキシが構成されていない Windows Vista、Windows 7、または Windows 10 ベースのクライアント コンピューター上の FQDN サイトにアクセスするときに資格情報の入力を求めるメッセージが表示される問題について説明します。 解決方法を示します。
 
 この記事では、Windows で Web Distributed Authoring and Versioning (WebDav) ベースの完全修飾ドメイン名 (FQDN) サイトにアクセスするときに資格情報の入力を求めるメッセージが表示される問題の解決策について説明します。
@@ -4099,8 +4019,6 @@ Microsoft は、この記事の冒頭に記載されている Microsoft 製品�
 ## ドメイン ベースの DFS ルートをホストしているルート サーバーの使用停止 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/decommission-root-server-hosting-dfs
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2003 でドメイン ベースの DFS ルートをホストするルート サーバーの使用を手動で停止する方法について説明します。
 
 この記事では、Microsoft Windows Server 2003 でドメイン ベースの Microsoft 分散ファイル システム (DFS) ルートをホストするルート サーバーの使用を停止する方法について説明します。
@@ -4147,8 +4065,6 @@ Microsoft は、この記事の冒頭に記載されている Microsoft 製品�
 ## TCP/IP の既定の動的ポート範囲が Windows Vista および Windows Server 2008 で変更されました - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/default-dynamic-port-range-tcpip-chang
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Vista および Windows Server 2008 での TCP/IP の既定の動的ポート範囲の変更について説明します。 また、TCP/IP ポートの動的ポート範囲を変更または表示するために使用できるコマンドについても説明します。
 
 この記事では、Windows Vista および Windows Server 2008 の TCP/IP の既定の動的ポート範囲の変更について説明します。
@@ -4204,8 +4120,6 @@ Microsoft からは、テクニカル サポートを検索するのに役立つ
 ## 異なるネットワーク トポロジの既定の MTU サイズ - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/default-maximum-transfer-unit-network-topologies
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: さまざまなネットワーク トポロジの既定の最大転送単位 (MTU) サイズに関する情報を提供します。
 
 ### 概要
@@ -4237,8 +4151,6 @@ Microsoft からは、テクニカル サポートを検索するのに役立つ
 ## 遅延書き込み失敗エラー - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/delayed-write-failed-error-data-lost
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: データが失われたことを示すエラー メッセージ "遅延書き込みに失敗しました" を修正するのに役立ちます。
 
 この記事は、データが失われたことを示すエラー メッセージ "遅延書き込みに失敗しました" を修正するのに役立ちます。
@@ -4267,8 +4179,6 @@ Microsoft からは、テクニカル サポートを検索するのに役立つ
 ## DFS レプリケーションの委任 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/delegating-dfs-replication
-- Service: windows-server
-- Article date: 2025-01-15
 - Summary: ユーザー権限の委任に使用できる Active Directory 構成オブジェクトについて説明します。 各レプリケーション グループの構成オブジェクトのアクセス許可を直接変更する方法について説明します。
 
 この記事では、各レプリケーション グループの構成オブジェクトのアクセス許可を直接変更する方法について説明します。
@@ -4440,8 +4350,6 @@ msDFSR-Subscription オブジェクトには、サーバー上のレプリケー
 ## Windows TCP 機能の説明 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/description-tcp-features
-- Service: windows-server
-- Article date: 2023-12-26
 - Summary: Windows の TCP 機能について説明します。
 
 この記事では、Windows の TCP 機能について説明します。
@@ -4762,8 +4670,6 @@ Note
 ## DFS 名前空間のサービスと構成 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dfs-namespaces-service-configuration-data
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 新しい名前空間の作成に役立つ分散ファイル システム (DFS) 名前空間サービスに関する情報を提供します。
 
 この記事では、DFS 名前空間サービスとその構成データに関するいくつかの情報を提供します。
@@ -4965,8 +4871,6 @@ DFS クライアントを実行しているコンピューターで、次のエ�
 ## DFSN アクセスエラーのトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dfsn-access-failures
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DFSN エラーのトラブルシューティングに役立ちます。
 
 この記事では、分散ファイル システム名前空間 (DFSN) アクセス エラーを解決するためのソリューションを提供します。
@@ -5149,8 +5053,6 @@ DFSN 構成の問題により、名前空間へのアクセスが妨げる場合
 ## DFSR 正常性レポートにイベント ID 4302 が表示される - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dfsr-diagnostics-shows-sharing-violations-events
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DFSR 診断レポート (DFSR 正常性レポート) を実行するときに発生する問題について説明します。 ファイルが既にレプリケートされている場合でも、イベント ID 4302 の多くのエントリが報告されます。
 
 この記事では、ファイルが既にレプリケートされている場合でも、DFSR 診断レポートに共有違反イベントが表示される問題の回避策について説明します。
@@ -5186,8 +5088,6 @@ Microsoft Windows Server 2008 ベースのコンピューターまたは Windows
 ## DFSR サービスを再起動した後の DFSR イベント ID 2212 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dfsr-event-2212-restart-server
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DFS レプリケーション イベント 2212 を受け取り、Windows Server 2008 を再起動した後に DFSR が停止する問題について説明します。 しばらくすると、イベント 2214 が DFS レプリケーション ログに記録されます。
 
 この記事では、DFS レプリケーション イベント 2212 を受け取り、Windows Server 2008 を再起動した後に DFSR が停止する問題について説明します。 しばらくすると、イベント 2214 が DFS レプリケーション ログに記録されます。
@@ -5262,8 +5162,6 @@ WaitToKillServiceTimeout レジストリ値の適切なパフォーマンスを�
 ## DFSR イベント ID 2213 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dfsr-event-id-2213
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows 2008 または Windows 2012 でイベント ID 2213 をトリガーする問題について説明します。 このイベントは、サーバーまたは DFSR サービスでダーティ シャットダウンが発生した場合に発生します。 ベスト プラクティスが含まれています。
 
 この記事では、Windows 2008 または Windows 2012 でイベント ID 2213 をトリガーする問題について説明します。
@@ -5384,8 +5282,6 @@ Windows では、サービスはシャットダウン通知を受信した後、
 ## DHCP クライアントが DHCP 割り当て IP アドレスを取得できない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dhcp-client-fail-obtain-valid-ip-address
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DHCP クライアントが DHCP 割り当て IP アドレスを取得できない問題について説明します。
 
 この記事は、DHCP クライアントが DHCP 割り当て IP アドレスを取得できない問題を解決するのに役立ちます。
@@ -5429,8 +5325,6 @@ DHCPRequest を送信するクライアントが、同じサブネット上に�
 ## DNS 登録の動的更新が遅れる - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dhcp-dynamic-updates-of-dns-registrations-delayed
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2008 以降のバージョンでの DHCP DNS 更新動作の変更により、DNS 登録が遅れる可能性があることを説明します。 解決方法を示します。
 
 この記事では、DHCP ドメイン ネーム システム (DNS) の更新動作の変更によって DNS の登録が遅れる可能性があり、この問題の解決に役立つ可能性があることを説明します。
@@ -5484,8 +5378,6 @@ Note
 ## DHCP サーバーが DHCPNAK をクライアントに送信する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dhcp-server-sends-dhcpnak-clients
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 動的ホスト構成プロトコル (DHCP) クライアントを起動するときの問題の解決策を提供します。
 
 この記事では、動的ホスト構成プロトコル (DHCP) クライアントを起動するときの問題の解決策について説明します。
@@ -5526,8 +5418,6 @@ Microsoft は、この記事の冒頭に記載されている Microsoft 製品�
 ## オプション 66 が正しく構成されていない場合、DHCP サーバーが低速であるか、DHCP 要求への応答に失敗する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dhcp-server-slow-not-respond-dhcp-requests-option-66-wrongly-configured
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 要求ボリュームによって DHCP パフォーマンスの問題が発生しない場合でも、動的ホスト構成プロトコル (DHCP) サーバーが遅延応答するか、DHCP 要求に応答しないという問題を解決するのに役立ちます。
 
 この記事は、要求ボリュームによって DHCP パフォーマンスの問題が発生しない場合でも、動的ホスト構成プロトコル (DHCP) サーバーが DHCP 要求に応答しない、または DHCP 要求に応答しない問題を解決するのに役立ちます。
@@ -5559,8 +5449,6 @@ DHCP サーバーが特定の種類の要求で DHCP 検出パケットに応答
 ## DHCP サーバーがリース情報をレプリケートしない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dhcp-servers-report-different-failover-states
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2012 で DHCP フェールオーバーを使用するときに発生する 2 つの問題を解決します。
 
 この記事では、動的ホスト構成プロトコル (DHCP) フェールオーバーに関するいくつかの既知の問題を解決するためのヘルプを提供します。
@@ -5613,8 +5501,6 @@ Note
 ## Workplace Join の問題をトラブルシューティングするための診断ログ - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/diagnostic-logging-troubleshoot-workplace-join-issues
-- Service: windows-server
-- Article date: 2026-11-23
 - Summary: イベント ビューアーを使用してログ情報を収集して確認することで、Workplace Join の問題をトラブルシューティングする方法について説明します。
 
 この記事では、Workplace Join の問題をトラブルシューティングするための診断ログを収集する方法について説明します。
@@ -5697,8 +5583,6 @@ Certutil.exe -verify -urlfetch CertFile.crt
 ## TCP/IP 経由のダイレクト ホスト サーバー メッセージ ブロック (SMB) - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/direct-hosting-of-smb-over-tcpip
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: TCP/IP 経由での SMB の直接ホスティングについて説明します。
 
 この記事では、ホスト サーバー メッセージ ブロック (SMB) を TCP/IP 経由で転送する方法について説明します。
@@ -5733,7 +5617,7 @@ TCP/IP 経由の NetBIOS を無効にするには、次の手順を使用しま�
 2. [地域接続 **を右クリックし**プロパティ **選択**。
 3. **Internet Protocol (TCP/IP)**を選択し、**Properties** を選択します。
 4. **[Advanced] \(詳細設定)** を選択します。
-5. [ **WINS** ] タブを選択し、[TCP/IP 経由 ** NetBIOS を表示する] を選択**。
+5. [ **WINS** ] タブを選択し、[TCP/IP 経由  **NetBIOS を表示する] を選択**。
 
 また、TCP/IP 経由の NetBIOS を無効にするには、コード 1、 **Disable NetBIOS over TCP/IP** に Microsoft ベンダー固有のオプションが構成されている DHCP サーバーを使用します。 このオプションを 2 に設定すると、NBT が無効になります。 この方法の使用方法の詳細については、Windows の DHCP サーバー ヘルプ ファイルを参照してください。
 
@@ -5755,8 +5639,6 @@ NetBT\_Tcpipは、各アダプターに個別にバインドされます。 バ�
 ## DirectAccess クライアントがサーバーに接続できない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/directaccess-clients-not-connect-to-server
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DirectAccess クライアントでエラー コード 0x103、0x2AFC、または0x2AF9が発生し、IP-HTTPS を使用して Windows Server に接続できない問題について説明します。
 
 この記事では、IP-HTTPS を使用して DirectAccess クライアントを DirectAccess サーバーに接続するときに発生するエラー 0x103、0x2AFC、または0x2AF9を修正する方法について説明します。
@@ -5878,8 +5760,6 @@ DirectAccess クライアントにパブリック IPv4 アドレスがある場�
 ## HTTP プロキシ機能を無効にする方法 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/disable-http-proxy-auth-features
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows HTTP プロキシの特定の機能を無効にする方法について説明します。
 
 この記事では、Windows HTTP プロキシの特定の機能を無効にする方法について説明します。
@@ -5947,8 +5827,6 @@ HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\W
 ## TCP/IP のメディア センシング機能を無効にする - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/disable-media-sensing-feature-for-tcpip
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: メディア センシング機能を制御する方法について説明します。
 
 この記事では、TCP/IP のメディア センシング機能を制御する方法について説明します。
@@ -5999,8 +5877,6 @@ NetBEUI プロトコルと IPX プロトコルは、メディア センシング
 ## DHCP を使用して TCP/IP 経由で NetBIOS を無効にする - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/disable-netbios-tcp-ip-using-dhcp
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DHCP サーバー オプションを使用して、DHCP クライアントで TCP/IP 経由の NetBIOS を無効にする方法について説明します。
 
 この記事では、DHCP サーバー オプションを使用して、DHCP クライアントで TCP/IP 経由の NetBIOS を無効にする方法について説明します。
@@ -6037,13 +5913,13 @@ DHCP サーバーで NetBIOS を無効にするには、次の手順に従いま
     3. **[アダプターの設定の変更]** を選択します。
     4. [地域接続 **を右クリックし**プロパティ **選択**。
     5. **この接続では、次の項目が使用されます**一覧**Internet Protocol Version 4 (TCP/IPv4)**をダブルクリックし、**Advanced** を選択し、**WINS** タブを選択します。
-    6. ** DHCP サーバーから NetBIOS 設定を使用する**を選択し、 **OK** 3 回選択します。
+    6. **DHCP サーバーから NetBIOS 設定を使用する**を選択し、 **OK** 3 回選択します。
 - Windows 10 および Windows 11 の場合
 
     1. **[開始**] を選択し、**[ネットワーク接続の表示] を入力します**
     2. [地域接続 **を右クリックし**プロパティ **選択**。
     3. **この接続では、次の項目が使用されます**一覧**Internet Protocol Version 4 (TCP/IPv4)**をダブルクリックし、**Advanced** を選択し、**WINS** タブを選択します。
-    4. ** DHCP サーバーから NetBIOS 設定を使用する**を選択し、 **OK** 3 回選択します。
+    4. **DHCP サーバーから NetBIOS 設定を使用する**を選択し、 **OK** 3 回選択します。
 <!-- /MSL-PAGE -->
 
 ---
@@ -6052,8 +5928,6 @@ DHCP サーバーで NetBIOS を無効にするには、次の手順に従いま
 ## ステルス モードを無効にする方法 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/disable-stealth-mode
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 特定のプロファイルのステルス モード (Windows フィルタリング プラットフォーム機能) を無効にする方法について説明します。
 
 この記事では、ステルス モード (Windows フィルタリング プラットフォーム機能) を無効にする方法について説明します。
@@ -6108,8 +5982,6 @@ Note
 ## DFSR でファイルがレプリケートされなくなりました - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/distributed-file-system-replication-not-replicate-files
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 仮想化されたサーバーのスナップショットを復元した後に DFS レプリケーション サービスがファイルをレプリケートしない問題について説明します。
 
 この記事では、仮想化されたサーバーのスナップショットを復元した後、分散ファイル システム レプリケーション (DFSR) サービスがファイルのレプリケートに失敗する問題について説明します。
@@ -6172,8 +6044,6 @@ Note
 ## DNS クライアント解決のタイムアウト - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-client-resolution-timeouts
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows DNS クライアントで 1 つ以上のドメイン ネーム システム (DNS) サーバー IP が構成されている場合に存在するフォールバックとタイムアウトの動作について説明します。
 
 このドキュメントでは、1 つ以上のドメイン ネーム システム (DNS) サーバー IP が Windows DNS クライアントで構成されている場合のフォールバック動作とタイムアウト動作について説明します。
@@ -6350,8 +6220,6 @@ nslookup などの名前解決ツールを使用する場合、クライアン�
 ## DNS CNAME を介して SMB ファイル サーバーにアクセスできない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-cname-alias-cannot-access-smb-file-server-share
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS CNAME を使用して SMB ファイル サーバー共有にアクセスできない問題について説明します。 解決方法を示します。
 
 この記事では、正規名 (CNAME) を使用してサーバー メッセージ ブロック (SMB) サーバーにアクセスするときの問題を解決する方法について説明します。
@@ -6410,8 +6278,6 @@ Netdom computername <ComputerOriginalName> /add:<Alias>
 ## 一部の DNS 名クエリが失敗する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-name-queries-not-success
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server DNS でサポートされている DNS の拡張メカニズム (EDNS0) 機能が原因で発生する問題について説明します。 解決策と回避策を提供します。
 
 この記事では、Windows ベースの DNS サーバーを展開した後、一部のドメインに対する DNS クエリが正常に解決されない問題について説明します。
@@ -6473,8 +6339,6 @@ Dnscmd.exeは、Windows Server 2003 または Windows Server 2003 R2 を実行�
 ## DNS 名前空間の計画 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-namespace-design
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory 環境での DNS 名前空間の設計について説明します。
 
 この記事では、Active Directory 環境での DNS 名前空間の設計について説明します。
@@ -6504,8 +6368,6 @@ Active Directory 環境での DNS 設計に推奨される方法は、まず Act
 ## DNS ゾーンに表示されない DNS レコード - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-records-not-present
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS ゾーンから DNS レコードが消えるさまざまな理由を示します。
 
 この記事では、DNS レコードが DNS ゾーンに表示されない問題の原因を示します。
@@ -6524,7 +6386,7 @@ Active Directory 環境での DNS 設計に推奨される方法は、まず Act
 | --- | --- | --- |
 | 1 | DNS の清掃が正しく構成されていません。 | 1 つ以上の DNS サーバーの清掃機能は、過度に積極的な設定を持つよう構成されており、AD 統合 DNS ゾーンの DNS レコードを途中で削除しています。 |
 | 2 | DNS ゾーンは、Active Directory で CNF または競合が発生します。 | Active Directory の DNS ゾーンを表すコンテナーが CNF になったか、競合が発生しました。 これは、最初に空であるか、ゾーンの前のインスタンスに含まれるレコードのサブセットを含む別のコンテナーに置き換えられました。 |
-| 3 | グループ ポリシー オブジェクト (GPO) で定義されている DnsAvoidRegisterRecord。 | DC** グループ ポリシー設定で登録されていない **DC ロケーター DNS レコードを使用して SRV レコードの登録を除外すると、コードの欠陥が発生します。 `hklm\software\policies\microsoft\netlogon\parameters` レジストリ サブキーの下にある DnsAvoidRegisterRecords レジストリ設定を変更します。 |
+| 3 | グループ ポリシー オブジェクト (GPO) で定義されている DnsAvoidRegisterRecord。 | DC **グループ ポリシー設定で登録されていない** DC ロケーター DNS レコードを使用して SRV レコードの登録を除外すると、コードの欠陥が発生します。 `hklm\software\policies\microsoft\netlogon\parameters` レジストリ サブキーの下にある DnsAvoidRegisterRecords レジストリ設定を変更します。 |
 | 4 | Windows Server 2008 ゾーン転送の削除のバグ。 | このバグにより、ゾーン転送後に Windows Server 2008 DNS サーバー上のセカンダリ ゾーンからレコードが削除されます。 |
 | 5 | ホスト "A" レコードは、IP アドレスが変更されると削除されます。 Windows Vista、Windows Server 2008、Windows 7、または Windows Server 2008 R2 で発生します。 | タイミング バグにより、DNS サーバーの IP が変更されると、ホスト "A" レコードが早期に削除されます。 |
 | 6 | オプション 81 で構成された DHCP クライアントは、ホスト "AAAA" 登録中にホスト "A" レコードを登録解除します。 | DHCP 割り当てアドレスを受信する Windows 7 および Windows Server 2008 R2 ベースのコンピューターには、DHCP サーバーでオプション 81 が定義されています。 "AAAA" レコード登録中にホスト "A" レコードを登録解除します。 |
@@ -6619,8 +6481,6 @@ NETLOGON イベント 577X イベントは、NETLOGON サービスによる SRV 
 ## コンピューター名に大文字が含まれる場合、Windows DNS は DC の重複する SRV レコードを登録します - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-registers-duplicate-srv-records-for-dc
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2016 以降を実行するドメイン コントローラーのコンピューター名に大文字が含まれている場合に、Windows DNS レコードが重複する SRV レコードが記録される問題を修正しました。
 
 この記事は、コンピューター名に大文字が含まれる場合に、Windows DNS がドメイン コントローラーの重複するサーバーの場所 (SRV) レコードを登録する問題を解決するのに役立ちます。
@@ -6770,8 +6630,6 @@ DC が 1 つある場合は、「 [ドメイン コントローラーを調整�
 ## DHCP サーバーが動的 DNS 更新を管理する場合の予期しない DNS レコード登録動作 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-registration-behavior-when-dhcp-server-manages-dynamic-dns-updates
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DHCP サーバーの構成が "常に動的に DNS レコードを更新する" 場合に予期しない動作を引き起こす可能性がある Windows 8.1 以降のバージョンの変更について説明します。
 
 *適用対象:* Windows 11、Windows 10、Windows 8.1
@@ -6843,8 +6701,6 @@ DHCP クライアント、DHCP サーバー、DNS サーバーの間の動的更
 ## DNS の清掃を恐れないで、ただ忍耐強くする - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-scavenging-setup
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS 清掃のセットアップ方法について説明し、既存のゾーンで清掃を設定する例を示します。
 
 この記事では、ドメイン ネーム システム (DNS) の清掃を設定する方法について説明し、既存のゾーンで清掃を設定する例を示します。
@@ -6998,8 +6854,6 @@ DNS レコードで、更新間隔と更新なし間隔より古いレコード�
 ## DNS サーバーがアイランドになる - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-server-becomes-island
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ドメイン コントローラーが_msdcsのそれ自体を指す問題について説明します。ForestDnsName ドメイン。
 
 この記事では、ドメイン コントローラーが\_msdcsに対して自身を指しているときに DNS サーバーがアイランドになる問題の解決策を示します。ForestDnsName ドメイン。 詳しくは、「[マイクロソフト サポート ライフサイクル](https://learn.microsoft.com/ja-jp/lifecycle/)」を参照してください。
@@ -7020,12 +6874,12 @@ Note
 Symptomsセクションに記載されている動作は、次の状況で発生する可能性があります。
 
 - フォレスト ルートには、DNS サーバー サービスを実行しているドメイン コントローラーがいくつかあります。
-- DNS サーバー サービスを実行しているドメイン コントローラーは、\_msdcs.** のプライマリ DNS サーバーです。ForestDnsName** ドメイン。
+- DNS サーバー サービスを実行しているドメイン コントローラーは、\_msdcs. **のプライマリ DNS サーバーです。ForestDnsName** ドメイン。
 - DNS サーバー サービスを実行しているドメイン コントローラーは、優先 DNS サーバーまたは代替 DNS サーバーとして自身を指します。
 
 ### 原因
 
-この動作は、1 つのドメイン コントローラーの DNS サーバーに、 **DsaGuid**.\_msdcs.** に必要なドメイン コントローラー ロケーター CNAME レコードがない可能性があるために発生する可能性があります。ForestDnsName** 別のドメイン コントローラーのゾーン内。
+この動作は、1 つのドメイン コントローラーの DNS サーバーに、 **DsaGuid**.\_msdcs. **に必要なドメイン コントローラー ロケーター CNAME レコードがない可能性があるために発生する可能性があります。ForestDnsName** 別のドメイン コントローラーのゾーン内。
 
 ### 解決方法
 
@@ -7033,7 +6887,7 @@ Symptomsセクションに記載されている動作は、次の状況で発生
 
 このシナリオでは、フォレスト ルートにある 2 つのドメイン コントローラー DC1.**例**.comおよび DC2.**例**.com、レプリケートされていません。 両方のドメイン コントローラーで DNS サーバー サービスが実行されています。 どちらのドメイン コントローラーも、 **example**.com ドメインに対して権限があります。
 
-どちらのドメイン コントローラーの NetLogon サービスも DNS レコードを登録しようと試み、優先 DNS サーバー自体が **example**.com ゾーンに対して権限を持っていることがわかります。 どちらの DNS サーバーも、ローカル DNS サーバー サービスに DNS レコードを登録します。 これらの DNS レコードの 1 つは、 **DsaGuid**.\_msdcs.** のドメイン コントローラー ロケーター CNAME レコードです。ForestDnsName**。 When DC1.**例**.com DC2.** を使用してレプリケーションを試みます例**.com、DC1.**例**.com DC2 **example**.com の CNAME レコードに対してローカル DNS サーバーに対してクエリを実行しますが、見つかりません。 そのため、レプリケーション プロセスは失敗します。
+どちらのドメイン コントローラーの NetLogon サービスも DNS レコードを登録しようと試み、優先 DNS サーバー自体が **example**.com ゾーンに対して権限を持っていることがわかります。 どちらの DNS サーバーも、ローカル DNS サーバー サービスに DNS レコードを登録します。 これらの DNS レコードの 1 つは、 **DsaGuid**.\_msdcs. **のドメイン コントローラー ロケーター CNAME レコードです。ForestDnsName**。 When DC1.**例**.com DC2. **を使用してレプリケーションを試みます例**.com、DC1.**例**.com DC2 **example**.com の CNAME レコードに対してローカル DNS サーバーに対してクエリを実行しますが、見つかりません。 そのため、レプリケーション プロセスは失敗します。
 
 この動作を解決するには、次の 2 つの方法があります。
 
@@ -7061,16 +6915,16 @@ DNS サーバー サービスをインストールし、統合された Active D
 
 ### 詳細
 
-優先 DNS サーバーまたは代替 DNS サーバーとしてそれ自体を指すようにドメイン コントローラーを構成できます。 ドメイン コントローラーが Active Directory にレプリケートされない唯一の理由は、そのドメイン コントローラーが \_msdcs.** のプライマリ DNS サーバーでもある場合です。ForestDnsName** ドメイン。
+優先 DNS サーバーまたは代替 DNS サーバーとしてそれ自体を指すようにドメイン コントローラーを構成できます。 ドメイン コントローラーが Active Directory にレプリケートされない唯一の理由は、そのドメイン コントローラーが \_msdcs. **のプライマリ DNS サーバーでもある場合です。ForestDnsName** ドメイン。
 
-ドメイン コントローラーが **DsaGuid**.\_msdcs.**を登録した後ForestDnsName** CNAME レコードとそのローカル DNS サーバー サービスでは、ドメイン コントローラーが優先または代替 DNS サーバーとして自身を指すように構成できます。 管理者は、別のドメイン コントローラーのドメイン コントローラー ロケーター CNAME レコードが、ヒューマン エラーのために誤って削除される可能性があることを知っている必要があります。 NetLogon サービスは、このドメイン コントローラー ロケーター CNAME レコードを自動的に登録しますが、ドメイン コントローラーでのみ作成できます。 別のドメイン コントローラーのドメイン コントローラー ロケーター CNAME レコードのこのドメイン コントローラーによる Active Directory レプリケーションは、このドメイン コントローラーが the\_msdcs.** のプライマリ DNS サーバーでもある場合は発生しない可能性があります。ForestDnsName** ドメイン。
+ドメイン コントローラーが **DsaGuid**.\_msdcs.**を登録した後ForestDnsName** CNAME レコードとそのローカル DNS サーバー サービスでは、ドメイン コントローラーが優先または代替 DNS サーバーとして自身を指すように構成できます。 管理者は、別のドメイン コントローラーのドメイン コントローラー ロケーター CNAME レコードが、ヒューマン エラーのために誤って削除される可能性があることを知っている必要があります。 NetLogon サービスは、このドメイン コントローラー ロケーター CNAME レコードを自動的に登録しますが、ドメイン コントローラーでのみ作成できます。 別のドメイン コントローラーのドメイン コントローラー ロケーター CNAME レコードのこのドメイン コントローラーによる Active Directory レプリケーションは、このドメイン コントローラーが the\_msdcs. **のプライマリ DNS サーバーでもある場合は発生しない可能性があります。ForestDnsName** ドメイン。
 
 次の例は、優先 DNS サーバーとしてドメイン コントローラー自体をポイントすると、Active Directory レプリケーションに問題が発生する可能性があるシナリオです。
 
 - DC1.**たとえば**.comはフォレスト内の最初のドメイン コントローラーです。 **example**.com ゾーンに対して権限を持つ優先 DNS サーバーとして自身を指すように構成されています。
-- Server2 は、ローカル DNS サーバーを備えた Windows 2000 ベースのコンピューターです。 Server2 は、優先 DNS サーバーとして自身を指すように構成されています。 Server2 には、DC1.** に設定されているフォワーダーがあります例**.com。
-- Server2 を追加のドメイン コントローラー DC2.** に昇格させる例**.com。 昇格中、Active Directory 統合 **example**.com ゾーンは DC2.** にレプリケートされます。例**.com。
-- DC2.** を再起動する例**.com。 DC2.** の DNS サーバーたとえば**.com開始すると、その DNS サーバーが Active Directory から **example**.com ゾーンを読み込みます。 DC2.** の DNS サーバー例**.comは、 **example**.com ゾーンと \_msdcs.** の主要な場所になります例**.comゾーン。 DC2.** によって登録されたドメイン コントローラー ロケーター CNAME レコードexample**.com は、 **example**.com ゾーンのローカル コピーに追加されます。 ただし、DC2 によって登録されるドメイン コントローラー ロケーター CNAME レコード。 **例**.com DC1.** にレプリケートすることはできません例**.com。 この動作は、DC1.** が原因で発生する可能性があります。例**.com **example**.com ゾーンに対して権限のあるローカル DNS サーバーに対してクエリを実行しますが、DC1.** の DNS サーバーはクエリを実行します例**.com DC2.** によって登録されたドメイン コントローラー ロケーター CNAME レコードが含まれていない例**.com。
+- Server2 は、ローカル DNS サーバーを備えた Windows 2000 ベースのコンピューターです。 Server2 は、優先 DNS サーバーとして自身を指すように構成されています。 Server2 には、DC1. **に設定されているフォワーダーがあります例**.com。
+- Server2 を追加のドメイン コントローラー DC2. **に昇格させる例**.com。 昇格中、Active Directory 統合 **example**.com ゾーンは DC2. **にレプリケートされます。例**.com。
+- DC2. **を再起動する例**.com。 DC2. **の DNS サーバーたとえば**.com開始すると、その DNS サーバーが Active Directory から **example**.com ゾーンを読み込みます。 DC2. **の DNS サーバー例**.comは、 **example**.com ゾーンと \_msdcs. **の主要な場所になります例**.comゾーン。 DC2. **によって登録されたドメイン コントローラー ロケーター CNAME レコードexample**.com は、 **example**.com ゾーンのローカル コピーに追加されます。 ただし、DC2 によって登録されるドメイン コントローラー ロケーター CNAME レコード。 **例**.com DC1. **にレプリケートすることはできません例**.com。 この動作は、DC1. **が原因で発生する可能性があります。例**.com **example**.com ゾーンに対して権限のあるローカル DNS サーバーに対してクエリを実行しますが、DC1. **の DNS サーバーはクエリを実行します例**.com DC2. **によって登録されたドメイン コントローラー ロケーター CNAME レコードが含まれていない例**.com。
 <!-- /MSL-PAGE -->
 
 ---
@@ -7079,8 +6933,6 @@ DNS サーバー サービスをインストールし、統合された Active D
 ## DNS サーバー キャッシュスヌーピング攻撃 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-server-cache-snooping-attacks
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS サーバー キャッシュスヌーピング攻撃に対する DNS サーバーの脆弱性が発生する問題の解決策を提供します。
 
 この記事では、DNS サーバー キャッシュスヌーピング攻撃に対する DNS サーバーの脆弱性が発生する問題の解決策を示します。
@@ -7144,8 +6996,6 @@ Microsoft DNS サーバーの大部分は、ドメイン コントローラー �
 ## DNS サーバー ログ イベント 7062 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-server-logs-event-7062
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS サーバー ログ イベント 7062 を解決するためのソリューションを提供します。
 
 この記事では、DNS サーバー ログ イベント 7062 を解決するためのソリューションを提供します。
@@ -7226,8 +7076,6 @@ Microsoft Windows NT DNS サーバーを使用すると、管理者は、ゾー�
 ## DNS サーバーの NIC チーミング構成が失われる - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-server-loses-teaming-nic-configuration
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: NIC チーミングを使用するように構成された DNS サーバーが、コンピューターの再起動後に物理アダプターの使用に戻る問題について説明します。
 
 *適用対象:* Windows Server 2019、Windows Server 2016
@@ -7270,8 +7118,6 @@ NIC チーミングは、物理アダプターがオンラインになるまで�
 ## 一部の最上位ドメインのクエリを DNS サーバーが解決できない場合がある - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-server-not-resolve-queries-for-top-level-domain
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS サーバーが特定の最上位ドメインの名前のクエリを解決できない可能性がある問題の解決策を提供します。
 
 この記事では、名前解決がルート ヒントによって提供される場合に、ドメイン ネーム システム (DNS) サーバーが特定の最上位ドメインの名前のクエリを解決できない可能性がある問題の解決策を示します。
@@ -7324,8 +7170,6 @@ Microsoft および/またはそのサプライヤーは、この Web サイト�
 ## DNS は TCP と UDP の両方で機能します - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-works-on-tcp-and-udp
-- Service: windows-server
-- Article date: 2023-12-26
 - Summary: 一部のサービスがプロトコル TCP と UDP の両方を使用する理由について説明します。
 
 この記事では、一部のサービスがプロトコル TCP と UDP の両方を使用する理由について説明します。
@@ -7355,11 +7199,9 @@ Microsoft の企業および/またはそれぞれのサプライヤーは、こ
 ## [ネーム サーバー] タブに一覧表示されているサーバーへのみ使用すると、DNS ゾーン転送が失敗する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-zone-transfer-fails-only-servers-listed-name-servers
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: [ネーム サーバー] タブの設定に一覧表示されている [サーバーのみ] を使用すると、DNS ゾーン転送が失敗する問題を解決するのに役立ちます。
 
-この記事は、[ネーム サーバー] タブ**設定に一覧表示されているサーバーへの **Only を使用するときにドメイン ネーム システム (DNS) ゾーン転送が失敗する問題を解決するのに役立ちます。
+この記事は、[ネーム サーバー] タブ**設定に一覧表示されているサーバーへの** Only を使用するときにドメイン ネーム システム (DNS) ゾーン転送が失敗する問題を解決するのに役立ちます。
 
 ネットワーク アダプターで複数の IP アドレスを構成すると、DNS サーバーはすべての IP アドレスをリッスンするように構成されます。 dns ゾーンの [**ゾーン転送** タブで [ネーム サーバー] タブに一覧表示されている **Only からサーバーへのゾーン転送を許可する場合**オプションは有効になりません。増分ゾーン転送 (IXFR) は発生しません。 さらに、 **Notify** オプションを有効にすると、権限のある転送 (AXFR) を強制しない限り、プライマリ サーバーでレコードを作成してもセカンダリ サーバーにレプリケートされません。 DNS ゾーンが一時停止または再開されると、次のエラー メッセージが表示されます。
 
@@ -7399,8 +7241,6 @@ For more information about troubleshooting DNS zone problems, see Help.
 ## DNS ゾーン転送オプションが予期せずリセットされる - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-zone-transfer-options-reset
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ゾーン レプリケーション スコープを変更した後に DNS ゾーン転送オプションがリセットされる問題に対処します。
 
 この記事では、ゾーン レプリケーション スコープを変更した後に DNS ゾーン転送オプションがリセットされる問題を解決するためのヘルプを提供します。
@@ -7600,8 +7440,6 @@ Note
 ## イベント 4000 と 4007 で DNS ゾーンが読み込まれない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/dns-zones-do-not-load-event-4000-4007
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS ゾーンは DNS コンソールに読み込まれません。 解決方法を示します。
 
 この記事では、DNS ゾーンが DNS コンソールに読み込まれていないときにイベント ID 4000 と 4007 がログに記録される問題を解決します。
@@ -7661,8 +7499,6 @@ DNS ゾーンが読み込まれます。
 ## DNS 更新プログラムを有効または無効にする - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/enable-disable-dns-dynamic-registration
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows で DNS サーバーへの動的登録を無効にして有効にする方法について説明します。
 
 この記事では、Windows で DNS 更新プログラムを無効にする方法について説明します。 既定では、クライアント コンピューターでは DNS 更新プログラムが有効になっています。
@@ -7716,7 +7552,7 @@ DHCP クライアント サービスによってすべてのアダプターに�
 
 Note
 
-このレジストリ値が **1** に設定されている場合、各ネットワーク インターフェイスの **TCP/IP 詳細プロパティの DNS タブにある ** DNS でこの接続のアドレスを登録する] チェック ボックスは影響を受けなくなります。 ポリシーが有効になる前にチェック ボックスがオンになっている場合、ポリシーが有効になった後もチェック ボックスがオンになります。 ポリシーによって行われるレジストリ設定は、アダプター固有の設定ではなく、すべてのインターフェイスに影響を与えるグローバル設定です。 このグローバル設定は、[データ型] REG\_DWORDには表示されません。
+このレジストリ値が **1** に設定されている場合、各ネットワーク インターフェイスの **TCP/IP 詳細プロパティの DNS タブにある**  DNS でこの接続のアドレスを登録する] チェック ボックスは影響を受けなくなります。 ポリシーが有効になる前にチェック ボックスがオンになっている場合、ポリシーが有効になった後もチェック ボックスがオンになります。 ポリシーによって行われるレジストリ設定は、アダプター固有の設定ではなく、すべてのインターフェイスに影響を与えるグローバル設定です。 このグローバル設定は、[データ型] REG\_DWORDには表示されません。
 
 このキーを使用すると、このコンピューター上のすべてのアダプターの DNS 更新登録が無効になります。 DNS 更新では、アドレスの変更が発生するたびに、DNS クライアント コンピューターによってリソース レコードが自動的に登録および更新されます。
 
@@ -7997,8 +7833,6 @@ DNS 動的更新を構成する方法と、DNS 更新プログラムを DHCP と
 ## プリンターを共有するときのエラー 0x000006D9 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/error-0x000006d9-when-you-share-printer
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: コンピューターでプリンターを共有しようとしたときのエラー 0x000006D9の解決策を提供します。
 
 この記事では、コンピューターでプリンターを共有しようとしたときに0x000006D9エラーを解決する方法について説明します。
@@ -8063,8 +7897,6 @@ Microsoft サポートからのサポートが必要な場合は、ユーザー 
 ## 除外されたポートをもう一度バインドするときのエラー 10013 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/error-10013-wsaeacces-is-returned
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: SO_REUSEADDR オプションが設定されていても、除外されたポートを再度バインドできない問題を解決します。 この問題は、Windows Server 2012 R2、Windows Server 2012、および Windows Server 2008 R2 で発生します。
 
 この記事では、SO\_REUSEADDR オプションが設定されていても、除外されたポートを再度バインドできない問題を解決するためのヘルプを提供します。
@@ -8114,8 +7946,6 @@ SO\_REUSEADDR オプションの詳細については、 [setsockopt 関数](htt
 ## エラー 633 モデムが既に使用されている - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/error-633-the-modem-is-already-in-use-vpn
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: TCP ポートの競合が原因で VPN 接続を確立できない可能性がある問題について説明します。 回避策が用意されています。
 
 この記事では、TCP ポートの競合が原因で VPN 接続を確立できない可能性がある問題の回避策について説明します。
@@ -8171,8 +8001,6 @@ Microsoft Windows Server 2003 ベースのコンピューターで仮想プラ�
 ## データが無効であるか、名前空間にターゲット エラーがない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/error-data-invalid-namespace-no-targets
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: エラーの解決に役立ちます。 データが無効であるか、名前空間にターゲットがありません。 これは、メタデータが破損しているか、同期が不足していることが原因である可能性があります。
 
 この記事は、"データが無効です" または "名前空間にターゲットがありません" というエラーを解決するのに役立ちます。 これは、メタデータが破損しているか、同期が不足していることが原因である可能性があります。"
@@ -8224,8 +8052,6 @@ DFS サーバーまたは DFS サーバー サービスを再起動して、レ�
 ## デバイスの使用準備ができていないエラー - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/error-device-not-ready-for-use
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: エラーの解決に役立ちます。名前空間を照会できません。 デバイスは、使用する準備ができていません。
 
 この記事は、「名前空間を照会できません。」というエラーを解決するのに役立ちます。 デバイスを使用する準備ができていません。
@@ -8293,8 +8119,6 @@ Note
 ## DFS 名前空間で要素が見つかりませんエラー - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/error-element-not-found-dfsn
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: エラーの解決に役立ちます。名前空間を照会できません。 要素が見つかりません。
 
 この記事は、「名前空間を照会できません。」というエラーを解決するのに役立ちます。 要素が見つかりません。
@@ -8432,8 +8256,6 @@ Note
 ## IP アドレスを設定するときのエラー メッセージ - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/error-message-when-you-set-ip-address
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ネットワーク アダプターで IP アドレスを設定しようとしたときに発生するエラーの解決策を提供します。
 
 この記事では、ネットワーク アダプターで IP アドレスを設定しようとしたときに発生するエラーの解決策について説明します。
@@ -8513,8 +8335,6 @@ Symptomsセクションに記載されているエラー メッセージを受�
 ## SMB 接続のエラー メッセージ - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/error-messages-smb-connections
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: SMB 接続で発生するエラー メッセージの解決策を提供します。 また、回避策についても説明します。
 
 この記事では、サーバー メッセージ ブロック (SMB) 接続で発生するエラー メッセージの解決策について説明します。
@@ -8593,8 +8413,6 @@ Windows Server 2012 ベースまたは Windows 8 ベースのコンピュータ�
 ## このコマンド エラーを処理するのに十分なメモリ リソースがありません - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/error-not-enough-memory-resources-available
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: エラーの解決に役立ちます。名前空間を照会できません。 このコマンドを処理するために必要なメモリ リソースがありません。
 
 この記事は、「名前空間を照会できません。」というエラーを解決するのに役立ちます。 このコマンドを処理するのに十分なメモリ リソースがありません。
@@ -8644,8 +8462,6 @@ DFS サーバーまたは DFS サーバー サービスを再起動して、レ�
 ## リモート プロシージャ呼び出しに失敗したエラー - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/error-remote-procedure-call-failed
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: エラーの解決に役立ちます。名前空間を照会できません。 リモート プロシージャ呼び出しに失敗しました。
 
 この記事は、「名前空間を照会できません。」というエラーを解決するのに役立ちます。 リモート プロシージャ呼び出しに失敗しました。
@@ -8706,8 +8522,6 @@ Start-Service -Name Dfs
 ## 指定されたドメインが存在しないか、エラーに接続できません - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/error-specified-domain-not-exist-cannot-contacted
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: エラーの解決に役立ちます。名前空間を照会できません。 指定されたドメインが存在しないか、接続できません。
 
 この記事は、「名前空間を照会できません。」というエラーを解決するのに役立ちます。 指定されたドメインが存在しないか、接続できません。"
@@ -8802,8 +8616,6 @@ Note
 ## 指定されたサーバーが要求された操作エラーを実行できない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/error-specified-server-cannot-perform-requested-operation
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: エラーの解決に役立ちます。名前空間を照会できません。 指定されたサーバーは、要求された操作を実行できません。
 
 この記事は、「名前空間を照会できません。」というエラーを解決するのに役立ちます。 指定されたサーバーは、要求された操作を実行できません。
@@ -8862,8 +8674,6 @@ Note
 ## 指定されたファイルエラーがシステムで見つかりません - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/error-system-cannot-find-file-specified
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: エラーの解決に役立ちます。名前空間を照会できません。 指定されたファイルが見つかりません。
 
 この記事は、「名前空間を照会できません。」というエラーを解決するのに役立ちます。 The system cannot find the file specified." ('cwd' の値 '/src' が無効です。指定されたファイルがシステムに見つかりません。)
@@ -8919,8 +8729,6 @@ DFS サーバーまたは DFS サーバー サービスを再起動して、レ�
 ## DHCP のインストール後のイベント ID 1056 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/event-1056-install-dhcp-server-service
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS サーバー サービスも実行している Windows Server 2003 ドメイン コントローラーに DHCP サーバー サービスをインストールした後、イベント ID 1056 がログに記録される問題を修正します。
 
 この記事では、Windows Server 2003 ドメイン コントローラーに DHCP サーバー サービスをインストールした後にイベント ID 1056 がログに記録される問題を修正します。
@@ -8969,8 +8777,6 @@ DHCP サーバー サービスはドメイン コントローラーのコンピ�
 ## SNMP が有効になっている場合のイベント 1500 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/event-1500-when-snmp-enabled
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: SNMP が有効な場合にイベント ID 1500 がログに記録される問題を回避します。
 
 この記事では、Simple Management Network Protocol (SNMP) が有効になっている場合にイベント ID 1500 がログに記録される問題の回避策について説明します。
@@ -9021,8 +8827,6 @@ SNMP サービスで、レジストリ キー `HKEY_LOCAL_MACHINE\SYSTEM\Current
 ## イベント ID 20291 と 20292 が DHCP サーバーフェールオーバー ノードに記録される - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/event-20291-event-20292-logged-dhcp-server-failover-nodes
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DHCP サーバー フェールオーバー ノードでイベント ID 20291 とイベント ID 20292 が何度もログに記録される問題について説明します。
 
 この記事では、DHCP サーバー フェールオーバー ノードでイベント ID 20291 とイベント ID 20292 が何度もログに記録される問題について説明します。
@@ -9067,8 +8871,6 @@ DHCP サーバーは、要求を重複する要求と見なします。 DHCP フ
 ## イベント ID 4015 - DNS サーバーで重大なエラーが発生しました - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/event-4015-dns-server-encounters-critical-error
-- Service: windows-server
-- Article date: 2026-02-17
 - Summary: DNS サーバー イベント ID 4015 を解釈し、重大なエラーの原因を特定して修正する方法について説明します。
 
 *元の KB 番号:* 969488、2733147
@@ -9292,8 +9094,6 @@ Microsoft サポートに問い合わせる必要がある場合は、 [TroubleS
 ## DNS 更新がタイムアウトになった場合のイベント ID 4016 と 4004 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/event-4016-4004-dns-updates-time-out
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS が AD 統合ゾーンを列挙できない場合や、ゾーンでレコードを作成/書き込みできない場合に、イベント ID 4016 と 4004 がログに記録される問題を解決するのに役立ちます。
 
 Note
@@ -9362,16 +9162,58 @@ Note
 
 # Monitor forever
 while ($True)
-{# Detect $NumberOfEvents for 4016 or 4011 occurred in the past $EventIntervalMinutes.$EntryType = @("Error","Warning")$Events = Get-EventLog -LogName 'DNS Server' -After ((get-date).AddMinutes(-$($EventIntervalMinutes))) -EntryType $EntryType
-[int]$NumEvents=0[int]$ErrorStateFound=0foreach($Event in $Events){	 if(($Event.InstanceId -eq "4016") -or ($Event.InstanceId -eq "4011"))	 {	   $NumEvents += 1;	 }}
-if($NumEvents -ge $NumberOfEvents){	$ErrorStateFound=1	"Detected DNS Event ID 4016 and/or 4011 within the past '$($EventIntervalMinutes)' minutes.  Take mitigation actions."  *>> C:\temp\dnsResetLog.txt
-	# Stop DNS	"`n`nStop DNS at $(Get-Date)" *>> C:\temp\dnsResetLog.txt	Stop-Service DNS -Force *>> C:\temp\dnsResetLog.txt
-	do { Start-Sleep 1 } until ((Get-Service DNS).Status -ne "Running")
-	# Purge tickets 	"`nPurge system tickets at $(Get-Date)" *>> C:\temp\dnsResetLog.txt	klist purge -li 0x3e7 *>> C:\temp\dnsResetLog.txt
-	# Start DNS	"`nStart DNS at $(Get-Date)" *>> C:\temp\dnsResetLog.txt	Start-Service DNS *>> C:\temp\dnsResetLog.txt
-	# Record DNS Server process details to a file	Get-Process dns | Select-Object Name, Id, StartTime | Format-List | Out-String *>> C:\temp\dnsResetLog.txt
-	"`nEnd at $(Get-Date)" *>> C:\temp\dnsResetLog.txt}
-if ($ErrorStateFound){	# Don't loop again until waiting long enough to ensure no new events after restarting the service	# Otherwise, we'll keep restarting!	"`n`Sleeping for ($EventIntervalMinutes+1) minutes" *>> C:\temp\dnsResetLog.txt	Start-Sleep -seconds (60*($EventIntervalMinutes+1))	"`n`n Starting new monitoring cycle at $(Get-Date)" *>> C:\temp\dnsResetLog.txt}else{	# Give a 1-minute pause before checking again	Start-Sleep -seconds 60}
+{
+	# Detect $NumberOfEvents for 4016 or 4011 occurred in the past $EventIntervalMinutes.
+	$EntryType = @("Error","Warning")
+	$Events = Get-EventLog -LogName 'DNS Server' -After ((get-date).AddMinutes(-$($EventIntervalMinutes))) -EntryType $EntryType
+
+	[int]$NumEvents=0
+	[int]$ErrorStateFound=0
+	foreach($Event in $Events)
+	{
+		 if(($Event.InstanceId -eq "4016") -or ($Event.InstanceId -eq "4011"))
+		 {
+		   $NumEvents += 1;
+		 }
+	}
+
+	if($NumEvents -ge $NumberOfEvents)
+	{
+		$ErrorStateFound=1
+		"Detected DNS Event ID 4016 and/or 4011 within the past '$($EventIntervalMinutes)' minutes.  Take mitigation actions."  *>> C:\temp\dnsResetLog.txt
+
+		# Stop DNS
+		"`n`nStop DNS at $(Get-Date)" *>> C:\temp\dnsResetLog.txt
+		Stop-Service DNS -Force *>> C:\temp\dnsResetLog.txt
+
+		do { Start-Sleep 1 } until ((Get-Service DNS).Status -ne "Running")
+
+		# Purge tickets 
+		"`nPurge system tickets at $(Get-Date)" *>> C:\temp\dnsResetLog.txt
+		klist purge -li 0x3e7 *>> C:\temp\dnsResetLog.txt
+
+		# Start DNS
+		"`nStart DNS at $(Get-Date)" *>> C:\temp\dnsResetLog.txt
+		Start-Service DNS *>> C:\temp\dnsResetLog.txt
+
+		# Record DNS Server process details to a file
+		Get-Process dns | Select-Object Name, Id, StartTime | Format-List | Out-String *>> C:\temp\dnsResetLog.txt
+
+		"`nEnd at $(Get-Date)" *>> C:\temp\dnsResetLog.txt
+	}
+
+	if ($ErrorStateFound)
+	{
+		# Don't loop again until waiting long enough to ensure no new events after restarting the service
+		# Otherwise, we'll keep restarting!
+		"`n`Sleeping for ($EventIntervalMinutes+1) minutes" *>> C:\temp\dnsResetLog.txt
+		Start-Sleep -seconds (60*($EventIntervalMinutes+1))
+		"`n`n Starting new monitoring cycle at $(Get-Date)" *>> C:\temp\dnsResetLog.txt
+	}
+	else{
+		# Give a 1-minute pause before checking again
+		Start-Sleep -seconds 60
+	}
 }
 ```
 <!-- /MSL-PAGE -->
@@ -9382,8 +9224,6 @@ if ($ErrorStateFound){	# Don't loop again until waiting long enough to ensure no
 ## イベント ID 4199 と Windows クライアントが DHCP サーバーから IP アドレスを取得できない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/event-4199-windows-client-cannot-get-ip-address-dhcp-server
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: イベント ID 4199 と、Windows クライアントが DHCP サーバーから IP アドレスを取得できない問題を解決するのに役立ちます。
 
 Windows クライアントは動的ホスト構成プロトコル (DHCP) サーバーから IP アドレスを取得できません。イベント ID 4199 は次のようにログに記録されます。
@@ -9447,8 +9287,6 @@ Set-NetIPInterface -InterfaceAlias "Ethernet" -AddressFamily IPv4 -DadTransmits 
 ## イベント 407 および 408 が DNS サーバー イベント ログに報告される - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/events-407-408-in-dns-server-event-log
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows 2000 ベースの DNS サーバーに対してクエリを実行できない問題の解決策を提供します。
 
 この記事では、Windows 2000 ベースの DNS サーバーに対してクエリを実行できない問題の解決策について説明します。
@@ -9500,8 +9338,6 @@ Microsoft は、この記事の冒頭に記載されている Microsoft 製品�
 ## 単一ラベル ドメイン、不整合な名前空間、および不整合な名前空間との Microsoft Exchange の互換性 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/exchange-compatibility-single-label-domains
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 単一ラベル ドメイン、不整合な名前空間、非連続名前空間を使用した Microsoft 製品の互換性について説明します。
 
 この記事では、Microsoft Exchange と単一ラベル ドメイン、不整合な名前空間、非連続名前空間の互換性について説明します。
@@ -9581,8 +9417,6 @@ Exchange 2010 と不整合な名前空間の詳細については、「 [不整�
 ## デュアル スタック クエリで転送された DNS 名前解決が失敗する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/forwarded-dns-name-resolution-fails-for-dual-stacked-queries
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: A レコードと AAAA レコードの要求を含む DNS クエリが最初に成功したが失敗する問題について説明します。
 
 *適用対象:* Windows Server 2016
@@ -9736,8 +9570,6 @@ Add-DnsServerQueryResolutionPolicy -Name "BlockRecursionOfAAAA" -ApplyOnRecursio
 ## フォワーダー解決タイムアウト - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/forwarders-resolution-timeouts
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 1 つ以上の DNS サーバー IP が DNS サーバーでフォワーダーまたは条件付きフォワーダーとして構成されている場合に存在するフォールバックとタイムアウトの動作について説明します。
 
 この記事では、1 つ以上の DNS サーバー IP が DNS サーバーでフォワーダーまたは条件付きフォワーダーとして構成されている場合に存在するフォールバックとタイムアウトの動作について説明します。
@@ -9895,8 +9727,6 @@ IP アドレス 192.168.0.1 の DNS サーバーは、ゾーン `Microsoft.com`�
 ## FRS イベント ログのエラー コード - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/frs-event-log-error-codes
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ファイル レプリケーション サービス (FRS) によって発生するイベントの一覧について説明します。 これらのイベントは FRS ログに表示されます。
 
 この記事では、ファイル レプリケーション サービス (FRS) によって生成されるイベント ログ エントリについて説明します。
@@ -10661,8 +10491,6 @@ FRS がファイルを開けなかった場合、ファイルはプライマリ 
 ## Windows で以前にAF_INET6 ファミリが呼び出されたときに、GetAddrInfo が WSAHOST_NOT_FOUND (11001) エラーで失敗する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/getaddrinfo-fails-error-11001-call-af-inet6-family
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: AF_INET6 ファミリの別の呼び出しの後に GetAddrInfo が呼び出されたときにWSAHOST_NOT_FOUND エラーが発生する問題に対処します。
 
 この記事では、AF\_INET6 ファミリの別の呼び出しの後に `GetAddrInfo` が呼び出されたときにWSAHOST\_NOT\_FOUND エラーが発生する問題に対処します。
@@ -10715,8 +10543,6 @@ getaddrinfo("test", NULL, &hints, &res)
 ## SMB サーバーで CPU 使用率が高い問題 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/high-cpu-usage-issue-smb-server
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: SMB サーバーでの CPU 使用率の高い問題をトラブルシューティングする方法について説明します。
 
 この記事では、SMB サーバーでの CPU 使用率の高い問題をトラブルシューティングする方法について説明します。
@@ -10815,8 +10641,6 @@ Get-SmbShare | Select Name, FolderEnumerationMode
 ## Sysvol および DFS レプリカ セットのjournal_wrap エラーのトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/how-frs-uses-usn-change-journal-ntfs-file-system
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Sysvol および DFS レプリカ セットのjournal_wrap エラーをトラブルシューティングする方法について説明します。
 
 この記事では、Sysvol および DFS レプリカ セットのjournal\_wrap エラーをトラブルシューティングする方法について説明します。
@@ -10894,8 +10718,6 @@ Windows 2000 Service Pack 2 では、有効な設定の範囲は 8 MB から 128
 ## ネットマスクの順序付け機能とラウンド ロビン機能の説明 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/how-to-use-netmask-ordering-round-robin-feature
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2003 DNS のネットマスク順序付け機能とラウンド ロビン機能について説明します。 これらの機能を一緒に使用する方法について説明します。 これを行うと、ネットマスク順序付きサーバーから返される結果をランダム化できます。
 
 この記事では、ネットマスクの順序付け機能とラウンド ロビン機能と、これらの機能を一緒に使用する方法について説明します。
@@ -10952,8 +10774,6 @@ Windows Server 2003 の既定の設定はクラス C の基本近接性ですが
 ## 正しくない IP アドレスが返される - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/incorrect-ip-address-returned-ping-netbios
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: NetBIOS 名を使用してサーバーに ping を実行すると、正しくない IP アドレスが返される問題について説明します。
 
 この記事では、NetBIOS 名を使用してサーバーに ping を実行すると、正しくない IP アドレスが返される問題の解決策について説明します。
@@ -11030,8 +10850,6 @@ getaddrinfo 関数の詳細については、次の MSDN Web サイトを参照�
 ## Windows Server 2008 の TCP チムニー オフロード、受信側スケーリング、およびネットワーク ダイレクト メモリ アクセス機能に関する情報 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/information-about-tcp-chimney-offload-rss-netdma-feature
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2008 の TCP チムニー オフロード機能について説明します。 この機能を有効または無効にする方法について説明します。
 
 この記事では、Windows Server 2008 の TCP/IP プロトコルで使用できる TCP チムニー オフロード、Receive Side Scaling (RSS)、およびネットワーク ダイレクト メモリ アクセス (NetDMA) 機能について説明します。
@@ -11171,8 +10989,6 @@ NetDMA を有効または無効にするには、次の手順に従います。
 ## DHCP サーバーをインストールして構成する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/install-configure-dhcp-server-workgroup
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ワークグループに DHCP サーバーをインストールして構成する方法について説明します。
 
 この記事では、ワークグループに動的ホスト構成プロトコル (DHCP) サーバーをインストールして構成する方法について説明します。

@@ -9,8 +9,6 @@ Pages in this file: 51
 ## Microsoft Defender for Endpointによる改ざんの回復性 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-resiliency
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-08
 - Summary: Microsoft Defender for Endpointの改ざん耐性を強化し、集中管理、デバイス保護、ドライバー制御、検出機能を強化しましょう。
 
 タンパリングとは、攻撃者がMicrosoft Defender for Endpointを弱体化させようとする試みを指します。 攻撃者は、ランサムウェアの展開など、より大きな目的の一環として個々のデバイスのセキュリティ管理を標的にすることがあります。 タンパー耐性は、デバイスレベルの保護、集中管理、検知を組み合わせて、これらの変化を防ぎ、影響を軽減します。
@@ -115,8 +113,6 @@ ASR ルール [悪用された脆弱な署名済みドライバーをブロッ�
 ## Microsoft Defender XDR の技術パートナー - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/technological-partners
-- Service: defender-endpoint / reference
-- Article date: 2025-06-03
 - Summary: Microsoft Defender XDRの技術パートナーを表示して、プラットフォームの検出、調査、脅威インテリジェンス機能を強化します。
 
 注:
@@ -277,8 +273,6 @@ Microsoft Defenderでは、エンドポイント、脆弱性管理、電子メ�
 ## Microsoft Defender for Endpointでの脅威インテリジェンスの概念を理解する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/threat-indicator-concepts
-- Service: defender-endpoint / edr
-- Article date: 2024-09-21
 - Summary: organizationのカスタム脅威アラートを作成し、脅威インテリジェンスに関する概念をMicrosoft Defender for Endpoint
 
 注:
@@ -320,8 +314,6 @@ IOC は、アラート定義と多対一の関係を持ち、アラート定義�
 ## Microsoft Defender for Endpointを他の Microsoft ソリューションと統合する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/threat-protection-integration
-- Service: defender-endpoint / onboard
-- Article date: 2025-03-26
 - Summary: Microsoft Defender for Endpointが他の Microsoft ソリューション (Microsoft Defender for Identityや Microsoft Defender for Cloud など) と統合する方法について説明します。
 
 ### 他の Microsoft ソリューションとの統合
@@ -377,8 +369,6 @@ Microsoft Defender XDR、Microsoft Defender for Endpoint、およびさまざま
 ## レポートのMicrosoft Defender for Endpoint - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/threat-protection-reports
-- Service: defender-endpoint
-- Article date: 2025-02-04
 - Summary: Microsoft Defender for Endpointでは、デバイス、保護機能などのさまざまなレポートにアクセスできます。
 
 この記事では、Microsoft Defender for Endpoint ユーザーが使用できるレポートの概要について説明します。 データの収集、結果の要約、および該当する場合の推奨アクションの取得に使用できるさまざまなレポートに関する情報が提供されます。
@@ -485,8 +475,6 @@ Power BI を使用してカスタマイズされたレポートを作成する�
 ## タイム ゾーンの設定をMicrosoft Defender XDRする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/time-settings
-- Service: defender-endpoint / reference
-- Article date: 2025-11-30
 - Summary: ここに記載されている情報を使用して、Microsoft Defender XDRタイム ゾーンの設定を構成します。
 
 この記事では、タイム ゾーンの設定とオプションを構成する方法について説明します。
@@ -560,8 +548,6 @@ Microsoft Edge **では、コントロール** パネルの **[クロック]、[
 ## ASR ルールのトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-asr
-- Service: defender-endpoint / asr
-- Article date: 2026-07-17
 - Summary: Microsoft Defender ウイルス対策の攻撃面の縮小 (ASR) ルールにおける誤検知、偽陰性、その他の問題のトラブルシューティングを行います。 セルフサービス診断手順と、サポート ケースを開く前にデータを収集するためのガイダンスが含まれています。
 
 [攻撃面縮小 (ASR) ルールのデプロイ ガイド](https://learn.microsoft.com/ja-jp/defender-endpoint/attack-surface-reduction-rules-deployment)に注意深く従った後でも、Microsoft Defender ウイルス対策で ASR ルールに関する問題が発生する可能性があります。 例:
@@ -689,8 +675,6 @@ MDE クライアント アナライザーを使用して診断データを収集
 ## プロセス モニター Microsoft Defenderウイルス対策のパフォーマンスに関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-av-performance-issues-with-procmon
-- Service: defender-endpoint / ngp
-- Article date: 2025-03-20
 - Summary: プロセス モニター Microsoft Defenderウイルス対策のパフォーマンスに関する問題のトラブルシューティング
 
 ヒント
@@ -729,7 +713,7 @@ MDE クライアント アナライザーを使用して診断データを収集
 
     [Image: ProcessMonitor.zip ファイルから]
 3. フォルダー パスが`C:\temp`されるように、`C:\temp\ProcessMonitor`でファイルを解凍します。
-4. トラブルシューティング ** を ** 行っている Windows クライアントまたは Windows サーバーにProcmon.exeをコピーします。
+4. トラブルシューティング  **を**  行っている Windows クライアントまたは Windows サーバーにProcmon.exeをコピーします。
 
     ヒント
 
@@ -743,10 +727,10 @@ MDE クライアント アナライザーを使用して診断データを収集
             [Image: プロセス モニターライセンス契約を示すスクリーンショット。]
         2. ログ記録が自動的に開始されるので、[キャプチャ] ボタンを選択するか**、Ctrl + E キー**を押して**キャプチャ**を停止します。
 
-            [Image: ProcMon キャプチャを停止するボタンを示すスクリーンショット。].jpg)
+            [Image: ProcMon キャプチャを停止するボタンを示すスクリーンショット。]
         3. キャプチャが停止したことを確認するには、[ **キャプチャ** ] ボタンで一時停止アイコンを探し、[ **クリア** ] ボタンを選択するか **Ctrl + X キー**を押して、ログに記録されたエントリを削除します。
 
-            [Image: ProcMon キャプチャを開始するボタンを示すスクリーンショット。].jpg)
+            [Image: ProcMon キャプチャを開始するボタンを示すスクリーンショット。]
 
             [Image: ProcMon エントリをクリアするボタンを示すスクリーンショット。]
     - コマンド ラインを使用するには、管理者としてコマンド プロンプトを開きます。 次に、次のコマンドを実行します。
@@ -789,8 +773,6 @@ MDE クライアント アナライザーを使用して診断データを収集
 ## WPRUI Microsoft Defenderウイルス対策のパフォーマンスに関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-av-performance-issues-with-wprui
-- Service: defender-endpoint / ngp
-- Article date: 2025-01-08
 - Summary: WPRUI Microsoft Defenderウイルス対策のパフォーマンスに関する問題のトラブルシューティング
 
 ヒント
@@ -931,8 +913,6 @@ Windows パフォーマンス レコーダー (WPRUI) トレースをキャプ�
 ## macOS でのMicrosoft Defender for Endpointのクラウド接続に関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-cloud-connect-mdemac
-- Service: defender-endpoint / macos
-- Article date: 2025-03-26
 - Summary: この記事では、macOS でのMicrosoft Defender for Endpointのクラウド接続に関する問題のトラブルシューティング方法について説明します
 
 **プラットフォーム** macOS
@@ -1000,8 +980,6 @@ OK https://cdn.x.cp.wd.microsoft.com/ping
 ## ライブ応答を使用してMicrosoft Defender for Endpointでサポート ログを収集する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-collect-support-log
-- Service: defender-endpoint / edr
-- Article date: 2025-07-04
 - Summary: ライブ応答を使用してログを収集し、Microsoft Defender for Endpointの問題をトラブルシューティングする方法について説明します
 
 サポートに問い合わせるときに、Microsoft Defender for Endpoint Client Analyzer ツールの出力パッケージを提供するように求められる場合があります。
@@ -1144,8 +1122,6 @@ GetFile "<run-directory>/<diagnostic-archive>.zip"
 ## Microsoft Defender for Endpointでのデバイス検出と認証されたネットワーク スキャンのトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-device-discovery-network-scans
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-03
 - Summary: Microsoft Defender for Endpointでデバイス検出と認証済みネットワーク スキャンのトラブルシューティングを行う方法について説明します。
 
 [デバイス検出](https://learn.microsoft.com/ja-jp/defender-endpoint/device-discovery) を使用すると、管理されていないデバイスの可視性を向上させ、そのセキュリティ体制を評価し、適切なアクションを実行してセキュリティを保護できます。
@@ -1218,8 +1194,6 @@ FIPS 準拠のアルゴリズムは、米国連邦政府の部門と機関に関
 ## Exploit Protection の軽減策のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-exploit-protection-mitigations
-- Service: defender-endpoint / asr
-- Article date: 2025-03-26
 - Summary: すべての軽減策を削除し、代わりにベースライン構成ファイルをインポートするプロセスなど、Windows セキュリティで不要な軽減策に対処する方法について説明します。
 
 一連の Exploit Protection の軽減策 (構成と呼ばれます) を作成すると、構成のエクスポートとインポートのプロセスによって不要な軽減策がすべて削除されない場合があります。
@@ -1403,8 +1377,6 @@ Windows セキュリティで不要な軽減策を手動で削除することも
 ## Microsoft Defender for Endpoint のライブ応答に関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-live-response
-- Service: defender-endpoint / edr
-- Article date: 2025-03-26
 - Summary: Microsoft Defender for Endpointでライブ応答を使用するときに発生する可能性がある問題のトラブルシューティング。
 
 このページでは、ライブ応答の問題をトラブルシューティングするための詳細な手順について説明します。
@@ -1453,8 +1425,6 @@ WpnService サービスの動作と要件を完全に理解するには、次の
 ## Microsoft Defender for Endpoint サービスに関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-mdatp
-- Service: defender-endpoint / onboard
-- Article date: 2025-02-24
 - Summary: サービスにアクセスしようとしたときのサーバー エラーなどの既知の問題に対する解決策と回避策を見つけます。
 
 このセクションでは、Microsoft Defender for Endpoint サービスを使用するときに発生する可能性がある問題に対処します。
@@ -1516,8 +1486,6 @@ Microsoft Defender for Cloud を使用してサーバーを監視すると、Mic
 ## Microsoft Defenderウイルス対策スキャンの問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-mdav-scan-issues
-- Service: defender-endpoint / ngp
-- Article date: 2026-08-20
 - Summary: スキャンが完了しない、デバイスのパフォーマンスに影響するスキャンなど、ウイルス対策スキャンの問題のトラブルシューティングを行います。
 
 スキャンが完了していない、スキャンが原因でデバイスでパフォーマンスの問題が発生しているなど、Microsoft Defenderウイルス対策スキャンに関する問題が発生している場合は、スキャン プロセスのトラブルシューティングが必要になる場合があります。 この記事では、Microsoft Defenderウイルス対策スキャンに関する問題に対処するための情報を特定する方法について説明します。 スキャンの起動方法、スキャンに適用されるポリシー、スキャンが終了した理由、スキャンのパフォーマンスに影響を与える内容について説明します。
@@ -1731,8 +1699,6 @@ Get-WinEvent -LogName 'Microsoft-Windows-Windows Defender/Operational' | where i
 ## Microsoft Defender ウイルス対策イベントの ID とエラー コード - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-05-11
 - Summary: Microsoft Defenderウイルス対策イベント ID とエラーの原因と解決策を確認します。
 
 Microsoft Defenderウイルス対策で問題が発生した場合は、この記事の以下のセクションを検索して、一致する問題と潜在的な解決策を見つけることができます。
@@ -3164,8 +3130,6 @@ Microsoft Defenderウイルス対策で問題が発生した場合は、通常�
 ## Microsoft 以外のソリューションからの移行中Microsoft Defenderウイルス対策のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-microsoft-defender-antivirus-when-migrating
-- Service: defender-endpoint / ngp
-- Article date: 2025-03-26
 - Summary: Microsoft Defender ウイルス対策に移行するときの一般的なエラーのトラブルシューティング。
 
 **適用対象:**
@@ -3315,8 +3279,6 @@ Microsoft Defenderウイルス対策は、現在アクティブな他のウイ�
 ## ネットワーク保護に関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-np
-- Service: defender-endpoint / asr
-- Article date: 2026-07-02
 - Summary: Microsoft Defender for Endpoint のネットワーク保護で発生する誤検知、誤検出漏れ、ネットワーク パフォーマンスの問題をトラブルシューティングします。
 
 この記事では、次のような場合に [、ネットワーク保護](https://learn.microsoft.com/ja-jp/defender-endpoint/network-protection)のトラブルシューティング情報を提供します。
@@ -3434,8 +3396,6 @@ Set-MpPreference -ProxyPacUrl <Proxy PAC url>
 ## Microsoft Defender for Endpoint の問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-onboarding
-- Service: defender-endpoint / onboard
-- Article date: 2025-01-15
 - Summary: デバイスのオンボード中またはMicrosoft Defender for Endpoint サービスに発生する可能性がある問題のトラブルシューティングを行います。
 
 問題が発生した場合は、Microsoft Defender for Endpointオンボード プロセスのトラブルシューティングが必要になる場合があります。 この記事では、展開ツールの 1 つを使用してデプロイするときに発生する可能性があるオンボードの問題と、デバイスで発生する可能性がある一般的なエラーをトラブルシューティングする詳細な手順について説明します。
@@ -3839,8 +3799,6 @@ SENSE サービスを次のバージョン以上の Windows バージョンで�
 ## オンボーディングの問題とエラーメッセージを解決する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-onboarding-error-messages
-- Service: defender-endpoint / onboard
-- Article date: 2024-07-18
 - Summary: Microsoft Defender for Endpointのセットアップを完了しているときに、オンボードの問題とエラー メッセージのトラブルシューティングを行います。
 
 このページでは、Microsoft Defender for Endpoint サービスの設定時に発生する可能性がある問題のトラブルシューティングの詳細な手順について説明します。
@@ -3911,8 +3869,6 @@ Web ブラウザーで、 `security.windows.com` とその下にあるすべて�
 ## パフォーマンスに関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-performance-issues
-- Service: defender-endpoint / ngp
-- Article date: 2025-10-20
 - Summary: Microsoft Defender for Endpointのリアルタイム保護サービスに関連する CPU 使用率の高いトラブルシューティング。
 
 お使いのシステムで、Microsoft Defender ウイルス対策 (マルウェア対策サービス実行可能ファイル、MsMpEng.exe、Microsoft Defenderウイルス対策) に関連する CPU 使用率またはパフォーマンスの問題が高い場合。
@@ -3974,8 +3930,6 @@ proa\ctive の手順が完了したら、何がトリガーされ、CPU 使用�
 ## ライブ応答を使用してリモート MDE クライアント アナライザー トレースを実行する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-remotely-with-client-analyzer
-- Service: defender-endpoint / edr
-- Article date: 2026-01-13
 - Summary: ライブ応答を介して Windows デバイス上MDEクライアント アナライザー トレースを開始および停止するための詳細なガイドライン。
 
 [ライブ応答をサポートする Windows デバイス](https://learn.microsoft.com/ja-jp/defender-endpoint/live-response#supported-operating-systems)では、デバイスにサインインせずにリモート トレース収集を開始および停止できます。 この機能は、次のシナリオで使用できます。
@@ -4164,8 +4118,6 @@ getfile "C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Do
 ## Microsoft Defender for Endpoint のセキュリティ管理に関連するオンボーディングの問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-security-config-mgt
-- Service: defender-endpoint / onboard
-- Article date: 2024-06-12
 - Summary: Microsoft Defender for Endpointの Security Management を使用したデバイスのオンボード中に発生する可能性がある問題のトラブルシューティングを行います。
 
 Microsoft Defender for Endpointのセキュリティ管理は、Microsoft Intuneによって管理されていないデバイスがセキュリティ構成を受け取る機能です。
@@ -4226,8 +4178,6 @@ Microsoft Entra IDまたはIntune管理センターでオンボードされた�
 ## Microsoft Defender Antivirus のセキュリティ インテリジェンスが更新されない問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-security-intelligence-not-updated
-- Service: defender-endpoint / ngp
-- Article date: 2025-01-10
 - Summary: ウイルス対策セキュリティ インテリジェンスが更新されないMicrosoft Defenderトラブルシューティングする方法について説明します。
 
 ### 症状
@@ -4293,8 +4243,6 @@ Microsoft Entra IDまたはIntune管理センターでオンボードされた�
 ## Microsoft Defender ウイルス対策サービスの起動に関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-service-startup-problems
-- Service: defender-endpoint / ngp
-- Article date: 2026-01-08
 - Summary: Microsoft Defender Antivirus サービスの起動の問題をトラブルシューティングする方法について説明します。
 
 次のスクリーンショットでは、 **ウイルス & 脅威保護** に赤い十字が表示 **され、脅威サービスが停止したことが示されています。今すぐ再起動します**。
@@ -4431,8 +4379,6 @@ Microsoft Defenderウイルス対策リアルタイム保護スキャンで、�
 ## Microsoft Defenderウイルス対策設定のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-settings
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-17
 - Summary: Microsoft Defenderウイルス対策の設定のソースを確認します。
 
 Microsoft Defenderウイルス対策は、製品を管理するためのさまざまな方法を提供します。これにより、中小企業やエンタープライズ組織は、既に持っている管理ツールを使用して柔軟性を提供します。
@@ -4523,8 +4469,6 @@ Microsoft Defenderウイルス対策設定がポリシー、MDM、またはロ�
 ## Microsoft Defender for Endpointでの SIEM ツール統合に関する問題のトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-siem
-- Service: defender-endpoint / onboard
-- Article date: 2025-02-24
 - Summary: Microsoft Defender for Endpointで SIEM ツールを使用するときに発生する可能性がある問題のトラブルシューティングを行います。
 
 注:
@@ -4575,8 +4519,6 @@ SIEM コネクタ アプリケーションを有効にしようとしたとき�
 ## Microsoft Defender for Endpointでトラブルシューティングモードを有効にして活用してください - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshooting-mode-enable
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-04
 - Summary: Microsoft Defender for Endpointでトラブルシューティングモードを有効にする方法や、WindowsデバイスでMicrosoft Defenderのウイルス対策設定を一時的に変更する方法を学びましょう。
 
 Windowsデバイスでは、Microsoft Defender for Endpointのトラブルシューティングモードで、ポリシー管理のMicrosoft Defenderアンチウイルス設定を一時的に変更できます。 トラブルシューティング モードを使用して、パフォーマンス、アプリケーションの互換性、誤検知、その他のウイルス対策に関する問題（[改ざん防止](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-overview)によって[保護された設定](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-overview#what-happens-when-tamper-protection-is-turned-on)を変更できない場合を含む）を診断してください。
@@ -4746,8 +4688,6 @@ DeviceEvents
 ## Microsoft Defender for Endpointでのモードシナリオのトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshooting-mode-scenarios
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-03
 - Summary: Microsoft Defender for Endpointのトラブルシューティングモードを使って、アプリケーション、パフォーマンス、攻撃面の削減、ネットワーク保護の問題を診断してください。
 
 Microsoft Defender for Endpointのトラブルシューティングモードでは、ローカル管理者が個別のWindowsデバイス上で特定のポリシー管理型Microsoft Defenderアンチウイルス設定を一時的にテストできます。 この記事のシナリオを使って、アンチウイルススキャン、除外、攻撃面削減(ASR)ルール、ネットワーク保護が問題の原因に寄与しているかどうかを判断してください。
@@ -4833,8 +4773,6 @@ Microsoft Defender Antivirusのパフォーマンス調査では、まず[Micros
 ## Microsoft Defender ウイルス対策のパフォーマンス アナライザー - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/tune-performance-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-02
 - Summary: Microsoft Defender ウイルス対策のパフォーマンスを調整する手順について説明します。
 
 ### Microsoft Defenderウイルス対策パフォーマンス アナライザーとは
@@ -4965,8 +4903,6 @@ Defender バージョンの `4.18.2206.X`以降、ユーザーは[ `SkipReason` 
 ## Defender for Endpoint でのファームウェア (UEFI) スキャン - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/uefi-scanning-in-defender-for-endpoint
-- Service: defender-endpoint / ngp
-- Article date: 2025-05-01
 - Summary: 新しい Unified Extensible Firmware Interface (UEFI) スキャナーを使用して、Microsoft Defender for Endpointの保護機能をファームウェア レベルに拡張する方法について説明します。
 
 最近では、Microsoft Defender for Endpoint新しい [Unified Extensible Firmware Interface (UEFI)](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/bringup/unified-extensible-firmware-interface) スキャナーを使用して、保護機能をファームウェア レベルに拡張しました。
@@ -5068,8 +5004,6 @@ UEFI スキャナーを使用すると、 [Defender for Endpoint](https://www.mi
 ## Microsoft Defender for Endpointのデバイスでエージェントを更新する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/update-agent-mma-windows
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-02
 - Summary: Defender for Endpoint 用の Windows デバイスで MMA エージェントを更新または置き換えるオプションについて説明します。
 
 重要
@@ -5124,8 +5058,6 @@ Windows 8.1を実行している Defender for Endpoint デバイスは引き続�
 ## クライアント アナライザーで Defender for Endpoint の問題を診断する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/use-client-analyzer
-- Service: defender-endpoint / ngp
-- Article date: 2025-10-28
 - Summary: トラブルシューティングのために適切なデータを Microsoft サポートに送信できるように、Client Analyzer で Defender for Endpoint の問題を診断する方法について説明します。
 
 Microsoft Defender for Endpointのトラブルシューティングを行う場合、問題の解決には診断データの収集が重要です。 パフォーマンス、接続、検出に関連する問題など、さまざまな問題にはさまざまなテレメトリが必要です。 これらの問題を調査しているセキュリティエキスパートとして、[Client Analyzer](https://learn.microsoft.com/ja-jp/defender-endpoint/overview-client-analyzer) ツールを使用して、organizationの Defender for Endpoint の問題に関するデータを収集できます。 このデータを使用すると、organizationの Defender for Endpoint の問題のトラブルシューティングを行うことができます。必要に応じて [Microsoft サポートと連携](https://learn.microsoft.com/ja-jp/defender-endpoint/contact-support)して問題を解決できます
@@ -5172,8 +5104,6 @@ Microsoft Defender for Endpointのトラブルシューティングを行う場�
 ## グループ ポリシー Microsoft Defenderウイルス対策を構成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/use-group-policy-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-08-12
 - Summary: グループ ポリシーを使用して、Microsoft Defender for EndpointのエンドポイントでMicrosoft Defenderウイルス対策を構成および管理する方法について説明します。
 
 ### Overview
@@ -5367,8 +5297,6 @@ Microsoft Defender for Endpointのトラブルシューティングを行う場�
 ## Microsoft Intuneを使用してMicrosoft Defenderウイルス対策を構成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/use-intune-config-manager-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-10
 - Summary: マネージドWindowsデバイス上でMicrosoft Defenderアンチウイルスポリシーの設定方法を学び、キャッチアップスキャンの動作も含めてMicrosoft Intuneを活用する方法を学びましょう。
 
 管理されたWindowsデバイスでMicrosoft Defender Antivirusを設定するには、Microsoft Intuneを使用してください。 利用可能なポリシー設定、値、デフォルト、推奨設定を確認してください。
@@ -6010,8 +5938,6 @@ CSP: [DisableCoreServiceTelemetry](https://learn.microsoft.com/ja-jp/windows/cli
 ## PowerShell コマンドレットを使用して Microsoft Defender ウイルス対策を構成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/use-powershell-cmdlets-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-02
 - Summary: Windows 10とWindows 11では、PowerShell コマンドレットを使用して、スキャンの実行、セキュリティ インテリジェンスの更新、Microsoft Defenderウイルス対策の設定の変更を行うことができます。
 
 PowerShell を使用して、Microsoft Defender ウイルス対策のさまざまな機能を実行できます。 コマンド プロンプトやコマンド ラインと同様に、PowerShell はタスク ベースのコマンド ライン シェルであり、特にシステム管理用に設計されたスクリプト言語です。 詳細については、 [PowerShell のドキュメントを参照してください](https://learn.microsoft.com/ja-jp/powershell/scripting/overview)。
@@ -6103,8 +6029,6 @@ Microsoft Defenderウイルス対策は、PowerShell コマンドレットを使
 ## WMI を使用してMicrosoft Defenderウイルス対策を構成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/use-wmi-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-02
 - Summary: WMI クラスとスクリプトを使用して、ローカルの Microsoft Defender ウイルス対策設定を取得、変更、更新します。 WMI がグループ ポリシー、Configuration Manager、Intune と共に適合する場所について説明します。
 
 この記事では、Windows Management Instrumentation (WMI) のクラスとスクリプトを使用して、ローカル Windows エンドポイントMicrosoft Defenderウイルス対策設定を構成および管理する方法について説明します。
@@ -6165,8 +6089,6 @@ WMI で行われた変更は、変更が展開または行われるエンドポ�
 ## ロールベースのアクセス制御のロールを作成および管理する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/user-roles
-- Service: defender-endpoint / onboard
-- Article date: 2026-06-17
 - Summary: ロールを作成し、ロールベースのアクセス制御実装の一部としてロールに割り当てられたアクセス許可を定義Microsoft Defender XDR
 
 この記事では、Microsoft Defender for Endpointでロールベースのアクセス制御 (RBAC) のカスタム ロールを作成、編集、削除する方法について説明します。 各ロールのアクセス許可を定義し、そのロールをMicrosoft Entraセキュリティ グループに割り当てて、ポータル機能へのユーザー アクセスを制御できます。
@@ -6269,8 +6191,6 @@ Microsoft では、アクセス許可が可能な限りで少ないロールを�
 ## デバイスのオンボードおよびレポート サービスを検証するためのウイルス対策検出テスト - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/validate-antimalware
-- Service: defender-endpoint / reference
-- Article date: 2025-10-20
 - Summary: ウイルス対策検出テストを実行して、デバイスの適切なオンボードとサービスへのレポートを確認します。
 
 ### 前提条件
@@ -6334,8 +6254,6 @@ Defender for Endpoint、Microsoft Defender for Business、または Microsoft De
 ## Microsoft Defender for Endpoint サービス URL へのクライアント接続を確認する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/verify-connectivity
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-02
 - Summary: Defender for Endpoint サービス URL へのクライアント接続を確認する方法について説明します
 
 クライアントが Defender for Endpoint クライアント アナライザーを使用して Defender for Endpoint サービス URL に接続できることを確認して、エンドポイントがサービスにテレメトリを通信できることを確認します。
@@ -6371,7 +6289,7 @@ Defender for Endpoint Client Analyzer の詳細については、「Microsoft De
 5. このツールは、*HardDrivePath* で指定されたフォルダーに *MDEClientAnalyzerResult.zip* ファイルを作成して抽出します。
 6. *MDATPClientAnalyzerResult.txt* を開き、プロキシ構成の手順を実行して、サーバーの検出とサービス URL へのアクセスを有効にしたことを確認します。
 
-    このツールは、Defender for Endpoint サービス URL の接続を確認します。 Defender for Endpoint クライアントが対話するように構成されていることを確認します。 このツールは、Defender for Endpoint サービスとの通信に使用できる可能性がある各 URL の *MDEClientAnalyzerResult.txtファイルに * 結果を出力します。 例:
+    このツールは、Defender for Endpoint サービス URL の接続を確認します。 Defender for Endpoint クライアントが対話するように構成されていることを確認します。 このツールは、Defender for Endpoint サービスとの通信に使用できる可能性がある各 URL の *MDEClientAnalyzerResult.txtファイルに*  結果を出力します。 例:
 
     ```text
     Testing URL : https://xxx.microsoft.com/xxx
@@ -6432,8 +6350,6 @@ Microsoft Defender for Cloud 経由でオンボードする場合は、複数の
 ## インシデント キューを表示および整理する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/view-incidents-queue
-- Service: defender-endpoint / edr
-- Article date: 2025-01-06
 - Summary: インシデントの一覧を参照し、フィルターを適用してリストを制限し、より焦点を絞ったビューを取得する方法について説明します。
 
 **[インシデント] キュー**には、ネットワーク内のデバイスからフラグが設定されたインシデントのコレクションが表示されます。 これにより、インシデントを分類して優先順位を付け、情報に基づいたサイバーセキュリティ対応の決定を作成できます。
@@ -6504,8 +6420,6 @@ Microsoft Defender for Cloud 経由でオンボードする場合は、複数の
 ## Microsoft Defender for Endpointでの Web コンテンツのフィルター処理 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/web-content-filtering
-- Service: defender-endpoint / asr
-- Article date: 2026-09-21
 - Summary: Microsoft Defender for Endpointの Web コンテンツ フィルタリングを使用して、コンテンツ カテゴリに基づいて Web サイトへのアクセスを追跡および規制します。
 
 ウェブコンテンツフィルタリングは、Microsoft Defender for EndpointおよびMicrosoft Defender for Businessにおける[ウェブ保護](https://learn.microsoft.com/ja-jp/defender-endpoint/web-protection-overview)の一部です。 ウェブコンテンツフィルタリングを使って、コンテンツカテゴリに基づいてウェブサイトへのアクセスを追跡・規制しましょう。 悪意のないウェブサイトでも、コンプライアンス要件や帯域幅使用、その他の懸念により不適切な場合があります。
@@ -6724,8 +6638,6 @@ Web コンテンツ のフィルター処理を使用した最初の 30 日間�
 ## Microsoft Defender for Endpointでの Web 閲覧のセキュリティの監視 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/web-protection-monitoring
-- Service: defender-endpoint / asr
-- Article date: 2026-07-03
 - Summary: Microsoft Defender ポータルで Web 保護レポートを使用して、Microsoft Defender for Endpointで Web 閲覧のセキュリティを監視します。 使用可能な脅威検出メトリックと概要ビューについて説明します。
 
 Web 保護を使用すると、Microsoft Defender ポータルの [**レポート] &gt; Web 保護**の下にあるレポートを使用して、organizationの Web 閲覧のセキュリティを監視できます。 レポートには、Web 脅威検出の統計情報を提供するカードが含まれています。
@@ -6768,8 +6680,6 @@ Web 保護は、悪意のある Web サイトと不要な Web サイトを次の
 ## Microsoft Defender for Endpointでの Web 保護 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/web-protection-overview
-- Service: defender-endpoint / asr
-- Article date: 2026-07-03
 - Summary: ブラウザーのサポート、優先順位ルール、高度なハンティング クエリなど、Microsoft Defender for Endpointでの Web 脅威保護、Web コンテンツ のフィルター処理、カスタム インジケーターの概要。
 
 この記事では、Microsoft Defender for Endpointの Web 保護が、Web の脅威からデバイスをセキュリティで保護し、不要なコンテンツを規制する方法について説明します。 Web 脅威の防止、Web コンテンツのフィルター処理、カスタム インジケーターなどの主要な機能と、ブラウザーのサポート、ポリシーの優先順位ルール、トラブルシューティング、高度なハンティング クエリについて説明します。 この情報は、エンドポイントのDefenderを管理するセキュリティ管理者と IT プロフェッショナルを対象としています。
@@ -6939,8 +6849,6 @@ Web コンテンツ フィルタリング (WCF) では、許可インジケー�
 ## Microsoft Defender for Endpointでの Web 脅威への対応 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/web-protection-response
-- Service: defender-endpoint / asr
-- Article date: 2024-09-21
 - Summary: 悪意のある Web サイトや不要な Web サイトに関連するアラートに対応します。 Web 脅威保護がエンド ユーザーに Web ブラウザーと Windows 通知を通じて通知する方法を理解する
 
 Microsoft Defender for Endpointの Web 保護を使用すると、カスタム インジケーター リスト内の悪意のある Web サイトや Web サイトに関連するアラートを効率的に調査して対応できます。
@@ -7000,8 +6908,6 @@ Defender for Endpoint の Web 保護により、エンド ユーザーは Micros
 ## Web 脅威から組織を保護する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/web-threat-protection
-- Service: defender-endpoint / asr
-- Article date: 2026-07-03
 - Summary: Microsoft Defender for Endpoint の Web 保護と、組織を保護する方法について説明します。
 
 Web の脅威に対する保護は、Defender for Endpoint の [Web 保護](https://learn.microsoft.com/ja-jp/defender-endpoint/web-protection-overview)の一部です。 [ネットワーク保護](https://learn.microsoft.com/ja-jp/defender-endpoint/network-protection)を使用して、Web の脅威からデバイスを保護します。 Microsoft Edge や Chrome、Firefox などの一般的なサード パーティのブラウザーと統合することで、Web の脅威に対する保護は Web プロキシなしで Web の脅威を防止し、外出先や施設内のデバイスを保護できます。 Web 脅威保護は、フィッシング サイト、マルウェア ベクトル、悪用サイト、信頼されていないサイトまたは低評価サイト、および [カスタム インジケーター リスト](https://learn.microsoft.com/ja-jp/defender-endpoint/indicators-overview)に含まれているためにブロックしたサイトへのアクセスを停止します。
@@ -7038,8 +6944,6 @@ Intune の従来の **Web 保護**ポリシーは非推奨となり、デバイ�
 ## Microsoft Defender for Endpointの新機能 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/whats-new-in-microsoft-defender-endpoint
-- Service: defender-endpoint
-- Article date: 2026-11-16
 - Summary: この記事では、Windows とクロスプラットフォームの両方の更新プログラムなど、Microsoft Defender for Endpointで使用できる新機能について説明します。
 
 この記事では、過去 6 か月間にリリースされたプレビューまたは一般公開 (GA) のMicrosoft Defender for Endpoint機能について説明します。
@@ -7047,6 +6951,18 @@ Intune の従来の **Web 保護**ポリシーは非推奨となり、デバイ�
 ビルド番号、機能強化、修正プログラムなど、Microsoft Defender for Endpointの最近のリリースについては、[リリース ノートMicrosoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-releases)参照してください。
 
 [プレビュー機能](https://learn.microsoft.com/ja-jp/defender-xdr/preview)の詳細については、こちらをご覧ください。
+
+### 2026 年 12 月
+
+| タイプ | 機能 | プレビュー/GA | 説明 |
+| --- | --- | --- | --- |
+| 機能 | [リモートレジストリのハードニング](https://learn.microsoft.com/ja-jp/defender-endpoint/respond-machine-alerts#remote-registry-hardening) | プレビュー | 予測シールドは、認証情報盗難のリスクがあるWindowsデバイスでのリモートレジストリ保存操作をブロックできるようになりました。 ローカル レジストリ操作には影響がありません。 |
+| 機能 | [Linux 上の Microsoft Defender for Endpoint の新しいネットワーク保護機能](https://learn.microsoft.com/ja-jp/defender-endpoint/network-protection-linux) | プレビュー | Linuxの新しいネットワーク保護機能は、送信ネットワーク接続やDNSの活動、それぞれの背後にあるプロセスを含め、最小限のリソース負荷ですぐに使える可視性を提供します。 コマンド&コントロール(C2)通信やデータ流出などの不審な活動が、アラートやインシデントとして表れ、セキュリティチームは攻撃に迅速に対応できるようになっています。 高度なハンティングを使えば、悪意のあるIPやドメインへの過去の接続を追跡し、攻撃の全範囲を理解することもできます。**Defender for Endpoint on Linux バージョン 101.26072.0004 以上で、Insiders-Slow チャンネルで利用可能です。 新しいネットワーク保護機能の導入により、Linux(プレビュー)用のレガシーネットワーク保護機能はバージョン101.27012\*からサポートされなくなります。** 詳細については、「[レガシー ネットワーク保護機能の非推奨](https://learn.microsoft.com/ja-jp/defender-endpoint/network-protection-linux#deprecation-of-the-legacy-network-protection-feature)」を参照してください。 |
+| 機能 | [LinuxおよびWSLでのローカルAIエージェント検出](https://learn.microsoft.com/ja-jp/defender-endpoint/local-agent-discovery-overview) | プレビュー | オンボーディングされたLinux上でサポートされているローカルAIエージェントとその構成済みMCPサーバーを発見し、AIエージェントのインベントリや高度なハンティングでそれらを調査します。 LinuxにはMicrosoft Defenderバージョン101.26102.0001以降が必要です。 LinuxでのMCPサーバー構成検出には、デバイスが Insiders-Slow 更新チャネル内にいる必要があります。 MCPサーバー構成検出は現在WSLではサポートされていません。 [ディスカバリーの前提条件](https://learn.microsoft.com/ja-jp/defender-endpoint/discover-local-ai-agents#prerequisites)と[サポートマトリックス](https://learn.microsoft.com/ja-jp/defender-endpoint/ai-agent-support-matrix)をご覧ください。 |
+| リリース - macOS | ビルド 101.26102.0009 | GA | リリース バージョン 20.126102.9.0 リリース: [このリリースの機能強化と機能](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-releases#macos--december-2026--101261020009)を参照してください。 |
+| 機能 | Linuxデスクトップ向けのMicrosoft Defenderサポート | GA | **Microsoft Defender for Endpoint は現在、Linux デスクトップにもサポートを拡大しています。** 現在サーバーでサポートされているすべてのLinuxディストリビューションは、Linuxデスクトップでもサポートされています。 展開方法やセキュリティ機能は、Linuxサーバーとデスクトップの両方で一貫しています。 ライセンスおよびサポートされているディストリビューションの詳細については、「[Microsoft Defender on Linux の前提条件](https://learn.microsoft.com/ja-jp/defender-endpoint/mde-linux-prerequisites#license-requirements)」を参照してください**Linux 上の Microsoft Defender for Endpoint バージョン 101.26102.0001 以降で利用可能** |
+| 機能 | [Linuxの監査モードでの改ざん保護](https://learn.microsoft.com/ja-jp/defender-endpoint/tamper-protection-linux-audit-mode) | GA | Defenderの設定、ファイル、ディレクトリ、プロセス、サービスへの不正な変更、rootユーザーによる試みを検出し警告します。 改ざん活動は、アラート、デバイスタイムライン、アドバンスドハンティングを通じて検出されますが、その活動はブロックされません**Linuxバージョン101.26102.0001以降でMicrosoft Defender for Endpoint利用可能です。監査モードでの改ざん保護はデフォルトで有効化され、2026年12月初旬から段階的に展開されます。** |
+| 機能 | [Linux用メモリスキャン](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-preferences#advanced-scan-options) | GA | メモリスキャンは、既知の悪意ある行動やメモリ常駐する脅威の検査を可能にし、Linux上のMicrosoft Defender for Endpointの保護機能を拡張し、高度な攻撃に対する追加の保護層を提供します。 メモリ常駐の脅威は、ディスク上でほとんどフットプリントを使わず直接メモリ上で実行できるため、従来のファイルベースのスキャン技術では検出が困難になるため、セキュリティチームにとってますます困難になっています。 メモリスキャンはこれらの脅威の可視化を高め、インメモリマルウェアや悪意のあるコード注入などの高度な攻撃手法に対する防御を強化します。**Defender バージョン 101.26071.0005 以降で利用可能。** |
 
 ### 2026 年 11 月
 
@@ -7062,6 +6978,7 @@ Intune の従来の **Web 保護**ポリシーは非推奨となり、デバイ�
 
 | タイプ | 機能 | プレビュー/GA | 説明 |
 | --- | --- | --- | --- |
+| 機能 | [未発見のデバイスのIPアドレスを含みます](https://learn.microsoft.com/ja-jp/defender-endpoint/respond-machine-alerts#contain-ip-addresses-of-undiscovered-devices) | GA | IP containment（Contain IP）は一般提供になりました。 自動攻撃中断の一環として、Defender for Endpoint は未検出またはオンボードされていないデバイスに関連付けられた IP アドレスを封じ込めます。 オンボード済みデバイスは、封じ込め対象の IP アドレスとの受信および送信トラフィックをブロックし、攻撃者が他のデバイスに攻撃を拡散するのを防ぐのに役立ちます。 |
 | 機能 | [WindowsおよびmacOSでのローカルAIエージェント検出](https://learn.microsoft.com/ja-jp/defender-endpoint/local-agent-discovery-overview) | GA | オンボーディングされたWindowsおよびmacOSデバイス上でサポートされているローカルAIエージェントとそれらに構成されたMCPサーバーを検出し、AIエージェントのインベントリや高度なハンティングで調査します。 WindowsはMicrosoft Defender Antivirusプラットフォームのバージョン4.18.26090.9(2609)以降が必要です。 macOSはMicrosoft Defender for Endpointバージョン101.26072.0017以降が必要です。 WSLでのディスカバリーはまだプレビュー段階です。 [ディスカバリーの前提条件](https://learn.microsoft.com/ja-jp/defender-endpoint/discover-local-ai-agents#prerequisites)と[サポートマトリックス](https://learn.microsoft.com/ja-jp/defender-endpoint/ai-agent-support-matrix)をご覧ください。 |
 | 機能 | [Linux向けアンチウイルス監査モード](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-preferences#antivirus-antimalware-and-edr-settings-in-defender-for-endpoint-on-linux) | GA | ファイルの自動隔離やプロセスを終了することなく、リアルタイムのマルウェア検出と警告を提供します。 これにより、組織はDefenderの検出効果と性能を、機密ワークロードに対して評価してから強制を開始できます。**Linux 版 Microsoft Defender for Endpoint バージョン 101.26062.0007 以降で利用可能です。** |
 | リリース - macOS | ビルド 101.26092.0009 | GA | リリース バージョン 20.126092.9.0 がリリースされました: [このリリースの拡張および機能](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-releases#macos--october-2026--101260920009)をご覧ください。 |
@@ -7163,7 +7080,7 @@ Intune の従来の **Web 保護**ポリシーは非推奨となり、デバイ�
 | 機能 | 新機能とリリース ノートドキュメントの更新 | GA | 新機能と OS 固有のリリース ノート ページが更新され、新機能、機能強化、修正プログラムへの可視性とアクセスが向上します。- 新しいページ (このページ) は、**Microsoft Defender for Endpointの新機能**という名前になり、最新のリリース ノートへの機能とリンクの両方が含まれています。- [\[リリース ノート\] ページ](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-releases) で、Windows ウイルス対策など、サポートされているすべてのオペレーティング システムのリリースの詳細が統合されるようになりました。 新しいページでは、プラットフォームと日付によって更新プログラムがグループ化されるため、特定の情報を簡単に見つけることができます。- 以前のすべてのリリース ノート ページは、統合リリース ノート ページにリダイレクトされます。 |
 | 機能 | Windows 7 でのソフトウェア製品の脆弱性データのサポート | GA | サポートされているすべての Windows バージョンで包括的な脆弱性管理機能を提供するために、Microsoft Defender 脆弱性の管理は Windows 7 デバイス上のソフトウェア製品の脆弱性データを収集するようになりました。 |
 | 機能 | [ライブレスポンスのためのライブラリ管理](https://learn.microsoft.com/ja-jp/defender-endpoint/configure-libraries-live-response) | プレビュー | Microsoft Defender ポータルで、ライブ応答セッション中に使用されるファイルとスクリプトを表示および管理できるようになりました。 この機能強化により、アップロードされたすべてのファイルとそのプロパティを一元的に表示でき、ライブ応答セッションの外部でファイルをアップロード、表示、削除できます。 |
-| 機能 | [有効な設定タブ](https://learn.microsoft.com/ja-jp/defender-endpoint/investigate-machines#configuration-management---effective-settings) | GA | デバイス インベントリの [**構成管理**] タブの [**有効な設定**] タブが一般公開されました。 このタブでは、デバイス上の各セキュリティ設定の実際の値と構成ソースを表示できます。 これにより、有効にならない構成の試行を特定し、意図した保護が適用されないギャップを排除できます。 |
+| 機能 | [\[有効な設定\] タブ](https://learn.microsoft.com/ja-jp/defender-endpoint/investigate-machines#configuration-management---effective-settings) | GA | デバイス インベントリの [**構成管理**] タブの [**有効な設定**] タブが一般公開されました。 このタブでは、デバイス上の各セキュリティ設定の実際の値と構成ソースを表示できます。 これにより、有効にならない構成の試行を特定し、意図した保護が適用されないギャップを排除できます。 |
 | 機能 | ソフトウェア コンポーネントに名前が変更された脆弱な[コンポーネント](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-vulnerable-components) ページ | GA | organizationで識別されたすべてのソフトウェア コンポーネントに対するDefender 脆弱性の管理の可視性を反映するために、[**脆弱なコンポーネント]** ページにソフトウェア **コンポーネント**という名前が付けられます。 |
 | 機能 | デバイスの脆弱性レポートエクスペリエンスの向上 | GA | [デバイス脆弱性レポート](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-vulnerable-devices-report)のエクスペリエンスを簡素化および合理化するために、脆弱なデバイス レポートには次の変更と機能強化が含まれるようになりました。- **Windows 10/11 バージョン別の脆弱なデバイスに関する**セクションが削除されました。- レポートのフィルターには **、デバイス グループ** フィルターのみが含まれます。- レポートの履歴が過去 30 日間に制限されるようになりました。- レポートの履歴が過去 30 日間に制限されるようになりました。**注:**これらの変更は現在、政府クラウドのお客様には表示されますが、エアギャップ環境ではまだ表示されません。 この可視性は、今後数か月以内に追加されます。 |
 | 機能 | Windows 用 Defender 展開ツールの強化版 | プレビュー | このツールの新しいバージョンでは、オンボードが効率化され、次の方法でセキュリティが強化されます。- オンボード パッケージをツールの実行可能ファイルに直接バンドルします。- ツールの実行に必要なデプロイ パッケージの作成時にキーを生成する。- 承認されていない使用のリスクを軽減するために、ユーザーがパッケージの有効期限を構成できるようにします。さらに、Defender ポータルの新しい [展開パッケージ] ページでは、ダウンロードしたパッケージの管理が容易になり、すべてのパッケージとその現在の状態が一元的に可視化されます。 |
@@ -7180,7 +7097,7 @@ Intune の従来の **Web 保護**ポリシーは非推奨となり、デバイ�
 | リリース - Linux | ビルド 101.25102.0005 | GA | リリース バージョン 30.125102.0005.0 リリース: [このリリースの拡張機能と機能を](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-releases#linux--january-2026--platform-101251020005)参照してください。 |
 | リリース - macOS | ビルド 101.25122.0007 | GA | リリース バージョン 20.125122.7.0 リリース: [このリリースの拡張機能と機能を](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-releases#macos--january-2026--platform-101251220007)参照してください。 |
 | リリース - macOS | ビルド 101.25122.0006 | GA | リリース バージョン 20.125122.6.0 リリース: [このリリースの拡張機能と機能を](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-releases#macos--january-2026--platform-101251220006)参照してください。 |
-| 機能 | [デバイス脆弱性レポート](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-vulnerable-devices-report) の強化 | プレビュー | デバイス脆弱性レポートのエクスペリエンスを簡素化および合理化するために、脆弱なデバイス レポートにいくつかの変更と機能強化が含まれるようになりました (詳細については、こちらをご覧ください)。**注記**: これらの変更は、政府機関向けクラウドのお客様にはまだ表示されません。 |
+| 機能 | [デバイス脆弱性レポート](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-vulnerable-devices-report) の強化 | プレビュー | デバイス脆弱性レポートのエクスペリエンスを簡素化および合理化するために、脆弱なデバイス レポートにいくつかの変更と機能強化が含まれるようになりました (詳細については、こちらをご覧ください)。**注意**: ここでの変更は、政府機関向けクラウドの顧客からはまだ見えません。 |
 
 ### 2025 年 12 月
 
@@ -7243,8 +7160,6 @@ Intune の従来の **Web 保護**ポリシーは非推奨となり、デバイ�
 ## Microsoft Defender for Endpoint の新機能アーカイブ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/whats-new-mde-archive
-- Service: defender-endpoint / reference
-- Article date: 2026-02-18
 - Summary: 過去のリリースでMicrosoft Defender for Endpointで利用できた機能を確認してください。
 
 次の機能は、過去のリリースのMicrosoft Defender for Endpointでプレビューまたは一般公開 (GA) でした。
@@ -7570,8 +7485,6 @@ Windows でのMicrosoft Defender for Endpointの新機能の詳細について�
 ## Microsoft Defender ウイルス対策をMicrosoft Defender for Endpointと共に使用する必要がある理由 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/why-use-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2025-10-20
 - Summary: 最適な結果を得るには、Microsoft Defenderウイルス対策を他の Microsoft オファリングと共に使用します。
 
 Microsoft Defenderウイルス対策は、[Microsoft Defender for Endpoint (Microsoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint)) の次世代の保護コンポーネントです。
@@ -7627,8 +7540,6 @@ Microsoft Defender for Endpointでは Microsoft 以外のウイルス対策ソ�
 ## Microsoft Defender for Endpointを使用したゼロ トラスト - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/zero-trust-with-microsoft-defender-endpoint
-- Service: microsoft-365-zero-trust
-- Article date: 2024-05-10
 - Summary: Microsoft Defender for Endpointは、強力なゼロ トラスト戦略とアーキテクチャに貢献します。
 
 **適用対象:**

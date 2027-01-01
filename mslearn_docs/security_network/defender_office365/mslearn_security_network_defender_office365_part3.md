@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Defender for Office 365 (part 3)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 44
+Pages in this file: 45
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 44
 ## Microsoft 365 で電子メールを検証するように DMARC を設定する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/email-authentication-dmarc-configure
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: Domain-based Message Authentication, Reporting, and Conformance (DMARC) を構成して、組織から送信されたメッセージを検証する方法について説明します。
 
 ヒント
@@ -608,8 +606,6 @@ Get-AntiPhishPolicy -Identity "Office365 AntiPhish Default" |
 ## Microsoft 365 ドメインの有効なメール ソースを識別するように SPF を設定する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/email-authentication-spf-configure
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: Office 365 で Sender Policy Framework (SPF) をカスタム ドメインと併用できるように、ドメイン ネーム サービス (DNS) レコードを更新する方法について説明します。
 
 ヒント
@@ -866,8 +862,6 @@ Microsoft以外の SPF フラット化サービスを使用すると、ベンダ
 ## Microsoft 365 での電子メール認証のトラブルシューティング - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/email-authentication-troubleshoot
-- Service: defender-office-365
-- Article date: 2026-05-26
 - Summary: Exchange Online と Microsoft 365 の SPF、DKIM、DMARC の電子メール認証エラーのトラブルシューティングを、クイック リファレンス テーブルと詳細なガイダンスで行います。
 
 ヒント
@@ -1192,8 +1186,6 @@ Authentication-Results: spf=fail (sender IP is 192.168.50.50)
 ## すべてのクラウド メールボックスの組み込みのセキュリティ機能 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/eop-about
-- Service: defender-office-365
-- Article date: 2025-12-10
 - Summary: すべてのクラウド メールボックスの組み込みのセキュリティ機能が、organizationの保護にどのように役立つかについて説明します。
 
 ヒント
@@ -1318,8 +1310,6 @@ Microsoft 365 の問題と新機能については、次のコミュニケーシ
 ## Microsoft 365 に送信されるメールのトラブルシューティング - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/external-senders-mail-flow-troubleshooting
-- Service: defender-office-365
-- Article date: 2023-06-15
 - Summary: この記事では、Microsoft 365 の受信トレイにメールを送信する際の問題のトラブルシューティング情報 &、Microsoft 365 のお客様への一括郵送のベスト プラクティスについて説明します。
 
 ヒント
@@ -1454,8 +1444,6 @@ Emailコンテンツは、メールの送信方法と同じくらい重要です
 ## Microsoft 365 にメールを送信する外部組織向けサービス - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/external-senders-microsoft-365-services
-- Service: defender-office-365
-- Article date: 2023-10-09
 - Summary: 電子メールをユーザーが安心して使用できるようにするため、Microsoft は各種ポリシーやテクノロジを用いて、ユーザーを保護しています。
 
 Emailの不正使用、迷惑メール、詐欺メール (フィッシング) は、引き続きインターネットメールに負担がかかります。 Microsoft では、メールの使用に対する信頼を維持するために、ユーザーの保護に役立ついくつかの機能を使用しています。 ただし、正当な電子メールに影響を与えないことを理解しています。 そのため、外部の送信者が送信者の評判を積極的に管理し、Microsoft 365 ユーザーにメールを配信する機能を向上させるための一連のサービスが用意されています。
@@ -1495,8 +1483,6 @@ https://sender.office.com/のこのセルフサービス ポータルを使用�
 ## リファレンスポリシー、プラクティス、ガイドライン - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/external-senders-policies-practices-guidelines
-- Service: defender-office-365
-- Article date: 2023-06-22
 - Summary: Microsoft は、さまざまなポリシー、手順を開発し、不正な、望ましくない、または悪意のあるメールからユーザーを保護するために、いくつかの業界のベスト プラクティスを採用しました。
 
 ヒント
@@ -1569,8 +1555,6 @@ Microsoft は、インターネットと電子メールのエコシステムを�
 ## ブロックされた送信者リストから自分のアドレスを削除し、5.7.511 アクセス拒否エラーに対処する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/external-senders-use-the-delist-portal-to-unblock-yourself
-- Service: defender-office-365
-- Article date: 2024-06-10
 - Summary: Microsoft 365 宛てのメール送信で発生する 5.7.606-649 の「アクセス拒否: 送信元 IP が禁止されています」エラーの解決方法と、5.7.511 の「アクセス拒否: 送信者が禁止されています」エラーへの対処方法について説明します。
 
 Microsoft 365 の外部からのメール送信者として、Microsoft 365 の受信者に電子メールを送信しようとすると、 **Access 拒否** エラー メッセージが表示されますか? 正当なメールがブロックされている場合は、この記事の手順を使用してブロックを削除し、メールを Microsoft 365 受信者に配信できるようにします。
@@ -1638,8 +1622,6 @@ Outlook.com の登録解除フォームは**、コンシューマー サービ�
 ## メール保護の順序と優先順位 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/how-policies-and-protections-are-combined
-- Service: defender-office-365
-- Article date: 2025-09-12
 - Summary: 管理者は、保護設定の順序と脅威ポリシーの優先順位が Microsoft 365 の保護の適用にどのように影響するかを学習できます。
 
 ヒント
@@ -1853,8 +1835,6 @@ Contoso エグゼクティブのメンバーに適用されるスパム対策ポ
 ## Microsoft 365 のメール フロー - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mail-flow-about
-- Service: defender-office-365
-- Article date: 2025-07-09
 - Summary: 管理者は、クラウド メールボックスを使用するすべての組織におけるメール フローとルーティングの構成オプションについて学ぶことができます。
 
 ヒント
@@ -1933,8 +1913,6 @@ IPv6 ソースからの匿名メールは、[すべてのクラウド メール�
 ## Office 365にMicrosoft Defenderが必要な理由 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-about
-- Service: defender-office-365
-- Article date: 2026-05-21
 - Summary: プラン 1 およびプラン 2 の機能を使用して、Office 365のMicrosoft Defenderが、フィッシング、マルウェア、ビジネス メールの侵害から電子メールとコラボレーションを保護する方法について説明します。
 
 ヒント
@@ -2061,8 +2039,6 @@ Defender for Office 365 プラン 2 では、*自動化*が追加されたプラ
 ## Microsoft Defender for Office 365 のデータ保持 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-data-retention
-- Service: defender-office-365
-- Article date: 2025-05-08
 - Summary: 管理者は、Defender for Office 365機能がデータを保持する期間を学習できます。
 
 既定では、異なる機能間のデータは最大 30 日間保持されます。 ただし、一部の機能では、ポリシーに基づいて保持期間を指定できます。 各機能の異なる保持期間については、次の表を参照してください。
@@ -2110,8 +2086,6 @@ Defender for Office 365 Plan 1 の機能に加えて、次の機能:
 ## Microsoft Defender for Office 365 の使用を開始する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-deployment-guide
-- Service: defender-office-365
-- Article date: 2026-02-06
 - Summary: Office 365のMicrosoft Defenderの初期デプロイと構成を開始する方法について説明します。
 
 Microsoft Defender for Office 365 (組み込みまたはアドオン サブスクリプションとして提供) を利用する新しい Microsoft 365 組織向けに、この記事では、組織の立ち上げ初期に実施する必要がある構成手順について説明します。
@@ -2448,8 +2422,6 @@ Defender for Office 365 Plan 2 では、攻撃シミュレーション トレー
 ## Defender for Office 365 の [Email エンティティ] ページ - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page
-- Service: defender-office-365
-- Article date: 2026-04-16
 - Summary: 管理者は、Office 365のMicrosoft DefenderのEmail エンティティ ページについて学習できます。 このページには、電子メール メッセージに関する多くの詳細が表示されます。 たとえば、メール ヘッダー、脅威検出の詳細、最新の配信場所と元の配信場所、配信アクション、ID (ネットワーク メッセージ ID、関連するアラート ID など) などです。
 
 ヒント
@@ -3017,8 +2989,6 @@ Email概要パネルの場所については、この記事の「Email エンテ
 ## 米国政府機関のお客様向けのOffice 365のMicrosoft Defender - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-gov
-- Service: defender-office-365
-- Article date: 2026-01-21
 - Summary: 米国政府向けOffice 365のMicrosoft Defenderについて説明します
 
 Azure米国政府機関環境に組み込まれている米国政府機関向けのOffice 365用のMicrosoft Defenderは、Azure Commercial で Defender for Microsoft 365 と同じ基になるテクノロジを使用します。
@@ -3052,8 +3022,6 @@ Defender for Microsoft 365 は、Microsoft Government Community Cloud (GCC)、Mi
 ## Defender for Office 365 ICES ベンダー エコシステム統合ガイド - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-ices-vendor-ecosystem
-- Service: defender-office-365
-- Article date: 2026-07-17
 - Summary: ICES ベンダー エコシステムを使用して、Office 365が信頼できる Microsoft 以外の電子メール セキュリティ ベンダーと統合するためのMicrosoft Defenderを実現する方法について説明します。
 
 注:
@@ -3235,8 +3203,6 @@ A: レポートには、過去 90 日間に承認された Microsoft 以外の�
 ## Microsoft 以外のセキュリティ サービスを Microsoft 365 と統合する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-integrate-security-service
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: Microsoft 以外のセキュリティ サービスと、すべてのクラウド メールボックスとOffice 365のMicrosoft Defenderの組み込みのセキュリティ機能を統合する際の考慮事項について説明します。
 
 この記事は、Microsoft以外の電子メール セキュリティ サービスとMicrosoft 365を統合するためのサポートされている方法を評価して選択するのに役立ちます。これには、各オプションのトレードオフやサポート可能性に関する考慮事項が含まれます。
@@ -3332,8 +3298,6 @@ Microsoft 以外のセキュリティ サービスには、誤検知と誤検知
 ## Microsoft Defender ポータルにおける Microsoft Defender for Office 365 のアクセス許可 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-portal-permissions
-- Service: defender-office-365
-- Article date: 2026-07-10
 - Summary: 管理者は、Microsoft Defender ポータルでOffice 365 (Email & コラボレーション) アクセス許可のMicrosoft Defenderを管理する方法について説明します。
 
 ヒント
@@ -3580,8 +3544,6 @@ Defender ポータルのEmail &コラボレーション ロール グループ�
 ## Office 365のMicrosoft Defenderのプライバシー - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-privacy
-- Service: defender-office-365
-- Article date: 2026-04-01
 - Summary: 管理者は、Defender for Office 365のプライバシーについて学習できます。
 
 Office 365のMicrosoft Defenderは、メール メッセージ、リンク (URL)、添付ファイル、コラボレーション ツールの脅威から組織を保護するのに役立ちます。 Microsoft Defender for Office 365 の詳細については、「[Microsoft Defender for Office 365 の概要](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-about)」を参照してください。
@@ -3690,8 +3652,6 @@ Defender for Office 365は、サービスによって処理された電子メー
 ## Defender for Office 365のセキュリティ操作ガイド - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-sec-ops-guide
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: secOps 担当者がOffice 365のMicrosoft Defenderを管理するための規範的なプレイブック。
 
 ヒント
@@ -4015,8 +3975,6 @@ Defender for Office 365のアラートと調査のデータは、他のMicrosoft
 ## Microsoft Defender XDRで Defender for Office 365からインシデントとアラートを管理する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-sec-ops-manage-incidents-and-alerts
-- Service: defender-office-365
-- Article date: 2025-12-23
 - Summary: SecOps 担当者は、Microsoft Defender XDRの Incidents キューを使用して、Office 365のMicrosoft Defenderでインシデントを管理する方法を学習できます。
 
 ヒント
@@ -4121,8 +4079,6 @@ Defender for Office 365のアクションはハンティング エクスペリ�
 ## Microsoft TeamsのOffice 365サポートに関するMicrosoft Defender - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-support-teams-about
-- Service: defender-office-365
-- Article date: 2026-10-28
 - Summary: 管理者は、Office 365のMicrosoft DefenderのMicrosoft Teams機能について学習できます。
 
 ヒント
@@ -4293,8 +4249,6 @@ Set-TeamsProtectionPolicyRule -Identity "Teams Protection Policy Rule" -ExceptIf
 ## Office 365のMicrosoft DefenderでMicrosoft Teams保護をすばやく構成する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-support-teams-quick-configure
-- Service: defender-office-365
-- Article date: 2026-10-05
 - Summary: Office 365にMicrosoft Defenderを使用していない管理者は、Microsoft Teamsで保護をすばやく設定する方法について説明します。
 
 電子メール保護にOffice 365にMicrosoft Defenderを使用していない場合でも、Microsoft Teams保護に使用できます。
@@ -4406,8 +4360,6 @@ Microsoft Teamsの ZAP が有効になっている場合は、[**Microsoft Teams
 ## Teams 保護のセキュリティ運用ガイド - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-support-teams-sec-ops-guide
-- Service: defender-office-365
-- Article date: 2026-10-28
 - Summary: Office 365のMicrosoft DefenderでMicrosoft Teams保護を管理するための SecOps 担当者向けの規範的なプレイブック。
 
 [Office 365のMicrosoft DefenderでMicrosoft Teams保護を構成](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-support-teams-quick-configure)したら、Teams 保護機能をセキュリティ操作 (SecOps) 応答プロセスに統合する必要があります。 このプロセスは、コラボレーション関連のセキュリティの脅威を保護、検出、対応するための高品質で信頼性の高いアプローチを確保するために重要です。
@@ -4510,8 +4462,6 @@ SecOps チーム メンバーは、悪意のある可能性のある Teams メ�
 ## Defender for Office 365での脅威の分類 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-threat-classification
-- Service: defender-office-365
-- Article date: 2025-04-08
 - Summary: 管理者は、Office 365のMicrosoft Defenderでの脅威の分類について学習できます。
 
 効果的な脅威分類は、組織が潜在的なリスクを迅速に特定、評価、軽減できるようにするサイバーセキュリティの重要な要素です。 Office 365用のMicrosoft Defenderの脅威分類システムでは、大規模言語モデル (LLM)、小規模言語モデル (SLM)、機械学習 (ML) モデルなどの高度なテクノロジを使用して、電子メールベースの脅威を自動的に検出して分類します。 これらのモデルは連携して包括的でスケーラブルで適応型の脅威分類を提供し、セキュリティ チームが新たな攻撃を先取りするのに役立ちます。
@@ -4579,8 +4529,6 @@ SecOps チーム メンバーは、悪意のある可能性のある Teams メ�
 ## Microsoft Defender for Office 365 の使用状況カード - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/mdo-usage-card-about
-- Service: defender-office-365
-- Article date: 2024-01-17
 - Summary: 組織における Microsoft Defender for Office 365 ライセンスのアクティブな利用状況と、実際に購入したライセンス数について確認できます。
 
 ヒント
@@ -4687,8 +4635,6 @@ Microsoft Defender for Office 365を持つ組織では、管理者とセキュ�
 ## スパム対策メッセージ ヘッダー - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/message-headers-eop-mdo
-- Service: defender-office-365
-- Article date: 2026-07-27
 - Summary: 管理者は、すべてのクラウド メールボックスの組み込みセキュリティ機能と、Office 365のMicrosoft Defenderによって、受信メッセージに追加されたヘッダー フィールドについて学習できます。 これらのヘッダー フィールドは、メッセージとそのメッセージがどのように処理されたかについての情報を提供します。
 
 ヒント
@@ -4870,8 +4816,6 @@ SPF、DKIM、および DMARC のメール認証チェックの結果は、受信
 ## Microsoft Defender ポータルでのメッセージ トレース - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/message-trace-defender-portal
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: 管理者は、Microsoft Defender ポータルの [メッセージ トレース] リンクを使用して、メッセージに何が起こったかを調べることができます。
 
 ヒント
@@ -4917,8 +4861,6 @@ https://security.microsoft.com の Microsoft Defender ポータルで、**Email 
 ## Microsoft 以外の保護サービスからOffice 365のMicrosoft Defenderに移行する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365
-- Service: defender-office-365
-- Article date: 2025-07-07
 - Summary: Microsoft 以外の保護サービスまたはデバイスからOffice 365のMicrosoft Defenderに移行する正しい方法について説明します。 たとえば、Google Postini、Barracuda Spam and Virus Firewall、Cisco IronPort などです。
 
 Microsoft 365 の前に存在する既存の Microsoft 以外の保護サービスまたはデバイスが既にある場合は、このガイドを使用して、保護をOffice 365のMicrosoft Defenderに移行できます。 Defender for Office 365は、統合された管理エクスペリエンス、コストの削減 (既に支払っている製品の使用)、および統合されたセキュリティ保護を備えた成熟した製品の利点を提供します。 詳細については、「[Office 365のMicrosoft Defender」を](https://www.microsoft.com/security/business/threat-protection/office-365-defender)参照してください。
@@ -4986,8 +4928,6 @@ Defender for Office 365がorganizationに与える影響を理解すればする
 ## Office 365 フェーズ 3: オンボードのMicrosoft Defenderに移行する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-onboard
-- Service: defender-office-365
-- Article date: 2026-07-24
 - Summary: Microsoft 以外の保護サービスまたはデバイスからOffice 365保護のためにMicrosoft Defenderに移行する手順を完了します。
 
 | [\[!\[フェーズ 1: 準備します。\](media/phase-diagrams/prepare.png)\](media/phase-diagrams/prepare.png#lightbox)](https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-prepare)[フェーズ 1: 準備](https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-prepare) | [\[!\[フェーズ 2: セットアップ。\](media/phase-diagrams/setup.png)\](media/phase-diagrams/setup.png#lightbox)](https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-setup)[フェーズ 2: 設定](https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-setup) | [Image: フェーズ 3: オンボード。]フェーズ 3: 導入 |
@@ -5176,8 +5116,6 @@ MX レコードを Microsoft 365 を指すように切り替える準備がで�
 ## Office 365 フェーズ 1: 準備のためにMicrosoft Defenderに移行する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-prepare
-- Service: defender-office-365
-- Article date: 2023-06-15
 - Summary: Microsoft 以外の保護サービスまたはデバイスからOffice 365保護のためにMicrosoft Defenderに移行するための前提条件の手順。
 
 | [Image: フェーズ 1: 準備します。]フェーズ 1: 準備 | [\[!\[フェーズ 2: セットアップ。\](media/phase-diagrams/setup.png)\](media/phase-diagrams/setup.png#lightbox)](https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-setup)[フェーズ 2: 設定](https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-setup) | [\[!\[フェーズ 3: オンボード。\](media/phase-diagrams/onboard.png)\](media/phase-diagrams/onboard.png#lightbox)](https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-onboard)[フェーズ 3: オンボード](https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-onboard) |
@@ -5273,8 +5211,6 @@ Microsoft 以外のアクティブなフィッシング シミュレーション
 ## Office 365 フェーズ 2: セットアップのMicrosoft Defenderに移行する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-setup
-- Service: defender-office-365
-- Article date: 2026-07-24
 - Summary: Microsoft 以外の保護サービスまたはデバイスからOffice 365保護のためにMicrosoft Defenderへの移行を開始する手順を実行します。
 
 | [\[!\[フェーズ 1: 準備します。\](media/phase-diagrams/prepare.png)\](media/phase-diagrams/prepare.png#lightbox)](https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-prepare)[フェーズ 1: 準備](https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-prepare) | [Image: フェーズ 2: セットアップ。]フェーズ 2: 設定 | [\[!\[フェーズ 3: オンボード。\](media/phase-diagrams/onboard.png)\](media/phase-diagrams/onboard.png#lightbox)](https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-onboard)[フェーズ 3: オンボード](https://learn.microsoft.com/ja-jp/defender-office-365/migrate-to-defender-for-office-365-onboard) |
@@ -5452,8 +5388,6 @@ Defender for Office 365では、インターネット メッセージが実際�
 ## Office 365のMicrosoft Defenderでの脅威調査 & 対応機能 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/office-365-ti
-- Service: defender-office-365
-- Article date: 2023-10-10
 - Summary: Office 365 プランのMicrosoft Defenderでの脅威の調査と対応の機能について説明します。
 
 ヒント
@@ -5553,8 +5487,6 @@ Office 365のMicrosoft Defenderでは、ロールベースのアクセス制御�
 ## アウトバウンド スパム ポリシーの委任された From アドレスを一覧表示する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/outbound-spam-delegated-from-addresses-inventory
-- Service: defender-office-365
-- Article date: 2026-07-27
 - Summary: Exchange Online PowerShell を使用して「Send As」および「Send on behalf」のアクセス許可を一覧化し、委任された差出人 (From) アドレスを送信スパム対策ポリシーに対応付けることができます。
 
 Tip
@@ -5740,8 +5672,6 @@ function Get-AllGroupMembers ($GroupIdentity) {$members = Get-DistributionGroupM
 ## アウトバウンド配信プール - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/outbound-spam-high-risk-delivery-pool-about
-- Service: defender-office-365
-- Article date: 2026-06-25
 - Summary: 配信プールを使用して、Microsoft 365 データセンターの電子メール サーバーの評判を保護する方法について説明します。
 
 ヒント
@@ -5769,7 +5699,7 @@ IP アドレスがブロックされないようにするために、スパム�
 次の制限を超えるメッセージはブロックされるため、リスクの高い配信プールを介して送信されません。
 
 - [サービスの送信制限](https://learn.microsoft.com/ja-jp/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#sending-limits-across-office-365-options)。
-- 送信者がメールの送信を制限されている[送信スパム ポリシー](https://learn.microsoft.com/ja-jp/defender-office-365/outbound-spam-policies-configure)。
+- 送信者がメールを送信できないよう制限される[送信迷惑メールポリシー](https://learn.microsoft.com/ja-jp/defender-office-365/outbound-spam-policies-configure)。
 
 #### バウンス メッセージ
 
@@ -5792,6 +5722,10 @@ Microsoft 365 では、転送されたメッセージを確実に配信できる
 
 - 送信送信者は、組織の [承認済みドメイン](https://learn.microsoft.com/ja-jp/exchange/mail-flow-best-practices/manage-accepted-domains/manage-accepted-domains) 内にあります。
 - メッセージがMicrosoft 365に到着すると、SPF は送信側ドメインに渡されます。
+
+注:
+
+疑わしいリレーメッセージの場合、Microsoft 365は上記の条件のいずれかを満たしても追加のDKIMチェックを求める場合があります。 このチェックが適用される場合、DKIM署名は合格し、その署名ドメインは表示されているFromアドレスのドメインと一致しなければなりません。 そうでない場合、Microsoft 365 はメッセージをリレープール経由でルーティングします。
 
 送信者を認証できる場合は、送信者の書き換えスキーム (SRS) を使用して、転送されたメッセージが信頼できるソースからのメッセージであることを受信者の電子メール システムが認識できるように支援します。 そのしくみと、送信ドメインが Office 365 の [Sender Rewriting Scheme (SRS)](https://learn.microsoft.com/ja-jp/office365/troubleshoot/antispam/sender-rewriting-scheme) で認証に合格したことを確認するためにできることの詳細を確認できます。
 
@@ -5818,8 +5752,6 @@ Exchange サービス管理者またはグローバル管理者は^\*^ Microsoft
 ## 送信スパム ポリシーを構成する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/outbound-spam-policies-configure
-- Service: defender-office-365
-- Article date: 2026-08-10
 - Summary: Microsoft Defender for Office 365 と Exchange Online PowerShell で送信スパム対策ポリシーを表示、作成、変更、削除します。
 
 ヒント
@@ -6312,8 +6244,6 @@ Remove-HostedOutboundSpamFilterRule -Identity "Marketing Department"
 ## 外部メール転送の制御と5.7.520エラーの修正 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/outbound-spam-policies-external-email-forwarding
-- Service: defender-office-365
-- Article date: 2026-08-18
 - Summary: Microsoft 365における自動外部メール転送の制御方法と5.7.520アクセス拒否エラーの解決方法を学びましょう。
 
 ヒント
@@ -6405,8 +6335,6 @@ Exchange 管理センター (EAC) でメール フロー ルールを作成す�
 ## 送信者および代行送信権限によるアウトバウンドスパム制限 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/outbound-spam-policies-send-as-send-on-behalf
-- Service: defender-office-365
-- Article date: 2026-07-27
 - Summary: ユーザーがExchange Onlineで「Send As 」または「Send on berepresentative」の権限でメールを送信した場合に、送信のスパムポリシー制限がどのように適用されるかを学びましょう。
 
 Tip
@@ -6548,8 +6476,6 @@ No. 認証済みの各ユーザーは、それぞれ別々の累積受信者数�
 ## 送信スパム保護 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/outbound-spam-protection-about
-- Service: defender-office-365
-- Article date: 2025-09-03
 - Summary: 管理者は、Microsoft 365 の送信スパム制御と、大量の郵送を送信する必要がある場合の対応について学習できます。
 
 ヒント
@@ -6608,8 +6534,6 @@ No. 認証済みの各ユーザーは、それぞれ別々の累積受信者数�
 ## [制限付きエンティティ] ページからブロックされたユーザーを削除する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/outbound-spam-restore-restricted-users
-- Service: defender-office-365
-- Article date: 2026-08-24
 - Summary: 管理者は、Microsoft Defender ポータルの [制限付きエンティティ] ページからユーザー アカウントを削除する方法について説明します。 ユーザーは、送信スパムを送信するために [制限付きエンティティ] ページに追加されます (通常はアカウントの侵害の結果として)。
 
 ヒント
@@ -6742,8 +6666,6 @@ Remove-BlockedSenderAddress -SenderAddress <emailaddress>
 ## Exchange Online での送信制限のトラブルシューティング - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/outbound-spam-sending-limits-troubleshoot
-- Service: defender-office-365
-- Article date: 2026-05-26
 - Summary: Exchange Online での送信送信制限、使用状況を監視する方法、およびユーザーと組織のブロックされた送信を解決する方法について説明します。
 
 ヒント
@@ -6903,8 +6825,6 @@ Exchange Online は、一括郵送のシナリオ向けに設計されていま�
 ## Office 365 管理 アクセス用に Microsoft Defender Azure PIM を構成する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/pim-in-mdo-configure
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: Microsoft Defender for Office 365 で昇格された特権タスクを実行し、データへのリスクを軽減ため、Just-In-Time の時間制限付きアクセスをユーザーに付与するために Azure PIM を統合する方法について説明します。
 
 Privileged Identity Management (PIM) は、ユーザーが一定期間 (*タイム ボックス化された*期間とも呼ばれる) データにアクセスできるようにするAzure機能です。 必要な操作を行うために、必要なときにだけアクセス権が付与され、その後アクセス権は削除されます。 PIM は機密データへのユーザー アクセスを制限します。これにより、データやその他の設定に永続的にアクセスできる従来の管理者アカウントと比較してリスクが軽減されます。 では、この機能 (PIM) をOffice 365のMicrosoft Defenderでどのように使用できますか?
@@ -7009,8 +6929,6 @@ Privileged Identity Managementの簡単なレビューについては、[Privile
 ## 事前設定されたセキュリティ ポリシー - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/preset-security-policies
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: 管理者は、すべてのクラウド メールボックスと Microsoft Defender for Office 365 の組み込みのセキュリティ機能全体に Standard ポリシー設定と Strict ポリシー設定を適用する方法を学ぶことができます
 
 ヒント
@@ -7584,8 +7502,6 @@ Standardまたは厳密な事前設定されたセキュリティ ポリシー�
 ## Microsoft 365 の優先度アカウント、優先度アカウント、Office 365の優先度アカウント、Microsoft 365 の優先度アカウントに関するセキュリティに関する推奨事項 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/priority-accounts-security-recommendations
-- Service: defender-office-365
-- Article date: 2025-07-07
 - Summary: 管理者は、Microsoft 365 組織の優先アカウントについて、セキュリティ設定を強化し、レポート、アラート、調査を活用する方法を学ぶことができます。
 
 ヒント
@@ -7688,4 +7604,112 @@ Microsoft 365 には、organizationでユーザーに通知するのに役立つ
 - 強力なパスワードの使用
 - デバイスの保護
 - Windows および Mac PC でのセキュリティ機能の有効化 (アンマネージド デバイスの場合)
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-office-365/priority-accounts-turn-on-priority-account-protection"} -->
+## Office 365のMicrosoft Defenderで優先度アカウント保護を構成して確認する - Microsoft Defender for Office 365
+
+- Source: https://learn.microsoft.com/ja-jp/defender-office-365/priority-accounts-turn-on-priority-account-protection
+- Summary: 管理者は、Microsoft Defender for Office 365 Plan 2 組織で優先アカウント保護を有効にする方法について確認できます。
+
+ヒント
+
+*Microsoft Defender for Office 365 プラン 2 の機能を無料で試すことができることをご存知でしたか?* Microsoft Defender ポータル試用版ハブで、90 日間の [Defender for Office 365 試用版を使用します](https://security.microsoft.com/trialHorizontalHub?sku=MDO&amp;ref=DocsRef)。 サインアップできるユーザーと試用版の条件については、「[Microsoft Defender for Office 365 を試す](https://learn.microsoft.com/ja-jp/defender-office-365/try-microsoft-defender-for-office-365)」を参照してください。
+
+Office 365 プラン 2 のMicrosoft Defenderを持つ Microsoft 365 組織では、*優先度アカウント保護*は、**Priority アカウント** タグが適用されているアカウントに適用される、差別化されたレベルの保護です。 Priority アカウント タグとユーザーに適用する方法の詳細については、「 [優先順位アカウントの管理と監視](https://learn.microsoft.com/ja-jp/microsoft-365/admin/setup/priority-accounts)」を参照してください。
+
+優先度アカウント保護は、通常のユーザーにはメリットのない会社のエグゼクティブに合わせて調整された追加のヒューリスティックを提供します。 優先アカウント保護は、Microsoft データセンターからの広範なデータに基づく会社の役員のメール フロー パターンに適しています。
+
+既定では、Defender for Office 365 Plan 2 を使用する組織では、優先度アカウント保護が有効になっています。 この既定の動作は、Priority アカウントとしてタグ付けされたアカウントが自動的に優先度アカウント保護を受け取ります。
+
+次のセクションでは、優先度アカウント保護を確認または有効にする方法と、その結果を表示する場所について説明します。
+
+### はじめに把握しておくべき情報
+
+開始する前に、Microsoft Defender ポータルと必要なアクセス許可にアクセスできることを確認してください。
+
+- 「https://security.microsoft.com」で Microsoft Defender ポータルを開きます。
+- このセクションの手順を実行するには、アクセス許可を割り当てる必要があります。 以下のオプションがあります。
+
+    - [Microsoft Defender XDR の統合されたロールベースのアクセス制御 (RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac)（**メールとコラボレーション**&gt;**Defender for Office 365** のアクセス許可が **アクティブ** の場合。Defender ポータルにのみ適用され、PowerShell には適用されません）: **認可と設定/システム設定/読み取りと管理** または **認可と設定/システム設定/読み取り専用**。
+    - [Exchange Onlineアクセス許可](https://learn.microsoft.com/ja-jp/exchange/permissions-exo/permissions-exo): **Organization Management** ロール グループまたは**セキュリティ管理者**ロール グループのメンバーシップ。
+    - [Microsoft Entra のアクセス許可](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal): **グローバル管理者**^\*^または**セキュリティ管理者**ロールのメンバーであるユーザーには、必要なアクセス許可*に加え*、Microsoft 365 の他の機能に対するアクセス許可も付与されます。
+
+        重要
+
+        ^\*^ Microsoft では、最小限のアクセス許可の原則を強くお勧めします。 アカウントにタスクを実行するために必要な最小限のアクセス許可のみを割り当てることは、セキュリティ リスクを軽減し、組織の全体的な保護を強化するのに役立ちます。 グローバル管理者は非常に特権的な役割であり、既存のロールを使用できない場合の緊急時に限定する必要があります。
+- 優先度アカウントの保護は、優先度アカウント タグが適用されている **アカウント** に適用されます。 手順については、「 [優先度アカウントの管理と監視](https://learn.microsoft.com/ja-jp/microsoft-365/admin/setup/priority-accounts)」を参照してください。
+- 優先アカウントタグは、*ユーザータグ*の一種です。 カスタム ユーザー タグを作成して、レポートやその他の機能で特定のユーザー グループを区別できます。 ユーザー タグの詳細については、「[Office 365のMicrosoft Defenderのユーザー タグ」を](https://learn.microsoft.com/ja-jp/defender-office-365/user-tags-about)参照してください。
+- このセクションの PowerShell の手順を使用するには、[Exchange Online PowerShell](https://learn.microsoft.com/ja-jp/powershell/exchange/connect-to-exchange-online-powershell) に接続します。
+
+### Microsoft Defender ポータルで優先度アカウント保護を確認または有効にする
+
+注:
+
+優先アカウント保護をオフにすることはお勧めしません。
+
+1. https://security.microsoft.com にある Microsoft Defender ポータルで、**設定**&gt;**メールとコラボレーション**&gt;**優先アカウント保護** に移動します。 または、[ **優先度アカウント保護** ] ページに直接移動するには、 https://security.microsoft.com/securitysettings/priorityAccountProtectionを使用します。
+2. [ **Priority account protection]\(優先度アカウント保護\)** ページで、[ **Priority account protection]\(優先度アカウント保護** \) がオンになっていることを確認します ( )。
+
+    [Image: [Priority account protection](https://learn.microsoft.com/ja-jp/defender-office-365/優先アカウント保護) をオンにします。]
+
+#### Exchange Online PowerShell で優先度アカウント保護を確認または有効にする
+
+優先アカウント保護が有効になっていることを PowerShell を使用して確認する場合は、[powerShell Exchange Online](https://learn.microsoft.com/ja-jp/powershell/exchange/connect-to-exchange-online-powershell)で次のコマンドを実行します。
+
+```powershell
+Get-EmailTenantSettings | Format-List Identity,EnablePriorityAccountProtection
+```
+
+EnablePriorityAccountProtection プロパティの値 True は、優先度アカウント保護が有効になっていることを意味します。 値 False は、優先度アカウントの保護がオフになっていることを意味します。
+
+優先度アカウント保護を有効にするには、次のコマンドを実行します。
+
+```powershell
+Set-EmailTenantSettings -EnablePriorityAccountProtection $true
+```
+
+構文とパラメーターの詳細については、「 [Get-EmailTenantSettings](https://learn.microsoft.com/ja-jp/powershell/module/exchangepowershell/get-emailtenantsettings) 」および [「Set-EmailTenantSettings](https://learn.microsoft.com/ja-jp/powershell/module/exchangepowershell/set-emailtenantsettings)」を参照してください。
+
+### 優先度アカウント保護からの差別化された保護を確認する
+
+優先度アカウント保護の効果は、次のレポート機能に表示されます。
+
+- [脅威保護の状態レポート](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#threat-protection-status-report)
+    - [メール別データを見る &gt;検出技術別のフィッシングおよびチャートの内訳](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#view-data-by-email--phish-and-chart-breakdown-by-detection-technology)。
+    - [メール別データを見る &gt;検出技術別のスパムおよびチャートの内訳](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#view-data-by-email--spam-and-chart-breakdown-by-detection-technology)。
+    - [Email &gt;マルウェア別のデータ表示と、検出技術別のグラフの内訳](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#view-data-by-email--malware-and-chart-breakdown-by-detection-technology)
+    - [ポリシーの種類別のグラフの内訳](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#chart-breakdown-by-policy-type)
+    - [配送状況別のグラフの内訳](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#chart-breakdown-by-delivery-status)
+- [脅威エクスプローラーとリアルタイム検出](https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-real-time-detections-about)
+- [メール エンティティ ページ](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page)
+
+Priority アカウント タグとその他のユーザー タグをフィルターとして使用できる場所については、「 [レポートと機能のユーザー タグ](https://learn.microsoft.com/ja-jp/defender-office-365/user-tags-about#user-tags-in-reports-and-features)」を参照してください。
+
+#### 脅威保護の状態レポート
+
+**脅威保護の状態**レポートには、Microsoft 365 と Defender for Office 365の組み込み保護によって検出およびブロックされた悪意のあるコンテンツと悪意のあるメールに関する情報がまとめられます。 詳細については、「 [脅威保護の状態レポート](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#threat-protection-status-report)」を参照してください。
+
+レポートの**Email &gt; Phish**、**Email &gt; Spam**、**Email &gt; Malware**、**ポリシーの種類**、および**配信状態**ビューで、**フィルター**を選択すると、優先アカウント保護オプションと**はい**の値を選択できます。 このオプションを使用すると、優先度アカウント保護検出によってレポート内のデータをフィルター処理できます。
+
+#### 脅威エクスプローラー
+
+脅威エクスプローラーの詳細については、「[脅威のエクスプローラーとリアルタイム検出](https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-real-time-detections-about)」を参照してください。
+
+Threat エクスプローラー で優先度アカウント保護の結果を表示するには、次の手順を実行します。
+
+1. https://security.microsoft.com の Microsoft Defender ポータルで、**メールとコラボレーション**&gt;**エクスプローラー** に移動します。 または、エクスプローラー ページに直接移動するには、を使用します。
+2. **[Explorer]** ページの [**すべてのメール**]、[**マルウェア**]、または [**フィッシング**] タブで、[**コンテキスト**&gt;**次のいずれかに等しい**&gt;**優先アカウントの保護**] を選択し、[**更新**] を選択します。
+
+    [Image: Threat エクスプローラー 内のコンテキスト フィルター。]
+
+#### メール エンティティ ページ
+
+Email エンティティ ページは、Defender ポータルの多くの場所 (**Threat エクスプローラー** (**エクスプローラー** とも呼ばれます) から入手できます。 詳細については、「[Email エンティティ ページ](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page)」を参照してください。
+
+[Email エンティティ] ページで、[**分析**] タブを選択します。**[優先度アカウント保護**] が [**脅威検出の詳細**] セクションに一覧表示されます。
+
+[Image: [アカウント保護の優先順位] の結果を示すEmail エンティティ ページの [分析] タブ。]
 <!-- /MSL-PAGE -->

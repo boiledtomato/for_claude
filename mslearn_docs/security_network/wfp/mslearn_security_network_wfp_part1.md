@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Windows Filtering Platform (概要・プログラミングガイド) (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 122
+Pages in this file: 127
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 122
 ## Windows フィルタリング プラットフォームについて - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/about-windows-filtering-platform
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) は、Windows XP および Windows Server 2003 ネットワーク トラフィック フィルタリング インターフェイスを置き換えるために設計されたネットワーク トラフィック処理プラットフォームです。
 
 Windows フィルタリング プラットフォーム (WFP) は、Windows XP および Windows Server 2003 ネットワーク トラフィック フィルタリング インターフェイスを置き換えるために設計されたネットワーク トラフィック処理プラットフォームです。 WFP は、ネットワーク スタックへのフックのセットと、ネットワーク スタックの相互作用を調整するフィルター エンジンで構成されます。
@@ -90,8 +88,6 @@ Windows フィルタリング プラットフォームの操作を制御する�
 ## アクセス制御 (Windows フィルタリング プラットフォーム) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/access-control
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) では、基本フィルター エンジン (BFE) サービスは、アクセス トークンとセキュリティ記述子に基づいて標準の Windows アクセス制御モデルを実装します。
 
 Windows フィルタリング プラットフォーム (WFP) では、基本フィルター エンジン (BFE) サービスは、アクセス トークンとセキュリティ記述子に基づいて標準 [の Windows アクセス制御モデル](https://learn.microsoft.com/ja-jp/windows/desktop/SecAuthZ/access-control-model) を実装します。
@@ -186,8 +182,6 @@ BFE では独自のカスタム監査がサポートされているため、汎�
 ## Access Right Identifiers (Fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/access-right-identifiers
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) では、標準の Win32 アクセス権と、フィルター 処理プラットフォームに組み込まれている WFP 固有のアクセス権のセットが使用されます。
 
 Windows フィルタリング プラットフォーム (WFP) では、 [標準の Win32 アクセス権](https://learn.microsoft.com/ja-jp/windows/desktop/SecAuthZ/standard-access-rights) と、フィルター 処理プラットフォームに組み込まれている WFP 固有のアクセス権のセットが使用されます。 これらのアクセス権は、ユーザー モードでのみオブジェクトをセキュリティで保護するために使用されます。 カーネル モードの呼び出し元は、すべてのアクセス チェックをバイパスします。
@@ -240,8 +234,6 @@ WFP 固有のアクセス権識別子は次のとおりです。
 ## ALE フローのカスタマイズ - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/ale-flow-customization
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) のアプリケーション層強制 (ALE) レイヤーでのネットワーク フィルタリングは、特定の分類オプションを含むフィルターを追加することでカスタマイズできます。
 
 Windows フィルタリング プラットフォーム (WFP) のアプリケーション層強制 (ALE) レイヤーでのネットワーク フィルタリングは、特定の分類オプションを含むフィルターを追加することでカスタマイズできます。
@@ -269,8 +261,6 @@ ALE フローのアイドル タイムアウト値を変更するには、[**FWP
 ## ALE レイヤー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/ale-layers
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: アプリケーション層の適用 (ALE) は、複数のフィルター レイヤーと多数の一致する破棄レイヤーで構成されます。
 
 アプリケーション層強制 (ALE) は、複数のフィルタリング レイヤーと多数の一致する破棄レイヤーで構成されます。 ALE を含むすべての Windows フィルタリング プラットフォーム (WFP) フィルタリング エンジン レイヤーについては、[**フィルタリング レイヤー識別子**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/management-filtering-layer-identifiers-)で説明されています。 このトピックでは、ALE の一部であるフィルター レイヤーについて詳しく説明します。
@@ -350,8 +340,6 @@ TCP 3 方向ハンドシェイクが正常に完了した後、[**FWPM\_LAYER\_A
 ## ALE マルチキャスト/ブロードキャスト トラフィック - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/ale-multicast-broadcast-traffic
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: アプリケーション層強制 (ALE) レイヤーのすべての受信マルチキャストおよびブロードキャスト トラフィックは、1 つのグローバル ALE フローにマップされます。
 
 アプリケーション層強制 (ALE) レイヤーのすべての受信マルチキャストおよびブロードキャスト トラフィックは、1 つのグローバル [ALE フロー](https://learn.microsoft.com/ja-jp/windows/win32/fwp/ale-stateful-filtering)にマップされます。 受信マルチキャストおよびブロードキャスト パケットの応答トラフィックは、[**FWPM\_LAYER\_ALE\_AUTH\_CONNECT\_V{4|6}**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/management-filtering-layer-identifiers-) 層で分類され、応答ごとに個別の ALE フローが作成されます。
@@ -369,8 +357,6 @@ ALE レイヤーでの送信マルチキャストおよびブロードキャス�
 ## ALE の再認証 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/ale-re-authorization
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) のアプリケーション層強制 (ALE) レイヤーのネットワーク トラフィックは、ALE フローによってフィルター処理されます。
 
 Windows フィルタリング プラットフォーム (WFP) のアプリケーション層強制 (ALE) レイヤーのネットワーク トラフィックは、[ALE フロー](https://learn.microsoft.com/ja-jp/windows/win32/fwp/ale-stateful-filtering)によってフィルター処理されます。 ALE フローが許可されると、ALE フローの一部であるすべてのトラフィックが許可されます。 再認証は、ALE フローのアクセス許可を検証するための要求です。通常は、ネットワーク ポリシーの変更が原因です。
@@ -424,8 +410,6 @@ TCP/IP スタックの既定のセキュリティ モデルである強力なホ
 ## ALE ステートフル フィルター処理 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/ale-stateful-filtering
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) のアプリケーション層適用 (ALE) レイヤーにインストールされたフィルターは、ステートフル ネットワーク フィルター処理を実行します。
 
 Windows フィルタリング プラットフォーム (WFP) のアプリケーション層適用 (ALE) レイヤーにインストールされたフィルターは、ステートフル ネットワーク フィルター処理を実行します。 *ALE フローは、ALE* ステートフル フィルター処理の基礎として使用されます。
@@ -477,8 +461,6 @@ ICMP 非エラー メッセージのみが ALE レイヤーに示されます。
 ## WFP API - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/api-sets
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) API は、次のコンポーネントに分かれています。
 
 Windows フィルタリング プラットフォーム (WFP) API は、次のコンポーネントに分かれています。
@@ -535,8 +517,6 @@ FWPS データ型は、通常、FWPM に対応するデータ型よりも小さ�
 ## アプリケーション層の適用 (ALE) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/application-layer-enforcement--ale-
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: ALE は、ステートフル フィルター処理に使用される Windows フィルタリング プラットフォーム (WFP) カーネル モード レイヤーのセットです。
 
 ALE は、ステートフル フィルター処理に使用される Windows フィルタリング プラットフォーム (WFP) カーネル モード レイヤーのセットです。
@@ -566,8 +546,6 @@ ALE では、"他のすべてのアプリケーションをブロックしなが
 ## 聴講 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/auditing-and-logging
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) は、ファイアウォールおよび IPsec 関連のイベントの監査を提供します。
 
 Windows フィルタリング プラットフォーム (WFP) は、ファイアウォールおよび IPsec 関連のイベントの監査を提供します。 これらのイベントは、システム セキュリティ ログに格納されます。
@@ -629,8 +607,6 @@ Windows フィルタリング プラットフォーム (WFP) は、ファイア�
 ## WFP 操作 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/basic-operation
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルター プラットフォーム (WFP) は、次の基本エンティティレイヤー、フィルター、Shim、吹き出しを統合することで、そのタスクを実行します。
 
 Windows フィルター プラットフォーム (WFP) は、次の基本的なエンティティを統合することによって、そのタスクを実行します。*レイヤー*、*フィルター*、*shim*、および *吹き出し*。
@@ -727,8 +703,6 @@ BFE の開始後、ランタイム フィルターはファイアウォール �
 ## ベスト プラクティス (Windows フィルタリング プラットフォーム) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/best-practices
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次の一覧には、Windows フィルタリング プラットフォーム (WFP) API を使用してアプリケーションを開発するためのベスト プラクティスが含まれています。
 
 次の一覧には、Windows フィルタリング プラットフォーム (WFP) API を使用してアプリケーションを開発するためのベスト プラクティスが含まれています。
@@ -771,8 +745,6 @@ BFE の開始後、ランタイム フィルターはファイアウォール �
 ## 組み込みの吹き出し識別子 (Fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/built-in-callout-identifiers
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) に組み込まれている吹き出し関数の識別子は、それぞれ GUID で表されます。 これらの識別子は次のように定義されます。
 
 Windows フィルタリング プラットフォーム (WFP) に組み込まれている吹き出し関数の識別子は、それぞれ GUID で表されます。 これらの識別子は次のように定義されます。
@@ -879,8 +851,6 @@ Windows 8とWindows Server 2012でのみ使用できます。
 ## 組み込みのキー設定モジュール識別子 (Fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/built-in-keying-module-identifiers
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) に組み込まれているキーモジュールの識別子は、それぞれ GUID で表されます。
 
 Windows フィルタリング プラットフォーム (WFP) に組み込まれているキーモジュールの識別子は、それぞれ GUID で表されます。
@@ -913,8 +883,6 @@ Windows Server 2008 R2 および Windows 7 でのみ使用できます。
 ## 組み込みのプロバイダー コンテキスト識別子 (Fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/built-in-provider-context-identifiers
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 組み込みのプロバイダー コンテキストは、セキュリティで保護されたソケットで使用する既定のポリシーを識別します。
 
 Windows フィルター プラットフォーム (WFP) に組み込まれているプロバイダー コンテキストの識別子は、それぞれ GUID で表されます。 これらの組み込みプロバイダー コンテキストは、セキュリティで保護されたソケットで使用する既定のポリシーを識別します。
@@ -941,8 +909,6 @@ Windows フィルター プラットフォーム (WFP) に組み込まれてい�
 ## 組み込みのプロバイダー識別子 (Fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/built-in-provider-identifiers
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) に組み込まれているプロバイダーの識別子は、それぞれ GUID で表されます。
 
 Windows フィルタリング プラットフォーム (WFP) に組み込まれているプロバイダーの識別子は、それぞれ GUID で表されます。
@@ -985,8 +951,6 @@ Windows 8とWindows Server 2012でのみ使用できます。
 ## 通知の変更 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/change-notifications
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 基本フィルター エンジン (BFE) の変更通知は、発行/サブスクライブ パターンに従います。
 
 基本フィルター エンジン (BFE) の変更通知は、発行/サブスクライブ パターンに従います。発行された変更通知のいずれかを受信するには、アプリケーションがそれにサブスクライブする必要があります。
@@ -1013,8 +977,6 @@ BFE によって提供される変更通知は次のとおりです。
 ## Net イベントの表示 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/displaying-net-events
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のサンプル コードは、サーバー アプリケーションが、影響を受けた可能性がある最近のネット イベントを見つける方法を示しています。
 
 次のサンプル コードは、サーバー アプリケーションが、影響を受けた可能性がある最近のネット イベントを見つける方法を示しています。
@@ -1203,8 +1165,6 @@ DWORD wmain(int argc,
 ## フィルターアービトレーション - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/filter-arbitration
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: フィルター判定は、Windows フィルタリング プラットフォーム (WFP) に組み込まれているロジックであり、ネットワーク トラフィック フィルタリングの決定を行うときにフィルターが相互に対話する方法を決定するために使用されます。
 
 フィルター判定は、Windows フィルタリング プラットフォーム (WFP) に組み込まれているロジックであり、ネットワーク トラフィック フィルタリングの決定を行うときにフィルターが相互に対話する方法を決定するために使用されます。
@@ -1311,8 +1271,6 @@ DWORD wmain(int argc,
 ## フィルター コンテキスト識別子 (Fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/filter-context-identifiers
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルター プラットフォームに組み込まれているフィルター コンテキストの識別子。
 
 Windows フィルター プラットフォームに組み込まれているフィルター コンテキストの識別子は、次のように定義されます。
@@ -1353,8 +1311,6 @@ Windows 7 の場合は、 **FWPM\_CONTEXT\_ALE\_SET\_CONNECTION\_ALLOW\_FIRST\_I
 ## フィルターの重みの割り当て - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/filter-weight-assignment
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) のすべてのフィルターには、フィルターの判定時に使用される重みが関連付けられています。
 
 Windows フィルタリング プラットフォーム (WFP) のすべてのフィルターには、関連付けられた重みがあり、[フィルター判定](https://learn.microsoft.com/ja-jp/windows/win32/fwp/filter-arbitration)中に使用されます。
@@ -1378,8 +1334,6 @@ Windows フィルタリング プラットフォーム (WFP) のすべてのフ�
 ## 重み識別子のフィルター処理 (Fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/filter-weight-identifiers
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 自動生成されたフィルターの重みを計算するために、基本フィルター エンジン (BFE) によって使用される重み識別子をフィルター処理します。
 
 自動生成されたフィルターの重みを計算するために基本フィルター エンジン (BFE) によって使用されるフィルターの重み識別子を次に示します。
@@ -1423,8 +1377,6 @@ Windows フィルタリング プラットフォーム (WFP) のすべてのフ�
 ## 条件フラグのフィルター処理 (Fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/filtering-condition-flags-
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) フィルター条件フラグは、それぞれビットフィールドで表されます。
 
 Windows フィルタリング プラットフォーム (WFP) フィルター条件フラグは、それぞれビットフィールドで表されます。
@@ -1798,8 +1750,6 @@ Windows 8とWindows Server 2012でのみ使用できます。
 ## フィルター条件識別子 (Fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/filtering-condition-identifiers-
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) フィルター条件識別子は、それぞれ GUID で表されます。
 
 Windows フィルタリング プラットフォーム (WFP) フィルター条件識別子は、それぞれ **GUID** で表されます。 各フィルター条件の条件値のデータ型は、 [**FWP\_DATA\_TYPE**](https://learn.microsoft.com/ja-jp/windows/desktop/api/Fwptypes/ne-fwptypes-fwp_data_type)として指定されます。 これらの識別子とそのデータ型は、ここで定義されています。
@@ -1821,7 +1771,7 @@ Windows フィルタリング プラットフォーム (WFP) フィルター条�
 | - **FWPM\_CONDITION\_NDIS\_PORT** | NDIS ポートのポート番号。**データ型:** FWP\_UINT32 |
 | - **FWPM\_CONDITION\_NDIS\_MEDIA\_TYPE** | NDIS ポートのメディアの種類。**データ型:** FWP\_UINT32**使用可能な値:** **NDIS\_MEDIUM**列挙値のいずれか。 (ntddndis.h を参照)。 |
 | - **FWPM\_CONDITION\_NDIS\_PHYSICAL\_MEDIA\_TYPE** | NDIS ポートの物理メディアの種類。**データ型:** FWP\_UINT32**使用可能な値:** **NDIS\_PHYSICAL\_MEDIUM**列挙値のいずれか。 (ntddndis.h を参照)。 |
-| - **FWPM\_CONDITION\_L2\_FLAGS** | フィルター条件フラグの組み合わせのビットごとの OR。 **データ型:** FWP\_UINT32**使用可能な値: **<br>- FWP\_CONDITION\_L2\_IS\_MOBILE\_BROADBAND<br>- FWP\_CONDITION\_L2\_IS\_NATIVE\_ETHERNET<br>- FWP\_CONDITION\_L2\_IS\_WIFI<br>- FWP\_CONDITION\_L2\_IS\_WIFI\_DIRECT\_DATA |
+| - **FWPM\_CONDITION\_L2\_FLAGS** | フィルター条件フラグの組み合わせのビットごとの OR。 **データ型:** FWP\_UINT32**使用可能な値:** <br>- FWP\_CONDITION\_L2\_IS\_MOBILE\_BROADBAND<br>- FWP\_CONDITION\_L2\_IS\_NATIVE\_ETHERNET<br>- FWP\_CONDITION\_L2\_IS\_WIFI<br>- FWP\_CONDITION\_L2\_IS\_WIFI\_DIRECT\_DATA |
 | - **FWPM\_CONDITION\_MAC\_LOCAL\_ADDRESS\_TYPE** | 物理ローカル アドレスのアドレスの種類。**データ型:** FWP\_UINT8**使用可能な値:** 次の **DL\_ADDRESS\_TYPE** 列挙値のいずれか。<br>- DlUnicast<br>- DlMulticast<br>- DlBroadcast |
 | - **FWPM\_CONDITION\_MAC\_REMOTE\_ADDRESS\_TYPE** | 物理リモート アドレスのアドレスの種類。**データ型:** FWP\_UINT8**使用可能な値:** 次の **DL\_ADDRESS\_TYPE** 列挙値のいずれか。<br>- DlUnicast<br>- DlMulticast<br>- DlBroadcast |
 | - **FWPM\_CONDITION\_MAC\_SOURCE\_ADDRESS** | フレームの物理ソース アドレス。**データ型:** FWP\_BYTE\_ARRAY6\_TYPE |
@@ -1838,8 +1788,8 @@ Windows フィルタリング プラットフォーム (WFP) フィルター条�
 | - **FWPM\_CONDITION\_VSWITCH\_DESTINATION\_INTERFACE\_ID** | 現在のパケットの宛先の一意識別子。 (VM-NIC、P-NIC、または V-NIC の名前)。**データ型:** FWP\_BYTE\_BLOB\_TYPE |
 | - **FWPM\_CONDITION\_VSWITCH\_SOURCE\_VM\_ID** | vSwitch ソース仮想マシンの一意識別子。**データ型:** FWP\_BYTE\_BLOB\_TYPE |
 | - **FWPM\_CONDITION\_VSWITCH\_DESTINATION\_VM\_ID** | vSwitch ターゲット仮想マシンの一意識別子。**データ型:** FWP\_BYTE\_BLOB\_TYPE |
-| - **FWPM\_CONDITION\_VSWITCH\_SOURCE\_INTERFACE\_TYPE** | 現在のパケットのソースのインターフェイスの種類。**データ型:** FWP\_UINT8**使用可能な値: **<br>- SwitchNicSyntheticNic (インターフェイスの種類が VM-NIC の場合)<br>- SwitchNicEmulatedNic (インターフェイスの種類が VM-NIC の場合)<br>- SwitchNicPhysicalNic (インターフェイスの種類が P-NIC の場合)<br>- SwitchNicVNic (インターフェイスの種類が V-NIC の場合、ホスト パーティションに接続されます) |
-| - **FWPM\_CONDITION\_VSWITCH\_DESTINATION\_INTERFACE\_TYPE** | 現在のパケットの宛先のインターフェイスの種類。**データ型:** FWP\_UINT8**使用可能な値: **<br>- SwitchNicSyntheticNic (インターフェイスの種類が VM-NIC の場合)<br>- SwitchNicEmulatedNic (インターフェイスの種類が VM-NIC の場合)<br>- SwitchNicPhysicalNic (インターフェイスの種類が P-NIC の場合)<br>- SwitchNicVNic (インターフェイスの種類が V-NIC の場合、ホスト パーティションに接続されます) |
+| - **FWPM\_CONDITION\_VSWITCH\_SOURCE\_INTERFACE\_TYPE** | 現在のパケットのソースのインターフェイスの種類。**データ型:** FWP\_UINT8**使用可能な値:** <br>- SwitchNicSyntheticNic (インターフェイスの種類が VM-NIC の場合)<br>- SwitchNicEmulatedNic (インターフェイスの種類が VM-NIC の場合)<br>- SwitchNicPhysicalNic (インターフェイスの種類が P-NIC の場合)<br>- SwitchNicVNic (インターフェイスの種類が V-NIC の場合、ホスト パーティションに接続されます) |
+| - **FWPM\_CONDITION\_VSWITCH\_DESTINATION\_INTERFACE\_TYPE** | 現在のパケットの宛先のインターフェイスの種類。**データ型:** FWP\_UINT8**使用可能な値:** <br>- SwitchNicSyntheticNic (インターフェイスの種類が VM-NIC の場合)<br>- SwitchNicEmulatedNic (インターフェイスの種類が VM-NIC の場合)<br>- SwitchNicPhysicalNic (インターフェイスの種類が P-NIC の場合)<br>- SwitchNicVNic (インターフェイスの種類が V-NIC の場合、ホスト パーティションに接続されます) |
 | - **FWPM\_CONDITION\_INTERFACE** | ローカル IP アドレスに関連付けられているネットワーク インターフェイスの LUID。 **データ型:** FWP\_UINT64 |
 | - **FWPM\_CONDITION\_ALE\_PACKAGE\_ID** | アプリ コンテナーのセキュリティ識別子 (SID)。**データ型:** FWP\_SID |
 | - **FWPM\_CONDITION\_ALE\_ORIGINAL\_APP\_ID** | アプリケーションの完全修飾デバイス パス ("\device0\hardiskvolume1\Program Files\Application.exe" など)。 接続がリダイレクトされると、これは元のアプリの識別子になります。それ以外の場合、 **これはFWPM\_CONDITION\_ALE\_APP\_ID**と同じになります。**データ型:** FWP\_BYTE\_BLOB\_TYPE |
@@ -1899,7 +1849,7 @@ Windows フィルタリング プラットフォーム (WFP) フィルター条�
 | - **FWPM\_CONDITION\_EMBEDDED\_LOCAL\_PORT** | ICMP パケットに埋め込まれているローカル トランスポート プロトコルポート番号。 **データ型:** FWP\_UINT16 |
 | - **FWPM\_CONDITION\_EMBEDDED\_REMOTE\_PORT** | ICMP パケットに埋め込まれているリモート トランスポート プロトコル ポート番号。 **データ型:** FWP\_UINT16 |
 | - **FWPM\_CONDITION\_FLAGS** | フィルター条件フラグの組み合わせのビットごとの OR。 **使用可能な値:**[**条件フラグのフィルター処理に関するページを**参照してください。](https://learn.microsoft.com/ja-jp/windows/win32/fwp/filtering-condition-flags-)**データ型:** FWP\_UINT32 |
-| - **FWPM\_CONDITION\_DIRECTION** | トラフィックまたはデータ フローの方向。 **使用可能な値: **<br>- FWP\_DIRECTION\_INBOUND<br>- FWP\_DIRECTION\_OUTBOUND<br><br> データグラム レイヤー (FWPM\_LAYER\_DATAGRAM\_DATA\_*) とストリーム パケット レイヤー (FWPM\_LAYER\_STREAM\_PACKET\_*) の場合、値はパケットの方向と同じになります。  ストリーム レイヤー (FWPM\_LAYER\_STREAM\_*) とフロー確立レイヤー (FWPM\_LAYER\_ALE\_FLOW\_ESTABLISHED\_*) の場合、値は接続の方向と同じになります。 (たとえば、ローカル アプリケーションが接続を開始すると、受信パケットは FWP\_DIRECTION\_OUTBOUND **に設定** **FWPM\_CONDITION\_DIRECTION**。**データ型:** FWP\_UINT32 |
+| - **FWPM\_CONDITION\_DIRECTION** | トラフィックまたはデータ フローの方向。 **使用可能な値:** <br>- FWP\_DIRECTION\_INBOUND<br>- FWP\_DIRECTION\_OUTBOUND<br><br> データグラム レイヤー (FWPM\_LAYER\_DATAGRAM\_DATA\_*) とストリーム パケット レイヤー (FWPM\_LAYER\_STREAM\_PACKET\_*) の場合、値はパケットの方向と同じになります。  ストリーム レイヤー (FWPM\_LAYER\_STREAM\_*) とフロー確立レイヤー (FWPM\_LAYER\_ALE\_FLOW\_ESTABLISHED\_*) の場合、値は接続の方向と同じになります。 (たとえば、ローカル アプリケーションが接続を開始すると、受信パケットは FWP\_DIRECTION\_OUTBOUND **に設定** **FWPM\_CONDITION\_DIRECTION**。**データ型:** FWP\_UINT32 |
 | - **FWPM\_CONDITION\_INTERFACE\_INDEX** | ネットワーク スタックによって列挙されるネットワーク インターフェイスのインデックス。 **データ型:** FWP\_UINT32 |
 | - **FWPM\_CONDITION\_SUB\_INTERFACE\_INDEX** | ネットワーク スタックによって列挙される論理ネットワーク インターフェイスのインデックス。 **データ型:** FWP\_UINT32 |
 | - **FWPM\_CONDITION\_SOURCE\_INTERFACE\_INDEX** | ネットワーク スタックによって列挙される、転送されたパケットのソース ネットワーク インターフェイスのインデックス。**データ型:** FWP\_UINT32 |
@@ -1910,7 +1860,7 @@ Windows フィルタリング プラットフォーム (WFP) フィルター条�
 | - **FWPM\_CONDITION\_ALE\_USER\_ID** | ローカル ユーザーの識別。 **データ型:** FWP\_SECURITY\_DESCRIPTOR\_TYPE |
 | - **FWPM\_CONDITION\_ALE\_REMOTE\_USER\_ID** | リモート ユーザーの識別。 **データ型:** FWP\_SECURITY\_DESCRIPTOR\_TYPE |
 | - **FWPM\_CONDITION\_ALE\_REMOTE\_MACHINE\_ID** | リモート コンピューターの識別。 **データ型:** FWP\_SECURITY\_DESCRIPTOR\_TYPE |
-| - **FWPM\_CONDITION\_ALE\_PROMISCUOUS\_MODE** | 許可または拒否される未加工のソケット モード。**使用可能な値: **<br>- SIO\_RCVALL<br>- SIO\_RCVALL\_IGMPMCAST<br>- SIO\_RCVALL\_MCAST<br><br>これらの生ソケット モードの説明については、 [**WSAIoctl**](https://learn.microsoft.com/ja-jp/windows/desktop/api/winsock2/nf-winsock2-wsaioctl) 関数を参照してください。**データ型:** FWP\_UINT32 |
+| - **FWPM\_CONDITION\_ALE\_PROMISCUOUS\_MODE** | 許可または拒否される未加工のソケット モード。**使用可能な値:** <br>- SIO\_RCVALL<br>- SIO\_RCVALL\_IGMPMCAST<br>- SIO\_RCVALL\_MCAST<br><br>これらの生ソケット モードの説明については、 [**WSAIoctl**](https://learn.microsoft.com/ja-jp/windows/desktop/api/winsock2/nf-winsock2-wsaioctl) 関数を参照してください。**データ型:** FWP\_UINT32 |
 | - **FWPM\_CONDITION\_ALE\_SIO\_FIREWALL\_SYSTEM\_PORT** | 内部使用のために予約されています。 **データ型:** FWP\_UINT32 |
 | - **FWPM\_CONDITION\_ALE\_NAP\_CONTEXT** | 内部使用のために予約されています。 **データ型:** FWP\_UINT32 |
 
@@ -1939,15 +1889,15 @@ Windows フィルタリング プラットフォーム (WFP) フィルター条�
 | - **FWPM\_CONDITION\_RPC\_IF\_FLAG** | 内部使用のために予約されています。 **データ型:** FWP\_UINT32 |
 | - **FWPM\_CONDITION\_DCOM\_APP\_ID** | COM アプリケーションの識別。**データ型:** FWP\_BYTE\_ARRAY16\_TYPE |
 | - **FWPM\_CONDITION\_IMAGE\_NAME** | アプリケーションの名前です。**データ型:** FWP\_BYTE\_BLOB\_TYPE |
-| - **FWPM\_CONDITION\_RPC\_PROTOCOL** | RPC プロトコル。 **使用可能な値: **<br>- RPC\_PROTSEQ\_TCP<br>- RPC\_PROTSEQ\_NMP<br>- RPC\_PROTSEQ\_LRPC<br>- RPC\_PROTSEQ\_HTTP<br><br>**データ型:** FWP\_UINT8 |
+| - **FWPM\_CONDITION\_RPC\_PROTOCOL** | RPC プロトコル。 **使用可能な値:** <br>- RPC\_PROTSEQ\_TCP<br>- RPC\_PROTSEQ\_NMP<br>- RPC\_PROTSEQ\_LRPC<br>- RPC\_PROTSEQ\_HTTP<br><br>**データ型:** FWP\_UINT8 |
 | - **FWPM\_CONDITION\_RPC\_AUTH\_TYPE** | 認証サービスの種類。 認証サービスの種類の詳細については、「 [**Authentication-Service Constants」を**](https://learn.microsoft.com/ja-jp/windows/desktop/Rpc/authentication-service-constants)参照してください。 **データ型:** FWP\_UINT8 |
 | - **FWPM\_CONDITION\_RPC\_AUTH\_LEVEL** | 認証サービス レベル。 認証サービス レベルの詳細については、「 [**認証レベルの定数**](https://learn.microsoft.com/ja-jp/windows/desktop/Rpc/authentication-level-constants)」を参照してください。 **データ型:** FWP\_UINT8 |
 | - **FWPM\_CONDITION\_SEC\_ENCRYPT\_ALGORITHM** | 証明書ベースのセキュリティ サービス プロバイダー インターフェイス (SSPI) 暗号化アルゴリズム。**データ型:** FWP\_UINT32 |
 | - **FWPM\_CONDITION\_SEC\_KEY\_SIZE** | 証明書ベースの SSPI 暗号化キーのサイズ。**データ型:** FWP\_UINT32 |
-| - **FWPM\_CONDITION\_IP\_LOCAL\_ADDRESS\_V4** | ローカル IPv4 アドレス。 **データ型: **<br>- FWP\_V4\_ADDR\_MASK、または<br>- FWP\_UINT32 |
-| - **FWPM\_CONDITION\_IP\_LOCAL\_ADDRESS\_V6** | ローカル IPv6 アドレス。 **データ型: **<br>- FWP\_V6\_ADDR\_MASK、または<br>- FWP\_BYTE\_ARRAY16\_TYPE |
-| - **FWPM\_CONDITION\_IP\_REMOTE\_ADDRESS\_V4** | リモート IPv4 アドレス。 **データ型: **<br>- FWP\_V4\_ADDR\_MASK、または<br>- FWP\_UINT32 |
-| - **FWPM\_CONDITION\_IP\_REMOTE\_ADDRESS\_V6** | リモート IPv6 アドレス。 **データ型: **<br>- FWP\_V6\_ADDR\_MASK、または<br>- FWP\_BYTE\_ARRAY16\_TYPE |
+| - **FWPM\_CONDITION\_IP\_LOCAL\_ADDRESS\_V4** | ローカル IPv4 アドレス。 **データ型:** <br>- FWP\_V4\_ADDR\_MASK、または<br>- FWP\_UINT32 |
+| - **FWPM\_CONDITION\_IP\_LOCAL\_ADDRESS\_V6** | ローカル IPv6 アドレス。 **データ型:** <br>- FWP\_V6\_ADDR\_MASK、または<br>- FWP\_BYTE\_ARRAY16\_TYPE |
+| - **FWPM\_CONDITION\_IP\_REMOTE\_ADDRESS\_V4** | リモート IPv4 アドレス。 **データ型:** <br>- FWP\_V4\_ADDR\_MASK、または<br>- FWP\_UINT32 |
+| - **FWPM\_CONDITION\_IP\_REMOTE\_ADDRESS\_V6** | リモート IPv6 アドレス。 **データ型:** <br>- FWP\_V6\_ADDR\_MASK、または<br>- FWP\_BYTE\_ARRAY16\_TYPE |
 | - **FWPM\_CONDITION\_PIPE** | リモートの名前付きパイプの名前。**データ型:** FWP\_BYTE\_BLOB\_TYPE |
 | - **FWPM\_CONDITION\_PROCESS\_WITH\_RPC\_IF\_UUID** | RPC インターフェイスを使用したプロセスの UUID。**データ型:** FWP\_BYTE\_ARRAY16\_TYPE |
 | - **FWPM\_CONDITION\_RPC\_EP\_VALUE** | 内部使用のために予約されています。**データ型:** FWP\_BYTE\_BLOB\_TYPE |
@@ -1979,8 +1929,6 @@ IP アドレスがFWP\_UINT32形式で格納されている場合、または IP
 ## フィルター条件 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/filtering-conditions
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 条件をフィルター処理するための WFP API 定数。
 
 このセクションには、条件をフィルター処理するための定数が含まれています。
@@ -1996,8 +1944,6 @@ IP アドレスがFWP\_UINT32形式で格納されている場合、または IP
 ## 各フィルタリング 層で使用可能なフィルター条件 (Fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/filtering-conditions-available-at-each-filtering-layer
-- Service: windows-api-desktop-tech / networking
-- Article date: 2024-05-02
 - Summary: Windows フィルタリング プラットフォーム (WFP) フィルター エンジンでは、各フィルター レイヤーで異なるフィルター条件のセットがサポートされています。
 
 Windows フィルタリング プラットフォーム (WFP) フィルター エンジンでは、各フィルター レイヤーで異なるフィルター条件のセットがサポートされています。
@@ -2762,8 +2708,6 @@ Windows フィルタリング プラットフォーム (WFP) フィルター エ
 ## フィルターの削除の強制 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/forcing-filter-deletion
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のサンプル コードは、TakeOwnership 権限を持つユーザーがフィルターを削除できるようにする方法を示しています。
 
 次のサンプル コードは、TakeOwnership 権限を持つユーザーがフィルターを削除できるようにする方法を示しています。
@@ -3004,8 +2948,6 @@ CLEANUP:
 ## WFP 列挙型 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/fwp-enums
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) API 列挙型は次のとおりです。
 
 Windows フィルタリング プラットフォーム (WFP) API 列挙型は次のとおりです。
@@ -3071,8 +3013,6 @@ IPsec の種類
 ## WFP 関数 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/fwp-functions
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: WFP 関数
 
 Windows フィルタリング プラットフォーム (WFP) 関数の領域は次のとおりです。
@@ -3089,8 +3029,6 @@ Windows フィルタリング プラットフォーム (WFP) 関数の領域は�
 ## IKE/AuthIP 関数 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/fwp-ike-functions
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: (WFP) キー モジュールの操作に使用される関数 \ 8212;インターネット キー 交換 (IKE)、インターネット キー Exchange v2 (IKEv2)、および認証済みインターネット プロトコル (AuthIP)。
 
 キー モジュール (インターネット キー 交換 (IKE)、インターネット キー交換 v2 (IKEv2)、認証インターネット プロトコル (AuthIP)) と対話するために使用される Windows フィルタリング プラットフォーム (WFP) 関数は次のとおりです。
@@ -3119,8 +3057,6 @@ Windows フィルタリング プラットフォーム (WFP) 関数の領域は�
 ## IPsec 関数 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/fwp-ipsec-functions
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: IPsec 関数
 
 インターネット プロトコル セキュリティ (IPsec) と対話する Windows フィルタリング プラットフォーム (WFP) 関数は次のとおりです。
@@ -3190,8 +3126,6 @@ Windows フィルタリング プラットフォーム (WFP) 関数の領域は�
 ## 管理機能 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/fwp-mgmt-functions
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: フィルター エンジンの Windows フィルター プラットフォーム (WFP) 管理機能は次のとおりです。
 
 フィルター エンジンの Windows フィルター プラットフォーム (WFP) 管理機能は次のとおりです。
@@ -3372,8 +3306,6 @@ vSwitch 管理
 ## Windows フィルタリング プラットフォーム API リファレンス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/fwp-reference
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム API リファレンス
 
 Windows フィルタリング プラットフォーム API リファレンスは、次のセクションに分かれています。
@@ -3390,8 +3322,6 @@ Windows フィルタリング プラットフォーム API リファレンスは
 ## WFP 構造体 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/fwp-structs
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) API の構造は次のとおりです。
 
 Windows フィルタリング プラットフォーム (WFP) API の構造は次のとおりです。
@@ -3630,8 +3560,6 @@ IPsec 構造体
 ## 保証された暗号化 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/guaranteed-encryption
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 保証された暗号化 IPsec ポリシー シナリオでは、一致するすべてのトラフィックに IPsec 暗号化が必要です。 このポリシーは、トランスポート モード ポリシー オプションの 1 つと組み合わせて指定する必要があります。
 
 保証された暗号化 IPsec ポリシー シナリオでは、一致するすべてのトラフィックに IPsec 暗号化が必要です。 このポリシーは、トランスポート モード ポリシー オプションの 1 つと組み合わせて指定する必要があります。
@@ -3762,8 +3690,6 @@ IPsec 構造体
 ## フィルターの削除の妨げ - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/hindering-filter-deletion
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のコード例は、DACL を設定してフィルターを削除しにくくする方法を示しています。
 
 次のコード例は、DACL を設定してフィルターの削除を困難にする方法を示しています。
@@ -3890,8 +3816,6 @@ CLEANUP:
 ## IKE/AuthIP の除外 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/ike-exemptions
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: インターネット キー Exchange (IKE) と認証済みインターネット プロトコル (AuthIP) を機能させるには、IPsec フィルタリングからネットワーク トラフィックを除外する必要があります。
 
 インターネット プロトコル セキュリティ (IPsec) キー モジュール、インターネット キー 交換 (IKE) および認証済みインターネット プロトコル (AuthIP) が機能するためには、IPsec フィルタリングからネットワーク トラフィックを除外する必要があります。
@@ -3920,8 +3844,6 @@ IKE および AuthIP 除外フィルターは、すべてのアドレスに対�
 ## プロバイダーのインストール - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/installing-a-provider
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のサンプル コードは、Windows フィルター プラットフォームのプロバイダーのインストール操作を示しています。
 
 次のサンプル コードは、Windows フィルタリング プラットフォームのプロバイダーのインストール操作を示しています。
@@ -4046,8 +3968,6 @@ CLEANUP:
 ## IPsec の構成 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/ipsec-configuration
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) は、セキュリティが強化された Windows ファイアウォールの基になるプラットフォームです。
 
 Windows フィルタリング プラットフォーム (WFP) は、セキュリティが強化された Windows ファイアウォールの基になるプラットフォームです。 WFP は、ネットワーク フィルター規則を構成するために使用されます。これには、IPsec によるネットワーク トラフィックのセキュリティ保護を制御する規則が含まれます。 アプリケーション開発者は、セキュリティが強化された Windows ファイアウォール用の Microsoft 管理コンソール (MMC) スナップインで公開されるモデルよりも細かいネットワーク トラフィック フィルタリング モデルを利用するために、WFP API を使用して IPsec を直接構成できます。
@@ -4137,8 +4057,6 @@ IPsec を使用して実装できる分離ポリシーの例を次に示しま�
 ## ログ記録 (Windows フィルタリング プラットフォーム) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/logging
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) では、パケット ドロップと IKE/AuthIP エラーのログ記録が提供されます。
 
 Windows フィルタリング プラットフォーム (WFP) では、パケット ドロップと IKE/AuthIP エラーのログ記録が提供されます。
@@ -4168,8 +4086,6 @@ Windows フィルタリング プラットフォーム (WFP) では、パケッ�
 ## レイヤー識別子のフィルター処理 (Fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/management-filtering-layer-identifiers-
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: WFP API 管理フィルターレイヤー識別子定数。
 
 Windows フィルタリング プラットフォーム (WFP) レイヤー識別子はそれぞれ GUID で表されます。 これらの識別子は次のように定義されます。
@@ -4368,8 +4284,6 @@ Windows 8およびWindows Server 2012以降のリリースで使用できます�
 ## サブレイヤー識別子のフィルター処理 (Fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/management-filtering-sublayer-identifiers
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: サブレイヤー識別子定数をフィルター処理する WFP API 管理。
 
 Windows フィルタリング プラットフォーム (WFP) サブレイヤー識別子はそれぞれ GUID で表されます。
@@ -4430,8 +4344,6 @@ Windows 8、Windows Server 2012、以降でのみ使用できます。
 ## 手動 SA - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/manual-ipsec-sas
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 手動セキュリティ アソシエーション (SA) IPsec ポリシー シナリオでは、呼び出し元は IPsec SA を直接指定してネットワーク トラフィックをセキュリティで保護することで、組み込みの IPsec キー モジュール (IKE および AuthIP) をバイパスできます。
 
 手動セキュリティ アソシエーション (SA) IPsec ポリシー シナリオでは、呼び出し元は IPsec SA を直接指定してネットワーク トラフィックをセキュリティで保護することで、組み込みの IPsec キー モジュール (IKE および AuthIP) をバイパスできます。
@@ -4498,8 +4410,6 @@ IP アドレスが適切に設定されている両方のマシンで、次の�
 ## 手動 SA キー設定 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/manual-sa-keying
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のサンプル コードでは、Windows フィルタリング プラットフォームを使用してセキュリティ アソシエーション (SA) を作成する方法を示します。
 
 次のサンプル コードは、Windows フィルター プラットフォームを使用してセキュリティ アソシエーション (SA) を作成する方法を示しています。
@@ -4774,8 +4684,6 @@ CLEANUP:
 ## フィルターの変更の監視 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/monitoring-filter-changes
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のサンプル コードは、サーバー アプリケーションに影響を与える可能性があるフィルターの追加と削除を監視する方法を示しています。
 
 次のサンプル コードは、サーバー アプリケーションに影響を与える可能性があるフィルターの追加と削除を監視する方法を示しています。
@@ -4964,8 +4872,6 @@ CLEANUP:
 ## ネゴシエーション探索トランスポート モード - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/negotiation-discovery-transport-mode
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: ネゴシエーション探索トランスポート モード IPsec ポリシー シナリオでは、一致するすべての受信トラフィックに対して IPsec トランスポート モード保護が必要であり、送信トラフィックを照合するための IPsec 保護が要求されます。
 
 ネゴシエーション探索トランスポート モード IPsec ポリシー シナリオでは、一致するすべての受信トラフィックに対して IPsec トランスポート モード保護が必要であり、送信トラフィックを照合するための IPsec 保護が要求されます。 そのため、送信接続はクリア テキストへのフォールバックを許可されますが、受信接続にはフォールバックできません。
@@ -5075,8 +4981,6 @@ CLEANUP:
 ## 境界モードでのネゴシエーション探索トランスポート モード - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/negotiation-discovery-transport-mode-in-boundary-mode
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 境界モードの IPsec ポリシー シナリオのネゴシエーション探索トランスポート モードは、一致するすべてのトラフィックに対して IPsec トランスポート モード保護を要求します。
 
 境界モードの IPsec ポリシー シナリオのネゴシエーション探索トランスポート モードは、一致するすべてのトラフィックに対して IPsec トランスポート モード保護を要求します。 IKE/AuthIP ネゴシエーションが失敗した場合、受信接続と送信接続の両方がクリア テキストにフォールバックできます。
@@ -5170,8 +5074,6 @@ CLEANUP:
 ## オブジェクト管理 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/object-management
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: このセクションでは、Windows フィルタリング プラットフォーム (WFP) API オブジェクトの種類の正しい使用方法について説明します。
 
 このセクションでは、Windows フィルタリング プラットフォーム (WFP) API オブジェクトの種類の正しい使用方法について説明します。
@@ -5232,8 +5134,6 @@ WFP API はトランザクションであり、ほとんどの関数呼び出し
 ## オブジェクト モデル - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/object-model
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次の表に、Windows フィルタリング プラットフォーム (WFP) によって提供されるさまざまな API セットを使用して操作できるオブジェクトの種類を示します。
 
 次の表に、Windows フィルタリング プラットフォーム (WFP) によって提供されるさまざまな API セットを使用して操作できるオブジェクトの種類を示します。
@@ -5258,8 +5158,6 @@ WFP API によって公開されるオブジェクトの種類には、一貫し
 ## アプリケーションとユーザーの許可とブロック - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/permitting-and-blocking-applications-and-users
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のサンプル コードは、ユーザーまたはアプリケーション ID によって評価されるフィルターを追加する方法を示しています。
 
 次のサンプル コードは、ユーザーまたはアプリケーション ID によって評価されるフィルターを追加する方法を示しています。
@@ -5401,8 +5299,6 @@ CLEANUP:
 ## フィルター条件の設定 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/populating-filter-conditions
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のサンプル コードは、サーバー アプリケーションで使用されるフィルター条件を設定して、それに影響を与えるフィルターとイベントを検索する方法を示しています。
 
 次のサンプル コードは、サーバー アプリケーションで使用されるフィルター条件を設定して、それに影響を与えるフィルターとイベントを検索する方法を示しています。
@@ -5530,8 +5426,6 @@ CLEANUP:
 ## ポート スキャンの防止 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/preventing-port-scanning
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のサンプル コードは、ステルス 破棄とサイレント ドロップを使用してポート スキャンを防止する方法を示しています。
 
 次のサンプル コードは、ステルス 破棄とサイレント ドロップを使用してポート スキャンを防止する方法を示しています。
@@ -5655,8 +5549,6 @@ CLEANUP:
 ## トランスポート モード - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/regular-transport-mode
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: トランスポート モードの IPsec ポリシー シナリオでは、一致するすべてのトラフィックに対して IPsec トランスポート モード保護が必要です。
 
 トランスポート モードの IPsec ポリシー シナリオでは、一致するすべてのトラフィックに対して IPsec トランスポート モード保護が必要です。 一致するクリア テキスト トラフィックは、IKE または AuthIP ネゴシエーションが正常に完了するまで破棄されます。 ネゴシエーションが失敗した場合、対応する IP アドレスとの接続は切断されたままになります。
@@ -5742,8 +5634,6 @@ CLEANUP:
 ## リモート ID 承認 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/remote-identity-authorization
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: リモート ID 承認 IPsec ポリシー シナリオでは、受信接続は、Windows セキュリティ記述子 (SD) アクセス制御リスト (ACL) で指定されている特定のリモート セキュリティ プリンシパルのセットから取得される必要があります。
 
 リモート ID 承認 IPsec ポリシー シナリオでは、受信接続は、Windows セキュリティ記述子 (SD) アクセス制御リスト (ACL) で指定されている特定のリモート セキュリティ プリンシパルのセットから取得される必要があります。 リモート ID (IPsec によって決定される) が許可されている ID のセットと一致しない場合、接続は切断されます。 このポリシーは、トランスポート モード ポリシー オプションの 1 つと組み合わせて指定する必要があります。
@@ -5870,8 +5760,6 @@ AuthIP が有効になっている場合は、2 つのセキュリティ記述�
 ## ポートの予約 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/reserving-ports
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のサンプル コードは、リソース割り当てレイヤーを使用して、管理者向けのポートの範囲を予約する方法を示しています。
 
 次のサンプル コードは、リソース割り当てレイヤーを使用して、管理者向けのポートの範囲を予約する方法を示しています。
@@ -6045,8 +5933,6 @@ CLEANUP:
 ## TCP パケット フロー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/tcp-packet-flows
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 一般的な TCP セッション中に Windows フィルタリング プラットフォーム (WFP) フィルター エンジンのレイヤーが走査される順序。
 
 このセクションでは、一般的な TCP セッション中に Windows フィルタリング プラットフォーム (WFP) フィルター エンジンのレイヤーが走査される順序について説明します。
@@ -6155,8 +6041,6 @@ TCP 接続終了は WFP レイヤーでは示されません。
 ## トンネル モード - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/tunnel-mode
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: トンネル モード IPsec ポリシー シナリオは、2 つのトンネル エンドポイント間で一致するすべてのトラフィックに IPsec トンネル モード保護を適用するために使用されます。
 
 トンネル モード IPsec ポリシー シナリオは、2 つのトンネル エンドポイント間で一致するすべてのトラフィックに IPsec トンネル モード保護を適用するために使用されます。
@@ -6172,8 +6056,6 @@ Windows フィルタリング プラットフォーム (WFP) を使用してト�
 ## UDP パケット フロー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/udp-packet-flows
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) フィルター エンジンのレイヤーが一般的な UDP セッション中に走査される順序。
 
 このセクションでは、一般的な UDP セッション中に Windows フィルタリング プラットフォーム (WFP) フィルター エンジンのレイヤーが走査される順序について説明します。
@@ -6254,8 +6136,6 @@ UDP 接続の終了は、WFP レイヤーでは示されません。
 ## プロバイダーのアンインストール - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/uninstalling-a-provider
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のサンプル コードは、プロバイダーのインストールを削除するために必要なプロセスを示しています。
 
 次のサンプル コードは、プロバイダーのインストールを削除するために必要なプロセスを示しています。
@@ -6358,8 +6238,6 @@ CLEANUP:
 ## 分類オプションの使用 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/using-classify-options
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のコード サンプルでは、フィルター処理プロセスを変更するためにフィルター分類オプションを使用する方法を示します。
 
 次のコード サンプルは、フィルター処理プロセスを変更するためにフィルター分類オプションを使用する方法を示しています。
@@ -6646,8 +6524,6 @@ DWORD wmain(int argc,
 ## トランスポート モードの使用 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/using-transport-mode
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のサンプル コードでは、ユーザー認証とネゴシエーション検出で AuthIP を使用して IPsec トランスポート モードを構成する方法を示します。
 
 次のサンプル コードは、ユーザー認証とネゴシエーション検出で AuthIP を使用して IPsec トランスポート モードを構成する方法を示しています。
@@ -7053,8 +6929,6 @@ CLEANUP:
 ## トンネル モードの使用 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/using-tunnel-mode
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のサンプル コードは、Windows フィルタリング プラットフォーム (WFP) API を使用してポイントツーポイント IPsec トンネルを構成する方法を示しています。
 
 次のサンプル コードは、Windows フィルタリング プラットフォーム (WFP) API を使用してポイントツーポイント IPsec トンネルを構成する方法を示しています。
@@ -7237,8 +7111,6 @@ CLEANUP:
 ## Windows フィルター プラットフォームの使用 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/using-windows-filtering-platform
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のコード サンプルは、Windows フィルター プラットフォーム (WFP) の基本的な操作を示しています。
 
 次のコード サンプルは、基本的な Windows フィルター プラットフォーム (WFP) 操作を示しています。
@@ -7290,8 +7162,6 @@ CLEANUP:
 ## 現在の状態の表示 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/viewing-current-state
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 次のサンプル コードは、サーバー アプリケーションに影響を与える可能性があるすべてのフィルターを検索する方法を示しています。
 
 次のサンプル コードは、サーバー アプリケーションに影響を与える可能性があるすべてのフィルターを検索する方法を示しています。
@@ -7446,8 +7316,6 @@ CLEANUP:
 ## WFP 構成 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wfp-configuration
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: このセクションでは、Windows フィルタリング プラットフォーム (WFP) の構成と、WFP の既定の設定をオーバーライドする方法について説明します。
 
 このセクションでは、Windows フィルタリング プラットフォーム (WFP) の構成と、WFP の既定の設定をオーバーライドする方法について説明します。
@@ -7462,8 +7330,6 @@ CLEANUP:
 ## WFP エラー コード (Winerror.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wfp-error-codes
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: (WFP) 固有のエラー コード。
 
 Windows フィルタリング プラットフォーム (WFP) 固有のエラー コードは次のとおりです。
@@ -7685,8 +7551,6 @@ WFP では、最大 2 つの 6 つのサブレイヤーがサポートされま�
 ## WFP 監視 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wfp-monitoring
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: このセクションでは、Windows フィルタリング プラットフォーム (WFP) 監視システムについて説明します。
 
 このセクションでは、Windows フィルタリング プラットフォーム (WFP) 監視システムについて説明します。
@@ -7700,8 +7564,6 @@ WFP では、最大 2 つの 6 つのサブレイヤーがサポートされま�
 ## WFP Version-Independent 名と特定の Windows バージョンのターゲティング - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wfp-version-independent-names-and-targeting-specific-versions-of-windows
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: 多くの場合、Windows フィルタリング プラットフォーム (WFP) API には、複数のバージョンの関数または構造体が用意されています。
 
 多くの場合、Windows フィルタリング プラットフォーム (WFP) API には、複数のバージョンの関数または構造体が用意されています。
@@ -7748,8 +7610,6 @@ fwpvi.h ヘッダー ファイルは、Windows 7 SDK と WDK 以降に含まれ�
 ## Windows フィルタリング プラットフォームの新機能 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/what-s-new-in-windows-filtering-platform
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows 8とWindows Server 2012では、新しい Windows フィルター プラットフォームプログラミング要素が導入されています。
 
 Windows 8とWindows Server 2012では、新しい Windows フィルター プラットフォームプログラミング要素が導入されています。 新機能には、次のものが含まれます。
@@ -7926,8 +7786,6 @@ Windows 8とWindows Server 2012用に多くの新しい API が追加されま�
 ## WFP 定数 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/windows-filtering-platform-api-constants
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: WFP 定数
 
 このセクションでは、Windows フィルタリング プラットフォーム (WFP) API によって公開される定数について説明します。
@@ -7951,8 +7809,6 @@ Windows 8とWindows Server 2012用に多くの新しい API が追加されま�
 ## WFP アーキテクチャ - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/windows-filtering-platform-architecture-overview
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: このセクションでは、Windows フィルタリング プラットフォームアーキテクチャの概要について説明します。
 
 次の図は、Windows フィルタリング プラットフォーム (WFP) の基本的なアーキテクチャを示しています。
@@ -7990,8 +7846,6 @@ Windows フィルタリング プラットフォームには、IPsec のセキ�
 ## Windows フィルタリング プラットフォーム - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/windows-filtering-platform-start-page
-- Service: windows-api-desktop-tech / networking
-- Article date: 2018-05-31
 - Summary: Windows フィルタリング プラットフォーム (WFP) は、ネットワーク フィルタリング アプリケーションを作成するためのプラットフォームを提供する一連の API およびシステム サービスです。
 
 ### 目的
@@ -8021,8 +7875,6 @@ Windows フィルター プラットフォームは、Windows Vista 以降を実
 ## MSFT\_DNSClientCache クラスの Clear メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/dnsclientcimprov/clear-msft-dnsclientcache
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: DNS クライアント キャッシュからキャッシュ レコードを削除します。
 
 DNS クライアント キャッシュからキャッシュ レコードを削除します。
@@ -8054,8 +7906,6 @@ uint32 Clear();
 ## DnsClientCim プロバイダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/dnsclientcimprov/dns-client-classes
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Dnsclientcim プロバイダーは、ドメイン ネーム システム (DNS) クライアントと対話する WMI クラスをサポートしています。
 
 Dnsclientcim プロバイダーは、ドメイン ネーム システム (DNS) クライアントと対話する WMI クラスをサポートしています。
@@ -8067,8 +7917,6 @@ Dnsclientcim プロバイダーは、ドメイン ネーム システム (DNS) �
 ## MSFT\_DNSClient クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/dnsclientcimprov/msft-dnsclient
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: DNS クライアントを表します。
 
 DNS クライアントを表します。
@@ -8913,8 +8761,6 @@ DNS 登録中に接続に DNS サフィックスを使用するかどうかを�
 ## MSFT\_DNSClient クラスの RequestStateChange メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/dnsclientcimprov/msft-dnsclient-requeststatechange
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: DNS クライアントの状態を変更する要求を開始します。 このメソッドは CIM\_EnabledLogicalElement から継承されます。
 
 DNS クライアントの状態を変更する要求を開始します。
@@ -8992,8 +8838,6 @@ uint32 RequestStateChange(
 ## MSFT\_DNSClientCache クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/dnsclientcimprov/msft-dnsclientcache
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: DNS クライアント キャッシュ内のレコードを表します。
 
 DNS クライアント キャッシュ内のレコードを表します。
@@ -9157,8 +9001,6 @@ class MSFT_DNSClientCache : CIM_ManagedElement
 ## MSFT\_DNSClientGlobalSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/dnsclientcimprov/msft-dnsclientglobalsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: グローバル DNS クライアント設定のセットを表します。
 
 グローバル DNS クライアント設定のセットを表します。
@@ -9321,8 +9163,6 @@ DNS クライアントの IP バージョンを取得します。
 ## MSFT\_DNSClientServerAddress クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/dnsclientcimprov/msft-dnsclientserveraddress
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: サーバーへのリモート接続に関するアドレス情報を含む、DNS サーバーへのインターフェイスを表します。
 
 サーバーへのリモート接続に関するアドレス情報を含む、DNS サーバーへのインターフェイスを表します。
@@ -9870,8 +9710,6 @@ Note
 ## MSFT\_DNSClientServerAddress クラスの RequestStateChange メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/dnsclientcimprov/msft-dnsclientserveraddress-requeststatechange
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: DNS サーバー インターフェイスの状態を変更する要求を開始します。 このメソッドは CIM\_EnabledLogicalElement から継承されます。
 
 DNS サーバー インターフェイスの状態を変更する要求を開始します。
@@ -9949,8 +9787,6 @@ uint32 RequestStateChange(
 ## MSFT\_DNSClient クラスの Register メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/dnsclientcimprov/register-msft-dnsclient
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ローカル コンピューターのアドレスを DNS サーバーに登録します。
 
 ローカル コンピューターのアドレスを DNS サーバーに登録します。
@@ -9982,8 +9818,6 @@ uint32 Register();
 ## WFP WMI プロバイダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/fwp-wmi
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2024-05-14
 - Summary: Windows フィルター プラットフォーム WMI プロバイダーは次のとおりです。
 
 Windows Management Instrumentation [(WMI) プロバイダー](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/wmi-start-page) Windows フィルター プラットフォーム (WFP) は次のとおりです。
@@ -10006,8 +9840,6 @@ Windows Management Instrumentation [(WMI) プロバイダー](https://learn.micr
 ## MsNetImPlatform プロバイダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/ndisimplatcimprov/lbfo-classes
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このセクションでは、NdisIMPlatCim.dllで実装される MsNetImPlatform プロバイダー クラスのリファレンス情報を提供します。
 
 このセクションでは、NdisIMPlatCim.dllで実装 **MsNetImPlatform** プロバイダー クラスのリファレンス情報を提供します。
@@ -10019,8 +9851,6 @@ Windows Management Instrumentation [(WMI) プロバイダー](https://learn.micr
 ## MSFT\_NetImPlatAdapter クラス (MsNetImPlatform) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/ndisimplatcimprov/msft-netimplatadapter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: IM プラットフォーム (つまり) で使用されるネットワーク アダプターを表します。メンバーとチーム NIC。
 
 IM プラットフォーム (つまり) で使用されるネットワーク アダプターを表します。メンバーとチーム NIC。
@@ -10117,8 +9947,6 @@ class MSFT_NetImPlatAdapter : CIM_EnabledLogicalElement
 ## MSFT\_NetImPlatProvider クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/ndisimplatcimprov/msft-netimplatprovider
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: IMPlatform プロバイダーを表します。
 
 IMPlatform プロバイダーを表します。
@@ -10175,8 +10003,6 @@ LWF の NetcfgInstanceId。
 ## MSFT\_NetImPlatTeam クラス (MsNetImPlatform) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/ndisimplatcimprov/msft-netimplatteam
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: IM プラットフォームのチームを表します。
 
 IM プラットフォームのチームを表します。
@@ -10233,8 +10059,6 @@ class MSFT_NetImPlatTeam : CIM_ManagedElement
 ## MSFT\_NetLbfoProvider クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/ndisimplatcimprov/msft-netlbfoprovider
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Lbfo プロバイダーを表します。
 
 Lbfo プロバイダーを表します。
@@ -10271,8 +10095,6 @@ class MSFT_NetLbfoProvider : MSFT_NetImPlatProvider
 ## MSFT\_NetLbfoTeam クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/ndisimplatcimprov/msft-netlbfoteam
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Lbfo チームを表します。
 
 Lbfo チームを表します。
@@ -10357,8 +10179,6 @@ class MSFT_NetLbfoTeam : MSFT_NetImPlatTeam
 ## MSFT\_NetLbfoTeam\_Provider クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/ndisimplatcimprov/msft-netlbfoteam-provider
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Lbfo チームとそのプロバイダーの間の関連付けを表します。
 
 Lbfo チームとそのプロバイダーの間の関連付けを表します。
@@ -10416,8 +10236,6 @@ LbfoTeam に関連付けられている LbfoTeamProvider。
 ## MSFT\_NetLbfoTeam\_TeamMember クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/ndisimplatcimprov/msft-netlbfoteam-teammember
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Lbfo チームとそのメンバーの間の関連付けを表します。
 
 Lbfo チームとそのメンバーの間の関連付けを表します。
@@ -10475,8 +10293,6 @@ LbfoTeam に関連付けられている LbfoTeamMember。
 ## MSFT\_NetLbfoTeam\_TeamNic クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/ndisimplatcimprov/msft-netlbfoteam-teamnic
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Lbfo チームとその TeamNics の間の関連付けを表します。
 
 Lbfo チームとその TeamNics の間の関連付けを表します。
@@ -10534,8 +10350,6 @@ LbfoTeam に関連付けられている LbfoTeamNic。
 ## MSFT\_NetLbfoTeamMember クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/ndisimplatcimprov/msft-netlbfoteammember
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Lbfo チームのメンバーを表します。
 
 Lbfo チームのメンバーを表します。
@@ -10598,8 +10412,6 @@ class MSFT_NetLbfoTeamMember : MSFT_NetImPlatAdapter
 ## MSFT\_NetLbfoTeamNic クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/ndisimplatcimprov/msft-netlbfoteamnic
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Lbfo チームのチーム NIC である NetAdapter を表します。
 
 Lbfo チームのチーム NIC である NetAdapter を表します。
@@ -10661,8 +10473,6 @@ TeamNic の VlanID。
 ## MSFT\_NetLbfoTeam クラスの名前変更メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/ndisimplatcimprov/rename-msft-netlbfoteam
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: チームの名前を変更します。
 
 チームの名前を変更します。
@@ -10704,8 +10514,6 @@ uint32 Rename(
 ## MSFT\_NetAdapter クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadapter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターを無効にします。
 
 ネットワーク アダプターを無効にします。
@@ -10740,8 +10548,6 @@ uint32 Disable(
 ## MSFT\_NetAdapterBindingSettingData クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadapterbindingsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターへのバインドを無効にします。
 
 ネットワーク アダプターへのバインドを無効にします。
@@ -10776,8 +10582,6 @@ uint32 Disable(
 ## MSFT\_NetAdapterChecksumOffloadSettingData クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadapterchecksumoffloadsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの TCPIP チェックサム オフロード プロパティを無効にします。
 
 ネットワーク アダプターの TCPIP チェックサム オフロード プロパティを無効にします。
@@ -10830,8 +10634,6 @@ uint32 Disable(
 ## MSFT\_NetAdapterEncapsulatedPacketTaskOffloadSettingData クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadapterencapsulatedpackettaskoffloadsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターのカプセル化オフロードプロパティを無効にします。
 
 ネットワーク アダプターのカプセル化オフロードプロパティを無効にします。
@@ -10866,8 +10668,6 @@ uint32 Disable(
 ## MSFT\_NetAdapterIPsecOffloadV2SettingData クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadapteripsecoffloadv2settingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターで IPsec タスク オフロード v2 を無効にします。
 
 ネットワーク アダプターで IPsec タスク オフロード v2 を無効にします。
@@ -10908,8 +10708,6 @@ uint32 Disable(
 ## MSFT\_NetAdapterLsoSettingData クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadapterlsosettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの LSO (Large Send Offload) プロパティを無効にします。
 
 ネットワーク アダプターの LSO (Large Send Offload) プロパティを無効にします。
@@ -10950,8 +10748,6 @@ uint32 Disable(
 ## MSFT\_NetAdapterPowerManagementSettingData クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadapterpowermanagementsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: アダプターの特定の電源管理機能を無効にするメソッドを提供します。
 
 アダプターの特定の電源管理機能を無効にするメソッドを提供します。
@@ -11010,8 +10806,6 @@ uint32 Disable(
 ## MSFT\_NetAdapterQosSettingData クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadapterqossettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの QoS を無効にします。
 
 ネットワーク アダプターの QoS を無効にします。
@@ -11046,8 +10840,6 @@ uint32 Disable(
 ## MSFT\_NetAdapterRdmaSettingData クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadapterrdmasettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの Rdma を無効にします。
 
 ネットワーク アダプターの Rdma を無効にします。
@@ -11082,8 +10874,6 @@ uint32 Disable(
 ## MSFT\_NetAdapterRscSettingData クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadapterrscsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの受信セグメント結合 (RSC) プロパティを無効にします。
 
 ネットワーク アダプターの受信セグメント結合 (RSC) プロパティを無効にします。
@@ -11124,8 +10914,6 @@ uint32 Disable(
 ## MSFT\_NetAdapterRssSettingData クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadapterrsssettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの受信側スケーリング (RSS) プロパティを無効にします。
 
 ネットワーク アダプターの受信側スケーリング (RSS) プロパティを無効にします。
@@ -11160,8 +10948,6 @@ uint32 Disable(
 ## MSFT\_NetAdapterSriovSettingData クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadaptersriovsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの SRIOV プロパティを無効にします。
 
 ネットワーク アダプターの SRIOV プロパティを無効にします。
@@ -11196,8 +10982,6 @@ uint32 Disable(
 ## MSFT\_NetAdapterVmqSettingData クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadaptervmqsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの仮想マシン キュー (VMQ) を無効にします。
 
 ネットワーク アダプターの仮想マシン キュー (VMQ) を無効にします。
@@ -11232,8 +11016,6 @@ uint32 Disable(
 ## MSFT\_NetAdapter クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadapter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターを有効にします。
 
 ネットワーク アダプターを有効にします。
@@ -11268,8 +11050,6 @@ uint32 Enable(
 ## MSFT\_NetAdapterBindingSettingData クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadapterbindingsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターへのバインドを有効にします。
 
 ネットワーク アダプターへのバインドを有効にします。
@@ -11304,8 +11084,6 @@ uint32 Enable(
 ## MSFT\_NetAdapterChecksumOffloadSettingData クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadapterchecksumoffloadsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターで TCPIP チェックサム オフロード プロパティを有効にします。
 
 ネットワーク アダプターで TCPIP チェックサム オフロード プロパティを有効にします。
@@ -11358,8 +11136,6 @@ uint32 Enable(
 ## MSFT\_NetAdapterEncapsulatedPacketTaskOffloadSettingData クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadapterencapsulatedpackettaskoffloadsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターのカプセル化オフロード プロパティを有効にします。
 
 ネットワーク アダプターのカプセル化オフロード プロパティを有効にします。
@@ -11394,8 +11170,6 @@ uint32 Enable(
 ## MSFT\_NetAdapterIPsecOffloadV2SettingData クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadapteripsecoffloadv2settingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターで IPsec タスク オフロード v2 を有効にします。
 
 ネットワーク アダプターで IPsec タスク オフロード v2 を有効にします。
@@ -11436,8 +11210,6 @@ uint32 Enable(
 ## MSFT\_NetAdapterLsoSettingData クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadapterlsosettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの LSO (Large Send Offload) プロパティを有効にします。
 
 ネットワーク アダプターの LSO (Large Send Offload) プロパティを有効にします。
@@ -11478,8 +11250,6 @@ uint32 Enable(
 ## MSFT\_NetAdapterPowerManagementSettingData クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadapterpowermanagementsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: アダプターで特定の電源管理機能を有効にするメソッドを提供します。
 
 アダプターで特定の電源管理機能を有効にするメソッドを提供します。
@@ -11538,8 +11308,6 @@ uint32 Enable(
 ## MSFT\_NetAdapterQosSettingData クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadapterqossettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターで QoS を有効にします。
 
 ネットワーク アダプターで QoS を有効にします。
@@ -11574,8 +11342,6 @@ uint32 Enable(
 ## MSFT\_NetAdapterRdmaSettingData クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadapterrdmasettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターで Rdma を有効にします。
 
 ネットワーク アダプターで Rdma を有効にします。
@@ -11610,8 +11376,6 @@ uint32 Enable(
 ## MSFT\_NetAdapterRscSettingData クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadapterrscsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの受信セグメント結合 (RSC) プロパティを有効にします。
 
 ネットワーク アダプターの受信セグメント結合 (RSC) プロパティを有効にします。
@@ -11652,8 +11416,6 @@ uint32 Enable(
 ## MSFT\_NetAdapterRssSettingData クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadapterrsssettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの受信側スケーリング (RSS) プロパティを有効にします。
 
 ネットワーク アダプターの受信側スケーリング (RSS) プロパティを有効にします。
@@ -11688,8 +11450,6 @@ uint32 Enable(
 ## MSFT\_NetAdapterSriovSettingData クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadaptersriovsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターで SRIOV プロパティを有効にします。
 
 ネットワーク アダプターで SRIOV プロパティを有効にします。
@@ -11724,8 +11484,6 @@ uint32 Enable(
 ## MSFT\_NetAdapterVmqSettingData クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadaptervmqsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターで仮想マシン キュー (VMQ) を有効にします。
 
 ネットワーク アダプターで仮想マシン キュー (VMQ) を有効にします。
@@ -11760,8 +11518,6 @@ uint32 Enable(
 ## MSFT\_NetAdapter クラスの Lock メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/lock-msft-netadapter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターをロックします。
 
 ネットワーク アダプターをロックします。
@@ -11778,6 +11534,1029 @@ uint32 Lock(
 
 - *CmdletOutput* [out]
     - [**MSFT\_NetAdapter**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter) クラスの埋め込みインスタンス。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - NetAdapterCim.mof |
+| DLL | - NetAdapterCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter"} -->
+## MSFT\_NetAdapter クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter
+- Summary: 論理ネットワーク アダプター。
+
+論理ネットワーク アダプター
+
+次の構文はマネージド オブジェクト フォーマット (MOF) のコードを単純化したもので、すべての継承されたプロパティを含みます。
+
+### 構文
+
+```syntax
+[Dynamic, Provider("NetAdapterCim")]
+class MSFT_NetAdapter : CIM_NetworkPort
+{
+  string   Caption;
+  string   Description;
+  datetime InstallDate;
+  string   Name;
+  string   Status;
+  uint16   Availability;
+  uint32   ConfigManagerErrorCode;
+  boolean  ConfigManagerUserConfig;
+  string   CreationClassName;
+  string   DeviceID;
+  boolean  ErrorCleared;
+  string   ErrorDescription;
+  uint32   LastErrorCode;
+  string   PNPDeviceID;
+  uint16   PowerManagementCapabilities[];
+  boolean  PowerManagementSupported;
+  uint16   StatusInfo;
+  string   SystemCreationClassName;
+  string   SystemName;
+  uint64   Speed;
+  uint64   MaxSpeed;
+  uint64   RequestedSpeed;
+  uint16   UsageRestriction;
+  uint16   PortType;
+  string   OtherPortType;
+  string   OtherNetworkPortType;
+  uint16   PortNumber;
+  uint16   LinkTechnology;
+  string   OtherLinkTechnology;
+  string   PermanentAddress;
+  string   NetworkAddresses[];
+  boolean  FullDuplex;
+  boolean  AutoSense;
+  uint64   SupportedMaximumTransmissionUnit;
+  uint64   ActiveMaximumTransmissionUnit;
+  string   InterfaceDescription;
+  string   InterfaceName;
+  uint64   NetLuid;
+  string   InterfaceGuid;
+  uint32   InterfaceIndex;
+  string   DeviceName;
+  uint32   NetLuidIndex;
+  boolean  Virtual;
+  boolean  Hidden;
+  boolean  NotUserRemovable;
+  boolean  IMFilter;
+  uint32   InterfaceType;
+  boolean  HardwareInterface;
+  boolean  WdmInterface;
+  boolean  EndPointInterface;
+  boolean  iSCSIInterface;
+  uint32   State;
+  uint32   NdisMedium;
+  uint32   NdisPhysicalMedium;
+  uint32   InterfaceOperationalStatus;
+  boolean  OperationalStatusDownDefaultPortNotAuthenticated;
+  boolean  OperationalStatusDownMediaDisconnected;
+  boolean  OperationalStatusDownInterfacePaused;
+  boolean  OperationalStatusDownLowPowerState;
+  uint32   InterfaceAdminStatus;
+  uint32   MediaConnectState;
+  uint32   MtuSize;
+  uint16   VlanID;
+  uint64   TransmitLinkSpeed;
+  uint64   ReceiveLinkSpeed;
+  boolean  PromiscuousMode;
+  boolean  DeviceWakeUpEnable;
+  boolean  ConnectorPresent;
+  uint32   MediaDuplexState;
+  string   DriverDate;
+  uint64   DriverDateData;
+  string   DriverVersionString;
+  string   DriverName;
+  string   DriverDescription;
+  uint16   MajorDriverVersion;
+  uint16   MinorDriverVersion;
+  uint8    DriverMajorNdisVersion;
+  uint8    DriverMinorNdisVersion;
+  string   PnPDeviceID;
+  string   DriverProvider;
+  string   ComponentID;
+  uint32   LowerLayerInterfaceIndices[];
+  uint32   HigherLayerInterfaceIndices[];
+  boolean  AdminLocked;
+};
+```
+
+### メンバー
+
+**MSFT\_NetAdapter** クラスには、次の種類のメンバーがあります。
+
+- メソッド
+- プロパティ
+
+#### メソッド
+
+**MSFT\_NetAdapter** クラスには、これらのメソッドがあります。
+
+| Method | 説明 |
+| --- | --- |
+| [**無効にする**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadapter) | ネットワーク アダプターを無効にします。 |
+| [**有効にする**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadapter) | ネットワーク アダプターを有効にします。 |
+| [**ロック**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/lock-msft-netadapter) | ネットワーク アダプターをロックします。 |
+| [**名前の変更**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-rename) | ネットワーク アダプターの名前を変更します。 |
+| [**Restart**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/restart-msft-netadapter) | ネットワーク アダプターを再起動します。 |
+| [**Unlock**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/unlock-msft-netadapter) | ネットワーク アダプターのロックを解除します。 |
+
+#### プロパティ
+
+**MSFT\_NetAdapter** クラスには、これらのプロパティがあります。
+
+- **ActiveMaximumTransmissionUnit**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+- 修飾子: **Units** ("バイト")
+
+サポートできるアクティブまたはネゴシエートされた最大転送単位 (MTU)。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
+- **AdminLocked**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターの管理状態。 True の場合、ネットワーク アダプターはロックされ、そのプロパティの多くは、アダプターのロックが解除されていない限り変更できません。
+- **AutoSense**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ネットワーク ポートが接続されているネットワーク メディアの速度やその他の通信特性を自動的に決定できるかどうかを示すブール値。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
+- **可用性**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+デバイスの可用性と状態。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+
+| 値 | 意味 |
+| --- | --- |
+| - **その他**<br>- 1 (0x1) |  |
+| - **不明**<br>- 2 (0x2) |  |
+| - **実行中/完全電源**<br>- 3 (0x3) |  |
+| - **警告**<br>- 4 (0x4) |  |
+| - **テスト中**<br>- 5 (0x5) |  |
+| - **適用されない**<br>- 6 (0x6) |  |
+| - **電源オフ**<br>- 7 (0x7) |  |
+| - **Off Line**<br>- 8 (0x8) |  |
+| - **オフデューティ**<br>- 9 (0x9) |  |
+| - **Degraded**<br>- 10 (0xA) |  |
+| - **インストールされていません**<br>- 11 (0xB, 16進数) |  |
+| - **インストール エラー**<br>- 12 (0xC) |  |
+| - **省電力 - 不明**<br>- 13 (0xD) | デバイスは省電力モードであることがわかっていますが、正確な状態は不明です。 |
+| - **省電力 - 低電力モード**<br>- 14 (0xE) | デバイスは省電力状態ですが、まだ機能しており、パフォーマンスが低下している可能性があります。 |
+| - **省電力 - スタンバイ**<br>- 15 (0xF) | デバイスは機能していませんが、すぐにフルパワーになる可能性があります。 |
+| - **電源サイクル**<br>- 16 (0x10) |  |
+| - **省電力 - 警告**<br>- 17 (0x11) | デバイスは警告状態ですが、省電力モードでもあります。 |
+- **Caption**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+オブジェクトの簡単な説明テキスト。 このプロパティは [**CIM\_ManagedElement**](https://learn.microsoft.com/ja-jp/previous-versions/cc136871%28v=vs.85%29) から継承されます。
+- **ComponentID**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+PnP コンポーネント ID。ネットワーク アダプターのハードウェア ID とも呼ばれます。
+- **ConfigManagerErrorCode**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+Win32 Configuration Managerエラー コード。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+
+| 値 | 意味 |
+| --- | --- |
+| - 0 (0x0) | デバイスは正常に動作しています。 |
+| - 1 (0x1) | デバイスが正しく構成されていません。 |
+| - 2 (0x2) | Windowsは、このデバイスのドライバーを読み込めません。 |
+| - 3 (0x3) | このデバイスのドライバーが破損しているか、システムのメモリやその他のリソースが不足している可能性があります。 |
+| - 4 (0x4) | デバイスが正常に動作していません。 そのドライバーまたはレジストリの 1 つが破損している可能性があります。 |
+| - 5 (0x5) | デバイスのドライバーには、Windowsが管理できないリソースが必要です。 |
+| - 6 (0x6) | デバイスのブート構成が他のデバイスと競合しています。 |
+| - 7 (0x7) | フィルター処理できません。 |
+| - 8 (0x8) | デバイスのドライバー ローダーがありません。 |
+| - 9 (0x9) | デバイスが正常に動作していません。制御ファームウェアがデバイスのリソースを誤って報告しています。 |
+| - 10 (0xA) | デバイスを起動できません。 |
+| - 11 (0xB, 16進数) | デバイスに障害が発生しました。 |
+| - 12 (0xC) | デバイスで使用できる十分な空きリソースが見つかりません。 |
+| - 13 (0xD) | Windowsは、デバイスのリソースを確認できません。 |
+| - 14 (0xE) | コンピューターが再起動されるまで、デバイスが正常に動作できません。 |
+| - 15 (0xF) | 再列挙に問題が発生している可能性があるため、デバイスが正常に動作していません。 |
+| - 16 (0x10) | Windowsは、デバイスが使用するすべてのリソースを識別できません。 |
+| - 17 (0x11) | デバイスによって不明なリソースの種類が要求されています。 |
+| - 18 (0x12) | デバイス ドライバーを再インストールする必要があります。 |
+| - 19 (0x13) | VxD ローダーの使用中にエラーが発生しました。 |
+| - 20 (0x14) | レジストリが破損している可能性があります。 |
+| - 21 (0x15) | システム障害。 デバイス ドライバーを変更しても効果がない場合は、ハードウェアのドキュメントを参照してください。 デバイスを削除Windows。 |
+| - 22 (0x16) | デバイスが無効です。 |
+| - 23 (0x17) | システム障害。 デバイス ドライバーを変更しても効果がない場合は、ハードウェアのドキュメントを参照してください。 |
+| - 24 (0x18) | デバイスが存在しないか、正しく動作していないか、またはインストールされていないドライバーがあります。 |
+| - 25 (0x19) | Windowsはまだデバイスを設定しています。 |
+| - 26 (0x1A) | Windowsはまだデバイスを設定しています。 |
+| - 27 (0x1B) | 有効なログ構成がデバイスにありません。 |
+| - 28 (0x1C) | デバイス ドライバーがインストールされていません。 |
+| - 29 (0x1D) | デバイスは無効になっています。デバイスのファームウェアが必要なリソースを提供しませんでした。 |
+| - 30 (0x1E) | 別のデバイスで使用されている IRQ リソースが、デバイスで使用されています。 |
+| - 31 (0x1F) | デバイスが正常に動作していません。Windowsは、必要なデバイス ドライバーを読み込めません。 |
+- **ConfigManagerUserConfig**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+**True** の場合、デバイスによってユーザー定義の構成が使用されています。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+- **ConnectorPresent**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターにコネクタが存在するかどうかを示します。 この値は、これが物理アダプターの場合は TRUE に設定され、物理アダプターではない場合は FALSE に設定されます。
+- **CreationClassName**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+インスタンスの作成で使用されるクラスまたはサブクラスの名前。 クラスの他のキー プロパティと一緒に使うと、このプロパティによって、クラスとそのサブクラスのすべてのインスタンスを一意に識別できるようになります。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+- **説明**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+オブジェクトの説明テキスト。 このプロパティは [**CIM\_ManagedElement**](https://learn.microsoft.com/ja-jp/previous-versions/cc136871%28v=vs.85%29) から継承されます。
+- **DeviceID**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+論理デバイスに一意の名前を付けるアドレスまたはその他の識別情報。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+- **DeviceName**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+このアダプターのデバイス オブジェクトの名前。
+- **DeviceWakeUpEnable**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターが Wake On LAN 機能をサポートし、機能が有効になっている場合は TRUE、有効でない場合は FALSE。
+- **DriverDate**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+YYYY-MM-DD 形式のネットワーク アダプター ドライバーの日付。
+- **DriverDateData**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+FILETIME 形式のネットワーク アダプター ドライバーの日付。 これは、1601 年 1 月 1 日 (UTC) 以降を 100 ナノ秒間隔の数を表す 64 ビット値です。
+- **DriverDescription**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプター ドライバーの説明。
+- **DriverMajorNdisVersion**
+    - - データ型: **uint8**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプター ドライバーが準拠している NDIS のメジャー バージョン。
+- **DriverMinorNdisVersion**
+    - - データ型: **uint8**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプター ドライバーが準拠しているマイナー NDIS バージョン。
+- **DriverName**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプター ドライバーの名前。
+- **DriverProvider**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+ドライバー プロバイダー名。
+- **DriverVersionString**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプター ドライバーのバージョンを表す文字列。
+- **EndPointInterface**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+このインターフェイスはエンドポイント デバイスであり、ネットワークに接続する真のネットワーク インターフェイスではありません。
+- **ErrorCleared**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+**TRUE** の場合、**LastErrorCode** プロパティで報告されたエラーはクリアされます。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+- **ErrorDescription**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+**LastErrorCode** プロパティに記録されたエラーに関する情報と実行する是正措置を提供する自由形式の文字列。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+- **FullDuplex**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ポートが全二重モードで動作していることを示すブール値。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
+- **HardwareInterface**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターのインターフェイスは、ハードウェア デバイスによって提供されます。
+- **非表示**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターは非表示であり、どのユーザー インターフェイスにも表示されません。
+- **HigherLayerInterfaceIndices**
+    - - データ型: **uint32** 配列
+- アクセスの種類: 読み取り専用
+
+上位レイヤー インターフェイスのインターフェイス インデックス。
+- **IMFilter**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターは、中間フィルター コンポーネントのアダプター エッジです。
+- **InstallDate**
+    - - データ型: **datetime**
+- アクセスの種類: 読み取り専用
+
+オブジェクトがインストールされた日時。 このプロパティには、オブジェクトがインストールされていることを示す値は必要ありません。 このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-managedsystemelement) から継承されます。
+- **InterfaceAdminStatus**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターの管理状態 (RFC 2863 で説明)。
+
+- **Up** (1)
+- **Down** (2)
+- **テスト** (3)
+- **InterfaceDescription**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+インターフェイスの説明 ("ifDesc" または表示名とも呼ばれます) は、インストール時にネットワーク アダプターに割り当てられる一意の名前です。 ネットワーク アダプターがアンインストールされない限り、この名前は変更できず、保持されます。
+- **InterfaceGuid**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+ネットワーク インターフェイスの GUID。
+- **InterfaceIndex**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+ネットワーク インターフェイスを識別するインデックス。 このインデックス値は、ネットワーク アダプターを無効にしてから有効にすると変更される可能性があり、永続的と見なすべきではありません。
+- **InterfaceName**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+ネットワーク インターフェイスのローカル一意識別子。 (InterfaceType\_NetluidIndex 形式) 例: Ethernet\_2。
+- **InterfaceOperationalStatus**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+現在のネットワーク インターフェイスの動作状態。
+
+- **Up** (1)
+- **Down** (2)
+- **テスト** (3)
+- **不明** (4)
+- **休止中** (5)
+- **存在しない** (6)
+- **下位レイヤー (** 7)
+- **InterfaceType**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+IANA (Internet Assigned Names Authority) で定義されるインターフェイス型。
+- **iSCSIInterface**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+インターフェイスは iSCSI ソフトウェア イニシエーターによって使用され、ページング パスにあります。
+- **LastErrorCode**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+論理デバイスによって報告された最後のエラー コード。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+- **LinkTechnology**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+リンクの種類の列挙。 1 ("Other") に設定すると、**OtherLinkTechnology** プロパティにはリンクの種類の文字列の説明が含まれます。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
+
+- **不明な** (0)
+- **その他** (1)
+- **イーサネット** (2)
+- **IB** (3)
+- **FC** (4)
+- **FDDI** (5)
+- **ATM** (6)
+- **トークン リング** (7)
+- **フレーム リレー** (8)
+- **赤外線** (9)
+- **BlueTooth** (10)
+- **ワイヤレス LAN** (11)
+- **LowerLayerInterfaceIndices**
+    - - データ型: **uint32** 配列
+- アクセスの種類: 読み取り専用
+
+下位レイヤー インターフェイスのインターフェイス インデックス。
+- **MajorDriverVersion**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプター ドライバーのメジャー バージョン。
+- **MaxSpeed**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+- 修飾子: **Units** ("1 秒あたりのビット数")
+
+ポートの最大帯域幅 (1 秒あたりのビット数)。 このプロパティは、[**CIM\_LogicalPort**](https://learn.microsoft.com/ja-jp/previous-versions//cc136869%28v=vs.85%29) から継承されます。
+- **MediaConnectState**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターの接続状態を指定します。
+
+- **不明な** (0)
+- **接続済み** (1)
+- **切断 (** 2)
+- **MediaDuplexState**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターのメディア二重状態。
+- **MinorDriverVersion**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプター ドライバーのマイナー バージョン。
+- **MtuSize**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターがサポートする最大転送単位 (MTU) サイズ。 この値には、リンク層ヘッダーのサイズは含まれません。
+- **名前**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+オブジェクトが認識されるラベル。 サブクラス化すると、このプロパティをオーバーライドしてキー プロパティにすることができます。 このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-managedsystemelement) から継承されます。
+- **NdisMedium**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターのメディアの種類。
+
+- **802.3** (0)
+- **802.5** (1)
+- **FDDI** (2)
+- **WAN** (3)
+- **ローカル トーク** (4)
+- **DIX** (5)
+- **Raw Arcnet** (6)
+- **878.2** (7)
+- **ATM** (8)
+- **ワイヤレス WAN** (9)
+- **IRDA** (10)
+- **BPC** (11)
+- **接続指向 WAN** (12)
+- **IP 1394** (13)
+- **IB** (14)
+- **Tunnel** (15)
+- **ネイティブ 802.11** (16)
+- **ループバック** (17)
+- **WiMAX** (18)
+- **IP** (19)
+- **NdisPhysicalMedium**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターがサポートする物理メディアの種類。
+
+- **未指定** (0)
+- **ワイヤレス LAN** (1)
+- **ケーブル モデム** (2)
+- **電話回線** (3)
+- **電源ライン** (4)
+- **DSL** (5)
+- **FC** (6)
+- **1394** (7)
+- **ワイヤレス WAN** (8)
+- **ネイティブ 802.11** (9)
+- **BlueTooth** (10)
+- **Infiniband** (11)
+- **WiMAX** (12)
+- **UWB** (13)
+- **802.3** (14)
+- **802.5** (15)
+- **IRDA** (16)
+- **有線 WAN** (17)
+- **有線接続指向 WAN** (18)
+- **その他** (19)
+- **NetLuid**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+64 ビット数値としてのネットワーク インターフェイスのローカル一意識別子 (LUID)。
+- **NetLuidIndex**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+インストール時にネットワーク アダプターに割り当てられたインデックス。このインデックスは、インターフェイス型のスコープ内で一意です。
+- **NetworkAddresses**
+    - - データ型: **string** 配列
+- アクセスの種類: 読み取り専用
+- 修飾子: **MaxLen** (64)
+
+ポートのネットワーク アドレスを示す文字列の配列。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
+- **NotUserRemovable**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ユーザーがネットワーク アダプターを削除することはできません。
+- **OperationalStatusDownDefaultPortNotAuthenticated**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターのデフォルト ポートは認証されていません。
+- **OperationalStatusDownInterfacePaused**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターは一時停止状態です。
+- **OperationalStatusDownLowPowerState**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターは低電力状態です。
+- **OperationalStatusDownMediaDisconnected**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターは、メディアに接続された状態ではありません。
+- **OtherLinkTechnology**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+**LinkTechnology** が 1 の "Other" に設定されている場合に記述する文字列値。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
+- **OtherNetworkPortType**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+注: CIM\_LogicalPort.PortType の代わりにこのプロパティを使用することは非推奨です。 非推奨の説明: PortType が 1 ("Other") に設定されている場合のモジュールの種類。このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承します。
+- **OtherPortType**
+    - - データ型: **string**
+- アクセスの種類: 書き込み専用
+
+**PortType** が 1 ("Other") に設定されている場合、モジュールの種類について説明します。 このプロパティは、[**CIM\_LogicalPort**](https://learn.microsoft.com/ja-jp/previous-versions//cc136869%28v=vs.85%29) から継承されます。
+- **PermanentAddress**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+- 修飾子: **MaxLen** (64)
+
+ポートにハードコードされたネットワーク アドレス。 このハードコードされたアドレスは、ファームウェアのアップグレードまたはソフトウェア構成を使用して変更できます。 この変更が行われると、フィールドを同時に更新する必要があります。 ネットワーク アダプターにハードコードされたアドレスが存在しない場合、**PermanentAddress** を空白のままにする必要があります。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
+- **PnPDeviceID**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+プラグ アンド プレイ デバイス ID。
+- **PNPDeviceID**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+論理デバイスの Win32 プラグ アンド プレイ デバイス識別子を示します。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+
+例: "\*PNP030b"
+- **PortNumber**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+ネットワーク ポートには、多くの場合、論理モジュールまたはネットワーク要素に関連する番号が付けられます。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
+- **PortType**
+    - - データ型: **uint16**
+- アクセスの種類: 書き込み専用
+
+サブクラスで 'type' プロパティの一貫性のある名前付けを強制し、NetworkPort のすべてのインスタンスに対して一意の列挙値を保証します。 1 ("Other") に設定すると、関連する OtherPortType プロパティにはポートの種類の文字列の説明が含まれます。 サブクラスが特定の種類のポートをオーバーライドして定義できるようにする値の範囲 (DMTF\_Reserved) が定義されています。 このプロパティは、[**CIM\_LogicalPort**](https://learn.microsoft.com/ja-jp/previous-versions//cc136869%28v=vs.85%29) から継承されます。
+
+- **不明な** (0)
+- **その他** (1)
+- **該当なし** (2)
+- **DMTF 予約済み** (3..15999)
+- **ベンダー予約済み** (16000..65535)
+- **PowerManagementCapabilities**
+    - - データ型: **uint16** 配列
+- アクセスの種類: 読み取り専用
+
+論理デバイスの特定の電源関連機能の配列。 このプロパティは **CIM\_LogicalDevice** から継承されます。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+
+| 値 | 意味 |
+| --- | --- |
+| - **不明**<br>- 0 (0x0) |  |
+| - **サポートされていません**<br>- 1 (0x1) |  |
+| - **Disabled**<br>- 2 (0x2) |  |
+| - **Enabled**<br>- 3 (0x3) | 電源の管理機能が現在有効ですが、正確な機能セットは不明であるか、情報が使用できません。 |
+| - **自動的に入力された省電力モード**<br>- 4 (0x4) | 使用状況やその他の条件に基づいてデバイスの電源状態を変更できます。 |
+| - **Power State Settable**<br>- 5 (0x5) | [**SetPowerState**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/setpowerstate-method-in-class-cim-controller) メソッドがサポートされています。 このメソッドは親 **CIM\_LogicalDevice** クラスにあり、実装することができます。 詳細については、「[管理オブジェクトフォーマット (MOF) クラスの設計](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/designing-managed-object-format--mof--classes)」を参照してください。 |
+| - **電源循環がサポートされています**<br>- 6 (0x6) | [**SetPowerState**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/setpowerstate-method-in-class-cim-controller) メソッドは、*PowerState* パラメーターを 5 ("Power Cycle") に設定して呼び出すことができます。 |
+| - **時間の経過した電源オンがサポートされています**<br>- 7 (0x7) | [**SetPowerState**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/setpowerstate-method-in-class-cim-controller) メソッドは、*PowerState* パラメーターを 5 ("Power Cycle") に設定し、電源オンの *Time* を特定の日付と時刻または間隔に設定して呼び出すことができます。 |
+- **PowerManagementSupported**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+**TRUE** の場合、デバイスは電源を管理できます。つまり、節電状態になります。 **FALSE** の場合、**PowerManagementCapabilities** 配列の唯一のエントリは整数値 1 ("Not Supported") である必要があります。
+
+このプロパティは、電源の管理機能が現在有効になっているかどうか、または有効になっている場合、どの機能がサポートされているかを示しません。 詳細については、**PowerManagementCapabilities** 配列を参照してください。
+
+このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+- **PromiscuousMode**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+インターフェイスが無作為検出モードの場合は TRUE、そうでない場合は FALSE。
+- **ReceiveLinkSpeed**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+1 秒あたりの受信リンク速度 (ビット単位)。
+- **RequestedSpeed**
+    - - データ型: **uint64**
+- アクセスの種類: 書き込み専用
+- 修飾子: **Units** ("1 秒あたりのビット数")
+
+ポートの要求された帯域幅 (1 秒あたりのビット数)。 実際の帯域幅は **Speed** プロパティで報告されます。 このプロパティは、[**CIM\_LogicalPort**](https://learn.microsoft.com/ja-jp/previous-versions//cc136869%28v=vs.85%29) から継承されます。
+- **速度**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+- 修飾子: **Units** ("1 秒あたりのビット数")
+
+ポートの帯域幅 (1 秒あたりのビット数)。 このプロパティは、[**CIM\_LogicalPort**](https://learn.microsoft.com/ja-jp/previous-versions//cc136869%28v=vs.85%29) から継承されます。
+- **State**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターのプラグ アンド プレイ状態。
+
+- **不明な** (0)
+- **Present** (1)
+- **開始 (** 2)
+- **無効** (3)
+- **Status**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+オブジェクトの現在の状態。 このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-managedsystemelement) から継承されます。
+
+次の値があります。
+
+- **"OK"**
+- **"Error"**
+- **"Degraded"**
+- **"Unknown"**
+- **"Pred Fail"**
+- **"Starting"**
+- **"Stopping"**
+- **"Service"**
+- **"Stressed"**
+- **"NonRecover"**
+- **"連絡先なし"**
+- **"Lost Comm"**
+- **StatusInfo**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+論理デバイスの状態。 このプロパティが論理デバイスに適用されない場合は、値 5 ("Not Applicable") を使用する必要があります。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+
+- **その他** (1 (0x1))
+- **不明** (2 (0x2))
+- **有効** (3 (0x3))
+- **無効** (4 (0x4))
+- **該当なし** (5 (0x5))
+- **SupportedMaximumTransmissionUnit**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+- 修飾子: **Units** ("バイト")
+
+サポートできる最大転送単位 (MTU)。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
+- **SystemCreationClassName**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+スコープ システムの作成クラス名。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+- **SystemName**
+    - - データ型: **string**
+- アクセスの種類: 読み取り専用
+
+スコープ システムの名前。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
+- **TransmitLinkSpeed**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+1 秒あたりの送信リンク速度 (ビット単位)。
+- **UsageRestriction**
+    - - データ型: **uint16**
+- アクセスの種類: 書き込み専用
+
+場合によっては、論理ポートがフロントエンド ポートまたはバックエンド ポートとして識別されることがあります。 この状況の例としては、ディスク ドライブと通信するバックエンド ポートとホストと通信するフロントエンド ポートがあるストレージ アレイがあります。 ポートの使用に制限がない場合は、値を 'not restricted' に設定する必要があります。 このプロパティは、[**CIM\_LogicalPort**](https://learn.microsoft.com/ja-jp/previous-versions//cc136869%28v=vs.85%29) から継承されます。
+
+- **不明な** (0)
+- **フロントエンドのみ** (2)
+- **バックエンドのみ** (3)
+- **制限なし** (4)
+- **Virtual**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターは、物理ネットワーク カードをエミュレートします。
+- **VlanID**
+    - - データ型: **uint16**
+- アクセスのタイプ: 読み取り/書き込み
+
+ネットワーク アダプターで設定されている仮想 LAN 識別子。
+- **WdmInterface**
+    - - データ型: **boolean**
+- アクセスの種類: 読み取り専用
+
+ネットワーク アダプターの下位レベルのインターフェイスは、USB などの WDM バス ドライバーです。
+
+### 解説
+
+**MSFT\_NetAdapter** クラスは、[ネットワーク アダプター コマンドレット](https://learn.microsoft.com/ja-jp/powershell/module/netadapter/)でよく使用されます。
+
+### 例
+
+次の PowerShell の例では、指定したデバイス ID を持つローカル MSFT\_NetAdapter を取得します。
+
+```PowerShell
+$deviceID = "{11111111-2222-3333-4444-555555555555}"
+Get-WmiObject -ComputerName "." -Namespace Root\StandardCimv2 -class MSFT_NetAdapter | Where-Object {$_.DeviceID -eq $deviceID}
+```
+
+### 要件
+
+| Requirement | 値 |
+| --- | --- |
+| サポートされている最小のクライアント | Windows 8 |
+| サポートされている最小のサーバー | Windows Server 2012 |
+| 名前空間 | Root\StandardCimv2 |
+| MOF | - NetAdapterCim.mof |
+| DLL | - NetAdapterCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-group-affinity"} -->
+## MSFT\_NetAdapter\_Group\_Affinity クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-group-affinity
+- Summary: このクラスは、プロセッサ アフィニティ マスクを表します。
+
+このクラスは、プロセッサ アフィニティ マスクを表します。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+[Dynamic, Provider("NetAdapterCim")]
+class MSFT_NetAdapter_Group_Affinity
+{
+  uint64 ProcessorAffinityMask;
+  uint16 ProcessorGroup;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetAdapter\_Group\_Affinity** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetAdapter\_Group\_Affinity** クラスには、これらのプロパティがあります。
+
+- **ProcessorAffinityMask**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+グループ内の一連の論理プロセッサのビットマスク。
+- **ProcessorGroup**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+一連の論理プロセッサのグループ番号。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - NetAdapterCim.mof |
+| DLL | - NetAdapterCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-processornumber"} -->
+## MSFT\_NetAdapter\_ProcessorNumber クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-processornumber
+- Summary: MSFT\_NetAdapter\_ProcessorNumber。
+
+MSFT\_NetAdapter\_ProcessorNumber
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+[Dynamic, Provider("NetAdapterCim")]
+class MSFT_NetAdapter_ProcessorNumber
+{
+  uint16 ProcessorGroup;
+  uint8  ProcessorNumber;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetAdapter\_ProcessorNumber** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetAdapter\_ProcessorNumber** クラスには、これらのプロパティがあります。
+
+- **ProcessorGroup**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+一連の論理プロセッサのグループ番号。
+- **ProcessorNumber**
+    - - データ型: **uint8**
+- アクセスの種類: 読み取り専用
+
+プロセッサ番号。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - NetAdapterCim.mof |
+| DLL | - NetAdapterCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-qoscapabilities"} -->
+## MSFT\_NetAdapter\_QosCapabilities クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-qoscapabilities
+- Summary: このクラスは、ネットワーク アダプターの QoS 機能を報告するために使用されます。
+
+このクラスは、ネットワーク アダプターの QoS 機能を報告するために使用されます。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+[Dynamic, Provider("NetAdapterCim")]
+class MSFT_NetAdapter_QosCapabilities
+{
+  boolean MacSecBypassSupported;
+  boolean CeeDcbxSupported;
+  boolean IeeeDcbxSupported;
+  uint8   NumberOfTrafficClasses;
+  uint8   NumberOfEtsCapableTrafficClasses;
+  uint8   NumberOfPfcEnabledTrafficClasses;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetAdapter\_QosCapabilities** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetAdapter\_QosCapabilities** クラスには、これらのプロパティがあります。
+
+- CeeDcbxSupported **の**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+CEE DCBX がサポートされています。
+- IeeeDcbxSupported **の**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+IEEE DCBX がサポートされています。
+- MacSecBypassSupported **の**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+IEEE 802.1Qbb 優先度ベースのフロー制御の MACsec バイパスがサポートされています。
+- **NumberOfEtsCapableTrafficClasses**
+    - - データ型: **uint8**
+- アクセスの種類: 読み取り専用
+- 修飾子: **MaxValue** (8)
+
+IEEE 802.1Qaz Enhanced Transmission Selection で有効にできるサポートされているトラフィック クラスの数。
+- **NumberOfPfcEnabledTrafficClasses**
+    - - データ型: **uint8**
+- アクセスの種類: 読み取り専用
+- 修飾子: **MaxValue** (8)
+
+IEEE 802.1Qbb 優先度ベースのフロー制御で有効にできる、サポートされているトラフィック クラスの数。
+- **NumberOfTrafficClasses**
+    - - データ型: **uint8**
+- アクセスの種類: 読み取り専用
+- 修飾子: **MaxValue** (8)
+
+サポートされているトラフィック クラスの数。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - NetAdapterCim.mof |
+| DLL | - NetAdapterCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-qosclassificationelement"} -->
+## MSFT\_NetAdapter\_QosClassificationElement クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-qosclassificationelement
+- Summary: このクラスでは、QoS 分類要素について説明します。
+
+このクラスでは、QoS 分類要素について説明します。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+[Dynamic, Provider("NetAdapterCim")]
+class MSFT_NetAdapter_QosClassificationElement
+{
+  uint16 ProtocolSelector;
+  uint16 ProtocolSpecificValue;
+  uint8  Priority;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetAdapter\_QosClassificationElement** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetAdapter\_QosClassificationElement** クラスには、これらのプロパティがあります。
+
+- **優先度**
+    - - データ型: **uint8**
+- アクセスの種類: 読み取り専用
+- 修飾子: MaxValue  (7)
+
+一致が行われるときに使用する IEEE 802.1p 優先度値を指定します。
+- **ProtocolSelector**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+ProtocolSpecificValue フィールドで使用されるプロトコルを指定します。
+
+- **予約済み** (0)
+- **既定の** (1)
+- **TCP ポート** (2)
+- **UDP ポート** (3)
+- **TCP または UDP ポート** (4)
+- **Ethertype** (5)
+- **NetDirect ポート** (6)
+- **ProtocolSpecificValue**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+分類のプロトコル固有の値を指定します。 たとえば、ProtocolSelector が "TCP ポート" に設定されている場合、または Ethertype 値が ProtocolSelector が "Ethertype" に設定されている場合、このプロパティは TCP ポート番号に設定されます。
 
 ### 必要条件
 

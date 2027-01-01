@@ -5,89 +5,10 @@ Pages in this file: 46
 
 ---
 
-<!-- MSL-PAGE {"url":"defender-office-365/siem-server-integration"} -->
-## SIEM サーバーと Microsoft 365 サービスとアプリケーションの統合 - Microsoft Defender for Office 365
-
-- Source: https://learn.microsoft.com/ja-jp/defender-office-365/siem-server-integration
-- Service: defender-office-365
-- Article date: 2026-07-03
-- Summary: セキュリティ情報およびイベント管理 (SIEM) サーバーと Microsoft 365 クラウド サービスとアプリケーションの統合の概要について説明します。
-
-ヒント
-
-*Microsoft Defender for Office 365 プラン 2 の機能を無料で試すことができることをご存知でしたか?* Microsoft Defender ポータル試用版ハブで、90 日間の [Defender for Office 365 試用版を使用します](https://security.microsoft.com/trialHorizontalHub?sku=MDO&amp;ref=DocsRef)。 サインアップできるユーザーと試用版の条件については、「[Microsoft Defender for Office 365 を試す](https://learn.microsoft.com/ja-jp/defender-office-365/try-microsoft-defender-for-office-365)」を参照してください。
-
-この記事では、セキュリティ情報イベント管理 (SIEM) サーバーをMicrosoft 365サービスとアプリケーションと統合する方法について説明します。 使用可能な統合方法、監査ログの前提条件、およびMicrosoft SentinelをMicrosoft 365 Defenderデータに接続するための詳細な手順について説明します。
-
-### まとめ
-
-貴組織では、セキュリティ情報およびイベント管理（SIEM）サーバーを現在使用していますか、または導入を予定していますか? Microsoft 365 または Office 365と統合する方法を疑問に思うかもしれません。 この記事では、SIEM サーバーを Microsoft 365 のサービスとアプリケーションと統合するために使用できるリソースの一覧を提供します。
-
-ヒント
-
-まだSIEMサーバーを持っていない方は、[Microsoft Sentinel](https://learn.microsoft.com/ja-jp/azure/sentinel/overview)を検討してみてください。
-
-### SIEM サーバーは必要ですか?
-
-SIEM サーバーが必要かどうかは、organizationのセキュリティ要件やデータが存在する場所など、さまざまな要因によって異なります。 Microsoft 365 には、SIEM サーバーなどの追加サーバーを使用せずに、多くの組織のセキュリティ ニーズを満たすさまざまなセキュリティ機能が含まれています。 一部の組織では、SIEM サーバーの使用を必要とする特別な状況があります。 次に、いくつかの例を示します:
-
-- *Fabrikam* には、オンプレミスのコンテンツとアプリケーションと、クラウド内の一部 (ハイブリッド クラウドデプロイがある) があります。 すべてのコンテンツとアプリケーションのセキュリティ レポートを取得するために、Fabrikam は SIEM サーバーを実装しました。
-- *Contoso* は、厳しいセキュリティ要件を持つ金融サービス organizationです。 必要な追加のセキュリティ保護を利用するために、SIEM サーバーを環境に追加しました。
-
-### SIEM サーバーと Microsoft 365 の統合
-
-SIEM サーバーは、さまざまな Microsoft 365 サービスとアプリケーションからデータを受信できます。 次の表に、いくつかの Microsoft 365 サービスとアプリケーションと、SIEM サーバーの入力とリソースを示します。
-
-| Microsoft 365 サービスまたはアプリケーション | SIEM サーバーの入力/メソッド | 追加情報 |
-| --- | --- | --- |
-| [Microsoft Defender for Office 365](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-about) | 監査ログ | [SIEM と Office 365 のMicrosoft Defenderの統合](https://learn.microsoft.com/ja-jp/defender-office-365/siem-integration-with-office-365-ti) |
-| [Microsoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/windows/security/threat-protection/) | Azureでホストされる HTTPS エンドポイント <br> REST API | [SIEM ツールにアラートをプルする](https://learn.microsoft.com/ja-jp/defender-endpoint/configure-siem) |
-| [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/ja-jp/defender-cloud-apps/what-is-defender-for-cloud-apps) | ログ統合 | [SIEM とMicrosoft Defender for Cloud Appsの統合](https://learn.microsoft.com/ja-jp/defender-cloud-apps/siem) |
-
-ヒント
-
-[Microsoft Sentinel](https://learn.microsoft.com/ja-jp/azure/sentinel/overview)を見てみましょう。 Microsoft Sentinelには、Microsoft ソリューション用のコネクタが付属しています。 これらのコネクタは「すぐに使用できる」ものであり、リアルタイムの統合を提供します。 Office 365、Microsoft Entra ID、Microsoft Defender for Identityなど、Microsoft Defender XDR ソリューションと Microsoft 365 サービスでMicrosoft Sentinelを使用できます。Microsoft Defender for Cloud Appsなど。
-
-#### 監査ログを有効にする必要がある
-
-SIEM サーバー統合を構成する前に、監査ログがオンになっていることを確認します。
-
-- SharePoint、OneDrive、Microsoft Entra IDについては、「[監査のオンとオフを切り替える](https://learn.microsoft.com/ja-jp/purview/audit-log-enable-disable)」を参照してください。
-- Exchange Onlineについては、「[メールボックス監査の管理](https://learn.microsoft.com/ja-jp/purview/audit-mailboxes)」を参照してください。
-
-### SIEM がMicrosoft Sentinelされている場合の統合手順
-
-次の要件を確認します。
-
-- 現在の Microsoft 365 サブスクリプション (Office 365 プラン 2 のMicrosoft Defenderなど) を使用すると、Microsoft Sentinel統合が可能になります。
-- Microsoft Defender for Office 365 または Microsoft Defender におけるあなたのアカウントの役割は、*セキュリティ管理者*です。
-- *Microsoft Sentinelに書き込みアクセス許可*があることを確認します。
-
-#### Microsoft Sentinel を Microsoft Defender for Office 365 のデータに接続する
-
-以下の手順でMicrosoft Defender XDRコネクタをMicrosoft Sentinelに接続し、Microsoft Defender for Office 365のメールイベントデータをSIEMにストリーミングしてください。
-
-1. [Microsoft Sentinel] に移動します。
-2. 左側のナビゲーション ウィンドウで、[ **構成**&gt;**Data コネクタ**] を選択します。
-3. Microsoft Defender XDR**を検索**し、**Microsoft Defender XDR (プレビュー) コネクタ**を選択します。
-4. 画面の右側にある [ **コネクタ ページを開く**] を選択します。
-5. [**構成]** で&gt;**[インシデント & アラートの接続**] を選択します。
-
-    現在選択されている製品のすべての Microsoft インシデント作成ルールをオフにします。
-6. ページ**の [** **接続イベント**] セクションでOffice 365 Microsoft Defenderまでスクロールします。
-
-    また、「*変更を適用*」を選択する前に、他の役立つと感じる**Microsoft Defender製品の**テーブルを選択することもできます。
-7. **[EmailEvents**]、[**EmailUrlInfo]**、[**EmailAttachmentInfo]**、[**EmailPostDeliveryEvents**] の順に選択し&gt;**変更を適用します**。
-<!-- /MSL-PAGE -->
-
----
-
 <!-- MSL-PAGE {"url":"defender-office-365/step-by-step-guides/add-advanced-hunting-community-queries"} -->
 ## 高度なハンティング コミュニティ クエリをMicrosoft Defender XDRおよびMicrosoft Sentinelに追加する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/add-advanced-hunting-community-queries
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: 高度なハンティング クエリを作成または変更し、Microsoft Defender ポータルの [コミュニティ クエリ] セクションに発行します。 検出を他のDefenderユーザーと共有して、より広範な脅威ハンティングをサポートします。
 
 高度なハンティング クエリは、Microsoft Defenderで作成して共有できます。 共有クエリは、独自のセキュリティ作業に役立ち、他のDefenderユーザーが脅威を見つけるのに役立ちます。
@@ -292,8 +213,6 @@ Azure Sentinel コミュニティへのクエリの提供の詳細について�
 ## エクスプローラーを使用してセキュリティ構成の変更の影響を評価する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/assess-the-impact-of-security-configuration-changes-with-explorer
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: エクスプローラーを使用して、Office 365のMicrosoft Defenderにおけるセキュリティ制御 (構成) の変更の影響を判断する例とチュートリアル。
 
 ポリシーやトランスポート ルールなどのセキュリティ構成を変更する前に、セキュリティ構成の変更の影響を理解しておくことが重要です。これにより、組織の中断を計画して *最小限* に抑えることができます。
@@ -349,8 +268,6 @@ Azure Sentinel コミュニティへのクエリの提供の詳細について�
 ## Microsoft Defender for Office 365用に統合 RBAC を構成する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/configure-unified-rbac-defender-office-365
-- Service: defender-office-365
-- Article date: 2026-07-10
 - Summary: ロールの作成、ペルソナ テンプレート、レガシ ロールからの移行など、Microsoft Defender for Office 365のMicrosoft Defender統合ロールベースのアクセス制御 (統合 RBAC) を構成してアクティブ化するためのステップ バイ ステップ ガイド。
 
 Microsoft Defender統合ロールベースのアクセス制御 (RBAC) は、Microsoft Defender for Office 365を含むすべてのDefenderワークロードに対して単一のアクセス許可モデルを提供します。 統合 RBAC は、従来の電子メールとコラボレーションのロールを、詳細なアクセス許可、カスタム ロールの設計、調査と修復のアクセスに対する正確な制御に置き換えます。
@@ -651,8 +568,6 @@ Tip
 ## Microsoft Defender for Office 365 を Microsoft Sentinel に接続する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/connect-microsoft-defender-for-office-365-to-microsoft-sentinel
-- Service: defender-office-365
-- Article date: 2026-06-12
 - Summary: Microsoft Defender for Office 365データをMicrosoft Sentinelに接続する方法について説明します。 インシデント、アラート、およびその他のDefender XDRデータを取り込み、統合された調査と高度な捜索を行います。
 
 この記事では、Microsoft Defender XDR データ コネクタを使用してMicrosoft Defender for Office 365をMicrosoft Sentinelに接続する手順について説明します。 これには、Microsoft Defender スイートの残りの部分からのインシデントとデータが含まれます。
@@ -685,8 +600,6 @@ Microsoft Defender for Office 365 データは、Microsoft Defender XDR コネ�
 ## 電子メール セキュリティの多層防御構成の使用を開始する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/defense-in-depth-guide
-- Service: defender-office-365
-- Article date: 2026-07-24
 - Summary: Microsoft 以外のメール フィルタリングがある場合にOffice 365のMicrosoft Defenderからセキュリティ値を取得する方法に関する詳細な構成ガイダンス。
 
 このガイドは、次の場合に適しています。
@@ -801,8 +714,6 @@ Defender for Office 365のデュアルユース展開と非Microsoftのメール
 ## Office 365のMicrosoft DefenderのStandardまたは厳密な事前設定されたセキュリティ ポリシーを設定する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/ensuring-you-always-have-the-optimal-security-controls-with-preset-security-policies
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: Microsoft Defender for Office 365の Standard または Strict の事前設定されたセキュリティ ポリシーにユーザーを割り当てます。 これらの推奨されるポリシーは、Microsoftのベスト プラクティス保護設定を自動的に適用および維持します。
 
 脅威の状況の変化によってセキュリティコントロールのベスト プラクティスが変わるとき、または新しいコントロールが追加されると、Standardまたは厳密な事前設定されたセキュリティ ポリシーに割り当てられたアカウントのセキュリティ制御設定が自動的に更新されます。
@@ -868,8 +779,6 @@ Standard および Strict セキュリティ ポリシーの詳細について�
 ## 検疫のアクセス許可とポリシーを構成する方法 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/how-to-configure-quarantine-permissions-with-quarantine-policies
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: AdminOnlyPolicy、制限付きアクセス、フル アクセス、およびセキュリティ管理者とユーザーに誤検知フォルダーを簡単に管理する方法を提供するなど、さまざまなグループ間で検疫ポリシーとアクセス許可を構成する手順。
 
 ハイブリッド作業の進化に伴うより積極的なセキュリティ体制に対する需要が高まる中で、セキュリティ管理者とユーザーに誤検知フォルダーを簡単に管理する方法を提供することが不可欠です。 規範的なアプローチを採用すると、管理者とユーザーは、この記事のガイダンスを使用して、誤検知フォルダーを効果的に管理できます。
@@ -928,8 +837,6 @@ Standard および Strict セキュリティ ポリシーの詳細について�
 ## Microsoft オンライン 電子メール ルーティング アドレス (MOERA) とパークされたドメインの DMARC レポートを有効にする - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/how-to-enable-dmarc-reporting-for-microsoft-online-email-routing-address-moera-and-parked-domains
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: MOERA およびパークされたドメイン用に DMARC を構成する手順。
 
 ドメイン メール セキュリティ保護のベスト プラクティスは、ドメイン ベースのメッセージ認証、レポート、準拠 (DMARC) を使用したなりすましから身を守る方法です。 ドメインに対して DMARC を有効にすることが最初の手順である必要があります。 手順については、「 [クラウド送信者の差出人アドレス ドメインを検証するように DMARC を設定する](https://learn.microsoft.com/ja-jp/defender-office-365/email-authentication-dmarc-configure)」を参照してください。
@@ -981,8 +888,6 @@ Standard および Strict セキュリティ ポリシーの詳細について�
 ## Microsoft Defender for Office 365で偽の否定的な悪意のある電子メールを調査して修復する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/how-to-handle-false-negatives-in-microsoft-defender-for-office-365
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: 偽の否定メールを調査し、ユーザーに配信された悪意のあるメッセージを削除し、今後同様の配信が発生する可能性を減らす方法について説明します。
 
 Office 365のMicrosoft Defenderは、組織の生産性を危険にさらす受信者 (偽陰性と呼ばれます) に配信された検出されない悪意のあるメールに対処するのに役立ちます。
@@ -1048,8 +953,6 @@ Defender for Office 365は、管理者が悪意のあるメールが配信され
 ## Office 365のMicrosoft Defenderで電子メールの誤検知を解決する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/how-to-handle-false-positives-in-microsoft-defender-for-office-365
-- Service: defender-office-365
-- Article date: 2026-08-03
 - Summary: 正当な電子メールがブロック、検疫、または迷惑メール Emailに配信された場合に、Office 365のMicrosoft Defenderで誤検知を解決する方法について説明します。
 
 Office 365のMicrosoft Defenderは、誤検知 (誤って脅威としてブロックされている正当なビジネス メール) を特定して修正するのに役立ちます。 このガイドを使用して、正当なメールがブロックされた *理由* を理解し、問題を解決し、将来同様の状況を防ぎます。
@@ -1220,8 +1123,6 @@ Office 365のMicrosoft Defenderは、誤検知 (誤って脅威としてブロ�
 ## 自動調査と対応 (AIR) の優先順位付けと管理 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/how-to-prioritize-and-manage-automated-investigations-and-response-air
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: 調査を分析し、アクション センターから自動調査と対応 (AIR) アクションを承認します。 AIR が脅威スコープを評価し、Microsoft Defender for Office 365での修復アクションを推奨する方法について説明します。
 
 自動調査と対応 (AIR) により、セキュリティ運用チームの時間と労力が節約されます。 この記事では、Microsoft Defender ポータルのアクション センターから AIR アクションを確認、承認、管理する方法について説明します。
@@ -1269,8 +1170,6 @@ Office 365のMicrosoft Defenderは、誤検知 (誤って脅威としてブロ�
 ## Microsoft Defender XDRでのインシデントの優先順位付け、管理、調査、対応 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/how-to-prioritize-manage-investigate-and-respond-to-incidents-in-microsoft-365-defender
-- Service: defender-office-365
-- Article date: 2026-06-12
 - Summary: Microsoft Defender XDRでインシデントの優先順位付けと管理を行う方法について説明します。 自動調査と対応 (AIR) が関連するアラートを関連付け、脅威の範囲を評価し、結果を 1 つのインシデントに結合する方法について説明します。
 
 Microsoft Defenderでアラートがトリガーされると、組織のサブスクリプション全体で自動調査と対応 (AIR) が開始され、検出され、脅威の影響と範囲が決定され、情報が 1 つのインシデントに照合されるため、管理者は複数のインシデントを管理する必要はありません。
@@ -1313,8 +1212,6 @@ Microsoft Defenderでアラートがトリガーされると、組織のサブ�
 ## チームの攻撃シミュレーションを実行する方法 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/how-to-run-attack-simulations-for-your-team
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: 攻撃シミュレーション トレーニング ペイロードをチームまたは組織内のユーザーに送信します。 実際の攻撃が発生する前に、シミュレートされた攻撃を使用して、脆弱なユーザー、ポリシー、およびプラクティスを特定します。
 
 ### Overview
@@ -1364,8 +1261,6 @@ Microsoft Defenderでアラートがトリガーされると、組織のサブ�
 ## 攻撃シミュレーション トレーニングで自動攻撃とトレーニングを設定する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/how-to-setup-attack-simulation-training-for-automated-attacks-and-training
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: 攻撃シミュレーション トレーニング キャンペーンを自動化し、ターゲット ユーザーにペイロードを送信します。 定義された条件が満たされたときに実行される特定の手法とペイロードを使用して、自動化されたシミュレーション フローを作成する方法について説明します。
 
 攻撃シミュレーション トレーニングを使用すると、安全な攻撃シミュレーションを実行して、組織のフィッシング リスクをテストできます。 また、フィッシング攻撃を見つけて回避する方法をユーザーに教えるのにも役立ちます。 このガイドでは、選択した条件が満たされたときに起動する特定の手法とペイロードを使用して自動フローを設定する方法について説明します。 開始する前に、 前提条件 を確認して、必要なライセンスとアクセス許可があることを確認します。
@@ -1406,8 +1301,6 @@ Microsoft Defenderでアラートがトリガーされると、組織のサブ�
 ## 構成アナライザーを使用して脅威ポリシーを最適化して修正する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/optimize-and-correct-security-policies-with-configuration-analyzer
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: Configuration Analyzer を使用して、電子メールの脅威ポリシーと Standard および Strict の推奨事項を比較し、推奨される変更を適用し、構成の変更履歴を確認します。
 
 ### Overview
@@ -1446,8 +1339,6 @@ Configuration Analyzer の詳細については、「 [構成](https://learn.mic
 ## Microsoft Defender for Office 365での迅速なインジェクション保護 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/prompt-injection-protection-defender-for-office-365
-- Service: defender-office-365
-- Article date: 2026-09-02
 - Summary: Microsoft Defender for Office 365がメールに隠されたプロンプトインジェクション攻撃をどのように検出するか、検出技術の仕組み、そして組み込みのMicrosoft Copilot保護と並行してAIベースの脅威に対して深い防御を提供する方法を学びましょう。
 
 組織がメールのトリアージ、要約、応答のために[Microsoft Copilot](https://learn.microsoft.com/ja-jp/copilot/microsoft-365/microsoft-365-copilot-overview)のようなAIアシスタントを採用している中で、攻撃者には新たな標的が生まれます。それはAIそのものです。 攻撃者は、人をだます代わりに、そのユーザーに代わってメッセージを読み取る言語モデルをだまそうとするメッセージを作成します。 このクラスの攻撃は *、プロンプトインジェクション*と呼ばれます。
@@ -1551,8 +1442,6 @@ Defender for Office 365は、メッセージがメールボックスに配信さ
 ## Microsoft Teams の攻撃面を減らす - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/reducing-attack-surface-in-microsoft-teams
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: Microsoft Defender for Office 365の有効化など、Microsoft Teamsの攻撃対象領域を減らすための構成。
 
 Microsoft Teamsは、多くのユーザーが時間を費やしている広く使用されているコラボレーション ツールです。 攻撃者はこのことを理解しており、攻撃手法を切り替えています。 次の手順は、Teams の攻撃対象領域を減らし、組織の安全性を高めるのに役立ちます。
@@ -1672,8 +1561,6 @@ organization外部のユーザーが発表者の画面を制御するための�
 ## Microsoft Defender for Office 365で高度なハンティングを使用して不要な許可リスト エントリを確認および削除する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/review-allow-entries
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: セキュリティ構成の確認と不要な許可リスト エントリの削除を開始するための高度なハンティングの手順とサンプル クエリ。
 
 許可リストを使用すると、クラウド メールボックスを持つ組織Microsoft 365は、電子メールが悪意のあるシグナルを無視できます。 ベンダーからはよく、その必要がないにもかかわらず、IP、ドメイン、送信元アドレスをオーバーライドするよう求められます。 攻撃者はこれらのギャップを悪用するため、未使用の許可リスト エントリは重大なセキュリティ リスクになります。 このガイドでは、高度なハンティングを使用してこれらのオーバーライドを見つけて削除する方法について説明します。
@@ -1763,8 +1650,6 @@ EmailEvents
 ## Microsoft Defender XDR で脅威エクスプローラーを使用してメールを検索し、脅威を修復する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/search-for-emails-and-remediate-threats
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: Microsoft Defender XDRの脅威エクスプローラーで手動の電子メール修復を使用する方法について説明します。修復アクションを作成および追跡する方法や、電子メールの修復に関する一般的なシナリオについて説明します。
 
 Email修復は、管理者が脅威であるメールに対処するのに役立つ既存の機能です。 この機能を使用する前に、必要なアクセス許可とライセンスの前提条件を満たしていることを確認してください。
@@ -1823,8 +1708,6 @@ Email修復は、管理者が脅威であるメールに対処するのに役立
 ## Office 365のMicrosoft Defenderに関するメッセージ センターの変更の週単位のダイジェスト 電子メールを設定する手順 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/stay-informed-with-message-center
-- Service: defender-office-365
-- Article date: 2026-07-02
 - Summary: 管理者が受信トレイでサービスの変更やアナウンスを直接追跡できるように、Microsoft Defender for Office 365に関連するメッセージ センターの更新プログラムの週次ダイジェスト メールを構成します。
 
 ### 毎週メッセージ センターダイジェストメールを受信する
@@ -1860,8 +1743,6 @@ Email修復は、管理者が脅威であるメールに対処するのに役立
 ## Microsoft Defender for Office 365 のステップ バイ ステップ ガイドとその使用方法 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/step-by-step-guide-overview
-- Service: defender-office-365
-- Article date: 2024-04-04
 - Summary: Office 365のMicrosoft Defender XDRのステップ バイ ステップ ガイドは何ですか? 「*タスクを完了するために必要な手順のみ*」を参照し、機能を設定します。 試用版サブスクリプションと運用環境で使用するための情報。 情報の過負荷を最小限に抑え、構成と使用を高速化するように設計されたガイダンス。
 
 Office 365のMicrosoft Defenderは、多くの機能を備えた強力な製品です。 それに伴い、多くのドキュメントと詳細が付属しています。 **ただし、タスク *をすばやく完了する*必要がある場合があります。 これは、ステップ バイ ステップ ガイドが必要な場合です。**
@@ -1904,8 +1785,6 @@ Office 365のMicrosoft Defenderは、多くの機能を備えた強力な製品�
 ## Microsoft Defender for Office 365 のキャンペーン ビューを使用して、新たなセキュリティの脅威を追跡して対応する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/track-and-respond-to-emerging-threats-with-campaigns
-- Service: defender-office-365
-- Article date: 2026-06-12
 - Summary: Microsoft Defender for Office 365 における脅威キャンペーンを使用して、組織に対する連携したメール攻撃をどのように調査できるかを示すチュートリアルです。
 
 ### キャンペーンを使用して調整された電子メール攻撃を調査する
@@ -1971,8 +1850,6 @@ Microsoft Defender for Office 365のキャンペーン ビューの概要につ�
 ## Defender for Office 365で一括メールのフィルター処理を評価および調整する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/tune-bulk-mail-filtering-walkthrough
-- Service: defender-office-365
-- Article date: 2026-06-12
 - Summary: Office 365のExchange OnlineとMicrosoft Defender内の一括フィルター設定を調整する
 
 このガイドでは、Office 365のExchange OnlineまたはMicrosoft Defenderで一括メール フィルター設定を調整する方法について説明します。 このプロセスには、検出された一括メールの配信場所の構成が含まれます。また、必要に応じて、organizationのニーズに合わせて、より積極的なフィルター処理のスタンスを実現するために使用できるオプションのトランスポート ルールが含まれます。
@@ -2036,8 +1913,6 @@ Microsoft Defender for Office 365がある場合は、次の追加の方法を�
 ## Microsoft Defender for Office 365で保護設定を調整する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/tune-microsoft-defender-for-office-365
-- Service: defender-office-365
-- Article date: 2026-06-12
 - Summary: セキュリティ制御の調整、しきい値のフィルター処理、許可とブロック、ルーティング構成、送信ベースの学習を行って、Microsoft Defender for Office 365を調整する方法について説明します。
 
 関連するライセンスが有効になっている場合、Office 365のMicrosoft Defenderは、既定でExchange Online、Teams、SharePoint、OneDrive、および Microsoft 365 アプリケーション間のコラボレーションを保護します。 ただし、最大限のメリットを得るための "チューニング" を行うことができます。
@@ -2080,8 +1955,6 @@ Defender for Office 365で Microsoft 以外の電子メール フィルター �
 ## Microsoft Defender for Office 365の電子メール エンティティ ページ内の検出テクノロジについて - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/understand-detection-technology-in-email-entity
-- Service: microsoft-365-security
-- Article date: 2026-07-07
 - Summary: Office 365のMicrosoft DefenderのEmail エンティティ ページに示されている検出テクノロジを理解するためのガイド。 検出テクノロジの意味、トリガー方法、誤検知を解決する方法 (管理者の申請ビデオを参照)。
 
 Microsoft Defender for Office 365のMicrosoft Defender for Office 365[*電子メール エンティティ ページで*](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page)脅威が検出されると、左側のポップアップに脅威情報が表示されます。 脅威情報ポップアップには、脅威の判定を生成した **検出テクノロジ** も表示されます。
@@ -2134,8 +2007,6 @@ Microsoftにメッセージを送信する方法の概要については、管�
 ## Microsoft Defender for Office 365の電子メール エンティティ ページ内のオーバーライドについて - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/understand-overrides-in-email-entity
-- Service: defender-office-365
-- Article date: 2026-07-24
 - Summary: 管理者が構成のトラブルシューティングを行うのに役立つ、Microsoft Defender for Office 365の電子メール エンティティ ページにさまざまなオーバーライドを表示します。
 
 Microsoft Defender for Office 365*[電子メール エンティティ ページ](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page)*には、電子メールに関する有用な情報が豊富にあり、該当する場合は、そのメッセージに影響を与えた**オーバーライド**や、メッセージが配信または配信後に移動された場所などです。
@@ -2181,8 +2052,6 @@ Microsoft Defender for Office 365*[電子メール エンティティ ページ]
 ## SharePointとOneDriveでMicrosoft Defender for Office 365を使用する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/step-by-step-guides/utilize-microsoft-defender-for-office-365-in-sharepoint-online
-- Service: defender-office-365
-- Article date: 2026-06-12
 - Summary: SharePoint と OneDrive でOffice 365のMicrosoft Defenderを使用して値を取得できるようにする手順。
 
 Microsoft 365 の SharePoint は、広く使用されているユーザー コラボレーションおよびファイル ストレージ ツールです。 次の手順は、SharePoint の攻撃対象領域を減らすのに役立ち、このコラボレーション ツールをorganizationのセキュリティで保護するのに役立ちます。 ただし、セキュリティと生産性のバランスが取れていることに注意することが重要であり、これらの手順がすべて組織のリスク プロファイルに関連しているわけではありません。 そのバランスを確認し、テストし、維持してください。
@@ -2222,8 +2091,6 @@ Office 365のMicrosoft Defenderのライセンスを取得している場合 **(
 ## Microsoft Defender ポータルで分析のためにメッセージ、URL、添付ファイルを送信する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/submissions-admin
-- Service: defender-office-365
-- Article date: 2026-10-20
 - Summary: 管理者は、Microsoft Defender ポータルの [申請] ページを使用して、メッセージ、URL、電子メールの添付ファイルを Microsoft に送信して分析する方法について説明します。 送信の理由としては、ブロックされた正当なメッセージ、許可された疑わしいメッセージ、フィッシング詐欺の疑いがあるメール、スパム、マルウェア、その他の有害な可能性のあるメッセージなどがあります。
 
 ヒント
@@ -3464,8 +3331,6 @@ Office 365のMicrosoft Defender (アドオン ライセンス、または Micros
 ## ユーザーから報告されたメッセージの管理者によるレビュー - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/submissions-admin-review-user-reported-messages
-- Service: defender-office-365
-- Article date: 2026-10-20
 - Summary: 管理者は、ユーザーから報告されたメッセージを確認し、フィードバックを送信する方法を学習できます。
 
 ヒント
@@ -3572,8 +3437,6 @@ Note
 ## 管理者向け Outlook でフィッシングと疑わしいメールを報告する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/submissions-outlook-report-messages
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: 組み込みの [レポート] ボタンを使用して、サポートされているOutlook クライアントでユーザーがフィッシングや疑わしいメールを報告する方法と、管理者がそれらのレポートを送信する場所を構成し、Microsoft 365で確認する方法について説明します。
 
 ヒント
@@ -3665,8 +3528,6 @@ Microsoft へのメッセージの報告の詳細については、「メッセ�
 ## スパム、スパム以外、フィッシング、疑わしいメール、Teams メッセージ、ファイルをMicrosoftに報告する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/submissions-report-messages-files-to-microsoft
-- Service: defender-office-365
-- Article date: 2026-07-22
 - Summary: 疑わしいメール、Teams メッセージ、またはファイルをMicrosoftに報告するにはどうすればよいですか? メッセージ、Teams メッセージ、URL、電子メールの添付ファイル、ファイルを分析のために Microsoft に報告します。 スパムメールとフィッシングメールを報告する方法について説明します。
 
 ヒント
@@ -3733,8 +3594,6 @@ Defender for Office 365 では、管理者は [、メール エンティティ �
 ## 提出結果の定義 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/submissions-result-definitions
-- Service: defender-office-365
-- Article date: 2026-07-24
 - Summary: 管理者とエンド ユーザーは、分析のためにエンティティを Microsoft に送信した結果について学習できます。
 
 Exchange Onlineにメールボックスを持つ Microsoft 365 組織では、[ユーザーが報告した](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-user-reported-messages-custom-mailbox)メール メッセージを分析のために Microsoft に送信するかどうかをユーザーが報告した設定によって決まります。 メッセージが最初に Microsoft に送信されていない場合でも、管理者は、 の **[送信]** ページ、電子メール添付ファイル、URL、および (Office 365 プラン 2 のみの場合はMicrosoft Defender) Microsoft Teamsメッセージから、電子メール メッセージ (ユーザーが報告した電子メール メッセージを含む) を手動で送信または再送信できます。 詳細については、「[不審なメールまたはファイルを Microsoft に報告操作方法」を](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-report-messages-files-to-microsoft)参照してください。
@@ -3804,8 +3663,6 @@ Exchange Onlineにメールボックスを持つ Microsoft 365 組織では、[�
 ## 分析のためにマルウェアと適切なファイルを Microsoft に送信する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/submissions-submit-files-to-microsoft
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: 管理者とエンド ユーザーは、検出されていないマルウェアまたは誤って識別されたマルウェアの添付ファイルを Microsoft に送信して分析する方法について学習できます。
 
 注:
@@ -3862,8 +3719,6 @@ Microsoft Defender サブスクリプションまたは Microsoft Defender for E
 ## Teams でユーザーが報告した設定 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/submissions-teams
-- Service: defender-office-365
-- Article date: 2026-10-05
 - Summary: 管理者は、Microsoft Teams で、悪意のあるメッセージ、不審な通話や会議、または悪意のある会議参加者をユーザーが報告できるかどうかを設定できます。
 
 ヒント
@@ -4142,8 +3997,6 @@ Teams のユーザーから報告されたアイテムに関する情報は、�
 ## Office 365のMicrosoft Defenderでユーザーが報告したメッセージ設定を構成する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/submissions-user-reported-messages-custom-mailbox
-- Service: defender-office-365
-- Article date: 2026-09-28
 - Summary: Office 365のMicrosoft Defenderでユーザーが報告したメッセージを分析する場所を構成します。 レポート メールボックスを設定し、Microsoft、メールボックスのみ、またはその両方を選択します。
 
 ヒント
@@ -4155,7 +4008,7 @@ Exchange Onlineメールボックスを持つ Microsoft 365 組織では、Outlo
 ユーザーによる報告設定と報告メールボックスは、以下のメッセージ報告ツールで動作します。
 
 - [Outlook の組み込みレポート ボタン](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-outlook-report-messages#use-the-built-in-report-button-in-outlook)
-- サポートされている Microsoft 以外のレポート ツール
+- サポートされている非 Microsoft レポーティング ツール
 
 ユーザが報告したメッセージを Microsoft に直接送信するのではなく報告メールボックスに送信することにより、管理者は「」にある **[報告]** ページの https://security.microsoft.com/reportsubmission?viewid=user タブから選択的に手動で Microsoft へとメッセージを送信することができます。 詳細については、「[管理者による報告](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-admin)」を参照してください。
 
@@ -4184,17 +4037,17 @@ Defender for Office 365 プラン 1 またはプラン 2 のMicrosoft Teamsで�
 - Exchange Online PowerShell へ接続するには、「[Exchange Online PowerShell に接続する](https://learn.microsoft.com/ja-jp/powershell/exchange/connect-to-exchange-online-powershell)」を参照してください。
 - この記事の手順を実行する前に、アクセス許可を割り当てる必要があります。 以下のオプションがあります。
 
-    - [Microsoft Defender XDR の統合ロールベースのアクセス制御 (RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac)（**メールとコラボレーション**&gt;**Exchange Online のアクセス許可**が**アクティブ**な場合。Defender ポータルにのみ影響し、PowerShell には影響しません）: **セキュリティ運用/セキュリティ データ/応答 (管理)** または **セキュリティ運用/セキュリティ データ/セキュリティ データの基本 (読み取り)**。
-    - [Exchange Onlineアクセス許可](https://learn.microsoft.com/ja-jp/exchange/permissions-exo/permissions-exo): **セキュリティ管理者**ロール グループまたは**検疫管理**ロール グループのメンバーシップ。
-    - [Microsoft Entra のアクセス許可](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal): **グローバル管理者**^\*^または**セキュリティ管理者**ロールのメンバーであるユーザーには、必要なアクセス許可*に加え*、Microsoft 365 の他の機能に対するアクセス許可も付与されます。
+    - [Microsoft Defender XDR 統合ロールベースのアクセス制御 (RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac) (**Email & コラボレーション**&gt;**Exchange Online 権限**が**アクティブ**の場合。Defender ポータルにのみ影響し、PowerShell には影響しません): **セキュリティ オペレーション/セキュリティ データ/応答 (管理)** または**セキュリティ オペレーション/セキュリティ データ/セキュリティ データの基本 (読み取り)**。
+    - [Exchange Online 権限](https://learn.microsoft.com/ja-jp/exchange/permissions-exo/permissions-exo): **セキュリティ管理者**または**衛生管理**ロール グループのメンバーシップ。
+    - [Microsoft Entra権限](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal):**グローバル管理者**^\*^または**セキュリティ管理者**の役割のメンバーシップにより、ユーザーは必要な権限*および*Microsoft 365内の他の機能に対する権限を得られます。
 
         重要
 
         ^\*^ Microsoft では、最小限のアクセス許可の原則を強くお勧めします。 アカウントにタスクを実行するために必要な最小限のアクセス許可のみを割り当てることは、セキュリティ リスクを軽減し、組織の全体的な保護を強化するのに役立ちます。 グローバル管理者は非常に特権的な役割であり、既存のロールを使用できない場合の緊急時に限定する必要があります。
 - Exchange Online PowerShell へのアクセス権が必要です。 アカウントに Exchange Online PowerShell へのアクセス権がない場合、以下のエラーが発生します: *ご利用のドメインのメールアドレスを指定してください*。 Exchange Online PowerShell へのアクセス権を有効または無効にする方法については、以下の記事を参照してください:
 
-    - [Exchange Online PowerShell へのアクセスを有効または無効にする](https://learn.microsoft.com/ja-jp/powershell/exchange/disable-access-to-exchange-online-powershell)
-    - [Exchange Onlineのクライアント アクセス規則](https://learn.microsoft.com/ja-jp/exchange/clients-and-mobile-in-exchange-online/client-access-rules/client-access-rules) ([Exchange Online でのクライアント アクセス規則の廃止](https://techcommunity.microsoft.com/blog/exchange/deprecation-of-client-access-rules-in-exchange-online/3638563))
+    - [Exchange Online PowerShellへのアクセスを有効または無効にする](https://learn.microsoft.com/ja-jp/powershell/exchange/disable-access-to-exchange-online-powershell)
+    - [Exchange Online におけるクライアント アクセス ルール](https://learn.microsoft.com/ja-jp/exchange/clients-and-mobile-in-exchange-online/client-access-rules/client-access-rules)（[Exchange Online におけるクライアント アクセス ルールの非推奨](https://techcommunity.microsoft.com/blog/exchange/deprecation-of-client-access-rules-in-exchange-online/3638563)）
 - Microsoft が申請を保存して処理する方法の詳細については、「 [疑わしいメール メッセージを Microsoft に報告する](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-report-messages-files-to-microsoft#report-suspicious-email-messages-to-microsoft)」を参照してください。
 - Microsoft による分析後の **[申請**] ページの [ユーザー報告] タブで、ユーザー**が報告した**メッセージに使用できる**結果**の値の詳細については、「[申請結果の定義](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-result-definitions)」を参照してください。
 
@@ -4204,10 +4057,10 @@ Defender for Office 365 プラン 1 またはプラン 2 のMicrosoft Teamsで�
 
 **[ユーザーによる報告設定]** ページでは、Outlook でメッセージを報告するために使用可能な設定はページ上部の **[Outlook]** セクションの **[Outlook で報告されたメッセージをモニタリングする]** 設定によって以下のように決定されます:
 
-- **[Outlook で報告されたメッセージをモニタリングする]** が選択されていない場合: Microsoft の統合されたメール メッセージの報告機能がオフになっており、ユーザーが検疫からメール メッセージを報告する機能などを含むメール メッセージの報告に関するすべての設定が **[ユーザーによる報告設定]** ページで構成できません。
-- **[Outlook で報告されたメッセージをモニタリングする]** が選択されている場合: 以下の構成がサポートされます:
+- **Outlook で報告されたメッセージを監視**が選択されていません: Microsoft 統合のメール メッセージの報告エクスペリエンスはオフになっており、**ユーザーからの報告設定**ページでは、隔離からメール メッセージを報告するユーザー機能を含め、メール メッセージの報告に関連するすべての設定を構成できません。
+- **Outlookで報告されたメッセージを監視**するオプションが選択されています:以下の構成がサポートされています:
 
-    - **Outlook の組み込みの [レポート] ボタン**を使用する: **ほぼすべての Outlook プラットフォームで、サポートされているバージョンの Outlook** の [[レポート](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-outlook-report-messages#use-the-built-in-report-button-in-outlook)] ボタンを使用して、電子メール メッセージを報告します。
+    - **Outlook の組み込み Report ボタンを使用する**: ほぼすべての Outlook プラットフォームで、**サポートされている Outlook のバージョン** の [\[レポート\]](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-outlook-report-messages#use-the-built-in-report-button-in-outlook) ボタンを使用して、メール メッセージをレポートできます。
 
         - ユーザーから報告されたメッセージが、報告メールボックス、Microsoft、またはその両方に送信されるように構成します。
         - ユーザーが、サポートされているバージョンの Outlook で既定またはカスタマイズされた事前レポートとレポート後のポップアップを受け取るかどうかを決定します。
@@ -4215,7 +4068,7 @@ Defender for Office 365 プラン 1 またはプラン 2 のMicrosoft Teamsで�
         - ユーザーが検疫済みアイテムを解放する際に、検疫対象のメール メッセージを報告できるかどうかを決定します。
 
         詳細については、この記事の「Microsoft 報告ツールのオプション」セクションを参照してください。
-    - **Microsoft 以外のアドイン ボタンを使用します**。
+    - **Microsoft 以外のアドインボタンを使用する**:
 
         - レポート メールボックス、またはレポート メールボックスと Microsoft に移動するようにユーザーが報告したメッセージを構成します (Microsoft のみが使用できません)。
         - 管理者がレビューした後にユーザーに送信されるフィードバック メールをカスタマイズするかどうかを決定し、[**申請**] ページの [**ユーザー申請**] タブでメッセージをマークします。
@@ -4240,51 +4093,51 @@ Defender for Office 365 プラン 1 またはプラン 2 のMicrosoft Teamsで�
 
 **[Outlook で報告されたメッセージをモニタリングする]** が選択され、**[Outlook の組み込みの [報告] ボタンを使用する]** も選択されている場合、**[ユーザーによる報告設定]** ページで以下のオプションを使用することができます:
 
-- **[Outlook]** セクション、&gt;**[Outlook の報告ボタンの構成を選択する]** セクション、&gt;**[ユーザーがメールを報告したとき]** セクションの順に移動します:
+- **[Outlook]** セクション &gt;**[Outlook のレポート ボタン構成を選択]**セクション &gt;**[ユーザーがメールを報告する場合]** セクション:
 
-    - **レポートの前にユーザーに確認を求める**: 次のユーザー 操作で**、サポートされているバージョンの Outlook** の [\[レポート](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-outlook-report-messages#use-the-built-in-report-button-in-outlook)] ボタンを使用すると、事前レポートポップアップが表示されます。
+    - **レポート前にユーザーに確認を求める**: [サポートされているバージョンの Outlook](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-outlook-report-messages#use-the-built-in-report-button-in-outlook) で **[レポート]** ボタンを使用する際、ユーザーが以下の操作を行うと、レポート前のポップアップが表示されます。
 
-        - **フィッシング詐欺の報告**
-        - **迷惑メールの報告**
-        - **迷惑メールではないことの報告**
+        - **フィッシングを報告**
+        - **迷惑メールを報告**
+        - **迷惑メールではないと報告する**
 
         ヒント
 
         [ **レポートの前にユーザーに確認を依頼する**] を選択すると、確認のポップアップが表示されます。 **フィッシングや迷惑メールを報告する場合は、レポートを送信する前に常に確認する** 設定は、Outlook on the web の **設定**&gt;**メール**&gt;**迷惑メール**&gt;**セキュリティ オプション** でも利用できます。 この設定を使用すると、ユーザーはメッセージを報告するときに確認ポップアップをオプトアウトできます。
-    - **メッセージが報告された後に成功メッセージを表示**する: 次のユーザー 操作で**、サポートされているバージョンの Outlook** の [\[レポート](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-outlook-report-messages#use-the-built-in-report-button-in-outlook)] ボタンを使用すると、レポート後のポップアップが表示されます。
+    - **メッセージが報告された後に成功メッセージ**を表示する:[サポートされている Outlook バージョン](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-outlook-report-messages#use-the-built-in-report-button-in-outlook)の [**レポート**] ボタンを使用すると、以下のユーザー操作を行う際に、レポート後のポップアップが表示されます。
 
         - **フィッシングが報告されました**
-        - **迷惑メールとして報告済み**
+        - **迷惑メールを報告する**
 
     通知ポップアップにはデフォルトの英語版テキストが含まれており、ユーザーのクライアント言語に基づいて自動的にローカライズされます。 ポップアップ テキストのカスタマイズでは、最大で 7 種類の異なる言語で 5 種類の報告ポップアップのカスタム バージョンを作成できます。
 
     デフォルトまたはカスタマイズされた通知ポップアップを表示するには、**[メッセージのカスタマイズ]** を選択します。 **[メッセージのカスタマイズ]** ポップアップが開くと、以下の情報がご利用いただけます:
 
-    - **言語**: 値はデフォルト通知の **Default** 値か、またはカスタム通知で使用される言語です。
-    - **状態**: 値はデフォルト通知の**構成された 5 件中 5 件のメッセージ**か、またはカスタム通知で使用される**構成された 5 件中 n 件の通知**です。
-    - **アクション**: デフォルト通知の**表示**リンクです。 カスタム通知の**編集**および**削除**リンクです。
+    - **言語**: **既定**通知の設定値、またはカスタム通知の言語。
+    - **ステータス**: 値は、デフォルト通知の場合は**5 件中 5 件のメッセージが構成済み**、カスタム通知の場合は**5 件中 n 件の通知が構成済み**です。
+    - **アクション**:デフォルト通知用の **表示** リンク。 カスタム通知の**編集**および**削除**リンクです。
 
     特定の言語でカスタマイズされたポップアップ通知を作成するには、**[カスタマイズされたメッセージの追加]** を選択します。 **[カスタマイズされたメッセージの追加]** ポップアップが開くので、以下の設定を構成します:
 
     - カスタマイズする通知ポップアップのタブを選択します:
 
-        - **レポート フィッシング** (この選択は既定)
-        - **迷惑メールの報告**
-        - **迷惑メールではないことの報告**
+        - **フィッシングを報告する** (この選択肢が既定)
+        - **迷惑メールを報告する**
+        - **迷惑メールではないと報告**
         - **フィッシングが報告されました**
-        - **迷惑メールとして報告済み**
+        - **迷惑メールを報告する**
     - **言語を選択**: 使用可能な値は次のとおりです: **アムハラ語**、**アラビア語**、**ベンガル語（インド）**、**バスク語**、**ブルガリア語**、**カタロニア語**、**中国語（簡体字）**、**クロアチア語**、**チェコ語**、**デンマーク語**、**オランダ語**、**英語**、**エストニア語**、**フィリピノ語**、**フィンランド語**、**フランス語**、**ガリシア語**、**ドイツ語**、**ギリシャ語**、**グジャラート語**、**ヘブライ語**、**ヒンディー語**、**ハンガリー語**、**アイスランド語**、**インドネシア語**、**イタリア語**、**日本語**、**カンナダ語**、**カザフ語**、**韓国語**、**ラトビア語**、**リトアニア語**、**マラヤーラム語**、**マラヤーラム語**、**マラーティー語**、**ノルウェー語**、**ノルウェー語（ニーノルスク）**、**ポーランド語**、**ポルトガル語**、**ルーマニア語**、**ロシア語**、**セルビア語**、**スロバキア語**、**スロベニア語**、**スペイン語**、**スワヒリ語**、**スウェーデン語**、**タミル語**、**テルグ語**、**タイ語**、**トルコ語**、**ウクライナ語**、**ウルドゥー語**、**ベトナム語**。
 
         言語を選択すると、以下の設定が利用可能になります:
-    - **タイトル**: 50 文字以内で入力してください。
-    - **説明**: 300 文字以内で入力してください。
-    - **詳細情報へのリンクを追加する**: チェック ボックスを選択し、表示される以下のボックスに値を入力します:
+    - **タイトル**:最大50文字まで入力してください。
+    - **説明**:最大300文字まで入力してください。
+    - **詳細情報へのリンクを追加します**: チェックボックスを選択し、表示される以下のボックスに値を入力してください:
 
-        - **リンク テキスト**: 30 文字以内で入力してください。
-        - **URL**: URL を入力してください。
+        - **リンクテキスト**: 最大30文字まで入力してください。
+        - **URL**: URLを入力してください。
 
     **[カスタマイズされたメッセージの追加]**ポップアップが終了したら、**[保存]** または **[保存してすべてのメッセージの種類に適用する]** を選択します。
-- **[報告されたアイテムの宛先**] セクション &gt;[**報告されたアイテムの送信**先] セクション: 次のいずれかのオプションを選択します。
+- **報告されたアイテムの宛先** セクション &gt;**報告されたアイテムの送信先:** 以下のいずれかのオプションを選択してください:
 
     ヒント
 
@@ -4292,50 +4145,50 @@ Defender for Office 365 プラン 1 またはプラン 2 のMicrosoft Teamsで�
 
     Microsoft による分析後の **[申請**] ページの [ユーザー報告] タブで、ユーザー**が報告した**メッセージに使用できる**結果**の値の詳細については、「[申請結果の定義](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-result-definitions)」を参照してください。
 
-    - **Microsoft とレポート メールボックス**: ユーザーが報告したメッセージは、分析のために Microsoft に送信され、指定されたレポート メールボックスに移動します。 管理者またはセキュリティ操作 (SecOps) の担当者は、メッセージを分析できます。
+    - **マイクロソフトと自分のレポート用メールボックス**: ユーザーが報告したメッセージは、分析のためにマイクロソフトに送信され、指定されたレポート用メールボックスにも送られます。 管理者またはセキュリティ操作 (SecOps) の担当者は、メッセージを分析できます。
 
         デフォルトのユーザーによる報告メールボックスは、グローバル管理者の Exchange Online メールボックスです。現在グローバル管理者は、組織内の最初のユーザーが Outlook からメッセージを報告する*までは***[ユーザーによる報告設定]** ページのユーザーによる報告メールボックスとして*表示*されなくなっています。
 
         別のメールボックスを指定するには、[レポートされたアイテムを送信するメールボックスをExchange Onlineに追加する] ボックスの既存のエントリの横にある [] を選択します。 ボックス内をクリックしてメールボックスのリストが表示されるのを待つか、値を入力してリストを絞り込み、その結果の中からメールボックスを選択してください。 配布グループと外部またはオンプレミスのメールボックスへのルーティングは許可されていません。
 
         Defender for Office 365 Plan 2 の組織では、[自動調査と対応 (AIR)](https://learn.microsoft.com/ja-jp/defender-office-365/air-about) が自動的に開始され、お客様に代わって分析とクリーンアップ アクションを実行します。
-    - **自分の報告メールボックスのみ**: ユーザーから報告されたメッセージは、管理者またはセキュリティ運用チームが分析するために指定された報告メールボックスにのみ送信されます。
+    - **私のレポートメールボックスのみ**:ユーザー報告されたメッセージは、管理者またはセキュリティ運用チームが解析するために指定されたレポートメールボックスにのみ送信されます。
 
         **[Microsoft と自分のレポート メールボックス**] オプションの指示に従って、[レポート**されたアイテムを送信するメールボックスをExchange Onlineに追加する**] ボックスでメールボックスを選択します。 配布グループと外部またはオンプレミスのメールボックスへのルーティングは許可されていません。
 
         「」の **[報告]** ページの https://security.microsoft.com/reportsubmission?viewid=user タブでは、これらのエントリの**結果**の値は **Microsoft に送信されていません**。 管理者が手動でメッセージを送信しない限りは、メッセージは分析のために Microsoft に送信されません。 手順については、「[Submit user reported messages to Microsoft for analysis (分析のためにユーザーが報告したメッセージを Microsoft に送信する)](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-admin#submit-user-reported-messages-to-microsoft-for-analysis)」を参照してください。
-    - **Microsoft のみ**: ユーザーから報告されたメッセージは、分析のために直接 Microsoft に送信されます。
+    - **Microsoft専用**:ユーザー報告したメッセージは直接Microsoftに送信され、分析されます。
 
     注:
 
     - **サポートされているバージョンの Outlook** で組み込みの [\[レポート](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-outlook-report-messages#use-the-built-in-report-button-in-outlook)] ボタンを使用する場合、[レポートされたアイテムの送信先] に選択した値に関係なく、の [**申請**] ページの [https://security.microsoft.com/reportsubmission?viewid=user] タブで、ユーザー**が報告したメッセージを**管理者が使用できます。 詳細については、「[Admin options for user reported messages (ユーザーから報告されたメッセージの管理者オプション)](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-admin#admin-options-for-user-reported-messages)」を参照してください。
     - 米国政府機関 (Microsoft 365 GCC、GCC High、DoD) では、[ **報告されたアイテムを送信** する] に使用できる値は **[マイ レポート メールボックスのみ] のみです**。 他の 2 つのオプションは、コンプライアンス上の理由からご利用いただけません (データが組織の境界から離れることは許可されていません)。
-- **[メール通知]** セクション: これらのオプションは、「」の **[報告]** ページで管理者が https://security.microsoft.com/reportsubmission を選択したときにユーザーに送信される通知メール メッセージに影響を与えます。 次のオプションを利用できます。
+- **メール通知**セクション: これらのオプションは、管理者が https://security.microsoft.com/reportsubmission の「**送信**」ページで**「マークして通知する」**を選択した際に、ユーザーに送信される通知メールの内容に影響します。 次のオプションを利用できます。
 
     デフォルトの管理者レビュー結果メールは、受信者の希望する言語に基づいて自動的にローカライズされます。 このデフォルト テンプレートは、手動の **マークして通知する** アクションと自動調査結果通知に使用されます。 メール本文やフッターをカスタマイズすると、受信者はローカライズされたデフォルトテキストではなく、あなたが設定したテキストを受け取ります。
 
-    - **[結果のメール]** セクション:
+    - **結果メール** セクション:
 
         - **[結果のメールをカスタマイズする]** を選択します。 開いた [ **管理者レビューメール通知のカスタマイズ** ] ポップアップで、[ **フィッシング]**、[ **迷惑メール**]、[ **脅威が見つかりません** ] タブで次の設定を構成します。
 
-            - **メール本文の結果テキスト**: 使用するカスタム テキストを入力します。 **フィッシング**、**迷惑メール**、**脅威が見つからない**場合は、さまざまなテキストを使用できます。
-            - **メールのフッターのテキスト**: 使用するカスタム メッセージのフッターのテキストを入力します。 **フィッシング**、**迷惑メール**、**脅威が見つからない**場合は、同じテキストが使用されます。
+            - **メール本文の結果テキスト**:使用するカスタムテキストを入力してください。 **フィッシング**、**迷惑メール**、**脅威が見つからない**場合は、さまざまなテキストを使用できます。
+            - **メールのフッターテキスト**: 使用するカスタムメッセージフッターテキストを入力します。 **フィッシング**、**迷惑メール**、**脅威が見つからない**場合は、同じテキストが使用されます。
 
             **[管理者によるレビューのメール通知をカスタマイズする]** ポップアップが終了したら、**[確認]** を選択して **[ユーザーによる報告設定]** ページに戻ります。
-    - **調査結果をユーザーにメールで自動的に送信**: この機能は、[自動調査と応答 (AIR)](https://learn.microsoft.com/ja-jp/defender-office-365/air-about) を備えた Defender for Office 365 プラン 2 の組織でのみ利用できます。
+    - **ユーザーに調査結果を自動的にメールで送信する**: この機能は、[自動調査および対応 (AIR)](https://learn.microsoft.com/ja-jp/defender-office-365/air-about) を備えた Defender for Office 365 Plan 2 組織でのみ利用できます。
 
         ユーザーがメッセージをフィッシング詐欺として報告すると、AIR の調査が自動的に作成されます。 以下のオプションでは、メッセージを報告したユーザーに対して AIR の結果に基づく通知メールが送信されます (オプションを 1 つ以上選択した場合):
 
-        - **フィッシング詐欺またはマルウェア**: AIR が脅威を、フィッシング詐欺、高確度のフィッシング詐欺、マルウェアとして特定した場合、フィッシング詐欺としてメッセージを報告したユーザーにメール通知が送信されます。
-        - **迷惑メール**: AIR が脅威を迷惑メールとして特定した場合、フィッシング詐欺としてメッセージを報告したユーザーにメール通知が送信されます。
-        - **脅威なし**: AIR が脅威を特定できなかった場合、フィッシング詐欺としてメッセージを報告したユーザーにメール通知が送信されます。
+        - **フィッシングまたはマルウェア**:AIRがフィッシング、高信頼フィッシング、またはマルウェアと識別した際に、メッセージをフィッシングとして報告したユーザーにメール通知が送信されます。
+        - **スパム**: AIR が脅威をスパムと識別した場合、そのメッセージをフィッシングとして報告したユーザーにメール通知が送信されます。
+        - **脅威は見つからない**:AIRが脅威を検出しない場合、メッセージをフィッシングとして報告したユーザーにメール通知が送信されます。
 
         詳細については、「[Automatic user notifications for user reported phishing results in AIR (AIR でのユーザーから報告されたフィッシングの結果に対する自動ユーザー通知)](https://learn.microsoft.com/ja-jp/defender-office-365/air-user-automatic-feedback-response)」を参照してください。
-    - **[送信者とブランディングのカスタマイズ]** セクション:
+    - **送信者とブランディングのカスタマイズ** セクション:
 
-        - **メール通知の差出人アドレスとして使用する Microsoft 365 メールボックスを指定**します。このオプションを選択し、表示されるボックスに送信者のメール アドレスを入力します。 このオプションを選択しない場合、デフォルトの送信者は `submissions@messaging.microsoft.com` になります。
-        - **すべての報告エクスペリエンスで、Microsoft ロゴを組織のロゴに置き換える**: 通知で使用されるデフォルトの Microsoft ロゴを置き換える場合には、このオプションを選択します。 この手順を実行する前に、「[organizationの Microsoft 365 テーマをカスタマイズする](https://learn.microsoft.com/ja-jp/microsoft-365/admin/setup/customize-your-organization-theme)」の手順に従って、カスタム ロゴをアップロードします。
-- **[検疫からのレポート**] セクション &gt;**検疫済みアイテムのレポートを許可する: 検疫された**[メール メッセージを解放](https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-end-user#release-quarantined-email)する際に、ユーザーが検疫からメッセージを報告できるように、この設定が選択されていることを確認します。 それ以外の場合には、この設定をオフにしてください。
+        - **メール通知の差出人アドレスとして使用する Microsoft 365 メールボックスを指定する**: このオプションを選択し、表示されるボックスに送信者のメール アドレスを入力します。 このオプションを選択しない場合、デフォルトの送信者は `submissions@messaging.microsoft.com` になります。
+        - **すべてのレポート エクスペリエンスで Microsoft ロゴを組織のロゴに置き換える**: 通知で使用されている既定の Microsoft ロゴを置き換えるには、このオプションを選択してください。 この手順を実行する前に、「[organizationの Microsoft 365 テーマをカスタマイズする](https://learn.microsoft.com/ja-jp/microsoft-365/admin/setup/customize-your-organization-theme)」の手順に従って、カスタム ロゴをアップロードします。
+- **隔離から報告する**セクション &gt;**隔離されたアイテムの報告を許可**する: この設定が選択されているか確認し、ユーザーが [隔離されたメールメッセージをリリース](https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-end-user#release-quarantined-email)する際に隔離メッセージを報告できるようにします。 それ以外の場合には、この設定をオフにしてください。
 
 **[ユーザーによる報告設定]** ページが終了したら、**[保存]** を選択します。
 
@@ -4360,7 +4213,7 @@ Microsoft 以外のレポート ソリューションと Defender for Office 365
 
 **[Outlook で報告されたメッセージをモニタリングする]** が選択され、**[Microsoft 以外のアドイン ボタンを使用する]** も選択されている場合、**[ユーザーによる報告設定]** ページで以下のオプションを使用することができます:
 
-- **[報告されたアイテムの宛先**] セクション &gt;[**報告されたアイテムの送信**先] セクション: 次のいずれかのオプションを選択します。
+- **報告されたアイテム宛先** セクション &gt;**報告されたアイテムの送信先**: 以下のいずれかのオプションを選択してください:
 
     ヒント
 
@@ -4368,44 +4221,44 @@ Microsoft 以外のレポート ソリューションと Defender for Office 365
 
     Microsoft による分析後の **[申請**] ページの [ユーザー報告] タブで、ユーザー**が報告した**メッセージに使用できる**結果**の値の詳細については、「[申請結果の定義](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-result-definitions)」を参照してください。
 
-    - **Microsoft とレポート メールボックス**: ユーザーが報告したメッセージは、分析のために Microsoft に送信され、指定されたレポート メールボックスに移動します。 管理者またはセキュリティ操作 (SecOps) の担当者は、メッセージを分析できます。
+    - **マイクロソフトと自分のレポート用メールボックス**: ユーザーが報告したメッセージは、分析のためにマイクロソフトに送信され、指定されたレポート用メールボックスにも送られます。 管理者またはセキュリティ操作 (SecOps) の担当者は、メッセージを分析できます。
 
         デフォルトのユーザーによる報告メールボックスは、グローバル管理者の Exchange Online メールボックスです。現在グローバル管理者は、組織内の最初のユーザーが Outlook からメッセージを報告する*までは***[ユーザーによる報告設定]** ページのユーザーによる報告メールボックスとして*表示*されなくなっています。
 
         別のメールボックスを指定するには、[レポートされたアイテムを送信するメールボックスをExchange Onlineに追加する] ボックスの既存のエントリの横にある [] を選択します。 ボックス内をクリックしてメールボックスのリストが表示されるのを待つか、値を入力してリストを絞り込み、その結果の中からメールボックスを選択してください。 配布グループと外部またはオンプレミスのメールボックスへのルーティングは許可されていません。
 
         Defender for Office 365 Plan 2 の組織では、[自動調査と対応 (AIR)](https://learn.microsoft.com/ja-jp/defender-office-365/air-about) が自動的に開始され、お客様に代わって分析とクリーンアップ アクションを実行します。
-    - **自分の報告メールボックスのみ**: ユーザーから報告されたメッセージは、管理者またはセキュリティ運用チームが分析するために指定された報告メールボックスにのみ送信されます。
+    - **自分の報告用メールボックスのみ**: ユーザーから報告されたメッセージは、管理者またはセキュリティ運用チームが分析するために、指定された報告用メールボックスにのみ送信されます。
 
         **[Microsoft と自分のレポート メールボックス**] オプションの指示に従って、[レポート**されたアイテムを送信するメールボックスをExchange Onlineに追加する**] ボックスでメールボックスを選択します。
 
         「」の **[報告]** ページの https://security.microsoft.com/reportsubmission?viewid=user タブでは、これらのエントリの**結果**の値は **Microsoft に送信されていません**。 管理者が手動でメッセージを送信しない限りは、メッセージは分析のために Microsoft に送信されません。 手順については、「[Submit user reported messages to Microsoft for analysis (分析のためにユーザーが報告したメッセージを Microsoft に送信する)](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-admin#submit-user-reported-messages-to-microsoft-for-analysis)」を参照してください。
-- **[メール通知]** セクション: これらのオプションは、「」の **[報告]** ページで管理者が https://security.microsoft.com/reportsubmission を選択したときにユーザーに送信される通知メール メッセージに影響を与えます。 次のオプションを利用できます。
+- **メール通知** セクション: これらのオプションは、管理者が  の **Submissions** ページで https://security.microsoft.com/reportsubmission を選択したときにユーザーに送信される通知メールに影響します。 次のオプションを利用できます。
 
     デフォルトの管理者レビュー結果メールは、受信者の希望する言語に基づいて自動的にローカライズされます。 このデフォルト テンプレートは、手動の **マークして通知する** アクションと自動調査結果通知に使用されます。 メール本文やフッターをカスタマイズすると、受信者はローカライズされたデフォルトテキストではなく、あなたが設定したテキストを受け取ります。
 
-    - **[結果のメール]** セクション:
+    - **結果メール** セクション:
 
         - **[結果のメールをカスタマイズする]** を選択します。 開いた [ **管理者レビューメール通知のカスタマイズ** ] ポップアップで、[ **フィッシング]**、[ **迷惑メール**]、[ **脅威が見つかりません** ] タブで次の設定を構成します。
 
-            - **メール本文の結果テキスト**: 使用するカスタム テキストを入力します。 **フィッシング**、**迷惑メール**、**脅威が見つからない**場合は、さまざまなテキストを使用できます。
-            - **メールのフッターのテキスト**: 使用するカスタム メッセージのフッターのテキストを入力します。 **フィッシング**、**迷惑メール**、**脅威が見つからない**場合は、同じテキストが使用されます。
+            - **メール本文の結果テキスト**:使用するカスタムテキストを入力してください。 **フィッシング**、**迷惑メール**、**脅威が見つからない**場合は、さまざまなテキストを使用できます。
+            - **メールのフッターテキスト**: 使用するカスタムメッセージフッターテキストを入力します。 **フィッシング**、**迷惑メール**、**脅威が見つからない**場合は、同じテキストが使用されます。
 
             **[管理者によるレビューのメール通知をカスタマイズする]** ポップアップが終了したら、**[確認]** を選択して **[ユーザーによる報告設定]** ページに戻ります。
-    - **調査結果をユーザーにメールで自動的に送信**: この機能は、[自動調査と応答 (AIR)](https://learn.microsoft.com/ja-jp/defender-office-365/air-about) を備えた Defender for Office 365 プラン 2 の組織でのみ利用できます。
+    - **調査結果を自動的にユーザーにメールで送信する**:この機能は[、自動調査および対応(AIR)](https://learn.microsoft.com/ja-jp/defender-office-365/air-about)機能を備えた Defender for Office 365 プラン 2 組織でのみ利用可能です。
 
         ユーザーがメッセージをフィッシング詐欺として報告すると、AIR の調査が自動的に作成されます。 以下のオプションでは、メッセージを報告したユーザーに対して AIR の結果に基づく通知メールが送信されます (オプションを 1 つ以上選択した場合):
 
-        - **フィッシング詐欺またはマルウェア**: AIR が脅威を、フィッシング詐欺、高確度のフィッシング詐欺、マルウェアとして特定した場合、フィッシング詐欺としてメッセージを報告したユーザーにメール通知が送信されます。
-        - **迷惑メール**: AIR が脅威を迷惑メールとして特定した場合、フィッシング詐欺としてメッセージを報告したユーザーにメール通知が送信されます。
-        - **脅威なし**: AIR が脅威を特定できなかった場合、フィッシング詐欺としてメッセージを報告したユーザーにメール通知が送信されます。
+        - **フィッシングまたはマルウェア**:AIRがフィッシング、高信頼フィッシング、またはマルウェアと識別した際に、メッセージをフィッシングとして報告したユーザーにメール通知が送信されます。
+        - **スパム**: AIR が脅威をスパムであると識別した場合、そのメッセージをフィッシングとして報告したユーザーにメール通知が送信されます。
+        - **脅威は見つかりませんでした**: AIR が脅威なしと判断した場合、そのメッセージをフィッシングとして報告したユーザーにメール通知が送信されます。
 
         詳細については、「[Automatic user notifications for user reported phishing results in AIR (AIR でのユーザーから報告されたフィッシングの結果に対する自動ユーザー通知)](https://learn.microsoft.com/ja-jp/defender-office-365/air-user-automatic-feedback-response)」を参照してください。
-    - **[送信者とブランディングのカスタマイズ]** セクション:
+    - **送信者とブランド設定のカスタマイズ** セクション:
 
-        - **メール通知の差出人アドレスとして使用する Microsoft 365 メールボックスを指定**します。このオプションを選択し、表示されるボックスに送信者のメール アドレスを入力します。 このオプションを選択しない場合、デフォルトの送信者は `submissions@messaging.microsoft.com` になります。
-        - **すべての報告エクスペリエンスで、Microsoft ロゴを組織のロゴに置き換える**: 通知で使用されるデフォルトの Microsoft ロゴを置き換える場合には、このオプションを選択します。 この手順を実行する前に、「[organizationの Microsoft 365 テーマをカスタマイズする](https://learn.microsoft.com/ja-jp/microsoft-365/admin/setup/customize-your-organization-theme)」の手順に従って、カスタム ロゴをアップロードします。
-- **[検疫からのレポート**] セクション &gt;**検疫済みアイテムのレポートを許可する: 検疫された**[メール メッセージを解放](https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-end-user#release-quarantined-email)する際に、ユーザーが検疫からメッセージを報告できるように、この設定が選択されていることを確認します。 それ以外の場合には、この設定をオフにしてください。
+        - **メール通知の送信元アドレスとして使用する Microsoft 365 メールボックスを指定します**:このオプションを選択し、表示されるボックスに送信者のメールアドレスを入力します。 このオプションを選択しない場合、デフォルトの送信者は `submissions@messaging.microsoft.com` になります。
+        - **すべてのレポート エクスペリエンスで Microsoft ロゴを組織のロゴに置き換える**: 通知で使用されている既定の Microsoft ロゴを置き換えるには、このオプションを選択してください。 この手順を実行する前に、「[organizationの Microsoft 365 テーマをカスタマイズする](https://learn.microsoft.com/ja-jp/microsoft-365/admin/setup/customize-your-organization-theme)」の手順に従って、カスタム ロゴをアップロードします。
+- **隔離から報告** セクション &gt;**隔離されたアイテムの報告を許可**: この設定が選択されていることを確認して、ユーザーが [隔離されたメール メッセージを解放](https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-end-user#release-quarantined-email)する際に、隔離されたメッセージを報告できるようにします。 それ以外の場合には、この設定をオフにしてください。
 
 **[ユーザーによる報告設定]** ページが終了したら、**[保存]** を選択します。
 
@@ -4460,17 +4313,17 @@ Microsoft Defenderの[フィッシングトリアージ エージェント](http
     - Microsoft Defender for Office 365 プラン 2
     - Security Copilot でプロビジョニングされた容量。セキュリティ コンピューティング ユニット (SKU) で測定されます。 詳細については、「[Security Copilot の使用を開始する](https://learn.microsoft.com/ja-jp/copilot/security/get-started-security-copilot)」をご覧ください。
     - 報告されたメッセージは、同じorganization内のExchange Online メールボックスに配信する必要があります。
-    - **ユーザーが報告した設定**: [**Microsoft 以外のアドインを使用する] ボタン**を選択し、レポート メールボックスを指定し、[**レポートされたアイテムを送信する] を**&gt; [**Microsoft と自分のレポート メールボックス**] に設定します。
+    - **ユーザー報告設定**: [**非Microsoftアドインを使用する]ボタン**を選択し、レポート用メールボックスを指定し、[**報告済みアイテムを**&gt;**Microsoftおよび私のレポート用メールボックス**に送信]を設定します。
     - レポートがフィルター処理されないように、レポート メールボックスを SecOps メールボックスとして構成します。 手順については、「[Use the Microsoft Defender portal to configure SecOps mailboxes in the advanced delivery policy (Microsoft Defender ポータルを使用して、高度な配信ポリシー内で SecOps メールボックスを構成する)](https://learn.microsoft.com/ja-jp/defender-office-365/advanced-delivery-policy-configure#use-the-microsoft-defender-portal-to-configure-secops-mailboxes-in-the-advanced-delivery-policy)」を参照してください。
     - Microsoft 以外のツールは、元のメールを、必要なヘッダーを保持したまま（`X-Ms-Exchange-Organization-Network-Message-Id` を含む）、非圧縮の .EML または .MSG 添付ファイルとして提出する必要があります。 件名行には、予期される形式 (`3|` または `Phishing:` プレフィックス) を使用する必要があります。 詳細については、「 Microsoft 以外のレポート ツールのメッセージ送信形式」を参照してください。
     - **ユーザーがマルウェアまたはフィッシングとして報告Email**アラート ポリシーを有効にする必要があります。 詳細については、[Microsoft Defender ポータルのアラート ポリシーに関するページを](https://learn.microsoft.com/ja-jp/defender-xdr/alert-policies)参照してください。
-    - 組み込みのアラート チューニング ルール**の自動解決を無効にする - ユーザーによってマルウェアまたはフィッシングとして報告されたEmail**と、このアラートを解決するカスタム チューニング ルール。 詳細については、「 [アラートの調整](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-alerts#tune-an-alert)」を参照してください。
-- **一般的な構成ミスを避ける**:
+    - 組み込みのアラート チューニング ルール**の自動解決を無効にする - ユーザーによってマルウェアまたはフィッシングとして報告されたEmail**と、このアラートを解決するカスタム チューニング ルール。 詳細については、「 [アラートの調整](https://learn.microsoft.com/ja-jp/defender-xdr/alert-tuning)」を参照してください。
+- **よくある設定ミスを避ける**:
 
     - Microsoft と Microsoft 以外の両方のレポート ボタンを同時に実行しないでください。 重複する送信によってノイズが発生します。
     - 元のメッセージをレポート メールボックスに転送しないでください。 転送ストリップに必要なヘッダー。 元のメッセージは、.EML または .MSG ファイルとして添付する必要があります。
     - 申請は、サービス アカウントではなく、メールを受信したユーザーから送信する必要があります。
-- **構成を検証する**: Microsoft 以外のツールからテスト レポートを送信します。 レポートが Defender ポータルの**Email &コラボレーション**で表示される場合&gt;**Submissions**&gt;**ユーザーが報告した**タブ (https://security.microsoft.com/reportsubmission?viewid=user) に完全なヘッダーと`Phishing:`または`3|`件名のプレフィックスが付いている場合、フィッシングトリアージ エージェントはそれをトリアージできます。
+- **構成の検証**:非 Microsoft ツールからテストレポートを送信します。 レポートが Defender ポータルの**Email &コラボレーション**で表示される場合&gt;**Submissions**&gt;**ユーザーが報告した**タブ (https://security.microsoft.com/reportsubmission?viewid=user) に完全なヘッダーと`Phishing:`または`3|`件名のプレフィックスが付いている場合、フィッシングトリアージ エージェントはそれをトリアージできます。
 
 フィッシング トリアージ エージェントの設定と使用の詳細については、「[Microsoft Defenderのフィッシングトリアージ エージェント](https://learn.microsoft.com/ja-jp/defender-xdr/phishing-triage-agent)Microsoft Security Copilot」を参照してください。
 
@@ -4480,8 +4333,8 @@ Microsoft Defenderの[フィッシングトリアージ エージェント](http
 
 Exchange Online PowerShell では、ユーザーによる報告設定の基本的な要素は以下のとおりです:
 
-- **レポート提出ポリシー**: Outlook での報告のオン/オフの切り替え、Microsoft への報告メッセージ送信のオン/オフの切り替え、報告メールボックスへの報告メッセージ送信のオン/オフの切り替え、その他ほぼすべての設定を行います。
-- **レポート提出ルール**: 報告メールボックスのメールアドレスを指定するか、報告メールボックスを使用しない場合には空白の値を指定します (Microsoft への報告メッセージのみ)。
+- **レポート送信ポリシー:**Outlook でのレポートのオン/オフ、Microsoft へのレポート送信のオン/オフ、レポートメールボックスへのレポート送信のオン/オフ、その他ほとんどの設定。
+- **レポート送信ルール**:レポートメールボックスのメールアドレス、またはレポートメールボックスが使用されていない場合の空白値を指定します(Microsoft へのレポートメッセージのみ)。
 
 Microsoft Defender ポータルでユーザーによる報告設定を管理する場合、これら 2 つの要素の違いは明確ではありません:
 
@@ -4495,7 +4348,7 @@ Microsoft Defender ポータルでユーザーによる報告設定を管理す�
 
     注:
 
-    [**ユーザーが報告した設定**] ページの既定の設定では、[**レポートされたアイテムの送信先**] は &gt;**Microsoft と自分の報告用メールボックス** で、報告用メールボックスの値は空白です。 PowerShell では、レポート提出ルールはありません。 このデフォルトの構成は、報告メールボックスがグローバル管理者の Exchange Online メールボックスであることを意味しています。 組織内の最初のユーザーが Outlook からメッセージを報告する*までは*、**Get-ReportSubmissionPolicy** コマンドレットおよび **Get-ReportSubmissionRule** コマンドレットの出力内や **[ユーザーによる報告設定]** ページに報告メールボックスとしてグローバル管理者が*表示*されることはありません。 [送信されたメッセージに対する Microsoft の処理について詳しくは、こちらをご覧ください](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-report-messages-files-to-microsoft#report-suspicious-email-messages-to-microsoft)。
+    [**ユーザーが報告した設定**] ページの既定の設定では、[**レポートされたアイテムの送信先**] は &gt;**Microsoft と自分の報告用メールボックス** で、報告用メールボックスの値は空白です。 PowerShell では、レポート提出ルールはありません。 このデフォルトの構成は、報告メールボックスがグローバル管理者の Exchange Online メールボックスであることを意味しています。 組織内の最初のユーザーが Outlook からメッセージを報告する*までは*、**Get-ReportSubmissionPolicy** コマンドレットおよび **Get-ReportSubmissionRule** コマンドレットの出力内や **[ユーザーによる報告設定]** ページに報告メールボックスとしてグローバル管理者が*表示*されることはありません。 [マイクロソフトがあなたの送信したメッセージに対して行うことの詳細はこちら](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-report-messages-files-to-microsoft#report-suspicious-email-messages-to-microsoft)。
 - レポート送信ルールを削除し、別の名前で再作成することはできますが、次のようになります。
 
     - ルールは常にレポート提出ポリシーに関連付けられます。
@@ -4554,16 +4407,16 @@ Write-Output -InputObject `r`n,"Report Submission Policy",("-"*79); Get-ReportSu
 
 - Outlook での報告がオンになっている: `-EnableThirdPartyAddress $false` がデフォルトの値なので、パラメータを使用して取得する必要はありません:
 
-    - **[Outlook]** セクション: **[Outlook で報告されたメッセージをモニタリングする]** が選択されています。
-    - **[Outlook の報告ボタンの構成を選択する]** セクション: **[Outlook の組み込みの [報告] ボタンを使用する]** が選択されています。
-- **[報告されたアイテムの宛先** ] セクション:
+    - **Outlook** セクション: **[Outlook で報告されたメッセージを監視する]** が選択されています。
+    - **Outlook レポート ボタンの構成セクションを選択する** セクション: 選択した **Outlook の組み込みレポートボタンを使用します**。
+- **報告されたアイテムの宛先**セクション:
 
-    - **報告されたアイテムの送信先**: **Microsoft とレポート メールボックス** が選択されています。 `-EnableReportToMicrosoft $true`、 `-ReportJunkToCustomizedAddress $true`、 `-ReportNotJunkToCustomizedAddress $true`、 `-ReportPhishToCustomizedAddress $true` が既定値であるため、これらのパラメーターを使用する必要はありません。
+    - **報告されたアイテムの送信先**: **マイクロソフトおよび報告用メールボックス**が選択されている場合、`-EnableReportToMicrosoft $true`、`-ReportJunkToCustomizedAddress $true`、`-ReportNotJunkToCustomizedAddress $true`、および `-ReportPhishToCustomizedAddress $true` が既定値となるため、これらのパラメーターを指定する必要はありません。
 
         **報告されたアイテムの送信先に Exchange Online メールボックスを追加する** にレポート用メールボックスのメール アドレスを設定するには、次のコマンドレットとパラメーターを使用します。
 
-        - **New-ReportSubmissionPolicy**: `-ReportJunkAddresses <emailaddress>`、`-ReportNotJunkAddresses <emailaddress>`、`-ReportPhishAddresses <emailaddress>`。
-        - **New-ReportSubmissionRule**: `-SentTo <emailaddress>`。
+        - **New-ReportSubmissionPolicy**: `-ReportJunkAddresses <emailaddress>`、 `-ReportNotJunkAddresses <emailaddress>`、および `-ReportPhishAddresses <emailaddress>`。
+        - **New-ReportSubmissionRule**: `-SentTo <emailaddress>`.
 
         注:
 
@@ -4573,23 +4426,23 @@ Write-Output -InputObject `r`n,"Report Submission Policy",("-"*79); Get-ReportSu
 
 その他の設定:
 
-- **[Outlook] セクション**&gt;**[Outlook の報告ボタンの構成を選択する]** セクション:
+- **Outlook**セクション&gt;**Outlook レポート ボタン構成を選択**セクション:
 
-    - **[ユーザーがメールを報告したとき]** セクション:
+    - **ユーザーがメールを報告する場合** セクション:
 
-        - **報告する前にユーザーに確認を求める**:
+        - **報告する前にユーザーに確認を求めてください**:
 
             - Defender ポータルの [ **ユーザーが報告した設定** ] ページに初めて移動すると (レポート送信ポリシーが作成されます)、この設定は選択されません ( `-PreSubmitMessageEnabled -$false`と同じです)。
             - PowerShell を使用してポリシーを作成する場合、デフォルトの値は `-PreSubmitMessageEnabled $true` です。
 
                 そのため、PowerShell を使用してデフォルトの設定を再作成するには、`-PreSubmitMessageEnabled $false` を使用する必要があります。
-        - **メッセージが報告された後に成功メッセージを表示する**:
+        - **メッセージが報告された後に成功メッセージを表示します**:
 
             - Defender ポータルの [ **ユーザーが報告した設定** ] ページに初めて移動すると (レポート送信ポリシーが作成されます)、この設定は選択されません ( `-PostSubmitMessageEnabled -$false`と同じです)。
             - PowerShell を使用してポリシーを作成する場合、デフォルトの値は `-PostSubmitMessageEnabled $true` です。
 
                 そのため、PowerShell を使用してデフォルトの設定を再作成するには、`-PostSubmitMessageEnabled $false` を使用する必要があります。
-        - **メッセージのカスタマイズ**: 何もカスタマイズされていません (デフォルトの値は `-EnableCustomizedMsg $false` です)。
+        - **メッセージをカスタマイズ**:何もカスタマイズされません(`-EnableCustomizedMsg $false` がデフォルト値です)。
 
             わかりやすくするために、行を分割して最大 7 つの異なる言語のカスタマイズされた値を入力する構文は次のとおりです。
 
@@ -4625,15 +4478,15 @@ Write-Output -InputObject `r`n,"Report Submission Policy",("-"*79); Get-ReportSu
         注:
 
         **サポートされているバージョンの Outlook** で [[レポート\] ボタン](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-outlook-report-messages#use-the-built-in-report-button-in-outlook)を使用すると、カスタマイズされたレポート前とレポート後のポップアップが表示されます。
-- **[メール通知]** セクション:
+- **メール通知**セクション:
 
-    - **[結果のメール]**セクション:
-        - **結果のメールをカスタマイズする**: ポップアップの **[フィッシング詐欺]**、**[迷惑メール]**、**[脅威なし]** の各タブにある**メール本文の結果テキスト**や **[メールのフッターのテキスト]** ボックスには何も入力されません (デフォルトの値は `-EnableCustomizedMsg $false` です)。
-        - **調査結果をユーザーにメールで自動的に送信します。**
-    - **[送信者とブランディングのカスタマイズ]**セクション:
-        - **[メール通知の差出人アドレスとして使用する Microsoft 365 メールボックスを指定する]** が選択されていません (デフォルトの値は `-EnableCustomNotificationSender $false` です)。
-        - **[すべての報告エクスペリエンスで、Microsoft ロゴを組織のロゴに置き換える]** が選択されていません (デフォルトの値は `-EnableOrganizationBranding $false` です)。
-- **[検疫からのレポート** ] セクション: **[検疫済みアイテムのレポートを許可する** ] が選択されています (既定値`-DisableQuarantineReportingOption $false` )。
+    - **結果メール**セクション:
+        - **結果メールをカスタマイズする**: フライアウトの **フィッシング**、**迷惑メール**、または **脅威は見つかりませんでした** タブで、**メール本文の結果テキスト** または **メール フッター テキスト** ボックスに何も入力されていません（`-EnableCustomizedMsg $false` が既定値です）。
+        - **ユーザーに調査結果を自動的にメールで送信します。**
+    - **送信者とブランド設定のカスタマイズ**セクション:
+        - **[メール通知の差出人アドレスとして使用する Microsoft 365 メールボックスを指定する]** が選択されていない(`-EnableCustomNotificationSender $false` が既定値です)。
+        - **レポート機能全体で Microsoft ロゴを組織のロゴに置き換える** は選択されていません (`-EnableOrganizationBranding $false` がデフォルト値です)。
+- **隔離項目からの報告** セクション: **隔離された項目の報告を許可** する(`-DisableQuarantineReportingOption $false` がデフォルト値)が選択されています。
 
 この例では、報告メールボックスのメールアドレスは Exchange Online の reportedmessages@contoso.com にあります (外部のメールアドレスを指定することはできません)。
 
@@ -4651,16 +4504,16 @@ New-ReportSubmissionRule -Name DefaultReportSubmissionRule -ReportSubmissionPoli
 
 - Outlook での報告がオンになっている: `-EnableThirdPartyAddress $false` がデフォルトの値なので、パラメータを使用して取得する必要はありません:
 
-    - **[Outlook]** セクション: **[Outlook で報告されたメッセージをモニタリングする]** が選択されています。
-    - **[Outlook の報告ボタンの構成を選択する]** セクション: **[Outlook の組み込みの [報告] ボタンを使用する]** が選択されています。
-- **[報告されたアイテムの宛先** ] セクション:
+    - **Outlook** セクション: **Outlook で報告されたメッセージを監視** が選択されています。
+    - **Outlook レポート ボタンの構成セクションを選択する** セクション: 選択した **Outlook の組み込みレポートボタンを使用します**。
+- **報告対象アイテムの送信先** セクション:
 
-    - **報告されたアイテムの送信先**&gt;**自分の報告用メールボックスのみ**: `-EnableReportToMicrosoft $false` と `-EnableUserEmailNotification $true` が必要です。 `-ReportJunkToCustomizedAddress $true`、`-ReportNotJunkToCustomizedAddress $true`、`-ReportPhishToCustomizedAddress $true` がデフォルトの値であるため、これらのパラメーターを使用する必要はありません。
+    - **報告されたアイテムの送信先**&gt;**私の報告メールボックスのみ**: `-EnableReportToMicrosoft $false` と `-EnableUserEmailNotification $true` が必要です。 `-ReportJunkToCustomizedAddress $true`、 `-ReportNotJunkToCustomizedAddress $true`、 `-ReportPhishToCustomizedAddress $true` がデフォルト値なので、これらのパラメータを使用する必要はありません。
 
         **報告されたアイテムの送信先に Exchange Online メールボックスを追加する** にレポート用メールボックスのメール アドレスを設定するには、次のコマンドレットとパラメーターを使用します。
 
-        - **New-ReportSubmissionPolicy**: `-ReportJunkAddresses <emailaddress>`、`-ReportNotJunkAddresses <emailaddress>`、`-ReportPhishAddresses <emailaddress>`。
-        - **New-ReportSubmissionRule**: `-SentTo <emailaddress>`。
+        - **New-ReportSubmissionPolicy**: `-ReportJunkAddresses <emailaddress>`、 `-ReportNotJunkAddresses <emailaddress>`、および `-ReportPhishAddresses <emailaddress>`。
+        - **New-ReportSubmissionRule**: `-SentTo <emailaddress>`.
 
         ヒント
 
@@ -4686,11 +4539,11 @@ New-ReportSubmissionRule -Name DefaultReportSubmissionRule -ReportSubmissionPoli
 
 - Outlook での報告がオンになっている: `-EnableThirdPartyAddress $false` がデフォルトの値なので、パラメータを使用して取得する必要はありません:
 
-    - **[Outlook]** セクション: **[Outlook で報告されたメッセージをモニタリングする]** が選択されています。
-    - **[Outlook の報告ボタンの構成を選択する]** セクション: **[Outlook の組み込みの [報告] ボタンを使用する]** が選択されています。
-- **[報告されたアイテムの宛先** ] セクション:
+    - **Outlook** セクション: **Outlook で報告されたメッセージを監視** が選択されています。
+    - **Outlook レポート ボタンの構成セクションを選択する** セクション: 選択した **Outlook の組み込みレポートボタンを使用します**。
+- **報告されたアイテムの宛先**セクション:
 
-    - **報告されたアイテムをに送信します**&gt;**Microsoft のみ**: `-EnableReportToMicrosoft $true` が既定値であるため、 パラメーターを使用する必要はありません。 `-ReportJunkToCustomizedAddress $false`、`-ReportNotJunkToCustomizedAddress $false`、`-ReportPhishToCustomizedAddress $false` が必要です。
+    - **報告されたアイテムの送信先が**&gt;**マイクロソフトのみ**: `-EnableReportToMicrosoft $true` が既定値であるため、このパラメーターを使用する必要はありません。 `-ReportJunkToCustomizedAddress $false`、`-ReportNotJunkToCustomizedAddress $false`、`-ReportPhishToCustomizedAddress $false` が必要です。
 
     ヒント
 
@@ -4710,25 +4563,25 @@ New-ReportSubmissionPolicy -ReportJunkToCustomizedAddress $false -ReportNotJunkT
 
 - Outlook での報告がオンになっている:
 
-    - **[Outlook]** セクション: **[Outlook で報告されたメッセージをモニタリングする]** が選択されています。
-    - **[Outlook の報告ボタンの構成を選択する]** セクション: **[Microsoft 以外のアドイン ボタンを使用する]** が選択されています (`-EnableThirdPartyAddress $true` が必要です)。
-- **[報告されたアイテムの宛先** ] セクション:
+    - **Outlook** セクション: **Outlook で報告されたメッセージを監視**する項目が選択されています。
+    - **Outlook レポート ボタン構成の選択** セクション: **Microsoft 以外のアドイン ボタンを使用する** が選択されています (`-EnableThirdPartyAddress $true` が必要です)。
+- **報告されたアイテム宛先** セクション:
 
-    - **報告されたアイテムの送信先**&gt;**自分の報告用メールボックスのみ**: `-EnableReportToMicrosoft $false`、`-EnableUserEmailNotification $true`、`-ReportJunkToCustomizedAddress $false`、`-ReportNotJunkToCustomizedAddress $false`、`-ReportPhishToCustomizedAddress $false` が必要です。
+    - **報告済みアイテムを以下の宛先に送信します**&gt;**私のレポート用メールボックスのみ**: `-EnableReportToMicrosoft $false`、 `-EnableUserEmailNotification $true`、 `-ReportJunkToCustomizedAddress $false`、 `-ReportNotJunkToCustomizedAddress $false`、 `-ReportPhishToCustomizedAddress $false` が必要です。
 
         **報告されたアイテムの送信先に Exchange Online メールボックスを追加する** にレポート用メールボックスのメール アドレスを設定するには、次のコマンドレットとパラメーターを使用します。
 
-        - **New-ReportSubmissionPolicy**: `-ThirdPartyReportAddresses <emailaddress>`、`-ReportJunkAddresses <emailaddress>`、`-ReportNotJunkAddresses <emailaddress>`、`-ReportPhishAddresses <emailaddress>` が必要です。
+        - **New-ReportSubmissionPolicy**: `-ThirdPartyReportAddresses <emailaddress>`、 `-ReportJunkAddresses <emailaddress>`、 `-ReportNotJunkAddresses <emailaddress>`、 `-ReportPhishAddresses <emailaddress>` が必要です。
         - **New-ReportSubmissionRule**: `-SentTo <emailaddress>` が必要です。
 
         ヒント
 
         報告メールボックスを識別するすべてのパラメーターで同じメールアドレスの値を使用します。
-    - **報告対象アイテムの送信先**&gt;**Microsoft と自分の報告用メールボックス**: `-EnableReportToMicrosoft $true`、`-EnableUserEmailNotification $true`、`-ReportJunkToCustomizedAddress $false`、`-ReportNotJunkToCustomizedAddress $false`、`-ReportPhishToCustomizedAddress $false` は必須です。
+    - **報告されたアイテムを以下の宛先に送信してください**&gt;**Microsoft と私の報告用メールボックス**:`-EnableReportToMicrosoft $true`、`-EnableUserEmailNotification $true`、`-ReportJunkToCustomizedAddress $false`、`-ReportNotJunkToCustomizedAddress $false`、`-ReportPhishToCustomizedAddress $false`が必要です。
 
         **報告されたアイテムの送信先に Exchange Online メールボックスを追加する** にレポート用メールボックスのメール アドレスを設定するには、次のコマンドレットとパラメーターを使用します。
 
-        - **New-ReportSubmissionPolicy**: `-ThirdPartyReportAddresses <emailaddress>`、`-ReportJunkAddresses <emailaddress>`、`-ReportNotJunkAddresses <emailaddress>`、`-ReportPhishAddresses <emailaddress>` が必要です。
+        - **New-ReportSubmissionPolicy**: `-ThirdPartyReportAddresses <emailaddress>`、 `-ReportJunkAddresses <emailaddress>`、 `-ReportNotJunkAddresses <emailaddress>`、 `-ReportPhishAddresses <emailaddress>` が必要です。
         - **New-ReportSubmissionRule**: `-SentTo <emailaddress>` が必要です。
 
 残りの設定は、「PowerShell を使用して Outlook で Microsoft と報告メールボックスに報告メッセージを送信するように設定する」セクションで説明した「その他の設定」のデフォルト値です。
@@ -4749,9 +4602,9 @@ Outlook でレポートをオフにすると、次のような影響がありま
 
 - 組み込みの **[レポート]** ボタンは、すべての Outlook プラットフォームでは使用できません。
 - Microsoft 以外のレポート ツールは引き続き機能しますが、報告されたメッセージは Defender ポータルの [**申請**] ページの [**ユーザーレポート**] タブには表示されません。
-- **検疫済みアイテムのレポートを許可** する (*DisableQuarantineReportingOption*) は影響を受けず、Outlook でのレポートがオフになっているときに有効または無効にすることができます。
+- **隔離された項目のレポートを許可**する(*DisableQuarantineReportingOption*)は影響を受けず、Outlook のレポートがオフの場合に有効または無効にできます。
 
-この例では、Outlook での報告を無効にしたレポート送信ポリシーを作成します。これにより、組み込みの **Report** ボタンが無効になり、報告されたメッセージが **Submissions** ページに表示されなくなります。 このシナリオではレポート メールボックスが構成されていません (**Outlook** セクション &gt;**Monitor reported messages in Outlook** not selected): `-EnableThirdPartyAddress $false`が既定値であるため、パラメーターを使用する必要はありません。 `-EnableReportToMicrosoft $false`、`-EnableThirdPartyAddress $false, -ReportJunkToCustomizedAddress $false, -ReportNotJunkToCustomizedAddress $false, and -ReportPhishToCustomizedAddress $false` が必要です。
+この例では、Outlook での報告を無効にしたレポート送信ポリシーを作成します。これにより、組み込みの **Report** ボタンが無効になり、報告されたメッセージが **Submissions** ページに表示されなくなります。 このシナリオではレポート メールボックスが構成されていません (**Outlook** セクション &gt;**Monitor reported messages in Outlook** not selected): `-EnableThirdPartyAddress $false`が既定値であるため、パラメーターを使用する必要はありません。 `-EnableReportToMicrosoft $false`、 `-EnableThirdPartyAddress $false, -ReportJunkToCustomizedAddress $false, -ReportNotJunkToCustomizedAddress $false, and -ReportPhishToCustomizedAddress $false` が必要です。
 
 ヒント
 
@@ -4866,8 +4719,8 @@ Set-ReportSubmissionRule -Identity DefaultReportSubmissionRule -SentTo newemaila
 
 レポート提出ルールで報告メールボックスのメール アドレスを変更する場合には、レポート提出ポリシーの対応する値も必ず変更してください。 例:
 
-- *サードパーティ レポートのアドレス*
-- *ReportJunkAddresses*、*ReportNotJunkAddresses*、*ReportPhishAddresses*
+- *ThirdPartyReportAddresses*
+- *ReportJunkAddresses*、 *ReportNotJunkAddresses*、および *ReportPhishAddresses*
 
 構文とパラメーターの詳細については、「[Set-ReportSubmissionRule](https://learn.microsoft.com/ja-jp/powershell/module/exchangepowershell/set-reportsubmissionrule)」を参照してください。
 
@@ -4914,8 +4767,6 @@ Remove-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy; Get-Repor
 ## レポート メッセージまたはレポート フィッシング アドインからの移行 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/submissions-users-report-message-add-in-configure
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: レポート メッセージアドインとレポートフィッシングアドインから、削除手順、ユーザースコープ、非推奨のガイダンスなど、Outlookの組み込みレポート ボタンに移行します。
 
 ヒント
@@ -5112,8 +4963,6 @@ Defender ポータルの [ [ユーザーが報告した設定\] ページ](https
 ## Microsoft Defender for Office 365 で Microsoft Teams メッセージを調査する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/teams-message-entity-panel
-- Service: defender-office-365
-- Article date: 2026-09-18
 - Summary: Microsoft Defender for Office 365 における Microsoft Teams のメッセージ エンティティ パネルについて説明し、ZAP や Safe Links などの侵害後の対応機能や、Teams のチャットやチャネルにおける不審な URL などの脅威を管理者が単一画面で一元的に把握できるようにする仕組みを紹介します。
 
 [メール要約パネル](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page#the-email-summary-panel)と同様に、Microsoft Teamsのメッセージエンティティパネルは、メッセージの詳細と応答アクションをMicrosoft Defenderポータル内でまとめます。 Teamsのメッセージエンティティパネルを使って、不審または悪意のあるチャット、チャンネル、グループチャットを調査し、脅威に対応しましょう。
@@ -5331,8 +5180,6 @@ Teamsの送信に関する詳細は、[Teamsの「ユーザー報告メッセー
 ## テナントの許可/ブロック一覧で許可とブロックを管理する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/tenant-allow-block-list-about
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: テナント許可/ブロック リストの許可エントリとブロック エントリを管理して、Microsoft Defender for Office 365のメール、Teams、Office アプリ コンテンツのフィルター処理の判定をオーバーライドする方法について説明します。
 
 ヒント
@@ -5457,8 +5304,6 @@ Microsoftがテナント許可/ブロック リストの許可エントリが不
 ## テナントの許可/ブロック リストを使用してメールを許可またはブロックする - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/tenant-allow-block-list-email-spoof-configure
-- Service: defender-office-365
-- Article date: 2026-08-03
 - Summary: 管理者は、テナントの許可/ブロック リストでメールとなりすまし送信者のエントリを許可またはブロックする方法を確認できます。
 
 ヒント
@@ -6058,8 +5903,6 @@ Remove-TenantAllowBlockListSpoofItems -Identity domain.com\Default -Ids d86b3b4b
 ## テナント許可/禁止リストを使用してファイルを許可またはブロックする - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/tenant-allow-block-list-files-configure
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: 管理者は、テナントの許可/ブロック リストでファイルを許可またはブロックする方法を確認できます。
 
 ヒント
@@ -6341,8 +6184,6 @@ Remove-TenantAllowBlockListItems -ListType FileHash -Entries "27c5973b2451db9dee
 ## テナントの許可/ブロックリストを使用して IPv6 アドレスを許可またはブロックする - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/tenant-allow-block-list-ip-addresses-configure
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: 管理者は、Tenant Allow/Block List で IPv6 アドレスを許可またはブロックする方法を学べます。
 
 ヒント
@@ -6662,8 +6503,6 @@ Remove-TenantAllowBlockListItems -ListType IP -Entries "2001:db8:3333:4444:5555:
 ## テナント許可/ブロック リストを使用してMicrosoft Teamsのドメインとアドレスをブロックする - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/tenant-allow-block-list-teams-domains-configure
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: 管理者は、テナント許可/ブロック リストを使用して Microsoft Teams でドメインとアドレスをブロックする方法を確認できます。
 
 ヒント
@@ -6760,8 +6599,6 @@ Teams 送信者のブロック エントリを作成または管理する前に�
 ## テナント許可/禁止リストを使用して URL を許可またはブロックする - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/tenant-allow-block-list-urls-configure
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: 管理者は、テナントの許可/ブロック リストで URL を許可またはブロックする方法を確認できます。
 
 ヒント
@@ -7324,8 +7161,6 @@ Remove-TenantAllowBlockListItems -ListType Url -Entries "*cohovineyard.com
 ## Microsoft Defender for Office 365 の Threat Explorer とリアルタイム検出によるメール セキュリティ - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-email-security
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: 脅威エクスプローラー (エクスプローラー) またはリアルタイム検出を使用して、電子メールでのマルウェアとフィッシングの試行を表示および調査します。
 
 ヒント
@@ -7524,8 +7359,6 @@ Defender for Office 365 Plan 2 の[自動調査と対応 (AIR)](https://learn.mi
 ## Microsoft 365で配信された悪意のあるメールを調査する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-investigate-delivered-malicious-email
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: 脅威の調査と対応の機能を使用して、悪意のあるメールを見つけて調査する方法について説明します。
 
 ヒント
@@ -7669,4 +7502,1626 @@ Defender for Office 365 Plan 2 の[自動調査と対応 (AIR)](https://learn.mi
 ### 配信された悪意のあるメールを修復する
 
 配信された悪意のあるメール メッセージを特定したら、受信者メールボックスから削除できます。 手順については、「[Office 365で配信された悪意のあるメールを修復](https://learn.microsoft.com/ja-jp/defender-office-365/remediate-malicious-email-delivered-office-365)する」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-office-365/threat-explorer-real-time-detections-about"} -->
+## Office 365のMicrosoft Defenderでの脅威のエクスプローラーとリアルタイム検出について - Microsoft Defender for Office 365
+
+- Source: https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-real-time-detections-about
+- Summary: 脅威エクスプローラー (エクスプローラー) またはリアルタイム検出で使用可能なビュー、フィルター、アクションについて説明し、脅威を調査して対応します。
+
+ヒント
+
+*Microsoft Defender for Office 365 プラン 2 の機能を無料で試すことができることをご存知でしたか?* Microsoft Defender ポータル試用版ハブで、90 日間の [Defender for Office 365 試用版を使用します](https://security.microsoft.com/trialHorizontalHub?sku=MDO&amp;ref=DocsRef)。 サインアップできるユーザーと試用版の条件については、「[Microsoft Defender for Office 365 を試す](https://learn.microsoft.com/ja-jp/defender-office-365/try-microsoft-defender-for-office-365)」を参照してください。
+
+[Microsoft Defender for Office 365](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-about) がサブスクリプションに含まれているか、アドオンとして購入されている Microsoft 365 組織では、**エクスプローラー**（**脅威エクスプローラー** とも呼ばれます）または **リアルタイム検出** を利用できます。 これらの機能は、セキュリティ運用 (SecOps) チームが脅威を調査して対応するのに役立つ、ほぼリアルタイムの強力なレポート ツールです。
+
+サブスクリプションに応じて、 にある Microsoft Defender ポータルの https://security.microsoft.com セクションで、脅威エクスプローラーまたはリアルタイム検出を利用できます。
+
+- **リアルタイム検出**は、*Defender for Office 365 Plan 1* で利用できます。 [ **リアルタイム検出** ] ページは、 https://security.microsoft.com/realtimereportsv3で直接使用できます。
+
+    [Image: Microsoft Defender ポータルの [Email & コラボレーション] セクションの [リアルタイム検出] の選択のスクリーンショット。]
+- **脅威エクスプローラー**は、*Defender for Office 365 Plan 2* で利用できます。 **エクスプローラー** ページは、https://security.microsoft.com/threatexplorerv3で直接使用できます。
+
+    [Image: Microsoft Defender ポータルの [Email & コラボレーション] セクションのエクスプローラー選択のスクリーンショット。]
+
+脅威エクスプローラーには、リアルタイム検出と同じ情報と機能が含まれていますが、次の追加機能があります。
+
+- その他のビュー。
+- クエリを保存するオプションなど、その他のプロパティ フィルター オプション。
+- その他のアクション。
+
+Defender for Office 365 プラン 1 とプラン 2 の違いの詳細については、「[Defender for Office 365 Plan 1 と Plan 2 のチート シート](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-about#defender-for-office-365-plan-1-vs-plan-2-cheat-sheet)」を参照してください。
+
+この記事の残りの部分では、「脅威のエクスプローラーとリアルタイム検出」で利用できるビューと機能について説明します。
+
+ヒント
+
+Threat エクスプローラー とリアルタイム検出を使用したメール シナリオについては、次の記事を参照してください。
+
+- [脅威エクスプローラーでの脅威ハンティングとOffice 365のMicrosoft Defenderでのリアルタイム検出](https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-threat-hunting)
+- [Microsoft Defender for Office 365 の脅威エクスプローラーとリアルタイム検出機能によるメール セキュリティ](https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-email-security)
+- [配信された悪意のあるメールを調査する](https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-investigate-delivered-malicious-email)
+
+### 脅威エクスプローラーとリアルタイム検出のアクセス許可およびライセンス
+
+エクスプローラーまたはリアルタイム検出を使用するには、アクセス許可を割り当てる必要があります。 以下のオプションがあります。
+
+- [Microsoft Defender XDR 統合ロール ベース アクセス制御 (RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac)（**Email & collaboration**&gt;**Defender for Office 365** のアクセス許可が **アクティブ**の場合。Defender ポータルにのみ影響し、PowerShell には影響しません）
+    - *電子メールと Teams メッセージ ヘッダーの読み取りアクセス*: **セキュリティ操作/未加工データ (電子メール & コラボレーション)/Email &コラボレーション メタデータ (読み取り)**。
+    - *電子メール メッセージのプレビューとダウンロード*: **セキュリティ操作/生データ (電子メール & コラボレーション)/Email &コラボレーション コンテンツ (読み取り)**。
+    - *悪意のあるメールを修復*する: **セキュリティ操作/セキュリティ データ/Email &コラボレーションの高度なアクション (管理)**。
+- [Microsoft Defender ポータルでのメールとコラボレーションのアクセス許可](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-portal-permissions)
+    - *フル アクセス*: **組織の管理** または **セキュリティ管理者**の役割グループのメンバーシップ。 使用可能なすべてのアクションを実行するには、さらに多くのアクセス許可が必要です。
+        - *メッセージのプレビューとダウンロード*: **プレビュー** ロールが必要です。これは、既定で **Data Investigator** または **電子情報開示マネージャー** の役割グループにのみ割り当てられます。 または、[プレビュー](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-portal-permissions#create-email--collaboration-role-groups-in-the-microsoft-defender-portal) ロールが割り当てられた**新しいロール グループを作成**し、ユーザーをカスタム ロール グループに追加することもできます。
+        - *メールボックスにメッセージを移動し、メールボックスからメッセージを削除する*: 既定では、**データ調査または** **組織管理**の役割グループにのみ割り当てられている**検索と消去**の役割が必要です。 または、[検索ロールと消去](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-portal-permissions#create-email--collaboration-role-groups-in-the-microsoft-defender-portal)ロールが割り当てられた**新しいロール グループを作成**し、ユーザーをカスタム ロール グループに追加できます。
+    - *読み取り専用アクセス*: **セキュリティ閲覧者** ロール グループのメンバーシップ。
+- [Microsoft Entra のアクセス許可](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal): これらのロールのメンバーであると、ユーザーには必要なアクセス許可*に加えて*、Microsoft 365 の他の機能に対するアクセス許可も付与されます。
+    - *フル アクセス*: **グローバル管理者**ロール^\*^**セキュリティ管理者**ロールのメンバーシップ。 使用可能なすべてのアクションを実行するには、さらに多くのアクセス許可が必要です。
+
+        - *メッセージのプレビューとダウンロード*: **プレビュー** ロールが必要です。これは、既定で **Data Investigator** または **電子情報開示マネージャー** の役割グループにのみ割り当てられます。
+    - *Threat Explorer で Exchange のメール フロー ルール (トランスポート ルール) を名前で検索する*: **Security Administrator** または **Security Reader** ロールのメンバーであること。
+    - *読み取り専用アクセス*: **グローバル閲覧者** ロールまたは **セキュリティ閲覧者** ロールのメンバーシップ。
+
+        重要
+
+        ^\*^ Microsoft では、最小限のアクセス許可の原則を強くお勧めします。 アカウントにタスクを実行するために必要な最小限のアクセス許可のみを割り当てることは、セキュリティ リスクを軽減し、組織の全体的な保護を強化するのに役立ちます。 グローバル管理者は非常に特権的な役割であり、既存のロールを使用できない場合の緊急時に限定する必要があります。
+
+ヒント
+
+エンド ユーザーのスパム通知とシステムによって生成されたメッセージは、Threat エクスプローラーでは使用できません。 これらの種類のメッセージは、上書きするメール フロー ルール (トランスポート ルールとも呼ばれます) がある場合に使用できます。
+
+監査ログ エントリは、管理者が電子メール メッセージをプレビューまたはダウンロードするときに生成されます。 **AdminMailAccess** アクティビティについては、ユーザー別に管理者監査ログを検索できます。 手順については、「 [新しい検索の監査](https://learn.microsoft.com/ja-jp/purview/audit-new-search)」を参照してください。
+
+モデレートされたメールボックスまたはモデレートされた配布グループに配信されるEmailは、Threat エクスプローラーに表示されます。 ただし、モデレーターのアクション (メッセージの承認や拒否など) と、配布グループのメンバーにモデレーターによってリリースされたメッセージはログに記録されず、脅威のエクスプローラーには表示されません。
+
+脅威エクスプローラーまたはリアルタイム検出を使用するには、Defender for Office 365のライセンス (サブスクリプションまたはアドオン ライセンスに含まれる) を割り当てる必要があります。
+
+脅威エクスプローラーまたはリアルタイム検出には、Defender for Office 365 ライセンスが割り当てられているユーザーのデータが含まれます。
+
+### 脅威エクスプローラーとリアルタイム検出の要素
+
+脅威エクスプローラーとリアルタイム検出には、次の要素が含まれています。
+
+- **ビュー**: 脅威別に検出を整理するページの上部にあるタブ。 ビューは、ページ上のデータとオプションの残りの部分に影響します。
+
+    次の表に、Threat エクスプローラー とリアルタイム検出で使用可能なビューを示します。
+
+    | 表示 | 脅威Explorer | リアルタイム検出 | 説明 |
+    | --- | --- | --- | --- |
+    | **すべてのメール** | ✔ |  | 脅威エクスプローラーの既定のビュー。 外部ユーザーがorganization (**受信**) に送信したすべての電子メール メッセージ、organization内の内部ユーザーから外部ユーザー (**送信**) に送信された電子メール メッセージ、およびorganization内の内部ユーザー間で送信された電子メール メッセージ (**組織内**) に関する情報。 |
+    | **Malware** | ✔ | ✔ | リアルタイム検出の既定のビュー。 マルウェアを含む電子メール メッセージに関する情報。 |
+    | **フィッシング** | ✔ | ✔ | フィッシングの脅威を含む電子メール メッセージに関する情報。 |
+    | **キャンペーン** | ✔ |  | Defender for Office 365 Plan 2 が[調整されたフィッシングまたはマルウェア キャンペーン](https://learn.microsoft.com/ja-jp/defender-office-365/campaigns)の一部として識別された悪意のあるメールに関する情報。 |
+    | **コンテンツマルウェア** | ✔ | ✔ | 次の機能によって処理されるファイルに関する情報。<br>    - [SharePoint、OneDrive、およびMicrosoft Teamsの組み込みのウイルス保護](https://learn.microsoft.com/ja-jp/defender-office-365/anti-malware-protection-for-spo-odfb-teams-about)<br>    - [Sharepoint、OneDrive、Microsoft Teamsの安全な添付ファイル](https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-for-spo-odfb-teams-about) |
+    | **URL のクリック数** | ✔ |  | 電子メール メッセージ、Teams メッセージ、SharePoint ファイル、OneDrive ファイルの URL をクリックしたユーザーに関する情報。 |
+
+    これらのビューについては、脅威のエクスプローラーとリアルタイム検出の違いなど、この記事で詳しく説明します。
+
+    ヒント
+
+    リアルタイム検出では、配信時にのみ悪意のあるメール検出が表示されます。 脅威エクスプローラーには、配信時のすべての電子メール検出と配信後アクティビティが表示されます。
+- **日付/時刻フィルター**: 既定では、ビューは昨日と今日でフィルター処理されます。 日付フィルターを変更するには、日付範囲を選択し、[ **開始日** ] と [ **終了日** ] の値を最大 30 日前まで選択します。
+
+    [Image: Defender ポータルで Threat エクスプローラー とリアルタイム検出で使用される日付フィルターのスクリーンショット。]
+- **プロパティ フィルター (クエリ):** ビューの結果を、使用可能なメッセージ、ファイル、または脅威のプロパティでフィルター処理します。 使用可能なフィルター可能なプロパティは、ビューによって異なります。 一部のプロパティは多くのビューで使用でき、他のプロパティは特定のビューに制限されています。
+
+    この記事では、脅威のエクスプローラーとリアルタイム検出の違いなど、各ビューで使用できるプロパティ フィルターを示します。
+
+    プロパティ フィルターを作成する手順については、「脅威のエクスプローラーとリアルタイム検出のプロパティ フィルター」を参照してください。
+
+    脅威エクスプローラーでは、「脅威エクスプローラーの保存済みクエリ」セクションで説明されているように、後で使用するためにクエリを保存できます。
+- **グラフ**: 各ビューには、フィルター処理されたデータまたはフィルター処理されていないデータの視覚的な集計表現が含まれています。 使用可能なピボットを使用して、さまざまな方法でグラフを整理できます。
+
+    多くの場合、 **Export グラフ データ** を使用して、フィルター処理またはフィルター処理されていないグラフ データを CSV ファイルにエクスポートできます。
+
+    この記事では、脅威のエクスプローラーとリアルタイム検出の違いなど、グラフと使用可能なピボットについて詳しく説明します。
+
+    ヒント
+
+    ページからグラフを削除するには (詳細領域のサイズを最大化します)、次のいずれかの方法を使用します。
+
+    - ページの上部にある [ **グラフ ビュー**&gt;**リスト ビュー** ] を選択します。
+    - [グラフと詳細領域の間の**リスト ビューを表示**する] を選択します。
+- **詳細領域**: ビューの詳細領域には、通常、フィルター処理されたデータまたはフィルター処理されていないデータを含むテーブルが表示されます。 使用可能なビュー (タブ) を使用して、詳細領域のデータをさまざまな方法で整理できます。 たとえば、ビューにはグラフ、マップ、または別のテーブルが含まれている場合があります。
+
+    詳細領域にテーブルが含まれている場合は、多くの場合、 **Export** を使用して、最大 200,000 個のフィルター処理された結果またはフィルター処理されていない結果を CSV ファイルに選択的にエクスポートできます。
+
+    ヒント
+
+    [エクスポート] ポップアップで、 **エクスポート** する使用可能なプロパティの一部またはすべてを選択できます。 選択内容はユーザーごとに保存されます。 Incognito または InPrivate 閲覧モードの選択は、Web ブラウザーを閉じるまで保存されます。
+
+[Image: Defender for Office 365 ポータルのリアルタイム レポート データを示す脅威エクスプローラーのメイン ページのスクリーンショット。]
+
+### 脅威エクスプローラーの全メール ビュー
+
+[脅威] エクスプローラーの [**すべての電子メール**] ビューには、すべての受信、送信、および組織内のメール メッセージに関する情報が表示されます。 このビューには、悪意のあるメールと悪意のないメールが表示されます。 例:
+
+- フィッシングまたはマルウェアと判定されたメール。
+- Emailスパムまたは一括として識別されます。
+- Email脅威なしで識別されます。
+
+このビューは、脅威エクスプローラーの既定値です。 Defender ポータルの **Explorer** ページで **すべてのメール** ビューを開くには、https://security.microsoft.com にアクセスし、**Email & collaboration**&gt;**Explorer**&gt;**すべてのメール** タブに移動します。または、 を使用して https://security.microsoft.com/threatexplorerv3 ページに直接移動し、**すべてのメール** タブが選択されていることを確認します。
+
+[Image: グラフ、そのグラフで利用可能なピボット、および詳細テーブルのビューが表示された、脅威エクスプローラーの「すべてのメール」ビューのスクリーンショット。]
+
+#### Threat Explorer の [すべての電子メール] ビューでフィルター可能なプロパティ
+
+既定では、プロパティ フィルターはデータに適用されません。 フィルター (クエリ) を作成する手順については、この記事の後半の「脅威のエクスプローラーとリアルタイム検出のフィルター」セクションで説明します。
+
+**[すべてのメール**] ビューの [**配信アクション**] ボックスで使用できるフィルター可能なプロパティを次の表に示します。
+
+| プロパティ | タイプ |
+| --- | --- |
+| **基本** |  |
+| [送信者のアドレス] | テキスト。 複数の値をコンマで区切ります。 |
+| 受信者 | テキスト。 複数の値をコンマで区切ります。 |
+| 送信者ドメイン | テキスト。 複数の値をコンマで区切ります。 |
+| 受信者ドメイン | テキスト。 複数の値をコンマで区切ります。 |
+| 件名 | テキスト。 複数の値をコンマで区切ります。 |
+| 送信者の表示名 | テキスト。 複数の値をコンマで区切ります。 |
+| 送信元のメールアドレス | テキスト。 複数の値をコンマで区切ります。 |
+| ドメインからのメールの送信者 | テキスト。 複数の値をコンマで区切ります。 |
+| 戻りパス | テキスト。 複数の値をコンマで区切ります。 |
+| 戻りパス ドメイン | テキスト。 複数の値をコンマで区切ります。 |
+| マルウェア ファミリ | テキスト。 複数の値をコンマで区切ります。 |
+| タグ | テキスト。 複数の値をコンマで区切ります。  ユーザー タグの詳細については、「 [ユーザー タグ](https://learn.microsoft.com/ja-jp/defender-office-365/user-tags-about)」を参照してください。 |
+| 偽装ドメイン | テキスト。 複数の値をコンマで区切ります。 |
+| 偽装ユーザー | テキスト。 複数の値をコンマで区切ります。 |
+| Exchange メール フロー ルール | テキスト。 複数の値をコンマで区切ります。 |
+| データ損失防止ルール | テキスト。 複数の値をコンマで区切ります。 |
+| Context | 1 つ以上の値を選択します。 <br>- **評価**<br>- **優先アカウント保護** |
+| コネクタ | テキスト (コネクタ名)。 複数の値をコンマで区切ります。 |
+| 配信アクション | 1 つ以上の値を選択します。 <br>- **ブロック済み**: 隔離されたメール メッセージ、配信に失敗したメール メッセージ、または破棄されたメール メッセージ。<br>- **配信済み**: Emailユーザーの受信トレイまたはユーザーがメッセージにアクセスできる他のフォルダーに配信されます。<br>- **[迷惑メールに配信**]: Email、ユーザーがメッセージにアクセスできるユーザーの [迷惑メール] Email フォルダーまたは [削除済みアイテム] フォルダーに配信されます。<br>- **置換済み**: 安全な添付ファイル [ポリシーで動的配信に](https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-about#dynamic-delivery-in-safe-attachments-policies)置き換えられたメッセージ添付ファイル。 |
+| 追加アクション | 1 つ以上の値を選択します。 <br>- **自動修復**<br>- **動的配信**: 詳細については、「 [安全な添付ファイル ポリシーでの動的配信](https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-about#dynamic-delivery-in-safe-attachments-policies)」を参照してください。<br>- **手動修復**<br>- **なし**<br>- **隔離の解除**<br>- **再処理:** メッセージはさかのぼって良好と識別されました。<br>- **ZAP**: 詳細については、「Office 365の[Microsoft Defenderの 0 時間自動消去 (ZAP)」を](https://learn.microsoft.com/ja-jp/defender-office-365/zero-hour-auto-purge)参照してください。 |
+| 方向性 | 1 つ以上の値を選択します。 <br>- **受信**<br>- **組織内**<br>- **送信** |
+| 検出技術 | 1 つ以上の値を選択します。 <br>- **高度なフィルター**: 機械学習に基づくシグナル。<br>- **マルウェア対策保護**<br>- **バルク**<br>- **Campaign**<br>- **ドメイン評判**<br>- **ファイルの爆発**: [安全な添付ファイルは、](https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-about) 爆発分析中に悪意のある添付ファイルを検出しました。<br>- **ファイルデトネーションの評判**: 他の Microsoft 365 組織において、[安全な添付ファイル](https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-about)の検知機能で以前に検出された添付ファイル。<br>- **ファイルの評判**: メッセージには、以前に他の Microsoft 365 組織で悪意があると識別されたファイルが含まれています。<br>- **指紋照合**: メッセージは、以前に検出された悪意のあるメッセージによく似ています。<br>- **一般的なフィルター**<br>- **偽装ブランド**: 既知のブランドの送信者のなりすまし。<br>- **偽装ドメイン**: [フィッシング対策ポリシー](https://learn.microsoft.com/ja-jp/defender-office-365/anti-phishing-policies-about#impersonation-settings-in-anti-phishing-policies-in-microsoft-defender-for-office-365)で保護するために所有または指定した送信者ドメインの偽装<br>- **偽装ユーザー**<br>- **IPレピュテーション**<br>- **LLM コンテンツ分析**: 有害なメールを検出するための Microsoft の専用の大規模言語モデルによる分析。<br>- **メールの爆弾**: 通常、多数の正当なニュースレターやサービスに受信者をサブスクライブする分散型サービス拒否 (DDoS) 攻撃。 結果として得られる数分以内の受信メールの量は、受信者のメールボックスと電子メールのセキュリティ システムを圧倒し、マルウェア、ランサムウェア、またはデータ流出の前兆として機能します。<br>- **メールボックス インテリジェンス偽装**: [フィッシング対策ポリシー](https://learn.microsoft.com/ja-jp/defender-office-365/anti-phishing-policies-about#impersonation-settings-in-anti-phishing-policies-in-microsoft-defender-for-office-365)でのメールボックス インテリジェンスからの偽装検出。<br>- **混合分析の検出**: 複数のフィルターがメッセージの判定に貢献しました。<br>- **スプーフィング DMARC**: メッセージが [DMARC 認証](https://learn.microsoft.com/ja-jp/defender-office-365/email-authentication-dmarc-configure)に失敗しました。<br>- **外部ドメインのなりすまし**: 組織外のドメインを使用した送信者メール アドレスのなりすまし。<br>- **組織内なりすまし**: 組織内のドメインを使用した送信者メール アドレスのスプーフィング。<br>- **URL の爆発**: [安全なリンク](https://learn.microsoft.com/ja-jp/defender-office-365/safe-links-about) は、爆発分析中にメッセージ内の悪意のある URL を検出しました&lt;/李<br>- **URL デトネーションの評判**: [安全なリンク](https://learn.microsoft.com/ja-jp/defender-office-365/safe-links-about)が以前に検出した URL は、他の Microsoft 365 組織でのデトネーションを引き起こしました。<br>- **URL の悪意のある評判**: メッセージには、以前に他の Microsoft 365 組織で悪意があると識別された URL が含まれています。 |
+| 脅威の分類 | 1 つ以上の値を選択します。 <br>- **ビジネス インテリジェンス**<br>- **連絡先の確立**<br>- **ギフト カード**<br>- **Invoice**<br>- **給与**<br>- &lt; **PII の収集**/li&gt;<br>- **タスク**<br><br> 詳細については、「Office 365の[Microsoft Defenderでの脅威の分類」を](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-threat-classification)参照してください。 |
+| 元の配送場所 | 1 つ以上の値を選択します。 <br>- **削除済みアイテム フォルダー**<br>- **削除**<br>- **失敗**<br>- **受信トレイ/フォルダー**<br>- **迷惑メールフォルダー**<br>- **オンプレミス/外部**<br>- **Quarantine**<br>- **不明** |
+| 最新の配送場所¹ | **元の配信場所**と同じ値 |
+| フィッシングの信頼度レベル | 1 つ以上の値を選択します。 <br>- **High**<br>- **Normal** |
+| プライマリ オーバーライド | 1 つ以上の値を選択します。 <br>- **組織のポリシーで許可されています**<br>- **ユーザー ポリシーで許可される**<br>- **組織のポリシーによりブロックされています**<br>- **ユーザー ポリシーによってブロックされる**<br>- **なし** |
+| 主な上書き元 | メッセージには、**オーバーライドのソース** で識別される複数の許可またはブロックのオーバーライドを設定できます。 最終的にメッセージを許可またはブロックしたオーバーライドは、 **プライマリ オーバーライド ソース**で識別されます。  1 つ以上の値を選択します。 <br>- **サード パーティ製フィルター**<br>- **管理者が開始したタイムトラベル** (ZAP)<br>- **ファイルの種類別マルウェア対策ポリシー ブロック**<br>- **スパム対策ポリシー設定**<br>- **接続ポリシー**<br>- **Exchange トランスポート ルール**<br>- **排他モード (ユーザーオーバーライド)**<br>- **オンプレミス組織のため、フィルター処理はスキップされました**<br>- **ポリシーからの IP リージョン フィルター**<br>- **ポリシーからの言語フィルター**<br>- **フィッシング シミュレーション**<br>- **隔離の解除**<br>- **SecOps メールボックス**<br>- **送信者アドレス一覧 (管理オーバーライド)**<br>- **送信者アドレス リスト（ユーザーによる上書き）**<br>- **送信者ドメインの一覧 (管理オーバーライド)**<br>- **送信者ドメイン リスト（ユーザーによる上書き）**<br>- **テナントの許可/ブロック リストによるファイル ブロック**<br>- **テナントの許可/ブロック リストにおける送信者メールアドレスのブロック**<br>- **テナントの許可/ブロック リストのスプーフィング ブロック**<br>- **テナントの許可/ブロック リストの URL ブロック**<br>- **信頼済みの連絡先リスト（ユーザーによる上書き）**<br>- **信頼済みドメイン（ユーザーによる上書き）**<br>- **信頼できる受信者 (ユーザーによる上書き)**<br>- **信頼済みの送信者のみ (ユーザーによる上書き)** |
+| ソースをオーバーライドする | **プライマリ オーバーライド ソース**と同じ値 |
+| ポリシーの種類 | 1 つ以上の値を選択します。 <br>- **マルウェア対策ポリシー**<br>- **フィッシング対策ポリシー**<br>- **Exchange トランスポート ルール** (メール フロー ルール)、 **ホストされたコンテンツ フィルター ポリシー** (スパム対策ポリシー)、 **ホストされた送信スパム フィルター ポリシー** (送信スパム ポリシー)、 **安全な添付ファイル ポリシー**<br>- **不明** |
+| ポリシー アクション | 1 つ以上の値を選択します。 <br>- **x-header を追加する**<br>- **Bcc メッセージ**<br>- **メッセージを削除する**<br>- **件名を変更する**<br>- **迷惑メール Email フォルダーに移動する**<br>- **アクションは実行されません**<br>- **リダイレクト メッセージ**<br>- **検疫に送信する** |
+| 脅威の種類 | 1 つ以上の値を選択します。 <br>- **Malware**<br>- **フィッシング**<br>- **スパム** |
+| 転送されたメッセージ | 1 つ以上の値を選択します。 <br>- **True**<br>- **偽** |
+| 配布リスト | テキスト。 複数の値をコンマで区切ります。 |
+| Email サイズ | 整数 複数の値をコンマで区切ります。 |
+| **詳細設定** |  |
+| インターネット メッセージ ID | テキスト。 複数の値をコンマで区切ります。  メッセージ ヘッダーの **[Message-ID** ヘッダー] フィールドで使用できます。 値の例は `<08f1e0f6806a47b4ac103961109ae6ef@server.domain>` です（山括弧に注意してください）。 |
+| ネットワーク メッセージ ID | テキスト。 複数の値をコンマで区切ります。  メッセージ ヘッダーの **X-MS-Exchange-Organization-Network-Message-Id** ヘッダー フィールドで使用できる GUID 値。 |
+| Sender IP² | テキスト。 複数の値をコンマで区切ります。 |
+| 添付ファイル SHA256 | テキスト。 複数の値をコンマで区切ります。 |
+| クラスター ID | テキスト。 複数の値をコンマで区切ります。 |
+| アラートID | テキスト。 複数の値をコンマで区切ります。 |
+| アラートポリシー ID | テキスト。 複数の値をコンマで区切ります。 |
+| キャンペーン ID | テキスト。 複数の値をコンマで区切ります。 |
+| ZAP URL 信号 | テキスト。 複数の値をコンマで区切ります。 |
+| **Urls** |  |
+| URL数 | 整数 複数の値をコンマで区切ります。 |
+| URL ドメイン³ | テキスト。 複数の値をコンマで区切ります。 |
+| URL ドメインとパス ² | テキスト。 複数の値をコンマで区切ります。 |
+| URL³ | テキスト。 複数の値をコンマで区切ります。 |
+| URL パス³ | テキスト。 複数の値をコンマで区切ります。 |
+| URL ソース | 1 つ以上の値を選択します。 <br>- **添付ファイル**<br>- **クラウドの添付ファイル**<br>- **メール本文**<br>- **Email ヘッダー**<br>- **QR コード**<br>- **件名**<br>- **不明** |
+| クリック判定 | 1 つ以上の値を選択します。 <br>- **許可**: ユーザーが URL を開くことを許可されました。<br>- **オーバーライドされたブロック**: ユーザーは URL を直接開くのをブロックされましたが、ブロックをオーバーロードして URL を開きます。<br>- **ブロック**: ユーザーが URL を開くのをブロックされました。<br>- **エラー**: ユーザーにエラー ページが表示されたか、判定のキャプチャ中にエラーが発生しました。<br>- **失敗**: 判定のキャプチャ中に不明な例外が発生しました。 ユーザーが URL を開いている可能性があります。<br>- **なし**: URL の判定をキャプチャできません。 ユーザーが URL を開いている可能性があります。<br>- **保留中の判定**: ユーザーには「デトネーション待機中」のページが表示されました。<br>- **判定保留の回避**: ユーザーにはデトネーション ページが表示されましたが、そのメッセージを無視して URL を開きました。 |
+| URL 脅威 | 1 つ以上の値を選択します。 <br>- **Malware**<br>- **フィッシング**<br>- **スパム** |
+| **ファイル** |  |
+| 添付ファイル数 | 整数 複数の値をコンマで区切ります。 |
+| 添付ファイルの名前 | テキスト。 複数の値をコンマで区切ります。 |
+| ファイルの種類 | テキスト。 複数の値をコンマで区切ります。 |
+| ファイル拡張子 | テキスト。 複数の値をコンマで区切ります。 |
+| ファイル サイズ | 整数 複数の値をコンマで区切ります。 |
+| **認証** |  |
+| SPF | 1 つ以上の値を選択します。 <br>- **Fail/失敗**<br>- **中間**<br>- **なし**<br>- **合格**<br>- **永続的エラー**<br>- **ソフトフェイル**<br>- **一時的なエラー** |
+| DKIM | 1 つ以上の値を選択します。 <br>- **Error**<br>- **Fail/失敗**<br>- **無視**<br>- **なし**<br>- **合格**<br>- **テスト**<br>- **Timeout**<br>- **不明** |
+| DMARC | 1 つ以上の値を選択します。 <br>- **最適な推測パス**<br>- **Fail/失敗**<br>- **なし**<br>- **合格**<br>- **永続的エラー**<br>- **セレクターパス**<br>- **一時的なエラー**<br>- **不明** |
+| 複合 | 1 つ以上の値を選択します。 <br>- **Fail/失敗**<br>- **なし**<br>- **合格**<br>- **条件付き合格** |
+
+ヒント
+
+- ¹ **最新の配信場所** には、メッセージに対するエンドユーザーのアクションは含まれません。 たとえば、ユーザーがメッセージを削除した場合、またはメッセージをアーカイブまたは PST ファイルに移動した場合などです。
+
+    **元の配信場所**/**Latest 配信場所**または**配信アクション**の値が不明であるシナリオ**があります**。 例:
+
+    - メッセージは配信されました (**配信アクション** は **配信済み**) が、受信トレイ ルールによって、メッセージは受信トレイ フォルダーまたは迷惑メール フォルダー以外の既定のフォルダー (たとえば、下書きフォルダーやアーカイブ フォルダー) に移動されました。
+    - ZAP は配信後にメッセージを移動しようとしましたが、メッセージが見つかりませんでした (たとえば、ユーザーがメッセージを移動または削除した場合)。
+- ² **送信者 IP** 値は、次のシナリオでは空または 0.0.0.0 としてログに記録されることがあります。
+
+    - 自動応答。
+    - 配信に失敗した未配信メール。
+    - 送信者の IP アドレスが Microsoft 内部であるEmail。 たとえば、システムによって生成された通知、アラート、または Microsoft IP アドレスから配信される転送されたメッセージなどです。
+
+    これらのシナリオの IP アドレスは、Exchange メッセージ トレースに表示される場合があります。
+- ² 既定では、URL 検索は、別の値が明示的に指定されていない限り、 `http`にマップされます。 例:
+
+    - `http://`、**URL ドメイン**、および **URL ドメインとパス** で、 プレフィックスの有無にかかわらず検索すると、同じ結果が表示されます。
+    - URL で `https://` プレフィックスを検索 **します**。 値を指定しない場合、 `http://` プレフィックスが想定されます。
+    - `/`**URL パス**、**URL ドメイン、URL ドメイン**、**およびパス** フィールドの先頭と末尾は無視されます。
+    - `/`**URL** フィールドの末尾は無視されます。
+
+#### 脅威エクスプローラーの [すべてのメール] ビューにあるグラフのピボット
+
+グラフには既定のビューがありますが、[ **ヒストグラム グラフのピボットの選択]** から値を選択して、フィルター処理されたグラフ データまたはフィルター処理されていないグラフ データの編成と表示方法を変更できます。
+
+使用可能なグラフ ピボットについては、次のサブセクションで説明します。
+
+##### 脅威エクスプローラーの [すべてのメール] ビューにおける配信アクション グラフのピボット
+
+このピボットは既定では選択されていませんが、[ **配信] アクション** は **[すべてのメール** ] ビューの既定のグラフ ピボットです。
+
+**配信アクション** ピボットは、指定された日付/時刻範囲とプロパティ フィルターに対してメッセージに対して実行されたアクションによってグラフを整理します。
+
+[Image: [配信アクション] ピボットを使用した脅威エクスプローラーの [すべてのメール] ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各配信アクションの数が表示されます。
+
+##### 脅威エクスプローラーの [すべてのメール] ビューにおける送信者ドメイン グラフのピボット機能
+
+**Sender ドメイン** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのメッセージ内のドメイン別にグラフを整理します。
+
+[Image: Sender ドメイン ピボットを使用した Threat エクスプローラーの [すべてのメール] ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各送信者ドメインの数が表示されます。
+
+##### 脅威エクスプローラーの [すべてのメール] ビューにおける送信元 IP グラフのピボット
+
+**Sender IP** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのメッセージのソース IP アドレスによってグラフを整理します。
+
+[Image: Sender IP ピボットを使用した脅威エクスプローラーの [すべてのメール] ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各送信者 IP アドレスの数が表示されます。
+
+##### 脅威エクスプローラーの [すべてのメール} ビューにおける検出技術グラフのピボット
+
+**検出テクノロジ** ピボットは、指定した日付/時刻範囲とプロパティ フィルターのメッセージを識別した機能によってグラフを整理します。
+
+[Image: [検出テクノロジ] ピボットを使用した脅威エクスプローラーの [すべてのメール] ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各検出テクノロジの数が表示されます。
+
+##### 脅威エクスプローラーの [すべてのメール] ビューにある [脅威分類チャート] のピボット表示
+
+**脅威分類**ピボットは、分類された脅威別にグラフを整理します。 詳細については、「Office 365の[Microsoft Defenderでの脅威の分類」を](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-threat-classification)参照してください。
+
+グラフ内のデータ ポイントにカーソルを合わせると、分類ごとのカウントが表示されます。
+
+##### 脅威エクスプローラーの [すべてのメール] ビューの完全な URL グラフ ピボット
+
+**[完全な URL]** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのメッセージ内の完全な URL によってグラフを整理します。
+
+[Image: 脅威エクスプローラーの [すべてのメール] ビューで、[フル URL] を起点にしたグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、完全な URL ごとの数が表示されます。
+
+##### 脅威エクスプローラーの [すべてのメール] ビューの URL ドメイン グラフのピボット
+
+**URL ドメイン** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのメッセージ内の URL 内のドメイン別にグラフを整理します。
+
+[Image: URL ドメイン ピボットを使用した Threat エクスプローラーの [すべてのメール] ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各 URL ドメインの数が表示されます。
+
+##### 脅威エクスプローラーの [すべての電子メール] ビューにおける URL ドメインとパスのグラフの切り替え
+
+**URL ドメインとパス** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのメッセージ内の URL 内のドメインとパスによってグラフを整理します。
+
+[Image: URL ドメインとパスのピボットを使用した、脅威エクスプローラーの [すべてのメール] ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各 URL ドメインとパスの数が表示されます。
+
+#### 脅威エクスプローラーの [すべての電子メール] ビューの詳細領域の表示
+
+**[すべての電子メール**] ビューの詳細領域にある使用可能なビュー (タブ) については、次のサブセクションで説明します。
+
+##### 脅威エクスプローラーの [すべてのメール] ビューの詳細領域のメール表示
+
+**Email**は、[**すべてのメール**] ビューの詳細領域の既定のビューです。
+
+**Email** ビューには、詳細テーブルが表示されます。 利用可能な列見出しをクリックすると、エントリを並べ替えることができます。 表示される列を変更するには、**[列のカスタマイズ]** を選択します。 既定値はアスタリスク (^\*^) でマークされます。
+
+- **日付**^\*^
+- **件名**^\*^
+- **受信者**^\*^
+- **受信者ドメイン**
+- **タグ**^\*^
+- **送信者アドレス**^\*^
+- **送信者の表示名**
+- **送信者ドメイン**^\*^
+- [**Sender IP (送信者の IP)**]
+- **アドレスからの差出人メール**
+- **ドメインからの送信メール**
+- **その他のアクション**^\*^
+- **配信アクション**
+- **最新の配送場所**^\*^
+- **元の配送場所**^\*^
+- **システムがソースをオーバーライドする**
+- **システムオーバーライド**
+- **アラート ID**
+- **インターネット メッセージ ID**
+- **ネットワーク メッセージ ID**
+- **メール言語**
+- **Exchange トランスポート ルール**
+- **Connector**
+- **Context**
+- **データ損失防止ルール**
+- **脅威の種類**^\*^
+- **検出技術**
+- **脅威の分類**
+- **添付ファイル数**
+- **URL数**
+- **Email サイズ**
+
+ヒント
+
+すべての列を表示するには、次の 1 つ以上の手順を実行する必要があります。
+
+- Web ブラウザーで水平方向にスクロールします。
+- 適切な列の幅を狭くします。
+- ビューから列を削除します。
+- お使いの Web ブラウザーで表示を縮小します。
+
+カスタマイズされた列設定は、ユーザーごとに保存されます。 Incognito または InPrivate 閲覧モードのカスタマイズされた列設定は、Web ブラウザーを閉じるまで保存されます。
+
+最初の列の横にある [チェック] ボックスを選択して一覧から 1 つ以上のエントリを選択すると、**Take アクション**を使用できます。 詳細については、「[脅威ハンティング: Email修復](https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-threat-hunting#email-remediation)」を参照してください。
+
+[Image: メッセージが選択され、[アクションの実行] がアクティブになっている詳細テーブルのEmail ビュー (タブ) のスクリーンショット。]
+
+エントリの **[件名**] の値で、[新しいウィンドウで開く] アクションを使用できます。 このアクションにより、[Email エンティティ ページ](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page)でメッセージが開きます。
+
+エントリの **[件名** ] または [ **受信者** ] の値をクリックすると、詳細ポップアップが開きます。 これらのフライアウトについては、次のサブセクションで説明します。
+
+###### [すべての電子メール] ビューの詳細領域のEmail ビューから詳細をEmailする
+
+テーブル内のエントリの **[件名]** 値を選択すると、電子メールの詳細ポップアップが開きます。 この詳細ポップアップは*、Email概要パネル*と呼ばれ、メッセージの[Emailエンティティ ページ](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page)でも使用できる標準化された概要情報が含まれています。
+
+Email概要パネルの情報の詳細については、「[Defender のEmail概要パネル](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page#the-email-summary-panel)」を参照してください。
+
+脅威のエクスプローラーとリアルタイム検出のEmail概要パネルの上部には、次のアクションを使用できます。
+
+- **電子メール エンティティを開く**
+- **ヘッダーの表示**
+- **アクションの実行**: 詳細については、「[脅威ハンティング: Email修復](https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-threat-hunting#email-remediation)」を参照してください。
+- **その他のオプション**:
+    - **Email プレビュー**¹ ²
+    - **電子メールのダウンロード**¹ ² ² ²
+    - **エクスプローラーで表示**
+    - **狩りに行こう**⁴
+
+¹ **メールのプレビュー**と**メールのダウンロード**の操作には、**メールとコラボレーションのアクセス許可**の[プレビュー](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-portal-permissions)ロールが必要です。 既定では、このロールは **Data Investigator** と **eDiscovery Manager** の役割グループに割り当てられます。 既定では、 **組織の管理** または **セキュリティ管理者の** 役割グループのメンバーは、これらのアクションを実行できません。 これらのグループのメンバーに対してこれらのアクションを許可するには、次のオプションがあります。
+
+- **データ調査または** **電子情報開示マネージャー**の役割グループにユーザーを追加します。
+- [検索ロールと消去](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-portal-permissions#create-email--collaboration-role-groups-in-the-microsoft-defender-portal)ロールが割り当てられた**新しいロール グループを作成**し、ユーザーをカスタム ロール グループに追加します。
+
+² クラウド メールボックスと検疫で使用できる電子メール メッセージをプレビューまたはダウンロードできます。 メールボックスでメッセージが使用できなくなった場合の例を次に示します。
+
+- メッセージは配信前に破棄されたか、配信に失敗しました。
+- メッセージは *論理的に削除* されました (削除済みアイテム フォルダーから削除され、メッセージは回復可能なアイテム\削除フォルダーに移動されます)。
+- ZAP はメッセージを隔離に移動しました。
+
+² 検疫されたメッセージの **電子メールをダウンロード** するには、パスワード保護を使用します。 [検疫からメッセージのパスワードで保護されたコピーをダウンロード](https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-admin-manage-messages-files#download-email-from-quarantine)することもできます。
+
+⁴ **Go ハント**は Threat エクスプローラー でのみ使用できます。 リアルタイム検出では使用できません。
+
+###### [すべてのメール] ビューの詳細エリアにある [メール] ビューからの受信者情報
+
+**[受信者**] の値をクリックしてエントリを選択すると、詳細ポップアップが開き、次の情報が表示されます。
+
+ヒント
+
+詳細ポップアップを残さずに他の受信者の詳細を表示するには、ポップアップの上部にある **Previous アイテム** と **次の項目** を使用します。
+
+- **[概要** ] セクション:
+
+    - **ロール**: 受信者に管理者ロールが割り当てられているかどうか。
+    - **ポリシー**:
+        - ユーザーがアーカイブ情報を表示するアクセス許可を持っているかどうか。
+        - ユーザーが保持情報を表示するアクセス許可を持っているかどうか。
+        - ユーザーがデータ損失防止 (DLP) によってカバーされているかどうか。
+        - ユーザーが**Mobile management**のhttps://portal.office.com/EAdmin/Device/IntuneInventory.aspx対象かどうか。
+- **Email** セクション: 受信者に送信されるメッセージに関する次の関連情報を示す表。
+
+    - **Date**
+    - **件名**
+    - **受信者**
+
+    [**すべてのメールを表示]** を選択して、受信者によってフィルター処理された新しいタブで [脅威のエクスプローラー] を開きます。
+- **[最近のアラート** ] セクション: 関連する最近のアラートに関する次の関連情報を示す表。
+
+    - **重大度**
+    - **アラート ポリシー**
+    - **[カテゴリ]**
+    - **アクティビティ**
+
+    最新のアラートが 3 つ以上ある場合は、[ **最近のすべてのアラートを表示** する] を選択して、すべてのアラートを表示します。
+
+    - **[最近のアクティビティ** ] セクション: 受信者の [監査ログ検索](https://learn.microsoft.com/ja-jp/purview/audit-new-search) の集計結果を表示します。
+
+        - **Date**
+        - **IP アドレス**
+        - **アクティビティ**
+        - **項目**
+
+        受信者に 3 つ以上の監査ログ エントリがある場合は、[ **最近のすべてのアクティビティを表示** する] を選択して、すべてのアクティビティを表示します。
+
+    ヒント
+
+    **Email & collaboration permissions** の [Security Administrators](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-portal-permissions) ロール グループのメンバーは、**Recent activity** セクションを展開できません。 [Exchange Online のアクセス許可](https://learn.microsoft.com/ja-jp/exchange/permissions-exo/permissions-exo)で、**監査ログ**、**Information Protection Analyst**、または **Information Protection Investigator** ロールが割り当てられているロール グループのメンバーである必要があります。 既定では、これらのロールは**レコード管理**、**コンプライアンス管理**、**Information Protection**、**Information Protection アナリスト**、**Information Protection調査担当者**、**組織管理**ロール グループに割り当てられます。 **セキュリティ管理者**のメンバーをそれらの役割グループに追加することも、[監査ログ](https://learn.microsoft.com/ja-jp/exchange/recipients-in-exchange-online/manage-permissions-for-recipients#use-the-eac-to-assign-permissions-to-individual-mailboxes) ロールが割り当てられた**新しいロール グループを作成**することもできます。
+
+[Image: [すべてのメール] ビューの詳細領域の [Email] タブで [受信者] の値を選択した後の受信者の詳細ポップアップのスクリーンショット。]
+
+##### 脅威エクスプローラーの [すべてのメール] ビューにある詳細エリアの URL クリック数
+
+**URL クリック** ビューには、ピボットを使用して整理できるグラフが表示されます。 グラフには既定のビューがありますが、[ **ヒストグラム グラフのピボットの選択]** から値を選択して、フィルター処理されたグラフ データまたはフィルター処理されていないグラフ データの編成と表示方法を変更できます。
+
+グラフのピボットについては、次のサブセクションで説明します。
+
+[Image: 脅威エクスプローラーの [すべてのメール] ビューの詳細領域のスクリーンショット。[URL のクリック] タブが選択されており、使用可能なピボットが表示され、どのピボットも選択されていません。]
+
+ヒント
+
+脅威エクスプローラーでは、**URL クリック** ビューの各ピボットに**[すべてのクリックを表示**する] アクションが表示され、URL クリック ビューが新しいタブで開きます。
+
+###### 脅威エクスプローラーの [すべてのメール] ビューの詳細領域にある [URL クリック] ビューにおける、URL ドメインのピボット
+
+このグラフ ピボットは選択されていないように見えますが、 **URL ドメイン** は URL **クリック** ビューの既定のグラフ ピボットです。
+
+**URL ドメイン** ピボットには、指定した日付/時刻範囲とプロパティ フィルターの電子メール メッセージ内の URL のさまざまなドメインが表示されます。
+
+[Image: [URL のクリック] タブと [URL ドメイン] ピボットが選択されている[脅威エクスプローラーのすべての電子メール] ビューの詳細領域のスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各 URL ドメインの数が表示されます。
+
+###### 脅威エクスプローラーの [すべてのメール] ビューの詳細エリアにある [URL クリック] ビューを表示するには、判定ピボットをクリックします
+
+**[クリック判定**] ピボットには、指定した日付/時刻範囲とプロパティ フィルターの電子メール メッセージ内のクリックされた URL に対するさまざまな判定が表示されます。
+
+[Image: [URL のクリック] タブと [クリック判定] ピボットが選択されている [脅威のエクスプローラー] の [すべてのメール] ビューの詳細領域のスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、クリック判定ごとのカウントが表示されます。
+
+###### 脅威エクスプローラーの [すべてのメール] ビューの詳細領域にある [URL クリック] ビューにおける、URL のピボット
+
+**URL** ピボットには、指定した日付/時刻範囲とプロパティ フィルターの電子メール メッセージでクリックされたさまざまな URL が表示されます。
+
+[Image: [URL のクリック] タブと [URL] ピボットが選択されている [脅威のエクスプローラー] の [すべてのメール] ビューの詳細領域のスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各 URL の数が表示されます。
+
+###### 脅威エクスプローラーの [すべてのメール] ビューの詳細領域にある [URL クリック] ビューにおける、URL ドメインとパスのピボット
+
+**URL ドメインとパス** のピボットには、指定した日付/時刻範囲とプロパティ フィルターの電子メール メッセージでクリックされた URL のさまざまなドメインとファイル パスが表示されます。
+
+[Image: [URL のクリック] タブと [URL ドメインとパス] ピボットが選択されている[脅威エクスプローラーのすべての電子メール] ビューの詳細領域のスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各 URL ドメインとファイル パスの数が表示されます。
+
+##### 脅威エクスプローラーの [すべてのメール] ビューの詳細領域における上位 URL ビュー
+
+[ **上位 URL]** ビューには、詳細テーブルが表示されます。 使用可能な列ヘッダーをクリックすると、エントリを並べ替えることができます。
+
+- **URL**
+- **ブロックされたメッセージ**
+- **迷惑メッセージとして分類されたメッセージ**
+- **配信されたメッセージ**
+
+###### [すべてのメール] ビューの上位 URL の詳細
+
+最初の列の横にある [チェック] ボックス以外の行の任意の場所をクリックしてエントリを選択すると、詳細ポップアップが開き、次の情報が表示されます。
+
+ヒント
+
+詳細ポップアップを残さずに他の URL の詳細を表示するには、ポップアップの上部にある **Previous 項目** と **次の項目** を使用します。
+
+- フライアウトの上部では、次のアクションを利用できます。
+    - **URL ページを開く**
+    - **分析のために送信する**:
+
+        - **クリーンの報告**
+        - **フィッシングを報告する**
+        - **マルウェアの報告**
+    - **管理インジケーター**:
+
+        - **インジケーターの追加**
+        - **テナント ブロック リストで管理する**
+
+        これらのオプションのいずれかを選択すると、Defender ポータルの **[申請]** ページに移動します。
+    - **その他**:
+
+        - **エクスプローラーで表示**
+        - **狩りに行く**
+- **元の URL**
+- **検出**セクション:
+    - **脅威インテリジェンスの判定**
+    - **x アクティブ アラート y インシデント**: このリンクに関連する **高**、**中**、**低**、**情報** のアラート数を示す横棒グラフ。
+    - **[URL] ページですべてのインシデント & アラートを表示するための**リンク。
+- **[ドメインの詳細**] セクション:
+    - **ドメイン名** と [ドメインの **表示] ページ**へのリンク。
+    - **登録者**
+    - **登録日**
+    - **更新日**
+    - **有効期限が切れる**
+- **[登録者の連絡先情報**] セクション:
+    - **レジストラー**
+    - **国/地域設定**
+    - **郵送先住所**
+    - **電子メール**
+    - **電話**
+    - **詳細情報**: **Whois で開く**へのリンク。
+- **URL の普及率 (過去 30 日間)** セクション: **デバイス**、**Email**、**クリック数が含まれます**。 各値を選択して、完全な一覧を表示します。
+- **デバイス**: 影響を受けるデバイスを表示します。
+    - **日付 (最初/最後)**
+    - **デバイス**
+
+        複数のデバイスが関与している場合は、[ **すべてのデバイスを表示** ] を選択して、すべてのデバイスを表示します。
+
+[Image: Threat エクスプローラー の [すべてのメール] ビューの [上位 URL] タブでエントリを選択した後の詳細ポップアップのスクリーンショット。]
+
+##### 脅威エクスプローラーの [すべてのメール] ビューの詳細領域にあるクリック数上位ビュー
+
+[ **上位クリック** ] ビューに詳細テーブルが表示されます。 使用可能な列ヘッダーをクリックすると、エントリを並べ替えることができます。
+
+- **URL**
+- **ブロック済み**
+- **可**
+- **ブロックはオーバーライドされました**
+- **判定待ち**
+- **保留中の判定はスキップされました**
+- **なし**
+- **[エラー] ページ**
+- **失敗**
+
+ヒント
+
+使用可能なすべての列が選択されます。 [ **列のカスタマイズ]** を選択した場合、列の選択を解除することはできません。
+
+すべての列を表示するには、次の 1 つ以上の手順を実行する必要があります。
+
+- Web ブラウザーで水平方向にスクロールします。
+- 適切な列の幅を狭くします。
+- お使いの Web ブラウザーで表示を縮小します。
+
+最初の列の横にある [チェック] ボックス以外の行の任意の場所をクリックしてエントリを選択すると、詳細ポップアップが開きます。 ポップアップの情報は、「 すべてのメール ビューの上位 URL の詳細」で説明されている情報と同じです。
+
+##### 脅威エクスプローラーの [すべてのメール] ビューの詳細領域の最も多く標的にされたユーザー ビュー
+
+[ **上位の対象ユーザー** ] ビューでは、最も脅威の対象であった上位 5 人の受信者のテーブルにデータが整理されます。 テーブルには、次の情報が含まれています。
+
+- **上位の対象ユーザー**: 受信者のメール アドレス。 受信者のアドレスを選択すると、詳細ポップアップが開きます。 ポップアップの情報は、[すべての電子メール] ビューの詳細領域のEmailビューの [受信者の詳細] で説明されているのと同じです。
+- 試行回数: 試行回数を選択すると、脅威エクスプローラーが受信者によってフィルター処理された新しいタブで開きます。
+
+ヒント
+
+**Export** を使用して、最大 3,000 人のユーザーと対応する試行の一覧をエクスポートします。
+
+##### 脅威エクスプローラーの [すべての電子メール] ビューの詳細領域用の電子メールの元のビュー
+
+**Email配信元**ビューには、世界地図上のメッセージ ソースが表示されます。
+
+[Image: Threat エクスプローラー のすべてのメール ビューの詳細領域にあるEmail配信元ビューのワールド マップのスクリーンショット。]
+
+##### Threat Explorer の [すべてのメール] ビューの詳細領域向けのキャンペーン表示
+
+[ **キャンペーン]** ビューに詳細テーブルが表示されます。 利用可能な列見出しをクリックすると、エントリを並べ替えることができます。
+
+表の情報は、[ [キャンペーン\] ページの詳細テーブル](https://learn.microsoft.com/ja-jp/defender-office-365/campaigns#details-area-on-the-campaigns-page)で説明されている情報と同じです。
+
+**[名前**] の横にある [チェック] ボックス以外の行の任意の場所をクリックしてエントリを選択すると、詳細ポップアップが開きます。 ポップアップの情報は、「 [キャンペーンの詳細](https://learn.microsoft.com/ja-jp/defender-office-365/campaigns#campaign-details)」で説明されている情報と同じです。
+
+### Threat Explorer とリアルタイム検出でのマルウェア ビュー
+
+[脅威のエクスプローラーとリアルタイム検出] の **[マルウェア**] ビューには、マルウェアが含まれていることが検出された電子メール メッセージに関する情報が表示されます。 このビューは、リアルタイム検出の既定値です。
+
+**[マルウェア**] ビューを開くには、次のいずれかの手順を実行します。
+
+- **脅威エクスプローラー**:  にある Defender ポータルの https://security.microsoft.com ページで、**Email & collaboration**&gt;**Explorer**&gt;**Malware** タブに移動します。または、 を使用して https://security.microsoft.com/threatexplorerv3 ページに直接移動し、**Malware** タブを選択します。
+- **リアルタイム検出**:  にある Defender ポータルの https://security.microsoft.com ページで、**Email & collaboration**&gt;**Explorer**&gt;**Malware** タブに移動します。または、 を使用して https://security.microsoft.com/realtimereportsv3 ページに直接移動し、**Malware** タブが選択されていることを確認します。
+
+[Image: [脅威] エクスプローラーの [マルウェア] ビューのスクリーンショット。グラフ、グラフで使用可能なピボット、詳細テーブルのビューが表示されています。]
+
+#### Threat Explorer と Real-time detections のマルウェア ビューでフィルター可能なプロパティ
+
+既定では、プロパティ フィルターはデータに適用されません。 フィルター (クエリ) を作成する手順については、この記事の後半の「脅威のエクスプローラーとリアルタイム検出のフィルター」セクションで説明します。
+
+**[マルウェア**] ビューの [**送信者アドレス**] ボックスで使用できるフィルター可能なプロパティについて、次の表で説明します。
+
+| プロパティ | タイプ | 脅威Explorer | リアルタイム検出 |
+| --- | --- | --- | --- |
+| **基本** |  |  |  |
+| [送信者のアドレス] | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 受信者 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 送信者ドメイン | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 受信者ドメイン | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 件名 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 送信者の表示名 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 送信元のメールアドレス | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| ドメインからのメールの送信者 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 戻りパス | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 戻りパス ドメイン | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| マルウェア ファミリ | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| タグ | テキスト。 複数の値をコンマで区切ります。  ユーザー タグの詳細については、「 [ユーザー タグ](https://learn.microsoft.com/ja-jp/defender-office-365/user-tags-about)」を参照してください。 | ✔ |  |
+| Exchange メール フロー ルール | テキスト。 複数の値をコンマで区切ります。 | ✔ |  |
+| データ損失防止ルール | テキスト。 複数の値をコンマで区切ります。 | ✔ |  |
+| Context | 1 つ以上の値を選択します。 <br>- **評価**<br>- **優先アカウント保護** | ✔ |  |
+| コネクタ | テキスト (コネクタ名)。 複数の値をコンマで区切ります。 | ✔ |  |
+| 配信アクション | 1 つ以上の値を選択します。 <br>- **ブロック済み**<br>- **配信済み**<br>- **迷惑メールに配信**<br>- **置換済み**: 安全な添付ファイル [ポリシーで動的配信に](https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-about#dynamic-delivery-in-safe-attachments-policies)置き換えられたメッセージ添付ファイル。 | ✔ | ✔ |
+| 追加アクション | 1 つ以上の値を選択します。 <br>- **自動修復**<br>- **動的配信**: 詳細については、「 [安全な添付ファイル ポリシーでの動的配信](https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-about#dynamic-delivery-in-safe-attachments-policies)」を参照してください。<br>- **手動修復**<br>- **なし**<br>- **隔離の解除**<br>- **再処理済み**<br>- **ZAP**: 詳細については、「Office 365の[Microsoft Defenderの 0 時間自動消去 (ZAP)」を](https://learn.microsoft.com/ja-jp/defender-office-365/zero-hour-auto-purge)参照してください。 | ✔ | ✔ |
+| 方向性 | 1 つ以上の値を選択します。 <br>- **受信**<br>- **組織内**<br>- **送信** | ✔ | ✔ |
+| 検出技術 | 1 つ以上の値を選択します。 <br>- **高度なフィルター**: 機械学習に基づくシグナル。<br>- **マルウェア対策保護**<br>- **バルク**<br>- **Campaign**<br>- **ドメイン評判**<br>- **ファイルの爆発**: [安全な添付ファイルは、](https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-about) 爆発分析中に悪意のある添付ファイルを検出しました。<br>- **ファイルデトネーションの評判**: 他の Microsoft 365 組織において、[安全な添付ファイル](https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-about)の検知機能で以前に検出された添付ファイル。<br>- **ファイルの評判**: メッセージには、以前に他の Microsoft 365 組織で悪意があると識別されたファイルが含まれています。<br>- **指紋照合**: メッセージは、以前に検出された悪意のあるメッセージによく似ています。<br>- **一般的なフィルター**<br>- **偽装ブランド**: 既知のブランドの送信者のなりすまし。<br>- **偽装ドメイン**: [フィッシング対策ポリシー](https://learn.microsoft.com/ja-jp/defender-office-365/anti-phishing-policies-about#impersonation-settings-in-anti-phishing-policies-in-microsoft-defender-for-office-365)で保護するために所有または指定した送信者ドメインの偽装<br>- **偽装ユーザー**<br>- **IPレピュテーション**<br>- **LLM コンテンツ分析**: 有害なメールを検出するための Microsoft の専用の大規模言語モデルによる分析。<br>- **メールの爆弾**: 通常、多数の正当なニュースレターやサービスに受信者をサブスクライブする分散型サービス拒否 (DDoS) 攻撃。 結果として得られる数分以内の受信メールの量は、受信者のメールボックスと電子メールのセキュリティ システムを圧倒し、マルウェア、ランサムウェア、またはデータ流出の前兆として機能します。<br>- **メールボックス インテリジェンス偽装**: [フィッシング対策ポリシー](https://learn.microsoft.com/ja-jp/defender-office-365/anti-phishing-policies-about#impersonation-settings-in-anti-phishing-policies-in-microsoft-defender-for-office-365)でのメールボックス インテリジェンスからの偽装検出。<br>- **混合分析の検出**: 複数のフィルターがメッセージの判定に貢献しました。<br>- **スプーフィング DMARC**: メッセージが [DMARC 認証](https://learn.microsoft.com/ja-jp/defender-office-365/email-authentication-dmarc-configure)に失敗しました。<br>- **外部ドメインのなりすまし**: 組織外のドメインを使用した送信者メール アドレスのなりすまし。<br>- **組織内なりすまし**: 組織内のドメインを使用した送信者メール アドレスのスプーフィング。<br>- **URL の爆発**: [安全なリンク](https://learn.microsoft.com/ja-jp/defender-office-365/safe-links-about) は、爆発分析中にメッセージ内の悪意のある URL を検出しました。<br>- **URL デトネーションの評判**: [安全なリンク](https://learn.microsoft.com/ja-jp/defender-office-365/safe-links-about)が以前に検出した URL は、他の Microsoft 365 組織でのデトネーションを引き起こしました。<br>- **URL の悪意のある評判**: メッセージには、以前に他の Microsoft 365 組織で悪意があると識別された URL が含まれています。 | ✔ | ✔ |
+| 元の配送場所 | 1 つ以上の値を選択します。 <br>- **削除済みアイテム フォルダー**<br>- **削除**<br>- **失敗**<br>- **受信トレイ/フォルダー**<br>- **迷惑メールフォルダー**<br>- **オンプレミス/外部**<br>- **Quarantine**<br>- **不明** | ✔ | ✔ |
+| 最新の配送場所 | **元の配信場所**と同じ値 | ✔ | ✔ |
+| プライマリ オーバーライド | 1 つ以上の値を選択します。 <br>- **組織のポリシーで許可されています**<br>- **ユーザー ポリシーで許可される**<br>- **組織のポリシーによりブロックされています**<br>- **ユーザー ポリシーによってブロックされる**<br>- **なし** | ✔ | ✔ |
+| 主な上書き元 | メッセージには、**オーバーライドのソース** で識別される複数の許可またはブロックのオーバーライドを設定できます。 最終的にメッセージを許可またはブロックしたオーバーライドは、 **プライマリ オーバーライド ソース**で識別されます。  1 つ以上の値を選択します。 <br>- **サード パーティ製フィルター**<br>- **管理者が開始したタイムトラベル** (ZAP)<br>- **ファイルの種類別マルウェア対策ポリシー ブロック**<br>- **スパム対策ポリシー設定**<br>- **接続ポリシー**<br>- **Exchange トランスポート ルール**<br>- **排他モード (ユーザーオーバーライド)**<br>- **オンプレミス組織のため、フィルター処理はスキップされました**<br>- **ポリシーからの IP リージョン フィルター**<br>- **ポリシーからの言語フィルター**<br>- **フィッシング シミュレーション**<br>- **隔離の解除**<br>- **SecOps メールボックス**<br>- **送信者アドレス一覧 (管理オーバーライド)**<br>- **送信者アドレス リスト（ユーザーによる上書き）**<br>- **送信者ドメインの一覧 (管理オーバーライド)**<br>- **送信者ドメイン リスト（ユーザーによる上書き）**<br>- **テナントの許可/ブロック リストによるファイル ブロック**<br>- **テナントの許可/ブロック リストにおける送信者メールアドレスのブロック**<br>- **テナントの許可/ブロック リストのスプーフィング ブロック**<br>- **テナントの許可/ブロック リストの URL ブロック**<br>- **信頼済みの連絡先リスト（ユーザーによる上書き）**<br>- **信頼済みドメイン（ユーザーによる上書き）**<br>- **信頼できる受信者 (ユーザーによる上書き)**<br>- **信頼済みの送信者のみ (ユーザーによる上書き)** | ✔ | ✔ |
+| ソースをオーバーライドする | **プライマリ オーバーライド ソース**と同じ値 | ✔ | ✔ |
+| ポリシーの種類 | 1 つ以上の値を選択します。 <br>- **マルウェア対策ポリシー**<br>- **フィッシング対策ポリシー**<br>- **Exchange トランスポート ルール** (メール フロー ルール)、 **ホストされたコンテンツ フィルター ポリシー** (スパム対策ポリシー)、 **ホストされた送信スパム フィルター ポリシー** (送信スパム ポリシー)、 **安全な添付ファイル ポリシー**<br>- **不明** | ✔ | ✔ |
+| ポリシー アクション | 1 つ以上の値を選択します。 <br>- **x-header を追加する**<br>- **Bcc メッセージ**<br>- **メッセージを削除する**<br>- **件名を変更する**<br>- **迷惑メール Email フォルダーに移動する**<br>- **アクションは実行されません**<br>- **リダイレクト メッセージ**<br>- **検疫に送信する** | ✔ | ✔ |
+| Email サイズ | 整数 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| **詳細設定** |  |  |  |
+| インターネット メッセージ ID | テキスト。 複数の値をコンマで区切ります。  メッセージ ヘッダーの **[Message-ID** ヘッダー] フィールドで使用できます。 値の例は `<08f1e0f6806a47b4ac103961109ae6ef@server.domain>` です（山括弧に注意してください）。 | ✔ | ✔ |
+| ネットワーク メッセージ ID | テキスト。 複数の値をコンマで区切ります。  メッセージ ヘッダーの **X-MS-Exchange-Organization-Network-Message-Id** ヘッダー フィールドで使用できる GUID 値。 | ✔ | ✔ |
+| [Sender IP (送信者の IP)] | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 添付ファイル SHA256 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| クラスター ID | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| アラートID | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| アラートポリシー ID | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| キャンペーン ID | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| ZAP URL 信号 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| **Urls** |  |  |  |
+| URL数 | 整数 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| URL ドメイン | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| URL ドメインとパス | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| URL | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| URLパス | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| URL ソース | 1 つ以上の値を選択します。 <br>- **添付ファイル**<br>- **クラウドの添付ファイル**<br>- **メール本文**<br>- **Email ヘッダー**<br>- **QR コード**<br>- **件名**<br>- **不明** | ✔ | ✔ |
+| クリック判定 | 1 つ以上の値を選択します。 <br>- **可**<br>- **ブロックはオーバーライドされました**<br>- **ブロック済み**<br>- **Error**<br>- **失敗**<br>- **なし**<br>- **判定待ち**<br>- **保留中の判定はスキップされました** | ✔ | ✔ |
+| URL 脅威 | 1 つ以上の値を選択します。 <br>- **Malware**<br>- **フィッシング**<br>- **スパム** | ✔ | ✔ |
+| **ファイル** |  |  |  |
+| 添付ファイル数 | 整数 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 添付ファイルの名前 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| ファイルの種類 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| ファイル拡張子 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| ファイル サイズ | 整数 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| **認証** |  |  |  |
+| SPF | 1 つ以上の値を選択します。 <br>- **Fail/失敗**<br>- **中間**<br>- **なし**<br>- **合格**<br>- **永続的エラー**<br>- **ソフトフェイル**<br>- **一時的なエラー** | ✔ | ✔ |
+| DKIM | 1 つ以上の値を選択します。 <br>- **Error**<br>- **Fail/失敗**<br>- **無視**<br>- **なし**<br>- **合格**<br>- **テスト**<br>- **Timeout**<br>- **不明** | ✔ | ✔ |
+| DMARC | 1 つ以上の値を選択します。 <br>- **最適な推測パス**<br>- **Fail/失敗**<br>- **なし**<br>- **合格**<br>- **永続的エラー**<br>- **セレクターパス**<br>- **一時的なエラー**<br>- **不明** | ✔ | ✔ |
+| 複合 | 1 つ以上の値を選択します。 <br>- **Fail/失敗**<br>- **なし**<br>- **合格**<br>- **条件付き合格** |  |  |
+
+#### 脅威エクスプローラーおよびリアルタイム検出の [マルウェア] ビューにあるグラフのピボット
+
+グラフには既定のビューがありますが、[ **ヒストグラム グラフのピボットの選択]** から値を選択して、フィルター処理されたグラフ データまたはフィルター処理されていないグラフ データの編成と表示方法を変更できます。
+
+[脅威のエクスプローラーとリアルタイム検出] の **[マルウェア**] ビューで使用できるグラフ ピボットを次の表に示します。
+
+| ピボット | 脅威Explorer | リアルタイム検出 |
+| --- | --- | --- |
+| **マルウェア ファミリ** | ✔ |  |
+| **送信元ドメイン** | ✔ |  |
+| [**Sender IP (送信者の IP)**] | ✔ |  |
+| **配信アクション** | ✔ | ✔ |
+| **脅威の分類** | ✔ | ✔ |
+| **検出技術** | ✔ | ✔ |
+
+使用可能なグラフ ピボットについては、次のサブセクションで説明します。
+
+##### 脅威エクスプローラーの [マルウェア] ビューにあるマルウェア ファミリ グラフの切り替え
+
+このピボットは既定では選択されていませんが、**マルウェア ファミリ**は、[脅威] エクスプローラーの [**マルウェア**] ビューの既定のグラフ ピボットです。
+
+**マルウェア ファミリ** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのメッセージで検出されたマルウェア ファミリによってグラフを整理します。
+
+[Image: マルウェア ファミリ ピボットを使用した脅威エクスプローラーの [マルウェア] ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各マルウェア ファミリの数が表示されます。
+
+##### 脅威エクスプローラーの [マルウェア] ビューにある送信元ドメインのグラフのピボット
+
+**Sender Domain** ピボットは、指定した日付/時刻範囲とプロパティ フィルターに対するマルウェアが含まれていると検出されたメッセージの送信者ドメインによってグラフを整理します。
+
+[Image: Sender ドメイン ピボットを使用した脅威エクスプローラーの [マルウェア] ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各送信者ドメインの数が表示されます。
+
+##### 脅威エクスプローラーの [マルウェア] ビューにある送信元 IP のグラフのピボット
+
+**Sender IP** ピボットは、指定された日付/時刻範囲とプロパティ フィルターに対するマルウェアが含まれていることが検出されたメッセージのソース IP アドレスによってグラフを整理します。
+
+[Image: Sender IP ピボットを使用した脅威エクスプローラーの [マルウェア] ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各ソース IP アドレスの数が表示されます。
+
+##### 脅威エクスプローラーの [マルウェア] ビューおよび [リアルタイム検出]における配信アクション グラフのピボット
+
+このピボットは既定では選択されていませんが、 **配信アクション** は、リアルタイム検出の [ **マルウェア** ] ビューの既定のグラフ ピボットです。
+
+**配信アクション** ピボットは、指定された日付/時刻範囲とプロパティ フィルターに対するマルウェアが含まれていることが検出されたメッセージに何が起こったかによってグラフを整理します。
+
+[Image: Threat Explorer の [マルウェア] ビューで [配信アクション] ピボットを使用したグラフのスクリーンショット]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各配信アクションの数が表示されます。
+
+##### 脅威エクスプローラーの [マルウェア] ビューおよび [リアルタイム検出] における脅威分類チャートのピボット
+
+**脅威分類**ピボットは、分類された脅威別にグラフを整理します。 詳細については、「Office 365の[Microsoft Defenderでの脅威の分類」を](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-threat-classification)参照してください。
+
+グラフ内のデータ ポイントにカーソルを合わせると、分類ごとのカウントが表示されます。
+
+##### 脅威エクスプローラーの [マルウェア] ビューおよび [リアルタイム検出] における検出技術グラフのピボット
+
+**検出テクノロジ** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのメッセージ内のマルウェアを識別した機能によってグラフを整理します。
+
+[Image: 検出テクノロジ ピボットを使用した脅威エクスプローラーの [マルウェア] ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各検出テクノロジの数が表示されます。
+
+#### 脅威エクスプローラーおよびリアルタイム検出における [マルウェア] ビューの詳細領域のビュー
+
+**[マルウェア**] ビューの詳細領域にある使用可能なビュー (タブ) を次の表に示し、次のサブセクションで説明します。
+
+| 表示 | 脅威Explorer | リアルタイム検出 |
+| --- | --- | --- |
+| **電子メール** | ✔ | ✔ |
+| **上位のマルウェア ファミリ** | ✔ |  |
+| **上位の対象ユーザー** | ✔ |  |
+| **Email配信元** | ✔ |  |
+| **Campaign** | ✔ |  |
+
+##### 脅威エクスプローラーおよびリアルタイム検出における [マルウェア] ビューの詳細領域のメールのビュー
+
+**Email**は、[脅威のエクスプローラーとリアルタイム検出] の **[マルウェア**] ビューの詳細領域の既定のビューです。
+
+**Email** ビューには、詳細テーブルが表示されます。 利用可能な列見出しをクリックすると、エントリを並べ替えることができます。 表示される列を変更するには、**[列のカスタマイズ]** を選択します。
+
+次の表は、Threat エクスプローラー とリアルタイム検出で使用できる列を示しています。 既定値はアスタリスク (^\*^) でマークされます。
+
+| 列 | 脅威Explorer | リアルタイム検出 |
+| --- | --- | --- |
+| **日付**^\*^ | ✔ | ✔ |
+| **件名**^\*^ | ✔ | ✔ |
+| **受信者**^\*^ | ✔ | ✔ |
+| **受信者ドメイン** | ✔ | ✔ |
+| **タグ**^\*^ | ✔ |  |
+| **送信者アドレス**^\*^ | ✔ | ✔ |
+| **送信者の表示名** | ✔ | ✔ |
+| **送信者ドメイン**^\*^ | ✔ | ✔ |
+| [**Sender IP (送信者の IP)**] | ✔ | ✔ |
+| **アドレスからの差出人メール** | ✔ | ✔ |
+| **ドメインからの送信メール** | ✔ | ✔ |
+| **その他のアクション**^\*^ | ✔ | ✔ |
+| **配信アクション** | ✔ | ✔ |
+| **最新の配送場所**^\*^ | ✔ | ✔ |
+| **元の配送場所**^\*^ | ✔ | ✔ |
+| **システムがソースをオーバーライドする** | ✔ | ✔ |
+| **システムオーバーライド** | ✔ | ✔ |
+| **アラート ID** | ✔ | ✔ |
+| **インターネット メッセージ ID** | ✔ | ✔ |
+| **ネットワーク メッセージ ID** | ✔ | ✔ |
+| **メール言語** | ✔ | ✔ |
+| **Exchange トランスポート ルール** | ✔ |  |
+| **Connector** | ✔ |  |
+| **Context** | ✔ | ✔ |
+| **データ損失防止ルール** | ✔ | ✔ |
+| **脅威の種類**^\*^ | ✔ | ✔ |
+| **検出技術** | ✔ | ✔ |
+| **脅威の分類** | ✔ | ✔ |
+| **添付ファイル数** | ✔ | ✔ |
+| **URL数** | ✔ | ✔ |
+| **Email サイズ** | ✔ | ✔ |
+
+ヒント
+
+すべての列を表示するには、次の 1 つ以上の手順を実行する必要があります。
+
+- Web ブラウザーで水平方向にスクロールします。
+- 適切な列の幅を狭くします。
+- ビューから列を削除します。
+- お使いの Web ブラウザーで表示を縮小します。
+
+カスタマイズされた列設定は、ユーザーごとに保存されます。 Incognito または InPrivate 閲覧モードのカスタマイズされた列設定は、Web ブラウザーを閉じるまで保存されます。
+
+最初の列の横にある [チェック] ボックスを選択して一覧から 1 つ以上のエントリを選択すると、**Take アクション**を使用できます。 詳細については、「[脅威ハンティング: Email修復](https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-threat-hunting#email-remediation)」を参照してください。
+
+[Image: メッセージが選択され、[アクションの実行] がアクティブになっている詳細テーブルのEmail ビュー (タブ) のスクリーンショット。]
+
+エントリの **[件名** ] または [ **受信者** ] の値をクリックすると、詳細ポップアップが開きます。 これらのフライアウトについては、次のサブセクションで説明します。
+
+###### [マルウェア] ビューの詳細領域のEmail ビューから詳細をEmailする
+
+テーブル内のエントリの **[件名]** 値を選択すると、電子メールの詳細ポップアップが開きます。 この詳細ポップアップは*、Email概要パネル*と呼ばれ、メッセージの[Emailエンティティ ページ](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page)でも使用できる標準化された概要情報が含まれています。
+
+Email概要パネルの情報の詳細については、「[Emailの概要パネル](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page#the-email-summary-panel)」を参照してください。
+
+脅威エクスプローラーおよびリアルタイム検出のメールの概要パネル上部にある利用可能なアクションについては、[すべてのメール] ビューの詳細領域にある [メール] ビューの [メールの詳細] で説明されています。
+
+###### [マルウェア] ビューの詳細領域のEmail ビューからの受信者の詳細
+
+**[受信者**] の値をクリックしてエントリを選択すると、詳細ポップアップが開きます。 ポップアップの情報は、[すべての電子メール] ビューの詳細領域のEmailビューの [受信者の詳細] で説明されているのと同じです。
+
+##### 脅威エクスプローラーの [マルウェア] ビューの詳細領域の上位マルウェア ファミリ ビュー
+
+詳細領域 **の [上位マルウェア ファミリ** ] ビューでは、上位のマルウェア ファミリのテーブルにデータが整理されます。 表は、以下を示しています。
+
+- **[上位のマルウェア ファミリ** ] 列: マルウェア ファミリ名。
+
+    マルウェア ファミリ名を選択すると、次の情報を含む詳細ポップアップが開きます。
+
+    - **Email** セクション: マルウェア ファイルを含むメッセージに関する次の関連情報を示す表。
+
+        - **Date**
+        - **件名**
+        - **受信者**
+
+        [**すべてのメールを表示]** を選択して、マルウェア ファミリ名でフィルター処理された新しいタブで [脅威のエクスプローラー] を開きます。
+    - **技術的な詳細** セクション
+
+    [Image: 脅威エクスプローラーの [マルウェア] ビューの詳細領域の [上位のマルウェア ファミリ] タブからマルウェア ファミリを選択した後の詳細ポップアップのスクリーンショット。]
+- 試行回数: 試行回数を選択すると、脅威のエクスプローラーが、マルウェア ファミリ名でフィルター処理された新しいタブで開きます。
+
+##### 脅威エクスプローラーの [マルウェア] ビューにある詳細領域の、主な対象ユーザーのビュー
+
+[ **上位の対象ユーザー** ] ビューでは、マルウェアの対象になった上位 5 人の受信者のテーブルにデータが整理されます。 表は、以下を示しています。
+
+- **上位の対象ユーザー**: 上位の対象ユーザーのメール アドレス。 メール アドレスを選択すると、詳細ポップアップが開きます。 ポップアップの情報は、「脅威のエクスプローラーのすべての電子メール ビューの詳細領域の上位ターゲット ユーザー ビュー」で説明されている情報と同じです。
+- 試行回数: 試行回数を選択すると、脅威のエクスプローラーが、マルウェア ファミリ名でフィルター処理された新しいタブで開きます。
+
+ヒント
+
+**Export** を使用して、最大 3,000 人のユーザーと対応する試行の一覧をエクスポートします。
+
+##### 脅威エクスプローラーの [マルウェア] ビューの詳細領域のメール送信元ビュー
+
+**Email配信元**ビューには、世界地図上のメッセージ ソースが表示されます。
+
+##### 脅威エクスプローラーの [マルウェア] ビューの詳細領域のキャンペーン ビュー
+
+[ **キャンペーン]** ビューに詳細テーブルが表示されます。 利用可能な列見出しをクリックすると、エントリを並べ替えることができます。
+
+詳細テーブルは、[ [キャンペーン\] ページの詳細テーブルと](https://learn.microsoft.com/ja-jp/defender-office-365/campaigns#details-area-on-the-campaigns-page)同じです。
+
+**[名前**] の横にある [チェック] ボックス以外の行の任意の場所をクリックしてエントリを選択すると、詳細ポップアップが開きます。 ポップアップの情報は、「 [キャンペーンの詳細](https://learn.microsoft.com/ja-jp/defender-office-365/campaigns#campaign-details)」で説明されている情報と同じです。
+
+### Threat Explorer とリアルタイム検出でのフィッシング表示
+
+[脅威のエクスプローラーとリアルタイム検出] の **[フィッシング**] ビューには、フィッシングとして識別された電子メール メッセージに関する情報が表示されます。
+
+**フィッシング** ビューを開くには、次のいずれかの手順を実行します。
+
+- **脅威エクスプローラー**:  にある Defender ポータルの https://security.microsoft.com ページで、**メール & コラボレーション**&gt;**Explorer**&gt;**Phish** タブに移動します。または、 を使用して https://security.microsoft.com/threatexplorerv3 ページに直接移動し、**Phish** タブを選択します。
+- **Real-time detections**: **Real-time detections** ページで、https://security.microsoft.com にある Defender ポータルの **Email & collaboration**&gt;**Explorer**&gt;**Phish** タブに移動します。または、 を使用して https://security.microsoft.com/realtimereportsv3 ページに直接移動し、**Phish** タブを選択します。
+
+[Image: グラフ、そのグラフで利用可能なピボット、および詳細テーブルのビューが表示された、脅威エクスプローラーの [フィッシング] ビューのスクリーンショット。]
+
+#### 脅威エクスプローラーの [フィッシング] ビューおよびリアルタイム検出におけるフィルター可能なプロパティ
+
+既定では、プロパティ フィルターはデータに適用されません。 フィルター (クエリ) を作成する手順については、この記事の後半の「脅威のエクスプローラーとリアルタイム検出のフィルター」セクションで説明します。
+
+**[マルウェア**] ビューの [**送信者アドレス**] ボックスで使用できるフィルター可能なプロパティについて、次の表で説明します。
+
+| プロパティ | タイプ | 脅威Explorer | リアルタイム検出 |
+| --- | --- | --- | --- |
+| **基本** |  |  |  |
+| [送信者のアドレス] | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 受信者 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 送信者ドメイン | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 受信者ドメイン | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 件名 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 送信者の表示名 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 送信元のメールアドレス | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| ドメインからのメールの送信者 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 戻りパス | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 戻りパス ドメイン | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| タグ | テキスト。 複数の値をコンマで区切ります。  ユーザー タグの詳細については、「 [ユーザー タグ](https://learn.microsoft.com/ja-jp/defender-office-365/user-tags-about)」を参照してください。 | ✔ |  |
+| 偽装ドメイン | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 偽装ユーザー | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| Exchange メール フロー ルール | テキスト。 複数の値をコンマで区切ります。 | ✔ |  |
+| データ損失防止ルール | テキスト。 複数の値をコンマで区切ります。 | ✔ |  |
+| Context | 1 つ以上の値を選択します。 <br>- **評価**<br>- **優先アカウント保護** | ✔ |  |
+| コネクタ | テキスト (コネクタ名)。 複数の値をコンマで区切ります。 | ✔ |  |
+| 配信アクション | 1 つ以上の値を選択します。 <br>- **ブロック済み**<br>- **配信済み**<br>- **迷惑メールに配信**<br>- **置換済み**: 安全な添付ファイル [ポリシーで動的配信に](https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-about#dynamic-delivery-in-safe-attachments-policies)置き換えられたメッセージ添付ファイル。 | ✔ | ✔ |
+| 追加アクション | 1 つ以上の値を選択します。 <br>- **自動修復**<br>- **動的配信**<br>- **手動修復**<br>- **なし**<br>- **隔離の解除**<br>- **再処理済み**<br>- **ZAP** | ✔ | ✔ |
+| 方向性 | 1 つ以上の値を選択します。 <br>- **受信**<br>- **組織内**<br>- **送信** | ✔ | ✔ |
+| 検出技術 | 1 つ以上の値を選択します。 <br>- **高度なフィルター**<br>- **マルウェア対策保護**<br>- **バルク**<br>- **Campaign**<br>- **ドメイン評判**<br>- **ファイルのデトネーション**<br>- **ファイル デトネーションの評判**<br>- **ファイルの評価**<br>- **指紋の一致**<br>- **一般的なフィルター**<br>- **偽装ブランド**<br>- **偽装ドメイン**<br>- **偽装ユーザー**<br>- **IPレピュテーション**<br>- **LLM コンテンツ分析**<br>- **メールの爆弾**<br>- **メールボックス インテリジェンスのなりすまし**<br>- **複合分析の検出**<br>- **DMARC を偽装する**<br>- **外部ドメインの詐称**<br>- **組織内のなりすまし**<br>- **URL デトネーション**<br>- **URL デトネーションの評判**<br>- **URL の悪意に関する評価** | ✔ | ✔ |
+| 脅威の分類 | 1 つ以上の値を選択します。 <br>- **ビジネス インテリジェンス**<br>- **連絡先の確立**<br>- **ギフト カード**<br>- **Invoice**<br>- **給与**<br>- &lt; **PII の収集**/li&gt;<br>- **タスク**<br><br> 詳細については、「Office 365の[Microsoft Defenderでの脅威の分類」を](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-threat-classification)参照してください。 | ✔ | ✔ |
+| 元の配送場所 | 1 つ以上の値を選択します。 <br>- **削除済みアイテム フォルダー**<br>- **削除**<br>- **失敗**<br>- **受信トレイ/フォルダー**<br>- **迷惑メールフォルダー**<br>- **オンプレミス/外部**<br>- **Quarantine**<br>- **不明** | ✔ | ✔ |
+| 最新の配送場所 | **元の配信場所**と同じ値 | ✔ | ✔ |
+| フィッシングの信頼度レベル | 1 つ以上の値を選択します。 <br>- **High**<br>- **Normal** | ✔ |  |
+| プライマリ オーバーライド | 1 つ以上の値を選択します。 <br>- **組織のポリシーで許可されています**<br>- **ユーザー ポリシーで許可される**<br>- **組織のポリシーによりブロックされています**<br>- **ユーザー ポリシーによってブロックされる**<br>- **なし** | ✔ | ✔ |
+| 主な上書き元 | メッセージには、**オーバーライドのソース** で識別される複数の許可またはブロックのオーバーライドを設定できます。 最終的にメッセージを許可またはブロックしたオーバーライドは、 **プライマリ オーバーライド ソース**で識別されます。  1 つ以上の値を選択します。 <br>- **サード パーティ製フィルター**<br>- **管理者が開始したタイムトラベル** (ZAP)<br>- **ファイルの種類別マルウェア対策ポリシー ブロック**<br>- **スパム対策ポリシー設定**<br>- **接続ポリシー**<br>- **Exchange トランスポート ルール**<br>- **排他モード (ユーザーオーバーライド)**<br>- **オンプレミス組織のため、フィルター処理はスキップされました**<br>- **ポリシーからの IP リージョン フィルター**<br>- **ポリシーからの言語フィルター**<br>- **フィッシング シミュレーション**<br>- **隔離の解除**<br>- **SecOps メールボックス**<br>- **送信者アドレス一覧 (管理オーバーライド)**<br>- **送信者アドレス リスト（ユーザーによる上書き）**<br>- **送信者ドメインの一覧 (管理オーバーライド)**<br>- **送信者ドメイン リスト（ユーザーによる上書き）**<br>- **テナントの許可/ブロック リストによるファイル ブロック**<br>- **テナントの許可/ブロック リストにおける送信者メールアドレスのブロック**<br>- **テナントの許可/ブロック リストのスプーフィング ブロック**<br>- **テナントの許可/ブロック リストの URL ブロック**<br>- **信頼済みの連絡先リスト（ユーザーによる上書き）**<br>- **信頼済みドメイン（ユーザーによる上書き）**<br>- **信頼できる受信者 (ユーザーによる上書き)**<br>- **信頼済みの送信者のみ (ユーザーによる上書き)** | ✔ | ✔ |
+| ソースをオーバーライドする | **プライマリ オーバーライド ソース**と同じ値 | ✔ | ✔ |
+| ポリシーの種類 | 1 つ以上の値を選択します。 <br>- **マルウェア対策ポリシー**<br>- **フィッシング対策ポリシー**<br>- **Exchange トランスポート ルール** (メール フロー ルール)、 **ホストされたコンテンツ フィルター ポリシー** (スパム対策ポリシー)、 **ホストされた送信スパム フィルター ポリシー** (送信スパム ポリシー)、 **安全な添付ファイル ポリシー**<br>- **不明** | ✔ | ✔ |
+| ポリシー アクション | 1 つ以上の値を選択します。 <br>- **x-header を追加する**<br>- **Bcc メッセージ**<br>- **メッセージを削除する**<br>- **件名を変更する**<br>- **迷惑メール Email フォルダーに移動する**<br>- **アクションは実行されません**<br>- **リダイレクト メッセージ**<br>- **検疫に送信する** | ✔ | ✔ |
+| Email サイズ | 整数 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| **詳細設定** |  |  |  |
+| インターネット メッセージ ID | テキスト。 複数の値をコンマで区切ります。  メッセージ ヘッダーの **[Message-ID** ヘッダー] フィールドで使用できます。 値の例は `<08f1e0f6806a47b4ac103961109ae6ef@server.domain>` です（山括弧に注意してください）。 | ✔ | ✔ |
+| ネットワーク メッセージ ID | テキスト。 複数の値をコンマで区切ります。  メッセージ ヘッダーの **X-MS-Exchange-Organization-Network-Message-Id** ヘッダー フィールドで使用できる GUID 値。 | ✔ | ✔ |
+| [Sender IP (送信者の IP)] | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 添付ファイル SHA256 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| クラスター ID | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| アラートID | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| アラートポリシー ID | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| キャンペーン ID | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| ZAP URL 信号 | テキスト。 複数の値をコンマで区切ります。 | ✔ |  |
+| **Urls** |  |  |  |
+| URL数 | 整数 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| URL ドメイン | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| URL ドメインとパス | テキスト。 複数の値をコンマで区切ります。 | ✔ |  |
+| URL | テキスト。 複数の値をコンマで区切ります。 | ✔ |  |
+| URLパス | テキスト。 複数の値をコンマで区切ります。 | ✔ |  |
+| URL ソース | 1 つ以上の値を選択します。 <br>- **添付ファイル**<br>- **クラウドの添付ファイル**<br>- **メール本文**<br>- **Email ヘッダー**<br>- **QR コード**<br>- **件名**<br>- **不明** | ✔ | ✔ |
+| クリック判定 | 1 つ以上の値を選択します。 <br>- **可**<br>- **ブロックはオーバーライドされました**<br>- **ブロック済み**<br>- **Error**<br>- **失敗**<br>- **なし**<br>- **判定待ち**<br>- **保留中の判定はスキップされました** | ✔ | ✔ |
+| URL 脅威 | 1 つ以上の値を選択します。 <br>- **Malware**<br>- **フィッシング**<br>- **スパム** | ✔ | ✔ |
+| **ファイル** |  |  |  |
+| 添付ファイル数 | 整数 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 添付ファイルの名前 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| ファイルの種類 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| ファイル拡張子 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| ファイル サイズ | 整数 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| **認証** |  |  |  |
+| SPF | 1 つ以上の値を選択します。 <br>- **Fail/失敗**<br>- **中間**<br>- **なし**<br>- **合格**<br>- **永続的エラー**<br>- **ソフトフェイル**<br>- **一時的なエラー** | ✔ | ✔ |
+| DKIM | 1 つ以上の値を選択します。 <br>- **Error**<br>- **Fail/失敗**<br>- **無視**<br>- **なし**<br>- **合格**<br>- **テスト**<br>- **Timeout**<br>- **不明** | ✔ | ✔ |
+| DMARC | 1 つ以上の値を選択します。 <br>- **最適な推測パス**<br>- **Fail/失敗**<br>- **なし**<br>- **合格**<br>- **永続的エラー**<br>- **セレクターパス**<br>- **一時的なエラー**<br>- **不明** | ✔ | ✔ |
+| 複合 | 1 つ以上の値を選択します。 <br>- **Fail/失敗**<br>- **なし**<br>- **合格**<br>- **条件付き合格** |  |  |
+
+#### 脅威エクスプローラーおよびリアルタイム検出の [フィッシング] ビューにあるグラフのピボット
+
+グラフには既定のビューがありますが、[ **ヒストグラム グラフのピボットの選択]** から値を選択して、フィルター処理されたグラフ データまたはフィルター処理されていないグラフ データの編成と表示方法を変更できます。
+
+[脅威のエクスプローラーとリアルタイム検出] の **[フィッシング**] ビューで使用できるグラフ ピボットを次の表に示します。
+
+| ピボット | 脅威Explorer | リアルタイム検出 |
+| --- | --- | --- |
+| **送信元ドメイン** | ✔ | ✔ |
+| [**Sender IP (送信者の IP)**] | ✔ |  |
+| **配信アクション** | ✔ | ✔ |
+| **検出技術** | ✔ | ✔ |
+| **脅威の分類** | ✔ | ✔ |
+| **完全な URL** | ✔ |  |
+| **URL ドメイン** | ✔ | ✔ |
+| **URL ドメインとパス** | ✔ |  |
+
+使用可能なグラフ ピボットについては、次のサブセクションで説明します。
+
+##### 脅威エクスプローラーの「フィッシング」ビューおよび「リアルタイム検出」における送信元ドメインのグラフのピボット
+
+このピボットは既定では選択されていませんが、 **送信者ドメイン** は、リアルタイム検出の **[フィッシング** ] ビューの既定のグラフ ピボットです。
+
+**Sender ドメイン** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのメッセージ内のドメイン別にグラフを整理します。
+
+[Image: 送信者ドメインのピボットを使用して Threat Explorer の Phish ビューに表示したグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各送信者ドメインの数が表示されます。
+
+##### 脅威エクスプローラーの [フィッシング] ビューにある送信元 IP のグラフのピボット
+
+**Sender IP** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのメッセージのソース IP アドレスによってグラフを整理します。
+
+[Image: 送信元 IP を軸にした Threat Explorer のフィッシング ビューに表示されるグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各ソース IP アドレスの数が表示されます。
+
+##### 脅威エクスプローラーの [フィッシング] ビューおよび [リアルタイム検出]における配信アクション グラフのピボット
+
+このピボットは既定では選択されていませんが、**配信アクション**は、Threat エクスプローラー の **[フィッシング**] ビューの既定のグラフ ピボットです。
+
+**配信アクション** ピボットは、指定された日付/時刻範囲とプロパティ フィルターに対してメッセージに対して実行されたアクションによってグラフを整理します。
+
+[Image: 脅威エクスプローラーの [フィッシング] ビューで、[配信] アクションのピボットを使用したチャートのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各配信アクションの数が表示されます。
+
+##### 脅威エクスプローラーの [フィッシング] ビューおよび [リアルタイム検出] における検出技術グラフのピボット
+
+**検出テクノロジ** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのフィッシング メッセージを識別した機能によってグラフを整理します。
+
+[Image: 検出テクノロジのピボットを使用して Threat Explorer の [フィッシング] ビューに表示されるグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各検出テクノロジの数が表示されます。
+
+##### 脅威エクスプローラーの [フィッシング] ビューおよび [リアルタイム検出] における脅威分類チャートのピボット
+
+**脅威分類**ピボットは、分類された脅威別にグラフを整理します。 詳細については、「Office 365の[Microsoft Defenderでの脅威の分類」を](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-threat-classification)参照してください。
+
+グラフ内のデータ ポイントにカーソルを合わせると、分類ごとのカウントが表示されます。
+
+##### 脅威エクスプローラーの [フィッシング] ビューの完全な URL グラフ ピボット
+
+**[完全な URL]** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのフィッシング メッセージの完全な URL によってグラフを整理します。
+
+[Image: [Full URL] ピボットを使用した、脅威エクスプローラーの [Phish] ビューにおけるグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、完全な URL ごとの数が表示されます。
+
+##### 脅威エクスプローラーの [フィッシング] ビューおよび [リアルタイム検出] における URL ドメインのグラフのピボット
+
+**URL ドメイン** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのフィッシング メッセージ内の URL 内のドメイン別にグラフを整理します。
+
+[Image: URL ドメイン ピボットを使用した Threat Explorer のフィッシング ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各 URL ドメインの数が表示されます。
+
+##### 脅威エクスプローラーの [フィッシング] ビューでの URL ドメインとパスのグラフのピボット
+
+**URL ドメインとパス** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのフィッシング メッセージ内の URL 内のドメインとパスによってグラフを整理します。
+
+[Image: URL ドメインとパスのピボットを使用した場合の、Threat Explorer の Phish ビューに表示されるグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各 URL ドメインとパスの数が表示されます。
+
+#### 脅威エクスプローラーの [フィッシング] ビューの詳細領域のビュー
+
+**フィッシング** ビューの詳細領域にある使用可能なビュー (タブ) を次の表に示し、次のサブセクションで説明します。
+
+| 表示 | 脅威Explorer | リアルタイム検出 |
+| --- | --- | --- |
+| **電子メール** | ✔ | ✔ |
+| **URL のクリック数** | ✔ | ✔ |
+| **上位 URL** | ✔ | ✔ |
+| **上位のクリック数** | ✔ | ✔ |
+| **上位の対象ユーザー** | ✔ |  |
+| **Email配信元** | ✔ |  |
+| **Campaign** | ✔ |  |
+
+##### 脅威エクスプローラーおよびリアルタイム検出における [フィッシング] ビューの詳細領域のメールのビュー
+
+**Email**は、[脅威のエクスプローラーとリアルタイム検出] の **[フィッシング**] ビューの詳細領域の既定のビューです。
+
+**Email** ビューには、詳細テーブルが表示されます。 利用可能な列見出しをクリックすると、エントリを並べ替えることができます。 表示される列を変更するには、**[列のカスタマイズ]** を選択します。
+
+次の表は、Threat エクスプローラー とリアルタイム検出で使用できる列を示しています。 既定値はアスタリスク (^\*^) でマークされます。
+
+| 列 | 脅威Explorer | リアルタイム検出 |
+| --- | --- | --- |
+| **日付**^\*^ | ✔ | ✔ |
+| **件名**^\*^ | ✔ | ✔ |
+| **受信者**^\*^ | ✔ | ✔ |
+| **受信者ドメイン** | ✔ | ✔ |
+| **タグ**^\*^ | ✔ |  |
+| **送信者アドレス**^\*^ | ✔ | ✔ |
+| **送信者の表示名** | ✔ | ✔ |
+| **送信者ドメイン**^\*^ | ✔ | ✔ |
+| [**Sender IP (送信者の IP)**] | ✔ | ✔ |
+| **アドレスからの差出人メール** | ✔ | ✔ |
+| **ドメインからの送信メール** | ✔ | ✔ |
+| **その他のアクション**^\*^ | ✔ | ✔ |
+| **配信アクション** | ✔ | ✔ |
+| **最新の配送場所**^\*^ | ✔ | ✔ |
+| **元の配送場所**^\*^ | ✔ | ✔ |
+| **システムがソースをオーバーライドする** | ✔ | ✔ |
+| **システムオーバーライド** | ✔ | ✔ |
+| **アラート ID** | ✔ | ✔ |
+| **インターネット メッセージ ID** | ✔ | ✔ |
+| **ネットワーク メッセージ ID** | ✔ | ✔ |
+| **メール言語** | ✔ | ✔ |
+| **Exchange トランスポート ルール** | ✔ |  |
+| **Connector** | ✔ |  |
+| **フィッシングの信頼度レベル** | ✔ |  |
+| **Context** | ✔ |  |
+| **データ損失防止ルール** | ✔ |  |
+| **脅威の種類**^\*^ | ✔ | ✔ |
+| **検出技術** | ✔ | ✔ |
+| **脅威の分類** | ✔ | ✔ |
+| **添付ファイル数** | ✔ | ✔ |
+| **URL数** | ✔ | ✔ |
+| **Email サイズ** | ✔ | ✔ |
+
+ヒント
+
+すべての列を表示するには、次の 1 つ以上の手順を実行する必要があります。
+
+- Web ブラウザーで水平方向にスクロールします。
+- 適切な列の幅を狭くします。
+- ビューから列を削除します。
+- お使いの Web ブラウザーで表示を縮小します。
+
+カスタマイズされた列設定は、ユーザーごとに保存されます。 Incognito または InPrivate 閲覧モードのカスタマイズされた列設定は、Web ブラウザーを閉じるまで保存されます。
+
+最初の列の横にある [チェック] ボックスを選択して一覧から 1 つ以上のエントリを選択すると、**Take アクション**を使用できます。 詳細については、「[脅威ハンティング: Email修復](https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-threat-hunting#email-remediation)」を参照してください。
+
+[Image: メッセージが選択され、[アクションの実行] がアクティブになっている詳細テーブルのEmail ビュー (タブ) のスクリーンショット。]
+
+エントリの **[件名** ] または [ **受信者** ] の値をクリックすると、詳細ポップアップが開きます。 これらのフライアウトについては、次のサブセクションで説明します。
+
+###### フィッシング ビューの詳細領域のEmail ビューから詳細をEmailする
+
+テーブル内のエントリの **[件名]** 値を選択すると、電子メールの詳細ポップアップが開きます。 この詳細ポップアップは*、Email概要パネル*と呼ばれ、メッセージの[Emailエンティティ ページ](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page)でも使用できる標準化された概要情報が含まれています。
+
+Email概要パネルの情報の詳細については、「[Office 365機能については、Defender のEmail概要パネル](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page#the-email-summary-panel)」を参照してください。
+
+脅威エクスプローラーおよびリアルタイム検出のメールの概要パネル上部にある利用可能なアクションについては、[すべてのメール] ビューの詳細領域にある [メール] ビューの [メールの詳細] で説明されています。
+
+###### フィッシング ビューの詳細領域のEmail ビューからの受信者の詳細
+
+**[受信者**] の値をクリックしてエントリを選択すると、詳細ポップアップが開きます。 ポップアップの情報は、[すべての電子メール] ビューの詳細領域のEmailビューの [受信者の詳細] で説明されているのと同じです。
+
+##### 脅威エクスプローラーおよびリアルタイム検出における [フィッシング] ビューの詳細領域の URL クリック数ビュー
+
+**URL クリック** ビューには、ピボットを使用して整理できるグラフが表示されます。 グラフには既定のビューがありますが、[ **ヒストグラム グラフのピボットの選択]** から値を選択して、フィルター処理されたグラフ データまたはフィルター処理されていないグラフ データの編成と表示方法を変更できます。
+
+[脅威のエクスプローラーとリアルタイム検出] の [**マルウェア**] ビューで使用できるグラフ ピボットを次の表に示します。
+
+| ピボット | 脅威Explorer | リアルタイム検出 |
+| --- | --- | --- |
+| **URL ドメイン** | ✔ | ✔ |
+| **クリック判定** | ✔ | ✔ |
+| **URL** | ✔ |  |
+| **URL ドメインとパス** | ✔ |  |
+
+Threat Explorer の **All email** ビューでも、同じグラフのピボットを利用でき、説明されています:
+
+- 脅威エクスプローラーの [すべてのメール] ビューの詳細領域にある [URL クリック] ビューにおける、URL ドメインのピボット
+- 脅威エクスプローラーの [すべてのメール] ビューの詳細エリアにある [URL クリック] ビューを表示するには、判定ピボットをクリックします
+- 脅威エクスプローラーの [すべてのメール] ビューの詳細領域にある [URL クリック] ビューにおける、URL のピボット
+- 脅威エクスプローラーの [すべてのメール] ビューの詳細領域にある [URL クリック] ビューにおける、URL ドメインとパスのピボット
+
+[Image: 脅威エクスプローラーの [フィッシング] ビューの詳細領域のスクリーンショット。URL クリック タブが選択されており、利用可能なピボットが表示されているが、ピボットは選択されていない状態。]
+
+ヒント
+
+脅威エクスプローラーでは、**URL クリック** ビューの各ピボットに**[すべてのクリックを表示**する] アクションが表示され、新しいタブの [脅威] エクスプローラーで URL クリック ビューが開きます。URL **クリック** ビューはリアルタイム検出では使用できないため、このアクションはリアルタイム検出では使用できません。
+
+##### 脅威エクスプローラーおよびリアルタイム検出における [フィッシング] ビューの詳細領域の上位 URL ビュー
+
+[ **上位 URL]** ビューには、詳細テーブルが表示されます。 使用可能な列ヘッダーをクリックすると、エントリを並べ替えることができます。
+
+- **URL**
+- **ブロックされたメッセージ**
+- **迷惑メッセージとして分類されたメッセージ**
+- **配信されたメッセージ**
+
+###### フィッシング ビューの上位 URL の詳細
+
+最初の列の横にある [チェック] ボックス以外の行の任意の場所をクリックしてエントリを選択すると、詳細ポップアップが開きます。 ポップアップの情報は、「 すべてのメール ビューの上位 URL の詳細」で説明されている情報と同じです。
+
+ヒント
+
+**Go ハント** アクションは、Threat エクスプローラー でのみ使用できます。 リアルタイム検出では使用できません。
+
+##### 脅威エクスプローラーおよびリアルタイム検出における [フィッシング] ビューの詳細領域の上位クリック数ビュー
+
+[ **上位クリック** ] ビューに詳細テーブルが表示されます。 使用可能な列ヘッダーをクリックすると、エントリを並べ替えることができます。
+
+- **URL**
+- **ブロック済み**
+- **可**
+- **ブロックはオーバーライドされました**
+- **判定待ち**
+- **保留中の判定はスキップされました**
+- **なし**
+- **[エラー] ページ**
+- **失敗**
+
+ヒント
+
+使用可能なすべての列が選択されます。 [ **列のカスタマイズ]** を選択した場合、列の選択を解除することはできません。
+
+すべての列を表示するには、次の 1 つ以上の手順を実行する必要があります。
+
+- Web ブラウザーで水平方向にスクロールします。
+- 適切な列の幅を狭くします。
+- お使いの Web ブラウザーで表示を縮小します。
+
+最初の列の横にある [チェック] ボックス以外の行の任意の場所をクリックしてエントリを選択すると、詳細ポップアップが開きます。 ポップアップの情報は、「 すべてのメール ビューの上位 URL の詳細」で説明されている情報と同じです。
+
+##### 脅威エクスプローラーの [フィッシング] ビューにある詳細領域の、主な対象ユーザーのビュー
+
+[ **上位の対象ユーザー** ] ビューでは、フィッシング詐欺の対象になった上位 5 人の受信者のテーブルにデータが整理されます。 表は、以下を示しています。
+
+- **上位の対象ユーザー**: 上位の対象ユーザーのメール アドレス。 メール アドレスを選択すると、詳細ポップアップが開きます。 ポップアップの情報は、「脅威のエクスプローラーのすべての電子メール ビューの詳細領域の上位ターゲット ユーザー ビュー」で説明されている情報と同じです。
+- 試行回数: 試行回数を選択すると、脅威のエクスプローラーが、マルウェア ファミリ名でフィルター処理された新しいタブで開きます。
+
+ヒント
+
+**Export** を使用して、最大 3,000 人のユーザーと対応する試行の一覧をエクスポートします。
+
+##### 脅威エクスプローラーのフィッシング ビューの詳細領域用メール送信元ビュー
+
+**Email配信元**ビューには、世界地図上のメッセージ ソースが表示されます。
+
+##### 脅威エクスプローラーの [フィッシング] ビューの詳細領域のキャンペーン ビュー
+
+[ **キャンペーン]** ビューに詳細テーブルが表示されます。 利用可能な列見出しをクリックすると、エントリを並べ替えることができます。
+
+表の情報は、[ [キャンペーン\] ページの詳細テーブル](https://learn.microsoft.com/ja-jp/defender-office-365/campaigns#details-area-on-the-campaigns-page)で説明されている情報と同じです。
+
+**[名前**] の横にある [チェック] ボックス以外の行の任意の場所をクリックしてエントリを選択すると、詳細ポップアップが開きます。 ポップアップの情報は、「 [キャンペーンの詳細](https://learn.microsoft.com/ja-jp/defender-office-365/campaigns#campaign-details)」で説明されている情報と同じです。
+
+### Threat Explorer のキャンペーン ビュー
+
+Threat Explorer の **キャンペーン** ビューには、自社組織または Microsoft 365 内の他の組織に対する、連携したフィッシング攻撃やマルウェア攻撃として特定された脅威に関する情報が表示されます。
+
+Defender ポータルの  にある **Explorer** ページで https://security.microsoft.com ビューを開くには、**Email & collaboration**&gt;>**Explorer**&gt;>**Campaigns** タブに移動します。または、 を使用して https://security.microsoft.com/threatexplorerv3 ページに直接移動し、**Campaigns** タブを選択します。
+
+使用可能なすべての情報とアクションは、の https://security.microsoft.com/campaignsv3 ページの情報とアクションと同じです。 詳細については、[Microsoft Defender ポータルの「キャンペーン」ページを](https://learn.microsoft.com/ja-jp/defender-office-365/campaigns#campaigns-page-in-the-microsoft-defender-portal)参照してください。
+
+[Image: [脅威] エクスプローラーの [キャンペーン] ビューのスクリーンショット。グラフ、グラフで使用できるピボット、詳細テーブルのビューが表示されています。]
+
+### 脅威エクスプローラーとリアルタイム検出におけるコンテンツ マルウェア表示
+
+[脅威のエクスプローラーとリアルタイム検出] の **[コンテンツ マルウェア**] ビューには、次によって処理されたファイルに関する情報が表示されます。
+
+- [SharePoint、OneDrive、およびMicrosoft Teamsの組み込みのウイルス保護](https://learn.microsoft.com/ja-jp/defender-office-365/anti-malware-protection-for-spo-odfb-teams-about)
+- [SharePoint、OneDrive、およびMicrosoft Teamsの安全な添付ファイル](https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-for-spo-odfb-teams-about)。
+
+**[コンテンツ マルウェア**] ビューを開くには、次のいずれかの手順を実行します。
+
+- **脅威エクスプローラー**:  にある Defender ポータルの https://security.microsoft.com ページで、**メール & コラボレーション**&gt;**エクスプローラー**&gt;**コンテンツ マルウェア** タブに移動します。 または、 を使用して https://security.microsoft.com/threatexplorerv3 ページに直接移動し、**コンテンツ マルウェア** タブを選択します。
+- **リアルタイム検出**:  にある Defender ポータルの https://security.microsoft.com ページで、**Email & collaboration**&gt;**Explorer**&gt;**Content malware** タブに移動します。または、 を使用して https://security.microsoft.com/realtimereportsv3 ページに直接移動し、**Content malware** タブを選択します。
+
+[Image: Threat エクスプローラーの Cotent マルウェア ビューのスクリーンショット。グラフ、グラフで使用可能なピボット、および詳細テーブルのビューが表示されています。]
+
+#### Threat Explorer とリアルタイムの検出でのコンテンツ マルウェア ビューのフィルター可能なプロパティ
+
+既定では、プロパティ フィルターはデータに適用されません。 フィルター (クエリ) を作成する手順については、この記事の後半の「脅威のエクスプローラーとリアルタイム検出のフィルター」セクションで説明します。
+
+[脅威のエクスプローラーとリアルタイム検出] の **[コンテンツ マルウェア**] ビューの [**ファイル名**] ボックスで使用できるフィルター可能なプロパティを次の表に示します。
+
+| プロパティ | タイプ | 脅威Explorer | リアルタイム検出 |
+| --- | --- | --- | --- |
+| **ファイル** |  |  |  |
+| ファイル名 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| ワークロード | 1 つ以上の値を選択します。 <br>- **OneDrive**<br>- **SharePoint**<br>- **Teams** | ✔ | ✔ |
+| サイト | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| ファイル所有者 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 最終更新元 | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| SHA256 | 整数 複数の値をコンマで区切ります。  ファイルの SHA256 ハッシュ値を見つけるには、PowerShell: `Get-FileHash -Path "<Path>\<Filename>" -Algorithm SHA256`で次のコマンドを実行します。 | ✔ | ✔ |
+| マルウェア ファミリ | テキスト。 複数の値をコンマで区切ります。 | ✔ | ✔ |
+| 検出技術 | 1 つ以上の値を選択します。 <br>- **高度なフィルター**<br>- **マルウェア対策保護**<br>- **バルク**<br>- **Campaign**<br>- **ドメイン評判**<br>- **ファイルのデトネーション**<br>- **ファイル デトネーションの評判**<br>- **ファイルの評価**<br>- **指紋の一致**<br>- **一般的なフィルター**<br>- **偽装ブランド**<br>- **偽装ドメイン**<br>- **偽装ユーザー**<br>- **IPレピュテーション**<br>- **LLM コンテンツ分析**<br>- **メールの爆弾**<br>- **メールボックス インテリジェンスのなりすまし**<br>- **複合分析の検出**<br>- **DMARC を偽装する**<br>- **外部ドメインの詐称**<br>- **組織内のなりすまし**<br>- **URL デトネーション**<br>- **URL デトネーションの評判**<br>- **URL の悪意に関する評価** | ✔ | ✔ |
+| 脅威の種類 | 1 つ以上の値を選択します。 <br>- **ブロック**<br>- **Malware**<br>- **フィッシング**<br>- **スパム** | ✔ | ✔ |
+
+#### 脅威エクスプローラーおよびリアルタイム検出の [コンテンツ マルウェア] ビューにあるグラフのピボット
+
+グラフには既定のビューがありますが、[ **ヒストグラム グラフのピボットの選択]** から値を選択して、フィルター処理されたグラフ データまたはフィルター処理されていないグラフ データの編成と表示方法を変更できます。
+
+[脅威のエクスプローラーとリアルタイム検出] の **[コンテンツ マルウェア**] ビューで使用できるグラフ ピボットを次の表に示します。
+
+| ピボット | 脅威Explorer | リアルタイム検出 |
+| --- | --- | --- |
+| **マルウェア ファミリ** | ✔ | ✔ |
+| **検出技術** | ✔ | ✔ |
+| **ワークロード** | ✔ | ✔ |
+
+使用可能なグラフ ピボットについては、次のサブセクションで説明します。
+
+##### 脅威エクスプローラーの [コンテンツ マルウェア] ビューおよび [リアルタイム検出] におけるマルウェア ファミリー グラフのピボット
+
+このピボットは既定では選択されていませんが、**マルウェア ファミリ**は、[脅威のエクスプローラーとリアルタイム検出] の **[コンテンツマルウェア**] ビューの既定のグラフ ピボットです。
+
+**マルウェア ファミリ** ピボットは、指定した日付/時刻範囲とプロパティ フィルターを使用して、SharePoint、OneDrive、およびMicrosoft Teamsのファイルで識別されたマルウェアによってグラフを整理します。
+
+[Image: マルウェア ファミリ ピボットを使用した Threat エクスプローラー の [コンテンツ マルウェア] ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各マルウェア ファミリの数が表示されます。
+
+##### 脅威エクスプローラーとリアルタイム検出のコンテンツ マルウェア ビューでの検出テクノロジ チャートの切り替え
+
+**検出テクノロジ** ピボットは、指定された日付/時刻範囲とプロパティ フィルターの SharePoint、OneDrive、およびMicrosoft Teams内のファイル内のマルウェアを識別した機能によってグラフを整理します。
+
+[Image: 検出テクノロジ ピボットを使用した Threat エクスプローラーの [コンテンツ マルウェア] ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各検出テクノロジの数が表示されます。
+
+##### 脅威エクスプローラーとリアルタイム検出でのコンテンツ マルウェア ビューのワークロード グラフの切り替え
+
+**ワークロード** ピボットは、指定された日付/時刻範囲とプロパティ フィルターに対してマルウェアが特定された場所 (SharePoint、OneDrive、またはMicrosoft Teams) によってグラフを整理します。
+
+[Image: ワークロード ピボットを使用した脅威エクスプローラーの [マルウェア] ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各ワークロードの数が表示されます。
+
+#### 脅威エクスプローラーおよびリアルタイム検出における [コンテンツ マルウェア] ビューの詳細領域のビュー
+
+[脅威のエクスプローラーとリアルタイム検出] で、[**コンテンツ マルウェア**] ビューの詳細領域に含まれる [**ドキュメント**] という名前のビュー (タブ) は 1 つだけです。 このビューについては、次のサブセクションで説明します。
+
+##### 脅威エクスプローラーおよびリアルタイム検出における [コンテンツ マルウェア] ビューの詳細領域のドキュメントのビュー
+
+**ドキュメント** は既定で、[ **コンテンツ マルウェア** ] ビューの詳細領域のみを表示します。
+
+**[ドキュメント]** ビューには、詳細テーブルが表示されます。 利用可能な列見出しをクリックすると、エントリを並べ替えることができます。 表示される列を変更するには、**[列のカスタマイズ]** を選択します。 既定値はアスタリスク (^\*^) でマークされます。
+
+- **日付**^\*^
+- **名前**^\*^
+- **ワークロード**^\*^
+- **脅威**^\*^
+- **検出技術**^\*^
+- **最後にユーザーを変更する**^\*^
+- **ファイル所有者**^\*^
+- **サイズ (バイト)**^\*^
+- **最終変更時刻**
+- **サイトのパス**
+- **ファイル パス**
+- **ドキュメント ID**
+- **SHA256**
+- **検出された日付**
+- **マルウェア ファミリ**
+- **Context**
+
+ヒント
+
+すべての列を表示するには、次の 1 つ以上の手順を実行する必要があります。
+
+- Web ブラウザーで水平方向にスクロールします。
+- 適切な列の幅を狭くします。
+- ビューから列を削除します。
+- お使いの Web ブラウザーで表示を縮小します。
+
+カスタマイズされた列設定は、ユーザーごとに保存されます。 Incognito または InPrivate 閲覧モードのカスタマイズされた列設定は、Web ブラウザーを閉じるまで保存されます。
+
+**[名前]** 列からファイル名の値を選択すると、詳細ポップアップが開きます。 ポップアップには、次の情報が含まれています。
+
+- **[概要** ] セクション:
+
+    - **Filename**
+    - **サイトのパス**
+    - **ファイル パス**
+    - **ドキュメント ID**
+    - **SHA256**
+    - **最終日付の変更**
+    - **最終更新者**
+    - **脅威**
+    - **検出技術**
+- **詳細** セクション:
+
+    - **検出された日付**
+    - **によって検出される**
+    - **マルウェア名**
+    - **最終更新者**
+    - **ファイル サイズ**
+    - **ファイル所有者**
+- **Emailリスト** セクション: マルウェア ファイルを含むメッセージに関する次の関連情報を示す表。
+
+    - **Date**
+    - **件名**
+    - **受信者**
+
+    [**すべてのメールを表示]** を選択して、マルウェア ファミリ名でフィルター処理された新しいタブで [脅威のエクスプローラー] を開きます。
+- **最近のアクティビティ**: 受信者の [監査ログ検索](https://learn.microsoft.com/ja-jp/purview/audit-new-search) の集計結果を表示します。
+
+    - **Date**
+    - **IP アドレス**
+    - **アクティビティ**
+    - **項目**
+
+    受信者に 3 つ以上の監査ログ エントリがある場合は、[ **最近のすべてのアクティビティを表示** する] を選択して、すべてのアクティビティを表示します。
+
+    ヒント
+
+    **Email & collaboration permissions** の [Security Administrators](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-portal-permissions) ロール グループのメンバーは、**Recent activity** セクションを展開できません。 [Exchange Online のアクセス許可](https://learn.microsoft.com/ja-jp/exchange/permissions-exo/permissions-exo)で、**監査ログ**、**Information Protection Analyst**、または **Information Protection Investigator** ロールが割り当てられているロール グループのメンバーである必要があります。 既定では、これらのロールは**レコード管理**、**コンプライアンス管理**、**Information Protection**、**Information Protection アナリスト**、**Information Protection調査担当者**、**組織管理**ロール グループに割り当てられます。 **セキュリティ管理者**のメンバーをそれらの役割グループに追加することも、[監査ログ](https://learn.microsoft.com/ja-jp/exchange/recipients-in-exchange-online/manage-permissions-for-recipients#use-the-eac-to-assign-permissions-to-individual-mailboxes) ロールが割り当てられた**新しいロール グループを作成**することもできます。
+
+[Image: [脅威のエクスプローラーとリアルタイム検出] の [コンテンツ] マルウェア ビューの詳細領域の [ドキュメント] ビューからの詳細ポップアップのスクリーンショット。]
+
+### 脅威エクスプローラーの URL クリック ビュー
+
+脅威エクスプローラーの **URL クリック** ビューには、メール内の URL、SharePoint と OneDrive のサポートされている Office ファイル、およびMicrosoft Teamsのすべてのユーザークリックが表示されます。
+
+ の Defender ポータルの **Explorer** ページで https://security.microsoft.com ビューを開くには、**Email & collaboration**&gt;**Explorer**&gt;**URL clicks** タブに移動します。または、 を使用して https://security.microsoft.com/threatexplorerv3 ページに直接移動し、**URL clicks** タブを選択します。
+
+[Image: グラフ、そのグラフで利用可能なピボット、および詳細テーブルのビューが表示された、脅威エクスプローラーの [URL クリック] ビューのスクリーンショット。]
+
+#### 脅威エクスプローラーの URL クリック ビューのフィルター可能なプロパティ
+
+既定では、プロパティ フィルターはデータに適用されません。 フィルター (クエリ) を作成する手順については、この記事の後半の「脅威のエクスプローラーとリアルタイム検出のフィルター」セクションで説明します。
+
+脅威エクスプローラーの **URL クリック** ビューの [**受信者**] ボックスで使用できるフィルター可能なプロパティを次の表に示します。
+
+| プロパティ | タイプ |
+| --- | --- |
+| **基本** |  |
+| 受信者 | テキスト。 複数の値をコンマで区切ります。 |
+| タグ | テキスト。 複数の値をコンマで区切ります。  ユーザー タグの詳細については、「 [ユーザー タグ](https://learn.microsoft.com/ja-jp/defender-office-365/user-tags-about)」を参照してください。 |
+| ネットワーク メッセージ ID | テキスト。 複数の値をコンマで区切ります。  メッセージ ヘッダーの **X-MS-Exchange-Organization-Network-Message-Id** ヘッダー フィールドで使用できる GUID 値。 |
+| URL | テキスト。 複数の値をコンマで区切ります。 |
+| アクションをクリックする | 1 つ以上の値を選択します。 <br>- **可**<br>- **ブロックページ**<br>- **ページのオーバーライドをブロックする**<br>- **[エラー] ページ**<br>- **失敗**<br>- **なし**<br>- **起爆待ちページ**<br>- **[保留中のデトネーション] ページのオーバーライド** |
+| 脅威の種類 | 1 つ以上の値を選択します。 <br>- **許可**<br>- **ブロック**<br>- **Malware**<br>- **フィッシング**<br>- **スパム** |
+| 検出技術 | 1 つ以上の値を選択します。 <br>- **URL デトネーション**<br>- **URL デトネーションの評判**<br>- **URL の悪意に関する評価** |
+| ID をクリックします | テキスト。 複数の値をコンマで区切ります。 |
+| クライアント IP | テキスト。 複数の値をコンマで区切ります。 |
+
+#### 脅威エクスプローラーの [URL クリック] ビューにあるチャートのピボット
+
+グラフには既定のビューがありますが、[ **ヒストグラム グラフのピボットの選択]** から値を選択して、フィルター処理されたグラフ データまたはフィルター処理されていないグラフ データの編成と表示方法を変更できます。
+
+使用可能なグラフ ピボットについては、次のサブセクションで説明します。
+
+##### 脅威エクスプローラーの URL クリック ビューの URL ドメイン グラフのピボット
+
+このピボットは既定では選択されていませんが、 **URL ドメインは URL** **クリック** ビューの既定のグラフ ピボットです。
+
+**URL ドメイン** ピボットは、ユーザーがメール、Office ファイル、または指定した日付/時刻範囲とプロパティ フィルターのMicrosoft Teamsでクリックした URL 内のドメイン別にグラフを整理します。
+
+[Image: URL ドメイン ピボットを使用した脅威エクスプローラーの URL クリック ビューのグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各 URL ドメインの数が表示されます。
+
+##### 脅威エクスプローラーの [URL クリック] ビューにおけるワークロード チャートのピボット
+
+**ワークロード** ピボットは、指定された日付/時刻範囲とプロパティ フィルターのクリックされた URL (メール、Office ファイル、またはMicrosoft Teams) の場所によってグラフを整理します。
+
+[Image: ワークロード ピボットを使用した、脅威エクスプローラーの [URL クリック] ビューにあるチャートのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各ワークロードの数が表示されます。
+
+##### 脅威エクスプローラーの [URL クリック] ビューにおける検出技術グラフのピボット
+
+**検出テクノロジ** ピボットは、指定された日付/時刻範囲とプロパティ フィルターの電子メール、Office ファイル、またはMicrosoft Teamsの URL クリックを識別した機能によってグラフを整理します。
+
+[Image: 脅威エクスプローラーの [URL クリック] ビューにおいて、[検出テクノロジー] ピボットを使用したチャートのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、各検出テクノロジの数が表示されます。
+
+##### 脅威エクスプローラーの [URL クリック] ビューにおける脅威タイプ グラフのピボット
+
+**脅威の種類**ビューでは、指定した日付/時刻範囲とプロパティ フィルターについて、メール、Office ファイル、または Microsoft Teams 内でクリックされた URL の結果別にグラフが整理されます。
+
+[Image: Threat Explorer で、脅威の種類を軸にしたピボットを使用した URL クリック表示のグラフのスクリーンショット。]
+
+グラフ内のデータ ポイントにカーソルを合わせると、脅威の種類のテクノロジごとの数が表示されます。
+
+#### 脅威エクスプローラーの [URL クリック] ビューの詳細領域のビュー
+
+**URL クリック** ビューの詳細領域にある使用可能なビュー (タブ) については、次のサブセクションで説明します。
+
+##### 脅威エクスプローラーの [URL クリック] ビューの詳細領域における結果ビュー
+
+**結果** は、 **URL クリック** ビューの詳細領域の既定のビューです。
+
+**[結果]** ビューには、詳細テーブルが表示されます。 利用可能な列見出しをクリックすると、エントリを並べ替えることができます。 表示される列を変更するには、**[列のカスタマイズ]** を選択します。 既定では、すべての列が選択されます。
+
+- **クリック時刻**
+- **受信者**
+- **URL クリック時のアクション**
+- **URL**
+- **Tags**
+- **ネットワーク メッセージ ID**
+- **ID をクリックします**
+- **クライアント IP**
+- **URL チェーン**
+- **脅威の種類**
+- **検出技術**
+
+ヒント
+
+すべての列を表示するには、次の 1 つ以上の手順を実行する必要があります。
+
+- Web ブラウザーで水平方向にスクロールします。
+- 適切な列の幅を狭くします。
+- ビューから列を削除します。
+- お使いの Web ブラウザーで表示を縮小します。
+
+カスタマイズされた列設定は、ユーザーごとに保存されます。 Incognito または InPrivate 閲覧モードのカスタマイズされた列設定は、Web ブラウザーを閉じるまで保存されます。
+
+行の最初の列の横にある [チェック] ボックスを選択して 1 つまたは複数のエントリを選択し、[**すべてのメールを表示**] を選択し、選択したメッセージの **[ネットワーク メッセージ ID**] の値でフィルター処理された新しいタブの [**すべてのメール**] ビューで [脅威のエクスプローラー] を開きます。
+
+##### 脅威エクスプローラーの [URL クリック] ビューにおける [詳細] エリアの上位クリック ビュー
+
+[ **上位クリック** ] ビューに詳細テーブルが表示されます。 使用可能な列ヘッダーをクリックすると、エントリを並べ替えることができます。
+
+- **URL**
+- **ブロック済み**
+- **可**
+- **ブロックはオーバーライドされました**
+- **判定待ち**
+- **保留中の判定はスキップされました**
+- **なし**
+- **[エラー] ページ**
+- **失敗**
+
+ヒント
+
+使用可能なすべての列が選択されます。 [ **列のカスタマイズ]** を選択した場合、列の選択を解除することはできません。
+
+すべての列を表示するには、次の 1 つ以上の手順を実行する必要があります。
+
+- Web ブラウザーで水平方向にスクロールします。
+- 適切な列の幅を狭くします。
+- お使いの Web ブラウザーで表示を縮小します。
+
+行の最初の列の横にある [チェック] ボックスを選択してエントリを選択し、[**すべてのクリックを表示**] を選択して、**URL クリック** ビューの新しいタブで [脅威のエクスプローラー] を開きます。
+
+最初の列の横にある [チェック] ボックス以外の行の任意の場所をクリックしてエントリを選択すると、詳細ポップアップが開きます。 ポップアップの情報は、「 すべてのメール ビューの上位 URL の詳細」で説明されている情報と同じです。
+
+##### 脅威エクスプローラーの [URL クリック] ビューにある詳細領域の、主な対象ユーザーのビュー
+
+[ **上位ターゲット ユーザー** ] ビューでは、URL をクリックした上位 5 人の受信者のテーブルにデータが整理されます。 表は、以下を示しています。
+
+- **上位の対象ユーザー**: 上位の対象ユーザーのメール アドレス。 メール アドレスを選択すると、詳細ポップアップが開きます。 ポップアップの情報は、「脅威のエクスプローラーのすべての電子メール ビューの詳細領域の上位ターゲット ユーザー ビュー」で説明されている情報と同じです。
+- 試行回数: 試行回数を選択すると、脅威のエクスプローラーが、マルウェア ファミリ名でフィルター処理された新しいタブで開きます。
+
+ヒント
+
+**Export** を使用して、最大 3,000 人のユーザーと対応する試行の一覧をエクスポートします。
+
+### 脅威のエクスプローラーとリアルタイム検出のプロパティ フィルター
+
+プロパティ フィルター/クエリの基本的な構文は次のとおりです。
+
+条件 = &lt;フィルター プロパティ&gt;&lt;フィルター 演算子&gt;&lt;プロパティ値または複数の値&gt;
+
+複数の条件で、次の構文が使用されます。
+
+ &lt;Condition1&gt;&lt;AND |OR&gt;&lt;Condition2&gt;&lt;AND |OR&gt;&lt;Condition3&gt;... &lt;AND |OR&gt;&lt;ConditionN&gt;
+
+ヒント
+
+ワイルドカード検索 (\*\*\*\* または **?**) は、テキストまたは整数値ではサポートされていません。 **Subject** プロパティは部分的なテキスト マッチングを使用し、ワイルドカード検索のような結果が生成されます。
+
+プロパティ フィルター/クエリ条件を作成する手順は、Threat エクスプローラー とリアルタイム検出のすべてのビューで同じです。
+
+1. この記事の前のプレビュー ビューの説明セクションのテーブルを使用して、フィルター プロパティを特定します。
+2. 使用可能なフィルター演算子を選択します。 使用可能なフィルター演算子は、次の表に示すようにプロパティの種類によって異なります。
+
+    | フィルター演算子 | プロパティの種類 |
+    | --- | --- |
+    | **のいずれかと等しい** | テキスト  整数  控えめな値 |
+    | **いずれとも等しくない** | テキスト  控えめな値 |
+    | **より大きい** | 整数 |
+    | **未満** | 整数 |
+3. 1 つ以上のプロパティ値を入力または選択します。 テキスト値と整数の場合は、複数の値をコンマで区切って入力できます。
+
+    プロパティ値内の複数の値は、OR 論理演算子を使用します。 たとえば、**送信者アドレス**&gt;**次のいずれかと等しい**&gt;`bob@fabrikam.com,cindy@fabrikam.com`は、**送信者アドレス**&gt;**次のいずれかと等しい**&gt;`bob@fabrikam.com`または`cindy@fabrikam.com`を意味します。
+
+    1 つ以上のプロパティ値を入力または選択すると、フィルター作成ボックスの下に完了したフィルター条件が表示されます。
+
+    ヒント
+
+    1 つ以上の使用可能な値を選択する必要があるプロパティの場合、すべての値を選択したフィルター条件で プロパティを使用すると、フィルター条件で プロパティを使用しないのと同じ結果になります。
+4. 別の条件を追加するには、前の 3 つの手順を繰り返します。
+
+    フィルター作成ボックスの下の条件は、2 番目以降の条件を作成した時点で選択された論理演算子で区切られます。 既定値は **AND** ですが、 **OR** を選択することもできます。
+
+    同じ論理演算子がすべての条件の間で使用されます。これらはすべて **AND** であるか、すべて **OR です**。 既存の論理演算子を変更するには、論理演算子ボックスを選択し、 **AND** または **OR** を選択します。
+
+    既存の条件を編集するには、それをダブルクリックして、選択したプロパティ、フィルター演算子、および値を対応するボックスに戻します。
+
+    既存の条件を削除するには、条件の  を選択します。
+5. グラフと詳細テーブルにフィルターを適用するには、[**更新**] を選択します
+
+    [Image: 複数の条件を示す Threat エクスプローラー またはリアルタイム検出のクエリ例のスクリーンショット。]
+
+#### Threat Explorer の保存済みクエリ
+
+ヒント
+
+**保存クエリ** は [脅威トラッカー](https://learn.microsoft.com/ja-jp/defender-office-365/threat-trackers) の一部であり、リアルタイム検出では使用できません。 保存されたクエリと脅威トラッカーは、Defender for Office 365 Plan 2 でのみ使用できます。
+
+**保存クエリ** は、[ コンテンツ] マルウェア ビューでは使用できません。
+
+Threat エクスプローラーのほとんどのビューでは、後で使用するためにフィルター (クエリ) を保存できます。 保存されたクエリは、 にある Defender ポータルの https://security.microsoft.com/threattrackerv2 ページで利用できます。 脅威トラッカーの詳細については、「[Office 365 Plan 2 のMicrosoft Defenderの脅威トラッカー](https://learn.microsoft.com/ja-jp/defender-office-365/threat-trackers)」を参照してください。
+
+Threat エクスプローラーにクエリを保存するには、次の手順を実行します。
+
+1. 前に説明したようにフィルター/クエリを作成した後、[**クエリの保存]**&gt;**[クエリの保存]** を選択します。
+2. 開いた **[クエリの保存]** ポップアップで、次のオプションを構成します。
+
+    - **クエリ名: クエリ**の一意の名前を入力します。
+    - 以下のいずれかのオプションを選択します。
+        - **正確な日付**: ボックスで開始日と終了日を選択します。 選択できる最も古い開始日は、今日の 30 日前です。 選択できる最新の終了日は今日です。
+        - **相対日付**: **検索の実行時に [過去 nn 日を表示**する] で日数を選択します。 既定値は 7 ですが、1 から 30 を選択できます。
+    - **クエリの追跡**: 既定では、このオプションは選択されていません。 このオプションは、クエリが自動的に実行されるかどうかに影響します。
+        - **[クエリの追跡**] が選択されていない: クエリは、Threat エクスプローラーで手動で実行できます。 クエリは、[**脅威トラッカー**] ページの [**保存されたクエリ**] タブに[**追跡対象クエリ**] プロパティ値 **[いいえ] と**共に保存されます。
+        - **選択したクエリの追跡** : クエリはバックグラウンドで定期的に実行されます。 クエリは、[**脅威トラッカー**] ページの [**保存されたクエリ**] タブで、[**追跡されたクエリ**] プロパティ値 **[はい] で**使用できます。 クエリの定期的な結果は、[**脅威トラッカー**] ページの [**追跡されたクエリ**] タブに表示されます。
+
+    **[クエリの保存**] ポップアップが完了したら、[**保存**] を選択し、確認ダイアログで **[OK] を選択します**。
+
+[Image: Defender ポータルの [脅威] エクスプローラーの [クエリの保存] ポップアップのスクリーンショット。]
+
+の Defender ポータルの **[脅威トラッカー**] ページの [**保存されたクエリ**] タブまたは https://security.microsoft.com/threattrackerv2] タブで、[**アクション**] 列の **[探索**] を選択して、Threat エクスプローラーでクエリを開いて使用できます。
+
+**Explore** を **Threat tracker** ページから選択してクエリを開くと、**クエリに名前を付けて保存** と **保存済みクエリの設定** が、**Explorer** ページの **クエリの保存** で利用できるようになりました。
+
+- [**クエリ名前を付けて保存]** を選択すると、[**クエリの保存]** ポップアップが開き、以前に選択したすべての設定が表示されます。 変更を行った場合は、[**保存**] を選択し、[**成功**] ダイアログで **[OK] を**選択すると、更新されたクエリが **[脅威トラッカー**] ページに新しいクエリとして保存されます (表示するには**Refresh** を選択する必要がある場合があります)。
+- [ **保存されたクエリ設定**] を選択すると、[ **保存されたクエリ設定** ] ポップアップが開き、既存のクエリの日付と **[クエリ設定の追跡]** を更新できます。
+
+[Image: [クエリに名前を付けて保存] と [保存済みクエリの設定] が表示された、Threat Explorer でのクエリの保存画面のスクリーンショット。]
+
+### 詳細情報
+
+- [脅威エクスプローラー Email エンティティ ページで電子メールの詳細を収集する](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page)
+- [配信された悪意のあるメールの検索と調査](https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-investigate-delivered-malicious-email)
+- [SharePoint、OneDrive、Microsoft Teamsで検出された悪意のあるファイルを表示する](https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-for-spo-odfb-teams-about)
+- [脅威保護の状態レポート](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#threat-protection-status-report)
+- [Microsoft Threat Protection での自動調査および対応](https://learn.microsoft.com/ja-jp/defender-office-365/air-about)
 <!-- /MSL-PAGE -->

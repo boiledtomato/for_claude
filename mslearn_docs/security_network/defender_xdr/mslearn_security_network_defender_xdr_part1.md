@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Defender XDR・Exposure Management (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 113
+Pages in this file: 115
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 113
 ## Microsoft Defender の製品とサービス - Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender
-- Service: defender-xdr
-- Article date: 2024-03-20
 - Summary: ビジネスまたはorganizationで利用できるMicrosoft Defenderの製品とサービスについて説明します。
 
 ビジネスまたはorganizationで利用できるMicrosoft Defenderの製品とサービスについて説明します。
@@ -147,8 +145,6 @@ LinkedInで当社をフォローしてください
 ## Microsoft Defender XDRドキュメント - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr
-- Service: defender-xdr
-- Article date: 2025-01-06
 - Summary: Microsoft Defender XDRの堅牢なセキュリティ ソリューションについて説明し、攻撃対象全体で企業をより適切に保護できるようにします。
 
 Microsoft Defender XDRの堅牢なセキュリティ ソリューションについて説明し、攻撃対象全体で企業をより適切に保護できるようにします。
@@ -235,8 +231,6 @@ Microsoft Defender XDRの堅牢なセキュリティ ソリューションにつ
 ## Microsoft Defender統合ロールベースのアクセス制御 (URBAC) をアクティブ化する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/activate-defender-rbac
-- Service: defender-xdr
-- Article date: 2026-07-10
 - Summary: Microsoft Defender統合ロールベースのアクセス制御 (URBAC) をアクティブ化して、新しいカスタム ロールまたはインポートされたロールで構成されたアクセス許可と割り当てを適用します。
 
 この記事では、Microsoft Defender統合ロールベースのアクセス制御 (RBAC) を使用するために、環境内で使用可能な Defender ワークロードをアクティブ化する手順を示します。 Microsoft Defender ポータルの一部またはすべてのワークロードに対して統合 RBAC モデルをアクティブ化して、新しい[カスタム ロール](https://learn.microsoft.com/ja-jp/defender-xdr/create-custom-rbac-roles)または[インポートされたロール](https://learn.microsoft.com/ja-jp/defender-xdr/import-rbac-roles)で構成されたアクセス許可と割り当ての適用を開始します。 開始する前に、統合 RBAC アクティブ化 の前提条件 と 考慮事項 を確認してください。
@@ -256,7 +250,6 @@ Microsoft Defender統合 RBAC をアクティブ化するには、Microsoft Entr
 Microsoft Defender の統合 RBAC を有効にする前に、次の点を考慮してください。
 
 - 統合 RBAC では、Microsoft Sentinel*プレイブック オペレーター*、*オートメーション共同作成者*、*ブック共同作成者*の各ロールはサポートされていません。 これらのロールは引き続きAzureで管理されます。
-- Microsoft Sentinelのサービス プリンシパルまたは GDAP ユーザー グループへのアクセス許可の割り当ては、統合 RBAC ではサポートされていません。 いずれかの機能が必要な場合は、統合 RBAC でSentinelをアクティブ化しないでください。 Microsoft Sentinel には、引き続き Azure RBAC を使用します。
 - Microsoft Defender統合 RBAC モデルは、Microsoft Defender ポータルにのみ影響します。 [Microsoft Purview ポータル](https://purview.microsoft.com)や [Exchange 管理 センター](https://admin.exchange.microsoft.com)には影響しません。
 - Microsoft Sentinelに対して統合 RBAC がアクティブ化されたら、Defender ポータルで統合 RBAC を使用して、Sentinelアクセス許可を管理します。 ワークスペースに対して統合 RBAC がアクティブになった後にAzure portalでアクセス許可を変更すると、同期エラーが発生する可能性があります。 同期エラーが発生した場合は、Defender ポータルの **[アクセス許可]** ページに通知が表示され、その解決方法に関する手順が表示されます。
 
@@ -264,8 +257,8 @@ Microsoft Defender の統合 RBAC を有効にする前に、次の点を考慮�
 
 次の手順では、Microsoft Defender統合 RBAC モデルをアクティブ化する方法について説明します。 ワークロードは、次の方法でアクティブ化できます。
 
-- [アクセス許可とロール] ページでアクティブ化する
-- Microsoft Defender設定でアクティブ化する
+- 権限と役割ページで有効にする
+- Microsoft Defender の設定で有効化
 
 #### [アクセス許可とロール] ページからアクティブ化する
 
@@ -276,7 +269,7 @@ Microsoft Defender の統合 RBAC を有効にする前に、次の点を考慮�
 3. [**Microsoft Defender XDR**] で [ロール] を選択**します**。
 4. ワークロードは、バナーから [ **ワークロードのアクティブ化** ] を選択するか、ページの上部にある [ **ワークロード設定** ] を選択する 2 つの方法でアクティブ化できます。
 
-[Image: [ワークロードのアクティブ化] ページのスクリーンショット]
+[Image: ワークロード有効化ページのスクリーンショット]
 
 注:
 
@@ -287,7 +280,7 @@ Microsoft Defender の統合 RBAC で Exchange Online のアクセス許可を�
 1. アクティブ化または非アクティブ化するワークロードごとにトグルを選択します。
 2. 省略可能: Sentinelのワークロードをアクティブにするには、[**ワークスペースの表示**] を選択し、アクティブ化するワークスペースを選択します。
 
-    [Image: アクティブ化するワークロードを選択できるページのスクリーンショット。]
+    [Image: アクティブ化するワークロードを選べるページのスクリーンショット。]
 3. 確認メッセージで **[アクティブ化] を** 選択します。
 
 #### Microsoft Defender設定でアクティブ化する
@@ -315,7 +308,7 @@ Microsoft Defender の統合 RBAC を無効にして、Microsoft Defender for En
 5. 解除したい作業負荷ごとにトグルをオフにしてください。
 6. 確認メッセージで **[アクティブ化] を** 選択します。
 
-非アクティブのワークロードの状態は **「非アクティブ**」に設定されています。
+非アクティブ化されたワークロードの状態は **「アクティブではありません」** に設定されています。
 
 ワークロードを非アクティブ化すると、Microsoft Defender統合 RBAC 内で作成および編集されたロールは無効になり、代わりに以前のアクセス許可モデルが使用されます。
 <!-- /MSL-PAGE -->
@@ -326,8 +319,6 @@ Microsoft Defender の統合 RBAC を無効にして、Microsoft Defender for En
 ## アドバンスドハンティングスキーマ(非推奨)におけるAADSignInEventsBetaテーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-aadsignineventsbeta-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-27
 - Summary: 高度なハンティング スキーマのMicrosoft Entra サインイン イベント テーブルについて説明します
 
 重要
@@ -401,8 +392,6 @@ Microsoft Defender の統合 RBAC を無効にして、Microsoft Defender for En
 ## AADSpnSignInEventsBetaテーブルはadvanced hunting schema(非推奨)にあります - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-aadspnsignineventsbeta-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-27
 - Summary: Beta Microsoft Entra サービス プリンシパルとマネージド ID サインイン イベント テーブルに関連付けられている情報について説明します。
 
 重要
@@ -450,8 +439,6 @@ Microsoft Defender の統合 RBAC を無効にして、Microsoft Defender for En
 ## 高度なハンティング スキーマの AgentsInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-agentsinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-03
 - Summary: 高度なハンティング スキーマの AgentsInfo テーブルのエージェント情報について説明します
 
 重要
@@ -507,8 +494,6 @@ Microsoft Defender の統合 RBAC を無効にして、Microsoft Defender for En
 ## 高度なハンティング スキーマの AlertEvidence テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-alertevidence-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-08-07
 - Summary: 高度なハンティング スキーマの AlertEvidence テーブルで、アラートに関連付けられている情報について説明します
 
 [高度な狩猟](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview)スキーマの`AlertEvidence`テーブルには、Microsoft Defender for Endpoint、Microsoft Defender for Office 365、Microsoft Defender for Cloud Appsのアラートに関連するエンティティが含まれています。Microsoft Defender for Identity、そしてオンボーディングされたMicrosoft Sentinelワークスペース。 エンティティにはファイル、IPアドレス、URL、ユーザー、デバイスが含まれます。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -569,8 +554,6 @@ Microsoft Defender の統合 RBAC を無効にして、Microsoft Defender for En
 ## 高度なハンティング スキーマの AlertInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-alertinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-08-07
 - Summary: 高度なハンティング スキーマの AlertInfo テーブルのアラート生成イベントについて説明します
 
 ### アクセス権を取得する
@@ -605,8 +588,6 @@ Microsoft Defender の統合 RBAC を無効にして、Microsoft Defender for En
 ## Microsoft Defender XDRの高度なハンティングでの AssignedIPAddresses() 関数 - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-assignedipaddresses-function
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: AssignedIPAddresses() 関数を使用して、デバイスに割り当てられた最新の IP アドレスを取得する方法について説明します
 
 `AssignedIPAddresses()` クエリの関数を使用して、デバイスに割り当てられている最新の IP アドレスをすばやく取得します。 timestamp 引数を指定すると、この関数は指定した時刻に最新の IP アドレスを取得します。
@@ -663,8 +644,6 @@ AssignedIPAddresses(DeviceName, Date)
 ## 高度なハンティング スキーマの BehaviorEntities テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-behaviorentities-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-01-12
 - Summary: 高度なハンティング スキーマの BehaviorEntities テーブルの動作について説明します
 
 `BehaviorEntities` スキーマの テーブルには、[Microsoft Defender for Cloud Apps](https://learn.microsoft.com/ja-jp/defender-cloud-apps/what-is-defender-for-cloud-apps) と [User and Entity Behavior Analytics (UEBA](https://learn.microsoft.com/ja-jp/azure/sentinel/identify-threats-with-entity-behavior-analytics)) の動作に関連するエンティティ (ファイル、プロセス、デバイス、ユーザーなど) に関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -710,10 +689,10 @@ Defender for Cloud Appsデータと UEBA データが`BehaviorEntities` テー�
 | `AccountDomain` | `string` | アカウントのドメイン |
 | `AccountSid` | `string` | アカウントのセキュリティ識別子 (SID) |
 | `AccountObjectId` | `string` | Microsoft Entra IDのアカウントの一意識別子 |
-| `CloudPlatform ` | `string` | リソースが属するクラウド プラットフォームは、Azure、アマゾン ウェブ サービス、または Google Cloud Platform のいずれかです。 |
-| `CloudResourceType ` | `string` | クラウド リソースの種類 |
+| `CloudPlatform ` | `string` | リソースが属するクラウド プラットフォームは、Azure、アマゾン ウェブ サービス、または Google Cloud Platform のいずれかです。 |
+| `CloudResourceType ` | `string` | クラウド リソースの種類 |
 | `CloudResourceId` | `string` | アクセスされたクラウド リソースの一意識別子 |
-| `CloudSubscriptionId ` | `string` | クラウド サービス サブスクリプションの一意識別子 |
+| `CloudSubscriptionId ` | `string` | クラウド サービス サブスクリプションの一意識別子 |
 | `AccountUpn` | `string` | アカウントのユーザー プリンシパル名 (UPN) |
 | `DeviceId` | `string` | サービス内のデバイスの一意識別子 |
 | `DeviceName` | `string` | デバイスの完全修飾ドメイン名 (FQDN) |
@@ -738,8 +717,6 @@ Defender for Cloud Appsデータと UEBA データが`BehaviorEntities` テー�
 ## 高度なハンティング スキーマの BehaviorInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-behaviorinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-01-12
 - Summary: 高度なハンティング スキーマの BehaviorInfo テーブルのアラート生成イベントについて説明します
 
 `BehaviorInfo` スキーマの テーブルには、[Microsoft Defender for Cloud Apps](https://learn.microsoft.com/ja-jp/defender-cloud-apps/what-is-defender-for-cloud-apps) と [User and Entity Behavior Analytics (UEBA) からの動作](https://learn.microsoft.com/ja-jp/azure/sentinel/identify-threats-with-entity-behavior-analytics)に関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -788,8 +765,6 @@ Defender for Cloud Appsデータと UEBA データが`BehaviorInfo` テーブル
 ## Microsoft Defender XDRでの高度なハンティング クエリのベスト プラクティス - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-best-practices
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-05-18
 - Summary: Microsoft Defender XDRで高度なハンティングを使用して、高速で効率的でエラーのない脅威ハンティング クエリを構築する方法について説明します。 パフォーマンスを最適化し、エラーを回避します。
 
 クエリを最適化することで、複雑なクエリの実行中に結果をより速く取得し、タイムアウトを回避します。 クエリパフォーマンスの向上に関するガイダンス:
@@ -1081,8 +1056,6 @@ SHA256,ThreatTypes,DetectionMethods
 ## 高度なハンティングスキーマ内のCallActivityEventsテーブル - Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-callactivityevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-10-28
 - Summary: 高度なハンティングスキーマにあるCallActivityEventsテーブルについて学びましょう。これはMicrosoft Teams通話中に行われるアクティビティの詳細を含んでいます。
 
 [高度なハンティング](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview)スキーマの`CallActivityEvents`テーブルには、組織内でMicrosoft Teams通話中に行われた活動の詳細が含まれています。
@@ -1135,8 +1108,6 @@ SHA256,ThreatTypes,DetectionMethods
 ## 高度なハンティング スキーマの CampaignInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-campaigninfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-12-04
 - Summary: 高度なハンティング スキーマの CampaignInfo テーブルについて説明します
 
 重要
@@ -1176,8 +1147,6 @@ SHA256,ThreatTypes,DetectionMethods
 ## 高度なハンティング スキーマの CloudAppEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudappevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-05-15
 - Summary: 高度なハンティング スキーマの CloudAppEvents テーブルで、クラウド アプリとサービスからのイベントについて説明します
 
 `CloudAppEvents` スキーマの テーブルには、Office 365およびその他のクラウド アプリやサービスのアカウントとオブジェクトに関連するイベントに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -1261,8 +1230,6 @@ SHA256,ThreatTypes,DetectionMethods
 ## 高度なハンティング スキーマの CloudAuditEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudauditevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-01
 - Summary: 高度なハンティング スキーマの CloudAuditEvents テーブルの Cloud のMicrosoft Defenderからのイベントについて説明します
 
 `CloudAuditEvents` スキーマの テーブルには、organizationの [Microsoft Defender for Cloud](https://learn.microsoft.com/ja-jp/azure/defender-for-cloud/concept-integration-365#advanced-hunting-in-xdr) によって保護されているさまざまなクラウド プラットフォームのクラウド監査イベントに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -1307,8 +1274,6 @@ CloudAuditEvents
 ## 高度なハンティング スキーマの CloudDnsEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-clouddnsevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-01
 - Summary: 高度なハンティング スキーマの CloudDnsEvents テーブルについて説明します。このテーブルには、クラウド インフラストラクチャ環境からの DNS アクティビティ イベントに関する情報が含まれています。
 
 `CloudDnsEvents` スキーマの テーブルには、クラウド インフラストラクチャ環境からの DNS アクティビティ イベントに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -1366,8 +1331,6 @@ CloudDnsEvents
 ## 高度なハンティングスキーマ内のCloudKeyVaultEventsテーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudkeyvaultevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-10-28
 - Summary: Microsoft Defender XDRにおける調査および脅威ハンティングのための Azure Key Vault 操作を含む CloudKeyVaultEvents テーブルについて学びましょう。
 
 [高度なハンティング](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview)スキーマの`CloudKeyVaultEvents`テーブルには、Azure Key Vaultリソースに対して行われる操作に関する情報が含まれています。 このリファレンスとサンプルクエリを使って、Microsoft Defender XDRにおけるKey Vaultアクセス、発信者識別、操作結果を調査してください。
@@ -1485,8 +1448,6 @@ CloudKeyVaultEvents
 ## 高度なハンティング スキーマの CloudPolicyEnforcementEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudpolicyenforcementevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-03-30
 - Summary: 高度なハンティング スキーマの CloudPolicyEnforcementEvents テーブルについて説明します。このテーブルには、ポリシー適用の評価の決定とセキュリティ ゲート イベントのメタデータが含まれています。
 
 `CloudPolicyEnforcementEvents` スキーマのテーブルには、organizationの [Microsoft Defender for Cloud](https://learn.microsoft.com/ja-jp/azure/defender-for-cloud/concept-integration-365#advanced-hunting-in-xdr) によって保護されているさまざまなクラウド プラットフォームのセキュリティ ゲート イベントのポリシー適用評価の決定とメタデータが含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -1523,8 +1484,6 @@ Defender for Cloud では、この高度なハンティング テーブルにレ
 ## 高度なハンティング スキーマの CloudProcessEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudprocessevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-01
 - Summary: マルチクラウドホスト環境でのプロセス イベントに関する情報を含む、高度なハンティング スキーマの CloudProcessEvents テーブルについて説明します。
 
 `CloudProcessEvents` スキーマの テーブルには、organizationの Microsoft Defender [for Cloud](https://learn.microsoft.com/ja-jp/azure/defender-for-cloud/concept-integration-365#advanced-hunting-in-xdr) によって保護されている、Azure Kubernetes Service、Amazon Elastic Kubernetes Service、Google Kubernetes Engine などのマルチクラウドホスト環境でのプロセス イベントに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -1593,8 +1552,6 @@ CloudProcessEvents | where AzureResourceId = "x" and KubernetesNamespace = "y" a
 ## 高度なハンティング スキーマの CloudStorageAggregatedEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudstorageaggregatedevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-08-05
 - Summary: 高度なハンティング スキーマの CloudStorageAggregatedEvents テーブルについて説明します。このテーブルには、ストレージ アクティビティと関連イベントに関する情報が含まれています。
 
 `CloudStorageAggregatedEvents` スキーマの テーブルには、ストレージ アクティビティと関連イベントに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -1713,8 +1670,6 @@ CloudStorageAggregatedEvents
 ## 高度な狩猟でカスタム関数を使う - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-custom-functions
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: 高度なハンティングで再利用可能なカスタム関数を作成し、ハンティング クエリ間でクエリ ロジックを簡素化および共有します。
 
 **適用対象:**
@@ -1847,8 +1802,6 @@ Defender ポータルでのカスタム検出ルールの詳細については�
 ## 高度なハンティング スキーマの DataSecurityBehaviors テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-datasecuritybehaviors-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度なハンティング スキーマの DataSecurityBehaviors テーブルについて説明します。このテーブルには、Microsoft Purview ソリューション スイートで構成されているユーザー定義または既定のポリシーに違反する疑わしいユーザーの動作に関する分析情報が含まれています。
 
 `DataSecurityBehaviors` スキーマの テーブルには、Microsoft Purview ソリューション スイートで構成されているユーザー定義ポリシーまたは既定のポリシーに違反する疑わしいユーザーの動作に関する分析情報が含まれています。
@@ -1897,8 +1850,6 @@ Defender ポータルでのカスタム検出ルールの詳細については�
 ## 高度なハンティング スキーマの DataSecurityEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-datasecurityevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度なハンティング スキーマの DataSecurityEvents テーブルについて説明します。このテーブルには、Microsoft Purview ソリューション スイートのユーザー定義ポリシーまたは既定のポリシーに違反するユーザー アクティビティに関する情報が含まれています。
 
 `DataSecurityEvents` スキーマの テーブルには、Microsoft Purview ソリューション スイートのユーザー定義ポリシーまたは既定のポリシーに違反するユーザー アクティビティに関する情報が含まれています。 各ログは、独自の Microsoft 検出 (機密情報の種類など) と、ドメイン カテゴリ、秘密度ラベルなどのユーザー定義エンリッチメント ラベルでエンリッチされた 1 つのユーザー アクティビティを表します。
@@ -1974,8 +1925,6 @@ Defender ポータルでのカスタム検出ルールの詳細については�
 ## Microsoft Sentinel データを含む結果を扱う - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-defender-results
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: Microsoft DefenderポータルにMicrosoft Sentinelデータを含む高度なハンティングクエリ結果を探索し、対応する方法を学びましょう。これには、結果をインシデントにリンクさせたり対応行動を取ったりします。
 
 ### 高度なハンティングの結果を表示する
@@ -2086,8 +2035,6 @@ Defenderデータのみを含むクエリの場合、Defenderテーブルで使�
 ## Microsoft Defender の高度なハンティングで Microsoft Sentinel のカスタム関数を使用する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-defender-use-custom-rules
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: Microsoft Defender ポータルで高度なハンティングでMicrosoft Sentinel関数、保存されたクエリ、カスタム ルールを使用する方法について説明します。
 
 この記事では、Microsoft Defender ポータルで高度なハンティングでMicrosoft Sentinel関数、保存されたクエリ、およびカスタム ルールを使用する方法について説明します。
@@ -2254,8 +2201,6 @@ Defender テーブルがMicrosoft Sentinelでログ分析にストリーミン�
 ## 高度なハンティング スキーマの DeviceBaselineComplianceAssessment テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicebaselinecomplianceassessment-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: Microsoft Defender XDRのデバイスのベースライン プロファイルに関連するさまざまなセキュリティ構成の状態を示す、ベースライン コンプライアンス評価スナップショットについて説明します。
 
 **適用対象:**
@@ -2295,8 +2240,6 @@ Defender テーブルがMicrosoft Sentinelでログ分析にストリーミン�
 ## 高度なハンティング スキーマの DeviceBaselineComplianceAssessmentKB テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicebaselinecomplianceassessmentkb-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度なハンティング スキーマの DeviceBaselineComplianceAssessmentKB テーブル内のデバイスを評価するために、ベースライン コンプライアンスによって使用されるさまざまなセキュリティ構成について説明します。
 
 重要
@@ -2331,8 +2274,6 @@ Defender テーブルがMicrosoft Sentinelでログ分析にストリーミン�
 ## 高度なハンティング スキーマの DeviceBaselineComplianceProfiles テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicebaselinecomplianceprofiles-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度なハンティング スキーマの DeviceBaselineComplianceProfiles テーブルで、デバイス ベースライン コンプライアンスの監視に使用されるベースライン プロファイルについて説明します。
 
 重要
@@ -2368,8 +2309,6 @@ Defender テーブルがMicrosoft Sentinelでログ分析にストリーミン�
 ## 高度なハンティング スキーマの DeviceEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度なハンティング スキーマのその他のデバイス イベント (DeviceEvents) テーブルのウイルス対策、ファイアウォール、およびその他のイベントの種類について説明します
 
 `DeviceEvents` スキーマ内のその他のデバイス イベントまたは テーブルには、Microsoft Defenderウイルス対策やエクスプロイト保護など、セキュリティコントロールによってトリガーされるイベントなど、さまざまなイベントの種類に関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -2457,8 +2396,6 @@ Defender テーブルがMicrosoft Sentinelでログ分析にストリーミン�
 ## 高度なハンティング スキーマの DeviceFileCertificateInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicefilecertificateinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度なハンティング スキーマの DeviceFileCertificateInfo テーブルのファイル署名情報について説明します
 
 `DeviceFileCertificateInfo` スキーマの テーブルには、ファイル署名証明書に関する情報が含まれています。 この表では、エンドポイント上のファイルに対して定期的に実行される証明書検証アクティビティから取得したデータを使用します。
@@ -2495,8 +2432,6 @@ Defender テーブルがMicrosoft Sentinelでログ分析にストリーミン�
 ## 高度なハンティング スキーマの DeviceFileEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicefileevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度なハンティング スキーマの DeviceFileEvents テーブルのファイル関連イベントについて説明します
 
 `DeviceFileEvents` スキーマの テーブルには、ファイルの作成、変更、およびその他のファイル システム イベントに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -2582,8 +2517,6 @@ Defender テーブルがMicrosoft Sentinelでログ分析にストリーミン�
 ## Microsoft Defender XDRの高度なハンティングでの DeviceFromIP() 関数 - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicefromip-function
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: DeviceFromIP() 関数を使用して、特定の IP アドレスが割り当てられているデバイスを取得する方法について説明します
 
 重要
@@ -2630,8 +2563,6 @@ DeviceNetworkEvents
 ## 高度なハンティング スキーマの DeviceImageLoadEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceimageloadevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度なハンティング スキーマの DeviceImageLoadEvents テーブルの DLL 読み込みイベントについて説明します
 
 `DeviceImageLoadEvents` スキーマの テーブルには、DLL 読み込みイベントに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -2696,8 +2627,6 @@ DeviceNetworkEvents
 ## 高度なハンティング スキーマの DeviceInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-27
 - Summary: 高度なハンティング スキーマの DeviceInfo テーブルの OS、コンピューター名、およびその他のコンピューター情報について説明します
 
 `DeviceInfo` スキーマの テーブルには、OS のバージョン、アクティブなユーザー、コンピューター名など、organization内のデバイスに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -2787,8 +2716,6 @@ DeviceInfo
 ## 高度なハンティング スキーマの DeviceLogonEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicelogonevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-08-24
 - Summary: DeviceLogonEventsテーブルを高度なハンティングで使い、認証イベントやアクセストークン特権のコンテキストを調査する方法を学びましょう。
 
 `DeviceLogonEvents` スキーマの テーブルには、デバイスでのユーザー ログオンやその他の認証イベントに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -2895,8 +2822,6 @@ DeviceLogonEventsの収集は、Windows 7やWindows Server 2008 R2デバイス�
 ## 高度なハンティング スキーマの DeviceNetworkEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicenetworkevents-table
-- Service: defender-xdr
-- Article date: 2025-03-28
 - Summary: 高度なハンティング スキーマの DeviceNetworkEvents テーブルからクエリを実行できるネットワーク接続イベントについて説明します
 
 `DeviceNetworkEvents` スキーマの テーブルには、ネットワーク接続と関連するイベントに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -2965,8 +2890,6 @@ DeviceLogonEventsの収集は、Windows 7やWindows Server 2008 R2デバイス�
 ## 高度なハンティング スキーマの DeviceNetworkInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicenetworkinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-04-03
 - Summary: 高度なハンティング スキーマの DeviceNetworkInfo テーブルのネットワーク構成情報について説明します
 
 `DeviceNetworkInfo` スキーマの テーブルには、ネットワーク アダプター、IP アドレスと MAC アドレス、接続されたネットワークまたはドメインなど、マシンのネットワーク構成に関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -3007,8 +2930,6 @@ DeviceLogonEventsの収集は、Windows 7やWindows Server 2008 R2デバイス�
 ## 高度なハンティング スキーマの DeviceProcessEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceprocessevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-08-07
 - Summary: 高度なハンティングスキーマのDeviceProcessEventsテーブルで、プロセスのスポーンや作成イベントについて学びましょう
 
 `DeviceProcessEvents` スキーマの テーブルには、プロセスの作成と関連するイベントに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -3120,8 +3041,6 @@ DeviceProcessEvents
 ## 高度なハンティング スキーマの DeviceRegistryEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceregistryevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度なハンティング スキーマの DeviceRegistryEvents テーブルからクエリを実行できるレジストリ イベントについて説明します
 
 `DeviceRegistryEvents` スキーマの テーブルには、レジストリ エントリの作成と変更に関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -3187,8 +3106,6 @@ DeviceProcessEvents
 ## 高度なハンティング スキーマの DeviceTvmBrowserExtensions テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmbrowserextensions-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-14
 - Summary: Microsoft Defender 脆弱性の管理に示すように、デバイスで見つかったブラウザー拡張機能のインストールについて説明します。
 
 重要
@@ -3227,8 +3144,6 @@ DeviceProcessEvents
 ## 高度なハンティング スキーマの DeviceTvmBrowserExtensionsKB テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmbrowserextensionskb-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-14
 - Summary: 高度なハンティング スキーマの DeviceTvmBrowserExtensionsKB テーブルの Microsoft Defender 脆弱性の管理 ブラウザー拡張機能ページで使用されるさまざまなブラウザー拡張機能の詳細とアクセス許可情報について説明します。
 
 重要
@@ -3268,8 +3183,6 @@ DeviceProcessEvents
 ## 高度なハンティング スキーマの DeviceTvmCertificateInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmcertificateinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-14
 - Summary: 高度なハンティング スキーマの DeviceTvmCertificateInfo テーブルから、organization内のデバイスの証明書情報について説明します。
 
 重要
@@ -3312,8 +3225,6 @@ DeviceProcessEvents
 ## 高度なハンティング スキーマの DeviceTvmHardwareFirmware テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmhardwarefirmware-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-14
 - Summary: 高度なハンティング スキーマの DeviceTvmHardwareFirmware テーブルについて説明します。このスキーマには、Microsoft Defenderの脅威と脆弱性の管理で確認されたプロセッサ、BIOS などのデバイスに関する情報が含まれます。
 
 重要
@@ -3366,8 +3277,6 @@ DeviceTvmHardwareFirmware
 ## 高度なハンティング スキーマの DeviceTvmInfoGathering テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvminfogathering-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-14
 - Summary: 高度なハンティング スキーマの DeviceTvmInfoGathering テーブルのデバイスのさまざまな構成の状態や攻撃領域の状態など、評価イベントについて説明します。
 
 重要
@@ -3414,8 +3323,6 @@ DeviceTvmInfoGathering
 ## 高度なハンティング スキーマの DeviceTvmInfoGatheringKB テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvminfogatheringkb-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-14
 - Summary: 高度なハンティング スキーマの DeviceTvmInfoGathering テーブルの評価イベントのメタデータについて説明します。
 
 重要
@@ -3483,8 +3390,6 @@ DeviceTvmInfoGathering
 ## 高度な検索スキーマの DeviceTvmSecureConfigurationAssessment テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmsecureconfigurationassessment-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-14
 - Summary: 高度なハンティング スキーマの DeviceTvmSecureConfigurationAssessment テーブルのセキュリティ評価イベントについて説明します。 これらのイベントは、デバイス情報、セキュリティ構成の詳細、影響、およびコンプライアンス情報を提供します。
 
 `DeviceTvmSecureConfigurationAssessment` テーブルの各行には、Microsoft Defender 脆弱性の管理からの特定のセキュリティ構成の評価イベント[が含まれています](https://learn.microsoft.com/ja-jp/windows/security/threat-protection/microsoft-defender-atp/next-gen-threat-and-vuln-mgt)。 このリファレンスを使用して最新の評価結果を確認し、デバイスが準拠しているかどうかを確認します。
@@ -3536,8 +3441,6 @@ DeviceTvmSecureConfigurationAssessment
 ## 高度な検索スキーマの DeviceTvmSecureConfigurationAssessmentKB テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmsecureconfigurationassessmentkb-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-14
 - Summary: 高度なハンティング スキーマの DeviceTvmSecureConfigurationAssessmentKB テーブルで、Microsoft Defender 脆弱性の管理によって評価されるさまざまなセキュリティで保護された構成について説明します。
 
 高度なハンティング スキーマの`DeviceTvmSecureConfigurationAssessmentKB` テーブルには、Microsoft Defender 脆弱性の管理によってチェックされるさまざまなセキュリティで保護された構成に関する情報[が含まれています](https://learn.microsoft.com/ja-jp/windows/security/threat-protection/microsoft-defender-atp/next-gen-threat-and-vuln-mgt)。 このテーブルには、リスク情報、関連する業界ベンチマーク、適用される MITRE ATT&CK のテクニックおよび戦術も記載されています。
@@ -3587,8 +3490,6 @@ DeviceTvmSecureConfigurationAssessment
 ## 高度なハンティング スキーマの DeviceTvmSoftwareEvidenceBeta テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmsoftwareevidencebeta-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-14
 - Summary: 高度なハンティング スキーマで DeviceTvmSoftwareEvidenceBeta テーブルを使用する方法について説明します。
 
 重要
@@ -3634,8 +3535,6 @@ Microsoft Defender for Endpointデータによって、この高度なハンテ�
 ## 高度なハンティング スキーマの DeviceTvmSoftwareInventory テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-14
 - Summary: 高度なハンティング スキーマの DeviceTvmSoftwareInventory テーブルで、デバイス内のソフトウェアのインベントリについて説明します。
 
 重要
@@ -3689,8 +3588,6 @@ Microsoft Defender for Endpointデータによって、この高度なハンテ�
 ## 高度なハンティング スキーマの DeviceTvmSoftwareVulnerabilities テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-14
 - Summary: デバイスで見つかったソフトウェアの脆弱性と、高度なハンティング スキーマの DeviceTvmSoftwareVulnerabilities テーブルの各脆弱性に対処する利用可能なセキュリティ更新プログラムの一覧について説明します。
 
 重要
@@ -3736,8 +3633,6 @@ Microsoft Defender for Endpointデータによって、この高度なハンテ�
 ## 高度なハンティング スキーマの DeviceTvmSoftwareVulnerabilitiesKB テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilitieskb-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-14
 - Summary: 高度なハンティング スキーマの DeviceTvmSoftwareVulnerabilitiesKB テーブルで、Microsoft Defender 脆弱性の管理によって追跡されるソフトウェアの脆弱性について説明します。
 
 高度なハンティング スキーマの`DeviceTvmSoftwareVulnerabilitiesKB` テーブルには、デバイスを評価[Microsoft Defender 脆弱性の管理](https://learn.microsoft.com/ja-jp/windows/security/threat-protection/microsoft-defender-atp/next-gen-threat-and-vuln-mgt)脆弱性の一覧が含まれています。 このテーブルの情報を返すクエリを作成するには、このレファレンスを使用します。
@@ -3770,11 +3665,11 @@ Important
 ## 高度なハンティング スキーマの DisruptionAndResponseEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-disruptionandresponseevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-06-11
 - Summary: 高度なハンティング スキーマの DisruptionAndResponseEvents テーブルについて説明します
 
 `DisruptionAndResponseEvents`のテーブルには、[Microsoft Defenderでの自動攻撃の中断](https://learn.microsoft.com/ja-jp/defender-xdr/automatic-attack-disruption)と[予測シールド](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats) イベントに関する情報が含まれています。 これらのイベントには、トリガーされた攻撃中断ポリシーに関連するブロック アプリケーション イベントとポリシー アプリケーション イベントと、関連するワークロード間で実行された自動アクションの両方が含まれます。
+
+この表には、デバイス収容、ユーザー容疑、無効ユーザーなどの各自動攻撃中断アクション要求(プレビュー)の結果と、そのアクションをトリガーしたアラートも記録されます。
 
 ユーザーは、このテーブルを使用して、自動攻撃の中断によって中断されたアクティブで複雑な攻撃の可視性と認識を高めることができます。 複雑な攻撃の範囲、コンテキスト、影響、中断アクションが実行された理由を理解することは、ユーザーがより適切かつ迅速な意思決定を行い、リソースをより効率的に割り当てるのに役立ちます。
 
@@ -3783,8 +3678,8 @@ Important
 `DisruptionAndResponseEvents` テーブル:
 
 - さまざまな Microsoft セキュリティ サービスのレコードによって設定されます。 組織がサービスをMicrosoft Defenderにデプロイしていない場合、テーブルを使用するクエリは機能せず、完全な結果が返されません。 Defender ポータルでサポートされているサービスをデプロイする方法の詳細については、「[サポートされているサービスのデプロイ」](https://learn.microsoft.com/ja-jp/defender-xdr/deploy-supported-services)を参照してください。
-- ユーザーを含めたり、ユーザーを無効にしたりするなどのアクションの実行は含まれません。 テーブルには、ブロックされたログオン試行やポリシー アプリケーションなど、これらのアクションの結果のみが反映されます。 これらのアクションの完全なコンテキストでは、 [アクション センター](https://learn.microsoft.com/ja-jp/defender-xdr/m365d-action-center) はすべてのイベントをログに記録します。
-- Defender for Endpoint ベースのコントロールのみを公開します。
+- (プレビュー)各自動攻撃中断アクション要求の結果(例えば、デバイスを封じ込める、ユーザーを閉じる、ユーザーを無効化する)を含みます。 これらのイベントには`ActionRequestSucceeded`、`ActionRequestFailed`、または`ActionRequestSkipped`の`ReportType`があります。 リクエストが成功したというのは、アクションが開始されたことを意味します。 すべてのデバイスにポリシーが適用されたことを保証するものではありません。ブロックやポリシーアプリケーションなどのデバイスイベントは、何が適用されたかを示します。 これらのアクションの完全なコンテキストについては、 [アクションセンター](https://learn.microsoft.com/ja-jp/defender-xdr/m365d-action-center) がすべてのイベントを記録します。
+- (プレビュー)Defender for Endpointベースのコントロールだけでなく、デバイス、ユーザーアカウント、アプリケーションおよびその他のサポートされているエンティティに対する自動攻撃妨害アクションをカバーします。
 
 ### スキーマ リファレンス
 
@@ -3792,20 +3687,24 @@ Important
 
 ヒント
 
-この表でサポートされているイベントの種類 (`ActionType` 値) の詳細については、「 ActionType 値」を参照してください。
+この表でサポートされているイベントタイプ(`ActionType`値)の詳細については、[Defenderポータルの組み込みスキーマ参照](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-schema-tables#get-schema-information-in-the-security-center)を使用してください。
 
 高度な捜索スキーマのその他のテーブルの詳細については、「[高度な捜索のリファレンス](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-schema-tables)」 を参照してください。
+
+Note
+
+(プレビュー)とマークされた列および値は公開プレビュー中であり、一般提供前に変更される可能性があります。
 
 | 列名 | データ型 | 説明 |
 | --- | --- | --- |
 | `Timestamp` | `datetime` | イベントが記録された日付と時刻 |
-| `ActionType` | `string` | 実行された中断アクションの種類**ヒント**: 詳細については、「 ActionType 値」を参照してください。 |
-| `DeviceId` | `string` | イベントを報告したデバイスの一意識別子。レポート デバイスは、アクセスをブロックしたデバイス、侵害されたデバイス自体、または攻撃を認識している別のデバイスである可能性があります |
+| `ActionType` | `string` | イベントをトリガーしたアクティビティの種類。 詳細については、 [ポータル内スキーマ リファレンスを参照](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-schema-tables#get-schema-information-in-the-security-center) してください。 |
+| `DeviceId` | `string` | イベントを報告したデバイスの一意識別子;報告デバイスはアクセスをブロックしたデバイス、侵害されたデバイス自体、あるいは攻撃を認識している別のデバイスである場合もあります。 (プレビュー)アクションリクエストイベントの場合、アクションが対象としたデバイス |
 | `SourceDeviceId` | `string` | 攻撃が発生したデバイスの一意の識別子 |
 | `TargetDeviceId` | `string` | 対象または攻撃されたデバイスの一意の識別子 |
 | `TargetDeviceName ` | `string` | 対象または攻撃されたデバイスの名前 |
 | `TargetDomainName ` | `string` | 対象または攻撃されたデバイスのドメイン名 |
-| `DeviceName` | `string` | イベントを報告したデバイスの名前。レポート デバイスは、アクセスをブロックしたデバイス、侵害されたデバイス自体、または攻撃を認識している別のデバイスである可能性があります |
+| `DeviceName` | `string` | イベントを報告したデバイス名;報告デバイスはアクセスをブロックしたデバイス、侵害されたデバイス自体、あるいは攻撃を認識している別のデバイスである場合もあります。 (プレビュー)アクションリクエストイベントの場合、アクションが対象としたデバイス |
 | `DomainName` | `string` | イベントを報告したデバイスが参加しているドメイン名。レポート デバイスは、アクセスをブロックしたデバイス、侵害されたデバイス自体、または攻撃を認識している別のデバイスである可能性があります |
 | `InitiatingProcessId` | `integer` | レポート デバイスの観点に基づいて、そのブロック アクションをトリガーしたプロセスのプロセス ID (PID) |
 | `InitiatingProcessFileName` | `string` | レポート デバイスの観点に基づいてブロック アクションをトリガーしたプロセスの名前 |
@@ -3832,29 +3731,40 @@ Important
 | `PolicyName` | `string` | ポリシーの名前 |
 | `PolicyVersion` | `string` | ポリシーのバージョン |
 | `PolicyHash` | `string` | ポリシーの一意のハッシュ |
-| `DataSources` | `string` | イベントの情報を提供した製品またはサービス。例: Microsoft Defender for Endpoint |
+| `DataSource` | `string` | イベントの情報を提供した製品またはサービス。例: Microsoft Defender for Endpoint |
 | `IsPolicyOn` | `boolean` | 中断イベントの発生時にデバイス上のポリシーの現在の状態を示します。可能な値: true (ポリシーがオンになっているため、適用または適用されました)、false (ポリシーが無効になっているか、デバイスから取り消されました) |
-| `ReportType` | `string` | 報告されたイベントの性質と影響レベル。可能な値: 禁止 (接続や認証の試行など、実行前にアクションが完全にブロックされました)、ブロック (アクティブな接続またはセッションが強制的に終了され、デバイスに部分的な影響を与えました)、PolicyUpdated (クライアントが受信し、新しいポリシーを適用した可能性があります) |
+| `ReportType` | `string` | 報告されたイベントの性質と影響レベル;可能な値: **Prevented** (接続や認証の試みなどのアクションが実行前に完全にブロックされた)、 **Blocked** (アクティブな接続またはセッションが強制的に終了し、デバイスに部分的な影響があった)、 **PolicyUpdated** (クライアントが新しいポリシーを受け取り、可能に適用した)、 **ActionRequestSucceeded** (プレビュー;自動攻撃中断アクションが正常に開始された)、 **ActionRequestFailed** (プレビュー;アクションリクエストが失敗した; `FailureReason`参照)、 **ActionRequestSkipd** (プレビュー;例:保護がすでに有効だったためアクションリクエストがスキップされた; `FailureReason`参照) |
+| `AlertId` | `string` | (プレビュー)アクションをトリガーしたアラートの一意識別子 |
+| `ActionReason` | `string` | (プレビュー)アクションが開始された理由、解除された理由、または延長された理由 |
+| `FailureReason` | `string` | (プレビュー)アクションリクエストが失敗またはスキップされた理由 |
+| `AccountObjectId` | `string` | (プレビュー)アクションが対象としたアカウントの識別子(Microsoft Entra IDおよびサポートされているサードパーティのアイデンティティプロバイダー間) |
+| `ApplicationId` | `string` | (プレビュー)OAuth アプリケーションおよびサービスプリンシパル操作のためのアプリケーションまたはクライアント識別子 |
+| `ApplicationObjectId` | `string` | (プレビュー)OAuthアプリケーションアクションをMicrosoft Entraアプリケーションインベントリに結合するための識別子 |
+| `ServicePrincipalObjectId` | `string` | (プレビュー)サービスプリンシパルアクションをMicrosoft Entraサービスプリンシパルインベントリに結合するための識別子 |
 
-#### ActionType 値
+### アクションリクエストイベント(プレビュー)
 
-| アクション | 説明 | 防御戦略 |
-| --- | --- | --- |
-| `ContainedRestrictedUserSmbFileOpenBlocked` | 制限付きユーザー グループのメンバーであるユーザーが特定のサーバー メッセージ ブロック (SMB) 共有ファイルを開こうとしたときに、アクションがブロックされたときにイベントをログに記録します。 | 自動攻撃の中断 |
-| `ContainedUserLogonBlocked` | 包含ユーザーのログオン試行がブロックされた場合のイベントをログに記録します。 | 自動攻撃の中断 |
-| `ContainedUserLogonBlockedByDomainController` | ユーザーのドメイン内のデバイスへのログオン試行が、包含ポリシーのためにドメイン コントローラーによってブロックされた場合のイベントをログに記録します。 | 自動攻撃の中断 |
-| `ContainedUserRemoteDesktopSessionDisconnected` | `WTSDisconnectSession`を使用して包含ユーザーのリモート デスクトップ セッションが強制的に切断された場合にイベントをログに記録します。 | 自動攻撃の中断 |
-| `ContainedUserRemoteDesktopSessionStopped` | `WTSLogoffSession`を使用して包含ユーザーのリモート デスクトップ セッションが停止した場合のイベントをログに記録します。 | 自動攻撃の中断 |
-| `ContainedUserRpcAccessBlocked` | RPC を介したリソースへの包含ユーザーのアクセス試行がブロックされた場合にイベントをログに記録します。 | 自動攻撃の中断 |
-| `ContainedUserSmbFileOpenBlocked` | 包含ユーザーが SMB 共有ファイルを開こうとし、その試行がブロックされたときにイベントをログに記録します。 | 自動攻撃の中断 |
-| `ContainedUserSmbFileOpenBlockedAggregation` | `ContainedUserSmbFileOpenBlocked`と同じですが、同じ包含ユーザーが 1 分の期間内に 10 を超えるファイルにアクセスする場合に集計されます。 | 自動攻撃の中断 |
-| `ContainedUserSmbSessionStopped` | 包含ユーザーによって開始された SMB セッションが強制的に終了されたときにイベントをログに記録します。 | 自動攻撃の中断 |
-| `GroupPolicyAccessBlocked` | **SYSVOL** ディレクトリへのアクセスをブロックし、デバイスがグループ ポリシーの更新をプルできないようにします。 | 予測シールド |
-| `SafeBootBlocked` | デバイスがセーフ モードで再起動されないようにします。 | 予測シールド |
-| `SafeBootGuardPolicyApplied` | セーフ ブート ガード ポリシーをデバイスに適用します。 | 予測シールド |
-| `SafeBootGuardPolicyRemoved` | デバイスからセーフ ブート ガード ポリシーを削除します。 | 予測シールド |
-| `GroupPolicyHardeningPolicyApplied` | グループ ポリシーセキュリティ強化ポリシーをデバイスに適用します。 | 予測シールド |
-| `GroupPolicyHardeningPolicyRemoved` | デバイスからグループ ポリシーセキュリティ強化ポリシーを削除します。 | 予測シールド |
+アクションリクエストイベントは、各自動攻撃妨害アクションの結果を記録します。 `ActionType`はアクションと結果を次のように指定しており、`<Action>Request<Outcome>`形式です。 以下の例は例示であり、サポートされている `ActionType` 値の網羅的な一覧ではありません。
+
+- `ContainDeviceRequestSucceeded`。
+- `DisableUserRequestFailed`。
+- `IsolateDeviceRequestSkipped`。
+
+`ActionReason` アクションが開始された理由、解除された理由、延長された理由を説明します。 これは、アクションの理由と結果を区別します。 `ReportType` は結果を記録し、 `FailureReason` はリクエストが失敗またはスキップされた理由を説明します。
+
+リクエストが失敗したりスキップされたりした場合、 `FailureReason` その理由を説明します。 一般的な値は次のとおりです。
+
+| 失敗理由 | Meaning |
+| --- | --- |
+| `ScenarioNotSupported` | このアクションはこのエンティティまたはシナリオではサポートされていません |
+| `MDIIsNotEnabledOrConfigured` | Microsoft Defender for Identity が有効または設定されていません |
+| `TenantIsNotLicensed` | 借主は必要な免許を持っていません |
+| `IntegrationNotFound` | 必須のサードパーティ統合またはコネクタが利用できません |
+| `UserIsExcludedFromAutomatedActions`、`DeviceIsExcludedFromAutomatedActions` | ユーザーまたはデバイスは自動化された操作から除外されます |
+| `UserAlreadyContained`、`DeviceAlreadyContained`、`IPAlreadyContained`、`IsolateDeviceAlreadyApplied` | 保護はすでに有効だったので、再度適用されませんでした |
+| `PolicyExtended` | 既存の保護は再適用されるのではなく延長された |
+
+`AlertId` を使用して、アクションリクエストイベントを `AlertInfo` テーブルおよび `AlertEvidence` テーブルと結合します。
 <!-- /MSL-PAGE -->
 
 ---
@@ -3863,8 +3773,6 @@ Important
 ## Office 365のMicrosoft Defenderの高度なハンティングの例 - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-email-threats
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度なハンティングを使用して電子メールの脅威の検索を開始する
 
 高度な検出を使用してメールの脅威の検索を開始しますか? 次の手順を試してください。
@@ -3913,8 +3821,6 @@ Important
 ## 高度な捜索スキーマの EmailAttachmentInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-emailattachmentinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-03
 - Summary: 高度な捜索スキーマの EmailAttachmentInfo テーブルでのメール添付ファイルの情報について学習する
 
 `EmailAttachmentInfo` スキーマの テーブルには、Office 365のMicrosoft Defenderによって処理された電子メールの添付ファイルに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -3954,8 +3860,6 @@ Important
 ## 高度な検索スキーマの EmailEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-emailevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-08-03
 - Summary: 高度なハンティング スキーマの EmailEvents テーブルで、Microsoft 365 メールに関連付けられているイベントについて説明します
 
 `EmailEvents` スキーマの テーブルには、Office 365のMicrosoft Defenderでの電子メールの処理に関連するイベントに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -4040,8 +3944,6 @@ Important
 ## 高度なハンティング スキーマの EmailPostDeliveryEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-emailpostdeliveryevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-13
 - Summary: 高度なハンティング スキーマの EmailPostDeliveryEvents テーブルで、Microsoft 365 メールに対して実行される配信後のアクションについて説明します
 
 `EmailPostDeliveryEvents` スキーマの テーブルには、Microsoft 365 によって処理された電子メール メッセージに対して実行される配信後のアクションに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -4092,8 +3994,6 @@ Important
 ## 高度な捜索スキーマの EmailUrlInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-emailurlinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-03
 - Summary: 高度な捜索スキーマの EmailUrlInfo テーブルで URL またはリンクの情報について学習する
 
 `EmailUrlInfo` スキーマの テーブルには、Office 365のMicrosoft Defenderによって処理される電子メールと添付ファイルの URL に関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -4124,8 +4024,6 @@ QR コード内に埋め込まれた URL に基づく攻撃を検出するため
 ## 高度なハンティング スキーマの EntraIdSignInEvents テーブル (プレビュー) - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-entraidsigninevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-27
 - Summary: 高度なハンティング スキーマのMicrosoft Entra サインイン イベント テーブルについて説明します。
 
 重要
@@ -4206,8 +4104,6 @@ QR コード内に埋め込まれた URL に基づく攻撃を検出するため
 ## 高度なハンティング スキーマの EntraIdSpnSignInEvents テーブル (プレビュー) - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-entraidspnsigninevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-27
 - Summary: サービス プリンシパルとマネージド ID サインイン イベント テーブルMicrosoft Entra関連付けられている情報について説明します。
 
 重要
@@ -4264,8 +4160,6 @@ QR コード内に埋め込まれた URL に基づく攻撃を検出するため
 ## Microsoft Defender XDRの高度なハンティングでエラーを処理する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-errors
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-05-18
 - Summary: 構文、タイムアウト、調整、クエリ サイズの問題など、Microsoft Defender XDRでの一般的な高度なハンティング エラーとその解決方法について説明します。
 
 高度なハンティングでは、構文の間違いや、クエリが [定義済みのクォータと使用パラメーターに](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-limits)達するたびに、エラーが表示されます。 エラーを解決または回避するには、次の表を使用します。
@@ -4287,8 +4181,6 @@ QR コード内に埋め込まれた URL に基づく攻撃を検出するため
 ## 高度な狩猟に関する専門家のトレーニングを受ける - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-expert-training
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度な狩猟の専門家からの無料のトレーニングとガイダンス
 
 新しいセキュリティ アナリストや経験豊富な脅威ハンター向けの Web キャスト シリーズである *敵対者の追跡*を使用して、高度なハンティングに関する知識を迅速に向上させます。 このシリーズでは、独自の高度なクエリを作成するための基本について説明します。 基礎についての最初のビデオから始めるか、あなたの経験のレベルに合ったより高度なビデオにジャンプしてください。
@@ -4359,8 +4251,6 @@ CloudAppEvents
 ## 高度なハンティング スキーマの ExposureGraphEdges テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-exposuregraphedges-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 攻撃面の情報を提供する高度なハンティング スキーマの ExposureGraphEdges テーブルについて説明します。これにより、潜在的な脅威がどのように到達し、侵害され、貴重な資産が侵害されるかを理解するのに役立ちます。
 
 **適用対象:**
@@ -4399,8 +4289,6 @@ CloudAppEvents
 ## 高度なハンティング スキーマの ExposureGraphNodes テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-exposuregraphnodes-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 攻撃対象の情報を提供する高度なハンティング スキーマの ExposureGraphNodes テーブルについて説明します。これは、潜在的な脅威が、潜在的な脅威に到達する可能性がある方法と、侵害する可能性がある貴重な資産を理解するのに役立ちます。
 
 **適用対象:**
@@ -4434,8 +4322,6 @@ CloudAppEvents
 ## 適切な設定で高度なハンティング カバレッジを拡張する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-extend-data
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: 高度なハンティングで最も包括的なデータを取得できるように、Windows デバイスやその他の設定の監査設定を確認する
 
 ### 高度なハンティングのためのデータソースの設定
@@ -4471,8 +4357,6 @@ CloudAppEvents
 ## 高度なハンティング スキーマの FileMaliciousContentInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-filemaliciouscontentinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-12-04
 - Summary: 高度なハンティング スキーマの FileMaliciousContentInfo テーブルについて説明します
 
 重要
@@ -4524,8 +4408,6 @@ CloudAppEvents
 ## Microsoft Defender XDRの高度なハンティングでの FileProfile() 関数 - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-fileprofile-function
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-08-05
 - Summary: FileProfile() を使用して、高度なハンティング クエリ結果のファイルに関する情報を強化する方法について説明します。
 
 `FileProfile()`関数は、クエリで見つかったファイルに次のデータを追加する[高度なハンティング](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview)のエンリッチメント関数です。
@@ -4595,8 +4477,6 @@ DeviceFileEvents
 ## 高度なハンティングを使用してランサムウェアを検索する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-find-ransomware
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: Microsoft Defender XDRで高度なハンティング クエリを使用して、ランサムウェアの影響を受ける可能性のあるデバイスを特定し、侵害の兆候を特定します。
 
 この記事では、Microsoft Defender XDRで高度なハンティングクエリを使って、デバイス上のランサムウェア活動の兆候を積極的に検出する方法をご紹介します。 クエリは、プロセス停止、サービスの無効化、バックアップの削除、イベントログの消去など、暗号化前の一般的な動作を対象とし、複数の指標を重み付ける統合クエリも含めて、即時対応が必要なデバイスの優先順位付けを支援します。
@@ -4657,7 +4537,7 @@ DeviceProcessEvents
 
 #### *cipher.exe* を使用して複数のドライブ上のデータを削除する
 
-このクエリでは、cipher.exeを使用して複数のドライブ上のデータを削除する試行 * を *確認します。 複数のドライブのデータを *cipher.exe* で削除することは、暗号化後のデータ回復を防ぐためにランサムウェアによって通常行われます。 [cipher.exe マルチドライブ データ削除検出クエリを実行する](https://security.microsoft.com/hunting?query=H4sIAAAAAAAEAI1SXUvDQBCcZ8H_cOQpgWLoD7AvVUEo4oPvElO1pblUcmn9QPztzk6TEuEsIdzdZndndm73cuRwWGDLb0PrhWfDs8Qab1jhmX8X3D-4HJbcK66W0Rqv8hT8K4RsiPW0PHbMasVQdbiGf3vaAec4wxWtPT0lz3vhSsUCrpVVE33I_Cb6vdNhTA9EeeVaVc8KDjOugmq2SDFlrSyKvCHS1NwJZ55L_HBPondNGDGWXP2JdyMnv927UnXHWwf6l4MunupXTOPfXszVT8_smriFOCxrRU-QclOQDLgCNRwQ1u8vZc8H2o1xp-7a7U1NefSko6pnmKjakNVi4chpiA39j-rGeF6HJ3xyH76NW2ZMFLGsNDJ9i05pZSPmVdDfq-jncfqtOuU5zSuQz6Zq92w7Hfbm-9cUm-d_vZ9J9S81O2KIfAMAAA&amp;runQuery=true&amp;timeRangeId=week)
+このクエリでは、cipher.exeを使用して複数のドライブ上のデータを削除する試行  *を* 確認します。 複数のドライブのデータを *cipher.exe* で削除することは、暗号化後のデータ回復を防ぐためにランサムウェアによって通常行われます。 [cipher.exe マルチドライブ データ削除検出クエリを実行する](https://security.microsoft.com/hunting?query=H4sIAAAAAAAEAI1SXUvDQBCcZ8H_cOQpgWLoD7AvVUEo4oPvElO1pblUcmn9QPztzk6TEuEsIdzdZndndm73cuRwWGDLb0PrhWfDs8Qab1jhmX8X3D-4HJbcK66W0Rqv8hT8K4RsiPW0PHbMasVQdbiGf3vaAec4wxWtPT0lz3vhSsUCrpVVE33I_Cb6vdNhTA9EeeVaVc8KDjOugmq2SDFlrSyKvCHS1NwJZ55L_HBPondNGDGWXP2JdyMnv927UnXHWwf6l4MunupXTOPfXszVT8_smriFOCxrRU-QclOQDLgCNRwQ1u8vZc8H2o1xp-7a7U1NefSko6pnmKjakNVi4chpiA39j-rGeF6HJ3xyH76NW2ZMFLGsNDJ9i05pZSPmVdDfq-jncfqtOuU5zSuQz6Zq92w7Hfbm-9cUm-d_vZ9J9S81O2KIfAMAAA&amp;runQuery=true&amp;timeRangeId=week)
 
 ```kusto
 // Look for cipher.exe deleting data from multiple drives
@@ -4687,7 +4567,7 @@ DeviceProcessEvents
 
 #### *sc.exe* を使用してサービスをオフにする
 
-このクエリでは、sc.exeを使用して、少なくとも 10 個の既存のサービスをオフにする試行 * を *確認します。 [sc.exe サービス無効化検出クエリを実行する](https://security.microsoft.com/hunting?query=H4sIAAAAAAAEAKWST2vCQBDF31nodwg5RZCqhx7bi3ooeCjovaQxraIxxfU_fvj-ZoiiEIqlhM3Ozrz3ZnZm22or0lAl3xzrk33FHpTpUbn2rEgTzfCk-tACa6kvR-Qgt5wzrKAHNdTHOnveiJZVLGiAP4e5rpAnFHaauoZlGMMqHLsmT6FvfC-slFylEnWpoVnLvM3Twy74UnJNuJdVa6gpnsAe-81iVzbE3_kZiCV9mlHZf3Sue5pzii-3C9pU3BWYo_NGKPdvGJZh4x2N9Owzyi6e5K5qmmrVKg_9dNY11hzvu0_8fu0ItQP_6zfxCqLlEUMlNVO36BNW_ax_74K9l646-gFts39I1AIAAA&amp;runQuery=true&amp;timeRangeId=week)
+このクエリでは、sc.exeを使用して、少なくとも 10 個の既存のサービスをオフにする試行  *を* 確認します。 [sc.exe サービス無効化検出クエリを実行する](https://security.microsoft.com/hunting?query=H4sIAAAAAAAEAKWST2vCQBDF31nodwg5RZCqhx7bi3ooeCjovaQxraIxxfU_fvj-ZoiiEIqlhM3Ozrz3ZnZm22or0lAl3xzrk33FHpTpUbn2rEgTzfCk-tACa6kvR-Qgt5wzrKAHNdTHOnveiJZVLGiAP4e5rpAnFHaauoZlGMMqHLsmT6FvfC-slFylEnWpoVnLvM3Twy74UnJNuJdVa6gpnsAe-81iVzbE3_kZiCV9mlHZf3Sue5pzii-3C9pU3BWYo_NGKPdvGJZh4x2N9Owzyi6e5K5qmmrVKg_9dNY11hzvu0_8fu0ItQP_6zfxCqLlEUMlNVO36BNW_ax_74K9l646-gFts39I1AIAAA&amp;runQuery=true&amp;timeRangeId=week)
 
 ```kusto
 // Look for sc.exe disabling services
@@ -4893,8 +4773,6 @@ Microsoft Security チームのブログ投稿:
 ## GetAnomalousBehaviorsAbout() function in advanced hunting for Microsoft Defender XDR - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-getanomalousbehaviorsabout-function
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-15
 - Summary: GetAnomalousBehaviorsAbout()関数を使って、複数のエンティティやコンテキスト条件に合致するUEBAの挙動インサイトを見つける方法を学びましょう。
 
 `GetAnomalousBehaviorsAbout()`で関数を使い、複数のエンティティや文脈条件に一致するインサイトを持つ行動を返します。
@@ -4981,8 +4859,6 @@ BehaviorInfo
 ## GetAnomalousBehaviorsByKind() function in advanced hunting for Microsoft Defender XDR - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-getanomalousbehaviorsbykind-function
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-15
 - Summary: GetAnomalousBehaviorsByKind()関数を使って、特定のエンティティやコンテキストタイプに関するUEBAの行動インサイトを見つける方法を学びましょう。
 
 `GetAnomalousBehaviorsByKind()`で関数を使い、特定のエンティティやコンテキストタイプに関わる洞察を含む行動を返します。
@@ -5036,8 +4912,6 @@ BehaviorInfo
 ## GetAnomalousBehaviorsByValue() function in advanced hunting for Microsoft Defender XDR - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-getanomalousbehaviorsbyvalue-function
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-15
 - Summary: GetAnomalousBehaviorsByValue() 関数を使って、特定のエンティティやコンテキスト値に関するUEBAの挙動インサイトを見つける方法を学びましょう。
 
 `GetAnomalousBehaviorsByValue()`で関数を使い、特定のエンティティや文脈値を含むインサイトを含む行動を返します。
@@ -5094,8 +4968,6 @@ BehaviorInfo
 ## GetFirstSeenBehaviors() function in advanced hunting for Microsoft Defender XDR - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-getfirstseenbehaviors-function
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-15
 - Summary: GetFirstSeenBehaviors()関数を使って、FirstSeenのインサイトを含むUEBAの挙動を見つける方法を学びましょう。
 
 `GetFirstSeenBehaviors()`で関数を使って、`FirstSeen`列に少なくとも1つの`Insights`インサイトを含む行動を返してください。
@@ -5135,8 +5007,6 @@ BehaviorInfo
 ## GetHighVolumeAnomalyBehaviors() function in advanced hunting for Microsoft Defender XDR - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-gethighvolumeanomalybehaviors-function
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-15
 - Summary: GetHighVolumeAnomalyBehaviors()関数を使って、HighVolumeAnomalyのインサイトを含むUEBAの挙動を見つける方法を学びましょう。
 
 `GetHighVolumeAnomalyBehaviors()`で関数を使って、`HighVolumeAnomaly`列に少なくとも1つの`Insights`インサイトを含む行動を返してください。
@@ -5177,8 +5047,6 @@ BehaviorInfo
 ## GetUncommonValueBehaviors() function in advanced hunting for Microsoft Defender XDR - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-getuncommonvaluebehaviors-function
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-15
 - Summary: UncommonValueのインサイトを含むUEBAの挙動を見つけるために、GetUncommonValueBehaviors()関数の使い方を学びましょう。
 
 `GetUncommonValueBehaviors()`で関数を使って、`UncommonValue`列に少なくとも1つの`Insights`インサイトを含む行動を返してください。
@@ -5218,8 +5086,6 @@ BehaviorInfo
 ## go hunt を使用してエンティティに関する関連情報を取得する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-go-hunt
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: 調査中に選択したイベントとエンティティに対して高度なハンティング クエリを自動的に実行するには、Microsoft Defender XDRの go ハント アクションを使用します。
 
 *go hunt* アクションを使用すると、強力なクエリ ベースの[高度なハンティング](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview)機能を使用して、イベントやさまざまなエンティティの種類をすばやく調査できます。 *go hunt* アクションでは、高度なハンティング クエリが自動的に実行され、選択したイベントまたはエンティティに関する関連情報が検索されます。
@@ -5312,8 +5178,6 @@ Timestamp between ((selectedTimestamp - 1h) .. (selectedTimestamp + 1h))
 ## Microsoft Defender の高度なハンティングにおけるハンティング グラフ - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-graph
-- Service: defender-xdr
-- Article date: 2026-05-04
 - Summary: Microsoft Defender XDR の高度なハンティングでハンティング グラフを使用して、脅威シナリオを対話型グラフとして視覚化し、攻撃パスを追跡する方法について説明します。
 
 **ハンティング グラフ**は、脅威のシナリオを対話型グラフとしてレンダリングすることで[、高度なハンティング](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview)で視覚化機能を提供します。 セキュリティ オペレーション センター (SOC) アナリスト、脅威ハンター、およびセキュリティ研究者は、この機能を使用して、脅威ハンティングとインシデント対応をより直感的に実施し、セキュリティの問題の可能性を評価する効率を向上させることができます。
@@ -5426,12 +5290,130 @@ Timestamp between ((selectedTimestamp - 1h) .. (selectedTimestamp + 1h))
 
 ---
 
+<!-- MSL-PAGE {"url":"defender-xdr/advanced-hunting-graph-mapping-best-practices"} -->
+## 高度なハンティングにおけるグラフマッピングのベストプラクティス - Microsoft Defender XDR
+
+- Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-graph-mapping-best-practices
+- Summary: 高度なハンティングクエリ結果の準備方法を学び、ノードやエッジにマッピングして、Microsoft Defenderで読みやすく充実したグラフを構築しましょう。
+
+Important
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。
+
+[クエリ結果をグラフとして可視](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-query-results#visualize-query-results-as-a-graph)化する際、高度なハンティングクエリ結果を豊かなノードや意味のある関係に変える方法を学びましょう。
+
+Tip
+
+**キーポイント**:ビジュアルビルダーはマッピングを自動的に生成します。 各エンティティを識別し、明確にラベル付けし、その関係性を説明する結果列の選択に注力してください。
+
+### クエリ結果を準備してください
+
+マッピングビルダーを開く前に、最終的なクエリ出力を設計してください。 以下の情報が提供されるはずです:
+
+- `DeviceId`、`SHA256`、`AlertId`、`AccountObjectId`など、すべての事業体に対して強力で安定した識別子を用意します。
+- グラフを読みやすくするオプションのフレンドリーラベル( `DeviceName`)を付けること。
+- ノードを検査する際に利用したい追加の識別子やコンテキストは何でも。
+- 関係に特化した詳細、例えば `RemotePort` や `InitiatingProcessFileName`。
+
+すべての関係について、ソースとターゲットの識別子は同じ結果行に表示されなければなりません。 ビルダーで選択されたすべての列は最終的なクエリ出力に存在し、期待値を含む必要があります。
+
+### ビルダー内でノードを作成します
+
+クエリ結果に表現された各エンティティごとにノードを追加し、次のフィールドを設定します:
+
+| ビルダーフィールド | 選択すべきもの |
+| --- | --- |
+| 型名 | Defender によるエンリッチメントが必要な場合の、認識されたエンティティ名。 他の名前も許可されていますが、それらは汎用ノードとしてレンダリングされます。 |
+| ノード識別子列 | エンティティを一意に識別する最も強い列。 Defenderはこの値を使って濃縮データを調べています。 |
+| 表示名列 | 人間が読みやすいオプションのラベル。 強力な識別子の代わりに使わず、見せ場のみに使ってください。 |
+| 追加の列 | その他の有用な識別子やエンティティコンテキスト。 これらの値はノードを検査した際に表示されます。 |
+
+注
+
+**エンティティエンリッチメント**:ノードがサポートされている型と有効な識別子を使用している場合、グラフ内でそのノードを選択すると対応する Defender エンティティペインが開きます。
+
+#### 認識された事業体の種類と識別子
+
+| タイプ名 | 優先ノード識別子 |
+| --- | --- |
+| 装置、機械 | `DeviceId` (Sense device ID) |
+| IPAddress、IP、RemoteIP、LocalIP | 対応するIPアドレス列 |
+| File | `SHA256`;それ以外の場合 `SHA1` |
+| ウェブアドレス | URL |
+| アラート | `AlertId` |
+| ホスト | ホスト名 |
+| ユーザー、アカウント | `AccountObjectId`; そうでなければ `AccountSid`、次に `AccountUpn` |
+
+Tip
+
+複数の識別子が存在する場合は、好ましいものをノード識別子として使い、他の識別子は **追加列**の項目に含めます。
+
+### エッジでノードを接続します
+
+ノードを作成した後、各関係ごとにエッジを追加し、以下のフィールドを設定します:
+
+| ビルダーフィールド | 選択すべきもの |
+| --- | --- |
+| 関係ラベル | `ConnectedTo`、`Downloaded`、`Triggered`のような短く意味のある説明。 |
+| ソースノード | 関係が始まる存在。 |
+| ターゲットノード | 関係が終わる存在。 |
+| 追加の列 | どちらか一方ではなく、関係性を説明する文脈です。 |
+| 状態 | 各結果行ごとにエッジが作成されるかどうかを決定するオプションルールです。 |
+
+ソースとターゲットは、ビルダー内で既に作成されたノードを参照しなければなりません。 グラフが自然に読み取れるように方向を意図的に選び、関係の詳細は両方のノードで重複せずエッジ上に保ちましょう。
+
+#### 関係が条件付きの場合は条件を加えます
+
+各辺は1つのオプション条件をサポートします。 すべての結果行に対して、その条件が成り立つ場合にのみエッジが作成されます。
+
+1. **列**—評価するクエリ結果列を選択します。
+2. **オペレーター**— `equals`、 `not equals`、 `contains`、 `not empty`、または `is empty`を選択します。
+3. **値**— `equals`、 `not equals`、 `contains`の比較値を入力します。 `not empty`や`is empty`では価値は使われません。
+
+| Operator | 値は必須ですか？ | 次の場合に使用します... |
+| --- | --- | --- |
+| `equals` | Yes | 列は提供された値と一致しなければなりません。 |
+| `not equals` | Yes | 列は供給値と異なっていなければなりません。 |
+| `contains` | Yes | 列には供給された値が含まれていなければなりません。 |
+| `not empty` | いいえ | 列には値が必要です。 |
+| `is empty` | いいえ | 列には値が含まれてはなりません。 |
+
+Tip
+
+**例**: 条件を `RemoteIP`**空ではない」** に設定すると、リモート IP アドレスを含む行に対して `ConnectedTo` エッジを作成します。
+
+判定に複数のチェックが必要な場合は、クエリ内に1つの派生列を作成し、その列にエッジ条件を適用します。
+
+### 実例:IPアドレスと通信するデバイス
+
+クエリが `DeviceId`、 `DeviceName`、 `RemoteIP`、 `RemotePort`、 `InitiatingProcessFileName`を返すと仮定します。
+
+| ビルダーアイテム | コンフィギュレーション |
+| --- | --- |
+| マシンノード | タイプ: `Machine`;識別子: `DeviceId`;表示名: `DeviceName` |
+| IPノード | タイプ: `IP`;識別子: `RemoteIP`;表示名: `RemoteIP` |
+| ConnectedTo Edge | 出典: `Machine`;ターゲット: `IP`;追加列: `RemotePort`、 `InitiatingProcessFileName`;状態: `RemoteIP` 空ではない |
+
+このマッピングにより、デバイスto-IP 接続が読み取れ、エンティティのエンリッチメントが可能になり、接続の詳細が関係に紐づけられます。
+
+### 最終チェックリスト
+
+- 拡張エンティティ ペインが想定される場合は、認識される型名を使用してください。
+- 利用可能な最も強力な識別子を選択し、記録された先例に従ってください。
+- 表示名は読みやすく保ちつつ、それに身元確認を頼りにしないでください。
+- 選択されたすべての列が返され、クエリで埋められていることを確認します。
+- ノードの列はエンティティ固有のものに、エッジの列は関係固有のものに保ちます。
+- すべてのエッジが既存のノード間を意図した方向に向けていることを確認してください。
+- 条件付きエッジの場合、その列、演算子、必要な値が正確に関係が存在するべき時刻を示していることを確認しましょう。
+- グラフをレンダリングし、サポートノードを選んで期待されるDefenderエンティティのペインが開くことを確認します。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"defender-xdr/advanced-hunting-graphapiauditevents-table"} -->
 ## advanced hunting schemaのGraphAPIAuditEventsテーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-graphapiauditevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-27
 - Summary: 高度なハンティングスキーマにあるGraphAPIAuditEventsテーブルについて学びましょう。これはテナント内のリソースに対してMicrosoft Graph APIに行ったAPIリクエストの情報Microsoft Entra ID提供します。
 
 `GraphAPIAuditEvents` スキーマの テーブルには、テナント内のリソースに対して Microsoft Graph API に対して行われた api 要求Microsoft Entra ID関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -5473,8 +5455,6 @@ Timestamp between ((selectedTimestamp - 1h) .. (selectedTimestamp + 1h))
 ## 高度なハンティング スキーマの IdentityAccountInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-identityaccountinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-11-19
 - Summary: 高度なハンティング スキーマの IdentityAccountInfo テーブルについて説明します。これは、Microsoft Entra IDなど、さまざまなソースからのアカウント情報を提供します。
 
 `IdentityAccountInfo` スキーマの テーブルには、Microsoft Entra IDなど、さまざまなソースからのアカウント情報に関する情報が含まれています。 この表には、アカウントを所有する ID への情報とリンクも含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -5538,8 +5518,6 @@ Timestamp between ((selectedTimestamp - 1h) .. (selectedTimestamp + 1h))
 ## 高度なハンティング スキーマの IdentityDirectoryEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-identitydirectoryevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度なハンティング スキーマの IdentityDirectoryEvents テーブルのドメイン コントローラーと Active Directory イベントについて説明します
 
 `IdentityDirectoryEvents` スキーマの テーブルには、Active Directory (AD) を実行しているオンプレミス ドメイン コントローラーに関連するイベントが含まれています。 次の表は、パスワードの変更、パスワードの有効期限、ユーザー プリンシパル名 (UPN) の変更など、さまざまな ID 関連のイベントをキャプチャします。 また、タスクのスケジュール設定や PowerShell アクティビティなど、ドメイン コントローラー上のシステム イベントもキャプチャします。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -5585,8 +5563,6 @@ Timestamp between ((selectedTimestamp - 1h) .. (selectedTimestamp + 1h))
 ## 高度なハンティング スキーマの IdentityEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-identityevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-08-07
 - Summary: 高度なハンティング スキーマの IdentityEvents テーブルについて説明します。このテーブルには、他のクラウド ID サービス プロバイダーから取得された ID イベントに関する情報が含まれています。
 
 `IdentityEvents` スキーマの テーブルには、他のクラウド ID サービス プロバイダーから取得された ID イベントに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -5631,8 +5607,6 @@ Timestamp between ((selectedTimestamp - 1h) .. (selectedTimestamp + 1h))
 ## 高度なハンティング スキーマの IdentityInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-identityinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-11-19
 - Summary: 高度なハンティング スキーマの IdentityInfo テーブルのユーザー アカウント情報について説明します
 
 `IdentityInfo` スキーマの テーブルには、Microsoft Entra IDなど、さまざまなサービスから取得されたユーザー アカウントに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -5728,8 +5702,6 @@ UEBA の詳細については、Microsoft Sentinelの[「ユーザーとエン�
 ## 高度なハンティング スキーマの IdentityLogonEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-identitylogonevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度なハンティング スキーマの IdentityLogonEvents テーブルに Active Directory によって記録される認証イベントについて説明します
 
 `IdentityLogonEvents` スキーマの テーブルには、Microsoft Defender for Identityによってキャプチャされたオンプレミスの Active Directoryによって行われた認証アクティビティと、キャプチャされた Microsoft オンライン サービスに関連する認証アクティビティに関する情報が含まれていますMicrosoft Defender for Cloud Apps。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -5799,8 +5771,6 @@ UEBA の詳細については、Microsoft Sentinelの[「ユーザーとエン�
 ## 高度なハンティング スキーマの IdentityQueryEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-identityqueryevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-03-28
 - Summary: 高度なハンティング スキーマの IdentityQueryEvents テーブルの Active Directory クエリ イベントについて説明します
 
 `IdentityQueryEvents` スキーマの テーブルには、ユーザー、グループ、デバイス、ドメインなど、Active Directory オブジェクトに対して実行されるクエリに関する情報が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -5846,8 +5816,6 @@ UEBA の詳細については、Microsoft Sentinelの[「ユーザーとエン�
 ## 高度なハンティング クエリ リソース レポートを使用する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-limits
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: 高度なハンティング クエリ リソース レポートを使用して高度なハンティング サービスの応答性を維持する方法について説明します
 
 重要
@@ -5927,8 +5895,6 @@ UEBA の詳細については、Microsoft Sentinelの[「ユーザーとエン�
 ## クエリ結果をインシデントにリンクする - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-link-to-incident
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: 詳細な調査コンテキストを得るために、Microsoft Defender XDRのインシデント機能へのリンクを使用して、高度なハンティング クエリの結果を新規または既存のインシデントにアタッチします。
 
 リンク・トゥ・インシデント機能を使って、新しいまたは既存のインシデントに高度なハンティングクエリ結果を追加できます。 この機能は、行動に基づく結果を含む高度な狩猟活動の記録を収集し、より豊かなインシデントコンテキストを作成するのに役立ちます。
@@ -6076,8 +6042,6 @@ UEBA の詳細については、Microsoft Sentinelの[「ユーザーとエン�
 ## Microsoft Defender XDRのMessageContents Table - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-messagecontents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-09-25
 - Summary: Microsoft Defender XDRのMessageContentsテーブルが、セキュリティ運用アナリストにMicrosoft Teamsメッセージのコンテキストを提供し、脅威調査のためにどのように提供しているかを学びましょう。
 
 `MessageContents`テーブルはMicrosoft Defender XDRの高度な狩猟テーブルです。 このテーブルは、認可されたセキュリティ運用センター(SOC)アナリストにMicrosoft Teamsのメッセージスニペットおよび関連するメッセージメタデータへのアクセスを提供します。 アナリストはこのテーブルを使って、Teamsの脅威調査にメッセージコンテキストを追加したり、他の高度なハンティングテーブルのセキュリティシグナルとメッセージ情報を関連付けたりできます。 アクセスには高度な狩猟とプレビューロールが必要です。
@@ -6127,8 +6091,6 @@ EmailおよびコラボレーションDefender for Office 365権限がMicrosoft 
 ## 高度なハンティング スキーマの MessageEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-messageevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-05-25
 - Summary: 配信時に組織内で送受信されるメッセージの詳細を含む、高度なハンティング スキーマの MessageEvents テーブルについて説明します
 
 `MessageEvents` スキーマの テーブルには、配信時に組織内で送受信されたメッセージに関する詳細が含まれています。 このテーブルの情報を返すクエリを作成するには、このリファレンスを使用します。
@@ -6178,8 +6140,6 @@ EmailおよびコラボレーションDefender for Office 365権限がMicrosoft 
 ## 高度なハンティング スキーマの MessagePostDeliveryEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-messagepostdeliveryevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-05-25
 - Summary: 組織内のMicrosoft Teams メッセージの配信後に発生したセキュリティ イベントに関する情報を含む、高度なハンティング スキーマの MessagePostDeliveryEvents テーブルについて説明します。
 
 `MessagePostDeliveryEvents` スキーマの テーブルには、組織内のMicrosoft Teams メッセージの配信後に発生したセキュリティ イベントに関する情報が含まれています。
@@ -6217,8 +6177,6 @@ EmailおよびコラボレーションDefender for Office 365権限がMicrosoft 
 ## 高度なハンティング スキーマの MessageUrlInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-messageurlinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-08-13
 - Summary: 高度なハンティング スキーマの MessageUrlInfo テーブルについて説明します。このテーブルには、organization Microsoft Teamsメッセージを介して送信される URL に関する情報が含まれています。
 
 重要
@@ -6247,8 +6205,6 @@ EmailおよびコラボレーションDefender for Office 365権限がMicrosoft 
 ## Microsoft DefenderのMicrosoft Sentinel データを使用した高度なハンティング - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-microsoft-defender
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-10-15
 - Summary: ポータルで高度なハンティングを使用して、Defender XDRとSentinel データを統合する方法について説明します
 
 高度なハンティングを使用すると、[統合されたMicrosoft Defender ポータル](https://learn.microsoft.com/ja-jp/defender-xdr/microsoft-365-defender-portal)内で使用できるすべてのデータ ソースを表示および照会できます。 これらのデータ ソースには、Microsoft Defender XDRとさまざまな Microsoft セキュリティ サービスが含まれます。 Microsoft Sentinelを Defender ポータルにオンボードする場合は、クエリや関数など、既存のすべてのMicrosoft Sentinel ワークスペース コンテンツにアクセスして使用することもできます。
@@ -6347,8 +6303,6 @@ Microsoft Government Community Cloud Moderate (GCC-M) のお客様は、高度�
 ## 高度なハンティング クエリをMicrosoft Defender for Endpointから移行する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-migrate-from-mde
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: Microsoft Defender XDRで使用できるようにMicrosoft Defender for Endpoint クエリを調整する方法について説明します
 
 高度なハンティング ワークフローをMicrosoft Defender for Endpointから移動し、広範なデータ セットを使用して脅威を事前に検出します。 Microsoft Defenderでは、次のような他のMicrosoft 365 セキュリティ ソリューションからデータにアクセスできます。
@@ -6509,8 +6463,6 @@ AlertInfo
 ## Microsoft Defender XDRで狩猟するためのガイド付きモードと高度なモードを選択する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-modes
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: Microsoft Defender XDRでのガイド付きハンティングでは KQL の知識は必要ありませんが、高度なハンティングではクエリをゼロから作成できます。
 
 ### 上級狩猟ではガイドモードと上級モードを活用しましょう
@@ -6575,8 +6527,6 @@ AlertInfo
 ## 高度なハンティング スキーマの OAuthAppInfo テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-oauthappinfo-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-08-04
 - Summary: Microsoft Entra IDに登録され、Defender for Cloud Apps アプリ ガバナンス機能で使用できる Microsoft 365 接続 OAuth アプリケーションに関する情報が含まれる OAuthAppInfo テーブルについて説明します。
 
 重要
@@ -6629,8 +6579,6 @@ AlertInfo
 ## Microsoft Defender での高度なハンティングの概要 - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview
-- Service: defender-xdr
-- Article date: 2026-11-09
 - Summary: Microsoft Defenderの高度なハンティング クエリと、それらを使用してネットワーク内の脅威と弱点を事前に見つける方法について説明します。
 
 高度なハンティングは、クエリベースの脅威ハンティング ツールです。これを使用して、最大 30 日分の生の Defender データ、または対象となる統合セキュリティ運用センター (ISOC) ライセンスがある場合は最大 90 日分のサポート対象データを探索できます。 Microsoft Sentinelワークスペースをオンボーディングすると、ワークスペースに設定された保持期間に応じて分析層のデータもクエリ可能です。 ネットワーク内のイベントを事前に検査して、脅威インジケーターとエンティティを見つけることができます。 データへの柔軟なアクセスにより、既知の脅威と潜在的な脅威の両方を無制限に捜索できます。
@@ -6640,6 +6588,8 @@ AlertInfo
 **ハンティングを開始するには、「[Microsoft Defender ポータルでハンティングするためのガイド付きモードと高度なモードの選択](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-modes)」を参照してください。**
 
 同じ脅威ハンティング クエリを使用して、カスタム検出ルールを構築できます。 これらのルールは自動的に実行され、侵害の疑いのあるアクティビティ、構成ミスのマシン、その他の結果に対してチェックし、応答します。
+
+また、脆弱なデバイスやプロセスを特定するための [カスタム脆弱性ルール](https://learn.microsoft.com/ja-jp/defender-xdr/create-custom-vulnerability-rules) (プレビュー)を作成することもできます。 Defenderは、アクティブな攻撃時に特定された脆弱性を[予測シールド](https://learn.microsoft.com/ja-jp/defender-xdr/shield-predict-threats)に利用できます。
 
 高度なハンティングでは、次のデータ セットからより広範なデータ セットをチェックするクエリがサポートされます。
 
@@ -6681,7 +6631,7 @@ Microsoft Defender for Cloud Apps データでの高度なハンティングの�
 
     - **View-Only 組織管理**
     - **表示のみの構成**
-    - **セキュリティ リーダー**
+    - **セキュリティ閲覧者**
     - **グローバル閲覧者**
 - [Microsoft Entra 権限](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal):以下のいずれかの Microsoft Entra ロールのメンバーシップは、すべての高度なハンティングデータへの完全な読み取りアクセス権を付与します:
 
@@ -6773,8 +6723,6 @@ Microsoft Sentinel テーブルの場合、利用可能な保持期間は構成�
 ## Microsoft Defender の高度なハンティングでガイド付きモードを使用してクエリを作成する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-query-builder
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: 使用可能なさまざまなフィルターと条件を組み合わせて、ガイド付きモードでクエリを構築する方法について説明します。
 
 重要
@@ -6933,8 +6881,6 @@ IP が通信の宛先である特定の IP アドレスに関連するイベン�
 ## Microsoft Defender XDRでハンティングするためのガイド付きモードでサポートされているデータ型とフィルター - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-query-builder-details
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: Microsoft Defender XDRの高度なハンティングのさまざまなガイド付きモード機能を使用して、クエリを絞り込みます。
 
 重要
@@ -7018,8 +6964,6 @@ IP が通信の宛先である特定の IP アドレスに関連するイベン�
 ## Microsoft Defender XDRでハンティングするためのガイド付きモードでクエリ結果を操作する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-query-builder-results
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: Microsoft Defender XDRでの高度な検索のために、ガイド付きモードでクエリ結果のレビュー、エクスポート、カスタマイズ方法を学び、結果タブでのカラムの追加・削除も含まれます。
 
 重要
@@ -7059,8 +7003,6 @@ IP が通信の宛先である特定の IP アドレスに関連するイベン�
 ## 高度なハンティングを使用して、デバイス、電子メール、アプリ、ID 間で脅威を検出する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-query-emails-devices
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: デバイス、電子メール、アプリ、ID に対応する一般的なハンティング シナリオとサンプル クエリについて学習します。
 
 Microsoft Defenderの[高度な捜索](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview)により、次の脅威を事前に検出できます。
@@ -7328,8 +7270,6 @@ DeviceProcessEvents
 ## クエリ履歴でクエリを再実行する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-query-history
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: 以前に実行した高度なハンティング クエリを [クエリ履歴] タブで表示し、元のクエリ タブを閉じた後でも再実行します。
 
 ### クエリ履歴の概要
@@ -7372,8 +7312,6 @@ DeviceProcessEvents
 ## 高度なハンティング クエリ言語をMicrosoft Defenderで学習する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-query-language
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: 最初の脅威の捜索クエリを作成し、一般的な演算子と高度な捜索クエリ言語の他の側面について学習する
 
 高度な捜索は、[Kusto クエリ言語](https://learn.microsoft.com/ja-jp/azure/kusto/query/)に基づいています。 Kustoの演算子や文を使って、専門的な [高度なハンティングスキーマ](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-schema-tables)内で情報を見つけるクエリを作成できます。
@@ -7562,8 +7500,6 @@ Kusto クエリ言語およびサポートされる演算子の詳細につい�
 ## Microsoft Defenderで高度なハンティング クエリの結果を操作する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-query-results
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: 高度なハンティング クエリの結果をテーブルまたはグラフとして表示し、データをエクスポートし、エンティティの詳細をドリルダウンし、結果ウィンドウから直接クエリを絞り込みます。
 
 重要
@@ -7905,8 +7841,6 @@ JSON フィールドと配列フィールドの場合は、既存のクエリを
 ## Microsoft Defender XDR高度なハンティング スキーマの名前付けの変更 - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-schema-changes
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-03
 - Summary: 高度なハンティング スキーマの名前付け変更テーブルと列を追跡および確認する
 
 重要
@@ -8012,11 +7946,9 @@ JSON フィールドと配列フィールドの場合は、既存のクエリを
 ---
 
 <!-- MSL-PAGE {"url":"defender-xdr/advanced-hunting-schema-tables"} -->
-## Microsoft Defender XDR高度なハンティング スキーマ内のデータ テーブル - Microsoft Defender XDR
+## Microsoft Defender アドバンストハンティングスキーマのデータテーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-schema-tables
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-10-28
 - Summary: 高度なハンティング スキーマのテーブルについて説明し、脅威ハンティング クエリを実行できるデータを理解します。
 
 重要
@@ -8031,26 +7963,26 @@ Microsoft Sentinelは、これらのテーブルの一部からデータ コネ�
 
 クエリを作成するときに、組み込みのスキーマ参照を使用して、スキーマ内の各テーブルに関する次の情報をすばやく取得します。
 
-- **テーブルの説明 - テーブル**に含まれるデータの種類とそのデータのソース。
-- **[列]** - テーブル内のすべての列。
-- **アクションの種類** - テーブルでサポートされているイベントの種類を表す `ActionType` 列の値。 この情報は、イベント情報を含むテーブルに対してのみ提供されます。
-- **サンプル クエリ** — テーブルを利用する方法を特徴とするクエリの例。
+- **テーブルの説明**—テーブルに含まれるデータの種類と、そのデータのソース。
+- **列**—テーブル内のすべての列。
+- **アクションタイプ**— `ActionType` 列に含まれるテーブルがサポートするイベントタイプを表す可能性のある値。 この情報は、イベント情報を含むテーブルに対してのみ提供されます。
+- **サンプルクエリ**—テーブルをどのように利用できるかを示す例のクエリ。
 
 #### スキーマ参照にアクセスする
 
 スキーマ参照にすばやくアクセスするには、スキーマ表現のテーブル名の横にある **[参照の表示** ] アクションを選択します。 [ **スキーマ参照** ] を選択してテーブルを検索することもできます。
 
-[Image: Microsoft Defender ポータルの [高度なハンティング] ページの [スキーマリファレンス] ページ]
+[Image: Microsoft Defender ポータルの Advanced Hunting ページのスキーマ参照ページ]
 
 ### スキーマ テーブルについて学習する
 
-次の参照は、スキーマ内のすべてのテーブルを一覧表示します。 各テーブル名は、そのテーブルの列名を説明するページにリンクします。 テーブル名と列名は、高度なハンティング画面のスキーマ表現の一部として、Microsoft Defender XDRにも一覧表示されます。
+次の参照は、スキーマ内のすべてのテーブルを一覧表示します。 各テーブル名は、そのテーブルの列名を説明するページにリンクします。 テーブル名および列名は、Microsoft Defender の高度なハンティング画面におけるスキーマ表現の一部として一覧表示されます。
 
 | テーブル名 | 説明 |
 | --- | --- |
 | **[AADSignInEventsBeta](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-aadsignineventsbeta-table)** | 対話型サインインと非対話型サインインのMicrosoft Entra |
 | **[AADSpnSignInEventsBeta](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-aadspnsignineventsbeta-table)** | Microsoft Entra サービス プリンシパルとマネージド ID サインイン |
-| **[エージェントズインフォ](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-agentsinfo-table)** | さまざまなプラットフォームからの AI エージェントとそのプロパティに関する情報 |
+| **[AgentsInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-agentsinfo-table)** | さまざまなプラットフォームからの AI エージェントとそのプロパティに関する情報 |
 | **[AlertEvidence](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-alertevidence-table)** | アラートに関連付けられているFiles、IP アドレス、URL、ユーザー、またはデバイス |
 | **[AlertInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-alertinfo-table)** | Office 365、Microsoft Defender for Cloud Apps、Microsoft Defender for Identityに関するMicrosoft Defender for Endpoint、Microsoft Defenderからのアラート、重大度情報、脅威の分類を含む |
 | **[BehaviorEntities](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-behaviorentities-table)** (プレビュー) | Microsoft Defender for Cloud Apps (GCC では使用できません) とユーザーとエンティティの動作分析 (UEBA) の動作に関連するエンティティ (ファイル、プロセス、デバイス、ユーザーなど) |
@@ -8060,14 +7992,14 @@ Microsoft Sentinelは、これらのテーブルの一部からデータ コネ�
 | **[CloudAppEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudappevents-table)** | Office 365 およびその他のクラウド アプリとサービスのアカウントとオブジェクトに関連するイベント |
 | **[CloudAuditEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudauditevents-table)** | organizationのクラウド用Microsoft Defenderによって保護されたさまざまなクラウド プラットフォームのクラウド監査イベント |
 | **[CloudDnsEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-clouddnsevents-table)** | クラウド インフラストラクチャ環境からの DNS アクティビティ イベント |
-| **[CloudKeyVaultEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudkeyvaultevents-table)** (プレビュー) | Operations performed against Azure Key Vault resources |
+| **[CloudKeyVaultEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudkeyvaultevents-table)** (プレビュー) | Azure Key Vault リソースに対して実行される操作 |
 | **[CloudPolicyEnforcementEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudpolicyenforcementevents-table)** (プレビュー) | organizationのクラウド用Microsoft Defenderによって保護されるさまざまなクラウド プラットフォームのセキュリティ ゲート イベントのポリシー適用評価の決定とメタデータ |
 | **[CloudProcessEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudprocessevents-table)** (プレビュー) | organizationのコンテナーのMicrosoft Defenderによって保護されるさまざまなクラウド プラットフォームのクラウド プロセス イベント |
 | **[CloudStorageAggregatedEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudstorageaggregatedevents-table)** (プレビュー) | クラウド ストレージ アクティビティと関連イベント |
 | **[DataSecurityBehaviors](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-datasecuritybehaviors-table)** (プレビュー) | Microsoft Purview ソリューション スイートで構成されたユーザー定義ポリシーまたは既定のポリシーに違反する疑わしい可能性のあるユーザーの動作に関する分析情報 |
 | **[DataSecurityEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-datasecurityevents-table)** (プレビュー) | Microsoft Purview ソリューション スイートのユーザー定義ポリシーまたは既定のポリシーに違反するユーザー アクティビティに関する情報 |
 | **[DeviceBaselineComplianceAssessment](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicebaselinecomplianceassessment-table)** (プレビュー) | ベースライン コンプライアンス評価スナップショット。デバイス上のベースライン プロファイルに関連するさまざまなセキュリティ構成の状態を示します |
-| **[DeviceBaselineComplianceAssessmentKB](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicebaselinecomplianceassessmentkb-table)** (プレビュー) | ベースライン コンプライアンスによってデバイスを評価するために使用されるさまざまなセキュリティ構成に関する情報 |
+| **[DeviceBaselineComplianceAssessmentKB](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicebaselinecomplianceassessmentkb-table)** (Preview) | ベースライン コンプライアンスによってデバイスを評価するために使用されるさまざまなセキュリティ構成に関する情報 |
 | **[DeviceBaselineComplianceProfiles](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicebaselinecomplianceprofiles-table)** (プレビュー) | デバイス ベースライン コンプライアンスの監視に使用されるベースライン プロファイル |
 | **[DeviceEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceevents-table)** | Microsoft Defenderウイルス対策やエクスプロイト保護などのセキュリティ コントロールによってトリガーされるイベントを含む、複数のイベントの種類 |
 | **[DeviceFileCertificateInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicefilecertificateinfo-table)** | エンドポイント上の証明書検証イベントから取得した署名済みファイルの証明書情報 |
@@ -8081,7 +8013,7 @@ Microsoft Sentinelは、これらのテーブルの一部からデータ コネ�
 | **[DeviceRegistryEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceregistryevents-table)** | レジストリ エントリの作成と変更 |
 | **[DeviceTvmBrowserExtensions](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmbrowserextensions-table)** (プレビュー) | Microsoft Defender 脆弱性の管理からデバイスで見つかったブラウザー拡張機能のインストール |
 | **[DeviceTvmBrowserExtensionsKB](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmbrowserextensionskb-table)** (プレビュー) | Microsoft Defender 脆弱性の管理ブラウザー拡張機能ページで使用されるブラウザー拡張機能の詳細とアクセス許可情報 |
-| **[DeviceTvmCertificateInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmcertificateinfo-table)** (プレビュー) | Microsoft Defender 脆弱性の管理からのorganization内のデバイスの証明書情報 |
+| **[DeviceTvmCertificateInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmcertificateinfo-table)** (Preview) | Microsoft Defender 脆弱性の管理からのorganization内のデバイスの証明書情報 |
 | **[DeviceTvmHardwareFirmware](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmhardwarefirmware-table)** | Defender 脆弱性の管理によってチェックされるデバイスのハードウェアとファームウェアの情報 |
 | **[DeviceTvmInfoGathering](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvminfogathering-table)** | 構成と攻撃領域の状態を含むDefender 脆弱性の管理評価イベント |
 | **[DeviceTvmInfoGatheringKB](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvminfogatheringkb-table)** | `DeviceTvmInfogathering` テーブルで収集された評価イベントのメタデータ |
@@ -8089,9 +8021,9 @@ Microsoft Sentinelは、これらのテーブルの一部からデータ コネ�
 | **[DeviceTvmSecureConfigurationAssessmentKB](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmsecureconfigurationassessmentkb-table)** | デバイスを評価するためにMicrosoft Defender 脆弱性の管理によって使用されるさまざまなセキュリティ構成のナレッジ ベース。さまざまな標準とベンチマークへのマッピングが含まれます |
 | **[DeviceTvmSoftwareEvidenceBeta](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmsoftwareevidencebeta-table)** | デバイスで特定のソフトウェアが検出された場所に関する証拠情報 |
 | **[DeviceTvmSoftwareInventory](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table)** | デバイスにインストールされているソフトウェアのインベントリ (バージョン情報とサポート終了の状態を含む) |
-| **[DeviceTvmSoftwareVulnerabilities](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table)** | デバイスで見つかったソフトウェアの脆弱性と、各脆弱性に対処する利用可能なセキュリティ更新プログラムの一覧 |
+| **[DeviceTvmSoftwareの脆弱性](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table)** | デバイスで見つかったソフトウェアの脆弱性と、各脆弱性に対処する利用可能なセキュリティ更新プログラムの一覧 |
 | **[DeviceTvmSoftwareVulnerabilitiesKB](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilitieskb-table)** | 悪用コードが公開されているかどうかなど、公開されている脆弱性のサポート技術情報 |
-| **[DisruptionAndResponseEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-disruptionandresponseevents-table)** (プレビュー) | Microsoft Defender XDRでの[自動攻撃中断](https://learn.microsoft.com/ja-jp/defender-xdr/automatic-attack-disruption)イベント |
+| **[DisruptionAndResponseEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-disruptionandresponseevents-table)** (プレビュー) | [自動攻撃中断](https://learn.microsoft.com/ja-jp/defender-xdr/automatic-attack-disruption) および予測的シールドイベント(ブロックされたアクティビティ、ポリシー更新、アクション要求の結果を含む)(プレビュー) |
 | **[EmailAttachmentInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-emailattachmentinfo-table)** | メールに添付されたファイルに関する情報 |
 | **[EmailEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-emailevents-table)** | メールの配信やブロック イベントなど、Microsoft 365 のメール イベント |
 | **[EmailPostDeliveryEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-emailpostdeliveryevents-table)** | Microsoft 365 が受信者メールボックスに電子メールを配信した後に配信後に発生するセキュリティ イベント |
@@ -8108,11 +8040,12 @@ Microsoft Sentinelは、これらのテーブルの一部からデータ コネ�
 | **[IdentityInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-identityinfo-table)** | Microsoft Entra IDを含むさまざまなソースからのアカウント情報 |
 | **[IdentityLogonEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-identitylogonevents-table)** | Active Directory および Microsoft オンライン サービスでの認証イベント |
 | **[IdentityQueryEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-identityqueryevents-table)** | ユーザー、グループ、デバイス、ドメインなどの Active Directory オブジェクトのクエリ |
-| **[メッセージ内容](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-messagecontents-table)** | Microsoft Teamsのメッセージスニペットおよび関連するメッセージメタデータ |
+| **[メッセージ目次](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-messagecontents-table)** | Microsoft Teamsのメッセージスニペットおよび関連するメッセージメタデータ |
 | **[MessageEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-messageevents-table)** | 配信時にorganization内で送受信されるメッセージ |
 | **[MessagePostDeliveryEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-messagepostdeliveryevents-table)** | organizationのMicrosoft Teams メッセージの配信後に発生したセキュリティ イベント |
 | **[MessageUrlInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-messageurlinfo-table)** | organization内のMicrosoft Teams メッセージを介して送信される URL |
 | **[OAuthAppInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-oauthappinfo-table)** (プレビュー) | Microsoft Entra IDに登録され、Defender for Cloud Apps アプリ ガバナンス機能で利用できる Microsoft 365 接続 OAuth アプリケーション |
+| **[SOCHealth](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-sochealth-table)** (プレビュー) | サポートされている Microsoft Defender ワークロードのヘルス記録、現在の実行機能、アクションおよびプレイブックのヘルス(失敗とその原因を含む) |
 | **[UrlClickEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-urlclickevents-table)** | メール メッセージ、Teams、Office 365 アプリからの安全なリンクのクリック |
 <!-- /MSL-PAGE -->
 
@@ -8122,8 +8055,6 @@ Microsoft Sentinelは、これらのテーブルの一部からデータ コネ�
 ## 高度なハンティングでの Microsoft Security Copilot - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-security-copilot
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: Microsoft DefenderのさまざまなMicrosoft Security Copilot高度なハンティング機能について説明します。
 
 重要
@@ -8193,8 +8124,6 @@ Threat Hunting Assistantは、固定されたテーブルリストを使うの�
 ## Microsoft Security Copilot の高度なハンティング クエリ アシスタント - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-security-copilot-query-assistant
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: Microsoft Security Copilot Threat Hunting AssistantがKQLクエリの生成をどのように支援するかを学びましょう。
 
 [Microsoft DefenderのMicrosoft Security Copilot](https://learn.microsoft.com/ja-jp/defender-xdr/security-copilot-in-microsoft-365-defender)には、高度なハンティング用のクエリアシスタント機能が含まれています。
@@ -8266,8 +8195,6 @@ Threat Hunting AssistantがKQLクエリを生成したら、「 **Run query** �
 ## 高度なハンティングでの Microsoft Security Copilot 脅威ハンティング アシスタント - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-security-copilot-threat-hunting-assistant
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: Microsoft Security Copilot Threat Hunting Assistantが自然言語を使って脅威を調査するのに役立つ方法を学びましょう。
 
 Microsoft Security Copilot Threat Hunting Assistantは、AI搭載の体験であり、自然言語を使って脅威を最初から最後まで調査できることで、脅威ハンティングを革新します。 従来のハンティング手法がKustoクエリ言語(KQL)の専門知識に大きく依存するのに対し、Threat Hunting Assistantは複雑なデータを迅速かつ直感的に実行可能な洞察に変換し、調査を行動へと導きます。
@@ -8383,8 +8310,6 @@ Warning
 ## Microsoft Defender XDRの高度なハンティングでの SeenBy() 関数 - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-seenby-function
-- Service: defender-xdr / adv-hunting
-- Article date: 2025-08-05
 - Summary: SeenBy() 関数を使用して、特定のデバイスを検出したオンボード デバイスを検索する方法について説明します。
 
 `SeenBy()`関数が呼び出され、デバイス検出機能を使用して特定のデバイスが表示されたオンボード デバイスの一覧が表示されます。
@@ -8424,8 +8349,6 @@ DeviceInfo
 ## Microsoft Defender 高度なハンティングで共有クエリを使用する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-shared-queries
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-02
 - Summary: 定義済みおよび共有クエリを使用して、脅威の捜索をすぐに開始します。 クエリを公開または組織に共有します。
 
 [高度なハンティング](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview) クエリは、組織内のユーザーと共有できます。 自分だけがアクセスできるクエリを保存することもできます。 GitHubのコミュニティクエリも利用可能です。 保存されたクエリがあれば、すぐに脅威の探しを始めることができます。 クエリを一から書く必要はありません。
@@ -8484,12 +8407,71 @@ Microsoftのセキュリティ研究者は、新興の脅威に関連する活�
 
 ---
 
+<!-- MSL-PAGE {"url":"defender-xdr/advanced-hunting-synthetic-media-detection-events"} -->
+## 高度なハンティングスキーマ内のSyntheticMediaDetectionEventsテーブル - Microsoft Defender
+
+- Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-synthetic-media-detection-events
+- Summary: Microsoft Teamsにおける合成メディア(ディープフェイク)検出イベントの詳細を含む、高度なハンティングスキーマ内のSyntheticMediaDetectionEventsテーブルについて学びます。
+
+[高度なハンティング](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview)スキーマの`SyntheticMediaDetectionEvents`テーブルには、組織内のMicrosoft Teamsにおける合成メディア(ディープフェイク)検出イベントの詳細が含まれています。
+
+この高度なハンティング テーブルは、Office 365のMicrosoft Defenderからのレコードによって設定されます。 もし組織がMicrosoft Defenderでサービスを展開していなければ、テーブルを使うクエリは動作せず、結果も返されません。 Defender ポータルでDefender for Office 365をデプロイする方法の詳細については、「[サポートされているサービスのデプロイ」](https://learn.microsoft.com/ja-jp/defender-xdr/deploy-supported-services)を参照してください。
+
+Note
+
+この表には、承認された検出エンジンを使用している場合のみが含まれます:Microsoft またはサードパーティ製エンジン(GetReal、Pindrop、Reality Defender、または Resemble AI)です。
+
+### Schema
+
+高度な捜索スキーマのその他のテーブルの詳細については、「[高度な捜索のリファレンス](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-schema-tables)」 を参照してください。
+
+| 列名 | データの種類 | Description |
+| --- | --- | --- |
+| `DetectionId` | `string` | この検出イベントの一意識別子 |
+| `Timestamp` | `datetime` | 活動が記録された日時 |
+| `Severity` | `string` | 検出の重大度;可能な値:高、中、または低 |
+| `ConfidenceScore` | `real` | 合成メディアが悪意(例:なりすまし、詐欺、ソーシャルエンジニアリングなど)で使用された可能性が高いか、悪意のある使用(AI生成アバターやアクセシビリティツール)でなかったかを示します。 |
+| `IsMalicious` | `boolean` | 合成メディアが悪意(例:なりすまし、詐欺、ソーシャルエンジニアリングなど)で使用された可能性が高いか、悪意のある使用(AI生成アバターやアクセシビリティツール)でなかったかを示します。 |
+| `SourceType` | `string` | 検出イベントが発生した Microsoft 365 アプリケーション |
+| `SourceId` | `string` | 送信元の一意識別子(例:会議や通話のコールID、メールのネットワークメッセージID、ファイルIDなど) |
+| `SourceContextUrl` | `string` | ソースのURL(例:会議URLやファイルのURL) |
+| `SourceContextName` | `string` | ソースの名前(例:会議名、ファイル名、またはメール名) |
+| `SourceContextType` | `string` | ソースのコンテキスト(例:予定会議、臨時会議、または定期的な会議) |
+| `DetectedUserIdType` | `string` | DetectedUserIdを解釈するための識別子の種類;可能な値:PSTN(電話番号)、エンタープライズ、コンシューマー、またはボット |
+| `DetectedUserDisplayName` | `string` | 合成メディアを使用しているとフラグが付けられたユーザーの表示名 |
+| `DetectionProviderName` | `string` | 合成メディアを識別した検出ボットまたはアプリケーションの名前 |
+| `Modality` | `string` | 解析対象コンテンツの種類;可能な値:オーディオ、ビデオ、マルチモーダル、または画像 |
+| `IsRealTime` | `boolean` | 検出がセッション中にリアルタイム(`true`)で行われたのか、セッション後の解析(`false`)で発生したのかを示します。 |
+| `ContentDurationSec` | `real` | 疑わしいコンテンツセグメントの持続時間(秒) |
+| `Detections` | `dynamic` | 各検出モデルの詳細結果;各エントリにはモデル名、解析されたコンテンツタイプ、検出タスク、タイムセグメント、信頼度スコアが含まれます。 |
+| `PrimaryModelTasks` | `string` | 検出された主な合成媒体の種類 |
+
+### 検出と通話活動を相関させる
+
+`SyntheticMediaDetectionEvents` の `SourceId` 列を [CallActivityEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-callactivityevents-table) テーブルの `CallId` 列と結合すると、同じMicrosoft Teams通話または会議で記録されたアクティビティが表示されます。
+
+次のクエリは、最新の呼び出しアクティビティから開始する、最大500件の一致する検出およびアクティビティレコードを返します。 `inner`結合は、コールIDが一致するレコードのみを返し、同一通話の複数の検出やアクティビティを保持します。
+
+```kusto
+CallActivityEvents
+| join kind=inner (
+    SyntheticMediaDetectionEvents
+    | where isnotempty(SourceId)
+) on $left.CallId == $right.SourceId
+| project DetectionTimestamp = Timestamp, DetectionId, Severity,
+    DetectedUserDisplayName, CallId, ActivityTimestamp, ActivityType,
+    ActivityInitiatorDisplayName
+| order by ActivityTimestamp desc
+| take 500
+```
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"defender-xdr/advanced-hunting-take-action"} -->
 ## Microsoft Defender XDRで高度なハンティング結果に対するアクションを実行する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-take-action
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-07-27
 - Summary: Microsoft Defender XDRの高度なハンティングクエリ結果から、デバイス、アイデンティティ、ファイル、メールに対して直接応答アクションを行う方法を学びましょう。
 
 重要
@@ -8620,8 +8602,6 @@ Microsoft Entra恒等式の場合、すべてのアクションに対して`Acco
 ## 高度なハンティング スキーマの UrlClickEvents テーブル - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-urlclickevents-table
-- Service: defender-xdr / adv-hunting
-- Article date: 2026-06-04
 - Summary: 高度なハンティング スキーマの UrlClickEvents テーブルを使用して、フィッシング キャンペーンと不審なクリックを検索する方法について説明します。
 
 高度なハンティング スキーマの`UrlClickEvents`テーブルには、サポートされているデスクトップ、モバイル、Web アプリの電子メール メッセージ、Microsoft Teams、Office 365 アプリからの[安全なリンク](https://learn.microsoft.com/ja-jp/defender-office-365/safe-links-about)のクリックに関する情報が含まれています。
@@ -8673,8 +8653,6 @@ UrlClickEvents
 ## 悪意のあるExchange コネクタのアラートを調査して分類する - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/alert-classification-malicious-exchange-connectors
-- Service: defender-xdr
-- Article date: 2026-07-02
 - Summary: 悪意のあるExchange コネクタ アクティビティに関するアラートを調査して分類し、攻撃からネットワークを保護する方法について説明します。
 
 脅威アクターは、侵害された Microsoft Exchange コネクタを使用して、正当なメールを偽装して、スパムやフィッシングメールを一括で送信し、受信者を疑う必要がありません。 コネクタが侵害されているため、通常、メールは受信者によって信頼されます。 この種のフィッシング メールは、フィッシング キャンペーンや法人メール侵害 (BEC) シナリオの一般的なベクトルです。 したがって、受信者の成功する可能性が高いため、侵害されたコネクタを通じて送信されるメールは厳重に監視する必要があります。
@@ -8887,8 +8865,6 @@ UrlClickEvents
 ## パスワード スプレー攻撃のアラート分類 - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/alert-classification-password-spray-attack
-- Service: defender-xdr
-- Article date: 2026-07-02
 - Summary: パスワード スプレー攻撃アラートを調査し、真陽性または偽陽性として分類します。 組織の保護に役立つ推奨される修復手順が含まれています。
 
 脅威アクターは、革新的な方法を使用してターゲット環境を侵害します。 牽引力を得る攻撃の 1 つの種類は、攻撃者が最小限の労力でネットワーク内の多くのアカウントにアクセスすることを目指すパスワード スプレー攻撃です。 脅威アクターが 1 つのアカウントで多くのパスワードを試す従来のブルート フォース攻撃とは異なり、パスワード スプレー攻撃では、一般的に使用されるパスワードのセットが限られている多くのアカウントの正しいパスワードを推測することに重点を置きます。 パスワードスプレー技術により、パスワードが弱い、または簡単に推測できる組織に対して特に効果的であり、深刻なデータ漏洩や組織の財務損失を引き起こします。
@@ -9069,8 +9045,6 @@ CloudAppEvents
 ## Microsoft Defender XDRのアラート分類プレイブック - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/alert-classification-playbooks
-- Service: defender-xdr
-- Article date: 2026-07-02
 - Summary: 既知の攻撃に関するアラートを確認し、攻撃を修復し、ネットワークを保護するために推奨されるアクションを実行します。
 
 ### 概要

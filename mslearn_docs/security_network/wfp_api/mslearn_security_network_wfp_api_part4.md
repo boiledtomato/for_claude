@@ -1,1127 +1,7 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Windows Filtering Platform API リファレンス (fwpmu / IPsec など) (part 4)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 69
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes"} -->
-## Ipsectypes.h ヘッダー - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2019-01-11
-
-このヘッダーは、Windows フィルター プラットフォームで使用されます。 詳細については、次を参照してください。
-
-- [Windows フィルタリング プラットフォーム](https://learn.microsoft.com/ja-jp/windows/win32/api/_fwp/)
-
-ipsectypes.h には、次のプログラミング インターフェイスが含まれています。
-
-### 構造
-
-| - |
-| --- |
-| [IPSEC_ADDRESS_INFO0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_address_info0)モバイルの追加アドレス情報を格納するために使用されます。 |
-| [IPSEC_AGGREGATE_DROP_PACKET_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics0)集約された IPsec カーネル パケット ドロップ統計を格納します。IPSEC\_AGGREGATE\_DROP\_PACKET\_STATISTICS0は、Windows Vista で使用されるIPSEC\_AGGREGATE\_DROP\_PACKET\_STATISTICSの具体的な実装であることに注意してください。 |
-| [IPSEC_AGGREGATE_DROP_PACKET_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics1)集約された IPsec カーネル パケット ドロップ統計を格納します。 |
-| [IPSEC_AGGREGATE_SA_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_sa_statistics0)集約された IPsec カーネル セキュリティ アソシエーション (SA) 統計情報を格納します。 |
-| [IPSEC_AH_DROP_PACKET_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_ah_drop_packet_statistics0)IPsec AH ドロップ パケット統計情報を格納します。 |
-| [IPSEC_AUTH_AND_CIPHER_TRANSFORM0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_and_cipher_transform0)IPsec クイック モード ポリシーで SA 変換のハッシュと暗号化固有の情報を一緒に格納するために使用されます。 |
-| [IPSEC_AUTH_TRANSFORM_ID0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform_id0)IPsec セキュリティ アソシエーション (SA) で使用されるハッシュ アルゴリズムを一意に識別するために使用されます。 |
-| [IPSEC_AUTH_TRANSFORM0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform0)SA 変換のハッシュ固有の情報を指定します。 |
-| [IPSEC_CIPHER_TRANSFORM_ID0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform_id0)IPsec SA で使用される暗号化アルゴリズムを一意に識別するために使用される情報を指定します。 |
-| [IPSEC_CIPHER_TRANSFORM0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform0)SA 変換の暗号化固有の情報を IPsec クイック モード ポリシーに格納するために使用されます。 |
-| [IPSEC_DOSP_OPTIONS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_dosp_options0)IPsec DoS Protection の構成パラメーターを格納するために使用されます。 |
-| [IPSEC_DOSP_STATE_ENUM_TEMPLATE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_dosp_state_enum_template0)IPSEC\_DOSP\_STATE\_ENUM\_TEMPLATE0構造体。 |
-| [IPSEC_DOSP_STATE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_dosp_state0)IPsec DoS Protection の状態情報を格納するために使用されます。 |
-| [IPSEC_DOSP_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_dosp_statistics0)IPSEC\_DOSP\_STATISTICS0構造体。 |
-| [IPSEC_ESP_DROP_PACKET_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_esp_drop_packet_statistics0)ESP ドロップ パケット統計情報を格納します。 |
-| [IPSEC_GETSPI0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_getspi0)IPSEC\_GETSPI0構造体には、IPsec ドライバーにセキュリティ パラメーター インデックス (SPI) を要求するときに指定する必要がある情報が含まれています。注 IPSEC\_GETSPI0は、Windows Vista で使用されるIPSEC\_GETSPIの具体的な実装です。 |
-| [IPSEC_GETSPI1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_getspi1)IPSEC\_GETSPI1構造体には、IPsec ドライバーからセキュリティ パラメーター インデックス (SPI) を要求するときに指定する必要がある情報が含まれています。IPSEC\_GETSPI1は、Windows 7 以降で使用IPSEC\_GETSPIの具体的な実装であることに注意してください。 |
-| [IPSEC_ID0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_id0)IPsec によって認証される ID に対応する情報が含まれます。 |
-| [IPSEC_KEY_MANAGER0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_key_manager0)キー管理コールバックを IPsec に登録するために使用されます。 |
-| [IPSEC_KEYING_POLICY0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_keying_policy0)IPsec に対して試行されるキー モジュールの順序指定されていないセットを定義します。 (IPSEC\_KEYING\_POLICY0) |
-| [IPSEC_KEYING_POLICY1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_keying_policy1)IPsec に対して試行されるキー モジュールの順序指定されていないセットを定義します。 (IPSEC\_KEYING\_POLICY1) |
-| [IPSEC_KEYMODULE_STATE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_keymodule_state0)インターネット プロトコル セキュリティ (IPsec) キーモジュール固有の情報を格納します。 |
-| [IPSEC_PROPOSAL0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_proposal0)IPsec クイック モードの提案を格納するために使用します。 |
-| [IPSEC_SA_AUTH_AND_CIPHER_INFORMATION0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_auth_and_cipher_information0)IPsec セキュリティ アソシエーション (SA) の認証アルゴリズムと暗号化アルゴリズムに関する情報を格納します。 |
-| [IPSEC_SA_AUTH_INFORMATION0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_auth_information0)IPsec セキュリティ アソシエーション (SA) の認証アルゴリズムに関する情報を格納します。 |
-| [IPSEC_SA_BUNDLE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_bundle0)IPsec セキュリティ アソシエーション (SA) バンドルに関する情報を格納するために使用されます。 (IPSEC\_SA\_BUNDLE0) |
-| [IPSEC_SA_BUNDLE1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_bundle1)IPsec セキュリティ アソシエーション (SA) バンドルに関する情報を格納するために使用されます。 (IPSEC\_SA\_BUNDLE1) |
-| [IPSEC_SA_CIPHER_INFORMATION0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_cipher_information0)IPsec セキュリティ アソシエーション (SA) の暗号化アルゴリズムに関する情報を格納します。 |
-| [IPSEC_SA_CONTEXT_CHANGE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context_change0)IPsec セキュリティ アソシエーション (SA) コンテキストの変更に関する情報が含まれます。 |
-| [IPSEC_SA_CONTEXT_ENUM_TEMPLATE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context_enum_template0)セキュリティ関連付け (SA) コンテキストを列挙するために使用される列挙テンプレート。 |
-| [IPSEC_SA_CONTEXT_SUBSCRIPTION0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context_subscription0)特定の IPsec セキュリティ アソシエーション (SA) コンテキストに関する通知をサブスクライブするために使用される情報を格納します。 |
-| [IPSEC_SA_CONTEXT0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context0)受信と送信の SA ペアをカプセル化します。 |
-| [IPSEC_SA_CONTEXT1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context1)受信と送信のセキュリティ アソシエーション (SA) のペアをカプセル化します。 |
-| [IPSEC_SA_DETAILS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_details0)IPsec セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。 (IPSEC\_SA\_DETAILS0) |
-| [IPSEC_SA_DETAILS1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_details1)IPsec セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。 (IPSEC\_SA\_DETAILS1) |
-| [IPSEC_SA_ENUM_TEMPLATE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_enum_template0)IPsec セキュリティ 関連付け (CA) の列挙を制限するために使用されるテンプレートを指定します。 |
-| [IPSEC_SA_IDLE_TIMEOUT0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_idle_timeout0)IPsec ポリシーのセキュリティ アソシエーション (SA) アイドル タイムアウト。 |
-| [IPSEC_SA_LIFETIME0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_lifetime0)IPsec セキュリティ アソシエーション (SA) の有効期間を秒単位/キロバイト/パケット単位で格納します。 |
-| [IPSEC_SA_TRANSFORM0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_transform0)IPsec セキュリティ アソシエーション (SA) 変換を IPsec クイック モード ポリシーに格納するために使用されます。 |
-| [IPSEC_SA0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa0)IPsec セキュリティ アソシエーション (SA) に関する情報を格納するために使用されます。 |
-| [IPSEC_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_statistics0)IPsec 統計構造の最上位レベルです。 (IPSEC\_STATISTICS0) |
-| [IPSEC_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_statistics1)IPsec 統計構造の最上位レベルです。 (IPSEC\_STATISTICS1) |
-| [IPSEC_TOKEN0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_token0)IPsec 固有のアクセス トークンに関するさまざまな情報。 |
-| [IPSEC_TRAFFIC_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_traffic_statistics0)IPsec トラフィックの統計情報を格納します。 (IPSEC\_TRAFFIC\_STATISTICS0) |
-| [IPSEC_TRAFFIC_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_traffic_statistics1)IPsec トラフィックの統計情報を格納します。 (IPSEC\_TRAFFIC\_STATISTICS1) |
-| [IPSEC_TRAFFIC0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_traffic0)IPsec トラフィックを記述するパラメーターを指定します。 (IPSEC\_TRAFFIC0) |
-| [IPSEC_TRAFFIC1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_traffic1)IPsec トラフィックを記述するパラメーターを指定します。 (IPSEC\_TRAFFIC1) |
-| [IPSEC_TRANSPORT_POLICY0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_transport_policy0)トランスポート モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC\_TRANSPORT\_POLICY0) |
-| [IPSEC_TRANSPORT_POLICY1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_transport_policy1)トランスポート モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC\_TRANSPORT\_POLICY1) |
-| [IPSEC_TRANSPORT_POLICY2](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_transport_policy2)トランスポート モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC\_TRANSPORT\_POLICY2) |
-| [IPSEC_TUNNEL_ENDPOINT0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoint0)トンネル モード SA のエンドポイントのアドレス情報を格納するために使用されます。 |
-| [IPSEC_TUNNEL_ENDPOINTS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoints0)トンネル モード SA のエンドポイントを格納するために使用されます。 (IPSEC\_TUNNEL\_ENDPOINTS0) |
-| [IPSEC_TUNNEL_ENDPOINTS1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoints1)トンネル モード SA のエンドポイントを格納するために使用されます。 (IPSEC\_TUNNEL\_ENDPOINTS1) |
-| [IPSEC_TUNNEL_ENDPOINTS2](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoints2)トンネル モード SA のエンドポイントを格納するために使用されます。 (IPSEC\_TUNNEL\_ENDPOINTS2) |
-| [IPSEC_TUNNEL_POLICY0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_policy0)トンネル モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC\_TUNNEL\_POLICY0) |
-| [IPSEC_TUNNEL_POLICY1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_policy1)トンネル モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC\_TUNNEL\_POLICY1) |
-| [IPSEC_TUNNEL_POLICY2](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_policy2)トンネル モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC\_TUNNEL\_POLICY2) |
-| [IPSEC_V4_UDP_ENCAPSULATION0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_v4_udp_encapsulation0)セキュリティ ペイロード (ESP) カプセル化カプセル化用のユーザー データグラム プロトコル (UDP) カプセル化ポートを格納します。 |
-
-### 列挙
-
-| - |
-| --- |
-| [IPSEC_AUTH_TYPE](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_auth_type)データ配信元の認証と整合性保護のために IPsec SA で使用されるハッシュ アルゴリズムの種類を示します。 |
-| [IPSEC_CIPHER_TYPE](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_cipher_type)データ プライバシーのために IPsec SA で使用される暗号化アルゴリズムの種類を示します。 |
-| [IPSEC_FAILURE_POINT](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_failure_point)IPsec が失敗した時点。 |
-| [IPSEC_PFS_GROUP](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_pfs_group)クイック モード PFS (Perfect Forward Secrecy) に使用する Diffie Hellman アルゴリズムを指定します。 |
-| [IPSEC_SA_CONTEXT_EVENT_TYPE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_sa_context_event_type0)IPsec セキュリティ アソシエーション (SA) コンテキスト変更イベントの種類を指定します。 |
-| [IPSEC_TOKEN_MODE](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_mode)トークンを取得できるさまざまな IPsec モード。 |
-| [IPSEC_TOKEN_PRINCIPAL](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_principal)アクセス トークン プリンシパル。 |
-| [IPSEC_TOKEN_TYPE](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_type)IPsec トークンの種類。 |
-| [IPSEC_TRAFFIC_TYPE](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_traffic_type)記述する IPsec トラフィックの種類を指定します。 |
-| [IPSEC_TRANSFORM_TYPE](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_transform_type)IPsec セキュリティ アソシエーション (SA) 変換の種類を示します。 |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_auth_type"} -->
-## IPSEC_AUTH_TYPE (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_auth_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: データ配信元の認証と整合性保護のために IPsec SA で使用されるハッシュ アルゴリズムの種類を示します。
-
-**IPSEC\_AUTH\_TYPE**列挙型は、データ配信元の認証と整合性保護のために IPsec SA で使用されるハッシュ アルゴリズムの種類を示します。
-
-### 構文
-
-```cpp
-typedef enum IPSEC_AUTH_TYPE_ {
-  IPSEC_AUTH_MD5 = 0,
-  IPSEC_AUTH_SHA_1,
-  IPSEC_AUTH_SHA_256,
-  IPSEC_AUTH_AES_128,
-  IPSEC_AUTH_AES_192,
-  IPSEC_AUTH_AES_256,
-  IPSEC_AUTH_MAX
-} IPSEC_AUTH_TYPE;
-```
-
-### 定数
-
-| - |
-| --- |
-| `IPSEC_AUTH_MD5`値: *0*MD5 ハッシュ アルゴリズムを指定します。 詳細については [、RFC 1321](https://www.ietf.org/rfc/rfc1321.txt) を参照してください。 |
-| `IPSEC_AUTH_SHA_1`SHA 1 ハッシュ アルゴリズムを指定します。 詳細については、NIST、FIPS PUB 180-1 を参照してください。 |
-| `IPSEC_AUTH_SHA_256`SHA 256 ハッシュ アルゴリズムを指定します。詳細については、「NIST、ドラフト FIPS PUB 180-2」を参照してください。**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-| `IPSEC_AUTH_AES_128`128 ビット AES ハッシュ アルゴリズムを指定します。**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-| `IPSEC_AUTH_AES_192`192 ビット AES ハッシュ アルゴリズムを指定します。**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-| `IPSEC_AUTH_AES_256`256 ビットの AES ハッシュ アルゴリズムを指定します。**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-| `IPSEC_AUTH_MAX`テスト目的の最大値。 |
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_cipher_type"} -->
-## IPSEC_CIPHER_TYPE (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_cipher_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: データ プライバシーのために IPsec SA で使用される暗号化アルゴリズムの種類を示します。
-
-**IPSEC\_CIPHER\_TYPE**列挙型は、データ プライバシーのために IPsec SA で使用される暗号化アルゴリズムの種類を示します。
-
-### 構文
-
-```cpp
-typedef enum IPSEC_CIPHER_TYPE_ {
-  IPSEC_CIPHER_TYPE_DES = 1,
-  IPSEC_CIPHER_TYPE_3DES,
-  IPSEC_CIPHER_TYPE_AES_128,
-  IPSEC_CIPHER_TYPE_AES_192,
-  IPSEC_CIPHER_TYPE_AES_256,
-  IPSEC_CIPHER_TYPE_MAX
-} IPSEC_CIPHER_TYPE;
-```
-
-### 定数
-
-| - |
-| --- |
-| `IPSEC_CIPHER_TYPE_DES`値: *1*DES 暗号化を指定します。 |
-| `IPSEC_CIPHER_TYPE_3DES`3DES 暗号化を指定します。 |
-| `IPSEC_CIPHER_TYPE_AES_128`AES-128 暗号化を指定します。 |
-| `IPSEC_CIPHER_TYPE_AES_192`AES-192 暗号化を指定します。 |
-| `IPSEC_CIPHER_TYPE_AES_256`AES-256 暗号化を指定します。 |
-| `IPSEC_CIPHER_TYPE_MAX`テスト専用の最大値。 |
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_failure_point"} -->
-## IPSEC_FAILURE_POINT (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_failure_point
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: どの時点で IPsec が失敗したか。
-
-**IPSEC\_FAILURE\_POINT**列挙型は、IPsec が失敗した時点を指定します。
-
-### 構文
-
-```cpp
-typedef enum IPSEC_FAILURE_POINT_ {
-  IPSEC_FAILURE_NONE = 0,
-  IPSEC_FAILURE_ME,
-  IPSEC_FAILURE_PEER,
-  IPSEC_FAILURE_POINT_MAX
-} IPSEC_FAILURE_POINT;
-```
-
-### 定数
-
-| - |
-| --- |
-| `IPSEC_FAILURE_NONE`値: *0*IPsec は失敗していません。 |
-| `IPSEC_FAILURE_ME`ローカル システムは障害ポイントです。 |
-| `IPSEC_FAILURE_PEER`ピア システムは障害ポイントです。 |
-| `IPSEC_FAILURE_POINT_MAX`テストのみの最大値。 |
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_pfs_group"} -->
-## IPSEC_PFS_GROUP (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_pfs_group
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: クイック モード PFS (Perfect Forward Secrecy) に使用する Diffie Hellman アルゴリズムを指定します。
-
-**IPSEC\_PFS\_GROUP**列挙型は、クイック モード PFS (Perfect Forward Secrecy) に使用する Diffie Hellman アルゴリズムを指定します。
-
-### 構文
-
-```cpp
-typedef enum IPSEC_PFS_GROUP_ {
-  IPSEC_PFS_NONE = 0,
-  IPSEC_PFS_1,
-  IPSEC_PFS_2,
-  IPSEC_PFS_2048,
-  IPSEC_PFS_14,
-  IPSEC_PFS_ECP_256,
-  IPSEC_PFS_ECP_384,
-  IPSEC_PFS_MM,
-  IPSEC_PFS_24,
-  IPSEC_PFS_MAX
-} IPSEC_PFS_GROUP;
-```
-
-### 定数
-
-| - |
-| --- |
-| `IPSEC_PFS_NONE`値: *0*クイック モード PFS を指定しません。 |
-| `IPSEC_PFS_1`Diffie Hellman グループ 1 を指定します。 |
-| `IPSEC_PFS_2`Diffie Hellman グループ 2 を指定します。 |
-| `IPSEC_PFS_2048`Diffie Hellman グループ 14 を指定します。 |
-| `IPSEC_PFS_14`Diffie Hellman グループ 14 を指定します。**メモ** このグループは、導入時に Diffie Hellman グループ 2048 と呼ばれます。 その後、名前は標準用語と一致するように変更されています。**メモ**Windows 8とWindows Server 2012でのみ使用できます。 |
-| `IPSEC_PFS_ECP_256`Diffie Hellman ECP グループ 256 を指定します。 |
-| `IPSEC_PFS_ECP_384`Diffie Hellman ECP グループ 384 を指定します。 |
-| `IPSEC_PFS_MM`このクイック モードを含むメイン モードと同じ Diffie Hellman を使用します。 |
-| `IPSEC_PFS_24`Diffie Hellman グループ 24 を指定します。**メモ**Windows 8とWindows Server 2012でのみ使用できます。 |
-| `IPSEC_PFS_MAX`テストのみの最大値。 |
-
-### 要件
-
-| 要件 | 値 |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_sa_context_event_type0"} -->
-## IPSEC_SA_CONTEXT_EVENT_TYPE0 (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_sa_context_event_type0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: IPsec セキュリティ関連付け (SA) コンテキスト変更イベントの種類を指定します。
-
-**IPSEC\_SA\_CONTEXT\_EVENT\_TYPE0**列挙は、IPsec セキュリティ関連付け (SA) コンテキスト変更イベントの種類を指定します。
-
-### 構文
-
-```cpp
-typedef enum IPSEC_SA_CONTEXT_EVENT_TYPE0_ {
-  IPSEC_SA_CONTEXT_EVENT_ADD = 1,
-  IPSEC_SA_CONTEXT_EVENT_DELETE,
-  IPSEC_SA_CONTEXT_EVENT_MAX
-} IPSEC_SA_CONTEXT_EVENT_TYPE0;
-```
-
-### 定数
-
-| - |
-| --- |
-| `IPSEC_SA_CONTEXT_EVENT_ADD`値: *1*新しい IPsec SA コンテキストが追加されました。 |
-| `IPSEC_SA_CONTEXT_EVENT_DELETE`IPsec SA コンテキストが削除されました。 |
-| `IPSEC_SA_CONTEXT_EVENT_MAX`テスト目的の最大値。 |
-
-### 要件
-
-| 要件 | 値 |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows 8 [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2012 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_mode"} -->
-## IPSEC_TOKEN_MODE (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_mode
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: トークンを取得できるさまざまな IPsec モード。
-
-**IPSEC\_TOKEN\_MODE**列挙型は、トークンを取得できるさまざまな IPsec モードを指定します。
-
-### 構文
-
-```cpp
-typedef enum IPSEC_TOKEN_MODE_ {
-  IPSEC_TOKEN_MODE_MAIN = 0,
-  IPSEC_TOKEN_MODE_EXTENDED,
-  IPSEC_TOKEN_MODE_MAX
-} IPSEC_TOKEN_MODE;
-```
-
-### 定数
-
-| - |
-| --- |
-| `IPSEC_TOKEN_MODE_MAIN`値: *0*トークンは、メイン モードで取得されました。 |
-| `IPSEC_TOKEN_MODE_EXTENDED`トークンは拡張モードで取得されました。 |
-| `IPSEC_TOKEN_MODE_MAX`テストのみの最大値。 |
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_principal"} -->
-## IPSEC_TOKEN_PRINCIPAL (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_principal
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: アクセス トークン プリンシパル。
-
-**IPSEC\_TOKEN\_PRINCIPAL**列挙型は、アクセス トークン プリンシパルを指定します。
-
-### 構文
-
-```cpp
-typedef enum IPSEC_TOKEN_PRINCIPAL_ {
-  IPSEC_TOKEN_PRINCIPAL_LOCAL = 0,
-  IPSEC_TOKEN_PRINCIPAL_PEER,
-  IPSEC_TOKEN_PRINCIPAL_MAX
-} IPSEC_TOKEN_PRINCIPAL;
-```
-
-### 定数
-
-| - |
-| --- |
-| `IPSEC_TOKEN_PRINCIPAL_LOCAL`値: *0*IPsec アクセス トークンのプリンシパルは "ローカル" です。 |
-| `IPSEC_TOKEN_PRINCIPAL_PEER`IPsec アクセス トークンのプリンシパルは "ピア" です。 |
-| `IPSEC_TOKEN_PRINCIPAL_MAX`テスト専用の最大値。 |
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_type"} -->
-## IPSEC_TOKEN_TYPE (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: IPsec トークンの種類。
-
-**IPSEC\_TOKEN\_TYPE**列挙型は、IPsec トークンの種類を指定します。
-
-### 構文
-
-```cpp
-typedef enum IPSEC_TOKEN_TYPE_ {
-  IPSEC_TOKEN_TYPE_MACHINE = 0,
-  IPSEC_TOKEN_TYPE_IMPERSONATION,
-  IPSEC_TOKEN_TYPE_MAX
-} IPSEC_TOKEN_TYPE;
-```
-
-### 定数
-
-| - |
-| --- |
-| `IPSEC_TOKEN_TYPE_MACHINE`値: *0*マシン トークン。 |
-| `IPSEC_TOKEN_TYPE_IMPERSONATION`偽装トークン。 |
-| `IPSEC_TOKEN_TYPE_MAX`テストのみの最大値。 |
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_traffic_type"} -->
-## IPSEC_TRAFFIC_TYPE (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_traffic_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: 記述する IPsec トラフィックの種類を指定します。
-
-**IPSEC\_TRAFFIC\_TYPE**列挙型は、記述する IPsec トラフィックの種類を指定します。
-
-### 構文
-
-```cpp
-typedef enum IPSEC_TRAFFIC_TYPE_ {
-  IPSEC_TRAFFIC_TYPE_TRANSPORT = 0,
-  IPSEC_TRAFFIC_TYPE_TUNNEL,
-  IPSEC_TRAFFIC_TYPE_MAX
-} IPSEC_TRAFFIC_TYPE;
-```
-
-### 定数
-
-| - |
-| --- |
-| `IPSEC_TRAFFIC_TYPE_TRANSPORT`値: *0*トランスポート トラフィックを指定します。 |
-| `IPSEC_TRAFFIC_TYPE_TUNNEL`トンネル トラフィックを指定します。 |
-| `IPSEC_TRAFFIC_TYPE_MAX`テスト専用の最大値。 |
-
-### 要件
-
-| 要件 | 値 |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_transform_type"} -->
-## IPSEC_TRANSFORM_TYPE (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_transform_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: IPsec セキュリティ関連付け (SA) 変換の種類を示します。
-
-**IPSEC\_TRANSFORM\_TYPE**列挙型は、IPsec セキュリティ関連付け (SA) 変換の種類を示します。
-
-### 構文
-
-```cpp
-typedef enum IPSEC_TRANSFORM_TYPE_ {
-  IPSEC_TRANSFORM_AH = 1,
-  IPSEC_TRANSFORM_ESP_AUTH,
-  IPSEC_TRANSFORM_ESP_CIPHER,
-  IPSEC_TRANSFORM_ESP_AUTH_AND_CIPHER,
-  IPSEC_TRANSFORM_ESP_AUTH_FW,
-  IPSEC_TRANSFORM_TYPE_MAX
-} IPSEC_TRANSFORM_TYPE;
-```
-
-### 定数
-
-| - |
-| --- |
-| `IPSEC_TRANSFORM_AH`値: *1*認証ヘッダー (AH) 変換を指定します。 |
-| `IPSEC_TRANSFORM_ESP_AUTH`カプセル化セキュリティ ペイロード (ESP) 認証専用変換を指定します。 |
-| `IPSEC_TRANSFORM_ESP_CIPHER`ESP 暗号変換を指定します。 |
-| `IPSEC_TRANSFORM_ESP_AUTH_AND_CIPHER`ESP 認証と暗号変換を指定します。 |
-| `IPSEC_TRANSFORM_ESP_AUTH_FW`最初のパケットを 2 回送信することを指定します。ESP/AH カプセル化では 1 回、クリア テキストでは 1 回です。 その後、セッション全体がクリア テキストで送信されます。初期パケットを使用すると、既存のファイアウォール規則を接続に適用できます。 後続のクリア テキスト データ ストリームを使用すると、仲介者はストリームを変更できます。**メモ** Windows Server 2008 R2、Windows 7 以降でのみ使用できます。 |
-| `IPSEC_TRANSFORM_TYPE_MAX`テストのみの最大値。 |
-
-### 要件
-
-| 要件 | 値 |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_address_info0"} -->
-## IPSEC_ADDRESS_INFO0 (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_address_info0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: モバイルの追加アドレス情報を格納するために使用されます。
-
-**IPSEC\_ADDRESS\_INFO0**構造は、モバイルの追加アドレス情報を格納するために使用されます。
-
-### 構文
-
-```cpp
-typedef struct IPSEC_ADDRESS_INFO0_ {
-  UINT32           numV4Addresses;
-  UINT32           *v4Addresses;
-  UINT32           numV6Addresses;
-  FWP_BYTE_ARRAY16 *v6Addresses;
-} IPSEC_ADDRESS_INFO0;
-```
-
-### メンバー
-
-`numV4Addresses`
-
-**v4Addresses** メンバーに格納されている IPv4 アドレスの数。
-
-`v4Addresses`
-
-ピアに示す IPv4 ローカル アドレスの配列。
-
-`numV6Addresses`
-
-**v6Addresses** メンバーに格納されている IPv6 アドレスの数。
-
-`v6Addresses`
-
-ピアに示す IPv6 ローカル アドレスの配列。
-
-### 解説
-
-**IPSEC\_ADDRESS\_INFO0** は、IPSEC\_ADDRESS\_INFOの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows 7 [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 R2 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics0"} -->
-## IPSEC_AGGREGATE_DROP_PACKET_STATISTICS0 (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: 集約された IPsec カーネル パケット ドロップ統計情報を格納します。注 IPSEC_AGGREGATE_DROP_PACKET_STATISTICS0は、Windows Vista で使用されるIPSEC_AGGREGATE_DROP_PACKET_STATISTICSの特定の実装です。
-
-[IPSEC_AGGREGATE_DROP_PACKET_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics1)を使用できます。
-
-### 構文
-
-```cpp
-typedef struct IPSEC_AGGREGATE_DROP_PACKET_STATISTICS0_ {
-  UINT32 invalidSpisOnInbound;
-  UINT32 decryptionFailuresOnInbound;
-  UINT32 authenticationFailuresOnInbound;
-  UINT32 udpEspValidationFailuresOnInbound;
-  UINT32 replayCheckFailuresOnInbound;
-  UINT32 invalidClearTextInbound;
-  UINT32 saNotInitializedOnInbound;
-  UINT32 receiveOverIncorrectSaInbound;
-  UINT32 secureReceivesNotMatchingFilters;
-} IPSEC_AGGREGATE_DROP_PACKET_STATISTICS0;
-```
-
-### メンバー
-
-`invalidSpisOnInbound`
-
-受信での無効な SPI の数。
-
-`decryptionFailuresOnInbound`
-
-受信時の復号化エラーの数。
-
-`authenticationFailuresOnInbound`
-
-受信時の認証エラーの数。
-
-`udpEspValidationFailuresOnInbound`
-
-受信時の UDP ESP 検証エラーの数。
-
-`replayCheckFailuresOnInbound`
-
-受信時の再生チェックエラーの数。
-
-`invalidClearTextInbound`
-
-受信時の無効なクリア テキスト インスタンスの数。
-
-`saNotInitializedOnInbound`
-
-完全に初期化されていない CA で受信したパケットの受信ドロップの数。
-
-`receiveOverIncorrectSaInbound`
-
-特性がパケットと一致しなかった CA で受信したパケットの受信ドロップの数。
-
-`secureReceivesNotMatchingFilters`
-
-受信 IPsec トランスポート層フィルターと一致しなかった受信 IPsec セキュリティで保護されたパケットの数。
-
-### 要件
-
-| 要件 | 値 |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics1"} -->
-## IPSEC_AGGREGATE_DROP_PACKET_STATISTICS1 (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: 集約された IPsec カーネル パケット ドロップ統計を格納します。
-
-**IPSEC\_AGGREGATE\_DROP\_PACKET\_STATISTICS1**構造体には、集約された IPsec カーネル パケット ドロップ統計が格納されます。 [IPSEC_AGGREGATE_DROP_PACKET_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics0) を使用できます。
-
-### 構文
-
-```cpp
-typedef struct IPSEC_AGGREGATE_DROP_PACKET_STATISTICS1_ {
-  UINT32 invalidSpisOnInbound;
-  UINT32 decryptionFailuresOnInbound;
-  UINT32 authenticationFailuresOnInbound;
-  UINT32 udpEspValidationFailuresOnInbound;
-  UINT32 replayCheckFailuresOnInbound;
-  UINT32 invalidClearTextInbound;
-  UINT32 saNotInitializedOnInbound;
-  UINT32 receiveOverIncorrectSaInbound;
-  UINT32 secureReceivesNotMatchingFilters;
-  UINT32 totalDropPacketsInbound;
-} IPSEC_AGGREGATE_DROP_PACKET_STATISTICS1;
-```
-
-### メンバー
-
-`invalidSpisOnInbound`
-
-受信時の無効な SPIs の数。
-
-`decryptionFailuresOnInbound`
-
-受信時の復号化エラーの数。
-
-`authenticationFailuresOnInbound`
-
-受信時の認証エラーの数。
-
-`udpEspValidationFailuresOnInbound`
-
-受信時の UDP ESP 検証エラーの数。
-
-`replayCheckFailuresOnInbound`
-
-受信時の再生チェックエラーの数。
-
-`invalidClearTextInbound`
-
-受信時の無効なクリア テキスト インスタンスの数。
-
-`saNotInitializedOnInbound`
-
-完全に初期化されていない CA で受信したパケットの受信ドロップの数。
-
-`receiveOverIncorrectSaInbound`
-
-特性がパケットと一致しなかった CA で受信したパケットの受信ドロップの数。
-
-`secureReceivesNotMatchingFilters`
-
-受信 IPsec トランスポート層フィルターに一致しなかった受信 IPsec で保護されたパケットの数。
-
-`totalDropPacketsInbound`
-
-すべてのパケットの受信ドロップの数。
-
-### 要件
-
-| 要件 | 値 |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows 7 [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 R2 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_sa_statistics0"} -->
-## IPSEC_AGGREGATE_SA_STATISTICS0 (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_sa_statistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: 集約された IPsec カーネル セキュリティ アソシエーション (SA) 統計情報を格納します。
-
-**IPSEC\_AGGREGATE\_SA\_STATISTICS0**構造体には、集約された IPsec カーネル セキュリティ アソシエーション (SA) 統計情報が格納されます。
-
-### 構文
-
-```cpp
-typedef struct IPSEC_AGGREGATE_SA_STATISTICS0_ {
-  UINT32 activeSas;
-  UINT32 pendingSaNegotiations;
-  UINT32 totalSasAdded;
-  UINT32 totalSasDeleted;
-  UINT32 successfulRekeys;
-  UINT32 activeTunnels;
-  UINT32 offloadedSas;
-} IPSEC_AGGREGATE_SA_STATISTICS0;
-```
-
-### メンバー
-
-`activeSas`
-
-アクティブな CA の数。
-
-`pendingSaNegotiations`
-
-保留中の SA ネゴシエーションの数。
-
-`totalSasAdded`
-
-追加された CA の合計数。
-
-`totalSasDeleted`
-
-削除された CA の合計数。
-
-`successfulRekeys`
-
-成功した再キーの数。
-
-`activeTunnels`
-
-アクティブなトンネルの数。
-
-`offloadedSas`
-
-オフロードされた CA の数。
-
-### 解説
-
-**IPSEC\_AGGREGATE\_SA\_STATISTICS0** は、IPSEC\_AGGREGATE\_SA\_STATISTICSの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_ah_drop_packet_statistics0"} -->
-## IPSEC_AH_DROP_PACKET_STATISTICS0 (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_ah_drop_packet_statistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: IPsec AH ドロップ パケット統計情報を格納します。
-
-**IPSEC\_AH\_DROP\_PACKET\_STATISTICS0**構造体には、IPsec AH ドロップ パケット統計情報が格納されます。
-
-### 構文
-
-```cpp
-typedef struct IPSEC_AH_DROP_PACKET_STATISTICS0_ {
-  UINT32 invalidSpisOnInbound;
-  UINT32 authenticationFailuresOnInbound;
-  UINT32 replayCheckFailuresOnInbound;
-  UINT32 saNotInitializedOnInbound;
-} IPSEC_AH_DROP_PACKET_STATISTICS0;
-```
-
-### メンバー
-
-`invalidSpisOnInbound`
-
-受信時の無効な SPIs の数。
-
-`authenticationFailuresOnInbound`
-
-受信時の認証エラーの数。
-
-`replayCheckFailuresOnInbound`
-
-受信時の再生チェックエラーの数。
-
-`saNotInitializedOnInbound`
-
-完全に初期化されていない CA で受信したパケットの受信ドロップの数。
-
-### 解説
-
-**IPSEC\_AH\_DROP\_PACKET\_STATISTICS0** は、IPSEC\_AH\_DROP\_PACKET\_STATISTICSの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_and_cipher_transform0"} -->
-## IPSEC_AUTH_AND_CIPHER_TRANSFORM0 (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_and_cipher_transform0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: IPsec クイック モード ポリシーで SA 変換のハッシュと暗号化固有の情報を一緒に格納するために使用されます。
-
-**IPSEC\_AUTH\_AND\_CIPHER\_TRANSFORM0**構造は、IPsec クイック モード ポリシーで SA 変換のハッシュと暗号化固有の情報を一緒に格納するために使用されます。
-
-### 構文
-
-```cpp
-typedef struct IPSEC_AUTH_AND_CIPHER_TRANSFORM0_ {
-  IPSEC_AUTH_TRANSFORM0   authTransform;
-  IPSEC_CIPHER_TRANSFORM0 cipherTransform;
-} IPSEC_AUTH_AND_CIPHER_TRANSFORM0;
-```
-
-### メンバー
-
-`authTransform`
-
-[IPSEC_AUTH_TRANSFORM0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform0)で指定されたハッシュ固有の情報。
-
-`cipherTransform`
-
-[IPSEC_CIPHER_TRANSFORM0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform0)で指定された暗号化固有の情報。
-
-### 解説
-
-**IPSEC\_AUTH\_AND\_CIPHER\_TRANSFORM0** は、IPSEC\_AUTH\_AND\_CIPHER\_TRANSFORMの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform0"} -->
-## IPSEC_AUTH_TRANSFORM0 (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: SA 変換のハッシュ固有の情報を指定します。
-
-**IPSEC\_AUTH\_TRANSFORM0**構造体は、SA 変換のハッシュ固有の情報を指定します。
-
-### 構文
-
-```cpp
-typedef struct IPSEC_AUTH_TRANSFORM0_ {
-  IPSEC_AUTH_TRANSFORM_ID0 authTransformId;
-  IPSEC_CRYPTO_MODULE_ID   *cryptoModuleId;
-} IPSEC_AUTH_TRANSFORM0;
-```
-
-### メンバー
-
-`authTransformId`
-
-[IPSEC_AUTH_TRANSFORM_ID0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform_id0)で指定されたハッシュ アルゴリズムの識別子。
-
-指定できる値
-
-| 値 | 意味 |
-| --- | --- |
-| - **IPSEC\_AUTH\_TRANSFORM\_ID\_HMAC\_MD5\_96** | IPSEC\_AUTH\_MD5、IPSEC\_AUTH\_CONFIG\_HMAC\_MD5\_96 |
-| - **IPSEC\_AUTH\_TRANSFORM\_ID\_HMAC\_SHA\_1\_96** | IPSEC\_AUTH\_SHA\_1、IPSEC\_AUTH\_CONFIG\_HMAC\_SHA\_1\_96 |
-| - **IPSEC\_AUTH\_TRANSFORM\_ID\_HMAC\_SHA\_256\_128** | IPSEC\_AUTH\_SHA\_256、IPSEC\_AUTH\_CONFIG\_HMAC\_SHA\_256\_128**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-| - **IPSEC\_AUTH\_TRANSFORM\_ID\_GCM\_AES\_128** | IPSEC\_AUTH\_AES\_128、IPSEC\_AUTH\_CONFIG\_GCM\_AES\_128**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-| - **IPSEC\_AUTH\_TRANSFORM\_ID\_GCM\_AES\_192** | IPSEC\_AUTH\_AES\_192、IPSEC\_AUTH\_CONFIG\_GCM\_AES\_192**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-| - **IPSEC\_AUTH\_TRANSFORM\_ID\_GCM\_AES\_256** | IPSEC\_AUTH\_AES\_256、IPSEC\_AUTH\_CONFIG\_GCM\_AES\_256**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-
-`cryptoModuleId`
-
-未使用のパラメーターは、常に NULL に設定 **します**。
-
-### 注釈
-
-**IPSEC\_AUTH\_TRANSFORM0** は、IPSEC\_AUTH\_TRANSFORMの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
-
-### 要件
-
-| 要件 | 値 |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform_id0"} -->
-## IPSEC_AUTH_TRANSFORM_ID0 (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform_id0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: IPsec セキュリティ関連付け (SA) で使用されるハッシュ アルゴリズムを一意に識別するために使用されます。
-
-**IPSEC\_AUTH\_TRANSFORM\_ID0**構造は、IPsec セキュリティ関連付け (SA) で使用されるハッシュ アルゴリズムを一意に識別するために使用されます。
-
-### 構文
-
-```cpp
-typedef struct IPSEC_AUTH_TRANSFORM_ID0_ {
-  IPSEC_AUTH_TYPE   authType;
-  IPSEC_AUTH_CONFIG authConfig;
-} IPSEC_AUTH_TRANSFORM_ID0;
-```
-
-### メンバー
-
-`authType`
-
-[IPSEC_AUTH_TYPE](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ne-ipsectypes-ipsec_auth_type)で指定されたハッシュ アルゴリズムの型。
-
-`authConfig`
-
-**UINT8** にマップされる**IPSEC\_AUTH\_CONFIG**によって指定された IPsec SA ハッシュ アルゴリズムの追加の構成情報。
-
-指定できる値
-
-| IPsec 認証の構成 | 説明 |
-| --- | --- |
-| - **IPSEC\_AUTH\_CONFIG\_HMAC\_MD5\_96** | HMAC (ハッシュ メッセージ認証コード) 秘密キー認証アルゴリズム。 <br>MD5 (メッセージ ダイジェスト) データ整合性とデータ配信元認証アルゴリズム。 |
-| - **IPSEC\_AUTH\_CONFIG\_HMAC\_SHA\_1\_96** | HMAC 秘密鍵認証アルゴリズム。 <br>SHA-1 (セキュリティで保護されたハッシュ アルゴリズム) データ整合性とデータ配信元認証アルゴリズム。 |
-| - **IPSEC\_AUTH\_CONFIG\_HMAC\_SHA\_256\_128** | HMAC 秘密鍵認証アルゴリズム。 <br>SHA-256 データ整合性とデータ配信元認証アルゴリズム。<br>**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-| - **IPSEC\_AUTH\_CONFIG\_GCM\_AES\_128** | GCM (Galois カウンター モード) 秘密キー認証アルゴリズム。 <br>128 ビット キーを使用した AES(Advanced Encryption Standard) データ整合性とデータ配信元認証アルゴリズム。<br>**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-| - **IPSEC\_AUTH\_CONFIG\_GCM\_AES\_192** | GCM 秘密鍵認証アルゴリズム。 <br>192 ビット キーを使用した AES データ整合性とデータ配信元認証アルゴリズム。<br>**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-| - **IPSEC\_AUTH\_CONFIG\_GCM\_AES\_256** | GCM 秘密鍵認証アルゴリズム。 <br>256 ビット キーを使用した AES データ整合性とデータ配信元認証アルゴリズム。<br>**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-
-### 解説
-
-**IPSEC\_AUTH\_TRANSFORM\_ID0** は、IPSEC\_AUTH\_TRANSFORM\_IDの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform0"} -->
-## IPSEC_CIPHER_TRANSFORM0 (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: SA 変換の暗号化固有の情報を IPsec クイック モード ポリシーに格納するために使用されます。
-
-**IPSEC\_CIPHER\_TRANSFORM0**構造は、SA 変換の暗号化固有の情報を IPsec クイック モード ポリシーに格納するために使用されます。
-
-### 構文
-
-```cpp
-typedef struct IPSEC_CIPHER_TRANSFORM0_ {
-  IPSEC_CIPHER_TRANSFORM_ID0 cipherTransformId;
-  IPSEC_CRYPTO_MODULE_ID     *cryptoModuleId;
-} IPSEC_CIPHER_TRANSFORM0;
-```
-
-### メンバー
-
-`cipherTransformId`
-
-[IPSEC_CIPHER_TRANSFORM_ID0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform_id0)で指定された暗号化アルゴリズムの識別子。
-
-指定できる値
-
-| 値 | 意味 |
-| --- | --- |
-| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_CBC\_DES** | IPSEC\_CIPHER\_TYPE\_DES、IPSEC\_CIPHER\_CONFIG\_CBC\_DES |
-| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_CBC\_3DES** | IPSEC\_CIPHER\_TYPE\_3DES、IPSEC\_CIPHER\_CONFIG\_CBC\_3DES |
-| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_AES\_128** | IPSEC\_CIPHER\_TYPE\_AES\_128、IPSEC\_CIPHER\_CONFIG\_CBC\_AES\_128 |
-| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_AES\_192** | IPSEC\_CIPHER\_TYPE\_AES\_192、IPSEC\_CIPHER\_CONFIG\_CBC\_AES\_192 |
-| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_AES\_256 ** | IPSEC\_CIPHER\_TYPE\_AES\_256、IPSEC\_CIPHER\_CONFIG\_CBC\_AES\_256 |
-| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_GCM\_AES\_128 ** | IPSEC\_CIPHER\_TYPE\_AES\_128、IPSEC\_CIPHER\_CONFIG\_GCM\_AES\_128**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_GCM\_AES\_192** | IPSEC\_CIPHER\_TYPE\_AES\_192、IPSEC\_CIPHER\_CONFIG\_GCM\_AES\_192**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_GCM\_AES\_256** | IPSEC\_CIPHER\_TYPE\_AES\_256、IPSEC\_CIPHER\_CONFIG\_GCM\_AES\_256**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
-
-`cryptoModuleId`
-
-未使用のパラメーターは、常に NULL に設定 **します**。
-
-### 注釈
-
-**IPSEC\_CIPHER\_TRANSFORM0** は、IPSEC\_CIPHER\_TRANSFORMの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
-
-### 要件
-
-| 要件 | 値 |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform_id0"} -->
-## IPSEC_CIPHER_TRANSFORM_ID0 (ipsectypes.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform_id0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: IPsec SA で使用される暗号化アルゴリズムを一意に識別するために使用される情報を指定します。
-
-**IPSEC\_CIPHER\_TRANSFORM\_ID0**構造体は、IPsec SA で使用される暗号化アルゴリズムを一意に識別するために使用される情報を指定します。
-
-### 構文
-
-```cpp
-typedef struct IPSEC_CIPHER_TRANSFORM_ID0_ {
-  IPSEC_CIPHER_TYPE   cipherType;
-  IPSEC_CIPHER_CONFIG cipherConfig;
-} IPSEC_CIPHER_TRANSFORM_ID0;
-```
-
-### メンバー
-
-`cipherType`
-
-[IPSEC_CIPHER_TYPE](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ne-ipsectypes-ipsec_cipher_type)で指定された暗号化アルゴリズムの種類。
-
-`cipherConfig`
-
-**UINT8** にマップされる**IPSEC\_CIPHER\_CONFIG**で指定された暗号化アルゴリズムの追加の構成情報。
-
-指定できる値
-
-| IPsec 暗号化の構成 | 説明 |
-| --- | --- |
-| - **IPSEC\_CIPHER\_CONFIG\_CBC\_DES** | DES (Data Encryption Standard) アルゴリズム。 <br>CBC (暗号ブロック チェーン) の動作モード。 |
-| - **IPSEC\_CIPHER\_CONFIG\_CBC\_3DES** | 3DES アルゴリズム。 <br>CBC モードの操作。 |
-| - **IPSEC\_CIPHER\_CONFIG\_CBC\_AES\_128** | AES-128 (Advanced Encryption Standard) アルゴリズム。 <br>CBC モードの操作。 |
-| - **IPSEC\_CIPHER\_CONFIG\_CBC\_AES\_192** | AES-192 アルゴリズム。 <br>CBC モードの操作。 |
-| - **IPSEC\_CIPHER\_CONFIG\_CBC\_AES\_256** | AES-256 アルゴリズム。 <br>CBC モードの操作。 |
-| - **IPSEC\_CIPHER\_CONFIG\_GCM\_AES\_128** | AES-128 アルゴリズム。 <br>GCM (Galois カウンター モード) モードの動作。<br>**メモ** Windows Server 2008、WINDOWS Vista SP1 以降でのみ使用できます。 |
-| - **IPSEC\_CIPHER\_CONFIG\_GCM\_AES\_192** | AES-192 アルゴリズム。 <br>GCM (Galois カウンター モード) モードの動作。<br>**メモ** Windows Server 2008、WINDOWS Vista SP1 以降でのみ使用できます。 |
-| - **IPSEC\_CIPHER\_CONFIG\_GCM\_AES\_256** | AES-256 アルゴリズム。 <br>GCM (Galois カウンター モード) モードの動作。<br>**メモ** Windows Server 2008、WINDOWS Vista SP1 以降でのみ使用できます。 |
-
-### 解説
-
-**IPSEC\_CIPHER\_TRANSFORM\_ID0** は、IPSEC\_CIPHER\_TRANSFORM\_IDの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **Header** | ipsectypes.h |
-<!-- /MSL-PAGE -->
+Pages in this file: 48
 
 ---
 
@@ -1129,8 +9,6 @@ typedef struct IPSEC_CIPHER_TRANSFORM_ID0_ {
 ## IPSEC_DOSP_OPTIONS0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_dosp_options0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec DoS Protection の構成パラメーターを格納するために使用されます。
 
 **IPSEC\_DOSP\_OPTIONS0**構造体は、IPsec DoS Protection の構成パラメーターを格納するために使用されます。
@@ -1282,8 +160,6 @@ DOS 保護を有効にする必要がある内部ネットワーク接続イン�
 ## IPSEC_DOSP_STATE0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_dosp_state0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec DoS Protection の状態情報を格納するために使用されます。
 
 **IPSEC\_DOSP\_STATE0**構造体は、IPsec DoS Protection の状態情報を格納するために使用されます。
@@ -1341,8 +217,6 @@ typedef struct IPSEC_DOSP_STATE0_ {
 ## IPSEC_DOSP_STATE_ENUM_TEMPLATE0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_dosp_state_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPSEC_DOSP_STATE_ENUM_TEMPLATE0構造体。
 
 **IPSEC\_DOSP\_STATE\_ENUM\_TEMPLATE0**構造体は、IPsec DoS Protection 状態エントリを列挙するために使用されます。
@@ -1385,8 +259,6 @@ typedef struct IPSEC_DOSP_STATE_ENUM_TEMPLATE0_ {
 ## IPSEC_DOSP_STATISTICS0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_dosp_statistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPSEC_DOSP_STATISTICS0構造体。
 
 **IPSEC\_DOSP\_STATISTICS0**構造体は、IPsec DoS Protection の統計情報を格納するために使用されます。
@@ -1509,8 +381,6 @@ typedef struct IPSEC_DOSP_STATISTICS0_ {
 ## IPSEC_ESP_DROP_PACKET_STATISTICS0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_esp_drop_packet_statistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: ESP ドロップ パケット統計情報を格納します。
 
 **IPSEC\_ESP\_DROP\_PACKET\_STATISTICS0**構造体には、ESP ドロップ パケット統計情報が格納されます。
@@ -1568,8 +438,6 @@ typedef struct IPSEC_ESP_DROP_PACKET_STATISTICS0_ {
 ## IPSEC_GETSPI0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_getspi0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPSEC_GETSPI0構造体には、IPsec ドライバーにセキュリティ パラメーター インデックス (SPI) を要求するときに指定する必要がある情報が含まれています。注 IPSEC_GETSPI0は、Windows Vista で使用されるIPSEC_GETSPIの具体的な実装です。
 
 **IPSEC\_GETSPI0**構造体には、IPsec ドライバーにセキュリティ パラメーター インデックス (SPI) を要求するときに指定する必要がある情報が含まれています。 [IPSEC_GETSPI1](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_getspi1) を使用できます。
@@ -1622,8 +490,6 @@ IPsec NAT トラバーサル (NATT) UDP カプセル化ポートを指定する�
 ## IPSEC_GETSPI1 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_getspi1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPSEC_GETSPI1構造体には、IPsec ドライバーからセキュリティ パラメーター インデックス (SPI) を要求するときに指定する必要がある情報が含まれています。IPSEC_GETSPI1は、Windows 7 以降で使用IPSEC_GETSPIの具体的な実装であることに注意してください。
 
 **IPSEC\_GETSPI1**構造体には、IPsec ドライバーにセキュリティ パラメーター インデックス (SPI) を要求するときに指定する必要がある情報が含まれています。 [IPSEC_GETSPI0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_getspi0) を使用できます。
@@ -1676,8 +542,6 @@ IPsec NAT トラバーサル (NATT) UDP カプセル化ポートを指定する�
 ## IPSEC_ID0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_id0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec によって認証される ID に対応する情報が含まれます。
 
 **IPSEC\_ID0**構造体には、IPsec によって認証される ID に対応する情報が含まれています。
@@ -1740,8 +604,6 @@ typedef struct IPSEC_ID0_ {
 ## IPSEC_KEY_MANAGER0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_key_manager0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: キー管理コールバックを IPsec に登録するために使用されます。
 
 **IPSEC\_KEY\_MANAGER0**構造体は、キー管理コールバックを IPsec に登録するために使用されます。
@@ -1802,8 +664,6 @@ typedef struct _IPSEC_KEY_MANAGER0 {
 ## IPSEC_KEYING_POLICY0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_keying_policy0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec に対して試行されるキーモジュールの順序付けされていないセットを定義します。 (IPSEC_KEYING_POLICY0)
 
 [IPSEC_KEYING_POLICY1](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_keying_policy1)を使用できます。
@@ -1846,8 +706,6 @@ typedef struct IPSEC_KEYING_POLICY0_ {
 ## IPSEC_KEYING_POLICY1 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_keying_policy1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec に対して試行されるキーモジュールの順序付けされていないセットを定義します。 (IPSEC_KEYING_POLICY1)
 
 構造体は、IPsec に対して試行されるキーモジュールの順序付けされていないセットを定義します。[IPSEC_KEYING_POLICY0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_keying_policy0) を使用できます。
@@ -1901,8 +759,6 @@ typedef struct IPSEC_KEYING_POLICY1_ {
 ## IPSEC_KEYMODULE_STATE0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_keymodule_state0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: インターネット プロトコル セキュリティ (IPsec) キーモジュール固有の情報を格納します。
 
 **IPSEC\_KEYMODULE\_STATE0**構造体には、インターネット プロトコル セキュリティ (IPsec) キーモジュール固有の情報が格納されます。
@@ -1945,8 +801,6 @@ typedef struct IPSEC_KEYMODULE_STATE0_ {
 ## IPSEC_PROPOSAL0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_proposal0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec クイック モードの提案を格納するために使用されます。
 
 **IPSEC\_PROPOSAL0**構造は、IPsec クイック モード提案を格納するために使用されます。
@@ -2001,8 +855,6 @@ IPsec SA 変換の数。 指定できる値は 1 と 2 のみです。 AH と ES
 ## IPSEC_SA0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) に関する情報を格納するために使用されます。
 
 **IPSEC\_SA0**構造は、IPsec セキュリティ 関連付け (SA) に関する情報を格納するために使用されます。
@@ -2082,8 +934,6 @@ SA 変換のセキュリティ アルゴリズム。 **saTransformType** がIPSE
 ## IPSEC_SA_AUTH_AND_CIPHER_INFORMATION0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_auth_and_cipher_information0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ 関連付け (SA) の認証アルゴリズムと暗号化アルゴリズムに関する情報を格納します。
 
 **IPSEC\_SA\_AUTH\_AND\_CIPHER\_INFORMATION0**構造には、IPsec セキュリティ 関連付け (SA) の認証アルゴリズムと暗号化アルゴリズムに関する情報が格納されます。
@@ -2126,8 +976,6 @@ typedef struct IPSEC_SA_AUTH_AND_CIPHER_INFORMATION0_ {
 ## IPSEC_SA_AUTH_INFORMATION0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_auth_information0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) の認証アルゴリズムに関する情報を格納します。
 
 **IPSEC\_SA\_AUTH\_INFORMATION0**構造体には、IPsec セキュリティ 関連付け (SA) の認証アルゴリズムに関する情報が格納されます。
@@ -2170,8 +1018,6 @@ typedef struct IPSEC_SA_AUTH_INFORMATION0_ {
 ## IPSEC_SA_BUNDLE0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_bundle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ 関連付け (SA) バンドルに関する情報を格納するために使用されます。 (IPSEC_SA_BUNDLE0)
 
 **IPSEC\_SA\_BUNDLE0**構造は、IPsec セキュリティ関連付け (SA) バンドルに関する情報を格納するために使用されます。 [IPSEC_SA_BUNDLE1](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_sa_bundle1) を使用できます。
@@ -2211,10 +1057,10 @@ typedef struct IPSEC_SA_BUNDLE0_ {
 | - **IPSEC\_SA\_BUNDLE\_FLAG\_ND\_BOUNDARY** | のネゴシエーション検出は、信頼されていない境界ゾーンで有効になっています。 |
 | - **IPSEC\_SA\_BUNDLE\_FLAG\_ND\_PEER\_NAT\_BOUNDARY** | ピアは信頼されていない境界ゾーン リングにあり、NAT は邪魔です。 ネゴシエーション検出で使用されます。 |
 | - **IPSEC\_SA\_BUNDLE\_FLAG\_GUARANTEE\_ENCRYPTION** | これは、保証された暗号化を必要とする接続の SA であることを示します。 |
-| - ** IPSEC\_SA\_BUNDLE\_FLAG\_NLB** | これは NLB サーバーの SA であることを示します。 |
-| - ** IPSEC\_SA\_BUNDLE\_FLAG\_NO\_MACHINE\_LUID\_VERIFY** | この SA がマシン LUID 検証をバイパスする必要があることを示します。 |
-| - ** IPSEC\_SA\_BUNDLE\_FLAG\_NO\_IMPERSONATION\_LUID\_VERIFY** | この SA が偽装 LUID 検証をバイパスする必要があることを示します。 |
-| - ** IPSEC\_SA\_BUNDLE\_FLAG\_NO\_EXPLICIT\_CRED\_MATCH** | この SA が明示的な資格情報ハンドルの一致をバイパスする必要があることを示します。 |
+| - **IPSEC\_SA\_BUNDLE\_FLAG\_NLB** | これは NLB サーバーの SA であることを示します。 |
+| - **IPSEC\_SA\_BUNDLE\_FLAG\_NO\_MACHINE\_LUID\_VERIFY** | この SA がマシン LUID 検証をバイパスする必要があることを示します。 |
+| - **IPSEC\_SA\_BUNDLE\_FLAG\_NO\_IMPERSONATION\_LUID\_VERIFY** | この SA が偽装 LUID 検証をバイパスする必要があることを示します。 |
+| - **IPSEC\_SA\_BUNDLE\_FLAG\_NO\_EXPLICIT\_CRED\_MATCH** | この SA が明示的な資格情報ハンドルの一致をバイパスする必要があることを示します。 |
 | - **IPSEC\_SA\_BUNDLE\_FLAG\_ALLOW\_NULL\_TARGET\_NAME\_MATCH** | ピア名で形成された SA が、関連付けられたピア ターゲットを持たないトラフィックを伝送できるようにします。 |
 | - **IPSEC\_SA\_BUNDLE\_FLAG\_CLEAR\_DF\_ON\_TUNNEL** | IPsec トンネル パケットの外部 IP ヘッダーの **DontFragment** ビットをクリアします。 このフラグは、トンネル モードの CA にのみ適用されます。 |
 | - **IPSEC\_SA\_BUNDLE\_FLAG\_ASSUME\_UDP\_CONTEXT\_OUTBOUND** | 既定のカプセル化ポート (4500 および 4000) は、関連付けられた IPsec-NAT-shim コンテキストを持たない送信接続のパケットとこの SA を照合するときに使用できます。 |
@@ -2293,8 +1139,6 @@ typedef struct IPSEC_SA_BUNDLE0_ {
 ## IPSEC_SA_BUNDLE1 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_bundle1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ アソシエーション (SA) バンドルに関する情報を格納するために使用されます。 (IPSEC_SA_BUNDLE1)
 
 **IPSEC\_SA\_BUNDLE1**構造体は、IPsec セキュリティ アソシエーション (SA) バンドルに関する情報を格納するために使用されます。 [IPSEC_SA_BUNDLE0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_sa_bundle0) を使用できます。
@@ -2336,10 +1180,10 @@ typedef struct IPSEC_SA_BUNDLE1_ {
 | - **IPSEC\_SA\_BUNDLE\_FLAG\_ND\_BOUNDARY** | 信頼されていない境界ゾーンで有効になっている のネゴシエーション検出。 |
 | - **IPSEC\_SA\_BUNDLE\_FLAG\_ND\_PEER\_NAT\_BOUNDARY** | ピアは信頼されていない境界ゾーン リングにあり、ネットワーク アドレス変換 (NAT) は方法です。 ネゴシエーション検出で使用されます。 |
 | - **IPSEC\_SA\_BUNDLE\_FLAG\_GUARANTEE\_ENCRYPTION** | これは、保証された暗号化を必要とする接続の SA であることを示します。 |
-| - ** IPSEC\_SA\_BUNDLE\_FLAG\_NLB** | これは NLB サーバーの SA であることを示します。 |
-| - ** IPSEC\_SA\_BUNDLE\_FLAG\_NO\_MACHINE\_LUID\_VERIFY** | この SA がマシン LUID 検証をバイパスする必要があることを示します。 |
-| - ** IPSEC\_SA\_BUNDLE\_FLAG\_NO\_IMPERSONATION\_LUID\_VERIFY** | この SA が偽装 LUID 検証をバイパスする必要があることを示します。 |
-| - ** IPSEC\_SA\_BUNDLE\_FLAG\_NO\_EXPLICIT\_CRED\_MATCH** | この SA が明示的な資格情報ハンドルの照合をバイパスする必要があることを示します。 |
+| - **IPSEC\_SA\_BUNDLE\_FLAG\_NLB** | これは NLB サーバーの SA であることを示します。 |
+| - **IPSEC\_SA\_BUNDLE\_FLAG\_NO\_MACHINE\_LUID\_VERIFY** | この SA がマシン LUID 検証をバイパスする必要があることを示します。 |
+| - **IPSEC\_SA\_BUNDLE\_FLAG\_NO\_IMPERSONATION\_LUID\_VERIFY** | この SA が偽装 LUID 検証をバイパスする必要があることを示します。 |
+| - **IPSEC\_SA\_BUNDLE\_FLAG\_NO\_EXPLICIT\_CRED\_MATCH** | この SA が明示的な資格情報ハンドルの照合をバイパスする必要があることを示します。 |
 | - **IPSEC\_SA\_BUNDLE\_FLAG\_ALLOW\_NULL\_TARGET\_NAME\_MATCH** | ピア名で形成された SA が、ピア ターゲットが関連付けられていないトラフィックを伝送できるようにします。 |
 | - **IPSEC\_SA\_BUNDLE\_FLAG\_CLEAR\_DF\_ON\_TUNNEL** | IPsec トンネリングされたパケットの外部 IP ヘッダーの **DontFragment** ビットをクリアします。 このフラグは、トンネル モードの CA にのみ適用されます。 |
 | - **IPSEC\_SA\_BUNDLE\_FLAG\_ASSUME\_UDP\_CONTEXT\_OUTBOUND** | 既定のカプセル化ポート (4500 および 4000) は、IPsec-NAT-shim コンテキストが関連付けられていない送信接続のパケットとこの SA を照合するときに使用できます。 |
@@ -2426,8 +1270,6 @@ SA からその SA 経由でフローするデータ接続に伝達される SA 
 ## IPSEC_SA_CIPHER_INFORMATION0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_cipher_information0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) の暗号化アルゴリズムに関する情報を格納します。
 
 **IPSEC\_SA\_CIPHER\_INFORMATION0**構造体には、IPsec セキュリティ関連付け (SA) の暗号化アルゴリズムに関する情報が格納されます。
@@ -2470,8 +1312,6 @@ typedef struct IPSEC_SA_CIPHER_INFORMATION0_ {
 ## IPSEC_SA_CONTEXT0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 受信と送信の SA ペアをカプセル化します。
 
 **IPSEC\_SA\_CONTEXT0**構造体は、受信と送信の SA ペアをカプセル化します。 [IPSEC_SA_CONTEXT1](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_sa_context1) を使用できます。
@@ -2515,8 +1355,6 @@ SA コンテキストを識別します。
 ## IPSEC_SA_CONTEXT1 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 受信と送信のセキュリティ関連付け (SA) のペアをカプセル化します。
 
 **IPSEC\_SA\_CONTEXT1**構造体は、受信と送信のセキュリティ関連付け (SA) のペアをカプセル化します。 [IPSEC_SA_CONTEXT0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_sa_context0) を使用できます。
@@ -2560,8 +1398,6 @@ SA コンテキストを識別します。
 ## IPSEC_SA_CONTEXT_CHANGE0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context_change0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ アソシエーション (SA) コンテキストの変更に関する情報が含まれています。
 
 **IPSEC\_SA\_CONTEXT\_CHANGE0** 構造体には、IPsec セキュリティ アソシエーション (SA) コンテキストの変更に関する情報が含まれています。
@@ -2604,8 +1440,6 @@ IPsec SA コンテキスト変更イベントの種類。
 ## IPSEC_SA_CONTEXT_ENUM_TEMPLATE0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: セキュリティ関連付け (SA) コンテキストを列挙するために使用される列挙テンプレート。
 
 **IPSEC\_SA\_CONTEXT\_ENUM\_TEMPLATE0**構造体は、セキュリティ関連付け (SA) コンテキストを列挙するために使用される列挙テンプレートです。
@@ -2652,8 +1486,6 @@ typedef struct IPSEC_SA_CONTEXT_ENUM_TEMPLATE0_ {
 ## IPSEC_SA_CONTEXT_SUBSCRIPTION0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context_subscription0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 特定の IPsec セキュリティ関連付け (SA) コンテキストに関する通知をサブスクライブするために使用される情報を格納します。
 
 **IPSEC\_SA\_CONTEXT\_SUBSCRIPTION0**構造体には、特定の IPsec セキュリティ関連付け (SA) コンテキストに関する通知のサブスクライブに使用される情報が格納されます。
@@ -2703,8 +1535,6 @@ typedef struct IPSEC_SA_CONTEXT_SUBSCRIPTION0_ {
 ## IPSEC_SA_DETAILS0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_details0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。 (IPSEC_SA_DETAILS0)
 
 **IPSEC\_SA\_DETAILS0**構造体は、IPsec セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。 [IPSEC_SA_DETAILS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_sa_details1) を使用できます。
@@ -2767,8 +1597,6 @@ SA で UDP-ESP カプセル化が有効になっている場合に UDP カプセ
 ## IPSEC_SA_DETAILS1 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_details1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。 (IPSEC_SA_DETAILS1)
 
 **IPSEC\_SA\_DETAILS1**構造体は、IPsec セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。 [IPSEC_SA_DETAILS0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_sa_details0) を使用できます。
@@ -2836,8 +1664,6 @@ SA で UDP-ESP カプセル化が有効になっている場合に UDP カプセ
 ## IPSEC_SA_ENUM_TEMPLATE0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ 関連付け (CA) の列挙を制限するために使用されるテンプレートを指定します。
 
 **IPSEC\_SA\_ENUM\_TEMPLATE0**構造体は、IPsec セキュリティ アソシエーション (CA) の列挙を制限するために使用されるテンプレートを指定します。
@@ -2877,8 +1703,6 @@ SA の方向。
 ## IPSEC_SA_IDLE_TIMEOUT0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_idle_timeout0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec ポリシーのセキュリティ アソシエーション (SA) アイドル タイムアウト。
 
 **IPSEC\_SA\_IDLE\_TIMEOUT0**構造体は、IPsec ポリシーのセキュリティ アソシエーション (SA) アイドル タイムアウトを指定します。
@@ -2921,8 +1745,6 @@ IPsec CA がアイドル状態になるまでの時間を秒単位で指定し�
 ## IPSEC_SA_LIFETIME0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_lifetime0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) の有効期間を秒単位/キロバイト/パケット単位で格納します。
 
 **IPSEC\_SA\_LIFETIME0**構造体は、IPsec セキュリティ関連付け (SA) の有効期間を秒単位/キロバイト/パケット単位で格納します。
@@ -2970,8 +1792,6 @@ SA の有効期間 (キロバイト単位)。
 ## IPSEC_SA_TRANSFORM0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_transform0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ アソシエーション (SA) 変換を IPsec クイック モード ポリシーに格納するために使用されます。
 
 **IPSEC\_SA\_TRANSFORM0**構造体は、IPsec セキュリティ アソシエーション (SA) 変換を IPsec クイック モード ポリシーに格納するために使用されます。
@@ -3048,8 +1868,6 @@ SA 変換データ。 **ipsecTransformType** が**IPSEC\_TRANSFORM\_ESP\_AUTH\_F
 ## IPSEC_STATISTICS0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_statistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec 統計構造の最上位レベルです。 (IPSEC_STATISTICS0)
 
 **IPSEC\_STATISTICS0**構造体は、IPsec 統計構造の最上位レベルです。 [IPSEC_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_statistics1) を使用できます。
@@ -3108,8 +1926,6 @@ typedef struct IPSEC_STATISTICS0_ {
 ## IPSEC_STATISTICS1 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_statistics1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec 統計構造の最上位レベルです。 (IPSEC_STATISTICS1)
 
 **IPSEC\_STATISTICS1**構造体は、IPsec 統計構造の最上位レベルです。 [IPSEC_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_statistics0) を使用できます。
@@ -3168,8 +1984,6 @@ typedef struct IPSEC_STATISTICS1_ {
 ## IPSEC_TOKEN0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_token0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec 固有のアクセス トークンに関するさまざまな情報。
 
 **IPSEC\_TOKEN0**構造体には、IPsec 固有のアクセス トークンに関するさまざまな情報が含まれています。
@@ -3222,8 +2036,6 @@ typedef struct IPSEC_TOKEN0_ {
 ## IPSEC_TRAFFIC0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_traffic0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec トラフィックを記述するパラメーターを指定します。 (IPSEC_TRAFFIC0)
 
 **IPSEC\_TRAFFIC0**構造体は、IPsec トラフィックを記述するパラメーターを指定します。 [IPSEC_TRAFFIC1](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_traffic1) を使用できます。
@@ -3327,8 +2139,6 @@ IPsec トンネル モードの場合、 **localV*Address*** メンバーと **r
 ## IPSEC_TRAFFIC1 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_traffic1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec トラフィックを記述するパラメーターを指定します。 (IPSEC_TRAFFIC1)
 
 **IPSEC\_TRAFFIC1**構造体は、IPsec トラフィックを記述するパラメーターを指定します。 [IPSEC_TRAFFIC0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_traffic0) を使用できます。
@@ -3450,8 +2260,6 @@ IPsec トンネル モードの場合、 **localV*Address*** メンバーと **r
 ## IPSEC_TRAFFIC_STATISTICS0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_traffic_statistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec トラフィックの統計情報を格納します。 (IPSEC_TRAFFIC_STATISTICS0)
 
 **IPSEC\_TRAFFIC\_STATISTICS0**構造体には、IPsec トラフィックの統計情報が格納されます。 [IPSEC_TRAFFIC_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_traffic_statistics1) を使用できます。
@@ -3510,8 +2318,6 @@ typedef struct IPSEC_TRAFFIC_STATISTICS0_ {
 ## IPSEC_TRAFFIC_STATISTICS1 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_traffic_statistics1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec トラフィックの統計情報を格納します。 (IPSEC_TRAFFIC_STATISTICS1)
 
 **IPSEC\_TRAFFIC\_STATISTICS1**構造体には、IPsec トラフィックの統計情報が格納されます。 [IPSEC_TRAFFIC_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_traffic_statistics0) を使用できます。
@@ -3575,8 +2381,6 @@ typedef struct IPSEC_TRAFFIC_STATISTICS1_ {
 ## IPSEC_TRANSPORT_POLICY0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_transport_policy0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: トランスポート モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC_TRANSPORT_POLICY0)
 
 **IPSEC\_TRANSPORT\_POLICY0**構造体には、トランスポート モード IPsec のクイック モード ネゴシエーション ポリシーが格納されます。 [IPSEC_TRANSPORT_POLICY2](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_transport_policy2) を使用できます。
@@ -3648,8 +2452,6 @@ AuthIP 拡張モード認証ポリシー。
 ## IPSEC_TRANSPORT_POLICY1 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_transport_policy1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: トランスポート モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC_TRANSPORT_POLICY1)
 
 **IPSEC\_TRANSPORT\_POLICY1**構造体には、トランスポート モード IPsec のクイック モード ネゴシエーション ポリシーが格納されます。 [IPSEC_TRANSPORT_POLICY2](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_transport_policy2) を使用できます。
@@ -3721,8 +2523,6 @@ AuthIP 拡張モード認証ポリシー。
 ## IPSEC_TRANSPORT_POLICY2 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_transport_policy2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: トランスポート モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC_TRANSPORT_POLICY2)
 
 **IPSEC\_TRANSPORT\_POLICY2**構造体には、トランスポート モード IPsec のクイック モード ネゴシエーション ポリシーが格納されます。 [IPSEC_TRANSPORT_POLICY0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_transport_policy0) を使用できます。
@@ -3769,7 +2569,7 @@ typedef struct IPSEC_TRANSPORT_POLICY2_ {
 | - **IPSEC\_POLICY\_FLAG\_DONT\_NEGOTIATE\_SECOND\_LIFETIME** | 設定した場合、インターネット キー交換 (IKE) は、クイック モード ネゴシエーション中に "秒" の有効期間にわたって ISAKMP 属性を送信しません。 |
 | - **IPSEC\_POLICY\_FLAG\_DONT\_NEGOTIATE\_BYTE\_LIFETIME** | 設定した場合、IKE は、クイック モード ネゴシエーション中に 'byte' の有効期間にわたって ISAKMP 属性を送信しません。 |
 | - **IPSEC\_POLICY\_FLAG\_KEY\_MANAGER\_ALLOW\_DICTATE\_KEY** | クイック モード ポリシーのキーディクテーションを許可します。 AuthIP ポリシーにのみ適用されます。 |
-| - **IPSEC\_POLICY\_FLAG\_KEY\_MANAGER\_ALLOW\_NOTIFY\_KEY ** | クイック モード ポリシーのキー通知を許可します。 AuthIP/IKE/IKEv2 ポリシーに適用されます。 |
+| - **IPSEC\_POLICY\_FLAG\_KEY\_MANAGER\_ALLOW\_NOTIFY\_KEY** | クイック モード ポリシーのキー通知を許可します。 AuthIP/IKE/IKEv2 ポリシーに適用されます。 |
 
 `ndAllowClearTimeoutSeconds`
 
@@ -3804,8 +2604,6 @@ AuthIP 拡張モード認証ポリシー。
 ## IPSEC_TUNNEL_ENDPOINT0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoint0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: トンネル モード SA のエンドポイントのアドレス情報を格納するために使用されます。
 
 **IPSEC\_TUNNEL\_ENDPOINT0**構造体は、トンネル モード SA のエンドポイントのアドレス情報を格納するために使用されます。
@@ -3863,8 +2661,6 @@ case(FWP\_IP\_VERSION\_V6)
 ## IPSEC_TUNNEL_ENDPOINTS0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoints0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: トンネル モード SA のエンドポイントを格納するために使用されます。 (IPSEC_TUNNEL_ENDPOINTS0)
 
 **IPSEC\_TUNNEL\_ENDPOINTS0**構造は、トンネル モード SA のエンドポイントを格納するために使用されます。 [IPSEC_TUNNEL_ENDPOINTS2](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoints2) を使用できます。
@@ -3932,8 +2728,6 @@ case(FWP\_IP\_VERSION\_V6)
 ## IPSEC_TUNNEL_ENDPOINTS1 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoints1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: トンネル モード SA のエンドポイントを格納するために使用されます。 (IPSEC_TUNNEL_ENDPOINTS1)
 
 **IPSEC\_TUNNEL\_ENDPOINTS1**構造は、トンネル モード SA のエンドポイントを格納するために使用されます。 [IPSEC_TUNNEL_ENDPOINTS2](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoints2) を使用できます。
@@ -4004,8 +2798,6 @@ case(FWP\_IP\_VERSION\_V6)
 ## IPSEC_TUNNEL_ENDPOINTS2 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoints2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: トンネル モード SA のエンドポイントを格納するために使用されます。 (IPSEC_TUNNEL_ENDPOINTS2)
 
 **IPSEC\_TUNNEL\_ENDPOINTS2**構造体は、トンネル モード SA のエンドポイントを格納するために使用されます。 [IPSEC_TUNNEL_ENDPOINTS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoints1) を使用できます。 Windows Vista では、 [IPSEC_TUNNEL_ENDPOINTS0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoints0) を使用できます。
@@ -4111,8 +2903,6 @@ case(FWP\_IP\_VERSION\_V6)
 ## IPSEC_TUNNEL_POLICY0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_policy0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: トンネル モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC_TUNNEL_POLICY0)
 
 **IPSEC\_TUNNEL\_POLICY0**構造体には、トンネル モード IPsec のクイック モード ネゴシエーション ポリシーが格納されます。 [IPSEC_TUNNEL_POLICY2](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_policy2) を使用できます。
@@ -4185,8 +2975,6 @@ AuthIP 拡張モード認証ポリシー。
 ## IPSEC_TUNNEL_POLICY1 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_policy1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: トンネル モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC_TUNNEL_POLICY1)
 
 **IPSEC\_TUNNEL\_POLICY1**構造体には、トンネル モード IPsec のクイック モード ネゴシエーション ポリシーが格納されます。 [IPSEC_TUNNEL_POLICY2](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_policy2) を使用できます。
@@ -4264,8 +3052,6 @@ AuthIP 拡張モード認証ポリシー。
 ## IPSEC_TUNNEL_POLICY2 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_policy2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: トンネル モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC_TUNNEL_POLICY2)
 
 **IPSEC\_TUNNEL\_POLICY2**構造体には、トンネル モード IPsec のクイック モード ネゴシエーション ポリシーが格納されます。 [IPSEC_TUNNEL_POLICY1](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_policy1) を使用できます。 Windows Vista では、 [IPSEC_TUNNEL_POLICY0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_policy0) を使用できます。
@@ -4305,7 +3091,7 @@ typedef struct IPSEC_TUNNEL_POLICY2_ {
 | - **IPSEC\_POLICY\_FLAG\_TUNNEL\_BYPASS\_ALREADY\_SECURE\_CONNECTION** | ESP または UDP 500/4500 トラフィックがトンネルをバイパスすることを許可します。 トンネル モード ポリシーにのみ適用されます。 |
 | - **IPSEC\_POLICY\_FLAG\_TUNNEL\_BYPASS\_ICMPV6** | ICMPv6 トラフィックがトンネルをバイパスすることを許可します。 トンネル モード ポリシーにのみ適用されます。 |
 | - **IPSEC\_POLICY\_FLAG\_KEY\_MANAGER\_ALLOW\_DICTATE\_KEY** | クイック モード ポリシーのキーディクテーションを許可します。 AuthIP ポリシーにのみ適用されます。 |
-| - **IPSEC\_POLICY\_FLAG\_KEY\_MANAGER\_ALLOW\_NOTIFY\_KEY ** | クイック モード ポリシーのキー通知を許可します。 AuthIP/IKE/IKEv2 ポリシーに適用されます。 |
+| - **IPSEC\_POLICY\_FLAG\_KEY\_MANAGER\_ALLOW\_NOTIFY\_KEY** | クイック モード ポリシーのキー通知を許可します。 AuthIP/IKE/IKEv2 ポリシーに適用されます。 |
 | - **IPSEC\_POLICY\_FLAG\_POINT\_TO\_SITE\_TUNNEL** | 仮想ネットワークに接続する個々のクライアントによって使用されるポイント対サイト VPN トンネル用の IPsec ポリシーを指定します。 |
 
 `numIpsecProposals`
@@ -4359,8 +3145,6 @@ AuthIP 拡張モード認証ポリシー。
 ## IPSEC_V4_UDP_ENCAPSULATION0 (ipsectypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_v4_udp_encapsulation0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: セキュリティ ペイロード (ESP) カプセル化カプセル化用のユーザー データグラム プロトコル (UDP) カプセル化ポートを格納します。
 
 **IPSEC\_V4\_UDP\_ENCAPSULATION0**構造体には、セキュリティ ペイロード (ESP) カプセル化用のユーザー データグラム プロトコル (UDP) カプセル化ポートが格納されます。

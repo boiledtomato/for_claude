@@ -9,8 +9,6 @@ Pages in this file: 108
 ## Microsoft Defender for Endpoint ドキュメント - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint
-- Service: defender-endpoint
-- Article date: 2024-01-19
 - Summary: Microsoft Defender for Endpoint について学習し、組み込みのセキュリティ機能を最大限に活用してデバイスを保護し、悪意のあるアクティビティを検出し、脅威を修復します#必須。検索結果に表示される記事の説明。 < 160 文字。
 
 Microsoft Defender for Endpoint は、予防的な保護、侵害後の検出、自動調査、および対応を行います。
@@ -89,8 +87,6 @@ Microsoft Defender for Endpoint は、予防的な保護、侵害後の検出、
 ## Microsoft Defender XDR MSSPカスタマーポータルにアクセスしてください - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/access-mssp-portal
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-02
 - Summary: MSSP がテナント固有のポータル URL を使用してMicrosoft Defender XDRで顧客テナントにアクセスする方法について説明します。
 
 重要
@@ -122,8 +118,6 @@ MSSP 顧客テナント ID を取得し、テナント ID を使用してテナ�
 ## Microsoft Defender for Endpointにおける望ましくない動作への対処 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/address-unwanted-behaviors-mde
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-03
 - Summary: 除外、インジケーター、およびその他の手法を使用して、Microsoft Defender for Endpointの誤検知、パフォーマンスの問題、アプリの非互換性に対処します。
 
 Microsoft Defender for Endpointは、悪意のあるプロセスやファイルを防ぎ、検出するのに役立ちます。 生産性をそのまま維持しながら、組織を脅威から保護します。 次のような望ましくない動作が発生することがあります。
@@ -246,8 +240,6 @@ ASR ルールの除外を構成する方法については、 [ASR ルールの�
 ## Microsoft Defender for Endpoint でファイルを送信する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/admin-submissions-mde
-- Service: defender-endpoint
-- Article date: 2026-07-02
 - Summary: 統合された申請エクスペリエンスを使用して、疑わしいファイルとファイル ハッシュをMicrosoft Defender for Endpointから分析のためにMicrosoftに送信する方法について説明します。
 
 Microsoft Defender for Endpointでは、管理者は統合提出機能を使ってファイルやファイルハッシュ(SHA)をMicrosoftに提出し、レビューを受けることができます。 統合された申請エクスペリエンスは、メール、URL、電子メールの添付ファイル、ファイルを 1 つの使いやすい送信エクスペリエンスで送信するためのワンストップ ショップです。 管理者は、Microsoft Defender ポータルまたは Microsoft Defender for Endpoint アラート ページを使用して、疑わしいファイルを送信できます。
@@ -345,8 +337,6 @@ Defender ポータルの [アラート] ページからMicrosoftするアイテ�
 ## Microsoft Defender Antivirusの中核にある先進技術 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/adv-tech-of-mdav
-- Service: defender-endpoint / ngp
-- Article date: 2025-01-24
 - Summary: Microsoft Defender Antivirusは、クライアントおよびクラウドエンジン、機械学習、行動監視を活用し、リアルタイムで脅威を阻止します。 これらの技術について学びましょう。
 
 Microsoft Defender ウイルス対策と、それを支える複数のエンジンは、その内部で高度な検出および防止テクノロジーを実現し、次の図に示すように、さまざまな脅威や攻撃手法を複数の段階で検出して阻止します。
@@ -432,8 +422,6 @@ Microsoft Defender ウイルス対策のメモリ攻撃対策がどのように�
 ## Microsoft Defender for Endpoint の高度な機能を構成 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/advanced-features
-- Service: defender-endpoint / onboard
-- Article date: 2026-09-15
 - Summary: ブロックモードでのEDR、改ざん防止、ライブレスポンス、攻撃妨害、カスタムネットワークインジケーターなど、高度なDefender for Endpoint機能を設定します。
 
 環境内のMicrosoftセキュリティ製品に応じて、エンドポイントの高度な機能に対して次のDefenderを構成できます。
@@ -632,8 +620,6 @@ Defender for Endpoint プレビュー リリースの新機能について説明
 ## Microsoft Defender for Endpoint における集約レポート - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/aggregated-reporting
-- Service: defender-endpoint
-- Article date: 2026-11-12
 - Summary: 集計レポートを有効にして、Microsoft Defender for Endpointで重要なテレメトリを収集する方法について説明します。
 
 集計されたレポートは、Microsoft Defender for Endpointでのイベント レポートに関する制約に対処します。 集約されたレポートでは、重要なイベント プロパティを保持しながら、報告されるイベントのサイズを大幅に削減するために、シグナル レポート間隔が拡張されます。
@@ -750,8 +736,6 @@ DeviceNetworkEvents
 ## Microsoft Defender for Endpoint (Preview) を用いたAI Agent Runtime Protection - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/ai-agent-runtime-protection-overview
-- Service: defender-endpoint
-- Article date: 2026-11-20
 - Summary: プロンプトインジェクション攻撃を検出してブロックすることで、Microsoft Defender for Endpointがローカル AI エージェントにランタイム保護を提供する方法について説明します。
 
 重要
@@ -846,6 +830,26 @@ PowerShell またはポリシーテンプレートを使用してデバイスコ
 
 アラートのタイトルだけでツールの応答がブロックされたかどうか判断しないでください。 検出の調査を続け、その活動が悪意があるかどうかを評価してください。 ツール応答後の検査はツールの実行後に行われ、すでに完了した操作を元に戻すことはできません。
 
+#### Claude Enterprise サーバー管理設定では Defender フックの読み込みを妨げることがあります
+
+組織が Claude Enterprise サーバー管理設定を使用している場合、Claude Code は Defender がエージェントネイティブイベント検査に使用するデバイスインストールフックを無視できます。 デフォルトでは、Claude Code は管理対象設定のソースをマージする代わりに、最も優先度の高い管理対象設定のソースを使用します。 その結果、デバイスだけでランタイム保護を有効にしても、Defender フックのロードが確実に行われるとは限りません。
+
+Defenderフックの読み込みを許可するには、Claude Enterprise 管理者に既存の Claude サーバー管理設定に `"managedSourcesBehavior": "merge"` を追加してもらってください。 組織のその他の設定を保持します。 以下の JSON は、既存のポリシーの代替ではなく追加するプロパティを示しています。
+
+```json
+{
+  "managedSourcesBehavior": "merge"
+}
+```
+
+管理対象ソースの統合には Claude Code バージョン 2.1.242 以降が必要です。 この構成は Claude Code の CLI および Claude デスクトップアプリの **Code** タブに適用されます。 設定および優先順位の詳細については、Anthropic の「[Claude Code がマネージドソースを組み合わせる方法](https://code.claude.com/docs/en/managed-settings#how-claude-code-combines-managed-sources)」を参照してください。
+
+重要
+
+マージはDefenderのフックだけでなく、他の管理対象設定にも影響します。 統合を有効にする前に、組織が導入している優先度の低い管理設定を確認し、セキュリティポリシーへの影響を評価してください。
+
+更新された設定が有効になったら、テストデバイスで[AIエージェントランタイム保護デモンストレーション](https://learn.microsoft.com/ja-jp/defender-endpoint/defender-endpoint-demonstration-ai-agent-runtime-protection)を実行して検出を確認してください。
+
 ### 調査
 
 ランタイム保護でプロンプトの挿入が検出されると、Defender は **不審な AI プロンプト インジェクション** アラートを発生させ、関連するアクティビティを調査のためにインシデントに関連付けます。
@@ -876,8 +880,6 @@ Defender のランタイム保護機能は、包括的な AI セキュリティ 
 ## Microsoft Defender for Endpoint AI エージェントサポートマトリックス - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/ai-agent-support-matrix
-- Service: defender-endpoint
-- Article date: 2026-11-02
 - Summary: Microsoft Defender for EndpointがサポートするローカルAIエージェント、MCPサーバー構成、ランタイム保護方法を学びましょう。
 
 Microsoft Defender for EndpointのAIエージェントサポートマトリックスは、Defenderがディスカバリーおよびランタイム保護のためにサポートするローカルAIエージェントおよび関連シナリオを特定します。 ディスカバリーサポートとランタイム保護サポートは、OSや統合要件が異なるため別々にリストアップされています。
@@ -886,7 +888,9 @@ Microsoft Defender for EndpointのAIエージェントサポートマトリッ�
 
 ### AIエージェント発見サポート
 
-ローカル AI エージェントの検出は、このセクションで示されたプレビュー シナリオを除き、サポートされる Windows および macOS デバイスで一般提供されています。 必要な Defender の最小バージョンやその他の要件については、「[ローカル AI エージェントを検出する](https://learn.microsoft.com/ja-jp/defender-endpoint/discover-local-ai-agents#prerequisites)」を参照してください。
+ローカル AI エージェントの検出は、このセクションで示されたプレビュー シナリオを除き、サポートされる Windows および macOS デバイスで一般提供されています。 Linux での検出および Linux 用 Windows サブシステム (WSL) での検出は、プレビューで利用できます。
+
+必要な Defender の最小バージョンやその他の要件については、「[ローカル AI エージェントを検出する](https://learn.microsoft.com/ja-jp/defender-endpoint/discover-local-ai-agents#prerequisites)」を参照してください。
 
 AIエージェント発見は、オンボーディングデバイス上でローカルAIエージェントと、その設定されたモデルコンテキストプロトコル(MCP)サーバーを特定します。 これらのテーブルの`Name`値は、`Name`アドバンスド ハンティング テーブルの[`AgentsInfo`](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-agentsinfo-table)列に対応しています。 `Vendor`値は`RawAgentInfo.localAgentMetadata.vendor`に対応します。
 
@@ -902,8 +906,6 @@ Note
 
 ランタイム保護のサポートについては、 AIエージェントのランタイム保護サポートを参照してください。
 
-^1^ 印が付いた **Windows および macOS** 用の VS Code 拡張機能は、オンボード済みの Defender for Endpoint クライアントを使用して**エージェント インベントリを検出**します。 クライアントが実行中で、レポートを送信している必要があります。 定期的にインストールされた拡張機能データを収集します。拡張機能は実行する必要がなく、このインベントリ収集にはアンチウイルスのアクティブモードも必要ありません。 **MCPサーバーの設定の検出** には依然としてアンチウイルスのアクティブモードとリアルタイム保護が必要です。 この脚注は、実行時の保護がサポートされていることを示すものではなく、表に記載されているプレビューの状態を変更するものでもありません。
-
 #### Windows
 
 | `Name` | `Vendor` | エージェントを検出 | MCP を検出 |
@@ -918,15 +920,17 @@ Note
 | クロード符号 | Anthropic | ✓ | ✓ |
 | クロードデスクトップ (Claude Desktop) | Anthropic | ✓ | ✓ |
 | クローパイロット | Microsoft | ✓ | - |
-| Cline CLI | クライン | ✓ | - |
-| CoCo CLI | Snowflake | ✓ | - |
-| CoCoデスクトップ | Snowflake | ✓ | - |
+| Cline CLI | クライン | ✓ | ✓ |
+| CoCo CLI | Snowflake | ✓ | ✓ |
+| CoCoデスクトップ | Snowflake | ✓ | ✓ |
 | Codex コマンドラインインターフェース | OpenAI | ✓ | ✓ |
 | コデックス・デスクトップ | OpenAI | ✓ | ✓ |
 | Cursor | Anysphere | ✓ | ✓ |
 | DeepSeekハーネス | DeepSeek | ✓ | - |
 | Devin CLI | 認知 | ✓ | - |
 | デヴィンデスクトップ | 認知 | ✓ | ✓ |
+| Droid CLI | Factory | ✓ | - |
+| ファクトリーアプリ | Factory | ✓ | - |
 | ファウンドリー・ローカル | Microsoft | ✓ | - |
 | Gemini CLI | Google | ✓ | ✓ |
 | GitHub Copilot アプリ | GitHub | ✓ | ✓ |
@@ -934,52 +938,102 @@ Note
 | Goose CLI | エージェントAI基盤 | ✓ | - |
 | Goose Desktop | エージェントAI基盤 | ✓ | - |
 | Grok Bot | SpaceXAI | ✓ | - |
-| Grok Build | SpaceXAI | ✓ | - |
-| ヘルメス・エージェント | ヌースリサーチ | ✓ | - |
+| Grok Build | SpaceXAI | ✓ | ✓ |
+| ヘルメス・エージェント | ヌースリサーチ | ✓ | ✓ |
 | Junie CLI | JetBrains | ✓ | ✓ |
-| Kilo CLI | キロコード | ✓ | - |
-| Kimi Code CLI | ムーンショットAI | ✓ | - |
+| Kilo CLI | キロコード | ✓ | ✓ |
+| Kimi Code CLI | ムーンショットAI | ✓ | ✓ |
+| Kimi Work | ムーンショットAI | ✓ | - |
 | Kiro CLI | アマゾン | ✓ | ✓ |
 | Kiro IDE | アマゾン | ✓ | ✓ |
-| LM Studio | Element Labs | ✓ | - |
-| LMスタジオ・バイオニック | Element Labs | ✓ | - |
+| LMスタジオ | エレメント・ラボズ | ✓ | ✓ |
+| LMスタジオ・バイオニック | エレメント・ラボズ | ✓ | ✓ |
 | Microsoft Scout | Microsoft | ✓ | - |
 | ナノボット | 爪 | ✓ | - |
 | Oh My Pi | ステンシル | ✓ | - |
 | Ollama Desktop | Ollama | ✓ | - |
 | OpenClaw | オープンクロー財団 | ✓ | ✓ |
 | OpenCode | 変則 | ✓ | ✓ |
+| オサウルス | オサウルス | ✓ | - |
 | パープレキシティ デスクトップ | Perplexity | ✓ | - |
 | パイ・コーダー | エアレンディル ワークス | ✓ | - |
 | Poe デスクトップ | クオラ | ✓ | - |
 | QClaw | Tencent | ✓ | - |
-| Qwenコード | アリババクラウド | ✓ | - |
-| Qwenコードデスクトップ | - | ✓ | - |
+| Qwenコード | アリババクラウド | ✓ | ✓ |
+| Qwenコードデスクトップ | アリババクラウド | ✓ | ✓ |
 | Qwenスタジオ | アリババクラウド | ✓ | - |
-| Trae IDE | バイトダンス | ✓ | - |
-| VS Code AI Foundry 拡張 | Microsoft | ✓^1^ | - |
-| VS Code Windows AI Studio 拡張 | Microsoft | ✓^1^ | ✓ |
-| VSCode Claude Code Extension | Anthropic | ✓^1^ | ✓ |
-| VSCode Cline 拡張機能 | クライン | ✓^1^ | ✓ |
-| VSCode Codex 拡張機能 | OpenAI | ✓^1^ | ✓ |
-| VSCode Gemini コード アシスト拡張機能 | Google | ✓^1^ | ✓ |
-| VSCode GitHub Copilot 拡張機能 | GitHub | ✓^1^ | ✓ |
-| VSCode Kimi Code Extension | ムーンショットAI | ✓^1^ | - |
-| VSCode Roo Code 拡張機能 | Roo Code | ✓^1^ | ✓ |
+| Replit Agent | Replit | ✓ | - |
+| Trae IDE | バイトダンス | ✓ | ✓ |
+| Unsloth Desktop | Unsloth AI | ✓ | - |
+| VS Code AI Foundry 拡張 | Microsoft | ✓^1、2^ | - |
+| VS Code Windows AI Studio 拡張 | Microsoft | ✓^1、2^ | ✓ |
+| VSCode Claude Code 拡張 | Anthropic | ✓^1、2^ | ✓ |
+| VSCode Cline 拡張機能 | クライン | ✓^1、2^ | ✓ |
+| VSCode Codex 拡張機能 | OpenAI | ✓^1、2^ | ✓ |
+| VSCode Gemini コード アシスト拡張機能 | Google | ✓^1、2^ | ✓ |
+| VSCode GitHub Copilot 拡張機能 | GitHub | ✓^1、2^ | ✓ |
+| VSCode Kimi コード拡張 | ムーンショットAI | ✓^1、2^ | ✓ |
+| VSCode Roo Code 拡張機能 | Roo Code | ✓^1、2^ | ✓ |
 | ワープ | ワープ | ✓ | ✓ |
 | ウィンド サーフィン | 認知 | ✓ | ✓ |
 | ZCode | Z.ai | ✓ | - |
 | ZeroClaw | 爪 | ✓ | ✓ |
 
-##### Linux 用 Windows サブシステム(プレビュー)
+^1^**Windows および macOS** 上のマークされた VS Code 拡張機能は、**エージェント インベントリの検出**に、オンボード済みの Defender for Endpoint クライアントを使用します。 クライアントが実行中で、レポートを送信している必要があります。 定期的にインストールされた拡張機能データを収集します。拡張機能は実行する必要がなく、このインベントリ収集にはアンチウイルスのアクティブモードも必要ありません。 **MCP サーバー構成の検出** には、引き続きアンチウイルスのアクティブ モードとリアルタイム保護が必要です。 この脚注は、実行時の保護がサポートされていることを示すものではなく、表に記載されているプレビューの状態を変更するものでもありません。
 
-以下のローカルAIエージェントは、Linux 用 Windows サブシステム(WSL)で動作する場合にサポートされています。 WSLサポートはネイティブLinuxエンドポイントのサポートを意味するわけではありません。
+^2^ Microsoft Entra エージェント ID タグ付けは、WSL 上で動作する VS Code 拡張機能やエージェントにはサポートされていません。 エージェント検出は表に示されている通り引き続きサポートされています。 詳細については、「[Microsoft Entra エージェント IDとの統合](https://learn.microsoft.com/ja-jp/defender-xdr/security-for-ai/defender-security-for-ai#integration-with-microsoft-entra-agent-id)」を参照してください。
 
-| `Name` | `Vendor` | エージェントを検出 | MCP を検出 |
-| --- | --- | --- | --- |
-| クロード符号 | Anthropic | ✓ | - |
-| Codex コマンドラインインターフェース | OpenAI | ✓ | - |
-| GitHub Copilot CLI（コマンドラインインターフェース） | GitHub | ✓ | - |
+#### Linux 用 Windows サブシステム(WSL)(プレビュー)
+
+Microsoft Defender for Endpointは、サポートされているLinux 用 Windows サブシステム(WSL)環境で動作する以下のローカルAIエージェントの検出をサポートしています。 MCPサーバー検出は現在WSLではサポートされていません。
+
+| Name | 探索エージェント | MCP を検出 |
+| --- | --- | --- |
+| Amp CLI | ✓^2^ | - |
+| 反重力CLI | ✓^2^ | - |
+| アンチグラビティデスクトップ | ✓^2^ | - |
+| 反重力IDE | ✓^2^ | - |
+| 話題性 | ✓^2^ | - |
+| ChatGPT デスクトップ | ✓^2^ | - |
+| クロード符号 | ✓^2^ | - |
+| クロードデスクトップ (Claude Desktop) | ✓^2^ | - |
+| Cline CLI | ✓^2^ | - |
+| CoCo CLI | ✓^2^ | - |
+| Codex コマンドラインインターフェース | ✓^2^ | - |
+| Cursor | ✓^2^ | - |
+| DeepSeekハーネス | ✓^2^ | - |
+| Devin CLI | ✓^2^ | - |
+| デヴィンデスクトップ | ✓^2^ | - |
+| Gemini CLI | ✓^2^ | - |
+| GitHub Copilot アプリ | ✓^2^ | - |
+| GitHub Copilot CLI（コマンドラインインターフェース） | ✓^2^ | - |
+| Goose CLI | ✓^2^ | - |
+| Goose Desktop | ✓^2^ | - |
+| Grok Bot | ✓^2^ | - |
+| Grok Build | ✓^2^ | - |
+| ヘルメス・エージェント | ✓^2^ | - |
+| Junie CLI | ✓^2^ | - |
+| Kilo CLI | ✓^2^ | - |
+| Kimi Code CLI | ✓^2^ | - |
+| Kiro CLI | ✓^2^ | - |
+| Kiro IDE | ✓^2^ | - |
+| LMスタジオ | ✓^2^ | - |
+| ナノボット | ✓^2^ | - |
+| Oh My Pi | ✓^2^ | - |
+| Ollama Desktop | ✓^2^ | - |
+| OpenClaw | ✓^2^ | - |
+| OpenCode | ✓^2^ | - |
+| パイ・コーダー | ✓^2^ | - |
+| Qwenコード | ✓^2^ | - |
+| Qwenコードデスクトップ | ✓^2^ | - |
+| Trae IDE | ✓^2^ | - |
+| VSCode GitHub Copilot 拡張機能 | ✓^2^ | - |
+| ワープ | ✓^2^ | - |
+| ウィンド サーフィン | ✓^2^ | - |
+| ZCode | ✓^2^ | - |
+| ZeroClaw | ✓^2^ | - |
+
+^2^ Microsoft Entra エージェント ID タグ付けは、WSL 上で動作する VS Code 拡張機能やエージェントにはサポートされていません。 エージェント検出は表に示されている通り引き続きサポートされています。 詳細については、「[Microsoft Entra エージェント IDとの統合](https://learn.microsoft.com/ja-jp/defender-xdr/security-for-ai/defender-security-for-ai#integration-with-microsoft-entra-agent-id)」を参照してください。
 
 #### macOS
 
@@ -1020,12 +1074,12 @@ Note
 | Kimi Code CLI | ムーンショットAI | ✓ | - | - |
 | Kiro CLI | アマゾン | ✓ | ✓ | - |
 | Kiro IDE | アマゾン | ✓ | ✓ | - |
-| LMスタジオ | Element Labs | ✓ | ✓ | - |
-| LMスタジオ・バイオニック | Element Labs | ✓ | - | - |
+| LMスタジオ | エレメント・ラボズ | ✓ | ✓ | - |
+| LMスタジオ・バイオニック | エレメント・ラボズ | ✓ | - | - |
 | Microsoft Scout | Microsoft | ✓ | ✓ | - |
 | ナノボット | 爪 | ✓ | - | - |
 | Oh My Pi | ステンシル | ✓ | - | - |
-| Ollama デスクトップ | Ollama | ✓ | ✓ | - |
+| Ollama Desktop | Ollama | ✓ | ✓ | - |
 | OpenClaw | オープンクロー財団 | ✓ | ✓ | - |
 | OpenCode | 変則 | ✓ | ✓ | - |
 | パープレキシティ デスクトップ | Perplexity | ✓ | - | - |
@@ -1035,17 +1089,77 @@ Note
 | Qwenコード | アリババクラウド | ✓ | - | - |
 | Qwenスタジオ | アリババクラウド | ✓ | - | - |
 | Trae IDE | バイトダンス | ✓ | - | - |
-| VSCode Claude Code Extension | Anthropic | ✓^1^ | ✓ | ✓ |
-| VSCode Cline 拡張機能 | クライン | ✓^1^ | ✓ | ✓ |
-| VSCode Codex 拡張機能 | OpenAI | ✓^1^ | ✓ | ✓ |
-| VSCode Gemini コード アシスト拡張機能 | Google | ✓^1^ | ✓ | ✓ |
-| VSCode GitHub Copilot 拡張機能 | GitHub | ✓^1^ | ✓ | ✓ |
-| VSCode Kimi Code Extension | ムーンショットAI | ✓^1^ | - | ✓ |
-| VSCode Roo Code 拡張機能 | Roo Code | ✓^1^ | - | ✓ |
+| VSCode Claude Code 拡張 | Anthropic | ✓^1、2^ | ✓ | ✓ |
+| VSCode Cline 拡張機能 | クライン | ✓^1、2^ | ✓ | ✓ |
+| VSCode Codex 拡張機能 | OpenAI | ✓^1、2^ | ✓ | ✓ |
+| VSCode Gemini コード アシスト拡張機能 | Google | ✓^1、2^ | ✓ | ✓ |
+| VSCode GitHub Copilot 拡張機能 | GitHub | ✓^1、2^ | ✓ | ✓ |
+| VSCode Kimi コード拡張 | ムーンショットAI | ✓^1、2^ | - | ✓ |
+| VSCode Roo Code 拡張機能 | Roo Code | ✓^1、2^ | ✓ | ✓ |
 | ワープ | ワープ | ✓ | ✓ | - |
 | ウィンド サーフィン | 認知 | ✓ | ✓ | - |
 | ZCode | Z.ai | ✓ | - | - |
 | ZeroClaw | 爪 | ✓ | - | - |
+
+^1^**Windows および macOS** 上のマークされた VS Code 拡張機能は、**エージェント インベントリの検出**に、オンボード済みの Defender for Endpoint クライアントを使用します。 クライアントが実行中で、レポートを送信している必要があります。 定期的にインストールされた拡張機能データを収集します。拡張機能は実行する必要がなく、このインベントリ収集にはアンチウイルスのアクティブモードも必要ありません。 **MCP サーバー構成の検出** には、引き続きアンチウイルスのアクティブ モードとリアルタイム保護が必要です。 この脚注は、実行時の保護がサポートされていることを示すものではなく、表に記載されているプレビューの状態を変更するものでもありません。
+
+^2^ Microsoft Entra エージェント ID タグ付けは、WSL 上で動作する VS Code 拡張機能やエージェントにはサポートされていません。 エージェント検出は表に示されている通り引き続きサポートされています。 詳細については、「[Microsoft Entra エージェント IDとの統合](https://learn.microsoft.com/ja-jp/defender-xdr/security-for-ai/defender-security-for-ai#integration-with-microsoft-entra-agent-id)」を参照してください。
+
+#### Linux (プレビュー)
+
+Microsoft Defender for Endpoint は、サポート対象の Linux デバイスで、次の表に示すローカル AI エージェントの検出をサポートしています。
+
+MCPサーバー構成検出は、これらのエージェントの一部に対してサポートされており、これは「MCPの検出」列に示されています。
+
+Note
+
+LinuxでのMCPサーバー構成検出には、デバイスがInsiders-Slow更新チャネルに属している必要があります。 検出はユーザーホームディレクトリ内のサポートされているMCPサーバー構成パスに限定されます。 カスタムMCP設定パスは現在サポートされていません。
+
+| Name | 探索エージェント | MCP を検出 |
+| --- | --- | --- |
+| Amp CLI | ✓ | - |
+| 反重力CLI | ✓ | - |
+| アンチグラビティデスクトップ | ✓ | - |
+| 反重力IDE | ✓ | - |
+| 話題性 | ✓ | - |
+| ChatGPT デスクトップ | ✓ | - |
+| クロード符号 | ✓ | ✓ |
+| クロードデスクトップ (Claude Desktop) | ✓ | ✓ |
+| Cline CLI | ✓ | - |
+| CoCo CLI | ✓ | - |
+| Codex コマンドラインインターフェース | ✓ | ✓ |
+| Cursor | ✓ | ✓ |
+| DeepSeekハーネス | ✓ | - |
+| Devin CLI | ✓ | ✓ |
+| デヴィンデスクトップ | ✓ | ✓ |
+| Gemini CLI | ✓ | ✓ |
+| GitHub Copilot アプリ | ✓ | ✓ |
+| GitHub Copilot CLI（コマンドラインインターフェース） | ✓ | ✓ |
+| Goose CLI | ✓ | - |
+| Goose Desktop | ✓ | - |
+| Grok Bot | ✓ | - |
+| Grok Build | ✓ | - |
+| ヘルメス・エージェント | ✓ | - |
+| Junie CLI | ✓ | - |
+| Kilo CLI | ✓ | - |
+| Kimi Code CLI | ✓ | - |
+| Kiro CLI | ✓ | - |
+| Kiro IDE | ✓ | - |
+| LMスタジオ | ✓ | - |
+| ナノボット | ✓ | - |
+| Oh My Pi | ✓ | ✓ |
+| Ollama Desktop | ✓ | - |
+| OpenClaw | ✓ | ✓ |
+| OpenCode | ✓ | ✓ |
+| パイ・コーダー | ✓ | ✓ |
+| Qwenコード | ✓ | - |
+| Qwenコードデスクトップ | ✓ | - |
+| Trae IDE | ✓ | - |
+| VSCode GitHub Copilot 拡張機能 | ✓ | ✓ |
+| ワープ | ✓ | - |
+| ウィンド サーフィン | ✓ | ✓ |
+| ZCode | ✓ | - |
+| ZeroClaw | ✓ | - |
 
 ### AIエージェントランタイム保護サポート
 
@@ -1065,12 +1179,12 @@ Note
 
 | AIエージェントまたはアプリケーション | Mode | 最小バージョン | Hooks のドキュメント |
 | --- | --- | --- | --- |
-| クロード符号 | - | - | [Claude Code hooks](https://code.claude.com/docs/en/hooks) |
-| GitHub Copilot CLI（コマンドラインインターフェース） | - | - | [GitHub Copilot CLI hooks](https://docs.github.com/copilot/how-tos/copilot-cli/customize-copilot/use-hooks) |
-| GitHub Copilot アプリ | - | - | [GitHub Copilot フック参照](https://docs.github.com/copilot/reference/hooks-reference) |
-| クロードデスクトップ (Claude Desktop) | Code | - | [Claude Code hooks](https://code.claude.com/docs/en/hooks) |
-| VS Code GitHub Copilot 拡張機能 | - | - | [GitHub Copilot フック参照](https://docs.github.com/copilot/reference/hooks-reference) |
-| VS Code Claude Code 拡張 | - | - | [Claude Code hooks](https://code.claude.com/docs/en/hooks) |
+| クロード符号 | - | - | [Claude Code フック](https://code.claude.com/docs/en/hooks) |
+| GitHub Copilot CLI（コマンドラインインターフェース） | - | - | [GitHub Copilot CLI フック](https://docs.github.com/copilot/how-tos/copilot-cli/customize-copilot/use-hooks) |
+| GitHub Copilot アプリ | - | - | [GitHub Copilot フックリファレンス](https://docs.github.com/copilot/reference/hooks-reference) |
+| クロードデスクトップ (Claude Desktop) | Code | - | [Claude Code フック](https://code.claude.com/docs/en/hooks) |
+| VS Code GitHub Copilot 拡張機能 | - | - | [GitHub Copilot フックリファレンス](https://docs.github.com/copilot/reference/hooks-reference) |
+| VS Code Claude Code 拡張 | - | - | [Claude Code フック](https://code.claude.com/docs/en/hooks) |
 
 ##### ネットワーク検査
 
@@ -1090,8 +1204,6 @@ Note
 ## Microsoft Defender for Endpoint アラートキューの表示と整理 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/alerts-queue
-- Service: defender-endpoint / edr
-- Article date: 2025-03-26
 - Summary: Microsoft Defender for Endpoint のアラート キューの動作と、アラートの一覧を並べ替えてフィルター処理する方法について説明します。
 
 **[アラート] キュー**には、ネットワーク内のデバイスでフラグ付けされたアラートの一覧が表示されます。 既定では、キューには、グループ化されたビューの過去 7 日間に表示されたアラートが表示されます。 最新のアラートはリストの上部に表示されます。
@@ -1207,8 +1319,6 @@ Microsoft エンドポイント通知のお客様は、*Microsoft Defender for E
 ## Microsoft Defenderのアラートキュー - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/alerts-queue-endpoint-detection-response
-- Service: defender-endpoint / edr
-- Article date: 2025-03-26
 - Summary: Microsoft Defender XDRのアラートキューを使って、セキュリティアラートの閲覧、整理、管理が可能です。 デバイス、ファイル、ユーザーに関する脅威の調査方法を学びましょう。
 
 デバイス、ファイル、ユーザー アカウントなどのエンティティで見られる脅威を効果的に調査できるように、キューを表示および管理する方法について説明します。
@@ -1220,8 +1330,6 @@ Microsoft エンドポイント通知のお客様は、*Microsoft Defender for E
 ## Microsoft Defender Antivirusとのアンチマルウェアスキャンインターフェース統合 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/amsi-on-mdav
-- Service: defender-endpoint / ngp
-- Article date: 2026-05-11
 - Summary: ファイルレス マルウェアと、Microsoft Defender ウイルス対策が AMSI を使用して隠された脅威から保護する方法について説明します。
 
 Microsoft Defender for Endpointは、アンチマルウェアスキャンインターフェース(AMSI)を用いて、ファイルレスマルウェア、動的スクリプト攻撃、その他の非伝統的なサイバー脅威に対する防御を強化しています。 この記事では、AMSI 統合の利点、サポートされているスクリプト言語の種類、およびセキュリティを強化するために AMSI を有効にする方法について説明します。
@@ -1306,8 +1414,6 @@ AMSI を有効にするには、スクリプト スキャンを有効にする�
 ## Microsoft Defender for Endpoint クライアントアナライザーツールに関するフィードバックを提供 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/analyzer-feedback
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-02
 - Summary: Defender ポータルまたは一元化されたフィードバック プラットフォームを使用して、Microsoft Defender for Endpoint Client Analyzer のフィードバックまたは提案を送信する方法について説明します。
 
 Microsoft Defender for Endpoint クライアント アナライザーの改善に役立つフィードバックや提案がある場合は、次のいずれかのオプションを使用してフィードバックを送信してください。
@@ -1332,8 +1438,6 @@ Microsoft Defender for Endpoint クライアント アナライザーの改善�
 ## クライアントアナライザーHTMLレポートを理解する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/analyzer-report
-- Service: defender-endpoint / onboard
-- Article date: 2025-03-27
 - Summary: Defender for Endpointのクライアントアナライザーの結果は、接続性やオンボーディングの問題を特定できます。 HTMLレポートの読み方や問題解決の方法を学びましょう。
 
 クライアント アナライザーは、HTML 形式でレポートを生成します。 レポートを確認して、潜在的なセンサーの問題を特定し、トラブルシューティングする方法を学びます。
@@ -1369,8 +1473,6 @@ Microsoft Defender for Endpoint クライアント アナライザーの改善�
 ## Android で Microsoft Defender for Endpoint を構成してください - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/android-configure
-- Service: defender-endpoint / android
-- Article date: 2026-08-26
 - Summary: Microsoft Intuneを使ってAndroid上のMicrosoft Defender for Endpointの保護、プライバシー、ファイルスキャン、デバイスタグ付けの設定方法を学びましょう。
 
 セキュリティ管理者は、Microsoft Intuneを使ってAndroid版のMicrosoft Defender for Endpointで以下の機能を設定できます:
@@ -1575,7 +1677,7 @@ Android バージョン 1.0.3425.0303 の Defender for Endpoint(2021年10月)か
 
 Defender for EndpointがサポートするAndroid Enterprise管理モードの詳細については、「[サポート済みAndroid登録シナリオ](https://learn.microsoft.com/ja-jp/defender-endpoint/mtd#supported-android-enrollment-scenarios)」をご覧ください。
 
-デフォルトでは、Defender for Endpointは作業プロファイル内のアプリ一覧をMicrosoft Defender 脆弱性の管理に送り、評価を受けます。 このアプリインベントリがターゲットユーザーに送信されるのを防ぐには、 管理デバイスアプリの設定ポリシー手順 を使い、プロファイルタイプを ** 「ワークプロファイルのみ」Personally-Owned** 設定してください。 以下の構成キーを追加してください:
+デフォルトでは、Defender for Endpointは作業プロファイル内のアプリ一覧をMicrosoft Defender 脆弱性の管理に送り、評価を受けます。 このアプリインベントリがターゲットユーザーに送信されるのを防ぐには、 管理デバイスアプリの設定ポリシー手順 を使い、プロファイルタイプを  **「ワークプロファイルのみ」Personally-Owned** 設定してください。 以下の構成キーを追加してください:
 
 - **TVMプライバシーを有効にする**:
 
@@ -1685,8 +1787,6 @@ Android版Defender for Endpointは、オンボーディング時にモバイル�
 ## AndroidでMAMを使ってMicrosoft Defender for Endpointを設定する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/android-configure-mam
-- Service: defender-endpoint / android
-- Article date: 2026-09-15
 - Summary: IntuneのMAMポリシーを使用して、登録済みまたは未登録のAndroidデバイスに対してMicrosoft Defender for Endpointのリスクシグナルとセキュリティ機能を設定します。
 
 Android版のMicrosoft Defender for Endpointは、Microsoft Intuneモバイルアプリケーション管理(MAM)をサポートし、Intuneモバイルデバイス管理(MDM)に登録されているか登録されていないデバイスに対応しています。 他の企業向けモビリティ管理ソリューションを使用する組織も、管理されたアプリ内の組織データを保護するためにIntune MAMを利用できます。
@@ -1956,8 +2056,6 @@ Android 上の Defender for Endpoint は、MAM モードで既定で有効にな
 ## Microsoft Defender for Endpoint の Android 向け Mobile Threat Defense (MTD) ロール - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/android-mobile-threat-defense-role
-- Service: defender-endpoint / android
-- Article date: 2026-07-20
 - Summary: Android Mobile Threat Defense Roleが、管理されたAndroidデバイスにおいてMicrosoft Defender for Endpointに改ざん防止および信頼性保護を提供する方法を学びましょう。
 
 Android **Mobile Threat Defense (MTD) ロール** は、Android Enterprise デバイス管理プロバイダーがモバイル セキュリティ アプリケーションに割り当てるプラットフォーム機能です。 ロールが割り当てられると、Android によって、セキュリティ ソリューション用に設計されたアプリケーション プラットフォーム レベルの保護と特権が付与されます。 テナントごとに MTD ロールを保持できるアプリケーションは 1 つだけです。
@@ -2048,8 +2146,6 @@ Note
 ## Android 上の Microsoft Defender for Endpoint におけるユーザーエクスペリエンス - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/android-new-ux
-- Service: defender-endpoint / android
-- Article date: 2025-11-06
 - Summary: Android版Microsoft Defender for Endpointは、新しいダッシュボード、機能タイル、アラートカードを備えた刷新されたインターフェースを備えました。 これらのアップデートがユーザーをどのように役立てるかを学びましょう。
 
 優れたユーザー エクスペリエンスを提供するという継続的な取り組みの一環として、ユーザー インターフェイスの今後の一連の変更と**、Microsoft Defender for Endpoint** モバイル アプリの全体的なエクスペリエンスをお知らせします。
@@ -2250,8 +2346,6 @@ Defender for Endpoint は、2025 年 4 月 30 日に Android 8、8.1、および
 ## Microsoft Defender for Endpoint on Android - プライバシー情報 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/android-privacy
-- Service: defender-endpoint / android
-- Article date: 2025-03-21
 - Summary: Android版のMicrosoft Defender for Endpointで収集された診断データに関するプライバシーや情報に影響を与えるポリシー設定の設定方法を学びましょう。
 
 Android 上の Defender for Endpoint は、構成済みの Android デバイスから情報を収集し、Defender for Endpoint があるのと同じテナントに格納します。 この情報は、Defender for Endpoint for Android をセキュリティで保護し、最新の状態に保ち、期待どおりに実行し、サービスをサポートするために収集されます。
@@ -2339,8 +2433,6 @@ organizationは、デバイスにインストールされているすべての�
 ## Android版Microsoft Defender for Endpointのトラブルシューティング - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/android-support-signin
-- Service: defender-endpoint / android
-- Article date: 2026-04-12
 - Summary: Android版のDefender for Endpointのオンボーディング問題、特にXiaomiデバイスでのPermanent Protection エラーを解決しましょう。 これらの手順に従ってデバイスを保護しましょう。
 
 デバイスを登録する際に、アプリのインストール後にサインインの問題が発生する可能性があります。 この記事では、サインインの問題に対処するための解決策を提供します。
@@ -2476,8 +2568,6 @@ Android デバイスのバッテリー最適化画面は、ユーザーがアク
 ## Microsoft Defender for Endpoint Power Automate コネクタを使用してイベントによってトリガーされるフローを作成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api-microsoft-flow
-- Service: defender-endpoint / reference
-- Article date: 2026-07-02
 - Summary: Microsoft Defender for Endpoint コネクタを使用してPower Automate フローを作成し、テナントでイベントやアラートが発生したときに自動化されたセキュリティ ワークフローをトリガーします。
 
 セキュリティ手順の自動化は、最新のすべての Security Operations Center (SOC) の標準的な要件です。 SOC チームが最も効率的な方法で運用するには、自動化が必須です。 Microsoft Power Automateを使用して、自動化されたワークフローを作成し、数分以内にエンドツーエンドの手順の自動化を構築できます。 Microsoft Power Automateでは、セキュリティ ワークフローを自動化するために正確に構築されたさまざまなコネクタがサポートされています。
@@ -2540,8 +2630,6 @@ Premium コネクタのライセンスの前提条件の詳細については、
 ## スキャン定義を追加、更新、または削除する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/add-a-new-scan-definition
-- Service: defender-endpoint / reference
-- Article date: 2025-11-10
 - Summary: スキャン定義の追加、更新、または削除を使用する方法について説明します。
 
 重要
@@ -2761,8 +2849,6 @@ POST https://api.security.microsoft.com/api/DeviceAuthenticatedScanDefinitions/B
 ## マシンのタグを追加または削除する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/add-or-remove-machine-tags
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: マシン タグの追加または削除 API を使用して、Microsoft Defender for Endpoint内のコンピューターのタグを追加または削除する方法について説明します。
 
 ### API の説明
@@ -2838,8 +2924,6 @@ POST https://api.security.microsoft.com/api/machines/1e5bc9d7e413ddd7902c2932e41
 ## 複数のマシンのタグを追加または削除する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/add-or-remove-multiple-machine-tags
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: マシン タグの追加または削除 API を使用して、Microsoft Defender for Endpoint内の複数のデバイスのタグを追加または削除する方法について説明します。
 
 ### API の説明
@@ -2932,8 +3016,6 @@ POST https://api.security.microsoft.com/api/machines/AddOrRemoveTagForMultipleMa
 ## アラート API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/alerts
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: Microsoft Defender for Endpointのアラート リソースの種類のメソッドとプロパティについて説明します。
 
 すべての Microsoft Defenders 製品で使用可能なアラート API エクスペリエンスの詳細については、「 [Microsoft Graph セキュリティ API を使用する - Microsoft Graph |Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/resources/security-api-overview)。
@@ -3118,8 +3200,6 @@ GET https://api.security.microsoft.com/api/alerts/da637472900382838869_136496960
 ## Microsoft Defender for Endpointの API エクスプローラー - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/api-explorer
-- Service: defender-endpoint / reference
-- Article date: 2020-12-18
 - Summary: API エクスプローラーを使用して、API クエリの構築と実行、使用可能な API の要求のテスト、送信を行う
 
 Microsoft Defender for Endpoint API エクスプローラーは、さまざまな Defender for Endpoint API を対話形式で探索するのに役立つツールです。
@@ -3174,8 +3254,6 @@ API にアクセスするための資格情報は必要ありません。 API �
 ## Microsoft Defender for Endpoint API のHello World - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/api-hello-world
-- Service: defender-endpoint / reference
-- Article date: 2026-01-08
 - Summary: Microsoft Defender for Endpoint API に対する "Hello world" スタイルの API 呼び出しを作成します。
 
 注:
@@ -3353,8 +3431,6 @@ Out-File -FilePath $outputJsonPath -InputObject $alerts
 ## Microsoft Defender for Endpoint API を使用してPower BI レポートを作成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/api-power-bi
-- Service: defender-endpoint / reference
-- Article date: 2026-07-02
 - Summary: Microsoft Defender for Endpoint API の上に Power Business Intelligence (BI) レポートを作成します。
 
 注:
@@ -3477,8 +3553,6 @@ Advanced Hunting API の例と OData API の例の唯一の違いは、エディ
 ## Microsoft Defender for Endpoint API のリリース ノート - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/api-release-notes
-- Service: defender-endpoint / reference
-- Article date: 2025-03-21
 - Summary: Microsoft Defender for Endpoint API のセットに対して行われた更新のリリース ノート。
 
 次の情報は、Microsoft Defender for Endpoint API に対して行われた更新とその日付を示しています。
@@ -3543,8 +3617,6 @@ Advanced Hunting API の例と OData API の例の唯一の違いは、エディ
 ## Microsoft Defender for Endpoint API にアクセスする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/apis-intro
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: API を使用してワークフローを自動化し、Microsoft Defender for Endpoint機能に基づいてイノベーションを行う方法について説明します
 
 重要
@@ -3604,8 +3676,6 @@ Defender for Endpoint API には **、アプリケーション コンテキス�
 ## バッチ削除インジケーター API - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/batch-delete-ti-indicators
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: Batch Delete Indicators API を使用して、Microsoft Defender for Endpointの ID によってインジケーター エンティティを削除する方法について説明します。
 
 ### API の説明
@@ -3676,8 +3746,6 @@ POST https://api.security.microsoft.com/api/indicators/BatchDelete
 ## Batch Update アラート エンティティ API - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/batch-update-alerts
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: この API を使用してMicrosoft Defender for Endpointアラートをバッチで更新する方法について説明します。 状態、決定、分類、および assignedTo プロパティを更新できます。
 
 ### API の説明
@@ -3773,8 +3841,6 @@ POST https://api.security.microsoft.com/api/alerts/batchUpdate
 ## マシン アクション API を取り消す - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/cancel-machine-action
-- Service: defender-endpoint / reference
-- Article date: 2025-11-13
 - Summary: 既に起動されているマシン アクションを取り消す方法について説明します
 
 重要
@@ -3845,8 +3911,6 @@ https://api.security.microsoft.com/api/machineactions/aaaabbbb-0000-cccc-1111-dd
 ## 調査パッケージ API を収集する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/collect-investigation-package
-- Service: defender-endpoint / reference
-- Article date: 2025-11-13
 - Summary: この API を使用して、デバイスからの調査パッケージの収集に関連する呼び出しを作成します。
 
 ### API の説明
@@ -3919,8 +3983,6 @@ POST https://api.security.microsoft.com/api/machines/fb9ab6be3965095a09c057be7c9
 ## 一般的なMicrosoft Defender for Endpoint API エラー - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/common-errors
-- Service: defender-endpoint / reference
-- Article date: 2020-12-18
 - Summary: 説明を含む一般的なMicrosoft Defender for Endpoint API エラーの一覧。
 
 HTTP エラー応答は、次の 2 つのカテゴリに分類されます。
@@ -4014,8 +4076,6 @@ API ドキュメント ページを確認し、送信されたパラメーター
 ## イベント API からアラートを作成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/create-alert-by-reference
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: アラートの作成 API を使用して、Microsoft Defender for Endpointのイベントの上に新しいアラートを作成する方法について説明します。
 
 ### API の説明
@@ -4108,8 +4168,6 @@ POST https://api.security.microsoft.com/api/alerts/CreateAlertByReference
 ## ライブ応答ライブラリからファイルを削除する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/delete-library
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: ライブ応答ライブラリからファイルを削除する方法について説明します。
 
 重要
@@ -4173,8 +4231,6 @@ DELETE https://api.security.microsoft.com/api/libraryfiles/script1.ps1
 ## インジケーター API を削除します。 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/delete-ti-indicator-by-id
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: インジケーターの削除 API を使用して、Microsoft Defender for Endpointの ID によってインジケーター エンティティを削除する方法について説明します。
 
 ### API の説明
@@ -4232,8 +4288,6 @@ DELETE https://api.security.microsoft.com/api/indicators/995
 ## Microsoft Defender ウイルス対策エクスポート デバイス ウイルス対策の正常性の詳細 API メソッドとプロパティ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/device-health-api-methods-properties
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: Microsoft Defender ウイルス対策デバイスの正常性の詳細のリストをエクスポートする方法について説明します。
 
 重要
@@ -4332,8 +4386,6 @@ Microsoft Defender ポータルで**デバイスの正常性とウイルス対�
 ## Microsoft Defenderウイルス対策デバイスの正常性のエクスポート デバイスウイルス対策の正常性レポート - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/device-health-export-antivirus-health-report-api
-- Service: defender-endpoint / reference
-- Article date: 2026-02-05
 - Summary: ウイルス対策デバイスの正常性の詳細Microsoft Defender取得するメソッドを提示します。
 
 この API には、ウイルス対策デバイスウイルス対策の正常性の詳細Microsoft Defender取得する 2 つの方法があります。
@@ -4662,8 +4714,6 @@ GET https://api.security.windows.com/api/machines/InfoGatheringExport
 ## 評価エクスポートファイルをダウンロード - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/download-assessment-export-files
-- Service: defender-endpoint / reference
-- Article date: 2026-11-19
 - Summary: 評価エクスポート URL を取得し、非同期 blob コピーの状態を確認し、Microsoft Defender for Endpoint API から評価ファイルをダウンロードします。
 
 評価エクスポートAPIを使ってダウンロードURLを取得し、その後Azure Blob Storageからファイルをダウンロードします。 各ファイルには評価スナップショットの一部が含まれています。 そのスナップショットで返されたすべてのファイルをダウンロードし、処理します。
@@ -4683,7 +4733,7 @@ GET https://api.security.windows.com/api/machines/InfoGatheringExport
 
 ### エクスポートURLをリクエストする
 
-必要な評価のファイルエクスポートメソッドを呼び出してください。 例えば、ソフトウェア脆弱性エクスポートを要求します：
+必要な評価のファイルエクスポートメソッドを呼び出してください。 たとえば、ソフトウェアの脆弱性のエクスポートを要求するには、次のようにします。
 
 ```http
 GET https://api.security.microsoft.com/api/machines/SoftwareVulnerabilitiesExport
@@ -4700,7 +4750,7 @@ Important
 
 ### 各ファイルが準備完了かどうか確認
 
-`exportFiles` 内の各 URL について、コンテンツをダウンロードせずに宛先 Blob のプロパティを取得するための `HEAD` リクエストを送信します。 以下のプレースホルダーを、API から返される SAS クエリ文字列を含む完全な URL に置き換えます。
+`exportFiles` 内の各 URL について、コンテンツをダウンロードせずに宛先 Blob のプロパティを取得するための `HEAD` リクエストを送信します。 下記のプレースホルダーを、API から返された完全な URL で、その SAS クエリ文字列を含めて置き換えます。
 
 ```http
 HEAD https://<storage-account>.blob.core.windows.net/<container>/<blob>?<sas-token>
@@ -4719,7 +4769,7 @@ HEAD https://<storage-account>.blob.core.windows.net/<container>/<blob>?<sas-tok
 
 Copy Blob によって作成されていない場合や、コピー完了後に変更された場合、ヘッダーが存在しないことがあります。 欠如だけでは成功や失敗を示すものではありません。 非同期でコピーされたファイルを期待してもヘッダーが欠落しているか認識されていない場合は、そのファイルの処理を停止し、準備ができていると決めつけるのではなく調査してください。
 
-Azure Storage は、Copy Blob 操作の開始時に `202 Accepted` を返すことがあります。 これはコピー要求を受け付けたことを示すものであり、完了を認めたわけではありません。 ここで使われた `HEAD` リクエストに対する期待される反応ではありません。 詳細については、「 [Blob のコピー](https://learn.microsoft.com/ja-jp/rest/api/storageservices/copy-blob) 」と「 [Blob プロパティの取得](https://learn.microsoft.com/ja-jp/rest/api/storageservices/get-blob-properties)」を参照してください。
+Azure Storage は、Copy Blob 操作の開始時に `202 Accepted` を返すことがあります。 ここで確認するのはコピー要求であり、完了ではありません。 ここで使われた `HEAD` リクエストに対する期待される反応ではありません。 詳細については、「 [Blob のコピー](https://learn.microsoft.com/ja-jp/rest/api/storageservices/copy-blob) 」と「 [Blob プロパティの取得](https://learn.microsoft.com/ja-jp/rest/api/storageservices/get-blob-properties)」を参照してください。
 
 ### ファイルをダウンロードして処理します
 
@@ -4750,8 +4800,6 @@ GET https://<storage-account>.blob.core.windows.net/<container>/<blob>?<sas-toke
 ## エクスポート評価APIでサーバーサイドフィルタリングを使用する(プレビュー) - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/export-assessment-server-side-filtering
-- Service: defender-endpoint / reference
-- Article date: 2026-11-02
 - Summary: $filterクエリパラメーターを使用して、Microsoft Defender 脆弱性の管理 JSON エクスポート評価を絞り込みます。
 
 Important
@@ -5130,8 +5178,6 @@ GET https://api.security.microsoft.com/api/machines/CertificateAssessmentByMachi
 ## デバイスごとの証明書評価方法とプロパティ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/export-certificate-inventory-assessment
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: "Microsoft Defender 脆弱性の管理" データをプルする証明書 API に関する情報を提供します。 さまざまな種類のデータを取得するためのさまざまな API 呼び出しがあります。 一般に、各 API 呼び出しには、organization内のデバイスに必要なデータが含まれています。
 
 さまざまな種類のデータを取得するためのさまざまな API 呼び出しがあります。 一般に、各 API 呼び出しには、organization内のデバイスに必要なデータが含まれています。 特に明記されていない限り、一覧表示されているすべてのエクスポート セキュリティ ベースライン評価方法は ***、完全なエクスポート*** と ***デバイス別*** ( ***デバイス別***とも呼ばれます) です。
@@ -5306,8 +5352,6 @@ GET https://api.security.contoso.com/api/machines/certificateAssessmentExport
 ## デバイスごとのハードウェアとファームウェアの評価方法とプロパティ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/export-firmware-hardware-assessment
-- Service: defender-endpoint / reference
-- Article date: 2025-01-22
 - Summary: "Microsoft Defender 脆弱性の管理" データをプルするファームウェア API とハードウェア API に関する情報を提供します。 さまざまな種類のデータを取得するためのさまざまな API 呼び出しがあります。 一般に、各 API 呼び出しには、organization内のデバイスに必要なデータが含まれています。
 
 >
@@ -5483,8 +5527,6 @@ GET https://api.security.microsoft.com/api/machines/HardwareFirmwareInventoryExp
 ## デバイスごとのセキュリティ ベースライン評価方法とプロパティ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/export-security-baseline-assessment
-- Service: defender-endpoint / reference
-- Article date: 2025-11-16
 - Summary: "Microsoft Defender 脆弱性の管理" データをプルするセキュリティ ベースライン API に関する情報を提供します。 さまざまな種類のデータを取得するためのさまざまな API 呼び出しがあります。 一般に、各 API 呼び出しには、organization内のデバイスに必要なデータが含まれています。
 
 さまざまな種類のデータを取得するためのさまざまな API 呼び出しがあります。 一般に、各 API 呼び出しには、organization内のデバイスに必要なデータが含まれています。
@@ -5663,8 +5705,6 @@ GET https://api.security.microsoft.com/api/machines/BaselineComplianceAssessment
 ## Microsoft Defender for Endpoint API を使用する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/exposed-apis-create-app-nativeapp
-- Service: defender-endpoint / reference
-- Article date: 2026-06-09
 - Summary: ネイティブ Windows アプリを設計して、ユーザーなしでMicrosoft Defender for Endpointにプログラムでアクセスできるようにする方法について説明します。
 
 重要
@@ -5727,7 +5767,7 @@ Microsoft Defender for Endpointは、一連のプログラム API を通じて�
         | **この組織のディレクトリ内のアカウントのみ** | 基幹業務 (LOB) アプリケーションを作成している場合は、このオプションを選択します。 このオプションは、アプリケーションをディレクトリに登録していない場合は使用できません。  このオプションは、Microsoft Entra専用のシングルテナントにマップされます。  このオプションは、ディレクトリの外部でアプリを登録しない限り、既定のオプションです。 アプリがディレクトリの外部に登録されている場合、既定値はマルチテナントおよび個人用の Microsoft アカウントMicrosoft Entraされます。 |
         | **組織のディレクトリ内のアカウント** | 企業および教育機関のすべてのユーザーを対象とする場合は、このオプションを選択します。  このオプションは、Microsoft Entra専用マルチテナントにマップされます。  アプリをMicrosoft Entra専用のシングルテナントとして登録した場合は、[**認証**] ブレードを使用してマルチテナントMicrosoft Entraシングルテナントに戻すようにアプリを更新できます。 |
         | **組織のディレクトリ内のアカウントと個人用 Microsoft アカウント** | 最も広い範囲の顧客を対象とする場合は、このオプションを選択します。  このオプションは、マルチテナントおよび個人用の Microsoft アカウントMicrosoft Entraにマップされます。  マルチテナントおよび個人用の Microsoft アカウントMicrosoft Entraとしてアプリを登録した場合、UI でこれを変更することはできません。 代わりに、アプリケーション マニフェスト エディターを使用して、サポートされているアカウントの種類を変更する必要があります。 |
-    - **リダイレクト URI (オプション) ** - 構築しているアプリの種類として **Web** または **パブリック クライアント (モバイルとデスクトップ)** を選択し、アプリケーションのリダイレクト URI (または応答 URL) を入力します。
+    - **リダイレクト URI (オプション)**  - 構築しているアプリの種類として **Web** または **パブリック クライアント (モバイルとデスクトップ)** を選択し、アプリケーションのリダイレクト URI (または応答 URL) を入力します。
 
         - Web アプリケーションの場合は、アプリのベース URL を指定します。 たとえば、`http://localhost:31544` はローカル マシンで実行されている Web アプリの URL になる場合があります。 ユーザーはこの URL を使用して、Web クライアント アプリケーションにサインインします。
         - パブリック クライアント アプリケーションの場合は、トークン応答を返すためにMicrosoft Entra IDによって使用される URI を指定します。 `myapp://auth` などのアプリケーションに固有の値を入力します。
@@ -5883,8 +5923,6 @@ Microsoft Entra トークンの詳細については、「[Microsoft Entra チ�
 ## Microsoft Defender for Endpoint API を使用したパートナー アクセス - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/exposed-apis-create-app-partners
-- Service: defender-endpoint / reference
-- Article date: 2025-03-21
 - Summary: ユーザーに代わってMicrosoft Defender for Endpointにプログラムでアクセスできるように Web アプリを設計する方法について説明します。
 
 重要
@@ -6125,8 +6163,6 @@ return $token
 ## ユーザーなしでMicrosoft Defender for Endpointにアクセスするアプリを作成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/exposed-apis-create-app-webapp
-- Service: defender-endpoint / reference
-- Article date: 2026-07-28
 - Summary: ユーザーなしで Web アプリにMicrosoft Defender for Endpointへのアクセス権を付与する方法について説明します。
 
 [Microsoft Defender for Endpoint API を使用](https://learn.microsoft.com/ja-jp/defender-endpoint/api/apis-intro)する場合は、ユーザーなしでMicrosoft Defender for Endpointにアクセスすることが必要になる場合があります。 たとえば、バックグラウンドで実行され、組織に代わって Defender for Endpoint とやり取りするサービスを作成できます。 サインインしているユーザーなしでバックグラウンド サービスにアクセスする必要がある場合は、ユーザーなしでエンドポイントのDefenderにアクセスできるアプリケーションを作成します。
@@ -6271,8 +6307,6 @@ var response = httpClient.SendAsync(request).GetAwaiter().GetResult();
 ## PowerShell API ガイドを使用した高度な追求 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/exposed-apis-full-sample-powershell
-- Service: defender-endpoint / reference
-- Article date: 2025-03-21
 - Summary: これらのコード サンプルを使用して、いくつかのMicrosoft Defender for Endpoint API のクエリを実行します。
 
 重要
@@ -6395,8 +6429,6 @@ $response
 ## サポート対象 Microsoft Defender for Endpoint API - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/exposed-apis-list
-- Service: defender-endpoint / reference
-- Article date: 2025-03-21
 - Summary: API 呼び出しを作成できる、サポートされている特定のMicrosoft Defender for Endpoint エンティティについて説明します。
 
 重要
@@ -6449,8 +6481,6 @@ $response
 ## Microsoft Defender for Endpointを使用した OData クエリ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/exposed-apis-odata-samples
-- Service: defender-endpoint / reference
-- Article date: 2025-05-20
 - Summary: これらの Open Data Protocol (OData) クエリの例を使用して、Microsoft Defender for Endpointのデータ アクセス プロトコルに役立ちます。
 
 重要
@@ -6956,8 +6986,6 @@ json{
 ## MSSPの顧客テナントからMicrosoft Defenderアラートを取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/fetch-alerts-mssp
-- Service: defender-endpoint / reference
-- Article date: 2026-09-21
 - Summary: MSSPが対応するSIEM統合やMicrosoft GraphセキュリティAPIを用いて、顧客テナントからMicrosoft Defenderアラートを取得する方法を学びましょう。
 
 注:
@@ -7076,8 +7104,6 @@ MSSPアプリケーションを設定し、各顧客テナントで認証しま�
 ## ファイル リソースの種類 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/files
-- Service: defender-endpoint / reference
-- Article date: 2025-11-12
 - Summary: ファイルに関連する最近のMicrosoft Defender for Endpointアラートを取得します。
 
 ### プロパティ
@@ -7131,8 +7157,6 @@ MSSPアプリケーションを設定し、各顧客テナントで認証しま�
 ## 内部 IP API でデバイス情報を検索する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/find-machine-info-by-ip
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: この API を使用して、内部 IP による特定のタイムスタンプに関するデバイス エントリの検索に関連する呼び出しを作成します。
 
 内部 IP でデバイスを検索します。
@@ -7206,8 +7230,6 @@ Content-type: application/json
 ## 内部 IP API でデバイスを検索する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/find-machines-by-ip
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: 特定のタイムスタンプの 15 分前と後の時間範囲で、要求された内部 IP で表示されるデバイスを検索します
 
 ### API の説明
@@ -7271,8 +7293,6 @@ GET https://api.security.microsoft.com/api/machines/findbyip(ip='10.248.240.38',
 ## タグ API でデバイスを検索する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/find-machines-by-tag
-- Service: defender-endpoint / reference
-- Article date: 2021-02-02
 - Summary: 特定のタグを含むすべてのデバイスを検索する
 
 ### API の説明
@@ -7344,8 +7364,6 @@ GET https://api.security.microsoft.com/api/machines/findbytag?tag=testTag&useSta
 ## ID でスキャン エージェントを取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-agent-details
-- Service: defender-endpoint / reference
-- Article date: 2025-11-10
 - Summary: "Get-Agent-Details" API の使用方法について説明します。
 
 重要
@@ -7429,8 +7447,6 @@ GET https://api.security.microsoft.com/api/DeviceAuthenticatedScanAgents/7f3d76a
 ## ID API でアラート情報を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-alert-info-by-id
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: ID によるアラート情報の取得 API を使用して、Microsoft Defender for Endpoint内の ID によって特定のアラートを取得する方法について説明します。
 
 ### API の説明
@@ -7483,8 +7499,6 @@ Empty
 ## アラート関連のドメイン情報を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-alert-related-domain-info
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: Microsoft Defender for Endpointを使用して、特定のアラートに関連するすべてのドメインを取得します。
 
 ### API の説明
@@ -7566,8 +7580,6 @@ GET https://api.security.microsoft.com/alerts/636688558380765161_2136280442/doma
 ## アラート関連のファイル情報を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-alert-related-files-info
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: Microsoft Defender for Endpointを使用して、特定のアラートに関連するすべてのファイルを取得します。
 
 ### API の説明
@@ -7662,8 +7674,6 @@ GET https://api.security.microsoft.com/api/alerts/636688558380765161_2136280442/
 ## アラート関連の IP の情報を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-alert-related-ip-info
-- Service: defender-endpoint / reference
-- Article date: 2025-11-04
 - Summary: Microsoft Defender for Endpointを使用して、特定のアラートに関連するすべての IP を取得します。
 
 ### API の説明
@@ -7745,8 +7755,6 @@ GET https://api.security.microsoft.com/alerts/636688558380765161_2136280442/ips
 ## アラート関連のコンピューター情報を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-alert-related-machine-info
-- Service: defender-endpoint / reference
-- Article date: 2025-11-04
 - Summary: Microsoft Defender for Endpointを使用して、特定のアラートに関連するすべてのデバイスを取得します。
 
 ### API の説明
@@ -7852,8 +7860,6 @@ GET https://api.security.microsoft.com/api/alerts/636688558380765161_2136280442/
 ## アラート関連のユーザー情報を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-alert-related-user-info
-- Service: defender-endpoint / reference
-- Article date: 2025-11-04
 - Summary: アラート関連のユーザー情報の取得 API を使用して、Microsoft Defender for Endpointの特定のアラートに関連するユーザーを取得する方法について説明します。
 
 ### API の説明
@@ -7938,8 +7944,6 @@ GET https://api.security.microsoft.com/api/alerts/636688558380765161_2136280442/
 ## アラート API の一覧表示 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-alerts
-- Service: defender-endpoint / reference
-- Article date: 2025-11-04
 - Summary: List alerts API を使用して、Microsoft Defender for Endpoint内のアラートのコレクションを取得する方法について説明します。
 
 ### API の説明
@@ -8228,8 +8232,6 @@ GET https://api.security.microsoft.com/api/alerts?$top=10&$expand=evidence
 ## すべての推奨事項を一覧表示する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-all-recommendations
-- Service: defender-endpoint / reference
-- Article date: 2025-11-13
 - Summary: organizationに影響するすべてのセキュリティに関する推奨事項の一覧を取得します。
 
 organizationに影響するすべてのセキュリティに関する推奨事項の一覧を取得します。
@@ -8347,8 +8349,6 @@ GET https://api.security.microsoft.com/api/recommendations
 ## すべてのスキャン エージェントを取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-all-scan-agents
-- Service: defender-endpoint / reference
-- Article date: 2025-11-10
 - Summary: すべてのスキャン エージェントの取得 API を使用する方法について説明します
 
 重要
@@ -8443,8 +8443,6 @@ https://api.security.microsoft.com/api/DeviceAuthenticatedScanAgents
 ## スキャン定義を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-all-scan-definitions
-- Service: defender-endpoint / reference
-- Article date: 2025-11-10
 - Summary: すべてのスキャン定義 API を取得する方法について説明します
 
 重要
@@ -8555,8 +8553,6 @@ GET https://api.security.microsoft.com/api/DeviceAuthenticatedScanDefinitions
 ## すべての脆弱性を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-all-vulnerabilities
-- Service: defender-endpoint / reference
-- Article date: 2025-11-16
 - Summary: organizationに影響を与えるすべての脆弱性の一覧を取得します
 
 ### API の説明
@@ -8667,8 +8663,6 @@ GET https://api.security.microsoft.com/api/Vulnerabilities
 ## マシンとソフトウェアによってすべての脆弱性を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-all-vulnerabilities-by-machines
-- Service: defender-endpoint / reference
-- Article date: 2025-11-16
 - Summary: コンピューターとソフトウェアによってorganizationに影響を与えるすべての脆弱性の一覧を取得します
 
 [コンピューター](https://learn.microsoft.com/ja-jp/defender-endpoint/api/machine)と[ソフトウェア](https://learn.microsoft.com/ja-jp/defender-endpoint/api/software)ごとのorganizationに影響を与えるすべての脆弱性の一覧を取得します。
@@ -8678,7 +8672,7 @@ GET https://api.security.microsoft.com/api/Vulnerabilities
 - 脆弱性に修正 KB がある場合は、応答に表示されます。
 - [OData V4 クエリ](https://www.odata.org/documentation/)をサポートします。 OData でサポートされている演算子:
 
-    - `$filter`は、次のプロパティでサポートされています。
+    - `$filter`以下のプロパティでサポートされています:
         - `id`
         - `cveId`
         - `machineId`
@@ -8687,10 +8681,14 @@ GET https://api.security.microsoft.com/api/Vulnerabilities
         - `productVersion`
         - `severity`
         - `productVendor`
-    - `$stop` 最大値が 10,000 です。
+    - `$stop` 最大値は10,000。
     - `$skip`
 
     Microsoft Defender for Endpointを使用した [OData クエリの](https://learn.microsoft.com/ja-jp/defender-endpoint/api/exposed-apis-odata-samples)例を参照してください。
+
+### Limitations
+
+結果セットが大きすぎる場合、このAPIは **413 Request Entity Too Large**を返すことがあります。 代わりにソフトウェア脆弱性評価エクスポートAPIを使用してデータを取得してください。 詳細については、「 [デバイスごとのソフトウェア脆弱性評価のエクスポート](https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-assessment-software-vulnerabilities)」を参照してください。
 
 ### アクセス許可
 
@@ -8711,7 +8709,7 @@ GET /api/vulnerabilities/machinesVulnerabilities
 
 | 名前 | タイプ | 説明 |
 | --- | --- | --- |
-| Authorization | String | ベアラー {token}。 **必須**。 |
+| Authorization | String | ベアラー {token}。 **[必須]** 。 |
 
 ### 要求本文
 
@@ -8772,8 +8770,6 @@ GET https://api.security.microsoft.com/api/vulnerabilities/machinesVulnerabiliti
 ## ブラウザー拡張機能の評価のエクスポート - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-assessment-browser-extensions
-- Service: defender-endpoint / reference
-- Article date: 2025-11-10
 - Summary: DeviceId、BrowserName、ExtensionID のすべての一意の組み合わせのエントリを持つテーブルを返します。
 
 既知のインストールされているすべてのブラウザー拡張機能と、すべてのデバイスの詳細をデバイスごとに返します。 特に明記されていない限り、一覧に記載されているすべてのエクスポート評価方法は ***、完全なエクスポート*** と ***デバイス別*** ( ***デバイス別***とも呼ばれます) です。
@@ -8960,8 +8956,6 @@ GET https://api.security.microsoft.com/api/machines/browserextensionsinventoryEx
 ## 情報の収集評価のエクスポート - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-assessment-information-gathering
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: DeviceId、DeviceName、追加フィールドのすべての一意の組み合わせのエントリを持つテーブルを返します。
 
 この API 応答は、デバイスごとに、すべてのデバイスのすべての情報収集評価を返します。 すべての DeviceId に対して個別のエントリを持つテーブルが返されます。
@@ -9046,8 +9040,6 @@ GET https://api.security.microsoft.com/api/machines/InfoGatheringExport?$sasVali
 ## デバイスごとに評価方法とプロパティをエクスポートする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-assessment-methods-properties
-- Service: defender-endpoint / reference
-- Article date: 2025-11-04
 - Summary: "Microsoft Defender 脆弱性の管理" データをプルする API に関する情報を提供します。 さまざまな種類のデータを取得するためのさまざまな API 呼び出しがあります。 一般に、各 API 呼び出しには、organization内のデバイスに必要なデータが含まれています。
 
 ### API の説明
@@ -9058,17 +9050,17 @@ GET https://api.security.microsoft.com/api/machines/InfoGatheringExport?$sasVali
 
 エクスポート評価 API を使用して、さまざまな種類の情報を取得 (エクスポート) できます。
 
-- 1. セキュリティで保護された構成評価をエクスポートする
-- 2. ソフトウェア インベントリ評価のエクスポート
-- 3. ソフトウェアの脆弱性評価をエクスポートする
-- 4. 製品コード以外のソフトウェア インベントリ評価をエクスポートする
+- 1. セキュア構成評価のエクスポート
+- 2. ソフトウェアの輸出在庫評価
+- 3. ソフトウェアの脆弱性評価
+- 4. 非製品コードソフトウェア在庫評価のエクスポート
 
 エクスポート情報の種類に対応する API については、セクション 1、2、および 3 で説明します。
 
 各メソッドには、さまざまな種類のデータを取得するための異なる API 呼び出しがあります。 データの量は大きくなる可能性があるため、取得する方法は 2 つあります。
 
-- **Json**API は、organization内のすべてのデータを JSON 応答としてプルします。 この方法は、 *100 K 未満のデバイスを持つ小規模な組織*に最適です。 応答はページ分割されるため、応答の@odata.nextLink フィールドを使用して、次の結果をフェッチできます。
-- **Files** この API ソリューションを使用すると、大量のデータをより迅速かつ確実にプルできます。 100 K を超えるデバイスを持つ大規模な組織に推奨されます。 この API は、組織内のすべてのデータをダウンロード ファイルとしてプルします。 応答には、Azure Storage からすべてのデータをダウンロードするための URL が含まれています。 この API を使用すると、次のように Azure Storage からすべてのデータをダウンロードできます:
+- **JSONAPI** は組織内のすべてのデータを JSON 応答として取得します。 この方法は、 *100 K 未満のデバイスを持つ小規模な組織*に最適です。 応答はページ分割されるため、応答の@odata.nextLink フィールドを使用して、次の結果をフェッチできます。
+- **ファイル** このAPIソリューションにより、より高速かつ信頼性の高い大量データ取得が可能になります。 100 K を超えるデバイスを持つ大規模な組織に推奨されます。 この API は、組織内のすべてのデータをダウンロード ファイルとしてプルします。 応答には、Azure Storage からすべてのデータをダウンロードするための URL が含まれています。 この API を使用すると、次のように Azure Storage からすべてのデータをダウンロードできます:
 
     - すべての組織データを含むダウンロード URL の一覧を取得するには、API を呼び出します。
     - ダウンロード URL を使用してすべてのファイルをダウンロードし、データを好きなように処理します。
@@ -9109,6 +9101,8 @@ GET https://api.security.microsoft.com/api/machines/InfoGatheringExport?$sasVali
 
 #### 1.3 プロパティ (ファイル経由)
 
+非同期コピー状態のチェックや再試行を含むダウンロードワークフローについては、「 [評価エクスポートファイルのダウンロード](https://learn.microsoft.com/ja-jp/defender-endpoint/api/download-assessment-export-files)」を参照してください。
+
 | プロパティ (ID) | データ型 | 説明 |
 | --- | --- | --- |
 | ファイルをエクスポートする | array[string] | 組織の現在のスナップショットを保持しているファイルのダウンロード URL のリスト。 |
@@ -9131,7 +9125,7 @@ GET https://api.security.microsoft.com/api/machines/InfoGatheringExport?$sasVali
 | --- | --- | --- |
 | DeviceId | 文字列 | サービス内のデバイスの一意の識別子。 |
 | DeviceName | 文字列 | デバイスの完全修飾ドメイン名 (FQDN)。 |
-| DiskPaths | Array[string] | デバイスに製品がインストールされていることを示すディスク証拠。 |
+| DiskPaths | Array[string] | 検出されたソフトウェアに関連するディスクパスまたはパッケージの証拠。 Linuxデバイスの場合、返される証拠はパッケージベースであり、従来の実行ファイルやインストールパスとは異なる場合があります。 |
 | EndOfSupportDate | 文字列 | このソフトウェアのサポートが終了する日付。 |
 | EndOfSupportStatus | 文字列 | サポート終了の状態。 次の値を含めることができます:None、EOS バージョン、今後の EOS バージョン、EOS ソフトウェア、今後の EOS ソフトウェア。 |
 | NumberOfWeaknesses | Int | このデバイス上のこのソフトウェアの弱点の数。 |
@@ -9145,6 +9139,8 @@ GET https://api.security.microsoft.com/api/machines/InfoGatheringExport?$sasVali
 | SoftwareVersion | 文字列 | ソフトウェア製品のバージョン番号。 |
 
 #### 2.3 プロパティ (ファイル経由)
+
+非同期コピー状態のチェックや再試行を含むダウンロードワークフローについては、「 [評価エクスポートファイルのダウンロード](https://learn.microsoft.com/ja-jp/defender-endpoint/api/download-assessment-export-files)」を参照してください。
 
 | プロパティ (ID) | データ型 | 説明 |
 | --- | --- | --- |
@@ -9161,7 +9157,7 @@ GET https://api.security.microsoft.com/api/machines/InfoGatheringExport?$sasVali
 | --- | --- | --- |
 | ソフトウェア脆弱性評価のエクスポート **(JSON 応答)** | 調査コレクション参照: 3.2 プロパティ (JSON 応答) | DeviceId、SoftwareVendor、SoftwareName、SoftwareVersion、CveId のすべての一意の組み合わせのエントリを含むテーブルを返します。 API は、組織内のすべてのデータを JSON 応答としてプルします。 この方法は、10 万個未満のデバイスのある小規模な組織に最適です。 応答はページ分割されているため、応答の @odata.nextLink フィールドを使用して次の結果を取得できます。 |
 | ソフトウェア脆弱性評価のエクスポート **(ファイル経由)** | 調査エンティティ参照: 3.3 プロパティ (ファイル経由) | DeviceId、SoftwareVendor、SoftwareName、SoftwareVersion、CveId のすべての一意の組み合わせのエントリを含むテーブルを返します。 この API ソリューションを使用すると、より大量のデータをより迅速かつ確実にプルできます。 そのため、100 K を超えるデバイスを持つ大規模な組織におすすめです。 この API は、組織内のすべてのデータをダウンロード ファイルとしてプルします。 応答には、Azure Storage からすべてのデータをダウンロードするための URL が含まれています。 この API を使用すると、次のように Azure Storage からすべてのデータをダウンロードできます: <br>1. すべての組織データを含むダウンロード URL の一覧を取得するには、API を呼び出します。<br>2. ダウンロード URL を使用してすべてのファイルをダウンロードし、データを好きなように処理します。 |
-| **差分エクスポート** ソフトウェアの脆弱性評価 **(JSON 応答)** | 調査コレクション参照: 3.4 プロパティ デルタ エクスポート (JSON 応答) | DeviceId、SoftwareVendor、SoftwareName、SoftwareVersion、CveId、EventTimestamp の一意の組み合わせごとにエントリを含むテーブルを返します。 <br> API は、organization内のデータを JSON 応答としてプルします。 応答はページ分割されているため、応答の @odata.nextLink フィールドを使用して次の結果を取得できます。 完全なソフトウェア脆弱性評価 (JSON 応答) は、デバイスごとのorganizationのソフトウェア脆弱性評価のスナップショット全体を取得するために使用されます。 ただし、デルタ エクスポート API 呼び出しは、選択した日付と現在の日付 ("delta" API 呼び出し) の間で発生した変更のみをフェッチするために使用されます。 毎回大量のデータを含む完全なエクスポートを取得する代わりに、新しい、修正された、更新された脆弱性に関する特定の情報のみを取得します。 デルタ エクスポート API 呼び出しを使用して、"修正された脆弱性の数" や "organization に追加された新しい脆弱性の数" などのさまざまな KPI を計算することもできます。 <br><br> ソフトウェアの脆弱性に対する Delta export API 呼び出しでは、対象の日付範囲についてのみデータが返されるため、 *完全なエクスポート*とは見なされません。 |
+| **Deltaエクスポート** ソフトウェア脆弱性評価 **(JSON応答)** | 調査コレクション参照: 3.4 プロパティ デルタ エクスポート (JSON 応答) | DeviceId、SoftwareVendor、SoftwareName、SoftwareVersion、CveId、EventTimestamp の一意の組み合わせごとにエントリを含むテーブルを返します。 <br> API は、organization内のデータを JSON 応答としてプルします。 応答はページ分割されているため、応答の @odata.nextLink フィールドを使用して次の結果を取得できます。 完全なソフトウェア脆弱性評価 (JSON 応答) は、デバイスごとのorganizationのソフトウェア脆弱性評価のスナップショット全体を取得するために使用されます。 ただし、デルタ エクスポート API 呼び出しは、選択した日付と現在の日付 ("delta" API 呼び出し) の間で発生した変更のみをフェッチするために使用されます。 毎回大量のデータを含む完全なエクスポートを取得する代わりに、新しい、修正された、更新された脆弱性に関する特定の情報のみを取得します。 デルタ エクスポート API 呼び出しを使用して、"修正された脆弱性の数" や "organization に追加された新しい脆弱性の数" などのさまざまな KPI を計算することもできます。 <br><br> ソフトウェアの脆弱性に対する Delta export API 呼び出しでは、対象の日付範囲についてのみデータが返されるため、 *完全なエクスポート*とは見なされません。 |
 
 #### 3.2 プロパティ (JSON 応答)
 
@@ -9171,7 +9167,7 @@ GET https://api.security.microsoft.com/api/machines/InfoGatheringExport?$sasVali
 | CvssScore | 文字列 | CVE の CVSS スコア。 |
 | DeviceId | 文字列 | サービス内のデバイスの一意の識別子。 |
 | DeviceName | 文字列 | デバイスの完全修飾ドメイン名 (FQDN)。 |
-| DiskPaths | Array[string] | デバイスに製品がインストールされていることを示すディスク証拠。 |
+| DiskPaths | Array[string] | 検出されたソフトウェアに関連するディスクパスまたはパッケージの証拠。 Linuxデバイスの場合、返される証拠はパッケージベースであり、従来の実行ファイルやインストールパスとは異なる場合があります。 |
 | ExploitabilityLevel | 文字列 | この脆弱性の悪用可能性レベル (NoExploit、ExploitIsPublic、ExploitIsVerified、ExploitIsInKit) |
 | FirstSeenTimestamp | 文字列 | この製品の CVE がデバイスに初めて表示されたとき。 |
 | ID | 文字列 | レコードの一意識別子。 |
@@ -9191,6 +9187,8 @@ GET https://api.security.microsoft.com/api/machines/InfoGatheringExport?$sasVali
 
 #### 3.3 プロパティ (ファイル経由)
 
+非同期コピー状態のチェックや再試行を含むダウンロードワークフローについては、「 [評価エクスポートファイルのダウンロード](https://learn.microsoft.com/ja-jp/defender-endpoint/api/download-assessment-export-files)」を参照してください。
+
 | プロパティ (ID) | データ型 | 説明 |
 | --- | --- | --- |
 | ファイルをエクスポートする | array[string] | 組織の現在のスナップショットを保持しているファイルのダウンロード URL のリスト。 |
@@ -9204,7 +9202,7 @@ GET https://api.security.microsoft.com/api/machines/InfoGatheringExport?$sasVali
 | CvssScore | 文字列 | CVE の CVSS スコア。 |
 | DeviceId | 文字列 | サービス内のデバイスの一意の識別子。 |
 | DeviceName | 文字列 | デバイスの完全修飾ドメイン名 (FQDN)。 |
-| DiskPaths | Array[string] | デバイスに製品がインストールされていることを示すディスク証拠。 |
+| DiskPaths | Array[string] | 検出されたソフトウェアに関連するディスクパスまたはパッケージの証拠。 Linuxデバイスの場合、返される証拠はパッケージベースであり、従来の実行ファイルやインストールパスとは異なる場合があります。 |
 | EventTimestamp | 文字列 | デルタ イベントが見つかった時刻。 |
 | ExploitabilityLevel | 文字列 | 脆弱性の悪用可能性レベル (NoExploit、ExploitIsPublic、ExploitIsVerified、ExploitIsInKit) |
 | FirstSeenTimestamp | 文字列 | デバイスに製品の CVE が初めて表示されたとき。 |
@@ -9219,7 +9217,7 @@ GET https://api.security.microsoft.com/api/machines/InfoGatheringExport?$sasVali
 | SoftwareName | 文字列 | ソフトウェア製品の名前。 |
 | SoftwareVendor | 文字列 | ソフトウェア ベンダーの名前。 |
 | SoftwareVersion | 文字列 | ソフトウェア製品のバージョン番号。 |
-| 状態 | 文字列 | **New** (デバイスに導入された新しい脆弱性の場合)。 **修正済み** (デバイスに存在しなくなった脆弱性の場合は、修復されたことを意味します)。 **更新 (** 変更されたデバイスの脆弱性の場合)。可能な変更は、CVSS スコア、悪用可能性レベル、重大度レベル、DiskPaths、RegistryPaths、RecommendedSecurityUpdate) です。 |
+| 状態 | 文字列 | **新規** (デバイスに導入された新しい脆弱性の場合)。 **修正** 済み(デバイス上にはもう存在しない脆弱性についてですが、これは修復済みです)。 **更新済み** (変更されたデバイス上の脆弱性について)。可能な変更点は、CVSS スコア、悪用可能性レベル、重大度レベル、DiskPaths、RegistryPaths、RecommendedSecurityUpdate です。 |
 | VulnerabilitySeverityLevel | 文字列 | CVSS スコアに基づいてセキュリティの脆弱性に割り当てられた重大度レベル。 |
 
 ### 4. 製品コード以外のソフトウェア インベントリ評価をエクスポートする
@@ -9249,6 +9247,8 @@ GET https://api.security.microsoft.com/api/machines/InfoGatheringExport?$sasVali
 
 #### 4.3 プロパティ (ファイル経由)
 
+非同期コピー状態のチェックや再試行を含むダウンロードワークフローについては、「 [評価エクスポートファイルのダウンロード](https://learn.microsoft.com/ja-jp/defender-endpoint/api/download-assessment-export-files)」を参照してください。
+
 | プロパティ (ID) | データ型 | 説明 |
 | --- | --- | --- |
 | ファイルをエクスポートする | array[string] | 組織の現在のスナップショットを保持しているファイルのダウンロード URL のリスト。 |
@@ -9261,8 +9261,6 @@ GET https://api.security.microsoft.com/api/machines/InfoGatheringExport?$sasVali
 ## デバイスごとに製品コード以外のソフトウェア インベントリ評価をエクスポートする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-assessment-non-cpe-software-inventory
-- Service: defender-endpoint / reference
-- Article date: 2025-11-04
 - Summary: 共通プラットフォーム列挙 (CPE) を持たないソフトウェアの DeviceId、SoftwareVendor、SoftwareName、SoftwareVersion のすべての一意の組み合わせのエントリを含むテーブルを返します。
 
 この API は、 [Common Platform Enum(CPE)](https://nvd.nist.gov/products/cpe) を持たないインストール済みソフトウェアのすべてのデータを、デバイスごとに返します。 この API によって返される情報と、ソフトウェア [インベントリ評価 API のエクスポートによって](https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-assessment-non-cpe-software-inventory)返される情報は、CPE を持つソフトウェアに対して、organization全体にインストールされているソフトウェアとインストールされているデバイスを完全に把握できます。
@@ -9459,8 +9457,6 @@ GET https://api.security.microsoft.com/api/machines/SoftwareInventoryNonCpeExpor
 ## デバイスごとのセキュリティで保護された構成評価をエクスポートする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-assessment-secure-config
-- Service: defender-endpoint / reference
-- Article date: 2025-11-04
 - Summary: DeviceId、ConfigurationId のすべての一意の組み合わせのエントリを返します。
 
 デバイスごとに、すべての構成とその状態を返します。 特に明記されていない限り、一覧に記載されているすべてのエクスポート評価方法は ***、完全なエクスポート*** と ***デバイス別*** ( ***デバイス別***とも呼ばれます) です。
@@ -9703,8 +9699,6 @@ GET https://api.security.microsoft.com/api/machines/SecureConfigurationsAssessme
 ## デバイスごとのソフトウェア インベントリ評価のエクスポート - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-assessment-software-inventory
-- Service: defender-endpoint / reference
-- Article date: 2025-11-04
 - Summary: DeviceId、SoftwareVendor、SoftwareName、SoftwareVersion のすべての一意の組み合わせのエントリを持つテーブルを返します。
 
 この API は、 [Common Platform Enum(CPE)](https://nvd.nist.gov/products/cpe) を持つインストール済みソフトウェアのすべてのデータをデバイスごとに返します。 特に明記されていない限り、一覧表示されているすべてのエクスポート評価方法は ***、完全なエクスポート*** と ***デバイス別*** ( ***デバイス別***とも呼ばれます) です。
@@ -9762,7 +9756,7 @@ GET /api/machines/SoftwareInventoryByMachine
 | --- | --- | --- | --- |
 | DeviceId | 文字列 | サービス内のデバイスの一意の識別子。 | 9eaf3a8b5962e0e6b1af9ec756664a9b823df2d1 |
 | DeviceName | 文字列 | デバイスの完全修飾ドメイン名 (FQDN)。 | johnlaptop.europe.contoso.com |
-| DiskPaths | Array[string] | デバイスに製品がインストールされていることを示すディスク証拠。 | ["C:\Program Files (x86)\Microsoft\Silverlight\Application\silverlight.exe"] |
+| DiskPaths | Array[string] | 検出されたソフトウェアに関連するディスクパスまたはパッケージの証拠。 Linuxデバイスの場合、返される証拠はパッケージベースであり、従来の実行ファイルやインストールパスとは異なる場合があります。 | `["C:\\Program Files (x86)\\Microsoft\\Silverlight\\Application\\silverlight.exe"]`または`["rpm -qa --qf '%{NAME}:%{Sourcerpm}:\\n' \| grep -e .*:libexpat-devel-[0-9]*.* -e ^libexpat-devel: \| cut -f 1 -d ':' \| xargs rpm -qid"]` |
 | EndOfSupportDate | 文字列 | このソフトウェアのサポートが終了する日付、またはサポートが終了する日付。 | 2020-12-30 |
 | EndOfSupportStatus | 文字列 | サポート終了の状態。 次の値を含めることができます:None、EOS バージョン、今後の EOS バージョン、EOS ソフトウェア、今後の EOS ソフトウェア。 | 今後の EOS |
 | NumberOfWeaknesses | int | このデバイス上のこのソフトウェアの弱点の数 | 3 |
@@ -9947,8 +9941,6 @@ GET https://api.security.microsoft.com/api/machines/SoftwareInventoryExport
 ## デバイスごとのソフトウェア脆弱性評価のエクスポート - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-assessment-software-vulnerabilities
-- Service: defender-endpoint / reference
-- Article date: 2025-11-04
 - Summary: API 応答はデバイスごとであり、公開されているデバイスにインストールされている脆弱なソフトウェアと、これらのソフトウェア製品の既知の脆弱性が含まれています。 このテーブルには、オペレーティング システム情報、CVE ID、および脆弱性の重要度の情報も含まれます。
 
 デバイスごとにソフトウェアの脆弱性をエクスポートする機能は、既知のすべてのソフトウェア脆弱性とその詳細をデバイスごとに返します。 特に明記されていない限り、一覧表示されているすべてのエクスポート評価方法は ***、完全なエクスポート*** と ***デバイス別*** ( ***デバイス別***とも呼ばれます) です。
@@ -10011,7 +10003,7 @@ GET /api/machines/SoftwareVulnerabilitiesByMachine
 | CvssScore | 倍精度浮動小数点数 | CVE の CVSS スコア。 | 6.2 |
 | DeviceId | 文字列 | サービス内のデバイスの一意の識別子。 | 9eaf3a8b5962e0e6b1af9ec756664a9b823df2d1 |
 | DeviceName | 文字列 | デバイスの完全修飾ドメイン名 (FQDN)。 | johnlaptop.europe.contoso.com |
-| DiskPaths | Array[string] | デバイスに製品がインストールされていることを示すディスク証拠。 | ["C:\Program Files (x86)\Microsoft\Silverlight\Application\silverlight.exe"] |
+| DiskPaths | Array[string] | 検出されたソフトウェアに関連するディスクパスまたはパッケージの証拠。 Linuxデバイスの場合、返される証拠はパッケージベースであり、従来の実行ファイルやインストールパスとは異なる場合があります。 | `["C:\\Program Files (x86)\\Microsoft\\Silverlight\\Application\\silverlight.exe"]`または`["rpm -qa --qf '%{NAME}:%{Sourcerpm}:\\n' \| grep -e .*:libexpat-devel-[0-9]*.* -e ^libexpat-devel: \| cut -f 1 -d ':' \| xargs rpm -qid"]` |
 | ExploitabilityLevel | 文字列 | この脆弱性の悪用可能性レベル (NoExploit、ExploitIsPublic、ExploitIsVerified、ExploitIsInKit) | ExploitIsInKit |
 | FirstSeenTimestamp | 文字列 | この製品 CVE がデバイスに初めて表示されたとき。 | 2020-11-03 10:13:34.8476880 |
 | ID | 文字列 | レコードの一意識別子。 | 123ABG55\_573AG&mnp! |
@@ -10245,7 +10237,7 @@ GET https://api.security.microsoft.com/api/machines/SoftwareVulnerabilitiesExpor
 
 DeviceId、SoftwareVendor、SoftwareName、SoftwareVersion、CveId のすべての一意の組み合わせのエントリを含むテーブルを返します。 API は、organization内のデータを Json 応答としてプルします。 応答はページ分割されているため、応答の @odata.nextLink フィールドを使用して次の結果を取得できます。 デバイス別のorganizationのソフトウェア脆弱性評価のスナップショット全体を取得するために使用される完全なソフトウェア脆弱性評価 (JSON 応答) とは異なり、デルタ エクスポート JSON 応答 API 呼び出しは、選択した日付と現在の日付 ("delta" API 呼び出し) の間で発生した変更のみをフェッチするために使用されます。 毎回大量のデータを含む完全なエクスポートを取得する代わりに、新しい、修正された、更新された脆弱性に関する特定の情報のみを取得します。 デルタ エクスポート JSON 応答 API 呼び出しを使用して、"修正された脆弱性の数" や "organization に追加された新しい脆弱性の数" などのさまざまな KPI を計算することもできます。
 
-デバイス別の**完全***なソフトウェア脆弱性評価 (フラット/フル VA)* を **6 時間**ごとに更新し、各スナップショットを BLOB ストレージに格納します。 API は常に最新のスナップショットを提供します。Get Endpoint の呼び出しが世代をトリガーしないことを強調するために、get エンドポイントの呼び出しは最新の Flat OR Delta After sinceTime を読み取るだけです。
+デバイスエクスポートごとに **フル***ソフトウェア脆弱性評価(フラット/フルVA)* を **6〜24時間** ごとに更新し、各スナップショットをblobストレージに保存します。 API は常に最新のスナップショットを提供します。Get Endpoint の呼び出しが世代をトリガーしないことを強調するために、get エンドポイントの呼び出しは最新の Flat OR Delta After sinceTime を読み取るだけです。
 
 完全 VA エクスポートが正常に完了すると **、Delta** によって処理された最新の Flat VA から新しいフラット VA への変更をキャプチャするデルタ エクスポートがトリガーされます。
 
@@ -10300,7 +10292,7 @@ GET /api/machines/SoftwareVulnerabilityChangesByMachine
 | CvssScore | 倍精度浮動小数点数 | CVE の CVSS スコア。 | 6.2 |
 | DeviceId | 文字列 | サービス内のデバイスの一意の識別子。 | 9eaf3a8b5962e0e6b1af9ec756664a9b823df2d1 |
 | DeviceName | 文字列 | デバイスの完全修飾ドメイン名 (FQDN)。 | johnlaptop.europe.contoso.com |
-| DiskPaths | Array[string] | デバイスに製品がインストールされていることを示すディスク証拠。 | ["C:\Program Files (x86)\Microsoft\Silverlight\Application\silverlight.exe"] |
+| DiskPaths | Array[string] | 検出されたソフトウェアに関連するディスクパスまたはパッケージの証拠。 Linuxデバイスの場合、返される証拠はパッケージベースであり、従来の実行ファイルやインストールパスとは異なる場合があります。 | `["C:\\Program Files (x86)\\Microsoft\\Silverlight\\Application\\silverlight.exe"]`または`["rpm -qa --qf '%{NAME}:%{Sourcerpm}:\\n' \| grep -e .*:libexpat-devel-[0-9]*.* -e ^libexpat-devel: \| cut -f 1 -d ':' \| xargs rpm -qid"]` |
 | EventTimestamp | 文字列 | このデルタ イベントが見つかった時刻。 | 2020-11-03 10:13:34.8476880 |
 | ExploitabilityLevel | 文字列 | この脆弱性の悪用可能性レベル (NoExploit、ExploitIsPublic、ExploitIsVerified、ExploitIsInKit) | ExploitIsInKit |
 | IsOnboarded | ブール値 | デバイスがオンボードされているかどうかを示します。 | 指定できる値は true または false です。 |
@@ -10497,8 +10489,6 @@ GET https://api.security.microsoft.com/api/machines/SoftwareVulnerabilityChanges
 ## 認証済みスキャンの方法とプロパティ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-authenticated-scan-properties
-- Service: defender-endpoint / reference
-- Article date: 2025-11-10
 - Summary: API 応答には、テナントMicrosoft Defender 脆弱性の管理作成された認証済みスキャンが含まれています。 すべてのスキャン、すべてのスキャン定義を要求したり、認証されたスキャンの新しいネットワークを追加したりできます。
 
 [ネットワーク認証スキャン](https://learn.microsoft.com/ja-jp/defender-endpoint/network-devices)の詳細については、こちらをご覧ください。
@@ -10545,8 +10535,6 @@ GET https://api.security.microsoft.com/api/machines/SoftwareVulnerabilityChanges
 ## ブラウザー拡張機能のアクセス許可情報を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-browser-extensions-permission-info
-- Service: defender-endpoint / reference
-- Article date: 2025-11-10
 - Summary: ブラウザー拡張機能に必要なすべてのアクセス許可の一覧を取得します
 
 重要
@@ -10656,8 +10644,6 @@ GET https://api.security.microsoft.com/api/browserextensions/permissionsinfo
 ## デバイスのセキュリティ スコアを取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-device-secure-score
-- Service: defender-endpoint / reference
-- Article date: 2025-11-13
 - Summary: 組織のデバイスのセキュリティ スコアを取得します。
 
 [デバイスの Microsoft セキュリティ スコアを取得します](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-microsoft-secure-score-devices)。 デバイスの Microsoft セキュア スコアが高いということは、エンドポイントがサイバー セキュリティの脅威攻撃に対してより回復力があることを意味します。
@@ -10720,8 +10706,6 @@ GET https://api.security.microsoft.com/api/configurationScore
 ## 検出された脆弱性を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-discovered-vulnerabilities
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: 特定のデバイス ID に関連して検出された脆弱性のコレクションを取得します。
 
 ### API の説明
@@ -10731,6 +10715,8 @@ GET https://api.security.microsoft.com/api/configurationScore
 ### 制限事項
 
 この API のレート制限は、1 分あたり 50 呼び出しと 1 時間あたり 1500 呼び出しです。
+
+結果セットが大きすぎる場合、このAPIは **413 Request Entity Too Large**を返すことがあります。 代わりにソフトウェア脆弱性評価エクスポートAPIを使用してデータを取得してください。 詳細については、「 [デバイスごとのソフトウェア脆弱性評価のエクスポート](https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-assessment-software-vulnerabilities)」を参照してください。
 
 ### アクセス許可
 
@@ -10751,7 +10737,7 @@ GET /api/machines/{machineId}/vulnerabilities
 
 | 名前 | タイプ | 説明 |
 | --- | --- | --- |
-| Authorization | String | ベアラー {token}。 **必須**。 |
+| Authorization | String | ベアラー {token}。 **[必須]** 。 |
 
 ### 要求本文
 
@@ -10805,8 +10791,6 @@ GET https://api.security.microsoft.com/api/machines/ac233fa6208e1579620bf44207c4
 ## ドメイン関連のアラート API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-domain-related-alerts
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: Get domain-relateds alerts API を使用して、Microsoft Defender for Endpointの特定のドメイン アドレスに関連するアラートを取得する方法について説明します。
 
 ### API の説明
@@ -10868,8 +10852,6 @@ GET https://api.security.microsoft.com/api/domains/client.wns.windows.com/alerts
 ## ドメイン関連のマシン API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-domain-related-machines
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: ドメイン関連のマシンの取得 API を使用して、Microsoft Defender for Endpointのドメインとの間で通信するマシンを取得する方法について説明します。
 
 ### API の説明
@@ -10939,8 +10921,6 @@ GET https://api.security.microsoft.com/api/domains/api.security.microsoft.com/ma
 ## ドメイン統計 API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-domain-statistics
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: Get domain statistics API を使用して、Microsoft Defender for Endpointで指定されたドメインの統計情報を取得する方法について説明します。
 
 ### API の説明
@@ -11022,8 +11002,6 @@ GET https://api.security.microsoft.com/api/domains/example.com/stats?lookBackHou
 ## 暴露スコアを取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-exposure-score
-- Service: defender-endpoint / reference
-- Article date: 2025-11-13
 - Summary: 組織の公開スコアを取得します。
 
 重要
@@ -11090,8 +11068,6 @@ GET https://api.security.microsoft.com/api/exposureScore
 ## ファイル情報 API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-file-information
-- Service: defender-endpoint / reference
-- Article date: 2025-11-12
 - Summary: ファイル情報の取得 API を使用して、Microsoft Defender for Endpointで Sha1、Sha256、または MD5 識別子によってファイルを取得する方法について説明します。
 
 ### API の説明
@@ -11178,8 +11154,6 @@ GET https://api.security.microsoft.com/api/files/4388963aaa83afe2042a46a3c017ad5
 ## ファイル関連のアラート API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-file-related-alerts
-- Service: defender-endpoint / reference
-- Article date: 2025-11-12
 - Summary: ファイル関連のアラートの取得 API を使用して、Microsoft Defender for Endpointの特定のファイル ハッシュに関連するアラートのコレクションを取得する方法について説明します。
 
 ### API の説明
@@ -11242,8 +11216,6 @@ GET https://api.security.microsoft.com/api/files/6532ec91d513acc05f43ee0aa300259
 ## ファイル関連のマシン API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-file-related-machines
-- Service: defender-endpoint / reference
-- Article date: 2025-11-12
 - Summary: ファイル関連のマシンの取得 API を使用して、Microsoft Defender for Endpointのファイル ハッシュに関連するマシンのコレクションを取得する方法について説明します。
 
 ### API の説明
@@ -11306,8 +11278,6 @@ GET https://api.security.microsoft.com/api/files/1e5bc9d7e413ddd7902c2932e418702
 ## ファイル統計 API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-file-statistics
-- Service: defender-endpoint / reference
-- Article date: 2025-11-12
 - Summary: ファイル統計の取得 API を使用して、Microsoft Defender for Endpointで指定されたファイルの統計情報を取得する方法について説明します。
 
 ### API の説明
@@ -11395,8 +11365,6 @@ GET https://api.security.microsoft.com/api/files/0991a395da64e1c5fbe8732ed11e6be
 ## インストールされたソフトウェアを取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-installed-software
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: 特定のデバイス ID に関連するインストール済みソフトウェアのコレクションを取得します。
 
 重要
@@ -11473,8 +11441,6 @@ GET https://api.security.microsoft.com/api/machines/ac233fa6208e1579620bf44207c4
 ## 調査 API の一覧表示 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-investigation-collection
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: この API を使用して、Investigations コレクションの取得に関連する呼び出しを作成します。
 
 ### API の説明
@@ -11573,8 +11539,6 @@ GET https://api.security.microsoft.com/api/investigations
 ## 調査オブジェクト API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-investigation-object
-- Service: defender-endpoint / reference
-- Article date: 2025-11-11
 - Summary: この API を使用して、調査オブジェクトの取得に関連する呼び出しを作成する
 
 ### API の説明
@@ -11625,8 +11589,6 @@ Empty
 ## IP 関連のアラート API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-ip-related-alerts
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: Microsoft Defender for Endpointを使用して、特定の IP アドレスに関連するアラートのコレクションを取得します。
 
 ### API の説明
@@ -11690,8 +11652,6 @@ GET https://api.security.microsoft.com/api/ips/10.209.67.177/alerts
 ## IP 統計 API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-ip-statistics
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: Microsoft Defender for Endpointを使用して、IP の最新の統計情報を取得します。
 
 ### API の説明
@@ -11779,8 +11739,6 @@ GET https://api.security.microsoft.com/api/ips/10.209.67.177/stats?lookBackHours
 ## ライブ応答の結果を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-live-response-result
-- Service: defender-endpoint / reference
-- Article date: 2025-11-13
 - Summary: インデックスによって特定のライブ応答コマンドの結果を取得する方法について説明します。
 
 重要
@@ -11899,8 +11857,6 @@ C:\\windows\\TEMP\\OfficeClickToRun.dmp.zip\n51 MB\n\u0000\u0000\u0000",
 ## ID API でマシンを取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-machine-by-id
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: GET MACHINE by ID API を使用して、Microsoft Defender for Endpoint内のデバイス ID またはコンピューター名でコンピューターを取得する方法について説明します。
 
 ### API の説明
@@ -11993,8 +11949,6 @@ Content-type: application/json
 ## デバイス グループ別に露出スコアを一覧表示する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-machine-group-exposure-score
-- Service: defender-endpoint / reference
-- Article date: 2025-11-13
 - Summary: デバイス グループ別の露出スコアの一覧を取得します。
 
 重要
@@ -12072,8 +12026,6 @@ GET https://api.security.microsoft.com/api/exposureScore/ByMachineGroups
 ## マシン ログオン ユーザーの取得 API - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-machine-log-on-users
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: コンピューター ログオン ユーザーの取得 API を使用して、Microsoft Defender for Endpoint内のデバイスでログオンしているユーザーのコレクションを取得する方法について説明します。
 
 ### API の説明
@@ -12161,8 +12113,6 @@ Content-type: application/json
 ## マシン関連のアラート API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-machine-related-alerts
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: Get machine related alerts API を使用する方法について説明します。 この API を使用すると、Microsoft Defender for Endpoint内の特定のデバイスに関連するすべてのアラートを取得できます。
 
 ### API の説明
@@ -12213,8 +12163,6 @@ Empty
 ## MachineAction オブジェクト API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-machineaction-object
-- Service: defender-endpoint / reference
-- Article date: 2025-11-13
 - Summary: Get MachineAction API を使用して、Microsoft Defender for Endpointの ID で特定のマシン アクションを取得する方法について説明します。
 
 ### API の説明
@@ -12298,8 +12246,6 @@ Content-type: application/json
 ## machineActions API の一覧表示 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-machineactions-collection
-- Service: defender-endpoint / reference
-- Article date: 2025-11-13
 - Summary: List MachineActions API を使用して、Microsoft Defender for Endpointで Machine Actions のコレクションを取得する方法について説明します。
 
 ### API の説明
@@ -12482,8 +12428,6 @@ Content-type: application/json
 ## マシン API の一覧表示 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-machines
-- Service: defender-endpoint / reference
-- Article date: 2026-06-28
 - Summary: List machines API を使用して、クラウドと通信したマシンのコレクションMicrosoft Defender for Endpoint取得する方法について説明します。
 
 ### API の説明
@@ -12605,8 +12549,6 @@ Content-type: application/json
 ## ソフトウェア別にデバイスを一覧表示する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-machines-by-software
-- Service: defender-endpoint / reference
-- Article date: 2025-11-16
 - Summary: このソフトウェアがインストールされているデバイスの一覧を取得します。
 
 重要
@@ -12687,8 +12629,6 @@ GET https://api.security.microsoft.com/api/Software/microsoft-_-edge/machineRefe
 ## 脆弱性別にデバイスを一覧表示する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-machines-by-vulnerability
-- Service: defender-endpoint / reference
-- Article date: 2025-11-16
 - Summary: 脆弱性の影響を受けるデバイスの一覧を取得します。
 
 重要
@@ -12768,8 +12708,6 @@ GET https://api.security.microsoft.com/api/vulnerabilities/CVE-2019-0608/machine
 ## デバイス ID で不足している KB を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-missing-kbs-machine
-- Service: defender-endpoint / reference
-- Article date: 2025-12-11
 - Summary: デバイス ID で不足しているセキュリティ更新プログラムを取得します
 
 不足している KB (セキュリティ更新プログラム) をデバイス ID 別に取得します
@@ -12843,8 +12781,6 @@ GET https://api.security.microsoft.com/api/machines/2339ad14a01bd0299afb93dfa255
 ## ソフトウェア ID で不足している KB を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-missing-kbs-software
-- Service: defender-endpoint / reference
-- Article date: 2025-11-16
 - Summary: ソフトウェア ID で不足しているセキュリティ更新プログラムを取得します
 
 ソフトウェア ID によって不足している KB (セキュリティ更新プログラム) を取得します
@@ -12918,8 +12854,6 @@ GET https://api.security.microsoft.com/api/Software/microsoft-_-edge/getmissingk
 ## パッケージ SAS URI API を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-package-sas-uri
-- Service: defender-endpoint / reference
-- Article date: 2025-11-13
 - Summary: この API を使用して、調査パッケージをダウンロードできる URI を取得します。
 
 ### API の説明
@@ -13004,8 +12938,6 @@ Content-type: application/json
 ## Id で推奨事項を取得する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-recommendation-by-id
-- Service: defender-endpoint / reference
-- Article date: 2025-11-13
 - Summary: ID でセキュリティに関する推奨事項を取得します。
 
 重要
@@ -13094,8 +13026,6 @@ GET https://api.security.microsoft.com/api/recommendations/va-_-google-_-chrome
 ## 推奨事項でデバイスを一覧表示する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/api/get-recommendation-machines
-- Service: defender-endpoint / reference
-- Article date: 2025-11-13
 - Summary: セキュリティに関する推奨事項に関連付けられているデバイスの一覧を取得します。
 
 重要

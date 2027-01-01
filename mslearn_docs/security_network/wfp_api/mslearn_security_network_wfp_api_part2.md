@@ -1,398 +1,7 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Windows Filtering Platform API リファレンス (fwpmu / IPsec など) (part 2)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 166
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneladd1"} -->
-## FwpmIPsecTunnelAdd1 関数 (fwpmu.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneladd1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: 新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。 (FwpmIpsecTunnelAdd1)
-
-**FwpmIPsecTunnelAdd1** 関数は、新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。
-**注** **FwpmIPsecTunnelAdd1** は、Windows 7 で使用される FwpmIPsecTunnelAdd の特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。 Windows Vista の場合、 [FwpmIPsecTunnelAdd0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmipsectunneladd0) を使用できます。 Windows 8では、[FwpmIPsecTunnelAdd2](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmipsectunneladd2) を使用できます。
-### 構文
-
-```cpp
-DWORD FwpmIPsecTunnelAdd1(
-  [in]           HANDLE                       engineHandle,
-  [in]           UINT32                       flags,
-  [in, optional] const FWPM_PROVIDER_CONTEXT1 *mainModePolicy,
-  [in]           const FWPM_PROVIDER_CONTEXT1 *tunnelPolicy,
-  [in]           UINT32                       numFilterConditions,
-  [in]           const FWPM_FILTER_CONDITION0 *filterConditions,
-  [in, optional] const GUID                   *keyModKey,
-  [in, optional] PSECURITY_DESCRIPTOR         sd
-);
-```
-
-### パラメーター
-
-`[in] engineHandle`
-
-型: **HANDLE**
-
-フィルター エンジンへの開いているセッションのハンドル。 [FwpmEngineOpen0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmengineopen0) を呼び出して、フィルター エンジンへのセッションを開きます。
-
-`[in] flags`
-
-種類: **UINT32**
-
-指定できる値
-
-| IPsec トンネル フラグ | 意味 |
-| --- | --- |
-| - **FWPM\_TUNNEL\_FLAG\_POINT\_TO\_POINT** | ポイントツーポイント トンネルをシステムに追加します。 |
-| - **FWPM\_TUNNEL\_FLAG\_ENABLE\_VIRTUAL\_IF\_TUNNELING** | 仮想インターフェイスベースの IPsec トンネル モードを有効にします。 |
-
-`[in, optional] mainModePolicy`
-
-種類: [FWPM_PROVIDER_CONTEXT1](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context1)\*
-
-IPsec トンネルのメイン モード ポリシー。
-
-`[in] tunnelPolicy`
-
-種類: [FWPM_PROVIDER_CONTEXT1](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context1)\*
-
-IPsec トンネルのクイック モード ポリシー。
-
-`[in] numFilterConditions`
-
-種類: **UINT32**
-
-*filterConditions* パラメーターに存在するフィルター条件の数。
-
-`[in] filterConditions`
-
-型: **const FWPM\_FILTER\_CONDITION0\***
-
-IPsec によってトンネリングする必要があるトラフィックを記述するフィルター条件の配列。
-
-`[in, optional] keyModKey`
-
-型: **const GUID\***
-
-キーモジュール キーを一意に識別する GUID へのポインター。
-
-呼び出し元がこのパラメーターを指定した場合、そのキーモジュールのみがトンネルに使用されます。 それ以外の場合は、既定のキー設定ポリシーが適用されます。
-
-`[in, optional] sd`
-
-種類: **[PSECURITY_DESCRIPTOR](https://learn.microsoft.com/ja-jp/windows/desktop/api/winnt/ns-winnt-security_descriptor)**
-
-IPsec トンネルに関連付けられているセキュリティ情報。
-
-### 戻り値
-
-型: **DWORD**
-
-| リターン コード/値 | Description |
-| --- | --- |
-| - **ERROR\_SUCCESS**<br>- 0 | IPsec トンネル モード ポリシーが正常に追加されました。 |
-| - **FWP\_E\_INVALID\_PARAMETER**<br>- 0x80320035 | FWPM\_TUNNEL\_FLAG\_POINT\_TO\_POINTが設定されておらず、ローカル/リモート アドレス以外の条件が指定されました。 |
-| - **FWP\_E\_\* エラー コード**<br>- 0x80320001 — 0x80320039 | Windows フィルタリング プラットフォーム (WFP) 固有のエラー。 詳細については、「 [WFP エラー コード](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-error-codes) 」を参照してください。 |
-| - **RPC\_\* エラー コード**<br>- 0x80010001 — 0x80010122 | リモートまたはローカルのファイアウォール エンジンとの通信に失敗しました。 |
-
-### 注釈
-
-この関数は、読み取り専用トランザクション内から呼び出すことはできません。 **FWP\_E\_INCOMPATIBLE\_TXN**では失敗します。 トランザクションの詳細については、「 [オブジェクト管理](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/object-management) 」を参照してください。
-
-### 要件
-
-| 要件 | 値 |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows 7 [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 R2 [デスクトップ アプリのみ] |
-| **対象プラットフォーム** | Windows |
-| **ヘッダー** | fwpmu.h |
-| **Library** | Fwpuclnt.lib |
-| **[DLL]** | Fwpuclnt.dll |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneladd2"} -->
-## FwpmIPsecTunnelAdd2 関数 (fwpmu.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneladd2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: 新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。 (FwpmIPsecTunnelAdd2)
-
-**FwpmIPsecTunnelAdd2** 関数は、新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。
-**注** **FwpmIPsecTunnelAdd2** は、Windows 8 で使用される FwpmIPsecTunnelAdd の特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。 Windows 7 の場合、 [FwpmIPsecTunnelAdd1](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmipsectunneladd1) を使用できます。 Windows Vista の場合、 [FwpmIPsecTunnelAdd0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmipsectunneladd0) を使用できます。
-### 構文
-
-```cpp
-DWORD FwpmIPsecTunnelAdd2(
-  [in]           HANDLE                       engineHandle,
-  [in]           UINT32                       flags,
-  [in, optional] const FWPM_PROVIDER_CONTEXT2 *mainModePolicy,
-  [in]           const FWPM_PROVIDER_CONTEXT2 *tunnelPolicy,
-  [in]           UINT32                       numFilterConditions,
-  [in]           const FWPM_FILTER_CONDITION0 *filterConditions,
-  [in, optional] const GUID                   *keyModKey,
-  [in, optional] PSECURITY_DESCRIPTOR         sd
-);
-```
-
-### パラメーター
-
-`[in] engineHandle`
-
-型: **HANDLE**
-
-フィルター エンジンへの開いているセッションのハンドル。 [FwpmEngineOpen0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmengineopen0) を呼び出して、フィルター エンジンへのセッションを開きます。
-
-`[in] flags`
-
-種類: **UINT32**
-
-指定できる値
-
-| IPsec トンネル フラグ | 意味 |
-| --- | --- |
-| - **FWPM\_TUNNEL\_FLAG\_POINT\_TO\_POINT** | ポイントツーポイント トンネルをシステムに追加します。 |
-| - **FWPM\_TUNNEL\_FLAG\_ENABLE\_VIRTUAL\_IF\_TUNNELING** | 仮想インターフェイスベースの IPsec トンネル モードを有効にします。 |
-
-`[in, optional] mainModePolicy`
-
-種類: [FWPM_PROVIDER_CONTEXT2](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context2)\*
-
-IPsec トンネルのメイン モード ポリシー。
-
-`[in] tunnelPolicy`
-
-種類: [FWPM_PROVIDER_CONTEXT2](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context2)\*
-
-IPsec トンネルのクイック モード ポリシー。
-
-`[in] numFilterConditions`
-
-種類: **UINT32**
-
-*filterConditions* パラメーターに存在するフィルター条件の数。
-
-`[in] filterConditions`
-
-種類: [FWPM_FILTER_CONDITION0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmtypes/ns-fwpmtypes-fwpm_filter_condition0)\*
-
-IPsec によってトンネリングする必要があるトラフィックを記述するフィルター条件の配列。
-
-`[in, optional] keyModKey`
-
-型: **const GUID\***
-
-キーモジュール キーを一意に識別する GUID へのポインター。
-
-呼び出し元がこのパラメーターを指定した場合、そのキーモジュールのみがトンネルに使用されます。 それ以外の場合は、既定のキー設定ポリシーが適用されます。
-
-`[in, optional] sd`
-
-種類: **[PSECURITY_DESCRIPTOR](https://learn.microsoft.com/ja-jp/windows/desktop/api/winnt/ns-winnt-security_descriptor)**
-
-IPsec トンネルに関連付けられているセキュリティ情報。
-
-### 戻り値
-
-型: **DWORD**
-
-| リターン コード/値 | Description |
-| --- | --- |
-| - **ERROR\_SUCCESS**<br>- 0 | IPsec トンネル モード ポリシーが正常に追加されました。 |
-| - **FWP\_E\_INVALID\_PARAMETER**<br>- 0x80320035 | FWPM\_TUNNEL\_FLAG\_POINT\_TO\_POINTが設定されておらず、ローカル/リモート アドレス以外の条件が指定されました。 |
-| - **FWP\_E\_\* エラー コード**<br>- 0x80320001 — 0x80320039 | Windows フィルタリング プラットフォーム (WFP) 固有のエラー。 詳細については、「 [WFP エラー コード](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-error-codes) 」を参照してください。 |
-| - **RPC\_\* エラー コード**<br>- 0x80010001 — 0x80010122 | リモートまたはローカルのファイアウォール エンジンとの通信に失敗しました。 |
-
-### 解説
-
-この関数は、読み取り専用トランザクション内から呼び出すことはできません。 **FWP\_E\_INCOMPATIBLE\_TXN**では失敗します。 トランザクションの詳細については、「 [オブジェクト管理](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/object-management) 」を参照してください。
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows 8 [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2012 [デスクトップ アプリのみ] |
-| **対象プラットフォーム** | Windows |
-| **ヘッダー** | fwpmu.h |
-| **Library** | Fwpuclnt.lib |
-| **[DLL]** | Fwpuclnt.dll |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneladd3"} -->
-## FwpmIPsecTunnelAdd3 - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneladd3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-04-30
-- Summary: 新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。
-
-新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。
-
-### 構文
-
-```cpp
-DWORD FwpmIPsecTunnelAdd3(
-  HANDLE                       engineHandle,
-  UINT32                       flags,
-  const FWPM_PROVIDER_CONTEXT3 *mainModePolicy,
-  const FWPM_PROVIDER_CONTEXT3 *tunnelPolicy,
-  UINT32                       numFilterConditions,
-  const FWPM_FILTER_CONDITION0 *filterConditions,
-  const GUID                   *keyModKey,
-  PSECURITY_DESCRIPTOR         sd
-);
-```
-
-### パラメーター
-
-`engineHandle`
-
-型: \_In\_ **[HANDLE](https://learn.microsoft.com/ja-jp/windows/win32/winprog/windows-data-types)**
-
-フィルター エンジンを使用して開いているセッションへのハンドル。 フィルター エンジンとのセッションを開くには、 [FwpmEngineOpen0 を](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmengineopen0)呼び出します。
-
-`flags`
-
-型: \_In\_ **[UINT32](https://learn.microsoft.com/ja-jp/windows/win32/winprog/windows-data-types)**
-
-指定できる値
-
-| IPsec トンネル フラグ | 意味 |
-| --- | --- |
-| FWPM\_TUNNEL\_FLAG\_POINT\_TO\_POINT | ポイントツーポイント トンネルをシステムに追加します。 |
-| FWPM\_TUNNEL\_FLAG\_ENABLE\_VIRTUAL\_IF\_TUNNELING | 仮想インターフェイスベースの IPsec トンネル モードを有効にします。 |
-
-`mainModePolicy`
-
-型: **const FWPM\_PROVIDER\_CONTEXT3 [_In_opt_](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context3)\***
-
-IPsec トンネルのオプションのメイン モード ポリシー。
-
-`tunnelPolicy`
-
-型: \_In\_ **const [FWPM_PROVIDER_CONTEXT3](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context3)\***
-
-IPsec トンネルのクイック モード ポリシー。
-
-`numFilterConditions`
-
-型: \_In\_ **[UINT32](https://learn.microsoft.com/ja-jp/windows/win32/winprog/windows-data-types)**
-
-*filterConditions* に存在するフィルター条件の数。
-
-`filterConditions`
-
-型: \_In\_reads\_(numFilterConditions) **const [FWPM_FILTER_CONDITION0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_filter_condition0)\***
-
-IPsec によってトンネリングする必要があるトラフィックを記述するフィルター条件の配列。
-
-`keyModKey`
-
-型: **const [GUID](https://learn.microsoft.com/ja-jp/windows/win32/api/guiddef/ns-guiddef-guid)\*** \_In\_opt\_
-
-キーモジュールキーを一意に識別する GUID へのオプションのポインター。 このパラメーターを指定すると、そのキーモジュールのみがトンネルに使用されます。 それ以外の場合は、既定のキー設定ポリシーが適用されます。
-
-`sd`
-
-種類: \_In\_opt\_ **[PSECURITY_DESCRIPTOR](https://learn.microsoft.com/ja-jp/windows/win32/api/winnt/ns-winnt-security_descriptor)**
-
-IPsec トンネルに関連付けられているセキュリティ情報。
-
-### 戻り値
-
-種類: **[DWORD](https://learn.microsoft.com/ja-jp/windows/win32/winprog/windows-data-types)**
-
-| リターン コード/値 | 説明 |
-| --- | --- |
-| ERROR\_SUCCESS0 | IPsec トンネル モード ポリシーが正常に追加されました。 |
-| FWP\_E\_INVALID\_PARAMETER0x80320035 | FWPM\_TUNNEL\_FLAG\_POINT\_TO\_POINTが設定されておらず、ローカル/リモート アドレス以外の条件が指定されました。 |
-| FWP\_E\_\* エラー コード0x80320001 — 0x80320039 | Windows フィルタリング プラットフォーム (WFP) 固有のエラー。 詳細については、「 [WFP エラー コード](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wfp-error-codes)」を参照してください。 |
-| RPC\_\* エラー コード0x80010001 — 0x80010122 | リモートまたはローカルのファイアウォール エンジンとの通信に失敗しました。 |
-
-### 注釈
-
-読み取り専用トランザクション内でこの関数を呼び出すことはできません。 **FWP\_E\_INCOMPATIBLE\_TXN**では失敗します。 トランザクションの詳細については、「 [オブジェクト管理](https://learn.microsoft.com/ja-jp/windows/win32/fwp/object-management)」を参照してください。
-
-### 要件
-
-| 要件 | 値 |
-| --- | --- |
-| **Header** | fwpmu.h |
-| **Library** | Fwpuclnt.lib |
-| **[DLL]** | Fwpuclnt.dll |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneldeletebykey0"} -->
-## FwpmIPsecTunnelDeleteByKey0 関数 (fwpmu.h) - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneldeletebykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
-- Summary: インターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムから削除します。
-
-**FwpmIPsecTunnelDeleteByKey0** 関数は、インターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムから削除します。
-
-### 構文
-
-```cpp
-DWORD FwpmIPsecTunnelDeleteByKey0(
-  [in] HANDLE     engineHandle,
-  [in] const GUID *key
-);
-```
-
-### パラメーター
-
-`[in] engineHandle`
-
-型: **HANDLE**
-
-フィルター エンジンへの開いているセッションのハンドル。 [FwpmEngineOpen0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmengineopen0) を呼び出して、フィルター エンジンへのセッションを開きます。
-
-`[in] key`
-
-型: **const GUID\***
-
-IPsec トンネルの一意識別子。 この GUID は[、FwpmIPsecTunnelAdd0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmipsectunneladd0) 関数の *tunnelPolicy* パラメーターの **providerContextKey** メンバーで指定されました。
-
-### 戻り値
-
-型: **DWORD**
-
-| リターン コード/値 | Description |
-| --- | --- |
-| - **ERROR\_SUCCESS**<br>- 0 | IPsec トンネル モード ポリシーが正常に削除されました。 |
-| - **FWP\_E\_\* エラー コード**<br>- 0x80320001 — 0x80320039 | Windows フィルタリング プラットフォーム (WFP) 固有のエラー。 詳細については、「 [WFP エラー コード](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-error-codes) 」を参照してください。 |
-| - **RPC\_\* エラー コード**<br>- 0x80010001 — 0x80010122 | リモートまたはローカルのファイアウォール エンジンとの通信に失敗しました。 |
-
-### 解説
-
-この関数は、読み取り専用トランザクション内から呼び出すことはできません。 **FWP\_E\_INCOMPATIBLE\_TXN**で失敗します。 トランザクションの詳細については、「 [オブジェクト管理](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/object-management) 」を参照してください。
-
-**FwpmIPsecTunnelDeleteByKey0** は、FwpmIPsecTunnelDeleteByKey の特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
-
-### 要件
-
-| - | - |
-| --- | --- |
-| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
-| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
-| **対象プラットフォーム** | Windows |
-| **ヘッダー** | fwpmu.h |
-| **Library** | Fwpuclnt.lib |
-| **[DLL]** | Fwpuclnt.dll |
-<!-- /MSL-PAGE -->
+Pages in this file: 165
 
 ---
 
@@ -400,8 +9,6 @@ IPsec トンネルの一意識別子。 この GUID は[、FwpmIPsecTunnelAdd0](
 ## FwpmLayerCreateEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmlayercreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: レイヤー オブジェクトのセットを列挙するために使用するハンドルを作成します。
 
 **FwpmLayerCreateEnumHandle0** 関数は、レイヤー オブジェクトのセットを列挙するために使用されるハンドルを作成します。
@@ -476,8 +83,6 @@ DWORD FwpmLayerCreateEnumHandle0(
 ## FwpmLayerDestroyEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmlayerdestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FwpmFilterCreateEnumHandle0 によって返されるハンドルを解放します。 (FwpmLayerDestroyEnumHandle0)
 
 **FwpmLayerDestroyEnumHandle0** 関数は[、FwpmFilterCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmfiltercreateenumhandle0) によって返されるハンドルを解放します。
@@ -537,8 +142,6 @@ DWORD FwpmLayerDestroyEnumHandle0(
 ## FwpmLayerEnum0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmlayerenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: レイヤー列挙子から結果の次のページを返します。
 
 **FwpmLayerEnum0** 関数は、レイヤー列挙子から結果の次のページを返します。
@@ -625,8 +228,6 @@ DWORD FwpmLayerEnum0(
 ## FwpmLayerGetById0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmlayergetbyid0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: レイヤー オブジェクトを取得します。 (FwpmLayerGetById0)
 
 **FwpmLayerGetById0** 関数は、レイヤー オブジェクトを取得します。
@@ -697,8 +298,6 @@ DWORD FwpmLayerGetById0(
 ## FwpmLayerGetByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmlayergetbykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: レイヤー オブジェクトを取得します。 (FwpmLayerGetByKey0)
 
 **FwpmLayerGetByKey0** 関数は、レイヤー オブジェクトを取得します。
@@ -769,8 +368,6 @@ DWORD FwpmLayerGetByKey0(
 ## FwpmLayerGetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmlayergetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: レイヤー オブジェクトのセキュリティ記述子のコピーを取得します。
 
 **FwpmLayerGetSecurityInfoByKey0** 関数は、レイヤー オブジェクトのセキュリティ記述子のコピーを取得します。
@@ -878,8 +475,6 @@ DWORD FwpmLayerGetSecurityInfoByKey0(
 ## FwpmLayerSetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmlayersetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: レイヤー オブジェクトのセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **FwpmLayerSetSecurityInfoByKey0** 関数は、レイヤー オブジェクトのセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -980,8 +575,6 @@ DWORD FwpmLayerSetSecurityInfoByKey0(
 ## FwpmNetEventCreateEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventcreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: ネットワーク イベントのセットを列挙するために使用するハンドルを作成します。
 
 **FwpmNetEventCreateEnumHandle0** 関数は、ネットワーク イベントのセットを列挙するために使用されるハンドルを作成します。
@@ -1056,8 +649,6 @@ DWORD FwpmNetEventCreateEnumHandle0(
 ## FwpmNetEventDestroyEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventdestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FwpmNetEventCreateEnumHandle0 によって返されるハンドルを解放します。
 
 **FwpmNetEventDestroyEnumHandle0** 関数は[、FwpmNetEventCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmneteventcreateenumhandle0) によって返されるハンドルを解放します。
@@ -1117,8 +708,6 @@ DWORD FwpmNetEventDestroyEnumHandle0(
 ## FwpmNetEventEnum0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: ネットワーク イベント列挙子から結果の次のページを返します。 (FwpmNetEventEnum0)
 
 **FwpmNetEventEnum0** 関数は、ネットワーク イベント列挙子から結果の次のページを返します。
@@ -1206,8 +795,6 @@ DWORD FwpmNetEventEnum0(
 ## FwpmNetEventEnum1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventenum1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: ネットワーク イベント列挙子から結果の次のページを返します。 (FwpmNetEventEnum1)
 
 **FwpmNetEventEnum1** 関数は、ネットワーク イベント列挙子からの結果の次のページを返します。
@@ -1295,8 +882,6 @@ DWORD FwpmNetEventEnum1(
 ## FwpmNetEventEnum2 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventenum2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: ネットワーク イベント列挙子から結果の次のページを返します。 (FwpmNetEventEnum2)
 
 **FwpmNetEventEnum2** 関数は、ネットワーク イベント列挙子から結果の次のページを返します。
@@ -1384,8 +969,6 @@ DWORD FwpmNetEventEnum2(
 ## FwpmNetEventEnum3 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventenum3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: ネットワーク イベント列挙子から結果の次のページを返します。 (FwpmNetEventEnum3)
 
 **FwpmNetEventEnum3** 関数は、ネットワーク イベント列挙子から結果の次のページを返します。
@@ -1461,8 +1044,6 @@ DWORD FwpmNetEventEnum3(
 ## FwpmNetEventEnum4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventenum4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-01
 - Summary: ネットワーク イベント列挙子から結果の次のページを取得します。
 
 ネットワーク イベント列挙子から結果の次のページを取得します。
@@ -1546,8 +1127,6 @@ DWORD FwpmNetEventEnum4(
 ## FwpmNetEventEnum5 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventenum5
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-01
 - Summary: ネットワーク イベント列挙子から結果の次のページを取得します。
 
 ネットワーク イベント列挙子から結果の次のページを取得します。
@@ -1631,8 +1210,6 @@ DWORD FwpmNetEventEnum5(
 ## FwpmNetEventsGetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventsgetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FwpmNetEventsGetSecurityInfo0 関数は、ネットワーク イベント オブジェクトのセキュリティ記述子のコピーを取得します。
 
 **FwpmNetEventsGetSecurityInfo0** 関数は、ネットワーク イベント オブジェクトのセキュリティ記述子のコピーを取得します。
@@ -1731,8 +1308,6 @@ DWORD FwpmNetEventsGetSecurityInfo0(
 ## FwpmNetEventsSetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventssetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: ネットワーク イベント オブジェクトのセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **FwpmNetEventsSetSecurityInfo0** 関数は、ネットワーク イベント オブジェクトのセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -1826,8 +1401,6 @@ DWORD FwpmNetEventsSetSecurityInfo0(
 ## FwpmNetEventSubscribe0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventsubscribe0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 特定のネット イベントに関する通知の配信を要求するために使用されます。 (FwpmNetEventSubscribe0)
 
 **FwpmNetEventSubscribe0** 関数は、特定のネット イベントに関する通知の配信を要求するために使用されます。
@@ -1910,8 +1483,6 @@ DWORD FwpmNetEventSubscribe0(
 ## FwpmNetEventSubscribe1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventsubscribe1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 特定のネット イベントに関する通知の配信を要求するために使用されます。 (FwpmNetEventSubscribe1)
 
 **FwpmNetEventSubscribe1** 関数は、特定のネット イベントに関する通知の配信を要求するために使用されます。
@@ -1994,8 +1565,6 @@ DWORD FwpmNetEventSubscribe1(
 ## FwpmNetEventSubscribe2 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventsubscribe2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 特定のネット イベントに関する通知の配信を要求するために使用されます。 (FwpmNetEventSubscribe2)
 
 **FwpmNetEventSubscribe2** 関数は、特定のネット イベントに関する通知の配信を要求するために使用されます。
@@ -2066,8 +1635,6 @@ DWORD FwpmNetEventSubscribe2(
 ## FwpmNetEventSubscribe3 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventsubscribe3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-01
 - Summary: 特定のネット イベントに関する通知の配信を要求するために使用されます。
 
 特定のネット イベントに関する通知の配信を要求するために使用されます。
@@ -2137,8 +1704,6 @@ DWORD FwpmNetEventSubscribe3(
 ## FwpmNetEventSubscribe4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventsubscribe4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-01
 - Summary: 特定のネット イベントに関する通知の配信を要求するために使用されます。
 
 特定のネット イベントに関する通知の配信を要求するために使用されます。
@@ -2208,8 +1773,6 @@ DWORD FwpmNetEventSubscribe4(
 ## FwpmNetEventSubscriptionsGet0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventsubscriptionsget0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 現在のすべての net イベント通知サブスクリプションの配列を取得します。
 
 **FwpmNetEventSubscriptionsGet0** 関数は、現在のすべての net イベント通知サブスクリプションの配列を取得します。
@@ -2278,8 +1841,6 @@ DWORD FwpmNetEventSubscriptionsGet0(
 ## FwpmNetEventUnsubscribe0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmneteventunsubscribe0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: ネット イベント サブスクリプションをキャンセルし、通知の受信を停止するために使用されます。
 
 **FwpmNetEventUnsubscribe0** 関数は、net イベント サブスクリプションをキャンセルし、通知の受信を停止するために使用されます。
@@ -2347,8 +1908,6 @@ DWORD FwpmNetEventUnsubscribe0(
 ## FwpmProviderAdd0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovideradd0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 新しいプロバイダーをシステムに追加します。
 
 **FwpmProviderAdd0** 関数は、新しいプロバイダーをシステムに追加します。
@@ -2426,8 +1985,6 @@ DWORD FwpmProviderAdd0(
 ## FwpmProviderContextAdd0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextadd0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 新しいプロバイダー コンテキストをシステムに追加します。 (FwpmProviderContextAdd0)
 
 **FwpmProviderContextAdd0** 関数は、新しいプロバイダー コンテキストをシステムに追加します。
@@ -2508,8 +2065,6 @@ DWORD FwpmProviderContextAdd0(
 ## FwpmProviderContextAdd1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextadd1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 新しいプロバイダー コンテキストをシステムに追加します。 (FwpmProviderContextAdd1)
 
 **FwpmProviderContextAdd1** 関数は、新しいプロバイダー コンテキストをシステムに追加します。
@@ -2590,8 +2145,6 @@ DWORD FwpmProviderContextAdd1(
 ## FwpmProviderContextAdd2 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextadd2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 新しいプロバイダー コンテキストをシステムに追加します。 (FwpmProviderContextAdd2)
 
 **FwpmProviderContextAdd2** 関数は、新しいプロバイダー コンテキストをシステムに追加します。
@@ -2672,8 +2225,6 @@ DWORD FwpmProviderContextAdd2(
 ## FwpmProviderContextAdd3 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextadd3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-01
 - Summary: 新しいプロバイダー コンテキストをシステムに追加します。
 
 新しいプロバイダー コンテキストをシステムに追加します。
@@ -2751,8 +2302,6 @@ DWORD FwpmProviderContextAdd3(
 ## FwpmProviderContextCreateEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextcreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキストのセットを列挙するために使用するハンドルを作成します。
 
 **FwpmProviderContextCreateEnumHandle0** 関数は、プロバイダー コンテキストのセットを列挙するために使用されるハンドルを作成します。
@@ -2827,8 +2376,6 @@ DWORD FwpmProviderContextCreateEnumHandle0(
 ## FwpmProviderContextDeleteById0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextdeletebyid0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: システム からプロバイダー コンテキストを削除します。
 
 **FwpmProviderContextDeleteById0** 関数は、システム からプロバイダー コンテキストを削除します。
@@ -2894,8 +2441,6 @@ DWORD FwpmProviderContextDeleteById0(
 ## FwpmProviderContextDeleteByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextdeletebykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: システムからプロバイダー コンテキストを削除します。
 
 **FwpmProviderContextDeleteByKey0** 関数は、システムからプロバイダー コンテキストを削除します。
@@ -2961,8 +2506,6 @@ DWORD FwpmProviderContextDeleteByKey0(
 ## FwpmProviderContextDestroyEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextdestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FwpmProviderContextCreateEnumHandle0 によって返されるハンドルを解放します。
 
 **FwpmProviderContextDestroyEnumHandle0** 関数は[、FwpmProviderContextCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmprovidercontextcreateenumhandle0) によって返されるハンドルを解放します。
@@ -3022,8 +2565,6 @@ DWORD FwpmProviderContextDestroyEnumHandle0(
 ## FwpmProviderContextEnum0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキスト列挙子から結果の次のページを返します。 (FwpmProviderContextEnum0)
 
 **FwpmProviderContextEnum0** 関数は、プロバイダー コンテキスト列挙子から結果の次のページを返します。
@@ -3110,8 +2651,6 @@ DWORD FwpmProviderContextEnum0(
 ## FwpmProviderContextEnum1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextenum1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキスト列挙子から結果の次のページを返します。 (FwpmProviderContextEnum1)
 
 **FwpmProviderContextEnum1** 関数は、プロバイダー コンテキスト列挙子から結果の次のページを返します。
@@ -3198,8 +2737,6 @@ DWORD FwpmProviderContextEnum1(
 ## FwpmProviderContextEnum2 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextenum2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキスト列挙子から結果の次のページを返します。 (FwpmProviderContextEnum2)
 
 **FwpmProviderContextEnum2** 関数は、プロバイダー コンテキスト列挙子から結果の次のページを返します。
@@ -3286,8 +2823,6 @@ DWORD FwpmProviderContextEnum2(
 ## FwpmProviderContextEnum3 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextenum3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-02
 - Summary: プロバイダー コンテキスト列挙子から結果の次のページを返します。
 
 プロバイダー コンテキスト列挙子から結果の次のページを返します。
@@ -3371,8 +2906,6 @@ DWORD FwpmProviderContextEnum3(
 ## FwpmProviderContextGetById0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextgetbyid0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキストを取得します。 (FwpmProviderContextGetById0)
 
 **FwpmProviderContextGetById0** 関数は、プロバイダー コンテキストを取得します。
@@ -3441,8 +2974,6 @@ DWORD FwpmProviderContextGetById0(
 ## FwpmProviderContextGetById1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextgetbyid1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキストを取得します。 (FwpmProviderContextGetById1)
 
 **FwpmProviderContextGetById1** 関数は、プロバイダー コンテキストを取得します。
@@ -3511,8 +3042,6 @@ DWORD FwpmProviderContextGetById1(
 ## FwpmProviderContextGetById2 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextgetbyid2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキストを取得します。 (FwpmProviderContextGetById2)
 
 **FwpmProviderContextGetById2** 関数はプロバイダー コンテキストを取得します。
@@ -3581,8 +3110,6 @@ DWORD FwpmProviderContextGetById2(
 ## FwpmProviderContextGetById3 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextgetbyid3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-02
 - Summary: プロバイダー コンテキストを取得します。
 
 プロバイダー コンテキストを取得します。
@@ -3646,8 +3173,6 @@ DWORD FwpmProviderContextGetById3(
 ## FwpmProviderContextGetByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextgetbykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキストを取得します。 (FwpmProviderContextGetByKey0)
 
 **FwpmProviderContextGetByKey0** 関数はプロバイダー コンテキストを取得します。
@@ -3716,8 +3241,6 @@ DWORD FwpmProviderContextGetByKey0(
 ## FwpmProviderContextGetByKey1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextgetbykey1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキストを取得します。 (FwpmProviderContextGetByKey1)
 
 **FwpmProviderContextGetByKey1** 関数は、プロバイダー コンテキストを取得します。
@@ -3786,8 +3309,6 @@ DWORD FwpmProviderContextGetByKey1(
 ## FwpmProviderContextGetByKey2 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextgetbykey2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキストを取得します。 (FwpmProviderContextGetByKey2)
 
 **FwpmProviderContextGetByKey2** 関数は、プロバイダー コンテキストを取得します。
@@ -3856,8 +3377,6 @@ DWORD FwpmProviderContextGetByKey2(
 ## FwpmProviderContextGetByKey3 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextgetbykey3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-02
 - Summary: プロバイダー コンテキストを取得します。
 
 プロバイダー コンテキストを取得します。
@@ -3923,8 +3442,6 @@ DWORD FwpmProviderContextGetByKey3(
 ## FwpmProviderContextGetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextgetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキスト オブジェクトのセキュリティ記述子のコピーを取得します。
 
 **FwpmProviderContextGetSecurityInfoByKey0** 関数は、プロバイダー コンテキスト オブジェクトのセキュリティ記述子のコピーを取得します。
@@ -4032,8 +3549,6 @@ DWORD FwpmProviderContextGetSecurityInfoByKey0(
 ## FwpmProviderContextSetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextsetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキスト オブジェクトのセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **FwpmProviderContextSetSecurityInfoByKey0** 関数は、プロバイダー コンテキスト オブジェクトのセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -4136,8 +3651,6 @@ DWORD FwpmProviderContextSetSecurityInfoByKey0(
 ## FwpmProviderContextSubscribeChanges0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextsubscribechanges0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 特定のプロバイダー コンテキストの変更に関する通知の配信を要求するために使用されます。
 
 **FwpmProviderContextSubscribeChanges0** 関数は、特定のプロバイダー コンテキストでの変更に関する通知の配信を要求するために使用されます。
@@ -4224,8 +3737,6 @@ DWORD FwpmProviderContextSubscribeChanges0(
 ## FwpmProviderContextSubscriptionsGet0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextsubscriptionsget0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 現在のすべてのプロバイダー コンテキスト変更通知サブスクリプションの配列を取得します。
 
 **FwpmProviderContextSubscriptionsGet0** 関数は、現在のすべてのプロバイダー コンテキスト変更通知サブスクリプションの配列を取得します。
@@ -4296,8 +3807,6 @@ DWORD FwpmProviderContextSubscriptionsGet0(
 ## FwpmProviderContextUnsubscribeChanges0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercontextunsubscribechanges0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキスト変更サブスクリプションをキャンセルし、変更通知の受信を停止するために使用されます。
 
 **FwpmProviderContextUnsubscribeChanges0** 関数は、プロバイダー コンテキスト変更サブスクリプションをキャンセルし、変更通知の受信を停止するために使用されます。
@@ -4363,8 +3872,6 @@ DWORD FwpmProviderContextUnsubscribeChanges0(
 ## FwpmProviderCreateEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidercreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダーのセットを列挙するために使用するハンドルを作成します。
 
 **FwpmProviderCreateEnumHandle0** 関数は、プロバイダーのセットを列挙するために使用されるハンドルを作成します。
@@ -4439,8 +3946,6 @@ DWORD FwpmProviderCreateEnumHandle0(
 ## FwpmProviderDeleteByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmproviderdeletebykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: システムからプロバイダーを削除します。
 
 **FwpmProviderDeleteByKey0** 関数は、システムからプロバイダーを削除します。
@@ -4506,8 +4011,6 @@ DWORD FwpmProviderDeleteByKey0(
 ## FwpmProviderDestroyEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmproviderdestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FwpmProviderCreateEnumHandle0 によって返されるハンドルを解放します。
 
 **FwpmProviderDestroyEnumHandle0** 関数は[、FwpmProviderCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmprovidercreateenumhandle0) によって返されるハンドルを解放します。
@@ -4567,8 +4070,6 @@ DWORD FwpmProviderDestroyEnumHandle0(
 ## FwpmProviderEnum0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmproviderenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー列挙子から結果の次のページを返します。
 
 **FwpmProviderEnum0** 関数は、プロバイダー列挙子から結果の次のページを返します。
@@ -4657,8 +4158,6 @@ DWORD FwpmProviderEnum0(
 ## FwpmProviderGetByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidergetbykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダーを取得します。
 
 **FwpmProviderGetByKey0** 関数はプロバイダーを取得します。
@@ -4729,8 +4228,6 @@ DWORD FwpmProviderGetByKey0(
 ## FwpmProviderGetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidergetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー オブジェクトのセキュリティ記述子のコピーを取得します。
 
 **FwpmProviderGetSecurityInfoByKey0** 関数は、プロバイダー オブジェクトのセキュリティ記述子のコピーを取得します。
@@ -4838,8 +4335,6 @@ DWORD FwpmProviderGetSecurityInfoByKey0(
 ## FwpmProviderSetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidersetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー オブジェクトのセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **FwpmProviderSetSecurityInfoByKey0** 関数は、プロバイダー オブジェクトのセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -4942,8 +4437,6 @@ DWORD FwpmProviderSetSecurityInfoByKey0(
 ## FwpmProviderSubscribeChanges0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidersubscribechanges0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 特定のプロバイダーの変更に関する通知の配信を要求するために使用されます。
 
 **FwpmProviderSubscribeChanges0** 関数は、特定のプロバイダーの変更に関する通知の配信を要求するために使用されます。
@@ -5030,8 +4523,6 @@ DWORD FwpmProviderSubscribeChanges0(
 ## FwpmProviderSubscriptionsGet0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovidersubscriptionsget0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 現在のすべてのプロバイダー変更通知サブスクリプションの配列を取得します。
 
 **FwpmProviderSubscriptionsGet0** 関数は、現在のすべてのプロバイダー変更通知サブスクリプションの配列を取得します。
@@ -5102,8 +4593,6 @@ DWORD FwpmProviderSubscriptionsGet0(
 ## FwpmProviderUnsubscribeChanges0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmproviderunsubscribechanges0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー変更サブスクリプションをキャンセルし、変更通知の受信を停止するために使用されます。
 
 **FwpmProviderUnsubscribeChanges0** 関数は、プロバイダー変更サブスクリプションを取り消し、変更通知の受信を停止するために使用されます。
@@ -5169,8 +4658,6 @@ DWORD FwpmProviderUnsubscribeChanges0(
 ## FwpmSessionCreateEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsessioncreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: セッション オブジェクトのセットを列挙するために使用するハンドルを作成します。
 
 **FwpmSessionCreateEnumHandle0** 関数は、セッション オブジェクトのセットを列挙するために使用されるハンドルを作成します。
@@ -5245,8 +4732,6 @@ DWORD FwpmSessionCreateEnumHandle0(
 ## FwpmSessionDestroyEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsessiondestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FwpmSessionCreateEnumHandle0 によって返されるハンドルを解放します。
 
 **FwpmSessionDestroyEnumHandle0** 関数は[、FwpmSessionCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmsessioncreateenumhandle0) によって返されるハンドルを解放します。
@@ -5306,8 +4791,6 @@ DWORD FwpmSessionDestroyEnumHandle0(
 ## FwpmSessionEnum0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsessionenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: セッション列挙子から結果の次のページを返します。
 
 **FwpmSessionEnum0** 関数は、セッション列挙子から結果の次のページを返します。
@@ -5396,8 +4879,6 @@ DWORD FwpmSessionEnum0(
 ## FwpmSubLayerAdd0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayeradd0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 新しいサブレイヤーをシステムに追加します。
 
 **FwpmSubLayerAdd0** 関数は、新しいサブレイヤーをシステムに追加します。
@@ -5534,8 +5015,6 @@ void main()
 ## FwpmSubLayerCreateEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayercreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブレイヤーのセットを列挙するために使用するハンドルを作成します。
 
 **FwpmSubLayerCreateEnumHandle0** 関数は、サブレイヤーのセットを列挙するために使用されるハンドルを作成します。
@@ -5610,8 +5089,6 @@ DWORD FwpmSubLayerCreateEnumHandle0(
 ## FwpmSubLayerDeleteByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayerdeletebykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: システムからサブレイヤーをキーで削除します。
 
 **FwpmSubLayerDeleteByKey0** 関数は、そのキーによってシステムからサブレイヤーを削除します。
@@ -5677,8 +5154,6 @@ DWORD FwpmSubLayerDeleteByKey0(
 ## FwpmSubLayerDestroyEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayerdestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FwpmSubLayerCreateEnumHandle0 によって返されるハンドルを解放します。
 
 **FwpmSubLayerDestroyEnumHandle0** 関数は[、FwpmSubLayerCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmsublayercreateenumhandle0) によって返されるハンドルを解放します。
@@ -5738,8 +5213,6 @@ DWORD FwpmSubLayerDestroyEnumHandle0(
 ## FwpmSubLayerEnum0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayerenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブレイヤー列挙子から結果の次のページを返します。
 
 **FwpmSubLayerEnum0** 関数は、サブレイヤー列挙子から結果の次のページを返します。
@@ -5828,8 +5301,6 @@ DWORD FwpmSubLayerEnum0(
 ## FwpmSubLayerGetByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayergetbykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブレイヤーをそのキーで取得します。
 
 **FwpmSubLayerGetByKey0** 関数は、そのキーによってサブレイヤーを取得します。
@@ -5900,8 +5371,6 @@ DWORD FwpmSubLayerGetByKey0(
 ## FwpmSubLayerGetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayergetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブレイヤーのセキュリティ記述子のコピーを取得します。
 
 **FwpmSubLayerGetSecurityInfoByKey0** 関数は、サブレイヤーのセキュリティ記述子のコピーを取得します。
@@ -6009,8 +5478,6 @@ DWORD FwpmSubLayerGetSecurityInfoByKey0(
 ## FwpmSubLayerSetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayersetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブレイヤーのセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **FwpmSubLayerSetSecurityInfoByKey0** 関数は、サブレイヤーのセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -6113,8 +5580,6 @@ DWORD FwpmSubLayerSetSecurityInfoByKey0(
 ## FwpmSubLayerSubscribeChanges0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayersubscribechanges0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 特定のサブレイヤーの変更に関する通知の配信を要求するために使用されます。
 
 **FwpmSubLayerSubscribeChanges0** 関数は、特定のサブレイヤーの変更に関する通知の配信を要求するために使用されます。
@@ -6201,8 +5666,6 @@ DWORD FwpmSubLayerSubscribeChanges0(
 ## FwpmSubLayerSubscriptionsGet0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayersubscriptionsget0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 現在のすべてのサブレイヤー変更通知サブスクリプションの配列を取得します。
 
 **FwpmSubLayerSubscriptionsGet0** 関数は、現在のすべてのサブレイヤー変更通知サブスクリプションの配列を取得します。
@@ -6273,8 +5736,6 @@ DWORD FwpmSubLayerSubscriptionsGet0(
 ## FwpmSubLayerUnsubscribeChanges0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayerunsubscribechanges0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブレイヤー変更サブスクリプションをキャンセルし、変更通知の受信を停止するために使用されます。
 
 **FwpmSubLayerUnsubscribeChanges0** 関数を使用して、サブレイヤーの変更サブスクリプションをキャンセルし、変更通知の受信を停止します。
@@ -6340,8 +5801,6 @@ DWORD FwpmSubLayerUnsubscribeChanges0(
 ## FwpmSystemPortsGet0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsystemportsget0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: すべてのシステム ポートの種類の配列を取得します。
 
 **FwpmSystemPortsGet0** 関数は、すべてのシステム ポートの種類の配列を取得します。
@@ -6403,8 +5862,6 @@ DWORD FwpmSystemPortsGet0(
 ## FwpmSystemPortsSubscribe0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsystemportssubscribe0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 特定のシステム ポートに関する通知の配信を要求するために使用されます。
 
 **FwpmSystemPortsSubscribe0** 関数は、特定のシステム ポートに関する通知の配信を要求するために使用されます。
@@ -6487,8 +5944,6 @@ DWORD FwpmSystemPortsSubscribe0(
 ## FwpmSystemPortsUnsubscribe0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmsystemportsunsubscribe0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: システム ポート サブスクリプションをキャンセルし、通知の受信を停止するために使用されます。
 
 **FwpmSystemPortsUnsubscribe0** 関数は、システム ポート サブスクリプションをキャンセルし、通知の受信を停止するために使用されます。
@@ -6556,8 +6011,6 @@ DWORD FwpmSystemPortsUnsubscribe0(
 ## FwpmTransactionAbort0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmtransactionabort0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 現在のセッション内の現在のトランザクションを中止およびロールバックします。
 
 **FwpmTransactionAbort0** 関数を使用すると、現在のセッション内の現在のトランザクションが中止およびロールバックされます。
@@ -6612,8 +6065,6 @@ DWORD FwpmTransactionAbort0(
 ## FwpmTransactionBegin0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmtransactionbegin0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 現在のセッション内で明示的なトランザクションを開始します。
 
 **FwpmTransactionBegin0** 関数は、現在のセッション内で明示的なトランザクションを開始します。
@@ -6748,8 +6199,6 @@ void main()
 ## FwpmTransactionCommit0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmtransactioncommit0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 現在のセッション内の現在のトランザクションをコミットします。
 
 **FwpmTransactionCommit0** 関数は、現在のセッション内の現在のトランザクションをコミットします。
@@ -6804,8 +6253,6 @@ DWORD FwpmTransactionCommit0(
 ## FwpmvSwitchEventsGetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmvswitcheventsgetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: vSwitch イベントのセキュリティ記述子のコピーを取得します。
 
 **FwpmvSwitchEventsGetSecurityInfo0** 関数は、vSwitch イベントのセキュリティ記述子のコピーを取得します。
@@ -6904,8 +6351,6 @@ DWORD FwpmvSwitchEventsGetSecurityInfo0(
 ## FwpmvSwitchEventsSetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmvswitcheventssetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: vSwitch イベントのセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **FwpmvSwitchEventsSetSecurityInfo0** 関数は、vSwitch イベントのセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -6999,8 +6444,6 @@ DWORD FwpmvSwitchEventsSetSecurityInfo0(
 ## FwpmvSwitchEventSubscribe0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmvswitcheventsubscribe0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 特定の vSwitch イベントに関する通知の配信を要求するために使用されます。
 
 **FwpmvSwitchEventSubscribe0** 関数は、特定の vSwitch イベントに関する通知の配信を要求するために使用されます。
@@ -7085,8 +6528,6 @@ DWORD FwpmvSwitchEventSubscribe0(
 ## FwpmvSwitchEventUnsubscribe0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmvswitcheventunsubscribe0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: vSwitch イベント サブスクリプションをキャンセルし、通知の受信を停止するために使用されます。
 
 **FwpmvSwitchEventUnsubscribe0** 関数は、vSwitch イベント サブスクリプションをキャンセルし、通知の受信を停止するために使用されます。
@@ -7154,8 +6595,6 @@ DWORD FwpmvSwitchEventUnsubscribe0(
 ## IkeextGetStatistics0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ikeextgetstatistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: インターネット キー交換 (IKE) と認証済みインターネット プロトコル (AuthIP) の統計情報を取得します。 (IkeextGetStatistics0)
 
 **IkeextGetStatistics0** 関数は、インターネット キー交換 (IKE) と認証済みインターネット プロトコル (AuthIP) の統計情報を取得します。
@@ -7215,8 +6654,6 @@ IKE/AuthIP 統計organizationの最上位オブジェクト。
 ## IkeextGetStatistics1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ikeextgetstatistics1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: インターネット キー交換 (IKE) と認証済みインターネット プロトコル (AuthIP) の統計情報を取得します。 (IkeextGetStatistics1)
 
 **IkeextGetStatistics1** 関数は、インターネット キー交換 (IKE) と認証済みインターネット プロトコル (AuthIP) の統計情報を取得します。
@@ -7276,8 +6713,6 @@ IKE/AuthIP 統計organizationの最上位オブジェクト。
 ## IkeextSaCreateEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ikeextsacreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: インターネット キー交換 (IKE) オブジェクトと Authenticated Internet Protocol (AuthIP) セキュリティ アソシエーション (SA) オブジェクトのセットを列挙するために使用されるハンドルを作成します。
 
 **IkeextSaCreateEnumHandle0** 関数は、一連のインターネット キー交換 (IKE) オブジェクトと Authenticated Internet Protocol (AuthIP) セキュリティ アソシエーション (SA) オブジェクトを列挙するために使用されるハンドルを作成します。
@@ -7350,8 +6785,6 @@ DWORD IkeextSaCreateEnumHandle0(
 ## IkeextSaDbGetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ikeextsadbgetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IkeextSaDbGetSecurityInfo0 関数は、セキュリティ関連付け (SA) データベースのセキュリティ記述子のコピーを取得します。
 
 **IkeextSaDbGetSecurityInfo0** 関数は、セキュリティ関連付け (SA) データベースのセキュリティ記述子のコピーを取得します。
@@ -7450,8 +6883,6 @@ DWORD IkeextSaDbGetSecurityInfo0(
 ## IkeextSaDbSetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ikeextsadbsetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IkeextSaDbSetSecurityInfo0 関数は、IKE/AuthIP セキュリティ関連付けデータベースのセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **IkeextSaDbSetSecurityInfo0** 関数は、IKE/AuthIP セキュリティ関連付けデータベースのセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -7541,8 +6972,6 @@ DWORD IkeextSaDbSetSecurityInfo0(
 ## IkeextSaDeleteById0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ikeextsadeletebyid0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IkeextSaDeleteById0 関数は、データベースからセキュリティ アソシエーション (SA) を削除します。
 
 **IkeextSaDeleteById0** 関数は、データベースからセキュリティ アソシエーション (SA) を削除します。
@@ -7602,8 +7031,6 @@ SA 識別子。
 ## IkeextSaDestroyEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ikeextsadestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IkeextSaCreateEnumHandle0 によって返されるハンドルを解放します。
 
 **IkeextSaDestroyEnumHandle0** 関数は[、IkeextSaCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-ikeextsacreateenumhandle0) によって返されるハンドルを解放します。
@@ -7663,8 +7090,6 @@ DWORD IkeextSaDestroyEnumHandle0(
 ## IkeextSaEnum0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ikeextsaenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/AuthIP セキュリティ アソシエーション (SA) 列挙子から結果の次のページを返します。 (IkeextSaEnum0)
 
 **IkeextSaEnum0** 関数は、IKE/AuthIP セキュリティ アソシエーション (SA) 列挙子から結果の次のページを返します。
@@ -7751,8 +7176,6 @@ IKE/AuthIP SA 列挙体のハンドル。 列挙ハンドルを取得するに�
 ## IkeextSaEnum1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ikeextsaenum1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/AuthIP セキュリティ 関連付け (SA) 列挙子から結果の次のページを返します。 (IkeextSaEnum1)
 
 **IkeextSaEnum1** 関数は、IKE/AuthIP セキュリティ 関連付け (SA) 列挙子から結果の次のページを返します。
@@ -7839,8 +7262,6 @@ IKE/AuthIP SA 列挙のハンドル。 [IkeextSaCreateEnumHandle0](https://learn
 ## IkeextSaEnum2 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ikeextsaenum2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/AuthIP セキュリティ アソシエーション (SA) 列挙子から結果の次のページを返します。 (IkeextSaEnum2)
 
 **IkeextSaEnum2** 関数は、IKE/AuthIP セキュリティ アソシエーション (SA) 列挙子から結果の次のページを返します。
@@ -7927,8 +7348,6 @@ IKE/AuthIP SA 列挙体のハンドル。 列挙ハンドルを取得するに�
 ## IkeextSaGetById0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ikeextsagetbyid0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: データベースから IKE/AuthIP セキュリティ アソシエーション (SA) を取得します。 (IkeextSaGetById0)
 
 **IkeextSaGetById0** 関数は、データベースから IKE/AuthIP セキュリティ アソシエーション (SA) を取得します。
@@ -7997,8 +7416,6 @@ SA の詳細のアドレス。
 ## IkeextSaGetById1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ikeextsagetbyid1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: データベースから IKE/AuthIP セキュリティ アソシエーション (SA) を取得します。 (IkeextSaGetById1)
 
 **IkeextSaGetById1** 関数は、データベースから IKE/AuthIP セキュリティ アソシエーション (SA) を取得します。
@@ -8074,8 +7491,6 @@ SA の詳細のアドレス。
 ## IkeextSaGetById2 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ikeextsagetbyid2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: データベースから IKE/AuthIP セキュリティ アソシエーション (SA) を取得します。 (IkeextSaGetById2)
 
 **IkeextSaGetById2** 関数は、データベースから IKE/AuthIP セキュリティ アソシエーション (SA) を取得します。
@@ -8151,8 +7566,6 @@ SA の詳細のアドレス。
 ## IPsecDospGetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecdospgetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec DoS Protection データベースのセキュリティ記述子のコピーを取得します。
 
 **IPsecDospGetSecurityInfo0** 関数は、IPsec DoS Protection データベースのセキュリティ記述子のコピーを取得します。
@@ -8251,8 +7664,6 @@ DWORD IPsecDospGetSecurityInfo0(
 ## IPsecDospGetStatistics0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecdospgetstatistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsecDospGetStatistics0 関数は、インターネット プロトコル セキュリティ (IPsec) DoS Protection 統計を取得します。
 
 **IPsecDospGetStatistics0** 関数は、インターネット プロトコル セキュリティ (IPsec) DoS Protection 統計を取得します。
@@ -8316,8 +7727,6 @@ IPsec DoS Protection 統計organizationの最上位オブジェクト。
 ## IPsecDospSetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecdospsetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsecDospSetSecurityInfo0 関数は、IPsec DoS Protection データベースのセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **IPsecDospSetSecurityInfo0** 関数は、IPsec DoS Protection データベースのセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -8407,8 +7816,6 @@ DWORD IPsecDospSetSecurityInfo0(
 ## IPsecDospStateCreateEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecdospstatecreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec DoS Protection オブジェクトのセットを列挙するために使用するハンドルを作成します。
 
 **IPsecDospStateCreateEnumHandle0** 関数は、IPsec DoS Protection オブジェクトのセットを列挙するために使用されるハンドルを作成します。
@@ -8481,8 +7888,6 @@ DWORD IPsecDospStateCreateEnumHandle0(
 ## IPsecDospStateDestroyEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecdospstatedestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsecDospStateCreateEnumHandle0 によって返されるハンドルを解放します。
 
 **IPsecDospStateDestroyEnumHandle0** 関数は、[IPsecDospStateCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-ipsecdospstatecreateenumhandle0) によって返されるハンドルを解放します。
@@ -8542,8 +7947,6 @@ DWORD IPsecDospStateDestroyEnumHandle0(
 ## IPsecDospStateEnum0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecdospstateenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec DoS Protection 状態列挙子から結果の次のページを返します。 各 IPsec DoS Protection 状態エントリは、IPsec DoS Protection 認証チェックに正常に合格したフローに対応します。
 
 **IPsecDospStateEnum0** 関数は、IPsec DoS Protection 状態列挙子から結果の次のページを返します。 各 IPsec DoS Protection 状態エントリは、IPsec DoS Protection 認証チェックに正常に合格したフローに対応します。
@@ -8630,8 +8033,6 @@ numEntries が *numEntriesRequested* より小さい場合、列挙体は使い�
 ## IPsecGetStatistics0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecgetstatistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: インターネット プロトコル セキュリティ (IPsec) の統計情報を取得します。 (IPsecGetStatistics0)
 
 **IPsecGetStatistics0** 関数は、インターネット プロトコル セキュリティ (IPsec) 統計を取得します。
@@ -8693,8 +8094,6 @@ IPsec 統計organizationの最上位オブジェクト。
 ## IPsecGetStatistics1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecgetstatistics1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: インターネット プロトコル セキュリティ (IPsec) の統計情報を取得します。 (IPsecGetStatistics1)
 
 **IPsecGetStatistics1** 関数は、インターネット プロトコル セキュリティ (IPsec) 統計を取得します。
@@ -8756,8 +8155,6 @@ IPsec 統計organizationの最上位オブジェクト。
 ## IPsecKeyManagerAddAndRegister0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipseckeymanageraddandregister0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 信頼された中間エージェント (TIA) を IPsec に登録します。
 
 **IPsecKeyManagerAddAndRegister0** 関数は、信頼された中間エージェント (TIA) を IPsec に登録します。
@@ -8836,8 +8233,6 @@ SA ネゴシエーションのさまざまな段階で IPsec によって呼び�
 ## IPsecKeyManagerGetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipseckeymanagergetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: キー マネージャーへのアクセスを制御するセキュリティ記述子のコピーを取得します。
 
 **IPsecKeyManagerGetSecurityInfoByKey0** 関数は、キー マネージャーへのアクセスを制御するセキュリティ記述子のコピーを取得します。
@@ -8935,8 +8330,6 @@ DWORD IPsecKeyManagerGetSecurityInfoByKey0(
 ## IPsecKeyManagerSetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipseckeymanagersetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: キー マネージャーへのアクセスを制御するセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **IPsecKeyManagerSetSecurityInfoByKey0** 関数は、キー マネージャーへのアクセスを制御するセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -9027,8 +8420,6 @@ DWORD IPsecKeyManagerSetSecurityInfoByKey0(
 ## IPsecKeyManagersGet0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipseckeymanagersget0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 現在の信頼された中間エージェント (TIA) の一覧を返します。
 
 **IPsecKeyManagersGet0** 関数は、現在の信頼された中間エージェント (TIA) の一覧を返します。
@@ -9095,8 +8486,6 @@ DWORD IPsecKeyManagersGet0(
 ## IPsecKeyManagerUnregisterAndDelete0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipseckeymanagerunregisteranddelete0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 以前に IPsec に登録されていた信頼された中間エージェント (TIA) の登録を解除します。
 
 **IPsecKeyManagerUnregisterAndDelete0** 関数は、以前に IPsec に登録されていた信頼された中間エージェント (TIA) の登録を解除します。
@@ -9152,8 +8541,6 @@ DWORD IPsecKeyManagerUnregisterAndDelete0(
 ## IPsecSaContextAddInbound0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextaddinbound0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsecSaContextAddInbound0 関数は、既存の SA コンテキストに受信 IPsec セキュリティ アソシエーション (SA) バンドルを追加します。注 IPsecSaContextAddInbound0 は、Windows Vista で使用される IPsecSaContextAddInbound の特定の実装です。
 
 **IPsecSaContextAddInbound0** 関数は、既存の SA コンテキストに受信 IPsec セキュリティ アソシエーション (SA) バンドルを追加します。
@@ -9216,8 +8603,6 @@ SA コンテキストに追加される受信 IPsec SA バンドル。
 ## IPsecSaContextAddInbound1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextaddinbound1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsecSaContextAddInbound1 関数は、既存の SA コンテキストに受信 IPsec セキュリティ 関連付け (SA) バンドルを追加します。メモ IPsecSaContextAddInbound1 は、Windows 7 以降で使用される IPsecSaContextAddInbound の特定の実装です。
 
 **IPsecSaContextAddInbound1** 関数は、既存の SA コンテキストに受信 IPsec セキュリティ 関連付け (SA) バンドルを追加します。
@@ -9280,8 +8665,6 @@ SA コンテキストに追加する受信 IPsec SA バンドル。
 ## IPsecSaContextAddOutbound0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextaddoutbound0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsecSaContextAddOutbound0 関数は、既存の SA コンテキストに送信 IPsec セキュリティ関連付け (SA) バンドルを追加します。メモ IPsecSaContextAddOutbound0 は、Windows Vista で使用される IPsecSaContextAddOutbound の特定の実装です。
 
 **IPsecSaContextAddOutbound0** 関数は、既存の SA コンテキストに送信 IPsec セキュリティ関連付け (SA) バンドルを追加します。
@@ -9344,8 +8727,6 @@ SA コンテキストに追加する送信 IPsec SA バンドル。
 ## IPsecSaContextAddOutbound1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextaddoutbound1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsecSaContextAddOutbound1 関数は、既存の SA コンテキストに送信 IPsec セキュリティ関連付け (SA) バンドルを追加します。メモ IPsecSaContextAddOutbound1 は、Windows 7 以降で使用される IPsecSaContextAddOutbound の特定の実装です。
 
 **IPsecSaContextAddOutbound1** 関数は、既存の SA コンテキストに送信 IPsec セキュリティ関連付け (SA) バンドルを追加します。
@@ -9408,8 +8789,6 @@ SA コンテキストに追加する送信 IPsec SA バンドル。
 ## IPsecSaContextCreate0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextcreate0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) コンテキストを作成します。 (IPsecSaContextCreate0)
 
 **IPsecSaContextCreate0** 関数は、IPsec セキュリティ関連付け (SA) コンテキストを作成します。
@@ -9487,8 +8866,6 @@ IPsec SA コンテキストの識別子。
 ## IPsecSaContextCreate1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextcreate1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) コンテキストを作成します。 (IPsecSaContextCreate1)
 
 **IPsecSaContextCreate1** 関数は、IPsec セキュリティ関連付け (SA) コンテキストを作成します。
@@ -9573,8 +8950,6 @@ IPsec SA コンテキストの識別子。
 ## IPsecSaContextCreateEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextcreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) コンテキスト オブジェクトのセットを列挙するために使用されるハンドルを作成します。
 
 **IPsecSaContextCreateEnumHandle0** 関数は、IPsec セキュリティ 関連付け (SA) コンテキスト オブジェクトのセットを列挙するために使用されるハンドルを作成します。
@@ -9647,8 +9022,6 @@ DWORD IPsecSaContextCreateEnumHandle0(
 ## IPsecSaContextDeleteById0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextdeletebyid0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ アソシエーション (SA) コンテキストを削除します。
 
 **IPsecSaContextDeleteById0** 関数は、IPsec セキュリティ アソシエーション (SA) コンテキストを削除します。
@@ -9714,8 +9087,6 @@ DWORD IPsecSaContextDeleteById0(
 ## IPsecSaContextDestroyEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextdestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsecSaContextCreateEnumHandle0 によって返されるハンドルを解放します。
 
 **IPsecSaContextDestroyEnumHandle0** 関数は、[IPsecSaContextCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-ipsecsacontextcreateenumhandle0) によって返されるハンドルを解放します。
@@ -9775,8 +9146,6 @@ DWORD IPsecSaContextDestroyEnumHandle0(
 ## IPsecSaContextEnum0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) コンテキスト列挙子から結果の次のページを返します。 (IPsecSaContextEnum0)
 
 **IPsecSaContextEnum0** 関数は、IPsec セキュリティ関連付け (SA) コンテキスト列挙子から結果の次のページを返します。
@@ -9859,8 +9228,6 @@ DWORD IPsecSaContextEnum0(
 ## IPsecSaContextEnum1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextenum1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) コンテキスト列挙子から結果の次のページを返します。 (IPsecSaContextEnum1)
 
 **IPsecSaContextEnum1** 関数は、IPsec セキュリティ関連付け (SA) コンテキスト列挙子から結果の次のページを返します。
@@ -9943,8 +9310,6 @@ DWORD IPsecSaContextEnum1(
 ## IPsecSaContextExpire0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextexpire0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) コンテキストの有効期限が切れる必要があることを示します。
 
 **IPsecSaContextExpire0** 関数は、IPsec セキュリティ関連付け (SA) コンテキストの有効期限が切れている必要があることを示します。
@@ -10008,8 +9373,6 @@ SA コンテキストの有効期限が切れると、対応する送信 SA が�
 ## IPsecSaContextGetById0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextgetbyid0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ アソシエーション (SA) コンテキストを取得します。 (IPsecSaContextGetById0)
 
 **IPsecSaContextGetById0** 関数は、IPsec セキュリティ アソシエーション (SA) コンテキストを取得します。
@@ -10078,8 +9441,6 @@ IPsec SA コンテキストのアドレス。
 ## IPsecSaContextGetById1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextgetbyid1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) コンテキストを取得します。 (IPsecSaContextGetById1)
 
 **IPsecSaContextGetById1** 関数は、IPsec セキュリティ関連付け (SA) コンテキストを取得します。
@@ -10148,8 +9509,6 @@ IPsec SA コンテキストのアドレス。
 ## IPsecSaContextGetSpi0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextgetspi0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: セキュリティ アソシエーション (SA) コンテキストのセキュリティ パラメーター インデックス (SPI) を取得します。 (IPsecSaContextGetSpi0)
 
 **IPsecSaContextGetSpi0** 関数は、セキュリティ アソシエーション (SA) コンテキストのセキュリティ パラメーター インデックス (SPI) を取得します。
@@ -10223,8 +9582,6 @@ SA コンテキストのランタイム識別子。 この識別子は、アプ�
 ## IPsecSaContextGetSpi1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextgetspi1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: セキュリティ 関連付け (SA) コンテキストのセキュリティ パラメーター インデックス (SPI) を取得します。 (IPsecSaContextGetSpi1)
 
 **IPsecSaContextGetSpi1** 関数は、セキュリティ 関連付け (SA) コンテキストのセキュリティ パラメーター インデックス (SPI) を取得します。
@@ -10298,8 +9655,6 @@ SA コンテキストのランタイム識別子。 この識別子は、アプ�
 ## IPsecSaContextSetSpi0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextsetspi0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: セキュリティ アソシエーション (SA) コンテキストのセキュリティ パラメーター インデックス (SPI) を設定します。
 
 **IPsecSaContextSetSpi0** 関数は、セキュリティ アソシエーション (SA) コンテキストのセキュリティ パラメーター インデックス (SPI) を設定します。
@@ -10375,8 +9730,6 @@ SA コンテキストのランタイム識別子。 この識別子は、アプ�
 ## IPsecSaContextSubscribe0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextsubscribe0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 特定の IPsec セキュリティ関連付け (SA) コンテキストに関する通知の配信を要求するために使用されます。
 
 **IPsecSaContextSubscribe0** 関数は、特定の IPsec セキュリティ関連付け (SA) コンテキストに関する通知の配信を要求するために使用されます。
@@ -10459,8 +9812,6 @@ DWORD IPsecSaContextSubscribe0(
 ## IPsecSaContextSubscriptionsGet0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextsubscriptionsget0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 現在のすべての IPsec セキュリティ関連付け (SA) 変更通知サブスクリプションの配列を取得します。
 
 **IPsecSaContextSubscriptionsGet0** 関数は、現在のすべての IPsec セキュリティ関連付け (SA) 変更通知サブスクリプションの配列を取得します。
@@ -10527,8 +9878,6 @@ DWORD IPsecSaContextSubscriptionsGet0(
 ## IPsecSaContextUnsubscribe0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextunsubscribe0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ アソシエーション (SA) の変更サブスクリプションを取り消し、変更通知の受信を停止するために使用されます。
 
 **IPsecSaContextUnsubscribe0** 関数は、IPsec セキュリティ アソシエーション (SA) の変更サブスクリプションを取り消し、変更通知の受信を停止するために使用されます。
@@ -10594,8 +9943,6 @@ DWORD IPsecSaContextUnsubscribe0(
 ## IPsecSaContextUpdate0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacontextupdate0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) コンテキストを更新します。
 
 **IPsecSaContextUpdate0** 関数は、IPsec セキュリティ関連付け (SA) コンテキストを更新します。
@@ -10674,8 +10021,6 @@ DWORD IPsecSaContextUpdate0(
 ## IPsecSaCreateEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsacreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: インターネット プロトコル セキュリティ (IPsec) セキュリティ アソシエーション (SA) オブジェクトのセットを列挙するために使用されるハンドルを作成します。
 
 **IPsecSaCreateEnumHandle0** 関数は、一連のインターネット プロトコル セキュリティ (IPsec) セキュリティ関連付け (SA) オブジェクトを列挙するために使用されるハンドルを作成します。
@@ -10748,8 +10093,6 @@ DWORD IPsecSaCreateEnumHandle0(
 ## IPsecSaDbGetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsadbgetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) データベースのセキュリティ記述子のコピーを取得します。
 
 **IPsecSaDbGetSecurityInfo0** 関数は、IPsec セキュリティ関連付け (SA) データベースのセキュリティ記述子のコピーを取得します。
@@ -10848,8 +10191,6 @@ DWORD IPsecSaDbGetSecurityInfo0(
 ## IPsecSaDbSetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsadbsetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティアソシエーションデータベースのセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **IPsecSaDbSetSecurityInfo0** 関数は、IPsec セキュリティ関連付けデータベースのセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -10939,8 +10280,6 @@ DWORD IPsecSaDbSetSecurityInfo0(
 ## IPsecSaDestroyEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsadestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsecSaCreateEnumHandle0 によって返されるハンドルを解放します。
 
 **IPsecSaDestroyEnumHandle0** 関数は、[IPsecSaCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-ipsecsacreateenumhandle0) によって返されるハンドルを解放します。
@@ -11000,8 +10339,6 @@ DWORD IPsecSaDestroyEnumHandle0(
 ## IPsecSaEnum0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsaenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ アソシエーション (SA) 列挙子から結果の次のページを返します。 (IPsecSaEnum0)
 
 **IPsecSaEnum0** 関数は、IPsec セキュリティ アソシエーション (SA) 列挙子から結果の次のページを返します。
@@ -11088,8 +10425,6 @@ IPsec SA 列挙体のハンドル。 列挙ハンドルを取得するには、 
 ## IPsecSaEnum1 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-ipsecsaenum1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) 列挙子から結果の次のページを返します。 (IPsecSaEnum1)
 
 **IPsecSaEnum1** 関数は、IPsec セキュリティ関連付け (SA) 列挙子から結果の次のページを返します。
@@ -11176,8 +10511,6 @@ IPsec SA 列挙のハンドル。 列挙ハンドルを取得するには、 [IP
 ## IPSEC_KEY_MANAGER_CALLBACKS0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/ns-fwpmu-ipsec_key_manager_callbacks0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: SA ネゴシエーションのさまざまな段階で IPsec によって呼び出される必要があるコールバックのセットを指定します。
 
 **IPSEC\_KEY\_MANAGER\_CALLBACKS0**構造体は、SA ネゴシエーションのさまざまな段階で IPsec によって呼び出される必要があるコールバックのセットを指定します
@@ -11245,8 +10578,6 @@ TIA がネゴシエートされる SA のキーをディクテーションでき
 ## Fwpstypes.h ヘッダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2019-01-11
 
 このヘッダーは、ネットワーク ドライバー、Windows Vista 以降で使用されます。 詳細については、次を参照してください。
 
@@ -11285,8 +10616,6 @@ fwpstypes.h には、次のプログラミング インターフェイスが含�
 ## FWPS_DISCARD_MODULE0 (fwpstypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ne-fwpstypes-fwps_discard_module0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPS_DISCARD_MODULE0列挙型は、データを破棄したモジュールの型を指定します。FWPS_DISCARD_MODULE0は特定のバージョンのFWPS_DISCARD_MODULEであることに注意してください。
 
 **FWPS\_DISCARD\_MODULE0**列挙型は、データを破棄したモジュールの型を指定します。
@@ -11329,8 +10658,6 @@ typedef enum FWPS_DISCARD_MODULE0_ {
 ## FWPS_ACTION0 (fwpstypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_action0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPS_ACTION0構造体は、フィルターのすべてのフィルター条件が true の場合にフィルター エンジンが実行する実行時アクションを指定します。FWPS_ACTION0は特定のバージョンのFWPS_ACTIONであることに注意してください。
 
 **FWPS\_ACTION0**構造体は、フィルターのすべてのフィルター条件が true の場合にフィルター エンジンが実行する実行時アクションを指定します。
@@ -11412,8 +10739,6 @@ FWPS\_ACTION0構造体は、FWPS\_FILTER0構造体内 [に](https://learn.micros
 ## FWPS_ALE_ENDPOINT_ENUM_TEMPLATE0 (fwpstypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_ale_endpoint_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPS_ALE_ENDPOINT_ENUM_TEMPLATE0構造体は、列挙するアプリケーション層強制 (ALE) エンドポイントのテンプレートを指定します。FWPS_ALE_ENDPOINT_ENUM_TEMPLATE0は特定のバージョンのFWPS_ALE_ENDPOINT_ENUM_TEMPLATEであることに注意してください。
 
 **FWPS\_ALE\_ENDPOINT\_ENUM\_TEMPLATE0**構造体は、列挙するアプリケーション層強制 (ALE) エンドポイントのテンプレートを指定します。
@@ -11470,8 +10795,6 @@ typedef struct FWPS_ALE_ENDPOINT_ENUM_TEMPLATE0_ {
 ## FWPS_ALE_ENDPOINT_PROPERTIES0 (fwpstypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_ale_endpoint_properties0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPS_ALE_ENDPOINT_PROPERTIES0構造体は、アプリケーション層強制 (ALE) エンドポイントのプロパティを指定します。FWPS_ALE_ENDPOINT_PROPERTIES0は特定のバージョンのFWPS_ALE_ENDPOINT_PROPERTIESであることに注意してください。
 
 **FWPS\_ALE\_ENDPOINT\_PROPERTIES0**構造体は、アプリケーション層強制 (ALE) エンドポイントのプロパティを指定します。
@@ -11582,8 +10905,6 @@ IPv6 エンドポイントのリモート アドレス。
 ## FWPS_CLASSIFY_OUT0 (fwpstypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_classify_out0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPS_CLASSIFY_OUT0構造体は、吹き出しの classifyFn 吹き出し関数の呼び出し元に返されるデータを定義します。FWPS_CLASSIFY_OUT0は特定のバージョンのFWPS_CLASSIFY_OUTであることに注意してください。
 
 **FWPS\_CLASSIFY\_OUT0**構造体は、吹き出しの [classifyFn](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/ddi/content/_netvista/) 吹き出し関数の呼び出し元に返されるデータを定義します。
@@ -11718,8 +11039,6 @@ Streamストリームが切断された後にデータが要求されました�
 ## FWPS_DISCARD_METADATA0 (fwpstypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_discard_metadata0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPS_DISCARD_METADATA0構造は、フィルター エンジン、ネットワーク層、またはトランスポート層によって破棄されたデータを記述します。FWPS_DISCARD_METADATA0は特定のバージョンのFWPS_DISCARD_METADATAであることに注意してください。
 
 **FWPS\_DISCARD\_METADATA0**構造体は、フィルター エンジン、ネットワーク層、またはトランスポート層によって破棄されたデータを記述します。
@@ -11766,8 +11085,6 @@ FWPS\_DISCARD\_METADATA0構造体には、フィルター エンジンが吹き�
 ## FWPS_FILTER0 (fwpstypes.h)  - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-03
 - Summary: FWPS_FILTER0構造体は、フィルター エンジンでランタイム フィルターを定義します。注 FWPS_FILTER0は、Windows Vista 以降で使用FWPS_FILTERの特定のバージョンです。
 
 **FWPS\_FILTER0**構造体は、フィルター エンジンの実行時フィルターを定義します。 [FWPS_FILTER2](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter2) を使用できます。 Windows 7 では、 [FWPS_FILTER1](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter1) を使用できます。
@@ -11860,8 +11177,6 @@ typedef struct FWPS_FILTER0_ {
 ## FWPS_FILTER1 (fwpstypes.h)  - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-03
 - Summary: FWPS_FILTER1構造体は、フィルター エンジンの実行時フィルターを定義します。注 FWPS_FILTER1は、Windows 7 以降で使用されるFWPS_FILTERの特定のバージョンです。
 
 **FWPS\_FILTER1**構造体は、フィルター エンジンの実行時フィルターを定義します。 [FWPS_FILTER0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter0) を使用できます。
@@ -11947,8 +11262,6 @@ typedef struct FWPS_FILTER1_ {
 ## FWPS_FILTER2 (fwpstypes.h)  - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-03
 - Summary: FWPS_FILTER2構造体は、フィルター エンジンの実行時フィルターを定義します。FWPS_FILTER2は、Windows 8 以降で使用されるFWPS_FILTERの特定のバージョンであることに注意してください。
 
 フィルター エンジンで実行時フィルターを定義します。 [FWPS_FILTER0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter0)を使用できます。
@@ -12036,8 +11349,6 @@ typedef struct FWPS_FILTER2_ {
 ## FWPS_FILTER3 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-03
 - Summary: フィルター エンジンで実行時フィルターを定義します。
 
 フィルター エンジンで実行時フィルターを定義します。 [FWPS_FILTER0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter0)、 [FWPS_FILTER1](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter1)、 [FWPS_FILTER2](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter2) を使用できます。
@@ -12142,8 +11453,6 @@ typedef struct FWPS_FILTER3_ {
 ## FWPS_FILTER_CONDITION0 (fwpstypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter_condition0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPS_FILTER_CONDITION0構造体は、フィルターの実行時フィルター条件を定義します。FWPS_FILTER_CONDITION0は特定のバージョンのFWPS_FILTER_CONDITIONであることに注意してください。
 
 **FWPS\_FILTER\_CONDITION0**構造体は、フィルターの実行時フィルター条件を定義します。
@@ -12195,8 +11504,6 @@ typedef struct FWPS_FILTER_CONDITION0_ {
 ## FWPS_INBOUND_FRAGMENT_METADATA0 (fwpstypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_inbound_fragment_metadata0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPS_INBOUND_FRAGMENT_METADATA0構造体は、受信したパケット フラグメントのフラグメント データを記述します。FWPS_INBOUND_FRAGMENT_METADATA0は特定のバージョンのFWPS_INBOUND_FRAGMENT_METADATAであることに注意してください。
 
 **FWPS\_INBOUND\_FRAGMENT\_METADATA0**構造体は、受信したパケット フラグメントのフラグメント データを記述します。
@@ -12243,8 +11550,6 @@ FWPS\_INBOUND\_FRAGMENT\_METADATA0構造体には、フィルター エンジン
 ## FWPS_INCOMING_VALUE0 (fwpstypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_incoming_value0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPS_INCOMING_VALUE0構造体は、個々のデータ値を定義します。FWPS_INCOMING_VALUE0は特定のバージョンのFWPS_INCOMING_VALUEであることに注意してください。
 
 **FWPS\_INCOMING\_VALUE0**構造体は、個々のデータ値を定義します。
@@ -12281,8 +11586,6 @@ typedef struct FWPS_INCOMING_VALUE0_ {
 ## FWPS_INCOMING_VALUES0 (fwpstypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_incoming_values0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPS_INCOMING_VALUES0構造体は、フィルター エンジンによって吹き出しの classifyFn 吹き出し関数に渡されるデータ値を定義します。FWPS_INCOMING_VALUES0は特定のバージョンのFWPS_INCOMING_VALUESであることに注意してください。
 
 **FWPS\_INCOMING\_VALUES0**構造体は、フィルター エンジンによって吹き出しの [classifyFn](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/ddi/content/fwpsk/nc-fwpsk-fwps_callout_classify_fn0) 吹き出し関数に渡されるデータ値を定義します。
@@ -12335,8 +11638,6 @@ For example, for the **ALE_AUTH_CONNECT_V4** layer, the available indexes are li
 ## Fwpsu.h ヘッダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-23
 
 このヘッダーは、Windows フィルター プラットフォームで使用されます。 詳細については、次を参照してください。
 
@@ -12463,8 +11764,6 @@ fwpsu.h には、次のプログラミング インターフェイスが含ま�
 ## FWPS_CALLOUT_BOOTTIME_CALLOUT_DELETE_NOTIFY_FN0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_boottime_callout_delete_notify_fn0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-07
 - Summary: TBD
 
 TBD
@@ -12503,8 +11802,6 @@ TBD
 ## FWPS_CALLOUT_CLASSIFY_FN0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_classify_fn0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-07
 - Summary: フィルター エンジンは、吹き出しによって処理されるデータがある場合は常に、吹き出しの classifyFn0 吹き出し関数を呼び出します。
 
 フィルター エンジンは、吹き出しによって処理されるデータがある場合は常に、吹き出しの **classifyFn0** 吹き出し関数を呼び出します。
@@ -12584,8 +11881,6 @@ void FwpsCalloutClassifyFn0(
 ## FWPS_CALLOUT_CLASSIFY_FN1 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_classify_fn1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-07
 - Summary: フィルター エンジンは、吹き出しによって処理されるデータがある場合は常に、吹き出しの classifyFn1 吹き出し関数を呼び出します。
 
 フィルター エンジンは、吹き出しによって処理されるデータがある場合は常に、吹き出しの **classifyFn1** 吹き出し関数を呼び出します。
@@ -12670,8 +11965,6 @@ void FwpsCalloutClassifyFn1(
 ## FWPS_CALLOUT_CLASSIFY_FN2 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_classify_fn2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-07
 - Summary: フィルター エンジンは、吹き出しによって処理されるデータがある場合は常に、吹き出しの classifyFn2 吹き出し関数を呼び出します。
 
 フィルター エンジンは、吹き出しによって処理されるデータがある場合は常に、吹き出しの **classifyFn2** 吹き出し関数を呼び出します。
@@ -12756,8 +12049,6 @@ void FwpsCalloutClassifyFn2(
 ## FWPS_CALLOUT_CLASSIFY_FN3 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_classify_fn3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-07
 - Summary: TBD
 
 コールアウト フィルターが一致したときに分類中に呼び出されるコールバック関数のバージョン 3。 違いは、このコールバックが [FWPS_FILTER3](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter3) 構造体を返す点です。
@@ -12838,8 +12129,6 @@ void FwpsCalloutClassifyFn3(
 ## FWPS_CALLOUT_FLOW_DELETE_NOTIFY_FN0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_flow_delete_notify_fn0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-07
 - Summary: フィルター エンジンは、吹き出しの flowDeleteFn 吹き出し関数を呼び出して、吹き出しによって処理されているデータ フローが終了していることを吹き出しに通知します。
 
 フィルター エンジンは、吹き出しの **flowDeleteFn** 吹き出し関数を呼び出して、吹き出しによって処理されているデータ フローが終了していることを吹き出しに通知します。
@@ -12904,8 +12193,6 @@ typedef void (NTAPI *FWPS_CALLOUT_FLOW_DELETE_NOTIFY_FN0) flowDeleteFn
 ## FWPS_CALLOUT_NOTIFY_FN0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_notify_fn0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-07
 - Summary: フィルター エンジンは、吹き出しの notifyFn0 吹き出し関数を呼び出して、引き出し線に関連付けられているイベントについて吹き出しドライバーに通知します。
 
 フィルター エンジンは、吹き出しの **notifyFn0** 吹き出し関数を呼び出して、引き出し線に関連付けられているイベントについて吹き出しドライバーに通知します。
@@ -12983,8 +12270,6 @@ NTSTATUS FwpsCalloutNotifyFn0(
 ## FWPS_CALLOUT_NOTIFY_FN1 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_notify_fn1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-07
 - Summary: フィルター エンジンは吹き出しの **notifyFn1** 吹き出し関数を呼び出して、吹き出しに関連付けられているイベントについてコールアウト ドライバーに通知します。
 
 フィルター エンジンは、コールアウトの **notifyFn1** 吹き出し関数を呼び出して、引き出し線に関連付けられているイベントについてコールアウト ドライバーに通知します。
@@ -13048,6 +12333,397 @@ NTSTATUS FwpsCalloutNotifyFn1(
 フィルター のアクションの吹き出しを指定するフィルターがフィルター エンジンに既に追加されている後に、引き出し線ドライバーがフィルター エンジンに引き出し線を登録する場合、フィルター エンジンは、既存のフィルターの吹き出しに関する吹き出しを通知する引き出しドライバーの **notifyFn1** 吹き出し関数を呼び出しません。 フィルター エンジンは、吹き出しドライバーの **notifyFn1** 吹き出し関数を呼び出して、フィルターのアクションの吹き出しを指定する新しいフィルターがフィルター エンジンに追加されたときに吹き出しを通知します。 このような場合、吹き出しの **notifyFn1** 吹き出し関数は、フィルターのアクションの吹き出しを指定するフィルター エンジン内のすべてのフィルターに対して呼び出されない場合があります。 吹き出しドライバーがフィルター エンジンの起動後に引き出し線を登録し、フィルターのアクションの吹き出しを指定するフィルター エンジン内のすべてのフィルターを引き出し線が認識する必要がある場合、吹き出しドライバーは、フィルター エンジン内のすべてのフィルターを列挙し、フィルターのアクションの吹き出しを指定するフィルターの結果の一覧を並べ替える適切な管理機能を呼び出す必要があります。 これらの関数 [の呼び出しの詳細については、「他の Windows フィルター プラットフォーム関数](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/calling-other-windows-filtering-platform-functions) の呼び出し」を参照してください。
 
 フィルターのアクションの吹き出しを指定するフィルターがフィルター エンジンから削除されると、フィルター エンジンは引き出しドライバーの **notifyFn1** 吹き出し関数を呼び出し、notifyType パラメーターに FWP\_CALLOUT\_NOTIFY\_DELETE\_FILTERを渡し、filterKey パラメーターに **NULL を** 渡します。 詳細については、「 [通知コールアウトの処理](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/processing-notify-callouts)」を参照してください。
+
+### 要件
+
+| 要件 | 値 |
+| --- | --- |
+| **Header** | fwpsu.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_notify_fn2"} -->
+## FWPS_CALLOUT_NOTIFY_FN2 - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_notify_fn2
+- Summary: フィルター エンジンは、吹き出しの notifyFn2 吹き出し関数を呼び出して、引き出し線に関連付けられているイベントについて吹き出しドライバーに通知します。
+
+フィルター エンジンは、吹き出しの **notifyFn2** 吹き出し関数を呼び出して、引き出し線に関連付けられているイベントについて吹き出しドライバーに通知します。
+
+注意
+
+**notifyFn2** は、Windows 8 以降で使用される **notifyFn** の特定のバージョンです。 詳細については、「 [WFP のバージョンに依存しない名前」および「特定のバージョンの Windows を対象とする](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wfp-version-independent-names-and-targeting-specific-versions-of-windows)」を参照してください。 Windows 7 の場合、 **notifyFn1** を使用できます。 Windows Vista の場合、 **notifyFn0** を使用できます。
+
+### 構文
+
+```cpp
+FWPS_CALLOUT_NOTIFY_FN2 FwpsCalloutNotifyFn2;
+
+NTSTATUS FwpsCalloutNotifyFn2(
+  FWPS_CALLOUT_NOTIFY_TYPE notifyType,
+  const GUID *filterKey,
+  FWPS_FILTER2 *filter
+)
+{...}
+```
+
+### パラメーター
+
+`notifyType`
+
+フィルター エンジンが吹き出しに送信する通知の種類を示す 値。 このパラメーターの有効な値は次のとおりです。
+
+**FWPS\_CALLOUT\_NOTIFY\_ADD\_FILTER**。 フィルターのアクションの吹き出しを指定するフィルター エンジンにフィルターが追加されています。
+
+**FWPS\_CALLOUT\_NOTIFY\_DELETE\_FILTER**。 フィルターのアクションの吹き出しを指定するフィルター エンジンからフィルターが削除されています。
+
+**FWPS\_CALLOUT\_NOTIFY\_TYPE\_MAX**。 テスト目的の最大値。
+
+`filterKey`
+
+フィルターを追加または削除しているアプリケーションまたはドライバーによって指定された、フィルターの管理識別子へのポインター。 *notifyType* パラメーターが **FWPS\_CALLOUT\_NOTIFY\_DELETE\_FILTER** に設定されている場合は **NULL** にする必要があります。 詳細については、「解説」を参照してください。
+
+`filter`
+
+[FWPS_FILTER2](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter2)構造体へのポインター。 この構造体は、フィルター エンジンに追加または削除されるフィルターを表します。
+
+吹き出しの **notifyFn2** 吹き出し関数は、フィルターがフィルター エンジンに追加されるときに、この構造体の *コンテキスト* メンバーを、引き出しドライバーが指定したコンテキスト構造を指すよう設定できます。 このコンテキスト構造はフィルター エンジンに対して不透明であり、引き出し線ドライバーの **classifyFn2** 吹き出し関数によって使用され、フィルター エンジンによる呼び出し間のドライバー固有のデータまたは状態情報を引き出しドライバーの **classifyFn2** 吹き出し関数に保持できます。
+
+吹き出しの **notifyFn2** 吹き出し関数は、フィルター エンジンからフィルターが削除されたときに、フィルターに関連付けられている任意のコンテキストをクリーンアップできます。
+
+### 戻り値
+
+吹き出しの **notifyFn2** 関数は、次のいずれかの **NTSTATUS** コードを返します。
+
+| リターン コード | 説明 |
+| --- | --- |
+| STATUS\_SUCCESS | 吹き出しドライバーは、フィルター エンジンからの通知を受け入れます。 |
+| その他の状態コード | エラーが発生しました。 *notifyType* パラメーターが**FWPS\_CALLOUT\_NOTIFY\_ADD\_FILTER**場合、フィルターはフィルター エンジンに追加されません。 *notifyType* パラメーターが**FWPS\_CALLOUT\_NOTIFY\_DELETE\_FILTER**場合でも、フィルター はフィルター エンジンから削除されます。 |
+
+### 注釈
+
+吹き出しドライバーは、 **FwpsCalloutRegister2** 関数を呼び出すことによって、吹き出しの吹き出し関数をフィルター エンジンに登録します。
+
+フィルター エンジンは、吹き出しの **notifyFn2** 吹き出し関数を呼び出して、引き出し線に関連付けられているイベントについて吹き出しドライバーに通知します。 吹き出しドライバーの **notifyFn2** 吹き出し関数が *notifyType* パラメーターで渡される通知の種類を認識しない場合は、通知を無視し、 **STATUS\_SUCCESS**を返します。
+
+フィルターのアクションの吹き出しを指定するフィルターがフィルター エンジンに既に追加された後に、引き出し線ドライバーがフィルター エンジンに引き出し線を登録した場合、フィルター エンジンは引き出しドライバーの **notifyFn2** 吹き出し関数を呼び出して、既存のフィルターの吹き出しを通知しません。 フィルター エンジンは、吹き出しドライバーの **notifyFn2** 吹き出し関数を呼び出して、フィルターのアクションの引き出し線を指定する新しいフィルターがフィルター エンジンに追加されたときに吹き出しを通知します。 このような場合、吹き出しの **notifyFn2** 吹き出し関数は、フィルターのアクションの吹き出しを指定するフィルター エンジン内のすべてのフィルターに対して呼び出されない場合があります。 吹き出しドライバーがフィルター エンジンの起動後に吹き出しを登録し、フィルターのアクションの吹き出しを指定するフィルター エンジン内のすべてのフィルターについて引き出し線を認識する必要がある場合、吹き出しドライバーは、フィルター エンジン内のすべてのフィルターを列挙し、フィルターのアクションの吹き出しを指定するフィルターの結果の一覧を並べ替えるために、適切な管理機能を呼び出す必要があります。 これらの [関数の呼び出しの詳細については、「他の Windows フィルター プラットフォーム関数](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/calling-other-windows-filtering-platform-functions) の呼び出し」を参照してください。
+
+フィルターのアクションの吹き出しを指定するフィルターがフィルター エンジンから削除されると、フィルター エンジンは引き出しドライバーの **notifyFn2** 吹き出し関数を呼び出し、notifyType パラメーターにFWP\_CALLOUT\_NOTIFY\_DELETE\_FILTERを渡し、filterKey パラメーターに **NULL を** 渡します。 詳細については、「 [通知コールアウトの処理](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/processing-notify-callouts)」を参照してください。
+
+### 要件
+
+| 要件 | 値 |
+| --- | --- |
+| **Header** | fwpsu.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_notify_fn3"} -->
+## FWPS_CALLOUT_NOTIFY_FN3 - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_notify_fn3
+- Summary: TBD
+
+吹き出しフィルターが一致したときに分類中に呼び出される関数のバージョン 3。 違いは、このコールバックが [FWPS_FILTER3](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter3) 構造体を返す点です。
+
+### 構文
+
+```cpp
+FWPS_CALLOUT_NOTIFY_FN3 FwpsCalloutNotifyFn3;
+
+NTSTATUS FwpsCalloutNotifyFn3(
+  FWPS_CALLOUT_NOTIFY_TYPE notifyType,
+  const GUID *filterKey,
+  FWPS_FILTER3 *filter
+)
+{...}
+```
+
+### パラメーター
+
+`notifyType`
+
+フィルター エンジンが吹き出しに送信する通知の種類を示す 値。 このパラメーターの有効な値は次のとおりです。
+
+**FWPS\_CALLOUT\_NOTIFY\_ADD\_FILTER**。 フィルターのアクションの吹き出しを指定するフィルター エンジンにフィルターが追加されています。
+
+**FWPS\_CALLOUT\_NOTIFY\_DELETE\_FILTER**。 フィルターのアクションの吹き出しを指定するフィルター エンジンからフィルターが削除されています。
+
+**FWPS\_CALLOUT\_NOTIFY\_TYPE\_MAX**。 テスト目的の最大値。
+
+`filterKey`
+
+フィルターを追加または削除しているアプリケーションまたはドライバーによって指定された、フィルターの管理識別子へのポインター。 *notifyType* パラメーターが **FWPS\_CALLOUT\_NOTIFY\_DELETE\_FILTER** に設定されている場合は **NULL にする**必要があります。 詳細については、「解説」を参照してください。
+
+`filter`
+
+[FWPS_FILTER3](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter3)構造体へのポインター。 この構造体は、フィルター エンジンに追加または削除されるフィルターについて説明します。
+
+吹き出しの **notifyFn3** 吹き出し関数は、フィルターがフィルター エンジンに追加されるときに、この構造体の *コンテキスト* メンバーが引き出しドライバーから提供されるコンテキスト構造を指すよう設定できます。 このコンテキスト構造はフィルター エンジンに対して不透明であり、引き出しドライバーの **classifyFn3** 吹き出し関数で使用して、フィルター エンジンによる呼び出し間のドライバー固有のデータまたは状態情報を引き出しドライバーの **classifyFn3** 吹き出し関数に保持できます。
+
+吹き出しの **notifyFn3** 吹き出し関数は、フィルター エンジンからフィルターが削除されたときに、フィルターに関連付けられている任意のコンテキストをクリーンアップできます。
+
+### 戻り値
+
+吹き出しの **notifyFn3** 関数は、次のいずれかの **NTSTATUS** コードを返します。
+
+| リターン コード | 説明 |
+| --- | --- |
+| STATUS\_SUCCESS | 吹き出しドライバーは、フィルター エンジンからの通知を受け入れます。 |
+| その他の状態コード | エラーが発生しました。 *notifyType* パラメーターが**FWPS\_CALLOUT\_NOTIFY\_ADD\_FILTER**されている場合、フィルターはフィルター エンジンに追加されません。 *notifyType* パラメーターが**FWPS\_CALLOUT\_NOTIFY\_DELETE\_FILTER**されている場合でも、フィルター はフィルター エンジンから削除されます。 |
+
+### 注釈
+
+吹き出しドライバーは **、FwpsCalloutRegister2** 関数を呼び出すことによって、吹き出しの吹き出し関数をフィルター エンジンに登録します。
+
+フィルター エンジンは、コールアウトの **notifyFn3** 吹き出し関数を呼び出して、吹き出しに関連付けられているイベントについてコールアウト ドライバーに通知します。 コールアウト ドライバーの **notifyFn3** 吹き出し関数が *notifyType* パラメーターで渡された通知の種類を認識しない場合、通知は無視され、 **STATUS\_SUCCESS**が返されます。
+
+フィルター のアクションの吹き出しを指定するフィルターが既にフィルター エンジンに追加された後に、引き出し線ドライバーがフィルター エンジンに引き出し線を登録した場合、フィルター エンジンはコールアウト ドライバーの **notifyFn3** 吹き出し関数を呼び出して、既存のフィルターに関する吹き出しを通知しません。 フィルター エンジンは、吹き出しドライバーの **notifyFn3** 吹き出し関数を呼び出して、フィルターのアクションの吹き出しを指定する新しいフィルターがフィルター エンジンに追加されたときに吹き出しを通知します。 このような場合、吹き出しの **notifyFn3** 吹き出し関数は、フィルターのアクションの吹き出しを指定するフィルター エンジン内のすべてのフィルターに対して呼び出されない場合があります。 吹き出しドライバーがフィルター エンジンの起動後に引き出し線を登録し、フィルターのアクションの吹き出しを指定するフィルター エンジン内のすべてのフィルターを引き出し線が認識する必要がある場合、吹き出しドライバーは、フィルター エンジン内のすべてのフィルターを列挙し、フィルターのアクションの吹き出しを指定するフィルターの結果の一覧を並べ替える適切な管理機能を呼び出す必要があります。 これらの関数 [の呼び出しの詳細については、「他の Windows フィルター プラットフォーム関数](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/calling-other-windows-filtering-platform-functions) の呼び出し」を参照してください。
+
+フィルターのアクションの吹き出しを指定するフィルターがフィルター エンジンから削除されると、フィルター エンジンは引き出しドライバーの **notifyFn3** 吹き出し関数を呼び出し、notifyType パラメーターに FWP\_CALLOUT\_NOTIFY\_DELETE\_FILTERを渡し、filterKey パラメーターに **NULL を** 渡します。 詳細については、「 [通知コールアウトの処理](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/processing-notify-callouts)」を参照してください。
+
+### 要件
+
+| 要件 | 値 |
+| --- | --- |
+| **Header** | fwpsu.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers"} -->
+## FWPS_BUILTIN_LAYERS - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers
+- Summary: 組み込みのランタイム フィルター レイヤー識別子を指定する定数を定義します。 それぞれは、ローカル一意識別子 (LUID) で表されます。これは 64 ビットのサイズです。
+
+組み込みのランタイム フィルター レイヤー識別子を指定する定数を定義します。 それぞれは、ローカル一意識別子 (LUID) で表されます。これは 64 ビットのサイズです。
+
+注意
+
+ランタイム レイヤー識別子の末尾にある V4 および V6 サフィックスは、レイヤーが IPv4 ネットワーク スタックに配置されているか、IPv6 ネットワーク スタックに配置されているかを示します。
+
+### 構文
+
+```cpp
+typedef enum FWPS_BUILTIN_LAYERS_ {
+  FWPS_LAYER_INBOUND_IPPACKET_V4,
+  FWPS_LAYER_INBOUND_IPPACKET_V4_DISCARD,
+  FWPS_LAYER_INBOUND_IPPACKET_V6,
+  FWPS_LAYER_INBOUND_IPPACKET_V6_DISCARD,
+  FWPS_LAYER_OUTBOUND_IPPACKET_V4,
+  FWPS_LAYER_OUTBOUND_IPPACKET_V4_DISCARD,
+  FWPS_LAYER_OUTBOUND_IPPACKET_V6,
+  FWPS_LAYER_OUTBOUND_IPPACKET_V6_DISCARD,
+  FWPS_LAYER_IPFORWARD_V4,
+  FWPS_LAYER_IPFORWARD_V4_DISCARD,
+  FWPS_LAYER_IPFORWARD_V6,
+  FWPS_LAYER_IPFORWARD_V6_DISCARD,
+  FWPS_LAYER_INBOUND_TRANSPORT_V4,
+  FWPS_LAYER_INBOUND_TRANSPORT_V4_DISCARD,
+  FWPS_LAYER_INBOUND_TRANSPORT_V6,
+  FWPS_LAYER_INBOUND_TRANSPORT_V6_DISCARD,
+  FWPS_LAYER_OUTBOUND_TRANSPORT_V4,
+  FWPS_LAYER_OUTBOUND_TRANSPORT_V4_DISCARD,
+  FWPS_LAYER_OUTBOUND_TRANSPORT_V6,
+  FWPS_LAYER_OUTBOUND_TRANSPORT_V6_DISCARD,
+  FWPS_LAYER_STREAM_V4,
+  FWPS_LAYER_STREAM_V4_DISCARD,
+  FWPS_LAYER_STREAM_V6,
+  FWPS_LAYER_STREAM_V6_DISCARD,
+  FWPS_LAYER_DATAGRAM_DATA_V4,
+  FWPS_LAYER_DATAGRAM_DATA_V4_DISCARD,
+  FWPS_LAYER_DATAGRAM_DATA_V6,
+  FWPS_LAYER_DATAGRAM_DATA_V6_DISCARD,
+  FWPS_LAYER_INBOUND_ICMP_ERROR_V4,
+  FWPS_LAYER_INBOUND_ICMP_ERROR_V4_DISCARD,
+  FWPS_LAYER_INBOUND_ICMP_ERROR_V6,
+  FWPS_LAYER_INBOUND_ICMP_ERROR_V6_DISCARD,
+  FWPS_LAYER_OUTBOUND_ICMP_ERROR_V4,
+  FWPS_LAYER_OUTBOUND_ICMP_ERROR_V4_DISCARD,
+  FWPS_LAYER_OUTBOUND_ICMP_ERROR_V6,
+  FWPS_LAYER_OUTBOUND_ICMP_ERROR_V6_DISCARD,
+  FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4,
+  FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4_DISCARD,
+  FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6,
+  FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6_DISCARD,
+  FWPS_LAYER_ALE_AUTH_LISTEN_V4,
+  FWPS_LAYER_ALE_AUTH_LISTEN_V4_DISCARD,
+  FWPS_LAYER_ALE_AUTH_LISTEN_V6,
+  FWPS_LAYER_ALE_AUTH_LISTEN_V6_DISCARD,
+  FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V4,
+  FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V4_DISCARD,
+  FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V6,
+  FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V6_DISCARD,
+  FWPS_LAYER_ALE_AUTH_CONNECT_V4,
+  FWPS_LAYER_ALE_AUTH_CONNECT_V4_DISCARD,
+  FWPS_LAYER_ALE_AUTH_CONNECT_V6,
+  FWPS_LAYER_ALE_AUTH_CONNECT_V6_DISCARD,
+  FWPS_LAYER_ALE_FLOW_ESTABLISHED_V4,
+  FWPS_LAYER_ALE_FLOW_ESTABLISHED_V4_DISCARD,
+  FWPS_LAYER_ALE_FLOW_ESTABLISHED_V6,
+  FWPS_LAYER_ALE_FLOW_ESTABLISHED_V6_DISCARD,
+  FWPS_LAYER_INBOUND_MAC_FRAME_ETHERNET,
+  FWPS_LAYER_OUTBOUND_MAC_FRAME_ETHERNET,
+  FWPS_LAYER_RESERVED1_V4,
+  FWPS_LAYER_RESERVED1_V6,
+  FWPS_LAYER_NAME_RESOLUTION_CACHE_V4,
+  FWPS_LAYER_NAME_RESOLUTION_CACHE_V6,
+  FWPS_LAYER_ALE_RESOURCE_RELEASE_V4,
+  FWPS_LAYER_ALE_RESOURCE_RELEASE_V6,
+  FWPS_LAYER_ALE_ENDPOINT_CLOSURE_V4,
+  FWPS_LAYER_ALE_ENDPOINT_CLOSURE_V6,
+  FWPS_LAYER_ALE_CONNECT_REDIRECT_V4,
+  FWPS_LAYER_ALE_CONNECT_REDIRECT_V6,
+  FWPS_LAYER_ALE_BIND_REDIRECT_V4,
+  FWPS_LAYER_ALE_BIND_REDIRECT_V6,
+  FWPS_LAYER_STREAM_PACKET_V4,
+  FWPS_LAYER_STREAM_PACKET_V6,
+  FWPS_LAYER_INGRESS_VSWITCH_ETHERNET,
+  FWPS_LAYER_EGRESS_VSWITCH_ETHERNET,
+  FWPS_LAYER_INGRESS_VSWITCH_TRANSPORT_V4,
+  FWPS_LAYER_INGRESS_VSWITCH_TRANSPORT_V6,
+  FWPS_LAYER_EGRESS_VSWITCH_TRANSPORT_V4,
+  FWPS_LAYER_EGRESS_VSWITCH_TRANSPORT_V6,
+  FWPS_LAYER_INBOUND_TRANSPORT_FAST,
+  FWPS_LAYER_OUTBOUND_TRANSPORT_FAST,
+  FWPS_LAYER_INBOUND_MAC_FRAME_NATIVE_FAST,
+  FWPS_LAYER_OUTBOUND_MAC_FRAME_NATIVE_FAST,
+  FWPS_LAYER_INBOUND_RESERVED2,
+  FWPS_LAYER_RESERVED_LAYER_9,
+  FWPS_LAYER_RESERVED_LAYER_10,
+  FWPS_LAYER_OUTBOUND_NETWORK_CONNECTION_POLICY_V4,
+  FWPS_LAYER_OUTBOUND_NETWORK_CONNECTION_POLICY_V6,
+  FWPS_LAYER_IPSEC_KM_DEMUX_V4,
+  FWPS_LAYER_IPSEC_KM_DEMUX_V6,
+  FWPS_LAYER_IPSEC_V4,
+  FWPS_LAYER_IPSEC_V6,
+  FWPS_LAYER_IKEEXT_V4,
+  FWPS_LAYER_IKEEXT_V6,
+  FWPS_LAYER_RPC_UM,
+  FWPS_LAYER_RPC_EPMAP,
+  FWPS_LAYER_RPC_EP_ADD,
+  FWPS_LAYER_RPC_PROXY_CONN,
+  FWPS_LAYER_RPC_PROXY_IF,
+  FWPS_LAYER_KM_AUTHORIZATION,
+  FWPS_BUILTIN_LAYER_MAX
+} FWPS_BUILTIN_LAYERS;
+```
+
+### 定数
+
+| - |
+| --- |
+| `FWPS_LAYER_INBOUND_IPPACKET_V4`このフィルター処理レイヤーは、受信パケットの IP ヘッダーが解析された直後の IP ヘッダー処理が行われる前に、受信パスに配置されます。 IPsec 暗号化解除または再構成は行われません。 |
+| `FWPS_LAYER_INBOUND_IPPACKET_V4_DISCARD`このフィルタリング層は、ネットワーク層で破棄された受信パケットを処理するための受信パスに配置されます。 |
+| `FWPS_LAYER_INBOUND_IPPACKET_V6`このフィルター処理レイヤーは、受信パケットの IP ヘッダーが解析された直後の IP ヘッダー処理が行われる前に、受信パスに配置されます。 IPsec 暗号化解除または再構成は行われません。 |
+| `FWPS_LAYER_INBOUND_IPPACKET_V6_DISCARD`このフィルタリング層は、ネットワーク層で破棄された受信パケットを処理するための受信パスに配置されます。 |
+| `FWPS_LAYER_OUTBOUND_IPPACKET_V4`このフィルターレイヤーは、送信されたパケットが断片化を評価される直前の送信パスにあります。 すべての IP ヘッダー処理が完了し、すべての拡張機能ヘッダーが配置されます。 IPsec 認証と暗号化は既に行われました。 |
+| `FWPS_LAYER_OUTBOUND_IPPACKET_V4_DISCARD`このフィルターレイヤーは、ネットワーク層で破棄された送信パケットを処理するための送信パスにあります。 |
+| `FWPS_LAYER_OUTBOUND_IPPACKET_V6`このフィルターレイヤーは、送信されたパケットが断片化を評価される直前の送信パスにあります。 すべての IP ヘッダー処理が完了し、すべての拡張機能ヘッダーが配置されます。 IPsec 認証と暗号化は既に行われました。 |
+| `FWPS_LAYER_OUTBOUND_IPPACKET_V6_DISCARD`このフィルターレイヤーは、ネットワーク層で破棄された送信パケットを処理するための送信パスにあります。 |
+| `FWPS_LAYER_IPFORWARD_V4`このフィルタリング レイヤは、受信パケットが転送されるポイントの転送パスに配置されます。 |
+| `FWPS_LAYER_IPFORWARD_V4_DISCARD`このフィルタリング レイヤは、転送レイヤで破棄された転送パケットを処理するための転送パスにあります。 |
+| `FWPS_LAYER_IPFORWARD_V6`このフィルタリング レイヤは、受信パケットが転送されるポイントの転送パスに配置されます。 |
+| `FWPS_LAYER_IPFORWARD_V6_DISCARD`このフィルタリング レイヤは、転送レイヤで破棄された転送パケットを処理するための転送パスにあります。 |
+| `FWPS_LAYER_INBOUND_TRANSPORT_V4`このフィルターレイヤーは、受信パケットのヘッダーがトランスポート層のネットワーク スタックによって解析された直後、トランスポート層の処理が行われる前に、受信パスに配置されます。 |
+| `FWPS_LAYER_INBOUND_TRANSPORT_V4_DISCARD`このフィルタリング層は、トランスポート層で破棄された受信パケットを処理するための受信パスにあります。 |
+| `FWPS_LAYER_INBOUND_TRANSPORT_V6`このフィルターレイヤーは、受信パケットのヘッダーがトランスポート層のネットワーク スタックによって解析された直後、トランスポート層の処理が行われる前に、受信パスに配置されます。 |
+| `FWPS_LAYER_INBOUND_TRANSPORT_V6_DISCARD`このフィルタリング層は、トランスポート層で破棄された受信パケットを処理するための受信パスにあります。 |
+| `FWPS_LAYER_OUTBOUND_TRANSPORT_V4`このフィルターレイヤーは、送信されたパケットが処理のためにネットワーク層に渡された直後に、ネットワーク層の処理が行われる前に送信パスに配置されます。 このフィルター処理レイヤーは、トランスポート層の下部ではなくネットワーク層の上部に配置されるため、サードパーティのトランスポートまたは生パケットによって送信されるすべてのパケットがこのレイヤーでフィルター処理されます。 |
+| `FWPS_LAYER_OUTBOUND_TRANSPORT_V4_DISCARD`このフィルターレイヤーは、トランスポート層で破棄された送信パケットを処理するための送信パスにあります。 |
+| `FWPS_LAYER_OUTBOUND_TRANSPORT_V6`このフィルターレイヤーは、送信されたパケットが処理のためにネットワーク層に渡された直後に、ネットワーク層の処理が行われる前に送信パスに配置されます。 このフィルター処理レイヤーは、トランスポート層の下部ではなくネットワーク層の上部に配置されるため、サードパーティのトランスポートまたは生パケットによって送信されるすべてのパケットがこのレイヤーでフィルター処理されます。 |
+| `FWPS_LAYER_OUTBOUND_TRANSPORT_V6_DISCARD`このフィルターレイヤーは、トランスポート層で破棄された送信パケットを処理するための送信パスにあります。 |
+| `FWPS_LAYER_STREAM_V4`このフィルターレイヤーは、ストリーム データ パスにあります。 このレイヤーを使用すると、ストリームごとにネットワーク データを処理できます。 ストリーム レイヤーでは、ネットワーク データは双方向です。 |
+| `FWPS_LAYER_STREAM_V4_DISCARD`このフィルターレイヤーは、今後使用するために予約されています。 |
+| `FWPS_LAYER_STREAM_V6`このフィルターレイヤーは、ストリーム データ パスにあります。 このレイヤーを使用すると、ストリームごとにネットワーク データを処理できます。 ストリーム レイヤーでは、ネットワーク データは双方向です。 |
+| `FWPS_LAYER_STREAM_V6_DISCARD`このフィルターレイヤーは、今後使用するために予約されています。 |
+| `FWPS_LAYER_DATAGRAM_DATA_V4`このフィルターレイヤーは、データグラム のデータ パスにあります。 このレイヤーを使用すると、データグラムごとにネットワーク データを処理できます。 データグラム レイヤーでは、ネットワーク データは双方向です。 |
+| `FWPS_LAYER_DATAGRAM_DATA_V4_DISCARD`このフィルターレイヤーは、破棄されたデータグラムを処理するためのデータグラム データ パスにあります。 |
+| `FWPS_LAYER_DATAGRAM_DATA_V6`このフィルターレイヤーは、データグラム のデータ パスにあります。 このレイヤーを使用すると、データグラムごとにネットワーク データを処理できます。 データグラム レイヤーでは、ネットワーク データは双方向です。 |
+| `FWPS_LAYER_DATAGRAM_DATA_V6_DISCARD`このフィルターレイヤーは、破棄されたデータグラムを処理するためのデータグラム データ パスにあります。 |
+| `FWPS_LAYER_INBOUND_ICMP_ERROR_V4`このフィルター処理レイヤーは、トランスポート プロトコルの受信 ICMP メッセージを処理するための受信パスにあります。 |
+| `FWPS_LAYER_INBOUND_ICMP_ERROR_V4_DISCARD`このフィルター処理レイヤーは、破棄された受信 ICMP メッセージを処理するための受信パスにあります。 |
+| `FWPS_LAYER_INBOUND_ICMP_ERROR_V6`このフィルター処理レイヤーは、トランスポート プロトコルの受信 ICMP メッセージを処理するための受信パスにあります。 |
+| `FWPS_LAYER_INBOUND_ICMP_ERROR_V6_DISCARD`このフィルター処理レイヤーは、破棄された受信 ICMP メッセージを処理するための受信パスにあります。 |
+| `FWPS_LAYER_OUTBOUND_ICMP_ERROR_V4`このフィルターレイヤーは、トランスポート プロトコル用に送信された ICMP メッセージを処理するための送信パスにあります。 |
+| `FWPS_LAYER_OUTBOUND_ICMP_ERROR_V4_DISCARD`このフィルター処理レイヤーは、破棄された送信 ICMP メッセージを処理するための送信パスにあります。 |
+| `FWPS_LAYER_OUTBOUND_ICMP_ERROR_V6`このフィルターレイヤーは、トランスポート プロトコル用に送信された ICMP メッセージを処理するための送信パスにあります。 |
+| `FWPS_LAYER_OUTBOUND_ICMP_ERROR_V6_DISCARD`このフィルター処理レイヤーは、破棄された送信 ICMP メッセージを処理するための送信パスにあります。 |
+| `FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4`このフィルターレイヤーを使用すると、トランスポート ポートの割り当て、バインド要求、無差別モード要求、および生モード要求を承認できます。 |
+| `FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4_DISCARD`このフィルターレイヤーを使用すると、トランスポート ポートの割り当て、バインド要求、無差別モード要求、生モード要求の破棄された項目を処理できます。 |
+| `FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6`このフィルターレイヤーを使用すると、トランスポート ポートの割り当て、バインド要求、無差別モード要求、および生モード要求を承認できます。 |
+| `FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6_DISCARD`このフィルターレイヤーを使用すると、トランスポート ポートの割り当て、バインド要求、無差別モード要求、生モード要求の破棄された項目を処理できます。 |
+| `FWPS_LAYER_ALE_AUTH_LISTEN_V4`このフィルターレイヤーを使用すると、TCP リッスン要求を承認できます。 |
+| `FWPS_LAYER_ALE_AUTH_LISTEN_V4_DISCARD`このフィルター処理レイヤーを使用すると、破棄された TCP リッスン要求を処理できます。 |
+| `FWPS_LAYER_ALE_AUTH_LISTEN_V6`このフィルターレイヤーを使用すると、TCP リッスン要求を承認できます。 |
+| `FWPS_LAYER_ALE_AUTH_LISTEN_V6_DISCARD`このフィルター処理レイヤーを使用すると、破棄された TCP リッスン要求を処理できます。 |
+| `FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V4`このフィルターレイヤーを使用すると、受信 TCP 接続の受け入れ要求を承認するだけでなく、受信した最初のパケットに基づいて受信した TCP 以外のトラフィックを承認することもできます。 |
+| `FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V4_DISCARD`このフィルター処理レイヤーを使用すると、破棄された受信 TCP 接続の要求を受け入れる処理と、破棄された TCP 以外の受信トラフィックに対する承認を処理できます。 |
+| `FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V6`このフィルターレイヤーを使用すると、受信 TCP 接続の受け入れ要求を承認するだけでなく、受信した最初のパケットに基づいて受信した TCP 以外のトラフィックを承認することもできます。 |
+| `FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V6_DISCARD`このフィルター処理レイヤーを使用すると、破棄された受信 TCP 接続の要求を受け入れる処理と、破棄された TCP 以外の受信トラフィックに対する承認を処理できます。 |
+| `FWPS_LAYER_ALE_AUTH_CONNECT_V4`このフィルターレイヤーを使用すると、送信 TCP 接続の接続要求を承認できるほか、送信された最初のパケットに基づいて TCP 以外の送信トラフィックを承認できます。 |
+| `FWPS_LAYER_ALE_AUTH_CONNECT_V4_DISCARD`このフィルター処理レイヤーを使用すると、破棄された送信 TCP 接続の接続要求を処理できるほか、破棄された TCP 以外の送信トラフィックに対する承認を処理できます。 |
+| `FWPS_LAYER_ALE_AUTH_CONNECT_V6`このフィルターレイヤーを使用すると、送信 TCP 接続の接続要求を承認できるほか、送信された最初のパケットに基づいて TCP 以外の送信トラフィックを承認できます。 |
+| `FWPS_LAYER_ALE_AUTH_CONNECT_V6_DISCARD`このフィルター処理レイヤーを使用すると、破棄された送信 TCP 接続の接続要求を処理できるほか、破棄された TCP 以外の送信トラフィックに対する承認を処理できます。 |
+| `FWPS_LAYER_ALE_FLOW_ESTABLISHED_V4`このフィルターレイヤーを使用すると、TCP 接続が確立されたとき、または TCP 以外のトラフィックが承認されたときの通知が可能になります。 |
+| `FWPS_LAYER_ALE_FLOW_ESTABLISHED_V4_DISCARD`このフィルター処理レイヤーを使用すると、確立された TCP 接続がフロー確立レイヤーで破棄された場合や、承認された TCP 以外のトラフィックがフロー確立レイヤーで破棄された場合に処理できます。 |
+| `FWPS_LAYER_ALE_FLOW_ESTABLISHED_V6`このフィルターレイヤーを使用すると、TCP 接続が確立されたとき、または TCP 以外のトラフィックが承認されたときの通知が可能になります。 |
+| `FWPS_LAYER_ALE_FLOW_ESTABLISHED_V6_DISCARD`このフィルター処理レイヤーを使用すると、確立された TCP 接続がフロー確立レイヤーで破棄された場合や、承認された TCP 以外のトラフィックがフロー確立レイヤーで破棄された場合に処理できます。 |
+| `FWPS_LAYER_INBOUND_MAC_FRAME_ETHERNET`このフィルターレイヤーを使用すると、受信の下位 (NDIS プロトコル ドライバー) レイヤーで MAC フレーム データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
+| `FWPS_LAYER_OUTBOUND_MAC_FRAME_ETHERNET`このフィルターレイヤーを使用すると、送信上限 (NDIS プロトコル ドライバー) レイヤーの MAC フレーム データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
+| `FWPS_LAYER_RESERVED1_V4`このフィルターレイヤーはサポートされていません。 |
+| `FWPS_LAYER_RESERVED1_V6`このフィルターレイヤーはサポートされていません。 |
+| `FWPS_LAYER_NAME_RESOLUTION_CACHE_V4`このフィルター レイヤーを使用すると、システムによって最近解決された名前に対してクエリを実行できます。 |
+| `FWPS_LAYER_NAME_RESOLUTION_CACHE_V6`このフィルター レイヤーを使用すると、システムによって最近解決された名前に対してクエリを実行できます。 |
+| `FWPS_LAYER_ALE_RESOURCE_RELEASE_V4`このフィルターレイヤーは、ALE\_RESOURCE\_ASSIGNMENTレイヤーのいずれかでコールアウト ドライバーによって割り当てられたリソースを再利用する機会として使用されます。 |
+| `FWPS_LAYER_ALE_RESOURCE_RELEASE_V6`このフィルターレイヤーは、ALE\_RESOURCE\_ASSIGNMENTレイヤーのいずれかでコールアウト ドライバーによって割り当てられたリソースを再利用する機会として使用されます。 |
+| `FWPS_LAYER_ALE_ENDPOINT_CLOSURE_V4`このフィルターレイヤーは、ALE\_AUTH\_CONNECTまたはALE\_AUTH\_RECV\_ACCEPTのいずれかのレイヤーでコールアウト ドライバーによって割り当てられたリソースを再利用する機会として使用されます。 |
+| `FWPS_LAYER_ALE_ENDPOINT_CLOSURE_V6`このフィルターレイヤーは、ALE\_AUTH\_CONNECTまたはALE\_AUTH\_RECV\_ACCEPTのいずれかのレイヤーでコールアウト ドライバーによって割り当てられたリソースを再利用する機会として使用されます。 |
+| `FWPS_LAYER_ALE_CONNECT_REDIRECT_V4`このフィルターレイヤーを使用すると、接続要求を別の IPV4/IPV6 アドレスと TCP/UDP ポートにリダイレクトできます。 |
+| `FWPS_LAYER_ALE_CONNECT_REDIRECT_V6`このフィルターレイヤーを使用すると、接続要求を別の IPV4/IPV6 アドレスと TCP/UDP ポートにリダイレクトできます。 |
+| `FWPS_LAYER_ALE_BIND_REDIRECT_V4`このフィルターレイヤーを使用すると、バインド要求を別のローカル IPV4/IPV6 アドレスやローカル TCP/UDP ポートにリダイレクトできます。 |
+| `FWPS_LAYER_ALE_BIND_REDIRECT_V6`このフィルターレイヤーを使用すると、バインド要求を別のローカル IPV4/IPV6 アドレスやローカル TCP/UDP ポートにリダイレクトできます。 |
+| `FWPS_LAYER_STREAM_PACKET_V4`このフィルタリング層を使用すると、ハンドシェイクやフロー制御の交換など、TCP パケットごとにネットワーク データを検査できます。 ストリーム パケット レイヤーでは、ネットワーク データは双方向です。 |
+| `FWPS_LAYER_STREAM_PACKET_V6`このフィルタリング層を使用すると、ハンドシェイクやフロー制御の交換など、TCP パケットごとにネットワーク データを検査できます。 ストリーム パケット レイヤーでは、ネットワーク データは双方向です。 |
+| `FWPS_LAYER_INGRESS_VSWITCH_ETHERNET`このフィルターレイヤーを使用すると、Hyper-V 拡張可能スイッチのイングレス 802.3 データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
+| `FWPS_LAYER_EGRESS_VSWITCH_ETHERNET`このフィルターレイヤーを使用すると、Hyper-V 拡張可能スイッチのエグレス 802.3 データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
+| `FWPS_LAYER_INGRESS_VSWITCH_TRANSPORT_V4`このフィルターレイヤーを使用すると、Hyper-V 拡張可能スイッチのイングレス トランスポート データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
+| `FWPS_LAYER_INGRESS_VSWITCH_TRANSPORT_V6`このフィルターレイヤーを使用すると、Hyper-V 拡張可能スイッチのイングレス トランスポート データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
+| `FWPS_LAYER_EGRESS_VSWITCH_TRANSPORT_V4`このフィルターレイヤーを使用すると、Hyper-V 拡張可能スイッチのエグレス トランスポート データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
+| `FWPS_LAYER_EGRESS_VSWITCH_TRANSPORT_V6`このフィルターレイヤーを使用すると、Hyper-V 拡張可能スイッチのエグレス トランスポート データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
+| `FWPS_LAYER_INBOUND_TRANSPORT_FAST`TBD |
+| `FWPS_LAYER_OUTBOUND_TRANSPORT_FAST`TBD |
+| `FWPS_LAYER_INBOUND_MAC_FRAME_NATIVE_FAST`このフィルターレイヤーを使用すると、受信の下位 (NDIS ミニポート ドライバー) レイヤーで MAC フレーム データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
+| `FWPS_LAYER_OUTBOUND_MAC_FRAME_NATIVE_FAST`このフィルター処理レイヤーを使用すると、(NDIS ミニポート ドライバーへの) 送信下位レイヤーで MAC フレーム データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
+| `FWPS_LAYER_INBOUND_RESERVED2`システムで使用するために予約されています。 |
+| `FWPS_LAYER_RESERVED_LAYER_9`システムで使用するために予約されています。 |
+| `FWPS_LAYER_RESERVED_LAYER_10`システムで使用するために予約されています。 |
+| `FWPS_LAYER_OUTBOUND_NETWORK_CONNECTION_POLICY_V4`このフィルターレイヤーは、WFP フィルター ドライバーが送信 IPv4 接続を検査し、この接続用に構成されたルーティング ポリシーの読み取り/書き込みを行うことができる場所です。 [「FwpmConnectionPolicyAdd0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectionpolicyadd0)」を参照してください。 |
+| `FWPS_LAYER_OUTBOUND_NETWORK_CONNECTION_POLICY_V6`このフィルターレイヤーは、WFP フィルター ドライバーが送信 IPv6 接続を検査し、この接続用に構成されたルーティング ポリシーの読み取り/書き込みを行うことができる場所です。 [「FwpmConnectionPolicyAdd0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectionpolicyadd0)」を参照してください。 |
+| `FWPS_LAYER_IPSEC_KM_DEMUX_V4`このフィルターレイヤーは、ローカル・システムがイニシエーターである場合に呼び出されるキー・モジュールを判別するために使用されます。 これは、ユーザー モードのフィルターレイヤーです。 |
+| `FWPS_LAYER_IPSEC_KM_DEMUX_V6`このフィルターレイヤーは、ローカル・システムがイニシエーターである場合に呼び出されるキー・モジュールを判別するために使用されます。 これは、ユーザー モードのフィルターレイヤーです。 |
+| `FWPS_LAYER_IPSEC_V4`このフィルターレイヤーを使用すると、キーモジュールは、クイックモードセキュリティアソシエーションをネゴシエートするときにクイックモードポリシー情報を検索できます。 これは、ユーザー モードのフィルターレイヤーです。 |
+| `FWPS_LAYER_IPSEC_V6`このフィルターレイヤーを使用すると、キーモジュールは、クイックモードセキュリティアソシエーションをネゴシエートするときにクイックモードポリシー情報を検索できます。 これは、ユーザー モードのフィルターレイヤーです。 |
+| `FWPS_LAYER_IKEEXT_V4`このフィルターレイヤーを使用すると、IKE および認証済み IP モジュールは、メイン モードセキュリティアソシエーションをネゴシエートするときにメインモードポリシー情報を検索できます。 これは、ユーザー モードのフィルターレイヤーです。 |
+| `FWPS_LAYER_IKEEXT_V6`このフィルターレイヤーを使用すると、IKE および認証済み IP モジュールは、メイン モードセキュリティアソシエーションをネゴシエートするときにメインモードポリシー情報を検索できます。 これは、ユーザー モードのフィルターレイヤーです。 |
+| `FWPS_LAYER_RPC_UM`このフィルターレイヤーを使用すると、ユーザー モードで使用できる RPC データ フィールドを調べることができます。 これは、ユーザー モードのフィルターレイヤーです。 |
+| `FWPS_LAYER_RPC_EPMAP`このフィルターレイヤーを使用すると、エンドポイント解決中にユーザー モードで使用できる RPC データ フィールドを検査できます。 これは、ユーザー モードのフィルターレイヤーです。 |
+| `FWPS_LAYER_RPC_EP_ADD`このフィルターレイヤーを使用すると、新しいエンドポイントが追加されたときにユーザー モードで使用できる RPC データ フィールドを調べることができます。 これは、ユーザー モードのフィルターレイヤーです。 |
+| `FWPS_LAYER_RPC_PROXY_CONN`このフィルターレイヤーを使用すると、RpcProxy 接続要求を検査できます。 これは、ユーザー モードのフィルターレイヤーです。 |
+| `FWPS_LAYER_RPC_PROXY_IF`このフィルターレイヤーを使用すると、RpcProxy 接続に使用されるインターフェイスを検査できます。 これは、ユーザー モードのフィルターレイヤーです。 |
+| `FWPS_LAYER_KM_AUTHORIZATION`このフィルターレイヤーを使用すると、セキュリティ アソシエーションの確立を承認できます。 |
+| `FWPS_BUILTIN_LAYER_MAX`テスト目的の最大範囲値。 |
+
+### 注釈
+
+各ランタイム レイヤー識別子には、定数値のセットを表すランタイム データ フィールド識別子が関連付けられています。 これらのデータ フィールド識別子は、 **で**`fwpsu.h`FWPS\_FIELDS\_XXX列挙として宣言されます。 詳細については、「 [データ フィールド識別子](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/data-field-identifiers)」を参照してください。
+
+FWPS\_LAYER\_ALE\_FLOW\_ESTABLISHED\_V6**を介**して**FWPS\_LAYER\_INBOUND\_IPPACKET\_V4**定数は、カーネル モード レイヤー用です。
+
+FWPS\_LAYER\_RPC\_EPMAPで**FWPS\_LAYER\_KM\_DEMUX\_V4**される型は、ユーザー モード レイヤー用です。
 
 ### 要件
 

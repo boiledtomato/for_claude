@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Windows Server ネットワークのトラブルシューティング (part 2)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 89
+Pages in this file: 90
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 89
 ## IP バージョン 6 をインストールして構成する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/install-configure-ip-version-6
-- Service: windows-server
-- Article date: 2023-12-26
 - Summary: Windows Server 2003 Enterprise Edition 環境に IP バージョン 6 (IPv6) をインストールして構成する方法について説明します。
 
 この記事では、Microsoft Windows Server 2003 Enterprise Edition 環境に IP バージョン 6 (IPv6) をインストールして構成する方法について説明します。
@@ -315,8 +313,6 @@ Note
 ## Windows Server 2003 で VPN サーバーをインストールして構成する方法 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/install-configure-virtual-private-network-server
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2003 で仮想プライベート ネットワーク サーバーをインストールして構成する方法について説明します。
 
 この記事では、仮想プライベート ネットワーク (VPN) をインストールする方法と、Windows Server 2003 を実行しているサーバーに新しい VPN 接続を作成する方法について説明します。
@@ -359,7 +355,7 @@ VPN サーバーをインストールして有効にするには、次の手順�
 
     1. サーバー オブジェクトを右クリックし、[ **ルーティングとリモート アクセス** をクリックします。 情報メッセージが表示されたら、[ **Yes** をクリックして続行します。
     2. サーバー アイコンを右クリックし、[ **構成] をクリックし、[ルーティングとリモート アクセスを有効にする] をクリックして** ルーティングとリモート アクセス サーバーのセットアップ ウィザードを開始します。 **[次へ]** をクリックして次に進みます。
-    3. [ **リモート アクセス (ダイヤルアップまたは VPN) ** をクリックして、インターネット経由でこのネットワークにダイヤルインまたは接続するリモート コンピューターを有効にします。 **[次へ]** をクリックして次に進みます。
+    3. [ **リモート アクセス (ダイヤルアップまたは VPN)**  をクリックして、インターネット経由でこのネットワークにダイヤルインまたは接続するリモート コンピューターを有効にします。 **[次へ]** をクリックして次に進みます。
 3. このサーバーに割り当てるロールに応じて**VPN**またはをクリックして選択します。
 4. [ **VPN 接続** ] ウィンドウで、インターネットに接続されているネットワーク インターフェイスをクリックし、[次へ **] をクリック**。
 5. [ **IP アドレスの割り当て** ] ウィンドウで、DHCP サーバーを使用してリモート クライアントにアドレスを割り当てる場合は [ **自動** をクリックします。または **リモート クライアントに定義済みのプールからのアドレスのみを指定する必要がある場合は** をクリックします。 ほとんどの場合、DHCP オプションは管理が簡単です。 ただし、DHCP を使用できない場合は、静的アドレスの範囲を指定する必要があります。 **[次へ]** をクリックして次に進みます。
@@ -454,7 +450,7 @@ Microsoft Windows には複数のバージョンが存在するため、使用�
 11. 新しい接続をダブルクリックします。
 12. [プロパティ] をクリックして、接続のオプションを構成し続けます。 接続のオプションの構成を続行するには、次の手順に従います。
 
-    - ドメインに接続する場合は、 **Options** タブをクリックし、 ** Windows ログオン ドメインを含む** チェック ボックスをオンにして、接続を試みる前に Windows Server 2003 ログオン ドメイン情報を要求するかどうかを指定します。
+    - ドメインに接続する場合は、 **Options** タブをクリックし、  **Windows ログオン ドメインを含む** チェック ボックスをオンにして、接続を試みる前に Windows Server 2003 ログオン ドメイン情報を要求するかどうかを指定します。
     - 行が削除された場合に接続を再ダイヤルする場合は、[**オプション**] タブをクリックし、[行が削除された場合は **Redial]< チェック ボックスをオンにします。**
 
 接続を使用するには、次の手順に従います。
@@ -643,8 +639,6 @@ Microsoft Windows には複数のバージョンが存在するため、使用�
 ## Microsoft ループバック アダプターをインストールする - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/install-microsoft-loopback-adapter
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: この記事では、Microsoft ループバック アダプターをインストールする方法について説明します。 DevCon ユーティリティを使用して、コマンド プロンプトで Microsoft ループバック アダプターをすばやくインストールするか、ハードウェア ウィザードを使用できます。
 
 この記事では、Microsoft ループバック アダプターをインストールする方法について説明します。
@@ -704,8 +698,6 @@ DevCon ユーティリティの詳細については、次の資料番号をク�
 ## 既存の DNS 名前空間への Windows DNS の統合 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/integrate-windows-dns-into-existing-dns-namespace
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory ドメインの名前を持つゾーンに対して権限のある DNS サーバーが RFC 2136 (動的更新) をサポートしていない DNS 名前空間が既に実装されている組織に Windows DNS を統合する方法について説明します。
 
 この記事では、Active Directory ドメインの名前を持つゾーンに対して権限のある DNS サーバーが RFC 2136 (動的更新) をサポートしていない DNS 名前空間が既に実装されている組織に Windows DNS を統合する方法について説明します。
@@ -788,8 +780,6 @@ Windows ドメイン ネーム システム (DNS) の機能の 1 つは、動的
 ## IPC$ 共有と null セッションの動作 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/inter-process-communication-share-null-session
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows 7 の IPC$ 共有について説明します。
 
 この記事では、Windows でのプロセス間通信共有 (IPC$) と null セッションの動作について説明します。
@@ -827,8 +817,6 @@ Windows Server 2012 以降のバージョンでは、ファイル サーバー�
 ## [TCP/IP プロパティ] ダイアログ ボックスに既定の IP アドレスが表示される - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/internet-protocol-properties-show-default-ip-address
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server で静的 IP アドレスを手動で構成した後、TCP/IP プロパティが既定の設定に戻る問題について説明します。
 
 この記事では、静的 IP アドレスを手動で構成した後、TCP/IP プロパティが既定の設定に戻る問題について説明します。
@@ -875,8 +863,6 @@ Windows Server では、静的 IP アドレスを追加するように TCP/IP �
 ## IP と既定のゲートウェイの設定が正しく割り当てされていません - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/ip-default-gateway-settings-assigned-incorrectly
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: IP アドレスと既定のゲートウェイ設定が正しく割り当てされていない問題を回避します。
 
 この記事では、IP アドレスと既定のゲートウェイ設定が正しく割り当てされていない問題の回避策について説明します。
@@ -916,8 +902,6 @@ netsh interface ip reset
 ## MSFT_NetLbfoTeamNicを呼び出すときのカーネル イベント ID 2 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/kernel-event-id-2-msft-netlbfoteamnic-class
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: MSFT_NetLbfoTeamNic クラスが Windows Server 2012 R2 で呼び出されたときにカーネル イベント ID 2 をトリガーする問題について説明します。 回避策が用意されています。
 
 この記事では、MSFT\_NetLbfoTeamNic クラスが Windows Server 2012 R2 で呼び出されたときにカーネル イベント ID 2 をトリガーする問題の回避策について説明します。
@@ -976,8 +960,6 @@ icacls c:\windows\inf\netcfgx.1.etl /grant "NT AUTHORITY\NETWORK SERVICE":F
 ## エラー 787 で L2TP VPN が失敗する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/l2tp-vpn-fails-with-error-787
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: RRAS が間違った証明書を選択したため、L2TP VPN は 787 で失敗します。
 
 この記事では、リモート アクセス サーバーへの L2TP VPN 接続が失敗したときに発生するエラー 787 を修正するためのヘルプを提供します。
@@ -1020,8 +1002,6 @@ Windows Server 2012 リモート アクセス サーバーへの L2TP VPN 接続
 ## WINDOWS Server 2016 で LBFO 用の新しい NIC チームを作成するときに LACP タイマーが正しく構成されない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/lacp-timer-configured-incorrectly-create-nic-lbfo
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2016 で LBFO 用の新しい NIC チームを作成するときに LACP タイマーが正しく構成されていない問題について説明します。 また、回避策についても説明します。
 
 この記事では、Windows Server 2016 で LBFO 用の新しい NIC チームを作成するときに、リンク集計制御プロトコル (LACP) タイマーが正しく構成されない問題について説明します。
@@ -1059,8 +1039,6 @@ Set-NetLbfoTeam -LacpTimer Slow
 ## マップされたネットワーク ドライブが切断されている - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/mapped-network-drive-disconnected
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Symantec AntiVirus 10.0 または Symantec Client Security 3.0 にインストールまたはアップグレードした後に発生する問題について説明します。 問題を解決する方法について説明します。
 
 この記事では、Symantec AntiVirus 10.0 または Symantec Client Security 3.0 にインストールまたはアップグレードした後に、マップされたネットワーク ドライブが切断される問題の解決策を示します。
@@ -1112,8 +1090,6 @@ Note
 ## 既存の DHCP スコープを変更できない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/modify-existing-dhcp-scope-results
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 既存のスコープを変更するときに発生するエラーの解決策を提供します。
 
 この記事では、既存のスコープを変更するときに発生するエラーを修正するためのヘルプを提供します。
@@ -1167,8 +1143,6 @@ Note
 ## TCP/IP の最大再送信タイムアウトを変更する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/modify-tcp-ip-maximum-retransmission-time-out
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: TCP/IP の最大再送信タイムアウトを変更する方法について説明します。
 
 ### 概要
@@ -1232,8 +1206,6 @@ Windows の初期 RTO は、initialRTO によって `netsh` コマンドを使�
 ## Windows DNS ゾーンを別の Windows サーバーに移動する方法 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/move-zone-files-dns-server
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows 2000 を実行している 1 つの DNS サーバーから、Windows 2000 を実行している別の DNS サーバーにゾーン ファイルを移動する方法について説明します。
 
 この記事では、Windows 2000 を実行している DNS サーバーから Windows 2000 を実行している別の DNS サーバーにゾーン ファイルを移動する方法について説明します。
@@ -1298,8 +1270,6 @@ Note
 ## 名前解決と接続の問題 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/name-resolution-connectivity-issues
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS または WINS も実行するルーティングおよびリモート アクセス サーバーでの名前解決と接続の問題に対するソリューションを提供します。
 
 この記事では、DNS または WINS も実行するルーティングおよびリモート アクセス サーバーでの名前解決と接続の問題に対するソリューションを提供します。
@@ -1439,8 +1409,6 @@ WINS サーバーは、ネットワーク上のコンピューターが NetBIOS 
 ## DFS 名前空間の作成の失敗 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/namespace-not-queried-rpc-server-unavailable
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: エラーの解決策を提供します。名前空間を照会できません。 RPC サーバーは、DFS 名前空間にアクセス、変更、または作成するときに使用できません。
 
 この記事では、"名前空間を照会できません。 RPC サーバーは使用できません"。これは、分散ファイル システム (DFS) 名前空間にアクセス、変更、または作成するときに発生します。
@@ -1624,8 +1592,6 @@ DFS サーバーまたは DFS サーバー サービスを再起動して、レ�
 ## NBTSTAT -A が DNS でコンピューター名を解決しない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/nbtstat-a-not-resolve-computer-name
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: NBTSTAT -A コマンドがドメイン ネーム システム (DNS) を使用してコンピューター名を解決しない問題を回避します。
 
 この記事では、 `NBTSTAT -A` コマンドでドメイン ネーム システム (DNS) を使用してコンピューター名が解決されない問題の回避策について説明します。
@@ -1647,8 +1613,6 @@ DFS サーバーまたは DFS サーバー サービスを再起動して、レ�
 ## ネゴシエート、セッションセットアップ、ツリー接続エラー - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/negotiate-session-setup-tree-connect-fails
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ネゴシエート、セッションセットアップ、ツリー接続のエラーのトラブルシューティング方法について説明します。
 
 この記事では、SMB ネゴシエート、セッション セットアップ、およびツリー接続要求中に発生するエラーのトラブルシューティング方法について説明します。
@@ -1731,8 +1695,6 @@ SMBv3 以降を使用している場合は、サーバーと共有に暗号化�
 ## オペレーティング システムの Net コマンド - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/net-commands-on-operating-systems
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: オペレーティング システム上の Net コマンドに関するいくつかの情報を提供します。
 
 この記事では、オペレーティング システム上の Net コマンドに関するいくつかの情報を提供します。
@@ -1809,8 +1771,6 @@ Microsoft の企業および/またはそれぞれのサプライヤーは、こ
 ## netsh advfirewall ファイアウォール コンテキストを使用する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/netsh-advfirewall-firewall-control-firewall-behavior
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: この記事では、netsh ファイアウォール コンテキストの代わりに netsh advfirewall ファイアウォール コンテキストを使用して、Windows ファイアウォールの動作を制御する方法について説明します。
 
 この記事では、`netsh firewall` コンテキストではなく、`netsh advfirewall` ファイアウォール コンテキストを使用して Windows ファイアウォールの動作を制御する方法について説明します。
@@ -1956,8 +1916,6 @@ netsh advfirewall reset ?
 ## DHCP スコープをエクスポートおよびインポートするための Netsh ユーティリティ - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/netsh-utility-export-import-dhcp-scopes
-- Service: windows-server
-- Article date: 2023-12-26
 - Summary: Netsh ユーティリティを使用して DHCP スコープをエクスポートおよびインポートする方法について説明します。
 
 この記事では、Netsh ユーティリティを使用して DHCP スコープをエクスポートおよびインポートする方法について説明します。
@@ -1991,8 +1949,6 @@ NETSH DHCP SERVER コマンド プロンプトから、次の例に従ってス�
 ## ネットワーク接続のプロパティを開くときに予期しないエラーが発生しました - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/network-connection-unexpected-error
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ネットワーク接続のプロパティを開くときに予期しないエラーが発生する問題の回避策を提供します。
 
 ### 症状
@@ -2030,8 +1986,6 @@ NETSH DHCP SERVER コマンド プロンプトから、次の例に従ってス�
 ## ネットワーク負荷分散の概念と注意事項 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/network-load-balancing-concept-notes
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: では、ネットワーク負荷分散について説明します。
 
 この記事では、ネットワーク負荷分散に関する情報を提供します。
@@ -2183,8 +2137,6 @@ Microsoft の企業および/またはそれぞれのサプライヤーは、こ
 ## ネットワーク モニター 3 に関する情報 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/network-monitor-3
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ネットワーク モニター 3 について説明します。 ダウンロードとサポートの情報、インストールに関するメモ、および一般的な使用情報が含まれています。
 
 この記事には、ネットワーク モニター 3 に関するダウンロードおよびサポート情報、インストールに関する注意事項、および一般的な使用状況情報が含まれています。
@@ -2266,7 +2218,7 @@ Network Monitor 3.4 を実行するための推奨ハードウェアを次に示
     ネットワーク モニター 3 を使用すると、ネットワーク データを収集し、データのキャプチャ時にネットワーク データをリアルタイムで表示できます。 ネットワーク モニター 3 でキャプチャ セッションを開始するには、[**スタート ページ**] タブをクリックし、[新しいキャプチャ] タブ**作成] をクリックし** **[キャプチャの開始**] ボタンをクリックするか、F10 キーを押します。
 - フィルター
 
-    Network Monitor 3 では、式ベースの単純な構文を使用してフレームをフィルター処理します。 式に一致するすべてのフレームがユーザーに表示されます。 フィルターの詳細については、「ネットワーク モニター 3 ユーザー ガイド」の「 **フィルターの使用** 」セクションのトピックを参照してください。 これを行うには、 **Help** メニューの **Contents and SDK** をクリックし、 **[フィルターの使用]** をダブルクリックします。 - **Help** メニューの [操作方法**] **ポイントし、[フィルターの使用**] をクリック**。 - 標準フィルターを表示するには、 **Capture フィルター** タブまたは **Display フィルター** タブを使用します。
+    Network Monitor 3 では、式ベースの単純な構文を使用してフレームをフィルター処理します。 式に一致するすべてのフレームがユーザーに表示されます。 フィルターの詳細については、「ネットワーク モニター 3 ユーザー ガイド」の「 **フィルターの使用** 」セクションのトピックを参照してください。 これを行うには、 **Help** メニューの **Contents and SDK** をクリックし、 **[フィルターの使用]** をダブルクリックします。 - **Help** メニューの [操作方法**]** ポイントし、[フィルターの使用**] をクリック**。 - 標準フィルターを表示するには、 **Capture フィルター** タブまたは **Display フィルター** タブを使用します。
 - 会話
 
     既定では、会話機能が有効になっています。 Conversations 機能は、特に長期間データをキャプチャするシナリオで、大量のメモリを消費する可能性があります。 会話機能をオフにするには、**Tools** メニューの [**Options**] をクリックし、[**Capture**] タブの [**有効な会話**] チェック ボックスをオフにします。
@@ -2313,7 +2265,7 @@ Network Monitor 3.4 を実行するための推奨ハードウェアを次に示
 
         Windows Vista 以降のバージョンに初めて Network Monitor 3 をインストールすると、インストーラー アカウントが Netmon Users グループに追加されます。 ただし、これはログオフしてから再度ログインするまで有効になりません。 キャプチャをすぐに実行する必要がある場合は、Network Monitor 3 を管理者として実行できます。
 
-        詳細については、ネットワーク モニター 3 のリリース ノートを参照するか、ネットワーク モニター 3 のヘルプの ** Windows Vista での操作** トピックを参照してください。
+        詳細については、ネットワーク モニター 3 のリリース ノートを参照するか、ネットワーク モニター 3 のヘルプの  **Windows Vista での操作** トピックを参照してください。
 
 ### 関連情報
 
@@ -2327,8 +2279,6 @@ Network Monitor 3.4 を実行するための推奨ハードウェアを次に示
 ## ネットワークの概要 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/networking-overview
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server ネットワークのトラブルシューティングに関する記事の概要。
 
 このセクションのトピックでは、ネットワーク関連の問題のトラブルシューティングと自己解決に役立つソリューションとシナリオ ガイドを提供します。 トピックはサブカテゴリに分かれています。 コンテンツを参照するか、検索機能を使用して関連するコンテンツを検索します。
@@ -2359,8 +2309,6 @@ Network Monitor 3.4 を実行するための推奨ハードウェアを次に示
 ## NFS サーバーとファイルのアクセス許可 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/nfs-server-file-permissions
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: NFS サーバーとファイルのアクセス許可に関するいくつかの情報を提供します。
 
 この記事では、NFS サーバーとファイルのアクセス許可に関するいくつかの情報を提供します。
@@ -2457,8 +2405,6 @@ UNIX NFS クライアントで次の手順を実行します。
 ## クラスレス逆引き参照ゾーンでの動的更新なし - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/no-dynamic-updates-on-reverse-lookup-zone
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 動的更新は、addr.arpa ゾーンのクラスレスでは機能しません。 PTR リソース レコードを動的に更新する必要がある場合は、クラスレス ゾーンを使用しないでください。
 
 この記事では、ポインター (PTR) レコードのドメイン ネーム システム (DNS) 動的更新をクラスレス逆引き参照ゾーンで実行できない問題の回避策について説明します。
@@ -2512,8 +2458,6 @@ Windows Server 2008 R2 については、「 [リソース レコードを逆引
 ## FRS がフォルダー名に _NTFRS_<xxxxxxxx> を追加する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/ntfrs-added-to-folder-name
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ファイル レプリケーション サービス (FRS) がフォルダー名に "NTFRS_xxxxxxxx" を追加する問題を修正するのに役立ちます。
 
 この記事は、ファイル レプリケーション サービス (FRS) がフォルダー名に "\_*NTFRS*\_&lt;xxxxxxxx&gt;" を追加する問題を解決するのに役立ちます。
@@ -2596,8 +2540,6 @@ Note
 ## NTFRS エラー イベント 13559 が断続的に発生し、レプリケーションが停止する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/ntfrs-error-event-13559-replication-stops
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: NTFRS が、ファイル システムと散発的に通信する致命的なエラーが発生する問題について説明します。
 
 この記事では、NTFRS がファイル システムと散発的に通信する致命的なエラーが発生する問題について説明します。
@@ -2676,8 +2618,6 @@ SYSVOL の移行に関するガイドについては、こちらを参照して�
 ## TCP/IP パフォーマンスの問題に関するトラブルシューティング ガイド - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/overview-of-tcpip-performance
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: TCP/IP パフォーマンスの概要と、TCP スループットのテスト ツールについて説明します。 また、TCP スループット テストのボトルネックとベースラインを作成する方法についても説明します。
 
 Note
@@ -2785,8 +2725,6 @@ Note
 ## サーバー メッセージ ブロック署名の概要 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/overview-server-message-block-signing
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: SMB 署名を構成する方法と、SMB 署名が有効になっているかどうかを確認する方法について説明します。
 
 この記事では、サーバー メッセージ ブロック (SMB) 2.x および 3.x 署名と、SMB 署名が必要かどうかを判断する方法について説明します。
@@ -2840,8 +2778,6 @@ SMB2+ クライアントと SMB2+ サーバーの **EnableSecuritySignature** �
 ## 仮想マシンでのネットワーク パフォーマンスの低下 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/poor-network-performance-hyper-v-host-vm
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Broadcom ネットワーク アダプターを使用する Windows Server 2012 Hyper-V ホストがある場合に発生する可能性がある問題について説明します。 また、回避策についても説明します。
 
 この記事では、Broadcom ネットワーク アダプターを使用する Windows Server 2012 Hyper-V ホストがある場合に発生する問題の回避策について説明します。
@@ -2914,8 +2850,6 @@ MAC アドレスを手動で割り当てるには、次の手順に従います�
 ## コンピューター管理コンソールにクライアント セッションが低速と表示される - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/populate-client-sessions-slow
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: コンピューター管理コンソールで共有フォルダー セッションに関する情報が低速に設定される問題の解決策を提供します。
 
 この記事では、コンピューター管理コンソールで共有フォルダー セッションに関する情報が低速に設定される問題の解決策を示します。
@@ -2950,8 +2884,6 @@ MAC アドレスを手動で割り当てるには、次の手順に従います�
 ## PortQry コマンド ライン ツールの使用 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/portqry-command-line-port-scanner-v2
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: PortQry コマンド ライン ポート スキャナー バージョン 2.0 で使用できる機能について説明します。
 
 PortQry は、TCP/IP 接続の問題のトラブルシューティングに使用できるコマンドライン ツールです。 このツールは、ローカル コンピューターまたはリモート コンピューター上のターゲット TCP およびユーザー データグラム プロトコル (UDP) ポートの状態を報告します。 また、ローカル コンピューターのポートの使用状況に関する詳細情報も提供します。
@@ -3556,8 +3488,6 @@ PortQry コマンドで `-r` オプションを指定してポートの範囲を
 ## ドメイン コントローラーが DNS 名を動的に登録できないようにする - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/prevent-domain-controllers-dns-names
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ドメイン コントローラーが DNS 名を動的に登録できないようにする方法について説明します。
 
 この記事では、ドメイン コントローラーが DNS 名を動的に登録できないようにする方法について説明します。
@@ -3591,8 +3521,6 @@ UseDynamicDns REG\_DWORD 値の既定値データは0x1。 UseDynamicDns REG\_DW
 ## 管理共有がありません - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/problems-administrative-shares-missing
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: IPC$、ADMIN$、または C$ 共有がコンピューターに存在しない場合に発生する可能性があるさまざまな現象の説明と、問題を解決する手順を示します。
 
 この記事では、管理共有がない場合に発生する可能性がある問題の解決策について説明します。
@@ -3740,8 +3668,6 @@ Note
 ## PXE クライアントが起動しない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/pxe-clients-not-start-dhcp-60-66-67-option
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DHCP サーバーで動的ホスト構成プロトコル オプション 60、66、67 を使用するときに PXE クライアントが起動しない場合の問題について説明します。
 
 この記事は、オプション 60、66、67 を使用するように動的ホスト構成プロトコル サーバーを構成するときに、プレブート実行環境 (PXE) クライアント コンピューターが起動しない問題を解決するのに役立ちます。
@@ -3787,8 +3713,6 @@ PXE では、次を使用して、使用するオファーを決定します。
 ## HTTP トラフィックの受信ウィンドウの自動チューニング機能 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/receive-window-auto-tuning-for-http
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 自動チューニングによってデータ転送がどのように改善されるか、Windows Vista ベースのコンピューターで HTTP トラフィックの自動チューニングを有効にする方法、および HTTP トラフィックの自動チューニングを有効にした後に発生する可能性がある問題について説明します。
 
 この記事では、受信ウィンドウの自動チューニング機能がデータ転送を改善する方法、Windows Vista ベースのコンピューター上の HTTP トラフィックに対してこの機能を有効または有効にする方法、および HTTP トラフィックに対してこの機能を有効にした後に発生する可能性がある問題について説明します。
@@ -3878,8 +3802,6 @@ HTTP トラフィックの受信ウィンドウの自動チューニング機能
 ## DNS ゾーンからレコードを削除できない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/record-cannot-deleted-access-denied
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS サーバー上のゾーン情報を削除できないことについて説明します。 DnsAdmins セキュリティ グループのフル コントロール アクセス許可を設定する必要があります。
 
 この記事では、DNS ゾーンからレコードを削除しようとするとエラー メッセージが表示される問題の回避策について説明します。
@@ -3918,7 +3840,7 @@ Dsacls ツールの詳細については、「 [Dsacls](https://learn.microsoft.
 #### 方法 2: ADSI エディターを使用して DNSAdmins グループにフル コントロールアクセス許可を割り当てる
 
 1. 管理者としてコンピューターにログオンします。
-2. [開始 **] をクリック**、[ ** 実行**] をクリックし、「 *adsiedit.msc*」と入力して、[ **OK] をクリック**。
+2. [開始 **] をクリック**、[  **実行**] をクリックし、「 *adsiedit.msc*」と入力して、[ **OK] をクリック**。
 3. [ドメイン NC] **展開**。
 
     このノードには、 **DC=** で始まり、 **DC=exampledomain DC=net などの正しいドメイン名を反映するフォルダーが含まれています。**
@@ -3937,7 +3859,7 @@ Dsacls ツールの詳細については、「 [Dsacls](https://learn.microsoft.
 5. **[ユーザー、コンピューター、またはグループの選択**] ダイアログ ボックスで、「DnsAdmins」と入力し、[**選択するオブジェクト名を入力OK** テキスト ボックスをクリックします。
 6. DnsAdmins の **Permissions** 一覧で、**Allow** 列の **Full Control** チェック ボックスをオンにします。
 7. [ **Advanced**をクリックし、 **DnsAdmins**をクリックし、 **Edit** をクリックします。
-8. **Apply **ドロップダウン メニューで、このオブジェクトとすべての子オブジェクト**選択します**。
+8. **Apply** ドロップダウン メニューで、このオブジェクトとすべての子オブジェクト**選択します**。
 9. [**OK**] を 3 回クリックします。
 10. **[ファイル]** メニューの **[終了]** をクリックします。
 <!-- /MSL-PAGE -->
@@ -3948,8 +3870,6 @@ Dsacls ツールの詳細については、「 [Dsacls](https://learn.microsoft.
 ## レコードが削除されない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/records-arent-deleted
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows DNS Server で Scavenging を有効にして、ゾーン上の古いレコードと古いレコードを取り除く問題の解決策を提供します。
 
 この記事では、Windows DNS Server で Scavenging を有効にして、ゾーン上の古いレコードと古いレコードを取り除く問題の解決策を示します。
@@ -4041,8 +3961,6 @@ Note
 ## プライマリ メンバーで DFSR データベースがクラッシュする - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/recover-from-dfsr-database-crash
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 指定されたプライマリ メンバーで DFSR データベースのクラッシュから回復する方法について説明します。
 
 この記事では、DFSR レプリケーション メンバーで分散ファイル システム レプリケーション (DFSR) データベースが失敗する問題の回避策について説明します。
@@ -4064,7 +3982,7 @@ DFSR データベースクラッシュの影響を受けるメンバーがレプ
 1. フォルダーのすべてのメンバーが *disabled* に設定されていることを確認し、設定を変更する必要がある場合は、すべてのメンバーでイベント 4008 を確認します。
 2. 異なる Active Directory サイトのメンバーが DFSRDIAG POLLAD /MEM:&lt;MEMBER&gt; を使用して、構成の変更後に DFSR サービスを更新するときに、Active Directory レプリケーションを強制します。
 3. 最初に指定されたプライマリ メンバーでフォルダーを有効にし、イベント ID 4112 を待機します。 *このメンバーがこのレプリケート されたフォルダーの指定されたプライマリ メンバーであることを示します*。
-4. レプリケートされたフォルダーに対して他のメンバーを有効にし、イベント ID 4104 を待機します。これは、 * DFS レプリケーション サービスがレプリケートされたフォルダーでの初期レプリケーションを正常に完了したことを示します*。
+4. レプリケートされたフォルダーに対して他のメンバーを有効にし、イベント ID 4104 を待機します。これは、  *DFS レプリケーション サービスがレプリケートされたフォルダーでの初期レプリケーションを正常に完了したことを示します*。
 <!-- /MSL-PAGE -->
 
 ---
@@ -4073,8 +3991,6 @@ DFSR データベースクラッシュの影響を受けるメンバーがレプ
 ## 不足している FRS オブジェクトの回復 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/recovering-missing-frs-objects-attributes-ad
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory で不足している FRS オブジェクトと FRS 属性の回復に関するいくつかの情報を提供します。
 
 この記事では、Active Directory で不足している FRS オブジェクトと FRS 属性を回復する方法について説明します。
@@ -4425,8 +4341,6 @@ ADSI 編集スナップイン、100%300%、または他の LDAP バージョン 
 ## DFS 名前空間の復旧プロセス - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/recovery-process-of-dfs-namespace
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 分散ファイル システム名前空間 (DFSN) を回復する方法について説明します
 
 この記事では、Windows Server で分散ファイル システム名前空間 (DFSN) を回復する方法について説明します。
@@ -4784,8 +4698,6 @@ Microsoft および/またはそのサプライヤーは、この Web サイト�
 ## リダイレクトされたフォルダーの名前がユーザー名ではない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/redirected-documents-folder-name-not-user-name
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Vista ベースまたは Windows 7 ベースのコンピューターの [ドキュメント] フォルダーをネットワーク共有にリダイレクトした後に発生する動作について説明します。 この動作を回避する方法について説明します。
 
 この記事では、ドキュメント フォルダーをネットワーク共有にリダイレクトするときに、フォルダー名が予期せず [ドキュメント] に戻る問題の回避策について説明します。
@@ -4870,8 +4782,6 @@ Note
 ## SMB 暗号化または SMB 署名が有効になった後のパフォーマンスの低下 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/reduced-performance-after-smb-encryption-signing
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2016 および Windows Server 2019 で SMB 暗号化または SMB 署名を有効にした後にネットワーク パフォーマンスが低下する問題について説明します。 この問題の解決策を提供します。
 
 この記事では、Windows Server 2016 および Windows Server 2019 でサーバー メッセージ ブロック (SMB) 暗号化または SMB 署名を有効にした後にネットワーク パフォーマンスが低下する問題の解決策について説明します。 Windows Server 2022 では、このシナリオのネットワーク パフォーマンスが向上します。
@@ -4955,8 +4865,8 @@ Windows Server 2016 と Windows Server 2019 を使用してセキュリティの
 1. RDMA 対応ネットワーク アダプターを使用して展開したり、 `Disable-NetAdapterRdma` コマンドレットを使用して RDMA を無効にしたりしないでください。
 2. SMB クライアントと SMB サーバーのバージョンに基づいて、パフォーマンスを最適化するために最適なソリューションを評価します。 SMB 署名ではメッセージの整合性が提供され、SMB 暗号化ではメッセージの整合性とプライバシーが提供され、最高レベルのセキュリティが提供されます。
 
-    - **SMB 3.0 (Windows Server 2012/Windows 8 で導入) ** - SMB 署名は SMB 暗号化よりも優れたパフォーマンスを提供します。
-    - **SMB 3.1 (Windows Server 2016/Windows 10 で導入) ** - SMB 暗号化は SMB 署名よりも優れたパフォーマンスを実現し、メッセージの整合性の保証に加えて、メッセージのプライバシーと共にセキュリティを強化する利点を備えています。
+    - **SMB 3.0 (Windows Server 2012/Windows 8 で導入)**  - SMB 署名は SMB 暗号化よりも優れたパフォーマンスを提供します。
+    - **SMB 3.1 (Windows Server 2016/Windows 10 で導入)**  - SMB 暗号化は SMB 署名よりも優れたパフォーマンスを実現し、メッセージの整合性の保証に加えて、メッセージのプライバシーと共にセキュリティを強化する利点を備えています。
 <!-- /MSL-PAGE -->
 
 ---
@@ -4965,8 +4875,6 @@ Windows Server 2016 と Windows Server 2019 を使用してセキュリティの
 ## TCP ACK を制御するための新しいレジストリ エントリ - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/registry-entry-control-tcp-acknowledgment-behavior
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: TCP 受信確認 (ACK) の数を決定する新しいレジストリ エントリである TcpAckFrequency を導入します。
 
 この記事では、TCP 受信確認 (ACK) の数を決定する新しいレジストリ エントリである TcpAckFrequency について説明します。
@@ -5001,8 +4909,6 @@ RFC 1122 で指定されているように、TCP は遅延受信確認を使用�
 ## 管理共有を削除する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/remove-administrative-shares
-- Service: windows-server
-- Article date: 2023-12-26
 - Summary: Windows Server で管理共有を削除する方法と、Windows Server で管理共有が自動的に作成されないようにする方法について説明します。
 
 この記事では、既定の管理共有を削除する方法と、これらの共有が Windows Server で自動的に作成されないようにする方法について説明します。
@@ -5081,8 +4987,6 @@ Windows Server で共有フォルダーを使用して共有リソースを管�
 ## WHOIS を使用してインターネット ドメインを調査する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/research-internet-domains-with-whois
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: WHOIS を使用してインターネット ドメインを調査する方法について説明します。
 
 この記事では、WHOIS を使用してインターネット ドメインを調査する方法について説明します。
@@ -5149,8 +5053,6 @@ InterNIC データベースに含まれる情報は、2 つのドメイン間の
 ## 一時的なポートの範囲を予約する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/reserve-a-range-of-ephemeral-ports
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: コンピューター上の一時的なポートの範囲を予約する方法について説明します。
 
 この記事では、コンピューター上の一時的なポートの範囲を予約する方法について説明します。
@@ -5223,8 +5125,6 @@ netsh コマンドを使用して動的ポート範囲を調整する方法の�
 ## NetShell ユーティリティを使用して TCP/IP をリセットする - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/reset-tcp-ip-net-shell
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: NetShell ユーティリティを使用して TCP/IP をリセットする方法について説明します。
 
 インターネット接続に問題がある場合は、TCP/IP のリセットを試みることができます。 この記事では、TCP/IP をリセットする 2 つの方法について説明します。
@@ -5395,8 +5295,6 @@ deleted SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\UseDomainNameDevoluti
 ## Robocopy でエラー 1338 または 87 が報告される場合がある - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/robocopy-may-report-error-1338-87
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: CIFS ファイル サーバーからファイルとそれに関連付けられているファイル セキュリティをコピーするときに発生するエラー 1338 またはエラー 87 の解決策を提供します。
 
 この記事では、CIFS ファイル サーバーからファイルとそれに関連付けられているファイル セキュリティをコピーするときに発生するエラー 1338 またはエラー 87 を修正するソリューションを提供します。
@@ -5436,8 +5334,6 @@ CIFS ファイル サーバーで、適切なツールを使用して、影響�
 ## 削除後にルート ヒントが再び表示される - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/root-hints-reappear-after-removed
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS サーバーから最後のルート ヒントを削除すると、削除されたルート ヒントの 1 つ以上が約 15 分後に再び表示されることがあります。
 
 *元の KB 番号:* 818020
@@ -5484,8 +5380,6 @@ DNS サーバーのルート ヒントを更新するには、次の手順に従
 ## ネットワーク接続がない場合、ルーティングとリモート アクセス サービスが開始されない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/rras-doesnt-start
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ネットワーク接続がない場合、ルーティングおよびリモート アクセス サービスが開始しないことを説明します。
 
 この記事では、ネットワーク接続がない場合にルーティングとリモート アクセス サービス (RRAS) が開始されない問題の解決策を示します。
@@ -5519,8 +5413,6 @@ RemoteAccess の状態を確認するには、Windows タスク マネージャ�
 ## MS-CHAPv2 認証を使用すると VPN 接続が失敗する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/rras-vpn-connections-fail-ms-chapv2-authentication
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: MS-CHAPv2 認証を使用すると、Windows RAS Server への VPN 接続が失敗します。 解決方法を示します。
 
 この記事では、MS-CHAPv2 認証を使用するときに Windows RRAS サーバーへの VPN 接続が失敗する問題を解決します。
@@ -5574,8 +5466,6 @@ NPS サーバーまたは Radius サーバーで NPS サービスを再読み込
 ## サービス概要およびネットワーク ポート要件 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: マイクロソフトのクライアントおよびサーバー オペレーティング システム、サーバー ベースのアプリケーション、およびそのサブコンポーネントが、セグメント化されたネットワークで機能するために必要なポート、プロトコル、およびサービスの一覧を掲載しています。
 
 この資料では、Microsoft Windows Server システムに含まれる、マイクロソフトのクライアントおよびサーバーのオペレーティング システム、サーバー ベースのプログラム、およびそのサブコンポーネントで使用される、必須のネットワーク ポート、プロトコル、およびサービスについて説明します。 管理者およびサポート担当者は、この資料をガイドとして使用することにより、マイクロソフトのオペレーティング システムおよびプログラムがセグメント化されたネットワークでネットワーク接続を行うのに必要なポートおよびプロトコルを確認することができます。
@@ -6890,8 +6780,6 @@ Windows Media サービスで使用されるポートの詳細については、
 ## NIC チーミングを使用するコンピューターでサービスが自動的に再起動されない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/services-not-automatically-restart-nic-teaming
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: NIC チーミングを使用するコンピューターでサービスが自動的に再起動しない問題を解決します。
 
 この記事は、NIC チーミングを使用するコンピューターでサービスが自動的に再起動されない問題を解決するのに役立ちます。
@@ -6927,7 +6815,7 @@ NIC チーミングを中断すると、問題が解決する可能性があり�
 
 この問題を解決するには、次のいずれかの方法を使用します。
 
-- サービスの **Startup** の種類を **Automatic (Delayed Start) **に設定します。
+- サービスの **Startup** の種類を **Automatic (Delayed Start)** に設定します。
 - コンピューターの再起動後に SQL Server サービスを開始するスケジュールされたタスクを作成し、タスクに 1 分の遅延を設定します。
 - コンピューターで DAD を無効にします。
 
@@ -6940,8 +6828,6 @@ NIC チーミングを中断すると、問題が解決する可能性があり�
 ## インターネット接続の共有を設定する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/set-up-internet-connection-sharing
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Microsoft Windows Server 2003 ベースのコンピューターにインターネット接続共有 (ICS) をインストールする方法について説明します。
 
 この記事では、Microsoft Windows Server 2003 ベースのコンピューターにインターネット接続共有 (ICS) をインストールする方法について説明します。
@@ -6976,7 +6862,7 @@ ICS ホスト コンピューターに別のイーサネット アダプター�
 
 1. コンピューターを正しくシャットダウンし、ネットワーク アダプターを物理的に追加します。
 2. コンピューターを再起動します。
-3. **[新しいハードウェアの検出**] ダイアログ ボックスが表示され、インストールしたネットワーク アダプターの名前が一覧表示されたら、[** 次へ**] をクリックします。
+3. **[新しいハードウェアの検出**] ダイアログ ボックスが表示され、インストールしたネットワーク アダプターの名前が一覧表示されたら、[ **次へ**] をクリックします。
 4. **[ハードウェア デバイス ドライバーのインストール]ページで** **次**クリックします。
 5. **[ドライバー ファイルの割り当て**] ページで、インストールするネットワーク アダプターのドライバーを含むメディア オプションをクリックします。 たとえば、CD-ROM ドライブ、**Floppy ドライブ**またはハード ドライブ ディレクトリ**をクリック**。
 6. [ **Driver Files の検索結果** ] ページで、[ **Finish** をクリックします。
@@ -7014,7 +6900,7 @@ Administrators グループのメンバーとしてログオンし、インタ�
 2. [地域接続 **を右クリックし**プロパティの **をクリック**。
 3. [ **General** ] タブをクリックし、 **Client for Microsoft Networks** と **Internet Protocol (TCP/IP)** が表示されて選択されていることを確認します。
 4. [ **Internet Protocol (TCP/IP)**] をクリックし、[ **Properties**] をクリックします。
-5. [**General**] タブをクリックし、[IP アドレス**自動的に無効にする] をクリックし** ** [DNS サーバー アドレスを自動的に保持する**] をクリックします (これらのオプションがまだ選択されていない場合)。
+5. [**General**] タブをクリックし、[IP アドレス**自動的に無効にする] をクリックし**  **[DNS サーバー アドレスを自動的に保持する**] をクリックします (これらのオプションがまだ選択されていない場合)。
 6. [ **Advanced**] をクリックし、[IP 設定]、[DNS]、[WINS] タブの各種リストがすべて空であることを確認します。
 
     Note
@@ -7043,8 +6929,6 @@ ICS を構成するときに問題が発生しないようにするには、次�
 ## ルーティングとリモート アクセスを設定する方法 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/set-up-routing-remote-access-intranet
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: イントラネットのルーティングとリモート アクセスを設定する方法について説明します。
 
 この記事では、イントラネットのルーティングとリモート アクセスを設定する方法について説明します。
@@ -7199,8 +7083,6 @@ Windows Server 2003 ベースのドメインで混合モードが使用されて
 ## WINS サーバーの WINS アドレスを構成するときのエラーまたは接続の問題 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/setting-wins-server-options
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: WINS サーバーのプライマリ WINS アドレスとセカンダリ WINS アドレスを構成するときに発生する問題の解決策を提供します。
 
 この記事では、WINS サーバーの Windows インターネット ネーム サービス (WINS) アドレスを構成するときに発生する問題の解決策について説明します。
@@ -7270,8 +7152,6 @@ SRV1 と WINS2 の間で WINS レコードがレプリケートされると、�
 ## 単一ラベル ドメインの Microsoft サポート - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/single-label-domains-support-policy
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 単一ラベル ドメイン (SLD) に関する Microsoft のサポート ポリシーに関する情報を提供します。
 
 *元の KB 番号:* 2269810
@@ -7297,8 +7177,6 @@ Microsoft は、既存の SLD 構成を持つお客様に対し、[Microsoft サ
 ## Windows ソケット API プログラムを使用して TCP サーバーにデータをコピーすると、パフォーマンスが低下する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/slow-performance-copy-data-tcp-server-sockets-api
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows ソケット API プログラムを使用して TCP サーバーにデータをコピーするときにパフォーマンスが低下する問題の回避策について説明します。
 
 この記事では、Windows ソケット API プログラムを使用して TCP サーバーにデータをコピーするときにパフォーマンスが低下する問題の回避策について説明します。
@@ -7419,8 +7297,6 @@ Note
 ## SMB ファイル転送速度の低下 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/slow-smb-file-transfer
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 提供されているトラブルシューティングの手順を使用して、SMB ファイルの転送パフォーマンスの問題を解決する方法について説明します。
 
 サーバー メッセージ ブロック (SMB) は、既定の Windows ネットワーク ファイル システムの機能とプロトコルです。 ネットワーク ファイル転送速度は、いくつかのシステムおよびネットワーク要因の影響を受けます。 この記事では、SMB を使用してファイル転送のパフォーマンスに関する一般的な問題を解決する手順について説明します。
@@ -7578,8 +7454,6 @@ Office と SMB バイナリが最新であることを確認し、SMB サーバ�
 ## SMB マルチチャネルのトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/smb-multichannel-troubleshooting
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: SMB マルチチャネルのトラブルシューティング方法について説明します。
 
 この記事では、SMB マルチチャネルに関連する問題をトラブルシューティングする方法について説明します。
@@ -7654,8 +7528,6 @@ SMBv3.x 接続のネゴシエーションが行われていること、および
 ## Windows SMB サーバーが応答しない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/smb-server-unresponsive
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows SMB サーバーが応答しない場合の対処方法に関するエスカレーション エンジニアリングからの推奨事項を提供します
 
 この記事では、Windows Server メッセージ ブロック (SMB) サーバーが応答しなくなる理由と、問題のトラブルシューティング方法について説明します。
@@ -7689,8 +7561,6 @@ Windows 用デバッグ ツール (WinDbg) を使用してメモリ ダンプ �
 ## WINDOWS Server で TCP ポート 445 がリッスンしているときに SMB 共有にアクセスできない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/smb-sharing-not-accessible-when-tcp-port-445-listen
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: WINDOWS Server で TCP ポート 445 がリッスンしているときにサーバー メッセージ ブロック (SMB) 共有にアクセスできない問題の解決策を提供します。
 
 この記事では、ターゲット Windows Server で共有リソースが有効になっている場合でも、サーバー メッセージ ブロック (SMB) 共有リソースにアクセスできない問題の解決策を示します。
@@ -7813,8 +7683,6 @@ netsh advfirewall firewall add rule name="Windriver" dir=in program="C:\Program 
 ## サポートされていない DFS-R および DFS-N 展開シナリオ - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/support-policy-for-dfsr-dfsn-deployment
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: この記事では、Microsoft がサポートしていない DFS-R および DFS-N 展開シナリオについて説明します。
 
 この記事では、Microsoft がサポートしていない分散ファイル システム レプリケーション (DFS-R) および分散ファイル システム名前空間 (DFS-N) の展開シナリオについて説明します。
@@ -7867,8 +7735,6 @@ Note
 ## 共有リソースにアクセスするときのエラー 51 または 53 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/system-error-51-53-access-shared-resources
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 共有リソースにアクセスするときに発生するシステム エラー 51 または 53 の解決策を提供します。
 
 この記事では、共有リソースにアクセスするときに発生するシステム エラー 51 または 53 の解決策について説明します。
@@ -7922,8 +7788,6 @@ Microsoft ネットワークのファイルとプリンターの共有は、Micr
 ## システム エラー 67 が発生しました - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/system-error-67-network-name-cannot-be-found
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: "System error 67 has occurred. (システム エラー 67 が発生しました。) というエラー メッセージを修正するのに役立ちます。 ネットワーク名が見つかりません"。
 
 この記事は、"システム エラー 67 が発生しました。 ネットワーク名が見つかりません"。
@@ -7977,8 +7841,6 @@ Note
 ## インプレース アップグレード DC 後に SYSVOL DFSR の移行が失敗する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/sysvol-dfsr-migration-fails-after-in-place-upgrade
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ドメイン コントローラーを Windows Server 2019 にインプレース アップグレードした後に SYSVOL DFSR の移行が失敗する問題に対処します。
 
 この記事では、ドメイン コントローラーを Windows Server 2019 にインプレース アップグレードした後に SYSVOL DFSR の移行が失敗する問題の解決策を示します。
@@ -8103,8 +7965,6 @@ SYSVOL の DFSR に FRS を移行する方法の詳細については、次の�
 ## Windows Server 2012 R2 を実行しているファイル サーバー上の共有にドメイン ユーザーがアクセスすると、エラー (ターゲット アカウント名が正しくありません) - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/target-account-name-incorrect-error-access-file-share
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: イベント ID 4 とイベント ID 1097 がサーバー ログに記録される問題について説明します。 解決を提供します。
 
 この記事では、Windows Server 2012 R2 を実行しているファイル サーバー上の共有にユーザーがアクセスできない問題の解決策について説明します。
@@ -8167,8 +8027,6 @@ Microsoft は、これが Windows Server 2012 R2 の問題であることを確�
 ## SMB 接続中の TCP 3 ウェイ ハンドシェイク エラー - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/tcp-three-way-handshake-fails
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: SMB 接続中の TCP 3 ウェイ ハンドシェイク エラーについて。
 
 この記事では、SMB 接続中に伝送制御プロトコル (TCP) の 3 方向ハンドシェイクエラーのトラブルシューティングを行う方法について説明します。
@@ -8225,8 +8083,6 @@ Microsoft は、これが Windows Server 2012 R2 の問題であることを確�
 ## TCP トラフィックが停止する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/tcp-traffic-stops
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 受信側のスケーリングとインターネット接続共有の両方を有効にすると発生する問題について説明します。 この問題を解決するには、受信側のスケーリングまたはインターネット接続の共有を無効にします。
 
 この記事では、受信側のスケーリングとインターネット接続共有の両方を有効にした後に TCP トラフィックが停止する問題の解決策を示します。
@@ -8258,7 +8114,7 @@ Windows Server 2003 のネットワーク アダプター ドライバーで受�
 1. **[開始クリックし、実行をクリックし、「ncpa.cpl」と入力して、[OK] をクリック**。
 2. ネットワーク アダプター オブジェクトを右クリックし、 **Properties**をクリックします。
 3. [ **構成**] をクリックし、[ **Advanced** ] タブをクリックします。
-4. **Property**の一覧で**をクリック** **をクリックして** **値**の一覧でOK**をクリック **します。
+4. **Property**の一覧で**をクリック** **をクリックして** **値**の一覧でOK**をクリック** します。
 5. ネットワーク アダプター オブジェクトごとに手順 2 から 4 を繰り返します。
 
 #### Windows Vista で受信側のスケーリングが有効になっているかどうかを確認する方法
@@ -8282,7 +8138,7 @@ Windows Vista で受信側のスケーリングが有効になっているかど
 
 #### 私のためにそれを修正
 
-この操作を自動的に行う場合は、 **[この問題の修正** ] リンクをクリックします。 次に、** [ファイルのダウンロード**] ダイアログ ボックスで**実行**をクリックし、このウィザードの手順に従います。
+この操作を自動的に行う場合は、 **[この問題の修正** ] リンクをクリックします。 次に、 **[ファイルのダウンロード**] ダイアログ ボックスで**実行**をクリックし、このウィザードの手順に従います。
 
 Note
 
@@ -8303,8 +8159,6 @@ Note
 ## TCP/IP パフォーマンスの既知の問題 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/tcpip-performance-known-issues
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 低速スループットと基になるネットワークに関する TCP/IP パフォーマンスの既知の問題について説明します。
 
 Note
@@ -8515,8 +8369,6 @@ Loopbacklargemtu
 ## TCP/IP 経由の 3 方向ハンドシェイク - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/three-way-handshake-via-tcpip
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: TCP 接続を開始または終了するときのクライアントとサーバー間の伝送制御プロトコル (TCP) の 3 方向ハンドシェイクのプロセスについて説明します。
 
 この記事では、TCP 接続を開始または終了するときのクライアントとサーバー間の伝送制御プロトコル (TCP) の 3 方向ハンドシェイク プロセスについて説明します。
@@ -8850,8 +8702,6 @@ RFC は、次のようにインターネット経由で取得できます。
 ## TRACERT を使用した TCP/IP の問題のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/trace-route-troubleshoot-tcp-ip-problems
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: TRACERT を使用して Windows の TCP/IP の問題をトラブルシューティングする方法について説明します。
 
 ### 概要
@@ -8941,8 +8791,6 @@ tracert -d -h maximum_hops -j host-list -w timeout target_host
 ## Always On VPN のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-always-on-vpn
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2016 での Always On VPN 展開の確認とトラブルシューティングの手順について説明します。
 
 この記事では、Always On VPN の展開を確認してトラブルシューティングする手順について説明します。
@@ -9234,8 +9082,6 @@ RAS コンピューター証明書の有効期限切れが問題である場合�
 ## DFS 名前空間のトラブルシューティングに関するガイダンス - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-dfs-namespace-guidance
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DFS 名前空間に関連するトラブルシューティング シナリオに関する一般的なガイダンスについて説明します。
 
 分散ファイル システム (DFS) 名前空間は、企業全体のファイル共有への分散名前空間アクセスを提供するように設計された Windows テクノロジです。
@@ -9359,8 +9205,6 @@ Note
 ## DHCP のトラブルシューティングに関するガイダンス - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-dhcp-guidance
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DHCP に関連するトラブルシューティング シナリオに関する一般的なガイダンスについて説明します。
 
 デバイスがネットワーク内で動作するには、IP アドレスを割り当てる必要があります。 IP アドレスは、手動または自動で割り当てることができます。 自動割り当ては、動的ホスト構成プロトコル (DHCP) サービス (Microsoft またはサード パーティのサーバー) によって処理されます。
@@ -9530,8 +9374,6 @@ DHCP サーバー サービスのデバッグ ログには、DHCP サーバー�
 ## DirectAccess のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-directaccess
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2016 での DirectAccess 展開のトラブルシューティングに関する情報を提供します。
 
 この記事では、DirectAccess 展開のトラブルシューティングに関する情報を提供します。
@@ -9558,8 +9400,6 @@ DHCP サーバー サービスのデバッグ ログには、DHCP サーバー�
 ## DirectAccess のトラブルシューティングに関するガイダンス - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-directaccess-guidance
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DirectAccess に関連するトラブルシューティング シナリオの一般的なガイダンスについて説明します。
 
 このガイドでは、Windows オペレーティング システムでの DirectAccess のトラブルシューティング情報を提供します。 これは、DirectAccess に関連する問題を特定して解決するのに役立つ設計となっています。
@@ -9692,8 +9532,6 @@ Note
 ## DirectAccess のトラブルシューティングのための DC と Kerberos のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-directaccess-server-console-dc-kerberos
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: この記事では、DirectAccess サーバーのトラブルシューティングのために DC と Kerberos のトラブルシューティングを行う方法について説明します。
 
 DirectAccess は、グループ ポリシー ポリシーのすべての構成を書き込みます。 ドメイン コントローラーへのアクセスの損失は、オペレーション コンソールで示されます。
@@ -9736,8 +9574,6 @@ KDC プロキシ サービスが実行されていない場合に発生する例
 ## DirectAccess サーバーのトラブルシューティングのための IP-HTTPS と IPSec のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-directaccess-server-console-ip-https-ipsec
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: この記事では、DirectAccess サーバーのトラブルシューティングのために IP-HTTPS と IPSec のトラブルシューティングを行う方法について説明します。
 
 この記事では、DirectAccess Server コンソール エラーの IP-HTTPS エラーと IPSec エラーのトラブルシューティング方法について説明します。
@@ -9890,8 +9726,6 @@ netsh int ipv6 set int 17 forwarding=enabled
 ## DNS イベント ID 4013 のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-dns-event-id-4013
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS サーバーが AD 統合 DNS ゾーンを読み込めない問題を解決します。
 
 この記事では、Windows の起動後に DNS サーバーロールをホストしているドメイン コントローラーの DNS イベント ログに記録されたイベント ID 4013 を解決します。
@@ -10240,8 +10074,6 @@ NTDS の起動時に DNS サーバー サービスを使用できない場合、
 ## DNS フォワーダーに関連する DNS 名前解決エラーのトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-dns-forwarders-related-failures
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS フォワーダーに関連する DNS 名前解決エラーのトラブルシューティング ガイドを提供します。
 
 外部名の名前検索を実行するように構成されたフォワーダー、条件付きフォワーダー、またはルート ヒントがあります。 ただし、 `nslookup` または `Resolve-DnsName`を使用して、クライアントからの外部名を解決することはできません。 この記事では、ドメイン ネーム システム (DNS) フォワーダー関連の名前解決エラーのトラブルシューティング方法について説明します。
@@ -10386,8 +10218,6 @@ Microsoft サポートからのサポートが必要な場合は、Microsoft サ
 ## DNS のトラブルシューティングに関するガイダンス - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS に関連するトラブルシューティング シナリオに関する一般的なガイダンスについて説明します。
 
 ### 概要
@@ -10593,8 +10423,6 @@ TSS は、 *C:\MS\_DATA* フォルダー内の圧縮ファイルにトレース�
 ## インターネットでの DNS 名前解決のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-dns-name-resolution
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Microsoft Windows Server でインターネット上の DNS 名前解決のトラブルシューティングを行う方法について説明します。
 
 この記事では、Microsoft Windows Server のインターネット上のドメイン ネーム システム (DNS) の名前解決をトラブルシューティングする方法について説明します。
@@ -10689,8 +10517,6 @@ Windows Server でインターネット アクセス用に DNS を構成する�
 ## DNS の清掃の問題のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-dns-scavenging-issues
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DNS の清掃に関する問題をトラブルシューティングする方法について説明します。
 
 この記事では、ドメイン ネーム システム (DNS) の清掃に関連する問題のトラブルシューティング方法について詳しく説明します。
@@ -10829,8 +10655,6 @@ Windows クライアント コンピューターでこのポリシーを適用�
 ## VPN 接続を確立しようとすると、"エラー 720: VPN 接続に接続できません" - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-error-720-when-establishing-a-vpn-connection
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: VPN 接続を確立しようとしたときに発生するエラー 720 のトラブルシューティング方法について説明します。
 
 この記事では、VPN 接続を確立しようとしたときに発生するエラー 720 のトラブルシューティング方法について説明します。
@@ -10865,7 +10689,7 @@ Description: The user dialed a connection named VPN Connection which has failed.
 
 **エラー 720: ERROR\_PPP\_NO\_PROTOCOLS\_CONFIGUREDは通常、WAN ミニポート (IP)** アダプターが PC に正しくバインドされていない場合に発生します。 これは、**WAN ミニポート (IP)** アダプターが正常に表示される場合でも、**デバイス マネージャー**の **Network アダプター** ノードを調べると当てはまります。
 
-このエラーの原因となるシナリオはいくつかあります。 エラーをトラブルシューティングするには、まず、 **WAN ミニポート (IP) **のリンクされたドライバーを確認します。
+このエラーの原因となるシナリオはいくつかあります。 エラーをトラブルシューティングするには、まず、 **WAN ミニポート (IP)** のリンクされたドライバーを確認します。
 
 1. 管理者特権で Windows PowerShell ウィンドウを開きます。
 2. 次のコマンドを実行し、**WAN ミニポート (IP)** インターフェイスの **Name** 値を検索します。
@@ -10922,7 +10746,7 @@ Disable-NetAdapterBinding -Name "<interface_name>" -IncludeHidden -AllBindings -
 
 ### シナリオ 3: WAN ミニポート (IP) インターフェイス ドライバーを再インストールする
 
-前のシナリオが適用されない場合、または手順でエラーが解決されない場合は、 **WAN ミニポート (IP) ** インターフェイス ドライバーを再インストールします。
+前のシナリオが適用されない場合、または手順でエラーが解決されない場合は、 **WAN ミニポート (IP)**  インターフェイス ドライバーを再インストールします。
 
 1. **デバイスマネージャー**を開きます。
 2. 名前が "WAN ミニポート" として始まるすべてのネットワーク アダプターを右クリックし、 **[デバイスのインストールを行う]**を選択します。 観察できるアダプターをいくつか次に示します。
@@ -10943,8 +10767,6 @@ Disable-NetAdapterBinding -Name "<interface_name>" -IncludeHidden -AllBindings -
 ## SMB ファイル サーバー上のイベント ID 1020 のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-event-id-1020-warnings-file-server
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: SMB ファイル サーバーでイベント ID 1020 をトラブルシューティングする方法について説明します。
 
 この記事では、サーバー メッセージ ブロック (SMB) ファイル サーバー上のイベント ID 1020 イベントをトラブルシューティングする方法について説明します。
@@ -11005,4 +10827,111 @@ Microsoft-Windows-SMBServer/Operational イベント ログの次のイベント
 - イベント ID 1032: サーバーは問題を検出しましたが、デバッグ情報を収集するためにライブ カーネル ダンプをキャプチャできませんでした。
 
 Windows では、ダンプ ファイルが *%SystemRoot%\LiveKernelReports* フォルダーに格納されます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"troubleshoot/windows-server/networking/troubleshoot-event-id-50-error"} -->
+## イベント ID 50 エラー メッセージのトラブルシューティング - Windows Server
+
+- Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/troubleshoot-event-id-50-error
+- Summary: イベント ID 50 エラー メッセージのトラブルシューティング方法について説明します。
+
+この記事は、イベント ID 50 エラー メッセージのトラブルシューティングに役立ちます。
+
+### 現象
+
+Windows が物理ディスクに情報を書き込むと、システム ログに次のイベント メッセージが記録されることがあります。
+
+>
+> イベント ID: 50 イベントの種類: 警告 イベント ソース: Ftdisk 説明: {遅延書き込みデータが失われました} システムがバッファーから \Device\HarddiskVolume4 にファイル データを転送しようとしました。 書き込み操作が失敗し、一部のデータのみがファイルに書き込まれた可能性があります。 データ: 0000: 00 00 04 00 02 00 56 00 0008: 00 00 00 00 32 00 04 80 0010: 00 00 00 00 00 00 00 00 0018: 00 00 00 00 00 00 00 00 0020: 00 00 00 00 00 00 00 00 0028: 11 00 00 80
+
+>
+> イベント ID: 26 イベントの種類: 情報 イベント ソース: アプリケーション ポップアップ 説明: Windows - 遅延書き込みに失敗しました: Windows はファイル \Device\HarddiskVolume4\Program Files\Microsoft SQL Server\MSSQL$INSTANCETWO\LOG\ERRORLOG のすべてのデータを保存できませんでした。 データが失われました。 このエラーは、コンピューターのハードウェアまたはネットワーク接続の障害が原因で発生している可能性があります。
+>
+> このファイルを別の場所に保存してみてください。
+
+これらのイベント メッセージは、まったく同じことを意味し、同じ理由で生成されます。 この記事では、イベント ID 50 について説明します。
+
+Note
+
+説明のデバイスとパス、およびこれらのメッセージ内の特定の 16 進データは、イベントの原因となった正確な状況によって異なります。
+
+### 詳細
+
+イベント ID 50 メッセージにはいくつかの異なるソースがあります。 たとえば、MRxSmb ソースからログに記録されたイベント ID 50 メッセージは、リダイレクターに関連するネットワーク接続の問題がある場合に発生します。 この記事では、ディスク書き込みの問題を参照するイベント ID 50 メッセージについて説明します。 イベント ID 50 メッセージを確認して、ディスク書き込みの問題を参照していることと、この記事が適用されることを確認します。
+
+このコンテキストでは、Windows が (ハードウェア レベルのキャッシュではなく) ファイル システムのキャッシュ マネージャーから物理ディスクに情報を書き込もうとしたときに一般的なエラーが発生した場合、Windows はイベント ID 50 メッセージをログに記録します。 この書き込み動作は、書き戻しキャッシュまたは遅延書き込みキャッシュと呼ばれ、Windows のメモリ管理機能の一部です。 ライトバック キャッシュを使用すると、システムのパフォーマンスが向上します。 ただし、遅延書き込み操作でエラーが発生すると、データまたはボリュームの整合性が失われる可能性があります。
+
+通常、アプリケーションが Windows に書き込み要求を送信すると、Cache Manager は書き込み要求をキャッシュし、書き込みが成功したことをアプリケーションに報告します。 その後、キャッシュ マネージャーは物理ディスクにデータを書き込み、キャッシュをクリアします。 書き込み操作中にエラーが発生した場合、キャッシュ マネージャーがキャッシュをクリアすると、データは失われます。
+
+ログ 記録プロセスなど、重要でないデータを書き込むアプリケーションまたはプロセスは、キャッシュ マネージャーを使用して全体的なパフォーマンスを向上させます。 SQL Server などの重要なデータを書き込むアプリケーションでは、キャッシュ マネージャーは使用されません。 このようなアプリケーションでは、トランザクションがディスクに直接完了することを保証するために、 `FILE_FLAG_NO_BUFFERING` フラグを設定します。 ディスクへの直接書き込みでは、イベント ID 50 メッセージは生成されません。
+
+イベント ID 50 メッセージは、イベント ID 9 またはイベント ID 11 メッセージに似ています。 エラーは、イベント ID 9 またはイベント ID 11 メッセージで示されるエラーほど深刻ではありませんが、イベント ID 9 およびイベント ID 11 メッセージの場合と同じトラブルシューティング手法をイベント ID 50 メッセージに使用できます。 ただし、スタック内にあるものは、フィルター ドライバーやミニ ポート ドライバーなど、遅延損失の書き込みを引き起こす可能性があることを覚えておいてください。
+
+#### サンプル イベントのデコード
+
+この記事の「 Symptoms 」セクションでは、イベント ID 50 メッセージの次の例を示します。
+
+>
+> イベント ID: 50 イベントの種類: 警告 イベント ソース: Ftdisk 説明: {遅延書き込みデータが失われました} システムがバッファーから \Device\HarddiskVolume4 にファイル データを転送しようとしました。 書き込み操作が失敗し、一部のデータのみがファイルに書き込まれた可能性があります。 データ: 0000: 00 00 04 00 02 00 56 00 0008: 00 00 00 00 32 00 04 80 0010: 00 00 00 00 00 00 00 00 0018: 00 00 00 00 00 00 00 00 0020: 00 00 00 00 00 00 00 00 0028: 11 00 00 80
+
+##### ターゲット ディスクを識別する方法
+
+書き込み操作のターゲットであったディスクを識別するには、イベント ID メッセージの [説明] セクションのドライブに一覧表示されているシンボリック リンクを使用します (例: *\Device\HarddiskVolume4*。
+
+##### データ セクションをデコードする方法
+
+イベント ID 50 メッセージ (およびイベント ID 9、11、51 または同様の "DISK" メッセージ) には、問題の特定に使用できるバイナリ データが含まれます。 メッセージには、次のデータ セクションが含まれています。
+
+>
+> データ: 0000: 00 00 04 00 02 00 56 00 0008: 00 00 00 00 32 00 04 80 0010: 00 00 00 00 00 00 00 00 0018: 00 00 00 00 00 00 00 00 0020: 00 00 00 00 00 00 00 00 0028: 11 00 00 80
+
+Note
+
+イベント ID メッセージの 16 進数データを状態コードに変換する場合は、値がリトル エンディアン形式で表されることを覚えておいてください。
+
+次の表では、このメッセージの各オフセットが表す内容について説明します。
+
+| OffsetLengthValues | 長さ | 値 |
+| --- | --- | --- |
+| 0x00 | 2 | 未使用 |
+| 0x02 | 2 | ダンプ データ サイズ = 0x0004 |
+| 0x04 | 2 | 文字列の数 = 0x0002 |
+| 0x06 | 2 | 文字列へのオフセット |
+| 0x08 | 2 | イベント カテゴリ |
+| 0x0c | 4 | NTSTATUS エラー コード |
+| 0x10 | 8 | 未使用 |
+| 0x18 | 8 | 未使用 |
+| 0x20 | 8 | 未使用 |
+| 0x28 | 4 | NT 状態エラー コード |
+
+**NT 状態エラー コード**
+
+最終的な状態コードは、イベント ID 50 のメッセージに含まれる最も重要な情報です。 これは、書き込み要求が行われたときに返されるエラー コードであり、情報の重要なソースです。 この例では、最終的な状態コードは、データ セットの 6 行目の0x28に表示されます。 では "0028:" で始まり、この行には次の 4 つのオクテットが含まれます。
+
+>
+> 0028: 11 00 00 80
+
+イベント ID 50 メッセージの 16 進数データを状態コードに変換する場合、値はリトル エンディアン形式で表されていることに注意してください。 状態コードは関心のある唯一の情報であるため、BYTES ではなく WORDS 形式でデータを表示する方が簡単な場合があります。 これを行うと、バイトは正しい形式になり、データはすばやく解釈しやすくなります。
+
+データのビューを変更するには、**Event のプロパティウィンドウで Words** を選択します。 **Data Words** ビューでは、この例のデータ セクションは次のように読み上げられます。
+
+```output
+() Bytes (.) 
+Words 0000: 00040000 00560002 00000000 80040032 0010: 00000000 00000000 00000000 00000000 0020: 00000000 00000000 80000011
+```
+
+この場合、最終的な状態コードは0x80000011。 この状態コードは `STATUS_DEVICE_BUSY` にマップされ、デバイスが現在ビジー状態であることを意味します。 これは、書き込み操作が失敗した理由です。
+
+NT ステータス コードの詳細については、「 [NTSTATUS 値の使用](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/kernel/using-ntstatus-values)を参照してください。 コードの一覧は、Windows ソフトウェア 開発者キット (SDK) の *NTSTATUS でも入手できます。H* ファイル。
+
+**イベント カテゴリ コード**
+
+この例では、イベント カテゴリ コード (イベント ID 50 に関連付けられているコード) が 2 行目に一覧表示されています。 この行は "0008:" で始まり、次の行の最後の 4 バイトが含まれます。
+
+>
+> 0008: 00 00 00 00 32 00 04 80
+
+この場合、エラー コードは0x80040032され、 `IO_LOST_DELAYED_WRITE`に対応します。 この情報は、イベントの説明に "Lost Delayed-Write Data" と表示されます。
 <!-- /MSL-PAGE -->

@@ -9,8 +9,6 @@ Pages in this file: 77
 ## Microsoft Defender for Business のドキュメント - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business
-- Service: defender-business
-- Article date: 2023-09-07
 - Summary: Defender for Business は、コンピューター、タブレット、電話などのデバイスを保護するための中小企業向けのサイバーセキュリティ ソリューションです。 エンタープライズ レベルのセキュリティを備えたデバイスを低コストで保護します。 今すぐ Defender for Business で試してみてください。
 
 小規模または中規模のビジネスを保護するのに役立つシンプルで包括的なエンドポイント セキュリティにより、重要なことに集中できます。 手頃な価格でエンタープライズ レベルのセキュリティでコンピューター、タブレット、電話を保護します。 Defender for Business は、スタンドアロン サブスクリプションとして、または Microsoft 365 Business Premium の一部として利用できます。 新機能を確認する https://aka.ms/cybersecuritysmb.
@@ -69,8 +67,6 @@ Pages in this file: 77
 ## Microsoft Defender for Businessを取得する - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/get-defender-business
-- Service: defender-business
-- Article date: 2025-08-19
 - Summary: 中小企業向けのMicrosoft Defender for Businessエンドポイント保護を取得する方法について説明します。
 
 Microsoft Defender for Businessは、最大300人のユーザーを持つ中小企業向けに特別に設計されたエンドポイントセキュリティソリューションです。 詳細については、「[Microsoft Defender for Business](https://learn.microsoft.com/ja-jp/defender-business/mdb-overview)」に関するページを参照してください。
@@ -184,8 +180,6 @@ Defender for Businessを使用する場合は、次のポータルを使用し�
 ## Microsoft Defender for Businessでユーザーの追加およびライセンス割り当て - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-add-users
-- Service: defender-business
-- Article date: 2026-07-03
 - Summary: ユーザーの追加、Microsoft Defender for Businessライセンスの割り当て、デバイスの保護に役立つ多要素認証 (MFA) が有効になっていることを確認します。
 
 Microsoft Defender for Businessにサインアップしたら、最初にユーザーを追加し、ライセンスを割り当てます。 この記事では、ユーザーを追加してライセンスを割り当てる方法と、ユーザーに対して多要素認証 (MFA) が有効になっていることを確認する方法について説明します。
@@ -215,8 +209,6 @@ organizationでセキュリティの既定値が有効になっていること�
 ## Microsoft Defender for Business の攻撃面の縮小 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-asr
-- Service: defender-business
-- Article date: 2026-06-10
 - Summary: ASR ルール、制御されたフォルダー アクセス、ファイアウォール保護など、Microsoft Defender for Businessでの攻撃面の縮小機能について説明します。
 
 *攻撃面とは* 、組織内のネットワークやデバイスがサイバー攻撃に対して脆弱なあらゆる場所や方法を指します。 例:
@@ -263,8 +255,6 @@ Microsoft Defender ポータルで次のレポートを使用して、organizati
 ## Microsoft Defender for Businessにおける自動攻撃中断 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-attack-disruption
-- Service: defender-business
-- Article date: 2024-06-07
 - Summary: 自動攻撃妨害は、企業がランサムウェアの被害を抑えるのに役立ちます。 Defender for Businessがどのように脅威を抑え、チームに対応する時間を与えるかを学びましょう。
 
 人間が操作する攻撃は、次の目標を持つアクティブな攻撃です。
@@ -339,8 +329,6 @@ Microsoft Defender ポータルで次のレポートを使用して、organizati
 ## Microsoft Defender for Businessでセキュリティポリシーと設定を設定する - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-configure-security-settings
-- Service: defender-business
-- Article date: 2026-06-10
 - Summary: Microsoft Defender for Businessのセキュリティポリシーは、あなたのデバイスを保護するのに役立ちます。 DefenderポータルやIntuneでポリシーのレビュー、作成、編集方法を学びましょう。
 
 この記事では、セキュリティポリシーのレビュー、作成、編集方法と、[Microsoft Defender for Business](https://learn.microsoft.com/ja-jp/defender-business/mdb-overview)の詳細設定の操作方法をご紹介します。
@@ -395,8 +383,6 @@ Defender ポータルで管理するポリシーは、Intune管理センター�
 ## Microsoft Defender for Businessのデバイス グループ - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-create-edit-device-groups
-- Service: defender-business
-- Article date: 2026-07-03
 - Summary: Defender for Businessのデバイスグループでは、特定のデバイスにセキュリティポリシーを適用できます。 ポータルでデバイスグループの作成、表示、管理方法を学びましょう。
 
 Defender for Businessでは、*デバイス*グループと呼ばれるコレクションを通じてデバイスにポリシーを適用します。
@@ -471,8 +457,6 @@ Microsoft Intuneは、デバイスを管理および追跡するサービスで�
 ## セキュリティチームへのメール通知を設定しましょう - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-email-notifications
-- Service: defender-business
-- Article date: 2024-06-19
 - Summary: Defender for Businessのアラートと脆弱性についてセキュリティ チームに伝える電子メール通知を設定します。
 
 この記事では、セキュリティ チームの電子メール通知を設定する方法について説明します。
@@ -520,8 +504,6 @@ Defender for Businessのデバイス グループに電子メール通知を適�
 ## Microsoft Defender for Business よくある質問 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-faq
-- Service: defender-business
-- Article date: 2026-06-10
 - Summary: 中小企業向けのサイバーセキュリティ ソリューションであるDefender for Businessに関する質問に対する回答を取得します。
 
 この記事を使用して、Defender for Businessに関する質問に対する回答を取得します。
@@ -712,8 +694,6 @@ Defender for Endpoint Plan 2 エクスペリエンスを使用するには、次
 ## Microsoft Defender for Businessのファイアウォール - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-firewall
-- Service: defender-business
-- Article date: 2024-06-19
 - Summary: Defender for Businessの Windows ファイアウォール設定について説明します。 ファイアウォールは、不要なネットワーク トラフィックが会社のデバイスに流れるのを防ぐのに役立ちます。
 
 Defender for Businessには[、Windows ファイアウォール](https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/)を介したファイアウォール機能が含まれています。 ファイアウォール保護は、デバイスとの間のフローが許可されるネットワーク トラフィックを決定する規則を確立することで、デバイスをセキュリティで保護するのに役立ちます。
@@ -818,8 +798,6 @@ Defender for Businessには、Windows ファイアウォールを介したファ
 ## Microsoft Defenderポータルをご覧ください - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-get-started
-- Service: defender-business
-- Article date: 2024-07-03
 - Summary: Defender for Businessのセキュリティ センターは、Microsoft Defender ポータルです。 ポータルを移動し、次の手順を確認する方法について説明します。
 
 [Microsoft Defenderポータル](https://security.microsoft.com)は、Microsoft Defender for Businessの使い方と管理のためのワンストップショップです。 Defender ポータルには、開始に役立つ吹き出し、関連情報を表示するカード、さまざまな機能に簡単にアクセスできるナビゲーション バーが含まれています。
@@ -857,8 +835,6 @@ Defender for Businessには、Windows ファイアウォールを介したファ
 ## Microsoft 365 LighthouseとMicrosoft Defender for Business - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-lighthouse-integration
-- Service: defender-business
-- Article date: 2025-09-05
 - Summary: Microsoft Defender for Business が、Microsoft パートナー向けのセキュリティ ソリューションである Microsoft 365 Lighthouse とどのように統合されるかをご覧ください。
 
 Microsoft クラウド ソリューション プロバイダー (CSP) またはマネージド サービス プロバイダー (MSP) の場合は、[Microsoft 365 Lighthouse](https://learn.microsoft.com/ja-jp/microsoft-365/lighthouse/m365-lighthouse-overview)を使用して顧客のセキュリティを管理できます。 Defender for BusinessおよびMicrosoft Defender for EndpointはMicrosoft 365 Lighthouseと統合されています。 CSPやMSPはLighthouseを使って顧客のデータやデバイスを保護・管理できます。
@@ -878,8 +854,6 @@ Microsoft クラウド ソリューション プロバイダー (CSP) または�
 ## Microsoft Defender for Businessでデバイス管理 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-manage-devices
-- Service: defender-business
-- Article date: 2026-07-03
 - Summary: Defender for Businessでデバイスの追加、削除、管理方法を学びましょう。このツールは中小企業向けのエンドポイント保護を提供します。
 
 Defender for Businessでは、次のようにデバイスを管理できます。
@@ -981,8 +955,6 @@ Defender for Businessからデバイスを削除するには、「[デバイス�
 ## エンドポイントセキュリティサブスクリプションの変更 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-manage-subscription
-- Service: defender-business
-- Article date: 2025-03-05
 - Summary: Defender for Businessまたは Defender for Endpoint サブスクリプション設定を管理するためのオプションについて説明します。
 
 Microsoft Defender for BusinessとMicrosoft Defender for Endpointは、コンピューター、タブレット、電話などのデバイスを保護するセキュリティ サブスクリプションです。 Defender for Businessには、Defender for Endpoint Plan 1 の機能、Defender for Endpoint Plan 2 の一部の機能、および中小企業向けの一意の機能が含まれています。 詳細については、「[Defender for Business は Microsoft Defender for Endpoint とどう比較?」をご覧ください。](https://learn.microsoft.com/ja-jp/defender-business/mdb-overview#how-does-defender-for-business-compare-to-microsoft-defender-for-endpoint)
@@ -1016,8 +988,6 @@ Defender for Businessポリシーと設定に関するヘルプを表示する�
 ## Microsoft Defender for Businessにおけるモバイル脅威防御機能 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-mtd
-- Service: defender-business
-- Article date: 2025-09-25
 - Summary: Defender for Businessでのモバイル脅威防御の概要を確認します。 モバイル脅威防御に含まれる内容と、デバイスをオンボードする方法について説明します。
 
 Microsoft Defender for Businessは、Windows クライアントや Mac クライアントなどのデバイスに高度な脅威保護機能を提供します。 Defender for Businessには、モバイル脅威防御も含まれます。 モバイル脅威防御機能は、モバイル デバイスのオンボードにMicrosoft Intuneを使用する必要なく、Android および iOS デバイスを保護するのに役立ちます。
@@ -1062,8 +1032,6 @@ Microsoft Defender for Businessは、Windows クライアントや Mac クライ
 ## Microsoft Defender for Businessで次世代保護ポリシーをレビューまたは編集 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-next-generation-protection
-- Service: defender-business
-- Article date: 2025-09-24
 - Summary: Defender for Businessで次世代の保護ポリシーを表示および編集する方法について説明します。 これらのポリシーは、ウイルス対策とマルウェア対策の保護に関連します。
 
 Defender for Businessでは、次世代の保護には、コンピューターとモバイル デバイスに対する堅牢なウイルス対策とマルウェア対策保護が含まれています。 推奨設定の既定のポリシーは、Defender for Businessに含まれています。 既定のポリシーは、生産性を妨げずにデバイスとユーザーを保護するように設計されています。 ただし、ビジネス ニーズに合わせてポリシーをカスタマイズできます。
@@ -1156,8 +1124,6 @@ Defender for Businessは以下のセキュリティ設定を事前に設定し�
 ## Microsoft Defender for Businessからデバイスをオフボードする - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-offboard-devices
-- Service: defender-business
-- Article date: 2026-04-25
 - Summary: デバイスの交換やビジネスニーズの変化に応じて、Microsoft Defender for Businessからデバイスを削除またはオフボードする方法を学びましょう。
 
 デバイスを交換・退役させたり、ビジネスのニーズが変わった際には、Defender for Businessからデバイスをオフボードできます。 デバイスをオフボードすると、Defender for Businessへのデータ送信が停止します。 その地位は7日以内に `Inactive` に変わります。 すでに `Inactive`としてリストされている機器はオフボードする必要はありません。
@@ -1187,7 +1153,7 @@ Defender for Businessは以下のセキュリティ設定を事前に設定し�
 1. [Microsoft Defender ポータル](https://security.microsoft.com)に移動し、サインインします。
 2. ナビゲーション ウィンドウで、[**設定**] を選択し、[**エンドポイント**] を選択します。
 3. **デバイス管理** で、**オフボード設定** を選択します。
-4. ** Windows 10 や 11** などのオペレーティング システムを選択し、[**デバイスのオフボード**] の [**展開方法**] セクションで [**ローカル スクリプト**] を選択します。
+4. **Windows 10 や 11** などのオペレーティング システムを選択し、[**デバイスのオフボード**] の [**展開方法**] セクションで [**ローカル スクリプト**] を選択します。
 5. 確認画面で情報を確認し、[**ダウンロード**] を選択して続行します。
 6. **オフボーディング パッケージのダウンロード**を選択します。 オフボーディング パッケージをリムーバブル ドライブに保存することをお勧めします。
 7. オフボードする各デバイスでスクリプトを実行します。
@@ -1251,8 +1217,6 @@ Microsoft Intuneを使用して、iOS、iPadOS、Android デバイスなどの�
 ## Microsoft Defender for Business にデバイスをオンボードする - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-onboard-devices
-- Service: defender-business
-- Article date: 2026-04-26
 - Summary: 1 日目からデバイスを保護するために、デバイスをDefender for Businessにオンボードする方法を参照してください。 会社のデバイスをオンボーディングする方法はいくつかあります。
 
 この記事では、デバイスをDefender for Businessにオンボードする方法について説明します。
@@ -1615,8 +1579,6 @@ Linux Server のインスタンスをDefender for Businessにオンボードす�
 ## Defender for Business とは? - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-overview
-- Service: defender-business
-- Article date: 2025-08-27
 - Summary: 中小企業向けのサイバーセキュリティソリューションであるMicrosoft Defender for Businessについて学びましょう。
 
 Microsoft Defender for Businessは、[Microsoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint)に基づくエンドポイント セキュリティ ソリューションです。 Defender for Businessは、最大 300 人のユーザーを対象とした中小企業向けに設計されており、ランサムウェア、マルウェア、フィッシングなどの脅威からデバイスを保護します。
@@ -1694,8 +1656,6 @@ Microsoft 365 Business PremiumはDefender for Businessを含み、以下の図�
 ## 中小企業および Medium-Sized 企業と関わるMicrosoftパートナーのためのリソース - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-partners
-- Service: defender-business
-- Article date: 2025-09-05
 - Summary: 新しいセキュリティガイドをダウンロードするか、リモート監視・管理(RMM)ツールとプロフェッショナルサービス自動化(PSA)ソフトウェアを統合してください。
 
 中小企業は、セキュリティが重要であると認識していますが、多くの場合、専用のセキュリティ運用チームを持つ能力や専門知識がありません。 多くの場合、これらの顧客は、セットアップと構成、デバイスとネットワークのセキュリティの管理、アラートまたは検出された脅威への対処に関するヘルプを必要とします。 Microsoft パートナーがサポートを受けることができます。
@@ -1770,8 +1730,6 @@ Microsoft クラウド ソリューション プロバイダー (CSP) または 
 ## Microsoft Defender for Businessのポリシー順序を理解する - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-policy-order
-- Service: defender-business
-- Article date: 2025-09-23
 - Summary: Microsoft Defender for Businessのポリシーの順序は、デバイスが受け取る設定を決定します。 優先度の仕組みやカスタムポリシーの順序変更方法を学びましょう。
 
 Defender for Businessには、ユーザー デバイスの保護に役立つ[定義済みのポリシー](https://learn.microsoft.com/ja-jp/defender-business/mdb-view-edit-create-policies#default-policies-in-defender-for-business)が含まれています。 セキュリティ チームは [、新しいポリシーを追加](https://learn.microsoft.com/ja-jp/defender-business/mdb-view-edit-create-policies#create-a-new-policy) することもできます。
@@ -1804,8 +1762,6 @@ Defender for Businessには、ユーザー デバイスの保護に役立つ[定
 ## Microsoft Defender for Business で設定のレビューと編集 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-portal-advanced-feature-settings
-- Service: defender-business
-- Article date: 2025-09-23
 - Summary: Microsoft Defenderポータルの設定やDefender for Businessの高度な機能の閲覧と編集が可能です。
 
 [Microsoft Defender](https://security.microsoft.com)ポータルでは、ポータル設定や詳細機能などの設定を閲覧・編集できます。 この記事では、使用可能なさまざまな設定の概要と、Defender for Business設定を編集する方法について説明します。
@@ -1867,8 +1823,6 @@ organizationには、この記事に記載されている設定よりも多く�
 ## Microsoft Defender for Businessのレポート - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-reports
-- Service: defender-business
-- Article date: 2025-09-11
 - Summary: Defender for Businessのセキュリティ レポートの概要を取得します。 レポートには、検出された脅威、アラート、脆弱性、デバイスの状態が表示されます。
 
 いくつかのレポートは[Microsoft Defenderポータル](https://security.microsoft.com)で閲覧可能です。 これらのレポートを使用すると、セキュリティ チームは検出された脅威、デバイスの状態などの情報を表示できます。
@@ -2006,8 +1960,6 @@ Web 保護レポートには、フィッシング サイト、マルウェア �
 ## Microsoft Defender for Businessの要件 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-requirements
-- Service: defender-business
-- Article date: 2025-09-11
 - Summary: Microsoft Defender for Businessの前提条件は、サブスクリプション、ユーザーアカウント、ブラウザ、クライアントオペレーティングシステムを含みます。 設定前に必ず全員に会っていることを確認してください。
 
 この記事では、Defender for Businessの要件について説明します。
@@ -2044,8 +1996,6 @@ Web 保護レポートには、フィッシング サイト、マルウェア �
 ## Microsoft Defender for Businessにおける脅威への対応と軽減 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-respond-mitigate-threats
-- Service: defender-business
-- Article date: 2026-07-03
 - Summary: Defender ポータルのワークフロー例を使用して、Microsoft Defender for Businessで検出された脅威を調査、対応、軽減する方法について説明します。
 
 Microsoft Defender ポータルを使用すると、セキュリティ チームは検出された脅威に対応して軽減できます。 この記事では、Defender for Businessを使用して、ホーム ページで脅威インジケーターを確認し、デバイス インベントリ内の危険なデバイスを調査し、ウイルス対策スキャンの実行や自動調査の開始などの対応アクションを実行する方法の例について説明します。
@@ -2078,8 +2028,6 @@ Microsoft Defender ポータルを使用すると、セキュリティ チーム
 ## Microsoft Defender for Businessの修復アクションをレビュー - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-review-remediation-actions
-- Service: defender-business
-- Article date: 2026-07-03
 - Summary: 検出された脅威または疑わしい攻撃に対して実行された修復をDefender for Businessで表示します。
 
 システムが脅威を検知すると、それに対処するための対策が行われます。 特定の脅威やセキュリティ設定によっては、システムが自動的に修復措置を取るか、承認を待つことがあります。 修復アクションの例には、プロセスの実行を停止することや、スケジュールされたタスクを削除することが含まれます。
@@ -2125,8 +2073,6 @@ Defender for Businessには、いくつかの修復アクションが含まれ�
 ## Microsoft Defender for Businessでセキュリティ役割と権限を割り当てる - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-roles-permissions
-- Service: defender-business
-- Article date: 2026-07-03
 - Summary: サイバーセキュリティ チームにロールを割り当てます。 Defender for Businessのこれらのロールとアクセス許可について説明します。
 
 この記事では、Defender for Businessでセキュリティ ロールとアクセス許可を割り当てる方法について説明します。
@@ -2201,8 +2147,6 @@ Entra 管理センターで以下の手順を使ってユーザー アカウン�
 ## セキュリティ、プライバシー、コンプライアンス - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-security-privacy-compliance
-- Service: defender-business
-- Article date: 2024-05-31
 - Summary: Microsoft Defender for Businessは、深層防御とセキュリティ強化を用いてデバイスを保護します。 当社のセキュリティ、プライバシー、コンプライアンスに関する取り組みをご覧ください。
 
 Microsoft では、Defender for Businessのセキュリティ、プライバシー、コンプライアンスに取り組んでいます。 お客様の管理者およびセキュリティ チームは、この記事に記載されている情報を基に、お客様の組織とデータを安全に保つために当社が実施している手順を確認できます。
@@ -2241,8 +2185,6 @@ Defender for Businessでのコンプライアンスの詳細については、�
 ## Microsoft Defender for Business のセットアップと構成 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-setup-configuration
-- Service: defender-business
-- Article date: 2025-09-11
 - Summary: Defender for Businessサイバーセキュリティ ソリューションを設定する方法を参照してください。 デバイスをオンボードし、ポリシーを確認して、必要に応じて設定を編集します。
 
 この記事では、Defender for Businessの全体的なセットアップ プロセスについて説明します。
@@ -2323,8 +2265,6 @@ Microsoft 365 Business Premiumがある場合は、セットアップして構�
 ## Microsoft Defender for BusinessでストリーミングAPIを活用しましょう - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-streaming-api
-- Service: microsoft-365-security
-- Article date: 2026-07-03
 - Summary: Defender for BusinessのストリーミングAPIを使って、デバイス、ネットワーク、サインインイベントをMicrosoft Sentinel、Event Hubs、またはAzure Storageに送信してください。
 
 もしあなたの組織にセキュリティ オペレーション センター (SOC) があるなら、[Microsoft Defender for Endpoint ストリーミング API](https://learn.microsoft.com/ja-jp/defender-business/mdb-overview) を [Defender for Business](https://learn.microsoft.com/ja-jp/microsoft-365/business-premium/m365bp-overview) と [Microsoft 365 Business Premium](https://learn.microsoft.com/ja-jp/defender-endpoint/api/raw-data-export) で利用できます。 Microsoft Defender for Endpoint ストリーミング API を使用すると、デバイス ファイル、レジストリ、ネットワーク、サインイン イベントなどのデータを次のいずれかのサービスにストリーミングできます。
@@ -2430,8 +2370,6 @@ BLOB コンテナーは、イベントの種類ごとに作成されます。 �
 ## Microsoft Defender for Business トラブルシューティング - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-troubleshooting
-- Service: defender-business
-- Article date: 2023-05-05
 - Summary: Microsoft Defender for Businessの問題のトラブルシューティング。 セットアップまたはデバイス管理に関する問題を解決する方法を参照してください。
 
 この記事は、Defender for Businessで発生する可能性がある問題を解決するためのガイドとして使用します。
@@ -2531,8 +2469,6 @@ Defender for Businessでは、*Security Management for Microsoft Defender for En
 ## Microsoft Defender for Businessの学習リソース - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-tutorials
-- Service: defender-business
-- Article date: 2025-09-11
 - Summary: セキュリティ操作とDefender for Businessの開始に役立つ学習リソースの概要を確認します。
 
 セキュリティやDefender for Businessが初めての方も、セキュリティスキルを向上させたい方も、利用可能な学習リソースを活用し、提案されたシナリオを試すことができます。
@@ -2565,8 +2501,6 @@ Defender for Businessでは、*Security Management for Microsoft Defender for En
 ## Microsoft Defender for Businessでポリシーを閲覧または編集 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-view-edit-create-policies
-- Service: defender-business
-- Article date: 2026-06-10
 - Summary: Defender for Businessでサイバーセキュリティ ポリシーを表示、編集、作成、削除する方法について説明します。 セキュリティ ポリシーを使用してデバイスを保護します。
 
 Defender for Businessでは、デバイスに適用されるポリシーを通じてセキュリティ設定を設定します。 セットアップや設定の簡素化を助けるために、Defender for Businessにはいくつかの事前設定ポリシーが含まれています。 これらのポリシーは、導入後すぐに御社のデバイスを保護するのに役立ちます。 他の種類のポリシーを作成することも可能です。 詳細については、「[Microsoft Defender for Business でセキュリティ ポリシーと設定を設定、確認、編集する](https://learn.microsoft.com/ja-jp/defender-business/mdb-configure-security-settings)」をご覧ください。
@@ -2698,8 +2632,6 @@ Defender for Businessに最も関連するプロファイルは次のとおり�
 ## Microsoft Defender for Businessでインシデントの閲覧と管理 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-view-manage-incidents
-- Service: defender-business
-- Article date: 2026-07-03
 - Summary: インシデントとアラートを監視および管理し、Microsoft Defender for Businessのアラートの重大度レベルを理解する方法について説明します。
 
 Defender for Businessが脅威を検知しアラートを発動すると、インシデントが発生します。 会社のセキュリティ チームは、Microsoft Defender ポータルでインシデントを表示および管理できます。 この記事のタスクを実行するには、適切な権限が割り当てられている必要があります。 [Microsoft Defender for Businessの「セキュリティ ロールとアクセス許可」を](https://learn.microsoft.com/ja-jp/defender-business/mdb-roles-permissions)参照してください。
@@ -2761,8 +2693,6 @@ Defender for Businessは、実行できるアクションを推奨すること�
 ## Microsoft Defender for BusinessでMicrosoft Defender 脆弱性の管理ダッシュボードを見る - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-view-tvm-dashboard
-- Service: defender-business
-- Article date: 2025-09-11
 - Summary: Microsoft Defender 脆弱性の管理 ダッシュボードを使用して、Defender for Businessで対処する重要な項目を表示します。
 
 Defender for Businessには、セキュリティ チームの時間と労力を節約するために設計された脆弱性管理ダッシュボードが含まれています。 このダッシュボードでは、露出スコアを提供するだけでなく、公開されているデバイスに関する情報を表示したり、関連するセキュリティに関する推奨事項を確認したりできます。 Defender 脆弱性の管理 ダッシュボードを使用すると、次のことができます。
@@ -2801,8 +2731,6 @@ Microsoft Defender for Businessの脆弱性管理機能と機能は次のとお�
 ## Microsoft Defender for Businessでウェブコンテンツフィルタリングを設定する - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-web-content-filtering
-- Service: defender-business
-- Article date: 2026-07-03
 - Summary: Microsoft Defender for Businessで Web コンテンツ フィルター ポリシーを設定、表示、編集する方法について説明します。
 
 Web コンテンツ フィルタリングを使用すると、セキュリティ チームはコンテンツ カテゴリに基づいて Web サイトへのアクセスを追跡および規制できます。 Web コンテンツ フィルター ポリシーを設定すると、organizationの Web 保護を有効にします。
@@ -2850,8 +2778,6 @@ Web コンテンツのフィルター処理の詳細については、「 [Web �
 ## Microsoft Defender for Businessの新機能 - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/mdb-whats-new
-- Service: defender-business
-- Article date: 2026-07-03
 - Summary: Microsoft Defender for Businessの新機能や機能強化について学びましょう。製品のアップデート、新機能、機能の利用可能性の変更などです。
 
 この記事では、製品の更新、新機能、プレビューのお知らせ、機能の可用性の変更など、Microsoft Defender for Businessの最新リリースの新機能の一覧を示します。 これらのリリース ノートを使用して、変更された内容を最新の状態に保ち、更新プログラムが環境に与える影響を評価します。 現在プレビュー中の機能は、 **(プレビュー)** で示されます。
@@ -2949,8 +2875,6 @@ Microsoft 365 Business PremiumにはDefender for Businessが含まれていま�
 ## Microsoft Defender for Business トライアルユーザーガイド - Microsoft Defender for Business
 
 - Source: https://learn.microsoft.com/ja-jp/defender-business/trial-playbook-defender-business
-- Service: defender-business
-- Article date: 2026-07-03
 - Summary: このガイドを使用して、Defender for Business試用版を最大限に活用してください。 すぐに設定し、新しいセキュリティ機能をご使用いただけます。
 
 このガイドでは、試用版サブスクリプションの設定、デバイスのオンボード、セキュリティ ポリシーの構成、次世代の保護、エンドポイントの検出と対応、脆弱性管理などの主要な機能の使用について説明します。
@@ -3084,8 +3008,6 @@ Defender for Businessでは、デバイスのセキュリティを管理する�
 ## Microsoft Defender 脆弱性の管理 のドキュメント - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management
-- Service: defender-vuln-mgmt
-- Article date: 2022-03-03
 - Summary: Microsoft Defender 脆弱性の管理の概要とセットアップ情報を取得する
 
 継続的な脆弱性の検出と評価、リスクベースの優先順位付け、修復により、サイバー リスクを軽減します。
@@ -3151,8 +3073,6 @@ Defender for Businessでは、デバイスのセキュリティを管理する�
 ## Microsoft Defender 脆弱性の管理 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/defender-vulnerability-management
-- Service: defender-vuln-mgmt
-- Article date: 2025-05-08
 - Summary: Microsoft Defender 脆弱性の管理は、エンドポイントの脆弱性と構成ミスの検出、優先順位付け、修復にリスクベースのアプローチを使用します。
 
 注:
@@ -3263,8 +3183,6 @@ Microsoft Defender 脆弱性の管理に適用されるMicrosoft Defender for En
 ## Microsoft Defender 脆弱性の管理 のプランと機能を比較する - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/defender-vulnerability-management-capabilities
-- Service: defender-vuln-mgmt
-- Article date: 2025-02-28
 - Summary: Defender 脆弱性の管理オファリングを比較します。 プランの違いについて理解し、組織のニーズに合ったプランを選択します。
 
 注:
@@ -3369,8 +3287,6 @@ Windows 認証スキャン機能はサポートされなくなりました。 �
 ## Microsoft Defender 脆弱性の管理 に関するよく寄せられる質問 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/defender-vulnerability-management-faq
-- Service: defender-vuln-mgmt
-- Article date: 2025-05-02
 - Summary: Microsoft Defender 脆弱性の管理に関してよく寄せられる質問 (FAQ) に対する回答を確認します。
 
 注:
@@ -3531,8 +3447,6 @@ Windows 認証済みスキャンは、2025 年 12 月 18 日から非推奨に�
 ## Microsoft Defender 脆弱性の管理試用版について - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/defender-vulnerability-management-trial
-- Service: defender-vuln-mgmt
-- Article date: 2026-07-02
 - Summary: リアルタイムの資産検出、リスクベースの評価、組み込みの修復ツールなど、Microsoft Defender 脆弱性の管理試用版について説明します。 サインアップ方法、必要なロール、90 日間の試用版を延長または終了する方法について説明します。
 
 注:
@@ -3636,8 +3550,6 @@ Important
 ## デバイスの再起動の状態 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/device-restart-status
-- Service: defender-vuln-mgmt
-- Article date: 2025-11-25
 - Summary: Microsoft Defender 脆弱性の管理のデバイス再起動状態タグについて説明します
 
 注:
@@ -3683,8 +3595,6 @@ Microsoft Defender 脆弱性の管理のすべての機能を無料で試すこ�
 ## Microsoft Defender 脆弱性の管理での脆弱性評価のサポート - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/fixed-reported-inaccuracies
-- Service: defender-vuln-mgmt
-- Article date: 2025-07-07
 - Summary: 修正された報告された脆弱性評価の不正確さの一覧
 
 注:
@@ -3710,6 +3620,32 @@ organizationを脅かす可能性のあるセキュリティの脆弱性に関�
 
 次の表は、関連する脆弱性評価情報を月別に整理して示しています。
 
+### 2026 年 12 月
+
+| 不正確性レポートID | 説明 | 日付を修正 |
+| --- | --- | --- |
+| - | Lenovo ThinkStation P620 ファームウェア脆弱性における誤った推奨事項を修正 - CVE-2024-6364 | 2026年12月01日 |
+| 157655 | 「Oracle JRE の脆弱性 - CVE-2026-91403」における誤った推奨事項を修正しました | 2026年11月7日 |
+| - | 11月の脆弱性に対するWindows 11 Hotpatchの誤った推奨事項を修正 | 2026 年 12 月 7 日 |
+| - | IBM Gaming Servicesの検出ロジックの改善 | 2026年12月10日 |
+| 149299 | Zoom Workplace の検出ロジックの改善 | 2026年12月12日 |
+| - | Notepad++ 配下の誤った WireGuard および FlashBack Pro 5 の検出を修正しました | 2026年12月13日 |
+| 161389 | Windows Apps Client 下での誤った Windows Apps パッケージ検出を修正しました | 2026年12月13日 |
+| 159414 | Inductive Automation Ignition の検出ロジックが改善されました | 2026年12月15日 |
+| - | Microsoft Paint の検出ロジックが改善されました | 2026年12月15日 |
+| 150741 | Mobotix Mxcontrolcenter の検出ロジックが改善されました | 2026年12月15日 |
+| 161021 | Sophos Connect への MDVM サポートを追加 | 2026年12月15日 |
+| 160247 | Amazon CorrettoへのMDVMサポートを追加しました | 2026年12月15日 |
+| - | 12月の脆弱性に対する、Windows Hotpatch による誤った推奨を修正しました | 2016年12月26日 |
+| 158557 | Fortinet FortiClient 脆弱性における誤った推奨事項を修正 - CVE-2025-57741、CVE-2025-31365 | 2026年12月20日 |
+| 160933 | F5 Nginx 脆弱性における誤った推奨を修正 - CVE-2026-42055、CVE-2026-48142 | 2026年12月20日 |
+| 160234 | Schneider Electric EcoStruxure Control Expert の脆弱性に関する誤った推奨事項を修正 - CVE-2023-27976、CVE-2023-1548 | 2026年12月20日 |
+| 147271 | AutoDesk 3ds Max の脆弱性 - CVE-2026-0659 における誤った推奨を修正 | 2026年12月21日 |
+| 160617 | CVE-2026-12345の不正確な公開日を修正しました | 26年12月22日 |
+| 158239 | Rapid7 Insight Agent 脆弱性における誤った推奨事項を修正 - CVE-2026-115805 | 26年12月22日 |
+| - | Xplat マニフェストにおける Java バージョン検出の改善 | 26年12月22日 |
+| 154505 | Adobe ColdFusionの検出ロジックが改善されました | 2026年12月28日 |
+
 ### 2026 年 11 月
 
 | 不正確性レポートID | 説明 | 日付を修正 |
@@ -3724,8 +3660,13 @@ organizationを脅かす可能性のあるセキュリティの脆弱性に関�
 | - | Zoom Workplace の検出ロジックの改善 | 2026年11月7日 |
 | - | WordPress CPE を除外することで、脆弱性 - CVE-2024-32709、CVE-2022-44626、CVE-2022-44593 に関する誤った推奨事項を修正しました | 2026年11月9日 |
 | - | Microsoft JDBC ドライバー for SQL Server の MDVM サポートを追加しました | 26 年 11 月 10 日 |
-| 154075 | Zabbix Agent の検出ロジックを改善 | 2026年11月10日 |
+| 154075 | Zabbix Agent の検出ロジックを改善 | 26 年 11 月 10 日 |
 | - | Microsoft Windows Sysinternals Process Monitor に対する MDVM サポートを追加しました | 26 年 11 月 10 日 |
+| - | FortiClient Vulnerability - CVE-2026-70465 の誤った推奨事項を修正 | 2026年11月18日 |
+| - | .NET に正確な EOS 詳細を追加しました | 26年11月22日 |
+| - | 無効な .NET バージョン検出を削除しました | 2026 年 11 月 24 日 |
+| 158254 | Global Protect 脆弱性における誤った推奨事項を修正 - CVE-2026-0315、CVE-2026-0314 | 2026年11月28日 |
+| 159654 | Apple iTunesでのIsaacmarovitz Whisky検出の誤りを修正 | 26 年 11 月 29 日 |
 
 ### 2026 年 10 月
 
@@ -4682,8 +4623,6 @@ organizationを脅かす可能性のあるセキュリティの脆弱性に関�
 ## Microsoft Defender for Endpoint における構成ミスに関する推奨事項への対応 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/fixed-reported-inaccuracies-security-configuration-assessment
-- Service: defender-vuln-mgmt
-- Article date: 2026-03-24
 - Summary: 修正された、報告済みの構成ミスに関する推奨事項の不正確な内容の一覧
 
 注:
@@ -4731,8 +4670,6 @@ organizationをリスクにさらす可能性があるセキュリティの構�
 ## Microsoft Defender 脆弱性の管理にサインアップする - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/get-defender-vulnerability-management
-- Service: defender-vuln-mgmt
-- Article date: 2025-03-06
 - Summary: Microsoft Defender 脆弱性の管理を取得する
 
 注:
@@ -4805,8 +4742,6 @@ Defender for Endpoint Plan 2 が既にある場合は、**Defender 脆弱性の�
 ## Microsoft Defender 脆弱性管理を導入する - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/mdvm-onboard-devices
-- Service: defender-vuln-mgmt
-- Article date: 2023-08-01
 - Summary: エンドポイントをMicrosoft Defender 脆弱性の管理 サービスにオンボードする方法について説明します
 
 注:
@@ -4855,8 +4790,6 @@ Defender 脆弱性の管理からデバイスをオフボードするには、[M
 ## Microsoft Defender 脆弱性の管理とMicrosoft セキュリティ露出管理の統合 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/microsoft-defender-vulnerability-management-exposure-management
-- Service: defender-vuln-mgmt
-- Article date: 2026-01-28
 - Summary: Microsoft Defender 脆弱性の管理とMicrosoft セキュリティ露出管理の統合について説明します。
 
 注:
@@ -4899,8 +4832,6 @@ Microsoft Defender 脆弱性の管理とMicrosoft セキュリティ露出管理
 ## イベントのタイムライン - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/threat-and-vuln-mgt-event-timeline
-- Service: defender-vuln-mgmt
-- Article date: 2025-11-25
 - Summary: イベント タイムラインは、リスクがorganizationに導入される方法と、リスクを減らすために発生した軽減策を解釈するのに役立つリスク ニュース フィードです。
 
 注:
@@ -5044,8 +4975,6 @@ Defender 脆弱性の管理 ダッシュボードで**、[露出スコア**] グ
 ## 試用版ユーザー ガイド - Microsoft Defender 脆弱性の管理 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/trial-user-guide-defender-vulnerability-management
-- Service: defender-vuln-mgmt
-- Article date: 2025-02-28
 - Summary: Microsoft Defender 脆弱性の管理 がすべてのユーザーとデータの保護にどのように役立つかをご確認ください。
 
 注:
@@ -5196,8 +5125,6 @@ Microsoft Defender ポータルに表示されたらすぐに、Defender 脆弱�
 ## デバイス値の割り当て - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-assign-device-value
-- Service: defender-vuln-mgmt
-- Article date: 2026-07-02
 - Summary: 資産の優先順位を区別するために、デバイスに低、通常、または高の値を割り当てる方法について説明します。
 
 注:
@@ -5254,8 +5181,6 @@ Defender 脆弱性の管理の露出スコアは、すべてのデバイスに�
 ## Microsoft Defender 脆弱性の管理を使用して脆弱なアプリケーションをブロックする - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-block-vuln-apps
-- Service: defender-vuln-mgmt
-- Article date: 2026-07-02
 - Summary: Microsoft Defender 脆弱性の管理の緩和策として、既知の脆弱性アプリバージョンをブロックしてください。 事前条件、ブロックおよび警告アクション、ファイルインジケーターが修復作業中に実行を妨げる方法について学びましょう。
 
 注:
@@ -5392,8 +5317,6 @@ organizationが`DisableLocalAdminMerge` グループ ポリシーをデプロイ
 ## Microsoft Defender 脆弱性の管理でのブラウザー拡張機能の評価 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-browser-extensions
-- Service: defender-vuln-mgmt
-- Article date: 2026-07-02
 - Summary: 環境にインストールされているブラウザー拡張機能については、Microsoft Defender 脆弱性の管理を参照してください。
 
 注:
@@ -5503,8 +5426,6 @@ API を使用すると、インストールされているバージョン、要�
 ## Microsoft Defender 脆弱性の管理の証明書インベントリ - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-certificate-inventory
-- Service: defender-vuln-mgmt
-- Article date: 2026-06-12
 - Summary: Microsoft Defender 脆弱性の管理で環境全体にインストールされている証明書を表示して評価し、期限切れ、脆弱、または脆弱な証明書を特定します。
 
 注:
@@ -5620,8 +5541,6 @@ Microsoft Defender 脆弱性の管理のすべての機能を無料で試すこ�
 ## Microsoft Defender 脆弱性の管理の概要ページ - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-dashboard-insights
-- Service: defender-vuln-mgmt
-- Article date: 2025-11-24
 - Summary: Microsoft Defender 脆弱性の管理の概要ページは、SecOps とセキュリティ管理者がサイバーセキュリティの脅威に対処し、organizationのセキュリティ回復性を構築するのに役立ちます。
 
 注:
@@ -5711,8 +5630,6 @@ Microsoft Defender 脆弱性の管理のすべての機能を無料で試すこ�
 ## サポート終了のソフトウェアとソフトウェアのバージョンを計画する - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-end-of-support-software
-- Service: defender-vuln-mgmt
-- Article date: 2026-07-02
 - Summary: サポートされなくなり、セキュリティ更新プログラムを受け取らないソフトウェアとソフトウェアのバージョンを検出して計画します。
 
 注:
@@ -5774,8 +5691,6 @@ Microsoft Defender 脆弱性の管理のすべての機能を無料で試すこ�
 ## Microsoft Defender 脆弱性の管理で例外を作成、表示、管理 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-exception
-- Service: defender-vuln-mgmt
-- Article date: 2026-07-02
 - Summary: 特定のデータを修復作業から除外するための例外の作成と管理方法、そしてMicrosoft Defender 脆弱性の管理でのリスク報告を改善する方法を学びましょう。
 
 注:
@@ -5922,8 +5837,6 @@ CVE例外を作成するには、以下の手順に従ってください:
 ## Microsoft Defender 脆弱性の管理の例外 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-exception-overview
-- Service: defender-vuln-mgmt
-- Article date: 2026-07-02
 - Summary: Microsoft Defender 脆弱性の管理で例外を作成、表示、管理して、修復作業からデータを除外し、リスク レポートを改善する方法について説明します。
 
 注:
@@ -6039,8 +5952,6 @@ Microsoft Defender 脆弱性の管理では、次の 2 種類の例外がサポ�
 ## Defender 脆弱性管理における露出のスコア - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-exposure-score
-- Service: defender-vuln-mgmt
-- Article date: 2026-05-12
 - Summary: Microsoft Defender 脆弱性の管理露出スコアによって、サイバーセキュリティの脅威に対するorganizationの脆弱性がどのように測定されるか、およびそれを減らす方法について説明します。
 
 注:
@@ -6161,8 +6072,6 @@ Microsoft Defender ポータルの **[脆弱性の管理**] セクションが *
 ## ファームウェアとハードウェアの評価 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-hardware-and-firmware
-- Service: defender-vuln-mgmt
-- Article date: 2026-07-02
 - Summary: 環境内のファームウェアとハードウェアのインベントリを評価し、ベンダーの詳細、弱点、脅威の分析情報、およびMicrosoft Defender 脆弱性の管理で公開されているデバイスを確認します。
 
 注:
@@ -6313,8 +6222,6 @@ API を使用すると、コンポーネントの種類、ベンダー、バー�
 ## 外部に公開されたデバイスの検出 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-hunt-exposed-devices
-- Service: defender-vuln-mgmt
-- Article date: 2026-07-02
 - Summary: Microsoft Defender 脆弱性の管理で高度なハンティングを使用して、ソフトウェアの脆弱性と重大度の高いアラートで公開されているデバイスを見つける方法について説明します。
 
 この記事では、Microsoft Defender 脆弱性の管理で高度なハンティング クエリを使用して、ソフトウェアの脆弱性にさらされ、重大度の高いアラートに関連するデバイスを特定する方法について説明します。 ここで提供されているスキーマ テーブルとサンプル クエリを使用して、ネットワーク全体で危険なデバイスを事前に見つけることができます。
@@ -6386,8 +6293,6 @@ Microsoft Defender 脆弱性の管理のすべての機能を無料で試すこ�
 ## Microsoft Defender 脆弱性の管理でLog4Shellの脆弱性を緩和する - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-manage-log4shell-guidance
-- Service: defender-vuln-mgmt
-- Article date: 2026-07-02
 - Summary: Microsoft Defender 脆弱性の管理を使用して、セキュリティに関する推奨事項と高度なハンティングを使用して、デバイス全体で Log4Shell (CVE-2021-44228) の露出を検出、監視、軽減します。
 
 注:
@@ -6603,8 +6508,6 @@ Apache log4j に関連するアクティブなセキュリティの推奨事項�
 ## デバイス用の Microsoft セキュア スコア - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-microsoft-secure-score-devices
-- Service: defender-vuln-mgmt
-- Article date: 2025-11-24
 - Summary: デバイスのスコアには、アプリケーション、オペレーティング システム、ネットワーク、アカウント、およびセキュリティ制御全体にわたるデバイスのセキュリティ構成状態の集合的な状態が表示されます。
 
 注:
@@ -6718,8 +6621,6 @@ Microsoft Defender ポータルの **[脆弱性の管理**] セクションが *
 ## ネットワーク共有構成の評価 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-network-share-assessment
-- Service: defender-vuln-mgmt
-- Article date: 2026-07-02
 - Summary: セキュリティで保護されていないネットワーク共有構成に関する脆弱性管理の推奨事項を確認し、これらの脆弱性が共有ファイルやフォルダーを攻撃者に公開する方法について説明します。
 
 Microsoft Defender 脆弱性の管理は現在、Microsoft Security Exposure Managementの一部となっています。 詳細については、以下の注記をご覧ください。
@@ -6789,8 +6690,6 @@ Microsoft Defender 脆弱性の管理のすべての機能を無料で試すこ�
 ## Microsoft Defender 脆弱性の管理の前提条件 & アクセス許可 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-prerequisites
-- Service: defender-vuln-mgmt
-- Article date: 2025-05-09
 - Summary: Microsoft Defender 脆弱性の管理の使用を開始する前に、関連する構成とアクセス許可があることを確認してください。
 
 注:
@@ -6836,8 +6735,6 @@ Defender 脆弱性管理では、[Microsoft Defender の統合ロールベース
 ## Microsoft Defender 脆弱性の管理を使用して脆弱性を修復する - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-remediation
-- Service: defender-vuln-mgmt
-- Article date: 2026-07-02
 - Summary: Defender 脆弱性の管理 で、セキュリティに関する推奨事項によって検出されたセキュリティ上の弱点を修復し、必要に応じて例外を作成します。
 
 注:
@@ -6927,8 +6824,6 @@ XDR/MDI プレビューのお客様かどうかに応じて、[**概要**] ま�
 ## セキュリティ ベースラインの評価 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-security-baselines
-- Service: defender-vuln-mgmt
-- Article date: 2026-05-19
 - Summary: 環境内のセキュリティ ベースラインについて確認する
 
 注:
@@ -7222,8 +7117,6 @@ CIS、STIG、および Microsoft ベンチマークの特定のバージョン�
 ## セキュリティに関する推奨事項 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-security-recommendation
-- Service: defender-vuln-mgmt
-- Article date: 2026-05-12
 - Summary: Microsoft Defender 脆弱性の管理の脅威、侵害の可能性、価値によって優先順位付けされた実用的なセキュリティの推奨事項を取得します。 脆弱性を修復する方法について説明します。
 
 注:
@@ -7430,8 +7323,6 @@ Defender for Endpoint で [IoT 統合のMicrosoft Defender](https://learn.micros
 ## ソフトウェア インベントリ - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-software-inventory
-- Service: defender-vuln-mgmt
-- Article date: 2026-10-14
 - Summary: Microsoft Defender 脆弱性の管理のソフトウェア インベントリ ページには、ソフトウェアで検出された脆弱性と脆弱性の数が表示されます。
 
 注:
@@ -7596,8 +7487,6 @@ API を使用して、organizationにインストールされているソフト�
 ## サポート対象オペレーティング システムのプラットフォームと機能 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-supported-os
-- Service: defender-vuln-mgmt
-- Article date: 2025-07-07
 - Summary: すべてのデバイスのアクティビティが適切に考慮されるように、Microsoft Defender 脆弱性の管理のオペレーティング システムまたはプラットフォームの要件を満たしていることを確認します。
 
 注:
@@ -7658,8 +7547,6 @@ Microsoft Defender ポータルの **[脆弱性の管理**] セクションが *
 ## ソフトウェアの使用状況に関する分析情報 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-usage-insights
-- Service: defender-vuln-mgmt
-- Article date: 2025-11-25
 - Summary: Microsoft Defender 脆弱性の管理を使用してソフトウェアの使用状況を評価する
 
 注:
@@ -7742,8 +7629,6 @@ Microsoft Defender 脆弱性の管理のすべての機能を無料で試すこ�
 ## Microsoft Defender 脆弱性の管理のソフトウェア コンポーネント - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-vulnerable-components
-- Service: defender-vuln-mgmt
-- Article date: 2026-07-02
 - Summary: Defender 脆弱性の管理の [ソフトウェア コンポーネント] ページを使用して、脆弱なソフトウェア コンポーネントと依存関係を特定し、関連するリスクを確認し、修復ガイダンスを見つけます。
 
 注:
@@ -7861,8 +7746,6 @@ Defender 脆弱性の管理では、次のソフトウェア コンポーネン�
 ## 脆弱なデバイスのレポート - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-vulnerable-devices-report
-- Service: defender-vuln-mgmt
-- Article date: 2022-03-04
 - Summary: デバイスの露出の息と範囲を把握できるように、脆弱なデバイスの傾向と現在の統計情報を示すレポート。
 
 注:
@@ -7932,8 +7815,6 @@ Microsoft Defender 脆弱性の管理のすべての機能を無料で試すこ�
 ## 組織の脆弱性 - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-weaknesses
-- Service: defender-vuln-mgmt
-- Article date: 2026-09-10
 - Summary: organizationで実行されているソフトウェアで見つかった脆弱性の一般的な脆弱性と公開 (CVE) ID を一覧表示します。 Microsoft Defender脆弱性管理機能によって検出されます。
 
 注:
@@ -8128,8 +8009,6 @@ CVE 例外を使用して、環境内の分析から特定の CVEs を選択的�
 ## セキュリティ アドバイザリ - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-weaknesses-security-advisories
-- Service: defender-vuln-mgmt
-- Article date: 2025-11-25
 - Summary: organization内のデバイスのファームウェア セキュリティ アドバイザリを一覧表示します。 Microsoft Defender脆弱性管理機能によって検出されます。
 
 注:
@@ -8182,8 +8061,6 @@ Microsoft Defender ポータルで、[脆弱性管理**のセキュリティ ア
 ## ゼロデイ脆弱性を軽減する - Microsoft Defender Vulnerability Management
 
 - Source: https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-zero-day-vulnerabilities
-- Service: defender-vuln-mgmt
-- Article date: 2025-11-24
 - Summary: Microsoft Defender 脆弱性の管理を使用して、環境内のゼロデイ脆弱性を見つけて軽減する方法について説明します。
 
 注:

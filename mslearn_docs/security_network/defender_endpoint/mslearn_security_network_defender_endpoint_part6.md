@@ -5,12 +5,287 @@ Pages in this file: 68
 
 ---
 
+<!-- MSL-PAGE {"url":"defender-endpoint/mac-updates"} -->
+## macOS でMicrosoft Defender for Endpointの更新プログラムをデプロイする - Microsoft Defender for Endpoint
+
+- Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mac-updates
+- Summary: macOS上でMicrosoft AutoUpdateとmsupdateを使ってMicrosoft Defender for Endpointのソフトウェアアップデートやアップデートチャネルを管理する方法を学びましょう。
+
+macOS版のMicrosoft Defender for Endpointは、Microsoft AutoUpdate(MAU)を通じてソフトウェアアップデートを受け取ります。 セキュリティ管理者は、MAUの設定プロファイルを使って自動更新や更新チャネルを制御したり、 `msupdate` コマンドラインツールを使ってオンデマンドで更新を開始することができます。
+
+デフォルトでは、MAUは定期的にアップデートをチェックし、自動的にダウンロード・インストールを行います。 組織内のmacOSデバイスのアップデート動作を設定するために管理された設定を展開してください。
+
+警告
+
+macOS 上の Defender for Endpoint の各バージョンは、6 か月後に自動的に期限切れに設定されます。 期限切れのバージョンは引き続きセキュリティ インテリジェンス更新プログラムを受け取りますが、最新バージョンをインストールして、利用可能なすべての機能強化と機能強化を取得することをお勧めします。 インストール済みの製品バージョンの有効期限を確認するには、 `product_expiration` ヘルスフィールドを使ってください:
+
+```bash
+mdatp health --field product_expiration
+```
+
+### Msupdate の使用
+
+MAUには `msupdate` コマンドラインツールが含まれており、IT管理者が更新開始のタイミングをより正確に管理できます。 コマンドの完全な構文と要件については、「[msupdateを使ってMac用のMicrosoftアプリケーションを更新](https://learn.microsoft.com/ja-jp/deployoffice/mac/update-office-for-mac-using-msupdate)する」をご覧ください。
+
+エンドポイントのDefenderのMAUアプリケーション識別子は`WDAV00`です。 Terminalで以下のコマンドを実行して、最新のDefender for Endpointアップデートをダウンロード・インストールしてください:
+
+```bash
+cd /Library/Application\ Support/Microsoft/MAU2.0/Microsoft\ AutoUpdate.app/Contents/MacOS
+./msupdate --install --apps wdav00
+```
+
+### Microsoft AutoUpdate の基本設定を設定する
+
+モバイルデバイス管理(MDM)ソリューションを通じて、デバイスレベルの設定プロファイルでMAUの設定を展開します。 以下の設定は、アップデートチャネルおよびローカルユーザーが利用できる更新オプションを制御します。
+
+#### チャネル名を設定する
+
+完全な優先定義については [`ChannelName`](https://learn.microsoft.com/ja-jp/deployoffice/mac/mau-preferences#channelname)を参照してください。
+
+チャンネルはMAUを通じて提供される更新の種類と頻度を決定します。 `Beta`に割り当てられたデバイスは、`Preview`や`Current`に割り当てられたデバイスより先にエンドポイント機能の新しいDefenderを受け取ります。
+
+`Current`チャンネルは最も安定した製品バージョンを含み、デフォルトです。 `ChannelName`が欠落または無効であれば、MAUは`Current`を使用します。
+
+重要
+
+Microsoft AutoUpdate バージョン4.29(2020年11月)以前は、チャンネル名が異なっていました:
+
+- `Beta` は `InsiderFast` と名付けられました。
+- `Preview` は `External` と名付けられました。
+- `Current` は `Production` と名付けられました。
+
+ヒント
+
+`Beta`や`Preview`に少数のテストデバイスを割り当て、新機能を評価し、より広範な展開前に早期フィードバックを提供しましょう。
+
+- **ドメイン**: `com.microsoft.autoupdate2`
+- **キー**: `ChannelName`
+- **データ型:** 文字列
+- **Defender for Endpoint でサポートされている値**:
+    - `Beta`開発中の最新機能を受け取ります。 このチャンネルはテストおよび問題報告のみに使用されます。
+    - `Preview`公式リリースのプレビューを受け取る。
+    - `Current`公式リリースを受け取り、デフォルトのチャンネルです。
+
+警告
+
+グローバル `ChannelName` 設定は、MAUを通じて更新されたすべてのアプリケーションのチャンネルを変更します。 エンドポイントチャネルのDefenderのみを変更する場合は、`[channel-name]`を`Beta`、`Preview`、または`Current`に置き換え、以下のコマンドを実行します。
+
+```bash
+defaults write com.microsoft.autoupdate2 Applications -dict-add "/Applications/Microsoft Defender.app" " { 'Application ID' = 'WDAV00' ; 'App Domain' = 'com.microsoft.wdav' ; ChannelName = '[channel-name]' ; }"
+```
+
+管理者は、Deployの例設定プロファイル内のDefender固有の設定プロファイルを使用することで、アプリごとの設定を展開することもできます。
+
+#### 制御マニュアルの更新チェック
+
+完全な優先定義については [`EnableCheckForUpdatesButton`](https://learn.microsoft.com/ja-jp/deployoffice/mac/mau-preferences#enablecheckforupdatesbutton)を参照してください。
+
+`EnableCheckForUpdatesButton` 設定は、ローカルユーザーが MAU のユーザー インターフェイスで更新の確認を開始したり、**Update All** を選択したりできるかどうかを制御します。
+
+- **ドメイン**: `com.microsoft.autoupdate2`
+- **キー**: `EnableCheckForUpdatesButton`
+- **データ型**:ブール値
+- **使用可能な値**:
+    - `true` (デフォルト):手動更新制御を有効にします。
+    - `false`: 手動更新制御を無効にします。
+
+#### 更新チャネルの選択を制御
+
+完全な優先定義については [`DisableInsiderCheckbox`](https://learn.microsoft.com/ja-jp/deployoffice/mac/mau-preferences#disableinsidercheckbox)を参照してください。
+
+過去の `DisableInsiderCheckbox` の優先順位は、ローカルユーザーがMAUユーザーインターフェースで `Beta` チャネルか `Preview` チャネルを選択できるかを制御します。
+
+- **ドメイン**: `com.microsoft.autoupdate2`
+- **キー**: `DisableInsiderCheckbox`
+- **データ型**:ブール値
+- **使用可能な値**:
+    - `false` (デフォルト):ユーザーが更新チャネルを選択できます。
+    - `true`: チャンネル選択の更新を無効にします。
+
+### 設定プロファイルの例をデプロイする
+
+MDMソリューションやグローバルMAUチャネル、Defender専用チャネルの設定に基づき、以下の例プロファイルのいずれかをご利用ください。 世界的な例:
+
+- デバイスを `Current` チャンネルに割り当ててください。
+- 自動的にアップデートをダウンロード・インストールします。
+- MAUユーザーインターフェースで手動更新コントロールを有効にしてください。
+- ユーザーが更新チャンネルを選択できるようにしましょう。
+
+警告
+
+本番環境でプロファイルをデプロイする前に、これらの例設定を確認してカスタマイズしてください。
+
+#### JAMF Pro
+
+>
+> Jamf Proは別のサードパーティ製品で、Defender for Endpointの一部ではなく、Defender for Endpointのサブスクリプションにも含まれていません。 Jamf Proを使用するには、組織内で別のJamf Proサブスクリプションが必要です。 製品およびサブスクリプション情報については、 [Jamf Pro](https://www.jamf.com/products/jamf-pro/)をご覧ください。 もし御社でJamf Proを使用していない場合は、この記事の別の設定方法を使ってください。
+
+Jamf Proの場合、以下のプロパティリストを使って `com.microsoft.autoupdate2` 好みドメイン内のグローバルMAU設定を設定します:
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>ChannelName</key>
+    <string>Current</string>
+    <key>HowToCheck</key>
+    <string>AutomaticDownload</string>
+    <key>EnableCheckForUpdatesButton</key>
+    <true/>
+    <key>DisableInsiderCheckbox</key>
+    <false/>
+</dict>
+</plist>
+```
+
+#### Intune
+
+>
+> Microsoft Intuneは、エンドポイント機能のDefenderを構成してデバイスに配布するための推奨ツールです。 ただし、Intune はエンドポイントのDefenderの一部ではない別個の製品であり、すべてのサブスクリプションに含まれているわけではありません。 Intune を使用するには、Intune を含むサブスクリプションが必要です。または、スタンドアロン サブスクリプションまたはアドオンとして個別に購入することもできます。 Intune をお持ちでない場合は、この記事の他の方法のいずれかを使用できます。 詳細については、「[Microsoft Intune のライセンス](https://learn.microsoft.com/ja-jp/intune/intune-service/fundamentals/licenses)」を参照してください。
+
+Intuneの場合は、以下の完全な構成プロファイルを使用してグローバルMAU設定を設定できます:
+
+```XML
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1">
+    <dict>
+        <key>PayloadUUID</key>
+        <string>B762FF60-6ACB-4A72-9E72-459D00C936F3</string>
+        <key>PayloadType</key>
+        <string>Configuration</string>
+        <key>PayloadOrganization</key>
+        <string>Microsoft</string>
+        <key>PayloadIdentifier</key>
+        <string>com.microsoft.autoupdate2</string>
+        <key>PayloadDisplayName</key>
+        <string>Microsoft AutoUpdate settings</string>
+        <key>PayloadDescription</key>
+        <string>Microsoft AutoUpdate configuration settings</string>
+        <key>PayloadVersion</key>
+        <integer>1</integer>
+        <key>PayloadEnabled</key>
+        <true/>
+        <key>PayloadRemovalDisallowed</key>
+        <true/>
+        <key>PayloadScope</key>
+        <string>System</string>
+        <key>PayloadContent</key>
+        <array>
+            <dict>
+            <key>PayloadUUID</key>
+            <string>5A6F350A-CC2C-440B-A074-68E3F34EBAE9</string>
+            <key>PayloadType</key>
+            <string>com.microsoft.autoupdate2</string>
+            <key>PayloadOrganization</key>
+            <string>Microsoft</string>
+            <key>PayloadIdentifier</key>
+            <string>com.microsoft.autoupdate2</string>
+            <key>PayloadDisplayName</key>
+            <string>Microsoft AutoUpdate configuration settings</string>
+            <key>PayloadDescription</key>
+            <string/>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>PayloadEnabled</key>
+            <true/>
+            <key>ChannelName</key>
+            <string>Current</string>
+            <key>HowToCheck</key>
+            <string>AutomaticDownload</string>
+            <key>EnableCheckForUpdatesButton</key>
+            <true/>
+            <key>DisableInsiderCheckbox</key>
+            <false/>
+            </dict>
+        </array>
+    </dict>
+</plist>
+```
+
+#### IntuneでDefender専用チャンネルを設定する
+
+他のMicrosoftアプリケーションを既存のチャネルに残し、エンドポイントに`Current`Defenderを割り当てるには、前のグローバルプロファイルの代わりに以下のプロファイルを使用してください。 グローバルチャネルとDefender専用オーバーライドを設定するには、両方の設定を1つの管理プロファイルに統合してください。
+
+```XML
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1">
+    <dict>
+        <key>PayloadUUID</key>
+        <string>B762FF60-6ACB-4A72-9E72-459D00C936F3</string>
+        <key>PayloadType</key>
+        <string>Configuration</string>
+        <key>PayloadOrganization</key>
+        <string>Microsoft</string>
+        <key>PayloadIdentifier</key>
+        <string>com.microsoft.autoupdate2</string>
+        <key>PayloadDisplayName</key>
+        <string>Microsoft AutoUpdate settings</string>
+        <key>PayloadDescription</key>
+        <string>Microsoft AutoUpdate configuration settings</string>
+        <key>PayloadVersion</key>
+        <integer>1</integer>
+        <key>PayloadEnabled</key>
+        <true/>
+        <key>PayloadRemovalDisallowed</key>
+        <true/>
+        <key>PayloadScope</key>
+        <string>System</string>
+        <key>PayloadContent</key>
+        <array>
+            <dict>
+            <key>PayloadUUID</key>
+            <string>5A6F350A-CC2C-440B-A074-68E3F34EBAE9</string>
+            <key>PayloadType</key>
+            <string>com.microsoft.autoupdate2</string>
+            <key>PayloadOrganization</key>
+            <string>Microsoft</string>
+            <key>PayloadIdentifier</key>
+            <string>com.microsoft.autoupdate2</string>
+            <key>PayloadDisplayName</key>
+            <string>Microsoft AutoUpdate configuration settings</string>
+            <key>PayloadDescription</key>
+            <string/>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>PayloadEnabled</key>
+            <true/>
+            <key>Applications</key>
+            <dict>
+                <key>/Applications/Microsoft Defender.app</key>
+                <dict>
+                    <key>App Domain</key>
+                    <string>com.microsoft.wdav</string>
+                    <key>Application ID</key>
+                    <string>WDAV00</string>
+                    <key>ChannelName</key>
+                    <string>Current</string>
+                </dict>
+            </dict>
+            </dict>
+        </array>
+    </dict>
+</plist>
+```
+
+管理方法の維持手順を用いて適切なプロファイルを展開します:
+
+- **Jamf Pro**: [カスタムコンピュータ構成プロファイルを展開](https://learn.jamf.com/r/technical-articles/Deploying_Custom_Computer_Configuration_Profiles_Using_the_Application_and_Custom_Settings_Payload)する手順に従ってください。 Jamf Proプロパティリストをアップロードし、 **プリファレンスドメイン** を `com.microsoft.autoupdate2`に設定してください。
+- **Microsoft Intune**:[ステップ8:Microsoft AutoUpdate](https://learn.microsoft.com/ja-jp/defender-endpoint/mac-install-with-intune#step-8-microsoft-autoupdate)に従い、選択した完全な構成プロファイルをデバイスチャネルカスタムプロファイルとして展開します。
+
+Endpointの別チャンネルをDefenderに割り当てるには、`Applications`辞書のDefenderエントリの下に`ChannelName`キーを追加してください。 エンドポイント値の対応Defenderは`Beta`、`Preview`、`Current`です。
+
+設定の詳細については、「[Microsoft AutoUpdate](https://learn.microsoft.com/ja-jp/deployoffice/mac/mau-preferences#howtocheck)の設定設定」をご覧ください。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"defender-endpoint/machine-groups"} -->
 ## Microsoft Defender for Endpointでデバイス グループを作成および管理する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/machine-groups
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-02
 - Summary: デバイス グループを作成し、そのグループに適用されるルールを確認して自動修復レベルを設定する
 
 ### Overview
@@ -126,8 +401,6 @@ Important
 ## デバイス タグとターゲット デバイスの作成と管理 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/machine-tags
-- Service: defender-endpoint / reference
-- Article date: 2026-02-25
 - Summary: デバイス タグ、デバイス グループ、およびターゲット設定を使用して、デバイスを整理し、Microsoft Defender for Endpointで大規模なセキュリティ アクションを適用します。
 
 Microsoft Defender for Endpointのデバイス ターゲット設定は、2 つのステージに従います。最初に、ビジネス コンテキストでデバイスにラベルを付ける**タグを作成**し、そのタグに基づいて**デバイス グループを作成**して、ロールベースのアクセス、カスタム データ収集、自動化ルール、攻撃面削減ポリシーなどの大規模なセキュリティ操作をターゲットにします。
@@ -232,8 +505,6 @@ Defender ポータルでデバイスにタグを追加するには、次の手�
 ## デバイス インベントリ内のデバイスを調べる - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/machines-view-overview
-- Service: defender-endpoint
-- Article date: 2026-07-03
 - Summary: Microsoft Defender for Endpoint デバイス インベントリ内のデバイスを表示、カスタマイズ、管理する方法について説明します。
 
 **デバイス インベントリ**は、Microsoft Defender for Endpointに表示されるすべてのデバイスの権限のあるソースです。 デバイス検出の概要を通じて、オンボードされているデバイス (完全なエージェントがインストールされているデバイス) とネットワーク上で検出された [デバイス](https://learn.microsoft.com/ja-jp/defender-endpoint/device-discovery)が表示されます。
@@ -377,8 +648,6 @@ API、UI、エクスポート、および高度なハンティング (AH) イン
 ## コイン マイナー - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/coinminer-malware
-- Service: defender-endpoint / reference
-- Article date: 2022-03-18
 - Summary: コイン鉱山労働者、デバイスに感染する方法、自分を守るためにできることについて説明します。
 
 サイバー犯罪者は、常にお金を稼げる新しい方法を探しています。 仮想通貨とも呼ばれるデジタル通貨の台頭に伴い、犯罪者はマルウェアを再構成することで、organizationに潜入し、密かにコインを採掘するユニークな機会を見ることができます。
@@ -420,8 +689,6 @@ API、UI、エクスポート、および高度なハンティング (AH) イン
 ## エクスプロイトとエクスプロイト キット - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/exploits-malware
-- Service: defender-endpoint / reference
-- Article date: 2024-05-30
 - Summary: 悪用が一般的なソフトウェアの脆弱性を使用して、攻撃者にコンピューターへのアクセスを許可し、他のマルウェアをインストールする方法について説明します。
 
 悪用はソフトウェアの脆弱性を利用します。 脆弱性は、マルウェアがデバイスにアクセスするために使用できるソフトウェアの穴のようなものです。 マルウェアはこれらの脆弱性を悪用して、コンピューターのセキュリティ保護策をバイパスしてデバイスに感染させます。
@@ -471,8 +738,6 @@ API、UI、エクスポート、および高度なハンティング (AH) イン
 ## ファイルレスの脅威 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/fileless-threats
-- Service: defender-endpoint / reference
-- Article date: 2022-03-18
 - Summary: 土地の外に住むファイルレスの脅威とマルウェアのカテゴリについて説明します
 
 ファイルレス脅威とは "fileless" という用語は、コンピューターのメモリにのみ存在するバックドアなど、脅威がファイルに含まれていないことを示唆しています。 ただし、ファイルレス マルウェアの定義は 1 つもありません。 この用語は広く使用され、ファイルを操作するために依存するマルウェア ファミリを記述する場合があります。
@@ -568,8 +833,6 @@ Microsoft では、セキュリティ環境を積極的に監視して、新し�
 ## マクロ マルウェア - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/macro-malware
-- Service: defender-endpoint / reference
-- Article date: 2022-03-18
 - Summary: ドキュメントに埋め込まれており、悪意のあるペイロードを削除し、他の脅威を配布するために使用されるマクロ ウイルスとマルウェアについて説明します。
 
 マクロは、Microsoft Office の一般的なタスクを自動化するための強力な方法であり、ユーザーの生産性を高めることができます。 ただし、マクロマルウェアは、この機能を使用してデバイスに感染します。
@@ -609,8 +872,6 @@ Microsoft では、セキュリティ環境を積極的に監視して、新し�
 ## フィッシング攻撃から保護する方法 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/phishing
-- Service: defender-endpoint / reference
-- Article date: 2026-07-02
 - Summary: フィッシング攻撃のしくみ、デバイスにマルウェアを配信する方法、および自分を保護するために実行できる手順について説明します。
 
 ### フィッシング攻撃について
@@ -693,8 +954,6 @@ Microsoft では、セキュリティ環境を積極的に監視して、新し�
 ## フィッシングの傾向と手法 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/phishing-trends
-- Service: defender-endpoint / reference
-- Article date: 2026-08-07
 - Summary: フィッシング手法を見つける方法について説明します
 
 フィッシング攻撃は、ソーシャル エンジニアリングの餌や誘惑コンテンツを頻繁に使用する詐欺です。 フィッシング サイトへのリンクを示す正当な見た目の通信 (通常はメール) は、フィッシング攻撃で使用される最も一般的な方法の 1 つです。 フィッシング サイトは通常、ユーザーが資格情報とアカウント情報を入力する必要があるサインイン ページを模倣します。 その後、フィッシング サイトは、ユーザーが機密情報を提供するとすぐに機密情報をキャプチャし、攻撃者に情報へのアクセスを許可します。
@@ -763,8 +1022,6 @@ QRコードフィッシング(クイッシングとも呼ばれる)は、画像�
 ## マルウェアの感染を防ぐ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/prevent-malware-infection
-- Service: defender-endpoint / reference
-- Article date: 2023-08-18
 - Summary: マルウェアや望ましくない可能性のあるソフトウェアがコンピューターに感染するのを防ぐために実行できる手順について説明します。
 
 攻撃者は常にコンピューターに感染する新しい方法を探しています。 以下のヒントに従って保護を維持し、データとアカウントに対する脅威を最小限に抑えます。
@@ -871,8 +1128,6 @@ Microsoft Defender for Endpointウイルス対策機能は、感染の可能性�
 ## ルートキット - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/rootkits-malware
-- Service: defender-endpoint / reference
-- Article date: 2022-03-18
 - Summary: ルートキットは、マルウェアの作成者がコンピュータ上の悪意のあるコードを隠し、マルウェアや望ましくない可能性のあるソフトウェアを削除しにくくするために使用される可能性があります。
 
 マルウェアの作成者は、ルートキットを使用してデバイス上のマルウェアを非表示にし、マルウェアを可能な限り長く保持できるようにします。 ルートキットが検出されなければ、侵入に成功したルートキットは何年にもわたって潜伏し続ける可能性があります。 この間、情報とリソースが盗まれます。
@@ -921,8 +1176,6 @@ Windows 10の [System Guard](https://cloudblogs.microsoft.com/microsoftsecure/20
 ## サプライ チェーン攻撃 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/supply-chain-malware
-- Service: defender-endpoint / reference
-- Article date: 2022-03-18
 - Summary: サプライ チェーン攻撃のしくみ、マルウェアを配信する方法、デバイスを保護するためにできることについて説明します
 
 サプライ チェーン攻撃は、ソフトウェア開発者とサプライヤーを対象とする新たな脅威です。 目標は、正当なアプリに感染してマルウェアを配布することで、ソース コードにアクセスしたり、プロセスを構築したり、更新メカニズムを更新したりすることです。
@@ -974,8 +1227,6 @@ Windows 10の [System Guard](https://cloudblogs.microsoft.com/microsoftsecure/20
 ## テクニカル サポート詐欺 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/support-scams
-- Service: defender-endpoint / reference
-- Article date: 2022-03-18
 - Summary: Microsoft セキュリティ ソフトウェアは、マルウェアやウイルスをスキャンすると主張し、偽の検出と警告を表示する技術サポート詐欺からユーザーを保護できます。
 
 技術サポート詐欺は、詐欺師が不要なテクニカル サポート サービスの支払いにユーザーをだますために恐怖の戦術を使用する業界全体の問題です。 これらのサービスは、おそらく、デバイス、プラットフォーム、またはソフトウェアの問題を解決します。
@@ -1026,8 +1277,6 @@ Microsoft または他の技術系企業の者だと名乗っている場合で�
 ## トロイの木馬マルウェア - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/trojans-malware
-- Service: defender-endpoint / reference
-- Article date: 2022-03-18
 - Summary: トロイの木馬は、デバイスに感染する可能性のある脅威の一種です。 この記事では、トロイの木馬のしくみと、トロイの木馬を削除する方法について説明します。
 
 トロイの木馬は、ウイルスとは異なり、独自に拡散できない一般的な種類のマルウェアです。 これは、手動でダウンロードする必要があるか、別のマルウェアがダウンロードしてインストールする必要があることを意味します。
@@ -1060,8 +1309,6 @@ Microsoft または他の技術系企業の者だと名乗っている場合で�
 ## マルウェア & 他の脅威について - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/understanding-malware
-- Service: defender-endpoint / reference
-- Article date: 2022-03-18
 - Summary: 最も一般的なウイルス、マルウェア、およびその他の脅威について説明します。 彼らはシステムに感染する方法を理解します, 彼らはどのように動作します, そして、それらを防ぐと、それらを削除する方法.
 
 マルウェアは、デバイスの通常の使用に損害を与え、中断させる可能性がある悪意のあるアプリケーションとコードの記述に対して使われる用語です。 マルウェアは、不正アクセスの許可、システム リソースの使用、パスワードの盗用、コンピューターからのロックアウト、身代金の要求などを行うことができます。
@@ -1099,8 +1346,6 @@ Microsoft または他の技術系企業の者だと名乗っている場合で�
 ## 望ましくないソフトウェア - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/unwanted-software
-- Service: defender-endpoint / reference
-- Article date: 2022-03-18
 - Summary: 不要なソフトウェアが、同意なしに既定の設定を変更する方法と、自分を保護するためにできることについて説明します。
 
 望ましくないソフトウェアは、お客様の同意や制御なしに Windows エクスペリエンスを変更するプログラムです。 これは、変更された閲覧エクスペリエンス、ダウンロードとインストールの制御の欠如、誤解を招くメッセージ、Windows 設定への未承認の変更の形を取る可能性があります。
@@ -1151,8 +1396,6 @@ Windows 10 および 11 でMicrosoft Defender[ウイルス対策](https://learn.
 ## ワーム - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/malware/worms-malware
-- Service: defender-endpoint / reference
-- Article date: 2024-02-29
 - Summary: ワームが他のコンピューターまたはネットワークにレプリケートおよび拡散する方法について説明します。 最も人気のあるワームと、それらを停止するために実行できる手順について説明します。
 
 ワームは、セキュリティの脆弱性を悪用して、それ自体をコピーし、多くの場合、ネットワークを介して広がるマルウェアの一種です。 電子メールの添付ファイル、テキスト メッセージ、ファイル共有プログラム、ソーシャル ネットワーク サイト、ネットワーク共有、リムーバブル ドライブ、ソフトウェアの脆弱性を通じて広がる可能性があります。
@@ -1192,8 +1435,6 @@ Bondat と Gamarue の両方に、検出を回避するために自分自身を�
 ## 自動調査後の修復アクションを確認する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-auto-investigation
-- Service: defender-endpoint / edr
-- Article date: 2026-07-02
 - Summary: 自動調査の後、修復アクションを確認して承認 (または拒否) します。
 
 この記事では、Microsoft Defender for Endpointでの自動調査に起因する修復アクションを確認、承認、または拒否する方法について説明します。 組織の自動化設定に応じて、一部の修復アクションは自動的に実行されますが、承認が必要な修復アクションもあります。
@@ -1323,8 +1564,6 @@ Bondat と Gamarue の両方に、検出を回避するために自分自身を�
 ## 自動化ファイルのアップロードを管理する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-automation-file-uploads
-- Service: defender-endpoint
-- Article date: 2026-07-02
 - Summary: コンテンツ分析を有効にし、ファイルと電子メールの添付ファイル拡張機能を指定して、Microsoft Defender for Endpointの自動調査中にクラウド検査用に自動的にアップロードします。
 
 コンテンツ分析機能を有効にして、特定のファイルと電子メールの添付ファイルをクラウドに自動的にアップロードして、自動調査の追加検査を行うことができます。
@@ -1365,8 +1604,6 @@ Microsoft では、アクセス許可が可能な限りで少ないロールを�
 ## Microsoft Defender for Endpointでデバイスのスコープと関連性を管理する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-device-scope-relevance
-- Service: defender-endpoint
-- Article date: 2026-07-03
 - Summary: 自動一時的なタグ付けと手動のデバイス除外を使用して、セキュリティ操作に関連するデバイスを制御します。
 
 ネットワーク内で検出されたすべてのデバイスに、同じレベルのセキュリティ注意が必要なわけではありません。 一部のデバイスはネットワーク (ゲスト、テスト デバイス) に短時間表示されますが、他のデバイスは脆弱性管理 (分離されたラボ、使用停止されたシステム) の範囲外です。 この記事では、一時的なデバイスのタグ付けとデバイスの除外を使用して、脆弱性管理の対象となるデバイスを管理する方法について説明します。 これらのツールを使用してデバイススコープを管理することで、セキュリティ チームは関連するデバイスに集中し、正確な露出とセキュリティ スコアを確保し、真の運用環境を反映したよりクリーンなレポートを生成できます。
@@ -1487,8 +1724,6 @@ Defender for Endpoint には、デバイスの関連性を管理するための 
 ## 特定のイベントの後Microsoft Defenderウイルス対策更新プログラムを適用する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-event-based-updates-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-16
 - Summary: ウイルス対策Microsoft Defender起動後またはクラウド配信の検出レポートを受信した後にセキュリティ インテリジェンス更新プログラムを適用する方法を管理します。
 
 Microsoft Defenderウイルス対策を使用すると、特定のイベントの後に更新プログラムが発生するかどうかを制御できます。 たとえば、起動時またはクラウド保護サービスからレポートを受信した後に更新をトリガーできます。 この記事では、グループ ポリシー、PowerShell、WMI、Microsoft Intune、Microsoft Configuration Managerを使用してイベント ベースの保護更新プログラムを構成する方法について説明します。
@@ -1660,17 +1895,15 @@ Microsoft Defenderウイルス対策は、クラウドによる保護に基づ�
 ## Microsoft Defender更新プログラムの段階的ロールアウト プロセスを管理する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-gradual-rollout
-- Service: defender-endpoint / ngp
-- Article date: 2026-10-23
 - Summary: Microsoft Defenderエンジンとプラットフォームの更新プログラムが展開リングを通じて徐々にロールアウトされる方法と、管理者がデバイスの更新チャネルを制御する方法について説明します。
 
 重要な保護機能を提供し、攻撃を防ぐために、クライアント コンポーネントを最新の状態にすることが重要です。
 
 機能は、いくつかのコンポーネントを通じて提供されます。
 
-- [エンドポイント検出 & 応答](https://learn.microsoft.com/ja-jp/defender-endpoint/overview-endpoint-detection-response)
-- [クラウドで提供される](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-windows)保護を使用した[次世代](https://learn.microsoft.com/ja-jp/defender-endpoint/cloud-protection-microsoft-defender-antivirus)の保護
-- [攻撃面の縮小](https://learn.microsoft.com/ja-jp/defender-endpoint/attack-surface-reduction-overview)
+- [エンドポイント検知と対応](https://learn.microsoft.com/ja-jp/defender-endpoint/overview-endpoint-detection-response)
+- [クラウド経由の保護](https://learn.microsoft.com/ja-jp/defender-endpoint/cloud-protection-microsoft-defender-antivirus)による[次世代の保護](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-windows)
+- [Attack Surface Reduction](https://learn.microsoft.com/ja-jp/defender-endpoint/attack-surface-reduction-overview)
 
 Updatesは、段階的なリリース プロセスを使用して毎月リリースされます。 段階的なリリース プロセスは、早期障害検出を有効にして、発生した問題を特定し、大規模なロールアウトの前に迅速に対処するのに役立ちます。
 
@@ -1679,6 +1912,10 @@ Updatesは、段階的なリリース プロセスを使用して毎月リリー
 注:
 
 毎日のセキュリティ インテリジェンス更新プログラムを制御する方法の詳細については、「[Microsoft Defenderウイルス対策保護の更新プログラムをスケジュール](https://learn.microsoft.com/ja-jp/defender-endpoint/manage-protection-update-schedule-microsoft-defender-antivirus)する」を参照してください。 Updates、クラウド配信の保護がエンドポイントで使用できない場合でも、次世代の保護が新しい脅威から防御できることを確認します。
+
+Important
+
+安全な展開プロセス(SDP)チャネルはプレビュー中です。 SDPチャネルは、本記事で説明するWindows向け月次プラットフォームおよびエンジン更新、およびEDR更新を含むLinuxプラットフォーム更新の更新チャネルに代わります。 詳細については、「 SDP展開チャネル(プレビュー)」をご覧ください。
 
 ### 前提条件
 
@@ -1718,7 +1955,50 @@ Windows Server Update Services (WSUS) やMicrosoft Configuration Managerなど�
 
 Defender更新チャネルと段階的ロールアウト プロセスを構成する方法の詳細については、「Microsoft Defender[更新プログラムのカスタム段階的ロールアウト プロセスを作成する](https://learn.microsoft.com/ja-jp/defender-endpoint/configure-updates)」を参照してください。
 
-次の更新プログラム チャネルを使用できます。
+### SDP展開チャネル(プレビュー)
+
+一部の情報は、リリース前に大幅に修正される可能性のあるプレリリース製品に関するものです。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。
+
+安全な展開プロセス(SDP)展開チャネルは、デバイスが毎月Defenderアップデートを受け取るタイミングをより簡単に制御する方法です。 SDPチャネルを使用して、ミッションクリティカルなワークロードを実行するデバイスを含め、更新が環境全体に届く前に、ごく少数のデバイス群で更新を検証します。
+
+SDPチャネルは以下に適用されます:
+
+- **Windows**:月次プラットフォームおよびエンジンのアップデート。
+- **Linux**: プラットフォームの更新。
+
+SDP チャネルは、毎月の更新用の更新チャネルに取って代わります。 この変更により、Microsoft Defender ポータルのグループポリシー、Microsoft Intune、およびセキュリティ設定管理の既存の更新チャネル設定の一部が*非推奨*としてマークされている場合があります。
+
+デバイスをSDPチャネルに割り当てるには、「 [デバイスをSDP展開チャネルに割り当てる(プレビュー)](https://learn.microsoft.com/ja-jp/defender-endpoint/configure-updates#assign-devices-to-sdp-deployment-channels-preview)」を参照してください。
+
+#### SDPチャンネル
+
+| Channel | 説明 | アプリケーション |
+| --- | --- | --- |
+| 検証チャネル | 他のユーザーより前に更新プログラムをテストする | このチャネルのデバイスは、毎月新しいアップデートを最初に受け取ります。 新たな問題が発生する可能性が高いため、リスク許容度の高いデバイスだけを追加してください。 環境内のデバイスの1%以下に推奨されます。 |
+| リリースチャネル - 早期 | 段階的なリリース プロセス中に、より早く Release Channel の更新プログラムを入手する | このチャネルのデバイスには、リリース チャネルの更新プログラムが他のチャネルよりも早く提供されます。 より早いチャネルを活用して予期せぬ挙動を早期に発見し、広範な展開前に信頼を得ましょう。 |
+| リリース チャネル - 高速 | 段階的なリリース プロセスの後半でリリース チャネルの更新を受け取る | このチャネルのデバイスは、段階的なリリースサイクルの後半でアップデートが提供されます。 |
+| リリース チャネル - 広範囲 | 段階的リリースプロセスの終了時にアップデートを受け取る | このチャネルのデバイスには、段階的なリリースサイクルの終了時にアップデートが提供されます。 |
+| 遅延チャンネル | Defender の更新の遅延 | Windows では、このチャネルのデバイスは、リリースチャネル - Broad のデバイスから約 48 時間後にアップデートが提供されます。 このチャネルは、重要インフラや高価値資産 (デバイスの約 1％ 以下) に利用してください。 |
+| 未設定 (既定) | 既定の動作 | この設定を構成しない場合、デバイスはリリース チャネルに追加され、Microsoft がそのチャネル内で更新を早く受け取るか遅く受け取るかを決定します。 |
+
+リリースチャネルは、ほとんどの本番環境に適しています。 リスク許容度に応じて、デバイスを Release Channel - Early、Release Channel - Fast、Release Channel - Broad に分散させます。
+
+#### 既存の更新チャネルが SDP チャネルにどのようにマッピングされるか
+
+2027年5月以前にデバイス用のSDPチャネルを選択してください。 その日以降、Microsoftは毎月のプラットフォームおよびエンジンアップデートをSDPチャネルのみで展開し、既存のアップデートチャネルを利用する新しいポリシーは適用されません。
+
+SDPチャネルポリシーを作成しない場合、2027年5月以前に作成された既存のポリシーは以下のマッピングを使用して引き続き機能します。
+
+| 既存の更新チャネル | SDPチャネル |
+| --- | --- |
+| ベータ チャネル - プレリリース | 検証チャネル |
+| 現在のチャネル (プレビュー) | リリースチャネル - 早期 |
+| 現在のチャネル (ステージング済み) | リリース チャネル - 高速版 |
+| 現在のチャネル (広範) | リリース チャネル - 広範囲 |
+| 重要: 時間遅延 | 遅延チャンネル |
+| 未構成 (既定) | リリース チャネル (Microsoft が Early、Fast、または Broad を割り当てます) |
+
+SDPチャンネルが一般に利用可能になった際に、以下の更新チャネルが置き換えられます:
 
 | チャネル名 | 説明 | アプリケーション |
 | --- | --- | --- |
@@ -1749,9 +2029,9 @@ Defender更新チャネルと段階的ロールアウト プロセスを構成�
 
 自動 Defender 更新プログラムの段階的なロールアウトをより制御する必要がある環境の場合は、展開グループのアプローチを検討してください。
 
-1. Windows Insider プログラムに参加するか、デバイスのグループをベータ チャネルに割り当てます。
-2. プレビュー チャネル (通常は検証環境) にオプトインするパイロット グループを指定して、新しい更新プログラムを早期に受け取ります。
-3. Staged チャネルからの段階的ロールアウトで後から更新プログラムを受け取るマシンのグループを指定します。 通常、このグループは母集団の約 10% を代表します。
+1. Windows Insider プログラムに参加するか、複数のデバイスをベータチャンネルに割り当ててください(現在パブリックプレビュー中のバリデーションチャネルに置き換えられます)。
+2. プレビュー チャネル (現在パブリック プレビュー中のリリース チャネル - 早期に置き換えられる) にオプトインする、通常は検証環境で構成されるパイロット グループを指定し、新しい更新プログラムを早期に受け取れるようにします。
+3. Staged Channel からの段階的な展開中に後から更新を受けるマシン群を指定します(現在パブリックプレビュー中のリリースチャネル - Fast に置き換えられます)。 通常、このグループは母集団の約 10% を代表します。
 4. 段階的なリリース サイクルが完了した後に更新プログラムを受け取るマシンのグループを指定します。 これらは通常、重要な運用システムです。 デバイスの残りの部分では、既定の設定では、Microsoft の段階的なロールアウト プロセス中に新しい更新プログラムが到着したときに新しい更新プログラムを受信するため、それ以上の構成は必要ありません。
 
 この展開グループロールアウト モデルの採用:
@@ -1766,6 +2046,7 @@ Defender更新チャネルと段階的ロールアウト プロセスを構成�
 - グループ ポリシー
 - Microsoft Intune
 - PowerShell
+- Defender for Endpoint ポータルにおけるセキュリティ設定管理
 
 グループ ポリシー、Microsoft Intune、PowerShell の使用方法の詳細については、「Microsoft Defender[更新プログラムのカスタム段階的ロールアウト プロセスを作成する](https://learn.microsoft.com/ja-jp/defender-endpoint/configure-updates)」を参照してください。
 
@@ -1773,13 +2054,13 @@ Defender更新チャネルと段階的ロールアウト プロセスを構成�
 
 他のプラットフォームのウイルス対策関連情報を探している場合は、次を参照してください。
 
-- [macOS 上で Microsoft Defender for Endpoint 用の基本設定を設定する](https://learn.microsoft.com/ja-jp/defender-endpoint/mac-preferences)
-- [Mac 用 Microsoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-mac)
-- [Intune 向け Microsoft Defender Antivirus の macOS 用ウイルス対策ポリシーの設定](https://learn.microsoft.com/ja-jp/intune/intune-service/protect/antivirus-microsoft-defender-settings-macos)
-- [Linux 上で Microsoft Defender for Endpoint 用の基本設定を設定する](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-preferences)
-- [Microsoft Defender for Endpoint on Linux](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-linux)
-- [Android 機能用 Defender for Endpoint を構成する](https://learn.microsoft.com/ja-jp/defender-endpoint/android-configure)
-- [iOS 機能用 Microsoft Defender for Endpoint を構成する](https://learn.microsoft.com/ja-jp/defender-endpoint/ios-configure-features)
+- [macOS 上の Microsoft Defender for Endpoint の環境設定を設定する](https://learn.microsoft.com/ja-jp/defender-endpoint/mac-preferences)
+- [Mac 版 Microsoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-mac)
+- [macOS Microsoft Defender Antivirus for Intune のウイルス対策ポリシー設定](https://learn.microsoft.com/ja-jp/intune/intune-service/protect/antivirus-microsoft-defender-settings-macos)
+- [Linux 上の Microsoft Defender for Endpoint の設定](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-preferences)
+- [Linux 版 Microsoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-linux)
+- [Android で Defender for Endpoint の機能を構成する](https://learn.microsoft.com/ja-jp/defender-endpoint/android-configure)
+- [iOS 上の Microsoft Defender for Endpoint の機能を構成する](https://learn.microsoft.com/ja-jp/defender-endpoint/ios-configure-features)
 <!-- /MSL-PAGE -->
 
 ---
@@ -1788,8 +2069,6 @@ Defender更新チャネルと段階的ロールアウト プロセスを構成�
 ## Microsoft Defender for Endpoint インシデントを管理する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-incidents
-- Service: defender-endpoint / edr
-- Article date: 2024-06-05
 - Summary: インシデントを割り当てる、状態を更新する、または分類を設定することで、インシデントを管理します。
 
 インシデントの管理は、すべてのサイバーセキュリティ操作の重要な部分です。 インシデントを管理するには、[ **インシデント] キュー** または [ **インシデント管理] ウィンドウからインシデントを選択します**。
@@ -1843,8 +2122,6 @@ Defender更新チャネルと段階的ロールアウト プロセスを構成�
 ## Microsoft Defenderウイルス対策保護の更新プログラムを古いエンドポイントに適用する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-outdated-endpoints-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-08-21
 - Summary: Microsoft Defender ウイルス対策で古いエンドポイントに対して更新プログラムを適用するタイミングと方法を定義します。
 
 Microsoft Defenderウイルス対策を使用すると、セキュリティ チームは、エンドポイントが更新を回避できる期間、または更新プログラムを受信してスキャンを実行するために必要になるまでに見逃す可能性があるスキャンの数を定義できます。 この記事では、キャッチアップ保護の更新を構成し、古いレポートのしきい値を設定し、スケジュールされた更新プログラムまたはスキャンを実行できなかったエンドポイントのキャッチアップ スキャンを有効にする方法について説明します。 この機能は、デバイスが企業ネットワークや外部ネットワークに頻繁に接続されていない環境や、日常的に使用されていないデバイスに特に役立ちます。
@@ -2146,8 +2423,6 @@ Configuration Managerでキャッチアップ スキャンを構成するには�
 ## Microsoft Defender for Endpoint(プレビュー)における個別プレビュー機能の管理 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-preview-features
-- Service: defender-endpoint / ngp
-- Article date: 2026-11-10
 - Summary: Microsoft Defender for Endpointのプレビュー機能ページとは何か、テナントや安全な展開チャネルで個別の機能をオン・オフする方法を学びましょう。
 
 Important
@@ -2213,8 +2488,6 @@ Microsoft Defenderポータルのプレビュー機能ページでは、個別�
 ## Microsoft Intune で Microsoft Defender for Endpoint の拡張機能を承認する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-profiles-approve-sys-extensions-intune
-- Service: defender-endpoint
-- Article date: 2026-09-17
 - Summary: Microsoft Intuneの設定カタログを使って、Microsoft Defender for Endpointで必要なmacOSシステム拡張機能を承認する方法を学びましょう。
 
 管理型macOSデバイス上でMicrosoft Intuneの設定カタログを使って、Microsoft Defender for Endpointで必要なエンドポイントセキュリティおよびネットワーク拡張を承認してください。
@@ -2291,8 +2564,6 @@ IntuneのmacOS **拡張機能テンプレート** は、2024年8月のサービ�
 ## Microsoft Defender ウイルス対策の保護の更新プログラムをスケジュールする - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-protection-update-schedule-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-08-12
 - Summary: 保護アップデートのダウンロード日、時間、間隔をスケジュールしてください。
 
 重要
@@ -2439,8 +2710,6 @@ SignatureUpdateInterval
 ## Microsoft Defender ウイルス対策が更新プログラムを受け取る方法と場所を管理する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-protection-updates-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-08-12
 - Summary: Microsoft Defender ウイルス対策が保護更新プログラムを受け取る方法のフォールバック順序を管理します。
 
 ウイルス対策の保護を最新の状態に保つことが重要です。 Microsoft Defender ウイルス対策の保護更新プログラムを管理するための次の 2 つのコンポーネントがあります。
@@ -2744,8 +3013,6 @@ KB4052623は、次のアーキテクチャで使用できます。
 ## Microsoft Defender for Endpoint の抑制ルールを管理する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-suppression-rules
-- Service: defender-endpoint / edr
-- Article date: 2026-07-03
 - Summary: 抑制ルールを使用して、ポータルにアラートが表示されないようにすることが必要になる場合があります。 Microsoft Defender for Endpointで抑制ルールを管理する方法について説明します。
 
 ポータルにアラートが表示されないようにする必要がある場合があります。 organizationの既知のツールやプロセスなど、無害であることが知られている特定のアラートに対して抑制ルールを作成できます。 アラートを抑制する方法の詳細については、「アラートの [抑制](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-alerts#manage-alerts)」を参照してください。
@@ -2775,8 +3042,6 @@ Microsoft では、アクセス許可が可能な限りで少ないロールを�
 ## デプロイの手動方法を使用してシステム拡張機能を管理する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-sys-extensions-manual-deployment
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-02
 - Summary: システム拡張機能を手動で承認し、アクセシビリティとフル ディスク アクセスのアクセス許可を付与し、macOS でMicrosoft Defender for Endpointの通知を有効にします。
 
 モバイル デバイス管理 (MDM) ソリューションを使用せずに macOS にMicrosoft Defender for Endpointを展開する場合は、システム拡張機能を手動で承認し、必要なアクセス許可を付与する必要があります。 この記事では、macOS 管理者に対して、システム拡張機能の承認、アクセシビリティとフル ディスク アクセスのアクセス許可の付与、通知の有効化、正常な展開状態の確認について説明します。
@@ -2903,8 +3168,6 @@ Microsoft Defenderの通知を有効にするには、次の手順に従いま�
 ## Jamf Proを使ってMicrosoft Defender for Endpointのシステム拡張を設定する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-sys-extensions-using-jamf
-- Service: defender-endpoint / macos
-- Article date: 2026-09-17
 - Summary: Jamf Proを使ってmacOS上でMicrosoft Defender for Endpointのフルディスクアクセス、システム拡張、ネットワーク拡張を設定してください。
 
 macOS版のMicrosoft Defender for Endpointは、Full Disk Access、システム拡張、ネットワーク拡張のための設定プロファイルが必要です。 ペイロードを手動で再作成するのではなく、Microsoftが管理するプロファイルと現在のJamf Proアップロード手順を使用してください。
@@ -2942,8 +3205,6 @@ Microsoftは統合シナリオをサポートするためにJamf Proに関する
 ## Microsoft Defender ウイルス対策によるモバイル デバイスの更新方法を定義する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/manage-updates-mobile-devices-vms-microsoft-defender-antivirus
-- Service: defender-endpoint / ngp
-- Article date: 2026-08-12
 - Summary: Microsoft Defender更新プログラムのフォールバックやバッテリ電源の設定など、モバイル デバイスと VM のMicrosoftウイルス対策保護の更新動作を構成します。
 
 この記事では、モバイル デバイスと仮想マシン (VM) のMicrosoft Defenderウイルス対策の更新設定を構成して、更新中のパフォーマンスへの影響を軽減する方法について説明します。 モバイル デバイスと VM では、更新プログラムによるパフォーマンスの影響を受けないように、より多くの構成が必要になる場合があります。
@@ -3068,8 +3329,6 @@ PC が有線電源に接続されている場合にのみ保護更新プログ�
 ## Microsoft Defenderウイルス対策のフル スキャンに関する考慮事項とベスト プラクティス - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mdav-scan-best-practices
-- Service: defender-endpoint / ngp
-- Article date: 2025-10-20
 - Summary: Microsoft Defenderウイルス対策でフル スキャンを使用するタイミングと方法について説明します。
 
 この記事では、Microsoft Defender for Endpointで完全なウイルス対策スキャンを実行するための考慮事項とベスト プラクティスについて説明します。 この記事では、スキャンのパフォーマンスに影響を与える要因について説明し、リソース消費の増加によって保護効果が向上するシナリオについて説明します。
@@ -3192,8 +3451,6 @@ Microsoft Defenderウイルス対策には、信頼性の高い (信頼できる
 ## Microsoft Defender for Endpointを使用した AMSI デモンストレーション - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mde-demonstration-amsi
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-03
 - Summary: 無害なサンプルを使用して、Microsoft Defender for Endpointで AMSI 検出をテストします。 AMSI を使用してファイルレスおよびスクリプトベースの脅威を検出する方法と、エンジンを安全に検証する方法について説明します。
 
 Microsoft Defender for Endpointは[マルウェア対策スキャン インターフェイス (AMSI)](https://learn.microsoft.com/ja-jp/defender-endpoint/amsi-on-mdav) を使用して、ファイルレスマルウェア、動的スクリプトベースの攻撃、およびその他の非伝統的なサイバー脅威に対する保護を強化します。 この記事では、良性のサンプルを使用して AMSI エンジンをテストする方法について説明します。
@@ -3434,8 +3691,6 @@ PowerShell を使用して、次の手順に従って検出された脅威を一
 ## SAP のLinuxに関するMicrosoft Defender for Endpointのデプロイ ガイダンス - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mde-linux-deployment-on-sap
-- Service: defender-endpoint / linux
-- Article date: 2026-07-20
 - Summary: 推奨される OSS ノート、前提条件、構成設定、ウイルス対策の除外を使用して、linux for SAP にMicrosoft Defender for Endpointをデプロイします。
 
 Linux for SAP のMicrosoft Defender for Endpointに関するこのデプロイ ガイダンスには、推奨される SAP OSS (オンライン サービス システム) に関する注意事項、システム要件、前提条件、重要な構成設定、推奨されるウイルス対策の除外、ウイルス対策スキャンのスケジュール設定に関するガイダンスが含まれます。
@@ -3650,8 +3905,6 @@ sudo mdatp diagnostic create
 ## LinuxでのMicrosoft Defender for Endpointの前提条件 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mde-linux-prerequisites
-- Service: defender-endpoint / linux
-- Article date: 2026-09-14
 - Summary: LinuxにMicrosoft Defender for Endpointをインストールして使用するために必要な要件について説明します。
 
 この記事では、Linux サーバーに Defender for Endpoint を展開およびオンボードするための前提条件を示します。
@@ -3733,12 +3986,9 @@ Defender for Endpoint では、透過的プロキシの構成は必要ありま�
 
 注:
 
-**Microsoft Defender for Endpointは現在、Linuxデスクトップへのサポートを拡大しています(パブリックプレビュー)。** 現在サーバーでサポートされているすべてのLinuxディストリビューションは、Linuxデスクトップでもサポートされています。 Defenderのサポートは、配布上に動作するデスクトップ環境に関係なく、基盤となるディストリビューションおよびカーネルバージョンに基づいています。 展開パッケージ、メソッド、セキュリティ機能はLinuxサーバーとデスクトップの両方で同じままです。
+**Microsoft Defender for Endpoint は、Defender バージョン** **101.26102.0001 以降**で、Linux デスクトップ (GA) にもサポートを拡大しました。 現在サーバーでサポートされているすべてのLinuxディストリビューションは、Linuxデスクトップでもサポートされています。 Defenderのサポートは、配布上に動作するデスクトップ環境に関係なく、基盤となるディストリビューションおよびカーネルバージョンに基づいています。 展開パッケージ、メソッド、セキュリティ機能はLinuxサーバーとデスクトップの両方で同じままです。
 
-Microsoft Defender for Endpointは、Linuxデバイスをサーバーかワークステーションかを、複数のシステムおよび環境属性をあらかじめ定められた順序で評価することで決定します。 これらのシグナルには、オペレーティングシステムのメタデータ、ディストリビューション固有の製品情報、サブスクリプションおよびライセンスの詳細、システム目的宣言、クラウドおよびベンダーメタデータ、イメージSKU、Ubuntu Pro契約、VMwareゲストプロパティ、インストール記録、その他のディストリビューション固有の属性が含まれます。
-
->
-> 利用可能な信号がデバイスをワークステーションとして明確に特定できない場合、Microsoft Defender for Endpointはそのデバイスをデフォルトでサーバーとして分類します。 この挙動は設計上のものであり、ワークステーション固有の指標が存在しない場合に決定論的な分類を保証します。
+Microsoft Defender for Endpointは、Linuxデバイスをサーバーかワークステーションかを、複数のシステムおよび環境属性をあらかじめ定められた順序で評価することで決定します。 これらのシグナルには、オペレーティングシステムのメタデータ、ディストリビューション固有の製品情報、サブスクリプションおよびライセンスの詳細、システム目的宣言、クラウドおよびベンダーメタデータ、イメージSKU、Ubuntu Pro契約、VMwareゲストプロパティ、インストール記録、その他のディストリビューション固有の属性が含まれます。 利用可能な信号がデバイスをワークステーションとして明確に特定できない場合、Microsoft Defender for Endpointはそのデバイスをデフォルトでサーバーとして分類します。 この挙動は設計上のものであり、ワークステーション固有の指標が存在しない場合に決定論的な分類を保証します。 **Defender for Servers Plan 1 または Plan 2 ライセンスで自動プロビジョニングされたすべての Linux デバイスも、サーバーとして分類されます**。
 
 以下のLinuxサーバーディストリビューションがサーバーおよびデスクトップでサポートされています:
 
@@ -3748,7 +3998,7 @@ Microsoft Defender for Endpointは、Linuxデバイスをサーバーかワー�
 | CentOS | 7.2 以降、8.x | - |
 | CentOS Stream (セントオーエス ストリーム) | 8.x、9.x、10.x | 8.x、9.x、10.x |
 | Ubuntu LTS | 16.04, 18.04, 20.04, 22.04, 24.04, 26.04 | 20.04, 22.04, 24.04, 26.04 |
-| Ubuntu Pro | 22.04, 24.04 | 22.04, 24.04 |
+| Ubuntu Pro | 22.04, 24.04, 26.04 | 22.04, 24.04, 26.04 |
 | Debian | 9–13 | 11, 12, 13 |
 | SUSE Linux Enterprise Server | 12.x、15.x、16.x | 15 (SP5、SP6)、16.x |
 | openSUSE Leap | 15.6、16.x | 15.6、16.x |
@@ -3836,8 +4086,6 @@ Linuxでは、Microsoft Defender for Endpointはランダムな UID 値と GID �
 ## Microsoft Defender for Endpoint Plan 1 を設定および構成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mde-p1-setup-configuration
-- Service: defender-endpoint / onboard
-- Article date: 2026-09-09
 - Summary: Defender for Endpoint Plan 1 を設定して構成する方法について説明します。 要件を確認し、ロールアウトを計画し、環境を設定します。
 
 このガイドを使ってMicrosoft Defender for Endpoint Plan 1を展開してください。 要件を確認し、展開方法を選択し、デバイスをオンボードし、プラン1に含まれる保護機能を設定してください。
@@ -4036,8 +4284,6 @@ App Controlの展開計画を立てるには、以下のリソースをご覧く
 ## Microsoft Defender for Endpoint プラン 1 の概要 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mde-plan1-getting-started
-- Service: defender-endpoint / onboard
-- Article date: 2025-03-21
 - Summary: Defender for Endpoint Plan 1 の使用を開始します。 Microsoft Defender ポータルの使用方法、アラートとデバイスの管理、レポートの表示方法について説明します。
 
 Microsoft Defender ポータル (https://security.microsoft.com) を使用すると、検出された脅威に関する情報の表示、アラートとインシデントの管理、検出された脅威に対する必要なアクションの実行、デバイスの管理を行うことができます。 Microsoft Defender ポータルでは、Defender for Endpoint Plan 1 で取得する脅威保護機能の操作を開始できます。 次のセクションでは、作業を開始する方法について説明します。
@@ -4192,8 +4438,6 @@ Defender for Endpoint Plan 1 では、Microsoft Defender ポータルで複数�
 ## Microsoft Defender for Endpointデプロイの概要 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mde-planning-guide
-- Service: defender-endpoint / onboard
-- Article date: 2025-06-19
 - Summary: デプロイ、セットアップ、ライセンス検証、テナント構成、ネットワーク構成の各段階を開始する方法について説明します。
 
 ヒント
@@ -4247,8 +4491,6 @@ Microsoft では、アクセス許可が可能な限りで少ないロールを�
 ## Linux 用 Windows サブシステム用のMicrosoft Defender for Endpoint プラグイン (WSL) - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mde-plugin-wsl
-- Service: defender-endpoint / onboard
-- Article date: 2026-09-15
 - Summary: Linux 用 Windows サブシステムの Defender for Endpoint プラグインを設定して使用する方法について説明します。
 
 この記事では、Linux 用 Windows サブシステム (WSL) 2 のMicrosoft Defender for Endpoint プラグインをインストール、構成、およびトラブルシューティングする方法について説明します。 このプラグインは、対応されるWindowsデバイス上で動作する従来のWSL 2ディストリビューションとWSLコンテナ(WSLc)の両方をサポートし、Microsoft Defender for Endpoint Plan 2にオンボーディングされています。
@@ -4261,7 +4503,7 @@ Linux 用 Windows サブシステム (WSL) 2 は、以前のバージョンの W
 
 エンドポイント WSL プラグインのDefenderをインストールする前に、次の前提条件が満たされていることを確認してください。
 
-- WSL バージョン `2.0.7.0` 以降は、少なくとも 1 つのアクティブディストリビューションで実行されている必要があります。 `wsl --update`を実行して、最新バージョンであることを確認します。 `wsl -–version`より古いバージョン`2.0.7.0`表示される場合は、`wsl --update --pre-release`を実行して最新の更新プログラムを取得します。
+- WSL バージョン `2.0.7.0` 以降は、少なくとも 1 つのアクティブディストリビューションで実行されている必要があります。 `wsl --update`を実行して、最新バージョンであることを確認します。 `wsl --version`より古いバージョン`2.0.7.0`表示される場合は、`wsl --update --pre-release`を実行して最新の更新プログラムを取得します。
 - WSLコンテナ(WSLc)の場合は、WSLバージョン2.9.12以降が必要です。
 - Windows クライアント デバイスを Defender for Endpoint にオンボードする必要があります。
 
@@ -4303,10 +4545,10 @@ Linux 用 Windows サブシステム (WSL) 2 は、以前のバージョンの W
 Linux 用 Windows サブシステムがまだインストールされていない場合は、次の手順に従います。
 
 1. ターミナルまたはコマンド プロンプトを開きます。 (Windows では、[**スタート]** に移動します&gt;**コマンド プロンプト**。または、スタート ボタンを右クリックし、[**ターミナル**] を選択します)。
-2. コマンド`wsl -–install`を実行します。
+2. コマンド`wsl --install`を実行します。
 3. WSL がインストールされ、実行されていることを確認します。
 
-    1. ターミナルまたはコマンド プロンプトを使用して、 `wsl –-update` を実行して、最新バージョンがあることを確認します。
+    1. ターミナルまたはコマンド プロンプトを使用して、 `wsl --update` を実行して、最新バージョンがあることを確認します。
     2. `wsl` コマンドを実行して、テストの前に WSL が実行されていることを確認します。
 4. 次の手順に従って、プラグインをインストールします。
 
@@ -4331,10 +4573,10 @@ Linux 用 Windows サブシステムがまだインストールされていな�
     WSLコンテナ(WSLc)については、すべてのアクティブなWSLc VMがHealthCheckの出力にリストアップされているか、そして各VMが健康なDefenderステータスを報告しているかを確認してください。
 5. Defender と WSL の詳細を確認し、それらが次の要件と一致するか超えているかを確認します。
 
-    - **プラグインのバージョン**: `2.26.921.1`
-    - **WSL バージョン**: `2.9.12` 以降
+    - **プラグイン版**: `2.26.921.1`
+    - **WSLバージョン**: `2.9.12` 以降
     - **Defender アプリのバージョン**: `101.26081.0010`
-    - **Defender の正常性状態**: `Healthy`
+    - **Defender の正常性ステータス**: `Healthy`
 
 ### WSL で実行されている Defender のプロキシの設定
 
@@ -4355,7 +4597,7 @@ WSL Defender では、 `http` プロキシのみがサポートされます。
 ホスト コンピューターに複数のプロキシ設定が含まれている場合、プラグインは次の階層を持つプロキシ構成を選択します。
 
 1. Defender for Endpoint 静的プロキシ設定 (`TelemetryProxyServer`)。
-2. `Winhttp` プロキシ ( `netsh` コマンドを使用して構成)。
+2. `Winhttp` プロキシ（`netsh` コマンドで設定された）。
 3. ネットワーク & インターネット プロキシ設定。
 
     たとえば、ホスト コンピューターに `Winhttp proxy` と `Network & Internet proxy`の両方がある場合、プラグインはプロキシ構成として `Winhttp proxy` を選択します。
@@ -4387,7 +4629,7 @@ WSL コンテナー (サブシステムで実行されているディストリ�
 1. Microsoft Defender ポータルにサインインし、[**デバイス**] ビューを開きます。
 2. デバイスインベントリをWSL2タグでフィルタリングしてください。 フィルターされた表示では、Windowsホストと関連するクラシックWSLおよびWSLコンテナデバイスが別々のエントリとして表示されます。
 
-    [Image: デバイス インベントリ フィルターを示すスクリーンショット]
+    [Image: デバイス インベントリ フィルターが表示されたスクリーンショット]
 3. WSL 用のアクティブな Defender for Endpoint プラグインを使用すると、環境内のすべての WSL インスタンスを確認できます。 これらのインスタンスは、特定のホスト上の WSL 内で実行されているすべてのディストリビューションを表します。 *デバイス*のホスト名は、Windows ホストのホスト名と一致します。 ただし、Linux デバイスとして表されます。
 
     WSLcインスタンスの場合は、アプリケーション名をWindowsホスト名に付け加えてデバイス名を形成します。
@@ -4401,10 +4643,10 @@ WSL コンテナー (サブシステムで実行されているディストリ�
 
     WindowsホストとクラシックWSLデバイスが同じ名前の場合は、デバイスタイプ欄を使って区別してください。
 
-    [Image: デバイスポータルのスクリーンショットで、WSL2とWSLcのエントリが入っています。]
+    [Image: WSL2とWSLcエントリがあるデバイスポータルのスクリーンショット。]
 4. デバイス ページを開きます。 [**概要**] ウィンドウのホスティング リンクには、デバイスが Windows ホストで実行されていることが示されます。 このリンクを選択すると、Windows ホストにピボットして、さらに調査や応答を行うことができます。
 
-    [Image: デバイスの概要を示すスクリーンショット。]
+    [Image: デバイス概要を示すスクリーンショット。]
 
 タイムラインは、Linux上の Defender for Endpoint と同様に設定され、サブシステム内からのイベント (ファイル、プロセス、ネットワーク) が設定されます。 アクティビティと検出は、タイムライン ビューで確認できます。 アラートとインシデントは、必要に応じて生成されます。
 
@@ -4488,13 +4730,32 @@ DeviceProcessEvents
 | sort by Timestamp desc
 ```
 
-### トラブルシューティング
+### WSL用Defender for Endpointプラグインを更新する
+
+Linux 用 Windows サブシステム 2 (WSL2) 用の Microsoft Defender for Endpoint プラグインは、サブシステムに対するセキュリティの可視性を提供します。 このプラグインは、MSI パッケージとしてダウンロード提供されます。 インストール後、新しい機能をサポートするために、このプラグインを年に複数回更新する必要があります。
+
+更新情報:
+
+- **パッケージ情報**:パッケージサイズはおよそ100MBです
+- **KB番号**: [5037621](https://www.catalog.update.microsoft.com/Search.aspx?q=5037621)
+- **このアップデートの既知の問題**: 既知の問題と制限事項セクションを参照してください。
+- **重要な更新情報**:バージョン 1.24.605.1 以降、Windows Update は手動介入なしでプラグイン更新プログラムを適用できるようになっています。
+- **この更新プログラムの取得方法**: 更新プログラムは Windows Update で自動的に取得するか、[Microsoft Update カタログ](https://www.catalog.update.microsoft.com/Search.aspx?q=5037621)から MSI パッケージを手動でダウンロードすることで取得できます。
+- **再起動要件**:このアップデートをインストールした後、システムを再起動する必要はありません。
+- **このアップデートを削除またはロールバックする方法**: このパッケージはインストール済みアプリからアンインストールできます。
+- **インストールされているバージョン番号を確認する方法**: `C:\Program Files\Microsoft Defender for Endpoint plug-in for WSL\tools`からターミナルを開き、`healthcheck.exe`を実行することで、インストールされているバージョン番号を確認できます。 出力には WSL 用 Defender for Endpoint プラグインのバージョンが表示されます。 詳細については、トラブルシューティングを参照してください。
 
 注:
 
-WSLcに関するトラブルシューティングについては、この [セクション](https://learn.microsoft.com/ja-jp/windows/wsl/tutorials/wsl-containers#troubleshooting)をご覧ください。
+WSL 更新用の Defender for Endpoint プラグインは、同じ KB 番号(5037621)で定期的にリリースされます。
+
+### トラブルシューティング
 
 エンドポイント WSL プラグインのDefenderに関する一般的な問題を診断して解決するには、次のトラブルシューティング手順を使用します。
+
+注:
+
+WSL コンテナ(`wlsc.exe`)のトラブルシューティングについては、「 [WSL コンテナのトラブルシューティング」](https://learn.microsoft.com/ja-jp/windows/wsl/tutorials/wsl-containers#troubleshooting)を参照してください。
 
 #### インストールエラー
 
@@ -4503,7 +4764,7 @@ WSLcに関するトラブルシューティングについては、この [セ�
 1. コントロール パネルで、[**プログラム**&gt;**プログラムと機能**] に移動します。
 2. **WSL 用 Microsoft Defender for Endpoint プラグイン**を検索して選択します。 次に、[修復] を選択 **します**。 このアクションでは、適切なファイルを予期されるディレクトリに配置することで、問題を解決する必要があります。
 
-    [Image: コントロール パネルMDE WSL 修復オプションのプラグインを示すスクリーンショット。]
+    [Image: コントロール パネルの MDE プラグインの WSL 修復オプションを示すスクリーンショット。]
 
 #### コマンド `healthcheck.exe` には、"'bash' コマンドを使用して WSL ディストリビューションを起動し、5 分で再試行する" という出力が表示されます。
 
@@ -4518,7 +4779,7 @@ WSLcに関するトラブルシューティングについては、この [セ�
 
 テレメトリの初期化中に、次のメッセージが表示される場合があります。
 
-[Image: 正常性テレメトリの状態を示すスクリーンショット。]
+[Image: ヘルステレメトリーの状態を示すスクリーンショット。]
 
 "テレメトリの待機中" メッセージが表示された場合は、5 分間待ってから `healthcheck.exe`再実行します。
 
@@ -4530,7 +4791,7 @@ WSLcに関するトラブルシューティングについては、この [セ�
 - 適切なフィルターを使用し、すべてのデバイス オブジェクトを表示するための適切なアクセス許可が割り当てられていることを確認します。 (たとえば、アカウント/グループは特定のグループに制限されていますか?
 - 正常性チェックツールを使用して、プラグインの全体的な正常性の概要を提供します。 ターミナルを開き、`healthcheck.exe`から`%ProgramFiles%\Microsoft Defender for Endpoint plug-in for WSL\tools` ツールを実行します。
 
-    [Image: PowerShell の状態を示すスクリーンショット。]
+    [Image: PowerShell のステータスを示すスクリーンショット。]
 - WSL で Defender for Endpoint 接続の接続テストとチェックを有効にします。 接続テストが失敗した場合は、正常性チェックツールの出力をサポート チームに提供します。
 
 #### 接続テストがヘルス チェックで「無効」と報告される
@@ -4539,10 +4800,10 @@ WSLcに関するトラブルシューティングについては、この [セ�
 
 - コンピューターにプロキシ セットアップがある場合は、コマンド `healthCheck --extendedProxy`を実行します。 これにより、コンピューターに設定されているプロキシと、これらの構成が WSL Defender に対して無効であるかどうかに関する情報が提供されます。
 
-    [Image: WSL Defender プラグインのコンピューターで検出されたプロキシ構成を示す healthCheck --extendedProxy コマンド出力のスクリーンショット。]
+    [Image: healthCheck --extendedProxyコマンド出力のスクリーンショットで、マシン上でWSL Defenderプラグインのプロキシ構成が検出されたことを示しています。]
 - `healthCheck --extendedProxy`実行しても接続テストの失敗が解決しない場合は、`.wslconfig`にある`%UserProfile%` ファイルに次の構成設定を含め、WSL を再起動します。 設定の詳細については、「 [WSL 設定」を参照してください](https://learn.microsoft.com/ja-jp/windows/wsl/wsl-config#main-wsl-settings)。
 
-    **Windows 11 で**
+    **Windows 11において**
 
      ファイルに次の設定を追加して、DNS トンネリングとミラー化されたネットワークを有効にします。
 
@@ -4556,7 +4817,7 @@ WSLcに関するトラブルシューティングについては、この [セ�
     networkingMode=mirrored
     ```
 
-    **Windows 10 で**
+    **Windows 10 の場合**
 
     DNS プロキシを無効にするには、 `.wslconfig` ファイルに次の設定を追加します。
 
@@ -4604,7 +4865,7 @@ WSLcに関するトラブルシューティングについては、この [セ�
 
     サポート バンドルは、前のコマンドによって提供されたパスにあります。
 
-    [Image: PowerShell 出力の状態を示すスクリーンショット。]
+    [Image: PowerShell 出力のステータスを示すスクリーンショット。]
 
 #### WSL1 と WSL2
 
@@ -4636,7 +4897,7 @@ Microsoft Intuneは、エンドポイント機能のDefenderを構成してデ�
 
 - プラグインでは、既定で Windows EDR リングが使用されます。 以前のリングに切り替えたい場合は、レジストリの `OverrideReleaseRing`を以下のいずれかに設定し、WSLを再起動してください:
     - **名前**: `OverrideReleaseRing`
-    - **型**: `REG_SZ`
+    - **種類**: `REG_SZ`
     - **値**: `Dogfood or External or InsiderFast or Production`
     - **パス**: `Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Defender for Endpoint plug-in for WSL`
 <!-- /MSL-PAGE -->
@@ -4647,8 +4908,6 @@ Microsoft Intuneは、エンドポイント機能のDefenderを構成してデ�
 ## 高度なハンティングを使用したカスタム検出ルール: SAP 外部 OS コマンドの保護 (SAPXPG) - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mde-sap-custom-detection-rules
-- Service: defender-endpoint / ngp
-- Article date: 2025-05-20
 - Summary: Defender for Endpoint で高度なハンティングを使用して、SAP システムで SAPXPG メカニズムを保護する方法について説明します。
 
 SAP Systems では、 `SAPXPG – Transaction Code SM49/SM69`を使用して OS レベルのコマンドを実行できます。 この記事では、Microsoft Defender for Endpointで高度なハンティングを使用して、SAPXPG メカニズムを悪用されないように保護する方法について説明します。 この記事で示す例では、Linuxで実行されている SAP が機能します。ただし、Windows Serverで実行されている SAP の手順は似ています。
@@ -4728,8 +4987,6 @@ SAP BASIS チームとセキュリティ チームは、ソリューションを
 ## SAP 環境での Windows Server 上の Microsoft Defender Endpoint - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mde-sap-windows-server
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-15
 - Summary: EDR やその他の高度なセキュリティ機能を使用したMicrosoft Defender for Endpointと SAP アプリケーションの対話方法について説明します。
 
 organizationで SAP を使用する場合は、Microsoft Defender for Endpointと SAP アプリケーションの[ウイルス対策](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-windows-server-configure)と[エンドポイントの検出と応答 (EDR)](https://learn.microsoft.com/ja-jp/defender-endpoint/overview-endpoint-detection-response) 機能の互換性とサポートを理解することが不可欠です。 この記事は、Defender for Endpoint などのエンドポイント保護セキュリティ ソリューションに対して SAP によって提供されるサポートと、それらが SAP アプリケーションとどのように対話するかを理解するのに役立ちます。
@@ -5082,8 +5339,6 @@ PowerShell Set-MpPreference -MAPSReporting Disabled
 ## 安全なデプロイ プラクティスを使用して環境を保護する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mde-sdp-strategy
-- Service: defender-endpoint / ngp
-- Article date: 2025-04-29
 - Summary: 環境を保護および管理するための安全なデプロイ プラクティスを計画、実装、導入、管理する
 
 Microsoft Defender for Endpointは、[Windows でセキュリティ ツールを管理するためのベスト プラクティス](https://www.microsoft.com/en-us/security/blog/2024/07/27/windows-security-best-practices-for-integrating-and-managing-security-tools/)に従って、回復性、パフォーマンス、互換性を最適化しながら、高度な敵対者から組織を保護するのに役立ちます。 Microsoft Defender for Endpointを最新の状態に保つことは、新しいマルウェアや攻撃手法から保護するために必要な最新のテクノロジと機能をデバイスに確実に備えるために不可欠です。
@@ -5154,8 +5409,6 @@ Microsoft は、デバイスにインストールされたセキュリティ イ
 ## Defender for Endpoint のセキュリティ操作ガイド - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mde-sec-ops-guide
-- Service: defender-endpoint / ngp
-- Article date: 2025-03-26
 - Summary: SecOps 担当者がMicrosoft Defender for Endpointを管理するための規範的なプレイブック。
 
 この記事では、organizationでMicrosoft Defender for Endpointを正常に運用するための要件とタスクの概要について説明します。 これらのタスクは、セキュリティ オペレーション センター (SOC) が検出されたセキュリティ脅威Microsoft Defender for Endpoint効果的に検出して対応するのに役立ちます。
@@ -5313,8 +5566,6 @@ Microsoft Defender エンドポイントは、通常のセキュリティ操作�
 ## 他のセキュリティ ソリューションと併用する Microsoft Defender for Endpoint - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/mde-side-by-side
-- Service: defender-endpoint
-- Article date: 2025-06-13
 - Summary: 他のセキュリティ ソリューションと共に Defender for Endpoint を実行するための推奨事項を参照してください。
 
 ### コンカレント セキュリティ ソリューションに関する考慮事項
@@ -5348,8 +5599,6 @@ Microsoft Defender エンドポイントは、通常のセキュリティ操作�
 ## Microsoft Defender for Cloud Apps を統合のために構成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-cloud-app-security-config
-- Service: defender-endpoint / onboard
-- Article date: 2026-07-02
 - Summary: 設定を有効にして、Microsoft Defender for Cloud AppsとのMicrosoft Defender for Endpoint統合を有効にする方法について説明します。
 
 Microsoft Defender for Cloud Apps統合を有効にして、エンドポイントのDefenderからのクラウド アプリ検出シグナルを使用します。
@@ -5387,8 +5636,6 @@ Microsoft Defender for Cloud Appsを試す場合は、「[Microsoft Defender for
 ## Microsoft Defender for Cloud Apps 統合の概要 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-cloud-app-security-integration
-- Service: defender-endpoint / onboard
-- Article date: 2025-03-27
 - Summary: Microsoft Defender for Endpointは、すべてのクラウド アプリ ネットワーク アクティビティを転送することで、Defender for Cloud Appsと統合されます。
 
 重要
@@ -5424,8 +5671,6 @@ Defender for Cloud Apps検出は、エンタープライズ ファイアウォ�
 ## Microsoft Defender ウイルス対策の他のセキュリティ製品との互換性 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-compatibility
-- Service: defender-endpoint / ngp
-- Article date: 2026-08-21
 - Summary: Microsoft Defender ウイルス対策が、アクティブ、パッシブ、無効のモードなど、Windows デバイス上の非Microsoftウイルス対策製品と共にどのように動作するか、およびMicrosoft Defender for Endpointへのオンボードが保護機能に与える影響について説明します。
 
 この記事では、Windows エンドポイントで非Microsoftウイルス対策/マルウェア対策製品と共に実行するときに、Microsoft Defenderウイルス対策がどのように動作するかを説明します。 エンドポイントがMicrosoft Defender for Endpointにオンボードされているかどうか、および各モード Microsoft Defenderが使用可能な保護機能にどのように影響するかに応じて、ウイルス対策が使用するオペレーティング モード (アクティブ、パッシブ、または無効) について学習します。
@@ -5701,8 +5946,6 @@ Microsoft Defender for Endpointは、ウイルス対策とエンドポイント�
 ## Microsoft Defender ウイルス対策のカスタム除外を構成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-exclusions-configure
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-09
 - Summary: Intune、MDM、グループ ポリシー、PowerShell、または WMI を使用して、Microsoft Defender ウイルス対策スキャンから特定のファイル、フォルダー、プロセスを除外する方法について説明します。
 
 通常、Microsoft Defender ウイルス対策の除外を定義する必要はありません。 ただし、特定のプロセスによって開かれた特定のファイル、フォルダー、およびすべてのファイルを、Microsoft Defenderウイルス対策スキャンから除外できます。 これらの除外は *カスタム除外*と呼ばれ、次の種類があります。
@@ -6090,8 +6333,6 @@ Microsoft Defender ウイルス対策では常に EICAR テスト ファイル�
 ## Microsoft Defender ウイルス対策の除外 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-exclusions-overview
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-06
 - Summary: 組み込みの除外、カスタム除外、除外の種類、ワイルドカード、システム環境変数など、Microsoft Defenderウイルス対策の除外の背後にある概念について説明します。
 
 除外により、Microsoft Defenderウイルス対策は、スキャン時に特定のファイル、フォルダー、またはプロセスをスキップするように指示します。 すべての除外は防御を下げる保護ギャップであるため、除外は控えめに使用してください。 除外は、パフォーマンスやアプリの互換性の問題などの特定の問題を解決するためにのみ定義し、カスタム インジケーターなどの代替手段 [を](https://learn.microsoft.com/ja-jp/defender-endpoint/indicators-overview) 最初に検討してください。 後で問題になる可能性があるからといって、何かを除外しないでください。 除外してはいけないその他の項目については、「[Microsoft Defender ウイルス対策および Defender for Endpoint で避けるべき除外](https://learn.microsoft.com/ja-jp/defender-endpoint/defender-endpoint-exclusions-common-mistakes)」を参照してください。 トレードオフの詳細については、[Microsoft Defender for Endpointの除外とインジケーターの概要](https://learn.microsoft.com/ja-jp/defender-endpoint/defender-endpoint-exclusions-overview)を参照してください。
@@ -6405,8 +6646,6 @@ Microsoft Defender ウイルス対策サービスは LocalSystem アカウント
 ## Windows Server でのMicrosoft Defenderウイルス対策の除外 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-exclusions-windows-server
-- Service: defender-endpoint / ngp
-- Article date: 2026-08-12
 - Summary: Windows Server で Microsoft Defender Antivirus がロールごとに適用する組み込みの除外および自動除外と、カスタム除外を追加する方法や自動除外を無効にする方法について説明します。
 
 Windows Serverでは、Microsoft Defender ウイルス対策は、インストールされているサーバーの役割とオペレーティング システムにとって重要なファイルやプロセスをスキャンしないように、除外を自動的に適用します。 これらの定義済みの除外は、手動で構成しなくても、パフォーマンスまたは安定性の問題のリスクを軽減します。
@@ -6758,8 +6997,6 @@ $p = Get-MpPreference; 'ExclusionExtension','ExclusionPath','ExclusionProcess' |
 ## グループ ポリシーとWindows Server Update Servicesを使用したパイロット リングのデプロイ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-pilot-ring-deployment-group-policy-wsus
-- Service: defender-endpoint / ngp
-- Article date: 2025-10-20
 - Summary: Microsoft Defenderウイルス対策は、高度な永続的な脅威から防御するのに役立つエンタープライズ エンドポイント セキュリティ プラットフォームです。 この記事では、リング展開方法を使用して、グループ ポリシーとWindows Server Update Services (WSUS) を使用してMicrosoft Defenderウイルス対策パイロット クライアントを更新する方法について説明します。
 
 EndPoint 向け Microsoft Defender は、エンタープライズネットワークによる高度な脅威の防止、検出、調査、および応答を支援するために設計されたエンタープライズエンドポイントセキュリティプラットフォームです。
@@ -6914,8 +7151,6 @@ Citrix 環境がある場合は、少なくとも 1 つの Citrix VM (非永続�
 ## グループ ポリシーとWindows Server Update Servicesを使用した運用リングのデプロイ - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-production-ring-deployment-group-policy-wsus
-- Service: defender-endpoint / ngp
-- Article date: 2025-10-20
 - Summary: Microsoft Defenderウイルス対策は、高度な永続的な脅威から防御するのに役立つエンタープライズ エンドポイント セキュリティ プラットフォームです。 この記事では、リング展開方法を使用して、グループ ポリシーとWindows Server Update Services (WSUS) を使用して Microsoft Defender ウイルス対策運用クライアントを更新する方法について説明します。
 
 EndPoint 向け Microsoft Defender は、エンタープライズネットワークによる高度な脅威の防止、検出、調査、および応答を支援するために設計されたエンタープライズエンドポイントセキュリティプラットフォームです。
@@ -7046,8 +7281,6 @@ Microsoft Defender for Endpoint は、Defender for Endpoint プラン 1 とプ�
 ## Microsoft Defenderウイルス対策リング展開ガイドの概要 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-ring-deployment
-- Service: defender-endpoint / ngp
-- Article date: 2025-10-20
 - Summary: Microsoft Defenderウイルス対策は、高度な永続的な脅威から防御するのに役立つエンタープライズ エンドポイント セキュリティ プラットフォームです。 この記事では、リング展開方法を使用してMicrosoft Defenderウイルス対策クライアントを更新する方法の概要について説明します。
 
 EndPoint 向け Microsoft Defender は、エンタープライズネットワークによる高度な脅威の防止、検出、調査、および応答を支援するために設計されたエンタープライズエンドポイントセキュリティプラットフォームです。
@@ -7112,8 +7345,6 @@ Updatesは、段階的なリリース プロセスを使用して毎月リリー
 ## グループ ポリシーと Microsoft Update (MU) を使用した運用リングの展開 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-ring-deployment-group-policy-microsoft-update
-- Service: defender-endpoint / ngp
-- Article date: 2025-10-20
 - Summary: Microsoft Defenderウイルス対策は、高度な永続的な脅威から防御するのに役立つエンタープライズ エンドポイント セキュリティ プラットフォームです。 この記事では、リング展開方法を使用して、グループ ポリシーと Microsoft Update (MU) を使用して Microsoft Defender ウイルス対策クライアントを更新する方法について説明します。
 
 EndPoint 向け Microsoft Defender は、エンタープライズネットワークによる高度な脅威の防止、検出、調査、および応答を支援するために設計されたエンタープライズエンドポイントセキュリティプラットフォームです。
@@ -7250,8 +7481,6 @@ Citrix 環境がある場合は、少なくとも 1 つの Citrix VM (非永続�
 ## グループ ポリシーとネットワーク共有を使用した運用リングの展開 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-ring-deployment-group-policy-network-share
-- Service: defender-endpoint / ngp
-- Article date: 2025-10-20
 - Summary: Microsoft Defenderウイルス対策は、高度な永続的な脅威から防御するのに役立つエンタープライズ エンドポイント セキュリティ プラットフォームです。 この記事では、リング展開方法を使用して、ネットワーク共有経由でグループ ポリシーを使用してMicrosoft Defenderウイルス対策クライアントを更新する方法について説明します。
 
 EndPoint 向け Microsoft Defender は、エンタープライズネットワークによる高度な脅威の防止、検出、調査、および応答を支援するために設計されたエンタープライズエンドポイントセキュリティプラットフォームです。
@@ -7488,8 +7717,6 @@ Citrix 環境がある場合は、少なくとも 1 つの Citrix VM (非永続�
 ## グループ ポリシーと WSUS のMicrosoft Defenderウイルス対策リング展開の付録 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-ring-deployment-group-policy-wsus-appendices
-- Service: defender-endpoint / ngp
-- Article date: 2026-05-06
 - Summary: Microsoft Defenderウイルス対策グループ ポリシーおよび WSUS リング展開のセキュリティ インテリジェンス、エンジン、プラットフォームの更新に関する補足情報。
 
 この記事では、グループ ポリシーとWindows Server Update Services (WSUS) を使用したMicrosoft Defenderウイルス対策リング展開のセキュリティ インテリジェンス更新プログラム、エンジン更新プログラム、プラットフォーム更新プログラムに関する補足情報を提供します。
@@ -7535,8 +7762,6 @@ Microsoft は、マルウェア対策製品のセキュリティ インテリジ
 ## リング内でMicrosoft Defenderのウイルス対策アップデートを展開する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-ring-deployment-intune-microsoft-update
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-09
 - Summary: パイロットおよび本番リングでMicrosoft Defenderのウイルス対策アップデートを展開するために、Microsoft Intuneのウイルス対策ポリシーを変更する方法を学びましょう。
 
 展開リングを使って、パイロットデバイス上でMicrosoft Defenderのアンチウイルスエンジン、プラットフォーム、セキュリティインテリジェンスのアップデートを検証し、より広範な本番展開に備えてください。 この手順は、Microsoft Updateから直接アップデートを受け取るデバイスに対して、Microsoft Intuneの既存のエンドポイントセキュリティ**防ウイルス**ポリシーを変更します。
@@ -7618,8 +7843,6 @@ Important
 ## System Center Configuration Manager と Windows Server Update Services を使用したリング展開 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-ring-deployment-sscm-wsus
-- Service: defender-endpoint / ngp
-- Article date: 2025-10-20
 - Summary: Microsoft Defenderウイルス対策は、高度な永続的な脅威から防御するのに役立つエンタープライズ エンドポイント セキュリティ プラットフォームです。 この記事では、リング展開方法を使用して、System Center Configuration Manager (SCCM) と Windows Server Update Services (WSUS) を使用してMicrosoft Defenderウイルス対策クライアントを更新する方法について説明します。
 
 EndPoint 向け Microsoft Defender は、エンタープライズネットワークによる高度な脅威の防止、検出、調査、および応答を支援するために設計されたエンタープライズエンドポイントセキュリティプラットフォームです。
@@ -7815,8 +8038,6 @@ Citrix 環境がある場合は、少なくとも 1 つの Citrix VM (非永続�
 ## Microsoft Defenderウイルス対策セキュリティ インテリジェンスと製品の更新とサポート - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-updates
-- Service: defender-endpoint / ngp
-- Article date: 2026-05-14
 - Summary: ロールバックとサポート オプションなど、Microsoft Defender ウイルス対策のセキュリティ インテリジェンス更新プログラム、プラットフォーム更新プログラム、エンジン更新プログラムについて説明します。
 
 ウイルス対策Microsoft Defender最新の状態に保つことは、デバイスが新しいマルウェアや攻撃手法から保護されるようにするために重要です。 Microsoft Defenderウイルス対策が[パッシブ モード](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-compatibility)で実行されている場合でも、ウイルス対策保護を更新します。 最新のエンジン、プラットフォーム、署名の日付については、「[Microsoft Defenderウイルス対策やその他の Microsoft マルウェア対策のセキュリティ インテリジェンス更新プログラム](https://www.microsoft.com/wdsi/defenderupdates)」を参照してください。
@@ -8019,8 +8240,6 @@ Updatesは、x86、x64、および Arm64 Windows アーキテクチャ向けに�
 ## PowerShell を使用してMicrosoft Defenderウイルス対策を評価する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-using-powershell
-- Service: defender-endpoint / ngp
-- Article date: 2026-07-02
 - Summary: すべての規模の企業は、このガイドを使用して、PowerShell を使用して Windows の Microsoft Defender ウイルス対策によって提供される保護を評価およびテストできます。
 
 Windows 10以降およびWindows Server 2016以降では、Microsoft Defenderウイルス対策とエクスプロイト保護の次世代保護機能を使用できます。
@@ -8226,8 +8445,6 @@ Set-MpPreference -UILockdown 0
 ## Windows でのMicrosoft Defenderウイルス対策の概要 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-windows
-- Service: defender-endpoint / ngp
-- Article date: 2026-10-05
 - Summary: Microsoft Defenderウイルス対策、組み込みのマルウェア対策、ウイルス対策保護を管理、構成、および使用する方法について説明します。
 
 Microsoft Defender ウイルス対策は、Windows 10 と Windows 11、および Windows Server のバージョンで利用できます。
@@ -8369,8 +8586,6 @@ Microsoft Defenderウイルス対策 (またはウイルス対策/マルウェ�
 ## Windows Server で Microsoft Defender ウイルス対策を構成する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-windows-server-configure
-- Service: defender-endpoint / ngp
-- Article date: 2026-06-25
 - Summary: Windows Server 2016 以降および HCI OS バージョン 23H2 以降Azure Stack Microsoft Defenderウイルス対策を有効にして構成する方法について説明します。
 
 既定では、Microsoft Defender ウイルス対策がインストールされ、Windows Server 2016 以降で機能します。 Windows Server 2012 R2 の場合、Microsoft Defender ウイルス対策は、[最新の統合ソリューション](https://learn.microsoft.com/ja-jp/defender-endpoint/onboard-server#functionality-in-the-modern-unified-solution-for-windows-server-2016-and-windows-server-2012-r2)を使用してデバイスがMicrosoft Defender for Endpointにオンボードされた後にのみインストールされます。
@@ -8519,8 +8734,6 @@ Tip
 ## Microsoft Defender Core サービスの構成と実験 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-core-service-configurations-and-experimentation
-- Service: defender-endpoint / ngp
-- Article date: 2024-07-19
 - Summary: Microsoft Defender Core Service と実験および構成サービス (ECS) の間の相互作用について説明します。
 
 この記事では、Microsoft Defender Core Service と Experimentation and Configuration Service (ECS) の間の相互作用について説明します。 Microsoft Defender Core Service は、Microsoft Defender ウイルス対策の一部であり、ECS と通信して、さまざまな種類のペイロードを要求および受信します。 これらのペイロードには、構成、機能のロールアウト、実験が含まれます。
@@ -8570,8 +8783,6 @@ Tip
 ## Microsoft Defender Core サービスの概要 - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-core-service-overview
-- Service: defender-endpoint / ngp
-- Article date: 2026-01-08
 - Summary: Microsoft Defender Core サービスの概要を確認します。
 
 エンドポイントのセキュリティ エクスペリエンスを強化するために、Microsoft は Microsoft Defender Core サービスをリリースし、Microsoft Defender ウイルス対策の安定性とパフォーマンスを向上させます。 Microsoft Defender Core サービスは Microsoft Defender ウイルス対策に含まれているため、Microsoft Defenderウイルス対策が含まれる場所であればどこでも使用できます。 例:
@@ -8792,8 +9003,6 @@ Set-MpPreference -DisableCoreServiceECSIntegration` $false -DisableCoreServiceTe
 ## Microsoft Defender for Endpoint（エンドポイント用マイクロソフトディフェンダー） - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint
-- Service: defender-endpoint
-- Article date: 2026-07-28
 - Summary: 高度な永続的な脅威から防御するのに役立つエンタープライズ エンドポイント セキュリティ プラットフォームであるMicrosoft Defender for Endpointについて説明します。
 
 Microsoft Defender for Endpointは、組織がエンドポイント上の高度な脅威を防止、検出、調査、対応できるように設計されたエンタープライズ エンドポイント セキュリティ プラットフォームです。 これらのエンドポイントには、ノート PC、電話、タブレット、PC、アクセス ポイント、ルーター、ファイアウォールが含まれます。
@@ -8861,8 +9070,6 @@ Defender for Endpoint には、[エンドポイントの検出と対応](https:/
 ## パフォーマンス モードを使用して Dev Drive を保護する - Microsoft Defender for Endpoint
 
 - Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-antivirus-performance-mode
-- Service: defender-endpoint / ngp
-- Article date: 2026-09-15
 - Summary: 開発者のワークロードに対する Dev Drive の保護に役立つMicrosoft Defenderウイルス対策パフォーマンス モードを構成および管理する方法について説明します。
 
 ### 概要
@@ -8992,118 +9199,4 @@ Dev Drive と Defender パフォーマンス モードが有効になってい�
 注:
 
 `Get-MpPreference` では、パフォーマンス モードが有効な場合は `PerformanceModeStatus` が `1` として、無効な場合は `0` として報告されます。これは Intune の値の逆です。 ボリュームのパフォーマンス モードが有効かどうかを確認するには、Windows セキュリティ アプリの「**ボリュームの参照** 」を使用してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"defender-endpoint/microsoft-defender-endpoint-linux"} -->
-## Linux 用 Microsoft Defender for Endpoint - Microsoft Defender for Endpoint
-
-- Source: https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-linux
-- Service: defender-endpoint / linux
-- Article date: 2026-05-18
-- Summary: 次世代のウイルス対策、EDR、脆弱性管理を使用して、Linux上のMicrosoft Defender for Endpointがサーバーを保護する方法について説明します。
-
-LinuxのMicrosoft Defender for Endpointは、オンプレミス、クラウド、およびハイブリッド環境Linuxサーバー ワークロードを保護します。 これにより、Microsoft Defender ポータルを通じて、高度な脅威を防止、検出、調査、対応し、統合された可視性を実現できます。
-
-Defender は、カーネル モジュールを使用しない軽量 [の eBPF ベースの](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-support-ebpf) センサー アーキテクチャを使用し、リソースに制約のあるシステムでのオーバーヘッドを最小限に抑え、ワークロードの中断をゼロにする保護を提供します。
-
-Linux脅威が従来のマルウェアを超えてファイルレス攻撃やメモリ内攻撃に発展するにつれて、Defender は[次世代のウイルス対策保護](https://learn.microsoft.com/ja-jp/defender-endpoint/next-generation-protection)、AI 主導の[エンドポイント検出と応答](https://learn.microsoft.com/ja-jp/defender-endpoint/overview-endpoint-detection-response) (EDR)、行動分析、Microsoft 脅威インテリジェンスを組み合わせて、攻撃者の手法を検出して中断します。 これらの手法には、ランサムウェア、メモリインジェクション、横移動、高度な永続化の脅威が含まれます。
-
-広範なLinux配布サポートとMicrosoft Defenderエコシステムとの深い統合により、セキュリティ運用を標準化し、エンドツーエンドの可視性を確保し、統合プラットフォームを通じて脅威への対応を促進できます。
-
-### Linux サーバー環境のセキュリティ機能
-
-次の表では、LinuxでMicrosoft Defender for Endpointによって提供される主要なセキュリティ機能について説明します。
-
-| 能力 | 説明 |
-| --- | --- |
-| **次世代の保護** | 実行パターンを分析し、悪意のあるアクティビティをブロックすることで、マルウェアや新たな脅威に対するリアルタイムの防止を提供します。 |
-| **エンドポイントの検出と対応（EDR）** | エンドポイント アクティビティを詳細に把握し、高度な攻撃に対する迅速な調査と対応を可能にします。 |
-| **[脆弱性管理](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/defender-vulnerability-management)** | セキュリティギャップを特定し、修復アクションを優先して、リスクにさらされるリスクを継続的に軽減します。 |
-| **管理と運用の効率化** | 大規模なLinux環境での Defender のオンボード、構成、監視、管理を簡素化します。 |
-| **シームレスな統合と拡張性** | セキュリティ ツール、API、および広範な Defender プラットフォームとのシームレスな接続により、可視性と応答を拡張します。 |
-
-#### 次世代の保護
-
-Linuxエンドポイントをマルウェアや高度な脅威から保護するには、リアルタイム、動作ベース、クラウドベースの保護機能を使用します。
-
-| 能力 | 説明 |
-| --- | --- |
-| **リアルタイム保護** | 動作ベース、クラウド配信、機械学習の手法を使用したウイルス対策とマルウェア対策の保護。 |
-| **行動モニタリング** | プロセスの動作をリアルタイムで監視し、実行パターンと意図に基づいて悪意のあるアクティビティを検出およびブロックします。 |
-| **パッシブモード** | 完全な EDR 可視性を維持しながら、自動修復を行わずにパッシブ状態でウイルス対策保護を提供します。 他のサード パーティ製ウイルス対策ソリューションとの共存を許可します。 |
-| **クラウドによる保護** | 機械学習と脅威インテリジェンスを使用して、新たな脅威をすばやく検出します。 |
-| **[スケジュールスキャンおよびオンデマンドスキャン](https://learn.microsoft.com/ja-jp/defender-endpoint/schedule-anti-virus-scans-linux)** | 運用要件に基づいて、エンドポイントで迅速、完全、またはカスタム スキャンを柔軟に実行できます。 |
-
-#### エンドポイントでの検出と応答 (EDR)
-
-AI 主導の分析、行動検出、Microsoft 脅威インテリジェンスを利用した高度な攻撃を検出、調査、対応します。
-
-| 機能 | 説明 |
-| --- | --- |
-| **行動ベースの検出** | AI 主導の行動分析を使用して高度な脅威を検出します。 |
-| **MITRE ATT&CKに整合した検出** | 調査を改善するために、検出を攻撃者の手法にマップします。 |
-| **アラート相関** | 関連するアラートをインシデントにグループ化して、効率的な調査を行います。 |
-| **デバイスタイムライン** | エンドポイントでのアクティビティの詳細ビューを提供します。 |
-| **[高度な検出](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview)** | クエリベースの分析を使用して、プロアクティブな脅威ハンティングを有効にします。 |
-| **[ライブレスポンス](https://learn.microsoft.com/ja-jp/defender-endpoint/live-response)** | ファイルの削除、プロセスの終了、証拠の収集などのリモート調査、スクリプトの実行、修復を許可します。 |
-| **ファイルインジケーターを使用してファイルをブロックする** | カスタム インジケーターを使用してエンドポイント上のファイルをブロックまたは許可し、既知の悪意のあるファイルの実行を防ぎます。 |
-| **[デバイス隔離](https://learn.microsoft.com/ja-jp/defender-endpoint/respond-machine-alerts)** | 侵害されたデバイスのラテラルムーブメントを封じ込めるのに役立ちます。 |
-| **調査パッケージの収集** | フォレンジック データを収集して、より詳細な分析を行います。 |
-| **リモートスキャン** | ウイルス対策スキャンを開始して、脅威を特定して修復します。 |
-
-#### 脆弱性管理
-
-脆弱性、構成の誤り、セキュリティ態勢を継続的に評価し、リスクにさらされるリスクを減らし、修復の優先順位を付けます。
-
-| 能力 | 説明 |
-| --- | --- |
-| **脆弱性評価** | デバイス上のソフトウェアの脆弱性と構成の誤りを識別します。 |
-| **[セキュリティに関する推奨事項](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-security-recommendation)** | エンドポイント リスクを軽減するための実用的なガイダンスを提供します。 |
-| **[修復の追跡](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-remediation)** | 修復アクティビティと露出の削減を追跡します。 |
-| **Secure Scoreとの統合** | セキュリティ体制を評価し、全体的なセキュリティを向上させるためのアクションを提供します。 |
-
-### 管理と運用の合理化
-
-LinuxのMicrosoft Defender for Endpointは、Linux サーバー環境の他のセキュリティ ツールとのデプロイ、構成、監視、統合を簡素化するように設計された Defender ポータルを介して、柔軟なオンボードと一元化された管理機能を提供します。
-
-#### 大規模なデプロイ
-
-LinuxのMicrosoft Defender for Endpointでは、複数のデプロイ方法がサポートされているため、大規模で多様な環境で効率的なオンボードと管理が可能になります。
-
-| 能力 | 説明 |
-| --- | --- |
-| **スクリプトベースの展開** | Defender ポータルの Defender 展開ツールを使用して、1 つのスクリプトを使用してインストールとオンボードを簡略化します。 |
-| **Defender for Cloud の展開** | クラウドとハイブリッドのデプロイを合理化するために、Defender for Cloud を使用してLinux サーバーを自動的にオンボードおよび管理します。 |
-| **サードパーティ管理ツール** | 自動で大規模なデプロイには、Ansible、Chef、Puppet などのツールを使用します。 |
-| **ゴールデン イメージのデプロイ** | 一貫性のある繰り返し可能なデプロイのために、基本イメージで Defender を事前に構成します。 |
-| **手動デプロイ** | テストまたは限定的なシナリオに対して CLI を使用して手動で Defender をインストールします。 |
-
-Defender は、x64 アーキテクチャと ARM64 アーキテクチャの両方でエンタープライズ レベルのLinuxディストリビューションをサポートし、異種環境で一貫性のある保護を実現します。 サポート マトリックスと展開のガイダンスについては、「[Linuxでの Defender for Endpoint の前提条件](https://learn.microsoft.com/ja-jp/defender-endpoint/mde-linux-prerequisites)」を参照してください。
-
-#### 大規模な管理
-
-Defender ポータルを使用した一元化された管理機能により、組織は運用オーバーヘッドを削減しながら、Linuxサーバー環境を一貫して構成、保守、監視できます。
-
-| 能力 | 説明 |
-| --- | --- |
-| **[セキュリティ設定の設定](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-preferences)** | [Defender](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-preferences) または [Intune](https://learn.microsoft.com/ja-jp/intune/device-security/microsoft-defender/security-settings-management) ポータルを介してウイルス対策設定を一元的に管理し、除外を含むLinux環境で一貫した構成[を適用します](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-exclusions)。 |
-| **ソフトウェアアップデート** | **[プラットフォームアップデート](https://learn.microsoft.com/ja-jp/defender-endpoint/linux-updates)** - 月次アップデートではセキュリティ強化や新機能が提供されます。 各リリースは 9 か月後に期限切れになります。最新の 3 つのバージョン内に留まることをお勧めします。 **自動セキュリティインテリジェンス更新** - 最新の脅威インテリジェンスおよびセキュリティ定義で保護を最新の状態に保ちます。 **オフラインのセキュリティインテリジェンス更新** - インターネット接続のない環境でのセキュリティインテリジェンスの更新をサポートします。 |
-| **デバイスの健康状態監視** | ポータルと API を使用して、ウイルス対策態勢、スキャン結果、プラットフォーム、エンジン、インテリジェンスのバージョンを可視化します。 |
-
-### シームレスな統合と拡張性
-
-Microsoft Defenderは、オンボードされているすべてのプラットフォームに適用されるクラウド レベルの機能を通じて、既存のセキュリティ ツールとワークフローと統合されます。 これにより、[API](https://learn.microsoft.com/ja-jp/defender-endpoint/api/apis-intro)、[Power BI](https://learn.microsoft.com/ja-jp/defender-endpoint/api/api-power-bi)、SIEM/SOAR ソリューションを介した統合が可能になり、監視と自動応答を一元化しながら、Microsoft Defender XDRとサードパーティのエコシステムに拡張して、統合された可視性と調整されたセキュリティ運用を実現できます。
-
-| 能力 | 説明 |
-| --- | --- |
-| **[管理および自動化API](https://learn.microsoft.com/ja-jp/defender-endpoint/api/management-apis)** | ワークフローを自動化し、Defender for Endpoint を既存のプロセスに統合します。 |
-| **[パートナー連携](https://learn.microsoft.com/ja-jp/defender-endpoint/partner-integration)** | Microsoft および Microsoft 以外のセキュリティ ソリューションと統合します。 |
-
-### 最新リリースの新機能
-
-エンドポイント セキュリティの新機能については、「[Microsoft Defender for Endpointの新機能](https://learn.microsoft.com/ja-jp/defender-endpoint/whats-new-in-microsoft-defender-endpoint)」の最新の更新プログラムを参照してください。
-
-Microsoftには、月次リリースのセキュリティ修正プログラムが含まれています。 しかし、リリースノートには必ずしもこれらの修正が別個のセキュリティパッチセクションとして記載されているわけではありません。 詳細については、「[Microsoft Defender for Endpoint on Linux の新機能](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint-releases#linux-releases)」を参照してください。
 <!-- /MSL-PAGE -->

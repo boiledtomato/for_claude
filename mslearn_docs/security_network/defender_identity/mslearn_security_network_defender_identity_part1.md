@@ -1,31 +1,29 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Defender for Identity (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 65
+Pages in this file: 66
 
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity"} -->
-## Microsoft Defender for Identity のドキュメント - Microsoft Defender for Identity
+## Microsoft Defender ドキュメントにおけるアイデンティティセキュリティ - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity
-- Service: microsoft-defender-for-identity
-- Article date: 2019-09-23
 - Summary: Microsoft Defender for Identityクラウド サービスは、複数の種類の高度な標的型サイバー攻撃やインサイダー脅威からエンタープライズ ハイブリッド環境を保護するのに役立ちます。
 
 Microsoft Defender for Identityクラウド サービスは、複数の種類の高度な標的型サイバー攻撃やインサイダー脅威からエンタープライズ ハイブリッド環境を保護するのに役立ちます。
 
-### Microsoft Defender for Identityについて
+### アイデンティティセキュリティについて
 
 #### 概要
 
-- [Microsoft Defender for Identity とは](https://learn.microsoft.com/ja-jp/defender-for-identity/what-is)
+- [Identity セキュリティの概要](https://learn.microsoft.com/ja-jp/defender-for-identity/what-is)
 
 #### 新機能
 
 - [リリース](https://learn.microsoft.com/ja-jp/defender-for-identity/whats-new)
 
-### Defender for Identity アラートを確認する
+### アイデンティティセキュリティアラートを確認する
 
 #### 作業の開始
 
@@ -33,7 +31,7 @@ Microsoft Defender for Identityクラウド サービスは、複数の種類の
 - [セキュリティ アラートの管理](https://learn.microsoft.com/ja-jp/defender-for-identity/manage-security-alerts)
 - [健全性の問題](https://learn.microsoft.com/ja-jp/defender-for-identity/health-alerts)
 
-### Defender for Identity を使用するさまざまな方法について調べる
+### アイデンティティ セキュリティ機能を見る
 
 #### 攻略ガイド
 
@@ -41,7 +39,7 @@ Microsoft Defender for Identityクラウド サービスは、複数の種類の
 - [検出の除外設定](https://learn.microsoft.com/ja-jp/defender-for-identity/exclusions)
 - [監視対象のアクティビティを検索してフィルター処理する](https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities)
 - [エンティティ タグの設定](https://learn.microsoft.com/ja-jp/defender-for-identity/entity-tags)
-- [Advanced Threat Analytics (ATA) から Defender for Identity への移行](https://learn.microsoft.com/ja-jp/defender-for-identity/migrate-from-ata-overview)
+- [Advanced Threat Analytics(ATA)からアイデンティティセキュリティへの移行](https://learn.microsoft.com/ja-jp/defender-for-identity/migrate-from-ata-overview)
 
 ### 脅威を調査する
 
@@ -56,17 +54,15 @@ Microsoft Defender for Identityクラウド サービスは、複数の種類の
 
 - [よく寄せられる質問](https://learn.microsoft.com/ja-jp/defender-for-identity/technical-faq)
 - [サポート](https://learn.microsoft.com/ja-jp/defender-for-identity/support)
-- [Defender for Identity データのセキュリティとプライバシー](https://learn.microsoft.com/ja-jp/defender-for-identity/privacy-compliance)
+- [アイデンティティセキュリティ、データプライバシー](https://learn.microsoft.com/ja-jp/defender-for-identity/privacy-compliance)
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/advanced-settings"} -->
-## アラートのしきい値を調整する - Microsoft Defender for Identity
+## アラートのしきい値を調整する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/advanced-settings
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-16
 - Summary: アラートのしきい値を調整して、特定のアラートの種類でトリガーされるMicrosoft Defender for Identityアラートの数を構成する方法について説明します。
 
 Microsoft Defender で特定のアイデンティティセキュリティアラートのしきい値を調整し、誤検知を減らします。
@@ -149,20 +145,18 @@ N/A でマークされたセルは、しきい値レベルが検出に対して�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/alerts-mdi-classic"} -->
-## クラシック セキュリティ アラートのMicrosoft Defender for Identity - Microsoft Defender for Identity
+## Microsoft Defender におけるクラシックなアイデンティティセキュリティアラート - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-mdi-classic
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-16
-- Summary: この記事では、Microsoft Defender for Identityによって発行されるクラシック セキュリティ アラートの一覧を示します。
+- Summary: Microsoft Defender のクラシックなアイデンティティセキュリティアラート(その重大度、外部 ID、調査手順など)を確認します。
 
 Microsoft Defender ポータル内のアイデンティティセキュリティアラートは、クラシック版と Defender 版の 2 つの形式で表示されます。 すべてのアラートは、Defender for Identity センサーからの検出に基づいています。 レイアウトや情報の違いは、Defender における統一されたアラート体験への継続的な移行の一環です。
 
 IDセキュリティアラートの構造や一般的なコンポーネントを理解する方法の詳細については、「 [アラートの表示と管理](https://learn.microsoft.com/ja-jp/defender-for-identity/understanding-security-alerts)」を参照してください。
 
-一部の脆弱性関連アラートは、該当するセキュリティアップデートをインストールした後も、その活動が不審なパターンに一致するため、依然として発生することがあります。 影響を受けるすべてのシステムにアップデートが施されている場合、該当するアラートは低重度です。 パッチの状態は、アラートがそれを裏付けるときに証拠に現れます。 アラートを確認し、繰り返しの活動が予想されるか無害であることを確認した場合にのみ[Microsoft Defenderのアラートチューニングルール](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/investigate-alerts#tune-an-alert)を使用してください。
+一部の脆弱性関連アラートは、該当するセキュリティアップデートをインストールした後も、その活動が不審なパターンに一致するため、依然として発生することがあります。 影響を受けるすべてのシステムにアップデートが施されている場合、該当するアラートは低重度です。 パッチの状態は、アラートがそれを裏付けるときに証拠に現れます。 アラートを確認し、繰り返しの活動が予想されるか無害であることを確認した場合にのみ[Microsoft Defenderのアラートチューニングルール](https://learn.microsoft.com/ja-jp/defender-xdr/alert-tuning)を使用してください。
 
-### クラシック アラート カテゴリのMicrosoft Defender for Identity
+### クラシックなアイデンティティセキュリティアラートカテゴリ
 
 Defender における従来のアイデンティティセキュリティアラートは、典型的なサイバー攻撃のキルチェーンで見られるフェーズのように、以下のカテゴリやフェーズに分けられます。 各フェーズ、各攻撃を検出するように設計されたアラート、およびアラートを使用して次のリンクを使用してネットワークを保護する方法について説明します。
 
@@ -238,7 +232,7 @@ Defender における従来のアイデンティティセキュリティアラ�
 
 ### 横移動アラート
 
-横移動は、敵対者がネットワーク上のリモート システムを入力および制御するために使用する手法で構成されます。 主な目的に従うには、多くの場合、ターゲットを見つけるためにネットワークを探索し、その後、それにアクセスする必要があります。 多くの場合、目標に到達するには、複数のシステムとアカウントをピボットして利益を得ることが必要です。 敵対者は、独自のリモート アクセス ツールをインストールして横移動を実行したり、ネイティブ ネットワークやオペレーティング システム ツールで正当な資格情報を使用したりする可能性があります。これは、より密な場合があります。 Defender は、さまざまなパス攻撃(チケットのパス、ハッシュのパスなど)や、PrintNightmare やリモートコード実行のようなドメインコントローラーに対する他の悪用手段をカバーできます。
+横移動は、敵対者がネットワーク上のリモート システムを入力および制御するために使用する手法で構成されます。 主な目的に従うには、多くの場合、ターゲットを見つけるためにネットワークを探索し、その後、それにアクセスする必要があります。 多くの場合、目標に到達するには、複数のシステムとアカウントをピボットして利益を得ることが必要です。 敵対者は、独自のリモート アクセス ツールをインストールして横移動を実行したり、ネイティブ ネットワークやオペレーティング システム ツールで正当な資格情報を使用したりする可能性があります。これは、より密な場合があります。 Defender は、PrintNightmare やリモートコード実行など、さまざまなパス攻撃(例:パス・ザ・チケット)やドメインコントローラーに対するその他の悪用手段をカバーできます。
 
 Important
 
@@ -246,9 +240,8 @@ Important
 
 | セキュリティ アラート名 | 重要度 | 外部 ID |
 | --- | --- | --- |
-| Windowsプリントスプーラーサービスでの疑わしい悪用の試み<br>**説明**：敵対者は、Windows 印刷スプーラー サービスを悪用して、特権ファイル操作を不適切な方法で実行する可能性があります。 攻撃者がターゲットでコードを実行する機能を持っている (または取得) し、脆弱性を悪用した場合、ターゲット システムに対して SYSTEM 特権を持つ任意のコードを実行する可能性があります。 ドメイン コントローラーに対して実行すると、侵害された管理者以外のアカウントがドメイン コントローラーに対して SYSTEM としてアクションを実行できるようになります。これにより、ネットワークに入った攻撃者は、ドメイン管理者に特権を即座に昇格させ、すべてのドメイン資格情報を盗み、さらにマルウェアをドメイン 管理として配布できます。**学習期間**:なし**MITRE:** - ** 主なMITRE戦術 : [ラテラルムーブメント(TA0008)](https://attack.mitre.org/tactics/TA0008) - MITRE攻撃手法: [リモートサービスの悪用(T1210)](https://attack.mitre.org/techniques/T1210/) - MITRE攻撃のサブテクニック:該当なし予防のための推奨手順**: - ドメイン コントローラーが侵害されるリスクがあるため、メンバー サーバーとワークステーションにインストールする前に、 [CVE-2021-34527](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-34527) のセキュリティ更新プログラムを Windows ドメイン コントローラーにインストールします。 - Defender for Identity 組み込みのセキュリティ評価を使用して、ドメイン コントローラーでの印刷スプーラー サービスの可用性を追跡できます。 [詳しくはこちら](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-print-spooler)をご覧ください。 | 高または中 | 2415 |
+| Windowsプリントスプーラーサービスでの疑わしい悪用の試み<br>**説明**：敵対者は、Windows 印刷スプーラー サービスを悪用して、特権ファイル操作を不適切な方法で実行する可能性があります。 攻撃者がターゲットでコードを実行する機能を持っている (または取得) し、脆弱性を悪用した場合、ターゲット システムに対して SYSTEM 特権を持つ任意のコードを実行する可能性があります。 ドメイン コントローラーに対して実行すると、侵害された管理者以外のアカウントがドメイン コントローラーに対して SYSTEM としてアクションを実行できるようになります。これにより、ネットワークに入った攻撃者は、ドメイン管理者に特権を即座に昇格させ、すべてのドメイン資格情報を盗み、さらにマルウェアをドメイン 管理として配布できます。**学習期間**:なし**MITRE:** -  **主なMITRE戦術 : [ラテラルムーブメント(TA0008)](https://attack.mitre.org/tactics/TA0008) - MITRE攻撃手法: [リモートサービスの悪用(T1210)](https://attack.mitre.org/techniques/T1210/) - MITRE攻撃のサブテクニック:該当なし予防のための推奨手順**: - ドメイン コントローラーが侵害されるリスクがあるため、メンバー サーバーとワークステーションにインストールする前に、 [CVE-2021-34527](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-34527) のセキュリティ更新プログラムを Windows ドメイン コントローラーにインストールします。 - Defender for Identity 組み込みのセキュリティ評価を使用して、ドメイン コントローラーでの印刷スプーラー サービスの可用性を追跡できます。 [詳しくはこちら](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-print-spooler)をご覧ください。 | 高または中 | 2415 |
 | DNS経由のリモートコード実行試行 <br>**説明**：2018 年 12 月 [11 日 Microsoft は CVE-2018-8626](https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2018-8626) を公開し、新しく検出されたリモート コード実行の脆弱性が Windows ドメイン ネーム システム (DNS) サーバーに存在することを発表しました。 この脆弱性では、サーバーは要求を適切に処理できません。 攻撃者がこの脆弱性を悪用した場合、ローカル システム アカウントのコンテキストで任意のコードを実行できます。 現在 DNS サーバーとして構成されている Windows サーバーは、この脆弱性の危険にさらされています。この検出では、CVE-2018-8626 セキュリティの脆弱性が悪用されたと疑われる DNS クエリがネットワーク内のドメイン コントローラーに対して行われると、Defender for Identity セキュリティ アラートがトリガーされます。**学習期間**:なし**MITRE:** - \*\*プライマリ MITRE 戦術 \*\*: [横移動 (TA0008)](https://attack.mitre.org/tactics/TA0008) - \*\*セカンダリ MITRE 戦術 \*\*: [特権エスカレーション (TA0004)](https://attack.mitre.org/tactics/TA0004) - **MITRE攻撃手法**:[権限昇格のための悪用(T1068)、](https://attack.mitre.org/techniques/T1068/)[リモートサービスの悪用(T1210)](https://attack.mitre.org/techniques/T1210/) - **MITRE攻撃サブテクニック**:該当なし**推奨される対策と予防のための手順**:- 環境内のすべての DNS サーバーが最新の状態であり、 [CVE-2018-8626](https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2018-8626) に対して修正プログラムが適用されていることを確認します。 | 中 | 2036 |
-| 疑わしい身元盗難(パス・ザ・ハッシュ)<br>**以前の名前**:Pass-the-Hash攻撃を用いた身元盗用。**説明**：Pass-the-Hash は、攻撃者が 1 台のコンピューターからユーザーの NTLM ハッシュを盗み、それを使用して別のコンピューターにアクセスする横移動手法です。**学習期間**:なし**MITRE:** - \*\*プライマリ MITRE 戦術 \*\*: [横移動 (TA0008)](https://attack.mitre.org/tactics/TA0008) - **MITRE攻撃手法**: [代替認証資料(T1550)を使用する](https://attack.mitre.org/techniques/T1550/) - **MITRE攻撃サブテクニック**: [ハッシュを渡す(T1550.002)](https://attack.mitre.org/techniques/T1550/002/) | 高 | 2017 |
 | 疑わしい身元盗難(パス・ザ・チケット)<br>**以前の名前**:Pass-the-Ticket攻撃を用いた身元盗用。**説明**：Pass-the-Ticket は、攻撃者が 1 台のコンピューターから Kerberos チケットを盗み、盗まれたチケットを再利用して別のコンピューターにアクセスするために使用する横移動手法です。 この検出では、2 つ (またはそれ以上) の異なるコンピューターで Kerberos チケットが使用されていることが確認されます。**学習期間**:なし**MITRE:**\*\* - \*\*プライマリ MITRE 戦術 \*\*: [横移動 (TA0008)](https://attack.mitre.org/tactics/TA0008) - **MITRE攻撃手法**: [代替認証資料(T1550)を使用する](https://attack.mitre.org/techniques/T1550/) - **MITRE攻撃サブテクニック**: [チケットを渡す(T1550.003)](https://attack.mitre.org/techniques/T1550/003/) | 高または中 | 2018 |
 | NTLM認証改ざんの疑いがあります <br>**説明**：2019 年 6 月、Microsoft は [セキュリティ脆弱性 CVE-2019-1040](https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2019-1040) を公開し、"中間者" 攻撃が NTLM MIC (メッセージ整合性チェック) 保護を正常にバイパスできる場合に、Microsoft Windows で新しい改ざんの脆弱性が検出されたことを発表しました。この脆弱性を悪用した悪意のあるアクターは、NTLM セキュリティ機能をダウングレードする機能を持ち、他のアカウントに代わって認証されたセッションを正常に作成する可能性があります。 この脆弱性により、パッチが適用されていない Windows サーバーが危険にさらされます。この検出では、 [CVE-2019-1040](https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2019-1040) で特定されたセキュリティ脆弱性の悪用が疑われる NTLM 認証要求がネットワーク内のドメイン コントローラーに対して行われると、Defender for Identity セキュリティ アラートがトリガーされます。**学習期間**:なし**MITRE:**- \*\*プライマリ MITRE 戦術 \*\*: [横移動 (TA0008)](https://attack.mitre.org/tactics/TA0008) \*\*- セカンダリ MITRE 戦術 \*\*: [特権エスカレーション (TA0004)](https://attack.mitre.org/tactics/TA0004) - **MITRE攻撃手法**:[権限昇格のための悪用(T1068)、](https://attack.mitre.org/techniques/T1068/)[リモートサービスの悪用(T1210)](https://attack.mitre.org/techniques/T1210/) - **MITRE攻撃サブテクニック**:該当なし **予防のための推奨ステップ**: - **ネットワーク セキュリティ: LAN Manager 認証レベル** のグループ ポリシーを使用して、ドメインでシールドされた NTLMv2 を強制的に使用します。 詳細については、ドメイン コントローラーのグループ ポリシーを設定するための [LAN Manager 認証レベルの手順](https://learn.microsoft.com/ja-jp/windows/security/threat-protection/security-policy-settings/network-security-lan-manager-authentication-level) に関するページを参照してください。 - 環境内のすべてのデバイスが最新の状態であり、 [CVE-2019-1040](https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2019-1040) にパッチが適用されていることを確認します。 | 中 | 2039 |
 | NTLMリレー攻撃の疑い(Exchangeアカウント)<br>**説明**：Exchange Server コンピューター アカウントは、Exchange Server コンピューター アカウントを使用して、攻撃者が実行するリモート http サーバーへの NTLM 認証をトリガーするように構成できます。 サーバーは、Exchange Server通信が独自の機密性の高い認証を他のサーバーに中継するか、さらに興味深いことに LDAP 経由で Active Directory に中継するのを待ち、認証情報を取得します。リレー サーバーが NTLM 認証を受け取ると、ターゲット サーバーによって最初に作成されたチャレンジが提供されます。 クライアントはチャレンジに応答し、攻撃者が応答を受け取ることを防ぎ、それを使用してターゲット ドメイン コントローラーとの NTLM ネゴシエーションを続行します。この検出では、Defender for Identity が疑わしいソースからの Exchange アカウント資格情報の使用を特定すると、アラートがトリガーされます。**学習期間**:なし**MITRE:** - **主なMITRE戦術**: [ラテラルムーブメント(TA0008)](https://attack.mitre.org/tactics/TA0008) - **二次的なMITRE戦術**: [特権エスカレーション(TA0004)](https://attack.mitre.org/tactics/TA0004) - **MITRE攻撃手法**:[権限エスカレーションのための悪用(T1068)、](https://attack.mitre.org/techniques/T1068/)[リモートサービスの悪用(T1210)、](https://attack.mitre.org/techniques/T1210/)[マン・イン・ザ・ミドル(T1557)](https://attack.mitre.org/techniques/T1557/) - **MITRE攻撃サブテクニック**: [LLMNR/NBT-NS 毒害およびSMBリレー(T1557.001)](https://attack.mitre.org/techniques/T1557/001/)**予防のための推奨ステップ**: - **ネットワーク セキュリティ: LAN Manager 認証レベル** のグループ ポリシーを使用して、ドメインでシールドされた NTLMv2 を強制的に使用します。 詳細については、ドメイン コントローラーのグループ ポリシーを設定するための [LAN Manager 認証レベルの手順](https://learn.microsoft.com/ja-jp/windows/security/threat-protection/security-policy-settings/network-security-lan-manager-authentication-level) に関するページを参照してください。 | 署名された NTLM v2 プロトコルを使用して観察された場合は中または低 | 2037 |
@@ -292,14 +285,12 @@ Important
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/alerts-overview"} -->
-## セキュリティの警告 - Microsoft Defender for Identity
+## セキュリティの警告 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-overview
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-16
 - Summary: この記事では、Microsoft Defender for Identityによって発行されるセキュリティ アラートの一覧を示します。
 
-### Microsoft Defender for Identityセキュリティ アラートとは
+### IDセキュリティアラートとは何ですか?
 
 Microsoft Defender の ID セキュリティアラートは、不審な活動や、それぞれの脅威に関与するアクターやコンピューターに関する情報を提供します。 警告エビデンス リストには、関与しているユーザーとコンピューターへの直接リンクが含まれており、調査が簡単で直接的になります。
 
@@ -319,7 +310,7 @@ ClassicやDefender形式のアラートはセンサーバージョンに紐づ�
 
 Defender形式のアラート体験への移行中、一部の検出がクラシックアラートリストとDefender形式のアラートリストの両方に異なる名前で現れることがあります。 **Detectionソース**を使って、どの形式がアラートを生成したかを確認してください。
 
-チューニングはフォーマットごとに異なります。 設定&gt;**Identities**&gt;**Excludedエンティティ**の設定は、Identity検出除外のためDefenderに適用されます。 Defender形式のアラートは、[Microsoft Defenderのアラート調整ルール](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/investigate-alerts#tune-an-alert)で調整する必要があります。
+チューニングはフォーマットごとに異なります。 設定&gt;**Identities**&gt;**Excludedエンティティ**の設定は、Identity検出除外のためDefenderに適用されます。 Defender形式のアラートは、[Microsoft Defenderのアラート調整ルール](https://learn.microsoft.com/ja-jp/defender-xdr/alert-tuning)で調整する必要があります。
 
 IDセキュリティアラートの構造や一般的なコンポーネントを理解する方法の詳細については、「 [アラートの表示と管理](https://learn.microsoft.com/ja-jp/defender-for-identity/understanding-security-alerts)」を参照してください。
 
@@ -338,18 +329,16 @@ IDセキュリティアラートの構造や一般的なコンポーネントを
 
 各アラートの詳細については、次を参照してください。
 
-- [Microsoft Defender for Identity のクラシック アラート](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-mdi-classic)
-- [Microsoft Defender for Identity Defenderアラート](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr)
+- [クラシックなアイデンティティセキュリティアラート](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-mdi-classic)
+- [Defender形式のIDセキュリティアラート](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr)
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/alerts-xdr"} -->
-## Microsoft Defender for Identity の XDR セキュリティ アラート - Microsoft Defender for Identity
+## Microsoft Defender形式のIDセキュリティアラート - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-16
 - Summary: 拡張検出と応答 (XDR) 形式で Defender for Identity によって発行されるセキュリティ アラートについて説明します。
 
 このリファレンスを参照して、Microsoft Defender ポータルで Defender 形式の ID セキュリティ アラートを確認してください。
@@ -358,7 +347,7 @@ Defender の ID セキュリティアラートは、Defender 形式と[クラシ
 
 注
 
-ClassicとDefender形式のアラートおよびアラートチューニングに関するガイダンスについては、[Microsoft Defender for Identityのセキュリティアラート](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-overview)を参照してください。
+Classic と Defender 形式のアラートおよびアラート調整に関するガイダンスについては、「[Microsoft Defender におけるセキュリティアラート](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-overview)」を参照してください。
 
 ### アラート名のマッピング
 
@@ -619,11 +608,9 @@ Defender形式のアイデンティティセキュリティアラートは、典
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/cef-format-sa"} -->
-## SIEM ログ リファレンス - Microsoft Defender for Identity
+## SIEM ログ リファレンス - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/cef-format-sa
-- Service: microsoft-defender-for-identity
-- Article date: 2024-09-22
 - Summary: Microsoft Defender for Identityから SIEM に送信されるログのサンプルを提供します。
 
 Defender for Identity は、セキュリティ アラートと正常性アラート イベントを SIEM に転送できます。 アラートとイベントは CEF 形式です。 このリファレンス記事では、SIEM に送信されるログのサンプルを提供します。
@@ -678,6 +665,12 @@ Defender for Identity SIEM ログの自動化またはスクリプトを作成�
 #### SMB 上のデータ流出
 
 `12-19-2018 14:17:46 Auth.Error 127.0.0.1 1 2018-12-19T12:17:34.645993+00:00 DC1 CEF 3288 SmbDataExfiltrationSecurityAlert |Microsoft|Azure ATP|2.60.0.0|SmbDataExfiltrationSecurityAlert|[PREVIEW] Data exfiltration over SMB|10|start=2018-12-19T12:14:12.4932821Z app=Smb shost=CLIENT1 msg=Eugene Jenkins (Software Engineer) on DC2 copied suspicious files to CLIENT1. externalId=2030 cs1Label=url cs1=https\://security.microsoft.com/alerts/aa3ca2ec9d-2c67-44cc-a2d6-391716611bb6 cs2Label=trigger cs2=new cs3Label=shostfqdn cs3=client1.contoso.com`
+
+#### ディレクトリサービス復元モードのパスワード変更
+
+この例示的な CEF ペイロードは、バージョンとアラート URL のプレースホルダー付きでサンプルアカウント名とデバイス名を使用しています。
+
+`0|Microsoft|Azure ATP|<version>|DsrmPasswordChangeSecurityAlert|Directory Services Restore Mode Password Change|5|start=2026-10-20T12:00:00.0000000Z suser=user1 shost=CLIENT1 dhost=DC1 msg=user1 on CLIENT1 have changed the directory services restore mode password of DC1. externalId=2438 cs1Label=url cs1=<alert-url> cs2Label=trigger cs2=new`
 
 #### Honeytoken の活動
 
@@ -738,10 +731,6 @@ Defender for Identity SIEM ログの自動化またはスクリプトを作成�
 #### ゴールデン チケットの使用状況の疑い (偽造された承認データ)
 
 `10-29-2018 11:22:04 Auth.Error 192.168.0.202 1 2018-10-29T09:21:59.288337+00:00 DC3 CEF 3908 ForgedPacSecurityAlert |Microsoft|Azure ATP|2.52.5704.46184|ForgedPacSecurityAlert|Privilege escalation using forged authorization data|10|start=2018-10-29T09:19:43.6403358Z app=Kerberos suser=user1 msg=user1 failed to escalate privileges against DC1 to host/domain1.test.local from CLIENT1 by using forged authorization data. externalId=2013 cs1Label=url cs1=https\://security.microsoft.com/alerts/aab698d438-5013-4bca-be0b-f219f8b69108 cs2Label=trigger cs2=new cs3Label=shostfqdn cs3=client1.contoso.com`
-
-#### ID 盗用の疑いあり (Pass-the-Hash)
-
-`02-21-2018 17:04:47 Auth.Error 192.168.0.220 1 2018-02-21T15:04:33.537583+00:00 CENTER CEF 6076 PassTheHashSecurityAlert |Microsoft|Azure ATP|2.22.4228.22540|PassTheHashSecurityAlert|Identity theft using Pass-the-Hash attack|10|start=2018-02-21T15:02:22.2577465Z app=Kerberos suser=Eugene Jenkins msg=Eugene Jenkins (Software Engineer)'s hash was stolen from one of the computers previously logged into by Eugene Jenkins (Software Engineer) and used from CLIENT1. externalId=2017 cs1Label=url cs1=https\://security.microsoft.com/alerts/aa511f1487-2915-477d-be2e-04cfba702ccd cs2Label=trigger cs2=update cs3Label=shostfqdn cs3=client1.contoso.com`
 
 #### ID 盗難の疑い（パス ザ チケット）
 
@@ -815,11 +804,9 @@ Defender for Identity SIEM ログの自動化またはスクリプトを作成�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/configure-scoped-access"} -->
-## Microsoft Defender でのアイデンティティ セキュリティ向けスコープ指定アクセスの構成 - Microsoft Defender for Identity
+## Microsoft Defender でのアイデンティティ セキュリティ向けスコープ指定アクセスの構成 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/configure-scoped-access
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-16
 - Summary: Microsoft Defenderで、特定のActive Directoryドメインや組織単位に可視化を制限するカスタム統一RBACロールを作成することで、アイデンティティセキュリティ機能のためのスコープ付きアクセスを設定しましょう。
 
 ### Overview
@@ -909,11 +896,9 @@ ID スコープを有効にするには、次の手順に従います。
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/connect-cyber-ark"} -->
-## CyberArk Identity を Microsoft Defender for Identity に接続する (プレビュー) - Microsoft Defender for Identity
+## CyberArk Identity を Microsoft Defender for Identity に接続する (プレビュー) - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/connect-cyber-ark
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: API コネクタを使用して CyberArk Identity アプリを Defender for Identity に接続する方法について説明します。
 
 コネクターAPIを使って、既存のCyberArk IdentityアカウントにMicrosoft Defender for Identityを接続する方法を学びましょう。 Defender for Identity を CyberArk Identity に接続すると、CyberArk Identity の ID を可視化して制御できるようになります。 始める前に、必要な役割や権限が揃っているか、 前提条件 を確認しましょう。
@@ -922,19 +907,19 @@ ID スコープを有効にするには、次の手順に従います。
 
 CyberArk ID をMicrosoft Defender for Identityに接続する前に、次の前提条件が満たされていることを確認してください。
 
-**CyberArk ID ロール**
+**CyberArk Identity ロール**
 
 - アプリケーションを作成するには、システム 管理 ロールが必要です。
 
-**Microsoft EntraおよびDefenderの役割ベースアクセスオプション**
+**Microsoft Entra および Defender ロールベースアクセスオプション**
 
 Microsoft Defender for Identityで CyberArk Identity コネクタを構成するには、アカウントに次のいずれかのアクセス構成が割り当てられている必要があります。
 
-- **Microsoft Entra のロール:**
+- **Microsoft Entra ロール:**
 
     - セキュリティ オペレーター
     - セキュリティ管理者
-- **Defender Unified RBAC アクセス許可:**
+- **Defender Unified RBAC 権限:**
 
     - コア セキュリティ設定 (管理)
 
@@ -956,7 +941,7 @@ User Management 管理者権限を使用して CyberArk Identity にカスタム
 
 #### CyberArk OAuth Confidential Client を作成する
 
-継続的な API アクセスをサポートするには、新しいユーザーを作成し、カスタム ロールを割り当てます。 Microsoft Defenderポータルでアイデンティティを特権アカウントとしてタグ付けする必要がある場合は、そのユーザーを**特権クラウド監査人**ロールに追加する必要があります。
+継続的な API アクセスをサポートするには、新しいユーザーを作成し、カスタム ロールを割り当てます。 Microsoft Defender ポータルで ID を特権アクセス アカウントとしてタグ付けする必要がある場合は、そのユーザーを**Privileged Cloud Auditors**ロールにも追加する必要があります。
 
 1. システム管理者として CyberArk Identity コンソールにサインインします。
 2. **[Identity Administration &gt; Core Services &gt; Users**] に移動します。
@@ -977,7 +962,7 @@ Microsoft Defender ポータルで CyberArk Identity データ コネクタを�
 1. [Microsoft Defender ポータル](https://security.microsoft.com)にサインインします。
 2. **[システム &gt; データ管理 &gt; データ コネクタ**] に移動します。
 
-    [Image: Microsoft Defender ポータルで CyberArk のデータ コネクタを見つける場所を示すスクリーンショット。]
+    [Image: Microsoft Defender ポータルで CyberArk のデータコネクタの場所を示すスクリーンショット。]
 3. **Catalog &gt; CyberArk Identity** を選択します。
 4. **コネクタを接続** を選択します
 5. コネクタの名前を入力します。
@@ -992,13 +977,13 @@ Microsoft Defender ポータルで CyberArk Identity データ コネクタを�
     1. CyberArk Identity 管理 コンソールで、[**ID 管理] &gt; [設定] &gt; [統合]** に移動し、**PVWA URL を**見つけます。 `https://`後の値を使用します。 例えば`contoso.privilegecloud.cyberark.cloud`
 8. Oauth ユーザーのユーザー名とパスワードを入力します。 完全なユーザー名と CyberArk ドメインを含めます。
 
-    [Image: Defender ポータルで CyberArk コネクタの詳細を入力する場所を示すスクリーンショット。]
+    [Image: DefenderポータルでCyberArkコネクタの詳細をどこに入力するかを示すスクリーンショット。]
 9. [**次へ**] を選択します。
 10. [ **保護の種類] &gt; [ID] を**選択し、[ **次へ**] を選択します。
 11. 情報を確認し、[ **接続**] を選択します。
 12. [ **My Connector** ] テーブルに CyberArk Identity コネクタが [ **接続状態: OK]** として表示されることを確認します。
 
-    [Image: Defender ポータルの CyberARk コネクタの状態を示すスクリーンショット。]
+    [Image: Defender ポータルにおける CyberARk コネクタの状態を示すスクリーンショットです。]
 13. **アクション**を設定するには、**Microsoft Sentinel &gt; 構成 &gt; オートメーション**に移動します。
 14. **統合プロファイル**を選択し、OAuth ユーザーのユーザー名とパスワードを使用して CyberArk 用のプロファイルを作成します。
 
@@ -1008,11 +993,9 @@ Microsoft Defender ポータルで CyberArk Identity データ コネクタを�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/connect-sail-point"} -->
-## SailPoint Identity Security Cloud を Microsoft Defender for Identity に接続する (プレビュー) - Microsoft Defender for Identity
+## SailPoint Identity Security Cloud を Microsoft Defender for Identity に接続する (プレビュー) - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/connect-sail-point
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: API コネクタを使用して、SailPoint Identity Security Cloud アプリを Defender for Identity に接続する方法について説明します。
 
 この記事では、Microsoft Defenderポータル内のAPIコネクターを使ってSailPoint Identity Security CloudをMicrosoft Defender for Identityに接続する方法を説明しています。 この統合を設定すれば、セキュリティ管理者はSailPoint管理のアイデンティティを可視化し、ID関連の脅威を調査し、Defender for Identityから直接アカウント活動を監視できます。 始める前に、必要なSailPoint IdentityNow管理者の役割と必要なMicrosoft EntraまたはDefender XDRの権限を持っていることを確認してください。 詳細は SailPoint接続の前提条件をご覧ください。
@@ -1025,15 +1008,15 @@ Microsoft Defender ポータルで CyberArk Identity データ コネクタを�
 
 - IdentityNow 管理 ロールは、アプリケーションを作成する場合にのみ必要です。
 
-**Microsoft EntraおよびDefenderの役割ベースアクセスオプション**
+**Microsoft Entra および Defender のロールベースのアクセス オプション**
 
 コネクタを設定するには、アカウントに次のいずれかのアクセス オプションが必要です。
 
-- **Microsoft Entra のロール:**
+- **Microsoft Entra ロール:**
 
     - セキュリティ オペレーター
     - セキュリティ管理者
-- **Defender Unified RBAC アクセス許可:**
+- **Defender Unified RBAC 権限:**
 
     - コア セキュリティ設定 (管理)
 
@@ -1068,11 +1051,11 @@ Defender ポータルを使用して SailPoint コネクタを構成します。
     2. SailPoint Identity Security Cloud API エンドポイント URL を入力します。 `https://`後の値を使用し、URL に 'api' が含まれていることを確認します。 たとえば、「 `contoso.api.identitynow.com` 」のように入力します。
     3. **[クライアント ID] と [クライアント** **シークレット]** を入力します。
 
-    [Image: Defender ポータルでクライアント ID とクライアント シークレットを入力する場所を示すスクリーンショット。]
+    [Image: Defender portal でクライアント ID と Client Secret をどこに入力するかを示すスクリーンショット。]
 5. [**次へ**] を選択します。
 6. [ **保護の種類] &gt; [ID] を**選択し、[ **次へ**] を選択します。
 
-    [Image: Defender ポータルでの保護の種類の選択を示すスクリーンショット。]
+    [Image: Defender ポータルで選択されている保護タイプを示すスクリーンショット。]
 7. 情報を確認し、[ **接続**] を選択します。
 8. [ **My Connector** ] テーブルに [接続 **状態: OK**] として SailPoint Identity コネクタが表示されることを確認します。
 <!-- /MSL-PAGE -->
@@ -1083,8 +1066,6 @@ Defender ポータルを使用して SailPoint コネクタを構成します。
 ## Microsoft Defender for Identityのアカウント関連付けルール (プレビュー) - Microsoft Defender for Identity
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/custom-account-correlation-rules
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-23
 - Summary: 強力な識別子を共有していないアカウントのMicrosoft Defender for Identityで、アカウントの関連付けルールを追加、編集、削除する方法について説明します。
 
 カスタム アカウント関連付けルールは、強力な識別子を共有しないアカウントのMicrosoft Defender for Identity設定です。 これらの識別子には、アカウント ID、SID、オブジェクト ID、または UPN が含まれます。 この規則は、一意の名前付け規則を持つ特権アカウントに特に役立ちます。 カスタム ルールを定義することで、すべてのアカウントを完全に可視化し、保護を強化できます。
@@ -1153,11 +1134,9 @@ Defender ポータルを使用して SailPoint コネクタを構成します。
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/dashboard"} -->
-## Microsoft Defender の Identity Security ダッシュボード - Microsoft Defender for Identity
+## Microsoft Defender の Identity Security ダッシュボード - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/dashboard
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: Microsoft Defender の Identity Security ダッシュボードを使って、ID 関連のセキュリティリスクを監視する方法を学びます。
 
 ### Identity Security ダッシュボード
@@ -1230,16 +1209,14 @@ Microsoft では、アクセス許可が可能な限りで少ないロールを�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/defender-for-identity-cyber-ark-overview"} -->
-## Microsoft Defender for Identity が CyberArk の ID アカウントを保護する方法 - Microsoft Defender for Identity
+## Microsoft Defender が CyberArk のアイデンティティアカウントをどのように保護するか - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/defender-for-identity-cyber-ark-overview
-- Service: microsoft-defender-for-identity
-- Article date: 2026-02-15
 - Summary: CyberArk アカウントMicrosoft Defender for Identity保護する方法と、統合によって実現される機能について説明します。
 
 CyberArk Identity は、クラウドおよびエンタープライズ環境全体で特権アカウントを管理する SaaS ベースの特権アクセス管理 (PAM) ソリューションです。
 
-CyberArk Identity をMicrosoft Defender for Identityに接続すると、CyberArk Identity の ID データが ID インベントリに追加され、オンプレミスの Active DirectoryとMicrosoft Entra IDの ID と関連付けられます。 PAM アカウントとして CyberArk Identity によって管理されるアカウントは、インベントリにタグ付けされます。
+CyberArk Identity を Microsoft Defender に接続すると、CyberArk Identity の ID データが ID インベントリに追加され、オンプレミスの Active Directory および Microsoft Entra ID の ID と相関されます。 PAM アカウントとして CyberArk Identity によって管理されるアカウントは、インベントリにタグ付けされます。
 
 ### CyberArk Identity を Microsoft Defender for Identity に接続した後にできること
 
@@ -1256,11 +1233,9 @@ CyberArk Identity に接続した後、Microsoft Defender for Identityは次の�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/activate-sensor"} -->
-## Microsoft Defender for Identityセンサーv3.xを有効化してください - Microsoft Defender for Identity
+## Microsoft Defender for Identityセンサーv3.xを有効化してください - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/activate-sensor
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: 対象となるアイデンティティロールサーバー上で、Microsoft Defender for Identityセンサーv3.xを自動または手動で有効化する方法を学びましょう。
 
 オンプレミス展開を完全に保護するために、対象となるすべてのサーバーでMicrosoft Defender for Identityセンサーv3.xを有効化してください。 サポートされているサーバータイプにはドメインコントローラーが含まれます。 また、Active Directory フェデレーション サービス (AD FS)(AD FS)、Active Directory Certificate Services(AD CS)、ドメインコントローラーではないMicrosoft Entra Connectサーバーも含まれます。 対象となるサーバーは、Windows Server 2019以降を含むセンサーv3.xの前提条件を満たす必要があります。 対応サーバーで古いOSを動作させる場合は、代わりに[Defender for Identity sensor v2.xを展開](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/install-sensor)してください。
@@ -1352,11 +1327,9 @@ v3.xセンサーが動作しているか確認するために:
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/active-directory-federation-services"} -->
-## AD FS、AD CS、Microsoft Entra Connect 用のセンサーを構成する - Microsoft Defender for Identity
+## AD FS、AD CS、Microsoft Entra Connect 用のセンサーを構成する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/active-directory-federation-services
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Active Directory フェデレーション サービス (AD FS) (AD FS)、Active Directory Certificate Services (AD CS)、および Microsoft Entra Connect サーバーでMicrosoft Defender for Identityを構成する方法について説明します。
 
 Defender for Identity v2.x センサーには、これらの手順を使用してください。 v3.xセンサーについては、 [v3.xのデプロイメントと設定](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/deploy-sensor-v3)に従ってください。
@@ -1542,11 +1515,9 @@ AD FS または AD CS サーバーに Defender for Identity センサーが正�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/capacity-planning"} -->
-## デプロイの容量を計画する - Microsoft Defender for Identity
+## デプロイの容量を計画する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/capacity-planning
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Microsoft Defender for Identityのサイズ調整ツールを使って、ドメインコントローラーがセンサーv2展開に十分なリソースを持っているかどうかを評価してください。 前提条件と手動のサイズ調整ガイダンスが含まれています。
 
 注:
@@ -1666,11 +1637,9 @@ Microsoft Defender for Identity サイズ設定ツールを使用して、ドメ
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/configure-event-collection"} -->
-## SIEM イベントをリッスンする - Microsoft Defender for Identity
+## SIEM イベントをリッスンする - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/configure-event-collection
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Microsoft Defender for Identityのスタンドアロンセンサーを設定し、サポートされたSIEMイベントタイプを受信し、必要なメッセージ構文や追加のWindowsイベントを活用して検出を改善するためのガイダンスを受信します。
 
 この記事では、サポートされている SIEM イベントの種類をリッスンするように Defender for Identity スタンドアロン センサーを構成するときに必要なメッセージ構文について説明します。 SIEM イベントのリッスンは、ドメイン コントローラー ネットワークから利用できない追加の Windows イベントを使用して検出機能を強化するための 1 つの方法です。
@@ -1807,11 +1776,9 @@ Windows イベント コレクションに WinCollect を使用することは�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/configure-event-forwarding"} -->
-## Windows イベント転送の構成 - Microsoft Defender for Identity
+## Windows イベント転送の構成 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/configure-event-forwarding
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Windows イベント転送を構成するためのMicrosoft Defender for Identityのサポートについて説明します。
 
 この記事では、Microsoft Defender for Identity スタンドアロン センサーへの Windows イベント転送を構成する方法の例について説明します。 イベント転送は、ドメイン コントローラー ネットワークから利用できない追加の Windows イベントで検出機能を強化するための 1 つの方法です。 詳細については、「 [Windows イベント監査の構成](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/configure-windows-event-collection)」を参照してください。
@@ -1919,11 +1886,9 @@ Defender for Identity スタンドアロン センサーでは、複数の検出
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/configure-port-mirroring"} -->
-## ポート ミラーリングの構成 - Microsoft Defender for Identity
+## ポート ミラーリングの構成 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/configure-port-mirroring
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Defender for Identity ポート ミラーリング オプションについて説明します。
 
 Microsoft Defender for Identity のスタンドアロン センサーのポート ミラーリングを構成します。 スタンドアロン センサーは、ドメイン コントローラーとの間のネットワーク トラフィックに対して、Deep Packet Inspection (DPI) を使用します。 Defender for Identity スタンドアロン センサーでネットワーク トラフィックを確認するには、ポート ミラーリングを構成するか、ネットワーク TAP を使用する必要があります。 ポート ミラーリングは、あるポート (送信元ポート) から別のポート (宛先ポート) にトラフィックをコピーします。
@@ -1970,11 +1935,9 @@ Defender for Identity スタンドアロン センサーでは、複数の検出
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/configure-proxy"} -->
-## Defender for Identity サービスに接続する - Microsoft Defender for Identity
+## Defender for Identity サービスに接続する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/configure-proxy
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: Microsoft Defender for Identity クラウド サービスとMicrosoft Defender for Identity センサー間の通信を許可するようにファイアウォールまたはプロキシを設定する方法について説明します。
 
 各Microsoft Defender for Identity センサーでは、センサー データを報告して正常に動作するために、Defender for Identity クラウド サービスへのインターネット接続が必要です。
@@ -2109,11 +2072,9 @@ WinINet を使用してプロキシを構成する場合は、埋め込み Defen
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/configure-sensor-settings"} -->
-## Microsoft Defender for Identityでセンサー設定を設定する - Microsoft Defender for Identity
+## Microsoft Defender for Identityでセンサー設定を設定する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/configure-sensor-settings
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Microsoft Defender for Identityセンサーの設定を構成して、データの収集を開始し、デプロイを検証し、完全な機能のために追加の統合を準備します。
 
 データを収集してインストールを検証するために、Microsoft Defender for Identity v2.xセンサー設定を設定します。 v3.x センサーについては、[アクティベーション後に構成を行う](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/deploy-sensor-v3#after-you-activate)に従ってください。 どちらのバージョンでもポータルデータを確認するには、「 [センサー展開の検証](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/test-sensor)」をご覧ください。
@@ -2205,11 +2166,9 @@ Defender for Identity バージョンは頻繁に更新されます。 Microsoft
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/configure-windows-event-collection"} -->
-## Windows イベント監査を構成する - Microsoft Defender for Identity
+## Windows イベント監査を構成する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/configure-windows-event-collection
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Defender for Identity センサーの Windows イベント監査を構成します。 必要な監査ポリシーを有効にする自動、手動、PowerShell の各方法について説明します。
 
 Microsoft Defender で ID セキュリティ検出を有効にするために Windows イベント監査を構成します。 このセンサーは、ドメイン コントローラー、Active Directory フェデレーション サービス (AD FS)、Active Directory 証明書サービス (AD CS)、Microsoft Entra Connect サーバーからの特定の Windows イベント ログを解析します。 適切なイベントを監査し、Windows イベント ログに含めるには、これらのサーバーに適切な高度な監査ポリシー設定が必要です。
@@ -2717,11 +2676,9 @@ Windows Registry Editor Version 5.00
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/create-directory-service-account-gmsa"} -->
-## Defender for Identity の gMSA ディレクトリ サービス アカウントを構成する - Microsoft Defender for Identity
+## Defender for Identity の gMSA ディレクトリ サービス アカウントを構成する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/create-directory-service-account-gmsa
-- Service: microsoft-defender-for-identity
-- Article date: 2026-08-03
 - Summary: Microsoft Defender for Identity のディレクトリ サービス アカウントとして使用するグループ管理サービス アカウント (gMSA) を作成して構成します。
 
 センサー v2.x が Active Directory データの読み取り（オブジェクトの照会、変更の追跡、エンティティの解決）に使用する [グループ管理サービス アカウント (gMSA)](https://learn.microsoft.com/ja-jp/windows-server/security/group-managed-service-accounts/getting-started-with-group-managed-service-accounts) を作成して構成します。 これは、ユーザーの無効化やパスワードのリセットのような修復アクションを実行するために使用される[アクション アカウント](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/manage-action-accounts)とは別のものです。 開始する前に、センサー v2.x のデプロイ用 gMSA を作成するための前提条件を確認してください。
@@ -2806,7 +2763,8 @@ Import-Module ActiveDirectory
 # Set the group
 if ($gMSA_HostsGroupName -eq 'Domain Controllers') {
     $gMSA_HostsGroup = Get-ADGroup -Identity 'Domain Controllers'
-} else {# If this group is being created at the root of a forest and will be used across multiple domains or subdomains then the -GroupScope parameter should be changed to Universal
+} else {
+	# If this group is being created at the root of a forest and will be used across multiple domains or subdomains then the -GroupScope parameter should be changed to Universal
     $gMSA_HostsGroup = New-ADGroup -Name $gMSA_HostsGroupName -GroupScope DomainLocal -PassThru
     $gMSA_HostNames | ForEach-Object { Get-ADComputer -Identity $_ } |
         ForEach-Object { Add-ADGroupMember -Identity $gMSA_HostsGroupName -Members $_ }
@@ -2958,11 +2916,9 @@ Defender for Identity センサー サービス*Azure 高度な脅威保護 Sens
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/deploy-defender-identity"} -->
-## Microsoft Defender for Identity センサーをデプロイする - Microsoft Defender for Identity
+## Microsoft Defender for Identity センサーをデプロイする - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/deploy-defender-identity
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: ドメイン コントローラーと ID サーバーにMicrosoft Defender for Identity センサーを展開する方法について説明します。 環境に適したセンサー バージョンを選択します。
 
 Microsoft Defender for Identityのセンサーは、オンプレミスのアイデンティティインフラから信号を収集します。 Microsoft Defenderはこれらのシグナルを利用して、権限昇格や高リスクの横移動などの脅威を検出します。 また、無制限のKerberos委任などのアイデンティティセキュリティ問題も報告し、セキュリティチームが修正できるようにします。
@@ -3064,11 +3020,9 @@ Windows Server 2019以降の対象サーバーにセンサーv3.xを展開する
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/deploy-sensor-v3"} -->
-## Microsoft Defender for Identityセンサーv3.xを展開してください - Microsoft Defender for Identity
+## Microsoft Defender for Identityセンサーv3.xを展開してください - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/deploy-sensor-v3
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: 対象となるアイデンティティロールサーバーにDefender for Identityセンサーv3.xを展開するための要件と設定手順を学びましょう。
 
 Defender for Identityセンサー v3.xを、対象となるドメインコントローラーおよびドメインコントローラー以外のAD FS、AD CS、またはMicrosoft Entra Connectサーバーに展開してください。 アクティベーション前に前提条件のチェックを完了し、その後監査およびアイデンティティ設定を設定してください。
@@ -3116,7 +3070,7 @@ Note
 
 重要
 
-Defender for Identityセンサーv3.xをAD FS、AD CS、またはMicrosoft Entra Connectサーバーにのみ展開する場合は、ドメインコントローラーにも少なくとも1つのv3.xセンサーを設置する必要があります。
+ドメインコントローラーでない AD FS、AD CS、または Microsoft Entra Connect サーバーに v3.x センサーを展開する場合、同じ AD ドメイン内のドメインコントローラーに少なくとも 1 つの v3.x センサーを展開して Active Directory データを同期してください。
 
 #### ライセンスの要件
 
@@ -3222,11 +3176,9 @@ Note
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/directory-service-accounts"} -->
-## Microsoft Defender for Identityのディレクトリ サービス アカウント - Microsoft Defender for Identity
+## Microsoft Defender for Identityのディレクトリ サービス アカウント - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/directory-service-accounts
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Microsoft Defender for Identityがディレクトリ サービス アカウント (DSA) を使用する方法について説明します。
 
 Defender for Identity v2.xセンサーは、ディレクトリサービスアカウント(DSA)を使用してActive Directoryからデータを読み込み、オブジェクトのクエリ、変更の追跡、エンティティの解決などを行います。 これは、ユーザーの無効化やパスワードのリセットなどの修復アクションを実行するアクション [アカウント](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/manage-action-accounts)とは別です。
@@ -3395,11 +3347,9 @@ Test-MDIDSA -Identity "mdiSvc01" -Detailed
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/install-sensor"} -->
-## センサー v2.x をインストールする - Microsoft Defender for Identity
+## センサー v2.x をインストールする - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/install-sensor
-- Service: microsoft-defender-for-identity
-- Article date: 2026-10-28
 - Summary: ドメイン コントローラー、AD FS サーバー、AD CS サーバー、または Microsoft Entra Connect サーバーにMicrosoft Defender for Identity センサー v2.x をダウンロードしてインストールする方法について説明します。
 
 Defender for Identity センサー v2.x をドメイン コントローラー、またはドメイン コントローラーではない AD FS、AD CS、Microsoft Entra Connect サーバーにダウンロードしてインストールします。 スタンドアロン センサーのインストールについては、「Defender ポータルでの v2.x センサーのインストール」も参照してください。 開始前に、.NETフレームワーク、サーバー仕様、証明書要件など、センサー設置の前提条件を確認してください。
@@ -3617,11 +3567,9 @@ WinINet やレジストリ キーの更新など、従来のオプションを�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/manage-action-accounts"} -->
-## Microsoft Defender for Identity におけるアクションアカウントの管理 - Microsoft Defender for Identity
+## Microsoft Defender for Identity におけるアクションアカウントの管理 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/manage-action-accounts
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Microsoft Defender for Identity で使用するアクション アカウントを管理する方法について説明します。 この手順は省略できます。
 
 侵害されたオンプレミスの Active Directoryアカウントに対して、必要な権限を持つアクションアカウントを使って[修復措置](https://learn.microsoft.com/ja-jp/defender-for-identity/remediation-actions)を取ってください。 アクションアカウントは、Active Directoryデータを読み取る[ディレクトリサービスアカウント](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/directory-service-accounts)とは別です。
@@ -3711,11 +3659,9 @@ Microsoft Defender ポータルを使用して、gMSA アクション アカウ�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/migrate-to-sensor-v3"} -->
-## センサー v2.x からセンサー v3.x に移行する - Microsoft Defender for Identity
+## センサー v2.x からセンサー v3.x に移行する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/migrate-to-sensor-v3
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Microsoft Defender ポータルのセンサー管理を使用して、ダウンタイムなしで Microsoft Defender for Identity センサー v2.x からセンサー v3.x へ移行する方法について説明します。
 
 Defender for Identity センサーは、Microsoft Defender ポータルから v2.x から v3.x に直接移行できます。 移行により、切り替えが自動的に完了し、ダウンタイムやデータの重複がなく、サーバー構成とセキュリティの監視が維持されます。
@@ -3809,11 +3755,9 @@ v3.x センサーは、サーバーのオペレーティング システムの�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/multi-forest"} -->
-## 複数フォレストに関する考慮事項 - Microsoft Defender for Identity
+## 複数フォレストに関する考慮事項 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/multi-forest
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Microsoft Defender for Identityが複数の Active Directory フォレストをサポートする方法について説明します。
 
 アイデンティティセキュリティのために、Microsoft Defender は複数の Active Directory フォレストを持つ組織をサポートしているため、複数のフォレストで活動を監視し、ユーザーをプロファイルできます。
@@ -3858,11 +3802,9 @@ Defender for Identity センサーがフォレスト間アクティビティを�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/prerequisites-sensor-version-2"} -->
-## Microsoft Defender for Identity センサー v2.x の前提条件 - Microsoft Defender for Identity
+## Microsoft Defender for Identity センサー v2.x の前提条件 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/prerequisites-sensor-version-2
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: ドメイン コントローラーと ID サーバーにMicrosoft Defender for Identity センサー v2.x をインストールするための前提条件について説明します。
 
 Defender for Identity センサー v2.x には、次の要件があります。 v2.x センサーでは、次がサポートされています。
@@ -4010,11 +3952,9 @@ Microsoft Defender の ID セキュリティ検出は、特定の Windows イベ
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/prerequisites-standalone"} -->
-## スタンドアロン センサーの前提条件 - Microsoft Defender for Identity
+## スタンドアロン センサーの前提条件 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/prerequisites-standalone
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: この記事では、スタンドアロン センサーを使用してMicrosoft Defender for Identityデプロイを成功させるために必要な前提条件について説明します。
 
 Microsoft Defender for Identityのスタンドアロンセンサー用に専用サーバーを用意してください。 [主要なデプロイの前提条件](https://learn.microsoft.com/ja-jp/defender-for-identity/prerequisites)を確認し、下記の追加の個別要件を完了してください。
@@ -4091,11 +4031,9 @@ Microsoft Defender の ID セキュリティ検出は、センサーがドメイ
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/test-connectivity"} -->
-## Microsoft Defender for Identity センサー サーバーの接続性をテストする - Microsoft Defender for Identity
+## Microsoft Defender for Identity センサー サーバーの接続性をテストする - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/test-connectivity
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Microsoft Defender for Identity センサーをインストールしているサーバーが Defender for Identity クラウド サービスにアクセスできるかどうかをテストする方法について説明します。
 
 Defender for Identity センサーには、Defender for Identity サービスへのネットワーク接続が必要です。 デプロイしたセンサーのバージョンに応じて、「 [Sensor v2.x の前提条件](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/prerequisites-sensor-version-2) 」または「 [Sensor v3.x の前提条件](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/deploy-sensor-v3)」を参照してください。
@@ -4168,11 +4106,9 @@ v3.xセンサーはMicrosoft Defender for Endpointサービスエンドポイン
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/deploy/test-sensor"} -->
-## ドメイン コントローラーでのセンサーのデプロイを検証する - Microsoft Defender for Identity
+## ドメイン コントローラーでのセンサーのデプロイを検証する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/test-sensor
-- Service: microsoft-defender-for-identity
-- Article date: 2026-10-18
 - Summary: ID セキュリティ ダッシュボード、エンティティ ページ、高度なハンティング、アラート機能を確認して、Microsoft Defender for Identity センサーのデプロイを検証します。
 
 ポータルデータ、高度なハンティング結果、テストアラートをチェックして、ドメインコントローラー上でMicrosoft Defender for Identityセンサーの展開を検証します。
@@ -4270,19 +4206,17 @@ v3.xセンサーはMicrosoft Defender for Endpointサービスエンドポイン
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/entity-tags"} -->
-## Microsoft Defender for Identityのエンティティ タグ - Microsoft Defender for Identity
+## Microsoft Defender for Identityのエンティティ タグ - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/entity-tags
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: Microsoft Defender for Identityでエンティティ タグを使用するタイミングと、Microsoft Defender XDRで適用する方法について説明します。
 
-この記事では、Microsoft Defender for Identityでエンティティタグを適用する方法について説明します。 アカウントをセンシティブ、Exchangeサーバー、またはハニートークンとしてタグ付けできます。
+この記事では、Microsoft Defender for Identityでエンティティタグを適用する方法について説明します。 アカウントをセンシティブなアカウント、Exchange サーバー、またはハニートークンとしてタグ付けできます。
 
 - センシティブなアカウントにタグ付けして、検出が正しく機能するようにしましょう。 センシティブなグループ変更のような検出はこのタグに依存しています。
 
     Defender for IdentityはExchangeサーバーをデフォルトでセンシティブ(機密)としてタグ付けします。 デバイスを手動でExchangeサーバーとしてタグ付けすることもできます。
-- honeytoken アカウントにタグを付けて、悪意のあるアクターのトラップを設定します。 これらの口座は通常、休眠状態にあります。 ハニートークンアカウントからのサインインはアラートが発生します。
+- honeytoken アカウントにタグを付けて、悪意のあるアクターのトラップを設定します。 これらのアカウントは通常、休眠状態にあります。 ハニートークンアカウントからのサインインがあると、アラートがトリガーされます。
 
 ### 前提条件
 
@@ -4307,7 +4241,7 @@ Microsoft DefenderでDefender for Identityエンティティタグを設定す�
 
     例:
 
-    [Image: ユーザー アカウントに機密性の高いタグを付けるスクリーンショット。]
+    [Image: ユーザーアカウントをセンシティブとしてタグ付けしたスクリーンショット。]
 
 ### 既定の機密性の高いエンティティ
 
@@ -4412,11 +4346,9 @@ Microsoft DefenderでDefender for Identityエンティティタグを設定す�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/exclusions"} -->
-## Microsoft Defender XDR における検出の除外 - Microsoft Defender for Identity
+## Microsoft Defender XDRでの検出除外 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/exclusions
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-16
 - Summary: Microsoft Defender XDRでMicrosoft Defender for Identity検出除外を構成する方法について説明します。
 
 [Microsoft Defender](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/overview-security-center) で、[ID セキュリティ](https://learn.microsoft.com/ja-jp/defender-for-identity) の検出除外設定を行なう
@@ -4427,12 +4359,12 @@ Microsoft DefenderでDefender for Identityエンティティタグを設定す�
 
 注:
 
-- 除外設定の代わりに、[Microsoft Defender でアラートを調整](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/investigate-alerts#tune-an-alert)することを推奨します。 アラート チューニング ルールでは、除外よりも詳細な条件が許可され、調整されたアラートを確認できます。
+- 除外設定の代わりに、[Microsoft Defender でアラートを調整](https://learn.microsoft.com/ja-jp/defender-xdr/alert-tuning)することを推奨します。 アラート チューニング ルールでは、除外よりも詳細な条件が許可され、調整されたアラートを確認できます。
 - [DNS アラート経由の疑わしい通信](https://learn.microsoft.com/ja-jp/defender-for-identity/other-alerts#suspicious-communication-over-dns-external-id-2031)を使用する最も一般的なドメインの中で、最も頻繁にアラートから除外されたドメインを確認しました。 これらのドメインは既定で除外リストに追加されますが、削除することもできます。
 
 Important
 
-Defender for Identity 検出が Defender Extended Detection and Response(XDR)エンジンに移行する際、既存の検出除外項目は自動的に引き継がれません。 検出が移動すると、以前に設定された除外は適用されなくなり、以前抑制されていたアラートが再び現れることがあります。 チューニングを維持するために、Microsoft Defenderポータルの[アラートチューニングルール](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/investigate-alerts#tune-an-alert)を使って同等のチューニングを再現してください。
+Defender for Identity 検出が Defender Extended Detection and Response(XDR)エンジンに移行する際、既存の検出除外項目は自動的に引き継がれません。 検出が移動すると、以前に設定された除外は適用されなくなり、以前抑制されていたアラートが再び現れることがあります。 チューニングを維持するために、Microsoft Defenderポータルの[アラートチューニングルール](https://learn.microsoft.com/ja-jp/defender-xdr/alert-tuning)を使って同等のチューニングを再現してください。
 
 ### 検出除外を追加する方法
 
@@ -4507,11 +4439,9 @@ Defender for Identity 検出が Defender Extended Detection and Response(XDR)エ
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/health-alerts"} -->
-## Microsoft Defender の ID セキュリティ正常性の問題 - Microsoft Defender for Identity
+## Microsoft Defender の ID セキュリティ正常性の問題 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/health-alerts
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Microsoft Defender におけるアイデンティティセキュリティの健康問題について、センサーおよびドメイン関連アラートの原因や解決手順について学びましょう。
 
 Microsoft Defender の **[正常性の問題]** ページには、ID セキュリティのデプロイとセンサーに影響を与える問題が一覧表示されます。 構成または環境要因によって発生する可能性のある問題が検出されたことを警告します。
@@ -4604,11 +4534,9 @@ v2 センサーと v3 センサーの両方を使用する環境では、DSA と
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/identity-inventory"} -->
-## ID インベントリを表示する - Microsoft Defender for Identity
+## ID インベントリを表示する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/identity-inventory
-- Service: microsoft-defender-for-identity
-- Article date: 2026-06-22
 - Summary: Microsoft Defenderの [ID インベントリ] ページから、organization全体のすべての ID を表示および管理します。 ID の種類、ドメイン、属性を調査します。
 
 **ID インベントリ**では、organization内のすべての ID を一元的に表示できるため、調査、監視、管理を効率的に行うことができます。 ID の種類、ドメイン、タグ、その他の属性などのキーの詳細を一目で確認して、注意が必要な ID をすばやく見つけることができます。
@@ -4617,23 +4545,23 @@ Microsoft Defender for Cloud Appsで [ID インベントリ統合を有効](http
 
 重要
 
-Microsoft Defender完全に統合された ID プラットフォームに移行するにつれて、一部のDefender for Cloud Apps データ パイプラインは ID インベントリとは分離されたままです。 その結果、ID インベントリで定義されている ID 相関関係 (手動およびポリシー ベースの関連付けを含む) は、現在、次のDefender for Cloud Apps機能には影響しません。
+Microsoft Defenderが完全統合されたアイデンティティプラットフォームへと移行する中、一部のSaaSセキュリティデータパイプラインはアイデンティティインベントリとは分離されたまま残っています。 その結果、Identity inventory で定義されている ID 相関(手動およびポリシーベースの相関を含む)は、現在のところ以下の SaaS セキュリティ機能には影響しません。
 
 - 組み込み済みの検出機能
 - UEBA (ユーザーとエンティティの動作分析)
 - スコープ付きの展開
 - ガバナンス アクション
-- Defender for Cloud Apps ポリシー
+- SaaSセキュリティポリシー
 - アクティビティ ログ
 - クラウド探索、ユーザー情報の拡充、匿名化
 - RBAC のスコープ設定
 
-これらの機能では、引き続き Cloud Application Accounts インベントリが使用されます。 詳細については、関連するDefender for Cloud Appsドキュメントを参照してください。
+これらの機能では、引き続き Cloud Application Accounts インベントリが使用されます。 詳細については、関連するSaaSセキュリティドキュメントをご覧ください。
 
 **[ID インベントリ]** ページには、次のタブが含まれています。
 
-- **人間の ID**: Active Directory とMicrosoft Entra IDから環境内で検出された人間の ID。 ID インベントリ統合が有効になっている場合、このタブには、Defender for Cloud Appsからの SaaS およびクラウド アプリケーション アカウントも含まれます。
-- **非人間 ID (プレビュー)**: SaaS、Entra ID、およびオンプレミス環境で検出された非人間 ID(次を含む):
+- **ユーザー ID**: Active Directory および Microsoft Entra ID から環境内で検出されたユーザー ID。 ID インベントリ統合が有効になっている場合、このタブには、Defender for Cloud Appsからの SaaS およびクラウド アプリケーション アカウントも含まれます。
+- **非人間アイデンティティ(プレビュー):**SaaS、Entra ID、およびオンプレミス環境で発見された非ヒューマンアイデンティティ(以下を含む):
     - に登録されている OAuth アプリ:
         - Microsoft Entra ID
         - Google ワークスペース
@@ -4657,7 +4585,7 @@ ID リストを CSV ファイルにエクスポートすると、最初の 5,000
 
 [Microsoft Defender ポータル](https://security.microsoft.com)で、[**Assets**&gt;**Identities**] を選択します。
 
-[Image: Microsoft Defender ポータルの ID インベントリ ページのスクリーンショット。]
+[Image: Microsoft Defender ポータル内のアイデンティティインベントリページのスクリーンショット。]
 
 ### ID インベントリの分析情報
 
@@ -4673,7 +4601,7 @@ ID リストを CSV ファイルにエクスポートすると、最初の 5,000
 タブを選択すると、ID の種類ごとに詳細と使用可能なアクションが表示されます。
 
 ## [人間の ID](#tab/human-identities)
-[**Human ID]** タブでは、Active Directory のすべてのユーザー ID とMicrosoft Entra IDが 1 か所に統合されるため、ユーザー アカウントの表示と管理が容易になります。 特定のユーザーの詳細を調査するには、「[Microsoft Defender XDRでユーザーを調査](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-users)する」を参照してください。
+[**Human ID]** タブでは、Active Directory のすべてのユーザー ID とMicrosoft Entra IDが 1 か所に統合されるため、ユーザー アカウントの表示と管理が容易になります。 特定のユーザーの詳細を調査するには、「[Microsoft Defender でユーザーを調査する](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-users)」を参照してください。
 
 #### 人間の ID 統計
 
@@ -4708,10 +4636,10 @@ ID リストを CSV ファイルにエクスポートすると、最初の 5,000
 
 既定以外の列: Email、Microsoft Entra ID リスク レベル、クラウド ID。
 
-## [非人間 ID (プレビュー)](#tab/non-human-identities)
+## [非人間アイデンティティ (プレビュー)](#tab/non-human-identities)
 [**非人間 ID**] タブでは、すべての非人間 ID が 1 か所に統合されるため、所有権をチェックし、リスクを評価しやすくなります。 特定の非人間 ID の詳細を調査するには、「人間 [以外の ID を表示する](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-non-human-identities)」を参照してください。
 
-[Image: [ID インベントリ] の [非人間 ID] タブのスクリーンショット。]
+[Image: アイデンティティインベントリの非人間アイデンティティタブのスクリーンショット。]
 
 #### 人間以外の ID 統計
 
@@ -4731,10 +4659,10 @@ ID リストを CSV ファイルにエクスポートすると、最初の 5,000
 
 [ **非人間 ID** ] タブには、次のセクションが含まれています。
 
-- **Entra ID**: マネージド ID とMicrosoftファースト パーティ アプリケーションを除く、Microsoft Entra IDに登録されているすべてのサービス プリンシパル。
-- **Active Directory**: オンプレミスのサービス アカウント。
-- **Salesforce: Salesforce** に登録されている OAuth アプリ。
-- **Google ワークスペース: Google** に登録されている OAuth アプリ。
+- **Entra ID**:管理対象IDおよびMicrosoftのファーストパーティアプリケーションを除く、Microsoft Entra IDに登録されているすべてのサービスプリンシパル。
+- **Active Directory**:オンプレミスのサービスアカウント。
+- **Salesforce**:Salesforceに登録されたOAuthアプリ。
+- **Google Workspace**:Googleに登録されているOAuthアプリ。
 
 **[ID] ボックスの**一覧では、既定で次の列を含む、人間以外の各 ID のキーの詳細が強調表示されます。
 
@@ -4744,7 +4672,7 @@ ID リストを CSV ファイルにエクスポートすると、最初の 5,000
 | 状態 | ID が有効か無効か、無効になっている場合はだれによって表示されます。 |
 | リスク スコア | ID リスク スコアを 0 から 100 まで表示します。 値が大きいほど、リスクが大きいことを示します。 |
 | Graph API アクセス | ID に少なくとも 1 つのGraph APIアクセス許可があるかどうかを示します。 |
-| アクセス許可の種類 | ID に割り当てられているアクセス許可の種類を示します。 <br>- **委任:** 委任された API アクセス許可のみ。ロールはありません。<br>- **アプリケーション**: アプリケーション API のアクセス許可のみ。ロールはありません。<br>- **Microsoft Entraロール**: Microsoft Entraロールのみ、API アクセス許可はありません。<br>- **混合**: 上記のいずれか 2 つ以上の組み合わせ。<br>- **なし**: API アクセス許可または Entra ロールが割り当てされていません。 |
+| アクセス許可の種類 | ID に割り当てられているアクセス許可の種類を示します。 <br>- **委任:**委任された API 権限のみ、ロールはありません。<br>- **アプリケーション**: アプリケーション API 権限のみ、ロールはなし。<br>- **Microsoft Entra ロール**: Microsoft Entra ロールのみ、API 権限なし。<br>- **混合**:上記の2つ以上の組み合わせ。<br>- **なし**:API権限やEntraロールが割り当てられていません。 |
 | 始点 | その ID がテナント内で作成されたものか、または外部テナントに登録されたものかを示します。 |
 | 同意の種類 | ID に管理者またはユーザーのみの同意があるかどうかを示します。 ユーザーの同意のみを持つ ID の場合、同意されたユーザーの合計数が表示されます。 管理者の同意を持つ ID は、アクセス ポリシーやその他の制限によってアクセスが制限されない限り、すべてのデータに広範なアクセス権を持っています。 |
 | 発行元 | ID の発行元とその検証状態。 |
@@ -4759,19 +4687,17 @@ Microsoft Entra ID ID の場合は、[**新しいポリシーの作成**] を選
 
 #### 関連記事
 
-- [Microsoft Defenderでユーザーを調査する](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-users)
-- [Microsoft Defenderで人間以外の ID を調査する](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-non-human-identities)
-- [クラウド アプリケーション アカウントを調査する](https://learn.microsoft.com/ja-jp/defender-cloud-apps/accounts)
+- [Microsoft Defender でユーザーを調査する](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-users)
+- [Microsoft Defender における非人間のアイデンティティを調査する](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-non-human-identities)
+- [クラウドアプリケーションアカウントの調査](https://learn.microsoft.com/ja-jp/defender-cloud-apps/accounts)
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/identity-security-initiative"} -->
-## ID セキュリティ イニシアチブ - Microsoft Defender for Identity
+## ID セキュリティ イニシアチブ - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/identity-security-initiative
-- Service: microsoft-defender-for-identity
-- Article date: 2025-04-05
 - Summary: Microsoft Defender XDRの ID セキュリティ イニシアティブを使用して、organizationの ID セキュリティを強化する方法について説明します。
 
 ID セキュリティは、個人と組織のデジタル ID を保護する方法です。 これには、機密データやシステムへのアクセスに使用できるパスワード、ユーザー名、およびその他の資格情報の保護が含まれます。 ID セキュリティは、フィッシング、マルウェア、データ侵害など、さまざまなサイバー脅威から保護するために不可欠です。
@@ -4848,11 +4774,9 @@ ID セキュリティは、個人と組織のデジタル ID を保護する方�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/integrate-microsoft-and-pam-services"} -->
-## Defender for Identity と PAM サービスの統合 - Microsoft Defender for Identity
+## Defender for Identity と PAM サービスの統合 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/integrate-microsoft-and-pam-services
-- Service: microsoft-defender-for-identity
-- Article date: 2025-03-30
 - Summary: Microsoft Defender for Identityを Privileged Access Management (PAM) サービスと統合する方法について説明します。
 
 ### PAM サービスとは
@@ -4888,7 +4812,7 @@ PAM統合が有効になると、Microsoft DefenderはPAMソリューション�
 3. 右上隅にある 3 点メニュー (**⋯**) をクリックします。
 4. [**パスワードのリセット**] を選択します。 ラベルはベンダーによって異なる場合があります (例: **CyberArk によるパスワードのリセット**、 **BeyondTrust によるパスワードのリセット**)。
 
-[Image: ID アカウントに割り当てられた priviledge アクセス管理タグのスクリーンショット]
+[Image: アイデンティティアカウントに割り当てられた特権アクセス管理タグのスクリーンショット]
 
 この機能は、特権アクセス制御を調査エクスペリエンスに直接埋め込むことで、封じ込めと応答のワークフローを合理化します。
 
@@ -4896,21 +4820,19 @@ PAM統合が有効になると、Microsoft DefenderはPAMソリューション�
 
 詳細については、以下を参照してください。
 
-[Defender for Identity と Delinea を統合する方法](https://docs.delinea.com/online-help/integrations/microsoft/mdi/integrating-mdi.htm)
+[Defender for IdentityをDelineaと統合する方法](https://docs.delinea.com/online-help/integrations/microsoft/mdi/integrating-mdi.htm)
 
-[Defender for Identity と CyberArk を統合する方法](https://community.cyberark.com/marketplace/s/#a35Ht0000018sDVIAY-a39Ht000004GLaEIAW)
+[Defender for IdentityをCyberArkと統合する方法](https://community.cyberark.com/marketplace/s/#a35Ht0000018sDVIAY-a39Ht000004GLaEIAW)
 
-[Defender for Identity と BeyondTrust を統合する方法](https://docs.beyondtrust.com/insights/docs/microsoft-defender)
+[Defender for Identity を BeyondTrust と統合する方法](https://docs.beyondtrust.com/insights/docs/microsoft-defender)
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/investigate-domain"} -->
-## Active Directory ドメインを調査する - Microsoft Defender for Identity
+## Active Directory ドメインを調査する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/investigate-domain
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-30
 - Summary: Microsoft Defenderで Active Directory ドメインを調査する方法について説明します。 ドメインの正常性スコア、セキュリティ ポリシー、信頼関係、推奨事項を確認します。
 
 Active Directory ドメインは、ID ベースの攻撃を頻繁に対象とします。 異常なセンサー、弱いセキュリティ ポリシー、危険な信頼関係などの構成の問題は環境を公開する可能性がありますが、ドメインのセキュリティを評価するために必要な情報は、多くの場合、さまざまなツールとビュー間で配布されます。
@@ -4972,6 +4894,32 @@ Active Directory ドメイン ページには、Microsoft Defenderの複数の�
 | **Categories** | インシデントに関連付けられている脅威カテゴリ。 |
 | **影響を受けた資産** | インシデントの影響を受ける資産。 |
 | **アクティブなアラート** | インシデント内のアクティブなアラートの数。 |
+
+### Identity Explorer タブ
+
+ドメイン ページから **アイデンティティ エクスプローラー** タブを使用して、アイデンティティ関係や潜在的な攻撃経路を探索します。 Identity Explorerは[advanced hunting](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-graph)においてインタラクティブなグラフを使用しています。 グラフノードはエンティティを表し、エッジはそれらの関係を示します。
+
+Identity ExplorerにはMicrosoft Sentinelデータレイクとハンティンググラフへのアクセスが必要です。 また、必要な Microsoft Entra ID ロールと、少なくとも Microsoft Security Exposure Management への読み取り専用アクセスが必要です。 [ハンティング グラフのアクセス要件](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-graph#get-access)で資格とアクセス許可を確認してください。 これらの要件は、ドメインページを表示するための前提条件に加えて追加されます。
+
+Identity Explorerでドメインを調査するには:
+
+1. ドメインページを開き、「 **アイデンティティエクスプローラー」**を選択します。
+2. [あらかじめ定義されたシナリオ](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-graph#use-predefined-scenarios-in-the-hunting-graph)を使って、アイデンティティに焦点を当てたシナリオを選択します。
+3. ハンティンググラフで必要なシナリオ入力を入力し、フィルターを確認して **「シナリオの実行**」を選択します。
+4. 結果として得られたグラフ内のノードとエッジを選択して、エンティティや関係を確認します。 エンティティを展開するか、焦点を当てて、経路をさらに調査しましょう。
+
+#### 定義済みのシナリオを使用した検索
+
+あらかじめ定義されたシナリオは、横移動経路、権限昇格ルート、認証情報アクセスリスクの調査に役立ちます。 以下の表は、ドメインページにある Identity Explorer で利用可能な 4 つのシナリオを示しています。 各行には説明とシナリオの [MITRE ATT&CK](https://attack.mitre.org/) マッピングが含まれています。
+
+| Scenario | 説明 | MITRE テクニック |
+| --- | --- | --- |
+| **Kerberoastによる重要資産へのパス** | 重要資産への経路を持つKerberoast可能なユーザーを見つけてください。 これらのアカウントに対するオフラインパスワード攻撃は権限昇格につながる可能性があります。 | 特権のエスカレーション、資格情報へのアクセス |
+| **ドメイン侵害へのパス(DCSync)** | DCSyncを通じてActive Directoryドメインの完全な侵害を可能にする、非特権ユーザーからのパスを見つけます。 攻撃者はこれらの経路を利用してドメイン認証情報を取得できます。 | 横移動、権限昇格、認証情報アクセス |
+| **重要資産へのAS-REPローストパス** | 重要な資産へのルートがある、AS-REP 攻撃可能なアカウントを見つけましょう。 これらのアカウントにはKerberosの事前認証が備わっておらず、オフラインのパスワードクラッキングによって標的にされる可能性があります。 | 特権のエスカレーション、資格情報へのアクセス |
+| **ドメイン管理者へのパス** | 権限昇格につながる可能性のある非特権ユーザーからドメイン管理者グループへの経路を5ステップ未満で見つけます。 | 特権昇格、ラテラルムーブメント |
+
+シナリオ入力、フィルター、グラフコントロールについては、「 [ハンティンググラフであらかじめ定義されたシナリオを使用する](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-graph#use-predefined-scenarios-in-the-hunting-graph)」を参照してください。
 
 ### セキュリティ推奨事項（プレビュー）
 
@@ -5045,11 +4993,9 @@ Active Directory ドメイン ページには、Microsoft Defenderの複数の�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/investigate-security-alerts"} -->
-## Microsoft Defender for Identityでアラートを調査する - Microsoft Defender for Identity
+## Microsoft Defender for Identityでアラートを調査する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/investigate-security-alerts
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-16
 - Summary: Microsoft Defender for Identityによって発行されたセキュリティ アラートを調査して対応する方法について説明します
 
 環境に影響を与えるアラートを調査し、その意味と解決方法を理解します。
@@ -5146,12 +5092,10 @@ IDセキュリティアラートの操作方法の詳細については、「 [�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/manage-related-identities-accounts"} -->
-## Microsoft Defender for Identityで関連する ID とアカウントを管理する - Microsoft Defender for Identity
+## Microsoft Defender で関連するIDおよびアカウントを管理する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/manage-related-identities-accounts
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-23
-- Summary: アカウントを手動で関連付ける方法、またはMicrosoft Defender for Identityのアカウント関連付けルールと関連付け、不要になったアカウントのリンクを解除する方法について説明します。
+- Summary: Microsoft Defender で、ID アカウントを手動またはアカウント相関ルールと関連付ける方法や、不要なアカウントのリンク解除方法を学びましょう。
 
 エンタープライズ環境では、ID が断片化されることがよくあります。 1 人のユーザーが、個人、特権、レガシ、クラウドベース、孤立したアカウントなど、システム間で複数のアカウントを持つ場合があります。 これらのアカウントは、okta や Ping などのオンプレミスの Active Directory、Microsoft Entra ID、または Microsoft 以外の ID プロバイダーに対応できます。
 
@@ -5163,26 +5107,26 @@ IDセキュリティアラートの操作方法の詳細については、「 [�
 
 アカウントは、次のいずれかの方法で関連付けることができます。
 
-- **手動の関連付け**: この記事の手順を使用して、個々のアカウントを ID にリンクします。
-- **ルールベースの関連付け**: アカウントの関連付けルールを使用して、アカウントを自動的に関連付けます。 Microsoft Defender ポータルで、[&gt;&gt;] に移動します。 詳細については、「 [アカウントの関連付けルールの管理](https://learn.microsoft.com/ja-jp/defender-for-identity/custom-account-correlation-rules)」を参照してください。
+- **手動相関**:本記事の手順を使用して個々のアカウントをアイデンティティにリンクします。
+- **ルールベースの関連付け**: アカウント相関ルールを使用してアカウントを自動的に関連付けます。 Microsoft Defender ポータルで、[&gt;&gt;] に移動します。 詳細については、「 [アカウントの関連付けルールの管理](https://learn.microsoft.com/ja-jp/defender-for-identity/custom-account-correlation-rules)」を参照してください。
 
 例:
 
-- **個人用アカウントと特権アカウント**: ユーザーには 2 つのアカウントがあり、1 つは日常業務用で、もう 1 つは管理タスク用の昇格されたアクセス許可を持つ場合があります。 例:
-    - `rick.hofer@contoso.onmicrosoft.com` (通常のアカウント)
+- **個人アカウントと特権アカウント**: ユーザーは 2 つのアカウントを持つ場合があり、1 つは日常業務用、もう 1 つは管理タスク用の昇格された権限を持つアカウントです。 例:
+    - `rick.hofer@contoso.onmicrosoft.com` (通常アカウント)
     - `rhofer@contoso.onmicrosoft.com` (特権アカウント)
-- **複数のドメイン**: 大規模な組織は、多くの場合、複数のドメインを管理します。 これらのドメイン間でアカウントをリンクすると、ユーザーのアクティビティが完全に可視化されます。 例:
+- **複数ドメイン**:大規模組織は複数のドメインを管理することが多いです。 これらのドメイン間でアカウントをリンクすると、ユーザーのアクティビティが完全に可視化されます。 例:
     - `chris@fabrikam.com`
     - `chris@contoso.com`
-- **個人アカウントとサービス アカウント**: ユーザーは、個人用アカウントと、所有または管理するサービス アカウントの両方を持つ場合があります。 これらのアカウントをリンクすると、所有権と責任を同じ ID に接続できます。 例:
+- **個人アカウントとサービス アカウント**: ユーザーは、個人アカウントと、自分が所有または管理するサービス アカウントの両方を持っている場合があります。 これらのアカウントをリンクすると、所有権と責任を同じ ID に接続できます。 例:
     - `valeria.barrios@contoso.com`
     - `backup.service@contoso.com`
-- **レガシ アカウント**: ユーザーがレガシ システムにアクティブなアカウントを持っている可能性があります。 アカウントをリンクすると、レガシ アカウントが監視され、正しい ID に関連付けられます。 例:
+- **レガシーアカウント**:ユーザーはレガシーシステム内でアクティブなアカウントを保有している場合があります。 アカウントをリンクすると、レガシ アカウントが監視され、正しい ID に関連付けられます。 例:
     - `gabriela.laureano@contoso.com`
     - `glaureano@contosolegacy.local`
-- **複数のサービスのアカウント**: ユーザーは、Microsoft Entra ID アカウント、Okta アカウント、Ping アカウントを持っている可能性があります。 これらのアカウントをユーザーの ID に手動でリンクすると、ID 中心の保護と調査をサポートする統合ビューが作成されます。
+- **複数のサービスにおけるアカウント**:ユーザーは Microsoft Entra ID アカウント、Okta アカウント、Ping アカウントを持つ場合があります。 これらのアカウントをユーザーの ID に手動でリンクすると、ID 中心の保護と調査をサポートする統合ビューが作成されます。
 
-この記事の手順を使用して、アカウントを ID に手動でリンクしたり、Defender for Identity の ID から未使用、レガシ、または孤立したアカウントのリンクを手動で解除したりします。
+この記事の手順を使用して、アカウントを ID に手動でリンクし、未使用、レガシー、または孤立したアカウントを Defender で ID から手動で連携解除します。
 
 注:
 
@@ -5197,7 +5141,7 @@ Microsoft Defender完全に統合された ID プラットフォームに移行�
 - クラウド検出におけるユーザー情報の拡充と匿名化
 - RBAC の適用範囲
 
-これらのDefender for Cloud Apps機能は引き続きCloud Application Accountsの在庫を使用しています。
+これらのDefender for Cloud Apps機能は引き続きCloud Application Accounts インベントリを使用しています。
 
 ### 前提条件
 
@@ -5205,17 +5149,17 @@ Microsoft Defender完全に統合された ID プラットフォームに移行�
 
 - グローバル管理者またはセキュリティ データ [(管理) という、統一されたロールベースのアクセス制御 (URBAC)](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups) ロールが必要です。
 
-### Defender for Identity でアカウントを ID に手動でリンクする
+### Defenderでアカウントを手動でIDにリンクする
 
-Defender for Identity でアカウントを ID に手動でリンクするには、次の手順に従います。
+Defender でアカウントを手動でIDに関連付けるには、以下の手順を使用してください。
 
 1. https://security.microsoft.comのMicrosoft Defender ポータルで、[**Assets**&gt;**Identities]** に移動します。 または、[ **ID インベントリ]** ページに直接移動するには、 https://security.microsoft.com/identity-inventoryを使用します。
 
-    [Image: Microsoft Defender ポータルの ID インベントリ ページのスクリーンショット。]
+    [Image: Microsoft Defender ポータル内のアイデンティティインベントリページのスクリーンショット。]
 2. [**ID インベントリ**] ページの [**ID**] タブで、[**表示名**] の値をクリックして、一覧から ID を選択します。
 3. 開いた [ID の詳細] ページで、**[組織で確認済み]** タブを選択し、**[アカウント]** タブが選択されていることを確認します。
 
-    [Image: 組織で検出されたアカウントを示すスクリーンショット。]
+    [Image: 組織内で観察されたアカウントを示すスクリーンショット。]
 4. **アカウント** タブで、**リンク** を選択します。
 5. **[アカウントのリンク**] ウィザードが開きます。 [ **アカウントの選択** ] ページで、検索ボックスを使用してアカウントを見つけます。 次の方法で検索できます。
 
@@ -5226,7 +5170,7 @@ Defender for Identity でアカウントを ID に手動でリンクするには
 
     [**表示名**] 列の横にある [チェック] ボックスを選択して 1 つのアカウントを選択し、[**次へ**] を選択します。
 
-    [Image: リンクできるアカウントの一覧を示すスクリーンショット。]
+    [Image: リンクできるアカウントのリストを示すスクリーンショットです。]
 6. [ **理由の入力** ] ページで、これらのアカウントをリンクする理由の簡単な説明を入力します。 有効な説明には、次のものが含まれます。
 
     - 最大 50 文字。
@@ -5234,14 +5178,14 @@ Defender for Identity でアカウントを ID に手動でリンクするには
 
     [**次へ**] を選択します。
 
-    [Image: アカウントをリンクする理由の理由を入力する場所を示すスクリーンショット。]
+    [Image: アカウントをリンクする理由をどこに入力するかを示すスクリーンショットです。]
 7. [ **確認と完了** ] ページで、情報を確認し、[ **戻る** ] を選択して変更を加えます。 完了したら、[**送信**] を選択します。
 
-    [Image: 選択したアカウントのレビューと正当な理由を示すスクリーンショット。]
+    [Image: 選択したアカウントのレビューと理由を示すスクリーンショット。]
 
     アカウントが正常にリンクされたら、[完了] を選択 **します**
 
-### Defender for Identity の ID からレガシ、孤立、または未使用のアカウントのリンクを手動で解除する
+### Defender で、レガシーアカウント、孤児アカウント、未使用アカウントを手動でリンク解除する
 
 ID からレガシ、孤立、または未使用のアカウントのリンクを手動で解除するには、次の手順を使用します。
 
@@ -5250,7 +5194,7 @@ ID からレガシ、孤立、または未使用のアカウントのリンク�
 3. [**アカウント**] タブで、[**表示名**] 列の横にある [チェック] ボックスを選択して、ID からのリンクを解除するアカウントを選択し、[**Unlink**] を選択します。
 4. 開いた **[...] 確認ダイアログからアカウントのリンクを解除** し、情報を読み取り、[ **アカウントのリンクを解除**] を選択します。
 
-### Defender for Identity でアカウントをリンクまたはリンク解除した後に予想される内容
+### Defender で ID アカウントをリンクまたはリンク解除した後に想定されること
 
 アカウントをリンクまたはリンク解除すると、次の変更が行われます。
 
@@ -5261,21 +5205,19 @@ ID からレガシ、孤立、または未使用のアカウントのリンク�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/microsoft-365-security-center-mdi"} -->
-## Microsoft Defender ポータルでのMicrosoft Defender for Identity - Microsoft Defender for Identity
+## Microsoft Defender ポータルにおける ID セキュリティ - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/microsoft-365-security-center-mdi
-- Service: defender-xdr
-- Article date: 2024-02-14
-- Summary: Microsoft Defender ポータル内のMicrosoft Defender for Identityを使用して、Microsoft ID、データ、デバイス、アプリ、インフラストラクチャ全体のセキュリティを監視および管理する方法について説明します。
+- Summary: Microsoft Defender ポータルの他の機能とアイデンティティセキュリティがどのように連携し、脅威を監視、調査、対応するかを学びます。
 
 **適用対象:**
 
-- Microsoft Defenderとは何ですか?
+- Microsoft Defender
 - [Microsoft Defender for Identity](https://learn.microsoft.com/ja-jp/defender-for-identity/)
 
-Microsoft Defender for Identityは、Microsoft Defender ポータルの一部であり、Microsoft ID、データ、デバイス、アプリ、インフラストラクチャ全体のセキュリティを監視および管理するためのホームです。 Microsoft Defenderポータルは、セキュリティ管理者が一か所でセキュリティタスクを行えるようにし、ワークフローを簡素化し、他のMicrosoft Defenderサービスの機能を統合します。
+Microsoft Defenderポータルでは、Microsoftのアイデンティティ、データ、デバイス、アプリ、インフラのセキュリティを監視・管理するための拠点として、アイデンティティセキュリティ機能が利用可能です。 Microsoft Defender ポータルは、セキュリティ管理者が一か所でセキュリティ業務を行えるようにし、ワークフローや他の Microsoft Defender 機能との統合を簡素化します。
 
-Microsoft Defender for Identityは、ID に焦点を当てた情報を、Microsoft Defender ポータルが提示するインシデントとアラートに提供します。 この情報は、Microsoft Defender内の他の製品からのアラートを文脈と関連付ける上で重要です。
+アイデンティティセキュリティは、Microsoft Defender ポータル内のインシデントやアラートにアイデンティティに焦点を当てた情報を提供します。 この情報は文脈を提供し、Microsoft Defender の他のセキュリティ機能からのアラートを関連付けるのに役立ちます。
 
 ### Microsoft Defender ポータルでのコンバージド エクスペリエンス
 
@@ -5291,31 +5233,31 @@ Microsoft Defender for Identityは、ID に焦点を当てた情報を、Microso
 
 | 領域 | 説明 |
 | --- | --- |
-| **グローバル除外設定** | グローバル除外を使用すると、IP アドレス、デバイス、ドメインなどの特定のエンティティを定義して、すべての Defender for Identity 検出で除外できます。 たとえば、デバイスのみを除外する場合、除外は、検出の一部として *デバイス* ID を持つ検出にのみ適用されます。  詳細については、「 [グローバル除外エンティティ](https://learn.microsoft.com/ja-jp/defender-for-identity/exclusions)」を参照してください。 |
-| **アクションとディレクトリ サービス アカウントを管理する** | 侵害されたユーザーに対応するには、アカウントを無効にするか、パスワードをリセットします。 これらのアクションのいずれかを実行すると、Microsoft Defender ポータルは既定で*ローカル システム* アカウントを使用するように構成されます。 そのため、アクションとディレクトリ サービス アカウントの設定を構成する必要があるのは、より詳細な制御を行い、ユーザー修復アクションを実行するために別のユーザー アカウントを定義する場合のみです。 詳細については、「[Microsoft Defender for Identity のアクション アカウント](https://learn.microsoft.com/ja-jp/defender-for-identity/manage-action-accounts)」を参照してください。 |
-| **カスタム アクセス許可ロール** | Microsoft Defender ポータルでは、カスタムアクセス許可ロールがサポートされています。 詳細については、「[Microsoft Defender XDR のロールベースのアクセス制御 (RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac)」を参照してください。 |
+| **グローバル除外** | グローバル除外を使用すると、IP アドレス、デバイス、ドメインなどの特定のエンティティを定義して、すべての Defender for Identity 検出で除外できます。 たとえば、デバイスのみを除外する場合、除外は、検出の一部として *デバイス* ID を持つ検出にのみ適用されます。  詳細については、「 [グローバル除外エンティティ](https://learn.microsoft.com/ja-jp/defender-for-identity/exclusions)」を参照してください。 |
+| **アクションおよびディレクトリサービスアカウントを管理する** | 侵害されたユーザーに対応するには、アカウントを無効にするか、パスワードをリセットします。 これらのアクションのいずれかを実行すると、Microsoft Defender ポータルは既定で*ローカル システム* アカウントを使用するように構成されます。 そのため、アクションとディレクトリ サービス アカウントの設定を構成する必要があるのは、より詳細な制御を行い、ユーザー修復アクションを実行するために別のユーザー アカウントを定義する場合のみです。 詳細については、「[Microsoft Defender for Identity のアクション アカウント](https://learn.microsoft.com/ja-jp/defender-for-identity/manage-action-accounts)」を参照してください。 |
+| **カスタム権限ロール** | Microsoft Defender ポータルでは、カスタムアクセス許可ロールがサポートされています。 詳細については、「[Microsoft Defender XDR のロールベースのアクセス制御 (RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac)」を参照してください。 |
 | **Microsoft セキュア スコア** | Defender for Identity セキュリティ体制の評価は、 [Microsoft セキュア スコア](https://security.microsoft.com/securescore) で利用できます。 各評価は、問題を修復または解決するためのアクション プランを作成するための、使用手順とツールを含むダウンロード可能なレポートです。 **Identity** で Microsoft セキュア スコア をフィルターして、Defender for Identity の評価を表示します。  詳細については、「[Microsoft Defender for Identityのセキュリティ体制評価](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment)」を参照してください。 |
-| **API** | Defender for Identity で次のいずれかのMicrosoft Defender XDR API を使用します。  - [API を使用してアクティビティを照会する](https://learn.microsoft.com/ja-jp/defender-xdr/api-advanced-hunting) - [API を使用してセキュリティ アラートを管理する](https://learn.microsoft.com/ja-jp/defender-xdr/api-incident) - [セキュリティ アラートとアクティビティをMicrosoft SentinelにStreamする](https://learn.microsoft.com/ja-jp/defender-xdr/streaming-api)**ヒント**: Microsoft Defender ポータルには、高度なハンティング データのみが 30 日間保存されます。 保持期間を長くする必要がある場合は、アクティビティをMicrosoft Sentinelまたは別のパートナーセキュリティ情報およびイベント管理 (SIEM) システムにストリーミングします。 |
-| **オンボーディング** | Defender for Identity のオンボードは、ワークスペースを構成する必要がなく、新規のお客様に対して自動的に行われるようになりました。 インスタンスを削除する必要がある場合は、Microsoft サポート ケースを開きます。 |
+| **API** | Defender for Identity で次のいずれかのMicrosoft Defender XDR API を使用します。  - [API 経由のクエリ アクティビティ](https://learn.microsoft.com/ja-jp/defender-xdr/api-advanced-hunting) - [API 経由のセキュリティ アラートの管理](https://learn.microsoft.com/ja-jp/defender-xdr/api-incident) - [セキュリティアラートやアクティビティを Microsoft Sentinel にストリーミングする](https://learn.microsoft.com/ja-jp/defender-xdr/streaming-api)**ヒント**:Microsoft Defender ポータルは高度なハンティングデータを30日間のみ保存します。 保持期間を長くする必要がある場合は、アクティビティをMicrosoft Sentinelまたは別のパートナーセキュリティ情報およびイベント管理 (SIEM) システムにストリーミングします。 |
+| **オンボード** | Defender for Identity のオンボードは、ワークスペースを構成する必要がなく、新規のお客様に対して自動的に行われるようになりました。 インスタンスを削除する必要がある場合は、Microsoft サポート ケースを開きます。 |
 
 #### 調査
 
 | 領域 | 説明 |
 | --- | --- |
-| **ID 情報** 領域 | Microsoft Defender ポータルで 、[**ID**] 領域を展開して、一般的に使用されるデータやその他の ID セキュリティ ページを含むグラフとウィジェットの**ダッシュボード**を表示します。 **Health issues** ページには、Defender for Identity のデプロイに関するすべての正常性の問題が一覧表示されます。このページは、**Settings**&gt;**Identities**&gt;**Deployment** の下にあります。 詳細については、「 [ID セキュリティ ダッシュボードの表示](https://learn.microsoft.com/ja-jp/defender-for-identity/dashboard) 」および「 [Defender for Identity Health の問題」を](https://learn.microsoft.com/ja-jp/defender-for-identity/health-alerts)参照してください。 |
-| **ID 情報ページ** | Microsoft Defender ポータル ID の詳細ページには、次のような各 ID に関する包括的なデータが表示されます。 - 関連するアラート - Active Directory アカウント制御- リスクの高いラテラルムーブメント経路- アクティビティとアラートのタイムライン- 監視対象の場所、デバイス、グループの詳細。 詳細については、「[Microsoft Defender ポータルでユーザーを調査する](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-users)」を参照してください。 |
-| **[デバイス] ページ** | Microsoft Defender ポータルのアラート証拠には、各疑わしいアクティビティに接続されているすべてのデバイスとユーザーが一覧表示されます。 さらに調査するには、アラートで特定のデバイスを選択して、デバイスの詳細ページにアクセスします。 詳細については、「[Microsoft Defender for Endpoint デバイスの一覧でデバイスを調査する](https://learn.microsoft.com/ja-jp/defender-endpoint/investigate-machines)」を参照してください。 |
+| **ID** エリア | Microsoft Defender ポータルで 、[**ID**] 領域を展開して、一般的に使用されるデータやその他の ID セキュリティ ページを含むグラフとウィジェットの**ダッシュボード**を表示します。 **Health issues** ページには、Defender for Identity のデプロイに関するすべての正常性の問題が一覧表示されます。このページは、**Settings**&gt;**Identities**&gt;**Deployment** の下にあります。 詳細については、「 [ID セキュリティ ダッシュボードの表示](https://learn.microsoft.com/ja-jp/defender-for-identity/dashboard) 」および「 [Defender for Identity Health の問題」を](https://learn.microsoft.com/ja-jp/defender-for-identity/health-alerts)参照してください。 |
+| **アイデンティティページ** | Microsoft Defender ポータル ID の詳細ページには、次のような各 ID に関する包括的なデータが表示されます。 - 関連するアラート - Active Directory アカウント制御- リスクの高いラテラルムーブメント経路- アクティビティとアラートのタイムライン- 監視対象の場所、デバイス、グループの詳細。 詳細については、「[Microsoft Defender ポータルでユーザーを調査する](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-users)」を参照してください。 |
+| **デバイスページ** | Microsoft Defender ポータルのアラート証拠には、各疑わしいアクティビティに接続されているすべてのデバイスとユーザーが一覧表示されます。 さらに調査するには、アラートで特定のデバイスを選択して、デバイスの詳細ページにアクセスします。 詳細については、「[Microsoft Defender for Endpoint デバイスの一覧でデバイスを調査する](https://learn.microsoft.com/ja-jp/defender-endpoint/investigate-machines)」を参照してください。 |
 | **高度なハンティング** | Microsoft Defender ポータルは、高度なハンティング クエリを使用して、脅威と悪意のあるアクティビティを事前に検索するのに役立ちます。 これらの強力なクエリを使用して、既知の脅威と潜在的な脅威の両方の脅威インジケーターとエンティティを見つけて確認できます。 高度なハンティング クエリからカスタム検出ルールを構築し、侵害アクティビティやデバイスの構成ミスを示す可能性のあるイベントを事前に監視するのに役立ちます。 詳細については、「[Microsoft Defender ポータルで高度なハンティングを使用して脅威を事前に検出する](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview)」を参照してください。 |
-| **グローバル検索** | Microsoft Defender ポータル ページの上部にある検索バーを使用して、ID、エンドポイント、Office 365 データ、Active Directory グループ (プレビュー) など、Microsoft Defender XDRによって監視されているエンティティを検索します。 検索ドロップダウンから直接結果を選択するか、[ **すべてのユーザー** ] または [ **すべてのデバイス** ] を選択して、特定の検索用語に関連付けられているすべてのエンティティを表示します。 |
+| **グローバルサーチ** | Microsoft Defender ポータル ページの上部にある検索バーを使用して、ID、エンドポイント、Office 365 データ、Active Directory グループ (プレビュー) など、Microsoft Defender XDRによって監視されているエンティティを検索します。 検索ドロップダウンから直接結果を選択するか、[ **すべてのユーザー** ] または [ **すべてのデバイス** ] を選択して、特定の検索用語に関連付けられているすべてのエンティティを表示します。 |
 
 #### 検出と応答
 
 | 領域 | 説明 |
 | --- | --- |
-| **アラートとインシデントの相関関係** | Defender for Identity アラートがMicrosoft Defender ポータルのアラート キューに含まれるようになり、自動インシデント相関機能で使用できるようになりました。 すべてのアラートを 1 か所で表示し、侵害の範囲を以前よりも迅速に判断します。 詳細については、「[Microsoft Defender ポータルで Defender for Identity アラートを調査](https://learn.microsoft.com/ja-jp/defender-for-identity/manage-security-alerts)する」を参照してください。 |
+| **アラートとインシデントの相関** | Defender for Identity アラートがMicrosoft Defender ポータルのアラート キューに含まれるようになり、自動インシデント相関機能で使用できるようになりました。 すべてのアラートを 1 か所で表示し、侵害の範囲を以前よりも迅速に判断します。 詳細については、「[Microsoft Defender ポータルで Defender for Identity アラートを調査](https://learn.microsoft.com/ja-jp/defender-for-identity/manage-security-alerts)する」を参照してください。 |
 | **アラートの除外** | Microsoft Defender ポータルのアラート インターフェイスはより使いやすく、検索機能とグローバル除外が含まれています。つまり、Defender for Identity によって生成されたすべてのアラートから任意のエンティティを除外できます。 詳細については、「[Microsoft Defender で Defender for Identity の検出除外を構成する](https://learn.microsoft.com/ja-jp/defender-for-identity/exclusions)」をご覧ください。 |
-| **アラートのチューニング** | アラートの調整 (以前は *アラート抑制*) を使用すると、アラートを調整して最適化できます。 アラートチューニングは誤検知を減らし、SOCチームが優先度の高いアラートに集中できるようにし、システム全体の脅威検知カバレッジを向上させます。 Microsoft Defenderでは、証拠タイプに基づくルール条件を作成し、その条件に合致する任意のルールタイプにルールを適用します。 詳細については、「 [アラートの調整](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-alerts#tune-an-alert)」を参照してください。 |
-| **修復アクション** | アカウントの無効化やパスワードのリセットの要求など、Defender for Identity 修復アクションは、Microsoft Defender ポータルのユーザーの詳細ページから入手できます。 詳細については、「[Microsoft Defender for Identityの修復アクション](https://learn.microsoft.com/ja-jp/defender-for-identity/remediation-actions)」を参照してください。 |
+| **アラート調整** | アラートの調整 (以前は *アラート抑制*) を使用すると、アラートを調整して最適化できます。 アラートチューニングは誤検知を減らし、SOCチームが優先度の高いアラートに集中できるようにし、システム全体の脅威検知カバレッジを向上させます。 Microsoft Defenderでは、証拠タイプに基づくルール条件を作成し、その条件に合致する任意のルールタイプにルールを適用します。 詳細については、「 [アラートの調整](https://learn.microsoft.com/ja-jp/defender-xdr/alert-tuning)」を参照してください。 |
+| **修復措置** | アカウントの無効化やパスワードのリセットの要求など、Defender for Identity 修復アクションは、Microsoft Defender ポータルのユーザーの詳細ページから入手できます。 詳細については、「[Microsoft Defender for Identityの修復アクション](https://learn.microsoft.com/ja-jp/defender-for-identity/remediation-actions)」を参照してください。 |
 
 ### 従来のポータル ユーザーのクイック リファレンス
 
@@ -5323,30 +5265,28 @@ Microsoft Defender for Identityは、ID に焦点を当てた情報を、Microso
 
 | **Defender for**Identity | **Microsoft Defender ポータル** |
 | --- | --- |
-| **Timeline** | - Microsoft Defender ポータルのアラート/インシデント キュー |
+| **タイムライン** | - Microsoft Defender ポータルのアラート/インシデント キュー |
 | **レポート** | 次の種類のレポートは、Microsoft Defender ポータルの**レポート**&gt;**Identities**&gt;**Report 管理**ページから入手できます。即時ダウンロードまたは定期的な電子メール配信のスケジュールが設定されています。 - 対処すべきアラートや健康上の問題に関する概要レポート。 - 機密性の高いグループに変更を加えるたびにの一覧。 - クリア テキストで送信されると検出されたソース コンピューターとアカウント パスワードの一覧。  詳細については、「 [レポート管理](https://learn.microsoft.com/ja-jp/defender-for-identity/reports)」を参照してください。 |
-| **ID 情報ページ** | Microsoft Defender ポータルのユーザーの詳細ページ |
-| **[デバイス] ページ** | Microsoft Defender ポータルのデバイスの詳細ページ |
-| **[グループ] ページ** | Microsoft Defender ポータルのグループのサイド ペイン |
-| **[アラート] ページ** | ポータルアラートの詳細ページMicrosoft Defender **ヒント**: [アラート調整](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-alerts#tune-an-alert)を使用して、Microsoft Defender ポータルに表示されるアラートを最適化します。 |
+| **アイデンティティページ** | Microsoft Defender ポータルのユーザーの詳細ページ |
+| **デバイスページ** | Microsoft Defender ポータルのデバイスの詳細ページ |
+| **グループページ** | Microsoft Defender ポータルのグループのサイド ペイン |
+| **アラートページ** | ポータルアラートの詳細ページMicrosoft Defender **ヒント**: [アラート チューニング](https://learn.microsoft.com/ja-jp/defender-xdr/alert-tuning)を使用して、Microsoft Defender ポータルに表示されるアラートを最適化してください。 |
 | **検索** | Microsoft Defender ポータルのグローバル検索 |
-| **健全性の問題** | Microsoft Defender ポータル **設定 &gt; ID &gt; 正常性の問題** |
-| **エンティティ アクティビティ** | - **高度なハンティング**- デバイス ページ &gt;**Timeline**- ID ページ&gt;**タイムライン** タブ  - **[グループ**] ペイン&gt; [**タイムライン**] タブ |
-| **設定** | **設定** -&gt;**Identities** |
-| **ユーザーとアカウント** | **アセット** -&gt;**ID** |
-| **ID セキュリティ体制** | [Microsoft Defender for Identityのセキュリティ体制評価](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment) |
-| **新しいワークスペースの設定** | **設定** -&gt;**Identities** (自動的に) |
-| **About** | **設定 &gt; ID情報 &gt; 情報** |
+| **正常性に関する問題** | Microsoft Defender ポータル **設定 &gt; ID &gt; 正常性の問題** |
+| **エンティティ アクティビティ** | - **高度な検出**- デバイス ページ &gt;**Timeline**- ID ページ&gt;**タイムライン** タブ  - **グループ** ペイン &gt;**タイムライン** タブ |
+| **Settings** | **設定** -&gt;**ID** |
+| **ユーザーとアカウント** | **資産** -&gt;**ID** |
+| **ID セキュリティ体制** | [Microsoft Defender for Identityのセキュリティ状況評価](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment) |
+| **新しいワークスペースのオンボーディング** | **設定** -&gt;**ID** (自動的に) |
+| **バージョン情報** | **設定 &gt; ID &gt; 詳細** |
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/migrate-from-ata-overview"} -->
-## Advanced Threat Analyticsからの移行 - Microsoft Defender for Identity
+## Advanced Threat Analyticsからの移行 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/migrate-from-ata-overview
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: 既存の Advanced Threat Analytics インストールをMicrosoft Defender for Identityに移動する方法について説明します。
 
 重要
@@ -5445,11 +5385,9 @@ Defender for Identity への移行が完了したら、次の手順に従って�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/monitored-activities"} -->
-## 監視対象のアクティビティ - Microsoft Defender for Identity
+## 監視対象のアクティビティ - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-16
 - Summary: Microsoft Defender for Identityによって監視される各アクティビティの種類について説明します
 
 Microsoft Defender は、組織の Active Directory、ネットワーク活動、イベント活動から生成された情報を監視し、疑わしい活動を検出するために、ID セキュリティ機能を使用します。 監視されたアクティビティ情報により、Defenderは各潜在的脅威の妥当性を判断し、適切なトリアージと対応を支援します。
@@ -5538,11 +5476,9 @@ Advanced Hunting Identity関連テーブルでサポートされているすべ�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/nnr-policy"} -->
-## Microsoft Defender における ID セキュリティのためのネットワーク名解決 - Microsoft Defender for Identity
+## Microsoft Defender における ID セキュリティのためのネットワーク名解決 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/nnr-policy
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: ネットワーク名解決が Microsoft Defender における ID セキュリティをどのようにサポートするか、センサーバージョンの挙動や構成推奨事項について学びます。
 
 ネットワーク名解決 (NNR) は、Microsoft Defender でのアイデンティティ セキュリティの中核的な要素です。 Microsoft Defender は、ネットワーク トラフィック、Windows イベント、ETW に基づくアクティビティを取得します。 通常、これらのアクティビティには IP データが含まれます。
@@ -5637,11 +5573,9 @@ NNR データは、次の脅威を検出するために重要です。
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/notifications"} -->
-## Microsoft Defender for Identity の通知 - Microsoft Defender for Identity
+## Microsoft Defender for Identity の通知 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/notifications
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-16
 - Summary: Microsoft Defender XDRでMicrosoft Defender for Identity通知を使用して構成する方法について説明します。
 
 注:
@@ -5707,16 +5641,14 @@ Defender for Identity SIEMログの自動化スクリプトを作成する際は
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/okta-defender-for-identity-overview"} -->
-## okta アカウントMicrosoft Defender for Identity保護する方法 - Microsoft Defender for Identity
+## Microsoft Defender がご利用の Okta アカウントをどのように保護するか - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/okta-defender-for-identity-overview
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-16
 - Summary: Okta アカウントMicrosoft Defender for Identity保護する方法と、統合によって有効にされる内容について説明します。
 
 Okta は、組織がユーザーと管理者がエンタープライズ アプリケーションにサインインしてアクセスする方法を制御するのに役立つクラウドベースの ID およびアクセス管理 (IAM) プラットフォームです。 Okta は、特権アカウントや API トークンなど、価値の高い ID を管理します。 その結果、誤用や攻撃の対象となる頻度が高くなります。 多くの組織では、Active Directory などのオンプレミス システムや、Microsoft Entra IDなどのクラウド サービスと共に Okta を使用しています。 このハイブリッド モデルを使用すると、ID アクティビティを監視し、プラットフォーム間で一貫して脅威を検出することが困難になる可能性があります。
 
-Okta をMicrosoft Defender for Identityに接続すると、ID の脅威検出と調査機能を拡張して、Okta が管理するユーザーを含めることができます。 Defender for Identity は、Okta からユーザーとアクティビティのデータを取り込み、それを Active Directory とMicrosoft Entra IDからの ID データと関連付ける。 この統合により、ID インフラストラクチャ全体のユーザー アクティビティ、ポスチャ リスク、疑わしい動作の一元的なビューが提供され、必要な修復アクションを実行できます。
+OktaをMicrosoft Defenderに接続すると、Okta で管理されるユーザーにも対応する ID 脅威の検出および調査機能を拡張できます。 DefenderはOktaからユーザーおよびアクティビティデータを取り込み、それをActive DirectoryおよびMicrosoft Entra IDのIDデータと関連付けます。 この統合により、ユーザーの活動、ポスチャーリスク、疑わしい行動を一元的に把握でき、必要な修復措置を講じることができます。
 
 注:
 
@@ -5738,11 +5670,9 @@ Okta を接続すると、Defender for Identity には次の機能が用意さ�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/okta-integration"} -->
-## Okta を Microsoft Defender for Identity に接続する (プレビュー) - Microsoft Defender for Identity
+## Okta を Microsoft Defender for Identity に接続する (プレビュー) - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/okta-integration
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: API コネクタを使用して Okta アプリを Defender for Identity に接続する方法について説明します。
 
 このページでは、okta アカウントにMicrosoft Defender for Identityを接続する方法について説明します。 Microsoft Defender for Identityを Okta アカウントに接続すると、Okta アクティビティが可視化され、Microsoftセキュリティ製品全体で共有データ収集が可能になります。 コネクタを使用すると、Defender for Identity は Okta システム ログを 1 回収集し、サポートされている他の Microsoft セキュリティ製品 (Microsoft Sentinel など) と共有できます。 Okta システム ログを 1 回収集し、サポートされている Microsoft セキュリティ製品間で共有することで、API の使用が減り、重複するデータ収集が回避され、コネクタの管理が簡素化されます。 始める前に、OktaおよびDefender for Identity環境が、必要なライセンス、役割、アクセス設定などの前提条件を満たしていることを確認してください。
@@ -5764,17 +5694,17 @@ Okta 環境には、次のいずれかのライセンスが必要です。
 
 #### Okta ロール
 
-Super 管理 ロールは、API トークンを作成する場合にのみ必要です。 トークンを作成したら、スーパー管理者の役割を削除し、Read-Only 管理者とDefenderをアイデンティティのカスタムロールに割り当て、継続的なAPIアクセスを行ってください。
+Super 管理 ロールは、API トークンを作成する場合にのみ必要です。 トークンを作成したら、スーパー管理者の役割を削除し、継続的な API アクセス用に Read-Only Administrator と Defender for Identity のカスタム ロールを割り当ててください。
 
 #### Microsoft Entra と Defender XDR のロールベース アクセス オプション
 
 Microsoft Defender for Identityで Okta コネクタを構成するには、アカウントに次のいずれかのアクセス構成が割り当てられている必要があります。
 
-- **Microsoft Entra のロール:**
+- **Microsoft Entra ロール:**
 
     - セキュリティ オペレーター
     - セキュリティ管理者
-- **Defender 統合 RBAC のアクセス許可:**
+- **Defender Unified RBAC 権限:**
 
     - コア セキュリティ設定 (管理)
 
@@ -5798,24 +5728,24 @@ Okta で API トークンを作成するには、次の手順を実行します�
 
 1. Okta コンソールで、[**管理**] を選択します。
 
-    [Image: Okta コンソールの [管理] ボタンにアクセスする方法を示すスクリーンショット。]
+    [Image: OktaコンソールでAdminボタンにアクセスする方法を示すスクリーンショット。]
 2. [ **セキュリティ**&gt;**API**] を選択します。
 
-    [Image: 左側のウィンドウで [セキュリティ] オプションと [API] オプションが強調表示されている Okta 管理コンソール ナビゲーション メニューのスクリーンショット。]
+    [Image: Okta管理コンソールのナビゲーションメニューのスクリーンショットで、左側ペインでセキュリティおよびAPIオプションが強調表示されています。]
 3. **トークンの**選択
 4. [ **トークンの作成] を選択します**。
 
-    [Image: [トークンの作成] ボタンが強調表示されている [Okta API トークン] タブのスクリーンショット。]
+    [Image: トークン作成ボタンが強調表示された Okta API トークンタブのスクリーンショット。]
 5. [トークンの作成] ポップアップで、次の操作を行います。
 
     1. Defender for Identity トークンの名前を入力します。
     2. [ **任意の IP] を選択します**。
     3. [ **トークンの作成] を選択します**。
 
-    [Image: [Okta トークンの作成] フォームのスクリーンショット。トークン名と IP 制限のフィールドと、[トークンの作成] ボタンが強調表示されています。]
+    [Image: トークン名とIP制限のフィールドがあり、「トークン作成」ボタンが強調表示されたOktaトークン作成フォームのスクリーンショット。]
 6. **[正常に作成されたトークン**] ポップアップで、[トークン] **の値**をコピーして安全に保存します。 コピーした Okta API トークンは、Okta を Defender for Identity に接続するために使用します。
 
-    [Image: Okta トークンの作成成功メッセージのスクリーンショット。]
+    [Image: Oktaトークン作成成功メッセージのスクリーンショット。]
 
 #### カスタム ユーザー属性を追加する
 
@@ -5839,7 +5769,7 @@ Okta で API トークンを作成するには、次の手順を実行します�
 5. [保存] を選択します。
 6. 追加した 3 つのカスタム属性が正しく表示されていることを確認します。
 
-    [Image: [Okta 属性] ページのスクリーンショット。ObjectGuid、DistinguishedName、ObjectSid の 3 つの属性が表示されます。]
+    [Image: Okta 属性ページのスクリーンショット。ObjectGuid、DistinguishedName、ObjectSid の 3 つの属性が表示されます。]
 
 #### カスタム Okta ロールを作成する
 
@@ -5857,11 +5787,11 @@ Read-Only 管理者ロールとカスタムMicrosoft Defender for Identityロー
 4. ロール名を **[Microsoft Defender for Identity**] に設定します。
 5. このロールに割り当てるアクセス許可を選択します。 次のアクセス許可を含めます。
     - **ユーザーのライフサイクル状態を編集する**
-    - **ユーザーの認証操作を編集する**
-    - **ロール、リソース、管理者の割り当てを表示する**
+    - **ユーザーの認証器の操作を編集する**
+    - **役割、リソース、および管理者割り当てを表示する**
 6. [ **ロールの保存] を選択します**。
 
-[Image: カスタム ロールを追加するときに割り当てる必要がある Okta アクセス許可の一覧を示すスクリーンショット。]
+[Image: カスタムロールを追加する際に割り当てる必要がある Okta 権限の一覧を示すスクリーンショット。]
 
 #### リソース セットを作成する
 
@@ -5873,9 +5803,9 @@ Read-Only 管理者ロールとカスタムMicrosoft Defender for Identityロー
 4. 次のリソースを追加します。
 
     - **すべてのユーザー**
-    - **すべての ID およびアクセス管理リソース**
+    - **すべてのアイデンティティおよびアクセス管理リソース**
 
-    [Image: リソース セット名がMicrosoft Defender for Identityされていることを示すスクリーンショット。]
+    [Image: リソースセット名が Microsoft Defender for Identity であることを示すスクリーンショットがあります。]
 5. [ **選択内容の保存] を選択します**。
 
 #### カスタム ロールとリソース セットを割り当てる
@@ -5896,26 +5826,26 @@ Okta で構成を完了するには、カスタム ロールとリソース セ�
 1. Microsoft Defender ポータルに移動します。
 2. **システム**&gt;**データ管理**&gt;**データ コネクタ**&gt;**カタログ** を選択します
 
-    [Image: Defender ポータルで Okta コネクタを見つける場所を示すスクリーンショット。]
+    [Image: Defender ポータルで Okta コネクタの場所を示すスクリーンショット。]
 3. [ **Okta シングル サインオン**&gt;**コネクタの接続] を選択します**。
 
-    [Image: Okta シングル サインオンのコネクタ オプションを示すスクリーンショット。]
+    [Image: Oktaシングルサインオンのコネクタオプションを示すスクリーンショット。]
 4. コネクタの名前を入力します。
 5. Okta ドメイン (たとえば、my.project.okta.com) を入力します。
 6. Okta アカウントからコピーした API トークンを貼り付けます。
 7. [**次へ**] を選択します。
 
     [Image: コネクタ名、ドメイン、API キーを追加する場所を示すスクリーンショット。]
-8. **製品&gt; Microsoft Defender for Identityを選択する**
+8. **製品&gt; Microsoft Defender for Identity を選択します**
 9. **[次へ]** を選択します。
 
-    [Image: Okta をMicrosoft Defender for Identityに接続するための製品ページを示すスクリーンショット。]
+    [Image: OktaをMicrosoft Defender for Identityに接続するための製品ページを示すスクリーンショット。]
 10. Okta の詳細を確認し、[接続] を選択 **します**。
 
-    [Image: Okta コネクタの詳細を示すスクリーンショット。]
+    [Image: Oktaコネクタの詳細を示すスクリーンショット。]
 11. Okta 環境が有効になっているテーブルに表示されることを確認します。
 
-    [Image: Okta シングル サインオン コネクタが正常に接続されたことを示すスクリーンショット。]
+    [Image: Oktaシングルサインオンコネクタが正常に接続されたことを示すスクリーンショット。]
 
 注:
 
@@ -5925,21 +5855,19 @@ Okta コネクタの接続には最大 15 分かかることがあります。
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/ops-guide/ops-guide"} -->
-## 運用ガイド - Microsoft Defender for Identity
+## アイデンティティセキュリティ運用ガイド - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide
-- Service: microsoft-defender-for-identity
-- Article date: 2024-01-29
 - Summary: チームに推奨されるMicrosoft Defender for Identityアクティビティについて、毎日、毎週、毎月について説明します。
 
-この記事では、チームに推奨されるMicrosoft Defender for Identityアクティビティを、毎日、毎週、月単位でまとめます。
+チーム向けに推奨される Microsoft Defender の ID セキュリティ活動を、毎日、毎週、毎月レビューしてください。
 
 | 頻度 | タスク |
 | --- | --- |
-| **毎日** | - [優先度別にインシデントをトリアージする](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-daily#triage-incidents-by-priority) - [良性の真陽性/誤検知アラートのチューニング ルールを構成する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-daily#configure-tuning-rules-for-benign-true-positives--false-positive-alerts) - [ID セキュリティ ダッシュボードを確認する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-daily#review-the-identity-security-dashboard) - [プロアクティブにハンティングする](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-daily#proactively-hunt) - [Defender for Identity健康問題を確認する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-daily#review-defender-for-identity-health-issues) |
-| **毎週** | - [セキュリティ スコアの推奨事項を確認する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-weekly#review-secure-score-recommendations) - [新たな脅威を確認して対応する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-weekly#review-and-respond-to-emerging-threats) - [プロアクティブにハンティングする](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-weekly#proactively-hunt) |
-| **毎月** | - [調整されたアラートを確認し、必要に応じてチューニングを調整する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-monthly#review-tuned-alerts-and-adjust-tuning-if-needed) - [Microsoft Defender XDRと Defender for Identity の新しい変更を追跡する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-monthly#track-new-changes-in-microsoft-defender-xdr-and-defender-for-identity) |
-| **四半期 / 随時**組織のニーズとプロセスに応じて | - [Microsoft サービスの正常性を確認する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-quarterly#review-microsoft-service-health) - [サーバーのセットアップ プロセスを確認してセンサーを含める](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-quarterly#review-server-setup-process-to-include-sensors) - [PowerShell を使用してドメイン構成を確認する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-quarterly#check-domain-configuration-via-powershell) |
+| **毎日** | - [優先順位別にインシデントをトリアージする](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-daily#triage-incidents-by-priority) - [問題のない真陽性アラート/偽陽性アラートのチューニングルールを構成する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-daily#configure-tuning-rules-for-benign-true-positives--false-positive-alerts) - [Identity Security ダッシュボードを確認する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-daily#review-the-identity-security-dashboard) - [プロアクティブに探索する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-daily#proactively-hunt) - [Defender for Identity の正常性の問題を確認する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-daily#review-defender-for-identity-health-issues) |
+| **毎週** | - [Secure スコアの推奨事項を確認する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-weekly#review-secure-score-recommendations) - [新たな脅威をレビューし、対応する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-weekly#review-and-respond-to-emerging-threats) - [プロアクティブに探索する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-weekly#proactively-hunt) |
+| **毎月** | - [調整済みアラートを確認し、必要に応じて調整します](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-monthly#review-tuned-alerts-and-adjust-tuning-if-needed) - [Microsoft Defender XDR および Defender for Identity の新変更を追跡する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-monthly#track-new-changes-in-microsoft-defender-xdr-and-defender-for-identity) |
+| **四半期ごと / 随時**組織のニーズとプロセスに応じて | - [Microsoft サービスヘルスを確認する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-quarterly#review-microsoft-service-health) - [センサーを含めるためのサーバーセットアッププロセスを確認します](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-quarterly#review-server-setup-process-to-include-sensors) - [PowerShell を使用してドメイン構成を確認する](https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-quarterly#check-domain-configuration-via-powershell) |
 
 SOC アナリストとしてのレベルに応じて、毎日または毎週積極的に狩りを行う必要がある場合があります。
 <!-- /MSL-PAGE -->
@@ -5947,20 +5875,18 @@ SOC アナリストとしてのレベルに応じて、毎日または毎週積�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/ops-guide/ops-guide-daily"} -->
-## デイリー運用ガイド - Microsoft Defender for Identity
+## 日々の運用ガイド - Microsoft Defender におけるアイデンティティセキュリティ - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-daily
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: チームに毎日推奨されるMicrosoft Defender for Identityアクティビティについて説明します。
 
-この記事では、チームに推奨されるMicrosoft Defender for Identityアクティビティを毎日確認します。 ID セキュリティ ダッシュボードの確認、インシデントのトリアージ、アラートのチューニング、プロアクティブな脅威ハンティング、デプロイの正常性の監視などの主要なタスクについて説明します。 これらの日常的なアクティビティは、SOC アナリスト、セキュリティ管理者、ID 管理チームを対象にして、強力なセキュリティ体制を維持し、ID ベースの脅威をすばやく検出できるようにします。
+チーム向けに Microsoft Defender で推奨される ID セキュリティ活動を毎日レビューしてください。 ID セキュリティ ダッシュボードの確認、インシデントのトリアージ、アラートのチューニング、プロアクティブな脅威ハンティング、デプロイの正常性の監視などの主要なタスクについて説明します。 これらの日常的なアクティビティは、SOC アナリスト、セキュリティ管理者、ID 管理チームを対象にして、強力なセキュリティ体制を維持し、ID ベースの脅威をすばやく検出できるようにします。
 
 ### ID セキュリティ ダッシュボードを確認する
 
-**場所**: Microsoft Defender で、**Identities**&gt;**Dashboard** を選択します。
+**場所**: Microsoft Defender XDR で、**アイデンティティ**&gt;**ダッシュボード**を選択してください。
 
-**ペルソナ**: SOC アナリスト、セキュリティ管理者、ID、アクセス管理管理者
+**ペルソナ**: SOCアナリスト、セキュリティ管理者、ID、およびアクセス管理者
 
 Defender for Identity の **[ダッシュボード]** ページを使用して、ID セキュリティに関する重要な分析情報とリアルタイム データを表示します。 日常的には、**主な分析情報**、**ID 関連のインシデント**、**リスクのある Entra ID ユーザー**の各ウィジェットに注目することをお勧めします。
 
@@ -5968,9 +5894,9 @@ Defender for Identity の **[ダッシュボード]** ページを使用して�
 
 ### 優先度別にインシデントをトリアージする
 
-**場所**: Microsoft Defenderで、[**インシデントとアラート**] を選択します
+**場所**:Microsoft Defender で**「インシデントとアラート**」を選択します。
 
-**ペルソナ**: SOCアナリスト
+**ペルソナ**: SOC アナリスト
 
 インシデントをトリアージする際:
 
@@ -5979,7 +5905,7 @@ Defender for Identity の **[ダッシュボード]** ページを使用して�
     | フィルター | 値 |
     | --- | --- |
     | **状態** | 新規、進行中 |
-    | **重大度** | 高、中、低 |
+    | **重症度** | 高、中、低 |
     | **サービス ソース** | すべてのサービスソースをチェックしたままにします。 この選択では、他の Microsoft XDR ワークロード間の相関関係を使用して、最も忠実なアラートを一覧表示する必要があります。 **Defender for Identity** から特別に取得されたアイテムを表示するには、[Defender for Identity] を選択します。 |
 2. 各インシデントを選択して、すべての詳細を確認します。 インシデント内のすべてのタブ、アクティビティ ログ、高度なハンティングを確認します。
 3. インシデントの [ **証拠と応答** ] タブで、各証拠項目を選択します。 &gt; **Investigate** オプション メニューを選択し、次に必要に応じて **アクティビティ ログ** または **Go hunt** を選択します。
@@ -5995,21 +5921,21 @@ Defender for Identity の **[ダッシュボード]** ページを使用して�
 
 ### 問題のない真陽性/誤検知アラートのチューニングルールを設定する
 
-**場所**: Microsoft Defenderで、[**ハンティング] &gt; [高度なハンティング**] を選択します
+**場所**: Microsoft Defender XDR で、**ハンティング&gt;アドバンスハンティングを選択してください**
 
-**ペルソナ**: セキュリティとコンプライアンスの管理者、SOC アナリスト
+**ペルソナ**:セキュリティおよびコンプライアンス管理者、SOCアナリスト
 
 無害な真陽性または明らかな誤検知が見つかった場合は、トリアージが必要なアラート数を減らしてリスク許容度に合わせられるよう、アラート設定を調整することをお勧めします。 アラートを調整すると、構成とルールの条件に基づいてアラートが自動的に解決されます。
 
 ネットワークの拡大に応じて新しいルールを作成して、アラートのチューニングが関連性と効果を維持するようにすることをお勧めします。
 
-詳細については、「 [アラートの調整](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/investigate-alerts#tune-an-alert)」を参照してください。
+詳細については、「 [アラートの調整](https://learn.microsoft.com/ja-jp/defender-xdr/alert-tuning)」を参照してください。
 
 ### プロアクティブにハンティングする
 
-**場所**: Microsoft Defenderで、[**ハンティング] &gt; [高度なハンティング**] を選択します。
+**場所**: Microsoft Defender で、**Hunting &gt; Advanced hunting** を選択します。
 
-**ペルソナ**: SOCアナリスト
+**ペルソナ**: SOC アナリスト
 
 SOC アナリストとしてのレベルに応じて、毎日または毎週積極的に狩りを行う必要がある場合があります。
 
@@ -6025,7 +5951,7 @@ Microsoft Defender の高度なハンティングを使用して、他の Micros
 
 **場所**: Microsoft Defender で、**ID &gt; 正常性の問題**を選択してください。
 
-**ペルソナ**: セキュリティ管理者、Active Directory 管理者
+**ペルソナ**:セキュリティ管理者、Active Directory管理者
 
 接続性やセンサーの問題など、Defender for Identityの導入に関する問題については、Health **Issues**ページを定期的に確認してください。 **グローバル**タブとセンサータブの両方を確認し**ましょう**。
 
@@ -6037,20 +5963,18 @@ Microsoft Defender の高度なハンティングを使用して、他の Micros
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/ops-guide/ops-guide-monthly"} -->
-## 月次運用ガイド - Microsoft Defender for Identity
+## 月次運用ガイド - Microsoft Defender におけるアイデンティティセキュリティ - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-monthly
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: 月単位でチームに推奨されるMicrosoft Defender for Identityアクティビティについて説明します。
 
 この記事では、チームに推奨されるMicrosoft Defender for Identityアクティビティを月単位で確認します。 これらのタスクには、アラート チューニング構成の確認と調整、および Microsoft Defender XDR と Defender for Identity 全体にわたる新機能の変更の追跡が含まれます。 このガイドは、効果的な検出と対応体制の維持を担当するセキュリティ管理者と SOC アナリストを対象としています。
 
 ### 調整されたアラートを確認し、必要に応じてチューニングを調整する
 
-**場所**: Microsoft Defenderで、[**ハンティング] &gt; [高度なハンティング**] を選択します
+**どこで**: Microsoft Defender で、**［ハンティング］&gt;［高度なハンティング］**を選択します
 
-**ペルソナ**: セキュリティとコンプライアンスの管理者、SOC アナリスト
+**ペルソナ**:セキュリティおよびコンプライアンス管理者、SOCアナリスト
 
 Microsoft Defenderではアラートを*調整*できるため、トリアージに必要なアラートの数を減らすことができます。 アラートを調整すると、構成とルールの条件に基づいてアラートが自動的に解決されます。
 
@@ -6063,7 +5987,7 @@ Microsoft Defenderではアラートを*調整*できるため、トリアージ
 
 ### Microsoft Defender と Microsoft Defender for Identity の新しい変更を確認する
 
-**ペルソナ**: セキュリティ管理者、SOC アナリスト
+**ペルソナ**:セキュリティ管理者、SOCアナリスト
 
 Microsoft Defender XDR と Defender for Identity の最近の変更点や新機能について把握するには、次のリソースを使用してください。
 
@@ -6077,14 +6001,12 @@ Microsoft Defender XDR と Defender for Identity の最近の変更点や新機�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/ops-guide/ops-guide-quarterly"} -->
-## 四半期ごとのまたはアドホック運用ガイド - Microsoft Defender for Identity
+## 四半期ごとのまたはアドホックな運用ガイド - Microsoft Defender におけるアイデンティティセキュリティ - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-quarterly
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: 四半期ごとおよび臨時のMicrosoft Defender for Identityのタスクをレビューし、サービスの健全性チェック、サーバーセットアッププロセスにおけるセンサー展開の検証、ドメインコントローラー監査ポリシーの検証などが含まれます。
 
-この記事では、organizationのニーズとプロセスに応じて、チームに推奨されるMicrosoft Defender for Identityアクティビティを四半期単位またはアドホックベースで確認します。
+組織のニーズやプロセスに応じて、チーム向けに推奨される Microsoft Defender における ID セキュリティ活動を四半期ごとまたは臨時でレビューしてください。
 
 organizationで問題が発生した場合、または四半期ごとの運用レビューの一環として、アドホック アクティビティを実行します。
 
@@ -6092,13 +6014,13 @@ organizationで問題が発生した場合、または四半期ごとの運用�
 
 環境に影響する可能性がある既知の問題を特定するには、Microsoft サービスの現在の状態を確認します。
 
-**場所**: 次の場所を確認します。
+**確認場所**: 以下の場所を確認してください:
 
 - Microsoft 365 管理センターで、**正常性 &gt; サービス正常性** を選択します。
-- [Microsoft 365 サービス正常性の状態](https://status.office365.com/)
+- [Microsoft 365 サービスヘルスステータス](https://status.office365.com/)
 - X： https://twitter.com/MSFT365status
 
-**ペルソナ**: セキュリティとコンプライアンスの管理者
+**ペルソナ**:セキュリティおよびコンプライアンス管理者
 
 クラウド サービスで問題が発生している場合は、サポートを呼び出す前に、またはトラブルシューティングに時間を費やす前に、サービス正常性の更新プログラムを確認して、既知の問題であるかどうかを判断し、解決が進行中かどうかを判断することをお勧めします。
 
@@ -6106,9 +6028,9 @@ organizationで問題が発生した場合、または四半期ごとの運用�
 
 ### サーバーのセットアップ プロセスを確認してセンサーを含める
 
-**場所**: 組織の内部プロセスに関するドキュメント
+**どこ:**貴組織の内部プロセス文書
 
-**ペルソナ**: セキュリティ管理者
+**対象者**: セキュリティ管理者
 
 Organizationのサーバーセットアップ プロセスを定期的に確認して、Defender for Identity センサーのインストールが含まれていることを確認することをお勧めします。 これにより、すべての新しいドメイン コントローラー、AD CS、および AD FS サーバーがすぐに保護されます。
 
@@ -6116,35 +6038,33 @@ Organizationのサーバーセットアップ プロセスを定期的に確認�
 
 ### PowerShell を使用してドメイン構成を確認する
 
-**場所**: Defender for Identity センサー マシンの PowerShell
+**どこ:**Defender for Identity センサーマシン上のPowerShell
 
-**ペルソナ**: セキュリティ管理者
+**対象者**: セキュリティ管理者
 
 **Test-MDIConfiguration** PowerShell コマンドを定期的に実行することをお勧めします。 ドメインコントローラー監査ポリシーの設定が正しいかどうかをチェックします。 設定が誤るとイベントログに空白が生じ、Defender for Identityのカバレッジが減少します。
 
 詳細については、以下を参照してください:
 
-- [Windows イベント ログの監査ポリシーを構成する](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/configure-windows-event-collection)
-- [Test-MDIConfiguration](https://learn.microsoft.com/ja-jp/powershell/module/defenderforidentity/test-mdiconfiguration) PowerShell のドキュメント
+- [Windows イベント ログの監査ポリシーを設定する](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/configure-windows-event-collection)
+- [Test-MDIConfiguration](https://learn.microsoft.com/ja-jp/powershell/module/defenderforidentity/test-mdiconfiguration) PowerShell ドキュメント
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/ops-guide/ops-guide-weekly"} -->
-## 週間運用ガイド - Microsoft Defender for Identity
+## 週間運用ガイド - Microsoft Defender におけるアイデンティティセキュリティ - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/ops-guide/ops-guide-weekly
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: 週単位でチームに推奨されるMicrosoft Defender for Identityアクティビティについて説明します。
 
-この記事では、チームに推奨されるMicrosoft Defender for Identityアクティビティを週単位で確認します。 これらのタスクには、セキュリティ スコアの推奨事項の確認、カスタム検出による新たな脅威への対応、脅威の事前検出が含まれます。 これらのチェックを毎週実行すると、セキュリティ管理者と SOC アナリストが ID 関連のリスクを早期に特定し、強力なセキュリティ体制を維持するのに役立ちます。
+チーム向けに推奨される Microsoft Defender の ID セキュリティ活動を毎週レビューしてください。 これらのタスクには、セキュリティ スコアの推奨事項の確認、カスタム検出による新たな脅威への対応、脅威の事前検出が含まれます。 これらのチェックを毎週実行すると、セキュリティ管理者と SOC アナリストが ID 関連のリスクを早期に特定し、強力なセキュリティ体制を維持するのに役立ちます。
 
 ### セキュリティ スコアの推奨事項を確認する
 
-**場所**: Microsoft Defenderで、[**セキュリティ スコア**] を選択します。
+**どこ:**Microsoft Defender で「**Secure スコア**」を選択します。
 
-**ペルソナ**: セキュリティとコンプライアンスの管理者、SOC アナリスト
+**ペルソナ**:セキュリティおよびコンプライアンス管理者、SOCアナリスト
 
 Microsoft セキュア スコアは、組織にとって最も重要なセキュリティに関する推奨事項を示しています。 Defender for Identity の場合、これらの推奨事項は、オンプレミス環境の ID の監視と、ID インフラストラクチャの弱点の特定に重点を置いています。
 
@@ -6152,14 +6072,14 @@ Microsoft セキュア スコアは、組織にとって最も重要なセキュ
 
 詳細については、以下を参照してください:
 
-- [Microsoft Defender for Identityのセキュリティ体制評価](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment)
+- [Microsoft Defender for Identityのセキュリティ状況評価](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment)
 - [Microsoft セキュア スコア](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/microsoft-secure-score)
 
 ### 新たな脅威を確認して対応する
 
-**場所**: Microsoft Defenderで、[**ハンティング] &gt; [高度なハンティング**] を選択します
+**どこで**: Microsoft Defenderで**ハンティング &gt; 高度なハンティング**を選択します
 
-**ペルソナ**: セキュリティとコンプライアンスの管理者、SOC アナリスト
+**ペルソナ**:セキュリティおよびコンプライアンス管理者、SOCアナリスト
 
 Microsoft Defenderでカスタム検出を設定し、疑わしい侵害活動や誤設定のエンドポイントなどのイベントを監視・対応します。
 
@@ -6168,13 +6088,13 @@ Microsoft Defenderでカスタム検出を設定し、疑わしい侵害活動�
 詳細については、以下を参照してください:
 
 - [カスタム検出の概要](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/custom-detections-overview)
-- [カスタム検出ルールを作成および管理する](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/custom-detection-rules)
+- [カスタム検出ルールの作成と管理](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/custom-detection-rules)
 
 ### プロアクティブにハンティングする
 
-**場所**: Microsoft Defenderで、[**ハンティング] &gt; [高度なハンティング**] を選択します。
+**場所**: Microsoft Defender で、**Hunting &gt; Advanced hunting** を選択します。
 
-**ペルソナ**: SOCアナリスト
+**対象者**: SOCアナリスト
 
 SOC アナリストとしてのレベルに応じて、毎日または毎週積極的に狩りを行う必要がある場合があります。
 
@@ -6190,11 +6110,9 @@ Microsoft Defender の高度なハンティングを使用して、他の Micros
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/password-protection"} -->
-## Microsoft Defenderのパスワード保護 - Microsoft Defender for Identity
+## Microsoft Defenderのパスワード保護 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/password-protection
-- Service: defender-xdr
-- Article date: 2026-08-24
 - Summary: Microsoft Defenderの [パスワード保護] ページで、ID ソース全体で漏洩した資格情報、公開されたパスワード、脆弱なパスワード ポリシーを見つける方法について説明します。
 
 侵害された資格情報は、多要素認証と最新の認証プロトコルを使用する環境でも、攻撃者が初期アクセスを取得する最も一般的な方法の 1 つです。 パスワード リスクは、多くの場合、さまざまなツールと ID プロバイダー間に分散されるため、セキュリティ チームが露出を評価し、修復の優先順位を付けることが困難になる可能性があります。
@@ -6262,14 +6180,12 @@ Microsoft Defender ポータルで、**Identities**&gt;**Password protection** �
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/privacy-compliance"} -->
-## Microsoft Defender for Identity – プライバシー - Microsoft Defender for Identity
+## Microsoft Defender for Identity – プライバシー - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/privacy-compliance
-- Service: microsoft-defender-for-identity
-- Article date: 2025-09-28
 - Summary: ID Microsoft Defenderが個人のプライバシーを保護する方法でデータを収集する方法について説明します。
 
-この記事では、ID のMicrosoft Defenderが個人のプライバシーを保護する方法でデータを収集する方法について説明します。
+Microsoft Defender for Identity は、個人のプライバシーを保護しながら脅威を検出するためのデータを収集します。 以下のデータ処理の詳細は Microsoft Defender for Identity サービスに適用されます。
 
 注:
 
@@ -6320,11 +6236,9 @@ Defender for Identity は、顧客データを含むデータを、お客様が�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/remediation-actions"} -->
-## Microsoft Defender で侵害された ID を修復する - Microsoft Defender for Identity
+## Microsoft Defender で侵害された ID を修復する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/remediation-actions
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-09
 - Summary: Microsoft Defender の修復アクションを使用して、侵害された ID への対応方法を学びましょう。
 
 適用対象:
@@ -6371,19 +6285,21 @@ Microsoft Entra IDロールによっては、ユーザーに再度サインイ�
 | 有効にする | 選択した ID に対して以前に無効にされていたアカウントを再度有効にします。 | Active Directory、Microsoft Entra ID、Okta、CyberArk Identity、SailPoint Identity Security Cloud、Salesforce |
 | セッションの取り消し | 選択した ID のアクティブなセッションを取り消します。 | Microsoft Entra ID、Okta |
 | 侵害済みとしてマークする | 選択した ID にリンクされているすべてのアカウントを、Microsoft Entra IDで侵害済みとしてマークします。 | Microsoft Entra ID |
+| リスクをリセット | Microsoft Defender でそのアイデンティティの**侵害の可能性**を「**なし**」にリセットします。 アラートを解決したり、リンクされた Microsoft Entra アカウントのリスクレベルを変更したりすることはありません。 リスク スコアに影響する未解決のアラートを解決してから、ID の**リスク スコア**タブで**リスクをリセット**を選択してください。 | - |
 | パスワードの変更を強制する | 選択した ID にリンクされている 1 つ以上のアカウントのパスワード変更を強制します。 ユーザーは次回のサインイン時にパスワードを変更する必要があります。これにより、侵害された資格情報をさらに使用できなくなります。 | Active Directory、Microsoft Entra ID |
 
 ### ロールと権限
 
 以下の表は、Defenderがサポートするアイデンティティ修復アクションと、それぞれのアクションを開始するために必要な役割を一覧にしています。
 
-| 修復アクション | Active Directory | Microsoft Entra ID | Okta、SailPoint、CyberArk | サポートされている SaaS アプリ |
-| --- | --- | --- | --- | --- |
-| 無効にする | [必要な権限](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups#required-permissions-defender-for-identity-in-microsoft-defender-xdr)を参照してください | グローバル管理者、ユーザー管理者、認証管理者、特権認証管理者、ディレクトリライター、SOCアイデンティティレスポンダー、セキュリティオペレーター | [必要なアクセス許可](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups#required-permissions-defender-for-identity-in-microsoft-defender-xdr)を確認する | グローバル管理者、セキュリティ管理者、Cloud App Security 管理者 |
-| 有効にする | [必要なアクセス許可](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups#required-permissions-defender-for-identity-in-microsoft-defender-xdr)を確認する | グローバル管理者、ユーザー管理者、認証管理者、特権認証管理者、ディレクトリライター、SOCアイデンティティレスポンダー、セキュリティオペレーター | [必要な権限](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups#required-permissions-defender-for-identity-in-microsoft-defender-xdr)を参照してください | グローバル管理者、セキュリティ管理者、Cloud App Security 管理者 |
-| セッションの取り消し | 該当なし | グローバル管理者、ユーザー管理者、認証管理者、特権認証管理者、ディレクトリ書き込み者、ヘルプデスク管理者、SOC アイデンティティ レスポンダー、セキュリティ オペレーター | [必要な権限](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups#required-permissions-defender-for-identity-in-microsoft-defender-xdr)を参照してください | 該当なし |
-| 侵害済みとしてマークする | 該当なし | グローバル管理者、セキュリティ管理者、セキュリティ オペレーター、SOC ID レスポンダー | 該当なし | 該当なし |
-| パスワードの変更を強制する | [必要な権限](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups#required-permissions-defender-for-identity-in-microsoft-defender-xdr)を参照 | グローバル管理者、特権認証管理者、認証管理者、ユーザー管理者、パスワード管理者、ヘルプデスク管理者、SOCアイデンティティレスポンダー、セキュリティオペレーター | 該当なし | 該当なし |
+| 修復アクション | Active Directory | Microsoft Entra ID | Okta、SailPoint、CyberArk | サポートされている SaaS アプリ | Microsoft Defender(Defender のみのアクション) |
+| --- | --- | --- | --- | --- | --- |
+| 無効にする | [必要な権限](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups#required-permissions-defender-for-identity-in-microsoft-defender-xdr)を参照してください | グローバル管理者、ユーザー管理者、認証管理者、特権認証管理者、ディレクトリライター、SOCアイデンティティレスポンダー、セキュリティオペレーター | [必要な権限](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups#required-permissions-defender-for-identity-in-microsoft-defender-xdr)を参照してください | グローバル管理者、セキュリティ管理者、Cloud App Security 管理者 | 該当なし |
+| 有効にする | [必要な権限](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups#required-permissions-defender-for-identity-in-microsoft-defender-xdr)を参照してください | グローバル管理者、ユーザー管理者、認証管理者、特権認証管理者、ディレクトリライター、SOCアイデンティティレスポンダー、セキュリティオペレーター | [必要な権限](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups#required-permissions-defender-for-identity-in-microsoft-defender-xdr)を参照してください | グローバル管理者、セキュリティ管理者、Cloud App Security 管理者 | 該当なし |
+| セッションの取り消し | 該当なし | グローバル管理者、ユーザー管理者、認証管理者、特権認証管理者、ディレクトリ書き込み者、ヘルプデスク管理者、SOC アイデンティティ レスポンダー、セキュリティ オペレーター | [必要な権限](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups#required-permissions-defender-for-identity-in-microsoft-defender-xdr)を参照してください | 該当なし | 該当なし |
+| 侵害済みとしてマークする | 該当なし | グローバル管理者、セキュリティ管理者、セキュリティ オペレーター、SOC ID レスポンダー | 該当なし | 該当なし | 該当なし |
+| リスクをリセット | 該当なし | 該当なし | 該当なし | 該当なし | Defender for Identity がプロビジョニングされると、このボタンは、レガシー版の Defender for Identity **ユーザー**または**管理者**アクセス権を持つユーザー、または統合 RBAC における **Alerts(管理)**機能を持つ Defender for Identity のユーザーにも利用可能です。 カスタムの統一RBACロールを使用する場合は、アクションを送信するための **レスポンス(管理)** も許可してください。 |
+| パスワードの変更を強制する | [必要な権限](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups#required-permissions-defender-for-identity-in-microsoft-defender-xdr)を参照してください | グローバル管理者、特権認証管理者、認証管理者、ユーザー管理者、パスワード管理者、ヘルプデスク管理者、SOCアイデンティティレスポンダー、セキュリティオペレーター | 該当なし | 該当なし | 該当なし |
 
 注:
 
@@ -6391,7 +6307,9 @@ Microsoft Entra IDロールによっては、ユーザーに再度サインイ�
 
 ### 前提条件
 
-サポートされているアクションのいずれかを実行するには、次の操作を行う必要があります。
+**リスクのリセット**では、アイデンティティページの**リスクスコア**タブと、役割と権限に記載された権限を使用します。 以下に説明するセンサーアクションアカウント要件および **アクションセンター** ワークフローは、 **リセットリスク**には適用されません。
+
+接続されたアイデンティティソースを使用するアクションを実行するには、次の操作が必要です:
 
 - **Microsoft Defender for Identityが動作を実行するために使用するアカウントを設定する**:センサーの**ローカルシステムアカウントを自動的に使用する**オプションが選択されていることを確認してください。 [Microsoft Defender ポータル](https://security.microsoft.com)で、**設定**&gt;**ID**&gt;**Microsoft Defender for Identity**アクション アカウントの管理 に移動します。 この設定は、いずれかのセンサーが v3.x の場合に必要です。 詳細については、「 [アクション アカウントの管理](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/manage-action-accounts)」を参照してください。
 - **必要な権限でMicrosoft Defenderポータルにサインインしてください**:アイデンティティ修復の操作には、**Response(管理)**権限を持つカスタムロールが必要です。 詳細については、「[Microsoft Defender統合 RBAC を使用してカスタム ロールを作成する](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/create-custom-rbac-roles)」を参照してください。 各アクションに必要な特定のロールの詳細については、「 ロールとアクセス許可」を参照してください。
@@ -6413,11 +6331,9 @@ ID に修復アクションを適用するには、次の手順に従います�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/remove-rbcd-microsoft-entra-seamless-single-sign-on-account"} -->
-## セキュリティ評価: Microsoft Entra のシームレス SSO アカウントに対するリソース ベースの制約付き委任の削除 - Microsoft Defender for Identity
+## セキュリティ評価: Microsoft Entra のシームレス SSO アカウントに対するリソース ベースの制約付き委任の削除 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/remove-rbcd-microsoft-entra-seamless-single-sign-on-account
-- Service: microsoft-defender-for-identity
-- Article date: 2024-08-22
 - Summary: この記事では、リソース ベースの制約付き委任 (RBCD) が適用されたセキュリティ体制評価レポートを使用したMicrosoft Defender for IdentityのMicrosoft Entraシームレス シングル サインオン (SSO) アカウントについて説明します。
 
 この記事では、リソース ベースの制約付き委任 (RBCD) が適用されたセキュリティ体制評価レポートを使用したMicrosoft Defender for IdentityのMicrosoft Entraシームレス シングル サインオン (SSO) アカウントについて説明します。
@@ -6436,7 +6352,7 @@ Microsoft Entraシームレス SSO は、企業ネットワークに接続され
 2. 公開されているエンティティの一覧を確認して、RBCD が適用されているMicrosoft Entra SSO コンピューター アカウントを確認します。
 3. 操作に AZUREADSSOACC アカウントの RBCD 構成が不可欠かどうかを評価します。 委任が重要な機能に不要な場合は、AZUREADSSOACC アカウントの `msDS-AllowedToActOnBehalfOfOtherIdentity` 属性が空であることを確認して委任を削除するほうが安全です。これがこのアカウントの通常の状態です。
 
-[Image: ユーザーの詳細ページのスクリーンショット。]
+[Image: ユーザー詳細ページのスクリーンショット。]
 
 注:
 
@@ -6446,11 +6362,9 @@ Microsoft Entraシームレス SSO は、企業ネットワークに接続され
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/reports"} -->
-## レポートの管理 - Microsoft Defender for Identity
+## レポートの管理 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/reports
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: Microsoft Defender XDRからMicrosoft Defender for Identityレポートをダウンロードしてスケジュールする方法について説明します。
 
 ### 概要
@@ -6511,18 +6425,16 @@ Warning
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/role-groups"} -->
-## Microsoft Defenderにおけるアイデンティティセキュリティの役割グループ - Microsoft Defender for Identity
+## Microsoft Defenderにおけるアイデンティティセキュリティの役割グループ - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups
-- Service: microsoft-defender-for-identity
-- Article date: 2024-01-15
 - Summary: ロールグループがMicrosoft Defenderにおけるアイデンティティセキュリティ機能へのアクセス管理にどのように役立つかを学びましょう。
 
 Microsoft Defenderのアイデンティティセキュリティ機能は、組織の特定のセキュリティおよびコンプライアンスニーズに応じて、ロールベースのセキュリティを用いてデータを保護します。 Microsoft Defenderのアイデンティティセキュリティ機能へのアクセス管理にはロールグループを使用することを推奨します。セキュリティチーム内で責任を分離し、ユーザーが業務を行うために必要なアクセス量のみを付与します。
 
 ### 統一されたロールベースのアクセス制御 (RBAC)
 
-テナントの Microsoft Entra ID で既に[セキュリティ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)として登録されているユーザーは、自動的に Defender for Identity の管理者にもなります。 Microsoft Entraのセキュリティ管理者は、Microsoft DefenderのIDセキュリティ機能にアクセスするために追加の権限を必要としません。
+テナントのMicrosoft Entra IDに[セキュリティ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)が既に存在するユーザーは、自動的に Defender for Identity 管理者でもあります。 Microsoft Entraのセキュリティ管理者は、Microsoft DefenderのIDセキュリティ機能にアクセスするために追加の権限を必要としません。
 
 その他のユーザーについては、Microsoft 365 のロールベースのアクセス制御 (RBAC) を有効化して使用し、カスタム ロールを作成するとともに、「セキュリティ オペレーター」や「セキュリティ リーダー」などの Entra ID ロールをデフォルトでサポートすることで、Microsoft Defender の ID セキュリティ機能へのアクセスを管理できるようにします。
 
@@ -6546,7 +6458,7 @@ Microsoft Defenderのアイデンティティセキュリティ機能は、組�
 
 例外: Microsoft Defender for Cloud AppsでMicrosoft Defender for Identityアラートの[スコープ付きデプロイ](https://learn.microsoft.com/ja-jp/defender-cloud-apps/scoped-deployment)を構成した場合、これらのアクセス許可は引き継がれず、関連するポータル ユーザーに対してセキュリティ操作 \ セキュリティ データ \ セキュリティ データの基本 (読み取り) アクセス許可を明示的に付与する必要があります。
 
-### Microsoft Defender の Defender for ID に要求されるアクセス許可
+### Microsoft Defender for Identity に必要なアクセス許可
 
 次の表は、[Microsoft Defender](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/microsoft-365-security-center-mdi) における Defender for Identity のアクティビティに必要な特定のアクセス許可の詳細を示しています。
 
@@ -6557,7 +6469,7 @@ Microsoft Defenderのアイデンティティセキュリティ機能は、組�
 | **Defender for Identityの設定を見る** | Microsoft Entra ロール: - [セキュリティ閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)**または**次の 統合 RBAC アクセス許可:- `Authorization and settings/Security settings/Read`- `Authorization and settings/System settings/Read` |
 | **Defender for Identityのセキュリティアラートとアクティビティを管理する** | 以下の Microsoft Entra ロールのいずれか: - [セキュリティオペレーター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)**または**次の 統合 RBAC アクセス許可:- `Security operations/Security data/Alerts (Manage)`- `Security operations/Security data /Security data basics (Read)` |
 | **Defender for Identityのセキュリティ評価を見る** (Microsoft セキュア スコア の一部になりました) | [権限](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/microsoft-secure-score#required-permissions)Microsoft セキュア スコアへのアクセス **および** 次の統合 RBAC アクセス許可: `Security operations/Security data /Security data basics (Read)` |
-| **Assets / Identities ページを表示する** | [アクセス許可](https://learn.microsoft.com/ja-jp/defender-cloud-apps/manage-admins)による Defender for Cloud Apps へのアクセス**または**[Microsoft Defender](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/m365d-permissions) に必要な Microsoft Entra ロールの 1 つ |
+| **Assets / Identities ページを表示する** | [Defender for Cloud Apps へのアクセス権限](https://learn.microsoft.com/ja-jp/defender-cloud-apps/manage-admins)**または**[Microsoft Defender](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/m365d-permissions) に必要な Microsoft Entra ロールの 1 つ |
 | **Defender for Identity の応答アクションを実行する** | [Response (manage)](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/create-custom-rbac-roles) のアクセス許可で定義された **カスタム ロール** **または** 以下の Microsoft Entra ロールのいずれか: - [セキュリティオペレーター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference) - [SOCアイデンティティレスポンダー](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference) |
 
 ### Defender for Identity のセキュリティ グループ
@@ -6609,14 +6521,12 @@ Azure portalの [\[グループ管理\] ページ](https://aad.portal.azure.com/
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/sail-point-overview"} -->
-## Microsoft Defender for Identityが SailPoint Identity Security Cloud アカウントを保護する方法 - Microsoft Defender for Identity
+## Microsoft Defender が SailPoint Identity Security Cloud アカウントをどのように保護するか - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/sail-point-overview
-- Service: microsoft-defender-for-identity
-- Article date: 2026-03-04
 - Summary: Microsoft Defender for Identity が SailPoint Identity Security Cloud をどのように保護するかと、この統合によって何が可能になるかについて説明します。
 
-Microsoft Defender for Identityは、高度な脅威からオンプレミスの Active DirectoryおよびMicrosoft Entra ID環境を保護するのに役立ちます。 SailPoint Identity Security Cloud と Microsoft Defender for Identity (MDI) を接続すると、クラウドとオンプレミスのインフラストラクチャの両方で ID ベースの脅威を検出、調査、対応できます。
+Microsoft Defender は、オンプレミスの Active Directory および Microsoft Entra ID 環境を高度な脅威から保護するのに役立ちます。 SailPoint Identity Security Cloud を Microsoft Defender に接続することで、クラウドおよびオンプレミスのインフラの両方で、アイデンティティベースの脅威を検出、調査、および対応できるようになります。
 
 ### SailPoint Identity Security Cloud を Microsoft Defender for Identity に接続した後にできること
 
@@ -6633,11 +6543,9 @@ SailPoint Identity Security Cloud に接続した後、Microsoft Defender for Id
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/security-assessment"} -->
-## アイデンティティセキュリティ態勢の評価 - Microsoft Defender for Identity
+## アイデンティティセキュリティ態勢の評価 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment
-- Service: microsoft-defender-for-identity
-- Article date: 2026-08-07
 - Summary: アイデンティティセキュリティの状況評価が Active Directory の誤構成やレガシーコンポーネントを特定し、推奨される修復アクションを提供する方法を学びます。
 
 通常、あらゆる規模の組織は、オンプレミスとクラウドのアプリとサービスがorganizationにセキュリティの脆弱性を導入する可能性があるかどうかの可視性が制限されています。 可視性の制限の問題は、サポートされていないコンポーネントまたは古いコンポーネントの使用に関して特に当てはまります。
@@ -6697,11 +6605,9 @@ Microsoft Defender ポータルの Microsoft セキュア スコア ダッシュ
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/security-assessment-deploy-defender-for-identity"} -->
-## Defender for Identity 展開のセキュリティ評価を開始する - Microsoft Defender for Identity
+## Defender for Identity 展開のセキュリティ評価を開始する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-deploy-defender-for-identity
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: Defender for Identity の展開評価を開始する機能が、ドメイン コントローラーやその他の対象サーバーで不足しているセンサーのインストールを特定するのにどのように役立つかについて説明します。
 
 この記事では、ドメイン コントローラーやその他の適格なサーバーにセンサーをインストールすることを推奨する **Defender for Identity 展開** のセキュリティ評価を開始する方法について説明します。 この評価は、環境内でDefender for Identityセンサーを持たないサーバーを特定し、未完全展開によるセキュリティリスクの理解に役立ちます。 このガイドを使ってMicrosoft セキュア スコアの評価結果を確認し、インフラ全体にセンサーを展開するための行動を起こしましょう。
@@ -6734,11 +6640,9 @@ Defender for Identity は、ゼロ トラストの監視の一部でもありま
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/security-posture-assessments/accounts"} -->
-## アカウントのセキュリティ体制の評価 - Microsoft Defender for Identity
+## アカウント セキュリティ体制の評価 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/accounts
-- Service: microsoft-defender-for-identity
-- Article date: 2026-08-18
 - Summary: Active Directory アカウントの ID セキュリティ状況評価を一覧表示し、Secure Score を改善するための詳細な影響と修復手順を掲載します。
 
 注:
@@ -7031,6 +6935,23 @@ DCSync アクセス許可を持つアカウントは、ドメイン レプリケ
 3. ゲストアカウントや外部アカウントから特権アクセス権を除外し、ビジネス上の要件が文書化されていない限り削除してください。
 4. 可能な限り、永続的な特権アクセスを時間制限付き・ガバナントアクセスに置き換えましょう。
 5. 機密アクセスを保持しているゲストアカウントや外部アカウントを監視しましょう。
+
+### 非管理者アカウントがセンシティブグループに属するアカウントのパスワードをリセットできないようにする
+
+**Description**
+
+このレポートは、管理者グループのメンバーではないが、機密または特権グループ内のアカウントのパスワードリセット権限を持つアカウントを特定します。
+
+**ユーザーへの影響**
+
+非管理者アカウントに特権アカウントのパスワードリセットを許可すると、重大な権限昇格リスクが生じます。 非管理者ユーザーが特権アカウントを乗っ取ることがあり、その結果 Active Directory 環境が完全に侵害される可能性があります。 これらの権限はしばしば誤った委任によって生じ、間接アクセスの場合に検出が困難になることがあります。 承認された管理者ロールにパスワードリセット権限を制限することで、最小権限をサポートし、特権IDの保護に役立ちます。
+
+**実装**
+
+1. センシティブ グループ内のアカウントのパスワードをリセットする権限があるアカウントを確認しましょう。
+2. アクセスが必要かどうかを確認します。
+3. すべてのアカウントタイプについて、非管理者アカウントからパスワードリセット権限を削除します。
+4. 権限付きアカウントのパスワードをリセットできるのは、承認された管理者ロールまたはグループのみであることを確認してください。
 
 ### 非管理者のアイデンティティが機密グループに対してWriteDACL権限を持たないようにしてください
 
@@ -7365,11 +7286,9 @@ Microsoft Defender for Identityは、環境を継続的に監視して、セキ�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/security-posture-assessments/certificates"} -->
-## 証明書のセキュリティ状況評価 - Microsoft Defender for Identity
+## 証明書のセキュリティ状況評価 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: Microsoft Defender for Identityセキュリティ体制の評価を使用して、Active Directory Certificate Services (AD CS) の証明書関連のセキュリティ リスクを特定して修復する方法について説明します。
 
 この記事では、Microsoft Defender for Identity における**証明書**のセキュリティ状況評価について説明します。
@@ -7632,4 +7551,289 @@ AD CS `editflags`&gt;`EDITF_ATTRIBUTESUBJECTALTNAME2` フラグがオンにな�
     ```cmd
     net stop certsvc & net start certsvc
     ```
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-for-identity/security-posture-assessments/cloud-identities"} -->
+## Microsoft Defender でのクラウド ID の評価 - Identity security in Microsoft Defender
+
+- Source: https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/cloud-identities
+- Summary: Okta、CyberArk Identity、および SailPoint Identity Security Cloud におけるクラウド ID に対する Microsoft Defender セキュリティ評価が、セキュリティリスクの特定にどのように役立つかを学びます。
+
+Microsoft Defenderは、Okta、CyberArk Identity、およびSailPoint Identity Security CloudにおけるクラウドIDのセキュリティ評価を提供しています。 これらの評価を使用して、潜在的なセキュリティ リスクを特定し、推奨される修復アクションを確認します。
+
+### 前提条件
+
+これらのセキュリティ評価を利用する前に、Microsoft DefenderポータルでOkta、CyberArk Identity、またはSailPoint Identity Security Cloudのインスタンスを接続してください。
+
+セットアップ手順については、以下を参照してください。
+
+- [Oktaインスタンスに接続する](https://learn.microsoft.com/ja-jp/defender-for-identity/okta-integration#connect-okta-to-defender-for-identity)
+- [CyberArk Identity インスタンスを接続する](https://learn.microsoft.com/ja-jp/defender-for-identity/connect-cyber-ark)
+- [SailPoint Identity Security Cloud インスタンスに接続する](https://learn.microsoft.com/ja-jp/defender-for-identity/connect-sail-point)
+
+### Okta 特権ユーザー アカウントに多要素認証を割り当てる
+
+**説明**：
+
+この評価は、多要素認証(MFA)方法が割り当てられていないOktaの特権アカウントを特定します。
+
+すべての特権アカウントにMFAを有効にし、侵害された認証情報による不正アクセスのリスクを減らしましょう。 スーパー管理者や組織管理者などの役割を持つアカウントを保護することで、攻撃者が機密リソースや重要な管理機能に高度な権限でアクセスするのを防ぎます。
+
+**実装:**
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. Microsoft セキュア スコア の https://security.microsoft.com/securescore?viewid=actions にある **Recommended actions** ページで、「Okta特権ユーザー アカウントに多要素認証を割り当てる」セキュリティ評価を選択してください。
+2. 露出したエンティティを確認し、MFAメソッドが割り当てられていないOktaの特権ユーザーアカウントを特定しましょう。
+3. 特権アカウントに対してMFAメソッドを割り当てて強制してください。
+
+### Okta 特権ユーザー アカウントのパスワードを変更する
+
+**説明**：
+
+この評価では、180日以上前に最後に設定されたパスワードを持つOktaの特権アカウントを特定します。
+
+**影響**:
+
+特権アカウントの古いパスワードは、データ漏洩やその他の攻撃手法で認証情報が露出した可能性があるため、不正アクセスのリスクを高めます。 特権アカウントのパスワードを定期的に更新することで、機密性の高いリソースを保護できます。
+
+**実装**:
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. Microsoft セキュア スコアのhttps://security.microsoft.com/securescore?viewid=actionsページで、「Okta特権ユーザーアカウントのパスワード変更」セキュリティ評価を選択してください。
+2. 露出したエンティティを確認し、古いパスワードを持つOktaの特権ユーザーアカウントを特定してください。
+3. それらのアカウントのパスワードをリセットしてください。
+
+### 特権ロールが割り当てられている Okta アカウントの数が多い
+
+**説明**：
+
+この評価は、25以上のアカウントが管理者権限を持つ場合、スーパー管理者を除くOktaアカウントを特定します。
+
+**ユーザーへの影響**:
+
+特権的な役割を持つ多くのユーザーは、重要なシステムへの不正利用や不正アクセスのリスクを高めています。 スーパー管理者や組織管理者などの役割に割り当てられるユーザー数を減らすことで、機密リソースへのアクセスが制限され、攻撃対象が減少します。
+
+**実装**:
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. **推奨されるアクション**Microsoft セキュア スコアのhttps://security.microsoft.com/securescore?viewid=actionsページで、「特権ロールが割り当てられた多数のOktaアカウント」セキュリティ評価を選択してください。
+2. 公開されたエンティティを確認し、特権ロールを持つOktaアカウントを特定しましょう。
+3. スーパー管理者以外の管理者権限を割り当てるユーザー数を最小権限の原則に従うために必要な最小限に減らします。
+
+### 高い特権を持つ Okta API トークン
+
+**説明**：
+
+Okta APIトークンは作成者の権限を引き継ぎます。 スーパー管理者が作成したAPIトークンは、スーパー管理者アカウントと同じアクセス権を持ちます。 盗まれた高特権トークンは、攻撃者に機密データや機能へのアクセスを与える可能性があります。
+
+**実装**:
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. https://security.microsoft.com/securescore?viewid=actions にある Microsoft セキュア スコアの **[おすすめのアクション]** ページで [高い特権を持つ Okta API トークン] セキュリティ評価を選択してください。
+2. 公開されたエンティティを確認し、高特権のOkta APIトークンを特定しましょう。
+3. 不要になったAPIトークンを削除してください。
+
+### Okta Super 管理 アカウントの数を制限する
+
+**説明**：
+
+この評価では、5 人を超えるユーザーがスーパー管理者ロールを持っている場合に、そのロールを持つ Okta アカウントを特定します。
+
+**ユーザーへの影響**:
+
+スーパー管理者の役割を持つ多くのユーザーは、重要なシステムへの不正利用や不正アクセスのリスクを高めます。 この役割を持つユーザー数を減らすことで、機密リソースへのアクセスが制限され、攻撃対象面も減少します。
+
+**実装**:
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. **推奨されるアクション**ページで、https://security.microsoft.com/securescore?viewid=actionsのMicrosoft セキュア スコアにある「Okta Super Adminアカウントの数を制限する」セキュリティ評価を選択してください。
+2. 公開されたエンティティを確認し、スーパー管理者の役割を持つ Okta アカウントを特定しましょう。
+3. スーパー管理者のアクセスは、最高レベルの特権アクセスを管理するために必要な最低ユーザー数に制限します。
+
+### 休止している Okta 特権アカウントを削除する
+
+**説明**：
+
+この評価は、過去90日間使用されていないOkta特権アカウントを特定します。
+
+**ユーザーへの影響**:
+
+休眠状態の特権アカウントは、検知されない不正アクセスや悪用の標的となることがあります。 未使用の特権アカウントを無効化または削除することで、アクティブで監視されているユーザーだけが重要な管理権限を持つことを保証します。
+
+**実装**:
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. Microsoft セキュア スコアのhttps://security.microsoft.com/securescore?viewid=actionsページで、「休眠したOkta特権アカウントを削除」セキュリティ評価を選択してください。
+2. 過去 90 日間使用されていない Okta 特権ユーザー アカウントを特定するために、公開されているエンティティを確認しましょう。
+3. 不要なアカウントを非アクティブ化または削除してください。
+
+### CyberArk Identity特権ユーザーアカウントのパスワード変更
+
+**説明**：
+
+この評価は、180日以上前にパスワードが設定されたCyberArk Identityの特権アカウントを特定します。
+
+**影響**:
+
+特権アカウントの古いパスワードは、データ漏洩やその他の攻撃手法で認証情報が露出した可能性があるため、不正アクセスのリスクを高めます。 特権アカウントのパスワードを定期的に更新することで、機密リソースの保護に役立ちます。
+
+**実装**:
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. Microsoft セキュア スコア の**推奨されるアクション**ページhttps://security.microsoft.com/securescore?viewid=actionsで、「CyberArk Identity privileged user accounts のパスワード変更」セキュリティ評価を選択してください。
+2. 公開されているエンティティを確認し、古いパスワードを持つCyberArk Identity特権ユーザーアカウントを特定しましょう。
+3. それらのアカウントのパスワードをリセットしてください。
+
+### 古いCyberArk Identityの特権アカウントを削除してください
+
+**説明**：
+
+この評価は、非アクティブまたは長期間使用されていないCyberArk Identity特権アカウントを特定します。
+
+**影響**:
+
+使用されていない特権アカウントは積極的な監視なしに特権アクセスを保持します。 未使用の特権アカウントの削除や無効化は攻撃対象を減らし、最小権限アクセスを維持するのに役立ちます。
+
+**実装**:
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. のMicrosoft セキュア スコアhttps://security.microsoft.com/securescore?viewid=actionsページで、「古いCyberArk Identity特権アカウントを削除する」セキュリティ評価を選択してください。
+2. 公開されているエンティティを確認して、非アクティブな CyberArk Identity の特権アカウントを特定します。
+3. 不要になった古い特権アカウントを削除または無効化してください。
+
+### システム管理者の役割を持つCyberArk Identityアカウントの数を制限してください
+
+**説明**：
+
+この評価では、システム管理者の役割を持つCyberArk Identityアカウントを特定します。
+
+**影響**:
+
+多くのシステム管理者アカウントは、不正アクセスや特権権限の悪用のリスクを高めます。 この役割を持つアカウント数を制限することで、ガバナンスを強化し、アタックサーフェスを削減します。
+
+**実装**:
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. Microsoft セキュア スコアのhttps://security.microsoft.com/securescore?viewid=actionsページで、「システム管理者ロールを持つCyberArk Identityアカウントの数を制限する」セキュリティ評価を選択してください。
+2. 公開されているエンティティを確認し、システム管理者ロールを持つCyberArk Identityアカウントを特定してください。
+3. 不要なシステム管理者の役割割り当てを削除し、必要なアカウント数を最小限に抑えましょう。
+
+### 特権ロールが割り当てられた多数のCyberArk Identityアカウント
+
+**説明**：
+
+この評価では、1つ以上の特権ロールを持つCyberArk Identityアカウントの数が推奨される閾値を超えた場合に、それらのアカウントを特定します。
+
+**影響**:
+
+特権ロールを持つアカウントが多すぎると、悪用や重要システムへの不正アクセスのリスクが高まります。 権限が高まったアカウントの数を減らすことで、最小権限の原則を支持し、セキュリティ体制を改善します。
+
+**実装**:
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. Microsoft セキュア スコア の **推奨されるアクション** ページhttps://security.microsoft.com/securescore?viewid=actionsで、「特権ロールが割り当てられた多数の CyberArk Identity アカウント」セキュリティ評価を選択してください。
+2. 露出したエンティティを確認し、特権的な役割を持つCyberArk Identityアカウントを特定してください。
+3. 特権ロールの割り当て数を必要最低限に減らしましょう。
+
+### SailPoint Identity Security Cloud 特権ユーザーアカウントのパスワード変更
+
+**説明**：
+
+この評価では、180日以上前に設定されたパスワードを持つSailPoint Identity Security Cloudの特権アカウントを特定します。
+
+**影響**:
+
+特権アカウントで古いパスワードを使用していると、不正アクセスのリスクが高まります。その資格情報がデータ侵害やその他の攻撃手法によって漏えいしている可能性があるためです。 特権アカウントのパスワードを定期的に更新することで、機密リソースの保護に役立ちます。
+
+**実装**:
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. Microsoft セキュア スコアの**Recommended actions**ページhttps://security.microsoft.com/securescore?viewid=actionsで、「SailPoint Identity Security Cloud privileged user accounts のパスワード変更」セキュリティ評価を選択してください。
+2. 露出したエンティティを確認し、古いパスワードを持つSailPoint Identity Security Cloudの特権ユーザーアカウントを特定しましょう。
+3. それらのアカウントのパスワードをリセットしてください。
+
+### 古いSailPoint Identity Security Cloud Privileged accountsを削除してください
+
+**説明**：
+
+この評価は、非アクティブまたは長期間使用されていないSailPoint Identity Security Cloudの特権アカウントを特定します。
+
+**影響**:
+
+古い特権アカウントは積極的な監視がないまま管理者特権アクセスを保持します。 未使用の特権アカウントの削除や無効化は攻撃対象を減らし、最小権限アクセスを維持するのに役立ちます。
+
+**実装**:
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. **推奨されるアクション**ページで、Microsoft セキュア スコア のhttps://security.microsoft.com/securescore?viewid=actionsにある「古い SailPoint Identity Security Cloud privileged accounts を削除」セキュリティ評価を選択してください。
+2. 公開されているエンティティを確認し、非アクティブなSailPoint Identity Security Cloud特権アカウントを特定してください。
+3. 不要になった古い特権アカウントを削除または無効化してください。
+
+### システム管理者の役割を持つSailPoint Identity Security Cloudアカウントの数を制限してください
+
+**説明**：
+
+この評価は、システム管理者の役割を持つSailPoint Identity Security Cloudアカウントを特定します。
+
+**影響**:
+
+多くのシステム管理者アカウントは、不正アクセスや特権権限の悪用のリスクを高めます。 この役割を持つアカウント数を制限することで、ガバナンスを強化し、攻撃面を削減します。
+
+**実装**:
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. Microsoft セキュア スコアのhttps://security.microsoft.com/securescore?viewid=actionsページで、「システム管理者役割を持つSailPoint Identity Security Cloudアカウントの数を制限する」セキュリティ評価を選択してください。
+2. 公開されたエンティティを確認し、システム管理者ロールを持つSailPoint Identity Security Cloudアカウントを特定してください。
+3. 不要なシステム管理者の役割割り当てを削除し、必要なアカウント数を最小限に抑えましょう。
+
+### 特権ロールが割り当てられたSailPoint Identity Security Cloudアカウントの数が多い
+
+**説明**：
+
+この評価では、推奨閾値を超えるアカウント数が1つ以上の特権ロールを持つSailPoint Identity Security Cloudアカウントを特定します。
+
+**影響**:
+
+特権ロールを持つアカウントが多すぎると、悪用や重要システムへの不正アクセスのリスクが高まります。 昇格された権限を持つアカウントの数を減らすことで、最小権限の原則を支持し、セキュリティ体制を改善します。
+
+**実装**:
+
+この評価に対処するために、以下の行動を取ってください。
+
+1. Microsoft セキュア スコアのhttps://security.microsoft.com/securescore?viewid=actionsページで、「特権ロールが割り当てられた多数のSailPointアイデンティティセキュリティクラウドアカウント」セキュリティ評価を選択します。
+2. 公開されているエンティティを確認し、特権ロールを持つSailPoint Identity Security Cloudアカウントを特定してください。
+3. 特権ロールの割り当て数を必要最低限に減らしましょう。
+
+### SailPoint 特権ユーザー アカウントに対して多要素認証を割り当てる
+
+**説明**：
+
+この評価は、MFAメソッドが割り当てられていないSailPoint Identity Security Cloudの特権アカウントを特定します。
+
+**影響**:
+
+すべての特権アカウントにMFAを有効にし、侵害された認証情報による不正アクセスのリスクを減らしましょう。
+
+**実装**:
+
+この評価に対処するには、次の操作を行ってください。
+
+1. Microsoft セキュア スコア の**推奨されるアクション**https://security.microsoft.com/securescore?viewid=actionsページで、「SailPoint特権ユーザーアカウントに多要素認証を割り当てる」セキュリティ評価を選択してください。
+2. 公開されているエンティティを確認し、MFAメソッドが割り当てられていないSailPoint Identity Security Cloudの特権ユーザーアカウントを特定しましょう。
+3. こうした特権アカウントには MFA メソッドを割り当て、適用します。
 <!-- /MSL-PAGE -->

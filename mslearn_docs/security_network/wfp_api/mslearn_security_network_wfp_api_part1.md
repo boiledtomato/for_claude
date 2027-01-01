@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Windows Filtering Platform API リファレンス (fwpmu / IPsec など) (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 149
+Pages in this file: 153
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 149
 ## Windows フィルタリング プラットフォーム - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/_fwp
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-20
 
 Windows フィルタリング プラットフォーム テクノロジの概要。
 
@@ -587,8 +585,6 @@ Windows フィルタリング プラットフォームを開発するには、�
 ## Fwpmtypes.h ヘッダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2019-01-11
 
 このヘッダーは、複数のテクノロジで使用されます。 詳細については、以下を参照してください。
 
@@ -694,8 +690,6 @@ fwpmtypes.h には、次のプログラミング インターフェイスが含�
 ## DL_ADDRESS_TYPE (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ne-fwpmtypes-dl_address_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2022-08-12
 - Summary: DL_ADDRESS_TYPE列挙 (fwpmtypes.h) は、データリンク 層アドレスの種類を指定します。
 
 DL\_ADDRESS\_TYPE列挙型は、データリンク 層のアドレスの種類を指定します。
@@ -733,8 +727,6 @@ typedef enum __MIDL___MIDL_itf_fwpmtypes_0000_0000_0001 {
 ## FWPM_APPC_NETWORK_CAPABILITY_TYPE (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ne-fwpmtypes-fwpm_appc_network_capability_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 対象のオブジェクトまたはトラフィックに関連付けられているアプリ コンテナー ネットワーク機能の種類を指定します。
 
 **FWPM\_APPC\_NETWORK\_CAPABILITY\_TYPE**列挙は、対象のオブジェクトまたはトラフィックに関連付けられているアプリ コンテナー ネットワーク機能の種類を指定します。
@@ -772,8 +764,6 @@ typedef enum FWPM_APPC_NETWORK_CAPABILITY_TYPE_ {
 ## FWPM_CHANGE_TYPE (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ne-fwpmtypes-fwpm_change_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 変更通知をサブスクライバーにディスパッチするときに使用されます。
 
 **FWPM\_CHANGE\_TYPE**列挙型は、変更通知をサブスクライバーにディスパッチするときに使用されます。
@@ -811,8 +801,6 @@ typedef enum FWPM_CHANGE_TYPE_ {
 ## FWPM_CONNECTION_EVENT_TYPE (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ne-fwpmtypes-fwpm_connection_event_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 接続オブジェクト変更イベントの種類を指定します。
 
 **FWPM\_CONNECTION\_EVENT\_TYPE**列挙は、接続オブジェクト変更イベントの種類を指定します。
@@ -850,8 +838,6 @@ typedef enum FWPM_CONNECTION_EVENT_TYPE_ {
 ## FWPM_ENGINE_OPTION (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ne-fwpmtypes-fwpm_engine_option
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター エンジンの構成可能なオプション。
 
 **FWPM\_ENGINE\_OPTION**列挙型は、フィルター エンジンの構成可能なオプションを指定します。
@@ -897,8 +883,6 @@ typedef enum FWPM_ENGINE_OPTION_ {
 ## FWPM_FIELD_TYPE (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ne-fwpmtypes-fwpm_field_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィールドのデータの解釈方法に関する追加情報を提供します。
 
 **FWPM\_FIELD\_TYPE**列挙型は、フィールドのデータの解釈方法に関する追加情報を提供します。
@@ -938,8 +922,6 @@ typedef enum FWPM_FIELD_TYPE_ {
 ## FWPM_NET_EVENT_TYPE (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ne-fwpmtypes-fwpm_net_event_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: net イベントの種類。
 
 **FWPM\_NET\_EVENT\_TYPE**列挙型は、net イベントの種類を指定します。
@@ -995,8 +977,6 @@ typedef enum FWPM_NET_EVENT_TYPE_ {
 ## FWPM_PROVIDER_CONTEXT_TYPE (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ne-fwpmtypes-fwpm_provider_context_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 基本フィルター エンジン (BFE) に格納できるプロバイダー コンテキストの種類。
 
 **FWPM\_PROVIDER\_CONTEXT\_TYPE**列挙型は、基本フィルター エンジン (BFE) に格納できるプロバイダー コンテキストの種類を指定します。
@@ -1057,8 +1037,6 @@ typedef enum FWPM_PROVIDER_CONTEXT_TYPE_ {
 ## FWPM_SERVICE_STATE (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ne-fwpmtypes-fwpm_service_state
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター エンジンの現在の状態を指定します。
 
 **FWPM\_SERVICE\_STATE**列挙は、フィルター エンジンの現在の状態を指定します。
@@ -1100,8 +1078,6 @@ typedef enum FWPM_SERVICE_STATE_ {
 ## FWPM_SYSTEM_PORT_TYPE (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ne-fwpmtypes-fwpm_system_port_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 列挙型FWPM_SYSTEM_PORT_TYPE。
 
 **FWPM\_SYSTEM\_PORT\_TYPE**列挙型は、システム ポートの種類を指定します。
@@ -1143,8 +1119,6 @@ typedef enum FWPM_SYSTEM_PORT_TYPE_ {
 ## FWPM_VSWITCH_EVENT_TYPE (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ne-fwpmtypes-fwpm_vswitch_event_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: vSwitch イベントの種類を指定します。
 
 **FWPM\_VSWITCH\_EVENT\_TYPE**列挙は、vSwitch イベントの種類を指定します。
@@ -1188,8 +1162,6 @@ typedef enum FWPM_VSWITCH_EVENT_TYPE_ {
 ## FWPM_ACTION0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_action0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: すべてのフィルター条件が true の場合に実行されるアクションを指定します。
 
 **FWPM\_ACTION0**構造体は、すべてのフィルター条件が true の場合に実行されるアクションを指定します。
@@ -1253,8 +1225,6 @@ typedef struct FWPM_ACTION0_ {
 ## FWPM_CALLOUT0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_callout0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 吹き出しに関連付けられている状態を格納します。
 
 **FWPM\_CALLOUT0**構造体には、吹き出しに関連付けられている状態が格納されます。
@@ -1332,8 +1302,6 @@ typedef struct FWPM_CALLOUT0_ {
 ## FWPM_CALLOUT_CHANGE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_callout_change0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブスクライバーにディスパッチされる変更通知を指定します。
 
 **FWPM\_CALLOUT\_CHANGE0**構造体は、サブスクライバーにディスパッチされる変更通知を指定します。
@@ -1381,8 +1349,6 @@ typedef struct FWPM_CALLOUT_CHANGE0_ {
 ## FWPM_CALLOUT_ENUM_TEMPLATE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_callout_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 吹き出しの列挙を制限するために使用されます。
 
 **FWPM\_CALLOUT\_ENUM\_TEMPLATE0**構造体は、吹き出し列挙を制限するために使用されます。
@@ -1425,8 +1391,6 @@ typedef struct FWPM_CALLOUT_ENUM_TEMPLATE0_ {
 ## FWPM_CALLOUT_SUBSCRIPTION0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_callout_subscription0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 変更通知をサブスクライブするために使用されます。 (FWPM_CALLOUT_SUBSCRIPTION0)
 
 **FWPM\_CALLOUT\_SUBSCRIPTION0**構造体は、変更通知をサブスクライブするために使用されます。
@@ -1483,8 +1447,6 @@ typedef struct FWPM_CALLOUT_SUBSCRIPTION0_ {
 ## FWPM_CLASSIFY_OPTION0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_classify_option0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPM_CLASSIFY_OPTION0構造体。
 
 **FWPM\_CLASSIFY\_OPTION0**構造は、ユニキャストおよびマルチキャスト タイムアウトのオプションとデータを定義するために使用されます。
@@ -1536,8 +1498,6 @@ typedef struct FWPM_CLASSIFY_OPTION0_ {
 ## FWPM_CLASSIFY_OPTIONS0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_classify_options0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPM_CLASSIFY_OPTIONS0構造体は、FWPM_CLASSIFY_OPTION0構造体を格納するために使用されます。
 
 **FWPM\_CLASSIFY\_OPTIONS0** 構造体は、**FWPM\_CLASSIFY\_OPTION0** 構造体を格納するために使用されます。
@@ -1582,8 +1542,6 @@ typedef struct FWPM_CLASSIFY_OPTIONS0_ {
 ## FWPM_CONNECTION0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_connection0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 接続オブジェクトに関連付けられている状態を格納します。
 
 **FWPM\_CONNECTION0**構造体には、接続オブジェクトに関連付けられている状態が格納されます。
@@ -1736,8 +1694,6 @@ IKE/AuthIP メイン モードの提案。
 ## FWPM_CONNECTION_ENUM_TEMPLATE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_connection_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 接続オブジェクトの列挙を制限するために使用されます。
 
 **FWPM\_CONNECTION\_ENUM\_TEMPLATE0**構造体は、接続オブジェクトの列挙を制限するために使用されます。
@@ -1778,8 +1734,6 @@ typedef struct FWPM_CONNECTION_ENUM_TEMPLATE0_ {
 ## FWPM_CONNECTION_SUBSCRIPTION0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_connection_subscription0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 接続オブジェクトに関する通知をサブスクライブするために使用される情報を格納します。
 
 **FWPM\_CONNECTION\_SUBSCRIPTION0**構造体には、接続オブジェクトに関する通知をサブスクライブするために使用される情報が格納されます。
@@ -1825,8 +1779,6 @@ typedef struct FWPM_CONNECTION_SUBSCRIPTION0_ {
 ## FWPM_FIELD0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_field0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィールドのスキーマ情報を指定します。
 
 **FWPM\_FIELD0**構造体は、フィールドのスキーマ情報を指定します。
@@ -1878,8 +1830,6 @@ typedef struct FWPM_FIELD0_ {
 ## FWPM_FILTER0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_filter0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルターに関連付けられている状態を格納します。
 
 **FWPM\_FILTER0**構造体には、フィルターに関連付けられている状態が格納されます。
@@ -2027,8 +1977,6 @@ WDK に記載されている [FWPS_FILTER0](https://learn.microsoft.com/ja-jp/wi
 ## FWPM_FILTER_CHANGE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_filter_change0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブスクライバーにディスパッチされた変更通知を格納します。
 
 **FWPM\_FILTER\_CHANGE0**構造体には、サブスクライバーにディスパッチされた変更通知が格納されます。
@@ -2076,8 +2024,6 @@ typedef struct FWPM_FILTER_CHANGE0_ {
 ## FWPM_FILTER_CONDITION0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_filter_condition0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: アクションを実行するために true である必要があるフィルター条件を表します。
 
 **FWPM\_FILTER\_CONDITION0**構造体は、アクションを実行するために true である必要があるフィルター条件を表します。
@@ -2193,8 +2139,6 @@ void main()
 ## FWPM_FILTER_ENUM_TEMPLATE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_filter_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-03
 - Summary: フィルターの列挙に使用されます。
 
 **FWPM\_FILTER\_ENUM\_TEMPLATE0**構造体は、フィルターの列挙に使用されます。
@@ -2286,8 +2230,6 @@ typedef struct FWPM_FILTER_ENUM_TEMPLATE0_ {
 ## FWPM_FILTER_SUBSCRIPTION0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_filter_subscription0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 変更通知をサブスクライブするために使用されます。
 
 **FWPM\_FILTER\_SUBSCRIPTION0**構造体は、変更通知をサブスクライブするために使用されます。
@@ -2344,8 +2286,6 @@ typedef struct FWPM_FILTER_SUBSCRIPTION0_ {
 ## FWPM_LAYER0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_layer0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: レイヤーのスキーマ情報。
 
 **FWPM\_LAYER0**構造体には、レイヤーのスキーマ情報が含まれています。
@@ -2422,8 +2362,6 @@ typedef struct FWPM_LAYER0_ {
 ## FWPM_LAYER_ENUM_TEMPLATE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_layer_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: レイヤーの列挙に使用されます。
 
 **FWPM\_LAYER\_ENUM\_TEMPLATE0**構造体は、レイヤーの列挙に使用されます。
@@ -2463,8 +2401,6 @@ typedef struct FWPM_LAYER_ENUM_TEMPLATE0_ {
 ## FWPM_NET_EVENT0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: すべてのイベントの種類に関する情報が含まれます。 (FWPM_NET_EVENT0)
 
 **FWPM\_NET\_EVENT0**構造体には、すべてのイベントの種類に関する情報が含まれています。 [FWPM_NET_EVENT1](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event1) を使用できます。 Windows 8 の場合は、 [FWPM_NET_EVENT2](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event2) を使用できます。
@@ -2551,8 +2487,6 @@ Windows Server 2008 R2、Windows 7 以降でのみ使用できます。
 ## FWPM_NET_EVENT1 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: すべてのイベントの種類に関する情報が含まれます。 (FWPM_NET_EVENT1)
 
 **FWPM\_NET\_EVENT1**構造体には、すべてのイベントの種類に関する情報が含まれています。 [FWPM_NET_EVENT0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event0) を使用できます。
@@ -2635,8 +2569,6 @@ IPsec DoS Protection [イベントに関](https://learn.microsoft.com/ja-jp/wind
 ## FWPM_NET_EVENT2 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: すべてのイベントの種類に関する情報が含まれます。 (FWPM_NET_EVENT2)
 
 **FWPM\_NET\_EVENT2**構造体には、すべてのイベントの種類に関する情報が含まれています。 [FWPM_NET_EVENT0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event0) を使用できます。
@@ -2763,8 +2695,6 @@ MAC レイヤー ドロップ イベントに関する情報。
 ## FWPM_NET_EVENT3 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: すべてのイベントの種類に関する情報が含まれます。 (FWPM_NET_EVENT3)
 
 **FWPM\_NET\_EVENT3**構造体には、すべてのイベントの種類に関する情報が含まれています。 [FWPM_NET_EVENT2](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event2) を使用できます。 Windows 7 の場合は、 [FWPM_NET_EVENT1](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event1) を使用できます。 Windows Vista の場合は、 [FWPM_NET_EVENT0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event0) を使用できます。
@@ -2867,8 +2797,6 @@ MAC レイヤー ドロップ イベントに関する情報。
 ## FWPM_NET_EVENT4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-04-12
 - Summary: すべてのイベントの種類に関する情報が含まれます。 FWPM_NET_EVENT3とFWPM_NET_EVENT2を利用できます。 Windows 7 の場合は、FWPM_NET_EVENT1を使用できます。 Windows Vista の場合は、FWPM_NET_EVENT0を使用できます。
 
 **FWPM\_NET\_EVENT4**構造体には、すべてのイベントの種類に関する情報が含まれています。 [FWPM_NET_EVENT3](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event3) と [FWPM_NET_EVENT2](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event2) を利用できます。 Windows 7 の場合は、 [FWPM_NET_EVENT1](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event1) を使用できます。 Windows Vista の場合は、 [FWPM_NET_EVENT0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event0) を使用できます。
@@ -2969,8 +2897,6 @@ MAC レイヤー ドロップ イベントに関する情報。
 ## FWPM_NET_EVENT5 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event5
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-04-25
 - Summary: すべてのイベントの種類に関する情報が含まれます。 FWPM_NET_EVENT4、FWPM_NET_EVENT3、FWPM_NET_EVENT2を使用できます。 Windows 7 の場合は、FWPM_NET_EVENT1を使用できます。 Windows Vista の場合は、FWPM_NET_EVENT0を使用できます。
 
 **FWPM\_NET\_EVENT5**構造体には、すべてのイベントの種類に関する情報が含まれています。 [FWPM_NET_EVENT4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event4)、 [FWPM_NET_EVENT3](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event3)、 [およびFWPM_NET_EVENT2](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event2) を使用できます。 Windows 7 の場合は、 [FWPM_NET_EVENT1](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event1) を使用できます。 Windows Vista の場合は、 [FWPM_NET_EVENT0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event0) を使用できます。
@@ -3076,8 +3002,6 @@ TBD
 ## FWPM_NET_EVENT_CAPABILITY_ALLOW0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_capability_allow0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: アプリ コンテナーのネットワーク機能に関連して許可されるネットワーク トラフィックに関する情報が含まれます。
 
 **FWPM\_NET\_EVENT\_CAPABILITY\_ALLOW0**構造体には、アプリ コンテナーのネットワーク機能に関連して許可されるネットワーク トラフィックに関する情報が含まれています。 指定されたアプリ コンテナーネットワーク機能はネットワーク リソースへのアクセスを許可し、指定されたフィルター識別子はアクセスを許可するように強制します。
@@ -3127,8 +3051,6 @@ True の 場合は、パケットがループバック アダプターから発�
 ## FWPM_NET_EVENT_CAPABILITY_DROP0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_capability_drop0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: アプリ コンテナーのネットワーク機能に関連してドロップされたネットワーク トラフィックに関する情報が含まれます。
 
 **FWPM\_NET\_EVENT\_CAPABILITY\_DROP0**構造には、アプリ コンテナーのネットワーク機能に関連してドロップされたネットワーク トラフィックに関する情報が含まれています。 指定したアプリ コンテナー ネットワーク機能が原因でトラフィックが削除され、指定したフィルター識別子によって適用されます。
@@ -3178,8 +3100,6 @@ True を指定すると、パケットはループバック アダプターか�
 ## FWPM_NET_EVENT_CLASSIFY_ALLOW0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_classify_allow0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: WFP 分類エンジンによって適用される許可されたトラフィックを説明する情報が含まれます。
 
 **FWPM\_NET\_EVENT\_CLASSIFY\_ALLOW0**構造体には、WFP 分類エンジンによって適用される許可されたトラフィックについて説明する情報が含まれています。
@@ -3257,8 +3177,6 @@ true の場合、 は、パケットがループバック アダプターから�
 ## FWPM_NET_EVENT_CLASSIFY_DROP0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_classify_drop0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: レイヤーのドロップ エラーを説明する情報が含まれています。 (FWPM_NET_EVENT_CLASSIFY_DROP0)
 
 **FWPM\_NET\_EVENT\_CLASSIFY\_DROP0**構造体には、レイヤーのドロップ エラーを説明する情報が含まれています。 [FWPM_NET_EVENT_CLASSIFY_DROP1](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_classify_drop1) を使用できます。 Windows 8の場合は、[FWPM_NET_EVENT_CLASSIFY_DROP2](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_classify_drop2)を使用できます。
@@ -3297,8 +3215,6 @@ typedef struct FWPM_NET_EVENT_CLASSIFY_DROP0_ {
 ## FWPM_NET_EVENT_CLASSIFY_DROP1 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_classify_drop1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: レイヤーのドロップ エラーを説明する情報が含まれています。 (FWPM_NET_EVENT_CLASSIFY_DROP1)
 
 **FWPM\_NET\_EVENT\_CLASSIFY\_DROP1**構造体には、レイヤーのドロップ エラーを説明する情報が含まれています。 [FWPM_NET_EVENT_CLASSIFY_DROP0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_classify_drop0) を使用できます。
@@ -3370,8 +3286,6 @@ typedef struct FWPM_NET_EVENT_CLASSIFY_DROP1_ {
 ## FWPM_NET_EVENT_CLASSIFY_DROP2 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_classify_drop2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: レイヤーのドロップ エラーを説明する情報が含まれています。 (FWPM_NET_EVENT_CLASSIFY_DROP2)
 
 **FWPM\_NET\_EVENT\_CLASSIFY\_DROP2**構造体には、レイヤーのドロップ エラーを説明する情報が含まれています。 [FWPM_NET_EVENT_CLASSIFY_DROP1](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_classify_drop1) を使用できます。 Windows Vista の場合は、 [FWPM_NET_EVENT_CLASSIFY_DROP0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_classify_drop0) を使用できます。
@@ -3458,8 +3372,6 @@ vSwitch 内のパケットの一時的な宛先ポート。
 ## FWPM_NET_EVENT_CLASSIFY_DROP_MAC0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_classify_drop_mac0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: MAC レイヤーのドロップ エラーについて説明する情報が含まれています。
 
 **FWPM\_NET\_EVENT\_CLASSIFY\_DROP\_MAC0**構造体には、MAC レイヤーのドロップ エラーを説明する情報が含まれています。
@@ -3591,8 +3503,6 @@ vSwitch 内のパケットの一時的な宛先ポート。
 ## FWPM_NET_EVENT_ENUM_TEMPLATE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-02
 - Summary: ネット イベントの列挙に使用されます。
 
 **FWPM\_NET\_EVENT\_ENUM\_TEMPLATE0**構造体は、ネット イベントの列挙に使用されます。
@@ -3659,8 +3569,6 @@ typedef struct FWPM_NET_EVENT_ENUM_TEMPLATE0_ {
 ## FWPM_NET_EVENT_HEADER0 (fwpmtypes.h)  - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_header0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: すべてのイベントに共通の情報。
 
 **FWPM\_NET\_EVENT\_HEADER0**構造体には、すべてのイベントに共通の情報が含まれています。 [FWPM_NET_EVENT_HEADER2](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_header2) を使用できます。
@@ -3778,8 +3686,6 @@ IPv6 スコープ ID。
 ## FWPM_NET_EVENT_HEADER1 (fwpmtypes.h)  - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_header1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: すべてのイベントに共通の情報。 予約済み。
 
 **FWPM\_NET\_EVENT\_HEADER1**構造体には、すべてのイベントに共通の情報が含まれています。 予約済み。
@@ -3965,8 +3871,6 @@ VLAN (802.1p/q) VID、CFI、および Priority ビットは、16 ビット値に
 ## FWPM_NET_EVENT_HEADER2 (fwpmtypes.h)  - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_header2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: すべてのイベントに共通する情報が含まれます。 (FWPM_NET_EVENT_HEADER2)
 
 **FWPM\_NET\_EVENT\_HEADER2**構造体には、すべてのイベントに共通する情報が含まれています。 [FWPM_NET_EVENT_HEADER0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_header0) を利用できます。
@@ -4128,8 +4032,6 @@ IPv6 スコープ ID。
 ## FWPM_NET_EVENT_HEADER3 (fwpmtypes.h)  - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_header3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: すべてのイベントに共通の情報が含まれます。 (FWPM_NET_EVENT_HEADER3)
 
 **FWPM\_NET\_EVENT\_HEADER3**構造体には、すべてのイベントに共通の情報が含まれています。 [FWPM_NET_EVENT_HEADER0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_header0) を使用できます。
@@ -4276,8 +4178,6 @@ EDP のポリシー フラグ。
 ## FWPM_NET_EVENT_IKEEXT_EM_FAILURE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_ikeext_em_failure0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPM_NET_EVENT_IKEEXT_EM_FAILURE0構造体には、IKE 拡張モード (EM) エラーを説明する情報が含まれています。注 FWPM_NET_EVENT_IKEEXT_EM_FAILURE0は、Windows Vista で使用されるFWPM_NET_EVENT_IKEEXT_EM_FAILUREの特定の実装です。
 
 **FWPM\_NET\_EVENT\_IKEEXT\_EM\_FAILURE0**構造体には、IKE 拡張モード (EM) エラーを説明する情報が含まれています。 [FWPM_NET_EVENT_IKEEXT_EM_FAILURE1](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_ikeext_em_failure1) を使用できます。
@@ -4357,8 +4257,6 @@ typedef struct FWPM_NET_EVENT_IKEEXT_EM_FAILURE0_ {
 ## FWPM_NET_EVENT_IKEEXT_EM_FAILURE1 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_ikeext_em_failure1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPM_NET_EVENT_IKEEXT_EM_FAILURE1構造体には、IKE 拡張モード (EM) エラーを説明する情報が含まれています。注 FWPM_NET_EVENT_IKEEXT_EM_FAILURE1は、Windows 7 以降で使用FWPM_NET_EVENT_IKEEXT_EM_FAILUREの特定の実装です。
 
 **FWPM\_NET\_EVENT\_IKEEXT\_EM\_FAILURE1**構造体には、IKE 拡張モード (EM) エラーを説明する情報が含まれています。 [FWPM_NET_EVENT_IKEEXT_EM_FAILURE0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_ikeext_em_failure0) を使用できます。
@@ -4474,8 +4372,6 @@ EM リモート セキュリティ プリンシパルの名前。
 ## FWPM_NET_EVENT_IKEEXT_MM_FAILURE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_ikeext_mm_failure0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/AuthIP メイン モード (MM) エラーについて説明する情報が含まれています。 (FWPM_NET_EVENT_IKEEXT_MM_FAILURE0)
 
 **FWPM\_NET\_EVENT\_IKEEXT\_MM\_FAILURE0**構造体には、IKE/AuthIP メイン モード (MM) エラーを説明する情報が含まれています。 [FWPM_NET_EVENT_IKEEXT_MM_FAILURE1](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_ikeext_mm_failure1) を使用できます。
@@ -4561,8 +4457,6 @@ MM SA の LUID。
 ## FWPM_NET_EVENT_IKEEXT_MM_FAILURE1 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_ikeext_mm_failure1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/AuthIP メイン モード (MM) エラーについて説明する情報が含まれます。 (FWPM_NET_EVENT_IKEEXT_MM_FAILURE1)
 
 **FWPM\_NET\_EVENT\_IKEEXT\_MM\_FAILURE1**構造体には、IKE/AuthIP メイン モード (MM) エラーを説明する情報が含まれています。 [FWPM_NET_EVENT_IKEEXT_MM_FAILURE0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_ikeext_mm_failure0) を使用できます。
@@ -4678,8 +4572,6 @@ MM リモート セキュリティ プリンシパルの名前。
 ## FWPM_NET_EVENT_IKEEXT_QM_FAILURE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_ikeext_qm_failure0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-04-25
 - Summary: IKE/AuthIP クイック モード (QM) エラーについて説明する情報が含まれます。
 
 **FWPM\_NET\_EVENT\_IKEEXT\_QM\_FAILURE0**構造体には、IKE/AuthIP クイック モード (QM) エラーを説明する情報が含まれています。
@@ -4765,8 +4657,6 @@ typedef struct FWPM_NET_EVENT_IKEEXT_QM_FAILURE0_ {
 ## FWPM_NET_EVENT_IKEEXT_QM_FAILURE1 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_ikeext_qm_failure1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-04-25
 - Summary: IKE/AuthIP クイック モード (QM) エラーについて説明する情報が含まれます。 FWPM_NET_EVENT_IKEEXT_QM_FAILURE0も利用できます。
 
 IKE/AuthIP クイック モード (QM) エラーについて説明する情報が含まれます。 [FWPM_NET_EVENT_IKEEXT_QM_FAILURE0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_ikeext_qm_failure0) も利用できます。
@@ -4860,8 +4750,6 @@ typedef struct FWPM_NET_EVENT_IKEEXT_QM_FAILURE1_ {
 ## FWPM_NET_EVENT_IPSEC_DOSP_DROP0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_ipsec_dosp_drop0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec DoS Protection ドロップ イベントについて説明する情報が含まれています。
 
 **FWPM\_NET\_EVENT\_IPSEC\_DOSP\_DROP0**構造体には、IPsec DoS Protection ドロップ イベントについて説明する情報が含まれています。
@@ -4943,8 +4831,6 @@ typedef struct FWPM_NET_EVENT_IPSEC_DOSP_DROP0_ {
 ## FWPM_NET_EVENT_IPSEC_KERNEL_DROP0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_ipsec_kernel_drop0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec カーネル ドロップ イベントについて説明する情報が含まれています。
 
 **FWPM\_NET\_EVENT\_IPSEC\_KERNEL\_DROP0**構造体には、IPsec カーネル ドロップ イベントについて説明する情報が含まれています。
@@ -5002,8 +4888,6 @@ IPsec 吹き出しフィルターに対応するレイヤー ID。 これは、�
 ## FWPM_NET_EVENT_LPM_PACKET_ARRIVAL0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_lpm_packet_arrival0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-04-26
 - Summary: IPSec セキュリティ パラメーター インデックス (SPI) の値を説明する情報が含まれます。
 
 IPSec セキュリティ パラメーター インデックス (SPI) の値を説明する情報が含まれます。
@@ -5035,8 +4919,6 @@ IPSec セキュリティ パラメーター インデックス (SPI) 値を表�
 ## FWPM_NET_EVENT_SUBSCRIPTION0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_net_event_subscription0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: ネットワーク イベントに関する通知をサブスクライブするために使用される情報を格納します。
 
 **FWPM\_NET\_EVENT\_SUBSCRIPTION0**構造体には、ネットワーク イベントに関する通知のサブスクライブに使用される情報が格納されます。
@@ -5084,8 +4966,6 @@ typedef struct FWPM_NET_EVENT_SUBSCRIPTION0_ {
 ## FWPM_NETWORK_CONNECTION_POLICY_SETTING0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_network_connection_policy_setting0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-04-26
 - Summary: 接続ポリシー設定の型と値のペアを格納します。
 
 接続ポリシー設定の型と値のペアを格納します。 この構造体は [、FwpmConnectionPolicyAdd0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectionpolicyadd0) と共に使用します。
@@ -5128,8 +5008,6 @@ typedef struct FWPM_NETWORK_CONNECTION_POLICY_SETTING0_ {
 ## FWPM_NETWORK_CONNECTION_POLICY_SETTINGS0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_network_connection_policy_settings0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-04-26
 - Summary: FWPM_NETWORK_CONNECTION_POLICY_SETTING0値の配列と、その配列内の要素の数を格納します。
 
 [FWPM_NETWORK_CONNECTION_POLICY_SETTING0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_network_connection_policy_setting0)値の配列と、その配列内の要素の数を格納します。
@@ -5166,8 +5044,6 @@ typedef struct FWPM_NETWORK_CONNECTION_POLICY_SETTINGS0_ {
 ## FWPM_PROVIDER0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: ポリシー プロバイダーに関連付けられている状態を格納します。
 
 **FWPM\_PROVIDER0**構造体には、ポリシー プロバイダーに関連付けられている状態が格納されます。
@@ -5232,8 +5108,6 @@ GUID が Add の呼び出しでゼロ初期化されている場合、基本フ�
 ## FWPM_PROVIDER_CHANGE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_change0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブスクライバーにディスパッチされた変更通知。 (FWPM_PROVIDER_CHANGE0)
 
 **FWPM\_PROVIDER\_CHANGE0**構造体は、サブスクライバーにディスパッチされる変更通知を指定します。
@@ -5278,8 +5152,6 @@ typedef struct FWPM_PROVIDER_CHANGE0_ {
 ## FWPM_PROVIDER_CONTEXT0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキストに関連付けられている状態を格納します。 (FWPM_PROVIDER_CONTEXT0)
 
 **FWPM\_PROVIDER\_CONTEXT0**構造体には、プロバイダー コンテキストに関連付けられている状態が格納されます。 [FWPM_PROVIDER_CONTEXT2](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context2) を使用できます。
@@ -5418,8 +5290,6 @@ typedef struct FWPM_PROVIDER_CONTEXT0_ {
 ## FWPM_PROVIDER_CONTEXT1 (fwpmtypes.h)  - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキストに関連付けられている状態を格納します。 (FWPM_PROVIDER_CONTEXT1)
 
 **FWPM\_PROVIDER\_CONTEXT1**構造体には、プロバイダー コンテキストに関連付けられている状態が格納されます。 [FWPM_PROVIDER_CONTEXT2](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context2) を使用できます。 Windows Vista では、 [FWPM_PROVIDER_CONTEXT0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context0) を使用できます。
@@ -5579,8 +5449,6 @@ typedef struct FWPM_PROVIDER_CONTEXT1_ {
 ## FWPM_PROVIDER_CONTEXT2 (fwpmtypes.h)  - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキストに関連付けられている状態を格納します。 (FWPM_PROVIDER_CONTEXT2)
 
 **FWPM\_PROVIDER\_CONTEXT2**構造体には、プロバイダー コンテキストに関連付けられている状態が格納されます。 [FWPM_PROVIDER_CONTEXT0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context0) を使用できます。
@@ -5762,8 +5630,6 @@ typedef struct FWPM_PROVIDER_CONTEXT2_ {
 ## FWPM_PROVIDER_CONTEXT3 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-04-26
 - Summary: プロバイダー コンテキストに関連付けられている状態を格納します。 FWPM_PROVIDER_CONTEXT0、FWPM_PROVIDER_CONTEXT1、FWPM_PROVIDER_CONTEXT2を使用できます。
 
 プロバイダー コンテキストに関連付けられている状態を格納します。 [FWPM_PROVIDER_CONTEXT0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context0)、 [FWPM_PROVIDER_CONTEXT1](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context1)、 [およびFWPM_PROVIDER_CONTEXT2](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context2) を使用できます。
@@ -5946,8 +5812,6 @@ typedef struct FWPM_PROVIDER_CONTEXT3_ {
 ## FWPM_PROVIDER_CONTEXT_CHANGE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context_change0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブスクライバーにディスパッチされた変更通知。 (FWPM_PROVIDER_CONTEXT_CHANGE0)
 
 **FWPM\_PROVIDER\_CONTEXT\_CHANGE0**構造体には、サブスクライバーにディスパッチされた変更通知が含まれています。
@@ -5997,8 +5861,6 @@ typedef struct FWPM_PROVIDER_CONTEXT_CHANGE0_ {
 ## FWPM_PROVIDER_CONTEXT_ENUM_TEMPLATE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキストの列挙に使用されます。
 
 **FWPM\_PROVIDER\_CONTEXT\_ENUM\_TEMPLATE0**構造体は、プロバイダー コンテキストを列挙するために使用されます。
@@ -6043,8 +5905,6 @@ typedef struct FWPM_PROVIDER_CONTEXT_ENUM_TEMPLATE0_ {
 ## FWPM_PROVIDER_CONTEXT_SUBSCRIPTION0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context_subscription0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 変更通知をサブスクライブするために使用されます。 (FWPM_PROVIDER_CONTEXT_SUBSCRIPTION0)
 
 **FWPM\_PROVIDER\_CONTEXT\_SUBSCRIPTION0**構造体は、変更通知をサブスクライブするために使用されます。
@@ -6099,8 +5959,6 @@ typedef struct FWPM_PROVIDER_CONTEXT_SUBSCRIPTION0_ {
 ## FWPM_PROVIDER_ENUM_TEMPLATE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダーの列挙に使用されます。
 
 **FWPM\_PROVIDER\_ENUM\_TEMPLATE0**構造体は、プロバイダーの列挙に使用されます。
@@ -6140,8 +5998,6 @@ typedef struct FWPM_PROVIDER_ENUM_TEMPLATE0_ {
 ## FWPM_PROVIDER_SUBSCRIPTION0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_subscription0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 変更通知をサブスクライブするために使用されます。 (FWPM_PROVIDER_SUBSCRIPTION0)
 
 **FWPM\_PROVIDER\_SUBSCRIPTION0**構造体は、変更通知をサブスクライブするために使用されます。
@@ -6202,8 +6058,6 @@ typedef struct FWPM_PROVIDER_SUBSCRIPTION0_ {
 ## FWPM_SESSION0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_session0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: クライアント セッションに関連付けられている状態を格納します。
 
 **FWPM\_SESSION0**構造体には、クライアント セッションに関連付けられている状態が格納されます。
@@ -6291,8 +6145,6 @@ typedef struct FWPM_SESSION0_ {
 ## FWPM_SESSION_ENUM_TEMPLATE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_session_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: セッションの列挙に使用されます。
 
 **FWPM\_SESSION\_ENUM\_TEMPLATE0**構造体は、セッションの列挙に使用されます。
@@ -6332,8 +6184,6 @@ typedef struct FWPM_SESSION_ENUM_TEMPLATE0_ {
 ## FWPM_SUBLAYER0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_sublayer0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブレイヤーに関連付けられている状態を格納します。
 
 **FWPM\_SUBLAYER0**構造体には、サブレイヤーに関連付けられている状態が格納されます。
@@ -6404,8 +6254,6 @@ typedef struct FWPM_SUBLAYER0_ {
 ## FWPM_SUBLAYER_CHANGE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_sublayer_change0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブスクライバーにディスパッチされた変更通知。 (FWPM_SUBLAYER_CHANGE0)
 
 **FWPM\_SUBLAYER\_CHANGE0**構造体は、サブスクライバーにディスパッチされる変更通知を指定します。
@@ -6448,8 +6296,6 @@ typedef struct FWPM_SUBLAYER_CHANGE0_ {
 ## FWPM_SUBLAYER_ENUM_TEMPLATE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_sublayer_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブレイヤーの列挙に使用されます。
 
 **FWPM\_SUBLAYER\_ENUM\_TEMPLATE0**構造体は、サブレイヤーの列挙に使用されます。
@@ -6487,8 +6333,6 @@ typedef struct FWPM_SUBLAYER_ENUM_TEMPLATE0_ {
 ## FWPM_SUBLAYER_SUBSCRIPTION0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_sublayer_subscription0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 変更通知をサブスクライブするために使用されます。 (FWPM_SUBLAYER_SUBSCRIPTION0)
 
 **FWPM\_SUBLAYER\_SUBSCRIPTION0**構造体は、変更通知をサブスクライブするために使用されます。
@@ -6547,8 +6391,6 @@ typedef struct FWPM_SUBLAYER_SUBSCRIPTION0_ {
 ## FWPM_SYSTEM_PORTS0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_system_ports0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPM_SYSTEM_PORTS0構造体。
 
 **FWPM\_SYSTEM\_PORTS0**構造体には、すべての種類のすべてのシステム ポートに関する情報が含まれています。
@@ -6591,8 +6433,6 @@ typedef struct FWPM_SYSTEM_PORTS0_ {
 ## FWPM_SYSTEM_PORTS_BY_TYPE0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_system_ports_by_type0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWPM_SYSTEM_PORTS_BY_TYPE0構造体。
 
 **FWPM\_SYSTEM\_PORTS\_BY\_TYPE0**構造体には、指定した型のシステム ポートに関する情報が含まれています。
@@ -6640,8 +6480,6 @@ typedef struct FWPM_SYSTEM_PORTS_BY_TYPE0_ {
 ## FWPM_VSWITCH_EVENT0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_vswitch_event0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: vSwitch イベントに関する情報が含まれています。
 
 **FWPM\_VSWITCH\_EVENT0**構造体には、vSwitch イベントに関する情報が含まれています。
@@ -6743,8 +6581,6 @@ size\_is(numvSwitchFilterExtensions)
 ## FWPM_VSWITCH_EVENT_SUBSCRIPTION0 (fwpmtypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_vswitch_event_subscription0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: vSwitch イベントに関する通知をサブスクライブするために使用される情報を格納します。
 
 **FWPM\_VSWITCH\_EVENT\_SUBSCRIPTION0**構造体には、vSwitch イベントに関する通知のサブスクライブに使用される情報が格納されます。
@@ -6791,8 +6627,6 @@ typedef struct FWPM_VSWITCH_EVENT_SUBSCRIPTION0_ {
 ## Fwpmu.h ヘッダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2019-01-11
 
 このヘッダーは、Windows フィルタリング プラットフォームで使用されます。 詳細については、以下を参照してください。
 
@@ -7030,8 +6864,6 @@ fwpmu.h には、次のプログラミング インターフェイスが含ま�
 ## FWPM_CALLOUT_CHANGE_CALLBACK0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_callout_change_callback0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 吹き出し変更通知プロセスにカスタム動作を追加するために使用されます。
 
 **FWPM\_CALLOUT\_CHANGE\_CALLBACK0**関数は、吹き出し変更通知プロセスにカスタム動作を追加するために使用されます。
@@ -7088,8 +6920,6 @@ void FwpmCalloutChangeCallback0(
 ## FWPM_CONNECTION_CALLBACK0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_connection_callback0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 接続オブジェクトのサブスクリプション プロセスにカスタム動作を追加するために使用されます。
 
 **FWPM\_CONNECTION\_CALLBACK0**関数は、接続オブジェクト サブスクリプション プロセスにカスタム動作を追加するために使用されます。
@@ -7151,8 +6981,6 @@ void FwpmConnectionCallback0(
 ## FWPM_DYNAMIC_KEYWORD_CALLBACK0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_dynamic_keyword_callback0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2021-05-17
 - Summary: 動的なキーワード (keyword) アドレス ([FW_DYNAMIC_KEYWORD_ADDRESS0](/windows/win32/api/netfw/ns-netfw-fw_dynamic_keyword_address0)) オブジェクトへの変更に関する通知を使用して呼び出されるコールバック関数。
 
 動的なキーワード (keyword) アドレス ([FW_DYNAMIC_KEYWORD_ADDRESS0](https://learn.microsoft.com/ja-jp/windows/win32/api/netfw/ns-netfw-fw_dynamic_keyword_address0)) オブジェクトへの変更に関する通知で呼び出される、実装するコールバック関数。 [「FwpmDynamicKeywordSubscribe0」を](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmdynamickeywordsubscribe0)参照してください。
@@ -7205,8 +7033,6 @@ void FwpmDynamicKeywordCallback0(
 ## FWPM_FILTER_CHANGE_CALLBACK0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_filter_change_callback0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター変更通知プロセスにカスタム動作を追加するために使用されます。
 
 **FWPM\_FILTER\_CHANGE\_CALLBACK0** 関数は、フィルター変更通知プロセスにカスタム動作を追加するために使用されます。
@@ -7263,8 +7089,6 @@ FwpmFilterSubscribeChanges0  を呼び出して、このコールバック関数
 ## FWPM_NET_EVENT_CALLBACK0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_net_event_callback0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: net イベント サブスクリプション プロセスにカスタム動作を追加するために使用されます。 (FWPM_NET_EVENT_CALLBACK0)
 
 **FWPM\_NET\_EVENT\_CALLBACK0**関数は、net イベント サブスクリプション プロセスにカスタム動作を追加するために使用されます。
@@ -7319,8 +7143,6 @@ net イベント情報。
 ## FWPM_NET_EVENT_CALLBACK1 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_net_event_callback1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: Net イベント サブスクリプション プロセスにカスタム動作を追加するために使用されます。 (FWPM_NET_EVENT_CALLBACK1)
 
 **FWPM\_NET\_EVENT\_CALLBACK1**関数は、net イベント サブスクリプション プロセスにカスタム動作を追加するために使用されます。
@@ -7375,8 +7197,6 @@ net イベント情報。
 ## FWPM_NET_EVENT_CALLBACK2 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_net_event_callback2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: net イベント サブスクリプション プロセスにカスタム動作を追加するために使用されます。 (FWPM_NET_EVENT_CALLBACK2)
 
 **FWPM\_NET\_EVENT\_CALLBACK2**関数は、net イベント サブスクリプション プロセスにカスタム動作を追加するために使用されます。
@@ -7427,8 +7247,6 @@ void FwpmNetEventCallback2(
 ## FWPM_NET_EVENT_CALLBACK3 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_net_event_callback3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-01
 - Summary: net イベント サブスクリプション プロセスにカスタム動作を追加するためのコールバック関数。
 
 **FWPM\_NET\_EVENT\_CALLBACK3** は、実装するコールバック関数の関数シグネチャであり、システムが呼び出します。 目的は、net イベント サブスクリプション プロセスにカスタム動作を追加することです。
@@ -7476,8 +7294,6 @@ void FwpmNetEventCallback3(
 ## FWPM_NET_EVENT_CALLBACK4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_net_event_callback4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-01
 - Summary: net イベント サブスクリプション プロセスにカスタム動作を追加するためのコールバック関数。
 
 **FWPM\_NET\_EVENT\_CALLBACK4** は、実装するコールバック関数の関数シグネチャであり、システムが呼び出します。 目的は、net イベント サブスクリプション プロセスにカスタム動作を追加することです。
@@ -7525,8 +7341,6 @@ void FwpmNetEventCallback4(
 ## FWPM_PROVIDER_CHANGE_CALLBACK0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_provider_change_callback0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー変更通知プロセスにカスタム動作を追加するには。
 
 **FWPM\_PROVIDER\_CHANGE\_CALLBACK0**関数は、プロバイダー変更通知プロセスにカスタム動作を追加するために使用されます。
@@ -7583,8 +7397,6 @@ void FwpmProviderChangeCallback0(
 ## FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_provider_context_change_callback0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: プロバイダー コンテキスト変更通知プロセスにカスタム動作を追加するために使用されます。
 
 **FWPM\_PROVIDER\_CONTEXT\_CHANGE\_CALLBACK0**関数は、プロバイダー コンテキスト変更通知プロセスにカスタム動作を追加するために使用されます。
@@ -7641,8 +7453,6 @@ void FwpmProviderContextChangeCallback0(
 ## FWPM_SUBLAYER_CHANGE_CALLBACK0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_sublayer_change_callback0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: サブレイヤー変更通知プロセスにカスタム動作を追加するために使用されます。
 
 **FWPM\_SUBLAYER\_CHANGE\_CALLBACK0**関数は、サブレイヤー変更通知プロセスにカスタム動作を追加するために使用されます。
@@ -7699,8 +7509,6 @@ void FwpmSublayerChangeCallback0(
 ## FWPM_SYSTEM_PORTS_CALLBACK0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_system_ports_callback0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: カスタム動作をシステム ポート サブスクリプション プロセスに追加するために使用されます。
 
 **FWPM\_SYSTEM\_PORTS\_CALLBACK0**関数は、カスタム動作をシステム ポート サブスクリプション プロセスに追加するために使用されます。
@@ -7757,8 +7565,6 @@ void FwpmSystemPortsCallback0(
 ## FWPM_VSWITCH_EVENT_CALLBACK0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-fwpm_vswitch_event_callback0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: vSwitch イベント サブスクリプション プロセスにカスタム動作を追加するために使用されます。
 
 **FWPM\_VSWITCH\_EVENT\_CALLBACK0**関数は、vSwitch イベント サブスクリプション プロセスにカスタム動作を追加するために使用されます。
@@ -7815,8 +7621,6 @@ vSwitch イベント情報。
 ## IPSEC_KEY_MANAGER_DICTATE_KEY0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-ipsec_key_manager_dictate_key0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: トラステッド中間エージェント (TIA) によって使用され、ネゴシエートされる SA のキーを指定します。
 
 **IPSEC\_KEY\_MANAGER\_DICTATE\_KEY0**関数は、トラステッド中間エージェント (TIA) によって使用され、ネゴシエートされる SA のキーを指示します。
@@ -7884,8 +7688,6 @@ True を指定すると、TIA がキーを指定できない場合にキーが�
 ## IPSEC_KEY_MANAGER_KEY_DICTATION_CHECK0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-ipsec_key_manager_key_dictation_check0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: トラステッド中間エージェント (TIA) がネゴシエートされる SA のキーを指示するかどうかを示します。
 
 **IPSEC\_KEY\_MANAGER\_KEY\_DICTATION\_CHECK0**関数は、トラステッド中間エージェント (TIA) がネゴシエートされる SA のキーを指示するかどうかを示します。
@@ -7949,8 +7751,6 @@ TIA がキーをディクテーションする必要があり、その重みが�
 ## IPSEC_KEY_MANAGER_NOTIFY_KEY0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-ipsec_key_manager_notify_key0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: は、ネゴシエートされている SA のキーを信頼された中間エージェント (TICA) に通知するために使用されます。
 
 IPSEC\_KEY\_MANAGER\_NOTIFY\_KEY0関数は、ネゴシエートされる SA のキーを信頼された中間エージェント (TICA) に通知するために使用されます。
@@ -8005,8 +7805,6 @@ void IpsecKeyManagerNotifyKey0(
 ## IPSEC_SA_CONTEXT_CALLBACK0 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nc-fwpmu-ipsec_sa_context_callback0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPsec セキュリティ関連付け (SA) コンテキスト サブスクリプション プロセスにカスタム動作を追加するために使用されます。
 
 **IPSEC\_SA\_CONTEXT\_CALLBACK0**関数は、IPsec セキュリティ アソシエーション (SA) コンテキスト サブスクリプション プロセスにカスタム動作を追加するために使用されます。
@@ -8061,8 +7859,6 @@ IPsec SA コンテキスト情報。
 ## FwpmCalloutAdd0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutadd0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 新しい吹き出しオブジェクトをシステムに追加します。
 
 **FwpmCalloutAdd0** 関数は、新しい吹き出しオブジェクトをシステムに追加します。
@@ -8121,7 +7917,7 @@ DWORD FwpmCalloutAdd0(
 
 この関数は、読み取り専用トランザクション内から呼び出すことはできません。 **FWP\_E\_INCOMPATIBLE\_TXN**で失敗します。 トランザクションの詳細については、「 [オブジェクト管理](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/object-management) 」を参照してください。
 
-呼び出し元には、コールアウトのコンテナーへのアクセス、プロバイダーへのアクセス **(存在する**場合)、および適用可能なレイヤーへのアクセス**FWPM\_ACTRL\_ADD\_LINK ** FWPM\_ACTRL\_ADD\_LINKが [FWPM_ACTRL_ADD](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/access-right-identifiers)必要です。 詳細については、「[Access Control](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/access-control)」を参照してください。
+呼び出し元には、コールアウトのコンテナーへのアクセス、プロバイダーへのアクセス **(存在する**場合)、および適用可能なレイヤーへのアクセス**FWPM\_ACTRL\_ADD\_LINK**  FWPM\_ACTRL\_ADD\_LINKが [FWPM_ACTRL_ADD](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/access-right-identifiers)必要です。 詳細については、「[Access Control](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/access-control)」を参照してください。
 
 吹き出しを参照するフィルターを追加するには、次の順序で関数を呼び出します。
 
@@ -8150,8 +7946,6 @@ DWORD FwpmCalloutAdd0(
 ## FwpmCalloutCreateEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutcreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 吹き出しオブジェクトのセットを列挙するために使用するハンドルを作成します。
 
 **FwpmCalloutCreateEnumHandle0** 関数は、引き出しオブジェクトのセットを列挙するために使用されるハンドルを作成します。
@@ -8226,8 +8020,6 @@ DWORD FwpmCalloutCreateEnumHandle0(
 ## FwpmCalloutDeleteById0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutdeletebyid0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 吹き出しオブジェクトをシステムから削除します。 (FwpmCalloutDeleteById0)
 
 **FwpmCalloutDeleteById0** 関数は、吹き出しオブジェクトをシステムから削除します。
@@ -8295,8 +8087,6 @@ DWORD FwpmCalloutDeleteById0(
 ## FwpmCalloutDeleteByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutdeletebykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 吹き出しオブジェクトをシステムから削除します。 (FwpmCalloutDeleteByKey0)
 
 **FwpmCalloutDeleteByKey0** 関数は、吹き出しオブジェクトをシステムから削除します。
@@ -8364,8 +8154,6 @@ DWORD FwpmCalloutDeleteByKey0(
 ## FwpmCalloutDestroyEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutdestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FwpmCalloutCreateEnumHandle0 によって返されるハンドルを解放します。
 
 **FwpmCalloutDestroyEnumHandle0** 関数は[、FwpmCalloutCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmcalloutcreateenumhandle0) によって返されるハンドルを解放します。
@@ -8425,8 +8213,6 @@ DWORD FwpmCalloutDestroyEnumHandle0(
 ## FwpmCalloutEnum0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 吹き出し列挙子から結果の次のページを返します。
 
 **FwpmCalloutEnum0** 関数は、吹き出し列挙子から結果の次のページを返します。
@@ -8515,8 +8301,6 @@ DWORD FwpmCalloutEnum0(
 ## FwpmCalloutGetById0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutgetbyid0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 吹き出しオブジェクトを取得します。 (FwpmCalloutGetById0)
 
 **FwpmCalloutGetById0** 関数は、吹き出しオブジェクトを取得します。
@@ -8587,8 +8371,6 @@ DWORD FwpmCalloutGetById0(
 ## FwpmCalloutGetByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutgetbykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 吹き出しオブジェクトを取得します。 (FwpmCalloutGetByKey0)
 
 **FwpmCalloutGetByKey0** 関数は、吹き出しオブジェクトを取得します。
@@ -8659,8 +8441,6 @@ DWORD FwpmCalloutGetByKey0(
 ## FwpmCalloutGetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutgetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 吹き出しオブジェクトのセキュリティ記述子のコピーを取得します。
 
 **FwpmCalloutGetSecurityInfoByKey0** 関数は、吹き出しオブジェクトのセキュリティ記述子のコピーを取得します。
@@ -8768,8 +8548,6 @@ DWORD FwpmCalloutGetSecurityInfoByKey0(
 ## FwpmCalloutSetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutsetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 吹き出しオブジェクトのセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **FwpmCalloutSetSecurityInfoByKey0** 関数は、吹き出しオブジェクトのセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -8872,8 +8650,6 @@ DWORD FwpmCalloutSetSecurityInfoByKey0(
 ## FwpmCalloutSubscribeChanges0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutsubscribechanges0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 特定の吹き出しの変更に関する通知の配信を要求するために使用されます。
 
 **FwpmCalloutSubscribeChanges0** 関数は、特定の吹き出しの変更に関する通知の配信を要求するために使用されます。
@@ -8960,8 +8736,6 @@ DWORD FwpmCalloutSubscribeChanges0(
 ## FwpmCalloutSubscriptionsGet0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutsubscriptionsget0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 現在のすべての吹き出し変更通知サブスクリプションの配列を取得します。
 
 **FwpmCalloutSubscriptionsGet0** 関数は、現在のすべての吹き出し変更通知サブスクリプションの配列を取得します。
@@ -9032,8 +8806,6 @@ DWORD FwpmCalloutSubscriptionsGet0(
 ## FwpmCalloutUnsubscribeChanges0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutunsubscribechanges0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 吹き出し変更サブスクリプションを取り消し、変更通知の受信を停止するために使用されます。
 
 **FwpmCalloutUnsubscribeChanges0** 関数は、コールアウト変更サブスクリプションを取り消し、変更通知の受信を停止するために使用されます。
@@ -9099,8 +8871,6 @@ DWORD FwpmCalloutUnsubscribeChanges0(
 ## FwpmConnectionCreateEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectioncreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 接続オブジェクトのセットを列挙するために使用するハンドルを作成します。
 
 **FwpmConnectionCreateEnumHandle0** 関数は、接続オブジェクトのセットを列挙するために使用されるハンドルを作成します。
@@ -9171,8 +8941,6 @@ DWORD FwpmConnectionCreateEnumHandle0(
 ## FwpmConnectionDestroyEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectiondestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FwpmConnectionCreateEnumHandle0 によって返されるハンドルを解放します。
 
 **FwpmConnectionDestroyEnumHandle0** 関数は[、FwpmConnectionCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmconnectioncreateenumhandle0) によって返されるハンドルを解放します。
@@ -9228,8 +8996,6 @@ DWORD FwpmConnectionDestroyEnumHandle0(
 ## FwpmConnectionEnum0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectionenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 接続オブジェクト列挙子から結果の次のページを返します。
 
 **FwpmConnectionEnum0** 関数は、接続オブジェクト列挙子から結果の次のページを返します。
@@ -9314,8 +9080,6 @@ DWORD FwpmConnectionEnum0(
 ## FwpmConnectionGetById0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectiongetbyid0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 接続オブジェクトを取得します。
 
 **FwpmConnectionGetById0** 関数は、接続オブジェクトを取得します。
@@ -9384,8 +9148,6 @@ DWORD FwpmConnectionGetById0(
 ## FwpmConnectionGetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectiongetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 接続オブジェクト変更イベントのセキュリティ記述子のコピーを取得します。
 
 **FwpmConnectionGetSecurityInfo0** 関数は、接続オブジェクト変更イベントのセキュリティ記述子のコピーを取得します。
@@ -9482,8 +9244,6 @@ DWORD FwpmConnectionGetSecurityInfo0(
 ## FwpmConnectionPolicyAdd0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectionpolicyadd0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-04-29
 - Summary: 送信接続の表現型ルーティング ポリシーを構成できます。
 
 TCP/IP スタックでは、送信接続の宛先アドレスベースのルーティングがサポートされています。 **FwpmConnectionPolicyAdd0API** を使用すると、送信接続に対してより表現力の高いルーティング ポリシーを構成できます。これにより、ソース アドレスベースのルーティング、プロセスベースのルーティング、ポートベースのルーティングなど、より複雑なシナリオが可能になります。 接続ポリシーは、一致条件の配列、ルート設定の配列、および関連付けられた重みで構成されます。 複数のポリシーを構成でき、送信接続の構成済みの重み (より高い重みが優先されます) に基づいて評価されます。 条件 (ANDed) が送信接続と一致する最初のポリシーのルート設定が適用されます。
@@ -9587,8 +9347,6 @@ DWORD FwpmConnectionPolicyAdd0(
 ## FwpmConnectionPolicyDeleteByKey0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectionpolicydeletebykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-04-30
 - Summary: FwpmConnectionPolicyAdd0 を呼び出したときに、FWPM_PROVIDER_CONTEXT::p roviderContextKey で指定された GUID で作成された接続ポリシーを削除します。
 
 [FwpmConnectionPolicyAdd0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectionpolicyadd0) を呼び出したときに[、FWPM_PROVIDER_CONTEXT::p roviderContextKey](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context3) で指定された GUID で作成された接続ポリシーを削除します。
@@ -9631,8 +9389,6 @@ DWORD FwpmConnectionPolicyDeleteByKey0(
 ## FwpmConnectionSetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectionsetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 接続オブジェクト変更イベントのセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **FwpmConnectionSetSecurityInfo0** 関数は、接続オブジェクト変更イベントのセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -9724,8 +9480,6 @@ DWORD FwpmConnectionSetSecurityInfo0(
 ## FwpmConnectionSubscribe0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectionsubscribe0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 接続オブジェクトへの変更に関する通知の配信を要求するために使用されます。
 
 **FwpmConnectionSubscribe0** 関数は、接続オブジェクトへの変更に関する通知の配信を要求するために使用されます。
@@ -9808,8 +9562,6 @@ DWORD FwpmConnectionSubscribe0(
 ## FwpmConnectionSubscriptionsGet0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectionsubscriptionsget0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 現在のすべての接続オブジェクト変更通知サブスクリプションの配列を取得します。
 
 **FwpmConnectionSubscriptionsGet0** 関数は、現在のすべての接続オブジェクト変更通知サブスクリプションの配列を取得します。
@@ -9875,8 +9627,6 @@ DWORD FwpmConnectionSubscriptionsGet0(
 ## FwpmConnectionUnsubscribe0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectionunsubscribe0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 接続オブジェクト変更イベント サブスクリプションを取り消し、通知の受信を停止するために使用されます。
 
 **FwpmConnectionUnsubscribe0** 関数は、接続オブジェクト変更イベント サブスクリプションを取り消し、通知の受信を停止するために使用されます。
@@ -9942,8 +9692,6 @@ DWORD FwpmConnectionUnsubscribe0(
 ## FwpmDynamicKeywordSubscribe0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmdynamickeywordsubscribe0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2021-05-17
 - Summary: 特定の動的キーワード (keyword) アドレス ([FW_DYNAMIC_KEYWORD_ADDRESS0](/windows/win32/api/netfw/ns-netfw-fw_dynamic_keyword_address0)) オブジェクトへの変更に関する通知の配信を要求します。
 
 特定の動的キーワード (keyword) アドレス (FW\_DYNAMIC\_KEYWORD\_ADDRESS0) オブジェクトへの変更に関する通知の配信[を](https://learn.microsoft.com/ja-jp/windows/win32/api/netfw/ns-netfw-fw_dynamic_keyword_address0)要求します。 渡されたフラグに基づいて、アドレスのサブセットに対してのみ通知を発生させることができます。
@@ -10033,8 +9781,6 @@ DWORD FwpmDynamicKeywordSubscribe0(
 ## FwpmDynamicKeywordUnsubscribe0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmdynamickeywordunsubscribe0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2021-05-17
 - Summary: 特定の動的キーワード (keyword) アドレス ([FW_DYNAMIC_KEYWORD_ADDRESS0](/windows/win32/api/netfw/ns-netfw-fw_dynamic_keyword_address0)) オブジェクトへの変更に関する通知の配信を取り消します。
 
 特定の動的キーワード (keyword) アドレス (FW\_DYNAMIC\_KEYWORD\_ADDRESS0) オブジェクトへの変更に関する通知の配信[を](https://learn.microsoft.com/ja-jp/windows/win32/api/netfw/ns-netfw-fw_dynamic_keyword_address0)取り消します。
@@ -10085,8 +9831,6 @@ DWORD FwpmDynamicKeywordUnsubscribe0(
 ## FwpmEngineClose0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmengineclose0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター エンジンへのセッションを閉じます。
 
 **FwpmEngineClose0** 関数は、フィルター エンジンへのセッションを閉じます。
@@ -10145,8 +9889,6 @@ DWORD FwpmEngineClose0(
 ## FwpmEngineGetOption0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmenginegetoption0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター エンジン オプションを取得します。
 
 **FwpmEngineGetOption0** 関数は、フィルター エンジン オプションを取得します。
@@ -10199,9 +9941,9 @@ DWORD FwpmEngineGetOption0(
 
 | 値 | 意味 |
 | --- | --- |
-| - **FWPM\_ENGINE\_OPTION\_PACKET\_QUEUE\_NONE **<br>- 0 | パケット キューが有効になっていません。 |
-| - **FWPM\_ENGINE\_OPTION\_PACKET\_QUEUE\_INBOUND **<br>- 1 | 受信パケット キューが有効になっています。 |
-| - **FWPM\_ENGINE\_OPTION\_PACKET\_QUEUE\_OUTBOUND **<br>- 2 | 送信パケット キューが有効になっています。 |
+| - **FWPM\_ENGINE\_OPTION\_PACKET\_QUEUE\_NONE**<br>- 0 | パケット キューが有効になっていません。 |
+| - **FWPM\_ENGINE\_OPTION\_PACKET\_QUEUE\_INBOUND**<br>- 1 | 受信パケット キューが有効になっています。 |
+| - **FWPM\_ENGINE\_OPTION\_PACKET\_QUEUE\_OUTBOUND**<br>- 2 | 送信パケット キューが有効になっています。 |
 
 *オプション*が**FWPM\_ENGINE\_MONITOR\_IPSEC\_CONNECTIONS** (Windows 8 および Windows Server 2012 でのみ使用可能) の場合、*値*は次のいずれかになります。
 
@@ -10300,8 +10042,6 @@ void main()
 ## FwpmEngineGetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmenginegetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター エンジンのセキュリティ記述子のコピーを取得します。
 
 **FwpmEngineGetSecurityInfo0** 関数は、フィルター エンジンのセキュリティ記述子のコピーを取得します。
@@ -10452,8 +10192,6 @@ void main()
 ## FwpmEngineOpen0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmengineopen0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター エンジンへのセッションを開きます。
 
 **FwpmEngineOpen0** 関数は、フィルター エンジンへのセッションを開きます。
@@ -10571,8 +10309,6 @@ else
 ## FwpmEngineSetOption0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmenginesetoption0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター エンジンの設定を変更します。
 
 **FwpmEngineSetOption0** 関数は、フィルター エンジンの設定を変更します。
@@ -10626,9 +10362,9 @@ DWORD FwpmEngineSetOption0(
 
 | 値 | 意味 |
 | --- | --- |
-| - **FWPM\_ENGINE\_OPTION\_PACKET\_QUEUE\_NONE **<br>- 0 | パケット キューを有効にしないでください。 |
-| - **FWPM\_ENGINE\_OPTION\_PACKET\_QUEUE\_INBOUND **<br>- 1 | 受信パケット キューを有効にします。 |
-| - **FWPM\_ENGINE\_OPTION\_PACKET\_QUEUE\_OUTBOUND **<br>- 2 | 送信パケット キューを有効にします。 |
+| - **FWPM\_ENGINE\_OPTION\_PACKET\_QUEUE\_NONE**<br>- 0 | パケット キューを有効にしないでください。 |
+| - **FWPM\_ENGINE\_OPTION\_PACKET\_QUEUE\_INBOUND**<br>- 1 | 受信パケット キューを有効にします。 |
+| - **FWPM\_ENGINE\_OPTION\_PACKET\_QUEUE\_OUTBOUND**<br>- 2 | 送信パケット キューを有効にします。 |
 
 *オプション*が**FWPM\_ENGINE\_MONITOR\_IPSEC\_CONNECTIONS**されている場合 (Windows 8 および Windows Server 2012 でのみ使用できます)、*newValue* は次のようになります。 (**FwpmEngineSetOption0** を使用して接続を有効にすることができますが、無効にしようとすると **FWP\_E\_STILL\_ON ERROR** で失敗します)。
 
@@ -10693,8 +10429,6 @@ DWORD FwpmEngineSetOption0(
 ## FwpmEngineSetSecurityInfo0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmenginesetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター エンジンのセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **FwpmEngineSetSecurityInfo0** 関数は、フィルター エンジンのセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -10786,8 +10520,6 @@ DWORD FwpmEngineSetSecurityInfo0(
 ## FwpmFilterAdd0 関数 (fwpmu.h)  - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfilteradd0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 新しいフィルター オブジェクトをシステムに追加します。
 
 **FwpmFilterAdd0** 関数は、新しいフィルター オブジェクトをシステムに追加します。
@@ -10932,8 +10664,6 @@ else
 ## FwpmFilterCreateEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfiltercreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター オブジェクトのセットを列挙するために使用するハンドルを作成します。
 
 **FwpmFilterCreateEnumHandle0** 関数は、フィルター オブジェクトのセットを列挙するために使用されるハンドルを作成します。
@@ -11008,8 +10738,6 @@ DWORD FwpmFilterCreateEnumHandle0(
 ## FwpmFilterDeleteById0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfilterdeletebyid0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: システムからフィルター オブジェクトを削除します。 (FwpmFilterDeleteById0)
 
 **FwpmFilterDeleteById0** 関数は、システムからフィルター オブジェクトを削除します。
@@ -11075,8 +10803,6 @@ DWORD FwpmFilterDeleteById0(
 ## FwpmFilterDeleteByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfilterdeletebykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: システムからフィルター オブジェクトを削除します。 (FwpmFilterDeleteByKey0)
 
 **FwpmFilterDeleteByKey0** 関数は、システムからフィルター オブジェクトを削除します。
@@ -11142,8 +10868,6 @@ DWORD FwpmFilterDeleteByKey0(
 ## FwpmFilterDestroyEnumHandle0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfilterdestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FwpmFilterCreateEnumHandle0 によって返されるハンドルを解放します。 (FwpmFilterDestroyEnumHandle0)
 
 **FwpmFilterDestroyEnumHandle0** 関数は[、FwpmFilterCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmfiltercreateenumhandle0) によって返されるハンドルを解放します。
@@ -11203,8 +10927,6 @@ DWORD FwpmFilterDestroyEnumHandle0(
 ## FwpmFilterEnum0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfilterenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター列挙子から結果の次のページを返します。
 
 **FwpmFilterEnum0** 関数は、フィルター列挙子から結果の次のページを返します。
@@ -11293,8 +11015,6 @@ DWORD FwpmFilterEnum0(
 ## FwpmFilterGetById0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfiltergetbyid0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター オブジェクトを取得します。 (FwpmFilterGetById0)
 
 **FwpmFilterGetById0** 関数は、フィルター オブジェクトを取得します。
@@ -11365,8 +11085,6 @@ DWORD FwpmFilterGetById0(
 ## FwpmFilterGetByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfiltergetbykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター オブジェクトを取得します。 (FwpmFilterGetByKey0)
 
 **FwpmFilterGetByKey0** 関数は、フィルター オブジェクトを取得します。
@@ -11437,8 +11155,6 @@ DWORD FwpmFilterGetByKey0(
 ## FwpmFilterGetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfiltergetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター オブジェクトのセキュリティ記述子のコピーを取得します。
 
 **FwpmFilterGetSecurityInfoByKey0** 関数は、フィルター オブジェクトのセキュリティ記述子のコピーを取得します。
@@ -11546,8 +11262,6 @@ DWORD FwpmFilterGetSecurityInfoByKey0(
 ## FwpmFilterSetSecurityInfoByKey0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfiltersetsecurityinfobykey0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター オブジェクトのセキュリティ記述子に指定されたセキュリティ情報を設定します。
 
 **FwpmFilterSetSecurityInfoByKey0** 関数は、フィルター オブジェクトのセキュリティ記述子に指定されたセキュリティ情報を設定します。
@@ -11650,8 +11364,6 @@ DWORD FwpmFilterSetSecurityInfoByKey0(
 ## FwpmFilterSubscribeChanges0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfiltersubscribechanges0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 特定のフィルターの変更に関する通知の配信を要求するために使用されます。
 
 **FwpmFilterSubscribeChanges0** 関数は、特定のフィルターの変更に関する通知の配信を要求するために使用されます。
@@ -11738,8 +11450,6 @@ DWORD FwpmFilterSubscribeChanges0(
 ## FwpmFilterSubscriptionsGet0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfiltersubscriptionsget0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 現在のすべてのフィルター変更通知サブスクリプションの配列を取得します。
 
 **FwpmFilterSubscriptionsGet0** 関数は、現在のすべてのフィルター変更通知サブスクリプションの配列を取得します。
@@ -11810,8 +11520,6 @@ DWORD FwpmFilterSubscriptionsGet0(
 ## FwpmFilterUnsubscribeChanges0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfilterunsubscribechanges0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター変更サブスクリプションを取り消し、変更通知の受信を停止するために使用されます。
 
 **FwpmFilterUnsubscribeChanges0** 関数は、フィルター変更サブスクリプションをキャンセルし、変更通知の受信を停止するために使用されます。
@@ -11877,8 +11585,6 @@ DWORD FwpmFilterUnsubscribeChanges0(
 ## FwpmFreeMemory0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmfreememory0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: Windows フィルタリング プラットフォーム (WFP) 関数によって割り当てられたメモリ リソースを解放するために使用されます。
 
 **FwpmFreeMemory0** 関数は、Windows フィルタリング プラットフォーム (WFP) 関数によって割り当てられたメモリ リソースを解放するために使用されます。
@@ -11931,11 +11637,9 @@ void FwpmFreeMemory0(
 ## FwpmGetAppIdFromFileName0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmgetappidfromfilename0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: ファイル名からアプリケーション識別子を取得します。
 
-**FwpmGetAppIdFromFileName0 ** 関数は、ファイル名からアプリケーション識別子を取得します。
+**FwpmGetAppIdFromFileName0**  関数は、ファイル名からアプリケーション識別子を取得します。
 
 ### 構文
 
@@ -11974,7 +11678,7 @@ DWORD FwpmGetAppIdFromFileName0(
 
 呼び出し元は [、FwpmFreeMemory0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmfreememory0) の呼び出しによって返されたオブジェクトを解放する必要があります。
 
-**FwpmGetAppIdFromFileName0 ** は、FwpmGetAppIdFromFileName の特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
+**FwpmGetAppIdFromFileName0**  は、FwpmGetAppIdFromFileName の特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
 
 ##### 例
 
@@ -12033,8 +11737,6 @@ int main()
 ## FwpmIPsecTunnelAdd0 関数 (fwpmu.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneladd0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。 (FwpmIpsecTunnelAdd0)
 
 **FwpmIPsecTunnelAdd0** 関数は、新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。
@@ -12115,6 +11817,389 @@ IPsec トンネルに関連付けられているセキュリティ情報。
 ### 解説
 
 この関数は、読み取り専用トランザクション内から呼び出すことはできません。 **FWP\_E\_INCOMPATIBLE\_TXN**で失敗します。 トランザクションの詳細については、「 [オブジェクト管理](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/object-management) 」を参照してください。
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **対象プラットフォーム** | Windows |
+| **ヘッダー** | fwpmu.h |
+| **Library** | Fwpuclnt.lib |
+| **[DLL]** | Fwpuclnt.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneladd1"} -->
+## FwpmIPsecTunnelAdd1 関数 (fwpmu.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneladd1
+- Summary: 新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。 (FwpmIpsecTunnelAdd1)
+
+**FwpmIPsecTunnelAdd1** 関数は、新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。
+**注** **FwpmIPsecTunnelAdd1** は、Windows 7 で使用される FwpmIPsecTunnelAdd の特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。 Windows Vista の場合、 [FwpmIPsecTunnelAdd0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmipsectunneladd0) を使用できます。 Windows 8では、[FwpmIPsecTunnelAdd2](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmipsectunneladd2) を使用できます。
+### 構文
+
+```cpp
+DWORD FwpmIPsecTunnelAdd1(
+  [in]           HANDLE                       engineHandle,
+  [in]           UINT32                       flags,
+  [in, optional] const FWPM_PROVIDER_CONTEXT1 *mainModePolicy,
+  [in]           const FWPM_PROVIDER_CONTEXT1 *tunnelPolicy,
+  [in]           UINT32                       numFilterConditions,
+  [in]           const FWPM_FILTER_CONDITION0 *filterConditions,
+  [in, optional] const GUID                   *keyModKey,
+  [in, optional] PSECURITY_DESCRIPTOR         sd
+);
+```
+
+### パラメーター
+
+`[in] engineHandle`
+
+型: **HANDLE**
+
+フィルター エンジンへの開いているセッションのハンドル。 [FwpmEngineOpen0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmengineopen0) を呼び出して、フィルター エンジンへのセッションを開きます。
+
+`[in] flags`
+
+種類: **UINT32**
+
+指定できる値
+
+| IPsec トンネル フラグ | 意味 |
+| --- | --- |
+| - **FWPM\_TUNNEL\_FLAG\_POINT\_TO\_POINT** | ポイントツーポイント トンネルをシステムに追加します。 |
+| - **FWPM\_TUNNEL\_FLAG\_ENABLE\_VIRTUAL\_IF\_TUNNELING** | 仮想インターフェイスベースの IPsec トンネル モードを有効にします。 |
+
+`[in, optional] mainModePolicy`
+
+種類: [FWPM_PROVIDER_CONTEXT1](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context1)\*
+
+IPsec トンネルのメイン モード ポリシー。
+
+`[in] tunnelPolicy`
+
+種類: [FWPM_PROVIDER_CONTEXT1](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context1)\*
+
+IPsec トンネルのクイック モード ポリシー。
+
+`[in] numFilterConditions`
+
+種類: **UINT32**
+
+*filterConditions* パラメーターに存在するフィルター条件の数。
+
+`[in] filterConditions`
+
+型: **const FWPM\_FILTER\_CONDITION0\***
+
+IPsec によってトンネリングする必要があるトラフィックを記述するフィルター条件の配列。
+
+`[in, optional] keyModKey`
+
+型: **const GUID\***
+
+キーモジュール キーを一意に識別する GUID へのポインター。
+
+呼び出し元がこのパラメーターを指定した場合、そのキーモジュールのみがトンネルに使用されます。 それ以外の場合は、既定のキー設定ポリシーが適用されます。
+
+`[in, optional] sd`
+
+種類: **[PSECURITY_DESCRIPTOR](https://learn.microsoft.com/ja-jp/windows/desktop/api/winnt/ns-winnt-security_descriptor)**
+
+IPsec トンネルに関連付けられているセキュリティ情報。
+
+### 戻り値
+
+型: **DWORD**
+
+| リターン コード/値 | Description |
+| --- | --- |
+| - **ERROR\_SUCCESS**<br>- 0 | IPsec トンネル モード ポリシーが正常に追加されました。 |
+| - **FWP\_E\_INVALID\_PARAMETER**<br>- 0x80320035 | FWPM\_TUNNEL\_FLAG\_POINT\_TO\_POINTが設定されておらず、ローカル/リモート アドレス以外の条件が指定されました。 |
+| - **FWP\_E\_\* エラー コード**<br>- 0x80320001 — 0x80320039 | Windows フィルタリング プラットフォーム (WFP) 固有のエラー。 詳細については、「 [WFP エラー コード](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-error-codes) 」を参照してください。 |
+| - **RPC\_\* エラー コード**<br>- 0x80010001 — 0x80010122 | リモートまたはローカルのファイアウォール エンジンとの通信に失敗しました。 |
+
+### 注釈
+
+この関数は、読み取り専用トランザクション内から呼び出すことはできません。 **FWP\_E\_INCOMPATIBLE\_TXN**では失敗します。 トランザクションの詳細については、「 [オブジェクト管理](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/object-management) 」を参照してください。
+
+### 要件
+
+| 要件 | 値 |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows 7 [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 R2 [デスクトップ アプリのみ] |
+| **対象プラットフォーム** | Windows |
+| **ヘッダー** | fwpmu.h |
+| **Library** | Fwpuclnt.lib |
+| **[DLL]** | Fwpuclnt.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneladd2"} -->
+## FwpmIPsecTunnelAdd2 関数 (fwpmu.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneladd2
+- Summary: 新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。 (FwpmIPsecTunnelAdd2)
+
+**FwpmIPsecTunnelAdd2** 関数は、新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。
+**注** **FwpmIPsecTunnelAdd2** は、Windows 8 で使用される FwpmIPsecTunnelAdd の特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。 Windows 7 の場合、 [FwpmIPsecTunnelAdd1](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmipsectunneladd1) を使用できます。 Windows Vista の場合、 [FwpmIPsecTunnelAdd0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmipsectunneladd0) を使用できます。
+### 構文
+
+```cpp
+DWORD FwpmIPsecTunnelAdd2(
+  [in]           HANDLE                       engineHandle,
+  [in]           UINT32                       flags,
+  [in, optional] const FWPM_PROVIDER_CONTEXT2 *mainModePolicy,
+  [in]           const FWPM_PROVIDER_CONTEXT2 *tunnelPolicy,
+  [in]           UINT32                       numFilterConditions,
+  [in]           const FWPM_FILTER_CONDITION0 *filterConditions,
+  [in, optional] const GUID                   *keyModKey,
+  [in, optional] PSECURITY_DESCRIPTOR         sd
+);
+```
+
+### パラメーター
+
+`[in] engineHandle`
+
+型: **HANDLE**
+
+フィルター エンジンへの開いているセッションのハンドル。 [FwpmEngineOpen0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmengineopen0) を呼び出して、フィルター エンジンへのセッションを開きます。
+
+`[in] flags`
+
+種類: **UINT32**
+
+指定できる値
+
+| IPsec トンネル フラグ | 意味 |
+| --- | --- |
+| - **FWPM\_TUNNEL\_FLAG\_POINT\_TO\_POINT** | ポイントツーポイント トンネルをシステムに追加します。 |
+| - **FWPM\_TUNNEL\_FLAG\_ENABLE\_VIRTUAL\_IF\_TUNNELING** | 仮想インターフェイスベースの IPsec トンネル モードを有効にします。 |
+
+`[in, optional] mainModePolicy`
+
+種類: [FWPM_PROVIDER_CONTEXT2](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context2)\*
+
+IPsec トンネルのメイン モード ポリシー。
+
+`[in] tunnelPolicy`
+
+種類: [FWPM_PROVIDER_CONTEXT2](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context2)\*
+
+IPsec トンネルのクイック モード ポリシー。
+
+`[in] numFilterConditions`
+
+種類: **UINT32**
+
+*filterConditions* パラメーターに存在するフィルター条件の数。
+
+`[in] filterConditions`
+
+種類: [FWPM_FILTER_CONDITION0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmtypes/ns-fwpmtypes-fwpm_filter_condition0)\*
+
+IPsec によってトンネリングする必要があるトラフィックを記述するフィルター条件の配列。
+
+`[in, optional] keyModKey`
+
+型: **const GUID\***
+
+キーモジュール キーを一意に識別する GUID へのポインター。
+
+呼び出し元がこのパラメーターを指定した場合、そのキーモジュールのみがトンネルに使用されます。 それ以外の場合は、既定のキー設定ポリシーが適用されます。
+
+`[in, optional] sd`
+
+種類: **[PSECURITY_DESCRIPTOR](https://learn.microsoft.com/ja-jp/windows/desktop/api/winnt/ns-winnt-security_descriptor)**
+
+IPsec トンネルに関連付けられているセキュリティ情報。
+
+### 戻り値
+
+型: **DWORD**
+
+| リターン コード/値 | Description |
+| --- | --- |
+| - **ERROR\_SUCCESS**<br>- 0 | IPsec トンネル モード ポリシーが正常に追加されました。 |
+| - **FWP\_E\_INVALID\_PARAMETER**<br>- 0x80320035 | FWPM\_TUNNEL\_FLAG\_POINT\_TO\_POINTが設定されておらず、ローカル/リモート アドレス以外の条件が指定されました。 |
+| - **FWP\_E\_\* エラー コード**<br>- 0x80320001 — 0x80320039 | Windows フィルタリング プラットフォーム (WFP) 固有のエラー。 詳細については、「 [WFP エラー コード](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-error-codes) 」を参照してください。 |
+| - **RPC\_\* エラー コード**<br>- 0x80010001 — 0x80010122 | リモートまたはローカルのファイアウォール エンジンとの通信に失敗しました。 |
+
+### 解説
+
+この関数は、読み取り専用トランザクション内から呼び出すことはできません。 **FWP\_E\_INCOMPATIBLE\_TXN**では失敗します。 トランザクションの詳細については、「 [オブジェクト管理](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/object-management) 」を参照してください。
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows 8 [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2012 [デスクトップ アプリのみ] |
+| **対象プラットフォーム** | Windows |
+| **ヘッダー** | fwpmu.h |
+| **Library** | Fwpuclnt.lib |
+| **[DLL]** | Fwpuclnt.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneladd3"} -->
+## FwpmIPsecTunnelAdd3 - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneladd3
+- Summary: 新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。
+
+新しいインターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムに追加します。
+
+### 構文
+
+```cpp
+DWORD FwpmIPsecTunnelAdd3(
+  HANDLE                       engineHandle,
+  UINT32                       flags,
+  const FWPM_PROVIDER_CONTEXT3 *mainModePolicy,
+  const FWPM_PROVIDER_CONTEXT3 *tunnelPolicy,
+  UINT32                       numFilterConditions,
+  const FWPM_FILTER_CONDITION0 *filterConditions,
+  const GUID                   *keyModKey,
+  PSECURITY_DESCRIPTOR         sd
+);
+```
+
+### パラメーター
+
+`engineHandle`
+
+型: \_In\_ **[HANDLE](https://learn.microsoft.com/ja-jp/windows/win32/winprog/windows-data-types)**
+
+フィルター エンジンを使用して開いているセッションへのハンドル。 フィルター エンジンとのセッションを開くには、 [FwpmEngineOpen0 を](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmengineopen0)呼び出します。
+
+`flags`
+
+型: \_In\_ **[UINT32](https://learn.microsoft.com/ja-jp/windows/win32/winprog/windows-data-types)**
+
+指定できる値
+
+| IPsec トンネル フラグ | 意味 |
+| --- | --- |
+| FWPM\_TUNNEL\_FLAG\_POINT\_TO\_POINT | ポイントツーポイント トンネルをシステムに追加します。 |
+| FWPM\_TUNNEL\_FLAG\_ENABLE\_VIRTUAL\_IF\_TUNNELING | 仮想インターフェイスベースの IPsec トンネル モードを有効にします。 |
+
+`mainModePolicy`
+
+型: **const FWPM\_PROVIDER\_CONTEXT3 [_In_opt_](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context3)\***
+
+IPsec トンネルのオプションのメイン モード ポリシー。
+
+`tunnelPolicy`
+
+型: \_In\_ **const [FWPM_PROVIDER_CONTEXT3](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider_context3)\***
+
+IPsec トンネルのクイック モード ポリシー。
+
+`numFilterConditions`
+
+型: \_In\_ **[UINT32](https://learn.microsoft.com/ja-jp/windows/win32/winprog/windows-data-types)**
+
+*filterConditions* に存在するフィルター条件の数。
+
+`filterConditions`
+
+型: \_In\_reads\_(numFilterConditions) **const [FWPM_FILTER_CONDITION0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_filter_condition0)\***
+
+IPsec によってトンネリングする必要があるトラフィックを記述するフィルター条件の配列。
+
+`keyModKey`
+
+型: **const [GUID](https://learn.microsoft.com/ja-jp/windows/win32/api/guiddef/ns-guiddef-guid)\*** \_In\_opt\_
+
+キーモジュールキーを一意に識別する GUID へのオプションのポインター。 このパラメーターを指定すると、そのキーモジュールのみがトンネルに使用されます。 それ以外の場合は、既定のキー設定ポリシーが適用されます。
+
+`sd`
+
+種類: \_In\_opt\_ **[PSECURITY_DESCRIPTOR](https://learn.microsoft.com/ja-jp/windows/win32/api/winnt/ns-winnt-security_descriptor)**
+
+IPsec トンネルに関連付けられているセキュリティ情報。
+
+### 戻り値
+
+種類: **[DWORD](https://learn.microsoft.com/ja-jp/windows/win32/winprog/windows-data-types)**
+
+| リターン コード/値 | 説明 |
+| --- | --- |
+| ERROR\_SUCCESS0 | IPsec トンネル モード ポリシーが正常に追加されました。 |
+| FWP\_E\_INVALID\_PARAMETER0x80320035 | FWPM\_TUNNEL\_FLAG\_POINT\_TO\_POINTが設定されておらず、ローカル/リモート アドレス以外の条件が指定されました。 |
+| FWP\_E\_\* エラー コード0x80320001 — 0x80320039 | Windows フィルタリング プラットフォーム (WFP) 固有のエラー。 詳細については、「 [WFP エラー コード](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wfp-error-codes)」を参照してください。 |
+| RPC\_\* エラー コード0x80010001 — 0x80010122 | リモートまたはローカルのファイアウォール エンジンとの通信に失敗しました。 |
+
+### 注釈
+
+読み取り専用トランザクション内でこの関数を呼び出すことはできません。 **FWP\_E\_INCOMPATIBLE\_TXN**では失敗します。 トランザクションの詳細については、「 [オブジェクト管理](https://learn.microsoft.com/ja-jp/windows/win32/fwp/object-management)」を参照してください。
+
+### 要件
+
+| 要件 | 値 |
+| --- | --- |
+| **Header** | fwpmu.h |
+| **Library** | Fwpuclnt.lib |
+| **[DLL]** | Fwpuclnt.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneldeletebykey0"} -->
+## FwpmIPsecTunnelDeleteByKey0 関数 (fwpmu.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmipsectunneldeletebykey0
+- Summary: インターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムから削除します。
+
+**FwpmIPsecTunnelDeleteByKey0** 関数は、インターネット プロトコル セキュリティ (IPsec) トンネル モード ポリシーをシステムから削除します。
+
+### 構文
+
+```cpp
+DWORD FwpmIPsecTunnelDeleteByKey0(
+  [in] HANDLE     engineHandle,
+  [in] const GUID *key
+);
+```
+
+### パラメーター
+
+`[in] engineHandle`
+
+型: **HANDLE**
+
+フィルター エンジンへの開いているセッションのハンドル。 [FwpmEngineOpen0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmengineopen0) を呼び出して、フィルター エンジンへのセッションを開きます。
+
+`[in] key`
+
+型: **const GUID\***
+
+IPsec トンネルの一意識別子。 この GUID は[、FwpmIPsecTunnelAdd0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwpmu/nf-fwpmu-fwpmipsectunneladd0) 関数の *tunnelPolicy* パラメーターの **providerContextKey** メンバーで指定されました。
+
+### 戻り値
+
+型: **DWORD**
+
+| リターン コード/値 | Description |
+| --- | --- |
+| - **ERROR\_SUCCESS**<br>- 0 | IPsec トンネル モード ポリシーが正常に削除されました。 |
+| - **FWP\_E\_\* エラー コード**<br>- 0x80320001 — 0x80320039 | Windows フィルタリング プラットフォーム (WFP) 固有のエラー。 詳細については、「 [WFP エラー コード](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-error-codes) 」を参照してください。 |
+| - **RPC\_\* エラー コード**<br>- 0x80010001 — 0x80010122 | リモートまたはローカルのファイアウォール エンジンとの通信に失敗しました。 |
+
+### 解説
+
+この関数は、読み取り専用トランザクション内から呼び出すことはできません。 **FWP\_E\_INCOMPATIBLE\_TXN**で失敗します。 トランザクションの詳細については、「 [オブジェクト管理](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/object-management) 」を参照してください。
+
+**FwpmIPsecTunnelDeleteByKey0** は、FwpmIPsecTunnelDeleteByKey の特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
 
 ### 要件
 

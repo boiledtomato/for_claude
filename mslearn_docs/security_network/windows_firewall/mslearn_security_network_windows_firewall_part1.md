@@ -9,8 +9,6 @@ Pages in this file: 33
 ## 5G と eSIM
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/5g-and-esim
-- Service: windows-client / itpro-security
-- Article date: 2026-11-03
 - Summary: 5G と eSIM
 
 ### 5G と eSIM の概要
@@ -31,8 +29,6 @@ Pages in this file: 33
 ## Bluetooth保護
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/bluetooth-protection
-- Service: windows-client / itpro-security
-- Article date: 2026-11-03
 - Summary: Windows 11 に接続されている Bluetooth デバイスの数は増加し続けています。
 
 ### Bluetooth保護の概要
@@ -50,8 +46,6 @@ IT マネージド環境には、構成サービス プロバイダー、グル�
 ## ドメイン ネーム システム (DNS) のセキュリティ
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/dns-security
-- Service: windows-client / itpro-security
-- Article date: 2026-11-03
 - Summary: Windows 11 では、Windows DNS クライアントは、2 つの暗号化された DNS プロトコルである DNS over HTTPS と DNS over TLS をサポートしています。
 
 ### ドメイン ネーム システム (DNS) セキュリティの概要
@@ -74,8 +68,6 @@ DNS 暗号化のサポートは、名前解決ポリシー テーブル (NRPT)�
 ## サーバー メッセージ ブロック (SMB) ファイル サービス
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/smb-file-services
-- Service: windows-client / itpro-security
-- Article date: 2026-11-03
 - Summary: サーバー メッセージ ブロック (SMB) とファイル サービスは、商用および公共部門のエコシステムで最も一般的な Windows ワークロードです。
 
 ### サーバー メッセージ ブロック (SMB) ファイル サービスの概要
@@ -99,8 +91,6 @@ Windows 11 には、AES-256 SMB 暗号化、高速 SMB 署名、リモート デ
 ## トランスポート層セキュリティ (TLS)
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/transport-layer-security
-- Service: windows-client / itpro-security
-- Article date: 2026-11-03
 - Summary: トランスポート層セキュリティ (TLS) は、転送中のデータを暗号化するセキュリティ プロトコルです。
 
 ### トランスポート層セキュリティ (TLS) の概要
@@ -122,8 +112,6 @@ Windows 11 には、AES-256 SMB 暗号化、高速 SMB 署名、リモート デ
 ## IKEv2 VPN 接続の暗号化設定を構成する方法
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/vpn/how-to-configure-diffie-hellman-protocol-over-ikev2-vpn-connections
-- Service: windows-client / itpro-security
-- Article date: 2025-01-27
 - Summary: VPN コマンドレットを実行して接続をセキュリティで保護することで、VPN サーバーとクライアントの IKEv2 暗号化設定を更新する方法について説明します。
 
 IKEv2 VPN 接続では、IKEv2 暗号化設定の既定の設定は次のとおりです。
@@ -203,8 +191,6 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <String - your VPN connectio
 ## VPN と Wi-Fi 接続でシングル サインオン (SSO) を使用する方法
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/vpn/how-to-use-single-sign-on-sso-over-vpn-and-wi-fi-connections
-- Service: windows-client / itpro-security
-- Article date: 2025-01-27
 - Summary: WiFi または VPN 接続経由でオンプレミス ドメイン リソースへのシングル サインオン (SSO) を有効にする要件について説明します。
 
 この記事では、Wi-Fi または VPN 接続を介してオンプレミス ドメイン リソースへのシングル サインオン (SSO) を有効にする要件について説明します。 通常、次のシナリオが使用されます。
@@ -289,8 +275,6 @@ VPN の場合、認証後に次の種類の資格情報が資格情報マネー�
 ## VPN 認証オプション
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/vpn/vpn-authentication
-- Service: windows-client / itpro-security
-- Article date: 2025-01-27
 - Summary: ユーザー名/パスワードと証明書ベースの方法を使用してセキュリティで保護された認証を提供するために、WINDOWS が VPN でサポートする EAP 認証方法について説明します。
 
 安全性が低い以前のパスワード ベースの認証方法 (使用しないことをお勧めします) に加えて、組み込みの VPN ソリューションでは、拡張認証プロトコル (EAP) を利用することで、ユーザー名とパスワード、および証明書ベースの方法を使用した、安全な認証が実現されます。 組み込みの VPN の種類 (IKEv2、L2TP、PPTP、自動) を選んでいる場合は、EAP ベースの認証を構成するだけです。
@@ -375,8 +359,6 @@ Windows Hello for Business の認証を構成するには、「[EAP 構成](http
 ## VPN 自動トリガー プロファイル オプション
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/vpn/vpn-auto-trigger-profile
-- Service: windows-client / itpro-security
-- Article date: 2025-01-27
 - Summary: 自動トリガーされた VPN プロファイル オプションを使用すると、WINDOWS は IT 管理者が定義した規則に基づいて VPN 接続を自動的に確立できます。 VPN 接続用に作成できる自動トリガー規則の種類について説明します。
 
 Windows では、さまざまな機能を使用して VPN を自動トリガーできるため、必要なリソースにアクセスするために VPN が必要な場合にユーザーが手動で接続することを回避できます。 自動トリガーの規則には、次の 3 つの種類があります。
@@ -456,8 +438,6 @@ XML 構成については、「[VPN プロファイル オプション](https://
 ## VPN および条件付きアクセス
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/vpn/vpn-conditional-access
-- Service: windows-client / itpro-security
-- Article date: 2025-01-27
 - Summary: VPN クライアントを条件付きアクセス プラットフォームと統合する方法と、接続されているアプリのアクセス規則Microsoft Entra作成する方法について説明します。
 
 VPN クライアントは、クラウド ベースの条件付きアクセス プラットフォームと統合して、リモート クライアント用のデバイス コンプライアンス オプションを提供することができるようになりました。 条件付きアクセスはポリシー ベースの評価エンジンであり、接続されているアプリケーションMicrosoft Entraアクセス規則を作成できます。
@@ -551,8 +531,6 @@ XML 構成については、「[VPN プロファイル オプション](https://
 ## VPN 接続の種類
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/vpn/vpn-connection-type
-- Service: windows-client / itpro-security
-- Article date: 2025-01-27
 - Summary: Windows VPN プラットフォーム クライアントと、構成できる VPN 接続の種類の機能について説明します。
 
 VPN は、インターネットなどのプライベート ネットワークまたはパブリック ネットワーク経由のポイントツーポイント接続です。 VPN クライアントは、*トンネリング プロトコル*と呼ばれる特殊な TCP/IP または UDP ベースのプロトコルを使用して、VPN サーバー上にある仮想ポートの仮想呼び出しを行います。 一般的な VPN 展開では、クライアントがインターネットを介したリモート アクセス サーバーへの仮想ポイント ツー ポイント接続を開始します。 リモート アクセス サーバーは、呼び出しに応答し、呼び出し元を認証し、VPN クライアントとorganizationのプライベート ネットワークの間でデータを転送します。
@@ -600,8 +578,6 @@ Intuneでは、Microsoft 以外のプラグイン プロファイル用のカス
 ## 仮想プライベート ネットワーク (VPN)
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/vpn/vpn-guide
-- Service: windows-client / itpro-security
-- Article date: 2026-11-03
 - Summary: organization's VPN ソリューション用に Windows デバイスを計画および構成する方法について説明します。
 
 ### 仮想プライベート ネットワーク (VPN) の概要
@@ -670,8 +646,6 @@ Windows ライセンスの詳細については、「[Windows ライセンスの
 ## VPN の名前解決
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/vpn/vpn-name-resolution
-- Service: windows-client / itpro-security
-- Article date: 2025-01-27
 - Summary: VPN 接続を使用する場合の名前解決のしくみについて説明します。
 
 VPN クライアントは、接続を確立すると、IP アドレスと、必要に応じて 1 つ以上の DNS サーバーの IP アドレスを受け取ります。
@@ -733,8 +707,6 @@ Intune プロファイルの **[DNS ルールの追加または編集]** に表�
 ## Windows VPN クライアントを使用してリモート ワーカー用に Microsoft 365 トラフィックを最適化する
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/vpn/vpn-office-365-optimization
-- Service: windows-client / itpro-security
-- Article date: 2025-01-27
 - Summary: Windows VPN クライアントを使用してリモート ワーカー用に Microsoft 365 トラフィックを最適化する方法について説明します
 
 この記事では、Windows VPN クライアント用 [の Microsoft 365 の VPN 分割トンネリングに関する](https://learn.microsoft.com/ja-jp/microsoft-365/enterprise/microsoft-365-vpn-split-tunnel) 記事の推奨事項を構成する方法について説明します。 このガイダンスを使用すると、VPN 管理者は、他のすべてのトラフィックが VPN 接続を経由し、既存のセキュリティ ゲートウェイまたはツールを経由するようにしながら、Microsoft 365 の使用を最適化できます。
@@ -1390,8 +1362,6 @@ Microsoft 365 の除外を使用して強制トンネル VPN 接続を作成す�
 ## VPN プロファイル オプション
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/vpn/vpn-profile-options
-- Service: windows-client / itpro-security
-- Article date: 2025-01-27
 - Summary: Windows では、ユーザーの接続方法の管理に役立つ仮想プライベート ネットワーク (VPN) プロファイル オプションが追加されます。 VPN を使用すると、ユーザーは会社のネットワークに安全なリモート アクセスを提供できます。
 
 Windows の VPN 設定のほとんどは、Microsoft IntuneまたはMicrosoft Configuration Managerを使用して VPN プロファイルで構成できます。 VPN 設定は、[VPNv2 構成サービス プロバイダー (CSP)](https://learn.microsoft.com/ja-jp/windows/client-management/mdm/vpnv2-csp) の **ProfileXML** ノードを使用して構成できます。
@@ -1709,8 +1679,6 @@ ProfileXML を使用して設定を構成した後、[Microsoft Intune管理セ�
 ## VPN ルーティングの決定
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/vpn/vpn-routing
-- Service: windows-client / itpro-security
-- Article date: 2025-01-27
 - Summary: VPN を介してすべてのデータを送信するか、選択したデータのみを送信する方法について説明します。 選択するものは、容量計画とセキュリティの期待に影響します。
 
 ネットワーク ルートは、送信トラフィックに使用するインターフェイスをスタックで判断する際に必要となります。 VPN 構成に関する最も重要な決定事項の 1 つは、すべてのデータを VPN 経由で送信するか (*強制トンネル*)、または一部のデータのみを VPN 経由で送信するか (*分割トンネル*) という点です。 この決定は、接続からの構成、容量計画、およびセキュリティの期待に影響します。
@@ -1757,8 +1725,6 @@ Microsoft Intuneで VPN プロファイルを構成する場合は、スプリ�
 ## VPN セキュリティ機能
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/vpn/vpn-security-features
-- Service: windows-client / itpro-security
-- Article date: 2025-01-27
 - Summary: LockDown VPN やトラフィック フィルターなど、VPN のセキュリティ機能について説明します。
 
 ### Hyper-V ベースのコンテナーと VPN
@@ -1818,8 +1784,6 @@ LockDown VPN をデプロイする場合は、結果として得られる接続�
 ## Wi-Fi 保護 (WPA3、OWE、Wi-Fi 7)
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/wi-fi-protection
-- Service: windows-client / itpro-security
-- Article date: 2026-11-03
 - Summary: Windows Wi-Fi は、Wi-Fi ネットワークに接続するときに、業界標準の認証と暗号化の方法をサポートします。
 
 ### 接続 Wi-Fi の概要
@@ -1873,8 +1837,6 @@ Wi-Fi 7 を有効にするための前提条件:
 ## Windows ファイアウォール
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall
-- Service: windows-client / itpro-security
-- Article date: 2026-11-03
 - Summary: Windows ファイアウォールのセキュリティ機能の概要について説明します。
 
 ### Windows ファイアウォールの概要
@@ -1994,8 +1956,6 @@ Windows ファイアウォールを無効にする適切な方法は、Windows �
 ## グループ ポリシーを使用してファイアウォール規則を構成する
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/configure
-- Service: windows-client / itpro-security
-- Article date: 2026-04-23
 - Summary: セキュリティが強化された Windows ファイアウォール コンソールを使用して、グループ ポリシーを使用してファイアウォール規則を構成する方法について説明します。
 
 この記事では、セキュリティが強化された Windows ファイアウォール コンソールを使用して *Windows ファイアウォール* 規則を構成する方法の例について説明します。
@@ -2180,8 +2140,6 @@ Active Directory ドメインに参加しているデバイスを構成する場
 ## Windows ファイアウォールのログ記録を構成する
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/configure-logging
-- Service: windows-client / itpro-security
-- Article date: 2025-04-07
 - Summary: CSP とグループ ポリシーを使用して、ドロップされたパケットまたは正常な接続をログに記録するように Windows ファイアウォールを構成する方法について説明します。
 
 破棄されたパケットまたは正常な接続をログに記録するように Windows ファイアウォールを構成するには、次を使用できます。
@@ -2339,8 +2297,6 @@ Set-Acl -Path $LogPath -AclObject $NewAcl
 ## コマンド ラインを使用して Windows ファイアウォールを管理する
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/configure-with-command-line
-- Service: windows-client / itpro-security
-- Article date: 2026-05-14
 - Summary: コマンド ラインから Windows ファイアウォールを管理する方法について説明します。 このガイドでは、PowerShell と Netsh を使用して Windows ファイアウォールを管理する方法の例を示します。
 
 この記事では、PowerShell と `netsh.exe` を使用して Windows ファイアウォールを管理する方法の例を示します。これは、Windows ファイアウォールの管理を自動化するために使用できます。
@@ -2719,7 +2675,7 @@ netsh advfirewall consec add rule name="Basic Domain Isolation Policy" profile=d
 ```powershell
 $QMProposal = New-NetIPsecQuickModeCryptoProposal -Encapsulation ESP -ESPHash SHA1 -Encryption DES3
 $QMCryptoSet = New-NetIPsecQuickModeCryptoSet -DisplayName "esp:sha1-des3" -Proposal $QMProposal
-New-NetIPSecRule -DisplayName "Tunnel from HQ to Dallas Branch" -Mode Tunnel -LocalAddress 192.168.0.0/16 -RemoteAddress 192.157.0.0/16 -LocalTunnelEndpoint 1.1.1.1 -RemoteTunnelEndpoint 2.2.2.2 -InboundSecurity Require -OutboundSecurity Require -QuickModeCryptoSet $QMCryptoSet.Name
+New-NetIPSecRule -DisplayName "Tunnel from HQ to Dallas Branch" -Mode Tunnel -LocalAddress 192.168.0.0/16 -RemoteAddress 192.157.0.0/16 -LocalTunnelEndpoint 1.1.1.1 -RemoteTunnelEndpoint 2.2.2.2 -InboundSecurity Require -OutboundSecurity Require -QuickModeCryptoSet $QMCryptoSet.Name
 ```
 
 ## [コマンド プロンプト](#tab/cmd)
@@ -2794,7 +2750,7 @@ $secureMachineGroup = "D:(A;;CC;;;$SIDofSecureMachineGroup)"
 
 ## [PowerShell](#tab/powershell)
 ```powershell
-New-NetFirewallRule -DisplayName "Allow Encrypted Inbound Telnet to Group Members Only" -Program %SystemRoot%\System32\tlntsvr.exe -Protocol TCP -Direction Inbound -Action Allow -LocalPort 23 -Authentication Required -Encryption Required -RemoteUser $secureUserGroup -PolicyStore domain.contoso.com\Server_Isolation
+New-NetFirewallRule -DisplayName "Allow Encrypted Inbound Telnet to Group Members Only" -Program %SystemRoot%\System32\tlntsvr.exe -Protocol TCP -Direction Inbound -Action Allow -LocalPort 23 -Authentication Required -Encryption Required -RemoteUser $secureUserGroup -PolicyStore domain.contoso.com\Server_Isolation
 ```
 
 ## [コマンド プロンプト](#tab/cmd)
@@ -2837,8 +2793,6 @@ netsh advfirewall firewall add rule name="Inbound Secure Bypass Rule" dir=in sec
 ## Windows ファイアウォールの動的キーワード
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/dynamic-keywords
-- Service: windows-client / itpro-security
-- Article date: 2025-04-07
 - Summary: Windows ファイアウォールの動的キーワードと、Windows PowerShellを使用して構成する方法について説明します。
 
 Windows ファイアウォールには、Windows ファイアウォールの構成と管理を簡略化する *動的キーワード*と呼ばれる機能が含まれています。
@@ -3042,8 +2996,6 @@ API 構造の詳細については、「 [ファイアウォール動的キー�
 ## 配信元の監査ログをフィルター処理する
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/filter-origin-documentation
-- Service: windows-client / itpro-security
-- Article date: 2025-04-07
 - Summary: Windows ファイアウォールとフィルター配信元監査ログについて説明し、パケットドロップのトラブルシューティングを行います。
 
 パケット ドロップ イベントを調査するときは、Windows フィルタリング プラットフォーム (WFP) の `Filter Run-Time ID` フィールドを使用して、 `5157` または `5152`を監査できます。
@@ -3182,8 +3134,6 @@ Windows Service Hardening (WSH) の既定のフィルターからのネットワ
 ## Hyper-V ファイアウォール
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/hyper-v-firewall
-- Service: windows-client / itpro-security
-- Article date: 2025-04-07
 - Summary: PowerShell または構成サービス プロバイダー (CSP) を使用して Hyper-V ファイアウォール規則と設定を構成する方法について説明します。
 
 バージョン 22H2 Windows 11以降、Hyper-V ファイアウォールは、windows でホストされているコンテナー (Linux 用 Windows サブシステム (WSL) を含む) との間の受信および送信トラフィックのフィルター処理を可能にするネットワーク ファイアウォール ソリューションです。 この記事では、PowerShell または構成サービス プロバイダー (CSP) を使用して Hyper-V ファイアウォール規則と設定を構成する方法について説明します。
@@ -3315,8 +3265,6 @@ Hyper-V ファイアウォールに関するフィードバックを提供する
 ## 検疫の動作
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/quarantine
-- Service: windows-client / itpro-security
-- Article date: 2025-04-07
 - Summary: Windows ファイアウォールと検疫機能の動作について説明します。
 
 ネットワーク管理者が直面するセキュリティ上の課題の 1 つは、ネットワーク変更後にデバイスを適切に構成することです。
@@ -3507,8 +3455,6 @@ Get-NetIPInterface -InterfaceIndex 5
 ## Windows ファイアウォール規則
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/rules
-- Service: windows-client / itpro-security
-- Article date: 2025-06-06
 - Summary: Windows ファイアウォール規則と設計に関する推奨事項について説明します。
 
 多くの場合、管理者の最初の手順は、 *ファイアウォール規則*を使用してファイアウォール プロファイルをカスタマイズして、アプリケーションやその他の種類のソフトウェアと連携できるようにすることです。 たとえば、管理者またはユーザーは、プログラムに対応するルールを追加するか、ポートまたはプロトコルを開くか、定義済みの種類のトラフィックを許可することを選択できます。
@@ -3633,8 +3579,6 @@ MDM またはグループ ポリシーを使用して規則のマージが無効
 ## Windows ファイアウォール ツール
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/tools
-- Service: windows-client / itpro-security
-- Article date: 2025-04-07
 - Summary: Windows ファイアウォールとファイアウォール規則を構成するために使用できるツールについて説明します。
 
 Windows には、状態を表示し、Windows ファイアウォールを構成するためのさまざまなツールが用意されています。 すべてのツールは、同じ基になるサービスと対話しますが、これらのサービスに対してさまざまなレベルの制御を提供します。
@@ -3731,8 +3675,6 @@ Windows ファイアウォールはレジストリの変更を監視し、何か
 ## Windows ファイアウォールでの UWP アプリの接続に関する問題のトラブルシューティング
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/troubleshooting-uwp-firewall
-- Service: windows-client / itpro-security
-- Article date: 2025-04-07
 - Summary: Windows ファイアウォールでの UWP アプリの接続に関する問題のトラブルシューティング
 
 このドキュメントは、ネットワーク管理者、サポート エンジニア、開発者が UWP アプリのネットワーク接続の問題を調査するのに役立つものです。
@@ -5017,8 +4959,6 @@ UWP ネットワーク接続の問題を一貫して再現できる場合は、�
 ## ゼロ トラスト DNS
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/zero-trust-dns
-- Service: windows-client / itpro-security
-- Article date: 2025-10-30
 - Summary: organization's Windows デバイスの ゼロ トラスト DNS を計画および構成する方法について説明します。
 
 ### ゼロ トラスト DNS (ZTDNS) の概要
@@ -5106,8 +5046,6 @@ Windows ライセンスの詳細については、「[Windows ライセンスの
 ## Zero Trust DNSの実行に関する考慮事項
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/zero-trust-dns/considerations-zero-trust-dns
-- Service: windows-client / itpro-security
-- Article date: 2025-10-30
 - Summary: この記事では、Zero Trust DNS (ZTDNS) がエンタープライズ環境にデプロイされたときに影響を受ける可能性がある主なテクノロジとソリューションと、推奨される軽減策と回避策について説明します。
 
 この記事では、Zero Trust DNS (ZTDNS) がエンタープライズ環境にデプロイされたときに影響を受ける可能性がある主なテクノロジとソリューションと、推奨される軽減策と回避策について説明します。
@@ -5249,8 +5187,6 @@ ZTDNS は、ゼロ トラスト原則に沿った強力なセキュリティ機�
 ## Zero Trust DNSのデプロイ
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/zero-trust-dns/deploying-zero-trust-dns
-- Service: windows-client / itpro-security
-- Article date: 2025-10-30
 - Summary: この記事では、必須の手順、構成オプション、デプロイに関する考慮事項など、Windows 11 Enterprise環境にZero Trust DNS (ZTDNS) をデプロイするための包括的なガイダンスを提供します。
 
 この記事では、必須の手順、構成オプション、デプロイに関する考慮事項など、Windows 11 Enterprise環境にZero Trust DNS (ZTDNS) をデプロイするための包括的なガイダンスを提供します。
@@ -5487,8 +5423,6 @@ ZTDNS のデプロイ中に予期しない接続の問題が発生した場合:
 ## Zero Trust DNS コマンド
 
 - Source: https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/zero-trust-dns/zero-trust-dns-commands
-- Service: windows-client / itpro-security
-- Article date: 2025-10-30
 - Summary: この記事では、Zero Trust DNS (ZTDNS) の構成と管理に使用できるすべてのコマンドの一覧を示します。
 
 この記事では、Zero Trust DNS (ZTDNS) の構成と管理に使用できるすべてのコマンドの一覧を示します。

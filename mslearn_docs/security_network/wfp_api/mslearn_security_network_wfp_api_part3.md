@@ -1,404 +1,7 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Windows Filtering Platform API リファレンス (fwpmu / IPsec など) (part 3)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 174
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_notify_fn2"} -->
-## FWPS_CALLOUT_NOTIFY_FN2 - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_notify_fn2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-07
-- Summary: フィルター エンジンは、吹き出しの notifyFn2 吹き出し関数を呼び出して、引き出し線に関連付けられているイベントについて吹き出しドライバーに通知します。
-
-フィルター エンジンは、吹き出しの **notifyFn2** 吹き出し関数を呼び出して、引き出し線に関連付けられているイベントについて吹き出しドライバーに通知します。
-
-注意
-
-**notifyFn2** は、Windows 8 以降で使用される **notifyFn** の特定のバージョンです。 詳細については、「 [WFP のバージョンに依存しない名前」および「特定のバージョンの Windows を対象とする](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wfp-version-independent-names-and-targeting-specific-versions-of-windows)」を参照してください。 Windows 7 の場合、 **notifyFn1** を使用できます。 Windows Vista の場合、 **notifyFn0** を使用できます。
-
-### 構文
-
-```cpp
-FWPS_CALLOUT_NOTIFY_FN2 FwpsCalloutNotifyFn2;
-
-NTSTATUS FwpsCalloutNotifyFn2(
-  FWPS_CALLOUT_NOTIFY_TYPE notifyType,
-  const GUID *filterKey,
-  FWPS_FILTER2 *filter
-)
-{...}
-```
-
-### パラメーター
-
-`notifyType`
-
-フィルター エンジンが吹き出しに送信する通知の種類を示す 値。 このパラメーターの有効な値は次のとおりです。
-
-**FWPS\_CALLOUT\_NOTIFY\_ADD\_FILTER**。 フィルターのアクションの吹き出しを指定するフィルター エンジンにフィルターが追加されています。
-
-**FWPS\_CALLOUT\_NOTIFY\_DELETE\_FILTER**。 フィルターのアクションの吹き出しを指定するフィルター エンジンからフィルターが削除されています。
-
-**FWPS\_CALLOUT\_NOTIFY\_TYPE\_MAX**。 テスト目的の最大値。
-
-`filterKey`
-
-フィルターを追加または削除しているアプリケーションまたはドライバーによって指定された、フィルターの管理識別子へのポインター。 *notifyType* パラメーターが **FWPS\_CALLOUT\_NOTIFY\_DELETE\_FILTER** に設定されている場合は **NULL** にする必要があります。 詳細については、「解説」を参照してください。
-
-`filter`
-
-[FWPS_FILTER2](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter2)構造体へのポインター。 この構造体は、フィルター エンジンに追加または削除されるフィルターを表します。
-
-吹き出しの **notifyFn2** 吹き出し関数は、フィルターがフィルター エンジンに追加されるときに、この構造体の *コンテキスト* メンバーを、引き出しドライバーが指定したコンテキスト構造を指すよう設定できます。 このコンテキスト構造はフィルター エンジンに対して不透明であり、引き出し線ドライバーの **classifyFn2** 吹き出し関数によって使用され、フィルター エンジンによる呼び出し間のドライバー固有のデータまたは状態情報を引き出しドライバーの **classifyFn2** 吹き出し関数に保持できます。
-
-吹き出しの **notifyFn2** 吹き出し関数は、フィルター エンジンからフィルターが削除されたときに、フィルターに関連付けられている任意のコンテキストをクリーンアップできます。
-
-### 戻り値
-
-吹き出しの **notifyFn2** 関数は、次のいずれかの **NTSTATUS** コードを返します。
-
-| リターン コード | 説明 |
-| --- | --- |
-| STATUS\_SUCCESS | 吹き出しドライバーは、フィルター エンジンからの通知を受け入れます。 |
-| その他の状態コード | エラーが発生しました。 *notifyType* パラメーターが**FWPS\_CALLOUT\_NOTIFY\_ADD\_FILTER**場合、フィルターはフィルター エンジンに追加されません。 *notifyType* パラメーターが**FWPS\_CALLOUT\_NOTIFY\_DELETE\_FILTER**場合でも、フィルター はフィルター エンジンから削除されます。 |
-
-### 注釈
-
-吹き出しドライバーは、 **FwpsCalloutRegister2** 関数を呼び出すことによって、吹き出しの吹き出し関数をフィルター エンジンに登録します。
-
-フィルター エンジンは、吹き出しの **notifyFn2** 吹き出し関数を呼び出して、引き出し線に関連付けられているイベントについて吹き出しドライバーに通知します。 吹き出しドライバーの **notifyFn2** 吹き出し関数が *notifyType* パラメーターで渡される通知の種類を認識しない場合は、通知を無視し、 **STATUS\_SUCCESS**を返します。
-
-フィルターのアクションの吹き出しを指定するフィルターがフィルター エンジンに既に追加された後に、引き出し線ドライバーがフィルター エンジンに引き出し線を登録した場合、フィルター エンジンは引き出しドライバーの **notifyFn2** 吹き出し関数を呼び出して、既存のフィルターの吹き出しを通知しません。 フィルター エンジンは、吹き出しドライバーの **notifyFn2** 吹き出し関数を呼び出して、フィルターのアクションの引き出し線を指定する新しいフィルターがフィルター エンジンに追加されたときに吹き出しを通知します。 このような場合、吹き出しの **notifyFn2** 吹き出し関数は、フィルターのアクションの吹き出しを指定するフィルター エンジン内のすべてのフィルターに対して呼び出されない場合があります。 吹き出しドライバーがフィルター エンジンの起動後に吹き出しを登録し、フィルターのアクションの吹き出しを指定するフィルター エンジン内のすべてのフィルターについて引き出し線を認識する必要がある場合、吹き出しドライバーは、フィルター エンジン内のすべてのフィルターを列挙し、フィルターのアクションの吹き出しを指定するフィルターの結果の一覧を並べ替えるために、適切な管理機能を呼び出す必要があります。 これらの [関数の呼び出しの詳細については、「他の Windows フィルター プラットフォーム関数](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/calling-other-windows-filtering-platform-functions) の呼び出し」を参照してください。
-
-フィルターのアクションの吹き出しを指定するフィルターがフィルター エンジンから削除されると、フィルター エンジンは引き出しドライバーの **notifyFn2** 吹き出し関数を呼び出し、notifyType パラメーターにFWP\_CALLOUT\_NOTIFY\_DELETE\_FILTERを渡し、filterKey パラメーターに **NULL を** 渡します。 詳細については、「 [通知コールアウトの処理](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/processing-notify-callouts)」を参照してください。
-
-### 要件
-
-| 要件 | 値 |
-| --- | --- |
-| **Header** | fwpsu.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_notify_fn3"} -->
-## FWPS_CALLOUT_NOTIFY_FN3 - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nc-fwpsu-fwps_callout_notify_fn3
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-07
-- Summary: TBD
-
-吹き出しフィルターが一致したときに分類中に呼び出される関数のバージョン 3。 違いは、このコールバックが [FWPS_FILTER3](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter3) 構造体を返す点です。
-
-### 構文
-
-```cpp
-FWPS_CALLOUT_NOTIFY_FN3 FwpsCalloutNotifyFn3;
-
-NTSTATUS FwpsCalloutNotifyFn3(
-  FWPS_CALLOUT_NOTIFY_TYPE notifyType,
-  const GUID *filterKey,
-  FWPS_FILTER3 *filter
-)
-{...}
-```
-
-### パラメーター
-
-`notifyType`
-
-フィルター エンジンが吹き出しに送信する通知の種類を示す 値。 このパラメーターの有効な値は次のとおりです。
-
-**FWPS\_CALLOUT\_NOTIFY\_ADD\_FILTER**。 フィルターのアクションの吹き出しを指定するフィルター エンジンにフィルターが追加されています。
-
-**FWPS\_CALLOUT\_NOTIFY\_DELETE\_FILTER**。 フィルターのアクションの吹き出しを指定するフィルター エンジンからフィルターが削除されています。
-
-**FWPS\_CALLOUT\_NOTIFY\_TYPE\_MAX**。 テスト目的の最大値。
-
-`filterKey`
-
-フィルターを追加または削除しているアプリケーションまたはドライバーによって指定された、フィルターの管理識別子へのポインター。 *notifyType* パラメーターが **FWPS\_CALLOUT\_NOTIFY\_DELETE\_FILTER** に設定されている場合は **NULL にする**必要があります。 詳細については、「解説」を参照してください。
-
-`filter`
-
-[FWPS_FILTER3](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpstypes/ns-fwpstypes-fwps_filter3)構造体へのポインター。 この構造体は、フィルター エンジンに追加または削除されるフィルターについて説明します。
-
-吹き出しの **notifyFn3** 吹き出し関数は、フィルターがフィルター エンジンに追加されるときに、この構造体の *コンテキスト* メンバーが引き出しドライバーから提供されるコンテキスト構造を指すよう設定できます。 このコンテキスト構造はフィルター エンジンに対して不透明であり、引き出しドライバーの **classifyFn3** 吹き出し関数で使用して、フィルター エンジンによる呼び出し間のドライバー固有のデータまたは状態情報を引き出しドライバーの **classifyFn3** 吹き出し関数に保持できます。
-
-吹き出しの **notifyFn3** 吹き出し関数は、フィルター エンジンからフィルターが削除されたときに、フィルターに関連付けられている任意のコンテキストをクリーンアップできます。
-
-### 戻り値
-
-吹き出しの **notifyFn3** 関数は、次のいずれかの **NTSTATUS** コードを返します。
-
-| リターン コード | 説明 |
-| --- | --- |
-| STATUS\_SUCCESS | 吹き出しドライバーは、フィルター エンジンからの通知を受け入れます。 |
-| その他の状態コード | エラーが発生しました。 *notifyType* パラメーターが**FWPS\_CALLOUT\_NOTIFY\_ADD\_FILTER**されている場合、フィルターはフィルター エンジンに追加されません。 *notifyType* パラメーターが**FWPS\_CALLOUT\_NOTIFY\_DELETE\_FILTER**されている場合でも、フィルター はフィルター エンジンから削除されます。 |
-
-### 注釈
-
-吹き出しドライバーは **、FwpsCalloutRegister2** 関数を呼び出すことによって、吹き出しの吹き出し関数をフィルター エンジンに登録します。
-
-フィルター エンジンは、コールアウトの **notifyFn3** 吹き出し関数を呼び出して、吹き出しに関連付けられているイベントについてコールアウト ドライバーに通知します。 コールアウト ドライバーの **notifyFn3** 吹き出し関数が *notifyType* パラメーターで渡された通知の種類を認識しない場合、通知は無視され、 **STATUS\_SUCCESS**が返されます。
-
-フィルター のアクションの吹き出しを指定するフィルターが既にフィルター エンジンに追加された後に、引き出し線ドライバーがフィルター エンジンに引き出し線を登録した場合、フィルター エンジンはコールアウト ドライバーの **notifyFn3** 吹き出し関数を呼び出して、既存のフィルターに関する吹き出しを通知しません。 フィルター エンジンは、吹き出しドライバーの **notifyFn3** 吹き出し関数を呼び出して、フィルターのアクションの吹き出しを指定する新しいフィルターがフィルター エンジンに追加されたときに吹き出しを通知します。 このような場合、吹き出しの **notifyFn3** 吹き出し関数は、フィルターのアクションの吹き出しを指定するフィルター エンジン内のすべてのフィルターに対して呼び出されない場合があります。 吹き出しドライバーがフィルター エンジンの起動後に引き出し線を登録し、フィルターのアクションの吹き出しを指定するフィルター エンジン内のすべてのフィルターを引き出し線が認識する必要がある場合、吹き出しドライバーは、フィルター エンジン内のすべてのフィルターを列挙し、フィルターのアクションの吹き出しを指定するフィルターの結果の一覧を並べ替える適切な管理機能を呼び出す必要があります。 これらの関数 [の呼び出しの詳細については、「他の Windows フィルター プラットフォーム関数](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/calling-other-windows-filtering-platform-functions) の呼び出し」を参照してください。
-
-フィルターのアクションの吹き出しを指定するフィルターがフィルター エンジンから削除されると、フィルター エンジンは引き出しドライバーの **notifyFn3** 吹き出し関数を呼び出し、notifyType パラメーターに FWP\_CALLOUT\_NOTIFY\_DELETE\_FILTERを渡し、filterKey パラメーターに **NULL を** 渡します。 詳細については、「 [通知コールアウトの処理](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/processing-notify-callouts)」を参照してください。
-
-### 要件
-
-| 要件 | 値 |
-| --- | --- |
-| **Header** | fwpsu.h |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers"} -->
-## FWPS_BUILTIN_LAYERS - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-28
-- Summary: 組み込みのランタイム フィルター レイヤー識別子を指定する定数を定義します。 それぞれは、ローカル一意識別子 (LUID) で表されます。これは 64 ビットのサイズです。
-
-組み込みのランタイム フィルター レイヤー識別子を指定する定数を定義します。 それぞれは、ローカル一意識別子 (LUID) で表されます。これは 64 ビットのサイズです。
-
-注意
-
-ランタイム レイヤー識別子の末尾にある V4 および V6 サフィックスは、レイヤーが IPv4 ネットワーク スタックに配置されているか、IPv6 ネットワーク スタックに配置されているかを示します。
-
-### 構文
-
-```cpp
-typedef enum FWPS_BUILTIN_LAYERS_ {
-  FWPS_LAYER_INBOUND_IPPACKET_V4,
-  FWPS_LAYER_INBOUND_IPPACKET_V4_DISCARD,
-  FWPS_LAYER_INBOUND_IPPACKET_V6,
-  FWPS_LAYER_INBOUND_IPPACKET_V6_DISCARD,
-  FWPS_LAYER_OUTBOUND_IPPACKET_V4,
-  FWPS_LAYER_OUTBOUND_IPPACKET_V4_DISCARD,
-  FWPS_LAYER_OUTBOUND_IPPACKET_V6,
-  FWPS_LAYER_OUTBOUND_IPPACKET_V6_DISCARD,
-  FWPS_LAYER_IPFORWARD_V4,
-  FWPS_LAYER_IPFORWARD_V4_DISCARD,
-  FWPS_LAYER_IPFORWARD_V6,
-  FWPS_LAYER_IPFORWARD_V6_DISCARD,
-  FWPS_LAYER_INBOUND_TRANSPORT_V4,
-  FWPS_LAYER_INBOUND_TRANSPORT_V4_DISCARD,
-  FWPS_LAYER_INBOUND_TRANSPORT_V6,
-  FWPS_LAYER_INBOUND_TRANSPORT_V6_DISCARD,
-  FWPS_LAYER_OUTBOUND_TRANSPORT_V4,
-  FWPS_LAYER_OUTBOUND_TRANSPORT_V4_DISCARD,
-  FWPS_LAYER_OUTBOUND_TRANSPORT_V6,
-  FWPS_LAYER_OUTBOUND_TRANSPORT_V6_DISCARD,
-  FWPS_LAYER_STREAM_V4,
-  FWPS_LAYER_STREAM_V4_DISCARD,
-  FWPS_LAYER_STREAM_V6,
-  FWPS_LAYER_STREAM_V6_DISCARD,
-  FWPS_LAYER_DATAGRAM_DATA_V4,
-  FWPS_LAYER_DATAGRAM_DATA_V4_DISCARD,
-  FWPS_LAYER_DATAGRAM_DATA_V6,
-  FWPS_LAYER_DATAGRAM_DATA_V6_DISCARD,
-  FWPS_LAYER_INBOUND_ICMP_ERROR_V4,
-  FWPS_LAYER_INBOUND_ICMP_ERROR_V4_DISCARD,
-  FWPS_LAYER_INBOUND_ICMP_ERROR_V6,
-  FWPS_LAYER_INBOUND_ICMP_ERROR_V6_DISCARD,
-  FWPS_LAYER_OUTBOUND_ICMP_ERROR_V4,
-  FWPS_LAYER_OUTBOUND_ICMP_ERROR_V4_DISCARD,
-  FWPS_LAYER_OUTBOUND_ICMP_ERROR_V6,
-  FWPS_LAYER_OUTBOUND_ICMP_ERROR_V6_DISCARD,
-  FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4,
-  FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4_DISCARD,
-  FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6,
-  FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6_DISCARD,
-  FWPS_LAYER_ALE_AUTH_LISTEN_V4,
-  FWPS_LAYER_ALE_AUTH_LISTEN_V4_DISCARD,
-  FWPS_LAYER_ALE_AUTH_LISTEN_V6,
-  FWPS_LAYER_ALE_AUTH_LISTEN_V6_DISCARD,
-  FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V4,
-  FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V4_DISCARD,
-  FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V6,
-  FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V6_DISCARD,
-  FWPS_LAYER_ALE_AUTH_CONNECT_V4,
-  FWPS_LAYER_ALE_AUTH_CONNECT_V4_DISCARD,
-  FWPS_LAYER_ALE_AUTH_CONNECT_V6,
-  FWPS_LAYER_ALE_AUTH_CONNECT_V6_DISCARD,
-  FWPS_LAYER_ALE_FLOW_ESTABLISHED_V4,
-  FWPS_LAYER_ALE_FLOW_ESTABLISHED_V4_DISCARD,
-  FWPS_LAYER_ALE_FLOW_ESTABLISHED_V6,
-  FWPS_LAYER_ALE_FLOW_ESTABLISHED_V6_DISCARD,
-  FWPS_LAYER_INBOUND_MAC_FRAME_ETHERNET,
-  FWPS_LAYER_OUTBOUND_MAC_FRAME_ETHERNET,
-  FWPS_LAYER_RESERVED1_V4,
-  FWPS_LAYER_RESERVED1_V6,
-  FWPS_LAYER_NAME_RESOLUTION_CACHE_V4,
-  FWPS_LAYER_NAME_RESOLUTION_CACHE_V6,
-  FWPS_LAYER_ALE_RESOURCE_RELEASE_V4,
-  FWPS_LAYER_ALE_RESOURCE_RELEASE_V6,
-  FWPS_LAYER_ALE_ENDPOINT_CLOSURE_V4,
-  FWPS_LAYER_ALE_ENDPOINT_CLOSURE_V6,
-  FWPS_LAYER_ALE_CONNECT_REDIRECT_V4,
-  FWPS_LAYER_ALE_CONNECT_REDIRECT_V6,
-  FWPS_LAYER_ALE_BIND_REDIRECT_V4,
-  FWPS_LAYER_ALE_BIND_REDIRECT_V6,
-  FWPS_LAYER_STREAM_PACKET_V4,
-  FWPS_LAYER_STREAM_PACKET_V6,
-  FWPS_LAYER_INGRESS_VSWITCH_ETHERNET,
-  FWPS_LAYER_EGRESS_VSWITCH_ETHERNET,
-  FWPS_LAYER_INGRESS_VSWITCH_TRANSPORT_V4,
-  FWPS_LAYER_INGRESS_VSWITCH_TRANSPORT_V6,
-  FWPS_LAYER_EGRESS_VSWITCH_TRANSPORT_V4,
-  FWPS_LAYER_EGRESS_VSWITCH_TRANSPORT_V6,
-  FWPS_LAYER_INBOUND_TRANSPORT_FAST,
-  FWPS_LAYER_OUTBOUND_TRANSPORT_FAST,
-  FWPS_LAYER_INBOUND_MAC_FRAME_NATIVE_FAST,
-  FWPS_LAYER_OUTBOUND_MAC_FRAME_NATIVE_FAST,
-  FWPS_LAYER_INBOUND_RESERVED2,
-  FWPS_LAYER_RESERVED_LAYER_9,
-  FWPS_LAYER_RESERVED_LAYER_10,
-  FWPS_LAYER_OUTBOUND_NETWORK_CONNECTION_POLICY_V4,
-  FWPS_LAYER_OUTBOUND_NETWORK_CONNECTION_POLICY_V6,
-  FWPS_LAYER_IPSEC_KM_DEMUX_V4,
-  FWPS_LAYER_IPSEC_KM_DEMUX_V6,
-  FWPS_LAYER_IPSEC_V4,
-  FWPS_LAYER_IPSEC_V6,
-  FWPS_LAYER_IKEEXT_V4,
-  FWPS_LAYER_IKEEXT_V6,
-  FWPS_LAYER_RPC_UM,
-  FWPS_LAYER_RPC_EPMAP,
-  FWPS_LAYER_RPC_EP_ADD,
-  FWPS_LAYER_RPC_PROXY_CONN,
-  FWPS_LAYER_RPC_PROXY_IF,
-  FWPS_LAYER_KM_AUTHORIZATION,
-  FWPS_BUILTIN_LAYER_MAX
-} FWPS_BUILTIN_LAYERS;
-```
-
-### 定数
-
-| - |
-| --- |
-| `FWPS_LAYER_INBOUND_IPPACKET_V4`このフィルター処理レイヤーは、受信パケットの IP ヘッダーが解析された直後の IP ヘッダー処理が行われる前に、受信パスに配置されます。 IPsec 暗号化解除または再構成は行われません。 |
-| `FWPS_LAYER_INBOUND_IPPACKET_V4_DISCARD`このフィルタリング層は、ネットワーク層で破棄された受信パケットを処理するための受信パスに配置されます。 |
-| `FWPS_LAYER_INBOUND_IPPACKET_V6`このフィルター処理レイヤーは、受信パケットの IP ヘッダーが解析された直後の IP ヘッダー処理が行われる前に、受信パスに配置されます。 IPsec 暗号化解除または再構成は行われません。 |
-| `FWPS_LAYER_INBOUND_IPPACKET_V6_DISCARD`このフィルタリング層は、ネットワーク層で破棄された受信パケットを処理するための受信パスに配置されます。 |
-| `FWPS_LAYER_OUTBOUND_IPPACKET_V4`このフィルターレイヤーは、送信されたパケットが断片化を評価される直前の送信パスにあります。 すべての IP ヘッダー処理が完了し、すべての拡張機能ヘッダーが配置されます。 IPsec 認証と暗号化は既に行われました。 |
-| `FWPS_LAYER_OUTBOUND_IPPACKET_V4_DISCARD`このフィルターレイヤーは、ネットワーク層で破棄された送信パケットを処理するための送信パスにあります。 |
-| `FWPS_LAYER_OUTBOUND_IPPACKET_V6`このフィルターレイヤーは、送信されたパケットが断片化を評価される直前の送信パスにあります。 すべての IP ヘッダー処理が完了し、すべての拡張機能ヘッダーが配置されます。 IPsec 認証と暗号化は既に行われました。 |
-| `FWPS_LAYER_OUTBOUND_IPPACKET_V6_DISCARD`このフィルターレイヤーは、ネットワーク層で破棄された送信パケットを処理するための送信パスにあります。 |
-| `FWPS_LAYER_IPFORWARD_V4`このフィルタリング レイヤは、受信パケットが転送されるポイントの転送パスに配置されます。 |
-| `FWPS_LAYER_IPFORWARD_V4_DISCARD`このフィルタリング レイヤは、転送レイヤで破棄された転送パケットを処理するための転送パスにあります。 |
-| `FWPS_LAYER_IPFORWARD_V6`このフィルタリング レイヤは、受信パケットが転送されるポイントの転送パスに配置されます。 |
-| `FWPS_LAYER_IPFORWARD_V6_DISCARD`このフィルタリング レイヤは、転送レイヤで破棄された転送パケットを処理するための転送パスにあります。 |
-| `FWPS_LAYER_INBOUND_TRANSPORT_V4`このフィルターレイヤーは、受信パケットのヘッダーがトランスポート層のネットワーク スタックによって解析された直後、トランスポート層の処理が行われる前に、受信パスに配置されます。 |
-| `FWPS_LAYER_INBOUND_TRANSPORT_V4_DISCARD`このフィルタリング層は、トランスポート層で破棄された受信パケットを処理するための受信パスにあります。 |
-| `FWPS_LAYER_INBOUND_TRANSPORT_V6`このフィルターレイヤーは、受信パケットのヘッダーがトランスポート層のネットワーク スタックによって解析された直後、トランスポート層の処理が行われる前に、受信パスに配置されます。 |
-| `FWPS_LAYER_INBOUND_TRANSPORT_V6_DISCARD`このフィルタリング層は、トランスポート層で破棄された受信パケットを処理するための受信パスにあります。 |
-| `FWPS_LAYER_OUTBOUND_TRANSPORT_V4`このフィルターレイヤーは、送信されたパケットが処理のためにネットワーク層に渡された直後に、ネットワーク層の処理が行われる前に送信パスに配置されます。 このフィルター処理レイヤーは、トランスポート層の下部ではなくネットワーク層の上部に配置されるため、サードパーティのトランスポートまたは生パケットによって送信されるすべてのパケットがこのレイヤーでフィルター処理されます。 |
-| `FWPS_LAYER_OUTBOUND_TRANSPORT_V4_DISCARD`このフィルターレイヤーは、トランスポート層で破棄された送信パケットを処理するための送信パスにあります。 |
-| `FWPS_LAYER_OUTBOUND_TRANSPORT_V6`このフィルターレイヤーは、送信されたパケットが処理のためにネットワーク層に渡された直後に、ネットワーク層の処理が行われる前に送信パスに配置されます。 このフィルター処理レイヤーは、トランスポート層の下部ではなくネットワーク層の上部に配置されるため、サードパーティのトランスポートまたは生パケットによって送信されるすべてのパケットがこのレイヤーでフィルター処理されます。 |
-| `FWPS_LAYER_OUTBOUND_TRANSPORT_V6_DISCARD`このフィルターレイヤーは、トランスポート層で破棄された送信パケットを処理するための送信パスにあります。 |
-| `FWPS_LAYER_STREAM_V4`このフィルターレイヤーは、ストリーム データ パスにあります。 このレイヤーを使用すると、ストリームごとにネットワーク データを処理できます。 ストリーム レイヤーでは、ネットワーク データは双方向です。 |
-| `FWPS_LAYER_STREAM_V4_DISCARD`このフィルターレイヤーは、今後使用するために予約されています。 |
-| `FWPS_LAYER_STREAM_V6`このフィルターレイヤーは、ストリーム データ パスにあります。 このレイヤーを使用すると、ストリームごとにネットワーク データを処理できます。 ストリーム レイヤーでは、ネットワーク データは双方向です。 |
-| `FWPS_LAYER_STREAM_V6_DISCARD`このフィルターレイヤーは、今後使用するために予約されています。 |
-| `FWPS_LAYER_DATAGRAM_DATA_V4`このフィルターレイヤーは、データグラム のデータ パスにあります。 このレイヤーを使用すると、データグラムごとにネットワーク データを処理できます。 データグラム レイヤーでは、ネットワーク データは双方向です。 |
-| `FWPS_LAYER_DATAGRAM_DATA_V4_DISCARD`このフィルターレイヤーは、破棄されたデータグラムを処理するためのデータグラム データ パスにあります。 |
-| `FWPS_LAYER_DATAGRAM_DATA_V6`このフィルターレイヤーは、データグラム のデータ パスにあります。 このレイヤーを使用すると、データグラムごとにネットワーク データを処理できます。 データグラム レイヤーでは、ネットワーク データは双方向です。 |
-| `FWPS_LAYER_DATAGRAM_DATA_V6_DISCARD`このフィルターレイヤーは、破棄されたデータグラムを処理するためのデータグラム データ パスにあります。 |
-| `FWPS_LAYER_INBOUND_ICMP_ERROR_V4`このフィルター処理レイヤーは、トランスポート プロトコルの受信 ICMP メッセージを処理するための受信パスにあります。 |
-| `FWPS_LAYER_INBOUND_ICMP_ERROR_V4_DISCARD`このフィルター処理レイヤーは、破棄された受信 ICMP メッセージを処理するための受信パスにあります。 |
-| `FWPS_LAYER_INBOUND_ICMP_ERROR_V6`このフィルター処理レイヤーは、トランスポート プロトコルの受信 ICMP メッセージを処理するための受信パスにあります。 |
-| `FWPS_LAYER_INBOUND_ICMP_ERROR_V6_DISCARD`このフィルター処理レイヤーは、破棄された受信 ICMP メッセージを処理するための受信パスにあります。 |
-| `FWPS_LAYER_OUTBOUND_ICMP_ERROR_V4`このフィルターレイヤーは、トランスポート プロトコル用に送信された ICMP メッセージを処理するための送信パスにあります。 |
-| `FWPS_LAYER_OUTBOUND_ICMP_ERROR_V4_DISCARD`このフィルター処理レイヤーは、破棄された送信 ICMP メッセージを処理するための送信パスにあります。 |
-| `FWPS_LAYER_OUTBOUND_ICMP_ERROR_V6`このフィルターレイヤーは、トランスポート プロトコル用に送信された ICMP メッセージを処理するための送信パスにあります。 |
-| `FWPS_LAYER_OUTBOUND_ICMP_ERROR_V6_DISCARD`このフィルター処理レイヤーは、破棄された送信 ICMP メッセージを処理するための送信パスにあります。 |
-| `FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4`このフィルターレイヤーを使用すると、トランスポート ポートの割り当て、バインド要求、無差別モード要求、および生モード要求を承認できます。 |
-| `FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4_DISCARD`このフィルターレイヤーを使用すると、トランスポート ポートの割り当て、バインド要求、無差別モード要求、生モード要求の破棄された項目を処理できます。 |
-| `FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6`このフィルターレイヤーを使用すると、トランスポート ポートの割り当て、バインド要求、無差別モード要求、および生モード要求を承認できます。 |
-| `FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6_DISCARD`このフィルターレイヤーを使用すると、トランスポート ポートの割り当て、バインド要求、無差別モード要求、生モード要求の破棄された項目を処理できます。 |
-| `FWPS_LAYER_ALE_AUTH_LISTEN_V4`このフィルターレイヤーを使用すると、TCP リッスン要求を承認できます。 |
-| `FWPS_LAYER_ALE_AUTH_LISTEN_V4_DISCARD`このフィルター処理レイヤーを使用すると、破棄された TCP リッスン要求を処理できます。 |
-| `FWPS_LAYER_ALE_AUTH_LISTEN_V6`このフィルターレイヤーを使用すると、TCP リッスン要求を承認できます。 |
-| `FWPS_LAYER_ALE_AUTH_LISTEN_V6_DISCARD`このフィルター処理レイヤーを使用すると、破棄された TCP リッスン要求を処理できます。 |
-| `FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V4`このフィルターレイヤーを使用すると、受信 TCP 接続の受け入れ要求を承認するだけでなく、受信した最初のパケットに基づいて受信した TCP 以外のトラフィックを承認することもできます。 |
-| `FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V4_DISCARD`このフィルター処理レイヤーを使用すると、破棄された受信 TCP 接続の要求を受け入れる処理と、破棄された TCP 以外の受信トラフィックに対する承認を処理できます。 |
-| `FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V6`このフィルターレイヤーを使用すると、受信 TCP 接続の受け入れ要求を承認するだけでなく、受信した最初のパケットに基づいて受信した TCP 以外のトラフィックを承認することもできます。 |
-| `FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V6_DISCARD`このフィルター処理レイヤーを使用すると、破棄された受信 TCP 接続の要求を受け入れる処理と、破棄された TCP 以外の受信トラフィックに対する承認を処理できます。 |
-| `FWPS_LAYER_ALE_AUTH_CONNECT_V4`このフィルターレイヤーを使用すると、送信 TCP 接続の接続要求を承認できるほか、送信された最初のパケットに基づいて TCP 以外の送信トラフィックを承認できます。 |
-| `FWPS_LAYER_ALE_AUTH_CONNECT_V4_DISCARD`このフィルター処理レイヤーを使用すると、破棄された送信 TCP 接続の接続要求を処理できるほか、破棄された TCP 以外の送信トラフィックに対する承認を処理できます。 |
-| `FWPS_LAYER_ALE_AUTH_CONNECT_V6`このフィルターレイヤーを使用すると、送信 TCP 接続の接続要求を承認できるほか、送信された最初のパケットに基づいて TCP 以外の送信トラフィックを承認できます。 |
-| `FWPS_LAYER_ALE_AUTH_CONNECT_V6_DISCARD`このフィルター処理レイヤーを使用すると、破棄された送信 TCP 接続の接続要求を処理できるほか、破棄された TCP 以外の送信トラフィックに対する承認を処理できます。 |
-| `FWPS_LAYER_ALE_FLOW_ESTABLISHED_V4`このフィルターレイヤーを使用すると、TCP 接続が確立されたとき、または TCP 以外のトラフィックが承認されたときの通知が可能になります。 |
-| `FWPS_LAYER_ALE_FLOW_ESTABLISHED_V4_DISCARD`このフィルター処理レイヤーを使用すると、確立された TCP 接続がフロー確立レイヤーで破棄された場合や、承認された TCP 以外のトラフィックがフロー確立レイヤーで破棄された場合に処理できます。 |
-| `FWPS_LAYER_ALE_FLOW_ESTABLISHED_V6`このフィルターレイヤーを使用すると、TCP 接続が確立されたとき、または TCP 以外のトラフィックが承認されたときの通知が可能になります。 |
-| `FWPS_LAYER_ALE_FLOW_ESTABLISHED_V6_DISCARD`このフィルター処理レイヤーを使用すると、確立された TCP 接続がフロー確立レイヤーで破棄された場合や、承認された TCP 以外のトラフィックがフロー確立レイヤーで破棄された場合に処理できます。 |
-| `FWPS_LAYER_INBOUND_MAC_FRAME_ETHERNET`このフィルターレイヤーを使用すると、受信の下位 (NDIS プロトコル ドライバー) レイヤーで MAC フレーム データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
-| `FWPS_LAYER_OUTBOUND_MAC_FRAME_ETHERNET`このフィルターレイヤーを使用すると、送信上限 (NDIS プロトコル ドライバー) レイヤーの MAC フレーム データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
-| `FWPS_LAYER_RESERVED1_V4`このフィルターレイヤーはサポートされていません。 |
-| `FWPS_LAYER_RESERVED1_V6`このフィルターレイヤーはサポートされていません。 |
-| `FWPS_LAYER_NAME_RESOLUTION_CACHE_V4`このフィルター レイヤーを使用すると、システムによって最近解決された名前に対してクエリを実行できます。 |
-| `FWPS_LAYER_NAME_RESOLUTION_CACHE_V6`このフィルター レイヤーを使用すると、システムによって最近解決された名前に対してクエリを実行できます。 |
-| `FWPS_LAYER_ALE_RESOURCE_RELEASE_V4`このフィルターレイヤーは、ALE\_RESOURCE\_ASSIGNMENTレイヤーのいずれかでコールアウト ドライバーによって割り当てられたリソースを再利用する機会として使用されます。 |
-| `FWPS_LAYER_ALE_RESOURCE_RELEASE_V6`このフィルターレイヤーは、ALE\_RESOURCE\_ASSIGNMENTレイヤーのいずれかでコールアウト ドライバーによって割り当てられたリソースを再利用する機会として使用されます。 |
-| `FWPS_LAYER_ALE_ENDPOINT_CLOSURE_V4`このフィルターレイヤーは、ALE\_AUTH\_CONNECTまたはALE\_AUTH\_RECV\_ACCEPTのいずれかのレイヤーでコールアウト ドライバーによって割り当てられたリソースを再利用する機会として使用されます。 |
-| `FWPS_LAYER_ALE_ENDPOINT_CLOSURE_V6`このフィルターレイヤーは、ALE\_AUTH\_CONNECTまたはALE\_AUTH\_RECV\_ACCEPTのいずれかのレイヤーでコールアウト ドライバーによって割り当てられたリソースを再利用する機会として使用されます。 |
-| `FWPS_LAYER_ALE_CONNECT_REDIRECT_V4`このフィルターレイヤーを使用すると、接続要求を別の IPV4/IPV6 アドレスと TCP/UDP ポートにリダイレクトできます。 |
-| `FWPS_LAYER_ALE_CONNECT_REDIRECT_V6`このフィルターレイヤーを使用すると、接続要求を別の IPV4/IPV6 アドレスと TCP/UDP ポートにリダイレクトできます。 |
-| `FWPS_LAYER_ALE_BIND_REDIRECT_V4`このフィルターレイヤーを使用すると、バインド要求を別のローカル IPV4/IPV6 アドレスやローカル TCP/UDP ポートにリダイレクトできます。 |
-| `FWPS_LAYER_ALE_BIND_REDIRECT_V6`このフィルターレイヤーを使用すると、バインド要求を別のローカル IPV4/IPV6 アドレスやローカル TCP/UDP ポートにリダイレクトできます。 |
-| `FWPS_LAYER_STREAM_PACKET_V4`このフィルタリング層を使用すると、ハンドシェイクやフロー制御の交換など、TCP パケットごとにネットワーク データを検査できます。 ストリーム パケット レイヤーでは、ネットワーク データは双方向です。 |
-| `FWPS_LAYER_STREAM_PACKET_V6`このフィルタリング層を使用すると、ハンドシェイクやフロー制御の交換など、TCP パケットごとにネットワーク データを検査できます。 ストリーム パケット レイヤーでは、ネットワーク データは双方向です。 |
-| `FWPS_LAYER_INGRESS_VSWITCH_ETHERNET`このフィルターレイヤーを使用すると、Hyper-V 拡張可能スイッチのイングレス 802.3 データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
-| `FWPS_LAYER_EGRESS_VSWITCH_ETHERNET`このフィルターレイヤーを使用すると、Hyper-V 拡張可能スイッチのエグレス 802.3 データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
-| `FWPS_LAYER_INGRESS_VSWITCH_TRANSPORT_V4`このフィルターレイヤーを使用すると、Hyper-V 拡張可能スイッチのイングレス トランスポート データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
-| `FWPS_LAYER_INGRESS_VSWITCH_TRANSPORT_V6`このフィルターレイヤーを使用すると、Hyper-V 拡張可能スイッチのイングレス トランスポート データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
-| `FWPS_LAYER_EGRESS_VSWITCH_TRANSPORT_V4`このフィルターレイヤーを使用すると、Hyper-V 拡張可能スイッチのエグレス トランスポート データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
-| `FWPS_LAYER_EGRESS_VSWITCH_TRANSPORT_V6`このフィルターレイヤーを使用すると、Hyper-V 拡張可能スイッチのエグレス トランスポート データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
-| `FWPS_LAYER_INBOUND_TRANSPORT_FAST`TBD |
-| `FWPS_LAYER_OUTBOUND_TRANSPORT_FAST`TBD |
-| `FWPS_LAYER_INBOUND_MAC_FRAME_NATIVE_FAST`このフィルターレイヤーを使用すると、受信の下位 (NDIS ミニポート ドライバー) レイヤーで MAC フレーム データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
-| `FWPS_LAYER_OUTBOUND_MAC_FRAME_NATIVE_FAST`このフィルター処理レイヤーを使用すると、(NDIS ミニポート ドライバーへの) 送信下位レイヤーで MAC フレーム データを検査できます。 注: Windows 8 以降でのみ使用できます。 |
-| `FWPS_LAYER_INBOUND_RESERVED2`システムで使用するために予約されています。 |
-| `FWPS_LAYER_RESERVED_LAYER_9`システムで使用するために予約されています。 |
-| `FWPS_LAYER_RESERVED_LAYER_10`システムで使用するために予約されています。 |
-| `FWPS_LAYER_OUTBOUND_NETWORK_CONNECTION_POLICY_V4`このフィルターレイヤーは、WFP フィルター ドライバーが送信 IPv4 接続を検査し、この接続用に構成されたルーティング ポリシーの読み取り/書き込みを行うことができる場所です。 [「FwpmConnectionPolicyAdd0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectionpolicyadd0)」を参照してください。 |
-| `FWPS_LAYER_OUTBOUND_NETWORK_CONNECTION_POLICY_V6`このフィルターレイヤーは、WFP フィルター ドライバーが送信 IPv6 接続を検査し、この接続用に構成されたルーティング ポリシーの読み取り/書き込みを行うことができる場所です。 [「FwpmConnectionPolicyAdd0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpmu/nf-fwpmu-fwpmconnectionpolicyadd0)」を参照してください。 |
-| `FWPS_LAYER_IPSEC_KM_DEMUX_V4`このフィルターレイヤーは、ローカル・システムがイニシエーターである場合に呼び出されるキー・モジュールを判別するために使用されます。 これは、ユーザー モードのフィルターレイヤーです。 |
-| `FWPS_LAYER_IPSEC_KM_DEMUX_V6`このフィルターレイヤーは、ローカル・システムがイニシエーターである場合に呼び出されるキー・モジュールを判別するために使用されます。 これは、ユーザー モードのフィルターレイヤーです。 |
-| `FWPS_LAYER_IPSEC_V4`このフィルターレイヤーを使用すると、キーモジュールは、クイックモードセキュリティアソシエーションをネゴシエートするときにクイックモードポリシー情報を検索できます。 これは、ユーザー モードのフィルターレイヤーです。 |
-| `FWPS_LAYER_IPSEC_V6`このフィルターレイヤーを使用すると、キーモジュールは、クイックモードセキュリティアソシエーションをネゴシエートするときにクイックモードポリシー情報を検索できます。 これは、ユーザー モードのフィルターレイヤーです。 |
-| `FWPS_LAYER_IKEEXT_V4`このフィルターレイヤーを使用すると、IKE および認証済み IP モジュールは、メイン モードセキュリティアソシエーションをネゴシエートするときにメインモードポリシー情報を検索できます。 これは、ユーザー モードのフィルターレイヤーです。 |
-| `FWPS_LAYER_IKEEXT_V6`このフィルターレイヤーを使用すると、IKE および認証済み IP モジュールは、メイン モードセキュリティアソシエーションをネゴシエートするときにメインモードポリシー情報を検索できます。 これは、ユーザー モードのフィルターレイヤーです。 |
-| `FWPS_LAYER_RPC_UM`このフィルターレイヤーを使用すると、ユーザー モードで使用できる RPC データ フィールドを調べることができます。 これは、ユーザー モードのフィルターレイヤーです。 |
-| `FWPS_LAYER_RPC_EPMAP`このフィルターレイヤーを使用すると、エンドポイント解決中にユーザー モードで使用できる RPC データ フィールドを検査できます。 これは、ユーザー モードのフィルターレイヤーです。 |
-| `FWPS_LAYER_RPC_EP_ADD`このフィルターレイヤーを使用すると、新しいエンドポイントが追加されたときにユーザー モードで使用できる RPC データ フィールドを調べることができます。 これは、ユーザー モードのフィルターレイヤーです。 |
-| `FWPS_LAYER_RPC_PROXY_CONN`このフィルターレイヤーを使用すると、RpcProxy 接続要求を検査できます。 これは、ユーザー モードのフィルターレイヤーです。 |
-| `FWPS_LAYER_RPC_PROXY_IF`このフィルターレイヤーを使用すると、RpcProxy 接続に使用されるインターフェイスを検査できます。 これは、ユーザー モードのフィルターレイヤーです。 |
-| `FWPS_LAYER_KM_AUTHORIZATION`このフィルターレイヤーを使用すると、セキュリティ アソシエーションの確立を承認できます。 |
-| `FWPS_BUILTIN_LAYER_MAX`テスト目的の最大範囲値。 |
-
-### 注釈
-
-各ランタイム レイヤー識別子には、定数値のセットを表すランタイム データ フィールド識別子が関連付けられています。 これらのデータ フィールド識別子は、 **で**`fwpsu.h`FWPS\_FIELDS\_XXX列挙として宣言されます。 詳細については、「 [データ フィールド識別子](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/data-field-identifiers)」を参照してください。
-
-FWPS\_LAYER\_ALE\_FLOW\_ESTABLISHED\_V6**を介**して**FWPS\_LAYER\_INBOUND\_IPPACKET\_V4**定数は、カーネル モード レイヤー用です。
-
-FWPS\_LAYER\_RPC\_EPMAPで**FWPS\_LAYER\_KM\_DEMUX\_V4**される型は、ユーザー モード レイヤー用です。
-
-### 要件
-
-| 要件 | 値 |
-| --- | --- |
-| **Header** | fwpsu.h |
-<!-- /MSL-PAGE -->
+Pages in this file: 192
 
 ---
 
@@ -406,8 +9,6 @@ FWPS\_LAYER\_RPC\_EPMAPで**FWPS\_LAYER\_KM\_DEMUX\_V4**される型は、ユー
 ## FWPS_FIELDS_ALE_AUTH_CONNECT_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_auth_connect_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-28
 - Summary: FWPS_LAYER_ALE_AUTH_CONNECT_V4およびFWPS_LAYER_ALE_AUTH_CONNECT_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 FWPS\_LAYER\_ALE\_AUTH\_CONNECT\_V4**レイヤーと**[FWPS_LAYER_ALE_AUTH_CONNECT_V4_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -545,8 +146,6 @@ RFC 792 で指定されている ICMP コード フィールド。
 ## FWPS_FIELDS_ALE_AUTH_CONNECT_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_auth_connect_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-29
 - Summary: FWPS_LAYER_ALE_AUTH_CONNECT_V6およびFWPS_LAYER_ALE_AUTH_CONNECT_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 FWPS\_LAYER\_ALE\_AUTH\_CONNECT\_V6**レイヤーと**[FWPS_LAYER_ALE_AUTH_CONNECT_V6_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -684,8 +283,6 @@ RFC 792 で指定されている ICMP コード フィールド。
 ## FWPS_FIELDS_ALE_AUTH_LISTEN_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_auth_listen_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-29
 - Summary: FWPS_LAYER_ALE_AUTH_LISTEN_V4およびFWPS_LAYER_ALE_AUTH_LISTEN_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_AUTH_LISTEN_V4およびFWPS_LAYER_ALE_AUTH_LISTEN_V4_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -747,8 +344,6 @@ typedef enum FWPS_FIELDS_ALE_AUTH_LISTEN_V4_ {
 ## FWPS_FIELDS_ALE_AUTH_LISTEN_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_auth_listen_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-29
 - Summary: FWPS_LAYER_ALE_AUTH_LISTEN_V6およびFWPS_LAYER_ALE_AUTH_LISTEN_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_AUTH_LISTEN_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)**およびFWPS\_LAYER\_ALE\_AUTH\_LISTEN\_V6\_DISCARD**ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -810,8 +405,6 @@ typedef enum FWPS_FIELDS_ALE_AUTH_LISTEN_V6_ {
 ## FWPS_FIELDS_ALE_AUTH_RECV_ACCEPT_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_auth_recv_accept_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-29
 - Summary: FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V4およびFWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V4およびFWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V4_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -995,8 +588,6 @@ Windows 7 以降でサポートされています。
 ## FWPS_FIELDS_ALE_AUTH_RECV_ACCEPT_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_auth_recv_accept_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-29
 - Summary: FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V6およびFWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_AUTH_RECV_ACCEPT_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)**およびFWPS\_LAYER\_ALE\_AUTH\_RECV\_ACCEPT\_V6\_DISCARD**ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -1180,8 +771,6 @@ Windows 7 以降でサポートされています。
 ## FWPS_FIELDS_ALE_BIND_REDIRECT_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_bind_redirect_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-29
 - Summary: FWPS_LAYER_ALE_BIND_REDIRECT_V4ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_BIND_REDIRECT_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -1235,8 +824,6 @@ typedef enum FWPS_FIELDS_ALE_BIND_REDIRECT_V4_ {
 ## FWPS_FIELDS_ALE_BIND_REDIRECT_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_bind_redirect_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-20
 - Summary: FWPS_LAYER_ALE_BIND_REDIRECT_V6ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_BIND_REDIRECT_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -1290,8 +877,6 @@ typedef enum FWPS_FIELDS_ALE_BIND_REDIRECT_V6_ {
 ## FWPS_FIELDS_ALE_CONNECT_REDIRECT_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_connect_redirect_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-29
 - Summary: FWPS_LAYER_ALE_CONNECT_REDIRECT_V4ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_CONNECT_REDIRECT_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -1375,8 +960,6 @@ RFC 792 で指定されている ICMP コード フィールド。
 ## FWPS_FIELDS_ALE_CONNECT_REDIRECT_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_connect_redirect_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-29
 - Summary: FWPS_LAYER_ALE_CONNECT_REDIRECT_V6ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_CONNECT_REDIRECT_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -1460,8 +1043,6 @@ RFC 792 で指定されている ICMP コード フィールド。
 ## FWPS_FIELDS_ALE_ENDPOINT_CLOSURE_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_endpoint_closure_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-30
 - Summary: FWPS_LAYER_ALE_ENDPOINT_CLOSURE_V4ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_ENDPOINT_CLOSURE_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -1521,8 +1102,6 @@ typedef enum FWPS_FIELDS_ALE_ENDPOINT_CLOSURE_V4_ {
 ## FWPS_FIELDS_ALE_ENDPOINT_CLOSURE_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_endpoint_closure_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-30
 - Summary: FWPS_LAYER_ALE_ENDPOINT_CLOSURE_V6ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_ENDPOINT_CLOSURE_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -1582,8 +1161,6 @@ typedef enum FWPS_FIELDS_ALE_ENDPOINT_CLOSURE_V6_ {
 ## FWPS_FIELDS_ALE_FLOW_ESTABLISHED_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_flow_established_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-30
 - Summary: FWPS_LAYER_ALE_FLOW_ESTABLISHED_V4およびFWPS_LAYER_ALE_FLOW_ESTABLISHED_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 FWPS\_LAYER\_ALE\_FLOW\_ESTABLISHED\_V4**レイヤーと**[FWPS_LAYER_ALE_FLOW_ESTABLISHED_V4_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -1687,8 +1264,6 @@ RFC 792 で指定されている ICMP コード フィールド。
 ## FWPS_FIELDS_ALE_FLOW_ESTABLISHED_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_flow_established_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-30
 - Summary: FWPS_LAYER_ALE_FLOW_ESTABLISHED_V6およびFWPS_LAYER_ALE_FLOW_ESTABLISHED_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_FLOW_ESTABLISHED_V6およびFWPS_LAYER_ALE_FLOW_ESTABLISHED_V6_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -1792,8 +1367,6 @@ RFC 792 で指定されている ICMP コード フィールド。
 ## FWPS_FIELDS_ALE_RESOURCE_ASSIGNMENT_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_resource_assignment_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-30
 - Summary: FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4およびFWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4およびFWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -1867,8 +1440,6 @@ typedef enum FWPS_FIELDS_ALE_RESOURCE_ASSIGNMENT_V4_ {
 ## FWPS_FIELDS_ALE_RESOURCE_ASSIGNMENT_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_resource_assignment_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-30
 - Summary: FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6およびFWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6およびFWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -1942,8 +1513,6 @@ typedef enum FWPS_FIELDS_ALE_RESOURCE_ASSIGNMENT_V6_ {
 ## FWPS_FIELDS_ALE_RESOURCE_RELEASE_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_resource_release_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-30
 - Summary: FWPS_LAYER_ALE_RESOURCE_RELEASE_V4ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_RESOURCE_RELEASE_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -1999,8 +1568,6 @@ typedef enum FWPS_FIELDS_ALE_RESOURCE_RELEASE_V4_ {
 ## FWPS_FIELDS_ALE_RESOURCE_RELEASE_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ale_resource_release_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-30
 - Summary: FWPS_LAYER_ALE_RESOURCE_RELEASE_V6ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_RESOURCE_RELEASE_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -2056,8 +1623,6 @@ typedef enum FWPS_FIELDS_ALE_RESOURCE_RELEASE_V6_ {
 ## FWPS_FIELDS_DATAGRAM_DATA_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_datagram_data_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-30
 - Summary: FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4およびFWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4およびFWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V4_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -2138,8 +1703,6 @@ RFC 792 で指定されている ICMP コード フィールド。
 ## FWPS_FIELDS_DATAGRAM_DATA_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_datagram_data_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-30
 - Summary: FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6およびFWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6およびFWPS_LAYER_ALE_RESOURCE_ASSIGNMENT_V6_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -2220,8 +1783,6 @@ RFC 792 で指定されている ICMP コード フィールド。
 ## FWPS_FIELDS_EGRESS_VSWITCH_ETHERNET - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_egress_vswitch_ethernet
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-31
 - Summary: FWPS_LAYER_EGRESS_VSWITCH_ETHERNETランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 **FWPS\_FIELDS\_EGRESS\_VSWITCH\_ETHERNET** (以前**のFWPS\_FIELDS\_EGRESS\_VSWITCH\_802\_3**) 列挙型は、[FWPS_LAYER_EGRESS_VSWITCH_ETHERNET](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -2287,8 +1848,6 @@ typedef enum FWPS_FIELDS_EGRESS_VSWITCH_ETHERNET_ {
 ## FWPS_FIELDS_EGRESS_VSWITCH_TRANSPORT_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_egress_vswitch_transport_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-31
 - Summary: FWPS_LAYER_EGRESS_VSWITCH_TRANSPORT_V4ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_EGRESS_VSWITCH_TRANSPORT_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -2354,8 +1913,6 @@ typedef enum FWPS_FIELDS_EGRESS_VSWITCH_TRANSPORT_V4_ {
 ## FWPS_FIELDS_EGRESS_VSWITCH_TRANSPORT_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_egress_vswitch_transport_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-31
 - Summary: FWPS_LAYER_EGRESS_VSWITCH_TRANSPORT_V6ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_EGRESS_VSWITCH_TRANSPORT_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -2421,8 +1978,6 @@ typedef enum FWPS_FIELDS_EGRESS_VSWITCH_TRANSPORT_V6_ {
 ## FWPS_FIELDS_IKEEXT_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ikeext_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-20
 - Summary: FWPS_LAYER_IKEEXT_V4ランタイム フィルターレイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_IKEEXT_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -2464,8 +2019,6 @@ typedef enum FWPS_FIELDS_IKEEXT_V4_ {
 ## FWPS_FIELDS_IKEEXT_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ikeext_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-20
 - Summary: FWPS_LAYER_IKEEXT_V6ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_IKEEXT_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -2507,8 +2060,6 @@ typedef enum FWPS_FIELDS_IKEEXT_V6_ {
 ## FWPS_FIELDS_INBOUND_ICMP_ERROR_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_inbound_icmp_error_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-31
 - Summary: FWPS_LAYER_INBOUND_ICMP_ERROR_V4およびFWPS_LAYER_INBOUND_ICMP_ERROR_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_INBOUND_ICMP_ERROR_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)**およびFWPS\_LAYER\_INBOUND\_ICMP\_ERROR\_V4\_DISCARD**ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -2632,8 +2183,6 @@ Windows Server 2008、Windows Vista SP1、およびそれ以降のバージョ�
 ## FWPS_FIELDS_INBOUND_ICMP_ERROR_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_inbound_icmp_error_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-31
 - Summary: FWPS_LAYER_INBOUND_ICMP_ERROR_V6およびFWPS_LAYER_INBOUND_ICMP_ERROR_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_INBOUND_ICMP_ERROR_V6およびFWPS_LAYER_INBOUND_ICMP_ERROR_V6_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -2757,8 +2306,6 @@ Windows Server 2008、Windows Vista SP1、およびそれ以降のバージョ�
 ## FWPS_FIELDS_INBOUND_IPPACKET_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_inbound_ippacket_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-04
 - Summary: FWPS_LAYER_INBOUND_IPPACKET_V4およびFWPS_LAYER_INBOUND_IPPACKET_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_INBOUND_IPPACKET_V4およびFWPS_LAYER_INBOUND_IPPACKET_V4_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -2810,8 +2357,6 @@ typedef enum FWPS_FIELDS_INBOUND_IPPACKET_V4_ {
 ## FWPS_FIELDS_INBOUND_IPPACKET_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_inbound_ippacket_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-04
 - Summary: FWPS_LAYER_INBOUND_IPPACKET_V6レイヤーとFWPS_LAYER_INBOUND_IPPACKET_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_INBOUND_IPPACKET_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)レイヤーと**FWPS\_LAYER\_INBOUND\_IPPACKET\_V6\_DISCARD**ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -2863,8 +2408,6 @@ typedef enum FWPS_FIELDS_INBOUND_IPPACKET_V6_ {
 ## FWPS_FIELDS_INBOUND_MAC_FRAME_ETHERNET - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_inbound_mac_frame_ethernet
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-04
 - Summary: FWPS_LAYER_INBOUND_MAC_FRAME_ETHERNETランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_INBOUND_MAC_FRAME_ETHERNET](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルターレイヤーのデータ フィールド識別子を指定します。
@@ -2924,8 +2467,6 @@ typedef enum FWPS_FIELDS_INBOUND_MAC_FRAME_ETHERNET_ {
 ## FWPS_FIELDS_INBOUND_MAC_FRAME_NATIVE - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_inbound_mac_frame_native
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-04
 - Summary: FWPS_LAYER_INBOUND_MAC_FRAME_ETHERNETランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_INBOUND_MAC_FRAME_NATIVE](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -2973,8 +2514,6 @@ typedef enum FWPS_FIELDS_INBOUND_MAC_FRAME_NATIVE_ {
 ## FWPS_FIELDS_INBOUND_MAC_FRAME_NATIVE_FAST - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_inbound_mac_frame_native_fast
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-04
 - Summary: TBD
 
 TBD
@@ -3006,8 +2545,6 @@ typedef enum FWPS_FIELDS_INBOUND_MAC_FRAME_NATIVE_FAST_ {
 ## FWPS_FIELDS_INBOUND_RESERVED2 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_inbound_reserved2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-04
 - Summary: 内部使用のために値が予約されている列挙型。
 
 内部使用のために値が予約されている列挙型。
@@ -3071,8 +2608,6 @@ typedef enum FWPS_FIELDS_INBOUND_RESERVED2_ {
 ## FWPS_FIELDS_INBOUND_TRANSPORT_FAST - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_inbound_transport_fast
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-04
 - Summary: TBD
 
 TBD
@@ -3104,8 +2639,6 @@ typedef enum FWPS_FIELDS_INBOUND_TRANSPORT_FAST {
 ## FWPS_FIELDS_INBOUND_TRANSPORT_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_inbound_transport_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-04
 - Summary: FWPS_LAYER_INBOUND_TRANSPORT_V4およびFWPS_LAYER_INBOUND_TRANSPORT_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 FWPS\_LAYER\_INBOUND\_TRANSPORT\_V4**レイヤーと**[FWPS_LAYER_INBOUND_TRANSPORT_V4_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3165,8 +2698,6 @@ typedef enum FWPS_FIELDS_INBOUND_TRANSPORT_V4_ {
 ## FWPS_FIELDS_INBOUND_TRANSPORT_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_inbound_transport_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-04
 - Summary: FWPS_LAYER_INBOUND_TRANSPORT_V6およびFWPS_LAYER_INBOUND_TRANSPORT_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_INBOUND_TRANSPORT_V6およびFWPS_LAYER_INBOUND_TRANSPORT_V6_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3226,8 +2757,6 @@ typedef enum FWPS_FIELDS_INBOUND_TRANSPORT_V6_ {
 ## FWPS_FIELDS_INGRESS_VSWITCH_ETHERNET - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ingress_vswitch_ethernet
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-04
 - Summary: FWPS_LAYER_INGRESS_VSWITCH_ETHERNETランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 **FWPS\_FIELDS\_INGRESS\_VSWITCH\_ETHERNET** (以前**のWPS\_FIELDS\_INGRESS\_VSWITCH\_802\_3**) 列挙型は、[FWPS_LAYER_INGRESS_VSWITCH_ETHERNET](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3287,8 +2816,6 @@ typedef enum FWPS_FIELDS_INGRESS_VSWITCH_ETHERNET_ {
 ## FWPS_FIELDS_INGRESS_VSWITCH_TRANSPORT_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ingress_vswitch_transport_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-04
 - Summary: FWPS_LAYER_INGRESS_VSWITCH_TRANSPORT_V4ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_INGRESS_VSWITCH_TRANSPORT_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3348,8 +2875,6 @@ typedef enum FWPS_FIELDS_INGRESS_VSWITCH_TRANSPORT_V4_ {
 ## FWPS_FIELDS_INGRESS_VSWITCH_TRANSPORT_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ingress_vswitch_transport_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-04
 - Summary: FWPS_LAYER_INGRESS_VSWITCH_TRANSPORT_V6ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_INGRESS_VSWITCH_TRANSPORT_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3409,8 +2934,6 @@ typedef enum FWPS_FIELDS_INGRESS_VSWITCH_TRANSPORT_V6_ {
 ## FWPS_FIELDS_IPFORWARD_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ipforward_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_IPFORWARD_V4およびFWPS_LAYER_IPFORWARD_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_IPFORWARD_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)レイヤーと**FWPS\_LAYER\_IPFORWARD\_V4\_DISCARD**ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3472,8 +2995,6 @@ typedef enum FWPS_FIELDS_IPFORWARD_V4_ {
 ## FWPS_FIELDS_IPFORWARD_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ipforward_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_IPFORWARD_V6およびFWPS_LAYER_IPFORWARD_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_IPFORWARD_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)**およびFWPS\_LAYER\_IPFORWARD\_V6\_DISCARD**ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3535,8 +3056,6 @@ typedef enum FWPS_FIELDS_IPFORWARD_V6_ {
 ## FWPS_FIELDS_IPSEC_KM_DEMUX_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ipsec_km_demux_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_IPSEC_KM_DEMUX_V4ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_IPSEC_KM_DEMUX_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3580,8 +3099,6 @@ typedef enum FWPS_FIELDS_IPSEC_KM_DEMUX_V4_ {
 ## FWPS_FIELDS_IPSEC_KM_DEMUX_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ipsec_km_demux_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_IPSEC_KM_DEMUX_V6ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_IPSEC_KM_DEMUX_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3625,8 +3142,6 @@ typedef enum FWPS_FIELDS_IPSEC_KM_DEMUX_V6_ {
 ## FWPS_FIELDS_IPSEC_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ipsec_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_IPSEC_V4ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_IPSEC_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3674,8 +3189,6 @@ typedef enum FWPS_FIELDS_IPSEC_V4_ {
 ## FWPS_FIELDS_IPSEC_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_ipsec_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_IPSEC_V6ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_IPSEC_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3723,8 +3236,6 @@ typedef enum FWPS_FIELDS_IPSEC_V6_ {
 ## FWPS_FIELDS_KM_AUTHORIZATION - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_km_authorization
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_KM_AUTHORIZATIONランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_KM_AUTHORIZATION](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3770,8 +3281,6 @@ typedef enum FWPS_FIELDS_KM_AUTHORIZATION_ {
 ## FWPS_FIELDS_NAME_RESOLUTION_CACHE_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_name_resolution_cache_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_NAME_RESOLUTION_CACHE_V4ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_NAME_RESOLUTION_CACHE_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3813,8 +3322,6 @@ typedef enum FWPS_FIELDS_NAME_RESOLUTION_CACHE_V4_ {
 ## FWPS_FIELDS_NAME_RESOLUTION_CACHE_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_name_resolution_cache_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_NAME_RESOLUTION_CACHE_V6ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_NAME_RESOLUTION_CACHE_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3856,8 +3363,6 @@ typedef enum FWPS_FIELDS_NAME_RESOLUTION_CACHE_V6_ {
 ## FWPS_FIELDS_OUTBOUND_ICMP_ERROR_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_outbound_icmp_error_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_OUTBOUND_ICMP_ERROR_V4およびFWPS_LAYER_OUTBOUND_ICMP_ERROR_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_OUTBOUND_ICMP_ERROR_V4およびFWPS_LAYER_OUTBOUND_ICMP_ERROR_V4_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3917,8 +3422,6 @@ typedef enum FWPS_FIELDS_OUTBOUND_ICMP_ERROR_V4_ {
 ## FWPS_FIELDS_OUTBOUND_ICMP_ERROR_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_outbound_icmp_error_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_OUTBOUND_ICMP_ERROR_V6およびFWPS_LAYER_OUTBOUND_ICMP_ERROR_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_OUTBOUND_ICMP_ERROR_V6およびFWPS_LAYER_OUTBOUND_ICMP_ERROR_V6_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -3976,8 +3479,6 @@ typedef enum FWPS_FIELDS_OUTBOUND_ICMP_ERROR_V6_ {
 ## FWPS_FIELDS_OUTBOUND_IPPACKET_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_outbound_ippacket_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_OUTBOUND_IPPACKET_V4およびFWPS_LAYER_OUTBOUND_IPPACKET_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_OUTBOUND_IPPACKET_V4およびFWPS_LAYER_OUTBOUND_IPPACKET_V4_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4029,8 +3530,6 @@ typedef enum FWPS_FIELDS_OUTBOUND_IPPACKET_V4_ {
 ## FWPS_FIELDS_OUTBOUND_IPPACKET_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_outbound_ippacket_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_OUTBOUND_IPPACKET_V6およびFWPS_LAYER_OUTBOUND_IPPACKET_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_OUTBOUND_IPPACKET_V6およびFWPS_LAYER_OUTBOUND_IPPACKET_V6_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4082,8 +3581,6 @@ typedef enum FWPS_FIELDS_OUTBOUND_IPPACKET_V6_ {
 ## FWPS_FIELDS_OUTBOUND_MAC_FRAME_ETHERNET - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_outbound_mac_frame_ethernet
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_OUTBOUND_MAC_FRAME_ETHERNETランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_OUTBOUND_MAC_FRAME_ETHERNET](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4143,8 +3640,6 @@ typedef enum FWPS_FIELDS_OUTBOUND_MAC_FRAME_ETHERNET_ {
 ## FWPS_FIELDS_OUTBOUND_MAC_FRAME_NATIVE - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_outbound_mac_frame_native
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_OUTBOUND_MAC_FRAME_NATIVEランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_OUTBOUND_MAC_FRAME_NATIVE](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4192,8 +3687,6 @@ typedef enum FWPS_FIELDS_OUTBOUND_MAC_FRAME_NATIVE_ {
 ## FWPS_FIELDS_OUTBOUND_MAC_FRAME_NATIVE_FAST - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_outbound_mac_frame_native_fast
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: TBD
 
 TBD
@@ -4225,8 +3718,6 @@ typedef enum FWPS_FIELDS_OUTBOUND_MAC_FRAME_NATIVE_FAST {
 ## FWPS_FIELDS_OUTBOUND_NETWORK_POLICY_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_outbound_network_policy_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_OUTBOUND_NETWORK_CONNECTION_POLICY_V4ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_OUTBOUND_NETWORK_CONNECTION_POLICY_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4286,8 +3777,6 @@ typedef enum FWPS_FIELDS_OUTBOUND_NETWORK_CONNECTION_POLICY_V4_ {
 ## FWPS_FIELDS_OUTBOUND_NETWORK_POLICY_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_outbound_network_policy_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: FWPS_LAYER_OUTBOUND_NETWORK_CONNECTION_POLICY_V6ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_OUTBOUND_NETWORK_CONNECTION_POLICY_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4347,8 +3836,6 @@ typedef enum FWPS_FIELDS_OUTBOUND_NETWORK_CONNECTION_POLICY_V6_ {
 ## FWPS_FIELDS_OUTBOUND_TRANSPORT_FAST - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_outbound_transport_fast
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-05
 - Summary: TBD
 
 TBD
@@ -4380,8 +3867,6 @@ typedef enum FWPS_FIELDS_OUTBOUND_TRANSPORT_FAST {
 ## FWPS_FIELDS_OUTBOUND_TRANSPORT_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_outbound_transport_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: FWPS_LAYER_OUTBOUND_TRANSPORT_V4およびFWPS_LAYER_OUTBOUND_TRANSPORT_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_OUTBOUND_TRANSPORT_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)**およびFWPS\_LAYER\_OUTBOUND\_TRANSPORT\_V4\_DISCARD**ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4445,8 +3930,6 @@ typedef enum FWPS_FIELDS_OUTBOUND_TRANSPORT_V4_ {
 ## FWPS_FIELDS_OUTBOUND_TRANSPORT_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_outbound_transport_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: FWPS_LAYER_OUTBOUND_TRANSPORT_V6およびFWPS_LAYER_OUTBOUND_TRANSPORT_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_OUTBOUND_TRANSPORT_V6およびFWPS_LAYER_OUTBOUND_TRANSPORT_V6_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4510,8 +3993,6 @@ typedef enum FWPS_FIELDS_OUTBOUND_TRANSPORT_V6_ {
 ## FWPS_FIELDS_RPC_EP_ADD - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_rpc_ep_add
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: FWPS_LAYER_RPC_EP_ADDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_RPC_EP_ADD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4551,8 +4032,6 @@ typedef enum FWPS_FIELDS_RPC_EP_ADD_ {
 ## FWPS_FIELDS_RPC_EPMAP - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_rpc_epmap
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: FWPS_LAYER_RPC_EPMAPランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_RPC_EPMAP](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4612,8 +4091,6 @@ typedef enum FWPS_FIELDS_RPC_EPMAP_ {
 ## FWPS_FIELDS_RPC_PROXY_CONN - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_rpc_proxy_conn
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: FWPS_LAYER_RPC_PROXY_CONNランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_RPC_PROXY_CONN](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4657,8 +4134,6 @@ typedef enum FWPS_FIELDS_RPC_PROXY_CONN_ {
 ## FWPS_FIELDS_RPC_PROXY_IF_IF - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_rpc_proxy_if_if
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: FWPS_LAYER_RPC_PROXY_IFランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_RPC_PROXY_IF](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4706,8 +4181,6 @@ typedef enum FWPS_FIELDS_RPC_PROXY_IF_ {
 ## FWPS_FIELDS_RPC_UM - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_rpc_um
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: FWPS_LAYER_RPC_UMランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_RPC_UM](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4775,8 +4248,6 @@ typedef enum FWPS_FIELDS_RPC_UM_ {
 ## FWPS_FIELDS_STREAM_PACKET_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_stream_packet_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: FWPS_LAYER_STREAM_PACKET_V4ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_STREAM_PACKET_V4](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4832,8 +4303,6 @@ typedef enum FWPS_FIELDS_STREAM_PACKET_V4_ {
 ## FWPS_FIELDS_STREAM_PACKET_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_stream_packet_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: FWPS_LAYER_STREAM_PACKET_V6ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_STREAM_PACKET_V6](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4889,8 +4358,6 @@ typedef enum FWPS_FIELDS_STREAM_PACKET_V6_ {
 ## FWPS_FIELDS_STREAM_V4 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_stream_v4
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: FWPS_LAYER_STREAM_V4およびFWPS_LAYER_STREAM_V4_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 FWPS\_LAYER\_STREAM\_V4**レイヤーと**[FWPS_LAYER_STREAM_V4_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4938,8 +4405,6 @@ typedef enum FWPS_FIELDS_STREAM_V4_ {
 ## FWPS_FIELDS_STREAM_V6 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_fields_stream_v6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: FWPS_LAYER_STREAM_V6およびFWPS_LAYER_STREAM_V6_DISCARDランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
 
 [FWPS_LAYER_STREAM_V6およびFWPS_LAYER_STREAM_V6_DISCARD](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-fwps_builtin_layers)ランタイム フィルター レイヤーのデータ フィールド識別子を指定します。
@@ -4987,8 +4452,6 @@ typedef enum FWPS_FIELDS_STREAM_V6_ {
 ## INET_DISCARD_REASON - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-inet_discard_reason
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: データがトランスポート 層の 1 つによって破棄される可能性のある理由を定義します。
 
 データがトランスポート 層の 1 つによって破棄される可能性のある理由を定義します。
@@ -5088,8 +4551,6 @@ typedef enum {
 ## IP_DISCARD_REASON - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ne-fwpsu-ip_discard_reason
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: ネットワーク レイヤーの 1 つによってデータが破棄される可能性のある理由を定義します。
 
 ネットワーク レイヤーの 1 つによってデータが破棄される可能性のある理由を定義します。
@@ -5239,8 +4700,6 @@ typedef enum {
 ## FWPS_IS_L2_METADATA_FIELD_PRESENT - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nf-fwpsu-fwps_is_l2_metadata_field_present
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: TBD
 
 TBD
@@ -5281,8 +4740,6 @@ TBD
 ## FWPS_IS_METADATA_FIELD_PRESENT - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nf-fwpsu-fwps_is_metadata_field_present
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: TBD
 
 TBD
@@ -5323,8 +4780,6 @@ TBD
 ## FwpsAleEndpointCreateEnumHandle0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nf-fwpsu-fwpsaleendpointcreateenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: 他のアプリケーション レイヤー強制 (ALE) エンドポイント関数と共に使用してエンドポイント データを列挙できるハンドルを作成します。
 
 他のアプリケーション レイヤー強制 (ALE) エンドポイント関数と共に使用してエンドポイント データを列挙できるハンドルを作成します。
@@ -5384,8 +4839,6 @@ DWORD FwpsAleEndpointCreateEnumHandle0(
 ## FwpsAleEndpointDestroyEnumHandle0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nf-fwpsu-fwpsaleendpointdestroyenumhandle0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: FwpsAleEndpointCreateEnumHandle0 を呼び出して作成されたエンドポイント列挙ハンドルを破棄します。
 
 [FwpsAleEndpointCreateEnumHandle0](https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nf-fwpsu-fwpsaleendpointcreateenumhandle0) を呼び出して作成されたエンドポイント列挙ハンドルを破棄します。
@@ -5427,8 +4880,6 @@ DWORD FwpsAleEndpointDestroyEnumHandle0(
 ## FwpsAleEndpointEnum0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nf-fwpsu-fwpsaleendpointenum0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: アプリケーション レイヤー強制 (ALE) エンドポイントを列挙します。
 
 アプリケーション レイヤー強制 (ALE) エンドポイントを列挙します。
@@ -5485,8 +4936,6 @@ DWORD FwpsAleEndpointEnum0(
 ## FwpsAleEndpointGetById0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nf-fwpsu-fwpsaleendpointgetbyid0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: アプリケーション レイヤー強制 (ALE) エンドポイントに関する情報を取得します。
 
 アプリケーション レイヤー強制 (ALE) エンドポイントに関する情報を取得します。
@@ -5533,8 +4982,6 @@ DWORD FwpsAleEndpointGetById0(
 ## FwpsAleEndpointGetSecurityInfo0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nf-fwpsu-fwpsaleendpointgetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: アプリケーション 層強制 (ALE) エンドポイント列挙セッションに関するセキュリティ情報を取得します。
 
 アプリケーション 層強制 (ALE) エンドポイント列挙セッションに関するセキュリティ情報を取得します。
@@ -5610,8 +5057,6 @@ DWORD FwpsAleEndpointGetSecurityInfo0(
 ## FwpsAleEndpointSetSecurityInfo0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nf-fwpsu-fwpsaleendpointsetsecurityinfo0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: アプリケーション層強制 (ALE) エンドポイント列挙セッションに関するセキュリティ情報を設定します。
 
 アプリケーション層強制 (ALE) エンドポイント列挙セッションに関するセキュリティ情報を設定します。
@@ -5673,8 +5118,6 @@ DWORD FwpsAleEndpointSetSecurityInfo0(
 ## FwpsOpenToken0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/nf-fwpsu-fwpsopentoken0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-06
 - Summary: アクセス トークンを開きます。
 
 アクセス トークンを開きます。
@@ -5735,8 +5178,6 @@ ACCESS\_MASKアクセス トークンへの要求されたアクセスの種類�
 ## FWPS_INCOMING_METADATA_VALUES0 - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwpsu/ns-fwpsu-fwps_incoming_metadata_values0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-06-07
 - Summary: フィルター エンジンが吹き出しの classifyFn 吹き出し関数に渡すメタデータ値を定義します。
 
 フィルター エンジンが吹き出しの **classifyFn** 吹き出し関数に渡すメタデータ値を定義します。
@@ -6057,8 +5498,6 @@ FWPS_IS_METADATA_FIELD_PRESENT(metadataValues, metadataField)
 ## Fwptypes.h ヘッダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2019-01-11
 
 このヘッダーは、複数のテクノロジで使用されます。 詳細については、次を参照してください。
 
@@ -6105,8 +5544,6 @@ fwptypes.h には、次のプログラミング インターフェイスが含�
 ## FWP_AF (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ne-fwptypes-fwp_af
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWP_AF列挙型。
 
 **FWP\_AF**列挙型は、アドレス ファミリを指定します。
@@ -6146,8 +5583,6 @@ typedef enum FWP_NE_FAMILY_ {
 ## FWP_CLASSIFY_OPTION_TYPE (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ne-fwptypes-fwp_classify_option_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWP_CLASSIFY_OPTION_TYPE列挙型は、実行時の分類時に吹き出しと shim によって使用されます。FWP_CLASSIFY_OPTION_TYPEは、ユニキャスト、マルチキャスト、および疎ソース マッピング状態のタイムアウト オプションを指定し、送信マルチキャストおよびブロードキャスト トラフィックに対する状態作成のブロックまたはアクセス許可を有効にします。
 
 **FWP\_CLASSIFY\_OPTION\_TYPE**列挙型は、実行時の分類時に吹き出しと shim によって使用されます。
@@ -6200,8 +5635,6 @@ typedef enum FWP_CLASSIFY_OPTION_TYPE_ {
 ## FWP_DATA_TYPE (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ne-fwptypes-fwp_data_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWP_VALUE0またはFWP_CONDITION_VALUE0structureに格納できるデータ型。
 
 [FWP_VALUE0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwptypes/ns-fwptypes-fwp_value0)または[FWP_CONDITION_VALUE0](https://learn.microsoft.com/ja-jp/windows/desktop/api/fwptypes/ns-fwptypes-fwp_condition_value0)構造体。
@@ -6285,8 +5718,6 @@ typedef enum FWP_DATA_TYPE_ {
 ## FWP_DIRECTION (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ne-fwptypes-fwp_direction
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: ネットワーク トラフィックの方向。
 
 **FWP\_DIRECTION**列挙型は、ネットワーク トラフィックの方向を指定します。
@@ -6324,8 +5755,6 @@ typedef enum FWP_DIRECTION_ {
 ## FWP_ETHER_ENCAP_METHOD (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ne-fwptypes-fwp_ether_encap_method
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: イーサネット II および SNAP トラフィックをカプセル化する方法を指定します。 予約済み。
 
 **FWP\_ETHER\_ENCAP\_METHOD**列挙型は、イーサネット II および SNAP トラフィックをカプセル化する方法を指定します。 予約済み。
@@ -6367,8 +5796,6 @@ typedef enum FWP_ETHER_ENCAP_METHOD_ {
 ## FWP_FILTER_ENUM_TYPE (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ne-fwptypes-fwp_filter_enum_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター列挙型の条件を解釈する方法を指定します。
 
 **FWP\_FILTER\_ENUM\_TYPE**列挙型は、フィルター列挙型の条件を解釈する方法を指定します。
@@ -6406,8 +5833,6 @@ typedef enum FWP_FILTER_ENUM_TYPE_ {
 ## FWP_IP_VERSION (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ne-fwptypes-fwp_ip_version
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IP バージョンを指定します。 (FWP_IP_VERSION)
 
 **FWP\_IP\_VERSION**列挙型は、IP バージョンを指定します。
@@ -6447,8 +5872,6 @@ typedef enum FWP_IP_VERSION_ {
 ## FWP_MATCH_TYPE (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ne-fwptypes-fwp_match_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルター条件で使用できる一致の種類が異なります。
 
 **FWP\_MATCH\_TYPE**列挙型は、フィルター条件で許可されるさまざまな一致の種類を指定します。
@@ -6521,8 +5944,6 @@ typedef enum FWP_MATCH_TYPE_ {
 ## FWP_NETWORK_CONNECTION_POLICY_SETTING_TYPE - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ne-fwptypes-fwp_network_connection_policy_setting_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2024-05-03
 - Summary: TBD
 
 TBD
@@ -6560,8 +5981,6 @@ typedef enum FWP_NETWORK_CONNECTION_POLICY_SETTING_TYPE_ {
 ## FWP_VSWITCH_NETWORK_TYPE (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ne-fwptypes-fwp_vswitch_network_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: vSwitch のネットワークの種類を指定します。
 
 **FWP\_VSWITCH\_NETWORK\_TYPE**列挙は、vSwitch のネットワークの種類を指定します。
@@ -6601,8 +6020,6 @@ typedef enum FWP_VSWITCH_NETWORK_TYPE_ {
 ## FWP_BYTE_ARRAY16 (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ns-fwptypes-fwp_byte_array16
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 正確に 16 バイトの配列を格納します。
 
 **FWP\_BYTE\_ARRAY16**構造体には、正確に 16 バイトの配列が格納されます。
@@ -6640,8 +6057,6 @@ typedef struct FWP_BYTE_ARRAY16_ {
 ## FWP_BYTE_ARRAY6 (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ns-fwptypes-fwp_byte_array6
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 正確に 6 バイトの配列を格納します。 予約済み。
 
 **FWP\_BYTE\_ARRAY6**構造体には、正確に 6 バイトの配列が格納されます。 予約済み。
@@ -6679,8 +6094,6 @@ typedef struct FWP_BYTE_ARRAY6_ {
 ## FWP_BYTE_BLOB (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ns-fwptypes-fwp_byte_blob
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 可変バイト数を含む配列を格納します。
 
 **FWP\_BYTE\_BLOB**構造体には、可変バイト数を含む配列が格納されます。
@@ -6719,8 +6132,6 @@ typedef struct FWP_BYTE_BLOB_ {
 ## FWP_CONDITION_VALUE0 (fwptypes.h)  - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ns-fwptypes-fwp_condition_value0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: フィルターの一致をテストするときにフィルター条件で使用される値を格納します。
 
 **FWP\_CONDITION\_VALUE0**構造体には、フィルターの一致をテストするときにフィルター条件で使用される値が含まれています。
@@ -6955,8 +6366,6 @@ Windows 7 および Windows Server 2008 R2 でのみ使用できます。
 ## FWP_RANGE0 (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ns-fwptypes-fwp_range0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 値の範囲を指定します。
 
 **FWP\_RANGE0**構造体は、値の範囲を指定します。
@@ -7007,8 +6416,6 @@ typedef struct FWP_RANGE0_ {
 ## FWP_TOKEN_INFORMATION (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ns-fwptypes-fwp_token_information
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: FWP_TOKEN_INFORMATION構造体は、ユーザー モード分類に使用される一連のセキュリティ識別子を定義します。
 
 **FWP\_TOKEN\_INFORMATION**構造体は、ユーザー モード分類に使用される一連のセキュリティ識別子を定義します。
@@ -7057,8 +6464,6 @@ typedef struct FWP_TOKEN_INFORMATION_ {
 ## FWP_V4_ADDR_AND_MASK (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ns-fwptypes-fwp_v4_addr_and_mask
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: ホスト順に IPv4 アドレスとマスクを指定します。
 
 **FWP\_V4\_ADDR\_AND\_MASK**構造体は、ホスト順に IPv4 アドレスとマスクを指定します。
@@ -7097,8 +6502,6 @@ IPv4 マスクを指定します。
 ## FWP_V6_ADDR_AND_MASK (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ns-fwptypes-fwp_v6_addr_and_mask
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPv6 アドレスとマスクを指定します。
 
 **FWP\_V6\_ADDR\_AND\_MASK**構造体は、IPv6 アドレスとマスクを指定します。
@@ -7141,8 +6544,6 @@ IPv6 アドレスのプレフィックス長を指定する値。
 ## FWP_VALUE0 (fwptypes.h)  - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ns-fwptypes-fwp_value0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: さまざまなデータ型のいずれかを指定できるデータ値を定義します。
 
 **FWP\_VALUE0**構造体は、さまざまなデータ型の 1 つであるデータ値を定義します。
@@ -7316,8 +6717,6 @@ IP アドレスがFWP\_UINT32形式で格納されている場合、または IP
 ## FWPM_DISPLAY_DATA0 (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ns-fwptypes-fwpm_display_data0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: オブジェクトのオプションのフレンドリ名と説明 (省略可能) を格納します。
 
 **FWPM\_DISPLAY\_DATA0**構造体には、オプションのフレンドリ名と、オブジェクトの説明 (省略可能) が格納されます。
@@ -7362,8 +6761,6 @@ MUI をサポートするために、両方の文字列に間接文字列を含�
 ## IPSEC_VIRTUAL_IF_TUNNEL_INFO0 (fwptypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/fwptypes/ns-fwptypes-ipsec_virtual_if_tunnel_info0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 仮想インターフェイス トンネリングに固有の情報を格納するために使用されます。
 
 **IPSEC\_VIRTUAL\_IF\_TUNNEL\_INFO0**構造は、仮想インターフェイス トンネリングに固有の情報を格納するために使用されます。
@@ -7408,8 +6805,6 @@ typedef struct IPSEC_VIRTUAL_IF_TUNNEL_INFO0_ {
 ## Iketypes.h ヘッダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2019-01-11
 
 このヘッダーは、Windows フィルター プラットフォームで使用されます。 詳細については、次を参照してください。
 
@@ -7501,8 +6896,6 @@ iketypes.h には、次のプログラミング インターフェイスが含�
 ## IKEEXT_AUTHENTICATION_IMPERSONATION_TYPE (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ne-iketypes-ikeext_authentication_impersonation_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 認証に Authenticated Internet Protocol (AuthIP) を使用するときに実行する偽装の種類を指定します。
 
 **IKEEXT\_AUTHENTICATION\_IMPERSONATION\_TYPE**列挙型は、認証に Authenticated Internet Protocol (AuthIP) を使用するときに実行する偽装の種類を指定します。
@@ -7540,8 +6933,6 @@ typedef enum IKEEXT_AUTHENTICATION_IMPERSONATION_TYPE_ {
 ## IKEEXT_AUTHENTICATION_METHOD_TYPE (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ne-iketypes-ikeext_authentication_method_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: インターネット キー交換 (IKE)、認証済みインターネット プロトコル (AuthIP)、または IKEv2 によって使用される認証方法の種類を指定します。
 
 **IKEEXT\_AUTHENTICATION\_METHOD\_TYPE**列挙型は、インターネット キー交換 (IKE)、認証済みインターネット プロトコル (AuthIP)、または IKEv2 によって使用される認証方法の種類を指定します。
@@ -7601,8 +6992,6 @@ typedef enum IKEEXT_AUTHENTICATION_METHOD_TYPE_ {
 ## IKEEXT_CERT_CONFIG_TYPE (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ne-iketypes-ikeext_cert_config_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 証明書の構成の種類を示します。
 
 **IKEEXT\_CERT\_CONFIG\_TYPE**列挙型は、証明書構成の種類を示します。
@@ -7644,8 +7033,6 @@ typedef enum IKEEXT_CERT_CONFIG_TYPE_ {
 ## IKEEXT_CERT_CRITERIA_NAME_TYPE (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ne-iketypes-ikeext_cert_criteria_name_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 証明書の選択 "サブジェクト" 条件に使用できる NAME フィールドの種類を指定します。
 
 **IKEEXT\_CERT\_CRITERIA\_NAME\_TYPE**列挙型は、証明書の選択 "サブジェクト" 条件に使用できる NAME フィールドの種類を指定します。
@@ -7693,8 +7080,6 @@ typedef enum IKEEXT_CERT_CRITERIA_NAME_TYPE_ {
 ## IKEEXT_CIPHER_TYPE (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ne-iketypes-ikeext_cipher_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: インターネット キー交換 (IKE) メッセージと認証済みインターネット プロトコル (AuthIP) メッセージの暗号化に使用される暗号化アルゴリズムの種類を指定します。
 
 **IKEEXT\_CIPHER\_TYPE**列挙型は、インターネット キー交換 (IKE) メッセージと認証済みインターネット プロトコル (AuthIP) メッセージの暗号化に使用される暗号化アルゴリズムの種類を指定します。
@@ -7742,8 +7127,6 @@ typedef enum IKEEXT_CIPHER_TYPE_ {
 ## IKEEXT_DH_GROUP (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ne-iketypes-ikeext_dh_group
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: インターネット キー交換 (IKE) と認証インターネット プロトコル (AuthIP) キーの生成に使用される Diffie Hellman グループの種類を指定します。
 
 **IKEEXT\_DH\_GROUP**列挙型は、インターネット キー交換 (IKE) と認証インターネット プロトコル (AuthIP) キーの生成に使用される Diffie Hellman グループの種類を指定します。
@@ -7793,8 +7176,6 @@ typedef enum IKEEXT_DH_GROUP_ {
 ## IKEEXT_EM_SA_STATE (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ne-iketypes-ikeext_em_sa_state
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 認証済みインターネット プロトコル (AuthIP) プロトコルの一部である拡張モード (EM) ネゴシエーション交換の状態。
 
 **IKEEXT\_EM\_SA\_STATE**列挙型は、認証済みインターネット プロトコル (AuthIP) プロトコルの一部である拡張モード (EM) ネゴシエーション交換の状態を定義します。
@@ -7840,8 +7221,6 @@ typedef enum IKEEXT_EM_SA_STATE_ {
 ## IKEEXT_INTEGRITY_TYPE (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ne-iketypes-ikeext_integrity_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: インターネット キー交換 (IKE) および認証済みインターネット プロトコル (AuthIP) メッセージの整合性保護に使用されるハッシュ アルゴリズムの種類を指定します。
 
 **IKEEXT\_INTEGRITY\_TYPE**列挙型は、インターネット キー交換 (IKE) メッセージと認証済みインターネット プロトコル (AuthIP) メッセージの整合性保護に使用されるハッシュ アルゴリズムの種類を指定します。
@@ -7883,8 +7262,6 @@ typedef enum IKEEXT_INTEGRITY_TYPE_ {
 ## IKEEXT_KEY_MODULE_TYPE (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ne-iketypes-ikeext_key_module_type
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: キーモジュールの種類を指定します。
 
 **IKEEXT\_KEY\_MODULE\_TYPE**列挙型は、キーモジュールの種類を指定します。
@@ -7924,8 +7301,6 @@ typedef enum IKEEXT_KEY_MODULE_TYPE_ {
 ## IKEEXT_MM_SA_STATE (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ne-iketypes-ikeext_mm_sa_state
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 認証インターネット プロトコル (AuthIP) とインターネット キー交換 (IKE) プロトコルの一部であるメイン モード (MM) ネゴシエーション交換の状態。
 
 **IKEEXT\_MM\_SA\_STATE**列挙型は、認証済みインターネット プロトコル (AuthIP) プロトコルとインターネット キー交換 (IKE) プロトコルの一部であるメイン モード (MM) ネゴシエーション交換の状態を定義します。
@@ -7971,8 +7346,6 @@ typedef enum IKEEXT_MM_SA_STATE_ {
 ## IKEEXT_QM_SA_STATE (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ne-iketypes-ikeext_qm_sa_state
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 認証インターネット プロトコル (AuthIP) とインターネット キー交換 (IKE) プロトコルの一部であるクイック モード (QM) ネゴシエーション交換の状態。
 
 **IKEEXT\_QM\_SA\_STATE**列挙型は、認証インターネット プロトコル (AuthIP) プロトコルとインターネット キー交換 (IKE) プロトコルの一部であるクイック モード (QM) ネゴシエーション交換の状態を定義します。
@@ -8014,8 +7387,6 @@ typedef enum IKEEXT_QM_SA_STATE_ {
 ## IKEEXT_SA_ROLE (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ne-iketypes-ikeext_sa_role
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: インターネット キー交換 (IKE) と認証済みインターネット プロトコル (AuthIP) メイン モードまたはクイック モード ネゴシエーションのセキュリティ アソシエーション (SA) ロール。
 
 **IKEEXT\_SA\_ROLE**列挙型は、インターネット キー交換 (IKE) と認証済みインターネット プロトコル (AuthIP) メイン モードまたはクイック モード ネゴシエーションのセキュリティ関連付け (SA) ロールを定義します。
@@ -8053,8 +7424,6 @@ typedef enum IKEEXT_SA_ROLE_ {
 ## IKEEXT_AUTHENTICATION_METHOD0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_authentication_method0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/AuthIP 認証のさまざまなパラメーターを指定します。
 
 [IKEEXT_AUTHENTICATION_METHOD1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_authentication_method1)を使用できます。Windows 8 では、[IKEEXT_AUTHENTICATION_METHOD2](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_authentication_method2)を使用できます。
@@ -8132,8 +7501,6 @@ typedef struct IKEEXT_AUTHENTICATION_METHOD0_ {
 ## IKEEXT_AUTHENTICATION_METHOD1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_authentication_method1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/Authip 認証のさまざまなパラメーターを指定します。 (IKEEXT_AUTHENTICATION_METHOD1)
 
 [IKEEXT_AUTHENTICATION_METHOD0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_authentication_method0)を使用できます。
@@ -8218,8 +7585,6 @@ typedef struct IKEEXT_AUTHENTICATION_METHOD1_ {
 ## IKEEXT_AUTHENTICATION_METHOD2 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_authentication_method2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/Authip 認証のさまざまなパラメーターを指定します。 (IKEEXT_AUTHENTICATION_METHOD2)
 
 **IKEEXT\_AUTHENTICATION\_METHOD2**構造体は、IKE/Authip 認証のさまざまなパラメーターを指定します。 [IKEEXT_AUTHENTICATION_METHOD0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_authentication_method0) を使用できます。
@@ -8313,8 +7678,6 @@ typedef struct IKEEXT_AUTHENTICATION_METHOD2_ {
 ## IKEEXT_CERT_EKUS0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_cert_ekus0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 証明書の拡張キー使用法 (EKU) プロパティに関する情報が含まれます。
 
 **IKEEXT\_CERT\_EKUS0**構造体には、証明書の拡張キー使用法 (EKU) プロパティに関する情報が含まれています。
@@ -8357,8 +7720,6 @@ EKU オブジェクト識別子 (OID) の一覧。
 ## IKEEXT_CERT_NAME0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_cert_name0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 認証方法の証明書の選択 "サブジェクト" 条件を指定します。
 
 **IKEEXT\_CERT\_NAME0**構造体は、認証方法の証明書の選択 "サブジェクト" 条件を指定します。
@@ -8401,8 +7762,6 @@ NAME フィールドの型。
 ## IKEEXT_CERT_ROOT_CONFIG0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_cert_root_config0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE、AuthIP、または IKEv2 証明書のルート構成を格納します。
 
 **IKEEXT\_CERT\_ROOT\_CONFIG0**構造体には、IKE、AuthIP、または IKEv2 証明書のルート構成が格納されます。
@@ -8459,8 +7818,6 @@ typedef struct IKEEXT_CERT_ROOT_CONFIG0_ {
 ## IKEEXT_CERTIFICATE_AUTHENTICATION0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_certificate_authentication0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 証明書を使用した認証のさまざまなパラメーターを指定するために使用されます。 (IKEEXT_CERTIFICATE_AUTHENTICATION0)
 
 [IKEEXT_CERTIFICATE_AUTHENTICATION1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_certificate_authentication1)を使用できます。 Windows 8 の場合は、 [IKEEXT_CERTIFICATE_AUTHENTICATION2](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_certificate_authentication2) を使用できます。
@@ -8572,7 +7929,7 @@ typedef struct IKEEXT_CERTIFICATE_AUTHENTICATION0_ {
 | IKE/AuthIP 証明書認証フラグ | 説明 |
 | --- | --- |
 | - **IKEEXT\_CERT\_AUTH\_FLAG\_SSL\_ONE\_WAY** | SSL 一方向認証を有効にします。 <br>AuthIP にのみ適用されます。 |
-| - **IKEEXT\_CERT\_AUTH\_FLAG\_DISABLE\_CRL\_CHECK ** | CRL チェックを無効にします。 既定では、弱い CRL チェックが有効になっています。 弱いチェックは、CRL が正常に検索され、証明書が取り消された場合にのみ、証明書が拒否されることを意味します。 |
+| - **IKEEXT\_CERT\_AUTH\_FLAG\_DISABLE\_CRL\_CHECK** | CRL チェックを無効にします。 既定では、弱い CRL チェックが有効になっています。 弱いチェックは、CRL が正常に検索され、証明書が取り消された場合にのみ、証明書が拒否されることを意味します。 |
 | - **IKEEXT\_CERT\_AUTH\_ENABLE\_CRL\_CHECK\_STRONG** | 強力な CRL チェックを有効にします。 厳密なチェックは、証明書が失効していることが判明した場合、または失効チェックの実行中に他のエラー (CRL を取得できなかったなど) が発生した場合に、証明書が拒否されることを意味します。 |
 | - **IKEEXT\_CERT\_AUTH\_DISABLE\_SSL\_CERT\_VALIDATION** | SSL 検証には、サーバーからのサーバー認証 EKU など、特定の EKU が必要です。 このフラグは、サーバー認証 EKU チェックを無効にしますが、他の IKE スタイルの証明書検証は引き続き実行します。 <br>AuthIP にのみ適用されます。 |
 | - **IKEEXT\_CERT\_AUTH\_ALLOW\_HTTP\_CERT\_LOOKUP** | HTTP URL からのピア証明書情報の参照を許可します。 <br>IKEv2 にのみ適用されます。<br><br>Windows 7、Windows Server 2008 R2 以降でのみ使用できます。 |
@@ -8593,8 +7950,6 @@ typedef struct IKEEXT_CERTIFICATE_AUTHENTICATION0_ {
 ## IKEEXT_CERTIFICATE_AUTHENTICATION1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_certificate_authentication1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 証明書を使用した認証のさまざまなパラメーターを指定するために使用されます。 (IKEEXT_CERTIFICATE_AUTHENTICATION1)
 
 [IKEEXT_CERTIFICATE_AUTHENTICATION2](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_certificate_authentication2)を使用できます。 Windows Vista の場合は、 [IKEEXT_CERTIFICATE_AUTHENTICATION0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_certificate_authentication0) を使用できます。
@@ -8707,7 +8062,7 @@ typedef struct IKEEXT_CERTIFICATE_AUTHENTICATION1_ {
 | IKE/AuthIP 証明書認証フラグ | 意味 |
 | --- | --- |
 | - **IKEEXT\_CERT\_AUTH\_FLAG\_SSL\_ONE\_WAY** | SSL 一方向認証を有効にします。 <br>AuthIP にのみ適用されます。 |
-| - **IKEEXT\_CERT\_AUTH\_FLAG\_DISABLE\_CRL\_CHECK ** | CRL チェックを無効にします。 既定では、弱い CRL チェックが有効になっています。 弱いチェックは、CRL が正常に検索され、証明書が取り消された場合にのみ、証明書が拒否されることを意味します。 |
+| - **IKEEXT\_CERT\_AUTH\_FLAG\_DISABLE\_CRL\_CHECK** | CRL チェックを無効にします。 既定では、弱い CRL チェックが有効になっています。 弱いチェックは、CRL が正常に検索され、証明書が取り消された場合にのみ、証明書が拒否されることを意味します。 |
 | - **IKEEXT\_CERT\_AUTH\_ENABLE\_CRL\_CHECK\_STRONG** | 強力な CRL チェックを有効にします。 厳密なチェックは、証明書が失効していることが判明した場合、または失効チェックの実行中に他のエラー (CRL を取得できなかったなど) が発生した場合に、証明書が拒否されることを意味します。 |
 | - **IKEEXT\_CERT\_AUTH\_DISABLE\_SSL\_CERT\_VALIDATION** | SSL サーバー認証拡張キー使用法 (EKU) チェックを無効にします。 他の種類の AuthIP 検証も引き続き実行されます。 <br>AuthIP にのみ適用されます。 |
 | - **IKEEXT\_CERT\_AUTH\_ALLOW\_HTTP\_CERT\_LOOKUP** | HTTP URL からのピア証明書情報の参照を許可します。 <br>IKEv2 にのみ適用されます。 |
@@ -8736,8 +8091,6 @@ IKEv2 にのみ適用されます。
 ## IKEEXT_CERTIFICATE_AUTHENTICATION2 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_certificate_authentication2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 証明書を使用した認証のさまざまなパラメーターを指定するために使用されます。 (IKEEXT_CERTIFICATE_AUTHENTICATION2)
 
 **IKEEXT\_CERTIFICATE\_AUTHENTICATION2**構造は、証明書を使用した認証のさまざまなパラメーターを指定するために使用されます。 [IKEEXT_CERTIFICATE_AUTHENTICATION0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_certificate_authentication0) を使用できます。
@@ -8900,7 +8253,7 @@ typedef struct IKEEXT_CERTIFICATE_AUTHENTICATION2_ {
 | IKE/AuthIP 証明書認証フラグ | 説明 |
 | --- | --- |
 | - **IKEEXT\_CERT\_AUTH\_FLAG\_SSL\_ONE\_WAY** | SSL 一方向認証を有効にします。 <br>AuthIP にのみ適用されます。 |
-| - **IKEEXT\_CERT\_AUTH\_FLAG\_DISABLE\_CRL\_CHECK ** | CRL チェックを無効にします。 既定では、弱い CRL チェックが有効になっています。 弱いチェックは、CRL が正常に検索され、証明書が取り消された場合にのみ、証明書が拒否されることを意味します。 |
+| - **IKEEXT\_CERT\_AUTH\_FLAG\_DISABLE\_CRL\_CHECK** | CRL チェックを無効にします。 既定では、弱い CRL チェックが有効になっています。 弱いチェックは、CRL が正常に検索され、証明書が取り消された場合にのみ、証明書が拒否されることを意味します。 |
 | - **IKEEXT\_CERT\_AUTH\_ENABLE\_CRL\_CHECK\_STRONG** | 強力な CRL チェックを有効にします。 厳密なチェックは、証明書が失効していることが判明した場合、または失効チェックの実行中に他のエラー (CRL を取得できなかったなど) が発生した場合に、証明書が拒否されることを意味します。 |
 | - **IKEEXT\_CERT\_AUTH\_DISABLE\_SSL\_CERT\_VALIDATION** | SSL サーバー認証拡張キー使用法 (EKU) チェックを無効にします。 他の種類の AuthIP 検証も引き続き実行されます。 <br>AuthIP にのみ適用されます。 |
 | - **IKEEXT\_CERT\_AUTH\_ALLOW\_HTTP\_CERT\_LOOKUP** | HTTP URL からのピア証明書情報の参照を許可します。 <br>IKEv2 にのみ適用されます。 |
@@ -8929,8 +8282,6 @@ IKEv2 にのみ適用されます。
 ## IKEEXT_CERTIFICATE_CREDENTIAL0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_certificate_credential0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 証明書認証に固有の資格情報を格納するために使用されます。 (IKEEXT_CERTIFICATE_CREDENTIAL0)
 
 **IKEEXT\_CERTIFICATE\_CREDENTIAL0**構造は、証明書認証に固有の資格情報を格納するために使用されます。 [IKEEXT_CERTIFICATE_CREDENTIAL1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_certificate_credential1) を使用できます。
@@ -8980,8 +8331,6 @@ typedef struct IKEEXT_CERTIFICATE_CREDENTIAL0_ {
 ## IKEEXT_CERTIFICATE_CREDENTIAL1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_certificate_credential1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 証明書認証に固有の資格情報を格納するために使用されます。 (IKEEXT_CERTIFICATE_CREDENTIAL1)
 
 [IKEEXT_CERTIFICATE_CREDENTIAL0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_certificate_credential0)を使用できます。
@@ -9038,8 +8387,6 @@ typedef struct IKEEXT_CERTIFICATE_CREDENTIAL1_ {
 ## IKEEXT_CERTIFICATE_CRITERIA0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_certificate_criteria0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 認証方法に適用する一連の条件が含まれます。
 
 **IKEEXT\_CERTIFICATE\_CRITERIA0**構造体には、認証方法に適用する一連の条件が含まれています。
@@ -9107,8 +8454,6 @@ typedef struct IKEEXT_CERTIFICATE_CRITERIA0_ {
 ## IKEEXT_CIPHER_ALGORITHM0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_cipher_algorithm0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/AuthIP 暗号化アルゴリズムに関する情報を格納します。
 
 **IKEEXT\_CIPHER\_ALGORITHM0**構造体には、IKE/AuthIP 暗号化アルゴリズムに関する情報が格納されます。
@@ -9158,8 +8503,6 @@ typedef struct IKEEXT_CIPHER_ALGORITHM0_ {
 ## IKEEXT_COMMON_STATISTICS0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_common_statistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE と Authip に共通するさまざまな統計。 (IKEEXT_COMMON_STATISTICS0)
 
 **IKEEXT\_COMMON\_STATISTICS0**構造体には、IKE と Authip に共通するさまざまな統計情報が含まれています。 [IKEEXT_COMMON_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_common_statistics1) を使用できます。
@@ -9217,8 +8560,6 @@ IPv6 の一般的な統計情報。
 ## IKEEXT_COMMON_STATISTICS1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_common_statistics1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE、Authip、および IKEv2 に共通するさまざまな統計情報。
 
 **IKEEXT\_COMMON\_STATISTICS1**構造体には、IKE、Authip、IKEv2 に共通するさまざまな統計情報が含まれています。 [IKEEXT_COMMON_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_common_statistics0) を使用できます。
@@ -9276,8 +8617,6 @@ IPv6 の一般的な統計情報。
 ## IKEEXT_COOKIE_PAIR0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_cookie_pair0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/Authip Cookie のペアを格納するために使用されます。
 
 IKE/Authip Cookie のペアを格納するために使用される **IKEEXT\_COOKIE\_PAIR0** 構造。
@@ -9320,8 +8659,6 @@ typedef struct IKEEXT_COOKIE_PAIR0_ {
 ## IKEEXT_CREDENTIAL0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_credential0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 認証に使用される資格情報を格納するために使用されます。 (IKEEXT_CREDENTIAL0)
 
 **IKEEXT\_CREDENTIAL0**構造体は、認証に使用される資格情報を格納するために使用されます。 [IKEEXT_CREDENTIAL1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credential1) を使用できます。 Windows 8 の場合は、 [IKEEXT_CREDENTIAL2](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credential2) を使用できます。
@@ -9387,8 +8724,6 @@ typedef struct IKEEXT_CREDENTIAL0_ {
 ## IKEEXT_CREDENTIAL1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_credential1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 認証に使用される資格情報を格納するために使用されます。 (IKEEXT_CREDENTIAL1)
 
 **IKEEXT\_CREDENTIAL1**構造体は、認証に使用される資格情報を格納するために使用されます。 [IKEEXT_CREDENTIAL2](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credential2) を使用できます。 Windows Vista の場合は、 [IKEEXT_CREDENTIAL0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credential0) を使用できます。
@@ -9454,8 +8789,6 @@ typedef struct IKEEXT_CREDENTIAL1_ {
 ## IKEEXT_CREDENTIAL2 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_credential2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 認証に使用される資格情報を格納するために使用されます。 (IKEEXT_CREDENTIAL2)
 
 **IKEEXT\_CREDENTIAL2**構造体は、認証に使用される資格情報を格納するために使用されます。 [IKEEXT_CREDENTIAL1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credential1) を使用できます。 Windows Vista の場合は、 [IKEEXT_CREDENTIAL0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credential0) を使用できます。
@@ -9525,8 +8858,6 @@ typedef struct IKEEXT_CREDENTIAL2_ {
 ## IKEEXT_CREDENTIAL_PAIR0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_credential_pair0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 認証に使用される資格情報を格納するために使用されます。 (IKEEXT_CREDENTIAL_PAIR0)
 
 **IKEEXT\_CREDENTIAL\_PAIR0**構造体は、認証に使用される資格情報を格納するために使用されます。 [IKEEXT_CREDENTIAL_PAIR2](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credential_pair2) を使用できます。
@@ -9569,8 +8900,6 @@ typedef struct IKEEXT_CREDENTIAL_PAIR0_ {
 ## IKEEXT_CREDENTIAL_PAIR1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_credential_pair1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 認証に使用される資格情報を格納するために使用されます。 (IKEEXT_CREDENTIAL_PAIR1)
 
 **IKEEXT\_CREDENTIAL\_PAIR1**構造体は、認証に使用される資格情報を格納するために使用されます。 [IKEEXT_CREDENTIAL_PAIR2](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credential_pair2) を使用できます。 Windows Vista の場合は、 [IKEEXT_CREDENTIAL_PAIR0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credential_pair0) を使用できます。
@@ -9613,8 +8942,6 @@ typedef struct IKEEXT_CREDENTIAL_PAIR1_ {
 ## IKEEXT_CREDENTIAL_PAIR2 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_credential_pair2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 認証に使用される資格情報を格納するために使用されます。 (IKEEXT_CREDENTIAL_PAIR2)
 
 **IKEEXT\_CREDENTIAL\_PAIR2**構造体は、認証に使用される資格情報を格納するために使用されます。 [IKEEXT_CREDENTIAL_PAIR1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credential_pair1) を使用できます。 Windows Vista の場合は、 [IKEEXT_CREDENTIAL_PAIR0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credential_pair0) を使用できます。
@@ -9657,8 +8984,6 @@ typedef struct IKEEXT_CREDENTIAL_PAIR2_ {
 ## IKEEXT_CREDENTIALS0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_credentials0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 複数の資格情報ペアを格納するために使用されます。 (IKEEXT_CREDENTIALS0)
 
 **IKEEXT\_CREDENTIALS0**構造は、複数の資格情報ペアを格納するために使用されます。[IKEEXT_CREDENTIALS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credentials1) を使用できます。 Windows 8の場合は、[IKEEXT_CREDENTIALS2](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credentials2)を使用できます。
@@ -9709,8 +9034,6 @@ EM 認証が発生した場合、インデックス 1 です。
 ## IKEEXT_CREDENTIALS1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_credentials1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 複数の資格情報ペアを格納するために使用されます。 (IKEEXT_CREDENTIALS1)
 
 **IKEEXT\_CREDENTIALS1**構造体は、複数の資格情報ペアを格納するために使用されます。 [IKEEXT_CREDENTIALS0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credentials0) を使用できます。
@@ -9761,8 +9084,6 @@ EM 認証が発生した場合、インデックス 1 です。
 ## IKEEXT_CREDENTIALS2 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_credentials2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 複数の資格情報ペアを格納するために使用されます。 (IKEEXT_CREDENTIALS2)
 
 **IKEEXT\_CREDENTIALS2**構造は、複数の資格情報ペアを格納するために使用されます。 [IKEEXT_CREDENTIALS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credentials1) を使用できます。 Windows Vista の場合は、 [IKEEXT_CREDENTIALS0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_credentials0) を使用できます。
@@ -9817,8 +9138,6 @@ EM 認証が発生した場合、インデックス 1 です。
 ## IKEEXT_EAP_AUTHENTICATION0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_eap_authentication0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 拡張認証プロトコル (EAP) 認証に必要な情報を格納します。
 
 **IKEEXT\_EAP\_AUTHENTICATION0**構造には、拡張認証プロトコル (EAP) 認証に必要な情報が格納されます。
@@ -9863,8 +9182,6 @@ typedef struct IKEEXT_EAP_AUTHENTICATION0__ {
 ## IKEEXT_EM_POLICY0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_em_policy0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: AuthIP の拡張モード ネゴシエーション ポリシーを格納するために使用されます。 (IKEEXT_EM_POLICY0)
 
 **IKEEXT\_EM\_POLICY0**構造は、AuthIP の拡張モード ネゴシエーション ポリシーを格納するために使用されます。 [IKEEXT_EM_POLICY2](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_em_policy2) を使用できます。
@@ -9916,8 +9233,6 @@ AuthIP にのみ適用されます。
 ## IKEEXT_EM_POLICY1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_em_policy1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: AuthIP の拡張モード ネゴシエーション ポリシーを格納するために使用されます。 (IKEEXT_EM_POLICY1)
 
 **IKEEXT\_EM\_POLICY1**構造体は、AuthIP の拡張モード ネゴシエーション ポリシーを格納するために使用されます。 [IKEEXT_EM_POLICY2](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_em_policy2) を使用できます。 Windows Vista の場合は、 [IKEEXT_EM_POLICY0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_em_policy0) を使用できます。
@@ -9969,8 +9284,6 @@ AuthIP にのみ適用されます。
 ## IKEEXT_EM_POLICY2 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_em_policy2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: AuthIP の拡張モード ネゴシエーション ポリシーを格納するために使用されます。 (IKEEXT_EM_POLICY2)
 
 **IKEEXT\_EM\_POLICY2**構造体は、AuthIP の拡張モード ネゴシエーション ポリシーを格納するために使用されます。 [IKEEXT_EM_POLICY0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_em_policy0) を使用できます。
@@ -10022,8 +9335,6 @@ size\_is(numAuthenticationMethods)
 ## IKEEXT_INTEGRITY_ALGORITHM0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_integrity_algorithm0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/AuthIP ハッシュ アルゴリズムを格納します。
 
 **IKEEXT\_INTEGRITY\_ALGORITHM0**構造体には、IKE/AuthIP ハッシュ アルゴリズムが格納されます。
@@ -10063,8 +9374,6 @@ typedef struct IKEEXT_INTEGRITY_ALGORITHM0_ {
 ## IKEEXT_IP_VERSION_SPECIFIC_COMMON_STATISTICS0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_ip_version_specific_common_statistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE と Authip に共通するさまざまな統計。 (IKEEXT_IP_VERSION_SPECIFIC_COMMON_STATISTICS0)
 
 **IKEEXT\_IP\_VERSION\_SPECIFIC\_COMMON\_STATISTICS0**構造体には、IKE と Authip に共通するさまざまな統計情報が含まれています。 [IKEEXT_IP_VERSION_SPECIFIC_COMMON_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_ip_version_specific_common_statistics1) を使用できます。
@@ -10103,8 +9412,6 @@ UDP 500/4500 ソケット送信エラーの合計数。
 ## IKEEXT_IP_VERSION_SPECIFIC_COMMON_STATISTICS1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_ip_version_specific_common_statistics1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: キー モジュールに共通するさまざまな統計情報 (IKE、Authip、IKEv2)。
 
 **IKEEXT\_IP\_VERSION\_SPECIFIC\_COMMON\_STATISTICS1**構造体には、キーモジュール (IKE、Authip、IKEv2) に共通するさまざまな統計情報が含まれています。 [IKEEXT_IP_VERSION_SPECIFIC_COMMON_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_ip_version_specific_common_statistics0) を使用できます。
@@ -10143,8 +9450,6 @@ UDP 500/4500 ソケット送信エラーの合計数。
 ## IKEEXT_IP_VERSION_SPECIFIC_KEYMODULE_STATISTICS0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_ip_version_specific_keymodule_statistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: キーモジュールと IP バージョンに固有のさまざまな統計。
 
 **IKEEXT\_IP\_VERSION\_SPECIFIC\_KEYMODULE\_STATISTICS0**構造体には、キーモジュールと IP バージョンに固有のさまざまな統計が含まれています。 [IKEEXT_IP_VERSION_SPECIFIC_KEYMODULE_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_ip_version_specific_keymodule_statistics1) を使用できます。
@@ -10263,8 +9568,6 @@ BFE から受信した取得の合計数。
 ## IKEEXT_IP_VERSION_SPECIFIC_KEYMODULE_STATISTICS1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_ip_version_specific_keymodule_statistics1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: キー モジュール (IKE、Authip、IKEv2) と IP バージョンに固有のさまざまな統計情報。
 
 **IKEEXT\_IP\_VERSION\_SPECIFIC\_KEYMODULE\_STATISTICS1**構造には、キー モジュール (IKE、Authip、IKEv2) および IP バージョンに固有のさまざまな統計情報が含まれています。
@@ -10383,8 +9686,6 @@ BFE から受信した取得の合計数。
 ## IKEEXT_IPV6_CGA_AUTHENTICATION0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_ipv6_cga_authentication0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IPV6 暗号化によって生成されたアドレス (CGA) 認証のさまざまなパラメーターを指定するために使用されます。
 
 **IKEEXT\_IPV6\_CGA\_AUTHENTICATION0**構造は、IPV6 暗号化によって生成されたアドレス (CGA) 認証のさまざまなパラメーターを指定するために使用されます。
@@ -10452,8 +9753,6 @@ CGA 生成中に使用される競合数。
 ## IKEEXT_KERBEROS_AUTHENTICATION0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_kerberos_authentication0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 事前共有キー認証に必要な情報が含まれます。 (IKEEXT_KERBEROS_AUTHENTICATION0)
 
 **IKEEXT\_KERBEROS\_AUTHENTICATION0**構造体には、事前共有キー認証に必要な情報が含まれています。 [IKEEXT_KERBEROS_AUTHENTICATION1](https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_certificate_authentication1) を使用できます。
@@ -10492,8 +9791,6 @@ typedef struct IKEEXT_KERBEROS_AUTHENTICATION0__ {
 ## IKEEXT_KERBEROS_AUTHENTICATION1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_kerberos_authentication1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 事前共有キー認証に必要な情報が含まれています。 (IKEEXT_KERBEROS_AUTHENTICATION1)
 
 **IKEEXT\_KERBEROS\_AUTHENTICATION1**構造体には、事前共有キー認証に必要な情報が含まれています。 [IKEEXT_KERBEROS_AUTHENTICATION0](https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_eap_authentication0) を使用できます。
@@ -10519,7 +9816,7 @@ typedef struct IKEEXT_KERBEROS_AUTHENTICATION1__ {
 | --- | --- |
 | - **IKEEXT\_KERB\_AUTH\_DISABLE\_INITIATOR\_TOKEN\_GENERATION** | ピアの名前文字列からのピア トークンのイニシエーター生成を無効にします。 |
 | - **IKEEXT\_KERB\_AUTH\_DONT\_ACCEPT\_EXPLICIT\_CREDENTIALS** | ピアが明示的な資格情報を使用している場合は、接続を拒否します。 <br>AuthIP にのみ適用されます。 |
-| - **IKEEXT\_KERB\_AUTH\_FORCE\_PROXY\_ON\_INITIATOR ** | イニシエーターとして機能する場合は、Kerberos プロキシ サーバーを強制的に使用します。 |
+| - **IKEEXT\_KERB\_AUTH\_FORCE\_PROXY\_ON\_INITIATOR** | イニシエーターとして機能する場合は、Kerberos プロキシ サーバーを強制的に使用します。 |
 
 `proxyServer`
 
@@ -10542,8 +9839,6 @@ Kerberos プロキシ サーバー。
 ## IKEEXT_KEYMODULE_STATISTICS0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_keymodule_statistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: キーモジュールに固有のさまざまな統計が含まれています。 (IKEEXT_KEYMODULE_STATISTICS0)
 
 **IKEEXT\_KEYMODULE\_STATISTICS0**構造体には、キーモジュールに固有のさまざまな統計が含まれています。 [IKEEXT_KEYMODULE_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_keymodule_statistics1) を使用できます。
@@ -10608,8 +9903,6 @@ IPv6 の一般的な統計情報。
 ## IKEEXT_KEYMODULE_STATISTICS1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_keymodule_statistics1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: キーモジュールに固有のさまざまな統計が含まれています。 (IKEEXT_KEYMODULE_STATISTICS1)
 
 **IKEEXT\_KEYMODULE\_STATISTICS1**構造体には、キーモジュールに固有のさまざまな統計が含まれています。 [IKEEXT_KEYMODULE_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_keymodule_statistics0) を使用できます。
@@ -10674,8 +9967,6 @@ IPv6 の一般的な統計情報。
 ## IKEEXT_NAME_CREDENTIAL0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_name_credential0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 資格情報名の情報を格納するために使用されます。
 
 **IKEEXT\_NAME\_CREDENTIAL0**構造体は、資格情報の名前情報を格納するために使用されます。
@@ -10713,8 +10004,6 @@ typedef struct IKEEXT_NAME_CREDENTIAL0_ {
 ## IKEEXT_NTLM_V2_AUTHENTICATION0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_ntlm_v2_authentication0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: Microsoft Windows NT LAN Manager (NTLM) V2 認証に必要な情報が含まれています。
 
 **IKEEXT\_NTLM\_V2\_AUTHENTICATION0**構造体には、Microsoft Windows NT LAN Manager (NTLM) V2 認証に必要な情報が含まれています。
@@ -10756,8 +10045,6 @@ typedef struct IKEEXT_NTLM_V2_AUTHENTICATION0__ {
 ## IKEEXT_POLICY0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_policy0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/AuthIP メイン モード ネゴシエーション ポリシーを格納するために使用されます。 (IKEEXT_POLICY0)
 
 **IKEEXT\_POLICY0**構造体は、IKE/AuthIP メイン モード ネゴシエーション ポリシーを格納するために使用されます。 [IKEEXT_POLICY1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_policy1) を使用できます。 Windows 8 の場合は、 [IKEEXT_POLICY2](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_policy2) を使用できます。
@@ -10841,8 +10128,6 @@ typedef struct IKEEXT_POLICY0_ {
 ## IKEEXT_POLICY1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_policy1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/AuthIP メイン モード ネゴシエーション ポリシーを格納するために使用されます。 (IKEEXT_POLICY1)
 
 **IKEEXT\_POLICY1**構造体は、IKE/AuthIP メイン モード ネゴシエーション ポリシーを格納するために使用されます。 [IKEEXT_POLICY0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_policy0) を使用できます。
@@ -10931,8 +10216,6 @@ SA がタイムアウトするまでに IKEv2 SA ネゴシエーション パケ
 ## IKEEXT_POLICY2 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_policy2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/AuthIP メイン モード ネゴシエーション ポリシーを格納するために使用されます。 (IKEEXT_POLICY2)
 
 **IKEEXT\_POLICY2**構造は、IKE/AuthIP メイン モード ネゴシエーション ポリシーを格納するために使用されます。 [IKEEXT_POLICY0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_policy0) を使用できます。
@@ -11034,8 +10317,6 @@ SA がタイムアウトするまでに IKEv2 SA ネゴシエーション パケ
 ## IKEEXT_PRESHARED_KEY_AUTHENTICATION0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_preshared_key_authentication0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 事前共有キー認証に必要な情報を格納します。 (IKEEXT_PRESHARED_KEY_AUTHENTICATION0)
 
 **IKEEXT\_PRESHARED\_KEY\_AUTHENTICATION0**構造には、事前共有キー認証に必要な情報が格納されます。 [IKEEXT_PRESHARED_KEY_AUTHENTICATION1](https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_certificate_authentication1) を使用できます。
@@ -11069,8 +10350,6 @@ typedef struct IKEEXT_PRESHARED_KEY_AUTHENTICATION0__ {
 ## IKEEXT_PRESHARED_KEY_AUTHENTICATION1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_preshared_key_authentication1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 事前共有キー認証に必要な情報を格納します。 (IKEEXT_PRESHARED_KEY_AUTHENTICATION1)
 
 **IKEEXT\_PRESHARED\_KEY\_AUTHENTICATION1**構造には、事前共有キー認証に必要な情報が格納されます。 [IKEEXT_PRESHARED_KEY_AUTHENTICATION0](https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_eap_authentication0) を使用できます。
@@ -11114,8 +10393,6 @@ typedef struct IKEEXT_PRESHARED_KEY_AUTHENTICATION1__ {
 ## IKEEXT_PROPOSAL0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_proposal0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/AuthIP メイン モード提案を格納するために使用されます。
 
 **IKEEXT\_PROPOSAL0**構造は、IKE/AuthIP メイン モード提案を格納するために使用されます。
@@ -11175,8 +10452,6 @@ typedef struct IKEEXT_PROPOSAL0_ {
 ## IKEEXT_RESERVED_AUTHENTICATION0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_reserved_authentication0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: 内部使用のために予約されています。
 
 **IKEEXT\_RESERVED\_AUTHENTICATION0**構造体は、内部使用のために予約されています。 使用しないでください。
@@ -11216,8 +10491,6 @@ typedef struct IKEEXT_RESERVED_AUTHENTICATION0__ {
 ## IKEEXT_SA_DETAILS0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_sa_details0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE、AuthIP、または IKEv2 セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。
 
 **IKEEXT\_SA\_DETAILS0**構造体は、IKE、AuthIP、または IKEv2 セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。 [IKEEXT_SA_DETAILS2](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_sa_details2) を使用できます。
@@ -11306,8 +10579,6 @@ Windows 7、Windows Server 2008 R2 以降でのみ使用できます。
 ## IKEEXT_SA_DETAILS1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_sa_details1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE、AuthIP、IKEv2 セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。 (IKEEXT_SA_DETAILS1)
 
 **IKEEXT\_SA\_DETAILS1**構造体は、IKE、AuthIP、IKEv2 セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。 [IKEEXT_SA_DETAILS0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_sa_details0) を使用できます。
@@ -11395,8 +10666,6 @@ IKEEXT\_PROPOSAL0で指定されたこの IKE SA に対応する[メイン](http
 ## IKEEXT_SA_DETAILS2 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_sa_details2
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE、AuthIP、および IKEv2 セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。 (IKEEXT_SA_DETAILS2)
 
 **IKEEXT\_SA\_DETAILS2**構造体は、IKE、AuthIP、および IKEv2 セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。 [IKEEXT_SA_DETAILS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_sa_details1) を使用できます。 Windows Vista の場合は、 [IKEEXT_SA_DETAILS0](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_sa_details0) を使用できます。
@@ -11506,8 +10775,6 @@ SA の資格情報。
 ## IKEEXT_SA_ENUM_TEMPLATE0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_sa_enum_template0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/AuthIP セキュリティ アソシエーション (CA) を列挙するために使用される列挙テンプレートです。
 
 **IKEEXT\_SA\_ENUM\_TEMPLATE0**構造体は、IKE/AuthIP セキュリティ アソシエーション (CA) を列挙するために使用される列挙テンプレートです。
@@ -11569,8 +10836,6 @@ typedef struct IKEEXT_SA_ENUM_TEMPLATE0_ {
 ## IKEEXT_STATISTICS0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_statistics0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: さまざまな IKE/AuthIP 統計を格納します。
 
 **IKEEXT\_STATISTICS0**構造体には、さまざまな IKE/AuthIP 統計が格納されます。 [IKEEXT_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_statistics1) を使用できます。
@@ -11620,8 +10885,6 @@ IKE と AuthIP に共通の統計。
 ## IKEEXT_STATISTICS1 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_statistics1
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: さまざまな IKE、AuthIP、および IKEv2 統計を格納します。
 
 [IKEEXT_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_statistics0)構造体には、さまざまな IKE、AuthIP、および IKEv2 統計が格納されます。 [IKEEXT_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/iketypes/ns-iketypes-ikeext_statistics0) は、Windows 7 以降で使用されるIKEEXT\_STATISTICSの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。 Windows Vista の場合は、 **IKEEXT\_STATISTICS0** を使用できます。
@@ -11678,8 +10941,6 @@ IKE、AuthIP、および IKEv2 に共通の統計。
 ## IKEEXT_TRAFFIC0 (iketypes.h) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/api/iketypes/ns-iketypes-ikeext_traffic0
-- Service: windows-api-desktop-tech / sdk-api-reference
-- Article date: 2018-12-05
 - Summary: IKE/Authip トラフィックを指定します。
 
 **IKEEXT\_TRAFFIC0**構造体は、IKE/Authip トラフィックを指定します。
@@ -11746,4 +11007,1082 @@ typedef struct IKEEXT_TRAFFIC0_ {
 | **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
 | **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
 | **Header** | iketypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes"} -->
+## Ipsectypes.h ヘッダー - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes
+
+このヘッダーは、Windows フィルター プラットフォームで使用されます。 詳細については、次を参照してください。
+
+- [Windows フィルタリング プラットフォーム](https://learn.microsoft.com/ja-jp/windows/win32/api/_fwp/)
+
+ipsectypes.h には、次のプログラミング インターフェイスが含まれています。
+
+### 構造
+
+| - |
+| --- |
+| [IPSEC_ADDRESS_INFO0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_address_info0)モバイルの追加アドレス情報を格納するために使用されます。 |
+| [IPSEC_AGGREGATE_DROP_PACKET_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics0)集約された IPsec カーネル パケット ドロップ統計を格納します。IPSEC\_AGGREGATE\_DROP\_PACKET\_STATISTICS0は、Windows Vista で使用されるIPSEC\_AGGREGATE\_DROP\_PACKET\_STATISTICSの具体的な実装であることに注意してください。 |
+| [IPSEC_AGGREGATE_DROP_PACKET_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics1)集約された IPsec カーネル パケット ドロップ統計を格納します。 |
+| [IPSEC_AGGREGATE_SA_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_sa_statistics0)集約された IPsec カーネル セキュリティ アソシエーション (SA) 統計情報を格納します。 |
+| [IPSEC_AH_DROP_PACKET_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_ah_drop_packet_statistics0)IPsec AH ドロップ パケット統計情報を格納します。 |
+| [IPSEC_AUTH_AND_CIPHER_TRANSFORM0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_and_cipher_transform0)IPsec クイック モード ポリシーで SA 変換のハッシュと暗号化固有の情報を一緒に格納するために使用されます。 |
+| [IPSEC_AUTH_TRANSFORM_ID0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform_id0)IPsec セキュリティ アソシエーション (SA) で使用されるハッシュ アルゴリズムを一意に識別するために使用されます。 |
+| [IPSEC_AUTH_TRANSFORM0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform0)SA 変換のハッシュ固有の情報を指定します。 |
+| [IPSEC_CIPHER_TRANSFORM_ID0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform_id0)IPsec SA で使用される暗号化アルゴリズムを一意に識別するために使用される情報を指定します。 |
+| [IPSEC_CIPHER_TRANSFORM0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform0)SA 変換の暗号化固有の情報を IPsec クイック モード ポリシーに格納するために使用されます。 |
+| [IPSEC_DOSP_OPTIONS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_dosp_options0)IPsec DoS Protection の構成パラメーターを格納するために使用されます。 |
+| [IPSEC_DOSP_STATE_ENUM_TEMPLATE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_dosp_state_enum_template0)IPSEC\_DOSP\_STATE\_ENUM\_TEMPLATE0構造体。 |
+| [IPSEC_DOSP_STATE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_dosp_state0)IPsec DoS Protection の状態情報を格納するために使用されます。 |
+| [IPSEC_DOSP_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_dosp_statistics0)IPSEC\_DOSP\_STATISTICS0構造体。 |
+| [IPSEC_ESP_DROP_PACKET_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_esp_drop_packet_statistics0)ESP ドロップ パケット統計情報を格納します。 |
+| [IPSEC_GETSPI0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_getspi0)IPSEC\_GETSPI0構造体には、IPsec ドライバーにセキュリティ パラメーター インデックス (SPI) を要求するときに指定する必要がある情報が含まれています。注 IPSEC\_GETSPI0は、Windows Vista で使用されるIPSEC\_GETSPIの具体的な実装です。 |
+| [IPSEC_GETSPI1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_getspi1)IPSEC\_GETSPI1構造体には、IPsec ドライバーからセキュリティ パラメーター インデックス (SPI) を要求するときに指定する必要がある情報が含まれています。IPSEC\_GETSPI1は、Windows 7 以降で使用IPSEC\_GETSPIの具体的な実装であることに注意してください。 |
+| [IPSEC_ID0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_id0)IPsec によって認証される ID に対応する情報が含まれます。 |
+| [IPSEC_KEY_MANAGER0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_key_manager0)キー管理コールバックを IPsec に登録するために使用されます。 |
+| [IPSEC_KEYING_POLICY0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_keying_policy0)IPsec に対して試行されるキー モジュールの順序指定されていないセットを定義します。 (IPSEC\_KEYING\_POLICY0) |
+| [IPSEC_KEYING_POLICY1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_keying_policy1)IPsec に対して試行されるキー モジュールの順序指定されていないセットを定義します。 (IPSEC\_KEYING\_POLICY1) |
+| [IPSEC_KEYMODULE_STATE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_keymodule_state0)インターネット プロトコル セキュリティ (IPsec) キーモジュール固有の情報を格納します。 |
+| [IPSEC_PROPOSAL0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_proposal0)IPsec クイック モードの提案を格納するために使用します。 |
+| [IPSEC_SA_AUTH_AND_CIPHER_INFORMATION0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_auth_and_cipher_information0)IPsec セキュリティ アソシエーション (SA) の認証アルゴリズムと暗号化アルゴリズムに関する情報を格納します。 |
+| [IPSEC_SA_AUTH_INFORMATION0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_auth_information0)IPsec セキュリティ アソシエーション (SA) の認証アルゴリズムに関する情報を格納します。 |
+| [IPSEC_SA_BUNDLE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_bundle0)IPsec セキュリティ アソシエーション (SA) バンドルに関する情報を格納するために使用されます。 (IPSEC\_SA\_BUNDLE0) |
+| [IPSEC_SA_BUNDLE1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_bundle1)IPsec セキュリティ アソシエーション (SA) バンドルに関する情報を格納するために使用されます。 (IPSEC\_SA\_BUNDLE1) |
+| [IPSEC_SA_CIPHER_INFORMATION0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_cipher_information0)IPsec セキュリティ アソシエーション (SA) の暗号化アルゴリズムに関する情報を格納します。 |
+| [IPSEC_SA_CONTEXT_CHANGE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context_change0)IPsec セキュリティ アソシエーション (SA) コンテキストの変更に関する情報が含まれます。 |
+| [IPSEC_SA_CONTEXT_ENUM_TEMPLATE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context_enum_template0)セキュリティ関連付け (SA) コンテキストを列挙するために使用される列挙テンプレート。 |
+| [IPSEC_SA_CONTEXT_SUBSCRIPTION0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context_subscription0)特定の IPsec セキュリティ アソシエーション (SA) コンテキストに関する通知をサブスクライブするために使用される情報を格納します。 |
+| [IPSEC_SA_CONTEXT0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context0)受信と送信の SA ペアをカプセル化します。 |
+| [IPSEC_SA_CONTEXT1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_context1)受信と送信のセキュリティ アソシエーション (SA) のペアをカプセル化します。 |
+| [IPSEC_SA_DETAILS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_details0)IPsec セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。 (IPSEC\_SA\_DETAILS0) |
+| [IPSEC_SA_DETAILS1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_details1)IPsec セキュリティ アソシエーション (CA) を列挙するときに返される情報を格納するために使用されます。 (IPSEC\_SA\_DETAILS1) |
+| [IPSEC_SA_ENUM_TEMPLATE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_enum_template0)IPsec セキュリティ 関連付け (CA) の列挙を制限するために使用されるテンプレートを指定します。 |
+| [IPSEC_SA_IDLE_TIMEOUT0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_idle_timeout0)IPsec ポリシーのセキュリティ アソシエーション (SA) アイドル タイムアウト。 |
+| [IPSEC_SA_LIFETIME0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_lifetime0)IPsec セキュリティ アソシエーション (SA) の有効期間を秒単位/キロバイト/パケット単位で格納します。 |
+| [IPSEC_SA_TRANSFORM0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa_transform0)IPsec セキュリティ アソシエーション (SA) 変換を IPsec クイック モード ポリシーに格納するために使用されます。 |
+| [IPSEC_SA0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_sa0)IPsec セキュリティ アソシエーション (SA) に関する情報を格納するために使用されます。 |
+| [IPSEC_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_statistics0)IPsec 統計構造の最上位レベルです。 (IPSEC\_STATISTICS0) |
+| [IPSEC_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_statistics1)IPsec 統計構造の最上位レベルです。 (IPSEC\_STATISTICS1) |
+| [IPSEC_TOKEN0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_token0)IPsec 固有のアクセス トークンに関するさまざまな情報。 |
+| [IPSEC_TRAFFIC_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_traffic_statistics0)IPsec トラフィックの統計情報を格納します。 (IPSEC\_TRAFFIC\_STATISTICS0) |
+| [IPSEC_TRAFFIC_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_traffic_statistics1)IPsec トラフィックの統計情報を格納します。 (IPSEC\_TRAFFIC\_STATISTICS1) |
+| [IPSEC_TRAFFIC0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_traffic0)IPsec トラフィックを記述するパラメーターを指定します。 (IPSEC\_TRAFFIC0) |
+| [IPSEC_TRAFFIC1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_traffic1)IPsec トラフィックを記述するパラメーターを指定します。 (IPSEC\_TRAFFIC1) |
+| [IPSEC_TRANSPORT_POLICY0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_transport_policy0)トランスポート モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC\_TRANSPORT\_POLICY0) |
+| [IPSEC_TRANSPORT_POLICY1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_transport_policy1)トランスポート モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC\_TRANSPORT\_POLICY1) |
+| [IPSEC_TRANSPORT_POLICY2](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_transport_policy2)トランスポート モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC\_TRANSPORT\_POLICY2) |
+| [IPSEC_TUNNEL_ENDPOINT0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoint0)トンネル モード SA のエンドポイントのアドレス情報を格納するために使用されます。 |
+| [IPSEC_TUNNEL_ENDPOINTS0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoints0)トンネル モード SA のエンドポイントを格納するために使用されます。 (IPSEC\_TUNNEL\_ENDPOINTS0) |
+| [IPSEC_TUNNEL_ENDPOINTS1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoints1)トンネル モード SA のエンドポイントを格納するために使用されます。 (IPSEC\_TUNNEL\_ENDPOINTS1) |
+| [IPSEC_TUNNEL_ENDPOINTS2](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_endpoints2)トンネル モード SA のエンドポイントを格納するために使用されます。 (IPSEC\_TUNNEL\_ENDPOINTS2) |
+| [IPSEC_TUNNEL_POLICY0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_policy0)トンネル モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC\_TUNNEL\_POLICY0) |
+| [IPSEC_TUNNEL_POLICY1](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_policy1)トンネル モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC\_TUNNEL\_POLICY1) |
+| [IPSEC_TUNNEL_POLICY2](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_tunnel_policy2)トンネル モード IPsec のクイック モード ネゴシエーション ポリシーを格納します。 (IPSEC\_TUNNEL\_POLICY2) |
+| [IPSEC_V4_UDP_ENCAPSULATION0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_v4_udp_encapsulation0)セキュリティ ペイロード (ESP) カプセル化カプセル化用のユーザー データグラム プロトコル (UDP) カプセル化ポートを格納します。 |
+
+### 列挙
+
+| - |
+| --- |
+| [IPSEC_AUTH_TYPE](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_auth_type)データ配信元の認証と整合性保護のために IPsec SA で使用されるハッシュ アルゴリズムの種類を示します。 |
+| [IPSEC_CIPHER_TYPE](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_cipher_type)データ プライバシーのために IPsec SA で使用される暗号化アルゴリズムの種類を示します。 |
+| [IPSEC_FAILURE_POINT](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_failure_point)IPsec が失敗した時点。 |
+| [IPSEC_PFS_GROUP](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_pfs_group)クイック モード PFS (Perfect Forward Secrecy) に使用する Diffie Hellman アルゴリズムを指定します。 |
+| [IPSEC_SA_CONTEXT_EVENT_TYPE0](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_sa_context_event_type0)IPsec セキュリティ アソシエーション (SA) コンテキスト変更イベントの種類を指定します。 |
+| [IPSEC_TOKEN_MODE](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_mode)トークンを取得できるさまざまな IPsec モード。 |
+| [IPSEC_TOKEN_PRINCIPAL](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_principal)アクセス トークン プリンシパル。 |
+| [IPSEC_TOKEN_TYPE](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_type)IPsec トークンの種類。 |
+| [IPSEC_TRAFFIC_TYPE](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_traffic_type)記述する IPsec トラフィックの種類を指定します。 |
+| [IPSEC_TRANSFORM_TYPE](https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_transform_type)IPsec セキュリティ アソシエーション (SA) 変換の種類を示します。 |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_auth_type"} -->
+## IPSEC_AUTH_TYPE (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_auth_type
+- Summary: データ配信元の認証と整合性保護のために IPsec SA で使用されるハッシュ アルゴリズムの種類を示します。
+
+**IPSEC\_AUTH\_TYPE**列挙型は、データ配信元の認証と整合性保護のために IPsec SA で使用されるハッシュ アルゴリズムの種類を示します。
+
+### 構文
+
+```cpp
+typedef enum IPSEC_AUTH_TYPE_ {
+  IPSEC_AUTH_MD5 = 0,
+  IPSEC_AUTH_SHA_1,
+  IPSEC_AUTH_SHA_256,
+  IPSEC_AUTH_AES_128,
+  IPSEC_AUTH_AES_192,
+  IPSEC_AUTH_AES_256,
+  IPSEC_AUTH_MAX
+} IPSEC_AUTH_TYPE;
+```
+
+### 定数
+
+| - |
+| --- |
+| `IPSEC_AUTH_MD5`値: *0*MD5 ハッシュ アルゴリズムを指定します。 詳細については [、RFC 1321](https://www.ietf.org/rfc/rfc1321.txt) を参照してください。 |
+| `IPSEC_AUTH_SHA_1`SHA 1 ハッシュ アルゴリズムを指定します。 詳細については、NIST、FIPS PUB 180-1 を参照してください。 |
+| `IPSEC_AUTH_SHA_256`SHA 256 ハッシュ アルゴリズムを指定します。詳細については、「NIST、ドラフト FIPS PUB 180-2」を参照してください。**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+| `IPSEC_AUTH_AES_128`128 ビット AES ハッシュ アルゴリズムを指定します。**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+| `IPSEC_AUTH_AES_192`192 ビット AES ハッシュ アルゴリズムを指定します。**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+| `IPSEC_AUTH_AES_256`256 ビットの AES ハッシュ アルゴリズムを指定します。**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+| `IPSEC_AUTH_MAX`テスト目的の最大値。 |
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_cipher_type"} -->
+## IPSEC_CIPHER_TYPE (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_cipher_type
+- Summary: データ プライバシーのために IPsec SA で使用される暗号化アルゴリズムの種類を示します。
+
+**IPSEC\_CIPHER\_TYPE**列挙型は、データ プライバシーのために IPsec SA で使用される暗号化アルゴリズムの種類を示します。
+
+### 構文
+
+```cpp
+typedef enum IPSEC_CIPHER_TYPE_ {
+  IPSEC_CIPHER_TYPE_DES = 1,
+  IPSEC_CIPHER_TYPE_3DES,
+  IPSEC_CIPHER_TYPE_AES_128,
+  IPSEC_CIPHER_TYPE_AES_192,
+  IPSEC_CIPHER_TYPE_AES_256,
+  IPSEC_CIPHER_TYPE_MAX
+} IPSEC_CIPHER_TYPE;
+```
+
+### 定数
+
+| - |
+| --- |
+| `IPSEC_CIPHER_TYPE_DES`値: *1*DES 暗号化を指定します。 |
+| `IPSEC_CIPHER_TYPE_3DES`3DES 暗号化を指定します。 |
+| `IPSEC_CIPHER_TYPE_AES_128`AES-128 暗号化を指定します。 |
+| `IPSEC_CIPHER_TYPE_AES_192`AES-192 暗号化を指定します。 |
+| `IPSEC_CIPHER_TYPE_AES_256`AES-256 暗号化を指定します。 |
+| `IPSEC_CIPHER_TYPE_MAX`テスト専用の最大値。 |
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_failure_point"} -->
+## IPSEC_FAILURE_POINT (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_failure_point
+- Summary: どの時点で IPsec が失敗したか。
+
+**IPSEC\_FAILURE\_POINT**列挙型は、IPsec が失敗した時点を指定します。
+
+### 構文
+
+```cpp
+typedef enum IPSEC_FAILURE_POINT_ {
+  IPSEC_FAILURE_NONE = 0,
+  IPSEC_FAILURE_ME,
+  IPSEC_FAILURE_PEER,
+  IPSEC_FAILURE_POINT_MAX
+} IPSEC_FAILURE_POINT;
+```
+
+### 定数
+
+| - |
+| --- |
+| `IPSEC_FAILURE_NONE`値: *0*IPsec は失敗していません。 |
+| `IPSEC_FAILURE_ME`ローカル システムは障害ポイントです。 |
+| `IPSEC_FAILURE_PEER`ピア システムは障害ポイントです。 |
+| `IPSEC_FAILURE_POINT_MAX`テストのみの最大値。 |
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_pfs_group"} -->
+## IPSEC_PFS_GROUP (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_pfs_group
+- Summary: クイック モード PFS (Perfect Forward Secrecy) に使用する Diffie Hellman アルゴリズムを指定します。
+
+**IPSEC\_PFS\_GROUP**列挙型は、クイック モード PFS (Perfect Forward Secrecy) に使用する Diffie Hellman アルゴリズムを指定します。
+
+### 構文
+
+```cpp
+typedef enum IPSEC_PFS_GROUP_ {
+  IPSEC_PFS_NONE = 0,
+  IPSEC_PFS_1,
+  IPSEC_PFS_2,
+  IPSEC_PFS_2048,
+  IPSEC_PFS_14,
+  IPSEC_PFS_ECP_256,
+  IPSEC_PFS_ECP_384,
+  IPSEC_PFS_MM,
+  IPSEC_PFS_24,
+  IPSEC_PFS_MAX
+} IPSEC_PFS_GROUP;
+```
+
+### 定数
+
+| - |
+| --- |
+| `IPSEC_PFS_NONE`値: *0*クイック モード PFS を指定しません。 |
+| `IPSEC_PFS_1`Diffie Hellman グループ 1 を指定します。 |
+| `IPSEC_PFS_2`Diffie Hellman グループ 2 を指定します。 |
+| `IPSEC_PFS_2048`Diffie Hellman グループ 14 を指定します。 |
+| `IPSEC_PFS_14`Diffie Hellman グループ 14 を指定します。**メモ** このグループは、導入時に Diffie Hellman グループ 2048 と呼ばれます。 その後、名前は標準用語と一致するように変更されています。**メモ**Windows 8とWindows Server 2012でのみ使用できます。 |
+| `IPSEC_PFS_ECP_256`Diffie Hellman ECP グループ 256 を指定します。 |
+| `IPSEC_PFS_ECP_384`Diffie Hellman ECP グループ 384 を指定します。 |
+| `IPSEC_PFS_MM`このクイック モードを含むメイン モードと同じ Diffie Hellman を使用します。 |
+| `IPSEC_PFS_24`Diffie Hellman グループ 24 を指定します。**メモ**Windows 8とWindows Server 2012でのみ使用できます。 |
+| `IPSEC_PFS_MAX`テストのみの最大値。 |
+
+### 要件
+
+| 要件 | 値 |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_sa_context_event_type0"} -->
+## IPSEC_SA_CONTEXT_EVENT_TYPE0 (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_sa_context_event_type0
+- Summary: IPsec セキュリティ関連付け (SA) コンテキスト変更イベントの種類を指定します。
+
+**IPSEC\_SA\_CONTEXT\_EVENT\_TYPE0**列挙は、IPsec セキュリティ関連付け (SA) コンテキスト変更イベントの種類を指定します。
+
+### 構文
+
+```cpp
+typedef enum IPSEC_SA_CONTEXT_EVENT_TYPE0_ {
+  IPSEC_SA_CONTEXT_EVENT_ADD = 1,
+  IPSEC_SA_CONTEXT_EVENT_DELETE,
+  IPSEC_SA_CONTEXT_EVENT_MAX
+} IPSEC_SA_CONTEXT_EVENT_TYPE0;
+```
+
+### 定数
+
+| - |
+| --- |
+| `IPSEC_SA_CONTEXT_EVENT_ADD`値: *1*新しい IPsec SA コンテキストが追加されました。 |
+| `IPSEC_SA_CONTEXT_EVENT_DELETE`IPsec SA コンテキストが削除されました。 |
+| `IPSEC_SA_CONTEXT_EVENT_MAX`テスト目的の最大値。 |
+
+### 要件
+
+| 要件 | 値 |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows 8 [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2012 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_mode"} -->
+## IPSEC_TOKEN_MODE (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_mode
+- Summary: トークンを取得できるさまざまな IPsec モード。
+
+**IPSEC\_TOKEN\_MODE**列挙型は、トークンを取得できるさまざまな IPsec モードを指定します。
+
+### 構文
+
+```cpp
+typedef enum IPSEC_TOKEN_MODE_ {
+  IPSEC_TOKEN_MODE_MAIN = 0,
+  IPSEC_TOKEN_MODE_EXTENDED,
+  IPSEC_TOKEN_MODE_MAX
+} IPSEC_TOKEN_MODE;
+```
+
+### 定数
+
+| - |
+| --- |
+| `IPSEC_TOKEN_MODE_MAIN`値: *0*トークンは、メイン モードで取得されました。 |
+| `IPSEC_TOKEN_MODE_EXTENDED`トークンは拡張モードで取得されました。 |
+| `IPSEC_TOKEN_MODE_MAX`テストのみの最大値。 |
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_principal"} -->
+## IPSEC_TOKEN_PRINCIPAL (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_principal
+- Summary: アクセス トークン プリンシパル。
+
+**IPSEC\_TOKEN\_PRINCIPAL**列挙型は、アクセス トークン プリンシパルを指定します。
+
+### 構文
+
+```cpp
+typedef enum IPSEC_TOKEN_PRINCIPAL_ {
+  IPSEC_TOKEN_PRINCIPAL_LOCAL = 0,
+  IPSEC_TOKEN_PRINCIPAL_PEER,
+  IPSEC_TOKEN_PRINCIPAL_MAX
+} IPSEC_TOKEN_PRINCIPAL;
+```
+
+### 定数
+
+| - |
+| --- |
+| `IPSEC_TOKEN_PRINCIPAL_LOCAL`値: *0*IPsec アクセス トークンのプリンシパルは "ローカル" です。 |
+| `IPSEC_TOKEN_PRINCIPAL_PEER`IPsec アクセス トークンのプリンシパルは "ピア" です。 |
+| `IPSEC_TOKEN_PRINCIPAL_MAX`テスト専用の最大値。 |
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_type"} -->
+## IPSEC_TOKEN_TYPE (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_token_type
+- Summary: IPsec トークンの種類。
+
+**IPSEC\_TOKEN\_TYPE**列挙型は、IPsec トークンの種類を指定します。
+
+### 構文
+
+```cpp
+typedef enum IPSEC_TOKEN_TYPE_ {
+  IPSEC_TOKEN_TYPE_MACHINE = 0,
+  IPSEC_TOKEN_TYPE_IMPERSONATION,
+  IPSEC_TOKEN_TYPE_MAX
+} IPSEC_TOKEN_TYPE;
+```
+
+### 定数
+
+| - |
+| --- |
+| `IPSEC_TOKEN_TYPE_MACHINE`値: *0*マシン トークン。 |
+| `IPSEC_TOKEN_TYPE_IMPERSONATION`偽装トークン。 |
+| `IPSEC_TOKEN_TYPE_MAX`テストのみの最大値。 |
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_traffic_type"} -->
+## IPSEC_TRAFFIC_TYPE (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_traffic_type
+- Summary: 記述する IPsec トラフィックの種類を指定します。
+
+**IPSEC\_TRAFFIC\_TYPE**列挙型は、記述する IPsec トラフィックの種類を指定します。
+
+### 構文
+
+```cpp
+typedef enum IPSEC_TRAFFIC_TYPE_ {
+  IPSEC_TRAFFIC_TYPE_TRANSPORT = 0,
+  IPSEC_TRAFFIC_TYPE_TUNNEL,
+  IPSEC_TRAFFIC_TYPE_MAX
+} IPSEC_TRAFFIC_TYPE;
+```
+
+### 定数
+
+| - |
+| --- |
+| `IPSEC_TRAFFIC_TYPE_TRANSPORT`値: *0*トランスポート トラフィックを指定します。 |
+| `IPSEC_TRAFFIC_TYPE_TUNNEL`トンネル トラフィックを指定します。 |
+| `IPSEC_TRAFFIC_TYPE_MAX`テスト専用の最大値。 |
+
+### 要件
+
+| 要件 | 値 |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_transform_type"} -->
+## IPSEC_TRANSFORM_TYPE (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ne-ipsectypes-ipsec_transform_type
+- Summary: IPsec セキュリティ関連付け (SA) 変換の種類を示します。
+
+**IPSEC\_TRANSFORM\_TYPE**列挙型は、IPsec セキュリティ関連付け (SA) 変換の種類を示します。
+
+### 構文
+
+```cpp
+typedef enum IPSEC_TRANSFORM_TYPE_ {
+  IPSEC_TRANSFORM_AH = 1,
+  IPSEC_TRANSFORM_ESP_AUTH,
+  IPSEC_TRANSFORM_ESP_CIPHER,
+  IPSEC_TRANSFORM_ESP_AUTH_AND_CIPHER,
+  IPSEC_TRANSFORM_ESP_AUTH_FW,
+  IPSEC_TRANSFORM_TYPE_MAX
+} IPSEC_TRANSFORM_TYPE;
+```
+
+### 定数
+
+| - |
+| --- |
+| `IPSEC_TRANSFORM_AH`値: *1*認証ヘッダー (AH) 変換を指定します。 |
+| `IPSEC_TRANSFORM_ESP_AUTH`カプセル化セキュリティ ペイロード (ESP) 認証専用変換を指定します。 |
+| `IPSEC_TRANSFORM_ESP_CIPHER`ESP 暗号変換を指定します。 |
+| `IPSEC_TRANSFORM_ESP_AUTH_AND_CIPHER`ESP 認証と暗号変換を指定します。 |
+| `IPSEC_TRANSFORM_ESP_AUTH_FW`最初のパケットを 2 回送信することを指定します。ESP/AH カプセル化では 1 回、クリア テキストでは 1 回です。 その後、セッション全体がクリア テキストで送信されます。初期パケットを使用すると、既存のファイアウォール規則を接続に適用できます。 後続のクリア テキスト データ ストリームを使用すると、仲介者はストリームを変更できます。**メモ** Windows Server 2008 R2、Windows 7 以降でのみ使用できます。 |
+| `IPSEC_TRANSFORM_TYPE_MAX`テストのみの最大値。 |
+
+### 要件
+
+| 要件 | 値 |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_address_info0"} -->
+## IPSEC_ADDRESS_INFO0 (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_address_info0
+- Summary: モバイルの追加アドレス情報を格納するために使用されます。
+
+**IPSEC\_ADDRESS\_INFO0**構造は、モバイルの追加アドレス情報を格納するために使用されます。
+
+### 構文
+
+```cpp
+typedef struct IPSEC_ADDRESS_INFO0_ {
+  UINT32           numV4Addresses;
+  UINT32           *v4Addresses;
+  UINT32           numV6Addresses;
+  FWP_BYTE_ARRAY16 *v6Addresses;
+} IPSEC_ADDRESS_INFO0;
+```
+
+### メンバー
+
+`numV4Addresses`
+
+**v4Addresses** メンバーに格納されている IPv4 アドレスの数。
+
+`v4Addresses`
+
+ピアに示す IPv4 ローカル アドレスの配列。
+
+`numV6Addresses`
+
+**v6Addresses** メンバーに格納されている IPv6 アドレスの数。
+
+`v6Addresses`
+
+ピアに示す IPv6 ローカル アドレスの配列。
+
+### 解説
+
+**IPSEC\_ADDRESS\_INFO0** は、IPSEC\_ADDRESS\_INFOの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows 7 [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 R2 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics0"} -->
+## IPSEC_AGGREGATE_DROP_PACKET_STATISTICS0 (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics0
+- Summary: 集約された IPsec カーネル パケット ドロップ統計情報を格納します。注 IPSEC_AGGREGATE_DROP_PACKET_STATISTICS0は、Windows Vista で使用されるIPSEC_AGGREGATE_DROP_PACKET_STATISTICSの特定の実装です。
+
+[IPSEC_AGGREGATE_DROP_PACKET_STATISTICS1](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics1)を使用できます。
+
+### 構文
+
+```cpp
+typedef struct IPSEC_AGGREGATE_DROP_PACKET_STATISTICS0_ {
+  UINT32 invalidSpisOnInbound;
+  UINT32 decryptionFailuresOnInbound;
+  UINT32 authenticationFailuresOnInbound;
+  UINT32 udpEspValidationFailuresOnInbound;
+  UINT32 replayCheckFailuresOnInbound;
+  UINT32 invalidClearTextInbound;
+  UINT32 saNotInitializedOnInbound;
+  UINT32 receiveOverIncorrectSaInbound;
+  UINT32 secureReceivesNotMatchingFilters;
+} IPSEC_AGGREGATE_DROP_PACKET_STATISTICS0;
+```
+
+### メンバー
+
+`invalidSpisOnInbound`
+
+受信での無効な SPI の数。
+
+`decryptionFailuresOnInbound`
+
+受信時の復号化エラーの数。
+
+`authenticationFailuresOnInbound`
+
+受信時の認証エラーの数。
+
+`udpEspValidationFailuresOnInbound`
+
+受信時の UDP ESP 検証エラーの数。
+
+`replayCheckFailuresOnInbound`
+
+受信時の再生チェックエラーの数。
+
+`invalidClearTextInbound`
+
+受信時の無効なクリア テキスト インスタンスの数。
+
+`saNotInitializedOnInbound`
+
+完全に初期化されていない CA で受信したパケットの受信ドロップの数。
+
+`receiveOverIncorrectSaInbound`
+
+特性がパケットと一致しなかった CA で受信したパケットの受信ドロップの数。
+
+`secureReceivesNotMatchingFilters`
+
+受信 IPsec トランスポート層フィルターと一致しなかった受信 IPsec セキュリティで保護されたパケットの数。
+
+### 要件
+
+| 要件 | 値 |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics1"} -->
+## IPSEC_AGGREGATE_DROP_PACKET_STATISTICS1 (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics1
+- Summary: 集約された IPsec カーネル パケット ドロップ統計を格納します。
+
+**IPSEC\_AGGREGATE\_DROP\_PACKET\_STATISTICS1**構造体には、集約された IPsec カーネル パケット ドロップ統計が格納されます。 [IPSEC_AGGREGATE_DROP_PACKET_STATISTICS0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_drop_packet_statistics0) を使用できます。
+
+### 構文
+
+```cpp
+typedef struct IPSEC_AGGREGATE_DROP_PACKET_STATISTICS1_ {
+  UINT32 invalidSpisOnInbound;
+  UINT32 decryptionFailuresOnInbound;
+  UINT32 authenticationFailuresOnInbound;
+  UINT32 udpEspValidationFailuresOnInbound;
+  UINT32 replayCheckFailuresOnInbound;
+  UINT32 invalidClearTextInbound;
+  UINT32 saNotInitializedOnInbound;
+  UINT32 receiveOverIncorrectSaInbound;
+  UINT32 secureReceivesNotMatchingFilters;
+  UINT32 totalDropPacketsInbound;
+} IPSEC_AGGREGATE_DROP_PACKET_STATISTICS1;
+```
+
+### メンバー
+
+`invalidSpisOnInbound`
+
+受信時の無効な SPIs の数。
+
+`decryptionFailuresOnInbound`
+
+受信時の復号化エラーの数。
+
+`authenticationFailuresOnInbound`
+
+受信時の認証エラーの数。
+
+`udpEspValidationFailuresOnInbound`
+
+受信時の UDP ESP 検証エラーの数。
+
+`replayCheckFailuresOnInbound`
+
+受信時の再生チェックエラーの数。
+
+`invalidClearTextInbound`
+
+受信時の無効なクリア テキスト インスタンスの数。
+
+`saNotInitializedOnInbound`
+
+完全に初期化されていない CA で受信したパケットの受信ドロップの数。
+
+`receiveOverIncorrectSaInbound`
+
+特性がパケットと一致しなかった CA で受信したパケットの受信ドロップの数。
+
+`secureReceivesNotMatchingFilters`
+
+受信 IPsec トランスポート層フィルターに一致しなかった受信 IPsec で保護されたパケットの数。
+
+`totalDropPacketsInbound`
+
+すべてのパケットの受信ドロップの数。
+
+### 要件
+
+| 要件 | 値 |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows 7 [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 R2 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_sa_statistics0"} -->
+## IPSEC_AGGREGATE_SA_STATISTICS0 (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_aggregate_sa_statistics0
+- Summary: 集約された IPsec カーネル セキュリティ アソシエーション (SA) 統計情報を格納します。
+
+**IPSEC\_AGGREGATE\_SA\_STATISTICS0**構造体には、集約された IPsec カーネル セキュリティ アソシエーション (SA) 統計情報が格納されます。
+
+### 構文
+
+```cpp
+typedef struct IPSEC_AGGREGATE_SA_STATISTICS0_ {
+  UINT32 activeSas;
+  UINT32 pendingSaNegotiations;
+  UINT32 totalSasAdded;
+  UINT32 totalSasDeleted;
+  UINT32 successfulRekeys;
+  UINT32 activeTunnels;
+  UINT32 offloadedSas;
+} IPSEC_AGGREGATE_SA_STATISTICS0;
+```
+
+### メンバー
+
+`activeSas`
+
+アクティブな CA の数。
+
+`pendingSaNegotiations`
+
+保留中の SA ネゴシエーションの数。
+
+`totalSasAdded`
+
+追加された CA の合計数。
+
+`totalSasDeleted`
+
+削除された CA の合計数。
+
+`successfulRekeys`
+
+成功した再キーの数。
+
+`activeTunnels`
+
+アクティブなトンネルの数。
+
+`offloadedSas`
+
+オフロードされた CA の数。
+
+### 解説
+
+**IPSEC\_AGGREGATE\_SA\_STATISTICS0** は、IPSEC\_AGGREGATE\_SA\_STATISTICSの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_ah_drop_packet_statistics0"} -->
+## IPSEC_AH_DROP_PACKET_STATISTICS0 (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_ah_drop_packet_statistics0
+- Summary: IPsec AH ドロップ パケット統計情報を格納します。
+
+**IPSEC\_AH\_DROP\_PACKET\_STATISTICS0**構造体には、IPsec AH ドロップ パケット統計情報が格納されます。
+
+### 構文
+
+```cpp
+typedef struct IPSEC_AH_DROP_PACKET_STATISTICS0_ {
+  UINT32 invalidSpisOnInbound;
+  UINT32 authenticationFailuresOnInbound;
+  UINT32 replayCheckFailuresOnInbound;
+  UINT32 saNotInitializedOnInbound;
+} IPSEC_AH_DROP_PACKET_STATISTICS0;
+```
+
+### メンバー
+
+`invalidSpisOnInbound`
+
+受信時の無効な SPIs の数。
+
+`authenticationFailuresOnInbound`
+
+受信時の認証エラーの数。
+
+`replayCheckFailuresOnInbound`
+
+受信時の再生チェックエラーの数。
+
+`saNotInitializedOnInbound`
+
+完全に初期化されていない CA で受信したパケットの受信ドロップの数。
+
+### 解説
+
+**IPSEC\_AH\_DROP\_PACKET\_STATISTICS0** は、IPSEC\_AH\_DROP\_PACKET\_STATISTICSの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_and_cipher_transform0"} -->
+## IPSEC_AUTH_AND_CIPHER_TRANSFORM0 (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_and_cipher_transform0
+- Summary: IPsec クイック モード ポリシーで SA 変換のハッシュと暗号化固有の情報を一緒に格納するために使用されます。
+
+**IPSEC\_AUTH\_AND\_CIPHER\_TRANSFORM0**構造は、IPsec クイック モード ポリシーで SA 変換のハッシュと暗号化固有の情報を一緒に格納するために使用されます。
+
+### 構文
+
+```cpp
+typedef struct IPSEC_AUTH_AND_CIPHER_TRANSFORM0_ {
+  IPSEC_AUTH_TRANSFORM0   authTransform;
+  IPSEC_CIPHER_TRANSFORM0 cipherTransform;
+} IPSEC_AUTH_AND_CIPHER_TRANSFORM0;
+```
+
+### メンバー
+
+`authTransform`
+
+[IPSEC_AUTH_TRANSFORM0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform0)で指定されたハッシュ固有の情報。
+
+`cipherTransform`
+
+[IPSEC_CIPHER_TRANSFORM0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform0)で指定された暗号化固有の情報。
+
+### 解説
+
+**IPSEC\_AUTH\_AND\_CIPHER\_TRANSFORM0** は、IPSEC\_AUTH\_AND\_CIPHER\_TRANSFORMの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform0"} -->
+## IPSEC_AUTH_TRANSFORM0 (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform0
+- Summary: SA 変換のハッシュ固有の情報を指定します。
+
+**IPSEC\_AUTH\_TRANSFORM0**構造体は、SA 変換のハッシュ固有の情報を指定します。
+
+### 構文
+
+```cpp
+typedef struct IPSEC_AUTH_TRANSFORM0_ {
+  IPSEC_AUTH_TRANSFORM_ID0 authTransformId;
+  IPSEC_CRYPTO_MODULE_ID   *cryptoModuleId;
+} IPSEC_AUTH_TRANSFORM0;
+```
+
+### メンバー
+
+`authTransformId`
+
+[IPSEC_AUTH_TRANSFORM_ID0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform_id0)で指定されたハッシュ アルゴリズムの識別子。
+
+指定できる値
+
+| 値 | 意味 |
+| --- | --- |
+| - **IPSEC\_AUTH\_TRANSFORM\_ID\_HMAC\_MD5\_96** | IPSEC\_AUTH\_MD5、IPSEC\_AUTH\_CONFIG\_HMAC\_MD5\_96 |
+| - **IPSEC\_AUTH\_TRANSFORM\_ID\_HMAC\_SHA\_1\_96** | IPSEC\_AUTH\_SHA\_1、IPSEC\_AUTH\_CONFIG\_HMAC\_SHA\_1\_96 |
+| - **IPSEC\_AUTH\_TRANSFORM\_ID\_HMAC\_SHA\_256\_128** | IPSEC\_AUTH\_SHA\_256、IPSEC\_AUTH\_CONFIG\_HMAC\_SHA\_256\_128**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+| - **IPSEC\_AUTH\_TRANSFORM\_ID\_GCM\_AES\_128** | IPSEC\_AUTH\_AES\_128、IPSEC\_AUTH\_CONFIG\_GCM\_AES\_128**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+| - **IPSEC\_AUTH\_TRANSFORM\_ID\_GCM\_AES\_192** | IPSEC\_AUTH\_AES\_192、IPSEC\_AUTH\_CONFIG\_GCM\_AES\_192**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+| - **IPSEC\_AUTH\_TRANSFORM\_ID\_GCM\_AES\_256** | IPSEC\_AUTH\_AES\_256、IPSEC\_AUTH\_CONFIG\_GCM\_AES\_256**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+
+`cryptoModuleId`
+
+未使用のパラメーターは、常に NULL に設定 **します**。
+
+### 注釈
+
+**IPSEC\_AUTH\_TRANSFORM0** は、IPSEC\_AUTH\_TRANSFORMの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
+
+### 要件
+
+| 要件 | 値 |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform_id0"} -->
+## IPSEC_AUTH_TRANSFORM_ID0 (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_auth_transform_id0
+- Summary: IPsec セキュリティ関連付け (SA) で使用されるハッシュ アルゴリズムを一意に識別するために使用されます。
+
+**IPSEC\_AUTH\_TRANSFORM\_ID0**構造は、IPsec セキュリティ関連付け (SA) で使用されるハッシュ アルゴリズムを一意に識別するために使用されます。
+
+### 構文
+
+```cpp
+typedef struct IPSEC_AUTH_TRANSFORM_ID0_ {
+  IPSEC_AUTH_TYPE   authType;
+  IPSEC_AUTH_CONFIG authConfig;
+} IPSEC_AUTH_TRANSFORM_ID0;
+```
+
+### メンバー
+
+`authType`
+
+[IPSEC_AUTH_TYPE](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ne-ipsectypes-ipsec_auth_type)で指定されたハッシュ アルゴリズムの型。
+
+`authConfig`
+
+**UINT8** にマップされる**IPSEC\_AUTH\_CONFIG**によって指定された IPsec SA ハッシュ アルゴリズムの追加の構成情報。
+
+指定できる値
+
+| IPsec 認証の構成 | 説明 |
+| --- | --- |
+| - **IPSEC\_AUTH\_CONFIG\_HMAC\_MD5\_96** | HMAC (ハッシュ メッセージ認証コード) 秘密キー認証アルゴリズム。 <br>MD5 (メッセージ ダイジェスト) データ整合性とデータ配信元認証アルゴリズム。 |
+| - **IPSEC\_AUTH\_CONFIG\_HMAC\_SHA\_1\_96** | HMAC 秘密鍵認証アルゴリズム。 <br>SHA-1 (セキュリティで保護されたハッシュ アルゴリズム) データ整合性とデータ配信元認証アルゴリズム。 |
+| - **IPSEC\_AUTH\_CONFIG\_HMAC\_SHA\_256\_128** | HMAC 秘密鍵認証アルゴリズム。 <br>SHA-256 データ整合性とデータ配信元認証アルゴリズム。<br>**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+| - **IPSEC\_AUTH\_CONFIG\_GCM\_AES\_128** | GCM (Galois カウンター モード) 秘密キー認証アルゴリズム。 <br>128 ビット キーを使用した AES(Advanced Encryption Standard) データ整合性とデータ配信元認証アルゴリズム。<br>**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+| - **IPSEC\_AUTH\_CONFIG\_GCM\_AES\_192** | GCM 秘密鍵認証アルゴリズム。 <br>192 ビット キーを使用した AES データ整合性とデータ配信元認証アルゴリズム。<br>**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+| - **IPSEC\_AUTH\_CONFIG\_GCM\_AES\_256** | GCM 秘密鍵認証アルゴリズム。 <br>256 ビット キーを使用した AES データ整合性とデータ配信元認証アルゴリズム。<br>**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+
+### 解説
+
+**IPSEC\_AUTH\_TRANSFORM\_ID0** は、IPSEC\_AUTH\_TRANSFORM\_IDの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform0"} -->
+## IPSEC_CIPHER_TRANSFORM0 (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform0
+- Summary: SA 変換の暗号化固有の情報を IPsec クイック モード ポリシーに格納するために使用されます。
+
+**IPSEC\_CIPHER\_TRANSFORM0**構造は、SA 変換の暗号化固有の情報を IPsec クイック モード ポリシーに格納するために使用されます。
+
+### 構文
+
+```cpp
+typedef struct IPSEC_CIPHER_TRANSFORM0_ {
+  IPSEC_CIPHER_TRANSFORM_ID0 cipherTransformId;
+  IPSEC_CRYPTO_MODULE_ID     *cryptoModuleId;
+} IPSEC_CIPHER_TRANSFORM0;
+```
+
+### メンバー
+
+`cipherTransformId`
+
+[IPSEC_CIPHER_TRANSFORM_ID0](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform_id0)で指定された暗号化アルゴリズムの識別子。
+
+指定できる値
+
+| 値 | 意味 |
+| --- | --- |
+| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_CBC\_DES** | IPSEC\_CIPHER\_TYPE\_DES、IPSEC\_CIPHER\_CONFIG\_CBC\_DES |
+| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_CBC\_3DES** | IPSEC\_CIPHER\_TYPE\_3DES、IPSEC\_CIPHER\_CONFIG\_CBC\_3DES |
+| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_AES\_128** | IPSEC\_CIPHER\_TYPE\_AES\_128、IPSEC\_CIPHER\_CONFIG\_CBC\_AES\_128 |
+| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_AES\_192** | IPSEC\_CIPHER\_TYPE\_AES\_192、IPSEC\_CIPHER\_CONFIG\_CBC\_AES\_192 |
+| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_AES\_256** | IPSEC\_CIPHER\_TYPE\_AES\_256、IPSEC\_CIPHER\_CONFIG\_CBC\_AES\_256 |
+| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_GCM\_AES\_128** | IPSEC\_CIPHER\_TYPE\_AES\_128、IPSEC\_CIPHER\_CONFIG\_GCM\_AES\_128**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_GCM\_AES\_192** | IPSEC\_CIPHER\_TYPE\_AES\_192、IPSEC\_CIPHER\_CONFIG\_GCM\_AES\_192**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+| - **IPSEC\_CIPHER\_TRANSFORM\_ID\_GCM\_AES\_256** | IPSEC\_CIPHER\_TYPE\_AES\_256、IPSEC\_CIPHER\_CONFIG\_GCM\_AES\_256**メモ** Windows Server 2008、Windows Vista SP1 以降でのみ使用できます。 |
+
+`cryptoModuleId`
+
+未使用のパラメーターは、常に NULL に設定 **します**。
+
+### 注釈
+
+**IPSEC\_CIPHER\_TRANSFORM0** は、IPSEC\_CIPHER\_TRANSFORMの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
+
+### 要件
+
+| 要件 | 値 |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform_id0"} -->
+## IPSEC_CIPHER_TRANSFORM_ID0 (ipsectypes.h) - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/api/ipsectypes/ns-ipsectypes-ipsec_cipher_transform_id0
+- Summary: IPsec SA で使用される暗号化アルゴリズムを一意に識別するために使用される情報を指定します。
+
+**IPSEC\_CIPHER\_TRANSFORM\_ID0**構造体は、IPsec SA で使用される暗号化アルゴリズムを一意に識別するために使用される情報を指定します。
+
+### 構文
+
+```cpp
+typedef struct IPSEC_CIPHER_TRANSFORM_ID0_ {
+  IPSEC_CIPHER_TYPE   cipherType;
+  IPSEC_CIPHER_CONFIG cipherConfig;
+} IPSEC_CIPHER_TRANSFORM_ID0;
+```
+
+### メンバー
+
+`cipherType`
+
+[IPSEC_CIPHER_TYPE](https://learn.microsoft.com/ja-jp/windows/desktop/api/ipsectypes/ne-ipsectypes-ipsec_cipher_type)で指定された暗号化アルゴリズムの種類。
+
+`cipherConfig`
+
+**UINT8** にマップされる**IPSEC\_CIPHER\_CONFIG**で指定された暗号化アルゴリズムの追加の構成情報。
+
+指定できる値
+
+| IPsec 暗号化の構成 | 説明 |
+| --- | --- |
+| - **IPSEC\_CIPHER\_CONFIG\_CBC\_DES** | DES (Data Encryption Standard) アルゴリズム。 <br>CBC (暗号ブロック チェーン) の動作モード。 |
+| - **IPSEC\_CIPHER\_CONFIG\_CBC\_3DES** | 3DES アルゴリズム。 <br>CBC モードの操作。 |
+| - **IPSEC\_CIPHER\_CONFIG\_CBC\_AES\_128** | AES-128 (Advanced Encryption Standard) アルゴリズム。 <br>CBC モードの操作。 |
+| - **IPSEC\_CIPHER\_CONFIG\_CBC\_AES\_192** | AES-192 アルゴリズム。 <br>CBC モードの操作。 |
+| - **IPSEC\_CIPHER\_CONFIG\_CBC\_AES\_256** | AES-256 アルゴリズム。 <br>CBC モードの操作。 |
+| - **IPSEC\_CIPHER\_CONFIG\_GCM\_AES\_128** | AES-128 アルゴリズム。 <br>GCM (Galois カウンター モード) モードの動作。<br>**メモ** Windows Server 2008、WINDOWS Vista SP1 以降でのみ使用できます。 |
+| - **IPSEC\_CIPHER\_CONFIG\_GCM\_AES\_192** | AES-192 アルゴリズム。 <br>GCM (Galois カウンター モード) モードの動作。<br>**メモ** Windows Server 2008、WINDOWS Vista SP1 以降でのみ使用できます。 |
+| - **IPSEC\_CIPHER\_CONFIG\_GCM\_AES\_256** | AES-256 アルゴリズム。 <br>GCM (Galois カウンター モード) モードの動作。<br>**メモ** Windows Server 2008、WINDOWS Vista SP1 以降でのみ使用できます。 |
+
+### 解説
+
+**IPSEC\_CIPHER\_TRANSFORM\_ID0** は、IPSEC\_CIPHER\_TRANSFORM\_IDの特定の実装です。 詳細については、「 [WFP Version-Independent 名と特定のバージョンの Windows を対象](https://learn.microsoft.com/ja-jp/windows/desktop/FWP/wfp-version-independent-names-and-targeting-specific-versions-of-windows) とする」を参照してください。
+
+### 要件
+
+| - | - |
+| --- | --- |
+| **サポートされている最小のクライアント** | Windows Vista [デスクトップ アプリのみ] |
+| **サポートされている最小のサーバー** | Windows Server 2008 [デスクトップ アプリのみ] |
+| **Header** | ipsectypes.h |
 <!-- /MSL-PAGE -->

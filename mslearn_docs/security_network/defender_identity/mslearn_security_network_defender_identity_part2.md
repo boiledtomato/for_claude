@@ -1,303 +1,14 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Defender for Identity (part 2)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 20
-
----
-
-<!-- MSL-PAGE {"url":"defender-for-identity/security-posture-assessments/cloud-identities"} -->
-## Microsoft Defender でのクラウド ID の評価 - Microsoft Defender for Identity
-
-- Source: https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/cloud-identities
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-30
-- Summary: Okta、CyberArk Identity、および SailPoint Identity Security Cloud におけるクラウド ID に対する Microsoft Defender セキュリティ評価が、セキュリティリスクの特定にどのように役立つかを学びます。
-
-Microsoft Defenderは、Okta、CyberArk Identity、およびSailPoint Identity Security CloudにおけるクラウドIDのセキュリティ評価を提供しています。 これらの評価を使用して、潜在的なセキュリティ リスクを特定し、推奨される修復アクションを確認します。
-
-### 前提条件
-
-これらのセキュリティ評価を利用する前に、Microsoft DefenderポータルでOkta、CyberArk Identity、またはSailPoint Identity Security Cloudのインスタンスを接続してください。
-
-セットアップ手順については、以下を参照してください。
-
-- [Oktaインスタンスに接続する](https://learn.microsoft.com/ja-jp/defender-for-identity/okta-integration#connect-okta-to-defender-for-identity)
-- [CyberArk Identity インスタンスを接続する](https://learn.microsoft.com/ja-jp/defender-for-identity/connect-cyber-ark)
-- [SailPoint Identity Security Cloud インスタンスに接続する](https://learn.microsoft.com/ja-jp/defender-for-identity/connect-sail-point)
-
-### Okta 特権ユーザー アカウントに多要素認証を割り当てる
-
-**説明**：
-
-この評価は、多要素認証(MFA)方法が割り当てられていないOktaの特権アカウントを特定します。
-
-すべての特権アカウントにMFAを有効にし、侵害された認証情報による不正アクセスのリスクを減らしましょう。 スーパー管理者や組織管理者などの役割を持つアカウントを保護することで、攻撃者が機密リソースや重要な管理機能に高度な権限でアクセスするのを防ぎます。
-
-**実装:**
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. Microsoft セキュア スコア の https://security.microsoft.com/securescore?viewid=actions にある **Recommended actions** ページで、「Okta特権ユーザー アカウントに多要素認証を割り当てる」セキュリティ評価を選択してください。
-2. 露出したエンティティを確認し、MFAメソッドが割り当てられていないOktaの特権ユーザーアカウントを特定しましょう。
-3. 特権アカウントに対してMFAメソッドを割り当てて強制してください。
-
-### Okta 特権ユーザー アカウントのパスワードを変更する
-
-**説明**：
-
-この評価では、180日以上前に最後に設定されたパスワードを持つOktaの特権アカウントを特定します。
-
-**影響**:
-
-特権アカウントの古いパスワードは、データ漏洩やその他の攻撃手法で認証情報が露出した可能性があるため、不正アクセスのリスクを高めます。 特権アカウントのパスワードを定期的に更新することで、機密性の高いリソースを保護できます。
-
-**実装**:
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. Microsoft セキュア スコアのhttps://security.microsoft.com/securescore?viewid=actionsページで、「Okta特権ユーザーアカウントのパスワード変更」セキュリティ評価を選択してください。
-2. 露出したエンティティを確認し、古いパスワードを持つOktaの特権ユーザーアカウントを特定してください。
-3. それらのアカウントのパスワードをリセットしてください。
-
-### 特権ロールが割り当てられている Okta アカウントの数が多い
-
-**説明**：
-
-この評価は、25以上のアカウントが管理者権限を持つ場合、スーパー管理者を除くOktaアカウントを特定します。
-
-**ユーザーへの影響**:
-
-特権的な役割を持つ多くのユーザーは、重要なシステムへの不正利用や不正アクセスのリスクを高めています。 スーパー管理者や組織管理者などの役割に割り当てられるユーザー数を減らすことで、機密リソースへのアクセスが制限され、攻撃対象が減少します。
-
-**実装**:
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. **推奨されるアクション**Microsoft セキュア スコアのhttps://security.microsoft.com/securescore?viewid=actionsページで、「特権ロールが割り当てられた多数のOktaアカウント」セキュリティ評価を選択してください。
-2. 公開されたエンティティを確認し、特権ロールを持つOktaアカウントを特定しましょう。
-3. スーパー管理者以外の管理者権限を割り当てるユーザー数を最小権限の原則に従うために必要な最小限に減らします。
-
-### 高い特権を持つ Okta API トークン
-
-**説明**：
-
-Okta APIトークンは作成者の権限を引き継ぎます。 スーパー管理者が作成したAPIトークンは、スーパー管理者アカウントと同じアクセス権を持ちます。 盗まれた高特権トークンは、攻撃者に機密データや機能へのアクセスを与える可能性があります。
-
-**実装**:
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. https://security.microsoft.com/securescore?viewid=actions にある Microsoft セキュア スコアの **[おすすめのアクション]** ページで [高い特権を持つ Okta API トークン] セキュリティ評価を選択してください。
-2. 公開されたエンティティを確認し、高特権のOkta APIトークンを特定しましょう。
-3. 不要になったAPIトークンを削除してください。
-
-### Okta Super 管理 アカウントの数を制限する
-
-**説明**：
-
-この評価では、5 人を超えるユーザーがスーパー管理者ロールを持っている場合に、そのロールを持つ Okta アカウントを特定します。
-
-**ユーザーへの影響**:
-
-スーパー管理者の役割を持つ多くのユーザーは、重要なシステムへの不正利用や不正アクセスのリスクを高めます。 この役割を持つユーザー数を減らすことで、機密リソースへのアクセスが制限され、攻撃対象面も減少します。
-
-**実装**:
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. **推奨されるアクション**ページで、https://security.microsoft.com/securescore?viewid=actionsのMicrosoft セキュア スコアにある「Okta Super Adminアカウントの数を制限する」セキュリティ評価を選択してください。
-2. 公開されたエンティティを確認し、スーパー管理者の役割を持つ Okta アカウントを特定しましょう。
-3. スーパー管理者のアクセスは、最高レベルの特権アクセスを管理するために必要な最低ユーザー数に制限します。
-
-### 休止している Okta 特権アカウントを削除する
-
-**説明**：
-
-この評価は、過去90日間使用されていないOkta特権アカウントを特定します。
-
-**ユーザーへの影響**:
-
-休眠状態の特権アカウントは、検知されない不正アクセスや悪用の標的となることがあります。 未使用の特権アカウントを無効化または削除することで、アクティブで監視されているユーザーだけが重要な管理権限を持つことを保証します。
-
-**実装**:
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. Microsoft セキュア スコアのhttps://security.microsoft.com/securescore?viewid=actionsページで、「休眠したOkta特権アカウントを削除」セキュリティ評価を選択してください。
-2. 過去 90 日間使用されていない Okta 特権ユーザー アカウントを特定するために、公開されているエンティティを確認しましょう。
-3. 不要なアカウントを非アクティブ化または削除してください。
-
-### CyberArk Identity特権ユーザーアカウントのパスワード変更
-
-**説明**：
-
-この評価は、180日以上前にパスワードが設定されたCyberArk Identityの特権アカウントを特定します。
-
-**影響**:
-
-特権アカウントの古いパスワードは、データ漏洩やその他の攻撃手法で認証情報が露出した可能性があるため、不正アクセスのリスクを高めます。 特権アカウントのパスワードを定期的に更新することで、機密リソースの保護に役立ちます。
-
-**実装**:
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. Microsoft セキュア スコア の**推奨されるアクション**ページhttps://security.microsoft.com/securescore?viewid=actionsで、「CyberArk Identity privileged user accounts のパスワード変更」セキュリティ評価を選択してください。
-2. 公開されているエンティティを確認し、古いパスワードを持つCyberArk Identity特権ユーザーアカウントを特定しましょう。
-3. それらのアカウントのパスワードをリセットしてください。
-
-### 古いCyberArk Identityの特権アカウントを削除してください
-
-**説明**：
-
-この評価は、非アクティブまたは長期間使用されていないCyberArk Identity特権アカウントを特定します。
-
-**影響**:
-
-使用されていない特権アカウントは積極的な監視なしに特権アクセスを保持します。 未使用の特権アカウントの削除や無効化は攻撃対象を減らし、最小権限アクセスを維持するのに役立ちます。
-
-**実装**:
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. のMicrosoft セキュア スコアhttps://security.microsoft.com/securescore?viewid=actionsページで、「古いCyberArk Identity特権アカウントを削除する」セキュリティ評価を選択してください。
-2. 公開されているエンティティを確認して、非アクティブな CyberArk Identity の特権アカウントを特定します。
-3. 不要になった古い特権アカウントを削除または無効化してください。
-
-### システム管理者の役割を持つCyberArk Identityアカウントの数を制限してください
-
-**説明**：
-
-この評価では、システム管理者の役割を持つCyberArk Identityアカウントを特定します。
-
-**影響**:
-
-多くのシステム管理者アカウントは、不正アクセスや特権権限の悪用のリスクを高めます。 この役割を持つアカウント数を制限することで、ガバナンスを強化し、アタックサーフェスを削減します。
-
-**実装**:
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. Microsoft セキュア スコアのhttps://security.microsoft.com/securescore?viewid=actionsページで、「システム管理者ロールを持つCyberArk Identityアカウントの数を制限する」セキュリティ評価を選択してください。
-2. 公開されているエンティティを確認し、システム管理者ロールを持つCyberArk Identityアカウントを特定してください。
-3. 不要なシステム管理者の役割割り当てを削除し、必要なアカウント数を最小限に抑えましょう。
-
-### 特権ロールが割り当てられた多数のCyberArk Identityアカウント
-
-**説明**：
-
-この評価では、1つ以上の特権ロールを持つCyberArk Identityアカウントの数が推奨される閾値を超えた場合に、それらのアカウントを特定します。
-
-**影響**:
-
-特権ロールを持つアカウントが多すぎると、悪用や重要システムへの不正アクセスのリスクが高まります。 権限が高まったアカウントの数を減らすことで、最小権限の原則を支持し、セキュリティ体制を改善します。
-
-**実装**:
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. Microsoft セキュア スコア の **推奨されるアクション** ページhttps://security.microsoft.com/securescore?viewid=actionsで、「特権ロールが割り当てられた多数の CyberArk Identity アカウント」セキュリティ評価を選択してください。
-2. 露出したエンティティを確認し、特権的な役割を持つCyberArk Identityアカウントを特定してください。
-3. 特権ロールの割り当て数を必要最低限に減らしましょう。
-
-### SailPoint Identity Security Cloud 特権ユーザーアカウントのパスワード変更
-
-**説明**：
-
-この評価では、180日以上前に設定されたパスワードを持つSailPoint Identity Security Cloudの特権アカウントを特定します。
-
-**影響**:
-
-特権アカウントで古いパスワードを使用していると、不正アクセスのリスクが高まります。その資格情報がデータ侵害やその他の攻撃手法によって漏えいしている可能性があるためです。 特権アカウントのパスワードを定期的に更新することで、機密リソースの保護に役立ちます。
-
-**実装**:
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. Microsoft セキュア スコアの**Recommended actions**ページhttps://security.microsoft.com/securescore?viewid=actionsで、「SailPoint Identity Security Cloud privileged user accounts のパスワード変更」セキュリティ評価を選択してください。
-2. 露出したエンティティを確認し、古いパスワードを持つSailPoint Identity Security Cloudの特権ユーザーアカウントを特定しましょう。
-3. それらのアカウントのパスワードをリセットしてください。
-
-### 古いSailPoint Identity Security Cloud Privileged accountsを削除してください
-
-**説明**：
-
-この評価は、非アクティブまたは長期間使用されていないSailPoint Identity Security Cloudの特権アカウントを特定します。
-
-**影響**:
-
-古い特権アカウントは積極的な監視がないまま管理者特権アクセスを保持します。 未使用の特権アカウントの削除や無効化は攻撃対象を減らし、最小権限アクセスを維持するのに役立ちます。
-
-**実装**:
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. **推奨されるアクション**ページで、Microsoft セキュア スコア のhttps://security.microsoft.com/securescore?viewid=actionsにある「古い SailPoint Identity Security Cloud privileged accounts を削除」セキュリティ評価を選択してください。
-2. 公開されているエンティティを確認し、非アクティブなSailPoint Identity Security Cloud特権アカウントを特定してください。
-3. 不要になった古い特権アカウントを削除または無効化してください。
-
-### システム管理者の役割を持つSailPoint Identity Security Cloudアカウントの数を制限してください
-
-**説明**：
-
-この評価は、システム管理者の役割を持つSailPoint Identity Security Cloudアカウントを特定します。
-
-**影響**:
-
-多くのシステム管理者アカウントは、不正アクセスや特権権限の悪用のリスクを高めます。 この役割を持つアカウント数を制限することで、ガバナンスを強化し、攻撃面を削減します。
-
-**実装**:
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. Microsoft セキュア スコアのhttps://security.microsoft.com/securescore?viewid=actionsページで、「システム管理者役割を持つSailPoint Identity Security Cloudアカウントの数を制限する」セキュリティ評価を選択してください。
-2. 公開されたエンティティを確認し、システム管理者ロールを持つSailPoint Identity Security Cloudアカウントを特定してください。
-3. 不要なシステム管理者の役割割り当てを削除し、必要なアカウント数を最小限に抑えましょう。
-
-### 特権ロールが割り当てられたSailPoint Identity Security Cloudアカウントの数が多い
-
-**説明**：
-
-この評価では、推奨閾値を超えるアカウント数が1つ以上の特権ロールを持つSailPoint Identity Security Cloudアカウントを特定します。
-
-**影響**:
-
-特権ロールを持つアカウントが多すぎると、悪用や重要システムへの不正アクセスのリスクが高まります。 昇格された権限を持つアカウントの数を減らすことで、最小権限の原則を支持し、セキュリティ体制を改善します。
-
-**実装**:
-
-この評価に対処するために、以下の行動を取ってください。
-
-1. Microsoft セキュア スコアのhttps://security.microsoft.com/securescore?viewid=actionsページで、「特権ロールが割り当てられた多数のSailPointアイデンティティセキュリティクラウドアカウント」セキュリティ評価を選択します。
-2. 公開されているエンティティを確認し、特権ロールを持つSailPoint Identity Security Cloudアカウントを特定してください。
-3. 特権ロールの割り当て数を必要最低限に減らしましょう。
-
-### SailPoint 特権ユーザー アカウントに対して多要素認証を割り当てる
-
-**説明**：
-
-この評価は、MFAメソッドが割り当てられていないSailPoint Identity Security Cloudの特権アカウントを特定します。
-
-**影響**:
-
-すべての特権アカウントにMFAを有効にし、侵害された認証情報による不正アクセスのリスクを減らしましょう。
-
-**実装**:
-
-この評価に対処するには、次の操作を行ってください。
-
-1. Microsoft セキュア スコア の**推奨されるアクション**https://security.microsoft.com/securescore?viewid=actionsページで、「SailPoint特権ユーザーアカウントに多要素認証を割り当てる」セキュリティ評価を選択してください。
-2. 公開されているエンティティを確認し、MFAメソッドが割り当てられていないSailPoint Identity Security Cloudの特権ユーザーアカウントを特定しましょう。
-3. こうした特権アカウントには MFA メソッドを割り当て、適用します。
-<!-- /MSL-PAGE -->
+Pages in this file: 19
 
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/security-posture-assessments/group-policy"} -->
-## グループポリシーのセキュリティ態勢評価 - Microsoft Defender for Identity
+## グループポリシーのセキュリティ態勢評価 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/group-policy
-- Service: microsoft-defender-for-identity
-- Article date: 2026-10-08
 - Summary: このセクションでは、Active Directory 環境のグループ ポリシー オブジェクト (GPO) に関連するセキュリティ評価について説明します。
 
 グループポリシーのセキュリティ状況評価では、Active Directory環境で過剰なアクセス権を付与したり認証情報を公開したりするグループポリシーオブジェクト(GPO)を特定します。
@@ -357,7 +68,7 @@ GPOを使ってユーザーやグループをローカルグループに追加�
 
 **実装**
 
-**グループ ポリシー管理コンソール (GPMC)** をドメインコントローラーか、管理コンピューターに **リモート サーバー管理ツール (RSAT) に ** をインストールして使用します。
+**グループ ポリシー管理コンソール (GPMC)** をドメインコントローラーか、管理コンピューターに **リモート サーバー管理ツール (RSAT) に**  をインストールして使用します。
 
 1. 推奨事項の**Exposed entities**タブで、影響を受けたGPOを特定します。
 2. GPMC で、 レポートにある各 GPO を編集して、パスワード データが入っている設定項目を特定します。
@@ -380,11 +91,9 @@ GPOからプリファレンス項目を削除することは、以前クライ�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/security-posture-assessments/hybrid-security"} -->
-## ハイブリッド セキュリティ ポスチャ評価を修復する - Microsoft Defender for Identity
+## ハイブリッド セキュリティ ポスチャ評価を修復する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/hybrid-security
-- Service: microsoft-defender-for-identity
-- Article date: 2026-08-18
 - Summary: すべてのハイブリッド セキュリティ体制評価をご覧ください。
 
 この記事では、すべてのハイブリッド セキュリティ ポスチャ評価を一覧表示します。
@@ -507,11 +216,9 @@ AD DS コネクタ アカウント (MSOL\_ とも呼ばれます) や Microsoft 
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/security-posture-assessments/identity-infrastructure"} -->
-## ID インフラストラクチャ - Microsoft Defender for Identity
+## ID インフラストラクチャ - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/identity-infrastructure
-- Service: microsoft-defender-for-identity
-- Article date: 2025-09-10
 - Summary: ID インフラストラクチャの ID セキュリティ体制評価のMicrosoft Defenderについて説明します。
 
 ID インフラストラクチャの ID セキュリティ体制評価のMicrosoft Defenderについて説明します。
@@ -716,11 +423,9 @@ Microsoft Defender for Identity は、セキュリティ リスクを公開す�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/security-testing-best-practices"} -->
-## Microsoft Defender for Identityの攻撃的なセキュリティ テスト - Microsoft Defender for Identity
+## Microsoft Defender for Identityの攻撃的なセキュリティ テスト - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/security-testing-best-practices
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-16
 - Summary: Microsoft Defender for Identityの攻撃的セキュリティ テストのベスト プラクティスについて説明します。
 
 攻撃的なセキュリティテストを開始する前に、Microsoft Defender におけるアイデンティティセキュリティ検出に関するこれらのベストプラクティスを確認してください。
@@ -782,11 +487,9 @@ Microsoft Defender for Identity は、セキュリティ リスクを公開す�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/sensor-settings"} -->
-## Microsoft Defender for Identity センサーの管理と更新 - Microsoft Defender for Identity
+## Microsoft Defender for Identity センサーの管理と更新 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/sensor-settings
-- Service: microsoft-defender-for-identity
-- Article date: 2026-10-18
 - Summary: センサーの正常性、移行状態、遅延更新など、Microsoft Defender ポータルでMicrosoft Defender for Identity センサーを表示、管理、更新する方法について説明します。
 
 Microsoft Defenderポータルで、Defender for Identityセンサーを閲覧、管理、更新できます。 このガイダンスを使ってセンサーの状態と健康状態を監視し、センサーのプロパティを確認し、アップデートを管理し、プロキシ設定を設定してください。
@@ -951,7 +654,7 @@ Defender for Identity センサー v2.x は、センサーがインストール�
 2. センサー アップデーター サービスは、新しいバージョンを検出します。
 3. **[遅延更新]** に設定されていないセンサーは、更新プロセスを一度に 1 つずつ開始します。
 
-    1. センサー アップデーター サービスは、クラウド サービスから更新されたバージョンをプルします ( * ファイル形式.cab* )。
+    1. センサー アップデーター サービスは、クラウド サービスから更新されたバージョンをプルします (  *ファイル形式.cab* )。
     2. センサー更新プログラムは、ファイルの署名を検証します。
     3. センサー アップデーターは、センサーのインストール フォルダー内の新しいフォルダーに cab ファイルを抽出します。 既定では、*C:\Program Files\Azure 高度な脅威保護 Sensor&lt;バージョン番号&gt;* に展開されます。
     4. センサー サービスは、cab ファイルから抽出された新しいファイルを指します。
@@ -1020,11 +723,9 @@ Defender for Identity v2.x センサーをサイレント 更新するには、�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/service-account-discovery"} -->
-## サービス アカウントの検出 - Microsoft Defender for Identity
+## サービス アカウントの検出 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/service-account-discovery
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-16
 - Summary: [サービス アカウント] ページでは、お客様が環境全体で ID 情報を表示および管理するための一元的な場所が提供され、最適な可視性と包括的なエクスペリエンスが確保されます。
 
 #### サービス アカウントとは
@@ -1134,11 +835,9 @@ Defender for Identity の詳細については、「 [資産の調査](https://l
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/settings-about"} -->
-## Microsoft Defender XDRのAboutページでDefender for Identityワークスペースの詳細を見る - Microsoft Defender for Identity
+## Microsoft Defender XDRのAboutページでDefender for Identityワークスペースの詳細を見る - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/settings-about
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: Microsoft Defender XDRで Defender for Identity ワークスペースに関する重要な詳細を収集する方法について説明します。
 
 この記事では、Microsoft DefenderのDefender for Identityワークスペースに関する重要な詳細を「About」ページで収集する方法を説明します。 開始する前に、[Defender for Identity の前提条件](https://learn.microsoft.com/ja-jp/defender-for-identity/prerequisites)を満たしていることを確認してください。
@@ -1164,11 +863,9 @@ About ページには、次の情報が表示されます。
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/technical-faq"} -->
-## Microsoft Defender for Identity のよくある質問 - Microsoft Defender for Identity
+## Microsoft Defender for Identity のよくある質問 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/technical-faq
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-11
 - Summary: Microsoft Defender for Identityと関連する回答に関してよく寄せられる質問の一覧を提供します
 
 この記事では、Microsoft Defender for Identityに関してよく寄せられる質問と回答の一覧を次のカテゴリに分けて示します。
@@ -1457,11 +1154,9 @@ Defender for Identity は、個人データ レコードの削除とエクスポ
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/troubleshooting-known-issues"} -->
-## 既知の問題のトラブルシューティング - Microsoft Defender for Identity
+## 既知の問題のトラブルシューティング - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/troubleshooting-known-issues
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-19
 - Summary: Microsoft Defender for Identityの問題をトラブルシューティングする方法について説明します。
 
 この記事では、Microsoft Defender for Identityの既知の問題のトラブルシューティング方法について説明します。
@@ -1934,11 +1629,9 @@ Microsoft Defender for Identityセンサーv3.xを搭載した一部の環境で
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/troubleshooting-using-logs"} -->
-## ログを使ってアイデンティティセンサーのDefenderをトラブルシューティングしましょう - Microsoft Defender for Identity
+## ログを使ってアイデンティティセンサーのDefenderをトラブルシューティングしましょう - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/troubleshooting-using-logs
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-02
 - Summary: Microsoft Defender for Identityのセンサーログを使ってコンポーネントの挙動を診断し、インストールやランタイムの問題を調査してください。 ログの位置情報やトラブルシューティングのためのガイダンスが含まれています。
 
 Defender for Identityのログは、任意の時点でのセンサーの活動や状況に関する洞察を提供します。
@@ -1976,11 +1669,9 @@ Defender for Identity センサーのデプロイ ログ:
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/understanding-security-alerts"} -->
-## Microsoft Defender for Identityセキュリティ アラートの表示と管理 - Microsoft Defender for Identity
+## Microsoft Defender for Identityセキュリティ アラートの表示と管理 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/understanding-security-alerts
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-16
 - Summary: Microsoft Defenderポータルのアラートキューを使って、Microsoft Defender for Identityでセキュリティアラートの閲覧、フィルタリング、調査、分類、管理方法を学びましょう。
 
 アラート キューには、ネットワーク内の ID からフラグが設定されたアラートの一覧が表示されます。 既定では、キューには、グループ化されたビューの過去 7 日間に表示されたアラートが表示されます。 最新のアラートが一覧の上部に表示されるため、最新のアラートを最初に確認できます。
@@ -2042,7 +1733,7 @@ Microsoft Defender で、ID セキュリティ アラートを表示、フィル
 
 注:
 
-現在、Microsoft Defender ポータルでは、ID セキュリティ アラートが 2 つの異なるレイアウトで表示されます。 アラート ビューにはさまざまな情報が表示されますが、すべてのアラートは Defender for Identity で収集されたデータに基づいています。 これら2つのアラートレイアウトの違いは、Defenderにおける統一されたアラート体験への継続的な移行の一環です。
+現在、Microsoft Defender ポータルでは、ID セキュリティ アラートが 2 つの異なるレイアウトで表示されます。 アラートビューごとに表示される情報は異なりますが、すべてのアラートは Defender for Identity センサーが収集したデータに基づいています。 これら2つのアラートレイアウトの違いは、Defenderにおける統一されたアラート体験への継続的な移行の一環です。
 
 Defender for Identity と Defender XDRの両方からアラートを表示するには、[**フィルター**] を選択し、[**サービス ソース**] で **[Microsoft Defender for Identity**と**Defender XDR**を選択し、[**適用**] を選択します。
 
@@ -2135,31 +1826,29 @@ Defender におけるアイデンティティセキュリティアラートは�
 
 アラートを調整・最適化することで、誤検知を減らします。 アラートチューニングにより、SOCチームは優先度の高いアラートに集中し、システム内の脅威検知カバレッジを向上させることができます。 Microsoft Defenderでは、証拠タイプに基づくルール条件を作成し、その条件に合致する任意のルールタイプにルールを適用します。
 
-詳細については、「 [アラートの調整](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/investigate-alerts#tune-an-alert)」を参照してください。
+詳細については、「 [アラートの調整](https://learn.microsoft.com/ja-jp/defender-xdr/alert-tuning)」を参照してください。
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/uninstall-sensor"} -->
-## Microsoft Defender for Identity センサーを取り外す - Microsoft Defender for Identity
+## Microsoft Defender for Identity センサーを取り外す - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/uninstall-sensor
-- Service: microsoft-defender-for-identity
-- Article date: 2026-10-19
 - Summary: Microsoft Defender for Identity センサーをサーバーから削除するには、Microsoft Defender ポータル内の孤立した重複エントリを削除、アンインストール、またはクリーンアップしてください。
 
 サーバーの廃止、孤立したセンサーエントリーの削除、または特定のサーバーでのDefender for Identityの監視を停止する必要がある場合、Microsoft Defender for Identityセンサーを取り外してください。 Microsoft Defender for Endpointの導入なしにオンボーディングされたセンサーについては、センサーエントリを削除する前に専用のオフボーディング手順に従ってください。
 
 ### Defender for Endpoint が展開されていないサーバーをオフボードする
 
-Defender for Endpoint を展開せずにオンボードされたサーバーの場合は、v3.x センサーをポータルから外す前にサーバー上でオフボーディング パッケージを実行してください。 ポータルエントリーを削除してもv3.xセンサーコンポーネントはアンインストールされません。 v3.x センサーは、データの送信を継続し、再起動することができます。
+Defender for Endpoint のデプロイなしでオンボーディングされたサーバーの場合は、ポータルから v3.x センサーを削除する前に、`.offboarding` ファイルを使ってデプロイ ツールを実行します。 ポータルエントリーを削除してもv3.xセンサーコンポーネントはアンインストールされません。 v3.x センサーは、データの送信を継続し、再起動することができます。
 
-1. Microsoft Defender ポータル  の **オンプレミス** ページにある https://security.microsoft.com/securitysettings/identities タブで、v3.x センサーを選択し、次に **削除** を選択します。
+1. Microsoft Defenderポータルの**オンプレミス**ページにある**センサー管理**タブで、https://security.microsoft.com/securitysettings/identities、オフボードするセンサーを選択し、**削除**を選択します。
 2. 削除ダイアログで「 **ダウンロードオフボーディングパッケージ**」を選択してください。
 
-    [Image: 「センサーを外す」ダイアログのスクリーンショットで、ダウンロードオフボーディングパッケージオプションがハイライトされています。]
-3. ダウンロードしたオフボーディングパッケージをサーバーにコピーしてください。
-4. 管理者としてPowerShellを開き、オフボーディングパッケージが入っているフォルダに変更してください。
+    [Image: センサー除去ダイアログのスクリーンショット(オフボーディングパッケージのダウンロードおよびセンサー削除オプション)。]
+3. ダウンロードした ZIP ファイルをサーバーにコピーし、その内容を解凍してください。
+4. 管理者としてPowerShellを開き、解凍したパッケージフォルダーに移動します。
 5. デプロイメントツールを実行し、 `.offboarding` ファイルの全パスを表示します:
 
     ```powershell
@@ -2175,14 +1864,14 @@ Defender for Endpoint を展開せずにオンボードされたサーバーの�
 
 重要
 
-Defender for Endpointデプロイメントなしでオンボーディングされたv3.xセンサーの場合、センサーエントリを削除する前にDefender for Endpointデプロイメントなしでサーバーのオフボーディングを完了してください。
+Defender for Endpoint の展開なしでオンボーディングされた v3.x センサーの場合、**削除** を選択しても、削除ダイアログが表示されるだけです。 サーバーのオフボーディング手順を完了してから、ポータル エントリを削除するために**[センサーを削除]**を選択してください。
 
 Microsoft Defender ポータルから v3.x センサーを削除するには、次の手順に従います。
 
 1. https://security.microsoft.com/securitysettings/identities の Microsoft Defender ポータルにある **オンプレミス** ページの **センサーの管理** タブで、Defender for Identity の機能を無効にするサーバーを選択します。
 2. **削除**を選択し、選択を確認してください。
 
-    [Image: 選択したセンサーの削除アクションがあるセンサー管理タブのスクリーンショットです。]
+    [Image: 選択したセンサーの「削除」アクションを含むセンサー管理タブのスクリーンショット。]
 
 ### ドメイン コントローラーからセンサー v2.x を削除してアンインストールする
 
@@ -2204,7 +1893,7 @@ Microsoft Defender ポータルから v3.x センサーを削除するには、�
 
 1. Microsoft Defender ポータルの**オンプレミス**ページにあるhttps://security.microsoft.com/securitysettings/identitiesタブで、孤立したセンサーを見つけて、**削除**（ごみ箱アイコン）を選択してください。
 
-    [Image: 孤立したセンサーの削除オプションが表示された Defender for Identity のセンサー ページのスクリーンショット。]
+    [Image: 孤立したセンサーの削除オプションを示す Defender for Identity センサーページのスクリーンショット。]
 
 ### 重複センサーを削除する
 
@@ -2245,11 +1934,9 @@ Defender for Identity センサーをサーバーからサイレント アンイ
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/unsafe-permissions-dns-admins-group"} -->
-## セキュリティ評価: DnsAdmins グループに対する安全でないアクセス許可 - Microsoft Defender for Identity
+## セキュリティ評価: DnsAdmins グループに対する安全でないアクセス許可 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/unsafe-permissions-dns-admins-group
-- Service: microsoft-defender-for-identity
-- Article date: 2024-10-05
 - Summary: この推奨事項は、パスワード データを含む環境内のグループ ポリシー オブジェクトの一覧です。 
 
 この推奨事項には、特権ユーザーではない DNS Admins グループのメンバーが一覧表示されます。 特権アカウントは、ドメイン管理者、スキーマ管理者、読み取り専用ドメイン コントローラーなどの特権グループのメンバーであるアカウントです。
@@ -2273,11 +1960,9 @@ AD では、DnsAdmins グループは、ドメイン内の DNS サーバー サ�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/us-govt-gcc-high"} -->
-## 米国政府向け提供サービス - Microsoft Defender for Identity
+## 米国政府向け提供サービス - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/us-govt-gcc-high
-- Service: microsoft-defender-for-identity
-- Article date: 2023-02-14
 - Summary: この記事では、Microsoft Defender for Identityの米国政府機関向けオファリングの概要について説明します。
 
 Microsoft Defender for Identity GCC High オファリングでは、Defender for Identity の商用ワークスペースと同じ基になるテクノロジと機能が使用されます。
@@ -2339,11 +2024,9 @@ Defender for Identity GCC、GCC High、および国防総省 (DoD) オファリ�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/vpn-integration"} -->
-## Microsoft Defender for IdentityとVPNを統合する - Microsoft Defender for Identity
+## Microsoft Defender for IdentityとVPNを統合する - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/vpn-integration
-- Service: microsoft-defender-for-identity
-- Article date: 2026-08-07
 - Summary: Microsoft Defender XDRのMicrosoft Defender for Identity用 VPN を統合して会計情報を収集する方法について説明します。
 
 注:
@@ -2369,7 +2052,7 @@ Defender for Identity の VPN 統合では、プライマリ UPN と代替ユー
 
 開始する前に、次の点を確認してください。
 
-- [Microsoft Defender for Identity が展開されました](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy-defender-identity)
+- [Microsoft Defender for Identity 導入済み](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy-defender-identity)
 - RADIUS アカウンティング イベントを受信するための、接続され、正常な Defender for Identity センサー バージョン 2.x が少なくとも 1 台必要です。
 - Microsoft Defender**の設定エリアへのアクセス**。 詳細については、「[Microsoft Defender for Identity役割グループ](https://learn.microsoft.com/ja-jp/defender-for-identity/role-groups)」を参照してください。
 - VPN システムで RADIUS を構成する機能。
@@ -2390,13 +2073,13 @@ Defender for Identityの設定でVPN統合を有効にすると、Defender for I
 2. サーバー名を右クリックし、[プロパティ] を選択 **します**。
 3. [ **セキュリティ** ] タブの [ **アカウンティング プロバイダー**] で、[ **RADIUS アカウンティング**&gt;**構成]** を選択します。 例:
 
-    [Image: セキュリティタブのスクリーンショットで、RADIUS Accountingが会計プロバイダーとして選択されている様子が示されています。]
+    [Image: セキュリティタブで、会計プロバイダーとして RADIUS Accounting が選択されている様子のスクリーンショット。]
 4. [ **RADIUS サーバーの追加** ] ダイアログで、ネットワーク接続を使用して最も近い Defender for Identity センサーの **サーバー名** を入力します。 高可用性を実現するために、RRAS の RADIUS アカウンティング サーバーとして ID センサーのDefenderを追加できます。
 5. [ **ポート]** で、 `1813` の既定値が構成されていることを確認します。
 6. [ **変更]** を選択し、英数字の新しい共有シークレット文字列を入力します。 新しい共有の秘密文字列に注目してください。 それはDefender for Identity VPN統合設定の**共有秘密**欄に入力します。
 7. [ **RADIUS アカウントのオンとアカウンティングオフのメッセージの送信** ] ボックスをオンにし、開いているすべてのダイアログ ボックスで **[OK] を選択します** 。 例:
 
-    [Image: RRASの会計設定のスクリーンショットで、「RADIUSアカウントを送信」および「会計メッセージの停止」オプションが有効になっている。]
+    [Image: RRAS のアカウンティング設定のスクリーンショットで、[RADIUS Account On および Accounting Off メッセージの送信] オプションが有効になっています。]
 
 ### Defender for Identity で VPN を構成する
 
@@ -2405,7 +2088,7 @@ Defender for Identityの設定でVPN統合を有効にすると、Defender for I
 1. [Microsoft Defender](https://security.microsoft.com)にサインインし、「**設定**&gt;**ID**&gt;**VPN**を選択します。
 2. [ **Enable radius accounting]\(半径アカウンティングを有効にする\) を** 選択し、RRAS VPN サーバーで以前に構成した **共有シークレット** を入力します。 例:
 
-    [Image: VPN統合設定のスクリーンショットで、「Enable radius accounting」が選択され、「共有秘密」欄が入力されています。]
+    [Image: [RADIUSアカウンティングを有効にする]が選択され、[共有シークレット]フィールドが入力されたVPN統合設定のスクリーンショット。]
 3. [ **保存] を選択** して続行します。
 
 選択内容を保存した後、Defender for Identity センサーは RADIUS アカウンティング イベントのポート 1813 でリッスンを開始し、VPN のセットアップが完了します。
@@ -2416,26 +2099,24 @@ Defender for Identity センサーが VPN イベントを受信し、処理の�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/what-is"} -->
-## Microsoft Defender for Identityの概要 - Microsoft Defender for Identity
+## Microsoft Defender におけるアイデンティティセキュリティの概要 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/what-is
-- Service: microsoft-defender-for-identity
-- Article date: 2026-07-23
-- Summary: Microsoft Defender for Identityが、オンプレミス、クラウド、およびハイブリッド環境全体の ID ベースの攻撃を検出、調査、対応する方法について説明します。
+- Summary: Microsoft Defender におけるアイデンティティセキュリティが、オンプレミス、クラウド、ハイブリッド環境におけるアイデンティティベースの攻撃を検出、調査、および対応する方法を学びましょう。
 
-Microsoft Defender for Identityは、組織がオンプレミス、クラウド、ハイブリッド環境全体の ID ベースの攻撃を検出、調査、対応するのに役立ちます。 攻撃者は、ユーザー、アプリケーション、サービス アカウントなどの ID を頻繁にターゲットにして、アクセス権を取得し、特権をエスカレートし、永続化を維持します。
+Microsoft Defender は、オンプレミス、クラウド、ハイブリッド環境において、組織がアイデンティティベースの攻撃を検出、調査、および対応するのを支援します。 攻撃者は、ユーザー、アプリケーション、サービス アカウントなどの ID を頻繁にターゲットにして、アクセス権を取得し、特権をエスカレートし、永続化を維持します。
 
-Defender for Identity は、オンプレミスの Active DirectoryやMicrosoft Entra ID、その他の IAM ソリューション (Okta など) からの ID シグナルを監視します。 これらのシグナルは、行動分析、脅威インテリジェンス、既知の攻撃パターンを使用して分析し、完全な ID 攻撃ライフサイクル全体で疑わしいアクティビティを検出します。 アラートには、Microsoft Defender ポータルの調査コンテキストが含まれており、セキュリティ チームが何が起こったのか、なぜ重要なのか、対応方法を理解するのに役立ちます。
+Defender は、オンプレミスの Active Directory、Microsoft Entra ID、その他の IAM ソリューション(例:Okta)からのアイデンティティシグナルを監視します。 行動分析、脅威インテリジェンス、既知の攻撃パターンを用いてこれらのシグナルを分析し、アイデンティティ攻撃ライフサイクル全体を通じて不審な活動を検出します。 アラートには、Microsoft Defender ポータルの調査コンテキストが含まれており、セキュリティ チームが何が起こったのか、なぜ重要なのか、対応方法を理解するのに役立ちます。
 
 ### ID セキュリティ
 
-Microsoft Defender for Identityは、Microsoft Identity Security のコア コンポーネントです。 IDENTITY Security は、ID のカバレッジと態勢の可視性を提供し、ID ベースの脅威を検出し、ID システム、アプリケーション、インフラストラクチャ全体で調査と対応を可能にすることで、ID の保護に重点を置いています。
+Microsoft Defenderは、Microsoft Identity Securityの一部としてIDセキュリティ機能を提供します。 アイデンティティセキュリティは、アイデンティティのカバレッジや状況の可視性を提供し、アイデンティティベースの脅威を検出し、アイデンティティシステム、アプリケーション、インフラの調査と対応を可能にすることでアイデンティティを保護することに重点を置いています。
 
-Defender for Identity は、エンドポイント、電子メール、SaaS アプリケーション、クラウド ワークロード、およびその他のセキュリティ ソースからのデータと関連付けられる、Microsoft Defender ポータルに ID シグナルをストリーミングします。 この相関関係は、セキュリティ チームが異常な動作を特定し、攻撃者の動きを追跡し、分離されたアラートではなく、攻撃の完全な範囲を反映する統合インシデントを通じて対応するのに役立ちます。
+Defender は、Microsoft Defender ポータル内のエンドポイント、メール、SaaS アプリケーション、クラウドワークロード、その他のセキュリティソースからのデータと、アイデンティティシグナルを関連付けます。 この相関関係は、セキュリティ チームが異常な動作を特定し、攻撃者の動きを追跡し、分離されたアラートではなく、攻撃の完全な範囲を反映する統合インシデントを通じて対応するのに役立ちます。
 
-### Defender for Identity 機能
+### ID セキュリティ機能
 
-Defender for Identity は、次の機能を備えた最新の ID 脅威検出ソリューションを提供します。
+Defenderは、次のような最新のアイデンティティ脅威検出ソリューションを提供します:
 
 - プロアクティブ ID セキュリティ体制の評価
 - 分析と行動インテリジェンスを使用したリアルタイムの脅威検出
@@ -2444,7 +2125,7 @@ Defender for Identity は、次の機能を備えた最新の ID 脅威検出ソ
 
 #### プロアクティブな ID セキュリティ体制の評価で侵害を防止する
 
-Defender for Identity は、組織が ID 攻撃の対象領域を事前に減らすのに役立ちます。 ID 構成を評価し、攻撃者が一般的に悪用するセキュリティ上の弱点を強調し、悪用される前にチームがリスクに対処できるようにします。
+Defenderは、組織が自らのアイデンティティ攻撃対象領域を積極的に削減するのに役立ちます。 ID 構成を評価し、攻撃者が一般的に悪用するセキュリティ上の弱点を強調し、悪用される前にチームがリスクに対処できるようにします。
 
 主な態勢管理機能は次のとおりです。
 
@@ -2456,9 +2137,9 @@ Defender for Identity は、組織が ID 攻撃の対象領域を事前に減ら
 
 #### ID ベースの脅威を検出する
 
-ID のDefenderは、サービス アカウント、同期アカウント、アプリケーションなど、人間 ID と非人間 ID の両方を含む、特に ID を対象とする脅威を検出するように設計されています。 検出は、1 つのイベントではなく、行動分析とシグナルの相関関係に基づいています。
+Defenderは、サービスアカウント、同期アカウント、アプリケーションなどの人間および非人間のIDの両方を標的とする脅威を検出するよう設計されています。 検出は、1 つのイベントではなく、行動分析とシグナルの相関関係に基づいています。
 
-Defender for Identity は、次のような ID アクティビティを監視および分析します。
+Defenderは、次のようなアイデンティティ活動を監視・分析します:
 
 - 認証と承認の動作
 - 資格情報の悪用と危険なサインイン
@@ -2466,22 +2147,22 @@ Defender for Identity は、次のような ID アクティビティを監視お
 - 環境内での横移動の試行
 - サービス アカウントやその他の人間以外の ID に関連する異常な動作
 
-次の表は、Defender for Identity 検出が ID ベースの攻撃の主要な段階にどのように対応するかを示しています。
+以下の表は、アイデンティティセキュリティ検出がアイデンティティベースの攻撃の主要な段階にどのように位置づけられるかを示しています。
 
-| 攻撃ステージ | Defender for Identity の検出 |
+| 攻撃ステージ | アイデンティティセキュリティ検出 |
 | --- | --- |
 | 偵察 | ユーザー名、グループ メンバーシップ、IP アドレス、リソースの列挙の試行など、疑わしい検出アクティビティを識別します。 |
 | 漏洩した認証情報 | ブルート フォース、失敗した認証の繰り返し、ユーザー グループ メンバーシップに対する疑わしい変更などの手法を使用して、資格情報の侵害の試行を検出します。 |
 | ラテラルムーブメント | 異なる環境間でラテラル ムーブメントを行い、機密性の高い ID に対する制御を拡大しようとする試みを検出します。 |
 | AD ドメインの優位性 | ドメイン コントローラーでのリモート コード実行、DCShadow、悪意のあるドメイン コントローラーレプリケーション、ゴールデン チケット アクティビティなど、完全なドメイン侵害に関連する動作を強調表示します。 |
 
-攻撃者は多くの場合、アクセス可能な ID から始まり、機密性の高いデータと共に、ドメイン管理者、グローバル管理者、アプリケーション管理者などの価値の高いターゲットに横方向に移動します。 Defender for Identity は、ユーザー、デバイス、アカウントの動作プロファイルを構築し、攻撃者のアクティビティを示す逸脱を検出することで、これらの動作を早期に特定するのに役立ちます。
+攻撃者は多くの場合、アクセス可能な ID から始まり、機密性の高いデータと共に、ドメイン管理者、グローバル管理者、アプリケーション管理者などの価値の高いターゲットに横方向に移動します。 Defenderは、ユーザー、デバイス、アカウントの行動プロファイルを構築し、攻撃者の活動を示す逸脱を検出することで、これらの行動を早期に特定します。
 
 #### ID の脅威を調査する
 
-Defender for Identity は、影響を受ける ID、関連するアクティビティ、攻撃者の手法などのコンテキストで強化されたアラートを生成します。 アナリストは、このコンテキストを使用して疑わしい動作を検証し、何が起こったかを理解できます。
+Defenderは、影響を受けたアイデンティティ、関連する活動、攻撃者の手法などのコンテキストを豊富にしたアラートを生成します。 アナリストは、このコンテキストを使用して疑わしい動作を検証し、何が起こったかを理解できます。
 
-Defender for Identity では、ID の調査とハンティング ワークフローもサポートされています。 ID エンティティと認証アクティビティは、Microsoft Defender ポータル内で使用できるため、セキュリティ チームはアクティビティ パターンを調査し、クラウド、オンプレミス、およびハイブリッド ユーザー全体で追加の ID ベースの脅威を検出できます。
+Defenderは、アイデンティティ調査およびハンティングワークフローもサポートします。 Microsoft Defender ポータル内には、アイデンティティエンティティおよび認証アクティビティが利用可能であり、セキュリティチームは活動パターンを調査し、クラウド、オンプレミス、ハイブリッドユーザーに影響を与える追加のアイデンティティベースの脅威を探すことができます。
 
 #### ID ベースの攻撃に対応する
 
@@ -2500,7 +2181,7 @@ Microsoft Defender ポータルは、ID の脅威を監視、調査、対応す�
 - ID セキュリティ体制と修復に関する推奨事項を追跡する
 - 侵害された ID に対して応答アクションを実行する
 
-Defender for Identity は、リッチ ID コンテキストを統合インシデントに提供することで、セキュリティ チームが攻撃者の行動を理解し、リスクの優先順位を付け、organization全体で ID ベースの攻撃を中断するアクションを実行するのに役立ちます。
+統合されたインシデントに豊富なアイデンティティコンテキストを提供することで、Defenderはセキュリティチームが攻撃者の行動を理解し、リスクを優先し、組織全体でアイデンティティに基づく攻撃を阻止するための行動を支援します。
 
 ### アーキテクチャの概要
 
@@ -2516,24 +2197,22 @@ Microsoft Defender for Identityでは、Microsoft Defender ポータルで管理
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/whats-new"} -->
-## 新機能 |Microsoft Defender for Identity - Microsoft Defender for Identity
+## 新機能 |Microsoft Defender におけるアイデンティティセキュリティ - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/whats-new
-- Service: microsoft-defender-for-identity
-- Article date: 2026-11-19
 - Summary: 最新のMicrosoft Defender for Identityの機能、センサーのアップデート、セキュリティアラート、強化機能、プレビュー機能について学びましょう。
 
-この記事は、Microsoft Defender for Identity の最新リリースの新機能を知るために頻繁に更新されます。
+Microsoft Defender で最新の ID セキュリティ機能とアップデートを見つけましょう。
 
 ### 新機能の対象範囲と参照情報
 
-Defender for Identityのリリースは、顧客組織に段階的に展開されます。 もしまだ組織内で機能がドキュメント化されていない場合は、後ほど更新情報をチェックしてください。
+アイデンティティセキュリティの更新は、顧客組織へ段階的に展開されます。 もしまだ組織内で機能がドキュメント化されていない場合は、後ほど更新情報をチェックしてください。
 
 詳細については、次も参照してください。
 
-- [Microsoft Defender XDRの新機能](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/whats-new)
-- [Microsoft Defender for Endpointの新機能](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender-endpoint/whats-new-in-microsoft-defender-endpoint)
-- [Microsoft Defender for Cloud Appsの新機能](https://learn.microsoft.com/ja-jp/cloud-app-security/release-notes)
+- [Microsoft Defenderの新機能](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/whats-new)
+- [エンドポイントセキュリティの新機能](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender-endpoint/whats-new-in-microsoft-defender-endpoint)
+- [SaaSセキュリティの新機能](https://learn.microsoft.com/ja-jp/cloud-app-security/release-notes)
 
 6 か月前またはそれより前にリリースされたバージョンと機能に関する更新プログラムについては、「 [Microsoft Defender for Identity の新しいアーカイブ](https://learn.microsoft.com/ja-jp/defender-for-identity/whats-new-archive)」を参照してください。
 
@@ -3046,11 +2725,9 @@ ID にリンクされた 1 つ以上のアカウントでアカウントの無�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/whats-new-archive"} -->
-## アーカイブの新機能 - Microsoft Defender for Identity
+## アーカイブの新機能 - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/whats-new-archive
-- Service: microsoft-defender-for-identity
-- Article date: 2026-05-24
 - Summary: この記事では、6 か月前Microsoft Defender for Identityリリースされたバージョンと機能のリリース ノートを一覧表示します。
 
 この記事では、6 か月前Microsoft Defender for Identityリリースされたバージョンと機能のリリース ノートを一覧表示します。
@@ -3081,12 +2758,12 @@ Microsoft Defender製品間で統合されたアラート エクスペリエン�
 
 | クラシック アラート タイトル | 外部 ID | XDR アラート名 | ディテクタ ID |
 | --- | --- | --- | --- |
-| LDAP を使用した Active Directory 属性の偵察 | 2210 | [Active Directory の LDAP 偵察属性](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr) | xdr\_LdapSensitiveAttributeReconnaissance |
-| ユーザーおよび IP アドレスの偵察 | 2012 | [信頼されていないホストからの疑わしいサーバー メッセージ ブロック (SMB) 列挙](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr#suspicious-server-message-block-smb-enumeration-from-untrusted-host) | xdr\_SmbSessionEnumeration |
-| アカウント列挙偵察 | 2003 | [疑わしいアカウント列挙 (Kerberos、NTLM、AD FS)](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr#suspected-account-enumeration-kerberos-ntlm-ad-fs) | xdr\_SuspectedAccountEnumeration |
-| ブルート フォース攻撃の疑い (LDAP) | 2004 | [ライトウェイト ディレクトリ アクセス プロトコル (LDAP) 認証に対するブルート フォース攻撃の疑い](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr#suspected-brute-force-attack-on-lightweight-directory-access-protocol-ldap-authentication) | xdr\_LdapBindBruteforce |
-|  |  | [ライトウェイト ディレクトリ アクセス プロトコル (LDAP) 認証に対するパスワード スプレー攻撃の疑い](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr#suspected-password-spray-attack-on-lightweight-directory-access-protocol-ldap-authentication) | xdr\_LdapBindBruteforce |
-| 暗号化ファイル システム リモート プロトコル経由の疑わしいネットワーク接続 | 2416 | [暗号化ファイル システム リモート プロトコル経由の疑わしいネットワーク接続](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr#suspected-petitpotam-coercion-attack) | xdr\_SuspiciousConnectionOverEFSRPC |
+| LDAP を使用した Active Directory 属性の偵察 | 2210 | [Active Directory における LDAP 偵察属性](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr) | xdr\_LdapSensitiveAttributeReconnaissance |
+| ユーザーおよび IP アドレスの偵察 | 2012 | [信頼されていないホストからの不審サーバーメッセージブロック(SMB)列挙](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr#suspicious-server-message-block-smb-enumeration-from-untrusted-host) | xdr\_SmbSessionEnumeration |
+| アカウント列挙偵察 | 2003 | [疑わしいアカウント列挙(Kerberos、NTLM、AD FS)](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr#suspected-account-enumeration-kerberos-ntlm-ad-fs) | xdr\_SuspectedAccountEnumeration |
+| ブルート フォース攻撃の疑い (LDAP) | 2004 | [軽量ディレクトリアクセスプロトコル(LDAP)認証に対する総当て攻撃の疑いがあります](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr#suspected-brute-force-attack-on-lightweight-directory-access-protocol-ldap-authentication) | xdr\_LdapBindBruteforce |
+|  |  | [Lightweight Directory Access Protocol(LDAP)認証に対する疑わしいパスワードスプレー攻撃](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr#suspected-password-spray-attack-on-lightweight-directory-access-protocol-ldap-authentication) | xdr\_LdapBindBruteforce |
+| 暗号化ファイル システム リモート プロトコル経由の疑わしいネットワーク接続 | 2416 | [暗号化ファイルシステムリモートプロトコルによる不審なネットワーク接続](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-xdr#suspected-petitpotam-coercion-attack) | xdr\_SuspiciousConnectionOverEFSRPC |
 
 #### Defender for Identity センサー v3.x の追加のセキュリティ値
 
@@ -3211,9 +2888,9 @@ Microsoft Defender for Identity 3 つの新しいセキュリティ体制評価�
 
 詳細については、以下を参照してください:
 
-- [セキュリティ評価: 監視されていない ADCS サーバー](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/identity-infrastructure#unmonitored-adcs-servers)
-- [セキュリティ評価: 監視されていない ADFS サーバー](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/identity-infrastructure#unmonitored-adfs-servers)
-- [セキュリティ評価: 監視されていないMicrosoft Entraサーバーを接続する](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/identity-infrastructure#unmonitored-microsoft-entra-connect-servers)
+- [セキュリティ評価:監視されていないADCSサーバー](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/identity-infrastructure#unmonitored-adcs-servers)
+- [セキュリティ評価:監視されていないADFSサーバー](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/identity-infrastructure#unmonitored-adfs-servers)
+- [セキュリティ評価:監視されていない Microsoft Entra Connect サーバー](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/identity-infrastructure#unmonitored-microsoft-entra-connect-servers)
 
 ### 2025 年 6 月
 
@@ -3282,7 +2959,7 @@ Privileged Identity Managementの詳細については、こちらをご覧く�
 
 Microsoft Defender for Identityでは、業界をリードする Privileged Access Management (PAM) プラットフォームとの統合がサポートされ、特権 ID の検出と応答が強化されるようになりました。
 
-**サポートされている PAM ベンダー**:
+**サポートされているPAMベンダー**:
 
 - CyberArk
 - Delinea
@@ -3377,8 +3054,8 @@ Defender for Identity では、Microsoft セキュア スコア で **任意の�
 
 詳細については、以下を参照してください:
 
-- [セキュリティ評価: 任意のアプリケーション ポリシーを使用して証明書の登録を禁止する (ESC15)](https://go.microsoft.com/fwlink/?linkid=2296922)
-- [Microsoft Defender for Identityのセキュリティ体制評価](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment)
+- [セキュリティ評価:任意のアプリケーションポリシーによる証明書登録の防止(ESC15)](https://go.microsoft.com/fwlink/?linkid=2296922)
+- [Microsoft Defender for Identityのセキュリティ状況評価](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment)
 
 ### 2024 年 10 月
 
@@ -3386,16 +3063,16 @@ Defender for Identity では、Microsoft セキュア スコア で **任意の�
 
 新しい ID セキュリティ体制評価 (ISPM) は、お客様が弱点を監視して構成ミスを監視し、オンプレミス インフラストラクチャに対する潜在的な攻撃のリスクを軽減するのに役立ちます。 これらの新しい ID の推奨事項は、Microsoft セキュア スコア の一部として、Active Directory インフラストラクチャとグループ ポリシー オブジェクトに関連する新しいセキュリティ体制レポートです。
 
-- [既定以外のプライマリ グループ ID を持つアカウント](https://learn.microsoft.com/ja-jp/defender-for-identity/accounts-with-non-default-pgid)
-- [ドメイン コントローラー コンピューター アカウントの古いパスワードを変更する](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-controller-account-password-change)
-- [GPO によって特権のない ID が昇格された特権を持つローカル グループに割り当てられます](https://learn.microsoft.com/ja-jp/defender-for-identity/gpo-assigns-unprivileged-identities)
-- [GPO は、特権のないアカウントによって変更できます](https://learn.microsoft.com/ja-jp/defender-for-identity/modified-unprivileged-accounts-gpo)
-- [GPO で見つかった元に戻すパスワード](https://learn.microsoft.com/ja-jp/defender-for-identity/reversible-passwords-group-policy)
-- [組み込みの Active Directory ゲスト アカウントが有効になっている](https://learn.microsoft.com/ja-jp/defender-for-identity/built-in-active-directory-guest-account-is-enabled)
-- [DnsAdmins グループに対する安全でないアクセス許可](https://learn.microsoft.com/ja-jp/defender-for-identity/unsafe-permissions-dns-admins-group)
-- [すべての特権アカウントに "このアカウントは機密性が高く、委任できません" という構成フラグがあることを確認します](https://learn.microsoft.com/ja-jp/defender-for-identity/ensure-privileged-accounts-with-sensitive-flag)
-- [krbtgt アカウントのパスワードを変更する](https://learn.microsoft.com/ja-jp/defender-for-identity/change-password-krbtgt-account)
-- [組み込みのドメイン管理者アカウントのパスワードを変更する](https://learn.microsoft.com/ja-jp/defender-for-identity/change-password-domain-administrator-account)
+- [プライマリグループIDがデフォルトでないアカウント](https://learn.microsoft.com/ja-jp/defender-for-identity/accounts-with-non-default-pgid)
+- [ドメインコントローラーコンピューターアカウントの古いパスワードを変更する](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-controller-account-password-change)
+- [GPO は権限が昇格したローカルグループに非権限のアイデンティティを割り当てます](https://learn.microsoft.com/ja-jp/defender-for-identity/gpo-assigns-unprivileged-identities)
+- [GPOは権限のないアカウントによって変更可能です](https://learn.microsoft.com/ja-jp/defender-for-identity/modified-unprivileged-accounts-gpo)
+- [GPO内で見つかる可逆パスワード](https://learn.microsoft.com/ja-jp/defender-for-identity/reversible-passwords-group-policy)
+- [組み込みの Active Directory ゲストアカウントが有効になっています](https://learn.microsoft.com/ja-jp/defender-for-identity/built-in-active-directory-guest-account-is-enabled)
+- [DnsAdmins グループにおける安全でない権限](https://learn.microsoft.com/ja-jp/defender-for-identity/unsafe-permissions-dns-admins-group)
+- [すべての特権アカウントに「このアカウントはセンシティブで委任できません」という設定フレーグが付いていることを確認してください。](https://learn.microsoft.com/ja-jp/defender-for-identity/ensure-privileged-accounts-with-sensitive-flag)
+- [krbtgtアカウントのパスワードを変更する](https://learn.microsoft.com/ja-jp/defender-for-identity/change-password-krbtgt-account)
+- [組み込みドメイン管理者アカウントのパスワードを変更する](https://learn.microsoft.com/ja-jp/defender-for-identity/change-password-domain-administrator-account)
 
 さらに、"偽装を防ぐためにセキュリティで保護されていない Kerberos 委任を変更する" という既存の推奨事項を更新し、特権サービスへのプロトコル移行による Kerberos 制約付き委任の表示を含めます。
 
@@ -3405,61 +3082,61 @@ Defender for Identity では、Microsoft セキュア スコア で **任意の�
 
 ハイブリッド ID 環境でのMicrosoft Defender for Identityカバレッジを強化するための継続的な取り組みの一環として、Microsoft Entra Connect サーバー用の新しいセンサーを導入しました。 さらに、お客様の保護を維持し、潜在的なリスクを軽減するのに役立つ、Microsoft Entra Connect 専用の新しいハイブリッド セキュリティ検出と新しい ID 体制の推奨事項をリリースしました。
 
-**新しい Microsoft Entra Connect Identity ポスチャの推奨事項:**
+**新しい Microsoft Entra Connect Identity のポスチャー推奨事項:**
 
-- **Microsoft Entra Connect コネクタ アカウントのパスワードをローテーションする**
+- **Microsoft Entra Connect コネクタアカウントのパスワードをローテーションする**
     - 侵害されたMicrosoft Entra Connect コネクタ アカウント (一般的にMSOL\_XXXXXXXXとして示されている AD DS コネクタ アカウント) は、レプリケーションやパスワード リセットなどの高い特権機能へのアクセスを許可できるため、攻撃者はクラウド環境とオンプレミス環境の両方で同期設定を変更したりセキュリティを侵害したり、ドメイン全体を侵害するための複数のパスを提供したりできます。 この評価では、90 日前にパスワードを最後に設定した MSOL アカウントのパスワードを変更することをお勧めします。 詳細については、[Microsoft Entra Connect コネクタ アカウントの \[パスワードのローテーション](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/hybrid-security#rotate-password-for-microsoft-entra-connect-ad-ds-connector-account)] を選択します。
-- **Microsoft Entra Connect アカウントの不要なレプリケーションアクセス許可を削除する**
+- **Microsoft Entra Connect アカウントの不要なレプリケーション権限を削除する**
     - 既定では、Microsoft Entra Connect コネクタ アカウントには、(不要な場合でも) 適切な同期を確保するための広範なアクセス許可があります。 パスワード ハッシュ同期が構成されていない場合は、潜在的な攻撃対象を減らすために不要なアクセス許可を削除することが重要です。 詳細については、「[Microsoft Entra アカウントのレプリケーションアクセス許可を削除する](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/hybrid-security#remove-unnecessary-replication-permissions-for-microsoft-entra-connect-ad-ds-connector-account)」を参照してください。
-- **シームレス SSO アカウント構成のパスワードMicrosoft Entra変更する**
+- **Microsoft Entra シームレス SSO アカウント構成のパスワードを変更する**
     - このレポートには、90 日前にパスワードが最後に設定されたすべての[シームレス SSO](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sso) コンピューター アカウントMicrosoft Entra一覧表示されます。 Azure SSO コンピューター アカウントのパスワードは、30 日ごとに自動的に変更されることはありません。 攻撃者がこのアカウントを侵害した場合、任意のユーザーに代わって AZUREADSSOACC アカウントのサービス チケットを生成し、Active Directory から同期されたMicrosoft Entra テナント内のユーザーを偽装することができます。 攻撃者はこれを使用して Active Directory からMicrosoft Entra IDに横方向に移動できます。 詳細については、「[シームレス SSO アカウント構成のパスワードMicrosoft Entra変更](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/hybrid-security#change-password-for-microsoft-entra-seamless-sso-account)する」を参照してください。
 
 **新しい Microsoft Entra Connect 検出:**
 
-- **Microsoft Entra Connect サーバーへの不審な対話型ログオン**
+- **Microsoft Entra Connect Server への疑わしいインタラクティブログオン**
     - Microsoft Entra Connect サーバーへの直接ログインは非常に珍しく、悪意のある可能性があります。 攻撃者は多くの場合、これらのサーバーを標的にして、より広範なネットワーク アクセスのために資格情報を盗みます。 Microsoft Defender for Identityは、Microsoft Entra Connect サーバーへの異常なログインを検出できるようになり、これらの潜在的な脅威をより迅速に特定して対応できます。 これは、Microsoft Entra Connect サーバーがスタンドアロン サーバーであり、ドメイン コントローラーとして動作していない場合に適用されます。
-- **Microsoft Entra Connect アカウントによるユーザー パスワード リセット**
+- **Microsoft Entra Connect アカウントによるユーザーパスワードリセット**
     - Microsoft Entra Connect コネクタ アカウントは、多くの場合、ユーザーのパスワードをリセットする機能など、高い特権を保持します。 Microsoft Defender for Identityは、これらのアクションを可視化し、悪意のある、正当でないと識別されたアクセス許可の使用状況を検出します。 このアラートは、 [パスワード ライトバック機能](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sspr-writeback) が無効になっている場合にのみトリガーされます。
-- **機密性の高いユーザーの Microsoft Entra Connect による不審な書き戻し**
+- **センシティブなユーザーに対する Microsoft Entra Connect による不審な書き込み**
     - Microsoft Entra Connect では、特権グループ内のユーザーのライトバックは既に防止されていますが、Microsoft Defender for Identityは、追加の種類の機密性の高いアカウントを識別することで、この保護を拡張します。 この強化された検出は、クラウドとオンプレミスの両方の環境を対象とする高度な攻撃の重要なステップとなり得る、重要なアカウントでの未承認のパスワード リセットを防ぐのに役立ちます。
 
-**その他の機能強化と機能:**
+**追加の改善点と機能:**
 
 - Advanced Hunting の "IdentityDirectoryEvents" テーブルで使用できる **機密アカウントで失敗したパスワード リセット** の新しいアクティビティ。 これは、お客様が失敗したパスワード リセット イベントを追跡し、このデータに基づいてカスタム検出を作成するのに役立ちます。
 - **DC 同期攻撃**検出の精度が向上しました。
 - センサーが Microsoft Entra Connect サービスから構成を取得できない場合の新しい[正常性の問題](https://learn.microsoft.com/ja-jp/defender-for-identity/health-alerts)。
 - Microsoft Entra Connect サーバーで新しいセンサーを有効にすることで、PowerShell リモート実行検出などのセキュリティ アラートの監視を拡張しました。
 
-[新しいセンサーの詳細については、こちらをご覧ください](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/active-directory-federation-services)。
+[新しいセンサーについて詳しくはこちら](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/active-directory-federation-services)をご覧ください。
 
 #### DefenderForIdentity PowerShell モジュールを更新しました
 
 DefenderForIdentity PowerShell モジュールが更新され、新機能が組み込まれており、いくつかのバグ修正に対処しました。 主な機能強化は次のとおりです。
 
-- **新しい `New-MDIDSA` コマンドレット**: グループ管理サービス アカウント (gMSA) の既定の設定と、標準アカウントを作成するオプションを使用して、サービス アカウントの作成を簡略化します。
-- **PDCe の自動検出**: ほとんどの Active Directory 操作でプライマリ ドメイン コントローラー エミュレーター (PDCe) を自動的にターゲットにすることで、グループ ポリシー オブジェクト (GPO) の作成の信頼性が向上します。
-- **手動ドメイン コントローラーのターゲット設定**: `Get/Set/Test-MDIConfiguration` コマンドレットの新しいサーバー パラメーターを使用すると、PDCe の代わりにターゲットにするドメイン コントローラーを指定できます。
+- **新しい `New-MDIDSA` コマンドレット**:サービスアカウントの作成を簡素化し、グループマネージドサービスアカウント(gMSA)のデフォルト設定と標準アカウントの作成オプションを備えています。
+- **自動 PDCe 検出**:ほとんどの Active Directory 操作でプライマリドメインコントローラーエミュレータ(PDCe)を自動的にターゲットにすることで、グループポリシーオブジェクト(GPO)の作成信頼性を向上させます。
+- **手動ドメインコントローラーターゲティング**: `Get/Set/Test-MDIConfiguration` コマンドレット用の新しいサーバーパラメーターを追加し、PDCe の代わりにターゲット設定用のドメインコントローラーを指定できます。
 
 詳細については、以下を参照してください:
 
 - [DefenderForIdentity PowerShell モジュール (PowerShell ギャラリー)](https://www.powershellgallery.com/packages/DefenderForIdentity/)
-- [DefenderForIdentity PowerShell リファレンス ドキュメント](https://learn.microsoft.com/ja-jp/powershell/defenderforidentity/overview-defenderforidentity)
+- [DefenderForIdentity PowerShell リファレンスドキュメント](https://learn.microsoft.com/ja-jp/powershell/defenderforidentity/overview-defenderforidentity)
 
 ### 2024 年 7 月
 
 6 つの新しい検出がプレビュー段階になりました。
 
-- **NetSync 攻撃の可能性**
+- **NetSync攻撃の可能性**
     - NetSync は、悪用後のツールである Mimikatz のモジュールであり、ドメイン コントローラーのふりをしてターゲット デバイスのパスワードのパスワード ハッシュを要求します。 攻撃者は、この機能を使用してネットワーク内で悪意のあるアクティビティを実行して、organizationのリソースにアクセスしている可能性があります。
-- **Microsoft Entra シームレス SSO アカウントの引き継ぎの可能性**
+- **Microsoft EntraシームレスSSOアカウントの引き継ぎの可能性**
     - Microsoft Entraシームレス SSO (シングル サインオン) アカウント オブジェクト AZUREADSSOACC が疑わしい変更されました。 攻撃者は、オンプレミス環境からクラウドに横方向に移動している可能性があります。
-- **疑わしい LDAP クエリ**
+- **疑わしいLDAPクエリ**
     - 既知の攻撃ツールに関連付けられている疑わしい Lightweight Directory Access Protocol (LDAP) クエリが検出されました。 攻撃者は、後の手順で偵察を実行している可能性があります。
-- **不審な SPN がユーザーに追加されました**
+- **ユーザーに不審なSPNが追加されました**
     - 不審なサービス プリンシパル名 (SPN) が機密性の高いユーザーに追加されました。 攻撃者は、organization内の横移動に対して昇格されたアクセス権を取得しようとしている可能性があります。
-- **ESXi グループの疑わしい作成**
+- **ESXiグループの疑わしい設立**
     - 疑わしい VMware ESXi グループがドメインに作成されました。 これは、攻撃者が攻撃の後の手順に対してより多くのアクセス許可を取得しようとしていることを示している可能性があります。
-- **疑わしい ADFS 認証**
+- **疑わしいADFS認証**
     - 不審な IP アドレスからActive Directory フェデレーション サービス (AD FS) (ADFS) を使用してサインインしたドメイン参加済みアカウント。 攻撃者がユーザーの資格情報を盗み、それを使用してorganization内を横方向に移動している可能性があります。
 
 #### Defender for Identity リリース 2.238
@@ -3562,9 +3239,9 @@ Active Directory Certificate Services (AD CS) では、証明書登録サービ�
 
 詳細については、以下を参照してください:
 
-- [セキュリティ評価: 安全でない ADCS 証明書登録 IIS エンドポイントを編集する (ESC8)](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#edit-insecure-adcs-certificate-enrollment-iis-endpoints-esc8)
-- AD CS センサーのセキュリティ体制評価
-- [Microsoft Defender for Identityのセキュリティ体制評価](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment)
+- [セキュリティ評価:不安全なADCS証明書登録IISエンドポイント(ESC8)を編集](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#edit-insecure-adcs-certificate-enrollment-iis-endpoints-esc8)
+- AD CSセンサーのセキュリティ態勢評価
+- [Microsoft Defender for Identityのセキュリティ状況評価](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment)
 
 #### Defender for Identity リリース 2.229
 
@@ -3574,7 +3251,7 @@ Active Directory Certificate Services (AD CS) では、証明書登録サービ�
 
 Defender for Identity **の [詳細設定]** ページの名前が [ **アラートのしきい値の調整** ] に変更され、アラートのしきい値を調整するための柔軟性が強化され、更新されたエクスペリエンスが提供されます。
 
-[Image: 新しい [アラートのしきい値の調整] ページのスクリーンショット。]
+[Image: 新しい Adjust アラートしきい値ページのスクリーンショット。]
 
 変更内容には、次のものが含まれます。
 
@@ -3585,16 +3262,16 @@ Defender for Identity **の [詳細設定]** ページの名前が [ **アラー
 
     | 秘密度レベル (前の名前) | しきい値レベル (新しい名前) |
     | --- | --- |
-    | **Normal** | **High** |
+    | **標準** | **高** |
     | **Medium** | **Medium** |
-    | **High** | **低** |
+    | **高** | **Low** |
 
 **[詳細設定]** ページで特定の値が定義されている場合は、次のように新しい **[アラートのしきい値の調整]** ページに転送しました。
 
 | [詳細設定] ページの構成 | 新しいアラートのしきい値の調整ページの構成 |
 | --- | --- |
-| オンに切り替え**学習期間を削除**する | **推奨テスト モード** がオフに切り替わります。  アラートしきい値の構成設定は変わりません。 |
-| オフに切り替え**学習期間を削除する** | **推奨テスト モード** がオフに切り替わります。  アラートしきい値の構成設定はすべて既定値にリセットされ、しきい値レベルが **高** くなります。 |
+| **学習期間** のオン解除 | **推奨テストモードが** オフにされました。  アラートしきい値の構成設定は変わりません。 |
+| **学習期間のオフを解除する** | **推奨テストモードが** オフにされました。  アラートしきい値の構成設定はすべて既定値にリセットされ、しきい値レベルが **高** くなります。 |
 
 アラートは、アラートの学習期間が既に完了しているかどうかに関係なく、[ **推奨テスト モード** ] オプションが選択されている場合、またはしきい値レベルが **[中]** または [ **低**] に設定されている場合、常にすぐにトリガーされます。
 
@@ -3606,7 +3283,7 @@ Microsoft Defender XDRデバイスの詳細ウィンドウとデバイスの詳�
 
 たとえば、デバイスの詳細のサイド ウィンドウで、次の操作を行います。
 
-[Image: デバイスの詳細ウィンドウの新しい [デバイスの説明] フィールドのスクリーンショット。]
+[Image: デバイス詳細ペイン上の新しいデバイス説明フィールドのスクリーンショット。]
 
 詳細については、「 [疑わしいデバイスの調査手順](https://learn.microsoft.com/ja-jp/defender-for-identity/investigate-assets#investigation-steps-for-suspicious-devices)」を参照してください。
 
@@ -3614,8 +3291,8 @@ Microsoft Defender XDRデバイスの詳細ウィンドウとデバイスの詳�
 
 このバージョンには、クラウド サービスと Defender for Identity センサーの機能強化とバグ修正と、次の新しいアラートが含まれています。
 
-- [アカウント列挙偵察 (LDAP) (外部 ID 2437)](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-discovery-alerts#account-enumeration-reconnaissance-ldap-external-id-2437-preview) (プレビュー)
-- [Directory Services 復元モードのパスワード変更 (外部 ID 2438)](https://learn.microsoft.com/ja-jp/defender-for-identity/other-alerts#directory-services-restore-mode-password-change-external-id-2438) (プレビュー)
+- [アカウント列挙調査(LDAP)(外部ID 2437)(](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-discovery-alerts#account-enumeration-reconnaissance-ldap-external-id-2437-preview) プレビュー)
+- [ディレクトリサービス復元モードのパスワード変更(外部ID 2438)(](https://learn.microsoft.com/ja-jp/defender-for-identity/other-alerts#directory-services-restore-mode-password-change-external-id-2438) プレビュー)
 
 ### 2024 年 1 月
 
@@ -3631,7 +3308,7 @@ Microsoft Defender XDRデバイスの詳細ウィンドウとデバイスの詳�
 
 例:
 
-[Image: グループ エンティティの詳細ウィンドウの [タイムラインを開く] ボタンのスクリーンショット。]
+[Image: グループエンティティ詳細ペイン上の「タイムラインを開く」ボタンのスクリーンショット。]
 
 詳細については、「 [疑わしいグループの調査手順」を](https://learn.microsoft.com/ja-jp/defender-for-identity/investigate-assets#investigation-steps-for-suspicious-groups)参照してください。
 
@@ -3643,16 +3320,16 @@ PowerShell コマンドを使用して、構成ミスを回避し、時間を節
 
 新しい PowerShell コマンドを使用するために、Defender for Identity ドキュメントに次の手順を追加しました。
 
-- [PowerShell を使用してプロキシ構成を変更する](https://learn.microsoft.com/ja-jp/defender-for-identity/configure-proxy#change-proxy-configuration-using-powershell)
+- [PowerShellを使用してプロキシ構成を変更する](https://learn.microsoft.com/ja-jp/defender-for-identity/configure-proxy#change-proxy-configuration-using-powershell)
 - [PowerShell を使用して監査ポリシーを構成、取得、テストする](https://learn.microsoft.com/ja-jp/defender-for-identity/configure-windows-event-collection#configure-get-and-test-audit-policies-using-powershell)
-- [PowerShell を使用して現在の構成を含むレポートを生成する](https://learn.microsoft.com/ja-jp/defender-for-identity/configure-windows-event-collection#generate-a-report-with-current-configurations-via-powershell)
-- [PowerShell を使用して DSA のアクセス許可と委任をテストする](https://learn.microsoft.com/ja-jp/defender-for-identity/directory-service-accounts#test-your-dsa-permissions-and-delegations-via-powershell)
-- [PowerShell を使用してサービス接続をテストする](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/test-connectivity#test-service-connectivity-using-powershell)
+- [PowerShell を使用して現在の構成でレポートを生成する](https://learn.microsoft.com/ja-jp/defender-for-identity/configure-windows-event-collection#generate-a-report-with-current-configurations-via-powershell)
+- [PowerShell を使用して DSA 権限と委任をテストする](https://learn.microsoft.com/ja-jp/defender-for-identity/directory-service-accounts#test-your-dsa-permissions-and-delegations-via-powershell)
+- [PowerShell を使用したサービス接続性をテストする](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/test-connectivity#test-service-connectivity-using-powershell)
 
 詳細については、以下を参照してください:
 
 - [DefenderForIdentity PowerShell モジュール (PowerShell ギャラリー)](https://www.powershellgallery.com/packages/DefenderForIdentity/)
-- [DefenderForIdentity PowerShell リファレンス ドキュメント](https://learn.microsoft.com/ja-jp/powershell/defenderforidentity/overview-defenderforidentity)
+- [DefenderForIdentity PowerShell リファレンスドキュメント](https://learn.microsoft.com/ja-jp/powershell/defenderforidentity/overview-defenderforidentity)
 
 #### Defender for Identity リリース 2.226
 
@@ -3674,13 +3351,13 @@ Defender for Identity のお客様は、Defender for **Identity での ID** セ�
 
 Microsoft Defender XDRで、[**ID] を**選択して、次のいずれかの新しいページを表示します。
 
-- **ダッシュボード**: このページには、ID 脅威の検出と応答アクティビティの監視に役立つグラフとウィジェットが表示されます。 例:
+- **ダッシュボード**:このページには、ID脅威の検出および対応活動を監視するためのグラフやウィジェットが表示されます。 例:
 
-    [Image: サンプルの ITDR ダッシュボード ページを示すアニメーション GIF。]
+    [Image: ITDRダッシュボードのサンプルページを示すアニメーションGIF。]
 
     詳細については、「 [Defender for Identity の ITDR ダッシュボードを操作する](https://learn.microsoft.com/ja-jp/defender-for-identity/dashboard)」を参照してください。
-- **正常性の問題**: このページは **[設定] &gt; [ID]** 領域から移動され、一般的な Defender for Identity の展開と特定のセンサーの現在の正常性の問題が一覧表示されます。 詳細については、「[センサーの正常性に関する問題のMicrosoft Defender for Identity](https://learn.microsoft.com/ja-jp/defender-for-identity/health-alerts)」を参照してください。
-- **ツール**: このページには、Defender for Identity を使用するときの役立つ情報とリソースへのリンクが含まれています。 このページでは、特に [容量計画ツール](https://learn.microsoft.com/ja-jp/defender-for-identity/capacity-planning)と [*Test-MdiReadiness.ps1*](https://github.com/microsoft/Microsoft-Defender-for-Identity/tree/main/Test-MdiReadiness) スクリプトに関するドキュメントへのリンクを見つけます。
+- **ヘルス問題**: このページは**「設定&gt; ID**」エリアから移動され、Identity 展開の一般的なDefenderおよび特定のセンサーに関する現在のヘルス問題を一覧表示します。 詳細については、「[センサーの正常性に関する問題のMicrosoft Defender for Identity](https://learn.microsoft.com/ja-jp/defender-for-identity/health-alerts)」を参照してください。
+- **ツール:**このページには、Defender for Identity を使用する際に役立つ情報やリソースへのリンクが含まれています。 このページでは、特に [容量計画ツール](https://learn.microsoft.com/ja-jp/defender-for-identity/capacity-planning)と [*Test-MdiReadiness.ps1*](https://github.com/microsoft/Microsoft-Defender-for-Identity/tree/main/Test-MdiReadiness) スクリプトに関するドキュメントへのリンクを見つけます。
 
 #### Defender for Identity リリース 2.224
 
@@ -3692,24 +3369,24 @@ Defenders for Identity のセキュリティ体制評価では、オンプレミ
 
 推奨されるアクションには、次の新しいセキュリティ体制評価が含まれるようになりました。具体的には、証明書テンプレートと証明機関に対してです。
 
-- **証明書テンプレートで推奨されるアクション**:
+- **証明書テンプレートの推奨アクション**:
 
-    - [ユーザーが証明書テンプレートに基づいて任意のユーザーに有効な証明書を要求できないようにする (ESC1)](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#prevent-users-to-request-a-certificate-valid-for-arbitrary-users-based-on-the-certificate-template-esc1--preview)
-    - [特権 EKU (Any purpose EKU または No EKU) (ESC2) を使用して過度に許容される証明書テンプレートを編集する](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#edit-overly-permissive-certificate-template-with-privileged-eku-any-purpose-eku-or-no-eku-esc2)
-    - [正しく構成されていない登録エージェント証明書テンプレート (ESC3)](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#edit-misconfigured-enrollment-agent-certificate-template-esc3)
-    - [正しく構成されていない証明書テンプレート ACL を編集する (ESC4)](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#edit-misconfigured-certificate-templates-acl-esc4)
-    - [正しく構成されていない証明書テンプレートの所有者を編集する (ESC4)](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#edit-misconfigured-certificate-templates-owner-esc4)
-- **証明機関で推奨されるアクション**:
+    - [証明書テンプレート(ESC1)に基づいて、ユーザーが任意のユーザーに対して有効な証明書を要求することを防止します](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#prevent-users-to-request-a-certificate-valid-for-arbitrary-users-based-on-the-certificate-template-esc1--preview)
+    - [権限付きEKU(任意の目的EKUまたは非EKU)を持つ過度に寛容な証明書テンプレートを編集する(ESC2)](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#edit-overly-permissive-certificate-template-with-privileged-eku-any-purpose-eku-or-no-eku-esc2)
+    - [誤った設定の登録エージェント証明書テンプレート(ESC3)](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#edit-misconfigured-enrollment-agent-certificate-template-esc3)
+    - [誤って設定された証明書テンプレートの ACL(ESC4)を編集する](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#edit-misconfigured-certificate-templates-acl-esc4)
+    - [誤設定された証明書テンプレート所有者を編集する (ESC4)](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#edit-misconfigured-certificate-templates-owner-esc4)
+- **認証局が推奨するアクション**:
 
-    - [脆弱な証明機関の設定を編集する (ESC6)](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#security-assessment-edit-vulnerable-ca-setting)
-    - [正しく構成されていない証明機関 ACL の編集 (ESC7)](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#security-assessment-edit-misconfigured-ca-acl)
-    - [RPC 証明書登録インターフェイスに暗号化を適用する (ESC11)](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#security-assessment-enforce-encryption-rpc)
+    - [脆弱な証明書局設定(ESC6)を編集](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#security-assessment-edit-vulnerable-ca-setting)
+    - [誤って設定された証明書認証局 ACL(ESC7)を編集](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#security-assessment-edit-misconfigured-ca-acl)
+    - [RPC証明書登録インターフェイス(ESC11)で暗号化を強制する](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/certificates#security-assessment-enforce-encryption-rpc)
 
 新しい評価は、Microsoft セキュア スコア、セキュリティの問題の表面化、および検出と共に、organization全体にリスクをもたらす重大な構成の誤りで利用できます。 スコアはそれに応じて更新されます。
 
 例:
 
-[Image: 新しい AD CS セキュリティ体制評価のスクリーンショット。]
+[Image: 新しい AD CS セキュリティ ポスチュール評価のスクリーンショット。]
 
 詳細については、「[Microsoft Defender for Identityのセキュリティ体制評価](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment)」を参照してください。
 
@@ -3749,7 +3426,7 @@ Defender for Identity、Microsoft Defender for Cloud Apps、Microsoft Defender f
 
 例:
 
-[Image: カスタム 時間枠オプションのスクリーンショット。]
+[Image: カスタム時間枠オプションのスクリーンショット。]
 
 詳細については、「[資産を調査する](https://learn.microsoft.com/ja-jp/defender-for-identity/investigate-assets)」と「[Microsoft Defender XDRのユーザーを調査](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/investigate-users)する」を参照してください。
 
@@ -3763,13 +3440,13 @@ Defender for Identity、Microsoft Defender for Cloud Apps、Microsoft Defender f
 
 このバージョンには、次の機能強化が含まれています。
 
-- **概要レポート**: 概要レポートが更新され、[ *正常性の問題* ] タブに 2 つの新しい列が含まれます。
+- **概要レポート**: *健康問題* タブに2つの新しい列が追加され、概要レポートが更新されました:
 
     - 詳細: 問題が発生した影響を受けるオブジェクトや特定のセンサーの一覧など、問題に関する追加情報。
     - 推奨事項: 問題を解決するために実行できる推奨されるアクションの一覧、または問題をさらに調査する方法の一覧。
 
         詳細については、「[Microsoft Defender XDR (プレビュー)」の「Defender for Identity レポートをダウンロードしてスケジュールする」](https://learn.microsoft.com/ja-jp/defender-for-identity/reports)を参照してください。
-- **正常性の問題**: [学習期間の削除] トグルは、このテナントの正常性の問題に対して自動的にオフになりました。
+- **健康問題**:このテナントの健康問題に対して「学習期間の削除」トグルが自動的にオフになりました。
 
 このバージョンには、クラウド サービスと Defender for Identity センサーのバグ修正も含まれています。
 
@@ -3812,7 +3489,7 @@ Defender for Identity では、学習期間エクスペリエンスに対して�
 
 [**設定]** 領域ではなく、Microsoft Defender XDRのメイン**のレポート**領域から Defender for Identity レポートにアクセスできるようになりました。 例:
 
-[Image: [レポート] メイン領域からの Defender for Identity レポート アクセスのスクリーンショット。]
+[Image: Defender for Identity レポートのメイン[レポート]エリアからのアクセスのスクリーンショット。]
 
 詳細については、「[Microsoft Defender XDR (プレビュー)」の「Defender for Identity レポートをダウンロードしてスケジュールする」](https://learn.microsoft.com/ja-jp/defender-for-identity/reports)を参照してください。
 
@@ -3822,7 +3499,7 @@ Defender for Identity は、Microsoft Defender XDRのグループの **[Go hunt*
 
 例:
 
-[Image: グループの詳細ウィンドウの新しい [Go hunt] ボタンのスクリーンショット。]
+[Image: グループ詳細ペイン上の新しい「Go Hunt」ボタンのスクリーンショット。]
 
 詳細については、「 [Go hunt を使用してエンティティまたはイベント情報をすばやく検索する](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/advanced-hunting-go-hunt)」を参照してください。
 
@@ -3836,9 +3513,9 @@ Defender for Identity は、Defender for Identity サービスからMicrosoft De
 
 詳細については、以下を参照してください:
 
-- [Microsoft Defender for Identityのセキュリティ アラート](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-overview)
-- [Microsoft Defender for Identityのセキュリティ体制評価](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment)
-- [Microsoft Defender XDRで高度なハンティングを使用して脅威を積極的に探す](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/advanced-hunting-overview)
+- [Microsoft Defender for Identity におけるセキュリティアラート](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-overview)
+- [Microsoft Defender for Identityのセキュリティ状況評価](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment)
+- [Microsoft Defender XDR の高度なハンティング機能で脅威を積極的に検出します。](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/advanced-hunting-overview)
 
 ### 2023 年 8 月
 
@@ -3891,7 +3568,7 @@ Microsoft Defender XDR グローバル検索では、Active Directory グルー�
 
 例:
 
-[Image: Microsoft Defender XDR グローバル検索の [グループ] タブのスクリーンショット。]
+[Image: Microsoft Defender XDR グローバル検索のグループタブのスクリーンショット。]
 
 詳細については、「[Microsoft Defender XDRのMicrosoft Defender for Identity](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/microsoft-365-security-center-mdi)」を参照してください。
 
@@ -3901,10 +3578,10 @@ Defender for Identity の ID セキュリティ体制評価では、オンプレ
 
 Microsoft セキュア スコア では、次の新しいセキュリティ体制評価を利用できるようになりました。
 
-- [管理 SDHolder アクセス許可を持つ不審なアカウントのアクセス権を削除する](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/accounts#remove-access-rights-on-suspicious-accounts-with-the-admin-sdholder-permission)
-- [DCSync アクセス許可を持つ管理者以外のアカウントを削除する](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/accounts#remove-non-admin-accounts-with-dcsync-permissions)
-- [ID 資産のローカル管理者を削除する](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/identity-infrastructure/#security-assessment-remove-local-admins.md)
-- [Defender for Identity のデプロイを開始する](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-deploy-defender-for-identity)
+- [Admin SDHolder 権限で疑わしいアカウントのアクセス権を削除する](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/accounts#remove-access-rights-on-suspicious-accounts-with-the-admin-sdholder-permission)
+- [DCSync権限を持つ非管理者アカウントを削除する](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/accounts#remove-non-admin-accounts-with-dcsync-permissions)
+- [アイデンティティアセットのローカル管理者を削除する](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/identity-infrastructure/#security-assessment-remove-local-admins.md)
+- [Defender for Identityの展開を開始する](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-deploy-defender-for-identity)
 
 詳細については、「[Microsoft Defender for Identityのセキュリティ体制評価](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment)」を参照してください。
 
@@ -3920,7 +3597,7 @@ Microsoft Defender ポータルから定期的な Defender for Identity レポ�
 
 **[設定] &gt; [ID] &gt; [レポート管理] ページからMicrosoft Defender XDRでレポートをダウンロードしてスケジュールします**。 例:
 
-[Image: [レポート管理] ページのスクリーンショット。]
+[Image: レポート管理ページのスクリーンショット。]
 
 詳細については、「[Microsoft Defender XDRのレポートをMicrosoft Defender for Identityする](https://learn.microsoft.com/ja-jp/defender-for-identity/reports)」を参照してください。
 
@@ -3959,7 +3636,7 @@ Microsoft Defender XDR **ID**&gt;ユーザーの詳細ページに、新しい A
 
 例:
 
-[Image: ユーザーの詳細ページにカード UAC フラグのスクリーンショット。]
+[Image: ユーザー詳細ページにあるUACフラグカードのスクリーンショット。]
 
 詳細については、 [User-Account-Control 属性](https://learn.microsoft.com/ja-jp/windows/win32/adschema/a-useraccountcontrol) のドキュメントを参照してください。
 
@@ -3986,7 +3663,7 @@ Microsoft Defender XDR **ID**&gt;ユーザーの詳細ページに、新しい A
 
 Microsoft Defender XDRで使用可能になったアラートチューニングを使用すると、アラートを調整して最適化できます。 アラートのチューニングにより、誤検知が減少し、SOC チームが優先度の高いアラートに集中でき、システム全体の脅威検出カバレッジが向上します。
 
-Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を作成し、条件に一致するすべてのルールの種類にルールを適用します。 詳細については、「 [アラートの調整](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/investigate-alerts#public-preview-tune-an-alert)」を参照してください。
+Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を作成し、条件に一致するすべてのルールの種類にルールを適用します。 詳細については、「 [アラートの調整](https://learn.microsoft.com/ja-jp/defender-xdr/alert-tuning)」を参照してください。
 
 ### 2023 年 4 月
 
@@ -4021,7 +3698,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 リリース日: 2023 年 3 月 5 日
 
 - **SAM-R アラートを介して Honeytoken** の一部の除外が照会されましたが、正しく機能していません。 これらのインスタンスでは、除外されたエンティティに対してもアラートがトリガーされていました。 このエラーは修正されました。
-- **Identity Advanced Hunting テーブルの NTLM プロトコル名を更新**しました:古いプロトコル名 `Ntlm` が、高度なハンティング ID テーブル (IdentityLogonEvents、IdentityQueryEvents、IdentityDirectoryEvents) に `NTLM` 新しいプロトコル名として一覧表示されるようになりました。 現在、ID イベント テーブルの大文字と小文字を区別する形式で `Ntlm` プロトコルを使用している場合は、 `NTLM`に変更する必要があります。
+- **Identity Advanced Hunting テーブルの NTLM プロトコル名を更新**しました:古いプロトコル名 `Ntlm` は、Advanced Hunting Identity テーブルの新しいプロトコル名としてリスト `NTLM` IdentityLogonEvents、IdentityQueryEvents、IdentityDirectoryEvents です。 現在、ID イベント テーブルの大文字と小文字を区別する形式で `Ntlm` プロトコルを使用している場合は、 `NTLM`に変更する必要があります。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 ### 2023 年 2 月
@@ -4030,8 +3707,8 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2023 年 2 月 15 日
 
-- **ID タイムラインは、Microsoft Defender XDRの新しい [ID] ページの一部として使用できるようになりました**。Microsoft Defender XDRの更新された [ユーザー] ページに、関連する資産の拡大ビューと新しい専用タイムライン タブが表示され、新しい外観が追加されました。タイムラインは、過去 30 日間のアクティビティとアラートを表し、使用可能なすべてのワークロード (Defender for Identity/Defender for Cloud Apps/Defender for Endpoint) 全体でユーザーの ID エントリを統合します。 タイムラインを使用すると、特定の時間枠でユーザーが実行した (または実行された) アクティビティに簡単に焦点を当てることができます。 詳細については、「[Microsoft Defender XDRでのユーザーの調査](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/investigate-users)」を参照してください。
-- **honeytoken アラートのさらに改善**: [リリース 2.191](https://learn.microsoft.com/ja-jp/defender-for-identity/whats-new-archive#defender-for-identity-release-2191) では、honeytoken アクティビティ アラートにいくつかの新しいシナリオを導入しました。
+- **Microsoft Defender XDRの新しいIdentityページの一部として、IDタイムラインが利用可能になりました**。Microsoft Defender XDRの更新されたユーザーページは、関連資産の拡張ビューと専用タイムラインタブを備え、新しい外観と操作感を備えました。タイムラインは過去30日間のアクティビティとアラートを表し、利用可能なすべてのワークロード(Defender for Identity/Defender for Cloud Apps/Defender for Endpoint)におけるユーザーのアイデンティティエントリを統一します。 タイムラインを使用すると、特定の時間枠でユーザーが実行した (または実行された) アクティビティに簡単に焦点を当てることができます。 詳細については、「[Microsoft Defender XDRでのユーザーの調査](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/investigate-users)」を参照してください。
+- **ハニートークンアラートのさらなる改善**: [リリース 2.191](https://learn.microsoft.com/ja-jp/defender-for-identity/whats-new-archive#defender-for-identity-release-2191) では、ハニートークンアクティビティアラートにいくつかの新しいシナリオを導入しました。
 
     お客様からのフィードバックに基づいて、honeytoken アクティビティ アラートを 5 つの個別のアラートに分割することにしました。
 
@@ -4045,11 +3722,11 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
     引き続き改善できるよう、フィードバックをお待ちしております。
 - 新しいセキュリティ アラート - **Kerberos プロトコル (PKINIT) を介した疑わしい証明書の使用**:Active Directory Certificate Services (AD CS) を悪用する手法の多くは、攻撃の一部のフェーズで証明書を使用する必要があります。 Microsoft Defender for Identityは、このような疑わしい証明書の使用状況を確認したときにユーザーにアラートを送信するようになりました。 この動作監視アプローチは、AD CS 攻撃に対する包括的な保護を提供し、Defender for Identity センサーがインストールされているドメイン コントローラーに対して疑わしい証明書認証が試行されたときにアラートをトリガーします。 詳細については、「[不審な証明書の使用状況Microsoft Defender for Identity検出する」](https://techcommunity.microsoft.com/t5/security-compliance-and-identity/microsoft-defender-for-identity-now-detects-suspicious/ba-p/3743335)を参照してください。
-- **自動攻撃の中断**: Defender for Identity がMicrosoft Defender XDRと連携して、自動攻撃の中断を提供できるようになりました。 この統合は、Microsoft Defender XDRからのシグナルに対して、[**ユーザーの無効化]** アクションをトリガーできることを意味します。 これらのアクションは、忠実度の高い XDR 信号によってトリガーされ、Microsoft の調査チームによる何千ものインシデントの継続的な調査からの分析情報と組み合わされます。 このアクションにより、Active Directory で侵害されたユーザー アカウントが一時停止され、この情報がMicrosoft Entra IDに同期されます。 自動攻撃の中断の詳細については、[Microsoft Defender XDR別のブログ記事](https://techcommunity.microsoft.com/t5/microsoft-365-defender-blog/what-s-new-in-xdr-at-microsoft-ignite/ba-p/3648872)を参照してください。
+- **自動攻撃妨**害:Defender for Identity は Microsoft Defender XDR と連携し、自動攻撃妨害を提供します。 この統合は、Microsoft Defender XDRからのシグナルに対して、[**ユーザーの無効化]** アクションをトリガーできることを意味します。 これらのアクションは、忠実度の高い XDR 信号によってトリガーされ、Microsoft の調査チームによる何千ものインシデントの継続的な調査からの分析情報と組み合わされます。 このアクションにより、Active Directory で侵害されたユーザー アカウントが一時停止され、この情報がMicrosoft Entra IDに同期されます。 自動攻撃の中断の詳細については、[Microsoft Defender XDR別のブログ記事](https://techcommunity.microsoft.com/t5/microsoft-365-defender-blog/what-s-new-in-xdr-at-microsoft-ignite/ba-p/3648872)を参照してください。
 
     自動応答アクションから特定のユーザーを除外することもできます。 詳細については、「 [Defender for Identity の自動応答除外の構成](https://learn.microsoft.com/ja-jp/defender-for-identity/automated-response-exclusions)」を参照してください。
-- **学習期間の削除**: Defender for Identity によって生成されるアラートは、プロファイル、決定論的検出、機械学習、ネットワークについて学習した動作アルゴリズムなど、さまざまな要因に基づいています。 Defender for Identity の完全な学習プロセスには、ドメイン コントローラーあたり最大 30 日かかる場合があります。 ただし、完全な学習プロセスが完了する前にアラートを受け取りたい場合があります。 たとえば、ドメイン コントローラーに新しいセンサーをインストールする場合や、製品を評価する場合は、すぐにアラートを受け取ることができます。 このような場合は、[学習期間の削除] 機能を有効にすることで、影響を受けるアラートの **学習期間** をオフにすることができます。 詳細については、「[Advanced settings](https://learn.microsoft.com/ja-jp/defender-for-identity/advanced-settings)」を参照してください。
-- **M365D にアラートを送信する新しい方法**: 1 年前に、[Microsoft Defender ポータルですべてのMicrosoft Defender for Identity エクスペリエンスを利用できるようになった](https://techcommunity.microsoft.com/t5/security-compliance-and-identity/all-microsoft-defender-for-identity-features-now-available-in/ba-p/3130037)ことを発表しました。 プライマリ アラート パイプラインは、&gt;に段階的&gt;に切り替えることができるようになりました。 この統合は、Defender for Cloud Appsの状態の更新がMicrosoft Defender XDRに反映**されないこと**を意味し、その逆も同様です。 この変更により、Microsoft Defender ポータルにアラートが表示されるまでにかかる時間が大幅に短縮されます。 この移行の一環として、すべての Defender for Identity ポリシーは、3 月 5 日の時点でDefender for Cloud Apps ポータルで使用できなくなります。 常に、すべての Defender for Identity エクスペリエンスにMicrosoft Defender ポータルを使用することをお勧めします。
+- **学習期間の除去**:Defender for Identityが生成するアラートは、プロファイリング、決定論的検出、機械学習、ネットワークについて学習した行動アルゴリズムなど、さまざまな要素に基づいています。 Defender for Identity の完全な学習プロセスには、ドメイン コントローラーあたり最大 30 日かかる場合があります。 ただし、完全な学習プロセスが完了する前にアラートを受け取りたい場合があります。 たとえば、ドメイン コントローラーに新しいセンサーをインストールする場合や、製品を評価する場合は、すぐにアラートを受け取ることができます。 このような場合は、[学習期間の削除] 機能を有効にすることで、影響を受けるアラートの **学習期間** をオフにすることができます。 詳細については、「[Advanced settings](https://learn.microsoft.com/ja-jp/defender-for-identity/advanced-settings)」を参照してください。
+- **M365Dへのアラート送信の新しい方法**:1年前、[Microsoft Defender for Identityのすべての体験がMicrosoft Defenderポータルで利用可能になった](https://techcommunity.microsoft.com/t5/security-compliance-and-identity/all-microsoft-defender-for-identity-features-now-available-in/ba-p/3130037)と発表しました。 プライマリ アラート パイプラインは、&gt;に段階的&gt;に切り替えることができるようになりました。 この統合は、Defender for Cloud Appsの状態の更新がMicrosoft Defender XDRに反映**されないこと**を意味し、その逆も同様です。 この変更により、Microsoft Defender ポータルにアラートが表示されるまでにかかる時間が大幅に短縮されます。 この移行の一環として、すべての Defender for Identity ポリシーは、3 月 5 日の時点でDefender for Cloud Apps ポータルで使用できなくなります。 常に、すべての Defender for Identity エクスペリエンスにMicrosoft Defender ポータルを使用することをお勧めします。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 ### 2023 年 1 月
@@ -4095,7 +3772,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2022 年 10 月 30 日
 
-- **新しいセキュリティ アラート: 不審な証明書を使用した異常なActive Directory フェデレーション サービス (AD FS) (AD FS) 認証** この新しい手法は、悪名高い NOBELIUM アクターとリンクされ、"MagicWeb" と呼ばれていました。これにより、敵対者は侵害された AD FS サーバーにバックドアを埋め込み、ドメイン ユーザーとしての偽装を可能にし、外部リソースにアクセスできます。 この攻撃の詳細については、 [このブログ記事](https://techcommunity.microsoft.com/t5/microsoft-365-defender-blog/protect-your-environment-against-hybrid-identity-attacks/ba-p/3646450)を参照してください。
+- **新しいセキュリティアラート:疑わしい証明書を使用した異常な Active Directory フェデレーション サービス (AD FS)(AD FS)認証** この新しい手法は、悪名高い NOBELIUM アクターとリンクされ、"MagicWeb" と呼ばれていました。これにより、敵対者は侵害された AD FS サーバーにバックドアを埋め込み、ドメイン ユーザーとしての偽装を可能にし、外部リソースにアクセスできます。 この攻撃の詳細については、 [このブログ記事](https://techcommunity.microsoft.com/t5/microsoft-365-defender-blog/protect-your-environment-against-hybrid-identity-attacks/ba-p/3646450)を参照してください。
 - Defender for Identity では、ドメイン コントローラーの LocalSystem アカウントを使用して、以前に使用可能だった gMSA オプションに加えて、修復アクション (ユーザーの有効化/無効化、パスワードの強制的なユーザー リセット) を実行できるようになりました。 これにより、修復アクションをすぐにサポートできます。 詳細については、「[アクション アカウントのMicrosoft Defender for Identity](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/manage-action-accounts)」を参照してください。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
@@ -4112,7 +3789,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2022 年 9 月 19 日
 
-- **honeytoken アラートをトリガーするその他のアクティビティ** Microsoft Defender for Identityは、悪意のあるアクターのトラップとして使用される honeytoken アカウントを定義する機能を提供します。 これらの honeytoken アカウントに関連付けられている認証 (通常は休止状態) は、honeytoken アクティビティ (外部 ID 2014) アラートをトリガーします。 このバージョンの新機能では、これらの honeytoken アカウントに対する LDAP または SAMR クエリによってアラートがトリガーされます。 さらに、イベント 5136 が監査されると、honeytoken の属性の 1 つが変更されたとき、または honeytoken のグループ メンバーシップが変更された場合にアラートがトリガーされます。
+- **ハニートークンアラートをトリガーするアクティビティを増やす** Microsoft Defender for Identityは、悪意のあるアクターのトラップとして使用される honeytoken アカウントを定義する機能を提供します。 これらの honeytoken アカウントに関連付けられている認証 (通常は休止状態) は、honeytoken アクティビティ (外部 ID 2014) アラートをトリガーします。 このバージョンの新機能では、これらの honeytoken アカウントに対する LDAP または SAMR クエリによってアラートがトリガーされます。 さらに、イベント 5136 が監査されると、honeytoken の属性の 1 つが変更されたとき、または honeytoken のグループ メンバーシップが変更された場合にアラートがトリガーされます。
 
 詳細については、「 [Windows イベント コレクションの構成](https://learn.microsoft.com/ja-jp/defender-for-identity/configure-windows-event-collection)」を参照してください。
 
@@ -4120,7 +3797,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2022 年 9 月 11 日
 
-- **更新された評価: セキュリティで保護されていないドメイン構成** Microsoft セキュア スコア で利用できるセキュリティで保護されていないドメイン構成評価では、ドメイン コントローラーの LDAP 署名ポリシー構成が評価され、セキュリティで保護されていない構成が見つかるとアラートが表示されるようになりました。 詳細については、「 [セキュリティ評価: セキュリティで保護されていないドメイン構成](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/identity-infrastructure#security-assessment-unsecure-domain-configurations)」を参照してください。
+- **最新の評価:安全でないドメイン構成** Microsoft セキュア スコア で利用できるセキュリティで保護されていないドメイン構成評価では、ドメイン コントローラーの LDAP 署名ポリシー構成が評価され、セキュリティで保護されていない構成が見つかるとアラートが表示されるようになりました。 詳細については、「 [セキュリティ評価: セキュリティで保護されていないドメイン構成](https://learn.microsoft.com/ja-jp/defender-for-identity/security-posture-assessments/identity-infrastructure#security-assessment-unsecure-domain-configurations)」を参照してください。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 #### Defender for Identity リリース 2.189
@@ -4171,7 +3848,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2022 年 7 月 10 日
 
-- **新しいセキュリティ評価** Defender for Identity には、次の新しいセキュリティ評価が含まれるようになりました。
+- **新たなセキュリティ評価** Defender for Identity には、次の新しいセキュリティ評価が含まれるようになりました。
 
     - セキュリティで保護されていないドメイン構成 Microsoft Defender for Identityは、環境を継続的に監視して、セキュリティ リスクを公開する構成値を持つドメインを特定し、環境の保護に役立つこれらのドメインに関するレポートを行います。 詳細については、「 [セキュリティ評価: セキュリティで保護されていないドメイン構成](https://learn.microsoft.com/ja-jp/defender-for-identity//security-posture-assessments/identity-infrastructure#security-assessment-unsecure-domain-configurations)」を参照してください。
 - Defender for Identity インストール パッケージは、WinPcap ドライバーの代わりに Npcap コンポーネントをインストールするようになりました。 詳細については、「 [WinPcap ドライバーと Npcap ドライバー](https://learn.microsoft.com/ja-jp/defender-for-identity/technical-faq#winpcap-and-npcap-drivers)」を参照してください。
@@ -4206,8 +3883,8 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 - Microsoft Defender for Identityを使用して、オンプレミス アカウントで[修復アクション](https://learn.microsoft.com/ja-jp/defender-for-identity/remediation-actions)を直接実行できるようになりました。
 
-    - **ユーザーを無効にする** – これにより、ユーザーがネットワークにログインできなくなります。 これにより、侵害されたユーザーが横方向に移動したり、データを流出させたり、ネットワークをさらに侵害したりするのを防ぐことができます。
-    - **ユーザー パスワードのリセット** – これにより、ユーザーは次回のサインイン時にパスワードを変更するように求められます。これにより、このアカウントをそれ以上の偽装の試行に使用できなくなります。
+    - **ユーザーを無効** にする – これにより、ユーザーがネットワークにログインできない一時的に制限されます。 これにより、侵害されたユーザーが横方向に移動したり、データを流出させたり、ネットワークをさらに侵害したりするのを防ぐことができます。
+    - **ユーザーパスワードのリセット** – 次のサインイン時にパスワードを変更するよう促し、このアカウントがさらなるなりすましに使われないようにします。
 
     これらのアクションは、ユーザー ページ、ユーザー ページ側パネル、高度なハンティング、さらにはカスタム検出など、Microsoft Defender XDRの複数の場所から実行できます。 これには、アクションの実行に使用する特権 gMSA アカウントMicrosoft Defender for Identity設定する必要があります。 要件の詳細については、「[アクション アカウントのMicrosoft Defender for Identity](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/manage-action-accounts)」を参照してください。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
@@ -4417,7 +4094,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 - バージョンには、新しいセキュリティ アラートが含まれています。 Windows Print Spooler サービスの悪用の疑い (CVE-2021-34527 の悪用) (外部 ID 2415)。
 
-    この検出では、Defender for Identity は、攻撃者がドメイン コントローラーに対して Windows 印刷スプーラー サービスを悪用しようとするたびに、セキュリティ アラートをトリガーします。 この攻撃ベクトルは、印刷スプーラーの悪用に関連付けられており、PrintNightmare と呼ばれます。 このアラート[の詳細については、こちらをご覧ください](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-exploitation-attempt-on-windows-print-spooler-service-external-id-2415)。
+    この検出では、Defender for Identity は、攻撃者がドメイン コントローラーに対して Windows 印刷スプーラー サービスを悪用しようとするたびに、セキュリティ アラートをトリガーします。 この攻撃ベクトルは、印刷スプーラーの悪用に関連付けられており、PrintNightmare と呼ばれます。 このアラートについて[詳しくはこちらをご覧ください](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-exploitation-attempt-on-windows-print-spooler-service-external-id-2415)。
 
 ### 2021 年 6 月
 
@@ -4488,7 +4165,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2021 年 3 月 14 日
 
-- Active Directory アクティビティに追加されたコンピューター アカウントを検出するために、Windows イベント 4741 *が追加* されました。 Defender for Identity によって収集される[新しいイベントを構成](https://learn.microsoft.com/ja-jp/defender-for-identity/configure-windows-event-collection)します。 構成が完了すると、収集されたイベントをアクティビティ ログと高度なハンティングMicrosoft Defender XDRで表示できます。
+- Active Directory アクティビティに追加されたコンピューター アカウントを検出するために、Windows イベント 4741 *が追加* されました。 新しいイベントを Defender for Identity によって収集する[よう設定します](https://learn.microsoft.com/ja-jp/defender-for-identity/configure-windows-event-collection)。 構成が完了すると、収集されたイベントをアクティビティ ログと高度なハンティングMicrosoft Defender XDRで表示できます。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 #### Defender for Identity リリース 2.142
@@ -4503,7 +4180,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2021 年 2 月 21 日
 
-- **新しいセキュリティ アラート: AS-REP ロースト攻撃の疑い (外部 ID 2412)** Defender for Identity の *AS-REP ロースト攻撃の疑い (外部 ID 2412)* セキュリティ アラートが利用可能になりました。 この検出では、攻撃者が Kerberos 事前認証が無効なアカウントをターゲットにし、Kerberos TGT データを取得しようとすると、Defender for Identity セキュリティ アラートがトリガーされます。 攻撃者の意図は、オフラインパスワードクラッキング攻撃を使用してデータから資格情報を抽出することです。 詳細については、「 [Kerberos AS-REP ロースト露出 (外部 ID 2412)」](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-as-rep-roasting-attack-external-id-2412)を参照してください。
+- **新しいセキュリティアラート:AS-REP Roasting攻撃の疑い(外部ID 2412)** Defender for Identity の *AS-REP ロースト攻撃の疑い (外部 ID 2412)* セキュリティ アラートが利用可能になりました。 この検出では、攻撃者が Kerberos 事前認証が無効なアカウントをターゲットにし、Kerberos TGT データを取得しようとすると、Defender for Identity セキュリティ アラートがトリガーされます。 攻撃者の意図は、オフラインパスワードクラッキング攻撃を使用してデータから資格情報を抽出することです。 詳細については、「 [Kerberos AS-REP ロースト露出 (外部 ID 2412)」](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-as-rep-roasting-attack-external-id-2412)を参照してください。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 #### Defender for Identity リリース 2.140
@@ -4574,7 +4251,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2020 年 11 月 8 日
 
-- **新しいセキュリティ アラート: Kerberos SPN の公開の疑い (外部 ID 2410)** Defender for Identity の *Kerberos SPN 露出の疑い (外部 ID 2410)* セキュリティ アラートが利用可能になりました。 この検出では、攻撃者がサービス アカウントとそれぞれの SPN を列挙し、サービスの Kerberos TGS チケットを要求すると、Defender for Identity セキュリティ アラートがトリガーされます。 攻撃者の意図は、チケットからハッシュを抽出し、後でオフラインブルート フォース攻撃で使用するためにそれらを保存することです。 詳細については、「 [Kerberos SPN の公開](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-kerberos-spn-exposure-external-id-2410)」を参照してください。
+- **新しいセキュリティアラート:Kerberos SPNの露出が疑われています(外部ID 2410)** Defender for Identity の *Kerberos SPN 露出の疑い (外部 ID 2410)* セキュリティ アラートが利用可能になりました。 この検出では、攻撃者がサービス アカウントとそれぞれの SPN を列挙し、サービスの Kerberos TGS チケットを要求すると、Defender for Identity セキュリティ アラートがトリガーされます。 攻撃者の意図は、チケットからハッシュを抽出し、後でオフラインブルート フォース攻撃で使用するためにそれらを保存することです。 詳細については、「 [Kerberos SPN の公開](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-kerberos-spn-exposure-external-id-2410)」を参照してください。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 ### 2020 年 10 月
@@ -4597,14 +4274,14 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2020 年 9 月 27 日
 
-- **変更された電子メール通知の構成** メール通知を有効にするための **[メール通知** ] トグルを削除しています。 メール通知を受信するには、アドレスを追加するだけです。 詳細については、「通知の [設定](https://learn.microsoft.com/ja-jp/defender-for-identity/notifications)」を参照してください。
+- **メール通知の設定を変更しました** メール通知を有効にするための **[メール通知** ] トグルを削除しています。 メール通知を受信するには、アドレスを追加するだけです。 詳細については、「通知の [設定](https://learn.microsoft.com/ja-jp/defender-for-identity/notifications)」を参照してください。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 #### AZURE ATP リリース 2.127
 
 リリース日: 2020 年 9 月 20 日
 
-- **新しいセキュリティ アラート: Netlogon 特権昇格の試行の疑い (外部 ID 2411)** Azure ATP の *Netlogon 特権昇格の疑い (CVE-2020-1472 の悪用) (外部 ID 2411)* セキュリティ アラートが利用可能になりました。 この検出では、攻撃者が Netlogon リモート プロトコル ([MS-NRPC](https://learn.microsoft.com/ja-jp/openspecs/windows_protocols/ms-nrpc/ff8f970f-3e37-40f7-bd4b-af7336e4792f)) (Netlogon *の特権の昇格の脆弱性*とも呼ばれます) を使用して、脆弱な Netlogon セキュリティ チャネル接続をドメイン コントローラーに確立すると、Azure ATP セキュリティ アラートがトリガーされます。 詳細については、「 [疑わしい Netlogon 特権昇格の試行](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-netlogon-priv-elev-2411)」を参照してください。
+- **新しいセキュリティアラート:Netlogon権限昇格の疑いがある(外部ID 2411)** Azure ATP の *Netlogon 特権昇格の疑い (CVE-2020-1472 の悪用) (外部 ID 2411)* セキュリティ アラートが利用可能になりました。 この検出では、攻撃者が Netlogon リモート プロトコル ([MS-NRPC](https://learn.microsoft.com/ja-jp/openspecs/windows_protocols/ms-nrpc/ff8f970f-3e37-40f7-bd4b-af7336e4792f)) (Netlogon *の特権の昇格の脆弱性*とも呼ばれます) を使用して、脆弱な Netlogon セキュリティ チャネル接続をドメイン コントローラーに確立すると、Azure ATP セキュリティ アラートがトリガーされます。 詳細については、「 [疑わしい Netlogon 特権昇格の試行](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-netlogon-priv-elev-2411)」を参照してください。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 #### AZURE ATP リリース 2.126
@@ -4625,10 +4302,10 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2020 年 8 月 30 日
 
-- **新しいセキュリティ アラート**ATP セキュリティ アラートAzure、次の新しい検出が含まれるようになりました。
-    - **Active Directory 属性偵察 (LDAP) (外部 ID 2210)** この検出では、攻撃者が攻撃キル チェーンで使用するためにドメインに関する重要な情報を正常に取得したと疑われると、AZURE ATP セキュリティ アラートがトリガーされます。 詳細については、「 [Active Directory 属性の偵察](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-alerts#active-directory-attributes-reconnaissance-ldap-external-id-2210)」を参照してください。
-    - **不正な Kerberos 証明書の使用の疑い (外部 ID 2047)** この検出では、証明機関サーバーを侵害してorganizationを制御した攻撃者が、ネットワーク内を横方向に移動するなど、将来の攻撃でバックドア アカウントとして使用できる証明書を生成する疑いがある場合に、AZURE ATP セキュリティ アラートがトリガーされます。 詳細については、「 [不正な Kerberos 証明書の使用状況の疑い](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-rogue-kerberos-certificate-usage-external-id-2047)」を参照してください。
-    - **ゴールデン チケットの使用状況の疑い (RBCD を使用したチケットの異常) (外部 ID 2040)** ドメイン管理者権限を持つ攻撃者は、KRBTGT アカウントを侵害する可能性があります。 KRBTGT アカウントを使用すると、任意のリソースに承認を提供する Kerberos チケット許可チケット (TGT) を作成できます。 この偽造された TGT は、攻撃者がリソース ベースの制約付き委任 (RBCD) を使用して永続的なネットワーク永続化を実現できるため、"ゴールデン チケット" と呼ばれます。 このタイプの偽造ゴールデンチケットは、この新しい検出が識別するように設計されたユニークな特性を持っています。 詳細については、「 [ゴールデン チケットの使用状況の疑い (RBCD を使用したチケットの異常)」](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspected-golden-ticket-usage-ticket-anomaly-using-rbcd-external-id-2040)を参照してください。
+- **新しいセキュリティアラート**ATP セキュリティ アラートAzure、次の新しい検出が含まれるようになりました。
+    - **Active Directory 属性偵察(LDAP)(外部 ID 2210)** この検出では、攻撃者が攻撃キル チェーンで使用するためにドメインに関する重要な情報を正常に取得したと疑われると、AZURE ATP セキュリティ アラートがトリガーされます。 詳細については、「 [Active Directory 属性の偵察](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-alerts#active-directory-attributes-reconnaissance-ldap-external-id-2210)」を参照してください。
+    - **不正なKerberos証明書使用が疑われる(外部ID 2047)** この検出では、証明機関サーバーを侵害してorganizationを制御した攻撃者が、ネットワーク内を横方向に移動するなど、将来の攻撃でバックドア アカウントとして使用できる証明書を生成する疑いがある場合に、AZURE ATP セキュリティ アラートがトリガーされます。 詳細については、「 [不正な Kerberos 証明書の使用状況の疑い](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-rogue-kerberos-certificate-usage-external-id-2047)」を参照してください。
+    - **ゴールデンチケット使用の疑い(RBCDを使用したチケット異常)(外部ID 2040)** ドメイン管理者権限を持つ攻撃者は、KRBTGT アカウントを侵害する可能性があります。 KRBTGT アカウントを使用すると、任意のリソースに承認を提供する Kerberos チケット許可チケット (TGT) を作成できます。 この偽造された TGT は、攻撃者がリソース ベースの制約付き委任 (RBCD) を使用して永続的なネットワーク永続化を実現できるため、"ゴールデン チケット" と呼ばれます。 このタイプの偽造ゴールデンチケットは、この新しい検出が識別するように設計されたユニークな特性を持っています。 詳細については、「 [ゴールデン チケットの使用状況の疑い (RBCD を使用したチケットの異常)」](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspected-golden-ticket-usage-ticket-anomaly-using-rbcd-external-id-2040)を参照してください。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 #### AZURE ATP リリース 2.123
@@ -4661,7 +4338,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2020 年 7 月 5 日
 
-- **機能拡張: Excel レポートの [ *除外されたドメイン コントローラー* ] タブの新規作成** ドメイン コントローラーカバレッジの計算の精度を向上させるために、100% カバレッジを実現するために、外部信頼を持つドメイン コントローラーを計算から除外します。 除外されたドメイン コントローラーは、ドメイン カバレッジ Excel レポートのダウンロードの新しい *[除外されたドメイン コントローラー* ] タブに表示されます。 レポートのダウンロードの詳細については、「 [ドメイン コントローラーの状態](https://learn.microsoft.com/ja-jp/defender-for-identity/sensor-settings#domain-controller-status)」を参照してください。
+- **機能強化:Excel レポートの新しい*「除外されたドメインコントローラー」*タブ** ドメイン コントローラーカバレッジの計算の精度を向上させるために、100% カバレッジを実現するために、外部信頼を持つドメイン コントローラーを計算から除外します。 除外されたドメイン コントローラーは、ドメイン カバレッジ Excel レポートのダウンロードの新しい *[除外されたドメイン コントローラー* ] タブに表示されます。 レポートのダウンロードの詳細については、「 [ドメイン コントローラーの状態](https://learn.microsoft.com/ja-jp/defender-for-identity/sensor-settings#domain-controller-status)」を参照してください。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 ### 2020 年 6 月
@@ -4670,17 +4347,17 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2020 年 6 月 28 日
 
-- **新しいセキュリティ評価** AZURE ATP セキュリティ評価には、次の新しい評価が含まれるようになりました。
+- **新たなセキュリティ評価** AZURE ATP セキュリティ評価には、次の新しい評価が含まれるようになりました。
 
-    - **最も危険な横移動パス** この評価では、環境を継続的に監視して、セキュリティ リスクを公開する最も危険な横移動パスを持つ **機密性の高** いアカウントを特定し、これらのアカウントに関するレポートを作成して環境の管理を支援します。 パスは、悪意のあるアクターによる資格情報の盗難に機密性の高いアカウントを公開できる 3 つ以上の機密性の高いアカウントがある場合、危険と見なされます。 詳細については、「 [セキュリティ評価: 最も危険な横移動パス (LMP)」を参照](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-riskiest-lmp)してください。
-    - **セキュリティで保護されていないアカウント属性** この評価Azure ATP は、環境を継続的に監視して、セキュリティ リスクを公開する属性値を持つアカウントを特定し、環境の保護に役立つこれらのアカウントに関するレポートを行います。 詳細については、「 [セキュリティ評価: セキュリティで保護されていないアカウント属性](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-unsecure-account-attributes)」を参照してください。
-- **秘密度の定義を更新しました** オンプレミス アカウントの秘密度定義を拡張し、Active Directory レプリケーションを使用できるエンティティを含めます。
+    - **最もリスクの高い横方向移動経路** この評価では、環境を継続的に監視して、セキュリティ リスクを公開する最も危険な横移動パスを持つ **機密性の高** いアカウントを特定し、これらのアカウントに関するレポートを作成して環境の管理を支援します。 パスは、悪意のあるアクターによる資格情報の盗難に機密性の高いアカウントを公開できる 3 つ以上の機密性の高いアカウントがある場合、危険と見なされます。 詳細については、「 [セキュリティ評価: 最も危険な横移動パス (LMP)」を参照](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-riskiest-lmp)してください。
+    - **安全でないアカウント属性** この評価Azure ATP は、環境を継続的に監視して、セキュリティ リスクを公開する属性値を持つアカウントを特定し、環境の保護に役立つこれらのアカウントに関するレポートを行います。 詳細については、「 [セキュリティ評価: セキュリティで保護されていないアカウント属性](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-unsecure-account-attributes)」を参照してください。
+- **感度定義の更新** オンプレミス アカウントの秘密度定義を拡張し、Active Directory レプリケーションを使用できるエンティティを含めます。
 
 #### AZURE ATP リリース 2.117
 
 リリース日: 2020 年 6 月 14 日
 
-- **機能拡張: 使用可能な追加のアクティビティの詳細** デバイス名、IP アドレス、アカウント UPN、使用済みポートなど、送信するデバイス情報をDefender for Cloud Appsに拡張しました。 Defender for Cloud Appsとの統合の詳細については、「Azure [ATP とDefender for Cloud Appsの使用](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy-defender-identity)」を参照してください。
+- **機能強化:追加のアクティビティ詳細が利用可能** デバイス名、IP アドレス、アカウント UPN、使用済みポートなど、送信するデバイス情報をDefender for Cloud Appsに拡張しました。 Defender for Cloud Appsとの統合の詳細については、「Azure [ATP とDefender for Cloud Appsの使用](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy-defender-identity)」を参照してください。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 #### AZURE ATP リリース 2.116
@@ -4695,10 +4372,10 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2020 年 5 月 31 日
 
-- **新しいセキュリティ評価** AZURE ATP セキュリティ評価には、次の新しい評価が含まれるようになりました。
+- **新たなセキュリティ評価** AZURE ATP セキュリティ評価には、次の新しい評価が含まれるようになりました。
 
-    - **セキュリティで保護されていない SID 履歴属性** この評価では、悪意のある攻撃者が環境にアクセスするために使用できる SID 履歴属性について報告します。 詳細については、「 [セキュリティ評価: セキュリティで保護されていない SID 履歴属性](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-unsecure-sid-history-attribute)」を参照してください。
-    - **Microsoft LAPS の使用状況** この評価では、Microsoft の "ローカル管理者パスワード ソリューション" (LAPS) を使用してパスワードをセキュリティで保護していないローカル管理者アカウントについて報告します。 LAPS を使用すると、パスワード管理が簡素化され、サイバー攻撃からの防御にも役立ちます。 詳細については、「 [セキュリティ評価: Microsoft LAPS の使用状況」を参照してください](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-laps)。
+    - **安全でないSID履歴属性** この評価では、悪意のある攻撃者が環境にアクセスするために使用できる SID 履歴属性について報告します。 詳細については、「 [セキュリティ評価: セキュリティで保護されていない SID 履歴属性](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-unsecure-sid-history-attribute)」を参照してください。
+    - **Microsoft LAPS 利用状況** この評価では、Microsoft の "ローカル管理者パスワード ソリューション" (LAPS) を使用してパスワードをセキュリティで保護していないローカル管理者アカウントについて報告します。 LAPS を使用すると、パスワード管理が簡素化され、サイバー攻撃からの防御にも役立ちます。 詳細については、「 [セキュリティ評価: Microsoft LAPS の使用状況」を参照してください](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-laps)。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 #### AZURE ATP リリース 2.114
@@ -4711,8 +4388,8 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2020 年 5 月 5 日
 
-- **機能拡張: NTLMv1 を使用したエンリッチされたリソース アクセス アクティビティ** このバージョン以降、AZURE ATP は、リソースが NTLMv1 認証を使用しているかどうかを示すリソース アクセス アクティビティに関する情報を提供するようになりました。 このリソース構成は安全ではなく、悪意のあるアクターがアプリケーションを強制的に利用できるリスクがあります。 リスクの詳細については、「 [レガシ プロトコルの使用](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-legacy-protocols)」を参照してください。
-- **機能拡張: ブルート フォース攻撃の疑い (Kerberos、NTLM) アラート** ブルート フォース攻撃は、攻撃者がorganizationに足がかりを得るために使用され、AZURE ATP の脅威とリスク検出の重要な方法です。 ユーザーにとって重要なリスクに焦点を当てるのに役立つこの更新プログラムを使用すると、アラートの量を制限して優先順位を付けることで、リスクの分析と修復が容易かつ迅速になります。
+- **機能強化:NTLMv1によるリソースアクセスアクティビティの強化** このバージョン以降、AZURE ATP は、リソースが NTLMv1 認証を使用しているかどうかを示すリソース アクセス アクティビティに関する情報を提供するようになりました。 このリソース構成は安全ではなく、悪意のあるアクターがアプリケーションを強制的に利用できるリスクがあります。 リスクの詳細については、「 [レガシ プロトコルの使用](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-legacy-protocols)」を参照してください。
+- **機能強化:ブルートフォース攻撃(Kerberos、NTLM)の疑わしい警告** ブルート フォース攻撃は、攻撃者がorganizationに足がかりを得るために使用され、AZURE ATP の脅威とリスク検出の重要な方法です。 ユーザーにとって重要なリスクに焦点を当てるのに役立つこの更新プログラムを使用すると、アラートの量を制限して優先順位を付けることで、リスクの分析と修復が容易かつ迅速になります。
 
 ### 2020 年 3 月
 
@@ -4720,16 +4397,16 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2020 年 3 月 15 日
 
-- **新しいAzure ATP インスタンスは、Microsoft Defender for Cloud Appsと自動的に統合されます** Azure ATP インスタンス (旧称インスタンス) を作成する場合、Microsoft Defender for Cloud Appsとの統合は既定で有効になります。 統合の詳細については、「[Microsoft Defender for Cloud AppsでのAzure ATP の使用](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy-defender-identity)」を参照してください。
-- **監視対象の新しいアクティビティ** 次のアクティビティ モニターを使用できるようになりました。
+- **新しい Azure ATP インスタンスは Microsoft Defender for Cloud Apps と自動的に統合されます** Azure ATP インスタンス (旧称インスタンス) を作成する場合、Microsoft Defender for Cloud Appsとの統合は既定で有効になります。 統合の詳細については、「[Microsoft Defender for Cloud AppsでのAzure ATP の使用](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy-defender-identity)」を参照してください。
+- **新たな監視活動** 次のアクティビティ モニターを使用できるようになりました。
 
     - 証明書を使用した対話型ログオン
     - 証明書を使用した失敗したログオン
     - 委任されたリソース アクセス
 
         [ATP モニター Azureアクティビティ](https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities)と、監視対象のアクティビティをポータルで[フィルター処理して検索](https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities)する方法について説明します。
-- **機能拡張: エンリッチされたリソース アクセス アクティビティ** このバージョン以降、ATP Azureは、リソースが制約のない委任に対して信頼されているかどうかを示すリソース アクセス アクティビティに関する情報を提供するようになりました。 このリソース構成は安全ではなく、悪意のあるアクターがアプリケーションを強制的に利用できるリスクがあります。 リスクの詳細については、「 [セキュリティ評価: セキュリティ保護されていない Kerberos 委任](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-unconstrained-kerberos)」を参照してください。
-- **SMB パケット操作の疑い (CVE-2020-0796 の悪用) - (プレビュー)** AZURE ATP の [SMB パケット操作の疑い](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts)のあるセキュリティ アラートがパブリック プレビューになりました。 この検出では、ネットワーク内のドメイン コントローラーに対して [CVE-2020-0796](https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2020-0796) セキュリティの脆弱性が悪用されたと SMBv3 パケットが疑われると、AZURE ATP セキュリティ アラートがトリガーされます。
+- **機能強化:強化されたリソースアクセスアクティビティ** このバージョン以降、ATP Azureは、リソースが制約のない委任に対して信頼されているかどうかを示すリソース アクセス アクティビティに関する情報を提供するようになりました。 このリソース構成は安全ではなく、悪意のあるアクターがアプリケーションを強制的に利用できるリスクがあります。 リスクの詳細については、「 [セキュリティ評価: セキュリティ保護されていない Kerberos 委任](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-unconstrained-kerberos)」を参照してください。
+- **SMBパケット操作の疑い(CVE-2020-0796 エクスプロイト)-(プレビュー)** AZURE ATP の [SMB パケット操作の疑い](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts)のあるセキュリティ アラートがパブリック プレビューになりました。 この検出では、ネットワーク内のドメイン コントローラーに対して [CVE-2020-0796](https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2020-0796) セキュリティの脆弱性が悪用されたと SMBv3 パケットが疑われると、AZURE ATP セキュリティ アラートがトリガーされます。
 
 #### AZURE ATP リリース 2.111
 
@@ -4743,29 +4420,29 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2020 年 2 月 23 日
 
-- **新しいセキュリティ評価: 監視されていないドメイン コントローラー** AZURE ATP セキュリティ評価には、監視されていないドメイン コントローラー、センサーのないサーバーに関するレポートが含まれるようになり、環境の完全なカバレッジを管理するのに役立ちます。 詳細については、「 [監視されていないドメイン コントローラー](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-unmonitored-domain-controller)」を参照してください。
+- **新しいセキュリティ評価:監視されていないドメインコントローラー** AZURE ATP セキュリティ評価には、監視されていないドメイン コントローラー、センサーのないサーバーに関するレポートが含まれるようになり、環境の完全なカバレッジを管理するのに役立ちます。 詳細については、「 [監視されていないドメイン コントローラー](https://learn.microsoft.com/ja-jp/defender-for-identity/security-assessment-unmonitored-domain-controller)」を参照してください。
 
 #### AZURE ATP リリース 2.109
 
 リリース日: 2020 年 2 月 16 日
 
-- **機能拡張: 機密性の高いエンティティ** このバージョン (2.109) 以降では、ATP によって証明機関、DHCP、または DNS サーバーとして識別されたマシンAzure自動的に**機密**としてタグ付けされるようになりました。
+- **機能強化:センシティブエンティティ** このバージョン (2.109) 以降では、ATP によって証明機関、DHCP、または DNS サーバーとして識別されたマシンAzure自動的に**機密**としてタグ付けされるようになりました。
 
 #### AZURE ATP リリース 2.108
 
 リリース日: 2020 年 2 月 9 日
 
-- **新機能: グループ管理サービス アカウントのサポート** Azure ATP では、Azure ATP センサーをMicrosoft Entraフォレストに接続するときのセキュリティを強化するために、グループ管理サービス アカウント (gMSA) の使用がサポートされるようになりました。 Azure ATP センサーで gMSA を使用する方法の詳細については、「[Active Directory フォレストに接続する](https://learn.microsoft.com/ja-jp/defender-for-identity/directory-service-accounts#prerequisites)」を参照してください。
-- **機能拡張: データが多すぎるスケジュールされたレポート** スケジュールされたレポートにデータが多すぎる場合は、次のテキストを表示して、メールから事実が通知されるようになりました。指定された期間中にデータが多すぎてレポートを生成できません。 これは、メール内のレポート リンクをクリックした後にのみファクトを検出するという以前の動作に置き換わります。
-- **機能拡張: ドメイン コントローラー カバレッジ ロジックを更新しました** ドメイン コントローラーカバレッジレポートロジックを更新して、Microsoft Entra IDからの追加情報を含め、センサーを使用せずにドメイン コントローラーをより正確に表示できるようになりました。 この新しいロジックは、対応する Microsoft セキュア スコア にもプラスの影響を与える必要があります。
+- **新機能:グループマネージドサービスアカウントのサポート** Azure ATP では、Azure ATP センサーをMicrosoft Entraフォレストに接続するときのセキュリティを強化するために、グループ管理サービス アカウント (gMSA) の使用がサポートされるようになりました。 Azure ATP センサーで gMSA を使用する方法の詳細については、「[Active Directory フォレストに接続する](https://learn.microsoft.com/ja-jp/defender-for-identity/directory-service-accounts#prerequisites)」を参照してください。
+- **機能強化:データ量が多すぎるスケジュールレポート** スケジュールされたレポートにデータが多すぎる場合は、次のテキストを表示して、メールから事実が通知されるようになりました。指定された期間中にデータが多すぎてレポートを生成できません。 これは、メール内のレポート リンクをクリックした後にのみファクトを検出するという以前の動作に置き換わります。
+- **機能強化:ドメインコントローラーカバレッジロジックを更新** ドメイン コントローラーカバレッジレポートロジックを更新して、Microsoft Entra IDからの追加情報を含め、センサーを使用せずにドメイン コントローラーをより正確に表示できるようになりました。 この新しいロジックは、対応する Microsoft セキュア スコア にもプラスの影響を与える必要があります。
 
 #### AZURE ATP リリース 2.107
 
 リリース日: 2020 年 2 月 3 日
 
-- **監視対象の新しいアクティビティ: SID の履歴の変更** SID 履歴の変更が、監視およびフィルター可能なアクティビティになりました。 [ATP モニター Azureアクティビティ](https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities)と、監視対象のアクティビティをポータルで[フィルター処理して検索](https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities)する方法について説明します。
-- **機能拡張: 閉じられたアラートまたは抑制されたアラートが再度開かなくなった** Azure ATP ポータルでアラートが閉じられたり抑制されたりすると、短時間で同じアクティビティが再度検出されると、新しいアラートが開きます。 以前は、同じ条件下でアラートが再度開かれていました。
-- **ポータルのアクセスとセンサーに必要な TLS 1.2** AZURE ATP センサーとクラウド サービスを使用するには、TLS 1.2 が必要になりました。 TLS 1.2 をサポートしていないブラウザーを使用して、Azure ATP ポータルにアクセスできなくなります。
+- **新しい監視アクティビティ:SID履歴の変更** SID 履歴の変更が、監視およびフィルター可能なアクティビティになりました。 [ATP モニター Azureアクティビティ](https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities)と、監視対象のアクティビティをポータルで[フィルター処理して検索](https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities)する方法について説明します。
+- **機能強化:閉じられたアラートや抑制されたアラートは再開されません** Azure ATP ポータルでアラートが閉じられたり抑制されたりすると、短時間で同じアクティビティが再度検出されると、新しいアラートが開きます。 以前は、同じ条件下でアラートが再度開かれていました。
+- **ポータルアクセスおよびセンサーにTLS 1.2が必要** AZURE ATP センサーとクラウド サービスを使用するには、TLS 1.2 が必要になりました。 TLS 1.2 をサポートしていないブラウザーを使用して、Azure ATP ポータルにアクセスできなくなります。
 
 ### 2020 年 1 月
 
@@ -4787,9 +4464,9 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 12 月 23 日
 
-- **センサー のバージョンの有効期限が解消されました** Azure ATP センサーの展開とセンサーのインストール パッケージは、複数のバージョンの後に有効期限が切れなくなり、現在は 1 回だけ更新されます。 この機能の結果、以前にダウンロードしたセンサー インストール パッケージは、失効したバージョンの最大数より古い場合でもインストールできるようになりました。
-- **侵害を確認する** 特定の Microsoft 365 ユーザーの侵害を確認し、リスク レベルを **高**に設定できるようになりました。 このワークフローを使用すると、セキュリティ運用チームが別の対応機能を使用して、セキュリティ インシデントの解決までの時間のしきい値を減らすことができます。 AZURE ATP とDefender for Cloud Appsを使用して[侵害を確認する方法](https://learn.microsoft.com/ja-jp/cloud-app-security/tutorial-ueba?branch=pr-en-us-1204#phase-4-protect-your-organization)について説明します。
-- **新しいエクスペリエンス バナー** Defender for Cloud Apps ポータルで新しいエクスペリエンスを利用できる ATP ポータル ページAzure、アクセス リンクで使用できる内容を説明する新しいバナーが表示されます。
+- **センサーバージョンの有効期限が解消されました** Azure ATP センサーの展開とセンサーのインストール パッケージは、複数のバージョンの後に有効期限が切れなくなり、現在は 1 回だけ更新されます。 この機能の結果、以前にダウンロードしたセンサー インストール パッケージは、失効したバージョンの最大数より古い場合でもインストールできるようになりました。
+- **妥協を確認する** 特定の Microsoft 365 ユーザーの侵害を確認し、リスク レベルを **高**に設定できるようになりました。 このワークフローを使用すると、セキュリティ運用チームが別の対応機能を使用して、セキュリティ インシデントの解決までの時間のしきい値を減らすことができます。 AZURE ATP とDefender for Cloud Appsを使用して[侵害を確認する方法](https://learn.microsoft.com/ja-jp/cloud-app-security/tutorial-ueba?branch=pr-en-us-1204#phase-4-protect-your-organization)について説明します。
+- **新体験バナー** Defender for Cloud Apps ポータルで新しいエクスペリエンスを利用できる ATP ポータル ページAzure、アクセス リンクで使用できる内容を説明する新しいバナーが表示されます。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 #### AZURE ATP リリース 2.103
@@ -4822,7 +4499,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 11 月 3 日
 
-- **機能拡張: Azure ATP ポータルDefender for Cloud Appsポータルの可用性に関するユーザー インターフェイス通知を追加しました** Defender for Cloud Apps ポータルを使用して使用可能な拡張機能の可用性をすべてのユーザーが確実に把握できるように、既存のAzure ATP アラート タイムラインからポータルに通知が追加されました。
+- **機能強化:Azure ATPポータルにDefender for Cloud Appsポータルの可用性通知をユーザーインターフェースで追加しました** Defender for Cloud Apps ポータルを使用して使用可能な拡張機能の可用性をすべてのユーザーが確実に把握できるように、既存のAzure ATP アラート タイムラインからポータルに通知が追加されました。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 ### 2019 年 10 月
@@ -4831,7 +4508,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 10 月 27 日
 
-- **機能拡張: ブルート フォース攻撃の疑いのあるアラート** 追加の分析を使用 [して疑わしいブルート フォース攻撃 (SMB)](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-brute-force-attack-smb-external-id-2033) アラートを改善し、 **良性の真陽性 (B-TP)** と **偽陽性 (FP)** アラートの結果を減らすための検出ロジックを改善しました。
+- **機能強化:ブルートフォース攻撃の疑いがあるアラート** 追加の分析を使用 [して疑わしいブルート フォース攻撃 (SMB)](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-brute-force-attack-smb-external-id-2033) アラートを改善し、 **良性の真陽性 (B-TP)** と **偽陽性 (FP)** アラートの結果を減らすための検出ロジックを改善しました。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 #### AZURE ATP リリース 2.97
@@ -4846,7 +4523,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 9 月 22 日
 
-- **Windows イベント 8004 を使用した強化された NTLM 認証データ** AZURE ATP センサーは、NTLM 監査が有効になっていて、Windows イベント 8004 がオンになっているときに、アクセスされたサーバー データを使用して NTLM 認証アクティビティを自動的に読み取り、強化できるようになりました。 Azure ATP では、WINDOWS イベント 8004 で NTLM 認証が解析され、ATP の脅威の分析とアラートに使用される NTLM 認証データAzure強化されます。 この強化された機能は、NTLM データに対するリソース アクセス アクティビティと、ユーザーがアクセスを試みたがアクセスできなかった対象コンピューターを含む、エンリッチされた失敗したログオン アクティビティを提供します。
+- **Windows Event 8004 を使用した強化された NTLM 認証データ** AZURE ATP センサーは、NTLM 監査が有効になっていて、Windows イベント 8004 がオンになっているときに、アクセスされたサーバー データを使用して NTLM 認証アクティビティを自動的に読み取り、強化できるようになりました。 Azure ATP では、WINDOWS イベント 8004 で NTLM 認証が解析され、ATP の脅威の分析とアラートに使用される NTLM 認証データAzure強化されます。 この強化された機能は、NTLM データに対するリソース アクセス アクティビティと、ユーザーがアクセスを試みたがアクセスできなかった対象コンピューターを含む、エンリッチされた失敗したログオン アクティビティを提供します。
 
     [Windows イベント 8004 を使用した](https://learn.microsoft.com/ja-jp/defender-for-identity/configure-windows-event-collection#configure-ntlm-auditing) NTLM 認証アクティビティの詳細について説明します。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
@@ -4893,9 +4570,9 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 8 月 4 日
 
-- **センサーメソッドの機能強化** 正確な横移動パス (LMP) 評価を作成する際の NTLM トラフィックの過剰な生成を回避するために、ATP センサー方法をAzureし、NTLM 使用量に依存し、Kerberos をより重要に使用するように改善しました。
-- **アラートの強化: ゴールデン チケットの使用状況の疑い (存在しないアカウント)** SAM 名の変更は、この種類のアラートに記載されているサポート証拠の種類に追加されました。 この種類のアクティビティを防ぎ、修復する方法など、アラートの詳細については、「 [ゴールデン チケットの使用状況の疑い (存在しないアカウント)」](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspected-golden-ticket-usage-nonexistent-account-external-id-2027)を参照してください。
-- **一般提供: NTLM 認証の改ざんの疑い**[疑わしい NTLM 認証改ざん](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-ntlm-authentication-tampering-external-id-2039)アラートはプレビュー モードではなくなり、一般公開されました。
+- **センサー方式の改善** 正確な横移動パス (LMP) 評価を作成する際の NTLM トラフィックの過剰な生成を回避するために、ATP センサー方法をAzureし、NTLM 使用量に依存し、Kerberos をより重要に使用するように改善しました。
+- **アラート強化:ゴールデンチケット使用の疑い(アカウントが存在しない)** SAM 名の変更は、この種類のアラートに記載されているサポート証拠の種類に追加されました。 この種類のアクティビティを防ぎ、修復する方法など、アラートの詳細については、「 [ゴールデン チケットの使用状況の疑い (存在しないアカウント)」](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspected-golden-ticket-usage-nonexistent-account-external-id-2027)を参照してください。
+- **一般提供状況:NTLM認証改ざんの疑い**[疑わしい NTLM 認証改ざん](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-ntlm-authentication-tampering-external-id-2039)アラートはプレビュー モードではなくなり、一般公開されました。
 - バージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 ### 2019 年 7 月
@@ -4910,19 +4587,19 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 7 月 21 日
 
-- **機能拡張: Azure ATP スタンドアロン センサーの自動 Syslog イベント 収集** AZURE ATP スタンドアロン センサーの受信 Syslog 接続が完全に自動化され、構成画面からトグル オプションが削除されました。 これらの変更は、発信 Syslog 接続には影響しません。
+- **機能強化:Azure ATP スタンドアロンセンサー向けの自動化 Syslog イベント収集** AZURE ATP スタンドアロン センサーの受信 Syslog 接続が完全に自動化され、構成画面からトグル オプションが削除されました。 これらの変更は、発信 Syslog 接続には影響しません。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 #### AZURE ATP リリース 2.86
 
 リリース日: 2019 年 7 月 14 日
 
-- **新しいセキュリティ アラート: NTLM 認証の改ざんの疑い (外部 ID 2039)** AZURE ATP の新しい [NTLM 認証改ざんの疑い](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-ntlm-authentication-tampering-external-id-2039)のあるセキュリティ アラートがパブリック プレビューになりました。 この検出では、MICROSOFT [CVE-2019-1040](https://msrc.microsoft.com/update-guide/advisory/CVE-2019-1040) で詳しく説明されているセキュリティの脆弱性である NTLM メッセージ整合性チェック (MIC) を正常にバイパスしている疑いがある "man-in-the-middle" 攻撃の使用が疑われると、Azure ATP セキュリティ アラートがトリガーされます。 これらの種類の攻撃は、NTLM セキュリティ機能をダウングレードし、認証に成功することを試み、横方向の移動を成功させるという最終的な目標を達成します。
-- **機能拡張: エンリッチされたデバイス オペレーティング システムの識別** これまで、ATP Azureは、Active Directory で使用可能な属性に基づいてエンティティ デバイス オペレーティング システム情報を提供しました。 以前は、オペレーティング システムの情報が Active Directory で使用できなかった場合、その情報は ATP エンティティ ページAzureでも使用できませんでした。 このバージョン以降、Azure ATP は、強化されたデバイス オペレーティング システム識別方法を使用して、Active Directory に情報がないデバイス、または Active Directory に登録されていないデバイスに対して、この情報を提供するようになりました。
+- **新しいセキュリティアラート:NTLM認証改ざんの疑い(外部ID 2039)** AZURE ATP の新しい [NTLM 認証改ざんの疑い](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-ntlm-authentication-tampering-external-id-2039)のあるセキュリティ アラートがパブリック プレビューになりました。 この検出では、MICROSOFT [CVE-2019-1040](https://msrc.microsoft.com/update-guide/advisory/CVE-2019-1040) で詳しく説明されているセキュリティの脆弱性である NTLM メッセージ整合性チェック (MIC) を正常にバイパスしている疑いがある "man-in-the-middle" 攻撃の使用が疑われると、Azure ATP セキュリティ アラートがトリガーされます。 これらの種類の攻撃は、NTLM セキュリティ機能をダウングレードし、認証に成功することを試み、横方向の移動を成功させるという最終的な目標を達成します。
+- **機能強化:デバイスOS識別の強化** これまで、ATP Azureは、Active Directory で使用可能な属性に基づいてエンティティ デバイス オペレーティング システム情報を提供しました。 以前は、オペレーティング システムの情報が Active Directory で使用できなかった場合、その情報は ATP エンティティ ページAzureでも使用できませんでした。 このバージョン以降、Azure ATP は、強化されたデバイス オペレーティング システム識別方法を使用して、Active Directory に情報がないデバイス、または Active Directory に登録されていないデバイスに対して、この情報を提供するようになりました。
 
     エンリッチされたデバイス オペレーティング システムの識別データを追加すると、未登録のデバイスと Windows 以外のデバイスを識別しながら、調査プロセスを同時に支援できます。 AZURE ATP のネットワーク名解決の詳細については、「[ネットワーク名解決 (NNR)](https://learn.microsoft.com/ja-jp/defender-for-identity/nnr-policy) について」を参照してください。
-- **新機能: 認証済みプロキシ - プレビュー** ATP Azure認証プロキシがサポートされるようになりました。 センサー コマンド ラインを使用してプロキシ URL を指定し、認証を必要とするプロキシを使用するには Username/Password を指定します。 認証されたプロキシを使用する方法の詳細については、「プロキシ [の構成](https://learn.microsoft.com/ja-jp/defender-for-identity/configure-proxy)」を参照してください。
-- **機能拡張: 自動ドメイン シンクロナイザー プロセス** セットアップ中および進行中の構成中にドメイン コントローラーをドメイン シンクロナイザー候補として指定およびタグ付けするプロセスが完全に自動化されるようになりました。 ドメイン シンクロナイザー候補としてドメイン コントローラーを手動で選択するためのトグル オプションが削除されます。
+- **新機能:認証済みプロキシ - プレビュー** ATP Azure認証プロキシがサポートされるようになりました。 センサー コマンド ラインを使用してプロキシ URL を指定し、認証を必要とするプロキシを使用するには Username/Password を指定します。 認証されたプロキシを使用する方法の詳細については、「プロキシ [の構成](https://learn.microsoft.com/ja-jp/defender-for-identity/configure-proxy)」を参照してください。
+- **機能強化:自動化されたドメイン同期プロセス** セットアップ中および進行中の構成中にドメイン コントローラーをドメイン シンクロナイザー候補として指定およびタグ付けするプロセスが完全に自動化されるようになりました。 ドメイン シンクロナイザー候補としてドメイン コントローラーを手動で選択するためのトグル オプションが削除されます。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 #### AZURE ATP リリース 2.85
@@ -4935,9 +4612,9 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 7 月 1 日
 
-- **新しい場所のサポート: 英国のデータ センター Azure** Azure ATP インスタンスは、Azure UK データ センターでサポートされるようになりました。 AZURE ATP インスタンスとそれに対応するデータ センターの場所の作成の詳細については、[ATP のインストールの手順 1 Azure](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy-defender-identity)参照してください。
-- **機能拡張: 機密グループへの不審な追加アラートの新しい名前と機能 (外部 ID 2024)** **機密性の高いグループへの不審な追加**アラートは、以前は**機密グループに対する疑わしい変更**アラートという名前でした。 アラートの外部 ID (ID 2024) は変わりません。 わかりやすい名前の変更は、 **機密性の高** いグループへの追加に関するアラートの目的をより正確に反映します。 強化されたアラートには、新しい証拠と改善された説明も備えています。 詳細については、「 [機密グループへの疑わしい追加](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspicious-additions-to-sensitive-groups-external-id-2024)」を参照してください。
-- **新しいドキュメント機能: Advanced Threat Analytics から Azure ATP への移行ガイド** この新しい記事には、ATA から ATP サービスに移行するための前提条件、計画ガイダンス、構成と検証手順Azure含まれています。 詳細については、「[ATA から ATP への移動」Azure](https://learn.microsoft.com/ja-jp/defender-for-identity/migrate-from-ata-overview)参照してください。
+- **新しいロケーションサポート:Azure UKデータセンター** Azure ATP インスタンスは、Azure UK データ センターでサポートされるようになりました。 AZURE ATP インスタンスとそれに対応するデータ センターの場所の作成の詳細については、[ATP のインストールの手順 1 Azure](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy-defender-identity)参照してください。
+- **機能強化:センシティブグループへの疑わしい追加アラート(外部ID 2024)の新名称と機能** **機密性の高いグループへの不審な追加**アラートは、以前は**機密グループに対する疑わしい変更**アラートという名前でした。 アラートの外部 ID (ID 2024) は変わりません。 わかりやすい名前の変更は、 **機密性の高** いグループへの追加に関するアラートの目的をより正確に反映します。 強化されたアラートには、新しい証拠と改善された説明も備えています。 詳細については、「 [機密グループへの疑わしい追加](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspicious-additions-to-sensitive-groups-external-id-2024)」を参照してください。
+- **新しいドキュメント機能:Advanced Threat AnalyticsからAzure ATPへの移行ガイド** この新しい記事には、ATA から ATP サービスに移行するための前提条件、計画ガイダンス、構成と検証手順Azure含まれています。 詳細については、「[ATA から ATP への移動」Azure](https://learn.microsoft.com/ja-jp/defender-for-identity/migrate-from-ata-overview)参照してください。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 ### 2019 年 6 月
@@ -4946,16 +4623,16 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 6 月 23 日
 
-- **機能拡張: 疑わしいサービス作成アラート (外部 ID 2026)** このアラートには、追加の証拠と新しい説明を含む改善されたアラート ページが表示されるようになりました。 詳細については、「 [疑わしいサービス作成のセキュリティ アラート](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspicious-service-creation-external-id-2026)」を参照してください。
-- **インスタンスの名前付けのサポート: 数字のみのドメイン プレフィックスのサポートが追加されました** Azure ATP インスタンスの作成に対して、数字のみを含む初期ドメイン プレフィックスを使用するサポートが追加されました。 たとえば、123456.contoso.com などの初期ドメイン プレフィックスのみの数字の使用がサポートされるようになりました。
+- **機能強化:疑わしいサービス作成アラート(外部ID 2026)** このアラートには、追加の証拠と新しい説明を含む改善されたアラート ページが表示されるようになりました。 詳細については、「 [疑わしいサービス作成のセキュリティ アラート](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspicious-service-creation-external-id-2026)」を参照してください。
+- **インスタンス命名サポート:桁のみのドメインプレフィックスのサポートを追加** Azure ATP インスタンスの作成に対して、数字のみを含む初期ドメイン プレフィックスを使用するサポートが追加されました。 たとえば、123456.contoso.com などの初期ドメイン プレフィックスのみの数字の使用がサポートされるようになりました。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 #### AZURE ATP リリース 2.82
 
 リリース日: 2019 年 6 月 18 日
 
-- **新しいパブリック プレビュー** AZURE ATP の ID 脅威調査エクスペリエンスが**パブリック プレビュー**に入り、ATP で保護されているすべてのテナントAzure利用できるようになりました。 詳細については[、「ATP Microsoft Defender for Cloud Apps調査エクスペリエンスAzure](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy-defender-identity)」を参照してください。
-- **一般可用性** 信頼されていないフォレストAzure ATP のサポートが一般提供されるようになりました。 詳細については[、「ATP マルチフォレストAzure](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/multi-forest)」を参照してください。
+- **新しいパブリックプレビュー** AZURE ATP の ID 脅威調査エクスペリエンスが**パブリック プレビュー**に入り、ATP で保護されているすべてのテナントAzure利用できるようになりました。 詳細については[、「ATP Microsoft Defender for Cloud Apps調査エクスペリエンスAzure](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy-defender-identity)」を参照してください。
+- **一般利用可能** 信頼されていないフォレストAzure ATP のサポートが一般提供されるようになりました。 詳細については[、「ATP マルチフォレストAzure](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/multi-forest)」を参照してください。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 #### AZURE ATP リリース 2.81
@@ -4968,7 +4645,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 6 月 2 日
 
-- **機能拡張: 疑わしい VPN 接続アラート** このアラートには、使いやすさを高めるための強化された証拠とテキストが含まれるようになりました。 アラート機能と推奨される修復手順と防止の詳細については、 [疑わしい VPN 接続アラートの説明](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspicious-vpn-connection-external-id-2025)を参照してください。
+- **機能強化:不審なVPN接続アラート** このアラートには、使いやすさを高めるための強化された証拠とテキストが含まれるようになりました。 アラート機能と推奨される修復手順と防止の詳細については、 [疑わしい VPN 接続アラートの説明](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspicious-vpn-connection-external-id-2025)を参照してください。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 ### 2019 年 5 月
@@ -4977,7 +4654,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 5 月 26 日
 
-- **一般提供: セキュリティ プリンシパル偵察 (LDAP) (外部 ID 2038)**
+- **一般提供:セキュリティプリンシパル偵察(LDAP)(外部ID 2038)**
 
     このアラートは GA (一般提供) になりました。 アラート、アラート機能、推奨される修復と防止の詳細については、[セキュリティ プリンシパル偵察 (LDAP) アラートの説明](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-alerts#security-principal-reconnaissance-ldap-external-id-2038)を参照してください。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
@@ -4986,7 +4663,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 5 月 19 日
 
-- **機能拡張: 機密性の高いエンティティ** Exchange サーバーの手動機密タグ付け
+- **機能強化:センシティブエンティティ** Exchange サーバーの手動機密タグ付け
 
     これで、構成中にエンティティに Exchange サーバーとして手動でタグを付けることができます。
 
@@ -5017,7 +4694,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 4 月 28 日
 
-- **機能拡張: 機密性の高いエンティティ** このバージョン (2.75) 以降、AZURE ATP によって Exchange サーバーとして識別されたマシンに、**機密**として自動的にタグが付けられます。
+- **機能強化:センシティブエンティティ** このバージョン (2.75) 以降、AZURE ATP によって Exchange サーバーとして識別されたマシンに、**機密**として自動的にタグが付けられます。
 
     Exchange サーバーとして機能するため、自動的に **機密** としてタグ付けされるエンティティは、タグ付けされた理由としてこの分類を一覧表示します。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
@@ -5040,7 +4717,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 3 月 31 日
 
-- **機能拡張: 横移動パス (LMP) スコープの深さ** 横移動パス (LMP) は、AZURE ATP の脅威とリスク検出の重要な方法です。 この更新プログラムは、最も機密性の高いユーザーにとって重要なリスクに焦点を当て続けるために、表示される各グラフの範囲と深さを制限することで、各 LMP 上の機密ユーザーに対するリスクの分析と修復を容易かつ迅速に行うことができます。
+- **機能強化:横方向移動経路(LMP)スコープ深度** 横移動パス (LMP) は、AZURE ATP の脅威とリスク検出の重要な方法です。 この更新プログラムは、最も機密性の高いユーザーにとって重要なリスクに焦点を当て続けるために、表示される各グラフの範囲と深さを制限することで、各 LMP 上の機密ユーザーに対するリスクの分析と修復を容易かつ迅速に行うことができます。
 
     ATP が LMP を使用して環境内 Azureの各エンティティへのアクセス リスクを表示する方法の詳細については、「[横移動パス](https://learn.microsoft.com/ja-jp/defender-for-identity/understand-lateral-movement-paths)」を参照してください。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
@@ -5049,43 +4726,43 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 3 月 24 日
 
-- **機能拡張: ネットワーク名解決 (NNR) 正常性アラート** NNR に基づく ATP セキュリティ アラートAzure関連付けられている信頼度レベルに対して正常性アラートが追加されました。 各正常性アラートには、NNR 成功率の低い解決に役立つ実用的で詳細な推奨事項が含まれています。
+- **機能強化:ネットワーク名解決(NNR)ヘルスアラート** NNR に基づく ATP セキュリティ アラートAzure関連付けられている信頼度レベルに対して正常性アラートが追加されました。 各正常性アラートには、NNR 成功率の低い解決に役立つ実用的で詳細な推奨事項が含まれています。
 
     ATP が NNR を使用 Azureする方法と、アラートの精度にとって重要な理由については、「[ネットワーク名解決](https://learn.microsoft.com/ja-jp/defender-for-identity/nnr-policy)とは」を参照してください。
-- **サーバーのサポート: KB4487044を使用して Server 2019 のサポートが追加されました** Windows Server 2019 の使用に対するサポートが追加され、パッチ レベルは KB4487044。 更新プログラムを適用しない Server 2019 の使用はサポートされておらず、この更新プログラム以降はブロックされています。
-- **機能拡張: ユーザー ベースのアラートの除外** 拡張アラート除外オプションで、特定のユーザーを特定のアラートから除外できるようになりました。 除外は、特定の種類の内部ソフトウェアの使用または構成によって問題のないセキュリティ アラートが繰り返しトリガーされる状況を回避するのに役立ちます。
+- **サーバーサポート:KB4487044 を使用した Server 2019 のサポートが追加されました** Windows Server 2019 の使用に対するサポートが追加され、パッチ レベルは KB4487044。 更新プログラムを適用しない Server 2019 の使用はサポートされておらず、この更新プログラム以降はブロックされています。
+- **機能強化:ユーザーベースのアラート除外** 拡張アラート除外オプションで、特定のユーザーを特定のアラートから除外できるようになりました。 除外は、特定の種類の内部ソフトウェアの使用または構成によって問題のないセキュリティ アラートが繰り返しトリガーされる状況を回避するのに役立ちます。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 #### AZURE ATP リリース 2.70
 
 リリース日: 2019 年 3 月 17 日
 
-- **機能拡張: 複数のアラートに追加されたネットワーク名解決 (NNR) 信頼レベル** ネットワーク名解決または (NNR) は、疑わしい攻撃のソース エンティティ ID を肯定的に識別するために使用されます。 ATP アラート証拠リストAzure NNR 信頼レベルを追加することで、特定された可能性のあるソースに関連する NNR 信頼のレベルを即座に評価して理解し、適切に修復できます。
+- **機能強化:複数のアラートにネットワーク名解決(NNR)信頼レベルを追加** ネットワーク名解決(NNR)は、疑われる攻撃の送信元エンティティの識別を確実に特定するために使用されます。 ATP アラート証拠リストAzure NNR 信頼レベルを追加することで、特定された可能性のあるソースに関連する NNR 信頼のレベルを即座に評価して理解し、適切に修復できます。
 
     NNR 信頼レベルの証拠が次のアラートに追加されました。
 
-    - [ネットワーク マッピング偵察 (DNS)](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-alerts#network-mapping-reconnaissance-dns-external-id-2007)
-    - [ID の盗難の疑い (チケットを渡す)](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-identity-theft-pass-the-ticket-external-id-2018)
-    - [NTLM リレー攻撃の疑い (Exchange アカウント)-preview](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-ntlm-relay-attack-exchange-account-external-id-2037)
-    - [DCSync 攻撃の疑い (ディレクトリ サービスのレプリケーション)](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspected-dcsync-attack-replication-of-directory-services-external-id-2006)
-- **追加の正常性アラート シナリオ: ATP センサー サービスAzure開始できませんでした** ネットワーク キャプチャ ドライバーの問題が原因でAzure ATP センサーの起動に失敗した場合、センサーの正常性アラートがトリガーされるようになりました。 [ATP ログAzure Azure ATP ログを使用した ATP センサーのトラブルシューティング](https://learn.microsoft.com/ja-jp/defender-for-identity/troubleshooting-using-logs)Azure詳細と使用方法について説明します。
+    - [ネットワークマッピング偵察(DNS)](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-alerts#network-mapping-reconnaissance-dns-external-id-2007)
+    - [疑わしい身元盗難(パス・ザ・チケット)](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-identity-theft-pass-the-ticket-external-id-2018)
+    - [NTLMリレー攻撃の疑い(Exchangeアカウント)-プレビュー](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-ntlm-relay-attack-exchange-account-external-id-2037)
+    - [疑わしい DCSync 攻撃(ディレクトリサービスのレプリケーション)](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspected-dcsync-attack-replication-of-directory-services-external-id-2006)
+- **追加のヘルスアラートシナリオ:Azure ATPセンサーサービスの開始に失敗しました** ネットワーク キャプチャ ドライバーの問題が原因でAzure ATP センサーの起動に失敗した場合、センサーの正常性アラートがトリガーされるようになりました。 Azure [ATPセンサーのトラブルシューティング Azure ATPログ](https://learn.microsoft.com/ja-jp/defender-for-identity/troubleshooting-using-logs)について、Azure ATPログとその使い方について詳しく知ることができます。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 #### AZURE ATP リリース 2.69
 
 リリース日: 2019 年 3 月 10 日
 
-- **機能拡張: ID の盗難の疑い (パス ザ チケット) アラート** このアラートには、リモート デスクトップ プロトコル (RDP) を使用して行われた接続の詳細を示す新しい証拠が表示されるようになりました。 追加された証拠により、RDP 接続でのリモート資格情報ガードの使用によって発生する (B-TP) Benign-True 肯定的なアラートの既知の問題を簡単に修復できます。
-- **機能拡張: DNS アラートを介したリモート コード実行** このアラートには、ドメイン コントローラーのセキュリティ更新プログラムの状態を示す新しい証拠が表示され、更新プログラムが必要な場合に通知されます。
-- **新しいドキュメント機能: AZURE ATP セキュリティ アラート MITRE ATT&CK Matrix™** AZURE ATP セキュリティ アラートと使い慣れた MITRE ATT&CK Matrix の関係を簡単に説明し、マップしやすくするために、ATP セキュリティ アラートの一覧をAzureするために関連する MITRE 手法を追加しました。 この追加リファレンスを使用すると、AZURE ATP セキュリティ アラートがトリガーされたときに使用される可能性がある攻撃手法を簡単に理解できます。 [AZURE ATP セキュリティ アラート ガイド](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-overview)の詳細を確認してください。
+- **機能強化:疑わしい身元盗難(チケットを渡す)アラート** このアラートには、リモートデスクトッププロトコル(RDP)を使用した接続の詳細を示す新しい証拠が追加されました。 追加された証拠により、RDP 接続でのリモート資格情報ガードの使用によって発生する (B-TP) Benign-True 肯定的なアラートの既知の問題を簡単に修復できます。
+- **機能強化:DNSによるリモートコード実行アラート** このアラートには、ドメイン コントローラーのセキュリティ更新プログラムの状態を示す新しい証拠が表示され、更新プログラムが必要な場合に通知されます。
+- 新しいドキュメント機能:Azure ATP セキュリティアラート MITRE ATT&CK マトリックス™ AZURE ATP セキュリティ アラートと使い慣れた MITRE ATT&CK Matrix の関係を簡単に説明し、マップしやすくするために、ATP セキュリティ アラートの一覧をAzureするために関連する MITRE 手法を追加しました。 この追加リファレンスを使用すると、AZURE ATP セキュリティ アラートがトリガーされたときに使用される可能性がある攻撃手法を簡単に理解できます。 [AZURE ATP セキュリティ アラート ガイド](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-overview)の詳細を確認してください。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 #### AZURE ATP リリース 2.68
 
 リリース日: 2019 年 3 月 3 日
 
-- **機能拡張: ブルート フォース攻撃 (LDAP) の疑いのあるアラート** このセキュリティ アラートに対して、修正された説明、追加のソース情報の提供、修復を高速化するための試行の詳細の推測など、使いやすさが大幅に向上しました。[ブルート フォース攻撃 (LDAP) の疑い](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-brute-force-attack-ldap-external-id-2004)のあるセキュリティ アラートについて詳しくは、こちらをご覧ください。
-- **新しいドキュメント機能: セキュリティ アラート ラボ** 作業環境に対する実際の脅威を検出するAzure ATP の機能を説明するために、このドキュメントに新しい**セキュリティ アラート ラボ**を追加しました。 **セキュリティ アラート ラボは、**ラボまたはテスト環境をすばやく設定するのに役立ち、一般的な実際の脅威や攻撃に対する防御的な最善の防御方法について説明します。
+- **機能強化:疑わしいブルートフォース攻撃(LDAP)アラート** このセキュリティ アラートに対して、修正された説明、追加のソース情報の提供、修復を高速化するための試行の詳細の推測など、使いやすさが大幅に向上しました。[ブルート フォース攻撃 (LDAP) の疑い](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-brute-force-attack-ldap-external-id-2004)のあるセキュリティ アラートについて詳しくは、こちらをご覧ください。
+- **新しいドキュメント機能:セキュリティアラートラボ** 作業環境に対する実際の脅威を検出するAzure ATP の機能を説明するために、このドキュメントに新しい**セキュリティ アラート ラボ**を追加しました。 **セキュリティ アラート ラボは、**ラボまたはテスト環境をすばやく設定するのに役立ち、一般的な実際の脅威や攻撃に対する防御的な最善の防御方法について説明します。
 
     [このステップ バイ ステップ ラボ](https://learn.microsoft.com/ja-jp/defender-for-identity/what-is)は、構築に最小限の時間を費やし、脅威の状況と ATP アラートと保護Azure利用できる時間を増やすために設計されています。 皆様からのフィードバックをお待ちしております。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
@@ -5096,44 +4773,44 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 2 月 24 日
 
-- **新しいセキュリティ アラート: セキュリティ プリンシパル偵察 (LDAP) – (プレビュー)** AZURE ATP の[セキュリティ プリンシパル偵察 (LDAP) - プレビュー](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-alerts#security-principal-reconnaissance-ldap-external-id-2038) セキュリティ アラートがパブリック プレビューになりました。 この検出では、セキュリティ プリンシパルの偵察を攻撃者が使用してドメイン環境に関する重要な情報を取得すると、AZURE ATP セキュリティ アラートがトリガーされます。 この情報は、攻撃者がドメイン構造をマップし、攻撃キル チェーンの後の手順で使用する特権アカウントを特定するのに役立ちます。
+- **新しいセキュリティアラート:セキュリティプリンシパルリコンナサンス(LDAP)– (プレビュー)** AZURE ATP の[セキュリティ プリンシパル偵察 (LDAP) - プレビュー](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-alerts#security-principal-reconnaissance-ldap-external-id-2038) セキュリティ アラートがパブリック プレビューになりました。 この検出では、セキュリティ プリンシパルの偵察を攻撃者が使用してドメイン環境に関する重要な情報を取得すると、AZURE ATP セキュリティ アラートがトリガーされます。 この情報は、攻撃者がドメイン構造をマップし、攻撃キル チェーンの後の手順で使用する特権アカウントを特定するのに役立ちます。
 
     ライトウェイト ディレクトリ アクセス プロトコル (LDAP) は、Active Directory を照会するために正当な目的と悪意のある目的の両方で使用される最も一般的な方法の 1 つです。 LDAP に重点を置いたセキュリティ プリンシパルの偵察は、Kerberoasting 攻撃の最初のフェーズとして一般的に使用されます。 Kerberoasting 攻撃は、セキュリティ プリンシパル名 (SPN) のターゲット リストを取得するために使用され、攻撃者はチケット許可サーバー (TGS) チケットの取得を試みます。
-- **機能拡張: アカウント列挙偵察 (NTLM) アラート** 追加の分析を使用して **アカウント列挙偵察 (NTLM)** アラートを改善し、検出ロジックを改善して **B-TP** と FP アラートの結果 **を** 減らしました。
-- **機能拡張: ネットワーク マッピング偵察 (DNS) アラート** ネットワーク マッピング偵察 (DNS) アラートに追加された新しい種類の検出。 不審な AXFR 要求の検出に加えて、AZURE ATP では、過剰な数の要求を使用して、DNS 以外のサーバーから送信された不審な種類の要求が検出されるようになりました。
+- **機能強化:アカウント列挙調査(NTLM)アラート** 追加の分析を使用して **アカウント列挙偵察 (NTLM)** アラートを改善し、検出ロジックを改善して **B-TP** と FP アラートの結果 **を** 減らしました。
+- **機能強化:ネットワークマッピング偵察(DNS)アラート** ネットワーク マッピング偵察 (DNS) アラートに追加された新しい種類の検出。 不審な AXFR 要求の検出に加えて、AZURE ATP では、過剰な数の要求を使用して、DNS 以外のサーバーから送信された不審な種類の要求が検出されるようになりました。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 #### AZURE ATP リリース 2.66
 
 リリース日: 2019 年 2 月 17 日
 
-- **機能拡張: DCSync 攻撃の疑い (ディレクトリ サービスのレプリケーション) アラート** このセキュリティ アラートでは、変更された説明、追加のソース情報の提供、新しいインフォグラフィック、その他の証拠など、使いやすさの向上が行われました。 [DCSync 攻撃の疑い (ディレクトリ サービスのレプリケーション)](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspected-dcsync-attack-replication-of-directory-services-external-id-2006) セキュリティ アラートの詳細を確認します。
+- **機能強化:疑われるDCSync攻撃(ディレクトリサービスのレプリケーション)アラート** このセキュリティ アラートでは、変更された説明、追加のソース情報の提供、新しいインフォグラフィック、その他の証拠など、使いやすさの向上が行われました。 [DCSync 攻撃の疑い (ディレクトリ サービスのレプリケーション)](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspected-dcsync-attack-replication-of-directory-services-external-id-2006) セキュリティ アラートの詳細を確認します。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 #### AZURE ATP リリース 2.65
 
 リリース日: 2019 年 2 月 10 日
 
-- **新しいセキュリティ アラート: NTLM リレー攻撃の疑い (Exchange アカウント) – (プレビュー)** AZURE ATP の [NTLM リレー攻撃の疑い (Exchange アカウント) - プレビュー](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-ntlm-relay-attack-exchange-account-external-id-2037) セキュリティ アラートがパブリック プレビューになりました。 この検出では、不審なソースからの Exchange アカウント資格情報の使用が特定されると、AZURE ATP セキュリティ アラートがトリガーされます。 これらの種類の攻撃は、NTLM リレー手法を使用してドメイン コントローラーの交換特権を取得しようとします。これは **ExchangePriv** と呼ばれます。 **ExchangePriv** 手法の詳細については、2019 年 1 月 31 日に最初に発行された[ADV190007 アドバイザリ](https://msrc.microsoft.com/update-guide/advisory/ADV190007)と、[Azure ATP アラート応答](https://techcommunity.microsoft.com/t5/Enterprise-Mobility-Security/How-to-win-the-latest-security-race-over-NTLM-relay/ba-p/334511)を参照してください。
-- **一般提供: DNS 経由でのリモート コード実行** このアラートは GA (一般提供) になりました。 詳細とアラート機能については、 [DNS アラートの説明に対するリモート コード実行に関するページ](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#remote-code-execution-attempt-over-dns-external-id-2036)を参照してください。
-- **一般提供: SMB 上のデータ流出** このアラートは GA (一般提供) になりました。 詳細とアラート機能については、「 [SMB アラートに対するデータ流出」の説明ページ](https://learn.microsoft.com/ja-jp/defender-for-identity/exfiltration-alerts#data-exfiltration-over-smb-external-id-2030)を参照してください。
+- **新しいセキュリティアラート:NTLMリレー攻撃の疑い(Exchangeアカウント)– (プレビュー)** AZURE ATP の [NTLM リレー攻撃の疑い (Exchange アカウント) - プレビュー](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-ntlm-relay-attack-exchange-account-external-id-2037) セキュリティ アラートがパブリック プレビューになりました。 この検出では、不審なソースからの Exchange アカウント資格情報の使用が特定されると、AZURE ATP セキュリティ アラートがトリガーされます。 これらの種類の攻撃は、NTLM リレー手法を使用してドメイン コントローラーの交換特権を取得しようとします。これは **ExchangePriv** と呼ばれます。 **ExchangePriv** 手法の詳細については、2019 年 1 月 31 日に最初に発行された[ADV190007 アドバイザリ](https://msrc.microsoft.com/update-guide/advisory/ADV190007)と、[Azure ATP アラート応答](https://techcommunity.microsoft.com/t5/Enterprise-Mobility-Security/How-to-win-the-latest-security-race-over-NTLM-relay/ba-p/334511)を参照してください。
+- **一般提供:DNSによるリモートコード実行** このアラートは GA (一般提供) になりました。 詳細とアラート機能については、 [DNS アラートの説明に対するリモート コード実行に関するページ](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#remote-code-execution-attempt-over-dns-external-id-2036)を参照してください。
+- **一般提供状況:SMBを経由したデータ流出** このアラートは GA (一般提供) になりました。 詳細とアラート機能については、「 [SMB アラートに対するデータ流出」の説明ページ](https://learn.microsoft.com/ja-jp/defender-for-identity/exfiltration-alerts#data-exfiltration-over-smb-external-id-2030)を参照してください。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 #### AZURE ATP リリース 2.64
 
 リリース日: 2019 年 2 月 4 日
 
-- **一般提供: ゴールデン チケットの使用状況の疑い (チケットの異常)** このアラートは GA (一般提供) になりました。 詳細とアラート機能については、 [ゴールデン チケットの使用状況の疑い (チケットの異常) アラートの説明ページ](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspected-golden-ticket-usage-ticket-anomaly-external-id-2032)を参照してください。
-- **機能拡張: ネットワーク マッピング偵察 (DNS)** 誤検知とアラート ノイズを最小限に抑えるために、このアラートに対してデプロイされるアラート検出ロジックが改善されました。 このアラートには、アラートが初めてトリガーされる 8 日前の学習期間が設定されました。 このアラートの詳細については、「 [ネットワーク マッピング偵察 (DNS) アラートの説明」ページ](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-alerts#network-mapping-reconnaissance-dns-external-id-2007)を参照してください。
+- **一般利用可能性:ゴールデンチケット使用の疑い(チケット異常)** このアラートは GA (一般提供) になりました。 詳細とアラート機能については、 [ゴールデン チケットの使用状況の疑い (チケットの異常) アラートの説明ページ](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspected-golden-ticket-usage-ticket-anomaly-external-id-2032)を参照してください。
+- **機能強化:ネットワークマッピング偵察(DNS)** 誤検知とアラート ノイズを最小限に抑えるために、このアラートに対してデプロイされるアラート検出ロジックが改善されました。 このアラートには、アラートが初めてトリガーされる 8 日前の学習期間が設定されました。 このアラートの詳細については、「 [ネットワーク マッピング偵察 (DNS) アラートの説明」ページ](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-alerts#network-mapping-reconnaissance-dns-external-id-2007)を参照してください。
 
-    **このアラートが強化されたため、初期構成時に nslookup メソッドを使用して ATP 接続Azureテストする必要はなくなりました。**
-- **機能拡張:** このバージョンには、再設計されたアラート ページと新しい証拠が含まれており、より良いアラート調査が提供されます。
+    **このアラートの強化により、初期構成時に Azure ATP 接続性をテストするために nslookup メソッドを使用する必要はありません。**
+- **機能強化:** このバージョンには、再設計されたアラート ページと新しい証拠が含まれており、より良いアラート調査が提供されます。
 
-    - [ブルート フォース攻撃の疑い (SMB)](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-brute-force-attack-smb-external-id-2033)
-    - [ゴールデン チケットの使用状況の疑い (時間の異常) アラートの説明ページ](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspected-golden-ticket-usage-time-anomaly-external-id-2022)
-    - [オーバーパスザハッシュ攻撃の疑い (Kerberos)](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-overpass-the-hash-attack-kerberos-external-id-2002)
-    - [メタスプロイトハッキングフレームワークの使用の疑い](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-use-of-metasploit-hacking-framework-external-id-2034)
-    - [WannaCry ランサムウェア攻撃の疑い](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-wannacry-ransomware-attack-external-id-2035)
+    - [疑わしい総力攻撃(SMB)](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-brute-force-attack-smb-external-id-2033)
+    - [ゴールデンチケット使用の疑い(時間異常)アラート説明ページ](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#suspected-golden-ticket-usage-time-anomaly-external-id-2022)
+    - [疑わしいオーバーパス・ザ・ハッシュ攻撃(Kerberos)](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#suspected-overpass-the-hash-attack-kerberos-external-id-2002)
+    - [Metasploitハッキングフレームワークの使用疑惑](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-use-of-metasploit-hacking-framework-external-id-2034)
+    - [WannaCryランサムウェア攻撃の疑い](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts#suspected-wannacry-ransomware-attack-external-id-2035)
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 ### 2019 年 1 月
@@ -5142,44 +4819,44 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2019 年 1 月 27 日
 
-- **新機能: 信頼されていないフォレストのサポート – (プレビュー)** 信頼されていないフォレストでのセンサーに対する ATP のサポートAzureパブリック プレビューが開始されました。 [AZURE ATP portal **ディレクトリ サービス**] ページで、Azure ATP センサーが異なる Active Directory フォレストに接続できるように資格情報の追加セットを構成し、Azure ATP サービスに報告します。 詳細については[、「ATP マルチフォレストAzure](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/multi-forest)」を参照してください。
-- **新機能: ドメイン コントローラーカバレッジ** AZURE ATP では、ATP で監視されるドメイン コントローラー Azureカバレッジ情報が提供されるようになりました。 AZURE ATP ポータルの **[センサー**] ページで、環境内の ATP によって検出された監視対象および監視されていないドメイン コントローラーの数Azure表示します。 監視対象のドメイン コントローラーの一覧をダウンロードして詳細な分析を行い、アクション プランを作成します。 詳細については、 [ドメイン コントローラー監視](https://learn.microsoft.com/ja-jp/defender-for-identity/sensor-settings) のハウツー ガイドを参照してください。
-- **機能拡張: アカウント列挙偵察** Azure ATP アカウント列挙偵察検出で、Kerberos と NTLM を使用した列挙試行のアラートが検出され、発行されるようになりました。 以前は、検出は Kerberos を使用した試行に対してのみ機能しました。 詳細については[、「ATP 偵察アラートAzure](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-alerts#account-enumeration-reconnaissance-external-id-2003)」を参照してください。
-- **機能拡張: リモート コード実行試行アラート**
+- **新機能:信頼されていないフォレストサポート – (プレビュー)** 信頼されていないフォレストでのセンサーに対する ATP のサポートAzureパブリック プレビューが開始されました。 [AZURE ATP portal **ディレクトリ サービス**] ページで、Azure ATP センサーが異なる Active Directory フォレストに接続できるように資格情報の追加セットを構成し、Azure ATP サービスに報告します。 詳細については[、「ATP マルチフォレストAzure](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy/multi-forest)」を参照してください。
+- **新機能:ドメインコントローラーのカバレッジ** AZURE ATP では、ATP で監視されるドメイン コントローラー Azureカバレッジ情報が提供されるようになりました。 AZURE ATP ポータルの **[センサー**] ページで、環境内の ATP によって検出された監視対象および監視されていないドメイン コントローラーの数Azure表示します。 監視対象のドメイン コントローラーの一覧をダウンロードして詳細な分析を行い、アクション プランを作成します。 詳細については、 [ドメイン コントローラー監視](https://learn.microsoft.com/ja-jp/defender-for-identity/sensor-settings) のハウツー ガイドを参照してください。
+- **機能強化:アカウント列挙調査** Azure ATP アカウント列挙偵察検出で、Kerberos と NTLM を使用した列挙試行のアラートが検出され、発行されるようになりました。 以前は、検出は Kerberos を使用した試行に対してのみ機能しました。 詳細については[、「ATP 偵察アラートAzure](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-alerts#account-enumeration-reconnaissance-external-id-2003)」を参照してください。
+- **機能強化:リモートコード実行試行アラート**
 
     - サービスの作成、WMI 実行、新しい **PowerShell** 実行など、すべてのリモート実行アクティビティが、移行先マシンのプロファイル タイムラインに追加されました。 宛先マシンは、コマンドが実行されたドメイン コントローラーです。
-    - **PowerShell** の実行が、エンティティ プロファイル アラート タイムラインに一覧表示されているリモート コード実行アクティビティの一覧に追加されました。
+    - **PowerShell** 実行が、エンティティプロファイルアラートタイムラインに一覧表示されているリモートコード実行アクティビティの一覧に追加されました。
     - 詳細については、「 [リモート コード実行の試行](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts#remote-code-execution-attempt-external-id-2019) 」を参照してください。
-- **Windows Server 2019 LSASS の問題と ATP のAzure** この更新プログラムには、2019 年Windows Server実行されているドメイン コントローラー Azure ATP の使用状況に関するお客様からのフィードバックに応じて、Windows Server 2019 コンピューターで報告された動作をトリガーしないようにするための追加のロジックが含まれています。 Windows Server 2019 での ATP センサーのAzureの完全なサポートは、今後の atp 更新プログラムAzure予定ですが、Windows Server 2019 での ATP Azureのインストールと実行は現在サポート**されていません**。 詳細については[、「ATP センサーの要件Azure](https://learn.microsoft.com/ja-jp/defender-for-identity/prerequisites)」を参照してください。
+- **Windows Server 2019 LSASSの問題とAzure ATP** この更新プログラムには、2019 年Windows Server実行されているドメイン コントローラー Azure ATP の使用状況に関するお客様からのフィードバックに応じて、Windows Server 2019 コンピューターで報告された動作をトリガーしないようにするための追加のロジックが含まれています。 Windows Server 2019 での ATP センサーのAzureの完全なサポートは、今後の atp 更新プログラムAzure予定ですが、Windows Server 2019 での ATP Azureのインストールと実行は現在サポート**されていません**。 詳細については[、「ATP センサーの要件Azure](https://learn.microsoft.com/ja-jp/defender-for-identity/prerequisites)」を参照してください。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 #### AZURE ATP リリース 2.62
 
 リリース日: 2019 年 1 月 20 日
 
-- **新しいセキュリティ アラート: DNS 経由でのリモート コード実行 – (プレビュー)** AZURE ATP の DNS セキュリティ アラート[に対するリモート コード実行](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#remote-code-execution-attempt-over-dns-external-id-2036)がパブリック プレビューになりました。 この検出では、セキュリティの脆弱性 [CVE-2018-8626](https://msrc.microsoft.com/update-guide/advisory/CVE-2018-8626) の悪用が疑われる DNS クエリがネットワーク内のドメイン コントローラーに対して行われると、AZURE ATP セキュリティ アラートがトリガーされます。
-- **機能拡張: 72 時間遅延センサーの更新** Azure ATP の各リリース更新後に、選択したセンサーのセンサー更新を 72 時間 (以前の 24 時間の遅延ではなく) に遅延させるオプションを変更しました。 構成手順については[、「ATP センサーの更新Azure](https://learn.microsoft.com/ja-jp/defender-for-identity/sensor-settings)」を参照してください。
+- **新しいセキュリティアラート:DNSによるリモートコード実行 – (プレビュー)** AZURE ATP の DNS セキュリティ アラート[に対するリモート コード実行](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts#remote-code-execution-attempt-over-dns-external-id-2036)がパブリック プレビューになりました。 この検出では、セキュリティの脆弱性 [CVE-2018-8626](https://msrc.microsoft.com/update-guide/advisory/CVE-2018-8626) の悪用が疑われる DNS クエリがネットワーク内のドメイン コントローラーに対して行われると、AZURE ATP セキュリティ アラートがトリガーされます。
+- **機能強化:センサー更新遅延72時間** Azure ATP の各リリース更新後に、選択したセンサーのセンサー更新を 72 時間 (以前の 24 時間の遅延ではなく) に遅延させるオプションを変更しました。 構成手順については[、「ATP センサーの更新Azure](https://learn.microsoft.com/ja-jp/defender-for-identity/sensor-settings)」を参照してください。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 #### AZURE ATP リリース 2.61
 
 リリース日: 2019 年 1 月 13 日
 
-- **新しいセキュリティ アラート: SMB 上のデータ流出 - (プレビュー)** AZURE ATP の SMB セキュリティ アラート[に対するデータ流出](https://learn.microsoft.com/ja-jp/defender-for-identity/exfiltration-alerts)がパブリック プレビューになりました。 ドメイン管理者権限を持つ攻撃者は、KRBTGT アカウントを侵害する可能性があります。 KRBTGT アカウントを使用して、攻撃者は、任意のリソースに承認を提供する Kerberos チケット許可チケット (TGT) を作成できます。
-- **機能拡張: リモート コード実行試行** セキュリティ アラート 新しいアラートの説明と追加の証拠が追加され、アラートの理解が容易になり、調査ワークフローが改善されました。
-- **機能拡張: DNS クエリ論理アクティビティ**[TXT](https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities)、**MX**、**NS**、**SRV**、**ANY**、**DNSKEY** など、**ATP で監視されるアクティビティ**Azureにクエリの種類が追加されました。
-- **機能強化: ゴールデン チケットの使用状況の疑い (チケットの異常) とゴールデン チケットの使用状況の疑い (存在しないアカウント)** FP アラートの数を減らし、より正確な結果を提供するために、両方のアラートに改善された検出ロジックが適用されています。
-- **機能拡張: ATP セキュリティ アラートのドキュメントをAzureする** AZURE ATP セキュリティ アラート ドキュメントが強化され、より適切なアラートの説明、より正確なアラート分類、証拠、修復、防止の説明が含まれるよう拡張されました。 次のリンクを使用して、新しいセキュリティ アラート ドキュメントの設計について理解します。
+- **新しいセキュリティアラート:SMBを経由したデータ流出 - (プレビュー)** AZURE ATP の SMB セキュリティ アラート[に対するデータ流出](https://learn.microsoft.com/ja-jp/defender-for-identity/exfiltration-alerts)がパブリック プレビューになりました。 ドメイン管理者権限を持つ攻撃者は、KRBTGT アカウントを侵害する可能性があります。 KRBTGT アカウントを使用して、攻撃者は、任意のリソースに承認を提供する Kerberos チケット許可チケット (TGT) を作成できます。
+- **機能強化:リモートコード実行試行** セキュリティアラート 新しいアラートの説明と追加の証拠が追加され、アラートの理解が容易になり、調査ワークフローが改善されました。
+- **機能強化:DNSクエリによる論理アクティビティ**[TXT](https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities)、**MX**、**NS**、**SRV**、**ANY**、**DNSKEY** など、**ATP で監視されるアクティビティ**Azureにクエリの種類が追加されました。
+- **機能強化:ゴールデンチケット使用の疑い(チケット異常)およびゴールデンチケットの使用疑い(アカウントが存在しない)** FP アラートの数を減らし、より正確な結果を提供するために、両方のアラートに改善された検出ロジックが適用されています。
+- **機能強化:Azure ATP セキュリティアラートドキュメント** AZURE ATP セキュリティ アラート ドキュメントが強化され、より適切なアラートの説明、より正確なアラート分類、証拠、修復、防止の説明が含まれるよう拡張されました。 次のリンクを使用して、新しいセキュリティ アラート ドキュメントの設計について理解します。
 
-    - [ATP セキュリティ アラートのAzure](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-overview)
-    - [セキュリティ アラートについて](https://learn.microsoft.com/ja-jp/defender-for-identity/understanding-security-alerts)
-        - [偵察フェーズの警告](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-alerts)
-        - [危険にさらされる資格情報フェーズの警告](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts)
-        - [側方移動フェーズの警告](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts)
-        - [ドメイン優先フェーズの警告](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts)
-        - [データ抽出 フェーズの警告](https://learn.microsoft.com/ja-jp/defender-for-identity/exfiltration-alerts)
+    - [Azure ATP セキュリティ アラート](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-overview)
+    - [セキュリティアラートの理解](https://learn.microsoft.com/ja-jp/defender-for-identity/understanding-security-alerts)
+        - [偵察フェーズ警報](https://learn.microsoft.com/ja-jp/defender-for-identity/reconnaissance-alerts)
+        - [認証情報フェーズの侵害アラート](https://learn.microsoft.com/ja-jp/defender-for-identity/compromised-credentials-alerts)
+        - [横方向移動フェーズのアラート](https://learn.microsoft.com/ja-jp/defender-for-identity/lateral-movement-alerts)
+        - [ドメイン支配フェーズアラート](https://learn.microsoft.com/ja-jp/defender-for-identity/domain-dominance-alerts)
+        - [脱出フェーズアラート](https://learn.microsoft.com/ja-jp/defender-for-identity/exfiltration-alerts)
     - [コンピューターを調査する](https://learn.microsoft.com/ja-jp/defender-for-identity/investigate-assets)
-    - [ユーザー アカウントを調査する](https://learn.microsoft.com/ja-jp/defender-for-identity/investigate-assets)
+    - [ユーザーを調査する](https://learn.microsoft.com/ja-jp/defender-for-identity/investigate-assets)
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正も含まれています。
 
 #### AZURE ATP リリース 2.60
@@ -5200,7 +4877,7 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2018 年 12 月 9 日
 
-- **セキュリティ アラートの強化: 異常なプロトコル実装アラートの分割** 以前に 1 つの externalId (2002) を共有していた ATP の一連の異常なプロトコル実装セキュリティ アラートAzure、対応する一意の外部 ID を持つ 4 つの固有のアラートに分割されるようになりました。
+- **セキュリティアラート強化:異常プロトコル実装アラート分割** 以前に 1 つの externalId (2002) を共有していた ATP の一連の異常なプロトコル実装セキュリティ アラートAzure、対応する一意の外部 ID を持つ 4 つの固有のアラートに分割されるようになりました。
 
 ##### 新しいアラート externalIds
 
@@ -5215,18 +4892,18 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 > |  |  |  |
 >
 
-- **監視対象の新しいアクティビティ: SMB 経由のファイル コピー** SMB を使用したファイルのコピーが、監視およびフィルター可能なアクティビティになりました。 [ATP モニター Azureアクティビティ](https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities)と、監視対象のアクティビティをポータルで[フィルター処理して検索](https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities)する方法について説明します。
-- **大きな横移動パスイメージの強化** 大きな横移動パスを表示するときに、ATP Azureは、他のノードをぼかしるのではなく、選択したエンティティに接続されているノードのみを強調表示するようになりました。 この変更により、LMP レンダリング速度が大幅に向上します。
+- **新しい監視アクティビティ:SMBを経由したファイルコピー** SMB を使用したファイルのコピーが、監視およびフィルター可能なアクティビティになりました。 [ATP モニター Azureアクティビティ](https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities)と、監視対象のアクティビティをポータルで[フィルター処理して検索](https://learn.microsoft.com/ja-jp/defender-for-identity/monitored-activities)する方法について説明します。
+- **大規模側方移動経路画像強調** 大きな横移動パスを表示するときに、ATP Azureは、他のノードをぼかしるのではなく、選択したエンティティに接続されているノードのみを強調表示するようになりました。 この変更により、LMP レンダリング速度が大幅に向上します。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
 
 #### AZURE ATP リリース 2.57
 
 リリース日: 2018 年 12 月 2 日
 
-- **新しいセキュリティ アラート: ゴールデン チケットの使用状況の疑い - チケットの異常 (プレビュー)** AZURE ATP の[ゴールデン チケットの使用状況の疑い - チケットの異常セキュリティ](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-overview) アラートがパブリック プレビューになりました。 ドメイン管理者権限を持つ攻撃者は、KRBTGT アカウントを侵害する可能性があります。 KRBTGT アカウントを使用して、攻撃者は、任意のリソースに承認を提供する Kerberos チケット許可チケット (TGT) を作成できます。
+- **新しいセキュリティアラート:ゴールデンチケット使用の疑い - チケット異常(プレビュー)** AZURE ATP の[ゴールデン チケットの使用状況の疑い - チケットの異常セキュリティ](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-overview) アラートがパブリック プレビューになりました。 ドメイン管理者権限を持つ攻撃者は、KRBTGT アカウントを侵害する可能性があります。 KRBTGT アカウントを使用して、攻撃者は、任意のリソースに承認を提供する Kerberos チケット許可チケット (TGT) を作成できます。
 
     この偽造された TGT は、攻撃者が永続的なネットワーク永続化を実現できるため、"ゴールデン チケット" と呼ばれます。 このタイプの偽造ゴールデンチケットは、この新しい検出が識別するように設計されたユニークな特性を持っています。
-- **機能拡張: ATP インスタンス (インスタンス) の自動Azure作成** 現在から、AZURE ATP *インスタンスの*名前は ATP インスタンスAzure変更*されます*。 ATP Azure、ATP アカウントごとに 1 つのAzure ATP インスタンスAzureサポートされるようになりました。 新しい顧客のインスタンスは、[Azure ATP ポータル](https://portal.atp.azure.com)のインスタンス作成ウィザードを使用して作成されます。 既存のAzure ATP インスタンスは、この更新プログラムを使用して ATP インスタンスAzureに自動的に変換されます。
+- **機能強化:自動 Azure ATP インスタンス(インスタンス)作成** 現在から、AZURE ATP *インスタンスの*名前は ATP インスタンスAzure変更*されます*。 ATP Azure、ATP アカウントごとに 1 つのAzure ATP インスタンスAzureサポートされるようになりました。 新しい顧客のインスタンスは、[Azure ATP ポータル](https://portal.atp.azure.com)のインスタンス作成ウィザードを使用して作成されます。 既存のAzure ATP インスタンスは、この更新プログラムを使用して ATP インスタンスAzureに自動的に変換されます。
 
     - [Azure ATP インスタンスの作成](https://learn.microsoft.com/ja-jp/defender-for-identity/deploy-defender-identity)を使用して、デプロイと保護を高速化するためのインスタンスの作成を簡略化しました。
     - [データのプライバシーとコンプライアンス](https://learn.microsoft.com/ja-jp/defender-for-identity/privacy-compliance)はすべて同じです。
@@ -5240,13 +4917,13 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 
 リリース日: 2018 年 11 月 25 日
 
-- **機能拡張: 横移動パス (LMP)** ATP 横移動パス (LMP) 機能Azure強化するために、次の 2 つの追加機能が追加されています。
+- **機能強化:横方向移動経路(LMP)** ATP 横移動パス (LMP) 機能Azure強化するために、次の 2 つの追加機能が追加されています。
 
     - LMP 履歴が保存され、エンティティごとに、および LMP レポートを使用するときに検出できるようになりました。
     - アクティビティ タイムラインを介して LMP 内のエンティティに従い、潜在的な攻撃パスの検出に関する追加の証拠を使用して調査します。
 
     拡張 LMP を使用して調査する方法の詳細については、「[ATP 横移動パス](https://learn.microsoft.com/ja-jp/defender-for-identity/understand-lateral-movement-paths)のAzure」を参照してください。
-- **ドキュメントの機能強化: 横移動パスとセキュリティ アラート名**横移動パスの説明と機能を説明する ATP 記事Azureに追加と更新が行われ、新しい名前と externalIds に古いセキュリティ アラート名のすべてのインスタンスの名前マッピングが追加されました。
+- **ドキュメントの強化:横方向移動パスとセキュリティアラート名**横方向移動パスの説明や機能を説明するAzure ATP記事に追加および更新が行われ、古いセキュリティアラート名のすべてのインスタンスに対して新しい名前および外部IDへの名前マッピングが追加されました。
 
     - 詳細については[、「ATP 横移動パスのAzure](https://learn.microsoft.com/ja-jp/defender-for-identity/understand-lateral-movement-paths)」、「[横移動パスの調査](https://learn.microsoft.com/ja-jp/defender-for-identity/understand-lateral-movement-paths)」、および[「セキュリティ アラート ガイド](https://learn.microsoft.com/ja-jp/defender-for-identity/alerts-overview)」を参照してください。
 - このバージョンには、内部センサー インフラストラクチャの機能強化とバグ修正が含まれています。
@@ -5257,24 +4934,22 @@ Microsoft Defender XDRで、証拠の種類に基づいてルールの条件を�
 ---
 
 <!-- MSL-PAGE {"url":"defender-for-identity/zero-trust"} -->
-## Microsoft Defender for Identity によるゼロ トラスト - Microsoft Defender for Identity
+## ゼロ トラスト with Microsoft Defender - Identity security in Microsoft Defender
 
 - Source: https://learn.microsoft.com/ja-jp/defender-for-identity/zero-trust
-- Service: microsoft-defender-for-identity
-- Article date: 2024-05-12
-- Summary: Microsoft Defender XDRをデプロイするときに、Microsoft Defender for Identityが全体的なゼロ トラスト戦略にどのように適合するかを説明します。
+- Summary: Microsoft Defender におけるアイデンティティセキュリティが、あなたの ゼロ トラスト 戦略をどのように支援するかを学びましょう。
 
-[ゼロ トラスト](https://learn.microsoft.com/ja-jp/security/zero-trust/zero-trust-overview)は、次のセキュリティ原則のセットを設計および実装するためのセキュリティ戦略です。
+[ゼロ トラスト](https://learn.microsoft.com/ja-jp/security/zero-trust/zero-trust-overview)は、以下のセキュリティ原則を設計・実装するためのセキュリティ戦略です。
 
 | 明確に確認する | 最小限の特権アクセスを使用する | 侵害を前提とする |
 | --- | --- | --- |
 | 使用可能なすべてのデータ ポイントに基づいて、常に認証と承認を行います。 | Just-In-Time と Just-Enough-Access (JIT/JEA)、リスクベースのアダプティブ ポリシー、およびデータ保護を使用して、ユーザー アクセスを制限します。 | 被害範囲を最小限に抑え、アクセスを分割する。 エンドツーエンドの暗号化を確認し、分析を使用して可視性を高め、脅威検出を推進し、防御を強化します。 |
 
-Defender for Identity は、ゼロ トラスト戦略の主要なコンポーネントであり、Microsoft Defenderを使用したデプロイです。 Defender for Identity は、Active Directory シグナルを使用して、特権のエスカレーションやリスクの高い横移動などの突然のアカウント変更を検出し、セキュリティ チームによる修正のために、制約のない Kerberos 委任などの簡単に悪用された ID の問題に関するレポートを検出します。
+Microsoft Defender におけるアイデンティティセキュリティは、ゼロ トラスト 戦略の主要な要素です。 DefenderはActive Directoryシグナルを使って、権限昇格や高リスクの横移動などの突然のアカウント変更を検出し、無制限なKerberos委任など悪用されやすいIDの問題について報告し、セキュリティチームによる修正を行います。
 
 ### ゼロ トラストの監視
 
-ゼロ トラスト の監視では、Defender for Identity からの未解決のアラートを確認し、他のセキュリティ運用とあわせて対処するようにしてください。 [また、Microsoft Defenderで高度なハンティング クエリ](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/advanced-hunting-overview)を使用して、ID、デバイス、クラウド アプリの脅威を探すこともできます。
+ゼロ トラスト を監視する際は、他のセキュリティ運用と共に未対応の ID セキュリティ アラートをレビューし、軽減してください。 また、[Microsoft Defender の高度なハンティングクエリ](https://learn.microsoft.com/ja-jp/microsoft-365/security/defender/advanced-hunting-overview)を使って、ID やデバイス、クラウド アプリ内の脅威を探すことも検討できます。
 
 ヒント
 

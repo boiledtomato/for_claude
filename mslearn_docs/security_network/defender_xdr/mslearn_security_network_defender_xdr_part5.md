@@ -1,7 +1,1260 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Defender XDR・Exposure Management (part 5)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 67
+Pages in this file: 78
+
+---
+
+<!-- MSL-PAGE {"url":"defender-xdr/sop-documentation-template"} -->
+## 侵害された ID インシデント対応 SOP テンプレートを作成する - Microsoft Defender XDR
+
+- Source: https://learn.microsoft.com/ja-jp/defender-xdr/sop-documentation-template
+- Summary: このテンプレートを使用して、Microsoft Defender XDRで侵害された ID インシデント対応の標準的な運用手順を作成およびカスタマイズします。
+
+このSOPテンプレートを使用して、漏洩したアイデンティティインシデントのための再利用可能な標準作業手順(SOP)を作成します。 SOP を発行またはアップロードする前に、各プレースホルダーを組織固有の値に置き換えます。
+
+注
+
+このテンプレートは、開始点として意図された一般的な例です。 そのまま使用しないでください。 トリガー、決定ポイント、クエリ、エスカレーション パス、修復手順など、すべてのセクションをカスタマイズして、SOP として発行またはアップロードする前に、組織の環境、ツール、ロール、ポリシーに合わせます。
+
+### 前提条件
+
+このSOPをカスタマイズまたは公開する前に、以下の前提条件を確認してください:
+
+- SOP を所有するユーザーと、組織の変更を承認できるユーザーを確認します。
+- アナリストが `SigninLogs` データや SOP が参照するその他のソースにアクセスできることを確認します。
+- SOP をガイド ブックとしてアップロードする場合は、「 [組織のインシデント対応のカスタマイズ](https://learn.microsoft.com/ja-jp/defender-xdr/security-upload-guide)」で、サポートされているファイルの種類、サイズ制限、およびアクセス許可の要件を確認します。
+- ガイドブックのテキストに重点を置いたままにしておきます。 テキスト抽出の品質を低下させる可能性があるスクリーンショット、グラフ、複雑な書式設定は避けてください。
+
+### SOP メタデータ
+
+SOPの所有者、範囲、データソースを以下のメタデータフィールドに記録してください。
+
+- **名前：**`<Compromised identity incident response SOP>`
+- **バージョン：**`<v1.0>`
+- **所有者：**`<Security operations team>`
+- **適用対象:**`<location>`
+- **プライマリ データ ソース:**`SigninLogs`、 `<Defender XDR incident data>`、 `<Identity provider logs>`、 `<Email telemetry>`、および `<Endpoint telemetry>`
+
+### Purpose
+
+侵害されたアイデンティティインシデント対応SOPを活用して、識別情報の侵害を示すインシデントをトリアージ、封じ込め、調査、修復、防止しましょう。 `<User>`、`<Group>`、または`<Business unit>`に影響を与えるインシデント中にアナリストが一貫して対応できるように、スコープ、意思決定ポイント、エスカレーション パスをカスタマイズします。
+
+### トリガー (この SOP を呼び出すタイミング)
+
+インシデント、アラート、ユーザー報告でアイデンティティが侵害される可能性が示唆された場合、侵害されたアイデンティティインシデント対応SOPを発動してください。
+
+- アラートの例としては、 `Impossible travel`、 `Unfamiliar sign-in properties`、 `Password spray`、 `MFA fatigue`、 `Suspicious inbox forwarding rules`などがあります。
+- `<User>`が予期しないMFAプロンプト、不審なサインイン通知、または自分が行っていないアカウント変更を報告した場合、侵害されたアイデンティティインシデント対応のSOPを活用してください。
+- アナリストが異常な場所、リスクの高いIPアドレス、または見慣れないアプリケーションからの成功したサインインを観察した場合、漏洩したアイデンティティインシデント対応のSOPを発動してください。
+
+### トリアージ フェーズ
+
+まず、サインイン アクティビティが想定されているか疑わしいかを確認するクイック チェックから始めます。
+
+#### サインイン アクティビティを検証する
+
+影響を受ける ID の最近のサインイン イベントを確認します。 クエリを実行する前に、ユーザー フィルターを置き換えます。
+
+```kusto
+SigninLogs
+| where UserPrincipalName =~ "<user@company.com>"
+| where TimeGenerated > ago(48h)
+| project TimeGenerated, IPAddress, Location, AppDisplayName, AuthenticationRequirement, ConditionalAccessStatus, ClientAppUsed
+```
+
+1. サインイン時間、IP アドレス、場所、アプリケーションをインシデントタイムラインと比較します。
+2. ユーザーまたはマネージャーが説明できない成功したサインインを強調表示します。
+3. 最初の疑わしいイベント、最新の疑わしいイベント、関連するアカウントまたはアプリを記録します。
+
+#### 資格情報侵害インジケーターを確認する
+
+概要ビューを使用して、繰り返し失敗した後にアクセスが成功したパターンがアカウントに表示されるかどうかを確認します。
+
+```kusto
+SigninLogs
+| where UserPrincipalName =~ "<user@company.com>"
+| where TimeGenerated >= ago(7d)
+| summarize
+    Failures = countif(ResultType != 0),
+    Successes = countif(ResultType == 0)
+    by IPAddress, bin(TimeGenerated, 1h)
+```
+
+1. 失敗したサインインが連続して発生し、その後に 1 回以上サインインが成功しているパターンを探します。
+2. 同じ IP アドレス、場所、またはアプリケーションが複数のタイム バケットに表示されるかどうかに注意してください。
+3. パターンがパスワード スプレー、資格情報の詰め込み、トークンの盗難、またはその他の疑わしい手法と一致しているかどうかを記録します。
+
+#### ユーザーによる検証
+
+次の行動を決める前に、影響を受けたユーザーに直接不審な活動を確認しましょう。
+
+1. 承認されたチャネルを通じて `<User>` にお問い合わせください。
+2. サインイン、場所、デバイス、アプリケーション、MFA プロンプトを認識するかどうかを確認します。
+3. 最近 MFA 要求を承認したか、プロンプトに資格情報を入力したか、デバイスを共有したか、移動したかを確認します。
+4. インシデント レコードでユーザーの応答をキャプチャします。
+
+### 封じ込めフェーズ
+
+完全な調査を完了する前にリスクを含めますが、最初に組織固有の承認ロジックを適用します。
+
+#### ID を検証する
+
+1. その ID がサービス プリンシパルまたはその他の非人間アイデンティティ (NHI) であるかどうかを確認します。 その場合は、シークレットのローテーション、アクセスの取り消し、または ID の無効化を行う前に、直接アカウント無効化アクションを一時停止し、 `<Service owner>` に通知します。
+2. ID が緊急アクセス用アカウントかどうかを確認します。 その場合は、アクションを実行する前に `<Identity team lead>` と `<Incident commander>` に通知し、明示的な承認なしにアカウントを無効にしないでください。
+3. 影響を受けるユーザーが、上級リーダーシップ、エグゼクティブ アシスタント、または別の高感度プロファイルであるかどうかを確認します。 その場合は、ユーザーに連絡したり中断を伴う対応を取ったりする前に、`<Incident commander>` と `<Communications lead>` に通知してください。
+
+#### 識別情報を含む
+
+以下の措置を用いて、証拠を保存し、ビジネスの混乱を最小限に抑えつつ、漏洩した身元を封じ込めましょう。
+
+1. `<user@company.com>`のアクティブなセッションと更新トークンを取り消します。
+2. ID の種類に基づいて、パスワード のリセットまたはシークレットのローテーションを強制します。
+3. リスクがアクティブなままで、ビジネス承認で許可されている場合は、アカウントを一時的に無効にします。
+4. ツールでこれらのアクションがサポートされている場合は、既知の悪意のある IP アドレス、デバイス、アプリケーション、またはトークンをブロックします。
+5. インシデント ID、アラート、サインインのスクリーンショットまたはエクスポート、ユーザー ステートメントなど、証拠を保持します。
+
+### 調査フェーズ
+
+調査フェーズを使って、可能性のある侵入点を特定し、制御ギャップを確認し、爆発半径を定義します。
+
+#### 根本原因分析を使用する
+
+成功したサインインを使用して、攻撃者がアクセス権を取得した場所と、使用したアプリケーション パスを特定します。
+
+```kusto
+SigninLogs
+| where UserPrincipalName =~ "<user@company.com>"
+| where ResultType == 0
+| order by TimeGenerated asc
+| take 10
+```
+
+1. 悪意があると思われる、最初に確認された正常なサインインを特定します。
+2. そのサインインを、アラート時間、ユーザーの証、フィッシングまたはパスワード スプレーインジケーターと比較します。
+3. フィッシング、パスワードの再利用、敵対者の中間アクティビティ、トークンの盗難、MFA の疲労など、疑わしい根本原因を文書化します。
+
+#### MFA を評価する
+
+認証管理が失敗したか回避されたかを確認するために、MFAの状態と挙動を確認しましょう。
+
+1. インシデント発生時に MFA が `<user@company.com>` に対して有効にされたかどうかを確認します。
+2. 攻撃者が MFA を満たすか、MFA をバイパスしたか、新しい認証方法を登録したかを確認します。
+3. 条件付きアクセス、認証の強度、トークン保護、または登録コントロールのギャップを特定します。
+4. MFA メソッドをリセットする必要があるか、最近の MFA の変更を確認する必要があるかを記録します。
+
+#### 爆発半径と衝撃を分析する
+
+調査を終了する前に、アクセスの範囲と潜在的なビジネスへの影響を評価してください。
+
+1. 電子メール、ファイル、コラボレーション ツール、クラウド リソース、または特権ロールにアクセスするためのインシデントの証拠を確認します。
+2. 疑わしい受信トレイ ルール、転送ルール、同意付与、メールボックスアクセス、横移動、または権限昇格がないか確認します。
+3. 侵害された ID がアクセスした関連アカウント、デバイス、アプリケーション、ワークロードを特定します。
+4. ビジネスへの影響、データ公開、規制または法的報告の要件を見積もる。
+
+### 修復フェーズ
+
+攻撃者の永続化を削除し、ID を信頼された状態に戻すアクションを完了します。
+
+#### 修復と回復
+
+1. パスワードをリセットし、シークレットをローテーションし、すべてのアクティブなセッションに対して新しいサインインを要求します。
+2. 悪意のある受信トレイ ルール、転送ルール、OAuth アプリの同意、または承認されていない認証方法を削除します。
+3. 承認された MFA 設定を復元し、必要に応じて認証方法を再登録します。
+4. エンドポイントの侵害が疑われる場合は、影響を受けるデバイスをスキャンまたは再イメージ化します。
+5. ロールの割り当て、グループ メンバーシップ、アプリケーションのアクセス許可を確認し、承認されていないアクセスを削除します。
+6. 完了したアクション、所有者、タイムスタンプ、証拠を使用してインシデント レコードを更新します。
+
+### 防止フェーズ
+
+インシデントの教訓を使用して、繰り返しの可能性を減らします。
+
+#### 再発を防ぐ
+
+1. フィッシングに強い MFA、強力な条件付きアクセス ポリシー、サインイン リスク制御を可能な場合に適用します。
+2. レガシ認証を無効にし、未使用のサービス アカウント、アプリケーション、または資格情報を削除します。
+3. 通常とは異なるサインイン、MFA の不正使用、トークンの不正使用、あり得ない移動、同意アクティビティの検出を改善します。
+4. フィッシングやパスワードの再利用がインシデントに寄与した場合に、 `<User>`、 `<Team>`、または `<Business unit>` に、対象となるユーザー認識ガイダンスを提供します。
+5. インシデントの後にこの SOP を確認し、組織のプレースホルダー、エスカレーション パス、しきい値を更新します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-xdr/split-incidents-into-tasks"} -->
+## Microsoft Defenderポータル(Legacy)のタスクを活用したインシデント対応の効率化 - Microsoft Defender XDR
+
+- Source: https://learn.microsoft.com/ja-jp/defender-xdr/split-incidents-into-tasks
+- Summary: Microsoft Defender ポータルでタスクを作成および管理し、インシデントを共同で調査および解決します。
+
+Note
+
+この記事では、Microsoft Defenderポータルにおけるレガシーインシデントの体験について説明します。 インシデントケースはプレビュー段階であり、インシデント管理に推奨される経験です。 レガシーインシデント体験はこのプレビュー中も引き続き利用可能です。 推奨されるインシデントケースタスクの体験については、[Microsoft Defenderポータルの「インシデントケースタスク管理](https://learn.microsoft.com/ja-jp/defender-xdr/manage-incident-case-tasks)」をご覧ください。
+
+Microsoft Defender ポータルのタスクを使用して、運用チーム全体でインシデントを共同で調査および解決します。 インシデントを実用的なタスクに分割すると、運用効率が向上し、プロセス全体の説明責任が強化されます。
+
+この記事では、タスクのしくみと、タスクを使用してMicrosoft Defender ポータルでインシデントを管理する方法について説明します。
+
+### タスクのしくみ
+
+調査を明確で実用的な手順に分割し、チーム全体に割り当てます。
+
+タスクの使用は、次の場合に特に役立ちます。
+
+- ジュニアアナリストの受け入れ
+- マネージド セキュリティ サービス プロバイダー (MSSP) の操作
+- コンプライアンス指向の組織での作業の追跡
+
+タスク パネルには[、Security Copilotの概要、ガイド付き応答、レポートと](https://learn.microsoft.com/ja-jp/defender-xdr/security-copilot-in-microsoft-365-defender)共にタスクが表示され、インシデントを閉じるのに必要な進行状況と残りのアクションの包括的なビューが提供されます。
+
+一貫性、コラボレーション、説明責任を確保するために、各タスクを分類、優先順位付け、割り当て、追跡します。 タスクを閉じると、閉じるノートを追加して結果を文書化します。 これらのメモは、完全な事後分析をサポートし、チームが各調査から学ぶのに役立ちます。
+
+### 必要なアクセス許可
+
+タスクを操作するには、Defender ポータルでこれらのロールのいずれかが必要です。
+
+| アクション | 必要なアクセス許可 |
+| --- | --- |
+| タスクの表示 | **読み取り専用** または **セキュリティ データの基本情報 (読み取り)** (**セキュリティ運用** グループ内) |
+| タスクを作成する | **セキュリティ運用**グループ内の**すべてのアクセス許可 (読み取りおよび管理)**、または**応答 (管理)**のアクセス許可。 |
+
+Defender ポータルでの統合 RBAC の詳細については、「[Microsoft Defender統合ロールベースのアクセス制御 (RBAC)」](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac)を参照してください。
+
+### タスクの表示と管理
+
+タスクを表示および管理するには:
+
+1. Defender ポータル メニューで、[ **インシデント & アラート**&gt;**Incidents** ] を選択してインシデント キューを開きます。
+2. キューからインシデントを選択します。
+3. [**タスク]** を選択して[**タスク**] サイド パネルを開きます。このパネルには、インシデントに関連付けられているすべてのタスクとSecurity Copilot分析情報が一覧表示されます。
+
+    [Image: Microsoft Defender ポータルの [タスク] サイド パネルとインシデントの詳細を示すスクリーンショット。]
+4. 新しいタスクを作成するには、[ **タスクの追加**] を選択します。
+
+    [Image: Microsoft Defender ポータルの [タスクの追加] ウィンドウを示すスクリーンショット。]
+
+    タスクの詳細を入力し、[ **保存**] を選択します。
+5. タスクの状態を更新するには、タスク プレビュー カードの **[状態]** ドロップダウンから状態を選択します。
+
+    [Image: Microsoft Defender ポータルの [タスクの状態を更新] ドロップダウンが表示されたスクリーンショット。]
+6. タスクを編集または削除するには、省略記号 (**...**) &gt;**編集** または **削除** を選択します。
+
+### Azure portalを使用してMicrosoft Sentinelで作成されたタスクを自動化および同期する
+
+Microsoft Sentinelを Defender ポータルにオンボードすると、Defender ポータルは、Azure portalを使用して、Sentinelで作成したタスクを自動的に同期します。
+
+重要
+
+同期は一方向です。Defender ポータルで作成したタスクは、Microsoft Sentinelに同期されません。
+
+Defender ポータルはまだ自動タスクの作成をサポートしていませんが、引き続きタスク[自動化ルール](https://learn.microsoft.com/ja-jp/azure/sentinel/create-tasks-automation-rule)、[ロジック アプリ プレイブック](https://learn.microsoft.com/ja-jp/azure/sentinel/automation/create-tasks-playbook)、または[インシデント タスク REST API](https://learn.microsoft.com/ja-jp/rest/api/securityinsights/incident-tasks) をAzureで使用して、Defender ポータルに同期されるタスクを作成できます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-xdr/streaming-api"} -->
+## Microsoft Defender XDR イベントをストリーミングする - Microsoft Defender XDR
+
+- Source: https://learn.microsoft.com/ja-jp/defender-xdr/streaming-api
+- Summary: 高度なハンティング イベントを Event Hubs または Azure ストレージ アカウントにストリーミングするようにMicrosoft Defender XDRを構成する方法について説明します
+
+**適用対象:**
+
+- [Microsoft Defender XDR](https://go.microsoft.com/fwlink/p/?linkid=2118804)
+
+注:
+
+**MS Graph セキュリティ API を使用して、新しい API をお試しください**。 詳細情報: [Microsoft Graph セキュリティ API を使用する - Microsoft Graph |Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/resources/security-api-overview?view=graph-rest-1.0&preserve-view=true)。 Microsoft Defender for Businessを使用している場合は、「[Microsoft Defender for Businessでストリーミング API (プレビュー) を使用する」](https://learn.microsoft.com/ja-jp/defender-business/mdb-streaming-api)を参照してください。
+
+重要
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここで提供されるいかなる情報に関して、明示または黙示を問わず、いかなる保証も行いません。
+
+### 高度なハンティング イベントを Event Hubs や Azure ストレージ アカウントにStreamする
+
+Microsoft Defender XDRでは、[Advanced Hunting](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview) を使用して [Event Hubs](https://learn.microsoft.com/ja-jp/azure/event-hubs/) や [Azure ストレージ アカウント](https://learn.microsoft.com/ja-jp/azure/event-hubs/)へのストリーミング イベントをサポートします。
+
+Microsoft Defender XDRストリーミング API の詳細については、[ビデオ](https://learn-video.azurefd.net/vod/player?id=56edfb3f-b612-4e4c-acb9-4bbd141bd535)を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-xdr/streaming-api-event-hub"} -->
+## Microsoft Defender XDR イベントを Azure Event Hubs にストリーミングする - Microsoft Defender XDR
+
+- Source: https://learn.microsoft.com/ja-jp/defender-xdr/streaming-api-event-hub
+- Summary: ダウンストリームの処理と統合のためにAzure Event HubsするようにイベントをストリーミングするようにMicrosoft Defender XDRを構成します。
+
+Microsoft Defender XDRの設定方法を学び、Advanced HuntingイベントをAzure Event Hubsにストリーミングし、下りの処理、統合、長期保存が可能です。
+
+この記事では、Microsoft Defender XDRストリーミングAPIを設定し、Advanced HuntingイベントをAzure Event Hubsに転送し、ダウンストリームの処理、統合、長期保存を行う方法について説明します。 セキュリティ管理者はこのガイドを使ってストリーミングの設定、イベントスキーマの理解、必要なイベントハブ容量の見積もりが可能です。 始める前に、イベントハブの環境と権限が整っているか確認するために、前提条件を確認してください。
+
+**適用対象:**
+
+- [Microsoft Defender XDR](https://learn.microsoft.com/ja-jp/defender-xdr/microsoft-365-defender)
+
+注:
+
+**MS Graph セキュリティ API を使用して、新しい API をお試しください**。 詳細情報: [Microsoft Graph セキュリティ API を使用する - Microsoft Graph |Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/resources/security-api-overview)。
+
+重要
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここで提供されるいかなる情報に関して、明示または黙示を問わず、いかなる保証も行いません。
+
+### 前提条件
+
+Microsoft Defenderでイベントハブへのデータをストリーミングする設定をする前に、以下の前提条件が満たされていることを確認してください。
+
+1. Event Hubs を作成します (詳細については、「 [Event Hubs のセットアップ](https://learn.microsoft.com/ja-jp/defender-xdr/configure-event-hub#set-up-event-hubs)」を参照してください)。
+2. Event Hubs 名前空間の作成 (詳細については、「 [Event Hubs 名前空間のセットアップ](https://learn.microsoft.com/ja-jp/defender-xdr/configure-event-hub#set-up-event-hubs-namespace)」を参照してください)。
+3. このエンティティが Event Hubs にデータをエクスポートできるように、 **共同作成者** の権限を持つエンティティにアクセス許可を追加します。 アクセス許可の追加の詳細については、「アクセス[許可の追加](https://learn.microsoft.com/ja-jp/defender-xdr/configure-event-hub#add-permissions)」を参照してください。
+
+注:
+
+ストリーミング API は、Event Hubs またはストレージ アカウントAzure経由で統合できます。
+
+### 生データ ストリーミングを有効にする
+
+生データのストリーミングをAzureイベントハブに有効にするには、Microsoft Defenderポータルで以下の手順を踏みます:
+
+1. [ポータルMicrosoft Defender](https://go.microsoft.com/fwlink/p/?linkid=2077139)***セキュリティ管理者***以上としてサインインします。
+2. [ [ストリーミング API の設定\] ページ](https://sip.security.microsoft.com/settings/mtp_settings/raw_data_export)に移動します。
+3. **[追加]** を選択します。
+4. 新しい設定の名前を選択します。
+5. [**イベントをAzureイベント ハブに転送**する] を選択します。
+6. イベント データを 1 つの Event Hub にエクスポートするか、各イベント テーブルを Event Hubs 名前空間の別の Event Hubs にエクスポートするかを選択できます。
+7. イベント データを 1 つの Event Hub にエクスポートするには、 **イベント ハブ名** と **イベント ハブの名前空間リソース ID を**入力します。
+
+    **イベント ハブの名前空間リソース ID を**取得するには、Azure [ポータル](https://ms.portal.azure.com/)の [Azure Event Hubs名前空間] ページに移動します&gt;**[プロパティ**] タブ&gt;**リソース ID** のテキストをコピーします。
+
+    [Image: Event Hub のリソース ID]
+8. Microsoft [365 ストリーミング API のイベントの種類](https://learn.microsoft.com/ja-jp/defender-xdr/supported-event-types)のサポート状態を確認するには、イベント ストリーミング API でサポートされているMicrosoft Defender XDRイベントの種類に移動します。
+9. ストリーミングするイベントを選択し、[保存] を選択 **します**。
+
+### Azure イベント ハブのイベント スキーマ
+
+以下のJSONサンプルは、ストリーミングAPIによってAzure Event Hubsに配信されるイベントペイロードの構造を示しています。
+
+```JSON
+{
+   "records": [
+               {
+                  "time": "<The time Microsoft Defender XDR received the event>"
+                  "tenantId": "<The Id of the tenant that the event belongs to>"
+                  "category": "<The Advanced Hunting table name with 'AdvancedHunting-' prefix>"
+                  "properties": { <Microsoft Defender XDR Advanced Hunting event as Json> }
+               }
+               ...
+            ]
+}
+```
+
+- Azure Event Hubs内の各 Event Hubs メッセージには、レコードの一覧が含まれています。
+- 各レコードにはイベント名、Microsoft Defenderがイベントを受信した時刻、属するテナント(イベントはテナントからのみ取得)、そして「**properties**」というプロパティ内のJSON形式のイベントが含まれています。
+- Microsoft Defenderイベントのスキーマの詳細については、「[Advanced Hunting」の概要](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview)をご覧ください。
+- Advanced Hunting の **DeviceInfo** テーブルには、デバイスのグループを含む **MachineGroup** という名前の列があります。 ここでは、すべてのイベントにもこの列が追加されています。
+
+### データ型マッピング
+
+イベントプロパティのデータ型を取得するには:
+
+1. [Microsoft Defender XDR](https://go.microsoft.com/fwlink/p/?linkid=2077139)サインインし、[[高度なハンティング\] ページ](https://security.microsoft.com/hunting-package)に移動します。
+2. `{EventType}`をイベント テーブル名に置き換え、次のクエリを実行して、そのイベントの列名とデータ型を取得します。
+
+    ```kusto
+    {EventType}
+    | getschema
+    | project ColumnName, ColumnType
+    ```
+
+- デバイス情報イベントの例を次に示します。
+
+    [Image: デバイス情報のクエリ例]
+
+### 初期 Event Hub 容量の見積もり
+
+次の高度なハンティング クエリは、イベント/秒と推定 MB/秒に基づいて、データ ボリュームのスループットと初期イベント ハブ容量の大まかな見積もりを提供するのに役立ちます。"実際の" スループットをキャプチャするために、通常の営業時間中にクエリを実行することをお勧めします。
+
+このクエリを使用して、過去 7 日間のテーブルの量を見積もります。 出力には、1 秒あたりの平均イベントと各テーブルの推定 MB/秒が表示されます。これを使用して、必要なイベント ハブのスループット ユニットを決定できます。
+
+```kusto
+let bytes_ = 1000;
+union withsource=MDTables MyDefenderTable // TODO: Insert desired tables one by one separated by a comma (for example: DeviceEvents, DeviceInfo) or with a wildcard (Device*)
+| where Timestamp > startofday(ago(7d))
+| summarize count() by bin(Timestamp, 1m), MDTables
+| extend EPS = count_ /60 
+| summarize avg(EPS), estimatedMBPerSec = avg(EPS) * bytes_ / (1024*1024) by MDTables, bin(Timestamp, 3h)
+| summarize avg_EPS=max(avg_EPS), estimatedMBPerSec = max(estimatedMBPerSec) by MDTables
+| sort by toint(estimatedMBPerSec) desc
+| project MDTables, avg_EPS, estimatedMBPerSec
+```
+
+各種 Event Hubs の制限を確認するには、[Azure Event Hubs のクォータと制限](https://learn.microsoft.com/ja-jp/azure/event-hubs/event-hubs-quotas)を参照してください。
+
+### 作成されたリソースの監視
+
+Azure Monitor を使用して、ストリーミング API によって作成されたリソースを**監視**できます。 ストリーミング API リソースを分析するためにログ データをエクスポートする方法については、[Azure Monitorでのワークスペース データのエクスポートLog Analytics](https://learn.microsoft.com/ja-jp/azure/azure-monitor/logs/logs-data-export)参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-xdr/streaming-api-storage"} -->
+## Microsoft Defender XDR イベントをストレージ アカウントにストリーミングする - Microsoft Defender XDR
+
+- Source: https://learn.microsoft.com/ja-jp/defender-xdr/streaming-api-storage
+- Summary: 高度なハンティング イベントをストレージ アカウントにストリーミングするようにMicrosoft Defender XDRを構成する方法について説明します。
+
+**適用対象:**
+
+- [Microsoft Defender XDR](https://learn.microsoft.com/ja-jp/defender-xdr/microsoft-365-defender)
+
+注:
+
+**MS Graph セキュリティ API を使用して、新しい API をお試しください**。 詳細情報: [Microsoft Graph セキュリティ API を使用する - Microsoft Graph |Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/resources/security-api-overview)。
+
+重要
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここで提供されるいかなる情報に関して、明示または黙示を問わず、いかなる保証も行いません。
+
+### 開始する前に
+
+開始する前に、次の前提条件を満たす必要があります。
+
+- テナントに [ストレージ アカウント](https://learn.microsoft.com/ja-jp/azure/storage/common/storage-account-overview) を作成します。
+- [Azure portal](https://ms.portal.azure.com/) にサインインし、**サブスクリプション**&gt;**お使いのサブスクリプション**&gt;**リソース プロバイダー**&gt;**Microsoft.Insights に登録する** に移動します。
+
+#### 共同作成者のアクセス許可を追加する
+
+ストレージアカウントが作成された後、Streaming APIの設定を担当するユーザーアカウントにContributorの役割を割り当てます。
+
+1. **ストレージ アカウント**&gt;**アクセス制御 (IAM)** に移動して、**追加** を選択します。
+2. 貢献者の役割を割り当てたユーザーアカウントまたはサービスプリンシパルが「 **役割割り当て**」に記載されているか確認してください。
+
+### 生データ ストリーミングを有効にする
+
+注:
+
+ストリーミングAPIを使用する際は、ターゲットAzure Storageアカウント設定で`Allow trusted Microsoft サービス to access this storage account`オプションを有効にして、Microsoft Defender for Endpointからのストリーミングを許可してください。
+
+1. [Microsoft Defender ポータル](https://go.microsoft.com/fwlink/p/?linkid=2077139)に移動し、少なくともセキュリティ管理者のアクセス許可を持つアカウントを使用してサインインします。
+2. **設定**&gt;**Microsoft Defender XDR**&gt;**Streaming API** に移動します。 **[ストリーミング API**] ページに直接移動するには、[[ストリーミング API 設定\] ページを使用します](https://security.microsoft.com/settings/mtp_settings/raw_data_export)。
+3. **[追加]** を選択します。
+4. 表示される [ **新しいストリーミング API 設定の追加]** ポップアップで、次の設定を構成します。
+
+    - **[名前**]: 新しい設定の名前を選択します。
+    - [**Azure Storage にイベントを転送**する] を選択します。
+5. Azure portalでストレージ アカウントのAzure Resource Manager リソース ID を表示するには、次の手順に従います。
+
+    1. [Azure portal](https://portal.azure.com)でストレージ アカウントに移動します。
+    2. [ **概要** ] ページの [ **要点** ] セクションで、[ **JSON ビュー** ] リンクを選択します。
+    3. ストレージ アカウントのリソース ID がページの上部に表示されます。 **[ストレージ アカウント リソース ID**] のテキストをコピーします。
+    4. [ **新しいストリーミング API 設定の追加]** ポップアップで、ストリーミングする **イベントの種類** を選択します。
+    5. 完了したら、[**送信**] を選択します。
+
+### ストレージ アカウントのイベント スキーマ
+
+エクスポートされたイベントはブロブコンテナに保存され、各行は定義されたJSONスキーマに従います。
+
+- BLOB コンテナーは、イベントの種類ごとに作成されます。
+
+    [Image: BLOB コンテナーの例]
+- 以下のJSONサンプルは、各行の構造をブロブで示しており、ストリームイベントレコード内のフィールドやデータ型を識別できます。
+
+    ```JSON
+    {
+            "time": "<The time Microsoft Defender XDR received the event>"
+            "tenantId": "<Your tenant ID>"
+            "category": "<The Advanced Hunting table name with 'AdvancedHunting-' prefix>"
+            "properties": { <Microsoft Defender XDR Advanced Hunting event as Json> }
+    }
+    ```
+- 各 BLOB には複数の行が含まれています。
+- 各行には、イベント名、Defender for Endpoint がイベントを受信した時刻、そのイベントが属するテナント (テナントからのみイベントを取得します)、"properties" というプロパティの JSON 形式のイベントが含まれます。
+- Microsoft Defenderイベントのスキーマの詳細については、「[Advanced Hunting」の概要](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview)をご覧ください。
+
+### データ型マッピング
+
+イベント プロパティのデータ型を取得するには、次の手順に従います。
+
+1. [Microsoft Defender ポータル](https://go.microsoft.com/fwlink/p/?linkid=2077139)に移動し、サインインします。
+2. **[ハンティング**&gt;**Advanced ハンティング] に移動します**。 **[高度なハンティング**] ページに直接移動するには、[[高度なハンティング\] ページ](https://security.microsoft.com/advanced-hunting)を使用します。
+3. **クエリ**タブで、以下のKustoクエリを実行して、特定のイベントテーブルの列名とデータ型を一覧にします。 この情報は、ストリーミングイベントプロパティを正しいスキーマにマッピングするのに役立ちます。 `{EventType}`を、検査する高度なハンティング テーブル名 (たとえば、`DeviceInfo`) に置き換えます。
+
+    ```kusto
+    {EventType}
+    | getschema
+    | project ColumnName, ColumnType
+    ```
+
+    次の例は、DeviceInfo イベントに対して返される列名とデータ型を示しています。そのため、イベント プロパティをスキーマにマップできます。
+
+    [Image: デバイス情報クエリの例]
+
+### 作成されたリソースの監視
+
+Azure Monitor**を使用して**、Azure Storageエクスポート リソースと関連する診断を監視できます。 詳細については、「[ターゲットの監視 - Azure Monitor](https://learn.microsoft.com/ja-jp/azure/azure-monitor/logs/logs-data-export?tabs=portal#monitor-destinations)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-xdr/submission-guide"} -->
+## Microsoft による分析のためにファイルを送信する - Microsoft Defender XDR
+
+- Source: https://learn.microsoft.com/ja-jp/defender-xdr/submission-guide
+- Summary: マルウェア分析のためにファイルを Microsoft に送信する方法、申請を追跡する方法、および紛争検出について説明します。
+
+マルウェアと思われるファイルがある場合、または誤って検出されたファイルがある場合は、分析のために当社に提出することができます。 このページには、分析用のファイルの送信に関するいくつかの一般的な質問に対する回答があります。
+
+ヒント
+
+組織のサブスクリプションに [Microsoft Defender for Endpoint Plan 2](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-endpoint)、 [Microsoft Defender for Office 365 Plan 2](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-about)、または [Microsoft Defender XDR](https://learn.microsoft.com/ja-jp/defender-xdr/microsoft-365-defender) が含まれている場合は、 [新しい統合申請ポータル](https://techcommunity.microsoft.com/t5/microsoft-defender-for-endpoint/unified-submissions-in-microsoft-365-defender-now-generally/ba-p/3270770)を使用できます。 詳細については、「 [Microsoft Defender for Endpoint でファイルを送信する](https://learn.microsoft.com/ja-jp/defender-endpoint/admin-submissions-mde)」を参照してください。
+
+### 分析のためにファイルを Microsoft に送信するにはどうすればよいですか?
+
+重要
+
+2024 年 5 月 20 日から、 [ファイルの提出](https://www.microsoft.com/en-us/wdsi/filesubmission) は新しい [Microsoft Entra ID](https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id) に移行されます。 テナントでこのサービスへのアクセスを引き続き利用するために管理者の同意が必要な場合は、[ユーザーと管理者の同意の概要](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/user-admin-consent-overview) を参照し、アプリ ID: 6ba09155-cb24-475b-b24f-b4e28fc74365 に対して Directory.Read.All および User.Read の Graph アクセス許可を付与してください。
+
+#### マルウェア ファイルを送信する
+
+マルウェアと思われるファイルや、 [サンプル送信ポータル](https://www.microsoft.com/wdsi/filesubmission)で誤って検出されたファイルを送信できます。
+
+使用していた製品と、ファイルを見つけたときに何をしていたかについての詳細な情報を提供することで、簡単な分析を完了できます。
+
+サインインすると、申請を追跡できるようになります。
+
+注:
+
+Microsoft Defender for Endpoint Plan 2 または Microsoft Defender for Office プラン 2 がない場合でも、Microsoft セキュリティ インテリジェンス申請機能を使用できます。
+
+#### 疑わしい電子メールの添付ファイルを送信する
+
+[Microsoft Defender ポータル](https://security.microsoft.com/)を使用して、疑わしい電子メールの添付ファイルを Microsoft に送信してレビューを行います。 詳細については、「 [疑わしい電子メールの添付ファイルを Microsoft に送信する](https://learn.microsoft.com/ja-jp/defender-office-365/submissions-admin)」を参照してください。
+
+#### ファイルまたはファイルハッシュを送信
+
+Microsoft Defender for Endpoint の統合申請機能を使用して、レビューのためにファイルとファイル ハッシュを Microsoft に送信します。 詳細については、「 [Microsoft Defender for Endpoint でファイルを送信する](https://learn.microsoft.com/ja-jp/defender-endpoint/admin-submissions-mde)」を参照してください。
+
+### サンプルをメールで送信できますか?
+
+いいえ。提出は [、サンプル提出ポータル](https://www.microsoft.com/wdsi/filesubmission)でのみ受け付けられます。
+
+### サインインせずにサンプルを送信できますか?
+
+いいえ。 エンタープライズ顧客の場合は、提出の優先順位を適切に設定できるようにサインインする必要があります。 現在ウイルスの発生やセキュリティ関連のインシデントが発生している場合は、指定された Microsoft サポート担当者に連絡するか、 [Microsoft サポート](https://support.microsoft.com/) にアクセスして直ちにサポートを受けてください。
+
+### ソフトウェア アシュアランス ID (SAID) とは
+
+[ソフトウェア アシュアランス ID (SAID)](https://www.microsoft.com/licensing/licensing-programs/software-assurance-default.aspx) は、エンタープライズのお客様がサポート資格を追跡するためのものです。 申請ポータルは SAID 情報を受け入れて保持し、有効な SAID を持つ顧客が優先順位の高い申請を行うことができます。
+
+#### プログラムの検出に異議を唱えするにはどうすればよいですか?
+
+問題[のファイルを](https://www.microsoft.com/wdsi/filesubmission)ソフトウェア開発者として送信します。 提出が最終的に決定されるまで待ちます。
+
+提出の決定に満足していない場合は、提出結果に記載されている開発者連絡先フォームを使用して Microsoft にアクセスしてください。 必要に応じて、提供した情報を使用してさらに調査します。
+
+Microsoft では、すべてのソフトウェア ベンダーと開発者に対して、 [Microsoft がマルウェアと望ましくないソフトウェアを識別する方法](https://learn.microsoft.com/ja-jp/defender-xdr/criteria)についてお読みいただくようお勧めします。
+
+### 過去のサンプル提出を追跡または表示するにはどうすればよいですか?
+
+申請履歴 [ページから申請](https://www.microsoft.com/wdsi/submissionhistory)を追跡できます。
+
+### 申請の状態はどういう意味ですか?
+
+各申請は、次のいずれかの状態の種類に表示されます。
+
+- 送信済み - ファイルが受信されました
+- 進行中 - アナリストがファイルのチェックを開始しました
+- [終了] - アナリストによって最終的な決定が行われた
+
+提出 [履歴ページ](https://www.microsoft.com/wdsi/submissionhistory)で送信したファイルの状態を確認できます。
+
+### Microsoft が申請に優先順位を付ける方法
+
+申請の処理には、専用のアナリスト リソースが必要です。 多数の申請を定期的に受け取るため、優先順位に基づいて処理します。 次の要因は、提出の優先順位付けに影響します。
+
+- 多数のコンピューターに影響を与える可能性がある一般的なファイルが優先されます。
+- 認証された顧客 (特に有効な [ソフトウェア アシュアランス ID (SAID)](https://www.microsoft.com/licensing/licensing-programs/software-assurance-default.aspx) を持つエンタープライズ顧客) が優先されます。
+- SAID 所有者によって優先度が高いフラグが付けられた提出には、直ちに注意が払われます。
+
+アナリストがケースの処理を開始する前に、お客様の提出が直ちにシステムによってスキャンされ、最新の判断が下されます。 同じファイルがアナリストによって既に処理されている可能性があることに注意してください。 判定の更新を確認するには、申請の詳細ページで [再スキャン] を選択します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-xdr/supported-event-types"} -->
+## Event Streaming API でサポートされる Microsoft Defender XDR のストリーミング イベントの種類 - Microsoft Defender XDR
+
+- Source: https://learn.microsoft.com/ja-jp/defender-xdr/supported-event-types
+- Summary: ストリーミング API でサポートされているストリーミング イベントの種類 (テーブル) について説明します
+
+**適用対象:**
+
+- [Microsoft Defender XDR](https://learn.microsoft.com/ja-jp/defender-xdr/microsoft-365-defender)
+
+注:
+
+**MS Graph セキュリティ API を使用して、新しい API をお試しください**。 詳細情報: [Microsoft Graph セキュリティ API を使用する - Microsoft Graph |Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/resources/security-api-overview)。
+
+重要
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここで提供されるいかなる情報に関して、明示または黙示を問わず、いかなる保証も行いません。
+
+イベント ストリーミング API は、より多くのイベントの種類をサポートするために絶えず拡張されています。 一般公開されているハンティング テーブル、現在パブリック プレビュー中、またはまだサポートされていないハンティング テーブルについて説明します。
+
+### イベント ストリーミング API でのハンティング テーブルのサポート状態
+
+次の表には、ストリーミング API のテーブルのサポートの状態が含まれており、すべての AH スキーマが含まれているわけではありません。 API の完全な一覧については、「 [スキーマ テーブルについて」を](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-schema-tables#learn-the-schema-tables)参照してください。
+
+注:
+
+ストリーミングデータは、Microsoft Defenderで一般公開されている列やフィールドのみが利用可能です。
+
+| テーブル名 | 状態(商用) | GCC | GCC High | DoD |
+| --- | --- | --- | --- | --- |
+| **[AlertEvidence](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-alertevidence-table)** | GA | GA | GA | GA |
+| **[AlertInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-alertinfo-table)** | GA | GA | GA | GA |
+| **[BehaviorEntities](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-behaviorentities-table)** | 使用不可 | 使用不可 | 使用不可 | 使用不可 |
+| **[BehaviorInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-behaviorinfo-table)** | 使用不可 | 使用不可 | 使用不可 | 使用不可 |
+| **[CloudAppEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-cloudappevents-table)** | GA | GA | GA | GA |
+| **[DeviceEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceevents-table)** | GA | GA | GA | GA |
+| **[DeviceFileCertificateInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicefilecertificateinfo-table)** | GA | GA | GA | GA |
+| **[DeviceFileEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicefileevents-table)** | GA | GA | GA | GA |
+| **[DeviceImageLoadEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceimageloadevents-table)** | GA | GA | GA | GA |
+| **[DeviceInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceinfo-table)** | GA | GA | GA | GA |
+| **[DeviceLogonEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicelogonevents-table)** | GA | GA | GA | GA |
+| **[DeviceNetworkEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicenetworkevents-table)** | GA | GA | GA | GA |
+| **[DeviceNetworkInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicenetworkinfo-table)** | GA | GA | GA | GA |
+| **[DeviceProcessEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceprocessevents-table)** | GA | GA | GA | GA |
+| **[DeviceRegistryEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceregistryevents-table)** | GA | GA | GA | GA |
+| **[EmailAttachmentInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-emailattachmentinfo-table)** | GA | GA | GA | GA |
+| **[EmailEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-emailevents-table)** | GA | GA | GA | GA |
+| **[EmailPostDeliveryEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-emailpostdeliveryevents-table)** | GA | GA | GA | GA |
+| **[EmailUrlInfo](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-emailurlinfo-table)** | GA | GA | GA | GA |
+| **[IdentityLogonEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-identitylogonevents-table)** | GA | GA | GA | GA |
+| **[IdentityQueryEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-identityqueryevents-table)** | GA | GA | GA | GA |
+| **[IdentityDirectoryEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-identitydirectoryevents-table)** | GA | GA | GA | GA |
+| **[UrlClickEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-urlclickevents-table)** | GA | GA | GA | GA |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-xdr/threat-analytics"} -->
+## Microsoft Defender の脅威分析 - Microsoft Defender XDR
+
+- Source: https://learn.microsoft.com/ja-jp/defender-xdr/threat-analytics
+- Summary: 新たな脅威と攻撃手法と、それらを阻止する方法について説明します。 組織への影響を評価し、組織の回復性を評価します。
+
+**適用対象:**
+
+- Microsoft Defender XDR
+
+重要
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここで提供されるいかなる情報に関して、明示または黙示を問わず、いかなる保証も行いません。
+
+脅威分析は、Microsoft セキュリティの専門家による製品内脅威インテリジェンス ソリューションです。 セキュリティ チームは、次のような新たな脅威に直面しながら、効率的な状態を維持するのに役立ちます。
+
+- アクティブな脅威アクターとその攻撃活動
+- 人気のある新しい攻撃手法
+- 重大な脆弱性
+- 一般的な攻撃対象領域
+- 流行しているマルウェア
+
+脅威分析では、Microsoft ファースト パーティ インテリジェンスに加えて、オープンソース インテリジェンス (OSINT) の記事 (公開されているソースから派生したキュレーションされた脅威レポート) も表示され、セキュリティ チームは Microsoft と外部の脅威インテリジェンスの両方を 1 つのエクスペリエンスで統一したビューで表示できます。
+
+脅威分析には、Microsoft Defender ポータルのナビゲーション バーの左上、または組織に対する上位の脅威を示す専用のダッシュボード カードから、既知の影響と露出の両方でアクセスできます。
+
+[Image: 脅威分析ランディングページのスクリーンショット]
+
+アクティブまたは進行中の攻撃活動を可視化し、脅威の分析を通じて対処方法を把握することで、セキュリティ運用チームが情報に基づいた意思決定をすることができるようになります。
+
+より高度な敵対者や新しい脅威が頻繁に出現し蔓延する中、次のことをすぐできることが重要です。
+
+- 新たな脅威を特定して対応する
+- 現在攻撃を受けているかどうかを確認する
+- 資産に対する脅威の影響を評価する
+- 脅威に対する回復性または脅威への露出を確認する
+- 脅威を停止または封じ込めるために実行できる軽減策、回復、または防止アクションを特定する
+
+各レポートには、追跡対象の脅威の分析と、その脅威に対する防御方法に関する広範なガイダンスが用意されています。 また、ネットワークからのデータも組み込まれており、脅威がアクティブかどうかと、該当する保護が適用されているかどうかを示します。
+
+### 必要な役割と権限
+
+Defender ポータルで Threat Analytics にアクセスするには、少なくとも 1 つのMicrosoft Defender製品のライセンスが必要です。 詳細については、[Microsoft Defenderの前提条件](https://learn.microsoft.com/ja-jp/defender-xdr/prerequisites)を参照してください。
+
+注:
+
+Microsoft Defender for Endpoint P1 ライセンスは、この前提条件の例外であり、脅威分析アクセス権を付与しません。
+
+Microsoft Sentinel SIEM のお客様は、特定の脅威分析セクションまたはタブにのみアクセスできます。 [詳細情報](https://learn.microsoft.com/ja-jp/azure/sentinel/threat-analytics-sentinel)
+
+Threat Analytics にアクセスするには、次のロールとアクセス許可も必要です。
+
+- **セキュリティデータ基本(読み取り)**—脅威分析レポート、関連するインシデントおよびアラート、影響を受けた資産を表示するためのものです
+- **脆弱性管理(読み取り)** および **エクスポージャー管理(読み取り)**—関連するエクスポージャー データと推奨される対応を確認
+
+既定では、Defender ポータルで使用できるサービスへのアクセスは、 [Microsoft Entra グローバル ロール](https://learn.microsoft.com/ja-jp/defender-xdr/m365d-permissions)を使用してまとめて管理されます。 特定の製品データへのアクセスをより柔軟に制御する必要があり、一元化されたアクセス許可管理に [Microsoft Defender 統合ロールベースのアクセス制御 (RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac) をまだ使用していない場合は、サービスごとにカスタム ロールを作成することをお勧めします。 [カスタムロールの作成について詳しくはこちら](https://learn.microsoft.com/ja-jp/defender-xdr/custom-roles)
+
+重要
+
+サポートされている製品が 1 つしかない場合でも、すべての脅威分析レポートを可視化できます。 ただし、脅威に関連する製品の特定のインシデント、資産、公開、推奨されるアクションを確認するには、各製品とロールが必要です。
+
+### 脅威分析レポートを表示する
+
+各脅威分析レポートには、いくつかのセクションに関する情報が用意されています。
+
+- **概要**
+- **アナリストレポート**
+- **関連インシデント**
+- **影響を受ける資産**
+- **エンドポイントの公開状況**
+- **推奨されるアクション**
+- **インジケーター** (プレビュー)
+
+#### 概要: 脅威をすばやく理解し、その影響を評価し、防御を確認する
+
+[ **概要]** セクションでは、詳細なアナリスト レポートのプレビューを提供します。 また、組織への脅威の影響と、正しく構成されていないデバイスとパッチが適用されていないデバイスを介した公開を示すグラフも提供されます。
+
+[Image: アナリストレポート、認識セッション、関連インシデント、アラート、推奨アクション、影響を受けた資産を示す脅威分析レポートの概要のスクリーンショット。]
+
+##### 脅威とその戦術、手法、手順を理解する
+
+各レポートには、脅威に関する次の詳細が含まれており、該当する場合や利用可能な場合は常に、脅威の概要と、脅威が組織にどのような影響を与える可能性があるかを簡単に確認できます。
+
+- **エイリアス**—他のセキュリティベンダーが脅威に付与した公開名を一覧表示します
+- **発生源**—脅威が発生した国または地域を示します
+- **関連インテリジェンス**—脅威に関連するその他の脅威分析レポートを一覧表示します
+- **対象**—脅威の対象となる国や地域、産業を一覧表示します。
+- **MITRE攻撃手法**—[MITRE ATT&CKフレームワーク](https://attack.mitre.org/)に基づく脅威の観察された戦術、手法、手順(TTP)を一覧表示します
+
+##### 組織への影響を評価する
+
+各レポートには、脅威の組織への影響に関する情報を提供できるように設計されたグラフが含まれています。
+
+- **関連インシデント**—追跡された脅威が組織に与える影響の概要を以下のデータで提供します:
+    - アクティブなアラートの数と、関連付けられているアクティブなインシデントの数
+    - アクティブなインシデントの重大度
+- **時間経過中のアラート**—関連する **アクティブ** および **解決済み** アラートの数を時間経過とともに示します。 解決されたアラートの数は、組織が脅威に関連付けられたアラートに応答する速度を示します。 理想的には、グラフには数日以内に解決されたアラートが表示されます。
+- **影響を受けるアセット**—追跡対象の脅威に関連付けられているアクティブなアラートが少なくとも1つある個別のアセットの数を表示します。 脅威メールを受信するメールボックスに対してアラートがトリガーされます。 脅威メールの配信を引き起こすオーバーライドについては、組織レベルとユーザー レベルの両方のポリシーを確認します。
+
+##### セキュリティの回復性と態勢を確認する
+
+各レポートには、特定の脅威に対する組織の回復性の概要を示すグラフが含まれています。
+
+- **推奨アクション**—**アクション ステータス**の割合、つまりセキュリティ体制を改善するために達成したポイント数を表示します。 脅威への対処に役立つ推奨アクションを実行します。 **[カテゴリ**] または [**状態**] でポイントの内訳を表示できます。
+- **エンドポイントの公開状況**—脆弱なデバイスの数を表示します。 セキュリティ更新プログラムまたはパッチを適用して、脅威によって悪用された脆弱性に対処します。
+
+#### アナリスト レポート: Microsoft セキュリティ研究者から専門家の分析情報を取得する
+
+[ **アナリスト レポート** ] セクションでは、詳細なエキスパートの書き込みを読むことができます。 ほとんどのレポートでは、MITRE ATT&CK フレームワークにマップされた戦術と手法、推奨事項の網羅的なリスト、強力な [脅威ハンティング](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview) ガイダンスなど、攻撃チェーンの詳細な説明が提供されます。
+
+[アナリストレポートについて詳しくはこちら](https://learn.microsoft.com/ja-jp/defender-xdr/threat-analytics-analyst-reports)
+
+#### 関連インシデント: 関連するインシデントの表示と管理
+
+**[関連インシデント]** タブには、追跡対象の脅威に関連するすべてのインシデントの一覧が表示されます。 インシデントの割り当て、または各インシデントにリンクされているアラートの管理ができます。
+
+[Image: 脅威分析レポートの関連インシデントセクションのスクリーンショット。]
+
+注:
+
+脅威に関連するインシデントとアラートは、Microsoft Defender for Endpoint、Microsoft Defender for Identity、Microsoft Defender for Office 365、Microsoft Defender for Cloud Apps、Microsoft Defender for Cloud から発生します。
+
+#### 影響を受ける資産: 影響を受けるデバイス、ユーザー、メールボックス、アプリ、クラウド リソースの一覧を取得する
+
+[ **影響を受けた資産** ] タブには、時間の経過に伴う脅威の影響を受けた資産が表示されます。 次のように表示されます。
+
+- アクティブなアラートの影響を受ける資産
+- 解決されたアラートの影響を受ける資産
+- すべての資産、またはアクティブなアラートと解決されたアラートの影響を受ける資産の合計数
+
+資産は次のカテゴリに分類されます。
+
+- デバイス
+- ユーザー
+- メールボックス
+- アプリ
+- クラウド リソース
+
+[Image: 脅威分析レポートの「影響を受けた資産」セクションのスクリーンショット。]
+
+#### エンドポイントの公開: セキュリティ更新プログラムの展開状態を把握する
+
+[ **エンドポイントの公開** ] セクションでは、組織の **脅威に対する露出レベル** が提供されます。 公開レベルは、脅威が悪用する脆弱性と構成ミスの重大度と、これらの脆弱性を持つデバイスの数に基づいて計算されます。
+
+このセクションでは、オンボードされたデバイスで見つかった脆弱性に対してサポートされているソフトウェア セキュリティ更新プログラムの展開状態についても説明します。 [Microsoft Defender 脆弱性管理](https://learn.microsoft.com/ja-jp/windows/security/threat-protection/microsoft-defender-atp/next-gen-threat-and-vuln-mgt)のデータが組み込まれており、レポート内のさまざまなリンクからの詳細なドリルダウン情報も提供されます。
+
+[Image: 脅威分析レポートのエンドポイント露出セクション]
+
+#### 推奨されるアクション: 軽減策の一覧とデバイスの状態を確認する
+
+[ **推奨されるアクション** ] タブで、脅威に対する組織の回復性を高めるのに役立つ特定の実用的な推奨事項の一覧を確認します。 追跡対象の軽減策の一覧には、次のようなサポートされているセキュリティ構成が含まれています。
+
+- クラウドによる保護
+- 望ましくない可能性のあるアプリケーション (PUA) からの保護
+- リアルタイム保護
+
+[Image: 脆弱性詳細を示す脅威分析レポートの推奨アクションセクション]
+
+#### インジケーター: 脅威の背後にある特定のインフラストラクチャと証拠を表示する (プレビュー)
+
+[ **インジケーター** ] タブには、脅威に関連するすべての侵害インジケーター (IOC) の一覧が表示されます。 Microsoft の研究者は、脅威に関連する新しい証拠を見つけると、これらの IOC をリアルタイムで更新します。 この情報は、修復とプロアクティブハンティングを行うセキュリティ オペレーション センター (SOC) および脅威インテリジェンス アナリストに役立ちます。 一覧には期限切れの IOC も保持されるため、過去の脅威を調査し、環境内での影響を把握できます。
+
+[Image: 脅威分析レポートのインジケータータブのスクリーンショット。]
+
+重要
+
+[ **インジケーター** ] タブの情報にアクセスできるのは、確認済みのお客様のみです。この情報にアクセスできない場合は、テナントを確認する必要があります。 [IOCへのアクセス方法について詳しくはこちら](https://learn.microsoft.com/ja-jp/defender-xdr/threat-analytics-indicators)
+
+### 脅威分析レポートをPDFにエクスポート
+
+Microsoft Defenderポータルから脅威分析レポートをPDFにエクスポートし、オフラインでレビューし関係者と共有することができます。
+
+エクスポートされたPDFには、利用可能な場合以下の情報が含まれています:
+
+- **脅威コンテキスト:** 脅威アクターの別名、起源、および標的対象。
+- **アナリストレポート:** 詳細な脅威分析、評価、攻撃手法、画像、ハイパーリンク。
+- **関連インテリジェンス:** 関連する脅威分析レポートおよびその更新日へのリンク。
+
+脅威分析レポートをPDFにエクスポートするには:
+
+1. エクスポートしたい脅威分析レポートを開きます。
+2. PDF **としてダウンロード**を選択してください。
+3. ブラウザの印刷ダイアログで、ブラウザに応じて「**Microsoft Print to PDF**」または**「PDFとして保存**」を選択します。
+4. レポートをPDFとして保存するには、**「印刷」**または**「保存」**を選択してください。
+
+### 最新のレポートと脅威インテリジェンスで最新情報を入手する
+
+脅威分析では、さまざまな Microsoft Defender および [Microsoft Security Copilot](https://learn.microsoft.com/ja-jp/copilot/security/microsoft-security-copilot) 機能を活用して統合し、環境に関連する新しいレポートや新しい脅威インテリジェンスが利用可能になったときに、お客様と SOC チームを更新し続けます。
+
+#### 脅威インテリジェンス ブリーフィング エージェントを設定する
+
+脅威インテリジェンス ブリーフィング エージェントを設定して、最新の脅威アクター アクティビティと内部および外部の脆弱性の両方に基づく詳細な技術分析を使用して、適切なタイミングで関連する脅威インテリジェンス レポートを取得します。 エージェントは、Microsoft の脅威データと顧客シグナルを関連付けて、脅威情報に重要なコンテキストを数分で追加し、アナリスト チームの時間や、インテリジェンスの収集と関連付けに費やす日数を節約します。
+
+デプロイが完了すると、脅威インテリジェンス ブリーフィング エージェントが [脅威分析] ページの上部にバナーとして表示されます。
+
+[Image: 脅威分析ページの上部にある Threat Intelligence Briefing Agent バナーのスクリーンショット。]
+
+[Threat Intelligence Briefing Agent について詳しくはこちら](https://learn.microsoft.com/ja-jp/defender-xdr/threat-intel-briefing-agent-defender)
+
+#### カスタム検出を設定し、脅威分析レポートにリンクする
+
+[カスタム検出ルール](https://learn.microsoft.com/ja-jp/defender-xdr/custom-detection-rules#2-create-new-rule-and-provide-alert-details)を設定し、脅威分析レポートにリンクします。 これらのルールがトリガーされ、アラートによってインシデントが生成された場合、そのインシデントにレポートが表示され、他の Microsoft が定義した検出と同様に、[ **関連インシデント** ] タブにインシデントが表示されます。
+
+[Image: 脅威分析オプションが強調表示されたカスタム検出セットアップページのスクリーンショット。]
+
+[カスタム検出ルールの作成と管理について詳しく学ぶ](https://learn.microsoft.com/ja-jp/defender-xdr/custom-detection-rules)
+
+#### レポートの更新に関する電子メール通知を設定する
+
+脅威分析レポートで更新を送信する電子メール通知を設定します。 電子メール通知を作成するには、[Microsoft Defenderの脅威分析の更新に関する電子メール通知を取得する手順に](https://learn.microsoft.com/ja-jp/defender-xdr/m365d-threat-analytics-notifications)従います。
+
+### その他のレポートの詳細と制限事項
+
+脅威分析データを確認するときは、次の要因を考慮してください。
+
+- [ **推奨されるアクション** ] タブのチェックリストには、 [Microsoft セキュア スコア](https://learn.microsoft.com/ja-jp/defender-xdr/microsoft-secure-score) で追跡された推奨事項のみが表示されます。 [ **アナリスト レポート** ] タブで、セキュリティ スコアで追跡されないその他の推奨アクションを確認します。
+- 推奨されるアクションは、完全な回復性を保証するわけではありません。また、改善に必要な最善のアクションのみが反映されます。
+- ウイルス対策関連の統計は、Microsoft Defender ウイルス対策設定に基づいています。
+- 脅威分析のメイン ページの [ **デバイスの構成が正しくない** ] 列には、脅威に関連する推奨アクションがオンになっていない場合に、脅威の影響を受けるデバイスの数が表示されます。 ただし、Microsoft の研究者が推奨されるアクションをリンクしていない場合は、[ **デバイスの構成ミス** ] 列に状態 [ *利用できません*] が表示されます。
+- [脅威分析] ページの [ **脆弱なデバイス** ] 列には、脅威にリンクされている脆弱性のいずれかに対して脆弱なソフトウェアを実行しているデバイスの数が表示されます。 ただし、Microsoft 研究者が脆弱性をリンクしていない場合は、[ **脆弱なデバイス** ] 列に状態 [ *利用できません*] が表示されます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-xdr/threat-analytics-analyst-reports"} -->
+## Microsoft Defender の脅威分析のアナリスト レポート セクションを理解する - Microsoft Defender XDR
+
+- Source: https://learn.microsoft.com/ja-jp/defender-xdr/threat-analytics-analyst-reports
+- Summary: 各脅威分析レポートのアナリスト レポート セクションについて説明します。 脅威、軽減策、検出、高度なハンティング クエリなどの情報を提供する方法について説明します。
+
+**適用対象:**
+
+- Microsoft Defender XDR
+
+各 [脅威分析レポート](https://learn.microsoft.com/ja-jp/defender-xdr/threat-analytics) には、動的セクションと *、アナリスト レポート*と呼ばれる包括的な記述されたセクションが含まれています。 このセクションにアクセスするには、追跡対象の脅威に関するレポートを開き、[ **アナリスト レポート** ] タブを選択します。
+
+[Image: 脅威分析レポートのアナリスト レポート セクション]
+
+*脅威分析レポートのアナリスト レポート セクション*
+
+### さまざまなアナリスト レポートの種類を把握する
+
+脅威分析レポートは、次のいずれかのカテゴリに分類できます。
+
+- **アクティビティ** – 脅威アクターに関連付けられている特定の攻撃キャンペーンに関する情報を提供します。 このレポートでは、攻撃がどのように発生したか、なぜ攻撃を気にする必要があるのか、Microsoft が顧客を保護する方法について説明します。 アクティビティ レポートには、イベントのタイムライン、攻撃チェーン、動作や手法などの詳細も含まれる場合があります。
+- **アクター** – 注目すべきサイバー攻撃の背後にある特定の Microsoft 追跡脅威アクターに関する情報を提供します。 このレポートでは、脅威アクターの動機、業界や地理的なターゲット、戦術、手法、手順 (TCP) について説明します。 アクター レポートには、脅威アクターの攻撃インフラストラクチャ、マルウェア (カスタムまたはオープン ソース)、使用した悪用、およびそれらが参加していた注目すべきイベントやキャンペーンに関する情報も含まれる場合があります。
+- **コア脅威** – 複数のプロファイル レポートを要約して、これらのレポートを使用するか、またはこれらのレポートに関連する脅威の全体像を描きます。 たとえば、脅威アクターはさまざまな手法を使用してオンプレミスの資格情報を盗みます。また、オンプレミスの資格情報の盗難に関する脅威の概要は、ブルートフォース攻撃、Kerberos 攻撃、または情報盗用マルウェアに関する手法レポートにリンクしている可能性があります。 Microsoft 脅威インテリジェンスは、お客様の環境に影響を与える上位の脅威にセンサーを使用して、このレポートの種類にメリットがある可能性のある脅威を評価します。
+- **手法** – 脅威アクターによって使用される特定の手法 (たとえば、PowerShell の悪意のある使用やビジネス 電子メール侵害 (BEC) での資格情報の収集など) と、その手法に関連するアクティビティを検出して Microsoft が顧客を保護する方法に関する情報を提供します。
+- **ツール** – 脅威アクターに関連付けられている特定のカスタム ツールまたはオープン ソース ツールに関する情報を提供します。 このレポートでは、ツールの機能、それを使用する脅威アクターが達成しようとしている可能性のある目標、および Microsoft が関連するアクティビティを検出して顧客を保護する方法について説明します。
+- **脆弱性** – 製品に影響を与える特定の一般的な脆弱性と露出 (CVE) ID または類似の CVEs のグループに関する情報を提供します。 脆弱性レポートでは、通常、脅威アクターや注目すべき攻撃キャンペーンによって使用される脆弱性など、注目すべき脆弱性について説明します。 脆弱性の種類、影響を受けたサービス、ゼロデイまたはインザワイルドの悪用、重大度スコアと潜在的な影響、Microsoft のカバレッジなど、1 つ以上の種類の情報について説明します。
+- **OSINT** (プレビュー) – セキュリティ調査ブログ、脆弱性の開示、信頼できる OSINT フィードなど、一般公開されているオープンソース インテリジェンス (OSINT) ソースから派生した厳選された脅威インテリジェンスを提供します。 各 OSINT 記事には、通常、元のレポートの簡潔な概要、元のソースへの参照リンク、自動的に抽出された侵害のインジケーター (IOC)、マップされた MITRE ATT&CK の戦術と手法、および使用可能な場合の Microsoft 固有の分析または推奨されるアクションが含まれます。 OSINT の記事は、Microsoft ファースト パーティ インテリジェンスと同じ脅威分析エクスペリエンスに表示されますが、 **関連するインシデント**、 **影響を受けた資産**、 **エンドポイントの公開**、 **推奨されるアクション**など、環境固有のタブにはデータがまだ含まれていない場合があります。
+
+### アナリスト レポートをスキャンする
+
+アナリスト レポートの各セクションは、実用的な情報を提供します。 レポートはさまざまですが、ほとんどのレポートには次の表で説明するセクションが含まれています。
+
+| レポート セクション | 説明 |
+| --- | --- |
+| エグゼクティブ サマリー | 脅威のスナップショット。最初に見たとき、その動機、注目すべきイベント、主要なターゲット、個別のツールと手法が含まれる場合があります。 この情報を使用して、業界、地理的な場所、ネットワークのコンテキストで脅威に優先順位を付ける方法を評価します。 |
+| 概要 | 脅威に関する技術的な分析。レポートの種類によっては、攻撃の詳細や、攻撃者が新しい手法や攻撃対象領域を使用する方法が含まれる場合があります。このセクションには、より多くのコンテキストと詳細を提供するために、レポートの種類に応じて、見出しやサブセクションも異なります。 たとえば、脆弱性プロファイルには**影響を受けるテクノロジ**を一覧表示する別のセクションがあり、アクター プロファイルには**ツールと TCP と** **属性**セクションが含まれる場合があります。 |
+| 検出/ハンティング クエリ | 脅威に関連 する アクティビティまたはコンポーネントを表示できる Microsoft セキュリティ ソリューションによって提供される特定の一般的な検出。 このセクションでは、可能な脅威アクティビティをプロアクティブに識別するための ハンティング クエリ も提供します。 ほとんどのクエリは、特に悪意のある可能性のあるコンポーネントや、悪意があると動的に評価できなかった動作を特定するために、検出を補完します。 |
+| MITRE ATT&CK 手法の観察 | 観察された手法が[MITRE ATT&CK攻撃フレームワーク](https://attack.mitre.org/)にどのように対応するか |
+| 推奨事項 | 脅威の影響を停止または減らすのに役立つ実行可能な手順。 このセクションには、脅威分析レポートの一部として動的に追跡されない軽減策も含まれています。 |
+| 関連情報 | レポートの作成時にアナリストによって参照される Microsoft およびサード パーティのパブリケーション。 脅威分析コンテンツは、Microsoft の研究者によって検証されたデータに基づいています。 公開されているサードパーティのソースからの情報は、そのように明確に識別されます。 |
+| 変更ログ | レポートが発行された時刻と、レポートに大幅な変更が加えられた時刻。 |
+
+### 各脅威を検出する方法を理解する
+
+アナリスト レポートには、脅威の検出に役立つさまざまな Microsoft ソリューションからの情報も提供されます。 該当する場合は、次のセクションに記載されている各製品から、この脅威に固有の検出が一覧表示されます。 これらの脅威固有の検出からのアラートは、[脅威分析] ページのアラート ステータス カードに表示されます。
+
+一部のアナリスト レポートでは、疑わしい動作に一般的にフラグを設定するように設計され、追跡対象の脅威に関連付けられていない可能性があるアラートについても説明します。 このような場合、レポートは、関連のない脅威アクティビティによってアラートをトリガーできることと、[脅威分析] ページで提供されているステータス カードで監視されていないことを明確に示しています。
+
+#### Microsoft Defender ウイルス対策
+
+ウイルス対策検出は、 [Windows で Microsoft Defender ウイルス対策](https://learn.microsoft.com/ja-jp/defender-endpoint/microsoft-defender-antivirus-windows) が有効になっているデバイスで使用できます。 これらの検出は、 [Microsoft セキュリティ インテリジェンス](https://www.microsoft.com/en-us/wdsi/threats/)のそれぞれのマルウェア百科事典の説明 (使用可能な場合) にリンクします。
+
+#### Microsoft Defender for Endpoint（エンドポイント用マイクロソフトディフェンダー）
+
+エンドポイントの検出と応答 (EDR) アラートは、 [Microsoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/defender-endpoint/onboard-configure) にオンボードされているデバイスに対して発生します。 これらのアラートは、Defender for Endpoint センサーによって収集されたセキュリティ信号と、強力なシグナル ソースとして機能するその他のエンドポイント機能 (ウイルス対策、ネットワーク保護、改ざん防止など) に依存します。
+
+#### Microsoft Defender for Office 365
+
+アナリスト レポートには、 [Defender for Office 365](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-about) からの検出と軽減策も含まれています。 Defender for Office 365 は、Microsoft 365 サブスクリプションにシームレスに統合され、メール、リンク (URL)、添付ファイル、コラボレーション ツールの脅威から保護します。
+
+#### Microsoft Defender for Identity
+
+[Defender for Identity](https://learn.microsoft.com/ja-jp/defender-for-identity/what-is) は、組織全体の ID 監視をセキュリティで保護するのに役立つクラウドベースのセキュリティ ソリューションです。 オンプレミスの Active Directory とクラウド ID の両方からのシグナルを使用して、組織に向けられた高度な脅威をより適切に特定、検出、調査するのに役立ちます。
+
+#### Microsoft Defender for Cloud Apps（クラウドアプリを守るマイクロソフトのセキュリティサービス）
+
+[Defender for Cloud Apps は](https://learn.microsoft.com/ja-jp/defender-cloud-apps/what-is-defender-for-cloud-apps) 、SaaS アプリケーションに対して完全な保護を提供します。 クラウド アクセス セキュリティ ブローカー (CASB) の基本的な機能、SaaS セキュリティ体制管理 (SSPM) 機能、高度な脅威保護、アプリ間保護を使用して、クラウド アプリ データを監視および保護するのに役立ちます。
+
+#### Microsoft Defender for Cloud
+
+[Defender for Cloud](https://learn.microsoft.com/ja-jp/azure/defender-for-cloud/defender-for-cloud-introduction) は、さまざまな脅威や脆弱性からクラウドベースのアプリケーションを保護するように設計されたセキュリティ対策とプラクティスで構成されるクラウドネイティブ アプリケーション保護プラットフォーム (CNAPP) です。
+
+### 高度なハンティングを使用して微妙な脅威アーティファクトを見つける
+
+検出では追跡対象の脅威を自動的に特定して停止できますが、多くの攻撃アクティビティでは、より多くの検査が必要な微妙なトレースが残されています。 攻撃アクティビティの中には、通常の動作を示すものもあります。そのため、動的に検出すると、操作上のノイズや誤検知が発生する可能性があります。 ハンティング クエリを使用すると、これらの潜在的に悪意のあるコンポーネントまたは動作を事前に見つけることができます。
+
+#### Microsoft Defender の高度なハンティング クエリ
+
+[高度なハンティング](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-overview) では、Kusto クエリ言語に基づくクエリ インターフェイスが提供され、脅威アクティビティの微妙なインジケーターを簡単に見つけ出すことができます。 また、コンテキスト情報を表示し、インジケーターが脅威に接続されているかどうかを確認することもできます。
+
+Microsoft アナリストは、高度なハンティング クエリをアナリスト レポートで調査し、 [高度なハンティング クエリ エディター](https://security.microsoft.com/advanced-hunting)で実行できます。 クエリを使用して、今後の一致に対するアラートをトリガーする [カスタム検出ルール](https://learn.microsoft.com/ja-jp/defender-xdr/custom-detection-rules) を作成することもできます。
+
+#### Microsoft Sentinel クエリ
+
+アナリスト レポートには、 [Microsoft Sentinel のお客様に適用できるハンティング クエリ](https://learn.microsoft.com/ja-jp/azure/sentinel/hunting?tabs=azure-portal)を含めることもできます。
+
+Microsoft Sentinel には、組織のデータ ソース全体でセキュリティ上の脅威を検出するための強力なハンティング検索ツールとクエリ ツールがあります。 セキュリティ アプリやスケジュールされた分析ルールによっても検出されない新しい異常を事前に確認するために、Sentinel ハンティング クエリを使用すると、ネットワーク上に既に存在するデータの問題を見つけるために適切な質問を行うことができます。
+
+### 追加の軽減策を適用する
+
+脅威分析は、特定の [セキュリティ更新プログラム](https://learn.microsoft.com/ja-jp/defender-xdr/threat-analytics#endpoints-exposure-know-the-deployment-status-of-security-updates) と [セキュリティで保護された構成](https://learn.microsoft.com/ja-jp/defender-xdr/threat-analytics#recommended-actions-review-list-of-mitigations-and-the-status-of-your-devices)の状態を動的に追跡します。 これらの種類の情報は、[ **エンドポイントの公開]** タブと [ **推奨されるアクション** ] タブのグラフとテーブルとして使用できます。 これらの推奨事項は反復可能であり、この脅威に適用され、他の脅威にも適用される可能性があります。
+
+これらの追跡された推奨事項に加えて、アナリスト レポートでは、レポートで説明されている脅威または状況のみに固有であるため、動的に監視されない軽減策についても説明する場合があります。 動的に追跡されない重要な軽減策の例を次に示します。
+
+- *.lnk*添付ファイルまたはその他の疑わしいファイルの種類を含む電子メールをブロックする
+- ローカル管理者パスワードをランダム化する
+- フィッシングメールやその他の脅威ベクトルについてエンド ユーザーを教育する
+- 特定の[攻撃面の縮小ルールを](https://learn.microsoft.com/ja-jp/defender-endpoint/attack-surface-reduction/)有効にする
+
+**[エンドポイントの公開**] タブと [**推奨されるアクション**] タブを使用して、脅威に対するセキュリティ体制を評価できますが、これらの推奨事項を使用すると、セキュリティ体制の改善に向けた他の手順を実行できます。 アナリスト レポートのすべての軽減策ガイダンスを慎重に読み、可能な限り適用します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-xdr/threat-analytics-indicators"} -->
+## Microsoft Defenderの脅威分析のアクセス インジケーター (プレビュー) - Microsoft Defender XDR
+
+- Source: https://learn.microsoft.com/ja-jp/defender-xdr/threat-analytics-indicators
+- Summary: 各脅威分析レポートのインジケーター セクションと、それにアクセスする方法について説明します
+
+**適用対象:**
+
+- Microsoft Defender XDR
+
+重要
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここで提供されるいかなる情報に関して、明示または黙示を問わず、いかなる保証も行いません。
+
+各 [脅威分析レポート](https://learn.microsoft.com/ja-jp/defender-xdr/threat-analytics) には、脅威に関連付けられているすべての侵害インジケーター (IOC) を一覧表示する *インジケーター* セクションが含まれています。 Microsoft の研究者は、脅威に関連する新しい証拠を見つけると、これらの IOC をリアルタイムで更新します。 これらの IOC とそのリアルタイム更新情報は、セキュリティ オペレーション センター (SOC) と脅威インテリジェンス アナリストによる修復対応やプロアクティブなハンティングを支援します。 一覧には期限切れの IOC も保持されるため、過去の脅威を調査し、環境内での影響を把握できます。
+
+IOC は、一般的な脅威や脅威キャンペーンのコンテキストで重要な情報であるため、顧客がアクセスできるのは検証済みMicrosoft Defenderだけです。 この記事では、インジケーター セクションにアクセスできる場合にチェックする方法と、ロックを解除しない場合にロックを解除する方法について説明します。
+
+### 脅威分析で IOC を表示する
+
+インジケーター セクションにアクセスするには、[ **脅威分析** ] ページに移動し、追跡対象の脅威に関するレポートを開き、[ **インジケーター** ] タブを選択します。
+
+認証済みの顧客であれば、 **Indicators** タブでIOCのリストをすぐに確認できます。
+
+[Image: 脅威分析レポートの [インジケーター] タブのスクリーンショット。]
+
+認証済み顧客でない場合、「 **Indicators」** タブに「Indicatorsへのアクセスが制限されている」というメッセージが表示されます。
+
+[Image: 脅威分析レポートの制限付きインジケーター タブのスクリーンショット。]
+
+### インジケーターへのアクセスのロックを解除する
+
+**指標**タブをアンロックするには、以下の手順を踏み入れてください:
+
+1. **指標**ページで「**検証完了**」を選択してください。
+2. 必要な情報と補足書類を提出してください。
+3. 「 **認証リクエストを送信**」を選択します。
+
+認証には1時間以上かかることもあります。 終了後は「 **インジケーター」** タブを更新してください。テナントが検証されていれば、IOCのリストが表示されます。
+
+注:
+
+場合によっては、確認プロセス中に追加情報が必要になる場合があります。 これらの要件は電子メールで伝えます。
+
+認証プロセスを経ても **Indicators** セクションにアクセスできない場合は、「 **Indicators** 」ページに表示されるメールアドレスにお問い合わせください。
+
+[Image: 脅威分析レポートの制限付きインジケーター タブのスクリーンショット。連絡先のメール アドレスが表示されています。]
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-xdr/threat-intel-briefing-agent-defender"} -->
+## Microsoft Defender の Security Copilot 脅威インテリジェンス ブリーフィング エージェント - Microsoft Defender XDR
+
+- Source: https://learn.microsoft.com/ja-jp/defender-xdr/threat-intel-briefing-agent-defender
+- Summary: Microsoft Defender で Security Copilot 脅威インテリジェンス ブリーフィング エージェントが何を行うか、設定する方法、ブリーフィングを確認する方法、フィードバックを送信する方法について説明します。
+
+注:
+
+この記事では、Microsoft Defender ポータルでの脅威インテリジェンス ブリーフィング エージェントの埋め込みエクスペリエンスについて説明します。 Security Copilotでのスタンドアロン エクスペリエンスの詳細については、「[脅威インテリジェンス ブリーフィング エージェント (スタンドアロン エクスペリエンス)」](https://learn.microsoft.com/ja-jp/copilot/security/threat-intel-briefing-agent)を参照してください。
+
+脅威インテリジェンス アナリストは、役に立つ実用的なブリーフィングを作成するときに、多くの課題に直面します。 ブリーフィングを作成するには、複数の脅威フィード、ツール、ポータルからデータを収集する必要があります。 アナリストは、このデータをフィルター処理、関連付け、分析して、リスクを組織にマップする必要があります。 この作業はすべて、レポートの作成を開始する前に行われます。 これらの手順は数時間から数日かかることがあるため、ブリーフィングが準備される前に脅威が変わることが多く、ブリーフィングが時代遅れになることもあります。
+
+Microsoft Defender に含まれる Microsoft Security Copilot の脅威インテリジェンス ブリーフィング エージェントは、これらの課題に対処します。 最新の脅威アクター アクティビティと、内部と外部の両方の脆弱性情報に基づいて、数分で脅威インテリジェンスブリーフィングを生成します。 これは、CISO、セキュリティマネージャー、アナリストに重要な状況把握と防御業務の確かな基盤を提供する、用途に即したカスタマイズ済みレポートを作成することで、セキュリティチームの時間節約に役立ちます。
+
+エージェントは、自動化と生成型 AI と広範な脅威インテリジェンス データを使用します。 ブリーフィングを作成する際に、前の手順の結果に基づいて次の各ステップを選択します。 これにより、どの脅威を含めてランク付けするかをリアルタイムで決定できます。 エージェントは、収集された脅威インテリジェンスと脆弱性の結果を、さまざまな対象ユーザーが読んで対処できる明確なレポートに変換します。
+
+脅威インテリジェンス ブリーフィング エージェントは、Microsoft Defender for Endpoint と Microsoft Defender External Attack Surface を有効にしているお客様に最適です。これは、エージェントがこれらのファーストパーティ統合から得られるシグナルとインサイトに基づいて、正確で豊富なコンテキストを備えたレポートを提供するためです。 始める前に、必要な製品、プラグイン、権限が整っているか確認してください。
+
+このビデオを見て、セットアップから最初のブリーフィングの生成まで、脅威インテリジェンスブリーフィング エージェントの動作を確認してください。
+
+### 脅威インテリジェンス ブリーフィング エージェントの場所
+
+脅威インテリジェンスブリーフィング エージェントは、Defender ポータルの [\[脅威分析](https://learn.microsoft.com/ja-jp/defender-xdr/threat-analytics)] ページの上部にバナーとして表示されます。
+
+[Image: [脅威分析] ページの上部にある [脅威インテリジェンスブリーフィング エージェント] バナーのスクリーンショット。]
+
+脅威分析を開くには、ナビゲーション メニューの **[脅威インテリジェンス**&gt;**脅威分析** ] に移動します。
+
+### 前提条件
+
+脅威インテリジェンス ブリーフィング エージェントを設定する前に、次の製品、プラグイン、およびアクセス許可が設定されていることを確認します。
+
+#### 必須製品
+
+このエージェント[を](https://learn.microsoft.com/ja-jp/copilot/security/microsoft-security-copilot)実行するにはMicrosoft Security Copilotが必要です。
+
+#### Security Copilot プラグイン
+
+このエージェントを実行するには、次のプラグインが必要です。
+
+- Microsoft 脅威インテリジェンス
+- Microsoft 脅威インテリジェンス エージェント
+
+次のプラグインは省略可能ですが、出力にさらにコンテキストを追加できます。
+
+- Microsoft Defender 外部攻撃面管理
+
+#### ユーザー アカウントのアクセス許可
+
+重要
+
+**アイデンティティおよび権限要件:** このエージェントはユーザーアカウントまたは新しい エージェントID(サービスプリンシパル)( 推奨)に接続する必要があります。 エージェントは、Defender 外部攻撃面管理とDefender 脆弱性の管理からデータを読み取ることができます。 エージェントを構成する前に、アカウントまたは ID に適切なアクセス許可を設定します。
+
+エージェントまたは作成されたエージェント ID に接続されているユーザー アカウントには、次のアクセス許可が必要です。
+
+**必要なアクセス許可:**
+
+- **Microsoft Defender for Endpoint:** Defender 脆弱性の管理 データへのアクセス
+- **セキュリティ閲覧者:** Threat Analytics とエージェントの結果へのアクセス
+- **セキュリティ 管理:** エージェントのオンボードと構成へのアクセス
+
+**オプションのアクセス許可:**
+
+- **露出管理 (読み取り):**EASM (外部攻撃面管理) データを含む Microsoft セキュリティ露出管理分析情報へのアクセス
+
+**ロールベースのアクセス:**
+
+- 所有者と共同作成者は、脅威インテリジェンス ブリーフィング エージェントによって生成されたレポートをMicrosoft Security Copilot エージェント ライブラリ ページで確認できます
+
+重要
+
+アクセス許可を設定したら、ロールを有効にするために、Microsoft Defender[統合ロールベースのアクセス制御 (RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac) モデルをアクティブにします。
+
+ヒント
+
+エージェントを実行するための専用サービス アカウントを使用して、職務の分離を維持し、セキュリティ監視を強化することを検討してください。
+
+#### エージェントトリガー
+
+このエージェントは、セットアップ時に構成した設定された時間間隔で実行するか、手動で実行します。
+
+### エージェントの識別情報を設定する
+
+サービス プリンシパルは、Microsoft Entra IDのアプリケーション ID であり、アプリが自身の代わりにリソースにアクセスできるようにします。 脅威インテリジェンス ブリーフィング エージェントは、Microsoft Defenderで必要な最小限の読み取りアクセス許可のみを持つ専用[エージェント ID](https://aka.ms/WhatAreAgentIdentities) (サービス プリンシパル) で実行できます。 このセクションでは、最も権限の低い役割を作成または再利用する方法、エージェントのサービスプリンシパルの登録方法、そして最も権限の低い役割を割り当てる方法について説明します。
+
+脅威インテリジェンス ブリーフィング エージェントのエージェント ID を設定する前に、環境内にエージェントがあることを確認してください。 また、次の前提条件も満たしている必要があります。
+
+- サービス プリンシパルを登録し、ロールを割り当てるテナント レベルの管理者権限。
+- Azure CLI がインストールされ、認証されました (az login)。 詳細については、「[Azure CLI の概要](https://learn.microsoft.com/ja-jp/cli/azure/get-started-with-azure-cli)」を参照してください。
+- Defender の統合 RBAC または同等のアクセス許可管理機能へのアクセス権。
+
+エージェント ID を設定するには:
+
+1. **最小限の特権ロールを作成または再利用する**
+
+    次の最小アクセス許可を含むロールを作成するか、既存のロールを再利用します。
+
+    - セキュリティ操作 &gt; セキュリティ データ &gt;**セキュリティ データの基本 (読み取り)**
+    - セキュリティ態勢 &gt; 態勢管理 &gt;**脆弱性管理（読み取り）**
+
+    少なくともこれらのレベルの読み取りアクセスを提供する他のロールを再利用できます。 最小限の特権とスコープの割り当てを狭く適用します。
+2. **エージェントのサービス プリンシパル (エージェント ID) を登録する**
+
+    まず、Microsoft Graphアクセス トークンを取得します。 以下のAzure CLIコマンドは、サービスプリンシパルを登録するために続くcurlリクエストで再利用するMicrosoft Graphベアラートークンを取得します。 テナント管理者として以下のコマンドを実行します:
+
+    ```azurecli
+    TOKEN=$(az account get-access-token \
+       --tenant <your tenant ID> \
+       --resource-type ms-graph \
+       --query accessToken -o tsv)
+    ```
+
+    次に、Microsoft Graph に POST 要求を送信して、テナント内のエージェント ID 用のサービス プリンシパルを登録します。 このリクエストは、エージェントが認証に使用するサービスプリンシパルオブジェクトを作成します:
+
+    ```azurecli
+    curl -X POST https://graph.microsoft.com/v1.0/servicePrincipals \
+       -H "Authorization: Bearer $TOKEN" \
+       -H "Content-Type: application/json" \
+       -d '{
+          "appId": "43d7b169-1d9e-4d32-8cd8-06c5974ed90c"
+       }'
+    ```
+
+    **任意:** サービスプリンシパルが正常に作成されたことを確認するために、以下のGETリクエストを実行します。 このリクエストは、Microsoft GraphでサービスプリンシパルをアプリIDで検索し、その詳細を返すため、セットアップを検証してから進めます。
+
+    ```azurecli
+    curl -X GET "https://graph.microsoft.com/v1.0/servicePrincipals?$filter=appId eq '43d7b169-1d9e-4d32-8cd8-06c5974ed90c'" \
+      -H "Authorization: Bearer $TOKEN"
+    ```
+3. **最小特権ロールをサービス プリンシパルに割り当てる**
+
+    1. Defender ポータルで、**設定**&gt;**ロールとアクセス権限 (統合 RBAC)**&gt;**割り当て**&gt;**割り当ての追加**に移動します
+    2. 以下のパラメーターを指定します。
+        - **プリンシパル：** 手順 2 で作成したサービス プリンシパルを選択します。
+        - **役割：** 手順 1 で説明した 2 つの読み取りアクセス許可を持つカスタム ロールを選択します。
+        - **スコープ：** 必要な最小限のスコープ (特定の資産またはサブスクリプション) を選択します。
+    3. 割り当てを保存します。
+4. **Defender for Endpoint ロールのアクセス許可を構成する**
+
+    統合 RBAC ロールの割り当てに加えて、エージェント ID には、脆弱性とデバイス データにアクセスするために必要な Defender for Endpoint アクセス許可が必要です。
+
+    1. [Microsoft Defender ポータル](https://security.microsoft.com)にサインインします。
+    2. **設定**&gt;**エンドポイント**&gt;**アクセス許可**&gt;**ロール** に移動します。
+    3. 脅威インテリジェンスブリーフィング エージェント ("脅威インテリジェンスブリーフィング エージェント" など) に割り当てられているカスタム ロールを見つけます。
+    4. ロールを編集し、次のアクセス許可が有効になっていることを確認します。
+        - **高度なハンティング** – 読み取り
+        - **脆弱性管理** – 閲覧
+        - **マシン構成** – 読み取り
+        - **デバイス インベントリ** – 読み取り
+    5. 更新が行われた場合は、変更を保存します。
+5. **エージェント ID へのデバイス グループ アクセスの付与**
+
+    エージェント ID は、エンドポイントを含むデバイス グループにもアクセスできる必要があります。 このアクセスがないと、エージェントはデバイスの脆弱性データに対してクエリを実行できません。ブリーフィングの [公開レポート] セクションに "利用できない" と表示されたり、0 件の結果が返されたりすることがあります。
+
+    1. Microsoft Defender ポータルで、**設定**&gt;**Endpoints**&gt;**Device Groups に移動します**。
+    2. 運用エンドポイントを含むデバイス グループごとに、次の手順を実行します。
+        1. デバイス グループを開きます。
+        2. [ **ユーザー アクセス** ] セクションを選択します。
+        3. Threat Intelligence Briefing Agent の ID 情報を追加します。
+        4. **読み取り**アクセス権を割り当てる。
+    3. 変更を保存します。
+6. **アクセス許可が同期されるまで待ってから、エージェントを設定します**
+
+    重要
+
+    エージェントを実行する前に、アクセス許可の更新がMicrosoft Defenderサービス間で同期されるまでの時間を許可します。
+
+    アクセス許可が同期されたら、 脅威インテリジェンスブリーフィング エージェントを設定 し、作成されたエージェント ID を接続します。
+
+### エージェントを設定する
+
+脅威インテリジェンス ブリーフィング エージェントを初めて実行するには、次の手順に従います。
+
+1. [脅威分析] ページの上部にある [脅威インテリジェンスブリーフィング エージェント] バナーで、[ **エージェントのセットアップ**] を選択します。
+
+    [Image: [脅威分析] ページの上部にある [脅威インテリジェンスブリーフィング エージェント] バナーのスクリーンショット。[エージェントのセットアップ] ボタンが強調表示されています。]
+2. 表示されるポップアップ ウィンドウで、エージェントの詳細を確認し、[ **次へ**] を選択します。
+
+    [Image: エージェントの詳細を示す [脅威インテリジェンス ブリーフィング エージェントのセットアップ] ページのスクリーンショット。]
+3. ユーザー アカウントまたはエージェント ID を接続し、[ **続行**] を選択します。 この手順を完了する新しいウィンドウが開きます。
+
+    [Image: ユーザー アカウントを接続する手順を示す [脅威インテリジェンス ブリーフィング エージェントのセットアップ] ページのスクリーンショット。]
+4. エージェントが ID またはアカウントへの接続を完了するまで待ってから、[続行] を選択 **します**。
+
+    [Image: ユーザー アカウントの詳細を示す [脅威インテリジェンス ブリーフィング エージェントのセットアップ] ページのスクリーンショット。]
+5. エージェントの出力をカスタマイズするには、次のパラメーターを指定します。
+
+    - **洞察 力：** エージェントがアクティブな脅威について調査する脆弱性の数。
+    - **参照日数:** エージェントが、お客様の脆弱性に対する脅威を調査するために何日遡るかを示す日数。
+    - **地域：** エージェントが関連する脅威をチェックする地理的領域。
+    - **業界:** エージェントが関連する脅威を確認する対象のセクターまたは業種。
+    - **スケジュールされた実行の設定:** エージェントを手動で実行するか、定期的にブリーフィングを送信するかを選択します。 既定では、エージェントは 7 日ごとに実行されます。
+    - **生成された短い受信者:** エージェントがブリーフィングを送信するユーザーまたは配布グループのメール アドレス。
+
+    [Image: さまざまなパラメーターを示す [脅威インテリジェンス ブリーフィング エージェントのセットアップ] ページのスクリーンショット。]
+6. **エージェントのデプロイ** を選択します。 エージェントがアクティブ化されたら、[脅威分析] ページに戻るか、[ **エージェントの管理** ] を選択してエージェント パラメーターを更新できます。
+
+    [Image: エージェントのデプロイが成功したことを示す [脅威インテリジェンス ブリーフィング エージェントのセットアップ] ページのスクリーンショット。]
+
+### ブリーフィングを表示し、エージェントを管理する
+
+[ **エージェントの実行** ] を選択して、アドホックまたは最新のブリーフィングを生成します。 [ **概要の表示]** を選択して、完全なレポートを表示します。
+
+[Image: [脅威分析] ページの上部にある [脅威インテリジェンスブリーフィング エージェント] バナーのスクリーンショット。[概要の表示] ボタンと [エージェントの実行] ボタンが強調表示されています。]
+
+[ **概要全体を表示**] を選択すると、サイド パネルが開き、脅威の概要と詳細なテクニカル分析が表示されます。 このパネルでは、アクティブに悪用された脆弱性と、組織に対する可能性のある影響について説明します。 レポートをマークダウン ファイルとしてダウンロードするか、その内容をコピーするには、パネルの上部にある一致するアイコンを選択します。
+
+[Image: [脅威分析] ページの [脅威インテリジェンス ブリーフィング エージェント] サイド パネルのスクリーンショット。[ダウンロード] ボタンと [コピー] ボタンが強調表示されています。]
+
+[ **エージェントの管理** ] を選択して、エージェントの設定を表示および管理します。
+
+[Image: [脅威分析] ページの [脅威インテリジェンス ブリーフィング エージェント] サイド パネルのスクリーンショット。[エージェントの管理] ボタンが強調表示されています。]
+
+エージェント設定には、次の方法でアクセスすることもできます。
+
+- エージェント バナーで 3 つのドットを選択し、[エージェントの **管理**] を選択します。
+- Defender ポータルで、セットアップと構成SettingsMicrosoft Defender XDRThreat Intelligence Briefing Agent に移動します。
+
+    [Image: Defender ポータルの [脅威インテリジェンス ブリーフィング エージェントの設定] ページのスクリーンショット。]
+
+### エージェントの出力に関する評価とフィードバックの提供
+
+脅威インテリジェンスブリーフィング エージェントは、生成したレポートをSecurity Copilotスタンドアロン ポータルの [**アクティビティ**] に保存します。 Defender ポータルからこの [アクティビティ] ページにアクセスするには、[脅威インテリジェンス ブリーフィング エージェントの設定] ページで [ **エージェント アクティビティの表示** ] を選択します。
+
+[Image: Defender ポータルの [脅威インテリジェンス ブリーフィング エージェントの設定] ページのスクリーンショット。[エージェント アクティビティの表示] ボタンが強調表示されています。]
+
+[アクティビティ] ページには、脅威インテリジェンス ブリーフィング エージェントがレポート、生成方法、および状態を生成するために実行された時間が表示されます。 エージェントの出力を評価するには、いずれかのレポートを選択します。
+
+[Image: Security Copilotスタンドアロン ポータルの [脅威インテリジェンス ブリーフィング エージェント] アクティビティ ページのスクリーンショット。]
+
+脅威ブリーフィングの生成に向けたエージェントの進行状況を表示するには、[ **アクティビティの表示**] を選択します。 この選択により、アクティビティ マップが開き、アクティビティの詳細が表示されます。これにより、エージェントが実行して出力を生成する手順の透明性が提供されます。 脅威インテリジェンス ブリーフィング エージェントは、ブリーフィングを構築する際に、前のステップの結果に基づいて次のステップを動的に選択します。
+
+[Image: Security Copilot スタンドアロン ポータルの脅威インテリジェンス ブリーフィング エージェント レポートのスクリーンショット。[アクティビティの表示] ボタンが強調表示されています。]
+
+[Image: 脅威インテリジェンス ブリーフィング エージェント レポート アクティビティ マップのスクリーンショット。]
+
+ブリーフィングに関するフィードバックを共有するには、**高評価**または**低評価**のアイコンを選択します。 表示されたウィンドウで、テキスト ボックスにフィードバックを入力し、[ **送信]** を選択します。 エージェントにフィードバックを送信してあなたの好みを学習できるようにしたり、Microsoft に送信して結果の改善に役立てたりすることができます。
+<!-- /MSL-PAGE -->
 
 ---
 
@@ -9,8 +1262,6 @@ Pages in this file: 67
 ## Microsoft DefenderでIntel explorerを使う - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/threat-intelligence-explorer
-- Service: defender-xdr
-- Article date: 2026-09-02
 - Summary: Microsoft DefenderポータルでIntel Explorerを使って脅威インテリジェンスを検索、作成、管理、調査する方法を学びましょう。
 
 Intel Explorerは、Microsoft Defenderポータル内で脅威インテリジェンスを検索・調査するための集中的な体験を提供します。 また、Intel Explorerを使ってMicrosoft Sentinelの脅威インテリジェンスを作成・管理することもできます。
@@ -293,8 +1544,6 @@ Important
 ## Microsoft Defenderにおける新しい脅威インテリジェンス体験への移行 - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/threat-intelligence-transition
-- Service: defender-xdr
-- Article date: 2026-08-31
 - Summary: Microsoft Defenderの脅威インテリジェンス体験で何が変わったのか、ナビゲーション、検索、フィルター、脅威インテリジェンスの種類、関係性などを学びましょう。
 
 Microsoft Defenderポータルの新しい脅威インテリジェンス体験は、脅威インテリジェンスの機能を**概要と** **インテルエクスプローラー**の2つの主要なページに統合します。
@@ -343,8 +1592,6 @@ Intel Explorerは、サポートされている脅威インテリジェンスタ
 ## 業界テストの上位スコアリング - Microsoft Defender - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/top-scoring-industry-tests
-- Service: defender-xdr
-- Article date: 2021-02-16
 - Summary: Microsoft Defenderの最新のスコアと分析を表示します。 個別の試験 (AV-TEST、AV Comparatives、 SE Labs、MITRE ATT&CK) で高いスコアを一貫して達成しています。 最新のスコアと分析をご覧ください。
 
 [Microsoft Defender XDR](https://www.microsoft.com/security/business/threat-protection/integrated-threat-protection)テクノロジは、独立したテストで一貫して高いスコアを達成し、エンタープライズ脅威保護機能の強さを実証します。 Microsoft は、これらのテスト スコアについて透明性を保つことを目指しています。 このページでは、結果の概要を示し、分析を提供します。
@@ -437,8 +1684,6 @@ Microsoft Defender for Endpoint 内の機能は、業界のウイルス対策の
 ## Microsoft Defender XDR サービスに関する問題のトラブルシューティング - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/troubleshoot
-- Service: defender-xdr
-- Article date: 2026-07-02
 - Summary: ライセンス、アラート、ファイルの送信、ServiceNow 統合など、既知のMicrosoft Defender XDR サービスの問題の解決策と回避策を見つけます。
 
 Microsoft Defender XDR サービスを使用すると、問題が発生する可能性があります。 次のセクションでは、解決策と回避策について説明します。 始める前に、あなたの環境がその [前提](https://learn.microsoft.com/ja-jp/defender-xdr/prerequisites)条件を満たしているかを確認してください。 ここで解決されていない問題に遭遇した場合は、[Microsoft サポートに連絡](https://support.microsoft.com/contactus)してください。
@@ -560,8 +1805,6 @@ Warnung
 ## Microsoft Defenderのグラフ アイコンと視覚化 - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/understand-graph-icons
-- Service: defender-xdr
-- Article date: 2025-09-30
 - Summary: Microsoft Defenderで攻撃パス、ブラスト半径、エンティティリレーションシップを視覚化するときにグラフ ノードとエッジで使用されるさまざまなアイコンについて説明します
 
 Microsoft Defender対話型グラフを使用して、環境内のエンティティ間の攻撃パス、[爆発半径](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-incidents#view-blast-radius-graphs)、リレーションシップを視覚化します。 これらの視覚化は、脅威または攻撃の可能性を鳥瞰的に把握し、あなたとセキュリティ運用 (SOC) チームが迅速に調査および [捜索](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-graph) できるようにします。
@@ -640,8 +1883,6 @@ Defender ポータルで生成されたグラフは、 ノード と エッジ�
 ## 米国政府向けのMicrosoft Defender XDR - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/usgov
-- Service: defender-xdr
-- Article date: 2021-12-07
 - Summary: 使用可能な米国政府の要件と機能のMicrosoft Defender XDRについて説明します
 
 **適用対象:**
@@ -736,8 +1977,6 @@ Event Streaming API テーブルの詳細な一覧については、[Event Strea
 ## Microsoft ウイルス イニシアチブ - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/virus-initiative-criteria
-- Service: defender-xdr
-- Article date: 2024-12-02
 - Summary: Microsoft ウイルス イニシアチブ (MVI) は、ウイルス対策またはマルウェア対策製品を Windows と統合し、テレメトリを Microsoft と共有する組織を支援します。
 
 Microsoft ウイルス イニシアチブ (MVI) は、お客様が安全に保つために信頼しているセキュリティ ソリューションを組織が改善するのに役立ちます。 優れたパフォーマンス、信頼性、互換性を備えたエクスペリエンスの向上をサポートするためのツール、リソース、知識を提供します。
@@ -781,8 +2020,6 @@ organizationがこれらの条件を満たし、参加に関心がある場合�
 ## Microsoft Defender XDR の新機能 - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/whats-new
-- Service: defender-xdr
-- Article date: 2026-11-16
 - Summary: Microsoft Defender XDR の新しい特徴と機能の一覧
 
 Microsoft Defender XDR の新しい特徴と機能を一覧で示します。
@@ -798,6 +2035,13 @@ Microsoft Defender XDR の新しい特徴と機能を一覧で示します。
 - [Microsoft Purview の新機能](https://learn.microsoft.com/ja-jp/purview/whats-new)
 
 製品の更新プログラムや重要な通知は、[メッセージ センター](https://admin.microsoft.com/Adminportal/Home#/MessageCenter)で受け取ることもできます。
+
+### 2026 年 12 月
+
+- (プレビュー) **侵害されたアプリケーション ID に対する攻撃の自動中断**: Microsoft Defender XDR は、Microsoft Entra ID で[侵害されたアプリケーションのサービス プリンシパルを無効化](https://learn.microsoft.com/ja-jp/defender-xdr/automatic-attack-disruption#app-compromise)し、エージェント型攻撃フレームワーク (AOF) を使った攻撃を阻止できるようになりました。
+- (プレビュー) **AOF攻撃時のサーバー隔離**:自動攻撃中断は通常、エンドユーザーのワークステーションのみを隔離します。 Defenderが侵害にAOFが関与していると判断した場合、攻撃者の進行を阻止するために[サーバーを隔離することも](https://learn.microsoft.com/ja-jp/defender-xdr/configure-attack-disruption#automatic-device-isolation-prerequisites-and-safeguards-preview)可能です。
+- (プレビュー)高度なハンティングにおける新しい[SOCHealth](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-sochealth-table)テーブルは、サポートされているMicrosoft Defenderワークロードの健康記録を一箇所にまとめました。 最初にサポートされているワークロードは自動化です。Microsoft Defender 上で実行されるアクションやプレイブック(何が実行されたか、成功したか、なぜ失敗したかなど)が含まれます。 失敗した自動化、承認待ちのアクション、失敗した統合を見つけるのに使えます。 詳細については、[Microsoft Defender ポータルの「SOCHealth監視](https://learn.microsoft.com/ja-jp/defender-xdr/sochealth-overview)」を参照してください。
+- (プレビュー)アドバンスハンティングの [DisruptionAndResponseEvents](https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-disruptionandresponseevents-table) テーブルは、各自動攻撃中断アクション要求の結果(成功、失敗、またはスキップ)を記録し、アクションをトリガーしたアラートにリンクします。 新しい列には `AlertId` と `FailureReason`が含まれます。
 
 ### 2026 年 11 月
 
@@ -865,7 +2109,7 @@ Microsoft Defender XDR の新しい特徴と機能を一覧で示します。
 
 - (プレビュー)特定のインシデントに関連する自動攻撃の中断と予測シールド アクションの現在の状態を表示できるようになりました。 このデータは、インシデント ページの [ **アクティビティ** ] タブで表示します。 [詳細情報](https://learn.microsoft.com/ja-jp/defender-xdr/autoad-results#track-the-action-status-in-the-activities-tab-preview)
 - (プレビュー)高度なハンティングの `AIAgentsInfo` テーブルには、Microsoft 365 環境で動作する AI エージェントをより詳細に把握できる追加の列が含まれるようになりました。 これらのフィールドにより、対象範囲が Copilot Studio 以外にも拡大され、Microsoft Foundry、サード パーティ製マーケットプレース、カスタム基幹業務エージェントなど、あらゆる種類のエージェントが含まれるようになります。
-- (GA) [組み込みのアラート チューニング ルール](https://learn.microsoft.com/ja-jp/defender-xdr/investigate-alerts#built-in-alert-tuning-rules) が一般公開されました。 組み込みのアラート チューニング ルールは、自動調査と応答 (AIR) 調査と電子メール通知に影響を与えることなく、Defender for Endpoint と Defender for Office 365の一般的な問題のあるアクティビティからのアラートを抑制します。
+- (GA) [組み込みのアラート チューニング ルール](https://learn.microsoft.com/ja-jp/defender-xdr/alert-tuning#built-in-alert-tuning-rules) が一般公開されました。 組み込みのアラート チューニング ルールは、自動調査と応答 (AIR) 調査と電子メール通知に影響を与えることなく、Defender for Endpoint と Defender for Office 365の一般的な問題のあるアクティビティからのアラートを抑制します。
 - Microsoft Defender Experts MDR のお客様は、Microsoft Defender ポータルのナビゲーション メニューで、**Defenderエキスパート**を個別のエントリとして表示できるようになりました。 この機能は、サービスへの一貫性のある予測可能なアクセスを提供するポータル内エクスペリエンスとして、既存のホーム ページの状態カードに追加されます。 [詳細はこちら](https://learn.microsoft.com/ja-jp/defender-xdr/defender-experts/defender-experts-mdr-start-using)。
 
 ### 2026 年 3 月
@@ -982,8 +2226,6 @@ Microsoft Defender XDR の新しい特徴と機能を一覧で示します。
 ## Microsoft Defender統合ロールベースのアクセス制御 (RBAC) の新機能 - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/whats-new-in-microsoft-defender-urbac
-- Service: defender-xdr
-- Article date: 2025-07-06
 - Summary: Microsoft Defender統合ロールベースのアクセス制御 (RBAC) の最新リリースで使用できる機能を確認する
 
 この記事では、Microsoft Defender統合ロールベースのアクセス制御 (RBAC) の最新リリースに関する新機能と重要な製品更新プログラムについて説明します。
@@ -1101,8 +2343,6 @@ Microsoft Defender統合 RBAC モデルの一部として、アクセスを制�
 ## Microsoft Defender XDR を使用したゼロ トラスト - Microsoft Defender XDR
 
 - Source: https://learn.microsoft.com/ja-jp/defender-xdr/zero-trust-with-microsoft-365-defender
-- Service: defender-xdr
-- Article date: 2026-09-10
 - Summary: Microsoft Defender XDRは、強力なゼロ トラスト戦略とアーキテクチャに貢献します。
 
 **適用対象:**
@@ -1151,8 +2391,6 @@ Defenderポータルにおける統合セキュリティ運用がゼロ トラ�
 ## Microsoft Security Exposure Management のドキュメント - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management
-- Service: exposure-management
-- Article date: 2026-06-23
 - Summary: Microsoft Security Exposure Management の使用を開始する
 
 セキュリティ体制の統一されたビューを提供します。 セキュリティ分析情報を調査し、重要な資産を特定し、攻撃対象領域とセキュリティ リスクを軽減します。
@@ -1222,8 +2460,6 @@ Defenderポータルにおける統合セキュリティ運用がゼロ トラ�
 ## Codename MDASH を使い始める - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/ai-code-security-onboarding
-- Service: exposure-management
-- Article date: 2026-08-31
 - Summary: 使用条件に同意し、Microsoft Foundry リソースを接続し、エージェント コード スキャンのセットアップを完了することで、Microsoft Defender ポータルでエージェント コードセキュリティをオンボードします。
 
 開始する前にすべてが整っていることを確認してから、手順に従って、組織をエージェント コード セキュリティ、コード名 MDASH に接続し、コードでスキャンの実行を開始します。
@@ -1340,11 +2576,15 @@ Defender CLI を使用してエージェント コード セキュリティを�
 ## Codename MDASH の概要 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/ai-code-security-overview
-- Service: exposure-management
-- Article date: 2026-08-26
 - Summary: Codename MDASH - Agentic コード スキャナーがマルチモデル エージェント AI システムを使用して、従来の静的分析以外の深さと精度でコードの脆弱性を検出する方法について説明します。
 
 コードネームMDASHは、Microsoft Defender内のエージェントコードスキャナーで、マルチモデルのエージェントAIシステムを用いて、セキュリティおよびエンジニアリングチームがかつてないほどの深さと精度でコードの脆弱性を検出・修正するのを支援します。
+
+### ライセンス要件
+
+プレビュー中にコードネーム MDASH を使用するには、組織が Microsoft Defender XDR へのアクセスを提供するプランを持っている必要があります。 対象プランの完全な一覧については、[Microsoft Defender XDR ライセンス要件](https://learn.microsoft.com/ja-jp/defender-xdr/prerequisites#licensing-requirements)をご覧ください。
+
+ライセンス要件を満たしても、コードネーム MDASH へのアクセスが自動的に付与されるわけではありません。 また、Microsoftの顧客適格要件を満たし、プレビューに参加するための承認を得る必要があります。
 
 ### どのように機能するのか
 
@@ -1410,6 +2650,7 @@ MDASHはファイルの拡張子に基づいてプロジェクトの言語を自
 - `*.login.microsoftonline.com`
 - `*.graph.microsoft.com`
 - `aspm-data-externalapi-prd.security.aspm.microsoft.com`
+- `*.aspm.security.cloud.microsoft.com`
 
 **GitHub Actions (OIDC) に必須**
 
@@ -1489,8 +2730,6 @@ MAI Cyber 統合を有効にすることを選択したお客様向けに、こ�
 ## armis OT データ コネクタを Microsoft Security Exposure Management に統合する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/armis-data-connector
-- Service: exposure-management
-- Article date: 2026-07-07
 - Summary: Microsoft Security Exposure Management で Armis OT データ コネクタを設定する方法について説明します。
 
 Armis OT データ コネクタを使用すると、Armis から Microsoft Security Exposure Management に OT データを取り込みます。
@@ -1552,8 +2791,6 @@ Armis OT データ コネクタは、次の資産とデバイスのプロパテ�
 ## エージェント型コードの脆弱性を自動修正 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/auto-fix-ai-vulnerabilities
-- Service: exposure-management
-- Article date: 2026-05-27
 - Summary: Defender CLI を使用して、エージェント コード スキャン結果から AI を利用したコード修正を生成する方法について説明します。
 
 エージェント コード スキャンを実行した後、 `defender fix` を使用して、スキャン結果から AI を利用したコード修正を生成します。
@@ -1587,8 +2824,6 @@ defender fix ./results.sarif --severity low
 ## Microsoft セキュリティ露出管理で重要な資産を確認して分類する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/classify-critical-assets
-- Service: exposure-management
-- Article date: 2025-09-08
 - Summary: Microsoft セキュリティ露出管理で重要な資産を管理する方法について説明します。
 
 [Microsoft セキュリティ露出管理](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management)は、ビジネスクリティカルな資産を安全かつ利用可能な状態に保ちます。 重要な資産は、SOC チームがorganizationのセキュリティ体制を改善するための取り組みに優先順位を付けるのに役立ちます。 重要な資産に焦点を当てることで、最も重要な資産がデータ侵害や運用の中断のリスクから保護されます。 この記事では、重要な資産を操作する方法について説明します。
@@ -1746,8 +2981,6 @@ Microsoft Defender ポータルで、新しいカスタムクリティカルア�
 ## コードネーム MDASH - FAQ - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/codename-mdash-faq
-- Service: exposure-management
-- Article date: 2026-07-14
 - Summary: Codename MDASH - Agentic コード スキャナー Microsoft Defender についてよく寄せられる質問。
 
 ### Codename MDASH の機能
@@ -1878,11 +3111,15 @@ Codename MDASHはGPT-5.3-Codexが利用できない場合、自動的にGPT-5.4�
 ## Microsoft Security Exposure Management でデータ コネクタを構成する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/configure-data-connectors
-- Service: exposure-management
-- Article date: 2026-06-30
 - Summary: Microsoft Security Exposure Management でデータ コネクタを構成する方法について説明します。
 
-[Microsoft セキュリティ露出管理](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management)は、すべてのデジタル資産からセキュリティ態勢データを集約し、攻撃面をマップし、最もリスクの高い領域にセキュリティ対策を集中できるようにします。 Microsoft Defender for Endpoint、Microsoft Defender for Identity、Microsoft Defender for Cloud、Microsoft Entra ID などの Microsoft セキュリティ製品からのデータは、自動的に取り込まれ、露出管理内で統合されます。 さまざまな外部データ ソースに接続することで、このデータをさらに強化および拡張できます。
+Microsoft Security Exposure Management のデータ コネクタは、現在プレビュー版として提供されています。 一般提供時の価格を含む詳細は、「 [データコネクタの概要](https://learn.microsoft.com/ja-jp/security-exposure-management/overview-data-connectors)」を参照してください。
+
+Important
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。
+
+[Microsoft Security Exposure Management は](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management)、すべてのデジタル資産にわたるセキュリティ体制データを統合することで、アタック サーフェスを把握し、リスクが最も高い領域にセキュリティ対策を集中できるようにします。 Microsoft Defender for Endpoint、Microsoft Defender for Identity、Microsoft Defender for Cloud、Microsoft Entra ID などの Microsoft セキュリティ製品からのデータは、自動的に取り込まれ、露出管理内で統合されます。 さまざまな外部データ ソースに接続することで、このデータをさらに強化および拡張できます。
 
 ### 前提条件
 
@@ -1911,7 +3148,7 @@ Codename MDASHはGPT-5.3-Codexが利用できない場合、自動的にGPT-5.4�
 
 注:
 
-**OT データ コネクタは、**Microsoft Defender ポータルで別のセットアップ フローを使用します。 Armis、Dragos、または Forescout を構成するには、 [OT データ コネクタ](https://learn.microsoft.com/ja-jp/security-exposure-management/ot-data-connectors)を参照してください。
+**OTデータコネクタは**、Microsoft Defenderポータル内で異なるセットアップフローを使用します。 Armis、Dragos、または Forescout を構成するには、 [OT データ コネクタ](https://learn.microsoft.com/ja-jp/security-exposure-management/ot-data-connectors)を参照してください。
 
 1. 外部データ コネクタに該当する前提条件の手順を完了します。 各コネクタには、有効な資格情報を設定し、接続を作成するための次の明示的な手順があります。
 
@@ -1921,7 +3158,7 @@ Codename MDASHはGPT-5.3-Codexが利用できない場合、自動的にGPT-5.4�
     - [Tenable](https://learn.microsoft.com/ja-jp/security-exposure-management/tenable-data-connector)
     - [Armis](https://learn.microsoft.com/ja-jp/security-exposure-management/armis-data-connector)
     - [ドラゴス](https://learn.microsoft.com/ja-jp/security-exposure-management/dragos-data-connector)
-    - [Forescout](https://learn.microsoft.com/ja-jp/security-exposure-management/forescout-data-connector)
+    - [フォアスカウト](https://learn.microsoft.com/ja-jp/security-exposure-management/forescout-data-connector)
     - [Wiz](https://learn.microsoft.com/ja-jp/security-exposure-management/wiz-data-connector)
     - [Palo Alto Prisma](https://learn.microsoft.com/ja-jp/security-exposure-management/palo-alto-prisma-data-connector)
 2. [露出管理] ナビゲーションの **[データ コネクタ]** に移動します。
@@ -1966,8 +3203,6 @@ Codename MDASHはGPT-5.3-Codexが利用できない場合、自動的にGPT-5.4�
 ## エージェント型コード セキュリティ用の Azure DevOps コネクタを作成する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/create-azure-devops-connector
-- Service: exposure-management
-- Article date: 2026-07-06
 - Summary: Azure DevOps組織をMicrosoft Defenderに接続し、リポジトリ全体でリモートのオンデマンド エージェント型コード スキャンを有効にしましょう。
 
 Azure DevOps(ADO)コネクターは、Azure DevOpsをソースコード管理(SCM)プラットフォームとして使用する組織向けのエージェント型コードセキュリティの推奨オンボーディングパスです。 シンプルなフローで Azure DevOps 組織に接続し、その組織のリポジトリをオンボードできます。 リポジトリをオンボードした後は、オンボードされたリポジトリのリモート オンデマンド エージェント スキャンをトリガーできます。
@@ -2009,7 +3244,7 @@ Defender テナントで Cloud Security が既にアクティブ化されてい�
 
 Defender ポータルで、**MDASH イニシアチブ**&gt;**設定**に移動します。 MDASH イニシアティブへのアクセスの詳細については、「 [エントリ ポイント](https://learn.microsoft.com/ja-jp/security-exposure-management/ai-code-security-onboarding)」を参照してください。
 
-- **[エージェント型コード スキャン管理]** で **[ソース コード環境]** の横にある **[別のものを追加]** を選択してから **Azure DevOps*** を選択します。***Azure DevOps*****コネクター フローにリダイレクトされます。***
+- **[エージェント型コード スキャン管理]** で **[ソース コード環境]** の横にある **[別のものを追加]** を選択してから **Azure DevOps** *を選択します。***Azure DevOps*****コネクター フローにリダイレクトされます。***
 - 必要に応じて、コネクタ名を入力します。 空白のままにすると、既定の名前が自動的に割り当てられます。
 - **次へ**を選択します。
 
@@ -2073,8 +3308,6 @@ Azure DevOpsコネクタを有効化すると、オンボーディングされ�
 ## エージェント コード セキュリティ用のGitHub コネクタを作成する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/create-github-connector
-- Service: exposure-management
-- Article date: 2026-07-06
 - Summary: GitHub組織をMicrosoft Defenderに接続して、リポジトリ全体のリモート オンデマンド エージェント コード スキャンを有効にします。
 
 GitHub コネクタは、エージェント コード セキュリティに推奨されるオンボード パスです。 これにより、GitHub組織を接続し、簡単なフローを通じてリポジトリをオンボードできます。 リポジトリをオンボードした後は、オンボードされたリポジトリのリモート オンデマンド エージェント スキャンをトリガーできます。
@@ -2109,7 +3342,7 @@ Defender テナントで Cloud Security が既にアクティブ化されてい�
 
 1. Defender ポータルで、MDASH Initiative &gt;**Settings** に移動します。 MDASH イニシアティブへのアクセスの詳細については、「 [エントリ ポイント](https://learn.microsoft.com/ja-jp/security-exposure-management/ai-code-security-onboarding)」を参照してください。
 
-- **Agentic のコードスキャン管理**で、**ソースコード環境**の横にある**別の環境を追加**を選択し、**GitHub*** を選択します。***GitHub*****コネクタのフロー***にリダイレクトされます。
+- **Agentic のコードスキャン管理**で、**ソースコード環境**の横にある**別の環境を追加**を選択し、**GitHub** *を選択します。***GitHub*****コネクタのフロー***にリダイレクトされます。
 - 必要に応じて、コネクタ名を入力します。 空白のままにすると、既定の名前が自動的に割り当てられます。
 - **次へ**を選択します。
 
@@ -2177,8 +3410,6 @@ GitHub コネクタをアクティブ化すると、オンボードされたリ�
 ## Microsoft セキュリティ露出管理の重要な資産管理の概要 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/critical-asset-management
-- Service: exposure-management
-- Article date: 2025-07-30
 - Summary: Microsoft セキュリティ露出管理の重要な資産管理について説明します。
 
 [Microsoft セキュリティ露出管理](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management)は、デバイス、ID、クラウド リソースなど、すべてのドメインでビジネスクリティカルな資産の識別と優先順位付けを効率化し、リスク マネージャーと SOC チームが最も重要な作業に集中し、攻撃面の全体的なリスクを軽減できるようにします。 Defender ポータルでの Defender for Cloud の統合により、資産分類では、エンドポイント、クラウド環境、外部攻撃面にまたがる統合されたインベントリがカバーされるようになりました。 資産分類は、組織のコンテキストを反映するように手動で微調整できる独自の分類子によって駆動されます。 この記事では、Critical Assets Protection フレームワーク内で資産の識別と分類に使用される基盤となるメカニズムについて詳しく説明します。
@@ -2249,8 +3480,6 @@ Microsoft Defender XDRのアラートまたはインシデント調査からこ�
 ## Microsoft セキュリティ露出管理での攻撃面管理の概要 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/cross-workload-attack-surfaces
-- Service: exposure-management
-- Article date: 2025-10-26
 - Summary: Microsoft セキュリティ露出管理での攻撃面管理について説明します。 s
 
 [Microsoft セキュリティ露出管理](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management)は、オンプレミス、クラウド、ハイブリッド環境にまたがるワークロード間攻撃表面を視覚化、分析、修復するのに役立ちます。 Defender ポータルでの Defender for Cloud の統合により、攻撃表面管理には、オンプレミスとクラウドのコンテキストをブリッジするハイブリッド攻撃パスが含まれており、デジタル資産全体を包括的に可視化できます。
@@ -2298,8 +3527,6 @@ Microsoft Defender XDRのアラートまたはインシデント調査からこ�
 ## Defender CLI をインストールして実行する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/defender-cli
-- Service: exposure-management
-- Article date: 2026-08-18
 - Summary: CLI Defenderダウンロードしてインストールし、ターミナルからエージェント コード スキャンを実行します。
 
 Defender CLIは、Microsoft DefenderのMDASHおよびその他のセキュリティスキャナー用のコマンドラインツールです。 マルチモデルのエージェントAIシステムを用いて、セキュリティおよびエンジニアリングチームがコードの脆弱性を検出し、修正するのを支援します。 Defender CLIを通じて、エージェントティックなコードスキャンを実行し、ローカルやCI/CDパイプライン内で修正を適用できます。 Defender CLIはWindows、macOS、Linux向けにスタンドアロン実行ファイルとして配布されています。
@@ -2354,7 +3581,7 @@ chmod +x defender
 
 デフォルトではスキャンは非同期で実行されます。 つまり、スキャンを送信してもスキャナーは完了を待つことはありません。 すぐに終了し、 **ジョブID**を返します。 ジョブIDは永続的な参照として機能し、その後スキャン結果アーティファクトのダウンロード、ジョブのキャンセル、ジョブ完了の待機、または現在の状態の照会に利用できます。
 
-以下のコマンドでは、 `<TARGET_SOURCE>` のプレースホルダーをターゲットのソースコードディレクトリへのパスのいずれかに置き換えます。例えば `my-code\project1`。 コードのディレクトリ内でDefender CLIを実行している場合は、`.`を現在のディレクトリを参照してください。
+以下のコマンドでは、 `<TARGET_SOURCE>` プレースホルダーをターゲットのソースコードディレクトリへのパス(例: `my-code\project1`)に置き換えます。 コードのディレクトリ内でDefender CLIを実行している場合は、`.`を現在のディレクトリを参照してください。
 
 ```bash
 # Step 1: Submit and get a job ID
@@ -2377,7 +3604,7 @@ chmod +x defender
 | `Standard` | GPT-5.4、GPT-5.3-Codex、GPT-5.4-Mini | 汎用エージェントコードスキャン(標準構成)。 |
 | `mai-cyber` (プレビュー) | GPT-5.4、GPT-5.3-Codex、GPT-5.4-Mini + MAI-Cyber-1.1-Flash | ベースライン モデルをサイバー特化型の MAI-Cyber-1.1-Flash モデルで拡張することが望ましいです。 |
 
-利用可能な構成と現在のデフォルトを参照してください:
+利用可能な構成と現在のデフォルトをご確認ください:
 
 ```bash
 ./defender scan profile model list
@@ -2415,7 +3642,7 @@ Defender CLIの`status`コマンドは、コードネームMDASHで追跡され�
 
 ### 結果をダウンロードしてください
 
-スキャンはデフォルトで非同期で動作し、完了までに時間がかかります。 ジョブの状況を繰り返しチェックする代わりに、 `wait` コマンドはジョブ完了を待ち、結果をSARIFファイルにダウンロードします。 詳細は、 [端末からのエージェントティックコードスキャン結果のレビュー](https://learn.microsoft.com/ja-jp/security-exposure-management/review-terminal-results)を参照してください。
+スキャンはデフォルトで非同期で実行されます。 ジョブの状況を繰り返しチェックする代わりに、 `wait` コマンドはジョブ完了を待ち、結果をSARIFファイルにダウンロードします。 詳細は、 [端末からのエージェントティックコードスキャン結果のレビュー](https://learn.microsoft.com/ja-jp/security-exposure-management/review-terminal-results)を参照してください。
 
 次のコマンドはスキャン `<JOB_ID>` が終わるのを待ってから、結果を `results.sarif`に保存します。
 
@@ -2470,8 +3697,6 @@ Defender CLIの問題をトラブルシューティングする際、管理者�
 ## エージェント コード セキュリティ用の Defender CLI のセットアップ - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/defender-cli-authentication
-- Service: exposure-management
-- Article date: 2026-08-13
 - Summary: エージェント コード スキャンをローカルまたは CI/CD パイプラインで実行するように、Defender CLI 認証を設定します。
 
 Defender CLI 認証を使用して、エージェント コード スキャンをローカルまたは CI/CD パイプラインで実行します。
@@ -2629,8 +3854,6 @@ az login \
 ## Defender CLI の CI/CD の例 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/defender-cli-cicd
-- Service: exposure-management
-- Article date: 2026-06-01
 - Summary: CI/CD パイプラインで Defender CLI を使用してエージェント コード スキャンを実行するためのサンプル GitHub Actions ワークフロー。
 
 このサンプルGitHub Actionsワークフローは、実行時に CLI Defenderダウンロードし、環境変数として資格情報を渡し、ファイル システム スキャンと AI スキャン送信の両方を実行します。 これをベースラインとして使用し、トリガー、パス スコープ、シークレット名をリポジトリの標準に合わせて調整します。
@@ -2675,8 +3898,6 @@ jobs:
 ## Defender Code Security スキルの概要 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/defender-code-security-plugin
-- Service: exposure-management
-- Article date: 2026-06-28
 - Summary: Defender Code Security スキルを使用して、エージェント型コード スキャンの結果とローカル スキャンをコーディング エージェントに組み込み、ターミナルを離れることなく脆弱性を見つけて修正する方法を学びましょう。
 
 Defender Code Security スキルは、Microsoft Defender agentic (Codename MDASH) のスキャン結果を表示し、チャット内でインラインのローカル セキュリティ スキャンを実行する機能を追加して、コーディング エージェントを拡張します。 開発者は、リポジトリの最新のスキャン結果を取得し、SAST、SCA、IaC、シークレットスキャンを作業ツリーで実行し、AI によって生成された修正を受け入れます。すべてターミナルを離れたり、ポータルを開いたりすることはありません。
@@ -2769,8 +3990,6 @@ Note
 ## Microsoft Security Exposure Management に Dragos OT データ コネクタを統合する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/dragos-data-connector
-- Service: exposure-management
-- Article date: 2026-07-07
 - Summary: Microsoft Security Exposure Management で Dragos OT データ コネクタを設定する方法について説明します。
 
 Dragos OT データ コネクタを使用すると、Dragos から Microsoft Security Exposure Management に OT データを取り込みます。
@@ -2832,8 +4051,6 @@ Dragos OT データ コネクタは、次の資産とデバイスのプロパテ
 ## Microsoft セキュリティ露出管理の攻撃面マップを使用して探索する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/enterprise-exposure-map
-- Service: exposure-management
-- Article date: 2025-09-09
 - Summary: Microsoft セキュリティ露出管理で攻撃面マップを使用する方法について説明します。
 
 露出データを視覚化するには、エンタープライズ露出グラフ スキーマと共に、[Microsoft セキュリティ露出管理](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management)の攻撃面マップを使用します。
@@ -2883,8 +4100,6 @@ Dragos OT データ コネクタは、次の資産とデバイスのプロパテ
 ## Microsoft Security Exposure Management の露出に関する分析情報の概要 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/exposure-insights-overview
-- Service: exposure-management
-- Article date: 2025-07-30
 - Summary: Microsoft セキュリティ露出管理を使用して企業の攻撃対象領域に対する露出分析情報を取得する方法について説明します。
 
 [Microsoft セキュリティ露出管理](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management)の露出分析情報は、ワークロードとリソース全体のセキュリティ体制データと分析情報を 1 つのパイプラインに継続的に集計します。
@@ -2973,8 +4188,6 @@ Security Exposure Management では、複数のソース (露出管理、[Micros
 ## Microsoft セキュリティ露出管理における外部攻撃対象領域管理イニシアティブ - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/external-attack-surface-management-initiative
-- Service: exposure-management
-- Article date: 2025-05-27
 - Summary: Microsoft セキュリティ露出管理のイニシアチブを使用して、企業の攻撃面に対する MDEASM 分析情報を取得する方法について説明します。
 
 Microsoft Defender 外部攻撃面管理 (MDEASM) とMicrosoft セキュリティ露出管理 (MSEM) を統合して、organizationの外部露出の可視性と制御を強化する方法について説明します。 Microsoft Security Exposure Management の外部攻撃面管理イニシアチブを使用して MDEASM 分析情報を MSEM に接続することで、組織またはベンダーの外部攻撃対象領域に関連するリスクを評価し、露出管理ポータル内でセキュリティ体制をより効果的に管理できます。
@@ -3078,8 +4291,6 @@ MDEASM リソースをデプロイするには、次の手順に従います。
 ## Microsoft Security Exposure Management に Forescout OT データ コネクタを統合する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/forescout-data-connector
-- Service: exposure-management
-- Article date: 2026-07-07
 - Summary: Microsoft Security Exposure Management で Forescout OT データ コネクタを設定する方法について説明します。
 
 Forescout 運用テクノロジ (OT) データ コネクタを使用すると、Forescout の OT 資産と脆弱性データを Microsoft Security Exposure Management に取り込みます。
@@ -3139,8 +4350,6 @@ Forescout OT データ コネクタは、次の資産とデバイスのプロパ
 ## Microsoft セキュリティ露出管理の使用を開始する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/get-started-exposure-management
-- Service: exposure-management
-- Article date: 2026-06-28
 - Summary: Microsoft Security露出管理ダッシュボードの使用を開始して、優先される露出リスクを解決し、インターネットに接続する資産を監視する方法について説明します。
 
 Microsoft Defender ポータルの [Microsoft Security Exposure Management](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management) ダッシュボードを使用すると、セキュリティ チームは、露出リスクのアクション指向のビューを統合して表示できます。 クラウド リソースとデバイスからのシグナルを統合し、インターネットの露出の脆弱性、セキュリティの構成の誤り、広範なリスク要因を 1 つのエクスペリエンスに統合し、2 つの主要なアクション ( **[今すぐ解決]** と **[露出の監視]** ) を回避する作業を整理します。
@@ -3182,8 +4391,6 @@ Microsoft Security露出管理は、security.microsoft.com のMicrosoft Defender
 ## Microsoft Security Exposure Managementにおけるセキュリティイニシアチブをレビュー - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/initiatives
-- Service: exposure-management
-- Article date: 2025-07-30
 - Summary: Microsoft セキュリティ露出管理を使用してセキュリティ イニシアチブを効果的に管理および追跡し、organizationのセキュリティ体制を改善する方法について説明します。
 
 [Microsoft セキュリティ露出管理](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management)は、セキュリティ イニシアチブを使用して特定のセキュリティ領域での露出を追跡する、焦点を絞ったメトリック駆動型の方法を提供します。 この記事では、イニシアチブとそのスコアを表示する方法、ターゲット スコアを設定する方法、スコアの傾向と履歴を確認する方法、関連するメトリックと推奨事項を確認する方法について説明します。 始める前に、 セキュリティ対策の前提条件をよく確認してください。
@@ -3302,8 +4509,6 @@ Endpoints データに関連する [イニシアティブ] ページに表示さ
 ## Microsoft Security露出管理のセキュリティ イニシアチブ カタログ - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/initiatives-list
-- Service: exposure-management
-- Article date: 2025-05-26
 - Summary: Microsoft Security Exposure Management のセキュリティ イニシアチブ カタログのカタログ。
 
 これは、Microsoft Security Exposure Management のセキュリティ イニシアチブ カタログのカタログです。 各イニシアチブは、organizationのセキュリティ体制の管理と改善に役立つよう設計されています。
@@ -3393,8 +4598,6 @@ ID セキュリティは、個人と組織のデジタル ID を保護する方�
 ## Microsoft セキュリティ露出管理の統合とライセンス - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/integration-licensing
-- Service: exposure-management
-- Article date: 2025-02-24
 - Summary: 統合機能、ライセンス オプション、およびMicrosoft セキュリティ露出管理の使用を開始する方法について説明します。
 
 Microsoft セキュリティ露出管理は、さまざまな Microsoft サービスと外部データ ソースからのセキュリティ体制情報を包括的に統合し、堅牢なセキュリティ管理と詳細な分析情報を確保します。
@@ -3457,8 +4660,6 @@ Microsoft 以外のセキュリティ ツールの統合は、接続されたセ
 ## 免除を管理する（プレビュー） - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/manage-exemptions-defender
-- Service: exposure-management
-- Article date: 2026-10-28
 - Summary: Microsoft Defenderポータルで推奨免除の作成と管理方法を学びましょう。範囲、権限、ライフサイクル管理、移行ガイダンス、制限事項などが含まれます。
 
 例外は、セキュリティチームが対応が必要なリスクに集中しつつ、修正を必要としない検出結果の管理された記録を維持するのに役立ちます。 所見がレビューされ、偽陽性と判断された場合、他の統制でカバーされている場合、一時的に保留された場合、またはリスクとして受け入れられた場合に例外を適用してください。 各適用除外はその範囲、一致条件、正当な理由、レビュー期間を記録し、組織が可視性や責任を失うことなく運用上のノイズを減らすのに役立ちます。
@@ -3529,8 +4730,6 @@ Defenderで作成された免除は、Defenderで管理される環境に属す�
 
 適用除外管理を委任するには、Microsoft Defender ポータルで **[システム]**&gt;**[アクセス許可]**&gt;**[Microsoft Defender XDR]**&gt;**[ロール]** に移動し、必要なアクセス許可と範囲を持つロールを作成または更新します。
 
-[Image: Microsoft Defender の統合 RBAC における適用除外のためのセキュリティ ポスチャ アクセス許可を示すスクリーンショット。]
-
 ### 除外を作成する
 
 **[露出管理]**&gt;**[ポリシー]**&gt;**[適用除外]** に移動し、**[適用除外の作成]** を選択します。 作成プロセスには 4 つの意思決定が含まれます。
@@ -3562,6 +4761,52 @@ Defenderで作成された免除は、Defenderで管理される環境に属す�
 Tip
 
 もし現在特定の推奨があるすべての資産を免除することが目的であれば、免除を作成する前に**「推奨タイトル別」**ビューに切り替えてください。 これにより、影響を受けるすべての資産をレビューし、推奨セット全体にわたって一貫した免除決定を適用することが容易になります。
+
+### 脆弱性(CVE)に対する免除を作成する
+
+推奨事項の免除に加え、クラウドリソースで発見された特定の脆弱性(CVE)も免除できます:
+
+Note
+
+CVEの免除は、Defenderで管理される環境のクラウドリソースにのみ適用されます。 デバイスについては、[Microsoft Defender 脆弱性の管理 の例外を使用します](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/tvm-exception)。
+
+CVE免除は、推奨事項全体ではなく、脆弱性そのものを対象とします。 CVEを含む推奨事項は、残っている非免除CVEに基づいて再評価されます。
+
+#### CVE免除を作成する
+
+CVE免除を作成するには、**Exposure Management**&gt;**Policies**&gt;**Vulnerability** に移動し、**免除の作成**を選択します。
+
+#### CVE免除条件
+
+各免除ルールは単一の条件を使用します。 複数の条件を同じルール内で組み合わせることはできません。 次のいずれかの条件を選択します。
+
+| 状態 | これが免除するもの |
+| --- | --- |
+| **CVE ID** | 選択した特定のCVE。 |
+| **重症度** | 選択したレベルより低い重大度のCVE。 選択されたレベル自体は免除されていません。 たとえば、**高**を選択した場合、中および低の CVE は免除されます。 |
+| **CVSSスコア(未満)** | 指定した値より低い CVSS スコアを持つ CVE。 |
+
+Important
+
+重症度とCVSSの条件は動的です。 また、将来その条件に該当する新規CVEにも適用されます。 意図した以上に免除しないようにするため、これらの条件を限定範囲と短期間で組み合わせること。
+
+#### CVE例外があなたの調査結果に与える影響
+
+Note
+
+新規、更新、または削除されたCVE免除が環境に反映されるまでに数時間かかることがあります。
+
+CVE免除が有効な場合:
+
+- 免除されたCVEは、選択した範囲の脆弱性リストや資産・ソフトウェアページには表示されません。
+- 免除された CVE は、エクスポージャー、リスク、またはセキュア スコアの計算には寄与しません。
+- 推奨事項の **すべて**のCVE が免除されている場合、その推奨事項は環境に表示されません。
+- 推奨事項のうち **一部の** CVEのみが免除されている場合、その推奨は有効なままです。 その重大度、エクスポージャー、スコアにカウントされるのは、免除されていないCVEのみです。
+- すべての CVE が免除されている推奨に、その免除対象外の新しい CVE が追加された場合、その勧告は再度表示されます。
+
+免除された CVE は脆弱性、資産、またはソフトウェアのビューには表示されないため、どの CVE が免除されているか、および各ルールがどこに適用されるかを確認するには、**Exposure Management**&gt;**Policies**&gt;**Vulnerability** の下にある免除ルールを確認してください。
+
+CVE免除が削除または期限切れになると、Microsoft Defenderは影響を受けたCVEを再評価します。 依然として適用されるCVEはアクティブ状態に戻り、ポスチュールおよびリスク計算で再度カウントされます。
 
 ### 免除ライフサイクルの管理
 
@@ -3633,11 +4878,11 @@ Microsoft Defenderポータルにおける免除管理には以下の制限が�
 
 Microsoft Defenderでクラウド セキュリティ体制を管理する組織は、エクスポージャー管理ワークフロー全体に直接統合された一元的な例外管理エクスペリエンスを利用できます。 Azureは引き続き免除管理をサポートし、Defenderはすべてのワークロードにわたるセキュリティ体制と関連する決定事項を単一の場所から管理したい組織向けに、統一されたエクスペリエンスを提供します。
 
-- **柔軟なスコープ:**Defenderは、組織が対応している環境や資産全体で免除を作成できるようにし、従来のAzureの階層ベースのスコープよりもスコープ選択の柔軟性を高めます。
+- **柔軟な範囲**: Defender により、組織はサポートされている環境と資産全体にわたって適用除外を作成できるため、従来の Azure の階層に基づく範囲設定よりも柔軟に範囲を選択できます。
 - **管理上の負担削減**:集中管理され再利用可能な免除ルールは、複数のAzureサブスクリプション、管理グループ、スコープ間で作成・維持すべき免除の数を減らすのに役立ちます。
-- **細かなセキュリティ権限**: Microsoft Defender XDR 統合 RBAC は、組織が読み取り権限と管理権限を分離し、Azure の管理ロールだけに頼ることなく、免除管理を特定のセキュリティ チームに委譲することを可能にします。
-- **設計によるライフサイクルガバナンス**: Azureは免除管理もサポートしますが、Defenderはよりセキュリティ重視のガバナンス体験を提供します。 免除には審査期間や義務的な有効期限が含まれ、監査やコンプライアンス評価時に一時的なリスク受容決定の追跡、レビュー、検証が容易になります。 セキュリティチームは、期限切れが近づいている免除を簡単に特定し、期限切れの免除をレビューし、定期的に受け入れられたリスクを再評価することができます。
-- **免除処理の迅速化**: Defenderで作成された免除は通常、推奨事項の状態、スコア計算、関連エクスペリエンスに Azure の同等の免除よりも速く反映されます。 Microsoftは、免除の変更が発効するまでの時間をさらに短縮するため、処理効率の向上を続けています。
+- **細かなセキュリティ権限**: Microsoft Defender XDR unified RBACは、組織が読み取り権限と管理権限を分離し、Azure の管理ロールだけに頼ることなく、免除管理を特定のセキュリティ チームに委任できるようにします。
+- **ライフサイクルガバナンス設計:**Azureは免除管理もサポートしますが、Defenderはよりセキュリティ重視のガバナンス体験を提供します。 免除には審査期間や義務的な有効期限が含まれ、監査やコンプライアンス評価時に一時的なリスク受容決定の追跡、レビュー、検証が容易になります。 セキュリティチームは、期限切れが近づいている免除を簡単に特定し、期限切れの免除をレビューし、定期的に受け入れられたリスクを再評価することができます。
+- **免除処理の迅速化**: Defenderで作成された免除は通常、Azureでの同等の免除よりも速く、推奨事項の状態、スコア計算、関連エクスペリエンスに反映されます。 Microsoftは、免除の変更が発効するまでの時間をさらに短縮するため、処理効率の向上を続けています。
 <!-- /MSL-PAGE -->
 
 ---
@@ -3646,8 +4891,6 @@ Microsoft Defenderでクラウド セキュリティ体制を管理する組織�
 ## ポスチャーポリシーの管理(プレビュー) - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/manage-posture-policies-defender
-- Service: exposure-management
-- Article date: 2026-10-28
 - Summary: Microsoft Defender ポータルでのポスチャー ポリシーの管理方法 (ポリシーの種類、権限、ポリシーの影響、移行ガイダンス、制限事項などを含む) について説明します。
 
 ポスチャ ポリシーは、評価の対象となるセキュリティ ポスチャの推奨事項および推奨事項が適用される範囲が定められています。 組織は異なる環境でポリシーを設定し、推奨事項の評価を自社のビジネス、コンプライアンス、運用要件に合わせることができます。
@@ -3849,8 +5092,6 @@ Azureは既存のポリシー設定機能を引き続きサポートし、Micros
 ## Agentic コード セキュリティ監査ログ リファレンス - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/mdash-audit-log-events
-- Service: exposure-management
-- Article date: 2026-06-28
 - Summary: 共通スキーマやイベントごとのフィールド値など、Microsoft Security Exposure Management のエージェント コード セキュリティによって生成される監査ログ イベントについて説明します。
 
 Agentic コードセキュリティは、ユーザーとシステムのアクションをMicrosoft Purview統合監査ログに記録します。 これらのイベントを使用して、アクティビティを監視し、インシデントを調査し、コンプライアンス要件を満たします。
@@ -3921,8 +5162,6 @@ Note
 ## Codename MDASH 向けに Microsoft Foundry を設定する - Agentic コード スキャナー統合 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/mdash-foundry-integration
-- Service: exposure-management
-- Article date: 2026-08-13
 - Summary: Codename MDASH - Agentic コード スキャナーを Microsoft Foundry プロジェクトに接続するには、リソースを作成し、必要なモデルをデプロイし、プロジェクト エンドポイントと API キーを指定します。
 
 エージェントコードセキュリティ設定の一部として使用するMicrosoft Foundry リソースを作成します。 Microsoft Foundryは、MDASHがエージェントスキャン時に使用するAIモデルをホストし、サービスを提供しています。
@@ -4011,7 +5250,7 @@ Note
 | Model | Standard | MAI Cyber (プレビュー)、推奨 |
 | --- | --- | --- |
 | `gpt-5.4` | Required | Required |
-| `gpt-5.3-codex` | いいえ（推奨されます） | いいえ（推奨されます） |
+| `gpt-5.3-codex` | いいえ (ただし推奨) | いいえ (ただし推奨) |
 | `gpt-5.4-mini` | Required | Required |
 | `MAI-Cyber-1.1-Flash` | 必須ではない | Required |
 
@@ -4163,11 +5402,11 @@ Codename MDASHがMicrosoft Foundryリソースにアクセスすることを許�
 1. [Azure ポータル](https://portal.azure.com/)を開き、プロジェクトやモデル デプロイではなく、**MDASH で使用される Microsoft Foundry リソース**を選択します。
 2. リソースの左側ナビゲーションメニューで **「リソース管理」** を展開し、[ **ネットワーク]**を選択します。
 3. [ **ファイアウォールと仮想ネットワーク** ] タブを選択します。
-4. **アクセス元を許可** で、選択したオプションを確認します:
+4. **許可するアクセス元**の配下で、選択したオプションにチェックを入れます:
 
 - **すべてのネットワーク:**このリソースファイアウォールにはIP許可リストは不要です。 次のセットアップステップに進みます。
     - **選択されたネットワークおよびプライベート エンドポイント:** 必要な MDASH IP アドレスが許可されていることを確認してください。 もしそうでない場合は、前提条件に従い、以下のスクリプトを実行して追加してください。
-    - **無効:** パブリックエンドポイントアクセスが無効になっています。 IPファイアウォールルールを追加するだけではアクセスは有効になりません。 続行する前に、ネットワーク/セキュリティ チームにサポートされている接続設定を確認してください。
+    - **無効:** パブリックエンドポイントアクセスが無効になっています。 IPファイアウォールルールを追加するだけではアクセスは有効になりません。 作業を進める前に、ネットワーク/セキュリティ担当チームに、サポートされている接続構成を確認します。
 
 1. 必要なアクセスを設定した後、Defender の MDASH オンボーディングフローに戻り、Foundry 接続の検証を再試行してください。
 
@@ -4579,8 +5818,6 @@ chmod +x foundry-ip-rules.sh
 ## Codename MDASH - 自律型コードスキャナー構想 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/mdash-initiative
-- Service: exposure-management
-- Article date: 2026-05-27
 - Summary: Microsoft Defenderの Codename MDASH - Agentic コード スキャナー イニシアチブ ページを使用して、エージェント コード スキャンによって検出されたコード レベルの弱点をトリアージして修復する方法について説明します。
 
 Codename MDASH - Agentic コード スキャナーは、Microsoft Defender ポータルの専用ページであり、接続されたリポジトリ全体でエージェント コード スキャンによって検出されたコード レベルの弱点が表示されます。 これは、AI スキャナーによって生成された結果用に構築されており、AI 以外のスキャナーからの結果は表示されません。
@@ -4615,9 +5852,9 @@ Note
 
 すべてのスキャンと検出にはシグナルが含まれているため、リモート実行と CLI の実行を区別できます。
 
-- **ソース** — リモート スキャン (SCM アイコン付き) または CLI。
-- **Status** — 成功、実行中、キャンセル済み、または失敗。
-- **使用されるトークン** — 実行で使用されるトークン。実行の進行中に "—" と表示されます。
+- **ソース** — リモートスキャン(SCMアイコン付き)またはCLI。
+- **ステータス** — 成功、実行中、キャンセル済み、または失敗。
+- **消費したトークン** — 実行で使用されたトークン;実行が進行中である間は「—」として表示されます。
 
 ### ページ レイアウト
 
@@ -4641,9 +5878,9 @@ Note
 
 あなたのエージェント コード スコアを 0～100% のパーセンテージで表示したドーナツグラフ（高いほど良い）。
 
-- **測定対象**: 検出された弱点に基づくコードの全体的な健全性。重大度を加味して評価され、軽微な問題よりも深刻な問題のほうがスコアを大きく引き下げます。
-- **スコープ**: 既定の分岐のみ。
-- **クリック可能な統計**: 推奨事項の合計と重要度に関する推奨事項。
+- **測定するもの**: 検出された弱点に基づくコード全体の健全性。重大度に応じて重み付けされるため、重大な検出結果ほど軽微なものよりスコアを大きく下げます。
+- **対象範囲**: デフォルトのブランチのみ。
+- **クリック可能な統計情報**: 総推奨数と重大度がクリティカルの推奨事項数。
 
 スコア **の計算** 方法の詳細な内訳を表示するには、[スコアの計算を理解する] を選択します。
 
@@ -4655,7 +5892,7 @@ MDASH の結果は、現在、セキュリティ スコアやリスク スコア
 
 14 日間の折れ線グラフは、スコアがどのように変化するかを示します。 これを使用して、修復作業が違いを生み出されていることを確認します。
 
-- **スコープ**: 既定の分岐のみ。
+- **スコープ**:デフォルトのブランチのみ。
 
 #### 最新の AI コード スキャン
 
@@ -4703,9 +5940,9 @@ Total findings (default branches)
 
 - ステージを選択すると、そのステージに対して事前にフィルター処理された [セキュリティの推奨事項] タブが開きます (常に既定の分岐にスコープが設定されます。フィルターをクリアしてビューを拡大できます)。
 - 低優先度エンドポイントは、信頼度に関係なく、重大度の低および中の結果を収集するサイド ブランチです。
-- **重要な推奨事項の表示** は、重要な結果へのワンクリック ショートカットです。
+- **「重要な提言を表示** 」は、重要な発見へのワンクリックのショートカットです。
 
-**スコープ**: 既定の分岐のみ。
+**スコープ**:デフォルトのブランチのみ。
 
 #### 推奨事項が最も多い弱点
 
@@ -4749,7 +5986,7 @@ Total findings (default branches)
 
 #### Filters
 
-既定のフィルター: 状態、リスク (重大度)、推奨事項のタイトル、時間フィルター (既定の 90 日間)、トリアージ (バケット)。 **[+3]** または **[フィルターの追加]** を使用して、リポジトリやブランチなどの追加のディメンションを取り込みます。 **すべてリセット** するとクリアされます。
+既定のフィルター: 状態、リスク (重大度)、推奨事項のタイトル、時間フィルター (既定の 90 日間)、トリアージ (バケット)。 **[+3]** または **[フィルターの追加]** を使用して、リポジトリやブランチなどの追加のディメンションを取り込みます。 **[すべてリセット]** するとクリアされます。
 
 #### 既定の並び順
 
@@ -4766,9 +6003,9 @@ Total findings (default branches)
 
 #### 推奨事項を最新の状態に維持する方法
 
-- **最新のスキャンのみ**: 各行には、その最新のスキャン (リポジトリ、ブランチ) が反映されます。 新しいスキャンが実行され、検出が再検出された (または検出されなくなった) と、リストが自動的に更新されます。
-- **スキャン間で永続的**: 最新のスキャンで検出されなくなるまで、一覧に結果が表示されます。
-- **古い、置き換え済みのスキャンからの検出結果はありません**: 過去のスキャンで見つかった内容を確認する必要がある場合は、[スキャン] タブからそのスキャンの詳細を確認してください。
+- **最新のスキャンのみ**:各行はその(リポジトリ、ブランチ)の最新のスキャンを反映します。 新しいスキャンが実行され、検出が再検出された (または検出されなくなった) と、リストが自動的に更新されます。
+- **スキャン間で持続的**:検出結果は、最新のスキャンで検出されなくなるまでリストに残ります。
+- **古い、置き換えられたスキャンの検出結果は表示されません**: 過去のスキャンで何が見つかったか確認したい場合は、[スキャン] タブからそのスキャンの詳細を確認してください。
 - **CLI とリモート ソースの両方にまたがる**: latest-scan-wins は、各 (リポジトリ、ブランチ) に対して、Defender CLI とリモート スキャンの両方にまたがって適用されます。
 
 ### [スキャン] タブ
@@ -4777,10 +6014,10 @@ Total findings (default branches)
 
 #### 上部のKPI
 
-- **スキャンの数** – 90 日間のウィンドウ内のスキャンの合計数
-- **スキャンされたRepos** – 個別のリポジトリが表されます
-- **成功** – ウィンドウでの正常な実行
-- **実行中** – 実行が進行中
+- **スキャン回数** – 90日間のウィンドウ内の総スキャン数
+- **Repos スキャン済み** – 異なるリポジトリが表現されています
+- **成功** – ウィンドウ内での成功した実行
+- **実行中** – 進行中の実行
 - **失敗** – 失敗した実行
 
 #### スキャン表
@@ -4814,7 +6051,7 @@ Total findings (default branches)
 | --- | --- |
 | まとめ | 開始、完了、期間、実行 ID、SCM ツール名。 |
 | 身元をスキャン | トリガー、使用されたトークン、コミット ハッシュ、リポジトリ、ブランチ、および使用されるツール |
-| 大量の推奨事項 | **最も公開されているファイル** — 最も多くの結果を持つファイル, **最も一般的な CWE** — 最も多くの結果を持つ CWE |
+| 大量の推奨事項 | **最も所見の多いファイル** — 最も多くの所見が含まれるファイル、**最も一般的なCWE** — 最も多くの所見が含まれるCWE |
 | トリアージ | このスキャンにおけるバケットごとの件数 |
 | 重大度別の推奨事項 | 凡例付きの重大度別推奨事項の積み上げ棒グラフ |
 | アーティファクトをスキャンする | スキャナーによって生成されたスキャン レポートと SARIF をダウンロードする機能 |
@@ -4835,9 +6072,9 @@ Total findings (default branches)
 
 進捗ビューには以下も含まれます:
 
-- **タイミング:** スキャンの提出開始日、経過時間、そして最後の進捗更新時間。
-- **消費されたトークン:** これまでの使用量は、分析開始時に利用可能。 スキャンが成功した後、最終値は引き続き利用可能です。
-- **出力の利用可能性:** 各出力の個別の公開状態(報告書、SARIFファイル、イニシアチブ全体の推奨事項)
+- **タイミング:** スキャンが送信・開始された日、経過時間、および最後の進捗更新時間。
+- **消費されたトークン:** これまでの使用量。分析開始時に利用可能です。 スキャンが成功した後、最終値は引き続き利用可能です。
+- **出力の可用性:** 各出力の個別の公開状態(レポート、SARIF ファイル、およびイニシアチブ全体の勧告)
 
 レポートとSARIFはダウンロード可能な出力です。 推奨事項はDefenderポータルで公開されています。 スキャナーは出力生成や出版の失敗を自動的に再試行します。これらの再試行が尽きると出力は利用不可となります。
 
@@ -4849,7 +6086,7 @@ Note
 
 この1回のスキャン実行の検出結果であり、そのスキャンのブランチに限定されます。 含まれるもの:
 
-- **トリアージビュー** — 同じ 3 つの KPI（要レビュー、AI スキャナーにより検証済み、低優先度）ですが、この単一のスキャンに限定されます
+- **トリアージビュー** — 同じ3つのKPI(レビュー用フラグ、AIスキャナーによる検証済み、低優先度)を対象に、この単一のスキャンに限定されています。
 - 次の列を含む結果のテーブル: 重大度、検証 (トリアージ バケット)、推奨事項、弱点 ID、ファイル
 - メインの [推奨事項] タブと同じフィルター処理、検索、エクスポートエクスペリエンス
 
@@ -4884,9 +6121,9 @@ Note
 
 ### データスコープと鮮度
 
-- **90 日間の表示期間**: 過去 90 日以内に完了したスキャンのみがページの任意の場所に表示されます。 古いスキャンとその結果は自動的に削除されます。
-- **成功したスキャンのみ**: 実行中、失敗、部分的、または取り消されたスキャンは表示されません。
-- **期限切れのスキャン リンク**: 90 日より前のスキャンへの直接リンクは、"スキャンが見つかりません" という応答を返します。
+- **90日間表示ウィンドウ**:ページ上には過去90日以内に完了したスキャンのみが表示されます。 古いスキャンとその結果は自動的に削除されます。
+- **スキャン成功のみ**:実行中、失敗したスキャン、部分スキャン、またはキャンセルされたスキャンは表示されません。
+- **古くなったスキャンリンク**:90日を超えるスキャンへの直接リンクは「スキャンが見つかりません」という応答を返します。
 <!-- /MSL-PAGE -->
 
 ---
@@ -4895,8 +6132,6 @@ Note
 ## Microsoft Defender Code 管理者の同意スクリプト - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-defender-code-admin-consent-script
-- Service: exposure-management
-- Article date: 2026-07-08
 - Summary: Microsoft Defender Code CLI 認証に対する管理者の同意を付与するためのリファレンス スクリプト。
 
 このスクリプトを使用して、Microsoft Azure CLI クライアントにテナント全体の管理者の同意を付与し、`Defender.InteractiveLogin`委任されたスコープで Microsoft Defender Code ファースト パーティ アプリを呼び出します。
@@ -5024,8 +6259,6 @@ Write-Host "`nDone." -ForegroundColor Green
 ## Microsoft Defender Code script for Azure DevOps connector - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-defender-code-script-azure-devops-connector
-- Service: exposure-management
-- Article date: 2026-08-05
 - Summary: Microsoft Defender CodeのPowerShellスクリプトを使って必要なサービスプリンシパルをプロビジョニングし、Azure DevOpsコネクタの管理者同意を付与してください。
 
 `Grant-DefenderConsent.ps1`PowerShellスクリプトを使ってMicrosoft Defenderコードをプロビジョニングし、Azure DevOpsコネクタに対してテナント全体の管理者同意を与えてください。
@@ -5198,8 +6431,6 @@ Write-Host "`nDone." -ForegroundColor Green
 ## Microsoft セキュリティ露出管理とは - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management
-- Service: exposure-management
-- Article date: 2025-07-30
 - Summary: Microsoft セキュリティ露出管理がセキュリティ体制管理を強化および拡張する方法について説明します。
 
 Microsoft セキュリティ露出管理は、エンドポイント、クラウド リソース、外部攻撃面にまたがる会社の資産とワークロード全体のセキュリティ体制を統合したビューを提供するセキュリティ ソリューションです。 セキュリティ露出管理は、攻撃対象領域を事前に管理し、重要な資産を保護し、デジタル資産全体の露出リスクを調査して軽減するのに役立つセキュリティ コンテキストを使用して資産情報を強化します。
@@ -5258,8 +6489,6 @@ Microsoft Security露出管理はパブリック クラウドでのみ使用で�
 ## Microsoft Security Exposure Management の OT データ コネクター - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/ot-data-connectors
-- Service: exposure-management
-- Article date: 2026-07-07
 - Summary: OT データ コネクタがサードパーティの運用テクノロジ資産と脆弱性データを使用して、Microsoft Security Exposure Management を強化する方法について説明します。
 
 運用テクノロジ (OT) データ コネクタを使用すると、サポートされているサードパーティの OT プラットフォームから OT 資産と脆弱性データを [Microsoft Security Exposure Management](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management) に取り込みます。
@@ -5322,8 +6551,6 @@ OT データ コネクタは、OT デバイスに関連付けられた脆弱性�
 ## Microsoft Security露出管理のデータ コネクタの概要 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/overview-data-connectors
-- Service: exposure-management
-- Article date: 2025-09-21
 - Summary: Microsoft セキュリティ露出管理でのデータ ソースの接続について説明します。
 
 [Microsoft Security Exposure Management](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management) を使用すると、エンドポイント、クラウド環境、運用テクノロジ (OT) 環境、外部攻撃面全体のすべてのデジタル資産のセキュリティ体制データを統合して、攻撃対象領域をマップし、最大のリスクの領域にセキュリティ作業を集中することができます。 Microsoft Defender for Endpoint、Microsoft Defender for Identity、Microsoft Defender for Cloud（Azure、AWS、GCP を含む）、Microsoft Entra ID などの Microsoft Security 製品からのデータは、統合ポータル内の Exposure Management に自動的に取り込まれ、集約されます。 Exposure Management データ コネクタを使用して、さまざまな外部データ ソースに接続することで、このデータをさらに強化および拡張できます。
@@ -5369,9 +6596,13 @@ Microsoft Security Exposure Management のデータ コネクタは現在プレ�
 ## Microsoft Security Exposure Management の Palo Alto Prisma データ コネクタ - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/palo-alto-prisma-data-connector
-- Service: exposure-management
-- Article date: 2025-09-09
 - Summary: Palo Alto Prisma データ コネクタをMicrosoft セキュリティ露出管理に統合する方法について説明します。
+
+Microsoft Security Exposure Management のデータコネクタは現在プレビュー中です。 一般提供時の価格を含む詳細は、「 [データコネクタの概要](https://learn.microsoft.com/ja-jp/security-exposure-management/overview-data-connectors)」を参照してください。
+
+Important
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。
 
 Palo Alto Prisma と統合するには、認証エンドポイント API URL と、Palo Alto サービス アカウントを使用して生成された有効なアクセス キーとシークレット キーを指定する必要があります。
 
@@ -5407,21 +6638,21 @@ Exposure Management で Palo Alto Prisma との接続を確立するには、次
 
 Palo Alto Prisma コネクタは、コンピューティング デバイス上のデータを取得します。 このデータには、仮想マシンとクラウド リソース、およびそれらの資産に関する Palo Alto Prisma からの脆弱性の結果と構成データが含まれます。 また、ネットワークと構成の情報を取得して、それらのデバイスを識別します。
 
-| **[カテゴリ]** | **プロパティ** |
+| **カテゴリ** | **プロパティ** |
 | --- | --- |
 | **資産/デバイス** | - クラウド プロバイダー情報- リソースの種類- ネットワーク インターフェイス-IPアドレス- パブリック DNS 名- オペレーティング システムの詳細- インターネットに接続- Palo Alto の重大度データ |
-| **脆弱性の調査結果** | Palo Alto Prisma は、取り込んだ資産に関する CVE の結果を取得します。 |
+| **脆弱性の検出結果** | Palo Alto Prisma は、取り込んだ資産に関する CVE の結果を取得します。 |
 
 ### Palo Alto Prisma データ コネクタのトラブルシューティング
 
 Palo Alto Prisma Connector を構成するときに発生する可能性がある一般的な問題と、それらを解決する方法の提案を次に示します。
 
-| **エラーの種類** | **トラブルシューティング アクション** |
+| **エラータイプ** | **対処方法** |
 | --- | --- |
 | **承認エラー** | 資格情報を確認し、正しく有効であることを確認します。 また、資格情報に必要なアクセス許可が付与されていることを確認してください。 適切なロールを割り当てる方法の詳細については、「Palo Alto の構成」セクション を参照してください。 |
-| **アクセス禁止エラー** | このエラーは、指定された資格情報に、要求された API を実行するために必要なアクセス許可がないことを示します。 「構成」セクションの説明に従って、適切なアクセス許可で資格情報を更新します。 |
-| **見つからないエラー** | このエラーは、要求されたエンドポイントに到達できなかったことを示します。 Palo Alto 認証エンドポイント URL が正しいことを確認します。詳細については、「 構成」セクション を参照してください。 |
-| **要求が多すぎます** | システムは、構成された外部プロバイダーからデータを定期的にプルします。これは、同時要求の数に制限がある可能性があります。 この制限に達しないように、コネクタ用の専用サービス アカウントを作成することをお勧めします。 |
+| **アクセス拒否エラー** | このエラーは、指定された資格情報に、要求された API を実行するために必要なアクセス許可がないことを示します。 「構成」セクションの説明に従って、適切なアクセス許可で資格情報を更新します。 |
+| **イメージが見つかりませんでした** | このエラーは、要求されたエンドポイントに到達できなかったことを示します。 Palo Alto 認証エンドポイント URL が正しいことを確認します。詳細については、「 構成」セクション を参照してください。 |
+| **リクエストが多すぎる** | システムは、構成された外部プロバイダーからデータを定期的にプルします。これは、同時要求の数に制限がある可能性があります。 この制限に達しないように、コネクタ用の専用サービス アカウントを作成することをお勧めします。 |
 | '一時切断' または '一時エラー' エラー メッセージ | コネクタの構成 (認証エンドポイントの URL と資格情報) を確認します。 構成が有効で、問題が単独で解決されない場合は、サポートにお問い合わせください。 |
 | 取り込まれたデータに自分の資産や Palo Alto Prisma によって報告された脆弱性が表示されない | Palo Alto Prisma コネクタによって取得される予想されるデータの説明については、「 取得 されたデータ」を参照してください。 まだデータが見つからない場合は、サポートにお問い合わせください。 |
 <!-- /MSL-PAGE -->
@@ -5432,8 +6663,6 @@ Palo Alto Prisma Connector を構成するときに発生する可能性があ�
 ## Microsoft Security露出管理の定義済みの分類 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/predefined-classification-rules-and-levels
-- Service: exposure-management
-- Article date: 2026-06-30
 - Summary: Microsoft Security露出管理の現在の定義済み分類の一覧。
 
 Microsoft セキュリティ露出管理は、ビジネスクリティカルな資産を安全かつ利用可能な状態に保ちます。 重要な資産は、SOC チームが、organizationのセキュリティ体制の改善への影響を最大化するための取り組みに優先順位を付けるのに役立ちます。 この記事では、Microsoft Security Research チームによって自動的に更新される、既定で提供される組み込みの重要な資産分類子について説明します。
@@ -5599,8 +6828,6 @@ Microsoft セキュリティ露出管理は、ビジネスクリティカルな�
 ## Microsoft セキュリティ露出管理の前提条件とサポート - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/prerequisites
-- Service: exposure-management
-- Article date: 2026-06-18
 - Summary: Microsoft セキュリティ露出管理の前提条件を確認します。
 
 この記事では、統合Microsoft Defender ポータルで Microsoft Security Exposure Management を使用するための要件と前提条件について説明します。
@@ -5764,9 +6991,13 @@ Microsoft 製品データは、エンタープライズ露出グラフやMicroso
 ## Microsoft Security Exposure Management の Qualys データ コネクタ - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/qualys-data-connector
-- Service: exposure-management
-- Article date: 2026-07-16
 - Summary: Microsoft セキュリティ露出管理の Qualys データ コネクタの方法について説明します。
+
+Microsoft Security Exposure Management のデータ コネクタは現在プレビュー段階です。 一般提供時の価格など、詳細については、[データ コネクタの概要](https://learn.microsoft.com/ja-jp/security-exposure-management/overview-data-connectors)を参照してください。
+
+Important
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。
 
 Qualys と統合するには、 **管理者** ロールを持つ Qualys ユーザーまたは完全なスコープを持つ **閲覧者** ロールの基本的な資格情報を提供する必要があります。
 
@@ -5807,8 +7038,8 @@ Qualys コネクタは、マシンや仮想マシンを含むコンピューテ�
 
 | Category | プロパティ |
 | --- | --- |
-| **資産/デバイス** | - ゲートウェイ アドレス-Fqdn- IP アドレス- MAC アドレス- OS 情報- Qualysの重要度データ |
-| **脆弱性の調査結果** | Qualys は、取り込んだ資産に対する CVE の結果を取得します。 |
+| **資産/デバイス** | - ゲートウェイ アドレス- FQDN- IP アドレス- MAC アドレス- OS 情報- Qualysの重要度データ |
+| **脆弱性の発見** | Qualys は、取り込んだ資産に対する CVE の結果を取得します。 |
 
 ### Qualys データ コネクタのトラブルシューティング
 
@@ -5816,11 +7047,11 @@ Qualys コネクタを構成するときに発生する可能性がある一般�
 
 | エラーの種類 | トラブルシューティング アクション |
 | --- | --- |
-| **エラー コード** 401: 承認エラー | 承認エラーは、資格情報が正しくないか、Qualys データにアクセスするための十分なアクセス許可がない可能性があることを示します。 資格情報を確認し、正しく有効であることを確認します。 また、資格情報に必要なアクセス許可が付与されていることを確認してください。 適切なロールとスコープを割り当てる方法の詳細については、「Qualys の構成」セクション を参照してください。 次のコマンドを実行して、ユーザーの資格情報を検証できます。curl -u "user:password" -H "X-Requested-With: Curl" -X "POST"-d "action=list" "`https://qualysapi.qg1.apps.qualys.ca/qps/rest/2.0/search/am/hostasset`" &gt;output.txt |
-| **エラー コード** 409: アクセス許可が不足している可能性がある | Qualys コネクタは、特定のアクセス許可を必要とする knowledge\_base API を利用します。 詳細については、 [この Qualys API ドキュメント](https://cdn2.qualys.com/docs/qualys-api-vmpc-user-guide.pdf)の「KnowledgeBase」セクションを参照してください。 指定されたユーザーに十分なアクセス許可があることを検証するには、次のコマンドを実行し、成功したことを確認します。curl -u "user:password" -H "X-Requested-With: Curl" -X "POST"-d "action=list""`https://qualysapi.qg1.apps.qualys.ca/api/2.0/fo/knowledge_base/vuln/`" &gt;output.txt 失敗した場合は、Qualys のドキュメントを参照して軽減してください。 |
-| **エラー コード 403:** アクセス禁止エラー | このエラーは、指定された資格情報に、要求された API を実行するために必要なアクセス許可がないことを示します。 構成セクションの説明に従って適切なアクセス許可で資格情報を更新し、少なくともアセットの読み取りアクセス許可があることを確認します。 |
-| **エラー コード 404:** 見つからないエラー | このエラーは、要求されたエンドポイントに到達できなかったことを示します。 Qualys API エンドポイントが正しいことを確認します。詳細については、「 構成」セクション を参照してください。 |
-| **エラー コード 429** "要求が多すぎます" | システムは、構成された外部プロバイダーからデータを定期的にプルします。これは、同時要求の数に制限がある可能性があります。 この制限に達しないように、コネクタの専用ユーザーまたはアカウントを作成することをお勧めします。 |
+| **エラーコード401** :認証失敗 | 承認エラーは、資格情報が正しくないか、Qualys データにアクセスするための十分なアクセス許可がない可能性があることを示します。 資格情報を確認し、正しく有効であることを確認します。 また、資格情報に必要なアクセス許可が付与されていることを確認してください。 適切なロールとスコープを割り当てる方法の詳細については、「Qualys の構成」セクション を参照してください。 次のコマンドを実行して、ユーザーの資格情報を検証できます。curl -u "user:password" -H "X-Requested-With: Curl" -X "POST"-d "action=list" "`https://qualysapi.qg1.apps.qualys.ca/qps/rest/2.0/search/am/hostasset`" &gt;output.txt |
+| **エラーコード409** :権限不足の可能性 | Qualys コネクタは、特定のアクセス許可を必要とする knowledge\_base API を利用します。 詳細については、 [この Qualys API ドキュメント](https://cdn2.qualys.com/docs/qualys-api-vmpc-user-guide.pdf)の「KnowledgeBase」セクションを参照してください。 指定されたユーザーに十分なアクセス許可があることを検証するには、次のコマンドを実行し、成功したことを確認します。curl -u "user:password" -H "X-Requested-With: Curl" -X "POST"-d "action=list""`https://qualysapi.qg1.apps.qualys.ca/api/2.0/fo/knowledge_base/vuln/`" &gt;output.txt 失敗した場合は、Qualys のドキュメントを参照して軽減してください。 |
+| **エラーコード403:** アクセス禁止エラー | このエラーは、指定された資格情報に、要求された API を実行するために必要なアクセス許可がないことを示します。 構成セクションの説明に従って適切なアクセス許可で資格情報を更新し、少なくともアセットの読み取りアクセス許可があることを確認します。 |
+| **エラーコード 404:** Not found エラー | このエラーは、要求されたエンドポイントに到達できなかったことを示します。 Qualys API エンドポイントが正しいことを確認します。詳細については、「 構成」セクション を参照してください。 |
+| **エラーコード429** 『リクエストが多すぎる』 | システムは、構成された外部プロバイダーからデータを定期的にプルします。これは、同時要求の数に制限がある可能性があります。 この制限に達しないように、コネクタの専用ユーザーまたはアカウントを作成することをお勧めします。 |
 | '一時切断' または '一時エラー' エラー メッセージ | このエラー メッセージが追加情報なしで表示される場合は、コネクタの構成 (API エンドポイントと資格情報) を確認します。 有効で問題が解決しない場合は、サポートにお問い合わせください。 |
 | 取り込まれたデータに自分の資産または Qualys によって報告された脆弱性が表示されない | Qualys コネクタ によって取得 されると予想されるデータの説明については、「取得されたデータ」を参照してください。 まだデータが見つからない場合は、サポートにお問い合わせください。 |
 | Exposure Management コネクタが Qualys にアクセスできるようにするには、Qualys で許可 IP アドレスを設定する必要があります | 許可リストに追加する IP のセットを追加する方法については、「 [許可リストの IP アドレス」を](https://learn.microsoft.com/ja-jp/security-exposure-management/configure-data-connectors#allowlist-ip-addresses)参照してください。 |
@@ -5832,8 +7063,6 @@ Qualys コネクタを構成するときに発生する可能性がある一般�
 ## Microsoft セキュリティ露出管理でエンタープライズ 露出グラフを照会する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/query-enterprise-exposure-graph
-- Service: exposure-management
-- Article date: 2025-07-30
 - Summary: エンタープライズ露出グラフにクエリを実行して、Microsoft セキュリティ露出管理のセキュリティ リスクを理解する方法について説明します。
 
 [Microsoft セキュリティ露出管理](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management)のエンタープライズ 露出グラフを使用して、Microsoft Defender ポータルの[高度なハンティング](https://security.microsoft.com/v2/advanced-hunting)でエンドポイント、クラウド環境、ハイブリッド インフラストラクチャ全体でエンタープライズ露出の脅威を事前に検出します。 Defender ポータルでの Defender for Cloud の統合により、公開グラフには、Azure、AWS、GCP 環境からのクラウド ノードの種類とエンティティが含まれるようになりました。
@@ -6138,19 +7367,23 @@ ExposureGraphEdges
 ## Microsoft Security Exposure Management の Rapid7 データ コネクタ - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/rapid7-data-connector
-- Service: exposure-management
-- Article date: 2024-11-06
 - Summary: Microsoft セキュリティ露出管理の Rapid7 データ コネクタの方法について説明します。
+
+Microsoft Security Exposure Management のデータコネクタは現在プレビュー中です。 一般提供時の価格を含む詳細は、「 [データコネクタの概要](https://learn.microsoft.com/ja-jp/security-exposure-management/overview-data-connectors)」を参照してください。
+
+Important
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。
 
 Rapid7 統合を設定するには、Rapid7 Platform API のエンドポイント ("us.api.insight.rapid7.com" など) が必要です。 コネクタは、エンドポイントと API キーを使用して API キー認証で認証します。
 
 ### Rapid7 構成
 
-1. **エンドポイント** - Rapid7 エンドポイントを見つけます。 [こちらの](https://docs.rapid7.com/insight/api-overview#endpoint)手順に従ってください
-2. **API キー** – この統合には、資産をフェッチするアクセス許可を持つユーザーのユーザー API キーが必要です。 API キーを生成するには、[このリンク](https://docs.rapid7.com/insight/managing-platform-api-keys/#api-keys-based-on-your-insight-account-role)の詳細を参照してください。
+1. **エンドポイント** - Rapid7 のエンドポイントを見つけてください。 [こちらの](https://docs.rapid7.com/insight/api-overview#endpoint)手順に従ってください
+2. **API キー** – この統合には、アセットを取得する権限を持つユーザーのAPIキーが必要です。 API キーを生成するには、[このリンク](https://docs.rapid7.com/insight/managing-platform-api-keys/#api-keys-based-on-your-insight-account-role)の詳細を参照してください。
 
 >
-> **注:***organization キーを使用した接続は、ユーザー キーで接続するよりも成功していることがわかりました。接続が成功する可能性を高めるために、organization キーを選択することをお勧めします。*
+> **注記:***組織キーを使用した接続は、ユーザーキーを使用した接続よりも成功しやすいことが確認されています。接続に成功する可能性を高めるため、組織キーを選択することをお勧めします。*
 
 ### 露出管理で Rapid7 接続を確立する
 
@@ -6166,18 +7399,18 @@ Exposure Management は、マシンや仮想マシンなど、Rapid7 からコ�
 | カテゴリ | プロパティ |
 | --- | --- |
 | **資産/デバイス、および各識別子ごとのデータ** | - Rapid7 ID- ホスト名-IPアドレス- mac アドレス- OS 情報- Rapid7 リスク スコア-タグ- Rapid7 重大度データ- クラウド プラットフォーム |
-| **脆弱性の調査結果** | Rapid7 は、取り込んだ資産に対する CVE の結果を取得します。 |
+| **脆弱性の発見** | Rapid7 は、取り込んだ資産に対する CVE の結果を取得します。 |
 
 ### Rapid7 データ コネクタのトラブルシューティング
 
 Rapid7 コネクタを構成するときに発生する可能性がある一般的な問題と、それらを解決する方法に関する提案を次に示します。
 
-| **エラーの種類** | **トラブルシューティング アクション** |
+| **エラータイプ** | **トラブルシューティング手順** |
 | --- | --- |
 | "リモート サーバー名を解決できませんでした" というエラー メッセージ | Rapid7 エンドポイントを確認します。 Rapid7 API エンドポイントを決定する方法の詳細については [、こちらを参照してください](https://docs.rapid7.com/insight/api-overview/#endpoint)。 |
-| **エラー コード 401**: 承認エラー | 承認エラーは、資格情報が正しくないか、Rapid7 データにアクセスするための十分なアクセス許可がない可能性があることを示します。 API キーを確認し、有効であること、およびアカウントがロックされていないことを確認します。 場合によっては、ユーザー キーを生成するよりも、organization キーの使用が正常に機能することがわかりました。 organization キーを使用して接続をテストしてみてください。 次のコマンドを実行して、資格情報をテストできます。`curl -l --request POST --location 'https://\<region\>.api.insight.rapid7.com/vm/v4/integration/assets?size=2&includeSame=true' --header 'X-API-Key:\<key\>' --header 'Content-Type: application/json' –header ‘Accept: application/json’``curl -l --request POST --location 'https://\<region\>.api.insight.rapid7.com/vm/v4/integration/vulnerabilities?size=2’ --header 'X-API-Key:\<key\>' --header 'Content-Type: application/json' –header ‘Accept: application/json’`これらが失敗した場合は、エラー内容を記載して、対処方法については Rapid7 のドキュメントを参照してください。 |
-| **エラー コード 403:** アクセス禁止エラー | このエラーは、指定された資格情報に、要求された API を実行するために必要なアクセス許可がないことを示します。 Rapid7 データにアクセスするための十分なアクセス許可を持つユーザーで API キーが生成されていることを確認します。 |
-| **エラー コード 404:** 見つからないエラー | このエラーは、要求されたエンドポイントに到達できなかったことを示します。 Rapid7 エンドポイントが正しいことを確認します。 Rapid7 API エンドポイントを決定する方法の詳細については [、こちらを参照してください](https://docs.rapid7.com/insight/api-overview/#endpoint)。 |
+| **エラーコード401**:認証失敗 | 承認エラーは、資格情報が正しくないか、Rapid7 データにアクセスするための十分なアクセス許可がない可能性があることを示します。 API キーを確認し、有効であること、およびアカウントがロックされていないことを確認します。 場合によっては、ユーザー キーを生成するよりも、organization キーの使用が正常に機能することがわかりました。 organization キーを使用して接続をテストしてみてください。 次のコマンドを実行して、資格情報をテストできます。`curl -l --request POST --location 'https://\<region\>.api.insight.rapid7.com/vm/v4/integration/assets?size=2&includeSame=true' --header 'X-API-Key:\<key\>' --header 'Content-Type: application/json' –header ‘Accept: application/json’``curl -l --request POST --location 'https://\<region\>.api.insight.rapid7.com/vm/v4/integration/vulnerabilities?size=2’ --header 'X-API-Key:\<key\>' --header 'Content-Type: application/json' –header ‘Accept: application/json’`これらが失敗した場合は、エラー内容を記載して、対処方法については Rapid7 のドキュメントを参照してください。 |
+| **エラーコード403:** アクセス禁止エラー | このエラーは、指定された資格情報に、要求された API を実行するために必要なアクセス許可がないことを示します。 Rapid7 データにアクセスするための十分なアクセス許可を持つユーザーで API キーが生成されていることを確認します。 |
+| **エラーコード 404:** 見つかりませんでしたエラー | このエラーは、要求されたエンドポイントに到達できなかったことを示します。 Rapid7 エンドポイントが正しいことを確認します。 Rapid7 API エンドポイントを決定する方法の詳細については [、こちらを参照してください](https://docs.rapid7.com/insight/api-overview/#endpoint)。 |
 | "一時的な接続の問題" エラー メッセージ | 構成の詳細 (エンドポイント URL と API キー) を確認し、有効であることを確認します。 詳細については、「Rapid7 の 構成」セクション を参照してください。 |
 | 取り込んだデータ内に自身のアセットや Rapid7 が報告した脆弱性が表示されない | Rapid7 コネクタ によって取得 される予想されるデータの説明については、「取得されたデータ」を参照してください。 まだデータが見つからない場合は、サポートにお問い合わせください。 |
 | Rapid7 許可 IP は、Exposure Management コネクタが Rapid7 にアクセスできるように構成する必要があります | 許可リストに追加する IP のセットを追加する方法については、「 [許可リストの IP アドレス」を](https://learn.microsoft.com/ja-jp/security-exposure-management/configure-data-connectors#allowlist-ip-addresses)参照してください。 |
@@ -6189,8 +7422,6 @@ Rapid7 コネクタを構成するときに発生する可能性がある一般�
 ## Microsoft Defender ポータルでエージェント コード スキャンの結果を確認する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/review-portal-results
-- Service: exposure-management
-- Article date: 2026-05-31
 - Summary: Microsoft Defender ポータルの Codename MDASH イニシアチブ ダッシュボードを使用して、Microsoft Security Exposure Management でエージェント コード スキャンの結果を表示および分析します。
 
 エージェント コード スキャンの結果は、Microsoft Security Exposure Management (MSEM) を使用してMicrosoft Defender ポータルに表示されます。 Codename MDASH - Agentic コード スキャナー イニシアチブは、スキャンされたすべてのリポジトリの結果を集計し、セキュリティ チームに脆弱性の追跡と修復のための一元的なビューを提供します。
@@ -6206,8 +7437,6 @@ Rapid7 コネクタを構成するときに発生する可能性がある一般�
 ## ターミナルからのエージェント コード スキャンの結果を確認する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/review-terminal-results
-- Service: exposure-management
-- Article date: 2026-05-31
 - Summary: エージェント コード スキャンが完了した後、Defender CLI によって生成された HTML レポートと SARIF ファイルを解釈します。
 
 スキャンが完了すると、Defender CLI によって、スキャンが開始されたディレクトリに結果ファイルが自動的に生成されます。 2 つの出力形式を使用できます。ヒューマン レビュー用の対話型 HTML レポートと、プログラムによる処理とツール統合のための SARIF ファイルです。
@@ -6240,10 +7469,10 @@ HTML レポートは、スキャンからのすべての結果を人間が判読
 
 レポートには次のものが含まれます。
 
-- **結果の概要** - 検出された脆弱性の合計数。重大度別にグループ化されます (重大、重要、中、低)。
-- **重大度の内訳** - 各結果には、検証ステージからの CWE 分類、重大度評価、信頼度スコアが表示されます。
-- **影響を受けるコード パス** — ファイル パス、行番号、および脆弱性が存在する場所を示すコード スニペット。
-- **推奨される修復** — 各結果に対する AI によって生成された修正候補。
+- **調査結果概要** — 重大度別（Critical、Important、Moderate、Low）に分類された、発見された脆弱性の総数。
+- **重大度の内訳** — 各結果は検証段階における CWE 分類、重大度評価、信頼度スコアを示します。
+- **影響を受けるコードパス** — 脆弱性が存在する場所を示すファイルパス、行番号、コードスニペット。
+- **推奨される対策** — 各発見に対するAI生成の修正提案。
 
 ### SARIF ファイルを確認する
 
@@ -6251,10 +7480,10 @@ SARIF (静的分析結果交換形式) v2.1.0 ファイルは、業界標準の�
 
 SARIF 出力を使用して次の処理を行います。
 
-- **CI/CD パイプラインにインポート**する - GitHub Advanced Security、Azure DevOps、またはその他の SARIF 互換ツールと統合して、プル要求注釈の結果を表示します。
-- **フィード セキュリティ ダッシュボード** - SIEM またはセキュリティ体制管理ツールに結果を取り込みます。
-- **カスタム レポートを作成** する - JSON 構造をプログラムで解析して、組織固有のレポートを作成します。
-- **修復の追跡** - 修復速度を測定するために、スキャンの SARIF 出力を比較します。
+- **CI/CDパイプラインへのインポート** — GitHub Advanced Security、Azure DevOps、その他のSARIF互換ツールと連携して、プルリクエスト注釈で所見情報を表示します。
+- **セキュリティダッシュボードに取り込む** — 結果をSIEMまたはセキュリティ態勢管理ツールに取り込む。
+- **カスタムレポートを作成する** — 組織固有のレポート作成のために、JSON構造をプログラム的に解析します。
+- **修復を追跡** — スキャンのSARIF出力を比較し、修復速度を測定します。
 
 #### SARIF ファイル構造
 
@@ -6283,8 +7512,6 @@ defender status wait <JOB_ID> -o results.sarif
 ## リスク評価フレームワークの変更ログ - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/risk-evaluation-changelog
-- Service: exposure-management
-- Article date: 2026-07-01
 - Summary: Microsoft セキュリティ露出管理のセキュリティ スコアと推奨事項のリスク レベルの計算に影響を与えるリスク評価フレームワークに対する MSEM によって開始された変更を追跡します。
 
 リスク評価フレームワーク (REF) の変更ログには、環境内でのセキュリティ リスクの評価方法に影響を与える MSEM によって開始された変更が文書化されています。 変更には、基になるスコアリング式ではなく、REF の **入力とコンポーネント** (スコープ、重み、カバレッジなど) の更新が反映されます。
@@ -6325,8 +7552,6 @@ MSEM は、顧客のアクションではなく、REF の変更を開始しま�
 ## 自律型コードスキャンを実行する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/run-ai-code-security-scans
-- Service: exposure-management
-- Article date: 2026-05-26
 - Summary: Defender CLI を使用して、エージェント コード スキャンの送信、ジョブの状態の確認、結果の表示、ジョブの管理を行う方法について説明します。
 
 Defender CLI を使用して、エージェント コード スキャンの送信、ジョブの状態の監視、結果の表示を行います。
@@ -6400,8 +7625,6 @@ defender status cancel <JOB_ID>         # Cancel a running job
 ## Microsoft セキュリティ露出管理のスキーマと演算子 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/schemas-operators
-- Service: exposure-management
-- Article date: 2024-11-04
 - Summary: この記事では、Microsoft Exposure Management のエンタープライズ 露出グラフのスキーマと演算子について説明します。
 
 Microsoft セキュリティ露出管理の[エンタープライズ 露出グラフ スキーマ](https://learn.microsoft.com/ja-jp/security-exposure-management/cross-workload-attack-surfaces#enterprise-exposure-graph-schemas)は、潜在的な脅威がどのように到達し、侵害され、貴重な資産に到達するかを理解するのに役立つ、攻撃対象の情報を提供します。 この記事では、公開グラフのスキーマ テーブルと演算子について説明します。
@@ -6527,8 +7750,6 @@ Microsoft セキュリティ露出管理は、露出グラフ テーブルと一
 ## Microsoft Security Exposure Management のセキュリティ メトリックを確認する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/security-metrics
-- Service: exposure-management
-- Article date: 2024-11-18
 - Summary: Microsoft セキュリティ露出管理でメトリックを調査する方法について説明します。
 
 [Microsoft セキュリティ露出管理](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management)のセキュリティ イニシアチブ メトリックは、[セキュリティ イニシアチブ](https://learn.microsoft.com/ja-jp/security-exposure-management/exposure-insights-overview)内の資産またはリソースの特定のスコープのセキュリティ公開を測定します。 ほとんどのセキュリティ イニシアチブ (ただし、すべてではない) には、メトリックが関連付けられています。
@@ -6580,8 +7801,6 @@ Microsoft セキュリティ露出管理は、露出グラフ テーブルと一
 ## Microsoft セキュリティ露出管理のセキュリティに関する推奨事項を確認する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/security-recommendations
-- Service: exposure-management
-- Article date: 2025-07-30
 - Summary: Microsoft セキュリティ露出管理のセキュリティに関する推奨事項を確認する方法について説明します。
 
 Microsoft Security Exposure Management の統合された推奨事項エクスペリエンスで、セキュリティに関する推奨事項[を操作します](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management)。
@@ -6702,9 +7921,13 @@ Defender ポータルで Defender for Cloud を統合すると、統合インタ
 ## Microsoft Security Exposure Management の ServiceNow データ コネクタ - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/servicenow-data-connector
-- Service: exposure-management
-- Article date: 2025-10-23
 - Summary: Microsoft セキュリティ露出管理のServiceNow データ コネクタの方法について説明します。
+
+Microsoft Security Exposure Management のデータコネクタは現在プレビュー中です。 一般提供時の価格を含む詳細は、「 [データコネクタの概要](https://learn.microsoft.com/ja-jp/security-exposure-management/overview-data-connectors)」を参照してください。
+
+Important
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。
 
 ServiceNow CMDB 統合を設定するには、ServiceNow インスタンスのホスト名と有効な資格情報を指定する必要があります。 コネクタでは、読み取り専用アクセスの認証オプションとして、基本認証と OAuth 2.0 の両方がサポートされています。 基本認証では、接続するためにユーザー名とパスワードが必要であり、OAuth 2.0 はクライアント資格情報の付与に基づいています。
 
@@ -6784,11 +8007,11 @@ ServiceNow OAuth の背景については、ServiceNowドキュメントを参�
 
 1. [露出管理] ナビゲーションから [\[データ コネクタ](https://security.microsoft.com/exposure-data-connectors)] を開き、[ServiceNow CMDB] タイルで [**接続**] を選択します。
 2. 認証方法を選択し、必要な情報を入力します。
-    - **基本認証の場合**: ServiceNow インスタンスのホスト名と、基本認証構成で作成されたユーザー名とパスワードを入力します。
-    - **OAuth 2.0 の場合**: OAuth 2.0 認証オプションを選択し、OAuth 構成で作成されたインスタンスのホスト名、クライアント ID、およびクライアント シークレットを入力します。
+    - **基本認証の場合**: ServiceNow インスタンスのホスト名、基本認証の構成で作成したユーザー名とパスワードを入力してください。
+    - **OAuth 2.0 の場合**: 「OAuth 2.0」認証オプションを選択し、OAuth 構成で作成したインスタンスのホスト名、クライアント ID、クライアント シークレットを入力します。
 3. **[接続]** を選択します。 システムは、選択した方法を使用して認証し、CMDB データを取得します。
 
-[Image: コネクタの接続ServiceNowスクリーンショット]
+[Image: ServiceNow コネクタの接続画面のスクリーンショット]
 
 ### 取得されたデータ
 
@@ -6796,23 +8019,23 @@ Exposure Management は現在、デバイス上のデータ、ビジネス ア�
 
 次のフィールドは、コネクタを介して取り込まれます。
 
-| **[カテゴリ]** | **プロパティ** |
+| **カテゴリ** | **プロパティ** |
 | --- | --- |
-| **デバイス** | - os- osVersion- osServicePack- cpuType-カテゴリ- 資産タグ-仮想- serviceNowCriticality- 用途- networkAdapters (以下の詳細を参照)- lastLoggedOnUser- mostFrequentUser- sysClassName- uPrimaryBusinessApplication (以下の詳細を参照) |
-| **ネットワーク アダプター** | -名前- sysId- macAddress-Ipaddress- ipDefaultGateway |
-| **ビジネス アプリケーション** | - sysId-数- uCriticality- ビジネス上の重要度 |
+| **デバイス** | - OS- osVersion- osServicePack- cpuType-カテゴリ- 資産タグ-仮想- serviceNowCriticality- usedFor- networkAdapters (以下の詳細を参照)- lastLoggedOnUser- mostFrequentUser- sysClassName- uPrimaryBusinessApplication (以下の詳細を参照) |
+| **ネットワークアダプター** | -名前- sysId- macAddress- ipAddress- ipDefaultGateway |
+| **ビジネスアプリケーション** | - sysId- number- uCriticality- ビジネス上の重要度 |
 
 ### コネクタのトラブルシューティング
 
 ServiceNow コネクタを構成するときに発生する可能性がある一般的な問題と、それらを解決する方法に関する提案を次に示します。
 
-| **エラーの種類** | **トラブルシューティング アクション** |
+| **エラータイプ** | **トラブルシューティングのアクション** |
 | --- | --- |
 | "リモート サーバー名を解決できませんでした" というエラー メッセージ | ServiceNowインスタンスのホスト名を確認します。 ServiceNowへの認証の詳細については、[認証 (servicenow.com) を参照](https://docs.servicenow.com/bundle/vancouver-platform-security/page/integrate/single-sign-on/concept/c_Authentication.html)してください。 |
-| **エラー コード 401**: 承認エラー | 承認エラーは、資格情報が正しくないか、ServiceNow データにアクセスするための十分なアクセス許可がない可能性があることを示します。 資格情報を確認し、正しく有効であることを確認します。 また、資格情報に必要なアクセス許可が付与されていることを確認してください。 cmdb\_read ロールが割り当てられていることを確認する方法の詳細については、「基本認証を使用してServiceNowを構成する」セクションを参照してください。 このエラーのもう 1 つの理由は、ServiceNow インスタンスが限られた範囲の IP アドレスからのみ接続を受け入れるように構成されていることです。 この場合は、許可リストに適切な IP セットを追加するためのガイダンスを参照してください。 [許可リストの IP アドレス](https://learn.microsoft.com/ja-jp/security-exposure-management/configure-data-connectors#allowlist-ip-addresses) |
-| **エラー コード 403:** アクセス禁止エラー | このエラーは、指定された資格情報に、要求された API を実行するために必要なアクセス許可がないことを示します。 「基本認証を使用してServiceNowを構成する」セクションで説明されているように、適切なアクセス許可で資格情報を更新し、少なくともcmdb\_readロールが割り当てられていることを確認します。 |
-| **エラー コード 404:** 見つからないエラー | このエラーは、要求されたエンドポイントに到達できなかったことを示します。 ServiceNow インスタンスのホスト名が正しいことを確認します。 |
-| **エラー コード 429** "要求が多すぎます" | システムは、構成された外部プロバイダーからデータを定期的にプルします。これは、同時要求の数に制限がある可能性があります。 この制限に達しないように、コネクタの専用ユーザーまたはアカウントを作成することをお勧めします。 |
+| **エラー コード 401**: 認証エラー | 承認エラーは、資格情報が正しくないか、ServiceNow データにアクセスするための十分なアクセス許可がない可能性があることを示します。 資格情報を確認し、正しく有効であることを確認します。 また、資格情報に必要なアクセス許可が付与されていることを確認してください。 cmdb\_read ロールが割り当てられていることを確認する方法の詳細については、「基本認証を使用してServiceNowを構成する」セクションを参照してください。 このエラーのもう 1 つの理由は、ServiceNow インスタンスが限られた範囲の IP アドレスからのみ接続を受け入れるように構成されていることです。 この場合は、許可リストに適切な IP セットを追加するためのガイダンスを参照してください。 [許可リストの IP アドレス](https://learn.microsoft.com/ja-jp/security-exposure-management/configure-data-connectors#allowlist-ip-addresses) |
+| **エラー コード 403:** アクセス拒否エラー | このエラーは、指定された資格情報に、要求された API を実行するために必要なアクセス許可がないことを示します。 「基本認証を使用してServiceNowを構成する」セクションで説明されているように、適切なアクセス許可で資格情報を更新し、少なくともcmdb\_readロールが割り当てられていることを確認します。 |
+| **エラーコード 404:** 見つかりませんエラー | このエラーは、要求されたエンドポイントに到達できなかったことを示します。 ServiceNow インスタンスのホスト名が正しいことを確認します。 |
+| **エラーコード429** 『リクエストが多すぎる』 | システムは、構成された外部プロバイダーからデータを定期的にプルします。これは、同時要求の数に制限がある可能性があります。 この制限に達しないように、コネクタの専用ユーザーまたはアカウントを作成することをお勧めします。 |
 | 不適切な URL エラー メッセージ | このエラーは、要求されたエンドポイントに到達できなかったことを示します。 ServiceNow インスタンスのホスト名が正しいことを確認します。 |
 | '一時切断' または '一時エラー' エラー | このエラー メッセージが追加情報なしで表示される場合は、コネクタの構成 (ホスト名と資格情報) を確認します。 これらは有効であり、問題が単独で解決しない場合は、サポートにお問い合わせください。 |
 | 取り込まれたデータ内に、一部の ServiceNow CMDB 構成アイテム（CI）または資産が表示されない | ServiceNow CMDB コネクタによって取得されることが予想されるデータの説明については、「取得されたデータ」を参照してください。 まだデータが見つからない場合は、サポートにお問い合わせください。 |
@@ -6826,9 +8049,13 @@ ServiceNow コネクタを構成するときに発生する可能性がある一
 ## Microsoft Security Exposure Management の Tenable データ コネクタ - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/tenable-data-connector
-- Service: exposure-management
-- Article date: 2024-09-24
 - Summary: Microsoft セキュリティ露出管理の Tenable データ コネクタの方法について説明します。
+
+Microsoft Security Exposure Management のデータ コネクタは、現在プレビュー版として提供されています。 一般提供時の価格を含む詳細は、「 [データコネクタの概要](https://learn.microsoft.com/ja-jp/security-exposure-management/overview-data-connectors)」を参照してください。
+
+Important
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。
 
 Tenable と統合するには、認証に Tenable Vulnerability Management API アクセスと秘密鍵が必要です。 秘密キーを生成するには、Tenable Vulnerability Management に Basic、Scan Operator、Standard、Scan Manager、または Administrator ユーザー ロールが必要です。
 
@@ -6869,8 +8096,8 @@ Tenable に対して取得される脆弱性データは、CVEs にのみ適用�
 
 | カテゴリ | プロパティ |
 | --- | --- |
-| **資産/デバイス** | - biosUuid- Net Bios 名- オペレーティング システム- クラウド プロバイダー ID (Azure VM ID など)- システムの種類- Tenable Criticality- ネットワーク インターフェイス (以下を参照) |
-| **ネットワーク インターフェイス** | - IP 情報- Mac アドレス- FQDN |
+| **資産/デバイス** | - biosUuid- Net Bios 名- オペレーティング システム- クラウド プロバイダー ID (Azure VM ID など)- システムの種類- Tenable の重要度- ネットワーク インターフェイス (以下を参照) |
+| **ネットワークインターフェース** | - IP 情報- Mac アドレス- FQDN |
 
 注:
 
@@ -6880,12 +8107,12 @@ Tenable アセットの重要度に関するデータ (Tenable [Asset Criticalit
 
 Tenable コネクタを構成するときに発生する可能性がある一般的な問題と、それらを解決する方法に関する提案を次に示します。
 
-| **エラーの種類** | **トラブルシューティング アクション** |
+| **エラーの種類** | **トラブルシューティングのアクション** |
 | --- | --- |
-| **エラー コード** 401: 承認エラー | 承認エラーは、資格情報が正しくないか、Tenable データにアクセスするための十分なアクセス許可がない可能性があることを示します。 資格情報を確認し、正しく有効であることを確認します。 Tenable.io アカウントに、データを読み取る十分なアクセス許可があることを確認します。 API キーを適切に生成する方法の詳細については、「Tenable 構成」セクション を参照してください。 |
-| **エラー コード 403:** アクセス禁止エラー | このエラーは、指定された資格情報に、要求された API を実行するために必要なアクセス許可がないことを示します。 「構成」セクションで説明されているように、資格情報/API キーを適切なアクセス許可で更新します。 |
-| **エラー コード 409**: アクセス許可が不足しているか、一時的な接続エラーが発生する可能性がある | このエラー メッセージが追加情報なしで表示される場合は、コネクタの構成 (API エンドポイントとキー) を確認します。 これらは有効であり、問題が単独で解決しない場合は、サポートにお問い合わせください。 |
-| **エラー コード 429** "要求が多すぎます" | システムは、構成された外部プロバイダーからデータを定期的にプルします。これは、同時要求の数に制限がある可能性があります。 この制限に達しないように、コネクタ用の専用アカウントを作成することをお勧めします。 |
+| **エラー コード** 401: 認証エラー | 承認エラーは、資格情報が正しくないか、Tenable データにアクセスするための十分なアクセス許可がない可能性があることを示します。 資格情報を確認し、正しく有効であることを確認します。 Tenable.io アカウントに、データを読み取る十分なアクセス許可があることを確認します。 API キーを適切に生成する方法の詳細については、「Tenable 構成」セクション を参照してください。 |
+| **エラーコード403:** アクセス禁止エラー | このエラーは、指定された資格情報に、要求された API を実行するために必要なアクセス許可がないことを示します。 「構成」セクションで説明されているように、資格情報/API キーを適切なアクセス許可で更新します。 |
+| **エラーコード409**:権限不足または一時接続エラーの可能性 | このエラー メッセージが追加情報なしで表示される場合は、コネクタの構成 (API エンドポイントとキー) を確認します。 これらは有効であり、問題が単独で解決しない場合は、サポートにお問い合わせください。 |
+| **エラーコード429** 『リクエストが多すぎる』 | システムは、構成された外部プロバイダーからデータを定期的にプルします。これは、同時要求の数に制限がある可能性があります。 この制限に達しないように、コネクタ用の専用アカウントを作成することをお勧めします。 |
 | 取り込まれたデータに、自身の資産やTenableによって報告された脆弱性が表示されない | Tenable コネクタ によって取得 されると予想されるデータの説明については、「取得されたデータ」を参照してください。 Tenable は、報告された脆弱性の数を露出管理とは異なる方法でカウントするため (CVEs のみが露出管理に取り込まれるため)、これらの数値が一致しない可能性があることに注意してください。 まだデータが見つからない場合は、サポートにお問い合わせください。 |
 | 他の Tenable 製品からのデータではなく、インポートされた脆弱性管理データのみを表示する | Tenable コネクタは現在、Tenable Vulnerability Management からの脆弱性データのみをサポートしています。 他の種類のデータに関心がある場合は、[データ コネクタ] ページの [新しいコネクタのフィードバックを要求する] オプションを使用して要求を入力します。 |
 | 取り込まれた Tenable データが表示されない | Tenable コネクタが正しく接続されており、エラー状態ではないことを確認します。 [Advanced Hunting](https://learn.microsoft.com/ja-jp/security-exposure-management/value-data-connectors#advanced-hunting)[を使用して Exposure Graph に対してクエリを実行し（「データ コネクタから価値を引き出す」の](https://learn.microsoft.com/ja-jp/security-exposure-management/value-data-connectors#advanced-hunting)Advanced Hunting で説明されているとおり）、Tenable 由来のデータを確認します。 取り込まれたデータがまだ表示されない場合は、サポートにお問い合わせください。 |
@@ -6899,8 +8126,6 @@ Tenable コネクタを構成するときに発生する可能性がある一般
 ## オンデマンドのエージェント型スキャンを開始する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/trigger-on-demand-scan
-- Service: exposure-management
-- Article date: 2026-07-06
 - Summary: Microsoft DefenderのGitHub コネクタを介してオンボードしたGitHub リポジトリに対して、リモート オンデマンドエージェントコードスキャンをトリガーします。
 
 SCMコネクタを起動すると、オンボーディングされたリポジトリに対してオンデマンドのエージェントコードスキャンをトリガーする機能が実現します。
@@ -6951,8 +8176,6 @@ Important
 ## エージェント型コード スキャンの結果を確認する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/understanding-mdash-results
-- Service: exposure-management
-- Article date: 2026-05-31
 - Summary: ターミナルまたは Microsoft Defender ポータルからエージェント コード スキャンの結果を確認する方法について説明します。
 
 エージェント コード スキャンを実行した後、Defender CLI 出力ファイルを使用してターミナルから直接、または Microsoft Security Exposure Management を使用して Microsoft Defender ポータルで、2 つの場所で結果を確認できます。
@@ -6961,7 +8184,7 @@ Important
 
 | Where | 最適な用途 |
 | --- | --- |
-| [ターミナルの結果](https://learn.microsoft.com/ja-jp/security-exposure-management/review-terminal-results) | 個々のスキャン出力の確認 — CLI によって生成された HTML レポートと SARIF ファイル。 |
+| [ターミナル結果](https://learn.microsoft.com/ja-jp/security-exposure-management/review-terminal-results) | 個々のスキャン出力の確認 — CLI によって生成された HTML レポートと SARIF ファイル。 |
 | [Microsoft Defender ポータル](https://learn.microsoft.com/ja-jp/security-exposure-management/review-portal-results) | 組織全体のビュー - スキャンされたすべてのリポジトリの集計された結果、トリアージ、修復の追跡。 |
 <!-- /MSL-PAGE -->
 
@@ -6971,8 +8194,6 @@ Important
 ## Microsoft Security Exposure Management でデータ コネクタから値を取得する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/value-data-connectors
-- Service: exposure-management
-- Article date: 2025-09-21
 - Summary: Microsoft セキュリティ露出管理でのデータ コネクタの使用について説明します。
 
 [Microsoft セキュリティ露出管理](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management)は、すべてのデジタル資産のセキュリティ体制データを統合することで、攻撃対象領域をマップし、最大のリスクにさらされている領域にセキュリティ作業を集中させることができます。 Microsoft 製品のデータは、Exposure Management に接続されると自動的に取り込まれます。外部データ ソースからさらにデータ コネクタを追加できます。
@@ -7113,8 +8334,6 @@ ExposureGraphEdges
 ## 露出管理とのMicrosoft Defender 脆弱性の管理統合 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/vulnerability-management-integration
-- Service: exposure-management
-- Article date: 2025-11-10
 - Summary: Microsoft Defender 脆弱性の管理とMicrosoft セキュリティ露出管理の統合について説明します。
 
 [Microsoft Defender 脆弱性の管理](https://learn.microsoft.com/ja-jp/defender-vulnerability-management/) (MDVM) には、[Microsoft Defender ポータル](https://learn.microsoft.com/ja-jp/security-exposure-management/microsoft-security-exposure-management)の [\[露出管理](https://security.microsoft.com)] の下に新しいホームがあります。 この統合により、デバイスとクラウドの脆弱性管理が 1 つの統一されたエクスペリエンスに統合され、包括的な脆弱性の可視性とリスクベースの優先順位付けと合理化された修復ワークフローが組み合わされます。 デバイスの脆弱性、クラウド セキュリティ体制、またはその両方を管理するかどうかにかかわらず、すべての機能に 1 か所からアクセスできるようになりました。
@@ -7201,8 +8420,6 @@ Defender ポータルで Defender for Cloud を統合すると、クラウドの
 ## Microsoft セキュリティ露出管理の新機能 - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/whats-new
-- Service: exposure-management
-- Article date: 2026-10-28
 - Summary: このページは、Microsoft セキュリティ露出管理の最新の更新プログラムで頻繁に更新されます。
 
 Microsoft セキュリティ露出管理 (MSEM) は開発中であり、継続的な改善を受けています。 最新の開発を最新の状態に保つには、このページに新機能、バグ修正、非推奨の機能に関する情報が記載されています。
@@ -7216,6 +8433,43 @@ MSEM の詳細については、 [Microsoft セキュリティとコンプライ
 次の URL をフィード リーダーにコピーして貼り付けることで、このページが更新されたときに通知を受け取ります。
 
 `https://aka.ms/msem/rss`
+
+### 2026 年 12 月
+
+#### ユーザー向けの有効なビジネス ロールと部門 (限定公開プレビュー)
+
+2026年12月21日
+
+AI 生成のプロパティ `effectiveBusinessRoles` と `effectiveDepartments` が、エンタープライズ エクスポージャー グラフ内のユーザー ノードで限定公開プレビューとして利用できるようになりました。 これらのプロパティは、Microsoft Entra ID または オンプレミスの Active Directory に記録された各ユーザーの職種名と部署を、*マネージャー - 営業*などのあらかじめ定義された正規化されたビジネスロールセットや、*営業*などの部門にマッピングします。
+
+各プロパティには以下が含まれます:
+
+- `type`: プロパティタイプ、 `EffectiveBusinessRoles` または `EffectiveDepartments`。
+- `confidence`:AI推論の信頼度レベル: `High`、 `Medium`、または `Low`。
+- `names`:標準化されたビジネス役割または部門。
+- `inferenceMethod`: 値がどのように、いつ生成されたか。 例えば、`AI (Entra / AD Data), 2026-12-02T11:29:24.590993Z`とは、AIが示された時刻のMicrosoft Entra IDまたはActive Directoryデータから値をUTCで生成したことを意味します。
+
+これらのプロパティはエンタープライズ エクスポージャー グラフでのみ利用可能です。 `NodeProperties` テーブルの  列で高度な検索からクエリを行います。 例:
+
+```kusto
+ExposureGraphNodes
+| where NodeProperties has_any ("effectiveBusinessRoles", "effectiveDepartments")
+| extend Roles = NodeProperties.rawData.effectiveBusinessRoles
+| extend Departments = NodeProperties.rawData.effectiveDepartments
+| project NodeName,
+    RoleNames = Roles.names,
+    RoleConfidence = tostring(Roles.confidence),
+    RoleInferenceMethod = tostring(Roles.inferenceMethod),
+    DepartmentNames = Departments.names,
+    DepartmentConfidence = tostring(Departments.confidence),
+    DepartmentInferenceMethod = tostring(Departments.inferenceMethod)
+```
+
+Important
+
+AIはこれらの属性の値を生成するため、不正確または不完全である場合があります。 値に頼る前に、それらをよく確認してください。 エクスポージャー・マネジメントは現在、これらのプロパティを資産の重要性評価や重要資産の分類に用いていません。
+
+詳細については、「 [エンタープライズ露出グラフのクエリ](https://learn.microsoft.com/ja-jp/security-exposure-management/query-enterprise-exposure-graph)」を参照してください。
 
 ### 2026 年 11 月
 
@@ -7741,9 +8995,13 @@ SaaS セキュリティ イニシアチブでは、SaaS のセキュリティ �
 ## Microsoft Security Exposure Management の Wiz データ コネクタ - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/wiz-data-connector
-- Service: exposure-management
-- Article date: 2025-08-27
 - Summary: Microsoft セキュリティ露出管理で Wiz データ コネクタを設定する方法について説明します。
+
+Microsoft Security Exposure Management のデータコネクタは現在プレビュー中です。 一般提供時の価格を含む詳細は、「 [データコネクタの概要](https://learn.microsoft.com/ja-jp/security-exposure-management/overview-data-connectors)」を参照してください。
+
+Important
+
+この記事の一部の情報は、市販される前に大幅に変更される可能性があるプレリリース製品に関するものです。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。
 
 Wiz と統合するには、認証エンドポイント URL と、Wiz サービス アカウントを使用して生成された有効なクライアント ID とクライアント シークレットを指定する必要があります。
 
@@ -7778,7 +9036,7 @@ Wiz と統合するには、認証エンドポイント URL と、Wiz サービ�
 #### 認証エンドポイント URL を取得する
 
 1. Wiz ポータルの右上にある [**プロファイル**] &gt;**[テナント情報**[ダイレクト\] リンク](https://app.wiz.io/tenant-info/general)を選択します
-2. `API Endpoint URL` - エンドポイントを次の形式でコピーします。 `https://api.<TENANT_DATA_CENTER>.app.wiz.io/`
+2. `API Endpoint URL` - 以下の形式のエンドポイントをコピーします: `https://api.<TENANT_DATA_CENTER>.app.wiz.io/`
 
 ### 露出管理で Wiz 接続を確立する
 
@@ -7791,21 +9049,21 @@ Wiz と統合するには、認証エンドポイント URL と、Wiz サービ�
 
 Wiz コネクタは、コンピューティング デバイス上のデータを取得します。 このデータには、仮想マシンとクラウド リソース、およびこれらの資産に関する Wiz からの脆弱性の検出と構成データが含まれます。 また、ネットワークと構成の情報を取得して、それらのデバイスを識別します。
 
-| **[カテゴリ]** | **プロパティ** |
+| **カテゴリ** | **プロパティ** |
 | --- | --- |
 | **資産/デバイス** | - クラウド プロバイダー情報- ネットワーク インターフェイス- IP アドレス- 仮想マシンのプロパティ (デバイス名、クラウド プロバイダー ID)- オペレーティング システムの詳細- 高い特権または管理特権を持つ- インターネットに公開されている、またはインターネット向けである- 機密データが含まれています- インスタンスの種類- コンテナー ホストである- 一時的である- isManaged-タグ- Wiz プロジェクト- 初回確認- 最終表示日- Wiz のクリティカル度 |
-| **脆弱性の調査結果** | Wiz は、取り込む資産に関する一般的な脆弱性と公開 (CVE) の結果を取得します。 |
+| **脆弱性の発見** | Wiz は、取り込む資産に関する一般的な脆弱性と公開 (CVE) の結果を取得します。 |
 
 ### Wiz データ コネクタのトラブルシューティング
 
 Wiz コネクタを構成するときに発生する可能性がある一般的な問題と、それらを解決する方法に関する提案を次に示します。
 
-| **エラーの種類** | **トラブルシューティング アクション** |
+| **エラータイプ** | **対処方法** |
 | --- | --- |
-| **エラー コード 401**: 承認エラー | 承認エラーは、資格情報が正しくないか、Wiz データにアクセスするための十分なアクセス許可がない可能性があることを示します。 資格情報を確認し、正しく有効であることを確認します。 また、資格情報に必要なアクセス許可が付与されていることを確認してください。 適切なスコープを割り当てる方法の詳細については、「Wiz 構成」セクション を参照してください。 クライアント ID とクライアント シークレットを使用して認証エンドポイントをテストすることで、資格情報を検証できます。 |
-| **エラー コード 403:** アクセス禁止エラー | このエラーは、指定された資格情報に、要求された API を実行するために必要なアクセス許可がないことを示します。 「構成」セクションの説明に従って、適切なアクセス許可で資格情報を更新します。 少なくとも "グラフ リソースの読み取り" と "脆弱性の読み取り" アクセス許可があることを確認します。 |
-| **エラー コード 404:** 見つからないエラー | このエラーは、要求されたエンドポイントに到達できなかったことを示します。 Wiz 認証エンドポイント URL が正しいことを確認します。詳細については、「 構成」セクション を参照してください。 |
-| **エラー コード 429** '要求が多すぎます' | システムは、構成された外部プロバイダーからデータを定期的にプルします。これは、同時要求の数に制限がある可能性があります。 コネクタの専用サービス アカウントを作成すると、この制限に達するのを避けるのに役立ちます。 |
+| **エラーコード401**:認証失敗 | 承認エラーは、資格情報が正しくないか、Wiz データにアクセスするための十分なアクセス許可がない可能性があることを示します。 資格情報を確認し、正しく有効であることを確認します。 また、資格情報に必要なアクセス許可が付与されていることを確認してください。 適切なスコープを割り当てる方法の詳細については、「Wiz 構成」セクション を参照してください。 クライアント ID とクライアント シークレットを使用して認証エンドポイントをテストすることで、資格情報を検証できます。 |
+| **エラーコード403:** アクセス禁止エラー | このエラーは、指定された資格情報に、要求された API を実行するために必要なアクセス許可がないことを示します。 「構成」セクションの説明に従って、適切なアクセス許可で資格情報を更新します。 少なくとも "グラフ リソースの読み取り" と "脆弱性の読み取り" アクセス許可があることを確認します。 |
+| **エラーコード 404:** Not found エラー | このエラーは、要求されたエンドポイントに到達できなかったことを示します。 Wiz 認証エンドポイント URL が正しいことを確認します。詳細については、「 構成」セクション を参照してください。 |
+| **エラーコード429** 「リクエストが多すぎます」 | システムは、構成された外部プロバイダーからデータを定期的にプルします。これは、同時要求の数に制限がある可能性があります。 コネクタの専用サービス アカウントを作成すると、この制限に達するのを避けるのに役立ちます。 |
 | '一時切断' または '一時エラー' エラー メッセージ | このエラー メッセージが追加情報なしで表示される場合は、コネクタの構成 (認証エンドポイントの URL と資格情報) を確認します。 構成が有効で、問題が単独で解決されない場合は、サポートにお問い合わせください。 |
 | 取り込んだデータ内に、自分のアセットや Wiz が報告した脆弱性が表示されません | Wiz コネクタによって取得される予想されるデータの説明については、「 取得 されたデータ」を参照してください。 まだデータが見つからない場合は、サポートにお問い合わせください。 |
 | Exposure Management コネクタが Wiz にアクセスできるようにするには、Wiz で許可する IP アドレスを構成する必要があります | 許可リストに追加する IP のセットを追加する方法については、「許可 [リストの IP アドレス」を](https://learn.microsoft.com/ja-jp/security-exposure-management/configure-data-connectors#allowlist-ip-addresses)参照してください。 |
@@ -7817,8 +9075,6 @@ Wiz コネクタを構成するときに発生する可能性がある一般的�
 ## Microsoft Security露出管理で攻撃パスを操作する - Microsoft Security Exposure Management
 
 - Source: https://learn.microsoft.com/ja-jp/security-exposure-management/work-attack-paths-overview
-- Service: exposure-management
-- Article date: 2026-05-14
 - Summary: Microsoft Security露出管理で攻撃パスを特定、確認、修復する方法について説明します。
 
 Microsoft Security露出管理は、会社の攻撃面と露出リスクを管理するのに役立ちます。 攻撃パスは、資産と手法を組み合わせて、攻撃者が作成してorganizationのエントリ ポイントから[重要な資産](https://learn.microsoft.com/ja-jp/security-exposure-management/critical-asset-management)に取得できるエンドツーエンドのパスを表示します。

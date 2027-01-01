@@ -1,331 +1,7 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Active Directory のトラブルシューティング (part 3)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 46
-
----
-
-<!-- MSL-PAGE {"url":"troubleshoot/windows-server/active-directory/replication-error-2146893022"} -->
-## AD レプリケーション エラーのトラブルシューティング -2146893022 - Windows Server
-
-- Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-error-2146893022
-- Service: windows-server
-- Article date: 2026-02-12
-- Summary: この記事では、Active Directory レプリケーションが失敗し、エラー (-2146893022) が生成される問題のトラブルシューティング方法について説明します。
-
-この記事では、Active Directory レプリケーションが失敗してエラーが発生する問題のトラブルシューティング方法について説明します (-2146893022: ターゲット プリンシパル名が正しくありません)。
-
-*適用対象:* Windows Server (サポートされているすべてのバージョン)*元の KB 番号:* 2090913
-
-Note
-
-**ホーム ユーザー:** この記事は、テクニカル サポート 担当者と IT プロフェッショナルのみを対象としています。 問題に関するヘルプをお探しの場合は、microsoft コミュニティ [問い合わせてください](https://answers.microsoft.com)。
-
-### まとめ
-
-このエラーは、ソース ドメイン コントローラーが宛先 (ターゲット) ドメイン コントローラーによって提供されるサービス チケットの暗号化を解除しない場合に発生します。 宛先ドメイン コントローラーは、変更を要求するドメイン コントローラーです。
-
-#### 上位の原因
-
-移行先ドメイン コントローラーは、Kerberos キー配布センター (KDC) からサービス チケットを受け取ります。 KDC には、ソース ドメイン コントローラーの古いバージョンのパスワードがあります。
-
-#### 最高解像度
-
-1. 宛先ドメイン コントローラーで KDC サービスを無効にします。 これを行うには、次のいずれかのコマンドを実行します。
-
-    - コマンド プロンプト
-
-        ```console
-        sc config KDC start=Disabled
-        ```
-    - PowerShell
-
-        ```PowerShell
-        Set-Service -Name KDC -StartupType Disabled
-        ```
-2. ドメイン コントローラーを再起動してください。
-3. 移行元ドメイン コントローラーから宛先ドメイン コントローラーでレプリケーションを開始します。 AD サイトとサービスまたは `Repadmin`を使用します。
-
-    `repadmin`の使用
-
-    ```console
-    Repadmin /replicate destinationDC sourceDC DN_of_Domain_NC
-    ```
-
-    たとえば、 `ContosoDC2.contoso.com`でレプリケーションが失敗する場合は、 `ContosoDC1.contoso.com`で次のコマンドを実行します。
-
-    ```console
-    Repadmin /replicate ContosoDC2.contoso.com ContosoDC1.contoso.com "DC=contoso,DC=com"
-    ```
-4. 次のいずれかのコマンドを実行して、宛先ドメイン コントローラーの KDC サービスを [自動] に戻します。
-
-    - コマンド プロンプト
-
-        ```console
-        sc config KDC start=auto
-        ```
-    - PowerShell
-
-        ```PowerShell
-        Set-Service -Name KDC -StartupType Auto
-        ```
-5. 次のいずれかのコマンドを実行して、宛先ドメイン コントローラーで KDC サービスを開始します。
-
-    - コマンド プロンプト
-
-        ```console
-        net start KDC
-        ```
-    - PowerShell
-
-        ```PowerShell
-        Start-Service -Name KDC
-        ```
-
-問題が解決しない場合は、`netdom resetpwd` コマンドを使用してソース ドメイン コントローラーのコンピューター アカウント パスワードをリセットする別のソリューションについては、「Resolution」セクションを参照してください。 これらの手順で問題が解決しない場合は、この記事の残りの部分を確認してください。
-
-### 現象
-
-この問題が発生すると、次の 1 つ以上の現象が発生します。
-
-- DCDIAG は、Active Directory レプリケーション テストが失敗し、エラー -2146893022: ターゲット プリンシパル名が正しくないことを報告します。
-
->
-> [レプリケーションチェック,&lt;DC 名&gt;] 最近のレプリケーションの試行に失敗しました。 &lt;source DC&gt; から &lt;destination DC へ&gt; 名前付けコンテキスト: ディレクトリ パーティションの &lt;DN パス&gt; レプリケーションでエラーが発生しました (-2146893022)。 対象のプリンシパル名が間違っています。 エラーは &lt;date&gt;&lt;time&gt; で発生しました。 最後の成功は、 &lt;date&gt;&lt;time&gt; で発生しました。 &lt;X&gt; エラーは、前回の成功以降に発生しました。
-- Repadmin.exeは、レプリケーションの試行が失敗したことを報告し、 **-2146893022 (0x80090322)**の状態を報告します。
-
-    `Repadmin`**-2146893022 (0x80090322)**状態を一般的に示すコマンドには、次のものが含まれますが、これらに限定されません。
-
-    - `REPADMIN /REPLSUM`
-    - `REPADMIN /SHOWREPL`
-    - `REPADMIN /SHOWREPS`
-    - `REPADMIN /SYNCALL`
-
-        **ターゲット プリンシパル名が正しくないことを示す`REPADMIN /SHOWREPS`と`REPADMIN /SYNCALL`からの出力例**エラーは次のとおりです。
-
-        ```console
-        c:\> repadmin /showreps  
-        <site name>\<destination DC>
-        DC Options: IS_GC
-        Site Options: (none)
-        DC object GUID: <NTDS settings object object GUID>
-        DChttp://bemis/13/Pages/2090913_en-US.aspx invocationID: <invocation ID string>
-        
-        ==== INBOUND NEIGHBORS ======================================
-        
-        DC=<DN path for directory partition>
-             <site name>\<source DC via RPC
-                 DC object GUID: <source DCs ntds settings object object guid>
-                 Last attempt @ <date> <time> failed, result -2146893022 (0x80090322):
-        The target principal name is incorrect.
-                 <X #> consecutive failure(s).
-                 Last success @ <date> <time>.
-        
-        c:\> repadmin /syncall /Ade
-        Syncing all NC's held on localhost.
-        Syncing partition: DC=<Directory DN path>
-        CALLBACK MESSAGE: Error contacting server CN=NTDS Settings,CN=<server name>,CN=Servers,CN=<site name>,CN=Sites,CN=Configuration,DC=<forest root domain> (network error): -2146893022 (0x80090322):
-        ```
-- Active Directory サイトとサービスの **replicate now** コマンドは、次のエラー メッセージを返します。**ターゲット プリンシパル名が正しくありません**
-
-    ソース DC から接続オブジェクトを右クリックし、[今すぐ複製 **選択すると** 失敗します。 画面上のエラー メッセージは次のとおりです。
-
->
-> ダイアログ のタイトル テキスト: [今すぐレプリケート] ダイアログ メッセージ テキスト: ドメイン コントローラー &lt;source DC 名に接続しようとしたときに、次のエラーが発生しました&gt;: ターゲット プリンシパル名が正しくありません ダイアログのボタン: OK
-
-    - NTDS ナレッジ整合性チェッカー (KCC)、NTDS General、または **Microsoft-Windows-ActiveDirectory\_DomainService** イベントで、 **2146893022** 状態のイベントがディレクトリ サービス イベント ログに記録されます。
-
-        **-2146893022**の状態を一般的に引用する Active Directory イベントには、次のものが含まれますが、これらに限定されません。
-
-        | **イベント ソース** | **イベント ID** | **イベント文字列** |
-        | --- | --- | --- |
-        | NTDS レプリケーション | 1586 | Windows NT 4.0 または PDC エミュレーター マスターの以前のレプリケーション チェックポイントに失敗しました。セキュリティ アカウント マネージャー (SAM) データベースと Windows NT 4.0 以前を実行しているドメイン コントローラーの完全同期は、PDC エミュレーター マスターの役割が次のチェックポイントが成功する前にローカル ドメイン コントローラーに転送された場合に行われる可能性があります。 |
-        | NTDS KCC | 1925 | 次の書き込み可能なディレクトリ パーティションのレプリケーション リンクを確立できませんでした。 |
-        | NTDS KCC | 1308 | 知識整合性チェッカー (KCC) は、次のドメイン コントローラとレプリケートするための連続する試行が一貫して失敗したことが検出されました。 |
-        | Microsoft-Windows-ActiveDirectory\_DomainService | 19:26 | 次のパラメーターを使用して読み取り専用ディレクトリ パーティションへのレプリケーション リンクを確立しようとしましたが失敗しました |
-        | NTDS サイト間メッセージング | 1,373 | サイト間メッセージング サービスは、次のトランスポート経由で次のサービスのメッセージを受信できませんでした。 メッセージのクエリに失敗しました。 |
-
-### 原因
-
-**-2146893022**\**0x80090322**\**SEC\_E\_WRONG\_PRINCIPAL**エラー コードは Active Directory エラーではありません。 これは、さまざまな根本原因について、次の下位レイヤー コンポーネントによって返される可能性があります。
-
-- RPC
-- Kerberos
-- SSL
-- LSA
-- NTLM
-
-Windows コードによって **-2146893022**\**0x80090322**\**SEC\_E\_WRONG\_PRINCIPAL** にマップされる Kerberos エラーは次のとおりです。
-
-- **KRB\_AP\_ERR\_MODIFIED** (**0x29**/**41 decimal**/**KRB\_APP\_ERR\_MODIFIED**)
-- **KRB\_AP\_ERR\_BADMATCH** (**0x24h**/**36 decimal**/**"Ticket and authenticator don't match"**)
-- **KRB\_AP\_ERR\_NOT\_US** (**0x23h**/**35 decimal**/**"The ticket isn't for us"**)
-
-**2146893022**\**0x80090322**\**SEC\_E\_WRONG\_PRINCIPAL**の具体的な根本原因には、次のようなものがあります。
-
-- DNS、WINS、HOST、または LMHOST ファイルの名前から IP への不適切なマッピング。 これにより、移行先ドメイン コントローラーが別の Kerberos 領域の間違ったソース ドメイン コントローラーに接続しました。
-- KDC とソース ドメイン コントローラーには、ソース ドメイン コントローラーのコンピューター アカウント パスワードのバージョンが異なります。 そのため、Kerberos ターゲット コンピューター (ソース ドメイン コントローラー) は、Kerberos クライアント (宛先ドメイン コントローラー) によって送信された Kerberos 認証データの暗号化を解除できませんでした。
-- KDC は、ソース ドメイン コントローラーの SPN を検索するドメインを見つけることができませんでした。
-- Kerberos で暗号化されたフレームの認証データは、ハードウェア (ネットワーク デバイスを含む)、ソフトウェア、または攻撃者によって変更されました。
-
-### 解決方法
-
-- ソース DC で `dcdiag /test:checksecurityerror` を実行する
-
-    SPN は、レプリケーションの待機時間 (特に昇格またはレプリケーションの失敗後) が単純なため、不足している、無効な、または重複している可能性があります。
-
-    SPN が重複すると、不適切な SPN から名前マッピングが発生する可能性があります。
-
-    `DCDIAG /TEST:CheckSecurityError` は、SPN やその他のエラーが見つからないか重複していないかどうかを確認できます。
-
-    **SEC\_E\_WRONG\_PRINCIPAL** エラーで送信レプリケーションに失敗したすべてのソース ドメイン コントローラーのコンソールで、このコマンドを実行します。
-
-    次の構文を使用して、特定の場所に対する SPN 登録を確認できます。
-
-    ```console
-    dcdiag /test:checksecurityerror replsource:<remote dc>
-    ```
-- Kerberos で暗号化されたネットワーク トラフィックが目的の Kerberos ターゲットに到達したことを確認する (名前から IP へのマッピング)
-
-    以下のシナリオについて考えてみます。
-
-    - Active Directory レプリケーション先ドメイン コントローラーの受信では、ソース ドメイン コントローラーの **objectGUID** **NTDS 設定** オブジェクトのディレクトリのローカル コピーが検索されます。
-    - ドメイン コントローラーは、アクティブな DNS サーバーに対して、一致する DC GUIDED CNAME レコードのクエリを実行します。 その後、ソース ドメイン コントローラーの IP アドレスを含むホスト A/AAAA レコードにマップされます。
-
-        このシナリオでは、Active Directory は名前解決フォールバックを実行します。 これには、DNS の完全修飾コンピューター名または WINS の単一ラベル ホスト名のクエリが含まれます。
-
-        Note
-
-        DNS サーバーは、フォールバック シナリオで WINS 参照を実行することもできます。
-
-次の状況では、宛先ドメイン コントローラーが Kerberos で暗号化されたトラフィックを間違った Kerberos ターゲットに送信する可能性があります。
-
-- 古い NTDS 設定オブジェクト
-- DNS および WINS ホスト レコードの名前と IP のマッピングが正しくありません
-- HOST ファイルの古いエントリ
-
-この条件を確認するには、ネットワーク トレースを取得するか、名前 DNS/NetBIOS 名クエリが目的のターゲット コンピューターに解決されることを手動で確認します。
-
-#### 方法 1: ネットワーク トレースメソッド (ネットワーク モニター 3.3.1641 で解析され、完全な既定のパーサーが有効になっている)
-
-次の表は、宛先 DC1 受信がソース DC2 から Active Directory ディレクトリをレプリケートするときに発生するネットワーク トラフィックの概要を示しています。
-
-| F# | SRC | DEST | Protocol | フレーム | コメント |
-| --- | --- | --- | --- | --- | --- |
-| 1 | DC1 | DC2 | MSRPC | MSRPC:c/o 要求: unknown Call=0x5 Opnum=0x3 Context=0x1 Hint=0x90 | 135 を超えるソース DC 上の EPM への Dest DC RPC 呼び出し |
-| 2 | DC2 | DC1 | MSRPC | MSRPC:c/o 応答: unknown Call=0x5 Context=0x1 Hint=0xF4 Cancels=0x0 | RPC 呼び出し元への EPM 応答 |
-| 3 | DC1 | DC2 | MSRPC | MSRPC:c/o Bind: UUID{E3514235-4B06-11D1-AB04-00C04FC2DCD2} DRSR(DRSR) Call=0x2 Assoc Grp=0x0 Xmit=0x16D0 Recv=0x16D0 | RPC バインド要求を E351...サービス UUID |
-| 4 | DC2 | DC1 | MSRPC | MSRPC:c/o Bind Ack: Call=0x2 Assoc Grp=0x9E62 Xmit=0x16D0 Recv=0x16D0 | RPC バインド応答 |
-| 5 | DC1 | KDC | KerberosV5 | KerberosV5:TGS 要求領域: `CONTOSO.COM``Sname`: E3514235-4B06-11D1-AB04-00C04FC2DCD2/6f3f96d3-dfbf-4daf-9236-4d6da6909dd2/contoso.com | ソース DC のレプリケーション SPN に対する TGS 要求。 この操作は、KDC として自己を使用する宛先 DC のネットワークには表示されません。 |
-| 6 | KDC | DC1 | KerberosV5 | KerberosV5:TGS 応答 Cname: CONTOSO-DC1$ | 宛先 DC contoso-dc1 への TGS 応答。 この操作は、KDC として自己を使用する宛先 DC のネットワークには表示されません。 |
-| **7** | DC1 | DC2 | MSRPC | `MSRPC:c/o Alter Cont: UUID{E3514235-4B06-11D1-AB04-00C04FC2DCD2} DRSR(DRSR) Call=0x2` | AP 要求 |
-| **8** | DC2 | DC1 | MSRPC | `MSRPC:c/o Alter Cont Resp: Call=0x2 Assoc Grp=0x9E62 Xmit=0x16D0 Recv=0x16D0` | AP 応答。 |
-
-| フレーム**7 のドリルダウン** | フレームのドリルダウン**8** | Comments |
-| --- | --- | --- |
-| `MSRPC MSRPC:c/o Alter Cont: UUID{E3514235-4B06-11D1-AB04-00C04FC2DCD2} DRSR(DRSR) Call=0x2` | `MSRPC:c/o Alter Cont Resp: Call=0x2 Assoc Grp=0xC3EA43 Xmit=0x16D0 Recv=0x16D0` | DC1 は、DC2 上の EPM から返されたポートを介して、DC2 の AD レプリケーション サービスに接続します。 |
-| Ipv4: Src = x.x.x.245、Dest = x.x.x.35、Next Protocol = TCP、Packet ID =、Total IP Length = 0 | Ipv4: Src = x.x.x.35、Dest = x.x.x.245、次のプロトコル = TCP、パケット ID = 31546、合計 IP 長 = 278 | AD レプリケーション ソース DC (最初の列の *`Dest`* コンピューターと呼ばれます)、および列 2 の *Src* コンピューターがトレースに示されている IP アドレスであることを確認します。 この例では `x.x.x.35` 。 |
-| チケット: 領域: `CONTOSO.COM`, `Sname`: E3514235-4B06-11D1-AB04-00C04FC2DCD2/6f3f96d3-dfbf-4daf-9236-4d6da6909dd2/contoso.com | ErrorCode: KRB\_AP\_ERR\_MODIFIED (41) 領域: &lt;ソース DC によって返される領域が、移行先 DC&gt; が意図した Kerberos 領域と一致することを確認します。**`Sname`:**&lt; AP 応答の `sName` が、目的のソース DC のホスト名と、不適切な名前から IP へのマッピングの問題のために宛先が誤って解決した別の DC が含まれていないことを確認します&gt;。 | 列 1 では、ターゲット Kerberos 領域の領域を `contoso.com` し、その後にソース ドメイン コントローラーのレプリケーション SPN (`Sname`) を書き留めます。この領域は、Active Directory レプリケーション サービス UUID (E351...) とソース ドメイン コントローラー NTDS 設定オブジェクトのオブジェクト GUID を連結して構成されます。E351 の右側にある GUIDED 値 6f3f96d3-dfbf-4daf-9236-4d6da6909dd2.レプリケーション サービス UUID は、ソース ドメイン コントローラー NTDS 設定オブジェクトのオブジェクト GUID です。 現在、Active Directory のコピー先ドメイン コントローラーで定義されています。 ソース DC のコンソールから`repadmin /showreps`を実行するときに、このオブジェクト GUID が **DSA オブジェクト GUID** フィールドの値と一致することを確認します。ソース ドメイン コントローラーの完全修飾 CNAME 連結with\_msdcs.&lt;の`ping`または`nslookup`宛先 DC のコンソールから&gt;フォレスト ルート DNS 名は、ソース ドメイン コントローラーの現在の IP アドレスを返す必要があります。`ping 6f3f96d3-dfbf-4daf-9236-4d6da6909dd2._msdcs.contoso.com``nslookup -type=cname 6f3f96d3-dfbf-4daf-9236-4d6da6909dd2._msdcs.<forest root domain> <DNS Server IP>`列 2 に示す応答で、 `Sname` フィールドに注目し、AD レプリケーション ソース DC のホスト名が含まれていることを確認します。名前と IP のマッピングが正しくないと、宛先 DC が無効なターゲット領域の DC に接続し、この場合に示すように領域の値が無効になる可能性があります。 ホスト間マッピングが正しくないと、DC1 が同じドメイン内の DC3 に接続する可能性があります。 それでも **KRB\_AP\_ERR\_MODIFIED**が生成されますが、フレーム 8 の領域名はフレーム 7 の領域と一致します。 |
-
-#### 方法 2: 名前から IP へのマッピングの検証 (ネットワーク トレースを使用しない)
-
-ソース ドメイン コントローラーのコンソールから:
-
-| command | コメント |
-| --- | --- |
-| `IPCONFIG /ALL |MORE` | 宛先ドメイン コントローラーで使用される NIC の IP アドレスに注意してください |
-| `REPADMIN /SHOWREPS |MORE` | DSA オブジェクト GUID のメモ値。 これは、Active Directory のソース ドメイン コントローラー コピー内のソース ドメイン コントローラー NTDS 設定オブジェクトのオブジェクト GUID を表します。 |
-
-宛先 DC のコンソールから:
-
-| command | コメント |
-| --- | --- |
-| `IPCONFIG /ALL |MORE` | 宛先 DC が DNS 参照中にクエリを実行できるように構成されたプライマリ、セカンダリ、および任意の第 3 の DNS サーバーに注意してください。 |
-| `REPADMIN /SHOWREPS |MORE` | `repadmin`出力の [Inbound Neighbors]\(受信近隣\) セクションで、ターゲット DC が対象のソース DC から共通パーティションをレプリケートするレプリケーションの状態を見つけます。レポートのレプリケーション状態セクションのソース DC の DSA オブジェクト GUID は、ソース DC のコンソールで実行するときに、 `/showreps` ヘッダーに示されているオブジェクト GUID と一致する必要があります。 |
-| `IPCONFIG /FLUSHDNS` | DNS クライアント キャッシュをクリアする |
-| **Start**&gt;**Run**&gt;**Notepad**`%systemroot%\system32\drivers\etc\hosts` | ソース ドメイン コントローラーの単一ラベルまたは完全修飾 DNS 名を参照するホストと IP のマッピングを確認します。 存在する場合は削除します。 HOST ファイルに変更を保存します。`Nbtstat -R` (大文字の R) を実行して、NetBIOS 名キャッシュを更新します。 |
-| `NSLOOKUP -type=CNAME <object guid of source DCs NTDS Settings object>._msdcs.<forest root DNS name> <primary DNS Server IP>`宛先 DC で構成された追加の DNS サーバー IP ごとに、この手順を繰り返します。  例: `c:\>nslookup -type=cname 8a7baee5-cd81-4c8c-9c0f-b10030574016._msdcs.contoso.com 152.45.42.103` | 返された IP が、ソース DC のコンソールから記録された上記のターゲット DC の IP アドレスと一致することを確認します。宛先 DC に構成されているすべての DNS サーバー IP に対して繰り返します。 |
-| `nslookup -type=A+AAAA <FQDN of source DC> <DNS Server IP>` | 宛先 DC で構成されているすべての DNS サーバー IP で重複するホスト A レコードがあるかどうかを確認します。 |
-| `nbtstat -A <IP address of DNS Server IP returned by nslookup>` | ソース DC の名前を返す必要があります。 |
-
-Note
-
-ドメイン コントローラー以外に送信されるレプリケーション要求 (不適切な名前から IP へのマッピングが原因) または現在 E351 を持たないドメイン コントローラー。エンドポイント マッパーに登録されているサービス UUID は、エラー 1753 を返します。エンドポイント マッパーで使用可能なエンドポイントはこれ以上ありません。
-
-Kerberos ターゲットは、パスワードの不一致のために Kerberos 認証データを復号化できません。
-
-この問題は、ソース ドメイン コントローラーのパスワードが、KDC とソース ドメイン コントローラーの Active Directory ディレクトリのコピーとで異なる場合に発生する可能性があります。 KDC としてそれ自体を使用していない場合、移行元ドメイン コントローラーのコンピューター アカウント パスワードのコピーが古くなる可能性があります。
-
-レプリケーションの失敗により、ドメイン コントローラーが特定のドメイン内のドメイン コントローラーの現在のパスワード値を持つことを防ぐことができます。
-
-すべてのドメイン コントローラーは、ドメイン領域に対して KDC サービスを実行します。 同じ領域トランザクションの場合、移行先ドメイン コントローラーは Kerberos チケットをそれ自体から取得することに優先します。 ただし、リモート ドメイン コントローラーからチケットを取得する場合があります。 紹介は、他の領域から Kerberos チケットを取得するために使用されます。
-
-**SEC\_E\_WRONG\_PRINCIPAL** エラーに近接して管理者特権のコマンド プロンプトで実行される `NLTEST /DSGETDC:<DNS domain of target domain> /kdc` コマンドを使用すると、Kerberos クライアントが対象としている KDC をすばやく特定できます。
-
-Kerberos クライアントがチケットを取得したドメイン コントローラーを決定する決定的な方法は、ネットワーク トレースを取得することです。 ネットワーク トレースに Kerberos トラフィックがない場合は、次の情報が示されている可能性があります。
-
-- Kerberos クライアントは既にチケットを取得しています。
-- それ自体からチケットをオフにしています。
-- ネットワーク トレース アプリケーションが Kerberos トラフィックを正しく解析していません。
-
-ログオンしているユーザー アカウントの Kerberos チケットは、 `KLIST purge` コマンドを使用して、管理者特権のコマンド プロンプトで消去できます。
-
-Active Directory レプリケーションで使用されるシステム アカウントの Kerberos チケットは、 `KLIST -li 0x3e7 purge`を使用して再起動せずに消去できます。
-
-ドメイン コントローラーは、ローカルまたはリモートのドメイン コントローラーで KDC サービスを停止することで、他のドメイン コントローラーを使用するように設定できます。
-
-`REPADMIN /SHOWOBJMETA`を使用して、ソース ドメイン コントローラーと移行先ドメイン コントローラーの Active Directory ディレクトリのコピーのソース ドメイン コントローラーのパスワード関連属性 (dBCSPwd、UnicodePWD、NtPwdHistory、PwdLastSet、lmPwdHistory) の明らかなバージョン番号の違いを確認します。
-
-```console
-C:\>repadmin /showobjmeta <source DC> <DN path of source DC computer account>
-```
-
-```console
-C:\>repadmin /showobjmeta <KDC selected by destination DC> <DN path of source DC computer account>
-```
-
-netdom `resetpwd /server:<DC to direct password change to> /userd:<user name> /passwordd:<password>` 、パスワードのリセットを必要とするドメイン コントローラーのコンソールで管理者特権のコマンド プロンプトで実行されるコマンドを使用して、ドメイン コントローラー コンピューター アカウントのパスワードをリセットできます。
-
-### 特定のシナリオのトラブルシューティング
-
-- 宛先ドメイン コントローラーが間違ったソースからプルする原因となる不適切なホストから IP へのマッピングの再現手順。
-
-    1. `contoso.com` ドメインで **\\dc1 + \\DC2 + \\DC3** を昇格させます。 エンドツーエンドのレプリケーションは、エラーなしで発生します。
-    2. \\DC1 と \\DC2 の KDC を停止して、ネットワーク トレースで観察できるオフボックス Kerberos トラフィックを強制します。 エンドツーエンドのレプリケーションは、エラーなしで発生します。
-    3. リモート フォレスト内の DC の IP アドレスを指す \\DC2 のホスト ファイル エントリを作成します。 ホスト A/AAAA レコード内の不適切なホストから IP へのマッピング、またはターゲット ドメイン コントローラーの Active Directory ディレクトリのコピー内の古い NTDS Settings オブジェクトをシミュレートするためです。
-    4. \\DC1 のコンソールで Active Directory サイトとサービスを起動します。 \\DC2 から **\\DC1 の受信接続オブジェクト** 右クリックし、 **ターゲット アカウント名が正しくない** レプリケーション エラーに注意してください。
-- KDC とソース ドメイン コントローラーの間でソース ドメイン コントローラーのパスワードが一致しない場合の再現手順。
-
-    1. `contoso.com` ドメインで **\\dc1 + \\DC2 + \\DC3** を昇格させます。 エンドツーエンドのレプリケーションは、エラーなしで発生します。
-    2. \\DC1 と \\DC2 の KDC を停止して、ネットワーク トレースで確認できるオフボックス Kerberos トラフィックを強制します。 エンドツーエンドのレプリケーションは、エラーなしで発生します。
-    3. KDC \\DC3 で受信レプリケーションを無効にして、KDC でのレプリケーションエラーをシミュレートします。
-    4. \\DC2 のコンピューター アカウントのパスワードを 3 回以上リセットして、\\DC1 と \\DC2 の両方に \\DC2 の現在のパスワードが設定されるようにします。
-    5. \\DC1 のコンソールで Active Directory サイトとサービスを起動します。 \\DC1 の \\DC2 からの受信接続オブジェクトを右クリックし、 **ターゲット アカウント名が正しくない** レプリケーション エラーに注意してください。
-- DS RPC クライアントのログ記録
-
-    **NTDS\Diagnostics Loggings\DS RPC Client = 3** を設定します。 レプリケーションをトリガーします。 タスク カテゴリ イベント 1962 + 1963 を探します。 **directory service** フィールドに一覧表示されている完全修飾`cname`に注意してください。 宛先ドメイン コントローラーは、このレコードに ping を実行でき、返されたアドレスがソース DC の現在の IP アドレスにマップされている必要があります。
-- Kerberos ワークフロー
-
-    Kerberos ワークフローには、次のアクションが含まれています。
-
-    - クライアント コンピューターは、 [IntializeSecurityContext 関数](https://learn.microsoft.com/ja-jp/windows/win32/api/sspi/nf-sspi-initializesecuritycontexta) を呼び出し、Negotiate セキュリティ サポート プロバイダー (SSP) を指定します。
-    - クライアントは TGT を使用して KDC に接続し、ターゲット ドメイン コントローラーの TGS チケットを要求します。
-    - KDC は、ターゲット ドメイン コントローラーの領域内のソース (e351 またはホスト名) をグローバル カタログで検索します。
-    - ターゲット ドメイン コントローラーが宛先ドメイン コントローラーの領域にある場合、KDC はクライアントにサービス チケットを提供します。
-    - ターゲット ドメイン コントローラーが別の領域にある場合、KDC はクライアントに紹介チケットを提供します。
-    - クライアントは、ターゲット ドメイン コントローラーのドメイン内の KDC に接続し、サービス チケットを要求します。
-    - ソース ドメイン コントローラーの SPN が領域に存在しない場合は、 **KDC\_ERR\_S\_PRINCIPAL\_UNKNOWN** エラーが表示されます。
-    - 宛先ドメイン コントローラーがターゲットに接続し、そのチケットを提示します。
-    - ターゲット ドメイン コントローラーがチケット内の名前を所有し、暗号化を解除できる場合、認証は機能します。
-    - ターゲット ドメイン コントローラーが RPC サーバー サービス UUID をホストしている場合、ネットワーク上の Kerberos **KRB\_AP\_ERR\_NOT\_US** または **KRB\_AP\_ERR\_MODIFIED** エラーは次のエラーに再マップされます。
-
->
-> -2146893022 decimal / 0x80090322 / SEC\_E\_WRONG\_PRINCIPAL / "ターゲット プリンシパル名が正しくありません"
-
-### データ収集
-
-Microsoft サポートからのサポートが必要な場合は、「 [Active Directory レプリケーションの問題に TSS を使用して情報を収集する」に記載されている手順に従って情報を収集することをお勧めします](https://learn.microsoft.com/ja-jp/troubleshoot/windows-client/windows-troubleshooters/gather-information-using-tss-ad-replication)。
-<!-- /MSL-PAGE -->
+Pages in this file: 48
 
 ---
 
@@ -333,8 +9,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## AD レプリケーション エラー 8333 ディレクトリ オブジェクトが見つかりません - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-error-8333
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: エラー 8333 (ディレクトリ オブジェクトが見つかりません (ERROR_DS_OBJ_NOT_FOUND)) で AD 操作が失敗する問題について説明します。
 
 この記事では、Active Directory レプリケーションがエラー 8333: ディレクトリ オブジェクトが見つからない (ERROR\_DS\_OBJ\_NOT\_FOUND) で失敗する問題について説明します。
@@ -534,8 +208,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## レプリケーション エラー 8418 のトラブルシューティング - スキーマの不一致 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-error-8418
-- Service: windows-server
-- Article date: 2026-04-17
 - Summary: 考えられる原因のレプリケーション エラー 8418 を診断し、アクションを実行するか支援を求める必要があるかを判断するのに役立ちます。
 
 注記
@@ -933,8 +605,6 @@ Microsoft サポートからの支援が必要な場合は、[Active Directory �
 ## AD レプリケーション エラー 8446 のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-error-8446
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: エラー 8446 で Active Directory レプリケーションが失敗した場合の問題の現象、原因、および解決手順について説明します。
 
 この記事では、エラー 8446 で Active Directory レプリケーションが失敗した場合の問題の症状、原因、および解決策の手順について説明します。
@@ -1051,8 +721,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## Active Directory レプリケーション エラー 8452 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-error-8452
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory レプリケーションのテストがエラー状態コード (8452) で失敗しました。 解決方法を示します。
 
 この記事では、Active Directory レプリケーション エラー (8452) を解決するための解決策について説明します。 この記事は、テクニカル サポート 担当者と IT プロフェッショナルのみを対象としています。 ホーム ユーザーで問題のヘルプを探している場合は、 [Microsoft コミュニティにアクセスしてください](https://answers.microsoft.com)。
@@ -1233,8 +901,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## Active Directory レプリケーション エラー 8453 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-error-8453
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: この記事では、Active Directory レプリケーション エラー 8453 のトラブルシューティング方法について説明します。
 
 この記事では、Active Directory レプリケーションが失敗し、エラー 8453: レプリケーション アクセスが拒否された問題をトラブルシューティングする方法について説明します。
@@ -1334,7 +1000,7 @@ RODC `childdc2.child.contoso.com` は、 `contoso.com` パーティションを�
     DC=contoso,DC=com  
     ......................... CONTOSO-DC2 failed test NCSecDesc
     ```
-- DCDIAG MachineAccount テスト (`DCDIAG /TEST:MachineAccount`) は、ドメイン コントローラー コンピューター アカウントの **UserAccountControl** 属性に**SERVER\_TRUST\_ACCOUNT**フラグまたは **TRUSTED\_FOR\_DELEGATION** フラグがないため** DCDIAG **失敗テスト MachineAccount によってテストされたドメイン コントローラーを報告します。
+- DCDIAG MachineAccount テスト (`DCDIAG /TEST:MachineAccount`) は、ドメイン コントローラー コンピューター アカウントの **UserAccountControl** 属性に**SERVER\_TRUST\_ACCOUNT**フラグまたは **TRUSTED\_FOR\_DELEGATION** フラグがないため **DCDIAG** 失敗テスト MachineAccount によってテストされたドメイン コントローラーを報告します。
 
     ```output
     Starting test: MachineAccount  
@@ -1642,8 +1308,6 @@ Note
 ## レプリケーション エラー 8456 または 8457 のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-error-8456-8457
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: レプリケーション エラー 8456 または 8457 のトラブルシューティング方法について説明します。
 
 この記事では、エラー 8456 または 8457 で Active Directory 操作が失敗する状況の現象、原因、および解決手順について説明します。
@@ -1789,8 +1453,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## Active Directory レプリケーション エラー 8464 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-error-8464
-- Service: windows-server
-- Article date: 2026-10-02
 - Summary: Active Directory レプリケーションが失敗し、エラー 8464 が返される問題の症状、原因、および解決策について説明します。
 
 *元の KB 番号:* 3001248
@@ -2277,8 +1939,6 @@ $RehostSuggestion
 ## AD レプリケーション エラー 8477 のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-error-8477
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: エラー 8477 (レプリケーション要求が送信され、応答を待機しています) で AD 操作が失敗する問題について説明します。
 
 この記事では、エラー 8477 で Active Directory レプリケーションが失敗する問題について説明します。応答を待機しています" というメッセージが表示されます。
@@ -2536,8 +2196,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## Active Directory レプリケーションが Win32 エラー 8524 で失敗する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-error-8524
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory レプリケーションが Win32 エラー 8524 で失敗する問題について説明します (DNS 参照エラーのため DSA 操作を続行できません)。
 
 この記事では、Win32 エラー 8524 で失敗する AD 操作の現象、原因、解決手順について説明します。
@@ -3005,8 +2663,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## AD レプリケーション エラー 8589 のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-error-8589
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Win32 エラー 8589 で AD 操作の失敗をトラブルシューティングする方法について説明します。
 
 この記事では、WIN32 エラー 8589 で AD 操作が失敗した場合の症状、原因、および解決の手順について説明します。
@@ -3258,8 +2914,6 @@ ADSIEDIT または Active Directory ユーザーとコンピューター を使�
 ## レプリケーション エラー 8606 のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-error-8606
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: エラー 8606 で Active Directory レプリケーションが失敗する問題の解決策を提供します。
 
 この記事では、Active Directory レプリケーション エラー 8606: オブジェクトの作成に十分な属性が与えられていた問題のトラブルシューティングに役立ちます。
@@ -3382,7 +3036,7 @@ NTDS レプリケーション イベント 1988 は、Active Directory の受信
 
     1988 年のイベントで引用されたオブジェクトがソース ドメイン コントローラーの削除済みオブジェクト コンテナーに存在し、その削除日が廃棄の有効期間の切れ目で正しい場合、オブジェクトは 1 つ以上の宛先ドメイン コントローラーによってガベージ コレクションによって回収され、 *は* ソース ドメイン コントローラーの次のガベージ コレクション間隔でガベージ コレクションによって回収されます (つまり、 残留オブジェクトは *一時的*)、選択できます。 次のガベージ コレクションの実行がオブジェクトを削除するのを待つか、ソース ドメイン コントローラーでガベージ コレクションを手動でトリガーします。 「ガベージ コレクションを手動で開始する」を参照してください。最初のドメイン コントローラーの導入、または部分属性セットの変更によって、この状態が発生する可能性があります。
 
-    *1988 イベントで引用されたオブジェクトの出力`repadmin /showobjmeta` LastKnownParent 値が 1 の場合、 これは、IsDeleted の日付スタンプが LastKnownParent の日付スタンプとは異なる廃棄石の有効期間の日数の一部にあるオブジェクトが削除、*and** 2 または他の偶数の値である **IsDeleted 値が削除されたことを示します。<and その後、オブジェクトは削除され、ソース ドメイン コントローラー上にまだ存在していたが、宛先ドメイン コントローラーによるガベージ コレクションによって既に回収されてエラー 8606 / イベント 1988 が記録されている間、オブジェクトは削除され、未削除/認証復元されました。 TSL の有効期限が切れる時点での再アニメーションを参照してください
+    *1988 イベントで引用されたオブジェクトの出力`repadmin /showobjmeta` LastKnownParent 値が 1 の場合、 これは、IsDeleted の日付スタンプが LastKnownParent の日付スタンプとは異なる廃棄石の有効期間の日数の一部にあるオブジェクトが削除、*and **2 または他の偶数の値である** IsDeleted 値が削除されたことを示します。<and その後、オブジェクトは削除され、ソース ドメイン コントローラー上にまだ存在していたが、宛先ドメイン コントローラーによるガベージ コレクションによって既に回収されてエラー 8606 / イベント 1988 が記録されている間、オブジェクトは削除され、未削除/認証復元されました。 TSL の有効期限が切れる時点での再アニメーションを参照してください
 
 #### 残留オブジェクトを削除する方法
 
@@ -3545,8 +3199,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## レプリケーション エラー 8614 のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-error-8614
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory レプリケーション エラー 8614 を修正しました。
 
 この記事では、Active Directory レプリケーション エラー 8614 のトラブルシューティング手順について説明します。
@@ -3816,8 +3468,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## Active Directory レプリケーション イベント ID 2108 および 1084 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-event-id-2108-1084
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ドメイン コントローラー上の 2 つの特定のイベントのトラブルシューティングと解決の手順について説明します。
 
 この記事では、Active Directory ドメイン サービス (AD DS) の受信レプリケーションが発生したときにイベント ID 2108 と 1084 が発生する問題の解決策について説明します。
@@ -4006,8 +3656,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## リンクが多い Active Directory オブジェクトを削除すると、レプリケーションエラーが発生する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replication-failures-delete-active-directory-objects
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: リンクが多い Active Directory オブジェクトを削除するとレプリケーションエラーが発生する問題について説明します。 また、回避策についても説明します。
 
 この記事では、多数の前方リンクを含む Active Directory オブジェクトを削除するときに発生する問題の回避策について説明します。
@@ -4107,8 +3755,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## AD レプリケーション エラー 5 アクセスが拒否された場合のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/replications-fail-with-error-5
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory レプリケーションが失敗した場合のアクセスが拒否されるエラー 5 について説明します。 この問題は、Windows Server 2012 R2、Windows Server 2012、Windows Server 2008 R2、Windows Server 2008、Windows Server 2003 R2、Windows Server 2003、または Microsoft Windows 2000 Server で発生する可能性があります。
 
 この記事では、Active Directory レプリケーションがエラー 5: アクセスが拒否された状態で失敗する状況の症状、原因、および解決策について説明します。
@@ -4535,8 +4181,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## ドメイン コントローラーの要件 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/requirements-domain-controller
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: サード パーティ証明機関 (CA) からドメイン コントローラー証明書を発行するために満たす必要がある要件について説明します。
 
 この記事では、サード パーティ証明機関 (CA) からドメイン コントローラー証明書を発行するために満たす必要がある要件について説明します。
@@ -4686,8 +4330,6 @@ Ldp.exeを開始し、ドメイン名付けコンテキストを見つけます�
 ## ディレクトリ サービス復元モード管理者アカウントのパスワードをリセットする方法 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/reset-directory-services-restore-mode-admin-pwd
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: サーバーを再起動せずに、ドメイン内の任意のサーバーの DSRM 管理者パスワードをリセットする方法について説明します。
 
 この記事では、DSRM でサーバーを再起動せずに、ドメイン内の任意のサーバーのディレクトリ サービス復元モード (DSRM) 管理者パスワードをリセットする方法について説明します。
@@ -4719,8 +4361,6 @@ Microsoft Windows 2000 では、Setpwd ユーティリティを使用して DSRM
 ## AD FS 2.0 をアンインストールするときに IIS を復元し、Active Directory をクリーンアップする - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/restore-iis-clean-up-active-directory
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory フェデレーション サービス (AD FS) 2.0 をアンインストールするときに IIS を復元する方法または Active Directory をクリーンアップする方法について説明します。
 
 この記事では、インターネット インフォメーション サービス (IIS) を復元し、Active Directory フェデレーション サービス (AD FS) 2.0 をアンインストールするときに Active Directory をクリーンアップする方法について説明します。
@@ -4811,13 +4451,11 @@ Active Directory でこのコンテナーを手動で削除するには、次の
 ## Active Directory RPC トラフィックを特定のポートに制限する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/restrict-ad-rpc-traffic-to-specific-port
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: この記事では、Active Directory レプリケーションのリモート プロシージャ コール トラフィックを特定のポートに構成する方法について説明します。
 
 この記事では、Active Directory (AD) レプリケーション リモート プロシージャ コール (RPC) トラフィックを Windows Server の特定のポートに制限する方法について説明します。
 
-*適用対象:サポートされているすべてのバージョンの Windows Server * *元の KB 番号:* 224196
+*適用対象:サポートされているすべてのバージョンの Windows Server* *元の KB 番号:* 224196
 
 ### まとめ
 
@@ -4892,8 +4530,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## コンピューターの使用を 1 人のドメイン ユーザーのみに制限する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/restrict-use-one-domain-user-only
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: コンピューターの使用を 1 人のドメイン ユーザーのみに制限する方法について説明します。
 
 この記事では、コンピューターの使用を 1 人のドメイン ユーザーのみに制限する方法について説明します。
@@ -4971,8 +4607,6 @@ Microsoft の企業および/またはそれぞれのサプライヤーは、こ
 ## AD でユーザー アカウントとグループを復元する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/retore-deleted-accounts-and-groups-in-ad
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory でのユーザーとそのグループ メンバーシップの誤削除から回復する方法について説明します。
 
 この記事では、Active Directory で削除されたユーザー アカウントとグループ メンバーシップを復元する方法について説明します。
@@ -5916,8 +5550,6 @@ Windows Server 2008 R2 に含まれる AD ごみ箱機能の使用方法の詳�
 ## RODC が Windows Server ですべてのユーザーのパスワードを誤ってレプリケートする - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/rodc-replicates-passwords-grant-incorrect-permissions
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: RODC が、許可された RODC パスワード レプリケーション グループのメンバーではないユーザー、または RODC アカウントの msDS-RevealOnDemandGroup 属性にリストされていないユーザーのパスワードをレプリケートする問題に対処します。
 
 この記事では、WINDOWS Server で不適切なアクセス許可が付与されたときに RODC がパスワードをレプリケートする問題について説明します。
@@ -6009,8 +5641,6 @@ RODC と RW DC の間にレプリケーションの不整合がある場合は�
 ## (スキーマの不一致) エラー メッセージは、Active Directory インストール ウィザードを実行しようとしたときに発生します (Dcpromo.exe) - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/schema-mismatch-error-ad-installation-wizard-dcpromo
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory インストール ウィザードを実行しようとしたときの (スキーマの不一致) エラー メッセージを修正する方法について説明します (Dcpromo.exe)
 
 この記事では、Active Directory インストール ウィザード (Dcpromo.exe) を実行しようとすると、"スキーマの不一致" というエラーを解決する方法について説明します。
@@ -6097,7 +5727,7 @@ Microsoft Windows 2000 を実行している場合は、次のエラー メッ�
 
     1. **Start**をクリックし、**Programs** をポイントし、**Administrative Tools** をポイントして、[**Services**] をクリックします。
     2. [ **Net Logon** を右クリックし、[ **Stop**] をクリックします。
-    3. 無人 ** Active Directory インストール ウィザード** 応答ファイルを作成します。
+    3. 無人  **Active Directory インストール ウィザード** 応答ファイルを作成します。
 - NTDS 診断ログが有効になっている "スキーマの不一致" エラーを報告している対象コンピューターでActive Directory インストール ウィザードを実行します。 NTDS 診断ログの正確な時刻は、昇格しているコンピューターが Windows 2000 と Windows Server 2003 のどちらを実行しているかによって異なります。
 
     Active Directory インストール ウィザードは、次の Windows レジストリ キーに影響します。
@@ -6230,8 +5860,6 @@ Windows 2000 または Windows Server 2003 を実行している移行先ドメ�
 ## AD DS 構成操作が失敗する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/service-cannot-be-started-error
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2012 でドメイン コントローラー構成エラーが発生する問題について説明します。
 
 この記事では、Active Directory ドメイン Services (AD DS) の構成が失敗したときに発生するエラー (サービスを開始できません) に関するヘルプを提供します。
@@ -6287,8 +5915,6 @@ DS 役割サーバー サービスは Windows Server 2012 の新機能であり�
 ## Ldifde を使用してユーザーのパスワードを設定する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/set-user-password-with-ldifde
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Ldifde ツールを使用してユーザーのパスワードを設定する方法について説明します。
 
 この記事では、Ldifde ツールを使用してユーザーのパスワードを設定する方法について説明します。
@@ -6337,8 +5963,6 @@ Microsoft からは、テクニカル サポートを検索するのに役立つ
 ## タイム サービスが時刻を修正しない - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/specialpollinterval-polling-interval-time-service-not-correct
-- Service: windows-server
-- Article date: 2025-01-15
 - Summary: サービスがスパイク状態になると、Windows タイム サービスが時刻を修正しないという問題の解決策を提供します。
 
 この記事では、サービスがスパイク状態になると Windows タイム サービスが時刻を修正しないという問題の解決策を示します。
@@ -6410,8 +6034,6 @@ Windows Time で使用されるポーリング間隔は、次のレジストリ 
 ## Active Directory コマンドレットのサーバー名とポート番号を指定する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/specify-server-port-active-directory-powershell-cmdlet
-- Service: windows-server
-- Article date: 2026-03-25
 - Summary: Active Directory コマンドレットで使用できる一般的なポートについて説明し、'-Server' パラメーターをサポートするすべてのコマンドレットの参照リストを提供します。
 
 ### まとめ
@@ -6605,8 +6227,6 @@ Get-ADCentralAccessRule -Filter * -Server dc01.contoso.com:3268
 ## 状態コード 0x216d とコンピューターをドメインに参加させることができません - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/status-code-0x216d-not-joined-domain
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 状態コードが0x216dされたドメインに参加できない問題を解決するのに役立ちます。
 
 この記事は、状態コード0x216dによってワークグループコンピューターをドメインに参加させることができない問題を解決するのに役立ちます。
@@ -6652,133 +6272,10 @@ NetpDoDomainJoin: status: 0x216d
 
 ---
 
-<!-- MSL-PAGE {"url":"troubleshoot/windows-server/active-directory/status-code-0x6ba-rpc-server-unavailable"} -->
-## 状態コード 0x6baと RPC サーバーが使用できない - Windows Server
-
-- Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/status-code-0x6ba-rpc-server-unavailable
-- Service: windows-server
-- Article date: 2026-02-12
-- Summary: ワークグループ コンピューターをドメインに参加させるときに0x6baリモート プロシージャ コール (RPC) 状態コードを解決するためのトラブルシューティング手順について説明します。
-
-この記事では、ワークグループ コンピューターをドメインに参加させるときに0x6baリモート プロシージャ コール (RPC) 状態コードを解決するためのトラブルシューティング手順について説明します。
-
-ワークグループ コンピューターをドメインに参加させると、次のエラー メッセージが表示されます。
-
->
-> このコンピューターのプライマリ ドメイン DNS 名を "" に変更できませんでした。 名前は "&lt;DomainName&gt;" のままです。 エラーは次のとおりです。
->
-> RPC サービスは使用できません。
-
-エラー コードの詳細を次に示します。
-
-| 16 進数エラー | 10進数のエラー | シンボリック エラー文字列 | エラーの説明 |
-| --- | --- | --- | --- |
-| 0x6ba | 1722 | RPC\_S\_SERVER\_UNAVAILABLE（サーバーが利用できません） | RPC サーバーが利用できません。 |
-
-**NetSetup.log** ファイルを確認すると、次のエントリが表示されます。 例えば次が挙げられます。
-
-```output
-NetpGetComputerObjectDn: Unable to bind to DS on '\\DCNAME': 0x6ba
-NetpCreateComputerObjectInDs: NetpGetComputerObjectDn failed: 0x6ba
-NetpProvisionComputerAccount: LDAP creation failed: 0x6ba
-ldap_unbind status: 0x0
-NetpJoinCreatePackagePart: status:0x6ba.
-NetpJoinDomainOnDs: Function exits with status of: 0x6ba
-NetpJoinDomainOnDs: status of disconnecting from '\\DCNAME': 0x0
-NetpResetIDNEncoding: DnsDisableIdnEncoding(RESETALL) on 'DOMAINNAME' returned 0x0
-NetpJoinDomainOnDs: NetpResetIDNEncoding on 'DOMAINNAME': 0x0
-NetpDoDomainJoin: status: 0x6ba
-```
-
-### 接続の問題のトラブルシューティング
-
-この問題をトラブルシューティングするには、次の手順に従います。
-
-1. クライアント コンピューター上の **NetSetup.log** ファイル (**C:\Windows\Debug\NetSetup.log**) を確認し、ドメイン コントローラー (DC) ロケーター プロセスで DC が正常に配置されているかどうかを確認します。 しかし、クライアント マシンが状態コード0x6baでDCにバインドできません。 例えば次が挙げられます。
-
-    ```output
-    NetpJoinDomainOnDs: status of connecting to dc '\\DCNAME': 0x0
-    NetpGetComputerObjectDn: Unable to bind to DS on '\\DCNAME': 0x6ba
-    ```
-2. ネットワーク ポートが、DC の必要なポート (手順 1 で識別) をリッスンしているファイアウォールまたはサード パーティ製アプリケーションによってブロックされていないことを確認します。
-
-    エンドポイント マッパー (ポート 135 でリッスン中) は、サービスがリッスンしているランダムに割り当てられたポートをクライアントに通知します。 次のポートを確認します。
-
-    | サーバー ポート | サービス/プロトコル |
-    | --- | --- |
-    | 伝送制御プロトコル (TCP) 135 | RPC エンドポイント マッパー |
-    | TCP 49152 - 65535 | RPC (動的ポートの割り当て) |
-    | TCP 445 | サーバー メッセージ ブロック (SMB) |
-    | ユーザー データグラム プロトコル (UDP)/TCP 389 | ライトウェイト ディレクトリ アクセス プロトコル (LDAP) |
-
-    [「Active Directory ドメインと信頼のファイアウォールを構成する方法](https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/config-firewall-for-ad-domains-and-trusts)」の必要なポートの一覧を参照してください。
-3. [PortQry](https://www.microsoft.com/download/details.aspx?id=17148) コマンド ライン ツールを使用して、DC でポートがブロックされているかどうかを確認します。 詳細については、「 [PortQry コマンド ライン ツールの使用」を](https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/networking/portqry-command-line-port-scanner-v2)参照してください。
-
-    構文の例を次に示します。
-
-    注
-
-     &lt;problem\_server&gt;を、手順 1 で識別した DC 名に置き換えます。
-
-    - `portqry -n <problem_server> -e 135`
-    - `portqry -n <problem_server> -e 445`
-    - `portqry -n <problem_server> -e 389`
-    - `portqry -n <problem_server> -p UDP -e 389`
-    - `portqry -n <problem_server> -r 49152:65535`
-
-    出力例を次に示します。
-
-    DC 上の TCP 135 ポートへの接続がブロックされている場合は、次の出力が表示されます。
-
-    ```output
-    C:\PortQryV2>portqry -n dc2 -e 135
-    Querying target system called:
-    Dc2
-    Attempting to resolve name to IP address…
-    Name resolved to 192.168.1.2
-    querying...
-    TCP port 135 <epmap service>: FILTERED
-    ```
-
-    DC 上の TCP 389 ポートへの接続に成功すると、次の出力が表示されます。
-
-    ```output
-    C:\PortQryV2>portqry -n dc2 -e 389
-    Querying target system called:
-    Dc2
-    Attempting to resolve name to IP address…
-    Name resolved to 192.168.1.2
-    querying...
-    TCP port 389 <ldap service>: LISTENING
-    ```
-4. 問題を再現するときにネットワーク トレースを収集して、ネットワーク接続を再確認します。 `netsh trace`を使用して ETL ファイルを生成し、[ETL ファイルを PCAP ファイルに変換](https://techcommunity.microsoft.com/blog/coreinfrastructureandsecurityblog/converting-etl-files-to-pcap-files/1133297)できます。このファイルは Wireshark が読み取ることができます。
-
-    たとえば、PortQry コマンド ライン ツールによって収集された次のネットワーク トレースは、クライアント コンピューターから DC の TCP 135 ポート (RPC) へのネットワーク接続の問題があることを示している可能性があります。
-
-    ```output
-    PortQry.exe	CLIENT	DC	TCP	TCP:Flags=CE....S., SrcPort=51542, DstPort=DCE endpoint resolution(135), PayloadLen=0, Seq=4232829278, Ack=0, Win=8192 ( Negotiating scale factor 0x8 ) = 8192	{TCP:16, IPv4:15}
-    PortQry.exe	CLIENT	DC	TCP	TCP:[SynReTransmit #50]Flags=CE....S., SrcPort=51542, DstPort=DCE endpoint resolution(135), PayloadLen=0, Seq=4232829278, Ack=0, Win=8192 ( Negotiating scale factor 0x8 ) = 8192	{TCP:16, IPv4:15}
-    PortQry.exe	CLIENT	DC	TCP	TCP:[SynReTransmit #50]Flags=......S., SrcPort=51542, DstPort=DCE endpoint resolution(135), PayloadLen=0, Seq=4232829278, Ack=0, Win=8192 ( Negotiating scale factor 0x8 ) = 8192	{TCP:16, IPv4:15}
-    In the network trace collected on the client side, you see the retransmit package of TCP SYN to DC's TCP 135 port. And no response is received from DC.
-    In the network trace collected on the DC side, you might not see the TCP SYN package from the client. It might be blocked by a firewall or middle device.
-    ```
-5. 必要に応じて、クライアントと DC の間のネットワーク デバイスとファイアウォールを調べて、ネットワーク接続の問題をさらに調査します。
-
-### 詳細情報
-
-- [Active Directory ドメインと信頼のファイアウォールを構成する方法](https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/config-firewall-for-ad-domains-and-trusts)
-- [Windows および Windows Server での Active Directory ドメイン コントローラーの検索](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-ds/manage/dc-locator?tabs=dns-based-discovery)
-- [Windows でのドメイン コントローラーの場所に関する問題のトラブルシューティング](https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/windows-security/troubleshoot-domain-controller-location-issues)
-<!-- /MSL-PAGE -->
-
----
-
 <!-- MSL-PAGE {"url":"troubleshoot/windows-server/active-directory/supplied-password-not-match-encryption-keys-password"} -->
 ## 指定されたパスワードがこの暗号化キーのパスワード エラーと一致せず、ADMT 3.1 PES のインストールが失敗する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/supplied-password-not-match-encryption-keys-password
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory 移行ツール バージョン 3.1 でパスワード エクスポート サーバー (PES) サービスを構成するときに、エラー (指定されたパスワードがこの暗号化キーのパスワードと一致しない) が発生する問題を解決します。
 
 この記事は、Active Directory 移行ツール バージョン 3.1 でパスワード エクスポート サーバー (PES) サービスを構成するときに、"指定されたパスワードがこの暗号化キーのパスワードと一致しない" というエラーが発生する問題を解決するのに役立ちます。
@@ -6835,8 +6332,6 @@ pes サービスをインストールするユーザー アカウントが、`wh
 ## 高精度時間のサポート限界 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/support-boundary-high-accuracy-time
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: 非常に正確で安定したシステム時間を必要とする環境での Windows Time (W32Time) サービスのサポート境界について説明します。
 
 この記事では、高精度かつ安定したシステム時刻を必要とする環境での Windows タイム サービス (W32Time) のサポート範囲について説明します。
@@ -6917,8 +6412,6 @@ Windows 10 および Windows Server 2016 では、以前の Windows バージョ
 ## NAT 経由の Active Directory のサポート - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/support-for-active-directory-over-nat
-- Service: windows-server
-- Article date: 2026-05-12
 - Summary: 未テストのシナリオやMicrosoftの公式推奨事項など、NAT 経由のActive Directoryのサポート境界について説明します。 詳細については、こちらをご覧ください。
 
 この記事では、NAT 経由の Active Directory のサポート境界について説明します。
@@ -6953,8 +6446,6 @@ NAT を使用してネットワークを構成する作業を担当していて�
 ## ADMT のサポート ポリシーと既知の問題 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/support-policy-and-known-issues-for-admt
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory 移行ツールのサポート ポリシーと既知の問題について説明します。
 
 この記事では、現在の Windows クライアントおよび Windows Server オペレーティング システムでの Active Directory 移行ツール (ADMT) の現在のサポート レベルに関する情報について説明します。 この記事では、Active Directory ドメインとフォレストの間でユーザー プロファイル、セキュリティ プリンシパル、パスワード、またはセキュリティ識別子履歴 (sIDHistory) データを移行しようとしたときに管理者が発生する可能性がある既知の問題についても説明します。
@@ -7123,8 +6614,6 @@ ADMT は、 [Active Directory Migration Tool バージョン 3.2](https://micros
 ## Syskey.exe ユーティリティはサポートされなくなりました - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/syskey-exe-utility-is-no-longer-supported
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Syskey.exe ユーティリティは、Windows 10、Windows Server 2016、およびそれ以降のバージョンではサポートされなくなりました。
 
 Windows 10 バージョン 1709、Windows Server、バージョン 2004 以降のバージョンの Windows では、syskey.exe ユーティリティがサポートされなくなりました。
@@ -7168,8 +6657,6 @@ windows OS でのsyskey.exe ユーティリティとその基になるサポー�
 ## DC 名の変更では、すべての AD DFSR 'SYSVOL' オブジェクトの名前が変更されるわけではありません - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/sysvol-msdfsr-member-container-not-updated
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: DFS レプリケーションで使用される 'SYSVOL' msDFSR-Member コンテナーが更新されない問題を修正します。
 
 この記事では、ドメイン コントローラーの名前がすべての AD DFSR `SYSVOL` オブジェクトの名前が変更されない問題を解決するための解決策を示します。
@@ -7227,8 +6714,6 @@ ADSIEDIT を使用します。次の手順を使用して、手動で AD オブ�
 ## ドメイン コントローラー間でデータを手動でレプリケートする場合、ターゲット プリンシパル名が正しくありません - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/target-principal-name-is-incorrect-when-replicating-data
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ドメイン コントローラー間でデータを手動でレプリケートするときに発生するエラーの解決策を提供します。
 
 この記事では、ドメイン コントローラー間でデータを手動でレプリケートするときに発生するエラーの解決策について説明します。
@@ -7322,8 +6807,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## このページは表示できません - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/this-page-cant-displayed
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: AD FS 2.0 を使用する Web サイト上のアプリケーションにアクセスしようとすると、"このページを表示できません" というエラー メッセージが表示されることを説明します。 解決方法を示します。
 
 この記事では、AD FS 2.0 を使用する Web サイト上のアプリケーションにアクセスしようとすると発生するエラーの解決策について説明します。
@@ -7451,8 +6934,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## 64 台を超えるログオン ワークステーションを追加すると、エラー (このプロパティは 64 個の値に制限されます) - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/this-property-limited-64-values
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Windows Server 2003 ベースのコンピューターでユーザー アカウントのプロパティを使用して、64 を超えるログオン ワークステーション エントリを追加できない問題について説明します。
 
 この記事では、64 台を超えるログオン ワークステーションを追加しようとしたときに発生するエラーの解決策を示します。
@@ -7491,8 +6972,6 @@ Note
 ## Windows タイム サービスがうるう秒を処理する方法 - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/time-service-treats-leap-second
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: サービスが閏秒を含むパケットを受信したときに、Windows タイム サービスに Leap Indicator の値が含まれない方法について説明します。
 
 この記事では、Windows タイム サービスが閏秒を処理する方法について説明します。
@@ -7518,8 +6997,6 @@ Windows 時刻同期の詳細については、「 [Windows タイム サービ�
 ## 時刻同期が成功しない可能性がある - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/time-synchronization-not-succeed-non-ntp
-- Service: windows-server
-- Article date: 2023-12-26
 - Summary: Windows NTP 以外のタイム サーバーをタイム ソースとして使用しようとしたときに発生する可能性がある問題について説明します。 Windows 以外の NTP サーバーと同期できるようにする手順について説明します。
 
 Windows を実行していないネットワーク タイム プロトコル (NTP) サーバーに Windows ベースのコンピューターを同期しようとすると、同期が成功しない可能性があります。 この記事では、この問題の解決策について説明します。
@@ -7564,8 +7041,6 @@ Windows Time が要求の送信に使用するモードは、次のレジスト�
 ## 操作マスターの役割を転送または押収する - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/transfer-or-seize-operation-master-roles-in-ad-ds
-- Service: windows-server
-- Article date: 2025-04-07
 - Summary: Ntdsutil.exe ユーティリティを使用して、操作マスターの役割 (旧称フレキシブル シングル マスター操作 (FSMO) ロール) を移動または強制する方法について説明します。
 
 この記事では、操作マスターロール (旧称フレキシブル シングル マスター操作 (FSMO) ロール) を転送または奪取するタイミングと方法について説明します。
@@ -7804,8 +7279,6 @@ Ntdsutil ユーティリティを使用して操作マスターの役割を押�
 ## AD FS に関する問題のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/troubleshoot-ad-fs-issues
-- Service: windows-server
-- Article date: 2025-01-15
 - Summary: Microsoft Entra ID または Office 365 のフェデレーション ユーザーに発生する可能性がある認証の問題をトラブルシューティングする方法について説明します。 症状とその解決策の包括的な一覧を提供します。
 
 この記事では、Microsoft Entra ID または Office 365 のフェデレーション ユーザーの認証に関する問題のワークフローのトラブルシューティングについて説明します。
@@ -7827,7 +7300,7 @@ Ntdsutil ユーティリティを使用して操作マスターの役割を押�
 
 ### トラブルシューティングのワークフロー
 
-1. Access [Microsoft Office Home](https://login.microsoftonline.com/)、フェデレーション ユーザーのサインイン名 (**someone**@**example**.** を入力しますcom**)。 **Tab** を押してログイン ボックスからフォーカスを削除した後、ページの状態が **Redirecting** に変わるかどうかを確認し、サインインのために Active Directory フェデレーション サービス (AD FS) にリダイレクトされます。
+1. Access [Microsoft Office Home](https://login.microsoftonline.com/)、フェデレーション ユーザーのサインイン名 (**someone**@**example**. **を入力しますcom**)。 **Tab** を押してログイン ボックスからフォーカスを削除した後、ページの状態が **Redirecting** に変わるかどうかを確認し、サインインのために Active Directory フェデレーション サービス (AD FS) にリダイレクトされます。
 
     Note
 
@@ -8021,7 +7494,7 @@ Ntdsutil ユーティリティを使用して操作マスターの役割を押�
         5. 対象のコンピューター アカウントを選択し、 **次へ**を選択します。
         6. **ローカル コンピューター**を選択し、**Finish** を選択します。
         7. **Certificates (ローカル コンピューター)**を展開し、**Persona** l を展開して、**Certificates** を選択します。
-        8. 新しいトークン署名証明書を右クリックし、[すべてのタスク**] **選択し、[秘密キーの管理**] を選択**。
+        8. 新しいトークン署名証明書を右クリックし、[すべてのタスク**]** 選択し、[秘密キーの管理**] を選択**。
 
             [Image: A D F S サービス アカウントの読み取りアクセス許可を追加する手順。]
         9. AD FS 2.0 サービス アカウントの読み取りアクセスを追加し、 **OK**を選択します。
@@ -8125,8 +7598,6 @@ Ntdsutil ユーティリティを使用して操作マスターの役割を押�
 ## ADFS SSO のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/troubleshoot-ad-fs-sso-issue
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ADFS SSO に関する問題のトラブルシューティング方法について説明します。
 
 この記事は、Active Directory フェデレーション サービス (AD FS) (AD FS) に関するシングル サインオン (SSO) の問題を解決するのに役立ちます。
@@ -8799,7 +8270,7 @@ Get-ADFSCertificate -CertificateType token-decrypting
 1. 次のコマンドを実行して、証明書利用者が使用するアルゴリズムを決定します。
 
     ```powershell
-    Get-ADFSRelyingPartyTrust -Name RPName | FL SignatureAlgorithm
+    Get-ADFSRelyingPartyTrust -Name RPName | FL SignatureAlgorithm
     ```
 
     指定できる値は SHA1 または SHA256 です。
@@ -9178,8 +8649,6 @@ $rp の ResultantPolicy にポリシーの詳細が含まれていない場合�
 ## Active Directory レプリケーションのトラブルシューティングに関するガイダンス - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/troubleshoot-adreplication-guidance
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: Active Directory レプリケーションに関連するトラブルシューティング シナリオに関する一般的なガイダンスについて説明します。
 
 [**仮想オペレーターを試す**](https://vsa.services.microsoft.com/v1.0/?partnerId=7d74cf73-5217-4008-833f-87a1a278f2cb&amp;flowId=DMC&amp;initialQuery=31806222) - Active Directory レプリケーションに関する一般的な問題をすばやく特定、解決するのに役立ちます
@@ -9303,8 +8772,6 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 ## ドメイン コントローラーの展開のトラブルシューティング - Windows Server
 
 - Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/troubleshoot-domain-controller-deployment
-- Service: windows-server
-- Article date: 2026-02-12
 - Summary: ドメイン コントローラーの展開のトラブルシューティングに関する情報を提供します。
 
 この記事では、ドメイン コントローラーの構成とデプロイに関するトラブルシューティングの詳しい方法について説明します。
@@ -9437,7 +8904,7 @@ Microsoft サポートからのサポートが必要な場合は、「 [Active D
 | 47 | 指定した名前のツリーが既に存在します | 別のツリー DNS ドメイン名を選択します。 |
 | 48 | ツリー名がフォレスト構造に収まらない | 別のツリー DNS ドメイン名を選択します。 |
 | 49 | 指定されたドメインが存在しない | 入力したドメイン名を確認します。 |
-| 50 | 降格中に、最後のドメイン コントローラーが検出されましたが、そうでない場合でも、または最後のドメイン コントローラーが指定されましたが、指定されていません | true でない限り、ドメイン** (`-lastdomaincontrollerindomain`) で **Last ドメイン コントローラーを指定しないでください。 これが本当に最後のドメイン コントローラーであり、ファントム ドメイン コントローラーメタデータがある場合は、 `-ignorelastdcindomainmismatch` を使用してオーバーライドします。 |
+| 50 | 降格中に、最後のドメイン コントローラーが検出されましたが、そうでない場合でも、または最後のドメイン コントローラーが指定されましたが、指定されていません | true でない限り、ドメイン **(`-lastdomaincontrollerindomain`) で** Last ドメイン コントローラーを指定しないでください。 これが本当に最後のドメイン コントローラーであり、ファントム ドメイン コントローラーメタデータがある場合は、 `-ignorelastdcindomainmismatch` を使用してオーバーライドします。 |
 | 51 | このドメイン コントローラーにアプリ パーティションが存在します | **アプリケーション パーティションの削除** (`-removeapplicationpartitions`) に指定します。 |
 | 52 | 必須のコマンドライン引数がありません (コマンドラインで応答ファイルを指定する必要があります) | `dcpromo /unattend`でのみ表示されます。これは非推奨です。 以前のドキュメントをご覧ください |
 | 53 | 昇格または降格に失敗しました。クリーンアップのためにコンピューターを再起動する必要があります | 拡張エラーとログを調べます。 |
@@ -9620,4 +9087,667 @@ Windows Server 2012 開発プロセス中に発生する一般的な問題を次
 | --- | --- |
 | 現象 | レプリカの DC または RODC を昇格すると、昇格が "NTDS 設定オブジェクトを作成しています" の段階に達しても、続行も完了もしない。 ログも更新されなくなります。 |
 | 解決策と説明 | これは、ビルトイン ドメイン管理者アカウントに一致するパスワードを使用してビルトイン ローカル管理者のアカウントの資格情報を指定すると発生することが知られている問題です。 これにより、中心となるセットアップ エンジンに問題が発生し、エラーを発生させるのでなく、永遠に待機します (疑似ループ)。 これは望ましくない動作ですが、想定される動作です。<br>サーバーを修復するには以下の手順を実行してください。<br><br>1. 再起動します。<br><br>1. AD で、該当するサーバーのメンバー コンピューター アカウントを削除します (まだ DC アカウントではありません)<br><br>2. そのサーバー上で、ドメインから強制的に切断します。<br><br>3. そのサーバーで、AD DS ロールを削除します。<br><br>4. 再起動<br><br>5. AD DS の役割を読み取り、昇格を再試行し、 &lt;ドメイン&gt;\&lt;admin&gt; 形式の資格情報を、組み込みのローカル管理者アカウントだけでなく DC 昇格に提供することを確認しました。 |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"troubleshoot/windows-server/active-directory/troubleshoot-event-2866-maximum-audit-queue-size"} -->
+## イベント ID 2866 のトラブルシューティング (キャッシュされた監査イベントの最大数) - Windows Server
+
+- Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/troubleshoot-event-2866-maximum-audit-queue-size
+- Summary: イベント ID 2866 をトラブルシューティングするいくつかの方法について説明し、状況に適したメソッドを特定する方法について説明します。
+
+### 概要
+
+この記事では、サポートされているバージョンの Windows Server でイベント ID 2866 を解決する方法について説明します。 イベント ID 2866 は、Active Directory Domain Services (AD DS) のオブジェクトを変更するときに発生し、これらの操作によって、ローカル トランザクション監査キューをオーバーロードするのに十分なセキュリティ ログ監査イベントが生成されます。 この記事では、この問題の 2 つの主な原因、状況に適用される原因を特定する方法、および AD DS 操作を再開できるように問題を解決する方法について説明します。
+
+### 症状
+
+AD DS オブジェクトを変更します。 変更に使用するドメイン コントローラー (DC) で監査ログが有効になっています。 DC は、行った変更を監査するようにも構成されます。 このシナリオでは、変更が失敗し始めます。 DC では、セキュリティ ログにイベント ID 2866 が記録されます。 イベント テキストは次の例のようになります。
+
+```output
+While logging audit events for the following object, the directory service reached the maximum number of audit events that could be cached in memory at any given time. As a result of reaching this limit, the operation was aborted.
+
+Maximum number of audit events that can be cached: 17000
+
+Distinguished name of object:
+
+CN=xxxxx,OU=Groups,DC=Contoso,DC=com
+
+Generally, this occurs if there are a large number of changes being performed on attributes that require auditing. An example of such an operation could be deleting the membership of a large group, where the 'member' attribute is being audited.
+
+Additional Data from the Audit Event
+Attribute name or old distinguished name:
+<Attribute name>
+
+Attribute value or new distinguished name:
+<XXXXXXXXXX>
+
+User Action 
+(1) Check that an excessive number of object creation, modification, move, rename or undelete operations are not being performed.
+(2) Check that an excessive amount of auditing is not enabled. For example, confirm that auditing is not configured for more attributes than is necessary.
+(3) If necessary, increase the size of the audit queue by increasing the 'Maximum Audit Queue Size' registry parameter.
+```
+
+通常、このイベントは次のいずれかのシナリオで発生します。
+
+#### シナリオ 1
+
+AD DS オブジェクトに一括変更を加えます。 これらのオブジェクトでは、複数の種類の操作に対して監査が有効になっています。
+
+変更操作が失敗し、セキュリティ ログにイベント ID 2866 が記録されます。 このイベントは、変更によって生成された監査イベントの割合が、トランザクション監査キューの管理能力を圧倒したことを示します。 そのため、DC は監査キュー領域を使い果たしました。
+
+#### シナリオ 2
+
+多数の値を持つ属性を持つ一連のオブジェクトに対して一括変更を行います。 これらの値は、いくつかの値 (または空の値) に置き換えます。 変更が失敗し、次の例に示すように、 `0x21B1`エラー コードが表示されます。
+
+```ldp
+ldap_modify_s(ld, 'CN=test-many-members01,OU=TEST01,DC=contoso,DC=com',[1] attrs);
+```
+
+```output
+Error: Modify: Operations Error.< 1>
+Server error: 000021B1: SvcErr: DSID-0315155D, problem 5005 (UNABLE_TO_PROCEED), data 0
+
+Error 0x21B1 A required audit event could not be generated for the operation.
+```
+
+使用するアプリケーションでも、このエラーが報告される場合があります。 セキュリティ ログには、次の例に示すように、1 つのオブジェクトの変更を記録するイベントが記録されます。
+
+```output
+Log Name: Security
+Source: Microsoft-Windows-Security-Auditing
+Event ID: 4662
+Task Category: Directory Service Access
+Level: Information
+Keywords: Audit Success
+Description:
+An operation was performed on an object.
+
+Subject:
+Security ID:      
+S-1-5-21-3905871866-2182712795-2692410964-142473
+Account Name:      <User>
+Account Domain:    CONTOSO
+Logon ID:          0x17F8710266
+
+Object:
+Object Server:     DS
+Object Type:       %{bf967a9c-0de6-11d0-a285-00aa003049e2}
+Object Name:       %{<guid>}
+HandleID:          0x0
+
+Operation:
+Operation Type:    Object Access
+Accesses:          Write Property
+Access Mask:       0x20
+    
+Properties:        %%7685
+                  {bc0ac240-79a9-11d0-9020-00c04fc2d4cf}
+                  {bf9679c0-0de6-11d0-a285-00aa003049e2}
+                  {bf967a9c-0de6-11d0-a285-00aa003049e2}
+```
+
+セキュリティ ログが前のイベントを記録してから数秒後に、イベント ID 2866 が記録されます。 イベント ID 2866 は、変更イベントと同じオブジェクトを参照します。
+
+注
+
+この例では、GUID `bc0ac240-79a9-11d0-9020-00c04fc2d4cf` は、オブジェクト自体ではなく、変更される `member` 属性スキーマを表します。
+
+### 原因
+
+監査イベントには、AD DS オブジェクトの読み取り、ユーザー のサインイン試行、セキュリティ ポリシーの変更、グループなどの特定のオブジェクトへの変更など、セキュリティ関連の発生に関する情報が含まれます。 AD DS が監査イベントを生成する場合、ローカル セキュリティ機関 (LSA) は、ディスク上のセキュリティ ログ ファイルにイベント *を書き* 込んでフラッシュする必要があります。 トランザクション監査キューは、LSA がイベントを処理するまで監査イベントをバッファーするメモリ領域です。 LSA は、イベントのログ記録を完了すると、トランザクション監査キューからイベントを消去します。
+
+負荷が高い場合 (一括操作中など)、最初のイベントをディスクに書き込みながら、複数の監査イベントを生成できます。 監査イベントの数がキューの最大数に達すると、操作スレッドは監査イベントをキューに挿入できるようになるまで一時停止を開始します。 この時点で、AD DS はイベント ID 2866 をログに記録します。
+
+#### 原因 1: 監査イベントの累積率が、システムが処理できる速度を超える
+
+AD DS は、DC がログ ファイルに書き込んでキューから消去できる速度よりも一貫して高いレートで監査イベントを生成しています。 キューは最終的に最大サイズに達します。
+
+AD DS が監査イベントを生成する速度は、いくつかの要因によって異なります。
+
+- 監査用に構成するイベント ソースの数
+- 実行される監査の種類（成功監査、失敗監査、読み取り成功監査など）。 たとえば、次のすべてのカテゴリの操作で、失敗または成功の監査が生成される可能性があります。
+
+    - [サインイン (ログオンとも呼ばれます) の監査](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-logon)
+    - [資格情報の検証の監査](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-credential-validation)
+    - [Kerberos 認証サービスの監査](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-kerberos-authentication-service)
+    - [Kerberos サービス チケット操作の監査](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-kerberos-service-ticket-operations)
+    - [ファイル システムの監査](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/ifs/auditing) (このカテゴリでは、正常な読み取り監査を生成することもできます)
+    - ディレクトリ サービスの監査 (このカテゴリでは、正常な読み取り監査を生成することも可能です)
+    - [Windows フィルター プラットフォームの監査](https://learn.microsoft.com/ja-jp/windows/win32/fwp/auditing-and-logging)
+    - プロセスの詳細なアクティビティの監査
+
+    注
+
+    監査成功の記録は通常、特に認証関連の操作に関して冗長です。 Kerberos 認証は、ユーザー要求だけでなく、アプリケーションとサービスの通信にも適用されることに注意してください。
+
+#### 原因 2: 1 つのトランザクションで生成される監査イベントが多すぎる
+
+DC 監査レベルが正常に変更されるたびに監査イベントをログに記録するように設定されている場合、AD DS は属性の変更ごとにこのようなイベントを生成します。 `member`などのリンクされた属性を変更すると、その変更は、関連する属性を持つ他のオブジェクトに反映されます。 たとえば、次のコマンドのようなコマンドを使用して、グループ オブジェクトを変更します。
+
+```ldifde
+changetype: modify
+replace: member
+member:
+```
+
+これらのコマンドを実行すると、 `member`の現在の値がすべて削除されます。 これらの値はそれぞれ別のオブジェクト (グループ メンバー) を識別し、それらの各オブジェクトには AD DS が自動的に保持する `memberof` 属性があります。 トランザクション (すべてのグループ メンバーを削除) によって、グループ オブジェクトへの変更の監査イベント *と* 、メンバー オブジェクトへの変更の監査イベントが生成されます。 LSA はトランザクションが正常に完了したときにのみイベントの書き込みを開始するため、これらの監査イベントはトランザクション監査キューにすばやく蓄積される可能性があります。
+
+トランザクション監査キューが保持できるこれらの監査イベントの数に対する既定の制限は 17,000 です。 1 つのトランザクションがその制限を超えた場合、トランザクションは `0x21B1` エラー コードを返し、変更をロールバックします。 セキュリティ ログには、イベント ID 2866 が記録されます。 トランザクションを開始したアプリケーションがエラーを受け取ります。 ただし、トランザクションが使用した正確なコマンドによっては、生成されたトランザクションの変更の数に関する情報をアプリケーションが受け取らない場合があります。
+
+注
+
+LDAP トランザクションあたりの推奨される操作の最大数は 5,000 です。 この数が 5,000 を超える場合は、リソースとパフォーマンスの問題が発生する可能性があります。 Windows Server の初期バージョンでは、グループあたり 5,000 メンバーの制限が推奨されています。 Windows Server 2003 ではこの制限は削除されましたが、LDAP トランザクションあたりの操作の数に関して推奨される制限は残ります。 詳細については、「Active Directory の最大制限 - スケーラビリティ」の次のセクションを参照してください。
+
+- [LDAP トランザクションあたりのアカウントの最大数](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc756101%28v=ws.10%29#maximum-number-of-accounts-per-ldap-transaction)
+- [グループ内の推奨される最大ユーザー数](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc756101%28v=ws.10%29#recommended-maximum-number-of-users-in-a-group)
+
+### 解決策
+
+この問題を解決するために使用する具体的な方法は、次の原因によって異なります。
+
+- 監査イベントが蓄積される速度が、システムが処理できる速度を超えます。
+
+    1. 監査イベントの量を減らします。
+    2. 手順 1 で問題が解決しない場合は、 トランザクション監査キューの容量を増やすことを検討してください。
+- 1 つのトランザクションで生成される監査イベントが多すぎます。
+
+    1. トランザクションあたりの操作の数を減らすことを検討してください。
+    2. 影響を受ける操作またはオブジェクトの監査イベントの量を減らします。
+    3. 前の手順が実用的または効果的でない場合は、 トランザクション監査キューの容量を増やします。
+
+#### 方法 1: トランザクションあたりの操作の数を減らす
+
+クライアント アプリケーションや、複数値属性とリンク属性を管理する方法を変更できる場合は、この方法が実用的な場合があります。 クライアント アプリケーションが AD DS と対話する方法 (または属性を管理する方法) を変更して、1 つのトランザクションでの操作の最大数を減らします。
+
+#### 方法 2: 監査イベントの量を減らす
+
+システムが監査イベントを生成する全体的な速度を下げるには、監査イベントを生成するオブジェクトと操作を確認します。 監査レベルを下げるか、監査するオブジェクトの種類を減らすかを検討します。 特定のオブジェクトと操作の監査設定を変更する方法については、次の記事を参照してください。
+
+- [監査の生成](https://learn.microsoft.com/ja-jp/windows/win32/secauthz/audit-generation)
+- [監査フィルター プラットフォーム接続](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-filtering-platform-connection)
+
+監査ポリシーと推奨設定の詳細については、この記事の 「参照」 セクションを参照してください。
+
+#### 方法 3: トランザクション監査キューの容量を増やす
+
+Important
+
+このセクション、メソッド、またはタスクには、レジストリを変更する方法を示す手順が含まれています。 ただし、レジストリを誤って変更した場合、重大な問題が発生する可能性があります。 したがって、これらの手順を注意深く守ってください。 保護のために、レジストリを変更する前にレジストリをバックアップして、問題が発生した場合にレジストリを復元できるようにします。 レジストリのバックアップと復元方法の詳細は、「[Windows のレジストリのバックアップおよび復元の方法](https://support.microsoft.com/help/322756)」を参照してください。
+
+キュー容量を変更する前に、変更がシステムのパフォーマンスに与える影響を考慮してください。 このレジストリ エントリには、符号なし 32 ビット値の上限を超える上限はありません。 ただし、既定値は推奨値です。 値を大きくすると DC の負荷が増加し、次の方法で DC のパフォーマンスが低下する可能性があります。
+
+- キューはより多くのメモリを使用します。
+- セキュリティ ログでは、使用するディスク領域が増える可能性があります。
+- 監査イベントの処理には時間がかかります。
+
+注
+
+問題が大量の監査イベント (トランザクションあたりの監査イベントの数ではなく) である場合、これらのパフォーマンスの影響により、キュー容量の増加の有用性が制限されます。 容量を増やすと、イベントのバーストをバッファーする余地が増えますが、DC でイベントを管理できる速度は変わりません。
+
+トランザクション監査キューの容量を増やすには、次の手順に従います。
+
+1. DC のレジストリ エディターで、 `HKLM\System\CurrentControlSet\services\NTDS\Parameters` サブキーに移動します。
+2. このサブキーの下で、次の情報を使用してエントリを作成します。
+
+    - 値: `Maximum Audit Queue Size`
+    - タイプ: `REG_DWORD`
+    - データ: `100` と `4294967295`の間の整数。 既定値は `17000` です。
+
+        注
+
+        データ値は、キューがキャッシュできる監査イベントの数を測定します。 メモリ使用量は測定されません。 問題がトランザクションごとの監査イベントの数である場合は、使用する数が、その数のイベントを処理するのに十分な大きさであることを確認してください。 たとえば、最大のグループのメンバー数よりも大きい数値を使用します。
+3. DC を再起動します。
+
+### References
+
+- [コマンド ライン プロセスの監査](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing)
+- [高度なセキュリティ監査に関する FAQ](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/advanced-security-auditing-faq)
+- [高度なセキュリティ監査ポリシーの計画と展開](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/planning-and-deploying-advanced-security-audit-policies)
+- [高度な監査ポリシーの構成](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration)
+- [Active Directory の最大制限 - スケーラビリティ](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc756101%28v=ws.10%29)
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"troubleshoot/windows-server/active-directory/troubleshoot-event-id-1311-messages"} -->
+## イベント ID 1311 メッセージのトラブルシューティング - Windows Server
+
+- Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/troubleshoot-event-id-1311-messages
+- Summary: ディレクトリ サービス イベントのイベント ID 1311 メッセージをトラブルシューティングする方法について説明します。
+
+この記事では、Windows ドメインのディレクトリ サービス イベント ログでイベント ID 1311 メッセージをトラブルシューティングする方法について説明します。
+
+*元の KB 番号:* 307593*適用対象:* サポートされているすべてのバージョンの Windows Server
+
+### 現象
+
+ナレッジ整合性チェッカー (KCC) は、Active Directory のレプリケーション トポロジを構築し、維持します。 これを行うために、KCC は、フォレスト内に存在するすべての名前付けコンテキストと、サイト、サイト リンク、およびリンク コストに関して管理者が定義したすべての制約の合計を調べます。
+
+Active Directory ドメイン、スキーマ、構成、アプリケーション パーティション、またはグローバル カタログの名前付けコンテキストをドメイン コントローラーまたはサイト間でレプリケートできない場合、次のようなイベント ID 1311 メッセージがディレクトリ サービス イベント ログに記録されます。
+
+>
+> イベントの種類: エラー イベント ソース: NTDS KCC イベント カテゴリ: ナレッジ整合性チェッカー イベント ID: 1311 日付: MM/DD/YYYY 時間: HH:MM:SS AM|午後 ユーザー: N/A コンピューター: &lt;domain\_controller\_name&gt; 説明: ディレクトリ サービス整合性チェッカーは、(a) Active Directory サイトとサービス マネージャーを介して発行された物理接続が不足しており、パーティション CN=&lt;パーティション名&gt;、DC=&lt;フォレストのルート ドメイン&gt;、DC=com、または (b) 変更がすべてのサイトに反映されるために、(b) レプリケーションを 1 つ以上の重要なサーバーで実行できないことを確認しました (ほとんどの場合、サーバーが存在するため)到達不能)。
+
+### 原因
+
+この動作は、次の条件の 1 つ以上が当てはまる場合に発生します。
+
+- サイト リンク ブリッジングは、KCC リンクによって接続されている異なるサイト内の 2 つのドメイン コントローラー間の物理ネットワーク接続をサポートしていないネットワーク上で有効になります。
+- 1 つ以上のサイトはサイト リンクに含まれません。
+- サイト リンクにはすべてのサイトが含まれますが、サイト リンクは相互接続されていません。 この条件は、不整合なサイト リンクと呼ばれます。
+- 1 つ以上のドメイン コントローラーがオフラインです。
+- Bridgehead ドメイン コントローラーはオンラインですが、Active Directory サイト間で必要な名前付けコンテキストをレプリケートしようとするとエラーが発生します。
+- 管理者が定義した優先ブリッジヘッドはオンラインですが、必要な名前付けコンテキストはホストされません。
+- 優先ブリッジヘッドは管理者によって正しく定義されていますが、現在はオフラインです。
+- ブリッジヘッド サーバーが過負荷になっているのは、サーバーが小さいか、同じハブ ドメイン コントローラーから変更をレプリケートしようとしているブランチ サイトが多すぎるか、サイト リンクのスケジュールが頻繁すぎるためです。
+- KCC は、サイト間接続の障害に関して異なるパスを構築しましたが、接続を維持 *モードになっているため、15 分ごとに失敗した接続を再試行します*。
+
+イベント ID 1311 メッセージの一般的な原因は、不適切な論理構成とインフラストラクチャの障害という 2 つのカテゴリに分類されます。 不適切な論理構成またはレプリケーション エラーが発生すると、イベント ID 1311 メッセージがログに記録されます。
+
+- 不適切な論理構成
+
+    構成名前付けコンテキスト (NC) (サイトとサービス スナップインに表示される) の情報が、Active Directory フォレストをホストするネットワークの物理トポロジと一致しない場合、論理構成が正しく構成されていません。 たとえば、サイトが適切に定義されていない場合、サイト リンクに含まれていないサイト、サイト リンクが相互接続されていない、または不適切なブリッジヘッドが管理者によって選択されている可能性があります。
+- インフラストラクチャの障害
+
+    インフラストラクチャの障害は、次のいずれかのイベントが原因で発生します。
+
+    - ワイド エリア ネットワーク (WAN) リンクが失敗する。
+    - 必要な名前付けコンテキストをホストするドメイン コントローラーがオフラインです。
+    - 1 つ以上の名前付けコンテキストでレプリケーションエラーが発生します。
+    - レプリケーションの受信パートナーが送信レプリケーションを無効にしました。
+
+### 解決方法
+
+イベント ID 1311 メッセージのトラブルシューティングを行うには、次の方法を使用します。
+
+- イベント ID 1311 メッセージがサイト固有かフォレスト全体かを判断します。
+- サイト リンク ブリッジングが有効になっているかどうか、およびネットワークが完全にルーティングされているかどうかを判断します。
+- すべてのサイトがサイト リンクで定義されていることを確認します。
+- 推奨されるブリッジヘッドを検出して削除します。
+- フォレスト内の Active Directory レプリケーションエラーを解決します。
+- ソース サーバーがオーバーロードされているかどうかを確認します。
+- サイト リンクが分離されているかどうかを判断します。
+- KCC が "接続の保持" モードの場合は、接続を削除します。
+
+#### イベント ID 1311 メッセージがサイト固有かフォレスト全体かを判断する
+
+イベント ID 1311 メッセージがフォレスト内のすべてのサイト間トポロジ ジェネレーター (ISTG) ドメイン コントローラーに記録されているか、サイト固有の ISTG ドメイン コントローラーでのみログに記録されるかを判断します。 ISTG ドメイン コントローラーを見つけるには、Ldp.exe ツールを使用して次の属性を検索します。
+
+- ベース DN: CN=Sites,CN=Configuration,DC=RootDomainName,DC=Com
+- フィルター: (cn=NTDS サイト設定)
+- スコープ: サブツリー
+- 属性: interSiteTopologyGenerator
+
+イベントのスコープを特定するには、次のいずれかの方法を使用します。
+
+- フォレスト内の適切な数の ISTG ドメイン コントローラーのディレクトリ サービス イベント ログを調べます。
+- Eventcombmt.exe ツール (Microsoft 製品サポート サービスから入手できます) を使用して、フォレスト内の適切な数の ISTG ドメイン コントローラーでイベント ID 1311 メッセージを検索します。
+
+#### サイト リンク ブリッジングが有効になっているかどうか、およびネットワークが完全にルーティングされているかどうかを判断する
+
+Active Directory サイトとサービス スナップインでサイト リンク ブリッジを有効にする場合は、Active Directory で定義されているすべてのサイトが、管理者によって定義されている他のサイトに完全にルーティングされたネットワーク接続を持っていることを確認する必要があります。 KCC が、サイト リンク ブリッジングが有効になっている 2 つの接続されていないサイト間に接続リンクを構築すると、イベント ID 1311 メッセージがログに記録される可能性があります。
+
+次の条件に該当する場合、Active Directory でサイト リンク ブリッジングが有効になります。
+
+- [ **すべてのサイト リンクをブリッジする** Active Directory サイトとサービス スナップインの IP プロトコルと SMTP プロトコルのチェック ボックスがオンになっています。
+- IP プロトコルと SMTP プロトコルの Options 属性が NULL であるか、次のドメイン名 (DN) パスに対して 0 (ゼロ) に設定されます。
+
+    - CN=IP,CN=Inter-Site トランスポート,CN=Sites,CN=Configuration,DC= **フォレストのルート ドメイン**
+    - CN=SMTP,CN=Inter-Site トランスポート,CN=Sites,CN=Configuration,DC=**フォレストのルートドメイン**
+
+2 つのサイト間に完全にルーティングされたネットワーク接続が存在するかどうかを確認するには、NOS 管理者、ネットワーク管理者、または Active Directory アーキテクトに問い合わせてください。
+
+非ルーティング環境でサイト リンク ブリッジングが有効になっている場合は、ネットワークを完全にルーティングするか、サイト リンク ブリッジを無効にしてから、使用する必要があるサイト リンクとサイト リンク ブリッジを作成します。 フォレスト内で最も長いレプリケーション間隔の 2 倍待機します。 イベント ID 1311 メッセージが引き続きログに記録される場合、または完全にルーティングされたネットワークでサイト リンク ブリッジングが有効になっている場合は、「すべてのサイトがサイト リンクで定義されていることを確認する」方法に進みます。
+
+既定では、サイト リンク ブリッジはオンになっています。 さらに、ベスト プラクティスのガイドラインでは、サイト リンク ブリッジングをオンにしておくことをお勧めします。
+
+次の図では、プラス記号 (+) とマイナス記号 (-) を使用して、Active Directory サイト間の物理ネットワーク接続を示しています。 サイト AZ はサイト リンク WEST に一覧表示され、サイト GA はサイト リンク EAST に一覧表示されますが、サイト AZ と GA には、サイト リンク ブリッジングが有効になっている Active Directory 構成のサイト WA と NY へのネットワーク接続が完全にルーティングされていません。
+
+```output
+                  WA <-- Site Link WANY --> NY  
+                  +-                        +-
+                 +  -                      +  -  
+                +    -                    +    -
+               +      -                  +      -
+             CA + + + AZ               IL + + + GA
+
+            Site Link WEST           Site Link EAST
+```
+
+#### すべてのサイトがサイト リンクで定義されていることを確認する
+
+Active Directory で定義されているすべてのサイトは、ホストされているか、サイト リンク内に存在している必要があります。 たとえば、サイト WA、CA、AZ、NY、IL、GA が定義され、サイト リンク WEST、EAST、WANY が定義されている場合、サイトが物理的に接続されているサイト リンクに 1 つのサイト (AZ や GA など) が一覧表示されていない場合、イベント ID 1311 メッセージがログに記録されます。 削除されたサイト リンク内のサイトが適切な既存のサイト リンクに追加されていない場合、サイトは孤立します。
+
+```output
+                  WA -- Site Link WANY -- NY  
+                 /                        /
+                /                        /
+               /                        /
+              CA    (AZ)               IL    (GA)
+
+            Site Link WEST           Site Link EAST
+```
+
+サイト AZ と GA はどのサイト リンクにも表示されないため、孤立しており、KCC は Active Directory のレプリケーション トポロジを構築するときにそれらを考慮しません。
+
+`repadmin /showism` コマンドは、正しく構成されていないサイトを見つけるのに役立ちます。 `repadmin /showism` コマンドからの出力は、*corp* という名前のフォレストからの次の例のようになります。
+
+>
+> ==== TRANSPORT CN=IP,CN=Inter-Site トランスポート,CN=Sites,CN=Configuration,DC=corp,DC=com 3サイトの接続情報: ==== 0、1、2 ( 0) CN=US-NC,CN=Sites,CN=Configuration,DC=corp,DC=com 0:0:0, 100:15:0, 200:15:0 ( 1) CN=US-TX,CN=Sites,CN=Configuration,DC=corp,DC=com 100:15:0, 0:0:0, 100:15:0 ( 2) CN=US-WA,CN=Sites,CN=Configuration,DC=corp,DC=com 200:15:0, 100:15:0, 0:0:0
+
+注
+
+repadmin コマンドの他の引数とは異なり、リモート コンピューターから `repadmin /showism` コマンドを実行することはできません。 確認するドメイン コントローラーのコンソールから `repadmin /showism` コマンドを実行する必要があります (ほとんどの場合、これは ISTG ドメイン コントローラーです)。
+
+IP ベースのレプリケーションまたは SMTP ベースのレプリケーション (図示せず) 用に構成されている各サイトについて、 `repadmin /showism` コマンドは、フォレスト内のすべてのサイトへの接続を表すサイト マトリックスを返します。 サイト マトリックス内の各エントリには、コスト、レプリケーション間隔、および Active Directory フォレスト内の別のサイトへの各レプリケーション リンクのオプションを表すコロン (:) で区切られた 3 つの数値が含まれています。 エントリ内の番号は、次の順序で表示されます。**コスト** : **レプリケーション間隔** : **オプション**
+
+- **Cost** 値は、サイト間でディレクトリ情報をレプリケートするためのネットワーク リンクの設定を示します。 管理者は、Active Directory サイトとサービス スナップインを使用して、各サイト リンクの **Cost** 値を定義します。
+- **複製間隔**値は、リンクのレプリケーション頻度を分単位で示します。
+- **Options**値は、サイト リンク通知を含むサイト リンクのオプションを示します。
+
+    注
+
+    イベント ID 1311 メッセージのトラブルシューティングを行うときは、 **Options** 値を無視できます。
+
+`corp.com` フォレストの例では、サイト リンク ブリッジングが有効になっており、フォレストには次の 3 つの Active Directory サイトが含まれています。
+
+- サイト 0: US-NC は、TX&lt;-&gt;NC リンクを使用してサイト 1 (US-TX) に接続する、明らかにされたサイトです。
+- サイト 1: 2 つのドメイン コントローラーをホストする US-TX。
+- サイト 2: US-WA。TX&lt;-&gt;WA リンクを使用してサイト 1 (US-TX) に接続する対象サイト。
+
+各サイト マトリックスには、それ自体を参照する 1 つの 0:0:0 エントリが含まれています。 コスト値とレプリケーション間隔の値 (200:15:0 や 100:15:0 など) の正の数値を含むエントリは、サイト接続が良好であることを示します。 -1:0:0 エントリは、サイト接続が機能していないことを示します。 これは、次の条件の 1 つ以上が当てはまる場合に発生します。
+
+- レプリケーション プロトコルは使用されません。 たとえば、SMTP レプリケーションが構成されていない場合、 `/SHOWISM` マトリックスの SMTP 部分のエントリはすべて -1:0:0 として表示されます。
+- サイトはドメイン コントローラーをホストしません (これは、 *uncovered* サイトと呼ばれます)。
+- サイトはサイト リンクに含まれません。
+
+サイト リンク ブリッジングが有効になっていて、repadmin /showism コマンドが 1 つ以上の対象となる Active Directory サイトに対して -1:0:0 エントリを返す場合は、影響を受けるサイトがサイト リンクに一覧表示されていることを確認します。
+
+-1:0:0 エントリと 1 つの 0:0:0 エントリの完全な補数を持つサイトは、サイトが発見されない限り孤立します (そのサイトにドメイン コントローラーが存在しません)。 イベント ID 1311 メッセージをトラブルシューティングする場合は、孤立したすべてのサイトの名前を記録しますが、検出されたサイトの名前は記録しないでください。
+
+サイト リンク ブリッジングが無効になっている場合、-1:0:0 エントリはあまり意味がありません。 その場合は、各サイトがサイト リンクに含まれているかどうかを手動で判断する必要があります。 これを行うには、サイトとサイト リンクの一覧を書き留め、各サイトをサイト リンクに手動でマップします。
+
+注
+
+`repadmin /showism` コマンドは、常に、発見されたサイトの -1:0:0 エントリを返します。
+
+次の `repadmin /showism` 例では、 `corp.com` フォレストでサイト リンク ブリッジングが有効になっており、サイト リンク TX&lt;-&gt;WA が削除されています。 サイト 2 (US-WA) はフォレスト内の他のすべてのサイトから孤立しており、適切なサイト リンクに追加する必要があります。
+
+>
+> ==== TRANSPORT CN=IP,CN=Inter-Site トランスポート,CN=Sites,CN=Configuration,DC=corp,DC=com 3つのサイトの接続情報 ==== 0,1, 2 ( 0) CN=US-NC,CN=Sites,CN=Configuration,DC=corp,DC=com 0:0:0, 100:15:0, -1:0:0 ( 1) CN=US-TX,CN=Sites,CN=Configuration,DC=corp,DC=com 100:15:0, 0:0:0, -1:0:0 ( 2) CN=US-WA,CN=Sites,CN=Configuration,DC=corp,DC=com -1:0:0, -1:0:0, 0:0:0
+
+#### 推奨されるブリッジヘッドを検出して削除する
+
+マルチドメイン フォレストでは適切なブリッジヘッドの選択が困難であり、KCC で選択したブリッジヘッドがオフラインになった場合に備えて DC に適切なフェールオーバー ロジックがあるため、優先ブリッジヘッド サーバーを定義しないことを強くお勧めします。
+
+優先ブリッジヘッド サーバーを検索するには:
+
+1. Ldp.exe コマンドライン ツールを使用して、LDAP 検索で次の条件を検索します。 DN パス: cn=sites,cn=configuration,dc=&lt;root domain of forest&gt; ObjectClass: server 属性: bridgeheadTransportList
+2. CN=Sites,CN=Configuration コンテナーから LDIFDE エクスポート ファイルに対して FINDSTR コマンドを使用します。 LDIFDE CN=SITES,CN=CONFIGURATION,DC=&lt;フォレスト内のRoot ドメイン&gt; SITEDUMP。LDF FINDSTR /i "bridgeheadTransportList" SITEDUMP。LDF
+
+    検索で結果が返された場合は、bridgeheadTransportList 属性が設定されているドメイン名パス内のサーバーの名前を書き留めます。
+
+    優先するブリッジヘッド サーバーが見つかる場合は、 **Site と Services** スナップインを使用して削除します。
+
+    1. ドメイン コントローラーが存在するサイトに移動します。
+    2. **ドメイン コントローラーを右クリックし** **Properties**をクリックします。
+    3. [ **General** ] タブの下部にある [ **サーバーは、次のトランスポートの優先ブリッジヘッド サーバー** ボックスから IP/SMTP を削除します。
+    4. **[OK]** を選択します。
+    5. フォレスト内のレプリケーションの最大間隔の 2 倍待ちます。 イベント ID 1311 メッセージが引き続きログに記録される場合は、次の方法に進みます。
+
+#### フォレスト内の Active Directory レプリケーションエラーを解決する
+
+Active Directory レプリケーションでは、フォレスト内のすべての名前付けコンテキストを、共通パーティションをレプリケートするすべてのドメイン コントローラーへの推移的なレプリケーションが必要です。
+
+オンライン ドメイン コントローラー (特に、フォレスト内の特定のドメインの唯一のドメイン コントローラーなど) で一種の名前付けコンテキストをホストするドメイン コントローラーのレプリケーションエラーをできるだけ早く解決します。 最後の手段として、ドメイン コントローラーをレプリケートできない場合は、フォレストから削除します。
+
+ドメイン コントローラーが廃棄石の有効期間番号 (既定では 60) よりも少ない日数でオフラインになっている場合は、ドメイン コントローラーをオンラインにして強制的にレプリケートするか、最後の手段としてフォレストから削除します。
+
+ドメイン コントローラーがオフラインの場合、または廃棄石の有効期間数より多くの日数の受信変更をレプリケートしない場合は、再開しないでください。 代わりに、すぐにフォレストから削除します。
+
+TombstoneLifetime 値の詳細については、次の資料番号をクリックして、Microsoft サポート技術情報の記事を表示します。
+
+- [216993](https://support.microsoft.com/help/216993) Active Directory のシステム状態バックアップの保存期間が便利です
+- [314282](https://support.microsoft.com/help/314282) 残っているオブジェクトは、古いグローバル カタログ サーバーをオンラインに戻した後も残る場合があります
+
+レプリケーションエラーを検出してトラブルシューティングする場合は、次のツールが役立ちます。
+
+- `repadmin /failcache`: フォレスト内の各 ISTG ドメイン コントローラーのコンソールからこのコマンドを実行して、その ISTG のサイト内のブリッジヘッドのレプリケーション エラーを検出します。
+
+    注
+
+    このコマンドは、フォレスト内の他の ISTG ドメイン コントローラーに対してリモートで実行することもできます。
+- `repadmin /showreps`: フォレスト内の各 ISTG ドメイン コントローラーのコンソールからこのコマンドを実行して、 `repadmin /failcache` コマンドによって公開されている特定のドメイン コントローラーのレプリケーションを分析します。
+- `dcdiag /test:intersite /e /q`: このコマンドは、フォレスト内のブリッジヘッド ドメイン コントローラーのサイト間接続をテストします。 結果セットは、 `/q` スイッチでエラーが発生するドメイン コントローラーに限定されます。
+- `dcdiag /test:connectivity /e /q`: このコマンドは、フォレスト内のすべてのドメイン コントローラーに対する名前解決と ldap/rpc 接続をテストします。 結果セットは、 `/q` スイッチでエラーが発生するドメイン コントローラーに限定されます。
+- NTDS 診断レベルの次の設定を使用して、ISTG ドメイン コントローラーと Bridgehead サーバーのディレクトリ サービス イベント ログを調べます。
+
+    - 1 つの知識整合性チェッカー: 3
+    - 5 つのレプリケーション イベント: 3
+    - 内部処理: 1
+
+`repadmin /failcache` コマンドは、KCC が認識するレプリケーションエラーを一覧表示します。 `repadmin /failcache` コマンドからの出力は、次の 2 つのセクションに分かれています。
+
+KCC リンク エラー キャッシュには、既存の接続リンクのエラーが一覧表示されます。 ISTG ドメイン コントローラーは、サイト内のすべてのブリッジヘッド サーバーの showreps (repsfroms) データをインポートします。 ただし、ISTG ドメイン コントローラーにはエラーが一覧表示されません。 リンク エラー キャッシュは、すべての KCC 実行の開始時に空になり、現在の実行中に補充されます。
+
+KCC 接続エラー キャッシュには、ドメイン コントローラー間の接続オブジェクトの構築に失敗した試行 (担当者または担当者) が一覧表示されます。 ISTG ドメイン コントローラーから `repadmin /failcache` コマンドを実行すると、サイト内のブリッジヘッドからインポートされたエントリが一覧表示されます。 KCC の各実行の開始時に、KCC は接続エラー キャッシュ内の各エントリを調べて、障害が発生したサーバーへの DsBind を試みます。 バインドが成功すると、エントリは削除されます。
+
+`repadmin /failcache` コマンドは、次の 2 つの点で `repadmin /showreps` コマンドとは異なります。
+
+- `repadmin /showreps` コマンドは、失敗している名前付けコンテキストを示します。 `repadmin /failcache` コマンドでは実行されません。
+- `repadmin /failcache` コマンドのデータはドメイン コントローラー間でレプリケートされません。
+
+次の例は、 `repadmin /failcache` コマンドからの出力例を示しています。
+
+```console
+Z:\>repadmin /failcache
+==== KCC CONNECTION FAILURES > ============================  
+(none)  
+
+==== KCC LINK FAILURES > ==================================  
+USA-WA-24\C-24-DC03
+      DC object GUID: 134244cd-26be-4944-82a7-ac3eb74fc02f
+      No Failures.
+  USA-WA-24\B-24-DC02
+      DC object GUID: 21b050d6-33b5-424d-aa9b-060fe209233d
+      No Failures.
+  USA-WA-24\Z-24-DC-05
+      DC object GUID: bfb3b008-3849-4e5d-81d8-53dbb76d587a
+      No Failures.
+```
+
+#### ソース サーバーがオーバーロードされているかどうかを判断する
+
+多数の直接レプリケーション パートナーまたは過度に積極的なレプリケーション スケジュールで過負荷になっているドメイン コントローラーは、一部のパートナーがハブ ドメイン コントローラーから変更を受け取らないバックログを作成できます。 `repadmin /showreps` コマンドからの出力では、オーバーロードされたソース ドメイン コントローラーのパートナー ドメイン コントローラーは、*なし*状態で表示されます。
+
+この問題を解決するには、ハードウェアのサイズを変更し、サイト リンクを再構成し、必要に応じてサイト リンクまたは接続スケジュールを再構成して、オーバーロードされたドメイン コントローラーの負荷を軽減します。
+
+#### サイト リンクが不整合かどうかを判断する
+
+*不整合なサイト リンク* は、トポロジが 2 つの部分に分割されるか、サイト定義とサイト リンク定義が正しくないために一部のサイトがレプリケートされない Active Directory 構成です。 たとえば、次の図は、Sitelink\_ABCにサイト A、B、C が含まれ、Sitelink\_DEFにサイト D、E、F が含まれているが、Sitelink\_DEF内のサイトにSitelink\_ABCのサイトを接続するサイト リンクがない構成を示しています。 切り離されたサイト リンクの状態を解決するには、新しいサイト リンクは、Sitelink\_ABC内の少なくとも 1 つのサイトと、Sitelink\_DEF内の少なくとも 1 つのサイト (サイト A とサイト D の間の新しいサイト リンクなど) に接続する必要があります。
+
+```output
+                  A                        D  
+                 / \                      / \
+                /   \                    /   \
+               /     \                  /     \
+              B       C                E       F
+
+            Sitelink_ABC              Sitelink_DEF
+```
+
+次の図は、不整合なサイト リンク構成の可能性を示しています。 この場合、新しいサイト リンクは、Sitelink\_ABDC内のサイトを少なくとも 1 つの Sitelink\_FGサイト (たとえば、サイト A とサイト F の間の新しいサイト リンク) に参加させ、不整合なサイト リンク条件を解決する必要があります。
+
+```output
+                  A                  F  
+                 / \                  \
+                /   \                  \
+               /     \                  \
+              B       C                  \
+               \     /                    \
+                \   /                      \
+                 \ /                        \
+                  D                          G
+
+            Sitelink_ABDC            Sitelink_FG
+```
+
+不整合なサイト リンクは、トラブルシューティングが最も困難な不適切な構成です。 他のすべての既知の原因を除外した後にのみ、不整合なサイト リンクを探します。 鉛筆と紙を使用してサイト トポロジをグラフ化し、孤立したサイトを見つけます。
+
+#### KCC が接続保持モードの場合に接続を削除する
+
+KCC がサイト間接続の失敗に関して別のパスを構築するが、接続を保持モードになっているため、失敗した接続を 15 分ごとに再試行する場合壊れた接続をすべて削除し、KCC で再構築します。 フォレスト内で最も長いレプリケーション スケジュールの 2 倍待機します。
+
+### 用語と概念
+
+- Bridgehead サーバー: Active Directory パーティション (スキーマ、構成、ドメイン、アプリケーション パーティション、グローバル カタログなど) を別の Active Directory サイトのドメイン コントローラーにレプリケートする Active Directory サイト内のドメイン コントローラー。
+
+    Active Directory サイト内の一意のディレクトリ パーティション、ドメイン、またはアプリケーション パーティションごとにブリッジヘッドが選択されるため、3 つの異なるドメインをホストするサイトには、3 つのサイト内ブリッジヘッド サーバーがあります。
+
+    ドメイン コントローラーは、直接レプリケーション パートナーと共通に保持されているすべての名前付けコンテキストをレプリケートするため、"corp.com" ドメイン内のドメイン コントローラーは、サイト間ブリッジヘッド パートナーと共に "corp.com" ドメインの名前付けコンテキストに加えて、CN=SCHEMA と CN=CONFIGURATION をレプリケートします。
+- サイト間トポロジ ジェネレーター (ISTG): Active Directory サイトごとに、サイト間レプリケーション トポロジを構築するために、ISTG と呼ばれる 1 つのサーバーが指名されます。
+- 発見されたサイト: 現在ドメイン コントローラーが含まれていないサイトとサービス スナップインで定義されている Active Directory サイト。 発見されたサイトは、ドメイン コントローラーがステージング サイトから到着するのを待機している可能性があります。 さらに、クライアント操作のサイト設定を提供するために、サイトを明らかにするように定義できます。
+
+### データ収集
+
+Microsoft サポートからのサポートが必要な場合は、「 [Active Directory レプリケーションの問題に TSS を使用して情報を収集する」に記載されている手順に従って情報を収集することをお勧めします](https://learn.microsoft.com/ja-jp/troubleshoot/windows-client/windows-troubleshooters/gather-information-using-tss-ad-replication)。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"troubleshoot/windows-server/active-directory/troubleshoot-high-lsass.exe-cpu-utilization"} -->
+## 高Lsass.exe CPU 使用率のトラブルシューティング - Windows Server
+
+- Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/troubleshoot-high-lsass.exe-cpu-utilization
+- Summary: Active Directory ドメイン コントローラーでの高いLsass.exe CPU 使用率の問題を解決します。
+
+この記事では、Active Directory ドメイン コントローラーでの高いLsass.exe CPU 使用率を解決します。
+
+*元の KB 番号:* 2550044
+
+### 現象
+
+この問題は、次の方法で発生する可能性があります。
+
+- System Center Advisor アラートがトリガーされました。 これは、Lsass.exe プロセスが CPU の機能の一貫して大きな割合 (CPU 使用率カウンター) を使用していることを示しています。
+- ドメイン コントローラーの応答が遅いか、認証またはディレクトリ参照のクライアント サービス要求にまったく応答していません。
+- Active Directory ドメイン クライアントは、一貫して、または頻繁にドメイン コントローラーからのサービスの要求を停止します。 代わりに、サービスを取得する別のドメイン コントローラーを見つけます。
+- Perfmon.msc またはタスク マネージャーを使用したパフォーマンス監視では、Lsass.exe プロセスで CPU の機能の一貫して大きな割合 (プロセス オブジェクト、% プロセッサ時間カウンター) が使用されていることが明らかになります。
+
+### 原因
+
+この問題は、多数の異なる単一の問題または結合された問題によって発生する可能性があります。 これらの問題のほとんどの原因と解決策は一意です。 Windows Server 2008 以降では、次のツールを使用して問題の原因を特定できます。
+
+ パフォーマンス モニターの Active Directory データ コレクター セット
+
+### 解決方法
+
+この問題を解決するには、問題の発生中にドメイン コントローラーでパフォーマンス モニターの Active Directory データ コレクター セットを実行します。 このツールでは、パフォーマンス カウンターとトレースを使用して問題を監視します。 次に、潜在的な問題の詳細を示すレポートをコンパイルします。 これらの問題は、考えられる原因として調査する必要があります。
+
+Active Directory データ コレクターを実行するには、次の手順に従います。
+
+1. フル バージョンの Windows Server 2008 以降でサーバー マネージャーを開くか、**Start**&gt;**Run**&gt;**Perfmon.msc** に移動して Enter キーを押します。
+2. **Diagnostics**&gt;**Reliability and Performance**&gt;**Data Collector Sets**&gt;**System** を展開します。
+3. Active Directory 診断を右クリックし、表示されるメニューで **Start** を選択します。
+4. 既定の設定では、レポートのデータが 300 秒間 (5 分間) 収集されます。 その後、レポートのコンパイルに余分な期間がかかります。 レポートのコンパイルに必要な時間は、収集されたデータの量に比例します。
+
+レポートがコンパイルされたら、 **Diagnostics**&gt;**Reliability and Performance**&gt;**Reports**&gt;**System**&gt;**Active Directory Diagnostics** に移動します。 完了したレポートを表示します。
+
+レポートには、 **Diagnostic Results** の下に、レポート内の情報と結論を含む 8 つの広範なカテゴリが含まれています。 問題の正確な原因が常に示されるとは限りません。 ただし、それを使用して、調査する場所を特定して正確な原因を見つけることができます。
+
+Lsass.exeで CPU 使用率が高い場合は、レポートの **Diagnostic Results** 部分を確認します。 パフォーマンスに関する一般的な問題を示します。 Active Directory カテゴリも確認します。 その時点でドメイン コントローラーがビジー状態になっているアクションについて詳しく説明します。 たとえば、パフォーマンスに影響を与える LDAP クエリなどです。
+
+多くの場合、ドメイン コントローラーは、環境内のコンピューターからのリモート クエリによって、コストの高いクエリを求めることによって最も影響を受けます。 または、より大量のクエリの対象となります。 レポートの **Network** 部分は、診断がデータを収集しているときにドメイン コントローラーと最も通信しているリモート クライアントを特定するのに役立ちます。
+
+### 詳細
+
+ローカル セキュリティ機関サブシステム サービス (Lsass.exe) は、Active Directory ドメイン コントローラー上のプロセスです。 Active Directory データベースの参照、認証、レプリケーションを提供する役割を担います。
+
+Active Directory ドメイン コントローラーでLsass.exe プロセスの CPU 使用率が高い場合のトラブルシューティング方法の詳細については、「 [SPA のソン: Win2008 以降の AD データ コレクター セット](https://learn.microsoft.com/ja-jp/archive/blogs/askds/son-of-spa-ad-data-collector-sets-in-win2008-and-beyond)を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"troubleshoot/windows-server/active-directory/turn-on-debug-logging-in-windows-time-service"} -->
+## Windows タイム サービスでデバッグ ログを有効にする - Windows Server
+
+- Source: https://learn.microsoft.com/ja-jp/troubleshoot/windows-server/active-directory/turn-on-debug-logging-in-windows-time-service
+- Summary: Windows タイム サービスのデバッグ ログを有効にする方法について説明します
+
+この記事では、Windows タイム サービス (W32time とも呼ばれます) のデバッグ ログを有効にする方法について説明します。 管理者は、Windows タイム サービスのデバッグ ログ機能を使用して、問題のトラブルシューティングに役立てることができます。
+
+*元の KB 番号:* 816043
+
+注
+
+他のすべてのトラブルシューティング手順を実行した後は、デバッグ ログを使用することをお勧めします。 デバッグ ログの詳細情報の性質上、Microsoft サポート Professional に問い合わせる必要がある場合があります。
+
+### Windows タイム サービスのデバッグ ログを有効にする
+
+重要
+
+このセクション、方法、またはタスクには、レジストリの編集方法が記載されています。 レジストリを誤って変更すると、深刻な問題が発生することがあります。 したがって、次の手順を注意深く実行してください。 保護のために、レジストリを変更する前に、バックアップします。 その後、問題が起こった場合は、レジストリを復元できます。 レジストリのバックアップと復元方法の詳細は、「[Windows のレジストリのバックアップおよび復元の方法](https://support.microsoft.com/help/322756)」を参照してください。
+
+Windows タイム サービスでデバッグ ログを有効にするには:
+
+1. レジストリ エディターを起動します。
+2. レジストリ キー `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\W32Time\Config` を見つけてクリックします。
+3. [ **Edit** メニューの [新しい値 **] をクリックし**次のレジストリ値を追加します。
+
+    - 値の名前: **FileLogSize**
+    - データ型: DWORD
+    - 値データ: 10000000
+
+    このレジストリ値は、ログ ファイルのサイズをバイト単位で指定します。 値が 100000000 バイトの場合、ログ ファイルは約 10 MB に制限されます。
+
+    - 値の名前: **FileLogName**
+    - データ型: 文字列
+    - 値データ: C:\Windows\Temp\w32time.log
+
+    このレジストリ値は、ログ ファイルの場所を指定します。 パスは固定されていません。 別のパスを使用できます。
+
+    - 値の名前: **FileLogEntries**
+    - データ型: 文字列
+    - 値: 0 から 116
+
+    このレジストリ値は、デバッグ ログ内の情報の詳細レベルを指定します。 より詳細なログ情報が必要な場合は、Microsoft サポート Professional にお問い合わせください。
+
+    注
+
+    データ型の値は、REG\_SZ (String) 型である必要があります。 表示されているとおりに値を入力する必要があります (つまり、0 から 116 と入力します)。 最も詳細なログ記録では、可能な限り高い値は 0 から 300 です。 この値の意味は、0 と 116 の範囲内のすべてのエントリをログに記録することです。
+4. 変更を有効にするには、Windows タイム サービス (W32Time) を再起動します。
+
+### Windows Time の問題に関する情報を収集するために TSS を使用する
+
+Microsoft サポートに問い合わせる必要がある場合は、問題に関する情報を収集するために、TroubleShootingScript (TSS) ツールセットを使用することをお勧めします。
+
+#### [前提条件]
+
+ツールセットが正しく動作するための前提条件については、 [トラブルシューティング スクリプト ツールセット (TSS)](https://learn.microsoft.com/ja-jp/troubleshoot/windows-client/windows-tss/introduction-to-troubleshootingscript-toolset-tss#prerequisites) を参照してください。
+
+#### Microsoft サポートに連絡する前に重要な情報を収集する
+
+1. [TSS](https://aka.ms/getTSS)をダウンロードし、*C:\tss* フォルダーに展開します。
+2. 管理者特権の PowerShell コマンド プロンプトから *C:\tss* フォルダーを開きます。
+
+    注
+
+    Windows PowerShell 統合スクリプト環境 (ISE) は使用しないでください。
+3. 次のコマンドレットを実行します。
+
+    ```powershell
+    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+    ```
+
+    ```powershell
+    .\TSS.ps1 -ADS_W32Time -Netsh -PSR -AcceptEula
+    ```
+4. 実行ポリシーの変更 *A* を 「Yes to All」と入力します。
+
+注
+
+- トレースは、 *C:\MS\_DATA* フォルダー内の圧縮ファイルに格納されます。 サポート ケースが作成されたら、このファイルをセキュリティで保護されたワークスペースにアップロードして分析できます。
+- このツールを以前にダウンロードしたことがある場合は、最新バージョンをダウンロードすることをお勧めします。 `-Collectlog ADS_W32Time`の実行時に自動的に更新されることはありません。
 <!-- /MSL-PAGE -->

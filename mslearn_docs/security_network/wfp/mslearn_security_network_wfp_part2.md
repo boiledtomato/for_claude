@@ -1,1040 +1,7 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Windows Filtering Platform (概要・プログラミングガイド) (part 2)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 104
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter"} -->
-## MSFT\_NetAdapter クラス - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
-- Summary: 論理ネットワーク アダプター。
-
-論理ネットワーク アダプター
-
-次の構文はマネージド オブジェクト フォーマット (MOF) のコードを単純化したもので、すべての継承されたプロパティを含みます。
-
-### 構文
-
-```syntax
-[Dynamic, Provider("NetAdapterCim")]
-class MSFT_NetAdapter : CIM_NetworkPort
-{
-  string   Caption;
-  string   Description;
-  datetime InstallDate;
-  string   Name;
-  string   Status;
-  uint16   Availability;
-  uint32   ConfigManagerErrorCode;
-  boolean  ConfigManagerUserConfig;
-  string   CreationClassName;
-  string   DeviceID;
-  boolean  ErrorCleared;
-  string   ErrorDescription;
-  uint32   LastErrorCode;
-  string   PNPDeviceID;
-  uint16   PowerManagementCapabilities[];
-  boolean  PowerManagementSupported;
-  uint16   StatusInfo;
-  string   SystemCreationClassName;
-  string   SystemName;
-  uint64   Speed;
-  uint64   MaxSpeed;
-  uint64   RequestedSpeed;
-  uint16   UsageRestriction;
-  uint16   PortType;
-  string   OtherPortType;
-  string   OtherNetworkPortType;
-  uint16   PortNumber;
-  uint16   LinkTechnology;
-  string   OtherLinkTechnology;
-  string   PermanentAddress;
-  string   NetworkAddresses[];
-  boolean  FullDuplex;
-  boolean  AutoSense;
-  uint64   SupportedMaximumTransmissionUnit;
-  uint64   ActiveMaximumTransmissionUnit;
-  string   InterfaceDescription;
-  string   InterfaceName;
-  uint64   NetLuid;
-  string   InterfaceGuid;
-  uint32   InterfaceIndex;
-  string   DeviceName;
-  uint32   NetLuidIndex;
-  boolean  Virtual;
-  boolean  Hidden;
-  boolean  NotUserRemovable;
-  boolean  IMFilter;
-  uint32   InterfaceType;
-  boolean  HardwareInterface;
-  boolean  WdmInterface;
-  boolean  EndPointInterface;
-  boolean  iSCSIInterface;
-  uint32   State;
-  uint32   NdisMedium;
-  uint32   NdisPhysicalMedium;
-  uint32   InterfaceOperationalStatus;
-  boolean  OperationalStatusDownDefaultPortNotAuthenticated;
-  boolean  OperationalStatusDownMediaDisconnected;
-  boolean  OperationalStatusDownInterfacePaused;
-  boolean  OperationalStatusDownLowPowerState;
-  uint32   InterfaceAdminStatus;
-  uint32   MediaConnectState;
-  uint32   MtuSize;
-  uint16   VlanID;
-  uint64   TransmitLinkSpeed;
-  uint64   ReceiveLinkSpeed;
-  boolean  PromiscuousMode;
-  boolean  DeviceWakeUpEnable;
-  boolean  ConnectorPresent;
-  uint32   MediaDuplexState;
-  string   DriverDate;
-  uint64   DriverDateData;
-  string   DriverVersionString;
-  string   DriverName;
-  string   DriverDescription;
-  uint16   MajorDriverVersion;
-  uint16   MinorDriverVersion;
-  uint8    DriverMajorNdisVersion;
-  uint8    DriverMinorNdisVersion;
-  string   PnPDeviceID;
-  string   DriverProvider;
-  string   ComponentID;
-  uint32   LowerLayerInterfaceIndices[];
-  uint32   HigherLayerInterfaceIndices[];
-  boolean  AdminLocked;
-};
-```
-
-### メンバー
-
-**MSFT\_NetAdapter** クラスには、次の種類のメンバーがあります。
-
-- メソッド
-- プロパティ
-
-#### メソッド
-
-**MSFT\_NetAdapter** クラスには、これらのメソッドがあります。
-
-| Method | 説明 |
-| --- | --- |
-| [**無効にする**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/disable-msft-netadapter) | ネットワーク アダプターを無効にします。 |
-| [**有効にする**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/enable-msft-netadapter) | ネットワーク アダプターを有効にします。 |
-| [**ロック**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/lock-msft-netadapter) | ネットワーク アダプターをロックします。 |
-| [**名前の変更**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-rename) | ネットワーク アダプターの名前を変更します。 |
-| [**Restart**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/restart-msft-netadapter) | ネットワーク アダプターを再起動します。 |
-| [**Unlock**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/unlock-msft-netadapter) | ネットワーク アダプターのロックを解除します。 |
-
-#### プロパティ
-
-**MSFT\_NetAdapter** クラスには、これらのプロパティがあります。
-
-- **ActiveMaximumTransmissionUnit**
-    - - データ型: **uint64**
-- アクセスの種類: 読み取り専用
-- 修飾子: **Units** ("バイト")
-
-サポートできるアクティブまたはネゴシエートされた最大転送単位 (MTU)。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
-- **AdminLocked**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターの管理状態。 True の場合、ネットワーク アダプターはロックされ、そのプロパティの多くは、アダプターのロックが解除されていない限り変更できません。
-- **AutoSense**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ネットワーク ポートが接続されているネットワーク メディアの速度やその他の通信特性を自動的に決定できるかどうかを示すブール値。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
-- **可用性**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-
-デバイスの可用性と状態。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-
-| 値 | 意味 |
-| --- | --- |
-| - **その他**<br>- 1 (0x1) |  |
-| - **不明**<br>- 2 (0x2) |  |
-| - **実行中/完全電源**<br>- 3 (0x3) |  |
-| - **警告**<br>- 4 (0x4) |  |
-| - **テスト中**<br>- 5 (0x5) |  |
-| - **適用されない**<br>- 6 (0x6) |  |
-| - **電源オフ**<br>- 7 (0x7) |  |
-| - **Off Line**<br>- 8 (0x8) |  |
-| - **オフデューティ**<br>- 9 (0x9) |  |
-| - **Degraded**<br>- 10 (0xA) |  |
-| - **インストールされていません**<br>- 11 (0xB, 16進数) |  |
-| - **インストール エラー**<br>- 12 (0xC) |  |
-| - **省電力 - 不明**<br>- 13 (0xD) | デバイスは省電力モードであることがわかっていますが、正確な状態は不明です。 |
-| - **省電力 - 低電力モード**<br>- 14 (0xE) | デバイスは省電力状態ですが、まだ機能しており、パフォーマンスが低下している可能性があります。 |
-| - **省電力 - スタンバイ**<br>- 15 (0xF) | デバイスは機能していませんが、すぐにフルパワーになる可能性があります。 |
-| - **電源サイクル**<br>- 16 (0x10) |  |
-| - **省電力 - 警告**<br>- 17 (0x11) | デバイスは警告状態ですが、省電力モードでもあります。 |
-- **Caption**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-オブジェクトの簡単な説明テキスト。 このプロパティは [**CIM\_ManagedElement**](https://learn.microsoft.com/ja-jp/previous-versions/cc136871%28v=vs.85%29) から継承されます。
-- **ComponentID**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-PnP コンポーネント ID。ネットワーク アダプターのハードウェア ID とも呼ばれます。
-- **ConfigManagerErrorCode**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-Win32 Configuration Managerエラー コード。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-
-| 値 | 意味 |
-| --- | --- |
-| - 0 (0x0) | デバイスは正常に動作しています。 |
-| - 1 (0x1) | デバイスが正しく構成されていません。 |
-| - 2 (0x2) | Windowsは、このデバイスのドライバーを読み込めません。 |
-| - 3 (0x3) | このデバイスのドライバーが破損しているか、システムのメモリやその他のリソースが不足している可能性があります。 |
-| - 4 (0x4) | デバイスが正常に動作していません。 そのドライバーまたはレジストリの 1 つが破損している可能性があります。 |
-| - 5 (0x5) | デバイスのドライバーには、Windowsが管理できないリソースが必要です。 |
-| - 6 (0x6) | デバイスのブート構成が他のデバイスと競合しています。 |
-| - 7 (0x7) | フィルター処理できません。 |
-| - 8 (0x8) | デバイスのドライバー ローダーがありません。 |
-| - 9 (0x9) | デバイスが正常に動作していません。制御ファームウェアがデバイスのリソースを誤って報告しています。 |
-| - 10 (0xA) | デバイスを起動できません。 |
-| - 11 (0xB, 16進数) | デバイスに障害が発生しました。 |
-| - 12 (0xC) | デバイスで使用できる十分な空きリソースが見つかりません。 |
-| - 13 (0xD) | Windowsは、デバイスのリソースを確認できません。 |
-| - 14 (0xE) | コンピューターが再起動されるまで、デバイスが正常に動作できません。 |
-| - 15 (0xF) | 再列挙に問題が発生している可能性があるため、デバイスが正常に動作していません。 |
-| - 16 (0x10) | Windowsは、デバイスが使用するすべてのリソースを識別できません。 |
-| - 17 (0x11) | デバイスによって不明なリソースの種類が要求されています。 |
-| - 18 (0x12) | デバイス ドライバーを再インストールする必要があります。 |
-| - 19 (0x13) | VxD ローダーの使用中にエラーが発生しました。 |
-| - 20 (0x14) | レジストリが破損している可能性があります。 |
-| - 21 (0x15) | システム障害。 デバイス ドライバーを変更しても効果がない場合は、ハードウェアのドキュメントを参照してください。 デバイスを削除Windows。 |
-| - 22 (0x16) | デバイスが無効です。 |
-| - 23 (0x17) | システム障害。 デバイス ドライバーを変更しても効果がない場合は、ハードウェアのドキュメントを参照してください。 |
-| - 24 (0x18) | デバイスが存在しないか、正しく動作していないか、またはインストールされていないドライバーがあります。 |
-| - 25 (0x19) | Windowsはまだデバイスを設定しています。 |
-| - 26 (0x1A) | Windowsはまだデバイスを設定しています。 |
-| - 27 (0x1B) | 有効なログ構成がデバイスにありません。 |
-| - 28 (0x1C) | デバイス ドライバーがインストールされていません。 |
-| - 29 (0x1D) | デバイスは無効になっています。デバイスのファームウェアが必要なリソースを提供しませんでした。 |
-| - 30 (0x1E) | 別のデバイスで使用されている IRQ リソースが、デバイスで使用されています。 |
-| - 31 (0x1F) | デバイスが正常に動作していません。Windowsは、必要なデバイス ドライバーを読み込めません。 |
-- **ConfigManagerUserConfig**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-**True** の場合、デバイスによってユーザー定義の構成が使用されています。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-- **ConnectorPresent**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターにコネクタが存在するかどうかを示します。 この値は、これが物理アダプターの場合は TRUE に設定され、物理アダプターではない場合は FALSE に設定されます。
-- **CreationClassName**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-インスタンスの作成で使用されるクラスまたはサブクラスの名前。 クラスの他のキー プロパティと一緒に使うと、このプロパティによって、クラスとそのサブクラスのすべてのインスタンスを一意に識別できるようになります。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-- **説明**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-オブジェクトの説明テキスト。 このプロパティは [**CIM\_ManagedElement**](https://learn.microsoft.com/ja-jp/previous-versions/cc136871%28v=vs.85%29) から継承されます。
-- **DeviceID**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-論理デバイスに一意の名前を付けるアドレスまたはその他の識別情報。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-- **DeviceName**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-このアダプターのデバイス オブジェクトの名前。
-- **DeviceWakeUpEnable**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターが Wake On LAN 機能をサポートし、機能が有効になっている場合は TRUE、有効でない場合は FALSE。
-- **DriverDate**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-YYYY-MM-DD 形式のネットワーク アダプター ドライバーの日付。
-- **DriverDateData**
-    - - データ型: **uint64**
-- アクセスの種類: 読み取り専用
-
-FILETIME 形式のネットワーク アダプター ドライバーの日付。 これは、1601 年 1 月 1 日 (UTC) 以降を 100 ナノ秒間隔の数を表す 64 ビット値です。
-- **DriverDescription**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプター ドライバーの説明。
-- **DriverMajorNdisVersion**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプター ドライバーが準拠している NDIS のメジャー バージョン。
-- **DriverMinorNdisVersion**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプター ドライバーが準拠しているマイナー NDIS バージョン。
-- **DriverName**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプター ドライバーの名前。
-- **DriverProvider**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-ドライバー プロバイダー名。
-- **DriverVersionString**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプター ドライバーのバージョンを表す文字列。
-- **EndPointInterface**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-このインターフェイスはエンドポイント デバイスであり、ネットワークに接続する真のネットワーク インターフェイスではありません。
-- **ErrorCleared**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-**TRUE** の場合、**LastErrorCode** プロパティで報告されたエラーはクリアされます。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-- **ErrorDescription**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-**LastErrorCode** プロパティに記録されたエラーに関する情報と実行する是正措置を提供する自由形式の文字列。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-- **FullDuplex**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ポートが全二重モードで動作していることを示すブール値。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
-- **HardwareInterface**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターのインターフェイスは、ハードウェア デバイスによって提供されます。
-- **非表示**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターは非表示であり、どのユーザー インターフェイスにも表示されません。
-- **HigherLayerInterfaceIndices**
-    - - データ型: **uint32** 配列
-- アクセスの種類: 読み取り専用
-
-上位レイヤー インターフェイスのインターフェイス インデックス。
-- **IMFilter**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターは、中間フィルター コンポーネントのアダプター エッジです。
-- **InstallDate**
-    - - データ型: **datetime**
-- アクセスの種類: 読み取り専用
-
-オブジェクトがインストールされた日時。 このプロパティには、オブジェクトがインストールされていることを示す値は必要ありません。 このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-managedsystemelement) から継承されます。
-- **InterfaceAdminStatus**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターの管理状態 (RFC 2863 で説明)。
-
-- **Up** (1)
-- **Down** (2)
-- **テスト** (3)
-- **InterfaceDescription**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-インターフェイスの説明 ("ifDesc" または表示名とも呼ばれます) は、インストール時にネットワーク アダプターに割り当てられる一意の名前です。 ネットワーク アダプターがアンインストールされない限り、この名前は変更できず、保持されます。
-- **InterfaceGuid**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-ネットワーク インターフェイスの GUID。
-- **InterfaceIndex**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-ネットワーク インターフェイスを識別するインデックス。 このインデックス値は、ネットワーク アダプターを無効にしてから有効にすると変更される可能性があり、永続的と見なすべきではありません。
-- **InterfaceName**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-ネットワーク インターフェイスのローカル一意識別子。 (InterfaceType\_NetluidIndex 形式) 例: Ethernet\_2。
-- **InterfaceOperationalStatus**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-現在のネットワーク インターフェイスの動作状態。
-
-- **Up** (1)
-- **Down** (2)
-- **テスト** (3)
-- **不明** (4)
-- **休止中** (5)
-- **存在しない** (6)
-- **下位レイヤー (** 7)
-- **InterfaceType**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-IANA (Internet Assigned Names Authority) で定義されるインターフェイス型。
-- **iSCSIInterface**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-インターフェイスは iSCSI ソフトウェア イニシエーターによって使用され、ページング パスにあります。
-- **LastErrorCode**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-論理デバイスによって報告された最後のエラー コード。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-- **LinkTechnology**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-
-リンクの種類の列挙。 1 ("Other") に設定すると、**OtherLinkTechnology** プロパティにはリンクの種類の文字列の説明が含まれます。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
-
-- **不明な** (0)
-- **その他** (1)
-- **イーサネット** (2)
-- **IB** (3)
-- **FC** (4)
-- **FDDI** (5)
-- **ATM** (6)
-- **トークン リング** (7)
-- **フレーム リレー** (8)
-- **赤外線** (9)
-- **BlueTooth** (10)
-- **ワイヤレス LAN** (11)
-- **LowerLayerInterfaceIndices**
-    - - データ型: **uint32** 配列
-- アクセスの種類: 読み取り専用
-
-下位レイヤー インターフェイスのインターフェイス インデックス。
-- **MajorDriverVersion**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプター ドライバーのメジャー バージョン。
-- **MaxSpeed**
-    - - データ型: **uint64**
-- アクセスの種類: 読み取り専用
-- 修飾子: **Units** ("1 秒あたりのビット数")
-
-ポートの最大帯域幅 (1 秒あたりのビット数)。 このプロパティは、[**CIM\_LogicalPort**](https://learn.microsoft.com/ja-jp/previous-versions//cc136869%28v=vs.85%29) から継承されます。
-- **MediaConnectState**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターの接続状態を指定します。
-
-- **不明な** (0)
-- **接続済み** (1)
-- **切断 (** 2)
-- **MediaDuplexState**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターのメディア二重状態。
-- **MinorDriverVersion**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプター ドライバーのマイナー バージョン。
-- **MtuSize**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターがサポートする最大転送単位 (MTU) サイズ。 この値には、リンク層ヘッダーのサイズは含まれません。
-- **名前**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-オブジェクトが認識されるラベル。 サブクラス化すると、このプロパティをオーバーライドしてキー プロパティにすることができます。 このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-managedsystemelement) から継承されます。
-- **NdisMedium**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターのメディアの種類。
-
-- **802.3** (0)
-- **802.5** (1)
-- **FDDI** (2)
-- **WAN** (3)
-- **ローカル トーク** (4)
-- **DIX** (5)
-- **Raw Arcnet** (6)
-- **878.2** (7)
-- **ATM** (8)
-- **ワイヤレス WAN** (9)
-- **IRDA** (10)
-- **BPC** (11)
-- **接続指向 WAN** (12)
-- **IP 1394** (13)
-- **IB** (14)
-- **Tunnel** (15)
-- **ネイティブ 802.11** (16)
-- **ループバック** (17)
-- **WiMAX** (18)
-- **IP** (19)
-- **NdisPhysicalMedium**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターがサポートする物理メディアの種類。
-
-- **未指定** (0)
-- **ワイヤレス LAN** (1)
-- **ケーブル モデム** (2)
-- **電話回線** (3)
-- **電源ライン** (4)
-- **DSL** (5)
-- **FC** (6)
-- **1394** (7)
-- **ワイヤレス WAN** (8)
-- **ネイティブ 802.11** (9)
-- **BlueTooth** (10)
-- **Infiniband** (11)
-- **WiMAX** (12)
-- **UWB** (13)
-- **802.3** (14)
-- **802.5** (15)
-- **IRDA** (16)
-- **有線 WAN** (17)
-- **有線接続指向 WAN** (18)
-- **その他** (19)
-- **NetLuid**
-    - - データ型: **uint64**
-- アクセスの種類: 読み取り専用
-
-64 ビット数値としてのネットワーク インターフェイスのローカル一意識別子 (LUID)。
-- **NetLuidIndex**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-インストール時にネットワーク アダプターに割り当てられたインデックス。このインデックスは、インターフェイス型のスコープ内で一意です。
-- **NetworkAddresses**
-    - - データ型: **string** 配列
-- アクセスの種類: 読み取り専用
-- 修飾子: **MaxLen** (64)
-
-ポートのネットワーク アドレスを示す文字列の配列。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
-- **NotUserRemovable**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ユーザーがネットワーク アダプターを削除することはできません。
-- **OperationalStatusDownDefaultPortNotAuthenticated**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターのデフォルト ポートは認証されていません。
-- **OperationalStatusDownInterfacePaused**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターは一時停止状態です。
-- **OperationalStatusDownLowPowerState**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターは低電力状態です。
-- **OperationalStatusDownMediaDisconnected**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターは、メディアに接続された状態ではありません。
-- **OtherLinkTechnology**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-**LinkTechnology** が 1 の "Other" に設定されている場合に記述する文字列値。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
-- **OtherNetworkPortType**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-注: CIM\_LogicalPort.PortType の代わりにこのプロパティを使用することは非推奨です。 非推奨の説明: PortType が 1 ("Other") に設定されている場合のモジュールの種類。このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承します。
-- **OtherPortType**
-    - - データ型: **string**
-- アクセスの種類: 書き込み専用
-
-**PortType** が 1 ("Other") に設定されている場合、モジュールの種類について説明します。 このプロパティは、[**CIM\_LogicalPort**](https://learn.microsoft.com/ja-jp/previous-versions//cc136869%28v=vs.85%29) から継承されます。
-- **PermanentAddress**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-- 修飾子: **MaxLen** (64)
-
-ポートにハードコードされたネットワーク アドレス。 このハードコードされたアドレスは、ファームウェアのアップグレードまたはソフトウェア構成を使用して変更できます。 この変更が行われると、フィールドを同時に更新する必要があります。 ネットワーク アダプターにハードコードされたアドレスが存在しない場合、**PermanentAddress** を空白のままにする必要があります。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
-- **PnPDeviceID**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-プラグ アンド プレイ デバイス ID。
-- **PNPDeviceID**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-論理デバイスの Win32 プラグ アンド プレイ デバイス識別子を示します。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-
-例: "\*PNP030b"
-- **PortNumber**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-
-ネットワーク ポートには、多くの場合、論理モジュールまたはネットワーク要素に関連する番号が付けられます。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
-- **PortType**
-    - - データ型: **uint16**
-- アクセスの種類: 書き込み専用
-
-サブクラスで 'type' プロパティの一貫性のある名前付けを強制し、NetworkPort のすべてのインスタンスに対して一意の列挙値を保証します。 1 ("Other") に設定すると、関連する OtherPortType プロパティにはポートの種類の文字列の説明が含まれます。 サブクラスが特定の種類のポートをオーバーライドして定義できるようにする値の範囲 (DMTF\_Reserved) が定義されています。 このプロパティは、[**CIM\_LogicalPort**](https://learn.microsoft.com/ja-jp/previous-versions//cc136869%28v=vs.85%29) から継承されます。
-
-- **不明な** (0)
-- **その他** (1)
-- **該当なし** (2)
-- **DMTF 予約済み** (3..15999)
-- **ベンダー予約済み** (16000..65535)
-- **PowerManagementCapabilities**
-    - - データ型: **uint16** 配列
-- アクセスの種類: 読み取り専用
-
-論理デバイスの特定の電源関連機能の配列。 このプロパティは **CIM\_LogicalDevice** から継承されます。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-
-| 値 | 意味 |
-| --- | --- |
-| - **不明**<br>- 0 (0x0) |  |
-| - **サポートされていません**<br>- 1 (0x1) |  |
-| - **Disabled**<br>- 2 (0x2) |  |
-| - **Enabled**<br>- 3 (0x3) | 電源の管理機能が現在有効ですが、正確な機能セットは不明であるか、情報が使用できません。 |
-| - **自動的に入力された省電力モード**<br>- 4 (0x4) | 使用状況やその他の条件に基づいてデバイスの電源状態を変更できます。 |
-| - **Power State Settable**<br>- 5 (0x5) | [**SetPowerState**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/setpowerstate-method-in-class-cim-controller) メソッドがサポートされています。 このメソッドは親 **CIM\_LogicalDevice** クラスにあり、実装することができます。 詳細については、「[管理オブジェクトフォーマット (MOF) クラスの設計](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/designing-managed-object-format--mof--classes)」を参照してください。 |
-| - **電源循環がサポートされています**<br>- 6 (0x6) | [**SetPowerState**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/setpowerstate-method-in-class-cim-controller) メソッドは、*PowerState* パラメーターを 5 ("Power Cycle") に設定して呼び出すことができます。 |
-| - **時間の経過した電源オンがサポートされています**<br>- 7 (0x7) | [**SetPowerState**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/setpowerstate-method-in-class-cim-controller) メソッドは、*PowerState* パラメーターを 5 ("Power Cycle") に設定し、電源オンの *Time* を特定の日付と時刻または間隔に設定して呼び出すことができます。 |
-- **PowerManagementSupported**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-**TRUE** の場合、デバイスは電源を管理できます。つまり、節電状態になります。 **FALSE** の場合、**PowerManagementCapabilities** 配列の唯一のエントリは整数値 1 ("Not Supported") である必要があります。
-
-このプロパティは、電源の管理機能が現在有効になっているかどうか、または有効になっている場合、どの機能がサポートされているかを示しません。 詳細については、**PowerManagementCapabilities** 配列を参照してください。
-
-このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-- **PromiscuousMode**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-インターフェイスが無作為検出モードの場合は TRUE、そうでない場合は FALSE。
-- **ReceiveLinkSpeed**
-    - - データ型: **uint64**
-- アクセスの種類: 読み取り専用
-
-1 秒あたりの受信リンク速度 (ビット単位)。
-- **RequestedSpeed**
-    - - データ型: **uint64**
-- アクセスの種類: 書き込み専用
-- 修飾子: **Units** ("1 秒あたりのビット数")
-
-ポートの要求された帯域幅 (1 秒あたりのビット数)。 実際の帯域幅は **Speed** プロパティで報告されます。 このプロパティは、[**CIM\_LogicalPort**](https://learn.microsoft.com/ja-jp/previous-versions//cc136869%28v=vs.85%29) から継承されます。
-- **速度**
-    - - データ型: **uint64**
-- アクセスの種類: 読み取り専用
-- 修飾子: **Units** ("1 秒あたりのビット数")
-
-ポートの帯域幅 (1 秒あたりのビット数)。 このプロパティは、[**CIM\_LogicalPort**](https://learn.microsoft.com/ja-jp/previous-versions//cc136869%28v=vs.85%29) から継承されます。
-- **State**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターのプラグ アンド プレイ状態。
-
-- **不明な** (0)
-- **Present** (1)
-- **開始 (** 2)
-- **無効** (3)
-- **Status**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-オブジェクトの現在の状態。 このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-managedsystemelement) から継承されます。
-
-次の値があります。
-
-- **"OK"**
-- **"Error"**
-- **"Degraded"**
-- **"Unknown"**
-- **"Pred Fail"**
-- **"Starting"**
-- **"Stopping"**
-- **"Service"**
-- **"Stressed"**
-- **"NonRecover"**
-- **"連絡先なし"**
-- **"Lost Comm"**
-- **StatusInfo**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-
-論理デバイスの状態。 このプロパティが論理デバイスに適用されない場合は、値 5 ("Not Applicable") を使用する必要があります。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-
-- **その他** (1 (0x1))
-- **不明** (2 (0x2))
-- **有効** (3 (0x3))
-- **無効** (4 (0x4))
-- **該当なし** (5 (0x5))
-- **SupportedMaximumTransmissionUnit**
-    - - データ型: **uint64**
-- アクセスの種類: 読み取り専用
-- 修飾子: **Units** ("バイト")
-
-サポートできる最大転送単位 (MTU)。 このプロパティは、[**CIM\_NetworkPort**](https://learn.microsoft.com/ja-jp/previous-versions/cc136873%28v=vs.85%29) から継承されます。
-- **SystemCreationClassName**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-スコープ システムの作成クラス名。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-- **SystemName**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-スコープ システムの名前。 このプロパティは、[**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-logicaldevice) から継承されます。
-- **TransmitLinkSpeed**
-    - - データ型: **uint64**
-- アクセスの種類: 読み取り専用
-
-1 秒あたりの送信リンク速度 (ビット単位)。
-- **UsageRestriction**
-    - - データ型: **uint16**
-- アクセスの種類: 書き込み専用
-
-場合によっては、論理ポートがフロントエンド ポートまたはバックエンド ポートとして識別されることがあります。 この状況の例としては、ディスク ドライブと通信するバックエンド ポートとホストと通信するフロントエンド ポートがあるストレージ アレイがあります。 ポートの使用に制限がない場合は、値を 'not restricted' に設定する必要があります。 このプロパティは、[**CIM\_LogicalPort**](https://learn.microsoft.com/ja-jp/previous-versions//cc136869%28v=vs.85%29) から継承されます。
-
-- **不明な** (0)
-- **フロントエンドのみ** (2)
-- **バックエンドのみ** (3)
-- **制限なし** (4)
-- **Virtual**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターは、物理ネットワーク カードをエミュレートします。
-- **VlanID**
-    - - データ型: **uint16**
-- アクセスのタイプ: 読み取り/書き込み
-
-ネットワーク アダプターで設定されている仮想 LAN 識別子。
-- **WdmInterface**
-    - - データ型: **boolean**
-- アクセスの種類: 読み取り専用
-
-ネットワーク アダプターの下位レベルのインターフェイスは、USB などの WDM バス ドライバーです。
-
-### 解説
-
-**MSFT\_NetAdapter** クラスは、[ネットワーク アダプター コマンドレット](https://learn.microsoft.com/ja-jp/powershell/module/netadapter/)でよく使用されます。
-
-### 例
-
-次の PowerShell の例では、指定したデバイス ID を持つローカル MSFT\_NetAdapter を取得します。
-
-```PowerShell
-$deviceID = "{11111111-2222-3333-4444-555555555555}"
-Get-WmiObject -ComputerName "." -Namespace Root\StandardCimv2 -class MSFT_NetAdapter | Where-Object {$_.DeviceID -eq $deviceID}
-```
-
-### 要件
-
-| Requirement | 値 |
-| --- | --- |
-| サポートされている最小のクライアント | Windows 8 |
-| サポートされている最小のサーバー | Windows Server 2012 |
-| 名前空間 | Root\StandardCimv2 |
-| MOF | - NetAdapterCim.mof |
-| DLL | - NetAdapterCim.dll |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-group-affinity"} -->
-## MSFT\_NetAdapter\_Group\_Affinity クラス - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-group-affinity
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
-- Summary: このクラスは、プロセッサ アフィニティ マスクを表します。
-
-このクラスは、プロセッサ アフィニティ マスクを表します。
-
-次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
-
-### 構文
-
-```syntax
-[Dynamic, Provider("NetAdapterCim")]
-class MSFT_NetAdapter_Group_Affinity
-{
-  uint64 ProcessorAffinityMask;
-  uint16 ProcessorGroup;
-};
-```
-
-### メンバーズ
-
-**MSFT\_NetAdapter\_Group\_Affinity** クラスには、次の種類のメンバーがあります。
-
-- の宿泊施設
-
-#### プロパティ
-
-**MSFT\_NetAdapter\_Group\_Affinity** クラスには、これらのプロパティがあります。
-
-- **ProcessorAffinityMask**
-    - - データ型: **uint64**
-- アクセスの種類: 読み取り専用
-
-グループ内の一連の論理プロセッサのビットマスク。
-- **ProcessorGroup**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-
-一連の論理プロセッサのグループ番号。
-
-### 必要条件
-
-| Requirement | 価値 |
-| --- | --- |
-| サポートされる最小クライアント | Windows 8 |
-| サポートされている最小サーバー | Windows Server 2012 |
-| Namespace | Root\StandardCimv2 |
-| MOF | - NetAdapterCim.mof |
-| DLL | - NetAdapterCim.dll |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-processornumber"} -->
-## MSFT\_NetAdapter\_ProcessorNumber クラス - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-processornumber
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
-- Summary: MSFT\_NetAdapter\_ProcessorNumber。
-
-MSFT\_NetAdapter\_ProcessorNumber
-
-次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
-
-### 構文
-
-```syntax
-[Dynamic, Provider("NetAdapterCim")]
-class MSFT_NetAdapter_ProcessorNumber
-{
-  uint16 ProcessorGroup;
-  uint8  ProcessorNumber;
-};
-```
-
-### メンバーズ
-
-**MSFT\_NetAdapter\_ProcessorNumber** クラスには、次の種類のメンバーがあります。
-
-- の宿泊施設
-
-#### プロパティ
-
-**MSFT\_NetAdapter\_ProcessorNumber** クラスには、これらのプロパティがあります。
-
-- **ProcessorGroup**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-
-一連の論理プロセッサのグループ番号。
-- **ProcessorNumber**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り専用
-
-プロセッサ番号。
-
-### 必要条件
-
-| Requirement | 価値 |
-| --- | --- |
-| サポートされる最小クライアント | Windows 8 |
-| サポートされている最小サーバー | Windows Server 2012 |
-| Namespace | Root\StandardCimv2 |
-| MOF | - NetAdapterCim.mof |
-| DLL | - NetAdapterCim.dll |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-qoscapabilities"} -->
-## MSFT\_NetAdapter\_QosCapabilities クラス - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-qoscapabilities
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
-- Summary: このクラスは、ネットワーク アダプターの QoS 機能を報告するために使用されます。
-
-このクラスは、ネットワーク アダプターの QoS 機能を報告するために使用されます。
-
-次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
-
-### 構文
-
-```syntax
-[Dynamic, Provider("NetAdapterCim")]
-class MSFT_NetAdapter_QosCapabilities
-{
-  boolean MacSecBypassSupported;
-  boolean CeeDcbxSupported;
-  boolean IeeeDcbxSupported;
-  uint8   NumberOfTrafficClasses;
-  uint8   NumberOfEtsCapableTrafficClasses;
-  uint8   NumberOfPfcEnabledTrafficClasses;
-};
-```
-
-### メンバーズ
-
-**MSFT\_NetAdapter\_QosCapabilities** クラスには、次の種類のメンバーがあります。
-
-- の宿泊施設
-
-#### プロパティ
-
-**MSFT\_NetAdapter\_QosCapabilities** クラスには、これらのプロパティがあります。
-
-- CeeDcbxSupported **の**
-    - - データ型: ブール型
-- アクセスの種類: 読み取り専用
-
-CEE DCBX がサポートされています。
-- IeeeDcbxSupported **の**
-    - - データ型: ブール型
-- アクセスの種類: 読み取り専用
-
-IEEE DCBX がサポートされています。
-- MacSecBypassSupported **の**
-    - - データ型: ブール型
-- アクセスの種類: 読み取り専用
-
-IEEE 802.1Qbb 優先度ベースのフロー制御の MACsec バイパスがサポートされています。
-- **NumberOfEtsCapableTrafficClasses**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り専用
-- 修飾子: **MaxValue** (8)
-
-IEEE 802.1Qaz Enhanced Transmission Selection で有効にできるサポートされているトラフィック クラスの数。
-- **NumberOfPfcEnabledTrafficClasses**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り専用
-- 修飾子: **MaxValue** (8)
-
-IEEE 802.1Qbb 優先度ベースのフロー制御で有効にできる、サポートされているトラフィック クラスの数。
-- **NumberOfTrafficClasses**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り専用
-- 修飾子: **MaxValue** (8)
-
-サポートされているトラフィック クラスの数。
-
-### 必要条件
-
-| Requirement | 価値 |
-| --- | --- |
-| サポートされる最小クライアント | Windows 8 |
-| サポートされている最小サーバー | Windows Server 2012 |
-| Namespace | Root\StandardCimv2 |
-| MOF | - NetAdapterCim.mof |
-| DLL | - NetAdapterCim.dll |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-qosclassificationelement"} -->
-## MSFT\_NetAdapter\_QosClassificationElement クラス - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-qosclassificationelement
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
-- Summary: このクラスでは、QoS 分類要素について説明します。
-
-このクラスでは、QoS 分類要素について説明します。
-
-次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
-
-### 構文
-
-```syntax
-[Dynamic, Provider("NetAdapterCim")]
-class MSFT_NetAdapter_QosClassificationElement
-{
-  uint16 ProtocolSelector;
-  uint16 ProtocolSpecificValue;
-  uint8  Priority;
-};
-```
-
-### メンバーズ
-
-**MSFT\_NetAdapter\_QosClassificationElement** クラスには、次の種類のメンバーがあります。
-
-- の宿泊施設
-
-#### プロパティ
-
-**MSFT\_NetAdapter\_QosClassificationElement** クラスには、これらのプロパティがあります。
-
-- **優先度**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り専用
-- 修飾子: MaxValue  (7)
-
-一致が行われるときに使用する IEEE 802.1p 優先度値を指定します。
-- **ProtocolSelector**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-
-ProtocolSpecificValue フィールドで使用されるプロトコルを指定します。
-
-- **予約済み** (0)
-- **既定の** (1)
-- **TCP ポート** (2)
-- **UDP ポート** (3)
-- **TCP または UDP ポート** (4)
-- **Ethertype** (5)
-- **NetDirect ポート** (6)
-- **ProtocolSpecificValue**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-
-分類のプロトコル固有の値を指定します。 たとえば、ProtocolSelector が "TCP ポート" に設定されている場合、または Ethertype 値が ProtocolSelector が "Ethertype" に設定されている場合、このプロパティは TCP ポート番号に設定されます。
-
-### 必要条件
-
-| Requirement | 価値 |
-| --- | --- |
-| サポートされる最小クライアント | Windows 8 |
-| サポートされている最小サーバー | Windows Server 2012 |
-| Namespace | Root\StandardCimv2 |
-| MOF | - NetAdapterCim.mof |
-| DLL | - NetAdapterCim.dll |
-<!-- /MSL-PAGE -->
+Pages in this file: 105
 
 ---
 
@@ -1042,8 +9,6 @@ ProtocolSpecificValue フィールドで使用されるプロトコルを指定�
 ## MSFT\_NetAdapter\_QosSettings クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-qossettings
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、ネットワーク アダプターの QoS 設定を表します。
 
 このクラスは、ネットワーク アダプターの QoS 設定を表します。
@@ -1141,8 +106,6 @@ class MSFT_NetAdapter_QosSettings
 ## MSFT\_NetAdapter\_RdmaAdapterInfo クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-rdmaadapterinfo
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターでサポートされているネットワーク ダイレクト インターフェイス機能。
 
 ネットワーク アダプターでサポートされるネットワーク ダイレクト インターフェイス機能
@@ -1330,8 +293,6 @@ NDKPI マイナー バージョン番号
 ## MSFT\_NetAdapter\_RdmaMissingCounterInfo クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-rdmamissingcounterinfo
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: RDMA にネットワーク アダプターのパフォーマンス カウンター情報がありません。
 
 RDMA にネットワーク アダプターのパフォーマンス カウンター情報がありません。
@@ -1555,8 +516,6 @@ SharedReceiveQueueCreate パフォーマンス カウンターがありません
 ## MSFT\_NetAdapter\_RdmaStatistics クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-rdmastatistics
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターでサポートされている RDMA 統計。
 
 ネットワーク アダプターでサポートされる RDMA 統計
@@ -1779,8 +738,6 @@ RDMA 接続試行の失敗回数
 ## MSFT\_NetAdapter クラスの名前変更メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-rename
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの名前を変更します。
 
 ネットワーク アダプターの名前を変更します。
@@ -1818,8 +775,6 @@ uint32 Rename(
 ## MSFT\_NetAdapter\_RscStatistics クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-rscstatistics
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターでサポートされている RSC 統計。
 
 ネットワーク アダプターでサポートされる RSC 統計
@@ -1886,8 +841,6 @@ class MSFT_NetAdapter_RscStatistics
 ## MSFT\_NetAdapter\_RssProcessor クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-rssprocessor
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: NDIS\_RSS\_PROCESSOR。
 
 NDIS\_RSS\_PROCESSOR
@@ -1949,8 +902,6 @@ class MSFT_NetAdapter_RssProcessor
 ## MSFT\_NetAdapter\_VmqFilter クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapter-vmqfilter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: VMQ と VPort の MAC アドレスと VLAN ID フィルター。
 
 VMQ と VPort の MAC アドレスと VLAN ID フィルター
@@ -2012,8 +963,6 @@ VLAN ID フィルター。 この値は NULL である可能性があります�
 ## MSFT\_NetAdapterAdvancedPropertyElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapteradvancedpropertyelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク ポートを、レジストリに格納されている詳細プロパティ構成に関連付けます。
 
 ネットワーク ポートを、レジストリに格納されている詳細プロパティ構成に関連付けます。
@@ -2136,8 +1085,6 @@ class MSFT_NetAdapterAdvancedPropertyElementSetting : MSFT_NetAdapterElementSett
 ## MSFT\_NetAdapterAdvancedPropertySettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapteradvancedpropertysettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、レジストリに格納されているネットワーク アダプターの詳細プロパティを表します。
 
 このクラスは、レジストリに格納されているネットワーク アダプターの詳細プロパティを表します。
@@ -2349,8 +1296,6 @@ EnumParameterRegistryValues で使用されるレジストリ キーワード値
 ## MSFT\_NetAdapterAdvancedPropertySettingData クラスの Reset メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapteradvancedpropertysettingdata-reset
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの詳細プロパティを出荷時の既定値にリセットします。
 
 ネットワーク アダプターの詳細プロパティを出荷時の既定値にリセットします。
@@ -2389,8 +1334,6 @@ HRESULT Reset(
 ## MSFT\_NetAdapterBindingElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterbindingelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク ポートをバインディング情報に関連付けます。
 
 ネットワーク ポートをバインディング情報に関連付けます。
@@ -2513,8 +1456,6 @@ class MSFT_NetAdapterBindingElementSetting : MSFT_NetAdapterElementSettingData
 ## MSFT\_NetAdapterBindingSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterbindingsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、ネットワーク アダプターのバインディング情報を表します。
 
 このクラスは、ネットワーク アダプターのバインディング情報を表します。
@@ -2667,8 +1608,6 @@ True の場合、バインディングは管理者によって有効になって
 ## MSFT\_NetAdapterChecksumOffloadCapabilities クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterchecksumoffloadcapabilities
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_NetAdapter\_ChecksumOffload。
 
 MSFT\_NetAdapter\_ChecksumOffload
@@ -2844,8 +1783,6 @@ IPv6 送信パケット用アダプターのチェックサム オフロード �
 ## MSFT\_NetAdapterChecksumOffloadElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterchecksumoffloadelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターを TCPIP チェックサム オフロード データに関連付けます。
 
 ネットワーク アダプターを TCPIP チェックサム オフロード データに関連付けます。
@@ -2968,8 +1905,6 @@ class MSFT_NetAdapterChecksumOffloadElementSetting : MSFT_NetAdapterElementSetti
 ## MSFT\_NetAdapterChecksumOffloadEncapsulationTypes クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterchecksumoffloadencapsulationtypes
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_NetAdapter\_EncapsulationTypes。
 
 MSFT\_NetAdapter\_EncapsulationTypes
@@ -3049,8 +1984,6 @@ NULL カプセル化を指定します。
 ## MSFT\_NetAdapterChecksumOffloadSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterchecksumoffloadsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの チェックサム オフロード データ設定について説明します。
 
 ネットワーク アダプターの チェックサム オフロード データ設定について説明します。
@@ -3222,8 +2155,6 @@ IP チェックサム オフロードがこのアダプターの IPv4 パケッ�
 ## MSFT\_NetAdapterElementSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterelementsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク ポートをその構成データに関連付けます。
 
 ネットワーク ポートをその構成データに関連付けます。
@@ -3319,8 +2250,6 @@ class MSFT_NetAdapterElementSettingData : CIM_ElementSettingData
 ## MSFT\_NetAdapterEncapsulatedPacketTaskOffloadCapabilities クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterencapsulatedpackettaskoffloadcapabilities
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: カプセル化されたパケットを送受信するときに、ネットワーク アダプターのオフロード機能を報告するために使用されます。
 
 カプセル化されたパケットを送受信するときに、ネットワーク アダプターのオフロード機能を報告するために使用されます。
@@ -3394,8 +2323,6 @@ class MSFT_NetAdapterEncapsulatedPacketTaskOffloadCapabilities
 ## MSFT\_NetAdapterEncapsulatedPacketTaskOffloadElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterencapsulatedpackettaskoffloadelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターをカプセル化オフロード データに関連付けます。
 
 ネットワーク アダプターをカプセル化オフロード データに関連付けます。
@@ -3446,8 +2373,6 @@ class MSFT_NetAdapterEncapsulatedPacketTaskOffloadElementSetting : MSFT_NetAdapt
 ## MSFT\_NetAdapterEncapsulatedPacketTaskOffloadSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterencapsulatedpackettaskoffloadsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: カプセル化された、ネットワーク アダプターのパケット タスク オフロード プロパティ。
 
 カプセル化された、ネットワーク アダプターのパケット タスク オフロード プロパティ。
@@ -3570,8 +2495,6 @@ class MSFT_NetAdapterEncapsulatedPacketTaskOffloadSettingData : MSFT_NetAdapterS
 ## MSFT\_NetAdapterHardwareInfoElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterhardwareinfoelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターをハードウェア データに関連付けます。
 
 ネットワーク アダプターをハードウェア データに関連付けます。
@@ -3694,8 +2617,6 @@ class MSFT_NetAdapterHardwareInfoElementSetting : MSFT_NetAdapterElementSettingD
 ## MSFT\_NetAdapterHardwareInfoSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterhardwareinfosettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターのハードウェア情報。
 
 ネットワーク アダプターのハードウェア情報
@@ -3973,8 +2894,8 @@ PCI ネットワーク アダプターのスロット番号。
 
 - **不明な** (0)
 - **サポートされている** (1)
-- ACS**が見つからない ** (2)
-- PF ドライバー**が見つからない ** (3)
+- ACS**が見つからない**  (2)
+- PF ドライバー**が見つからない**  (3)
 - **バス リソース** なし (4)
 - **IOMMU サポート** なし (5)
 - **が Vf BarSpace** を取得できませんでした (6)
@@ -3997,8 +2918,6 @@ PCI ネットワーク アダプターのスロット番号。
 ## MSFT\_NetAdapterIPsecOffloadV2ElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapteripsecoffloadv2elementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターを IPsec タスク オフロード v2 設定データに関連付けます。
 
 ネットワーク アダプターを IPsec タスク オフロード v2 設定データに関連付けます。
@@ -4121,8 +3040,6 @@ class MSFT_NetAdapterIPsecOffloadV2ElementSetting : MSFT_NetAdapterElementSettin
 ## MSFT\_NetAdapterIPsecOffloadV2SettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapteripsecoffloadv2settingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの IPsec タスク オフロード v2 設定。
 
 ネットワーク アダプターの IPsec タスク オフロード v2 設定
@@ -4396,8 +3313,6 @@ UDP と ESP をサポートします。
 ## MSFT\_NetAdapterLargeSendOffloadV1Capabilities クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterlargesendoffloadv1capabilities
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、ネットワーク アダプターの LSOv1 機能を報告するために使用されます。
 
 このクラスは、ネットワーク アダプターの LSOv1 機能を報告するために使用されます。
@@ -4471,8 +3386,6 @@ class MSFT_NetAdapterLargeSendOffloadV1Capabilities
 ## MSFT\_NetAdapterLargeSendOffloadV2Capabilities クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterlargesendoffloadv2capabilities
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、ネットワーク アダプターの LSOv2 機能を報告するために使用されます。
 
 このクラスは、ネットワーク アダプターの LSOv2 機能を報告するために使用されます。
@@ -4564,8 +3477,6 @@ IPv6 パケットのセグメント化のためにアダプターにオフロー
 ## MSFT\_NetAdapterLsoElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterlsoelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターを Large Send Offload (LSO) データに関連付けます。
 
 ネットワーク アダプターを Large Send Offload (LSO) データに関連付けます。
@@ -4688,8 +3599,6 @@ class MSFT_NetAdapterLsoElementSetting : MSFT_NetAdapterElementSettingData
 ## MSFT\_NetAdapterLsoEncapsulationTypes クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterlsoencapsulationtypes
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: アダプターが LSO に対してサポートできるカプセル化の種類を定義します。
 
 アダプターが LSO に対してサポートできるカプセル化の種類を定義します。
@@ -4769,8 +3678,6 @@ NULL カプセル化を指定します。
 ## MSFT\_NetAdapterLsoSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterlsosettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの LSO プロパティ。
 
 ネットワーク アダプターの LSO プロパティ。
@@ -4920,8 +3827,6 @@ LSOv1 が TCP パケットに対して現在有効になっているかどうか
 ## MSFT\_NetAdapterPowerManagement\_Offload クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterpowermanagement-offload
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_NetAdapterPowerManagement\_Offload は、さまざまなネットワーク アダプター オフロードの基本クラスです。
 
 MSFT\_NetAdapterPowerManagement\_Offloadは、さまざまなネットワーク アダプター オフロードの基本クラスです。
@@ -4994,8 +3899,6 @@ class MSFT_NetAdapterPowerManagement_Offload
 ## MSFT\_NetAdapterPowerManagement\_Offload\_Arp クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterpowermanagement-offload-arp
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_NetAdapterPowerManagement\_Offload\_Arp には、ARP オフロードに関連する設定が含まれています。
 
 MSFT\_NetAdapterPowerManagement\_Offload\_Arpには、ARP オフロードに関連する設定が含まれています。
@@ -5057,8 +3960,6 @@ ARP 要求の送信元プロトコル アドレス (SPA) を表すオプショ�
 ## MSFT\_NetAdapterPowerManagement\_Offload\_NS クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterpowermanagement-offload-ns
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_NetAdapterPowerManagement\_Offload\_NS には、近隣要請オフロードに関連する設定が含まれています。
 
 MSFT\_NetAdapterPowerManagement\_Offload\_NSには、近隣要請オフロードに関連する設定が含まれています。
@@ -5126,8 +4027,6 @@ NS メッセージの IPv6 ヘッダーの [送信元アドレス] フィール�
 ## MSFT\_NetAdapterPowerManagement\_Offload\_RsnRekey クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterpowermanagement-offload-rsnrekey
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_NetAdapterPowerManagement\_Offload\_RsnRekey には、RSN キー更新プロトコルをオフロードするためのパラメーターが含まれています。
 
 MSFT\_NetAdapterPowerManagement\_Offload\_RsnRekeyには、RSN キー更新プロトコルをオフロードするためのパラメーターが含まれています。
@@ -5189,8 +4088,6 @@ class MSFT_NetAdapterPowerManagement_Offload_RsnRekey : MSFT_NetAdapterPowerMana
 ## MSFT\_NetAdapterPowerManagement\_WakePattern クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterpowermanagement-wakepattern
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_NetAdapterPowerManagement\_WakePattern は Wake-on-Lan (WOL) パターンを定義します。
 
 MSFT\_NetAdapterPowerManagement\_WakePatternは Wake-on-Lan (WOL) パターンを定義します。
@@ -5266,8 +4163,6 @@ class MSFT_NetAdapterPowerManagement_WakePattern
 ## MSFT\_NetAdapterPowerManagement\_WakePattern\_Bitmap クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterpowermanagement-wakepattern-bitmap
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_NetAdapterPowerManagement\_WakePattern\_Bitmap は、ビットマップ/マスク ウェイク パターンでウェイクアップするための設定を定義します。
 
 MSFT\_NetAdapterPowerManagement\_WakePattern\_Bitmapは、ビットマップ/マスク ウェイク パターンでウェイクアップするための設定を定義します。
@@ -5323,8 +4218,6 @@ class MSFT_NetAdapterPowerManagement_WakePattern_Bitmap : MSFT_NetAdapterPowerMa
 ## MSFT\_NetAdapterPowerManagement\_WakePattern\_EapolRequestId クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterpowermanagement-wakepattern-eapolrequestid
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_NetAdapterPowerManagement\_WakePattern\_EapolRequestId は、802.1X EAPOL ウェイク パターンの設定を定義します。
 
 MSFT\_NetAdapterPowerManagement\_WakePattern\_EapolRequestIdは、802.1X EAPOL ウェイク パターンの設定を定義します。
@@ -5361,8 +4254,6 @@ class MSFT_NetAdapterPowerManagement_WakePattern_EapolRequestId : MSFT_NetAdapte
 ## MSFT NetAdapterPowerManagement WakePattern MagicPacket クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterpowermanagement-wakepattern-magicpacket
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT NetAdapterPowerManagement WakePattern MagicPacket は、"Wake on Magic Packet" の設定を定義します。
 
 MSFT\_NetAdapterPowerManagement\_WakePattern\_MagicPacket では、'Wake on Magic Packet' の設定を定義します。
@@ -5399,8 +4290,6 @@ class MSFT_NetAdapterPowerManagement_WakePattern_MagicPacket : MSFT_NetAdapterPo
 ## MSFT\_NetAdapterPowerManagement\_WakePattern\_TcpSyn クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterpowermanagement-wakepattern-tcpsyn
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_NetAdapterPowerManagement\_WakePattern\_TcpSyn は、TCP SYN ウェイク パターンの設定を定義します。
 
 MSFT\_NetAdapterPowerManagement\_WakePattern\_TcpSynは、TCP SYN ウェイク パターンの設定を定義します。
@@ -5468,8 +4357,6 @@ SYN パケットの TCP ソース ポート番号を指定します。
 ## MSFT NetAdapterPowerManagement WakePattern WildCard クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterpowermanagement-wakepattern-wildcard
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT NetAdapterPowerManagement WakePattern WildCard は、'Wake on any Packet' の設定を定義します。
 
 MSFT\_NetAdapterPowerManagement\_WakePattern\_WildCard では、'Wake on any Packet' の設定を定義します。
@@ -5506,8 +4393,6 @@ class MSFT_NetAdapterPowerManagement_WakePattern_WildCard : MSFT_NetAdapterPower
 ## MSFT\_NetAdapterPowerManagementElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterpowermanagementelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_NetAdapterPowerManagementElementSetting は、ネットワーク アダプターを MSFT\_NetAdapterPowerManagementSettingData に関連付けます。
 
 MSFT\_NetAdapterPowerManagementElementSetting は、ネットワーク アダプターをそのMSFT\_NetAdapterPowerManagementSettingData に関連付けます。
@@ -5630,8 +4515,6 @@ class MSFT_NetAdapterPowerManagementElementSetting : MSFT_NetAdapterElementSetti
 ## MSFT\_NetAdapterPowerManagementSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterpowermanagementsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_NetAdapterPowerManagementSettingData は、ネットワーク アダプターの電源管理の設定と機能を表します。
 
 MSFT\_NetAdapterPowerManagementSettingData は、ネットワーク アダプターの電源管理の設定と機能を表します。
@@ -5845,8 +4728,6 @@ class MSFT_NetAdapterPowerManagementSettingData : MSFT_NetAdapterSettingData
 ## MSFT\_NetAdapterQosElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterqoselementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク ポートを QoS プロパティに関連付けます。
 
 ネットワーク ポートを QoS プロパティに関連付けます。
@@ -5969,8 +4850,6 @@ class MSFT_NetAdapterQosElementSetting : MSFT_NetAdapterElementSettingData
 ## MSFT\_NetAdapterQosSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterqossettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの QoS プロパティ。
 
 ネットワーク アダプターの QoS プロパティ。
@@ -6111,8 +4990,6 @@ class MSFT_NetAdapterQosSettingData : MSFT_NetAdapterSettingData
 ## MSFT\_NetAdapterRdmaElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterrdmaelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク ポートを Rdma データに関連付けます。
 
 ネットワーク ポートを Rdma データに関連付けます。
@@ -6235,8 +5112,6 @@ class MSFT_NetAdapterRdmaElementSetting : MSFT_NetAdapterElementSettingData
 ## MSFT\_NetAdapterRdmaSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterrdmasettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの Rdma 設定。
 
 ネットワーク アダプターの Rdma 設定
@@ -6413,8 +5288,6 @@ Rdma にネットワーク アダプターのパフォーマンス カウンタ�
 ## MSFT\_NetAdapterRscCapabilities クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterrsccapabilities
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、ネットワーク アダプターの RSC 機能を報告するために使用されます。
 
 このクラスは、ネットワーク アダプターの RSC 機能を報告するために使用されます。
@@ -6470,8 +5343,6 @@ class MSFT_NetAdapterRscCapabilities
 ## MSFT\_NetAdapterRscElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterrscelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターを受信セグメント結合 (RSC) データに関連付けます。
 
 ネットワーク アダプターを受信セグメント結合 (RSC) データに関連付けます。
@@ -6594,8 +5465,6 @@ class MSFT_NetAdapterRscElementSetting : MSFT_NetAdapterElementSettingData
 ## MSFT\_NetAdapterRscSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterrscsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの RSC プロパティ
 
 ネットワーク アダプターの RSC プロパティ
@@ -6762,8 +5631,6 @@ RSC が現在 IPv6 TCP パケットに対して動作しているかどうかを
 ## MSFT\_NetAdapterRssElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterrsselementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターを Receive Side Scaling (RSS) データに関連付けます。
 
 ネットワーク アダプターを Receive Side Scaling (RSS) データに関連付けます。
@@ -6886,8 +5753,6 @@ class MSFT_NetAdapterRssElementSetting : MSFT_NetAdapterElementSettingData
 ## MSFT\_NetAdapterRssSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterrsssettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの受信側スケール(RSS) 設定。
 
 ネットワーク アダプターの受信側スケール(RSS) 設定
@@ -7196,8 +6061,6 @@ TBD
 ## MSFT\_NetAdapterSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadaptersettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプター設定の基本クラスを表します。
 
 ネットワーク アダプター設定の基本クラスを表します。
@@ -7297,8 +6160,6 @@ class MSFT_NetAdapterSettingData : MSFT_NetSettingData
 ## MSFT\_NetAdapterSriovCapabilities クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadaptersriovcapabilities
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Sriov 機能。
 
 Sriov 機能
@@ -7408,8 +6269,6 @@ VLAN がサポートされているかどうかを示します
 ## MSFT\_NetAdapterSriovElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadaptersriovelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク ポートを SRIOV データに関連付けます。
 
 ネットワーク ポートを SRIOV データに関連付けます。
@@ -7532,8 +6391,6 @@ class MSFT_NetAdapterSriovElementSetting : MSFT_NetAdapterElementSettingData
 ## MSFT\_NetAdapterSriovSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadaptersriovsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの SRIOV 設定。
 
 ネットワーク アダプターの SRIOV 設定
@@ -7752,8 +6609,6 @@ class MSFT_NetAdapterSriovSettingData : MSFT_NetAdapterSettingData
 ## MSFT\_NetAdapterSriovVfElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadaptersriovvfelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク ポートを SRIOV Vf データに関連付けます。
 
 ネットワーク ポートを SRIOV Vf データに関連付けます。
@@ -7876,8 +6731,6 @@ class MSFT_NetAdapterSriovVfElementSetting : MSFT_NetAdapterElementSettingData
 ## MSFT\_NetAdapterSriovVfSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadaptersriovvfsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの SRIOV Vport 設定。
 
 ネットワーク アダプターの SRIOV Vport 設定
@@ -8026,8 +6879,6 @@ class MSFT_NetAdapterSriovVfSettingData : MSFT_NetAdapterSettingData
 ## MSFT\_NetAdapterStatisticsElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterstatisticselementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターとその統計情報の設定データを関連付けます。
 
 ネットワーク アダプターとその統計情報の設定データを関連付けます。
@@ -8150,8 +7001,6 @@ class MSFT_NetAdapterStatisticsElementSetting : MSFT_NetAdapterElementSettingDat
 ## MSFT\_NetAdapterStatisticsSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadapterstatisticssettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの統計情報。
 
 ネットワーク アダプターの統計情報
@@ -8378,8 +7227,6 @@ RSC 統計
 ## MSFT\_NetAdapterVmqElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadaptervmqelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターを仮想マシン キュー (VMQ) 設定データに関連付けます。
 
 ネットワーク アダプターを仮想マシン キュー (VMQ) 設定データに関連付けます。
@@ -8502,8 +7349,6 @@ class MSFT_NetAdapterVmqElementSetting : MSFT_NetAdapterElementSettingData
 ## MSFT\_NetAdapterVmqQueueElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadaptervmqqueueelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターを VMQ キューの設定データに関連付けます。
 
 ネットワーク アダプターを VMQ キューの設定データに関連付けます。
@@ -8554,8 +7399,6 @@ class MSFT_NetAdapterVmqQueueElementSetting : MSFT_NetAdapterElementSettingData
 ## MSFT\_NetAdapterVmqQueueSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadaptervmqqueuesettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 各キューのネットワーク アダプター VMQ 設定。
 
 各キューのネットワーク アダプター VMQ 設定
@@ -8804,8 +7647,6 @@ ProcessorAffinityMask プロパティで指定されたプロセッサのグル�
 ## MSFT\_NetAdapterVmqSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadaptervmqsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの Vritual Machine Queue (VMQ) 設定。
 
 ネットワーク アダプターの Vritual Machine Queue (VMQ) 設定
@@ -9018,8 +7859,6 @@ RSS プロセッサの Numa ノードを指定します。
 ## MSFT\_NetAdapterVPortElementSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadaptervportelementsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターを仮想ポート データに関連付けます。
 
 ネットワーク アダプターを仮想ポート データに関連付けます。
@@ -9116,8 +7955,6 @@ class MSFT_NetAdapterVPortElementSetting : MSFT_NetAdapterElementSettingData
 ## MSFT\_NetAdapterVPortSettingData クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netadaptervportsettingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターの仮想ポートの設定。
 
 ネットワーク アダプターの仮想ポートの設定。
@@ -9295,8 +8132,6 @@ Vport の状態。
 ## MSFT\_NetSettingData クラス (NetAdapterCim) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/msft-netsettingdata-netadaptercim
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク上のデータを設定するためのスーパークラスを表します。
 
 ネットワーク上のデータを設定するためのスーパークラスを表します。
@@ -9367,8 +8202,6 @@ class MSFT_NetSettingData : CIM_SettingData
 ## NetAdapterCim プロバイダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/network-adapter-classes
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このセクションでは、NetAdapterCim.mof で定義され、NetAdapterCim.dllで実装されている NetAdapterCim プロバイダー クラスのリファレンス情報を提供します。
 
 このセクションでは、NetAdapterCim.mof で定義され、NetAdapterCim.dllで実装 **NetAdapterCim** プロバイダー クラスのリファレンス情報を提供します。
@@ -9380,8 +8213,6 @@ class MSFT_NetSettingData : CIM_SettingData
 ## MSFT\_NetAdapter クラスの Restart メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/restart-msft-netadapter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターを再起動します。
 
 ネットワーク アダプターを再起動します。
@@ -9416,8 +8247,6 @@ uint32 Restart(
 ## MSFT\_NetAdapterIPsecOffloadV2SettingData クラスの Set メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/set-msft-netadapteripsecoffloadv2settingdata
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターで IPsec タスク オフロード v2 プロパティを設定します。
 
 ネットワーク アダプターで IPsec タスク オフロード v2 プロパティを設定します。
@@ -9461,8 +8290,6 @@ uint32 Set(
 ## MSFT\_NetAdapter クラスの Unlock メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netadaptercimprov/unlock-msft-netadapter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アダプターのロックを解除します。
 
 ネットワーク アダプターのロックを解除します。
@@ -9497,8 +8324,6 @@ uint32 Unlock(
 ## CIM\_Component クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/cim-component
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: CIM\_Component は、マネージド要素間の \\'part of\' リレーションシップを確立するために使用される一般的な関連付けです。 たとえば、システムのコンポーネントまたは部分を定義するために使用できます。
 
 CIM\_Componentは、マネージド要素間の \'part of\' リレーションシップを確立するために使用される一般的な関連付けです。 たとえば、システムのコンポーネントまたは部分を定義するために使用できます。
@@ -9556,8 +8381,6 @@ class CIM_Component
 ## CIM\_LogicalElement クラス (NetEventPacketCapture) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/cim-logicalelement
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: CIM\_LogicalElement は、ファイル、プロセス、LogicalDevices などの抽象システム コンポーネントを表すシステムのすべてのコンポーネントの基本クラスです。
 
 CIM\_LogicalElementは、ファイル、プロセス、LogicalDevices などの抽象システム コンポーネントを表すシステムのすべてのコンポーネントの基本クラスです。
@@ -9946,8 +8769,6 @@ PrimaryStatus は、Unknown、OK、Degraded、Error のいずれかの値で構�
 ## CIM\_ManagedElement クラス (NetEventPacketCapture) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/cim-managedelement
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ManagedElement は、CIM スキーマ内の非アソシエーション クラスに共通のスーパークラス (または継承ツリーの最上位) を提供する抽象クラスです。
 
 ManagedElement は、CIM スキーマ内の非アソシエーション クラスに共通のスーパークラス (または継承ツリーの最上位) を提供する抽象クラスです。
@@ -10028,8 +8849,6 @@ DMTF で定義されたインスタンスに対して null に設定しない場
 ## CIM\_ManagedSystemElement クラス (NetEventPacketCapture) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/cim-managedsystemelement
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 
 CIM\_ManagedSystemElementは、システム要素階層の基本クラスです。 System の識別可能なコンポーネントは、このクラスに含める候補です。 システム コンポーネントの例を次に示します。
 
@@ -10405,8 +9224,6 @@ PrimaryStatus は、Unknown、OK、Degraded、Error のいずれかの値で構�
 ## MSFT\_NetEventCaptureTarget\_CaptureProvider クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/msft-neteventcapturetarget-captureprovider
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、パケット キャプチャ プロバイダーとパケット キャプチャ ターゲットの間の関連付けをカプセル化します。
 
 このクラスは、パケット キャプチャ プロバイダーとパケット キャプチャ ターゲットの間の関連付けをカプセル化します。
@@ -10464,8 +9281,6 @@ class MSFT_NetEventCaptureTarget_CaptureProvider : CIM_Component
 ## MSFT\_NetEventNetworkAdapter クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/msft-neteventnetworkadapter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、トラフィックをキャプチャするターゲット ネットワーク アダプターをカプセル化します。
 
 このクラスは、トラフィックをキャプチャするターゲット ネットワーク アダプターをカプセル化します。
@@ -10885,8 +9700,6 @@ PrimaryStatus は、Unknown、OK、Degraded、Error のいずれかの値で構�
 ## MSFT\_NetEventPacketCaptureProvider クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/msft-neteventpacketcaptureprovider
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、コンピューター上のパケット キャプチャ フィルター ETW プロバイダーをカプセル化します。
 
 このクラスは、コンピューター上のパケット キャプチャ フィルター ETW プロバイダーをカプセル化します。
@@ -11373,8 +10186,6 @@ Vm ターゲットが追加されたときにキャプチャされるトラフ�
 ## MSFT\_NetEventPacketCaptureTarget クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/msft-neteventpacketcapturetarget
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、コンピューター上のパケット キャプチャ ターゲットをカプセル化します。
 
 このクラスは、コンピューター上のパケット キャプチャ ターゲットをカプセル化します。
@@ -11780,8 +10591,6 @@ PrimaryStatus は、Unknown、OK、Degraded、Error のいずれかの値で構�
 ## MSFT\_NetEventProvider クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/msft-neteventprovider
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、イベント キャプチャ用のコンピューター上に ETW プロバイダーをカプセル化します。
 
 このクラスは、イベント キャプチャ用のコンピューターに ETW プロバイダーをカプセル化します。
@@ -12220,8 +11029,6 @@ Guid。セッションの一意の ID (セッションの一部の場合)。 そ
 ## MSFT\_NetEventProviderBase クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/msft-neteventproviderbase
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、イベント キャプチャ用のコンピューター上に ETW プロバイダーをカプセル化します。
 
 このクラスは、イベント キャプチャ用のコンピューター上に ETW プロバイダーをカプセル化します。
@@ -12646,8 +11453,6 @@ Guid。セッションの一意の ID (セッションの一部の場合)。 そ
 ## MSFT\_NetEventSession クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/msft-neteventsession
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、コンピューター上の ETW キャプチャ セッションをカプセル化します。
 
 このクラスは、コンピューター上の ETW キャプチャ セッションをカプセル化します。
@@ -13087,8 +11892,6 @@ ETW セッションのトレース バッファー サイズ。 値の範囲は 
 ## MSFT\_NetEventSession\_Provider クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/msft-neteventsession-provider
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、セッションとプロバイダーの間の関連付けをカプセル化します。
 
 このクラスは、セッションとプロバイダーの間の関連付けをカプセル化します
@@ -13146,8 +11949,6 @@ class MSFT_NetEventSession_Provider : CIM_Component
 ## MSFT\_NetEventSession クラスの Start メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/msft-neteventsession-start
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: セッション構成を適用して、イベント キャプチャを開始します。
 
 セッション構成を適用してイベント キャプチャを開始します
@@ -13183,8 +11984,6 @@ uint32 Start();
 ## MSFT\_NetEventSession クラスの Stop メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/msft-neteventsession-stop
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: イベント キャプチャを停止します。
 
 イベント キャプチャを停止します
@@ -13220,8 +12019,6 @@ uint32 Stop();
 ## MSFT\_NetEventVmNetworkAdapter クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/msft-neteventvmnetworkadapter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このクラスは、トラフィックをキャプチャする仮想スイッチのポートに対応する VM ネットワーク アダプターをカプセル化します。
 
 このクラスは、トラフィックをキャプチャする仮想スイッチのポートに対応する VM ネットワーク アダプターをカプセル化します。
@@ -13665,8 +12462,6 @@ VM ネットワーク アダプターが属している仮想マシンの名前�
 ## MSFT\_NetEventVmSwitch クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/msft-neteventvmswitch
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: トラフィックがキャプチャされる Hyper-v ホスト上の仮想スイッチをカプセル化します。
 
 トラフィックがキャプチャされる Hyper-v ホスト上の仮想スイッチをカプセル化します。
@@ -14080,8 +12875,6 @@ PrimaryStatus は、Unknown、OK、Degraded、Error のいずれかの値で構�
 ## Net イベント キャプチャ WMI プロバイダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/neteventcaptureprov/net-event-capture-wmi-provider-portal
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: .
 
 ### 目的
@@ -14095,8 +12888,6 @@ Net イベント キャプチャ WMI プロバイダーの有効化...
 ## MSFT\_NetSwitchTeam クラスの AddMember メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netswitchteamprov/addmember-msft-netswitchteam
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 既存のスイッチ チームに新しいメンバーを追加します。
 
 既存のスイッチ チームに新しいメンバーを追加します。
@@ -14134,8 +12925,6 @@ uint32 AddMember(
 ## MSFT\_NetSwitchTeam クラスの Create メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netswitchteamprov/create-msft-netswitchteam
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 初期メンバーを含む新しいスイッチ チームを作成します。
 
 初期メンバーを含む新しいスイッチ チームを作成します。
@@ -14173,8 +12962,6 @@ uint32 Create(
 ## MSFT\_NetImPlatAdapter クラス (NetSwitchTeam) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netswitchteamprov/msft-netimplatadapter-netswitchteam
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: IM プラットフォーム (つまり) で使用されるネットワーク アダプターを表します。メンバーとチーム NIC。
 
 IM プラットフォーム (つまり) で使用されるネットワーク アダプターを表します。メンバーとチーム NIC。
@@ -14277,8 +13064,6 @@ class MSFT_NetImPlatAdapter : CIM_EnabledLogicalElement
 ## MSFT\_NetImPlatTeam クラス (NetSwitchTeam) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netswitchteamprov/msft-netimplatteam-netswitchteam
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: IM プラットフォームのチームを表します。
 
 IM プラットフォームのチームを表します。
@@ -14335,8 +13120,6 @@ class MSFT_NetImPlatTeam : CIM_ManagedElement
 ## MSFT\_NetSwitchTeam クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netswitchteamprov/msft-netswitchteam
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: スイッチ チームを表します。
 
 スイッチ チームを表します。
@@ -14386,8 +13169,6 @@ class MSFT_NetSwitchTeam : MSFT_NetImPlatTeam
 ## MSFT\_NetSwitchTeam\_TeamMember クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netswitchteamprov/msft-netswitchteam-teammember
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: スイッチ チームとそのメンバーの間の関連付けを表します。
 
 スイッチ チームとそのメンバーの間の関連付けを表します。
@@ -14445,8 +13226,6 @@ class MSFT_NetSwitchTeam_TeamMember
 ## MSFT\_NetSwitchTeamMember クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netswitchteamprov/msft-netswitchteammember
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: スイッチ チームのメンバーを表します。
 
 スイッチ チームのメンバーを表します。
@@ -14483,8 +13262,6 @@ class MSFT_NetSwitchTeamMember : MSFT_NetImPlatAdapter
 ## NetSwitchTeam プロバイダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netswitchteamprov/network-switch-team-classes
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このセクションでは、NetSwitchTeam.mof で宣言され、NetSwitchTeamCim.dllで実装される NetSwitchTeam プロバイダー クラスのリファレンス情報を提供します。
 
 このセクションでは、NetSwitchTeam.mof で宣言され、NetSwitchTeamCim.dllで実装 **NetSwitchTeam** プロバイダー クラスのリファレンス情報を提供します。
@@ -14496,8 +13273,6 @@ class MSFT_NetSwitchTeamMember : MSFT_NetImPlatAdapter
 ## MSFT\_NetSwitchTeam クラスの RemoveMember メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netswitchteamprov/removemember-msft-netswitchteam
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: スイッチ チームから既存のメンバーを削除します。
 
 スイッチ チームから既存のメンバーを削除します。
@@ -14535,8 +13310,6 @@ uint32 RemoveMember(
 ## MSFT\_NetSwitchTeam クラスの名前変更メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netswitchteamprov/rename-msft-netswitchteam
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: スイッチ チームの名前を変更します。
 
 スイッチ チームの名前を変更します。
@@ -14574,8 +13347,6 @@ uint32 Rename(
 ## CIM_BINDSTO WMI クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-bindsto
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: この関連付けでは、プロトコル エンドポイントからのプロトコル サービスのリクエスタとしてサービス アクセス ポイントが確立されます。
 
 この関連付けでは、プロトコル エンドポイントからのプロトコル サービスのリクエスタとしてサービス アクセス ポイントが確立されます。
@@ -14635,8 +13406,6 @@ SAP によってアクセスされる下位レベルのエンドポイント。
 ## CIM_BINDSTOLANENDPOINT WMI クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-bindstolanendpoint
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: この関連付けにより、基になる LAN エンドポイント上の同じシステム上の SAP またはプロトコル エンドポイントの依存関係が明示的になります。
 
 この関連付けにより、基になる LAN エンドポイント上の同じシステム上の SAP またはプロトコル エンドポイントの依存関係が明示的になります。
@@ -14692,6 +13461,851 @@ class CIM_BindsToLANEndpoint : CIM_BindsTo
 ### 必要条件
 
 | 要件 | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\standardcimv2 |
+| MOF | - NetTCPIP.mof |
+| DLL | - NetTCPIP.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/nettcpipprov/cim-concretejob"} -->
+## CIM_CONCRETEJOB WMI クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-concretejob
+- Summary: ジョブの具象バージョン。 このクラスは、バッチや印刷ジョブなど、汎用的でインスタントな作業単位を表します。
+
+ジョブの具象バージョン。 このクラスは、バッチや印刷ジョブなど、汎用的でインスタントな作業単位を表します。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+[UMLPackagePath("CIM::Core::CoreElements"), Version("2.22.0"), AMENDMENT]
+class CIM_ConcreteJob : CIM_Job
+{
+  string   Caption;
+  string   Description;
+  string   ElementName;
+  datetime InstallDate;
+  uint16   OperationalStatus[];
+  string   StatusDescriptions[];
+  string   Status;
+  uint16   HealthState;
+  uint16   CommunicationStatus;
+  uint16   DetailedStatus;
+  uint16   OperatingStatus;
+  uint16   PrimaryStatus;
+  string   JobStatus;
+  datetime TimeSubmitted;
+  datetime ScheduledStartTime;
+  datetime StartTime;
+  datetime ElapsedTime;
+  uint32   JobRunTimes = 1;
+  uint8    RunMonth;
+  sint8    RunDay;
+  sint8    RunDayOfWeek;
+  datetime RunStartInterval;
+  uint16   LocalOrUtcTime;
+  datetime UntilTime;
+  string   Notify;
+  string   Owner;
+  uint32   Priority;
+  uint16   PercentComplete;
+  boolean  DeleteOnCompletion;
+  uint16   ErrorCode;
+  string   ErrorDescription;
+  uint16   RecoveryAction;
+  string   OtherRecoveryAction;
+  string   InstanceID;
+  string   Name;
+  uint16   JobState;
+  datetime TimeOfLastStateChange;
+  datetime TimeBeforeRemoval = "00000000000500.000000:000";
+};
+```
+
+### メンバーズ
+
+**CIM\_ConcreteJob** クラスには、次の種類のメンバーがあります。
+
+- メソッドの
+- の宿泊施設
+
+#### メソッド
+
+**CIM\_ConcreteJob** クラスには、これらのメソッドがあります。
+
+| 方式 | 形容 |
+| --- | --- |
+| GetError[**の**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-concretejob-geterror) | ジョブが失敗した場合、またはクライアントによって終了された場合は、[**CIM\_Error**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-error) インスタンスを返します。 |
+| [**KillJob**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-concretejob-killjob) | KillJob は、順序付けされたシャットダウンと即時の強制終了の間に区別がないため、非推奨とされています。  このメソッドは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。 |
+| RequestStateChange[**の**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-concretejob-requeststatechange) | ジョブの状態を指定した値に変更するよう要求します。 許可される移行は、ジョブとベンダー固有です。 |
+
+#### プロパティ
+
+**CIM\_ConcreteJob** クラスには、これらのプロパティがあります。
+
+- **キャプション**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+- 修飾子: [**MaxLen**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) (64)
+
+オブジェクトの短いテキスト説明が含まれています。
+
+このプロパティは、[**CIM\_ManagedElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedelement)から継承されます。
+- **CommunicationStatus**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+インストルメンテーションがこの要素と通信する機能を示します。 **NULL** 値は、インストルメンテーションがこのプロパティをサポートしていないことを示します。
+
+このプロパティは、[**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement)から継承されます。
+
+| 価値観 | 意味 |
+| --- | --- |
+| - **不明な**<br>- 0 | 現在、インストルメンテーションで **CommunicationStatus** プロパティをレポートできないことを示します。 |
+| - **利用できない**<br>- 1 | インストルメンテーションでこのプロパティを報告できるが、意図的にこの要素を報告しないことを示します。 |
+| - **通信 OK**<br>- 2 | 要素との通信が確立されていることを示します。 |
+| - 失われた通信 **を** する<br>- 3 | 要素が過去に接続されたが、現在到達不能であることを示します。 |
+| - **連絡先なし**<br>- 4 | インストルメンテーションにこの要素の連絡先情報が含まれているが、通信できなかったことを示します。 |
+| - **DMTF 予約済み**<br>- 5 32767 | 引っ込み思案。 |
+| - **ベンダー予約済み**<br>- 32768 = *値* | 引っ込み思案。 |
+- DeleteOnCompletion **の**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り/書き込み
+
+完了時にジョブを自動的に削除するかどうかを示します。 定期的なジョブの "完了" は、**JobRunTimes** プロパティまたは untilTime *プロパティ*、または手動による介入によってジョブが終了されたときに定義されることに注意してください。 このプロパティが false に設定され、ジョブが完了した場合、このプロパティを更新するのではなく、DeleteInstance  extrinsic メソッドを使用してジョブを削除する必要があります。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- **説明**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+オブジェクトのテキストの説明を提供します。
+
+このプロパティは、[**CIM\_ManagedElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedelement)から継承されます。
+- DetailedStatus **の**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_EnabledLogicalElement.PrimaryStatus", "CIM\_ManagedSystemElement.HealthState")
+
+**PrimaryStatus** プロパティを補完する追加の状態の詳細を示します。 **NULL** 値は、インストルメンテーションがこのプロパティをサポートしていないことを示します。
+
+このプロパティは、[**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement)から継承されます。
+
+| 価値観 | 意味 |
+| --- | --- |
+| - **利用できない**<br>- 0 | インストルメンテーションでこのプロパティをレポートできるが、意図的にこの要素に対してレポートしないことを示します。 |
+| - 追加情報のない<br>- 1 | **PrimaryStatus** が [OK] **に設定されている場合など、PrimaryStatus プロパティに詳細**追加する必要がないことを示します。 |
+| - ストレス<br>- 2 | 要素が機能するが、注意が必要であることを示します。 オーバーロードと過熱は、**ストレス** 状態の例です。 |
+| - 予測エラー **の**<br>- 3 | 要素が名目上機能するが、近い将来に故障を予測することを示します。 |
+| - 回復不可能なエラー **を** する<br>- 4 | この要素が、人間の介入を必要とするエラー状態にあることを示します。 |
+| - エラー **でのサポート エンティティの**<br>- 5 | この要素が依存する要素がエラーであることを示します。 この要素は OK  可能性がありますが、依存要素の状態のため機能できません。 たとえば、低層ネットワークの問題が原因で機能できないネットワーク サービスまたはエンドポイントがあります。 |
+| - **DMTF 予約済み**<br>- 6 32767 | 引っ込み思案。 |
+| - **ベンダー予約済み**<br>- 32768 = *値* | 引っ込み思案。 |
+- **ElapsedTime**
+    - - データ型: datetime
+- アクセスの種類: 読み取り専用
+
+ジョブが実行されている時間間隔、またはジョブが完了した場合の合計実行時間。 このプロパティは JobProcessingStatistics クラスにも存在することに注意してください。 このクラスは、この単一値プロパティに "最後の" ランタイムのみを格納できるため、定期的なジョブの処理情報をキャプチャするために必要です。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- **ElementName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+オブジェクトのわかりやすい名前が含まれています。 このプロパティを使用すると、各インスタンスは、キー プロパティ、ID データ、および説明情報に加えて、わかりやすい名前を定義できます。
+
+このプロパティは、[**CIM\_ManagedElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedelement)から継承されます。
+- **ErrorCode**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_Job.ErrorDescription")
+
+ベンダー固有のエラー コード。 ジョブがエラーなしで完了した場合は、値を 0 に設定する必要があります。 このプロパティは JobProcessingStatistics クラスにも存在することに注意してください。 このクラスは、この単一値プロパティに "最後の" 実行エラーのみを格納できるため、定期的なジョブの処理情報をキャプチャするために必要です。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- **ErrorDescription**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_Job.ErrorCode")
+
+ベンダー エラーの説明を含む自由形式の文字列。 このプロパティは JobProcessingStatistics クラスにも存在することに注意してください。 このクラスは、この単一値プロパティに "最後の" 実行エラーのみを格納できるため、定期的なジョブの処理情報をキャプチャするために必要です。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- **HealthState**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+要素の現在の正常性を示します。 この属性は、この要素の正常性を表しますが、必ずしもサブコンポーネントの正常性を表すわけではありません。
+
+このプロパティは、[**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement)から継承されます。
+
+| 価値観 | 意味 |
+| --- | --- |
+| - **不明な**<br>- 0 | 現時点では、**HealthState** を報告できません。 |
+| - **[OK]**<br>- 5 | 要素は完全に機能し、通常の操作パラメーター内で動作しており、エラーは発生しません。 |
+| - **低下/警告**<br>- 10 | 要素は正常に動作しており、すべての機能が提供されます。 しかし、要素はその能力を最大限に発揮していません。 たとえば、要素が最適なパフォーマンスで動作していないか、回復可能なエラーを報告している可能性があります |
+| - **マイナー エラーの**<br>- 15 | すべての機能を利用できますが、一部の機能が低下する可能性があります。 |
+| - **重大な障害**<br>- 20 | 要素が失敗しています。 このコンポーネントの機能の一部またはすべてが機能低下しているか、機能していない可能性があります。 |
+| - 重大な障害 **の**<br>- 二十五 | 要素は機能せず、回復できない可能性があります。 |
+| - 回復不可能なエラー **の**<br>- 30 | 要素が完全に失敗し、復旧できません。 この要素によって提供されるすべての機能が失われました。 |
+| - **DMTF 予約済み**<br>- 31 = *値* | DMTF は、将来、追加の **HealthStates** 値のために、連続体の未使用部分を予約しました。 |
+- **InstallDate**
+    - - データ型: datetime
+- アクセスの種類: 読み取り専用
+
+オブジェクトがインストールされたタイミングを示します。 値がない場合、オブジェクトがインストールされていないことは示されません。
+
+このプロパティは、[**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement)から継承されます。
+- **InstanceID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+- 修飾子: キー、[**オーバーライド**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("InstanceID")
+
+含まれる名前空間のスコープ内で、このクラスのインスタンスを一意かつ不透明に識別します。
+
+>
+> [!重要]名前空間内で一意性を確保するには、**InstanceID** の値を次のパターンで構築する必要があります。
+>
+> *OrgID*: LocalID*を* する
+>
+> *OrgID* には、**InstanceID**を定義するビジネス エンティティが所有する、著作権、商標、またはその他の一意の名前を含めるか、認識されたグローバル機関によって割り当てられた登録済み ID である必要があります。 これは、スキーマ クラス名の構造に似ています。 さらに、一意性を確保するには、**InstanceID** の最初のコロンが、*OrgID* と*LocalID*の間にある必要があります。 そのため、 *OrgID* にはコロン (':') を含めてはなりません。
+>
+> *LocalID* はビジネス エンティティによって選択され、さまざまな基になる実際の要素を識別するために再利用しないでください。
+>
+> 上記のパターンを使用しない場合、定義エンティティは、結果として得られる **InstanceID** がこの名前空間に対してこのプロバイダーまたは他のプロバイダーによって生成された **InstanceID**で再利用されないようにする必要があります。
+>
+> 分散管理タスク フォース (DMTF) 定義インスタンスの場合、パターンは、*OrgID* CIM に設定して使用する必要があります。
+- **JobRunTimes**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り/書き込み
+
+ジョブを実行する必要がある回数。 値 1 はジョブが繰り返されないことを示し、ゼロ以外の値はジョブが繰り返される回数の制限を示します。 0 は、ジョブを処理できる回数に制限がないことを示しますが、UntilTime の後、または手動による介入によって終了されます。 既定では、ジョブは 1 回処理されます。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- **JobState**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+ジョブの状態間の遷移を含む、操作状態を示します。
+
+| 価値観 | 意味 |
+| --- | --- |
+| - 新しい **を** する<br>- 2 | ジョブは開始されていません。 |
+| - **開始**<br>- 3 | ジョブは、**New**、**Suspended**、または **Service** 状態から **Running** 状態に移行しています。 |
+| - **実行中の**<br>- 4 | ジョブが実行されています。 |
+| - 中断された **の**<br>- 5 | ジョブは停止しますが、シームレスな方法で再起動できます。 |
+| - **シャットダウン**<br>- 6 | ジョブは、**完了**、**終了**、または強制終了 **状態に移行**。 |
+| - **完了**<br>- 7 | ジョブは正常に完了しました。 |
+| - 終了した **を** する<br>- 8 | ジョブは、**Terminate** 状態変更要求によって停止されました。 ジョブとその基になるすべてのプロセスは終了し、新しいジョブとしてのみ再開できます (これはジョブ固有です)。 |
+| - **キルされた**<br>- 9 | **Kill** 状態変更要求によってジョブが停止されました。 基になるプロセスは実行したままになっている可能性があり、リソースを解放するためにクリーンアップが必要な場合があります。 |
+| - **例外**<br>- 10 | ジョブが異常な状態であり、エラー状態を示している可能性があります。 ジョブ固有のオブジェクトでも、実際の状態が表示される場合があります。 |
+| - **サービス**<br>- 11 | ジョブは、問題の検出、解決、またはその両方をサポートするベンダー固有の状態です。 |
+| - **クエリの保留中の**<br>- 12 | ジョブは、クライアントがクエリを解決するのを待機しています |
+| - **DMTF 予約済み**<br>- 13 32767 | 引っ込み思案。 |
+| - **ベンダー予約済み**<br>- 32768 65535 | 引っ込み思案。 |
+- JobStatus **を** する
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_ManagedSystemElement.OperationalStatus")
+
+ジョブの状態を表す自由形式の文字列。 プライマリ状態は、継承された OperationalStatus プロパティに反映されます。 JobStatus では、実装固有の追加の詳細が提供されます。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- **LocalOrUtcTime**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り/書き込み
+
+このプロパティは、RunStartInterval プロパティと UntilTime プロパティで表される時刻がローカル時刻または UTC 時刻を表すかどうかを示します。 時刻の値は、列挙値 2 の "UTC 時刻" を使用して世界中で同期されます。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+
+- **現地時刻** (1)
+- **UTC 時刻** (2)
+- **名の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+- 修飾子: [**MaxLen**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) (1024)、[**必須**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers)、[**オーバーライド**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("名前")
+
+ジョブのこのインスタンスのわかりやすい名前を示します。 さらに、わかりやすい名前を検索またはクエリのプロパティとして使用できます。
+
+>
+> [!ヒント]**Name** は、名前空間内で一意である必要はありません。
+- **通知**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り/書き込み
+
+ジョブの完了または失敗時に通知を受け取るユーザー。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- **OperatingStatus**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_EnabledLogicalElement.EnabledState")
+
+要素の現在の操作条件を示します。 このプロパティは、要素の現在の状態の詳細を提供するために使用できます。 また、遷移状態を示すこともできます。 **NULL** 値は、インストルメンテーションがこのプロパティをサポートしていないことを示します。
+
+このプロパティは、[**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement)から継承されます。
+
+| 価値 | 意味 |
+| --- | --- |
+| - **不明な**<br>- 0 | この時点で、インストルメンテーションが **OperatingStatus** プロパティを報告できないことを示します。 |
+| - **利用できない**<br>- 1 | インストルメンテーションでこのプロパティをレポートできるが、意図的にこの要素に対してレポートしないことを示します。 |
+| - **サービス**<br>- 2 | 要素が構成、維持、クリーニング、またはその他の方法で管理される処理中であることを示します。 |
+| - **開始**<br>- 3 | 要素が初期化されていることを示します。 |
+| - **停止**<br>- 4 | 要素が順序付けされた停止に持ち込まれていることを示します。 |
+| - 停止した **の**<br>- 5 | 要素が意図的に停止されていることを示します。 |
+| - 中止された **の**<br>- 6 | 要素が予期しない方法で停止したことを示します。 |
+| - **休止中の**<br>- 7 | 要素が非アクティブまたは休止状態であることを示します。 |
+| - **完了**<br>- 8 | 要素がその操作を完了したことを示します。 操作の成功または失敗を示すには、**PrimaryStatus** プロパティ値 **OK**、**エラー**、または **低下** を使用することをお勧めします。 |
+| - の移行<br>- 9 | 要素がホスト要素間で移動されていることを示します。 |
+| - **のエミグラッティング**<br>- 10 | 要素がホスト要素から移動中であることを示します。 |
+| - **未加工の**<br>- 11 | 要素が新しいホスト要素に移動されていることを示します。 |
+| - スナップショット **の**<br>- 12 | 要素のスナップショット コピーが作成されていることを示します。 |
+| - **シャットダウン**<br>- 13 | 要素が突然停止していることを示します。 |
+| - テスト **での**<br>- 14 | 要素がテスト関数を実行していることを示します。 |
+| - **移行**<br>- 15 | 要素が状態間にあり、どちらの状態でも完全には使用できないことを示します。 使用可能な場合は、より具体的な遷移を示す別の値を使用します。 |
+| - **サービス中**<br>- 16 | 要素がサービスおよび運用中であることを示します。 |
+| - **DMTF 予約済み**<br>- 17 32767 | 引っ込み思案。 |
+| - **ベンダー予約済み**<br>- 32768 = *値* | 引っ込み思案。 |
+- **OperationalStatus**
+    - - データ型: **uint16** 配列
+- アクセスの種類: 読み取り専用
+- 修飾子: [**ArrayType**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("Indexed")、[**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_ManagedSystemElement.StatusDescriptions")
+
+要素の現在の状態のインジケーターが含まれています。 **OperationalStatus** の最初の値には、要素のプライマリ 状態が含まれている必要があります。
+
+手記
+
+OperationalStatus 、非推奨の **Status** プロパティが置き換えられます。 管理アプリケーションで既存の **Status** プロパティが広く使用されているため、プロバイダーまたはインストルメンテーションでは、**Status** プロパティと **OperationalStatus** プロパティの両方を提供することを強くお勧めします。 インストルメント化すると、**Status** (単一値であるため) も要素のプライマリ状態を提供する必要があります。
+
+このプロパティは、[**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement)から継承されます。
+
+| 価値観 | 意味 |
+| --- | --- |
+| - **不明な**<br>- 0 | この時点で、実装 **OperationalStatus** について報告できないことを示します。 |
+| - **その他の**<br>- 1 | 未定義の状態を示します。 |
+| - **[OK]**<br>- 2 | エラーのない完全な機能を示します。 |
+| - **低下した**<br>- 3 | 要素が動作していて、すべての機能が提供されていることを示します。 しかし、要素はその能力を最大限に発揮していません。 たとえば、要素が最適なパフォーマンスで動作していないか、回復可能なエラーを報告している可能性があります |
+| - ストレス<br>- 4 | 要素が機能しているが、注意が必要であることを示します。 オーバーロードと過熱は、**ストレス** 状態の例です。 |
+| - 予測エラー **の**<br>- 5 | 要素が名目上機能しているが、近い将来に障害を予測していることを示します。 |
+| - **エラー**<br>- 6 | エラーが発生したことを示します。 |
+| - 回復不可能なエラー **を** する<br>- 7 | 回復不可能なエラーが発生しました。 |
+| - **開始**<br>- 8 | ジョブが開始中です。 |
+| - **停止**<br>- 9 | ジョブが停止しています。 |
+| - 停止した **の**<br>- 10 | 要素は意図的に停止されました。 |
+| - **サービス中**<br>- 11 | 要素が構成、維持、クリーンアップ、またはその他の方法で管理されていることを示します。 |
+| - **連絡先なし**<br>- 12 | 監視システムがこの要素に関する知識を持っているが、その要素との通信を確立できなかったことを示します。 |
+| - 失われた通信 **を** する<br>- 13 | ジョブが存在することがわかっており、過去に正常に接続されたが、現在到達不能であることを示します。 |
+| - 中止された **の**<br>- 14 | 予期しない方法でジョブが停止したことを示します。 ジョブの状態と構成を更新する必要がある場合があります。 |
+| - **休止中の**<br>- 15 | ジョブが非アクティブであることを示します。 |
+| - エラー **でのサポート エンティティの**<br>- 16 | このジョブが依存する要素がエラーであることを示します。 この要素は OK  可能性がありますが、依存要素の状態のため機能できません。 たとえば、低層ネットワークの問題が原因で機能できないネットワーク サービスまたはエンドポイントがあります。 |
+| - **完了**<br>- 十七 | ジョブがその操作を完了したことを示します。 この値は、**OK**、**Error**Error と組み合わせる必要があります。 または **低下した** を使用して、完全な操作 **完了した** **OK** (成功)、**エラー** で完了 (失敗)、または **低下した** で完了した (操作が完了したが、OK が完了しなかったか、エラーが報告されなかった) かをクライアントが確認できるようにします。 |
+| - **電源モードの**<br>- 18 | "Power Mode" は、関連する PowerManagementService 関連付けに含まれる追加の電源モデル情報が要素にあることを示します。 |
+| - **DMTF 予約済み**<br>- 19 32767 | DMTF は、将来、OperationalStatus *値* 追加するために範囲のこの部分を予約しました。 |
+| - **ベンダー予約済み**<br>- 32768 65535 | Microsoft は、将来、OperationalStatus *値* 追加するために、範囲の未使用部分を予約しました。 |
+- **OtherRecoveryAction**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_Job.RecoveryAction")
+
+インスタンスの RecoveryAction プロパティが 1 ("Other") の場合の復旧アクションを記述する文字列。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- **所有者**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_OwningJobElement")
+
+ジョブを送信したユーザー、またはジョブの作成の原因となったサービス名またはメソッド名。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- **完了の割合**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+- 修飾子: [**MinValue**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("0")、maxValue[**("101")、PUnit ("percent")、\[単位\](/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("Percent") を**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers)します。
+
+この値が要求された時点で完了したジョブの割合。 このプロパティは JobProcessingStatistics クラスにも存在することに注意してください。 このクラスは、この単一値プロパティに \'last\' 実行データのみを格納できるため、定期的なジョブの処理情報をキャプチャするために必要です。
+
+値 101 は未定義であり、仕様の次のメジャー リビジョンでは許可されないことに注意してください。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- PrimaryStatus **を** する
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_ManagedSystemElement.DetailedStatus", "CIM\_ManagedSystemElement.HealthState")
+
+高レベルの状態値を示します。
+
+このプロパティは、[**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement)から継承されます。
+
+指定できる値は次のとおりです。
+
+- **不明な** (0)
+- **OK** (1)
+- **低下した** (2)
+- **エラー** (3)
+- **DMTF 予約** (4 32767)
+- **ベンダー予約** (32768 = *値*)
+- **優先度**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り/書き込み
+
+ジョブの実行の緊急性または重要度を示します。 数値が小さい方が優先度が高くなります。 このプロパティは JobProcessingStatistics クラスにも存在することに注意してください。 このクラスは、ジョブの結果に影響を与える設定情報をキャプチャするために必要です。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- **RecoveryAction**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_Job.OtherRecoveryAction")
+
+ジョブの実行に失敗した場合に実行される復旧アクションについて説明します。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+
+| 価値 | 意味 |
+| --- | --- |
+| - **不明な**<br>- 0 | 実行する復旧アクションについては不明です。 |
+| - **その他の**<br>- 1 | 回復アクションは、OtherRecoveryAction プロパティで指定されます。 |
+| - **継続しない**<br>- 2 | ジョブの実行を停止し、その状態を適切に更新します。 |
+| - 次のジョブ **で続行する**<br>- 3 | キュー内の次のジョブを続行します。 |
+| - ジョブ **の再実行を** する<br>- 4 | ジョブを再実行する必要があります。 |
+| - 復旧ジョブ **を実行する**<br>- 5 | RecoveryJob リレーションシップを使用して関連付けられているジョブを実行します。 回復ジョブは、実行元のキューに既に存在している必要があることに注意してください。 |
+- **RunDay**
+    - - データ型: **sint8**
+- アクセスの種類: 読み取り/書き込み
+- 修飾子: [**MinValue**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("-31")、[**MaxValue**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("31")、[**modelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_Job.RunMonth"、"CIM\_Job.RunDayOfWeek"、"CIM\_Job.RunStartInterval")
+
+ジョブを処理する月の日。 このプロパティには、DayOfWeek の値に応じて、2 つの解釈があります。 1 つのケースでは、RunDay はジョブが処理される月の日を定義します。 この解釈は、DayOfWeek が 0 の場合に使用されます。 正または負の整数は、RunDay を月の初めまたは終わりから計算する必要があるかどうかを示します。 たとえば、5 は RunMonth の 5 日目を示し、-1 は RunMonth の最後の日を示します。
+
+RunDayOfWeek が 0 でない場合、RunDay はジョブが処理される月の日であり、RunDayOfWeek と組み合わせて定義されます。 たとえば、RunDay が 15 で、RunDayOfWeek が Saturday の場合、ジョブは RunMonth の 15 日目以降の最初の土曜日 (たとえば、月の第 3 土曜日) に処理されます。 RunDay が 20 で、RunDayOfWeek が -Saturday の場合は、RunMonth の 20 日以前の最初の土曜日を示します。 RunDay が -1 で、RunDayOfWeek が -Sunday の場合、これは RunMonth の最後の日曜日を示します。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- **RunDayOfWeek**
+    - - データ型: **sint8**
+- アクセスの種類: 読み取り/書き込み
+- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_Job.RunMonth"、"CIM\_Job.RunDay"、"CIM\_Job.RunStartInterval")
+
+ジョブが処理される曜日を示すために RunDay と組み合わせて使用される正または負の整数。 RunDayOfWeek は 0 に設定され、月の正確な日 (3 月 1 日など) を示します。 正の整数 (日曜日、月曜日、...、土曜日を表します) は、指定した RunDay 以降に曜日が見つかったことを意味します。 負の整数 (-Sunday、-Monday、...、-Saturdayを表します) は、曜日が RunDay の前後にあることを意味します。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+
+- **-土曜日** (-7)
+- **-friday** (-6)
+- **-木曜日** (-5)
+- **-水曜日** (-4)
+- **-火曜日** (-3)
+- **-月曜日** (-2)
+- **-日曜日の** (-1)
+- **ExactDayOfMonth** (0)
+- **日曜日の** (1)
+- **月曜日** (2)
+- **火曜日** (3)
+- **水曜日** (4)
+- **木曜日** (5)
+- **金曜日** (6)
+- **土曜日** (7)
+- **RunMonth**
+    - - データ型: **uint8**
+- アクセスの種類: 読み取り/書き込み
+- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_Job.RunDay"、"CIM\_Job.RunDayOfWeek"、"CIM\_Job.RunStartInterval")
+
+ジョブを処理する必要がある月。 1 月には 0、2 月には 1 を指定します。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+
+- **1 月** (0)
+- **2 月** (1)
+- **3 月** (2)
+- **4 月** (3)
+- **5 月** (4)
+- **6 月** (5)
+- **7 月** (6)
+- **8 月** (7)
+- **9 月** (8)
+- **10 月** (9)
+- **11 月** (10)
+- **12 月** (11)
+- **RunStartInterval**
+    - - データ型: datetime
+- アクセスの種類: 読み取り/書き込み
+- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_Job.RunMonth"、"CIM\_Job.RunDay"、"CIM\_Job.RunDayOfWeek"、"CIM\_Job.RunStartInterval")
+
+ジョブを処理する午前 0 時以降の時間間隔。 例えば
+
+00000000020000.000000:000
+
+は、ジョブを 2 時、現地時刻、または UTC 時刻 (LocalOrUtcTime プロパティを使用して区別) 以降に実行する必要があることを示します。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- ScheduledStartTime **の**
+    - - データ型: datetime
+- アクセスの種類: 読み取り/書き込み
+- 修飾子: [**非推奨の**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-wmi-qualifiers) ("CIM\_Job.RunMonth"、"CIM\_Job.RunDay"、"CIM\_Job.RunDayOfWeek"、"CIM\_Job.RunStartInterval")
+
+現在のジョブの開始がスケジュールされている時刻。 この時刻は、実際の日付と時刻、またはこのプロパティが要求された時刻を基準とした間隔で表すことができます。 すべてのゼロの値は、ジョブが既に実行されていることを示します。 このプロパティは、より表現力の高いスケジュール プロパティ、RunMonth、RunDay、RunDayOfWeek、および RunStartInterval の代わりに非推奨とされます。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- StartTime **の**
+    - - データ型: datetime
+- アクセスの種類: 読み取り専用
+
+ジョブが実際に開始された時刻。 この時刻は、実際の日付と時刻、またはこのプロパティが要求された時刻を基準とした間隔で表すことができます。 このプロパティは JobProcessingStatistics クラスにも存在することに注意してください。 このクラスは、この単一値プロパティに "最後の" ランタイムのみを格納できるため、定期的なジョブの処理情報をキャプチャするために必要です。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- **状態の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+- 修飾子: [**非推奨の**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-wmi-qualifiers) ("CIM\_ManagedSystemElement.OperationalStatus")、maxLen(10)
+
+オブジェクトのプライマリ 状態を示す文字列が含まれています。
+
+手記
+
+このプロパティは非推奨となり、**OperationalStatus** プロパティに置き換えられます。 下位互換性のために **Status** プロパティを使用する場合は、**OperationalStatus** プロパティのセカンダリである必要があります。
+
+このプロパティは、[**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement)から継承されます。
+
+指定できる値は次のとおりです。
+
+- ("OK")
+- ("Error")
+- ("Degraded")
+- ("不明")
+- ("Pred Fail")
+- ("Starting")
+- ("Stopping")
+- ("Service")
+- ("負荷")
+- ("NonRecover")
+- ("No Contact")
+- ("Lost Comm")
+- ("Stopped")
+- **StatusDescriptions**
+    - - データ型: 配列 **文字列**
+- アクセスの種類: 読み取り専用
+- 修飾子: [**ArrayType**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("Indexed")、[**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_ManagedSystemElement.OperationalStatus")
+
+**OperationalStatus** 配列内の対応する値の説明を示します。 たとえば、**OperationalStatus** プロパティの要素に **停止**値が含まれている場合、このプロパティ内の同じ配列インデックスにある要素に、オブジェクトが停止されている理由に関する説明が含まれている可能性があります。
+
+このプロパティは、[**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement)から継承されます。
+- TimeBeforeRemoval **の**
+    - - データ型: datetime
+- アクセスの種類: 読み取り/書き込み
+- 修飾子: [**必須**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers)
+
+ジョブが正常に完了した後、または完了した後にジョブが保持される期間を示します。 **DeleteOnCompletion** プロパティの値に関係なく、ジョブは一定期間存在し続ける必要があります。 既定値は 5 分です。
+- **TimeOfLastStateChange**
+    - - データ型: datetime
+- アクセスの種類: 読み取り専用
+
+ジョブが最後に状態を変更した日時を示します。 ジョブが変更される前にこのプロパティを設定する場合は、0 間隔の値に設定する必要があります。 変更が実際に発生した場合にのみ、このプロパティを更新します。 状態の変更が保留中または拒否された場合は、更新しないでください。
+- TimeSubmitted **の**
+    - - データ型: datetime
+- アクセスの種類: 読み取り専用
+
+ジョブが実行に送信された時刻。 すべてのゼロの値は、所有する要素が日付と時刻を報告できないことを示します。 したがって、ScheduledStartTime と StartTime は、値が要求された時間を基準にした間隔として報告されます。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+- UntilTime **を** する
+    - - データ型: datetime
+- アクセスの種類: 読み取り/書き込み
+- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_Job.LocalOrUtcTime")
+
+ジョブが無効であるか、停止する時間。 この時刻は、実際の日付と時刻、またはこのプロパティが要求された時刻を基準とした間隔で表すことができます。 9 個すべての値は、ジョブを無期限に実行できることを示します。
+
+このプロパティは、[**CIM\_Job**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-job)から継承されます。
+
+### 必要条件
+
+| 要件 | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\standardcimv2 |
+| MOF | - NetTCPIP.mof |
+| [DLL] | - NetTCPIP.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/nettcpipprov/cim-concretejob-geterror"} -->
+## CIM_ConcreteJob WMI クラスの GetError メソッド - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-concretejob-geterror
+- Summary: ジョブ インスタンスが失敗した場合、またはクライアントによって終了された場合は、CIM_Error インスタンスを返します。
+
+ジョブ インスタンスが失敗した場合、またはクライアントによって終了された場合は、[**CIM\_Error**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-error) インスタンスを返します。
+
+### 構文
+
+```mof
+uint32 GetError(
+  [out] CIM_Error Error
+);
+```
+
+### パラメーター
+
+- *エラー* [出力]
+    - ジョブの **OperationalStatus** プロパティが OK されていない場合、このメソッドは [**CIM\_Error**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-error) インスタンスを返します。 ジョブの実行中、またはジョブがエラーなしで終了した場合に、**NULL** を返します。
+
+### 戻り値
+
+- **成功** (0)
+- **サポートされていない** (1)
+- **未指定エラー** (2)
+- **タイムアウト** (3)
+- **失敗した** (4)
+- **無効なパラメーター** (5)
+- **アクセス拒否** (6)
+- **DMTF 予約** (7 32767)
+- **ベンダー固有の** (32768 65535)
+
+### 必要条件
+
+| 要件 | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\standardcimv2 |
+| MOF | - NetTCPIP.mof |
+| DLL | - NetTCPIP.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/nettcpipprov/cim-concretejob-killjob"} -->
+## CIM\_ConcreteJob クラスの KillJob メソッド - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-concretejob-killjob
+- Summary: KillJob は、順序付けされたシャットダウンと即時の強制終了の間に区別がないため、非推奨とされています。 RequestStateChange には、この区別を可能にする Terminate オプションと Kill オプションが用意されています。
+
+KillJob は、順序付けされたシャットダウンと即時の強制終了の間に区別がないため、非推奨とされています。 [**RequestStateChange**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-concretejob-requeststatechange) では、この区別を可能にする [終了] オプションと [強制終了] オプションが提供されます。
+
+このジョブと基になるプロセスを強制終了し、未解決の関連付けを削除するメソッド。
+
+### 構文
+
+```mof
+uint32 KillJob(
+  [in] boolean DeleteOnKill
+);
+```
+
+### パラメーター
+
+- *DeleteOnKill* [in]
+    - 終了時にジョブを自動的に削除するかどうかを示します。 このパラメーターは、プロパティ DeleteOnCompletion よりも優先されます。
+
+### 戻り値
+
+- **成功** (0)
+- **サポートされていない** (1)
+- **不明な** (2)
+- **タイムアウト** (3)
+- **失敗した** (4)
+- **アクセス拒否** (6)
+- **見つかりません** (7)
+- **DMTF 予約** (8 32767)
+- **ベンダー固有の** (32768 65535)
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\standardcimv2 |
+| MOF | - NetTCPIP.mof |
+| DLL | - NetTCPIP.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/nettcpipprov/cim-concretejob-requeststatechange"} -->
+## CIM_ConcreteJob WMI クラスの RequestStateChange メソッド - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-concretejob-requeststatechange
+- Summary: ジョブの状態を指定した値に変更するよう要求します。 許可される移行は、ジョブ固有とベンダー固有です。
+
+ジョブの状態を指定した値に変更するよう要求します。 許可される移行は、ジョブ固有とベンダー固有です。 このメソッドを複数回呼び出すと、以前の要求が上書きされたり失われたりする可能性があります。
+
+### 構文
+
+```mof
+uint32 RequestStateChange(
+  [in] uint16   RequestedState,
+  [in] datetime TimeoutPeriod
+);
+```
+
+### パラメーター
+
+- *RequestedState* [in]
+    - ジョブを変更する必要がある状態を指定します。
+
+| 価値観 | 意味 |
+| --- | --- |
+| - **start**<br>- 2 | 状態を [実行中] に変更します。 |
+| - **一時停止**<br>- 3 | ジョブを一時的に停止します。 ジョブを再起動し、ジョブが中断されている間にサービス状態に入る可能性があります。 この値はジョブ固有です。 |
+| - **Terminate**<br>- 4 | ジョブをクリーンに停止し、データを保存し、状態を保持し、基になるすべてのプロセスを順番にシャットダウンします。 |
+| - **キル**<br>- 5 | データを保存したり状態を保持したりする必要なく、ジョブを直ちに停止します。 |
+| - **サービス**<br>- 6 | ジョブをベンダー固有のサービス状態にします。 この状態からジョブを再起動できる場合があります。 |
+| - **DMTF 予約済み**<br>- 7 32767 | 引っ込み思案。 |
+| - **ベンダー予約済み**<br>- 32768 65535 | 引っ込み思案。 |
+- *TimeoutPeriod* [in]
+    - クライアントが新しい状態への移行にかかる最大時間を指定します。 間隔形式は、TimeoutPeriod *パラメーター* 指定するために使用する必要があります。 値 0 または null パラメーターは、クライアントに移行の時間要件がないことを示します。
+
+手記
+
+実装でこのパラメーターがサポートされておらず、このプロパティに 0 または null が含まれていない場合は、**サポートされていないタイムアウト パラメーターの使用** 値を返す必要があります。
+
+### 戻り値
+
+このメソッドは、次のいずれかの値を返します。
+
+- エラー **なしで完了した** (0)
+- **サポートされていない** (1)
+- **不明/未指定エラー** (2)
+- **タイムアウト期間内に完了できません** (3)
+- **失敗した** (4)
+- **無効なパラメーター** (5)
+- 使用中の  (6)
+- **DMTF 予約** (7 4095)
+- **メソッドパラメーターのチェック - 遷移開始** (4096)
+- **無効な状態遷移** (4097)
+- **タイムアウト パラメーターの使用はサポートされていません** (4098)
+- **ビジー** (4099)
+- **メソッド予約** (4100 32767)
+- **ベンダー固有の** (32768 65535)
+
+### 必要条件
+
+| 要件 | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\standardcimv2 |
+| MOF | - NetTCPIP.mof |
+| DLL | - NetTCPIP.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/nettcpipprov/cim-dependency"} -->
+## CIM\_Dependency クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-dependency
+- Summary: マネージド要素間の依存関係を確立するために使用される一般的な関連付け。
+
+マネージド要素間の依存関係を確立するために使用される一般的な関連付け。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+[Association, Abstract, UMLPackagePath("CIM::Core::CoreElements"), Version("2.10.0"), AMENDMENT]
+class CIM_Dependency
+{
+  CIM_ManagedElement REF Antecedent;
+  CIM_ManagedElement REF Dependent;
+};
+```
+
+### メンバーズ
+
+**CIM\_Dependency** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**CIM\_Dependency** クラスには、これらのプロパティがあります。
+
+- **継続元**
+    - - データ型: **CIM\_ManagedElement**
+- アクセスの種類: 読み取り専用
+- 修飾子: キー
+
+この関連付けの独立したオブジェクトを含む [**CIM\_ManagedElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedelement)。
+- 依存 **の**
+    - - データ型: **CIM\_ManagedElement**
+- アクセスの種類: 読み取り専用
+- 修飾子: キー
+
+**継続元**に依存するオブジェクトを表す **[CIM_ManagedElement](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedelement)**。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\standardcimv2 |
+| MOF | - NetTCPIP.mof |
+| DLL | - NetTCPIP.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/nettcpipprov/cim-devicesapimplementation"} -->
+## CIM\_DeviceSAPImplementation クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-devicesapimplementation
+- Summary: サービス アクセス ポイント (SAP) とその実装方法の間の関連付け。
+
+サービス アクセス ポイント (SAP) とその実装方法の間の関連付け。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+[Association, UMLPackagePath("CIM::Core::Device"), Version("2.10.0"), AMENDMENT]
+class CIM_DeviceSAPImplementation : CIM_Dependency
+{
+  CIM_LogicalDevice      REF Antecedent;
+  CIM_ServiceAccessPoint REF Dependent;
+};
+```
+
+### メンバーズ
+
+**CIM\_DeviceSAPImplementation** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**CIM\_DeviceSAPImplementation** クラスには、これらのプロパティがあります。
+
+- **継続元**
+    - - データ型: **CIM\_LogicalDevice**
+- アクセスの種類: 読み取り専用
+- 修飾子: キー、[**オーバーライド**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("継続元")
+
+論理デバイスを説明する [**CIM\_LogicalDevice**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-logicaldevice)。
+- 依存 **の**
+    - - データ型: **CIM\_ServiceAccessPoint**
+- アクセスの種類: 読み取り専用
+- 修飾子: キー、[**オーバーライド**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("依存")
+
+論理デバイスを使用して実装されたサービス アクセス ポイントを説明する [**CIM\_ServiceAccessPoint**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-serviceaccesspoint)。
+
+### 備考
+
+この関連付けのカーディナリティは多対多です。 SAP は、複数の論理デバイスによって提供され、組み合わせて動作します。 また、どのデバイスでも複数の SAP を提供できます。 多くの論理デバイスが 1 つの SAP に関連付けられている場合、これらの要素は、アクセス ポイントを提供するために連動して動作することが想定されます。 SAP の異なる実装が存在する場合、これらの実装のそれぞれによって、サービス アクセス ポイント オブジェクトが個別にインスタンス化されます。 これらの個々のインスタンス化では、一意の実装に関連付けられます。
+
+### 必要条件
+
+| Requirement | 価値 |
 | --- | --- |
 | サポートされる最小クライアント | Windows 8 |
 | サポートされている最小サーバー | Windows Server 2012 |

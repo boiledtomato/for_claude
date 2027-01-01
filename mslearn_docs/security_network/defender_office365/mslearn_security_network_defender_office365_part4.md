@@ -5,122 +5,10 @@ Pages in this file: 26
 
 ---
 
-<!-- MSL-PAGE {"url":"defender-office-365/priority-accounts-turn-on-priority-account-protection"} -->
-## Office 365のMicrosoft Defenderで優先度アカウント保護を構成して確認する - Microsoft Defender for Office 365
-
-- Source: https://learn.microsoft.com/ja-jp/defender-office-365/priority-accounts-turn-on-priority-account-protection
-- Service: defender-office-365
-- Article date: 2026-07-03
-- Summary: 管理者は、Microsoft Defender for Office 365 Plan 2 組織で優先アカウント保護を有効にする方法について確認できます。
-
-ヒント
-
-*Microsoft Defender for Office 365 プラン 2 の機能を無料で試すことができることをご存知でしたか?* Microsoft Defender ポータル試用版ハブで、90 日間の [Defender for Office 365 試用版を使用します](https://security.microsoft.com/trialHorizontalHub?sku=MDO&amp;ref=DocsRef)。 サインアップできるユーザーと試用版の条件については、「[Microsoft Defender for Office 365 を試す](https://learn.microsoft.com/ja-jp/defender-office-365/try-microsoft-defender-for-office-365)」を参照してください。
-
-Office 365 プラン 2 のMicrosoft Defenderを持つ Microsoft 365 組織では、*優先度アカウント保護*は、**Priority アカウント** タグが適用されているアカウントに適用される、差別化されたレベルの保護です。 Priority アカウント タグとユーザーに適用する方法の詳細については、「 [優先順位アカウントの管理と監視](https://learn.microsoft.com/ja-jp/microsoft-365/admin/setup/priority-accounts)」を参照してください。
-
-優先度アカウント保護は、通常のユーザーにはメリットのない会社のエグゼクティブに合わせて調整された追加のヒューリスティックを提供します。 優先アカウント保護は、Microsoft データセンターからの広範なデータに基づく会社の役員のメール フロー パターンに適しています。
-
-既定では、Defender for Office 365 Plan 2 を使用する組織では、優先度アカウント保護が有効になっています。 この既定の動作は、Priority アカウントとしてタグ付けされたアカウントが自動的に優先度アカウント保護を受け取ります。
-
-次のセクションでは、優先度アカウント保護を確認または有効にする方法と、その結果を表示する場所について説明します。
-
-### はじめに把握しておくべき情報
-
-開始する前に、Microsoft Defender ポータルと必要なアクセス許可にアクセスできることを確認してください。
-
-- 「https://security.microsoft.com」で Microsoft Defender ポータルを開きます。
-- このセクションの手順を実行するには、アクセス許可を割り当てる必要があります。 以下のオプションがあります。
-
-    - [Microsoft Defender XDR の統合されたロールベースのアクセス制御 (RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac)（**メールとコラボレーション**&gt;**Defender for Office 365** のアクセス許可が **アクティブ** の場合。Defender ポータルにのみ適用され、PowerShell には適用されません）: **認可と設定/システム設定/読み取りと管理** または **認可と設定/システム設定/読み取り専用**。
-    - [Exchange Onlineアクセス許可](https://learn.microsoft.com/ja-jp/exchange/permissions-exo/permissions-exo): **Organization Management** ロール グループまたは**セキュリティ管理者**ロール グループのメンバーシップ。
-    - [Microsoft Entra のアクセス許可](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal): **グローバル管理者**^\*^または**セキュリティ管理者**ロールのメンバーであるユーザーには、必要なアクセス許可*に加え*、Microsoft 365 の他の機能に対するアクセス許可も付与されます。
-
-        重要
-
-        ^\*^ Microsoft では、最小限のアクセス許可の原則を強くお勧めします。 アカウントにタスクを実行するために必要な最小限のアクセス許可のみを割り当てることは、セキュリティ リスクを軽減し、組織の全体的な保護を強化するのに役立ちます。 グローバル管理者は非常に特権的な役割であり、既存のロールを使用できない場合の緊急時に限定する必要があります。
-- 優先度アカウントの保護は、優先度アカウント タグが適用されている **アカウント** に適用されます。 手順については、「 [優先度アカウントの管理と監視](https://learn.microsoft.com/ja-jp/microsoft-365/admin/setup/priority-accounts)」を参照してください。
-- 優先アカウントタグは、*ユーザータグ*の一種です。 カスタム ユーザー タグを作成して、レポートやその他の機能で特定のユーザー グループを区別できます。 ユーザー タグの詳細については、「[Office 365のMicrosoft Defenderのユーザー タグ」を](https://learn.microsoft.com/ja-jp/defender-office-365/user-tags-about)参照してください。
-- このセクションの PowerShell の手順を使用するには、[Exchange Online PowerShell](https://learn.microsoft.com/ja-jp/powershell/exchange/connect-to-exchange-online-powershell) に接続します。
-
-### Microsoft Defender ポータルで優先度アカウント保護を確認または有効にする
-
-注:
-
-優先アカウント保護をオフにすることはお勧めしません。
-
-1. https://security.microsoft.com にある Microsoft Defender ポータルで、**設定**&gt;**メールとコラボレーション**&gt;**優先アカウント保護** に移動します。 または、[ **優先度アカウント保護** ] ページに直接移動するには、 https://security.microsoft.com/securitysettings/priorityAccountProtectionを使用します。
-2. [ **Priority account protection]\(優先度アカウント保護\)** ページで、[ **Priority account protection]\(優先度アカウント保護** \) がオンになっていることを確認します ( )。
-
-    [Image: [Priority account protection](https://learn.microsoft.com/ja-jp/defender-office-365/優先アカウント保護) をオンにします。]
-
-#### Exchange Online PowerShell で優先度アカウント保護を確認または有効にする
-
-優先アカウント保護が有効になっていることを PowerShell を使用して確認する場合は、[powerShell Exchange Online](https://learn.microsoft.com/ja-jp/powershell/exchange/connect-to-exchange-online-powershell)で次のコマンドを実行します。
-
-```powershell
-Get-EmailTenantSettings | Format-List Identity,EnablePriorityAccountProtection
-```
-
-EnablePriorityAccountProtection プロパティの値 True は、優先度アカウント保護が有効になっていることを意味します。 値 False は、優先度アカウントの保護がオフになっていることを意味します。
-
-優先度アカウント保護を有効にするには、次のコマンドを実行します。
-
-```powershell
-Set-EmailTenantSettings -EnablePriorityAccountProtection $true
-```
-
-構文とパラメーターの詳細については、「 [Get-EmailTenantSettings](https://learn.microsoft.com/ja-jp/powershell/module/exchangepowershell/get-emailtenantsettings) 」および [「Set-EmailTenantSettings](https://learn.microsoft.com/ja-jp/powershell/module/exchangepowershell/set-emailtenantsettings)」を参照してください。
-
-### 優先度アカウント保護からの差別化された保護を確認する
-
-優先度アカウント保護の効果は、次のレポート機能に表示されます。
-
-- [脅威保護の状態レポート](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#threat-protection-status-report)
-    - [メール別データを見る &gt;検出技術別のフィッシングおよびチャートの内訳](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#view-data-by-email--phish-and-chart-breakdown-by-detection-technology)。
-    - [メール別データを見る &gt;検出技術別のスパムおよびチャートの内訳](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#view-data-by-email--spam-and-chart-breakdown-by-detection-technology)。
-    - [Email &gt;マルウェア別のデータ表示と、検出技術別のグラフの内訳](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#view-data-by-email--malware-and-chart-breakdown-by-detection-technology)
-    - [ポリシーの種類別のグラフの内訳](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#chart-breakdown-by-policy-type)
-    - [配送状況別のグラフの内訳](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#chart-breakdown-by-delivery-status)
-- [脅威エクスプローラーとリアルタイム検出](https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-real-time-detections-about)
-- [メール エンティティ ページ](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page)
-
-Priority アカウント タグとその他のユーザー タグをフィルターとして使用できる場所については、「 [レポートと機能のユーザー タグ](https://learn.microsoft.com/ja-jp/defender-office-365/user-tags-about#user-tags-in-reports-and-features)」を参照してください。
-
-#### 脅威保護の状態レポート
-
-**脅威保護の状態**レポートには、Microsoft 365 と Defender for Office 365の組み込み保護によって検出およびブロックされた悪意のあるコンテンツと悪意のあるメールに関する情報がまとめられます。 詳細については、「 [脅威保護の状態レポート](https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security#threat-protection-status-report)」を参照してください。
-
-レポートの**Email &gt; Phish**、**Email &gt; Spam**、**Email &gt; Malware**、**ポリシーの種類**、および**配信状態**ビューで、**フィルター**を選択すると、優先アカウント保護オプションと**はい**の値を選択できます。 このオプションを使用すると、優先度アカウント保護検出によってレポート内のデータをフィルター処理できます。
-
-#### 脅威エクスプローラー
-
-脅威エクスプローラーの詳細については、「[脅威のエクスプローラーとリアルタイム検出](https://learn.microsoft.com/ja-jp/defender-office-365/threat-explorer-real-time-detections-about)」を参照してください。
-
-Threat エクスプローラー で優先度アカウント保護の結果を表示するには、次の手順を実行します。
-
-1. https://security.microsoft.com の Microsoft Defender ポータルで、**メールとコラボレーション**&gt;**エクスプローラー** に移動します。 または、エクスプローラー ページに直接移動するには、を使用します。
-2. **[Explorer]** ページの [**すべてのメール**]、[**マルウェア**]、または [**フィッシング**] タブで、[**コンテキスト**&gt;**次のいずれかに等しい**&gt;**優先アカウントの保護**] を選択し、[**更新**] を選択します。
-
-    [Image: Threat エクスプローラー 内のコンテキスト フィルター。]
-
-#### メール エンティティ ページ
-
-Email エンティティ ページは、Defender ポータルの多くの場所 (**Threat エクスプローラー** (**エクスプローラー** とも呼ばれます) から入手できます。 詳細については、「[Email エンティティ ページ](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-email-entity-page)」を参照してください。
-
-[Email エンティティ] ページで、[**分析**] タブを選択します。**[優先度アカウント保護**] が [**脅威検出の詳細**] セクションに一覧表示されます。
-
-[Image: [アカウント保護の優先順位] の結果を示すEmail エンティティ ページの [分析] タブ。]
-<!-- /MSL-PAGE -->
-
----
-
 <!-- MSL-PAGE {"url":"defender-office-365/protection-stack-microsoft-defender-for-office365"} -->
 ## Office 365用のMicrosoft Defenderの段階的な脅威保護スタック - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/protection-stack-microsoft-defender-for-office365
-- Service: defender-office-365
-- Article date: 2025-07-07
 - Summary: 受信メッセージが、エッジ保護から配信後の保護まで、Office 365 Microsoft Defenderの 4 フェーズ脅威フィルタリング スタックを通過する方法について説明します。
 
 ヒント
@@ -168,8 +56,8 @@ Defender for Office 365 protection のすべての 4 つのフェーズの統合
 5. **一括フィルター処理** を使用すると、管理者は、メッセージが一括送信者から送信されたかどうかを示す一括苦情レベル (BCL) のしきい値を構成できます。 管理者は、スパム対策ポリシーの BCL しきい値を使用して、スパムとして扱う一括メールのレベルを決定できます。
 6. **メールボックス インテリジェンス**は、標準的なユーザーのメールの動作から学習します。 ユーザーの通信グラフを使用して、送信者が通常は通信相手と見なされるが、実際には悪意があると思われる場合を検出します。 このメソッドは偽装を検出します。
 7. **メールボックス インテリジェンス偽装** では、各ユーザーの個々の送信者マップに基づいて、強化された偽装結果を有効または無効にします。 有効にすると、この機能は偽装を識別するのに役立ちます。
-8. **ユーザー偽装** を使用すると、管理者は、偽装される可能性が高い高価値ターゲットの一覧を作成できます。 送信者が保護対象の高価値アカウントと名前や住所が一致しているように見えるだけのメッセージが届いた場合、そのメッセージにはマークやタグが付けられます (例: * の *trαcye@contoso.com*tracye@contoso.com*)。
-9. **ドメイン偽装** は、受信者のドメインに似たドメインを検出し、内部ドメインのように見えます。 たとえば、このなりすまし *tracye@liwαre.com は * に関するものです*tracye@litware.com*。
+8. **ユーザー偽装** を使用すると、管理者は、偽装される可能性が高い高価値ターゲットの一覧を作成できます。 送信者が保護対象の高価値アカウントと名前や住所が一致しているように見えるだけのメッセージが届いた場合、そのメッセージにはマークやタグが付けられます (例:  *の* trαcye@contoso.com*tracye@contoso.com*)。
+9. **ドメイン偽装** は、受信者のドメインに似たドメインを検出し、内部ドメインのように見えます。 たとえば、このなりすまし *tracye@liwαre.com は*  に関するものです*tracye@litware.com*。
 
 ### フェーズ 3: コンテンツ フィルタリング
 
@@ -220,8 +108,6 @@ Defender for Office 365 protection のすべての 4 つのフェーズの統合
 ## Microsoft 365 で検疫された電子メール メッセージ - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-about
-- Service: defender-office-365
-- Article date: 2026-07-17
 - Summary: Microsoft 365 のメール検疫について説明します。これには、検疫メッセージの検出、保持のしくみ、管理者とユーザーが検疫済みアイテムを管理する方法が含まれます。
 
 ヒント
@@ -321,8 +207,6 @@ Microsoft 365 の電子メール保護機能の既定のアクション (事前�
 ## 管理者として検疫済みメッセージとファイルを管理する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-admin-manage-messages-files
-- Service: defender-office-365
-- Article date: 2026-10-20
 - Summary: 管理者は、クラウド メールボックスを使用する Microsoft 365 組織のすべてのユーザーの検疫済みメッセージを表示および管理する方法について説明します。 Office 365のMicrosoft Defenderを持つ組織の管理者は、SharePoint、OneDrive、およびMicrosoft Teamsで検疫されたファイルを管理することもできます。
 
 ヒント
@@ -1256,8 +1140,6 @@ Microsoft Defender ポータルの代わりに、次の [Exchange Online PowerSh
 ## ユーザーとして検疫済みメッセージを検索して解放する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-end-user
-- Service: defender-office-365
-- Article date: 2026-07-17
 - Summary: ユーザーは、自分宛てに配信されるはずだった Microsoft 365 で隔離されたメール メッセージを表示および管理する方法を学ぶことができます。
 
 ヒント
@@ -1745,8 +1627,6 @@ https://security.microsoft.com にある Microsoft Defender ポータルで、[*
 ## 検疫済みメッセージに関する FAQ - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-faq
-- Service: defender-office-365
-- Article date: 2026-07-17
 - Summary: 管理者は、Microsoft 365 で検疫されたメッセージに関してよく寄せられる質問と回答を表示できます。
 
 ヒント
@@ -2035,8 +1915,6 @@ Exchange のパブリック フォルダーには、個々のメールボック�
 ## Office 365のMicrosoft Defenderの検疫ポリシー - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-policies
-- Service: defender-office-365
-- Article date: 2026-08-31
 - Summary: 検疫ポリシーを作成して割り当てて、検疫されたメッセージに対してユーザーが実行できる操作を制御し、検疫通知を構成する方法について説明します。
 
 ヒント
@@ -2888,8 +2766,6 @@ organizationは、引き続きブロックされた送信者からメールを�
 ## Microsoft 365 での検疫通知 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-quarantine-notifications
-- Service: defender-office-365
-- Article date: 2026-05-13
 - Summary: Microsoft 365 の検疫通知について説明します。ユーザーが検疫されたメッセージの確認、リリース、リリースの要求、送信者のブロックを行う方法などです。
 
 ヒント
@@ -2978,8 +2854,6 @@ organizationは、引き続きブロックされた送信者からメールを�
 ## 共有メールボックスから検疫されたメッセージを表示および解放する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-shared-mailbox-messages
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: アクセス許可やアクセス方法など、Office 365のMicrosoft Defenderで共有メールボックスに送信された検疫済みメッセージを表示および管理する方法について説明します。
 
 ヒント
@@ -3040,8 +2914,6 @@ organizationは、引き続きブロックされた送信者からメールを�
 ## Microsoft 365 セキュリティ設定に関する推奨事項 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/recommended-settings-for-eop-and-office365
-- Service: defender-office-365
-- Article date: 2026-08-10
 - Summary: Microsoft 365 の電子メールとコラボレーションのセキュリティ設定のベスト プラクティスは何ですか? 標準保護に関する現在の推奨事項は何ですか? より厳格にするためには何を使用する必要がありますか? また、Office 365にもMicrosoft Defenderを使用すると、どのような追加機能が得られますか?
 
 ヒント
@@ -3407,8 +3279,6 @@ Microsoft Teams保護は、Standardまたは厳密な事前設定されたセキ
 ## Office 365で配信された悪意のあるメールを修復する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/remediate-malicious-email-delivered-office-365
-- Service: defender-office-365
-- Article date: 2025-09-16
 - Summary: 脅威への対処
 
 ヒント
@@ -3553,8 +3423,6 @@ Microsoft Teams保護は、Standardまたは厳密な事前設定されたセキ
 ## Defender for Office 365 レポートを表示する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/reports-defender-for-office-365
-- Service: defender-office-365
-- Article date: 2026-05-21
 - Summary: 管理者は、Microsoft Defender ポータルで使用できる Defender for Office 365 レポートを検索して使用する方法について説明します。
 
 ヒント
@@ -3909,8 +3777,6 @@ PowerShell レポート コマンドレット:
 ## メール セキュリティ レポートを表示する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/reports-email-security
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: 管理者は、脅威保護の状態レポートなど、Microsoft Defender ポータルで使用できる電子メール セキュリティ レポートを見つけて使用できます。
 
 ヒント
@@ -5251,8 +5117,6 @@ https://security.microsoft.comのMicrosoft Defender ポータルで、[**レポ�
 ## Defender for Office 365 の概要ダッシュボード - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/reports-mdo-email-collaboration-dashboard
-- Service: defender-office-365
-- Article date: 2025-08-01
 - Summary: 管理者は、Microsoft Defender ポータルの [概要] ダッシュボードOffice 365 Microsoft Defenderに関する情報について学習できます。
 
 Microsoft Defender ポータル内の [Microsoft Defender for Office 365 の概要] ダッシュボードには、Microsoft Defender for Office 365 の有効性が示されます。 [Defender ポータル](https://security.microsoft.com)の**Email & collaboration**&gt;**概要**でダッシュボードを開くか、https://security.microsoft.com/emailandcollaborationoverviewreportで直接開きます。
@@ -5483,8 +5347,6 @@ union
 ## Microsoft 365で侵害されたメール アカウントに応答する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/responding-to-a-compromised-email-account
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: Microsoft 365 で利用可能なツールを使用して、侵害された電子メール アカウントを認識して対処する方法について説明します。
 
 ヒント
@@ -5727,8 +5589,6 @@ union
 ## 安全な添付ファイル - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-about
-- Service: defender-office-365
-- Article date: 2026-07-17
 - Summary: 管理者は、Office 365のMicrosoft Defenderの安全な添付ファイル機能について学習できます。
 
 ヒント
@@ -5901,8 +5761,6 @@ EmailAttachmentInfo
 ## SharePoint、OneDrive、Microsoft Teams 向けの Safe Attachments - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-for-spo-odfb-teams-about
-- Service: defender-office-365
-- Article date: 2026-04-09
 - Summary: SharePoint、OneDrive、Microsoft Teams内のファイルのOffice 365のMicrosoft Defenderについて説明します。
 
 ヒント
@@ -5956,8 +5814,6 @@ SharePoint、OneDrive、Microsoft Teams 向け Safe Attachments によって悪�
 ## SharePoint、OneDrive、Microsoft Teams 用の Safe Attachments を有効にする - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-for-spo-odfb-teams-configure
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: 管理者は、検出されたファイルのアラートを設定する方法など、SharePoint、OneDrive、Microsoft Teamsの安全な添付ファイルを有効にする方法について説明します。
 
 ヒント
@@ -6050,7 +5906,7 @@ SharePoint、OneDrive、Microsoft Teamsの安全な添付ファイルが悪意�
     [ **アラートに名前を付け、分類し、重大度] ページを選択** したら、[ **次へ**] を選択します。
 4. [ **アクティビティ、条件、およびアラートをトリガーするタイミングの選択]** ページで、次の設定を構成します。
 
-    - **[アラートの対象]** セクション &gt;**アクティビティ **&gt;**[一般的なユーザー アクティビティ]** セクション&gt; ドロップダウン リストから **[ファイルでマルウェアが検出された]** を選択します。
+    - **[アラートの対象]** セクション &gt;**アクティビティ** &gt;**[一般的なユーザー アクティビティ]** セクション&gt; ドロップダウン リストから **[ファイルでマルウェアが検出された]** を選択します。
     - **アラートをトリガーする方法** セクション: **アクティビティがルールに一致するたびにを選択します**。
 
     [ **アクティビティ、条件の選択]、[アラートをトリガーするタイミング** ] ページが完了したら、[ **次へ**] を選択します。
@@ -6123,8 +5979,6 @@ New-ProtectionAlert -Name "Malicious Files in Libraries" -Description "Notifies 
 ## Office 365のMicrosoft Defenderで安全な添付ファイル ポリシーを設定する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/safe-attachments-policies-configure
-- Service: defender-office-365
-- Article date: 2026-07-17
 - Summary: 電子メールの悪意のあるファイルからorganizationを保護するために安全な添付ファイル ポリシーを定義する方法について説明します。
 
 ヒント
@@ -6655,8 +6509,6 @@ Remove-SafeAttachmentRule -Identity "Marketing Department"
 ## Microsoft 365 A5/E5/G5 またはMicrosoft Defender スイートの安全なドキュメント - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/safe-documents-in-e5-plus-security-about
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: Microsoft Defender for Endpoint クラウド バックエンドを使用して保護ビューまたは Application Guard で開かれた Office ファイルをスキャンするように、安全なドキュメントを有効にして構成します。 Microsoft 365 A5、E5、G5、Microsoft Defender スイートのライセンス要件が含まれます。
 
 ヒント
@@ -6782,8 +6634,6 @@ PowerShell で無効にするサービス プランの名前は **SAFEDOCS で�
 ## Microsoft Defender for Office 365 の完全な安全なリンクの概要 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/safe-links-about
-- Service: defender-office-365
-- Article date: 2026-10-14
 - Summary: 悪意のある URL を使用するフィッシングやその他の攻撃から組織を保護するための Defender for Office 365 の安全なリンク保護について説明します。 Teams の安全なリンクを見つけ、安全なリンク メッセージのグラフィックを表示します。
 
 ヒント
@@ -7076,8 +6926,6 @@ Office アプリの安全なリンクが利用できることを確認するた�
 ## Microsoft Defender for Office 365 で安全なリンク ポリシーを設定する - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/safe-links-policies-configure
-- Service: defender-office-365
-- Article date: 2026-07-03
 - Summary: 管理者は、Office 365のMicrosoft Defenderで安全なリンク ポリシーを表示、作成、変更、削除する方法について説明します。
 
 ヒント
@@ -7686,8 +7534,6 @@ Remove-SafeLinksRule -Identity "Marketing Department"
 ## Microsoft Defender for Office 365 および Microsoft Purview のロールとロール グループ - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/scc-permissions
-- Service: defender-office-365
-- Article date: 2026-07-10
 - Summary: 管理者は、Office 365と Microsoft Purview のMicrosoft Defenderの役割と役割グループについて学習できます。
 
 ヒント
@@ -7704,17 +7550,17 @@ Remove-SafeLinksRule -Identity "Marketing Department"
 
 Microsoft Defender統合ロールベースのアクセス制御 (統合 RBAC) は、別のアクセス許可モデルとしても使用できます。 また、Microsoft Defender for Office 365 プラン 2 の推奨されるアクセス許可モデルであり、2026 年 7 月から新しい Defender for Office 365 Plan 2 組織の既定です。 この RBAC モデルのアクセス許可は、この記事で説明するように Defender for Office 365 アクセス許可とは異なります。 詳細については、「[Microsoft Defender XDR のロールベースのアクセス制御 (RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac)」を参照してください。
 
-**Email &コラボレーションDefender XDR RBAC をアクティブ化する場合、https://security.microsoft.com/emailandcollabpermissionsのアクセス許可ページは Defender ポータルで使用できなくなります。そのため、Defender 統合 RBAC をアクティブにする*前に*、ロールを構成またはインポートする必要があります。**
+**「Defender XDR RBAC for Email とのコラボレーション」をアクティブ化すると、Defender ポータル内の https://security.microsoft.com/emailandcollabpermissions にあるアクセス許可ページは利用できなくなります。そのため、Defender 統合 RBAC をアクティブ化する*前*に、ロールの構成またはインポートを必ず行ってください。**
 
-[Image: Microsoft Defender ポータルの [アクセス許可] ページのスクリーンショット。Microsoft Defender の統合 RBAC ロールと Email & Collaboration ロールが表示されています。]
+Microsoft Defender ポータルの権限ページのスクリーンショット。Microsoft Defender の統一 RBAC ロールと Email &コラボレーション ロールが示されています。
 
 アクセス許可の詳細については、次の記事を参照してください。
 
-- [Microsoft Defender ポータルでの電子メールとコラボレーションのアクセス許可](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-portal-permissions)
-- [Microsoft Defender統合ロールベースのアクセス制御 (RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac)
+- [Microsoft Defender ポータルにおける Email とコラボレーションの権限](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-portal-permissions)
+- [Microsoft Defender の統一されたロールベースアクセス制御 (RBAC)](https://learn.microsoft.com/ja-jp/defender-xdr/manage-rbac)
 - [Microsoft Purview ポータルのアクセス許可](https://learn.microsoft.com/ja-jp/purview/purview-portal)
-- [Microsoft Purview ソリューションのアクセス許可](https://learn.microsoft.com/ja-jp/purview/purview-permissions)
-- [Microsoft Purview ガバナンス ポータルでのアクセス許可](https://learn.microsoft.com/ja-jp/purview/roles-permissions)
+- [Microsoft Purviewソリューションにおける権限](https://learn.microsoft.com/ja-jp/purview/purview-permissions)
+- [Microsoft Purview ガバナンスポータルにおける権限](https://learn.microsoft.com/ja-jp/purview/roles-permissions)
 
 ### Office 365と Microsoft Purview のMicrosoft Defenderの役割グループ
 
@@ -7728,86 +7574,87 @@ Defender for Office 365または Microsoft Purview でアクセス許可を管�
 
 | 役割グループ | 説明 | 既定のロールが割り当てられている |
 | --- | --- | --- |
-| **AI 管理者** | [Microsoft Entra組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#ai-administrator)でこのロールに一覧表示されている機能に加えて、このグループを使用して、データ セキュリティ態勢管理のプレビュー バージョンのAI 用データ セキュリティ態勢管理 (クラシック) と AI 関連のデータの読み取り専用アクセス許可をユーザーに割り当てます。 | AI 管理者 |
-| **攻撃シミュレーター管理者** | この役割グループは使用しないでください。 Microsoft Entra IDで[攻撃シミュレーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#attack-simulation-administrator)ロールを使用します。 | 攻撃シミュレーターの管理 |
-| **攻撃シミュレーター ペイロード作成者** | この役割グループは使用しないでください。 Microsoft Entra IDで[攻撃ペイロード作成者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#attack-payload-author)ロールを使用します。 | 攻撃シミュレーター ペイロード作成者 |
+| **AI管理者** | [Microsoft Entra組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#ai-administrator)でこのロールに一覧表示されている機能に加えて、このグループを使用して、データ セキュリティ態勢管理のプレビュー バージョンのAI 用データ セキュリティ態勢管理 (クラシック) と AI 関連のデータの読み取り専用アクセス許可をユーザーに割り当てます。 | AI 管理者 |
+| **アタックシミュレーター管理者** | この役割グループは使用しないでください。 Microsoft Entra IDで[攻撃シミュレーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#attack-simulation-administrator)ロールを使用します。 | 攻撃シミュレーターの管理 |
+| **Attack Simulator ペイロード作成者** | この役割グループは使用しないでください。 Microsoft Entra IDで[攻撃ペイロード作成者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#attack-payload-author)ロールを使用します。 | 攻撃シミュレーター ペイロード作成者 |
 | **監査マネージャー** | 監査ログの設定を管理し、監査ログの検索、表示、エクスポートを行います。 | 監査ログ  閲覧専用の監査ログ |
-| **監査用閲覧者** | 監査ログを検索、表示、エクスポートします。 | 閲覧専用の監査ログ |
-| **請求管理者** | 課金機能を構成します。 | 課金管理者 |
+| **監査の閲覧者** | 監査ログを検索、表示、エクスポートします。 | 閲覧専用の監査ログ |
+| **課金管理者** | 課金機能を構成します。 | 課金管理者 |
 | **コミュニケーション コンプライアンス** | すべてのコミュニケーション コンプライアンス ロール (管理者、アナリスト、調査担当者、ビューアー) にアクセス許可を提供します。 | ケース管理  コミュニケーション コンプライアンスの管理者  コミュニケーション コンプライアンスの分析  コミュニケーション コンプライアンス ケース管理  コミュニケーション コンプライアンスの調査  コミュニケーション コンプライアンス ビューアー  データ分類フィードバック プロバイダー  Data Connector 管理者  Purview Copilot ワークスペース共同作成者  スコープ マネージャー 閲覧専用ケース |
-| **コミュニケーション コンプライアンス管理者** | ポリシーを作成/編集し、グローバル設定を定義できる通信コンプライアンスの管理者。 | コミュニケーション コンプライアンスの管理者  コミュニケーション コンプライアンス ケース管理  Data Connector 管理者  スコープ マネージャー |
-| **コミュニケーション コンプライアンス アナリスト** | ポリシーの一致を調査し、メッセージ メタデータを表示し、修復アクションを実行できるコミュニケーション コンプライアンスのアナリスト。 | コミュニケーション コンプライアンスの分析  コミュニケーション コンプライアンス ケース管理  Purview Copilot ワークスペース共同作成者 |
-| **コミュニケーション コンプライアンス調査担当者** | ポリシーの一致を調査し、メッセージ コンテンツを表示し、修復アクションを実行できるコミュニケーション コンプライアンスのアナリスト。 | ケース管理  コミュニケーション コンプライアンスの分析  コミュニケーション コンプライアンス ケース管理  コミュニケーション コンプライアンスの調査  データ分類フィードバック プロバイダー  Purview Copilot ワークスペース共同作成者  閲覧専用ケース |
-| **コミュニケーション コンプライアンス ビューアー** | 使用可能なレポートとウィジェットにアクセスできる通信コンプライアンスのビューアー。 | コミュニケーション コンプライアンス ケース管理  コミュニケーション コンプライアンス ビューアー |
+| **通信コンプライアンス管理者** | ポリシーを作成/編集し、グローバル設定を定義できる通信コンプライアンスの管理者。 | コミュニケーション コンプライアンスの管理者  コミュニケーション コンプライアンス ケース管理  Data Connector 管理者  スコープ マネージャー |
+| **コミュニケーションコンプライアンスアナリスト** | ポリシーの一致を調査し、メッセージ メタデータを表示し、修復アクションを実行できるコミュニケーション コンプライアンスのアナリスト。 | コミュニケーション コンプライアンスの分析  コミュニケーション コンプライアンス ケース管理  Purview Copilot ワークスペース共同作成者 |
+| **コミュニケーションコンプライアンス調査員** | ポリシーの一致を調査し、メッセージ コンテンツを表示し、修復アクションを実行できるコミュニケーション コンプライアンスのアナリスト。 | ケース管理  コミュニケーション コンプライアンスの分析  コミュニケーション コンプライアンス ケース管理  コミュニケーション コンプライアンスの調査  データ分類フィードバック プロバイダー  Purview Copilot ワークスペース共同作成者  閲覧専用ケース |
+| **コミュニケーションコンプライアンスビューアー** | 使用可能なレポートとウィジェットにアクセスできる通信コンプライアンスのビューアー。 | コミュニケーション コンプライアンス ケース管理  コミュニケーション コンプライアンス ビューアー |
 | **コンプライアンス管理者**¹ | メンバーは、デバイスの管理、データ損失防止、レポート、および保持の設定を管理できます。 | 管理ユニット拡張機能マネージャー  ケース管理  コミュニケーション コンプライアンスの管理者  コミュニケーション コンプライアンス ケース管理  コンプライアンス管理者  コンプライアンス マネージャー管理  コンプライアンス検索  資格情報閲覧者  資格情報書き込みツール  データ分類フィードバック プロバイダー  データ分類フィードバック レビュー担当者  Data Connector 管理者  データ調査管理  データ マップ リーダー  データ セキュリティ調査の管理  デバイスの管理  処分管理  DLP コンプライアンス管理  保留  IB コンプライアンス管理  情報保護管理者  Information Protection アナリスト  情報保護リーダー  インサイダー リスク管理管理者  分析情報閲覧者  通知の管理  組織の構成  Purview エージェント分析  Purview エージェントのデプロイ  Purview Copilot ワークスペース共同作成者  RecordManagement  保存管理  スキャンリーダー  スキャン ライター  スコープ マネージャー ソース リーダー  ソース ライター  閲覧専用の監査ログ  閲覧専用ケース  閲覧専用デバイス管理  閲覧専用の DLP コンプライアンス管理  閲覧専用 IB コンプライアンス管理  閲覧限定のアラートの管理  "View-Only Recipients/表示専用受信者"  閲覧専用レコード管理  閲覧限定の保持の管理 |
 | **コンプライアンス データ管理者** | メンバーは、デバイス管理、データ保護、データ損失防止、レポート、および保存の設定を管理できます。 | コンプライアンス管理者  コンプライアンス マネージャー管理  コンプライアンス検索  デバイスの管理  処分管理  DLP コンプライアンス管理  IB コンプライアンス管理  情報保護管理者  Information Protection アナリスト  情報保護リーダー  通知の管理  組織の構成  Purview Copilot ワークスペース共同作成者  RecordManagement  保存管理  スコープ マネージャー 秘密度ラベル管理者  閲覧専用の監査ログ  閲覧専用デバイス管理  閲覧専用の DLP コンプライアンス管理  閲覧専用 IB コンプライアンス管理  閲覧限定のアラートの管理  "View-Only Recipients/表示専用受信者"  閲覧専用レコード管理  閲覧限定の保持の管理 |
-| **コンプライアンス マネージャー管理者** | テンプレートの作成と変更を管理します。 | コンプライアンス マネージャー管理  コンプライアンス マネージャーの評価  コンプライアンス マネージャーの投稿  Compliance Manager 閲覧者  Data Connector 管理者 |
+| **Compliance Manager 管理者** | テンプレートの作成と変更を管理します。 | コンプライアンス マネージャー管理  コンプライアンス マネージャーの評価  コンプライアンス マネージャーの投稿  Compliance Manager 閲覧者  Data Connector 管理者 |
 | **Compliance Manager 評価者** | 評価を作成し、改善アクションを実装し、改善アクションのテスト状態を更新します。 | コンプライアンス マネージャーの評価  コンプライアンス マネージャーの投稿  Compliance Manager 閲覧者  Data Connector 管理者 |
-| **コンプライアンス マネージャー投稿者** | 評価を作成し、改善アクションを実装する作業を実行します。 | コンプライアンス マネージャーの投稿  Compliance Manager 閲覧者  Data Connector 管理者 |
+| **Compliance Manager共同作成者** | 評価を作成し、改善アクションを実装する作業を実行します。 | コンプライアンス マネージャーの投稿  Compliance Manager 閲覧者  Data Connector 管理者 |
 | **Compliance Manager 閲覧者** | 管理者機能を除くすべてのコンプライアンス マネージャー コンテンツを表示します。 | Compliance Manager 閲覧者 |
-| **コンテンツ エクスプローラー コンテンツ ビューアー** | コンテンツ エクスプローラーでファイルの内容を表示し、プロンプトと応答を AI 用データ セキュリティ態勢管理 (クラシック) とプレビュー バージョンのデータ セキュリティ態勢管理で表示します。 | データ分類コンテンツ ビューアー |
-| **コンテンツ エクスプローラー リスト ビューアー** | コンテンツ エクスプローラーのすべての項目をリスト形式でのみ表示します。 | データ分類リスト ビューアー |
-| **データカタログ キュレーター** | カタログ データ オブジェクトに対して作成、読み取り、変更、削除の各アクションを実行し、オブジェクト間のリレーションシップを確立します。 | データ マップ リーダー  データ マップ ライター |
-| **Data Estate Insights 管理者** | プラットフォームとプロバイダー間のすべての分析情報レポートへの管理者アクセスを提供します。 | データ マップ リーダー  分析情報閲覧者  Insights ライター |
-| **Data Estate Insights 閲覧者** | プラットフォームとプロバイダー間のすべての分析情報レポートへの読み取り専用アクセスを提供します。 | データ マップ リーダー  分析情報閲覧者 |
+| **Content Explorer コンテンツビューア** | コンテンツ エクスプローラーでファイルの内容を表示し、プロンプトと応答を AI 用データ セキュリティ態勢管理 (クラシック) とプレビュー バージョンのデータ セキュリティ態勢管理で表示します。 | データ分類コンテンツ ビューアー |
+| **コンテンツエクスプローラーリストビューア** | コンテンツ エクスプローラーのすべての項目をリスト形式でのみ表示します。 | データ分類リスト ビューアー |
+| **Data Catalog キュレーター** | カタログ データ オブジェクトに対して作成、読み取り、変更、削除の各アクションを実行し、オブジェクト間のリレーションシップを確立します。 | データ マップ リーダー  データ マップ ライター |
+| **Data Classification 共同作成者** | Purview が Purview 管理エージェントに割り当てる、コンテンツのスキャンや分類などを行うための長時間実行される Purview 操作用の役割。 | Data Classification 共同作成者 |
+| **Data Estate 分析情報管理者** | プラットフォームとプロバイダー間のすべての分析情報レポートへの管理者アクセスを提供します。 | データ マップ リーダー  分析情報閲覧者  Insights ライター |
+| **Data Estate 分析情報閲覧者** | プラットフォームとプロバイダー間のすべての分析情報レポートへの読み取り専用アクセスを提供します。 | データ マップ リーダー  分析情報閲覧者 |
 | **データ ガバナンス** | Microsoft Purview 内のデータ ガバナンス ロールへのアクセスを許可します。 | データ ガバナンス管理者 |
 | **データ調査員** | メールボックス、SharePoint サイト、OneDrive の場所で検索を実行します。 | コミュニケーション  コンプライアンス検索  カストディアン  データ調査管理  エクスポート  プレビュー  レビュー  RMS の暗号化解除  検索と削除 |
-| **Data Security AI 管理者** | このグループを使って、データ損失防止ポリシーの編集機能やデータセキュリティポスチャーマネジメントにおけるAIコンテンツの閲覧を割り当ててください。 アクセスの詳細については、ロールの説明を確認します。 | データ セキュリティ AI 管理者 |
-| **データ セキュリティ AI のコンテンツ ビューアー** | このグループを使用して、AI 用データ セキュリティ態勢管理 (クラシック) とプレビュー バージョンのデータ セキュリティ態勢管理内の AI アプリケーション操作で拡張プロンプトと応答の詳細を表示するアクセス許可をユーザーに付与します。 | データ セキュリティ AI コンテンツ ビューアー |
-| **データ セキュリティ AI ビューアー** | このグループを使用して、AI 用データ セキュリティ態勢管理 (クラシック) とデータ セキュリティ態勢管理のプレビュー バージョンの読み取り専用アクセス許可をユーザーに割り当てます。 | データ セキュリティ AI ビューアー |
-| **データ セキュリティ DLP トリアージ エージェント** | データ損失防止アラートのトリアージと修復を行う非対話型エージェント ユーザー専用です。 | データ分類コンテンツのダウンロード  データ分類コンテンツ ビューアー  Information Protection アナリスト  Purview コンテンツ アナリスト  Purview Copilot ワークスペース共同作成者 |
-| **データ セキュリティ DSPM 態勢エージェント** | Posture Management 管理者が指定したスコープに基づいてデータを検索および分類するための、非対話型エージェント ユーザー専用です。 | Purview コンテンツ アナリスト  Purview Copilot ワークスペース共同作成者 |
-| **データ セキュリティ調査管理者** | すべての調査、プロセス、設定を作成および管理できるデータ セキュリティ調査の管理者。 | データ セキュリティ調査の管理  データ セキュリティ調査アナリスト  データ セキュリティ調査調査官  データ セキュリティ調査レビュー担当者 |
-| **データ セキュリティ調査調査官** | 割り当てられた調査、プロセス、設定を作成および管理できるデータ セキュリティ調査の調査担当者。 | データ セキュリティ調査アナリスト  データ セキュリティ調査調査官  データ セキュリティ調査レビュー担当者 |
-| **データ セキュリティ調査レビュー担当者** | 割り当てられたすべての調査を作成および管理できるデータ セキュリティ調査のレビュー担当者。 | データ セキュリティ調査レビュー担当者 |
-| **データ セキュリティ IRM トリアージ エージェント** | インサイダー リスク管理アラートのトリアージと修正を行う非対話型エージェント ユーザー専用です。 | インサイダー リスク管理の分析  内部関係者リスク管理調査  Purview Copilot ワークスペース共同作成者 |
-| **データ セキュリティ管理** | すべてのデータ セキュリティ態勢管理分析情報を表示し、Security Copilot (AI のセキュリティ ダッシュボード内を含む) を使用して、AI リスクに優先順位を付けて調査し、カスタマイズされた修復候補を表示し、Microsoft Purview データ セキュリティ ソリューション (データ損失防止、Information Protection、インサイダー リスク管理) を管理します。 | ケース管理  カストディアン  データ分類コンテンツのダウンロード  データ分類コンテンツ ビューアー  データ分類リスト ビューアー  Data Connector 管理者  データ マップ リーダー  データ セキュリティ調査の共同作成者  データ セキュリティ ビューアー  情報保護管理者  Information Protection アナリスト  情報保護調査員  情報保護リーダー  インサイダー リスク管理管理者  インサイダー リスク管理の分析  インサイダー リスク管理の承認  インサイダー リスク管理監査  インサイダー リスク管理グラフ閲覧者  内部関係者リスク管理調査  インサイダー リスク管理レポート管理者  インサイダー リスク管理セッション  分析情報閲覧者  Purview エージェント分析  Purview エージェントのデプロイ  Purview Copilot ワークスペース共同作成者  Purview 評価管理者  レビュー  スキャンリーダー  ソース リーダー  閲覧専用ケース |
-| **データ セキュリティ ビューアー** | データセキュリティ・ポスチャー・マネジメント(DSPM)ダッシュボードのインサイトおよびAIのセキュリティダッシュボードへの読み取り専用アクセス。これにはAIリスクスコアカードやAIインベントリ(Microsoft Copilot、Copilot Studioエージェント、Microsoft Foundryアプリケーションおよびエージェント、サードパーティモデルやエージェント)が含まれます。 メンバーは、アンマネージド AI エージェントとシャドウ AI エージェントを表示し、Security Copilotを使用して詳細情報を表示できます。 | データ セキュリティ ビューアー |
-| **データ ソース管理者** | データ ソースとデータ スキャンを管理します。 | 資格情報閲覧者  資格情報書き込みツール  スキャンリーダー  スキャン ライター  ソース リーダー  ソース ライター |
-| **電子情報開示マネージャー** | メンバーは、メールボックス、SharePoint サイト、OneDrive の場所に対して検索と保留を実行できます。 メンバーは、電子情報開示ケースの作成と管理、ケースへのメンバーの追加と削除、ケースに関連付けられているコンテンツ検索の作成と編集、電子情報開示 (Premium) のケース データへのアクセスを行うこともできます。  電子情報開示管理者は電子情報開示マネージャー役割グループのメンバーで、追加のアクセス許可が割り当てられています。 電子情報開示マネージャーが実行できるタスクに加えて、電子情報開示管理者は次のことができます。<br>- 組織内のすべての電子情報開示ケースの表示。<br>- 自分自身をケースのメンバーとして追加した後、eDiscovery ケースを管理します。<br><br> 電子情報開示マネージャーと電子情報開示管理者の主な違いは、電子情報開示管理者が Microsoft Purview ポータルの **電子情報開示ケース** ページに一覧表示されているすべてのケースにアクセスできることです。 電子情報開示マネージャーは、作成したケースまたはメンバーであるケースにのみアクセスできます。 ユーザーを電子情報開示管理者にする方法の詳細については、「 [Microsoft Purview ポータルで電子情報開示アクセス許可を割り当てる](https://learn.microsoft.com/ja-jp/purview/ediscovery-assign-permissions)」を参照してください。 | ケース管理  コミュニケーション  コンプライアンス検索  カストディアン  エクスポート  保留  レビュー セット タグの管理  プレビュー  レビュー  RMS の暗号化解除 |
+| **データセキュリティAI管理者** | このグループを使って、データ損失防止ポリシーの編集機能やデータセキュリティポスチャーマネジメントにおけるAIコンテンツの閲覧を割り当ててください。 アクセスの詳細については、ロールの説明を確認します。 | データ セキュリティ AI 管理者 |
+| **データセキュリティAIコンテンツビューアー** | このグループを使用して、AI 用データ セキュリティ態勢管理 (クラシック) とプレビュー バージョンのデータ セキュリティ態勢管理内の AI アプリケーション操作で拡張プロンプトと応答の詳細を表示するアクセス許可をユーザーに付与します。 | データ セキュリティ AI コンテンツ ビューアー |
+| **Data Security AI ビューアー** | このグループを使用して、AI 用データ セキュリティ態勢管理 (クラシック) とデータ セキュリティ態勢管理のプレビュー バージョンの読み取り専用アクセス許可をユーザーに割り当てます。 | データ セキュリティ AI ビューアー |
+| **データセキュリティDLPトリアージエージェント** | データ損失防止アラートのトリアージと修復を行う非対話型エージェント ユーザー専用です。 | データ分類コンテンツのダウンロード  データ分類コンテンツ ビューアー  Information Protection アナリスト  Purview コンテンツ アナリスト  Purview Copilot ワークスペース共同作成者 |
+| **データセキュリティ DSPM ポスチャーエージェント** | Posture Management 管理者が指定したスコープに基づいてデータを検索および分類するための、非対話型エージェント ユーザー専用です。 | Purview コンテンツ アナリスト  Purview Copilot ワークスペース共同作成者 |
+| **データセキュリティ調査管理者** | すべての調査、プロセス、設定を作成および管理できるデータ セキュリティ調査の管理者。 | データ セキュリティ調査の管理  データ セキュリティ調査アナリスト  データ セキュリティ調査調査官  データ セキュリティ調査レビュー担当者 |
+| **データセキュリティ調査調査官** | 割り当てられた調査、プロセス、設定を作成および管理できるデータ セキュリティ調査の調査担当者。 | データ セキュリティ調査アナリスト  データ セキュリティ調査調査官  データ セキュリティ調査レビュー担当者 |
+| **データセキュリティ調査レビュアー** | 割り当てられたすべての調査を作成および管理できるデータ セキュリティ調査のレビュー担当者。 | データ セキュリティ調査レビュー担当者 |
+| **Data Security IRM トリアージ エージェント** | インサイダー リスク管理アラートのトリアージと修正を行う非対話型エージェント ユーザー専用です。 | インサイダー リスク管理の分析  内部関係者リスク管理調査  Purview Copilot ワークスペース共同作成者 |
+| **データセキュリティ管理** | すべてのデータ セキュリティ態勢管理分析情報を表示し、Security Copilot (AI のセキュリティ ダッシュボード内を含む) を使用して、AI リスクに優先順位を付けて調査し、カスタマイズされた修復候補を表示し、Microsoft Purview データ セキュリティ ソリューション (データ損失防止、Information Protection、インサイダー リスク管理) を管理します。 | ケース管理  カストディアン  データ分類コンテンツのダウンロード  データ分類コンテンツ ビューアー  データ分類リスト ビューアー  Data Connector 管理者  データ マップ リーダー  データ セキュリティ調査の共同作成者  データ セキュリティ ビューアー  情報保護管理者  Information Protection アナリスト  情報保護調査員  情報保護リーダー  インサイダー リスク管理管理者  インサイダー リスク管理の分析  インサイダー リスク管理の承認  インサイダー リスク管理監査  インサイダー リスク管理グラフ閲覧者  内部関係者リスク管理調査  インサイダー リスク管理レポート管理者  インサイダー リスク管理セッション  分析情報閲覧者  Purview エージェント分析  Purview エージェントのデプロイ  Purview Copilot ワークスペース共同作成者  Purview 評価管理者  レビュー  スキャンリーダー  ソース リーダー  閲覧専用ケース |
+| **Data Security ビューアー** | データセキュリティ・ポスチャー・マネジメント(DSPM)ダッシュボードのインサイトおよびAIのセキュリティダッシュボードへの読み取り専用アクセス。これにはAIリスクスコアカードやAIインベントリ(Microsoft Copilot、Copilot Studioエージェント、Microsoft Foundryアプリケーションおよびエージェント、サードパーティモデルやエージェント)が含まれます。 メンバーは、アンマネージド AI エージェントとシャドウ AI エージェントを表示し、Security Copilotを使用して詳細情報を表示できます。 | データ セキュリティ ビューアー |
+| **データソース管理者** | データ ソースとデータ スキャンを管理します。 | 資格情報閲覧者  資格情報書き込みツール  スキャンリーダー  スキャン ライター  ソース リーダー  ソース ライター |
+| **eDiscovery Manager** | メンバーは、メールボックス、SharePoint サイト、OneDrive の場所に対して検索と保留を実行できます。 メンバーは、電子情報開示ケースの作成と管理、ケースへのメンバーの追加と削除、ケースに関連付けられているコンテンツ検索の作成と編集、電子情報開示 (Premium) のケース データへのアクセスを行うこともできます。  電子情報開示管理者は電子情報開示マネージャー役割グループのメンバーで、追加のアクセス許可が割り当てられています。 電子情報開示マネージャーが実行できるタスクに加えて、電子情報開示管理者は次のことができます。<br>- 組織内のすべての電子情報開示ケースの表示。<br>- 自分自身をケースのメンバーとして追加した後、eDiscovery ケースを管理します。<br><br> 電子情報開示マネージャーと電子情報開示管理者の主な違いは、電子情報開示管理者が Microsoft Purview ポータルの **電子情報開示ケース** ページに一覧表示されているすべてのケースにアクセスできることです。 電子情報開示マネージャーは、作成したケースまたはメンバーであるケースにのみアクセスできます。 ユーザーを電子情報開示管理者にする方法の詳細については、「 [Microsoft Purview ポータルで電子情報開示アクセス許可を割り当てる](https://learn.microsoft.com/ja-jp/purview/ediscovery-assign-permissions)」を参照してください。 | ケース管理  コミュニケーション  コンプライアンス検索  カストディアン  エクスポート  保留  レビュー セット タグの管理  プレビュー  レビュー  RMS の暗号化解除 |
 | **Exact Data Match アップロード管理者** | Exact Data Match 用のデータをアップロードしてください。 | 完全一致データのアップロード管理 |
-| **グローバル リーダー** | メンバーは、レポート、アラートへの読み取り専用アクセス権を持ち、すべての構成と設定を表示できます。  グローバル リーダーとセキュリティ リーダーの主な違いは、グローバル リーダーが **構成と設定**にアクセスできることです。 | Compliance Manager 閲覧者  セキュリティ リーダー  秘密度ラベル閲覧者  サービス保証ビュー  閲覧専用の監査ログ  閲覧専用デバイス管理  閲覧専用の DLP コンプライアンス管理  閲覧専用 IB コンプライアンス管理  閲覧限定のアラートの管理  "View-Only Recipients/表示専用受信者"  閲覧専用レコード管理  閲覧限定の保持の管理 |
+| **グローバル閲覧者** | メンバーは、レポート、アラートへの読み取り専用アクセス権を持ち、すべての構成と設定を表示できます。  グローバル リーダーとセキュリティ リーダーの主な違いは、グローバル リーダーが **構成と設定**にアクセスできることです。 | Compliance Manager 閲覧者  セキュリティ リーダー  秘密度ラベル閲覧者  サービス保証ビュー  閲覧専用の監査ログ  閲覧専用デバイス管理  閲覧専用の DLP コンプライアンス管理  閲覧専用 IB コンプライアンス管理  閲覧限定のアラートの管理  "View-Only Recipients/表示専用受信者"  閲覧専用レコード管理  閲覧限定の保持の管理 |
 | **情報保護** | 秘密度ラベルとそのポリシー、DLP、すべての分類子の種類、アクティビティとコンテンツ エクスプローラー、およびすべての関連レポートを含むすべての情報保護機能を完全に制御します。 | データ分類コンテンツのダウンロード  データ分類コンテンツ ビューアー  データ分類リスト ビューアー  データ マップ リーダー  情報保護管理者  Information Protection アナリスト  情報保護調査員  情報保護リーダー  分析情報閲覧者  Purview エージェント分析  Purview エージェントのデプロイ  Purview Copilot ワークスペース共同作成者  Purview 評価管理者  スキャンリーダー  ソース リーダー |
-| **Information Protection ABAC 属性割り当て管理者²** | ユーザーやサービスプリンシパルなど、サポート対象のM365 Info Protect属性を割り当てたり削除したりします。 | 情報保護 ABAC 属性割り当て管理者 Information Protection ABAC属性定義リーダー |
+| **Information Protection ABAC 属性割り当て管理者**² | ユーザーやサービスプリンシパルなど、サポート対象のM365 Info Protect属性を割り当てたり削除したりします。 | 情報保護 ABAC 属性割り当て管理者 Information Protection ABAC属性定義リーダー |
 | **Information Protection ABAC 属性割り当て閲覧者**² | サポートされているオブジェクトのM365 Info Protect属性を読んでください。 | Information Protection ABAC属性割り当てリーダー |
-| **Information Protection ABAC 属性定義管理者²** | サポート対象オブジェクトに割り当てられる有効なM365 Info Protect属性セットを定義してください。 これらの属性を有効化・無効化します。 | 情報保護 ABAC 属性定義管理者 |
+| **Information Protection ABAC 属性定義管理者**² | サポート対象オブジェクトに割り当てられる有効なM365 Info Protect属性セットを定義してください。 これらの属性を有効化・無効化します。 | 情報保護 ABAC 属性定義管理者 |
 | **Information Protection ABAC 属性定義リーダー²** | M365 Info Protect 属性の定義を読んでください。 | Information Protection ABAC属性定義リーダー |
 | **Information Protection ABAC ポリシー管理者**² | M365 ABAC必須アクセス制御の判定を制御するために、M365 Info Protect ABACポリシーおよびルールを定義します。 これらのポリシーやルールを作成、閲覧、編集、削除、有効化、無効化してください。 | 情報保護 ABAC ポリシー管理者 Information Protection ABAC属性定義リーダー |
-| **Information Protection ABAC ポリシーリーダーズ**² | M365 Info Protect ABACのポリシーとルールをご覧ください。 | 情報保護 ABAC ポリシー閲覧者 |
-| **情報保護管理者** | DLP ポリシー、秘密度ラベルとそのポリシー、およびすべての分類子の種類を作成、編集、削除します。 自動ラベル付けポリシーのエンドポイント DLP 設定とシミュレーション モードを管理します。 | データ マップ リーダー  情報保護管理者  分析情報閲覧者  Purview Copilot ワークスペース共同作成者  Purview 評価管理者  スキャンリーダー  ソース リーダー |
+| **Information Protection ABAC ポリシー閲覧者**² | M365 Info Protect ABACのポリシーとルールをご覧ください。 | 情報保護 ABAC ポリシー閲覧者 |
+| **Information Protection 管理者** | DLP ポリシー、秘密度ラベルとそのポリシー、およびすべての分類子の種類を作成、編集、削除します。 自動ラベル付けポリシーのエンドポイント DLP 設定とシミュレーション モードを管理します。 | データ マップ リーダー  情報保護管理者  分析情報閲覧者  Purview Copilot ワークスペース共同作成者  Purview 評価管理者  スキャンリーダー  ソース リーダー |
 | **Information Protection アナリスト** | DLP アラートとアクティビティ エクスプローラーにアクセスして管理します。 DLP ポリシー、秘密度ラベルとそのポリシー、およびすべての種類の分類子への閲覧専用アクセス。 | データ分類リスト ビューアー  データ マップ リーダー  Information Protection アナリスト  分析情報閲覧者  Purview エージェント分析  Purview エージェントのデプロイ  Purview Copilot ワークスペース共同作成者  Purview 評価管理者 |
-| **Information Protection 調査担当者** | DLP アラート、アクティビティ エクスプローラー、コンテンツ エクスプローラーにアクセスして管理します。 DLP ポリシー、秘密度ラベルとそのポリシー、およびすべての種類の分類子への閲覧専用アクセス。 | データ分類コンテンツのダウンロード  データ分類コンテンツ ビューアー  データ分類リスト ビューアー  データ マップ リーダー  Information Protection アナリスト  情報保護調査員  分析情報閲覧者  Purview エージェント分析  Purview エージェントのデプロイ  Purview Copilot ワークスペース共同作成者  Purview 評価管理者  スキャンリーダー  ソース リーダー |
-| **情報保護リーダー** | DLP ポリシーと秘密度ラベルとそのポリシーに関するレポートへの表示専用アクセス。 | 情報保護リーダー |
-| **インサイダー リスクの管理** | この役割グループを使用して、単一グループで組織のインサイダー リスク管理を管理します。 指定された管理者、アナリスト、および調査担当者のすべてのユーザー アカウントを追加して、インサイダー リスク管理権限を 1 つのグループに構成できます。 この役割グループには、すべてのインサイダー リスク管理権限の役割が含まれています。 この役割グループは、インサイダー リスク管理を迅速に開始する最も簡単な方法であり、個別のユーザー グループに対して個別のアクセス許可を定義する必要がない組織に適しています。 | ケース管理  カストディアン  Data Connector 管理者  データ セキュリティ調査の共同作成者  インサイダー リスク管理管理者  インサイダー リスク管理の分析  インサイダー リスク管理の承認  インサイダー リスク管理監査  インサイダー リスク管理グラフ閲覧者  内部関係者リスク管理調査  インサイダー リスク管理レポート管理者  インサイダー リスク管理セッション  Purview エージェント分析  Purview エージェントのデプロイ  Purview Copilot ワークスペース共同作成者  レビュー  閲覧専用ケース |
-| **Insider Risk Management 管理者** | この役割グループを使用して、最初にインサイダー リスク管理を構成し、後でインサイダー リスク管理者を定義されたグループに分離します。 この役割グループのユーザーは、インサイダー リスク管理ポリシー、グローバル設定、および役割グループの割り当てを作成、読み取り、更新、および削除できます。 | ケース管理  Data Connector 管理者  インサイダー リスク管理管理者  Purview Copilot ワークスペース共同作成者  閲覧専用ケース |
-| **インサイダー リスク管理アナリスト** | このグループを使用して、インサイダー リスク ケース アナリストとして機能するユーザーにアクセス許可を割り当てます。 この役割グループのユーザーは、すべてのインサイダー リスク管理アラート、ケース、および通知テンプレートにアクセスできます。 インサイダー リスク コンテンツ エクスプローラーにアクセスすることはできません。 | ケース管理  インサイダー リスク管理の分析  インサイダー リスク管理グラフ閲覧者  Purview エージェント分析  Purview エージェントのデプロイ  Purview Copilot ワークスペース共同作成者  閲覧専用ケース |
-| **インサイダー リスク管理の承認者** | 内部承認用のみ。 | インサイダー リスク管理の承認  Purview Copilot ワークスペース共同作成者 |
+| **Information Protection 調査官** | DLP アラート、アクティビティ エクスプローラー、コンテンツ エクスプローラーにアクセスして管理します。 DLP ポリシー、秘密度ラベルとそのポリシー、およびすべての種類の分類子への閲覧専用アクセス。 | データ分類コンテンツのダウンロード  データ分類コンテンツ ビューアー  データ分類リスト ビューアー  データ マップ リーダー  Information Protection アナリスト  情報保護調査員  分析情報閲覧者  Purview エージェント分析  Purview エージェントのデプロイ  Purview Copilot ワークスペース共同作成者  Purview 評価管理者  スキャンリーダー  ソース リーダー |
+| **Information Protection 閲覧者** | DLP ポリシーと秘密度ラベルとそのポリシーに関するレポートへの表示専用アクセス。 | 情報保護リーダー |
+| **インサイダー リスク管理** | この役割グループを使用して、単一グループで組織のインサイダー リスク管理を管理します。 指定された管理者、アナリスト、および調査担当者のすべてのユーザー アカウントを追加して、インサイダー リスク管理権限を 1 つのグループに構成できます。 この役割グループには、すべてのインサイダー リスク管理権限の役割が含まれています。 この役割グループは、インサイダー リスク管理を迅速に開始する最も簡単な方法であり、個別のユーザー グループに対して個別のアクセス許可を定義する必要がない組織に適しています。 | ケース管理  カストディアン  Data Connector 管理者  データ セキュリティ調査の共同作成者  インサイダー リスク管理管理者  インサイダー リスク管理の分析  インサイダー リスク管理の承認  インサイダー リスク管理監査  インサイダー リスク管理グラフ閲覧者  内部関係者リスク管理調査  インサイダー リスク管理レポート管理者  インサイダー リスク管理セッション  Purview エージェント分析  Purview エージェントのデプロイ  Purview Copilot ワークスペース共同作成者  レビュー  閲覧専用ケース |
+| **インサイダーリスクマネジメント管理者** | この役割グループを使用して、最初にインサイダー リスク管理を構成し、後でインサイダー リスク管理者を定義されたグループに分離します。 この役割グループのユーザーは、インサイダー リスク管理ポリシー、グローバル設定、および役割グループの割り当てを作成、読み取り、更新、および削除できます。 | ケース管理  Data Connector 管理者  インサイダー リスク管理管理者  Purview Copilot ワークスペース共同作成者  閲覧専用ケース |
+| **インサイダーリスクマネジメントアナリスト** | このグループを使用して、インサイダー リスク ケース アナリストとして機能するユーザーにアクセス許可を割り当てます。 この役割グループのユーザーは、すべてのインサイダー リスク管理アラート、ケース、および通知テンプレートにアクセスできます。 インサイダー リスク コンテンツ エクスプローラーにアクセスすることはできません。 | ケース管理  インサイダー リスク管理の分析  インサイダー リスク管理グラフ閲覧者  Purview エージェント分析  Purview エージェントのデプロイ  Purview Copilot ワークスペース共同作成者  閲覧専用ケース |
+| **インサイダーリスク管理承認者** | 内部承認用のみ。 | インサイダー リスク管理の承認  Purview Copilot ワークスペース共同作成者 |
 | **インサイダーリスク管理監査人** | このグループを使用して、インサイダー リスク管理アクティビティを監査するユーザーにアクセス許可を割り当てます。 この役割グループのユーザーは、インサイダー リスク監査ログにアクセスできます。 | インサイダー リスク管理監査  Purview Copilot ワークスペース共同作成者 |
-| **インサイダー リスク管理調査担当者** | このグループを使用して、インサイダー リスク データ調査員として機能するユーザーにアクセス許可を割り当てます。 この役割グループのユーザーは、すべてのケースについて、インサイダー リスク管理アラート、ケース、通知テンプレート、およびコンテンツ エクスプローラーにアクセスできます。 | ケース管理  カストディアン  データ セキュリティ調査の共同作成者  インサイダー リスク管理グラフ閲覧者  内部関係者リスク管理調査  Purview エージェント分析  Purview エージェントのデプロイ  Purview Copilot ワークスペース共同作成者  レビュー  閲覧専用ケース |
-| **インサイダー リスク管理セッションの承認者** | 内部承認用のみ。 | インサイダー リスク管理セッション |
-| **IRM 貢献者** | この役割グループは表示されますが、バックグラウンド サービスでのみ使用されます。 | Insider Risk Management の永続的な貢献  インサイダー リスク管理の一時共同作成 |
+| **インサイダーリスクマネジメント調査員** | このグループを使用して、インサイダー リスク データ調査員として機能するユーザーにアクセス許可を割り当てます。 この役割グループのユーザーは、すべてのケースについて、インサイダー リスク管理アラート、ケース、通知テンプレート、およびコンテンツ エクスプローラーにアクセスできます。 | ケース管理  カストディアン  データ セキュリティ調査の共同作成者  インサイダー リスク管理グラフ閲覧者  内部関係者リスク管理調査  Purview エージェント分析  Purview エージェントのデプロイ  Purview Copilot ワークスペース共同作成者  レビュー  閲覧専用ケース |
+| **インサイダーリスクマネジメントセッション承認者** | 内部承認用のみ。 | インサイダー リスク管理セッション |
+| **IRM 共同作成者** | この役割グループは表示されますが、バックグラウンド サービスでのみ使用されます。 | Insider Risk Management の永続的な貢献  インサイダー リスク管理の一時共同作成 |
 | **ナレッジ管理者** | 知識の構成、学習、トレーニングの割り当て、その他のインテリジェントな機能。 | ナレッジ管理者 |
-| **メールフロー管理者** | メンバーは、Defender ポータルでメール フローの分析情報とレポートを監視および表示できます。 グローバル管理者はこのグループに通常のユーザーを追加できますが、ユーザーが Exchange 管理 グループのメンバーでない場合、ユーザーは Exchange 管理者関連のタスクにアクセスできません。 | Exchange 管理者  閲覧専用の受信者 |
-| **組織の管理**¹ | メンバーは、これらのポータルの機能にアクセスするためのアクセス許可を制御したり、デバイス管理、データ損失防止、レポート、および保存の設定を管理することもできます。  グローバル管理者ではないユーザーは、Microsoft 365 (旧称 Mobile デバイス管理 または MDM) の基本的なモビリティとセキュリティによって管理されているデバイスを表示してアクションを実行するには、Exchange 管理者である必要があります。  グローバル管理者はこの役割グループのメンバーとして自動的に追加されますが、[セキュリティ & コンプライアンス PowerShell](https://learn.microsoft.com/ja-jp/powershell/module/exchangepowershell/get-rolegroupmember) の [Get-RoleGroupMember](https://learn.microsoft.com/ja-jp/powershell/module/exchangepowershell/get-rolegroupmember) コマンドレットの出力には表示されません。 **重要**: Microsoft は、最小限の特権の原則を強くお勧めします。 アカウントにタスクを実行するために必要な最小限のアクセス許可のみを割り当てることは、セキュリティ リスクを軽減し、組織の全体的な保護を強化するのに役立ちます。 グローバル管理者は非常に特権的な役割であり、既存のロールを使用できない場合の緊急時に限定する必要があります。 | 管理ユニット拡張機能マネージャー  監査ログ  ケース管理  コミュニケーション コンプライアンスの管理者  コミュニケーション コンプライアンス ケース管理  コンプライアンス管理者  コンプライアンス マネージャー管理  コンプライアンス検索  Data Connector 管理者  データ セキュリティ調査の管理  データ セキュリティ調査の共同作成者  デバイスの管理  DLP コンプライアンス管理  保留  IB コンプライアンス管理  インサイダー リスク管理管理者  ライセンス使用状況閲覧者  通知の管理  組織の構成  優先クリーンアップ管理者  優先度クリーンアップ ビューアー  Purview 使用量管理  Purview Copilot ワークスペース共同作成者  隔離  RecordManagement  保存管理  ロール管理  スコープ マネージャー 検索と削除  セキュリティ管理者  セキュリティ リーダー  秘密度ラベル管理者  秘密度ラベル閲覧者  サービス保証ビュー  タグの投稿者  タグ マネージャー  タグ リーダー  閲覧専用の監査ログ  閲覧専用ケース  閲覧専用デバイス管理  閲覧専用の DLP コンプライアンス管理  閲覧専用 IB コンプライアンス管理  閲覧限定のアラートの管理  "View-Only Recipients/表示専用受信者"  閲覧専用レコード管理  閲覧限定の保持の管理 |
+| **MailFlow 管理者** | メンバーは、Defender ポータルでメール フローの分析情報とレポートを監視および表示できます。 グローバル管理者はこのグループに通常のユーザーを追加できますが、ユーザーが Exchange 管理 グループのメンバーでない場合、ユーザーは Exchange 管理者関連のタスクにアクセスできません。 | Exchange 管理者  閲覧専用の受信者 |
+| **組織管理**¹ | メンバーは、これらのポータルの機能にアクセスするためのアクセス許可を制御したり、デバイス管理、データ損失防止、レポート、および保存の設定を管理することもできます。  グローバル管理者ではないユーザーは、Microsoft 365 (旧称 Mobile デバイス管理 または MDM) の基本的なモビリティとセキュリティによって管理されているデバイスを表示してアクションを実行するには、Exchange 管理者である必要があります。  グローバル管理者はこの役割グループのメンバーとして自動的に追加されますが、[セキュリティ & コンプライアンス PowerShell](https://learn.microsoft.com/ja-jp/powershell/module/exchangepowershell/get-rolegroupmember) の [Get-RoleGroupMember](https://learn.microsoft.com/ja-jp/powershell/module/exchangepowershell/get-rolegroupmember) コマンドレットの出力には表示されません。 **重要**: Microsoft は、最小権限の原則を強く提唱しています。 アカウントにタスクを実行するために必要な最小限のアクセス許可のみを割り当てることは、セキュリティ リスクを軽減し、組織の全体的な保護を強化するのに役立ちます。 グローバル管理者は非常に特権的な役割であり、既存のロールを使用できない場合の緊急時に限定する必要があります。 | 管理ユニット拡張機能マネージャー  監査ログ  ケース管理  コミュニケーション コンプライアンスの管理者  コミュニケーション コンプライアンス ケース管理  コンプライアンス管理者  コンプライアンス マネージャー管理  コンプライアンス検索  Data Connector 管理者  データ セキュリティ調査の管理  データ セキュリティ調査の共同作成者  デバイスの管理  DLP コンプライアンス管理  保留  IB コンプライアンス管理  インサイダー リスク管理管理者  ライセンス使用状況閲覧者  通知の管理  組織の構成  優先クリーンアップ管理者  優先度クリーンアップ ビューアー  Purview 使用量管理  Purview Copilot ワークスペース共同作成者  隔離  RecordManagement  保存管理  ロール管理  スコープ マネージャー 検索と削除  セキュリティ管理者  セキュリティ リーダー  秘密度ラベル管理者  秘密度ラベル閲覧者  サービス保証ビュー  タグの投稿者  タグ マネージャー  タグ リーダー  閲覧専用の監査ログ  閲覧専用ケース  閲覧専用デバイス管理  閲覧専用の DLP コンプライアンス管理  閲覧専用 IB コンプライアンス管理  閲覧限定のアラートの管理  "View-Only Recipients/表示専用受信者"  閲覧専用レコード管理  閲覧限定の保持の管理 |
 | **プライバシー管理** | Microsoft Purview ポータルでプライバシー管理ソリューションのアクセス制御を管理します。 | ケース管理  コンプライアンス マネージャーの投稿  Compliance Manager 閲覧者  コンプライアンス検索  カストディアン  データ分類コンテンツ ビューアー  データ分類リスト ビューアー  データ マップ リーダー  エクスポート  分析情報閲覧者  レビュー セット タグの管理  プレビュー  プライバシー管理者  プライバシー管理の分析  プライバシー管理の調査  プライバシー管理の永続的な共同作成  プライバシー管理の一時共同作成  プライバシー管理ビューアー  レビュー  ソース リーダー  サブジェクト権利要求の管理  閲覧専用ケース |
-| **プライバシー管理管理者** | ポリシーを作成/編集し、グローバル設定を定義できるプライバシー管理ソリューションの管理者。 | ケース管理  コンプライアンス マネージャーの投稿  Compliance Manager 閲覧者  コンプライアンス検索  カストディアン  データ マップ リーダー  エクスポート  分析情報閲覧者  レビュー セット タグの管理  プレビュー  プライバシー管理者  レビュー  ソース リーダー  閲覧専用ケース |
+| **Privacy Management 管理者** | ポリシーを作成/編集し、グローバル設定を定義できるプライバシー管理ソリューションの管理者。 | ケース管理  コンプライアンス マネージャーの投稿  Compliance Manager 閲覧者  コンプライアンス検索  カストディアン  データ マップ リーダー  エクスポート  分析情報閲覧者  レビュー セット タグの管理  プレビュー  プライバシー管理者  レビュー  ソース リーダー  閲覧専用ケース |
 | **プライバシー管理アナリスト** | ポリシーの一致を調査し、メッセージメタデータを表示し、修復アクションを実行できるプライバシー管理ソリューションのアナリスト。 | ケース管理  Compliance Manager 閲覧者  コンプライアンス検索  カストディアン  データ分類リスト ビューアー  データ マップ リーダー  エクスポート  分析情報閲覧者  レビュー セット タグの管理  プレビュー  プライバシー管理の分析  レビュー  閲覧専用ケース |
-| **プライバシー管理の投稿者** | プライバシー管理ケースの共同作成者アクセスを管理します。 | Compliance Manager 閲覧者  コンプライアンス検索  カストディアン  データ マップ リーダー  エクスポート  レビュー セット タグの管理  プレビュー  プライバシー管理の永続的な共同作成  プライバシー管理の一時共同作成  レビュー |
-| **プライバシー管理調査員** | ポリシーの一致を調査し、メッセージ コンテンツを表示し、修復アクションを実行できるプライバシー管理ソリューションの調査担当者。 | ケース管理  Compliance Manager 閲覧者  コンプライアンス検索  カストディアン  データ分類コンテンツ ビューアー  データ分類リスト ビューアー  データ マップ リーダー  エクスポート  分析情報閲覧者  レビュー セット タグの管理  プレビュー  プライバシー管理の調査  レビュー  閲覧専用ケース |
-| **プライバシー管理閲覧者** | 使用可能なダッシュボードとウィジェットにアクセスできるプライバシー管理ソリューションのビューアー。 | Compliance Manager 閲覧者  データ分類リスト ビューアー  データ マップ リーダー  エクスポート  分析情報閲覧者  プレビュー  プライバシー管理ビューアー  レビュー |
+| **Privacy Management 共同作成者** | プライバシー管理ケースの共同作成者アクセスを管理します。 | Compliance Manager 閲覧者  コンプライアンス検索  カストディアン  データ マップ リーダー  エクスポート  レビュー セット タグの管理  プレビュー  プライバシー管理の永続的な共同作成  プライバシー管理の一時共同作成  レビュー |
+| **Privacy Management 調査員** | ポリシーの一致を調査し、メッセージ コンテンツを表示し、修復アクションを実行できるプライバシー管理ソリューションの調査担当者。 | ケース管理  Compliance Manager 閲覧者  コンプライアンス検索  カストディアン  データ分類コンテンツ ビューアー  データ分類リスト ビューアー  データ マップ リーダー  エクスポート  分析情報閲覧者  レビュー セット タグの管理  プレビュー  プライバシー管理の調査  レビュー  閲覧専用ケース |
+| **Privacy Management ビューアー** | 使用可能なダッシュボードとウィジェットにアクセスできるプライバシー管理ソリューションのビューアー。 | Compliance Manager 閲覧者  データ分類リスト ビューアー  データ マップ リーダー  エクスポート  分析情報閲覧者  プレビュー  プライバシー管理ビューアー  レビュー |
 | **Purview 管理者** | ドメインを作成、編集、削除し、ロールの割り当てを実行します。 | 管理ユニット拡張機能マネージャー  Purview Domain Manager ロール管理 |
 | **Purview エージェント管理** | Purview 内で AI エージェントを有効、セットアップ、管理するには | Purview エージェントのデプロイ  Purview コンテンツ アナリスト |
-| **Purview 使用量管理** | Purview の従量課金レポートへのアクセス権を割り当てます。 | Purview 使用量管理者 |
-| **検疫管理者** | メンバーは、すべての検疫アクションにアクセスできます。 詳細については、「[検疫されたメッセージとファイルを管理者として管理する](https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-admin-manage-messages-files)」を参照してください。 | 隔離 |
+| **Purview 消費管理** | Purview の従量課金レポートへのアクセス権を割り当てます。 | Purview 使用量管理者 |
+| **隔離管理者** | メンバーは、すべての検疫アクションにアクセスできます。 詳細については、「[検疫されたメッセージとファイルを管理者として管理する](https://learn.microsoft.com/ja-jp/defender-office-365/quarantine-admin-manage-messages-files)」を参照してください。 | 隔離 |
 | **レコード管理** | メンバーは、保持ラベルや廃棄レビューなど、レコード管理のすべての側面を構成できます。 | 処分管理  RecordManagement  保存管理  スコープ マネージャー |
 | **レビュー担当者** | メンバーは、 [電子情報開示 (Premium)](https://learn.microsoft.com/ja-jp/purview/ediscovery-overview) ケースでレビュー セットにアクセスできます。 この役割グループのメンバーは、Microsoft Purview ポータルの **電子情報開示 &gt; 詳細** ページで、メンバーであるケースの一覧を表示して開くことができます。 ユーザーが電子情報開示 (Premium) ケースにアクセスした後、[ **レビュー セット** ] を選択してケース データにアクセスできます。 このロールでは、ケースに関連付けられているコレクション検索の結果をプレビューしたり、他の検索タスクやケース管理タスクを実行したりすることはできません。 この役割グループのメンバーは、レビュー セット内のデータにのみアクセスできます。 | レビュー |
 | **セキュリティ管理者** | メンバーは、Identity Protection Center、Privileged Identity Management、Microsoft 365 Service Health の監視、Defender およびコンプライアンス ポータルの多くのセキュリティ機能にアクセスできます。  既定では、この役割グループにメンバーが含まれていないように見える場合があります。 ただし、Microsoft Entra IDのセキュリティ管理者ロールはこの役割グループに割り当てられます。 そのため、この役割グループは、セキュリティ管理者ロールの機能とメンバーシップをMicrosoft Entra IDから継承します。  アクセス許可を一元的に管理するには、Microsoft Entra 管理センターでグループ メンバーを追加および削除します。 詳細については、「[Microsoft Entra組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)」を参照してください。 これらのポータル (メンバーシップまたはロール) でこの役割グループを編集した場合、それらの変更はセキュリティとコンプライアンスの領域にのみ適用され、他のサービスには適用されません。  この役割グループには、セキュリティ閲覧者ロールのすべての読み取り専用アクセス許可と、同じサービスに対する多くの追加の管理アクセス許可が含まれています。Azure Information Protection、Identity Protection Center、Privileged Identity Management、Microsoft 365 Service Health の監視、Defender とコンプライアンスポータル。 | 監査ログ  コンプライアンス マネージャー管理  データ セキュリティ調査の共同作成者  デバイスの管理  DLP コンプライアンス管理  IB コンプライアンス管理  通知の管理  Purview Copilot ワークスペース共同作成者  隔離  セキュリティ管理者  秘密度ラベル管理者  タグの投稿者  タグ マネージャー  タグ リーダー  閲覧専用の監査ログ  閲覧専用デバイス管理  閲覧専用の DLP コンプライアンス管理  閲覧専用 IB コンプライアンス管理  閲覧限定のアラートの管理 |
 | **セキュリティ オペレーター** | メンバーは、セキュリティ アラートを管理したり、セキュリティ機能のレポートや設定を表示したりできます。 | コンプライアンス検索  データ セキュリティ調査の共同作成者  通知の管理  Purview Copilot ワークスペース共同作成者  セキュリティ リーダー  タグの投稿者  タグ リーダー  テナント許可/ブロック リスト マネージャー  閲覧専用の監査ログ  閲覧専用デバイス管理  閲覧専用の DLP コンプライアンス管理  閲覧専用 IB コンプライアンス管理  閲覧限定のアラートの管理 |
-| **セキュリティ リーダー** | メンバーは、Identity Protection Center、Privileged Identity Management、Microsoft 365 Service Health の監視、Defender およびコンプライアンス ポータルの多くのセキュリティ機能への読み取り専用アクセス権を持ちます。  既定では、この役割グループにメンバーが含まれていないように見える場合があります。 ただし、Microsoft Entra IDのセキュリティ閲覧者ロールはこの役割グループに割り当てられます。 そのため、この役割グループは、セキュリティ閲覧者ロールの機能とメンバーシップをMicrosoft Entra IDから継承します。  アクセス許可を一元的に管理するには、Microsoft Entra 管理センターでグループ メンバーを追加および削除します。 詳細については、「[Microsoft Entra組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)」を参照してください。 ポータル (メンバーシップまたはロール) でこの役割グループを編集する場合、これらの変更はセキュリティとコンプライアンスの領域にのみ適用され、他のサービスには適用されません。 | Compliance Manager 閲覧者  セキュリティ リーダー  秘密度ラベル閲覧者  タグ リーダー  閲覧専用デバイス管理  閲覧専用の DLP コンプライアンス管理  閲覧専用 IB コンプライアンス管理  閲覧限定のアラートの管理 |
-| **サービス アシュアランス ユーザー** | メンバーは、Microsoft Purview ポータルの [サービス アシュアランス] セクションにアクセスできます。 サービス アシュアランスでは、Microsoft 365 に格納されるお客様のデータに対する Microsoft のセキュリティの取り扱いが記載されたレポートやドキュメントが提供されています。 また、Microsoft 365 に関する独立した Microsoft 以外の監査レポートも提供します。 詳細については、 [Microsoft Purview ポータルのサービス保証に関するページを](https://learn.microsoft.com/ja-jp/purview/service-assurance)参照してください。 | サービス保証ビュー |
-| **サブジェクト権限要求管理者** | サブジェクト権限要求を作成します。 | ケース管理  コンプライアンス マネージャーの投稿  Compliance Manager 閲覧者  コンプライアンス検索  カストディアン  エクスポート  レビュー セット タグの管理  プレビュー  レビュー  サブジェクト権利要求の管理  閲覧専用ケース |
-| **サブジェクト権利要求の承認者** | データ主体の権利要求を承認できる承認者。 | Compliance Manager 閲覧者  コンプライアンス検索  カストディアン  エクスポート  レビュー セット タグの管理  プレビュー  レビュー  サブジェクト権利要求の承認者 |
-| **監督レビュー** | メンバーは、組織で確認の対象となる通信を定義するポリシーを作成および管理できます。 詳細については、「[organizationの通信コンプライアンス ポリシーを構成する](https://learn.microsoft.com/ja-jp/purview/communication-compliance-configure)」を参照してください。 | 監督レビュー管理者 |
+| **セキュリティ閲覧者** | メンバーは、Identity Protection Center、Privileged Identity Management、Microsoft 365 Service Health の監視、Defender およびコンプライアンス ポータルの多くのセキュリティ機能への読み取り専用アクセス権を持ちます。  既定では、この役割グループにメンバーが含まれていないように見える場合があります。 ただし、Microsoft Entra IDのセキュリティ閲覧者ロールはこの役割グループに割り当てられます。 そのため、この役割グループは、セキュリティ閲覧者ロールの機能とメンバーシップをMicrosoft Entra IDから継承します。  アクセス許可を一元的に管理するには、Microsoft Entra 管理センターでグループ メンバーを追加および削除します。 詳細については、「[Microsoft Entra組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)」を参照してください。 ポータル (メンバーシップまたはロール) でこの役割グループを編集する場合、これらの変更はセキュリティとコンプライアンスの領域にのみ適用され、他のサービスには適用されません。 | Compliance Manager 閲覧者  セキュリティ リーダー  秘密度ラベル閲覧者  タグ リーダー  閲覧専用デバイス管理  閲覧専用の DLP コンプライアンス管理  閲覧専用 IB コンプライアンス管理  閲覧限定のアラートの管理 |
+| **サービス保証ユーザー** | メンバーは、Microsoft Purview ポータルの [サービス アシュアランス] セクションにアクセスできます。 サービス アシュアランスでは、Microsoft 365 に格納されるお客様のデータに対する Microsoft のセキュリティの取り扱いが記載されたレポートやドキュメントが提供されています。 また、Microsoft 365 に関する独立した Microsoft 以外の監査レポートも提供します。 詳細については、 [Microsoft Purview ポータルのサービス保証に関するページを](https://learn.microsoft.com/ja-jp/purview/service-assurance)参照してください。 | サービス保証ビュー |
+| **データ主体の権利要求管理者** | サブジェクト権限要求を作成します。 | ケース管理  コンプライアンス マネージャーの投稿  Compliance Manager 閲覧者  コンプライアンス検索  カストディアン  エクスポート  レビュー セット タグの管理  プレビュー  レビュー  サブジェクト権利要求の管理  閲覧専用ケース |
+| **対象者の権利に関する要求の承認者** | データ主体の権利要求を承認できる承認者。 | Compliance Manager 閲覧者  コンプライアンス検索  カストディアン  エクスポート  レビュー セット タグの管理  プレビュー  レビュー  サブジェクト権利要求の承認者 |
+| **監督審査** | メンバーは、組織で確認の対象となる通信を定義するポリシーを作成および管理できます。 詳細については、「[organizationの通信コンプライアンス ポリシーを構成する](https://learn.microsoft.com/ja-jp/purview/communication-compliance-configure)」を参照してください。 | 監督レビュー管理者 |
 
 注:
 
@@ -7825,131 +7672,131 @@ Defender for Office 365または Microsoft Purview でアクセス許可を管�
 
 | 役割 | 説明 | 既定の役割グループの割り当て |
 | --- | --- | --- |
-| **管理 ユニット拡張マネージャー** | AUE を使用するためのアクセス許可を割り当てます。 | コンプライアンス管理者  組織の管理  Purview 管理者 |
-| ^\*^**AI 管理者** | [Microsoft Entra組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#ai-administrator)でこのロールに記載されている機能に加えて、このロールは、AI 用データ セキュリティ態勢管理 (クラシック) のすべてのページへの読み取り専用アクセスと、データ セキュリティ態勢管理のプレビュー バージョンの AI 関連データへの読み取り専用アクセスに使用します。 このロールは、AI 操作のプロンプトと応答を読み取るアクセス権を持っていません。 | AI 管理者 |
-| ^\*^**攻撃シミュレーターの管理** | このロールは使用しないでください。 Microsoft Entra IDで[攻撃シミュレーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#attack-simulation-administrator)ロールを使用します。 | 攻撃シミュレーター管理者 |
-| ^\*^**攻撃シミュレーター ペイロード作成者** | ポータルではこのロールを使用しないでください。 Microsoft Entra IDで対応するロールを使用します。 | 攻撃シミュレーター ペイロード作成者 |
+| **管理ユニットエクステンションマネージャー** | AUE を使用するためのアクセス許可を割り当てます。 | コンプライアンス管理者  組織の管理  Purview 管理者 |
+| ^\*^**AI管理者** | [Microsoft Entra組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#ai-administrator)でこのロールに記載されている機能に加えて、このロールは、AI 用データ セキュリティ態勢管理 (クラシック) のすべてのページへの読み取り専用アクセスと、データ セキュリティ態勢管理のプレビュー バージョンの AI 関連データへの読み取り専用アクセスに使用します。 このロールは、AI 操作のプロンプトと応答を読み取るアクセス権を持っていません。 | AI 管理者 |
+| ^\*^**アタックシミュレーター管理者** | このロールは使用しないでください。 Microsoft Entra IDで[攻撃シミュレーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#attack-simulation-administrator)ロールを使用します。 | 攻撃シミュレーター管理者 |
+| ^\*^**Attack Simulator ペイロード作成者** | ポータルではこのロールを使用しないでください。 Microsoft Entra IDで対応するロールを使用します。 | 攻撃シミュレーター ペイロード作成者 |
 | **監査ログ** | organizationの監査を有効にして構成し、organizationの監査レポートを表示してから、これらのレポートをファイルにエクスポートします。 | 監査マネージャー  組織の管理  セキュリティ管理者 |
-| ^\*^**課金管理** | 選択した機能の課金管理者を許可します。 | 課金管理者 |
-| **ケース管理** | 電子情報開示ケースへのアクセスを作成、編集、削除、制御します。 | 通信コンプライアンス  コミュニケーション コンプライアンス調査担当者  コンプライアンス管理者  データ セキュリティ管理  eDiscovery マネージャー  インサイダー リスクの管理  Insider Risk Management 管理者  インサイダー リスク管理アナリスト。  インサイダー リスク管理調査担当者。  組織の管理  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理調査員  データ主体の権利要求管理者 |
-| ^\*^**通信** | 電子情報開示 (Premium) ケースで識別されたカストディアンとのすべての通信を管理します。 保留通知の作成、リマインダーの保持、管理へのエスカレーション。 ホールド通知に対するカストディアンの確認状況を追跡し、カストディアンとして特定された各ケースで、各カストディアンがそのケースのやり取りを追跡するために使用するカストディアン ポータルへのアクセスを管理します。 | データ調査員  eDiscovery マネージャー |
-| **コミュニケーション コンプライアンス管理者** | コミュニケーション コンプライアンス機能のポリシーを管理するために使用されます。 | 通信コンプライアンス  コミュニケーション コンプライアンス管理者  コンプライアンス管理者  組織の管理 |
-| ^\*^**コミュニケーション コンプライアンス分析** | コミュニケーション コンプライアンス機能のメッセージ違反の調査、修復を実行するために使用されます。 メッセージ メタデータのみを表示できます。 | 通信コンプライアンス  コミュニケーション コンプライアンス アナリスト  コミュニケーション コンプライアンス調査担当者 |
-| **コミュニケーション コンプライアンス ケース管理** | コミュニケーション コンプライアンス ケースにアクセスするために使用されます。 | 通信コンプライアンス  コミュニケーション コンプライアンス管理者  コミュニケーション コンプライアンス アナリスト  コミュニケーション コンプライアンス調査担当者  コミュニケーション コンプライアンス ビューアー  コンプライアンス管理者  組織の管理 |
-| ^\*^**コミュニケーション コンプライアンスの調査** | コミュニケーション コンプライアンス機能の調査、修復、およびメッセージ違反の確認に使用されます。 メッセージ メタデータとメッセージを表示できます。 | 通信コンプライアンス  コミュニケーション コンプライアンス調査担当者 |
-| ^\*^**コミュニケーション コンプライアンス ビューアー** | コミュニケーション コンプライアンス機能のレポートとウィジェットにアクセスするために使用されます。 | 通信コンプライアンス  コミュニケーション コンプライアンス閲覧者 |
+| ^\*^**請求管理者** | 選択した機能の課金管理者を許可します。 | 課金管理者 |
+| **ケースマネジメント** | 電子情報開示ケースへのアクセスを作成、編集、削除、制御します。 | 通信コンプライアンス  コミュニケーション コンプライアンス調査担当者  コンプライアンス管理者  データ セキュリティ管理  eDiscovery マネージャー  インサイダー リスクの管理  Insider Risk Management 管理者  インサイダー リスク管理アナリスト。  インサイダー リスク管理調査担当者。  組織の管理  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理調査員  データ主体の権利要求管理者 |
+| ^\*^**コミュニケーション** | 電子情報開示 (Premium) ケースで識別されたカストディアンとのすべての通信を管理します。 保留通知の作成、リマインダーの保持、管理へのエスカレーション。 ホールド通知に対するカストディアンの確認状況を追跡し、カストディアンとして特定された各ケースで、各カストディアンがそのケースのやり取りを追跡するために使用するカストディアン ポータルへのアクセスを管理します。 | データ調査員  eDiscovery マネージャー |
+| **コミュニケーションコンプライアンス管理者** | コミュニケーション コンプライアンス機能のポリシーを管理するために使用されます。 | 通信コンプライアンス  コミュニケーション コンプライアンス管理者  コンプライアンス管理者  組織の管理 |
+| ^\*^**コミュニケーションコンプライアンス分析** | コミュニケーション コンプライアンス機能のメッセージ違反の調査、修復を実行するために使用されます。 メッセージ メタデータのみを表示できます。 | 通信コンプライアンス  コミュニケーション コンプライアンス アナリスト  コミュニケーション コンプライアンス調査担当者 |
+| **コミュニケーションコンプライアンスケースマネジメント** | コミュニケーション コンプライアンス ケースにアクセスするために使用されます。 | 通信コンプライアンス  コミュニケーション コンプライアンス管理者  コミュニケーション コンプライアンス アナリスト  コミュニケーション コンプライアンス調査担当者  コミュニケーション コンプライアンス ビューアー  コンプライアンス管理者  組織の管理 |
+| ^\*^**通信コンプライアンス調査** | コミュニケーション コンプライアンス機能の調査、修復、およびメッセージ違反の確認に使用されます。 メッセージ メタデータとメッセージを表示できます。 | 通信コンプライアンス  コミュニケーション コンプライアンス調査担当者 |
+| ^\*^**コミュニケーションコンプライアンスビューア** | コミュニケーション コンプライアンス機能のレポートとウィジェットにアクセスするために使用されます。 | 通信コンプライアンス  コミュニケーション コンプライアンス閲覧者 |
 | **コンプライアンス管理者** | コンプライアンス機能の設定とレポートを表示および編集します。 | コンプライアンス管理者  コンプライアンス データ管理者  組織の管理 |
-| **コンプライアンス マネージャー管理** | テンプレートの作成と変更を管理します。 | コンプライアンス管理者  コンプライアンス データ管理者  コンプライアンス マネージャー管理者  組織の管理  セキュリティ管理者 |
-| ^\*^**コンプライアンス マネージャーの評価** | 評価を作成し、改善アクションを実装し、改善アクションのテスト状態を更新します。 | コンプライアンス マネージャー管理者  Compliance Manager 評価者 |
-| ^\*^**コンプライアンス マネージャーの貢献** | 評価を作成し、改善アクションを実装する作業を実行します。 | コンプライアンス マネージャー管理者  Compliance Manager 評価者  コンプライアンス マネージャー投稿者  プライバシー管理  プライバシー管理管理者  データ主体の権利要求管理者 |
-| ^\*^**Compliance Manager 閲覧者** | 管理者機能を除くすべてのコンプライアンス マネージャー コンテンツを表示します。 | コンプライアンス マネージャー管理者  Compliance Manager 評価者  コンプライアンス マネージャー投稿者  Compliance Manager 閲覧者  グローバル リーダー  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理の共同担当者  プライバシー管理調査員  プライバシー管理閲覧者  セキュリティ リーダー  サブジェクト権限要求管理者  サブジェクト権利要求の承認者 |
+| **コンプライアンスマネージャー管理** | テンプレートの作成と変更を管理します。 | コンプライアンス管理者  コンプライアンス データ管理者  コンプライアンス マネージャー管理者  組織の管理  セキュリティ管理者 |
+| ^\*^**コンプライアンスマネージャー評価** | 評価を作成し、改善アクションを実装し、改善アクションのテスト状態を更新します。 | コンプライアンス マネージャー管理者  Compliance Manager 評価者 |
+| ^\*^**コンプライアンス マネージャーの担当** | 評価を作成し、改善アクションを実装する作業を実行します。 | コンプライアンス マネージャー管理者  Compliance Manager 評価者  コンプライアンス マネージャー投稿者  プライバシー管理  プライバシー管理管理者  データ主体の権利要求管理者 |
+| ^\*^**コンプライアンス マネージャー閲覧者** | 管理者機能を除くすべてのコンプライアンス マネージャー コンテンツを表示します。 | コンプライアンス マネージャー管理者  Compliance Manager 評価者  コンプライアンス マネージャー投稿者  Compliance Manager 閲覧者  グローバル リーダー  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理の共同担当者  プライバシー管理調査員  プライバシー管理閲覧者  セキュリティ リーダー  サブジェクト権限要求管理者  サブジェクト権利要求の承認者 |
 | **コンプライアンス検索** | メールボックス間で検索を実行し、結果の見積もりを取得します。 | コンプライアンス管理者  コンプライアンス データ管理者  データ調査員  eDiscovery マネージャー  組織の管理  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理の共同担当者  プライバシー管理調査員  セキュリティ オペレーター  サブジェクト権限要求管理者  サブジェクト権利要求の承認者 |
 | ^\*^**資格情報リーダー** | テナント内に作成されたさまざまな資格情報を読み取ります。 | コンプライアンス管理者  データ ソース管理者 |
-| ^\*^**資格情報書き込みツール** | 資格情報を作成および編集します。 | コンプライアンス管理者  データ ソース管理者 |
-| ^\*^**カストディアン** | 電子情報開示 (Premium) ケースのカストディアンを特定して管理し、Microsoft Entra IDやその他のソースの情報を使用して、カストディアンに関連付けられているデータ ソースを検索します。 メールボックス、SharePoint サイト、Teams などの他のデータ ソースを、ケースのカストディアンに関連付けます。 訴訟案件に関連してコンテンツを保全するために、カストディアンに関連付けられたデータ ソースにリーガル ホールドを設定します。 | データ調査員  データ セキュリティ管理  eDiscovery マネージャー  インサイダー リスクの管理  インサイダー リスク管理調査担当者。  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理の共同担当者  プライバシー管理調査員  サブジェクト権限要求管理者  サブジェクト権利要求の承認者 |
-| ^\*^**データ分類コンテンツのダウンロード** | エンドポイント DLP 設定から証拠の収集を有効にすると、管理者はアクティビティ エクスプローラーと DLP アラートからエンドポイント関連の証拠ファイルをダウンロードできます。 | データ セキュリティ DLP トリアージ エージェント  データ セキュリティ管理  情報保護  情報保護調査員 |
-| ^\*^**データ分類コンテンツ ビューアー** | コンテンツ エクスプローラーでファイルのインプレース レンダリングを表示します。 | コンテンツ エクスプローラー コンテンツ ビューアー  データ セキュリティ DLP トリアージ エージェント  データ セキュリティ管理  情報保護  情報保護調査員  プライバシー管理  プライバシー管理調査員 |
-| ^\*^**データ分類フィードバック プロバイダー** | コンテンツ エクスプローラーで分類子にフィードバックを提供できるようにします。 | 通信コンプライアンス  コミュニケーション コンプライアンス調査担当者  コンプライアンス管理者 |
-| ^\*^**データ分類フィードバック レビュー担当者** | フィードバック エクスプローラーで分類子からのフィードバックを確認できます。 | コンプライアンス管理者 |
-| ^\*^**データ分類リスト ビューアー** | コンテンツ エクスプローラーでファイルの一覧を表示します。 | コンテンツ エクスプローラー リスト ビューアー  データ セキュリティ管理  情報保護  情報保護アナリスト  情報保護調査員  プライバシー管理  プライバシー管理アナリスト  プライバシー管理調査員  プライバシー管理閲覧者 |
-| **データ コネクタ管理者** | Microsoft 365 で Microsoft 以外のデータをインポートおよびアーカイブするためのコネクタを作成および管理します。 | 通信コンプライアンス  コミュニケーション コンプライアンス管理者  コンプライアンス管理者  コンプライアンス マネージャー管理者  Compliance Manager 評価者  コンプライアンス マネージャー投稿者  データ セキュリティ管理  インサイダー リスクの管理  Insider Risk Management 管理者  組織の管理 |
-| ^\*^**データ ガバナンス管理者** | ビジネス ドメイン作成者とその他のアプリケーション レベルのアクセス許可の最初のレベルのアクセス権を委任します。 | データ ガバナンス |
+| ^\*^**認証情報ライター** | 資格情報を作成および編集します。 | コンプライアンス管理者  データ ソース管理者 |
+| ^\*^**管理人** | 電子情報開示 (Premium) ケースのカストディアンを特定して管理し、Microsoft Entra IDやその他のソースの情報を使用して、カストディアンに関連付けられているデータ ソースを検索します。 メールボックス、SharePoint サイト、Teams などの他のデータ ソースを、ケースのカストディアンに関連付けます。 訴訟案件に関連してコンテンツを保全するために、カストディアンに関連付けられたデータ ソースにリーガル ホールドを設定します。 | データ調査員  データ セキュリティ管理  eDiscovery マネージャー  インサイダー リスクの管理  インサイダー リスク管理調査担当者。  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理の共同担当者  プライバシー管理調査員  サブジェクト権限要求管理者  サブジェクト権利要求の承認者 |
+| ^\*^**データ分類コンテンツ ダウンロード** | エンドポイント DLP 設定から証拠の収集を有効にすると、管理者はアクティビティ エクスプローラーと DLP アラートからエンドポイント関連の証拠ファイルをダウンロードできます。 | データ セキュリティ DLP トリアージ エージェント  データ セキュリティ管理  情報保護  情報保護調査員 |
+| ^\*^**データ分類コンテンツビューア** | コンテンツ エクスプローラーでファイルのインプレース レンダリングを表示します。 | コンテンツ エクスプローラー コンテンツ ビューアー  データ セキュリティ DLP トリアージ エージェント  データ セキュリティ管理  情報保護  情報保護調査員  プライバシー管理  プライバシー管理調査員 |
+| ^\*^**データ分類フィードバックプロバイダー** | コンテンツ エクスプローラーで分類子にフィードバックを提供できるようにします。 | 通信コンプライアンス  コミュニケーション コンプライアンス調査担当者  コンプライアンス管理者 |
+| ^\*^**データ分類フィードバックレビュアー** | フィードバック エクスプローラーで分類子からのフィードバックを確認できます。 | コンプライアンス管理者 |
+| ^\*^**データ分類リストビューア** | コンテンツ エクスプローラーでファイルの一覧を表示します。 | コンテンツ エクスプローラー リスト ビューアー  データ セキュリティ管理  情報保護  情報保護アナリスト  情報保護調査員  プライバシー管理  プライバシー管理アナリスト  プライバシー管理調査員  プライバシー管理閲覧者 |
+| **データコネクタ管理者** | Microsoft 365 で Microsoft 以外のデータをインポートおよびアーカイブするためのコネクタを作成および管理します。 | 通信コンプライアンス  コミュニケーション コンプライアンス管理者  コンプライアンス管理者  コンプライアンス マネージャー管理者  Compliance Manager 評価者  コンプライアンス マネージャー投稿者  データ セキュリティ管理  インサイダー リスクの管理  Insider Risk Management 管理者  組織の管理 |
+| ^\*^**データガバナンス管理者** | ビジネス ドメイン作成者とその他のアプリケーション レベルのアクセス許可の最初のレベルのアクセス権を委任します。 | データ ガバナンス |
 | ^\*^**データ調査管理** | データ調査へのアクセスを作成、編集、削除、および制御します。 | コンプライアンス管理者  データ調査員 |
-| ^\*^**データ マップ リーダー** | データ マップ オブジェクトに対する読み取りアクション。 | コンプライアンス管理者  Data Catalogキュレーター  Data Estate Insights 管理者  Data Estate Insights の読者  データ セキュリティ管理  情報保護  情報保護管理者  情報保護アナリスト  情報保護調査員  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理の共同担当者  プライバシー管理調査員  プライバシー管理閲覧者 |
-| ^\*^**データ マップ ライター** | データ マップ オブジェクトのアクションを作成、読み取り、変更、削除し、オブジェクト間のリレーションシップを確立します。 | Data Catalogキュレーター |
-| ^\*^**データ セキュリティ AI 管理者** | データセキュリティ・ポスチャー管理におけるデータ損失防止ポリシーの編集およびAIコンテンツ閲覧の役割。 このロールは、AI 操作のプロンプトと応答を読み取るアクセス権を持っていません。 | データ セキュリティ AI の管理者 |
-| ^\*^**データ セキュリティ AI コンテンツ ビューアー** | AI 向けデータ セキュリティ態勢管理 (クラシック) およびデータ セキュリティ態勢管理のプレビュー版における AI インタラクションのプロンプトと応答への読み取り専用アクセスのためのロール。 | データ セキュリティ AI コンテンツ ビューアー |
-| ^\*^**データ セキュリティ AI ビューアー** | Data Security Posture Management for AI (クラシック) のすべてのページ、および Data Security Posture Management のプレビュー版における AI 関連データへの読み取り専用アクセス用ロール。 このロールは、AI 操作のプロンプトと応答を読み取るアクセス権を持っていません。 | データ セキュリティ AI ビューアー |
-| ^\*^**データ セキュリティ調査の管理** | データ セキュリティ調査で調査、プロセス、設定を作成および管理するために使用されます。 | コンプライアンス管理者  データセキュリティ調査管理者  組織の管理 |
-| ^\*^**データ セキュリティ調査アナリスト** | 自分が所有している、またはメンバーとなっている調査内のすべての機能。 コンテンツの消去などのデータ セキュリティ リスクを軽減または含める軽減アクションが含まれます。 | データセキュリティ調査管理者  データ セキュリティ調査調査官 |
-| **データ セキュリティ調査の共同作成者** | 調査を作成し、自身が所有している、またはメンバーとして参加している調査を一覧表示または取得します。 | データ セキュリティ管理  インサイダー リスクの管理  インサイダー リスク管理調査担当者。  組織の管理  セキュリティ管理者  セキュリティ オペレーター |
-| ^\*^**データ セキュリティ調査調査官** | データ セキュリティ調査で割り当てられた調査、プロセス、設定を作成および管理するために使用されます。 | データセキュリティ調査管理者  データ セキュリティ調査調査官 |
-| ^\*^**データ セキュリティ調査レビュー担当者** | データ セキュリティ調査で割り当てられた調査を確認するために使用されます。 | データセキュリティ調査管理者  データ セキュリティ調査調査官  データ セキュリティ調査レビュー担当者 |
-| ^\*^**データ セキュリティ ビューアー** | データ セキュリティ体制管理の分析情報および AI 向けセキュリティ ダッシュボード（AI リスク スコアカード、Microsoft Copilot、Copilot Studio、Microsoft Foundry、ならびにサードパーティ製モデルとエージェント向けの AI インベントリ）への閲覧アクセス。 ユーザーがSecurity Copilotを使用して詳細を表示し、プロンプトを実行できるようにします。 プロンプトと応答を表示するには、Data Security AI コンテンツ ビューアー ロールが必要です。 | データ セキュリティ管理  データ セキュリティ ビューアー |
+| ^\*^**データマップリーダー** | データ マップ オブジェクトに対する読み取りアクション。 | コンプライアンス管理者  Data Catalogキュレーター  Data Estate Insights 管理者  Data Estate Insights の読者  データ セキュリティ管理  情報保護  情報保護管理者  情報保護アナリスト  情報保護調査員  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理の共同担当者  プライバシー管理調査員  プライバシー管理閲覧者 |
+| ^\*^**データマップライター** | データ マップ オブジェクトのアクションを作成、読み取り、変更、削除し、オブジェクト間のリレーションシップを確立します。 | Data Catalogキュレーター |
+| ^\*^**データセキュリティAI管理者** | データセキュリティ・ポスチャー管理におけるデータ損失防止ポリシーの編集およびAIコンテンツ閲覧の役割。 このロールは、AI 操作のプロンプトと応答を読み取るアクセス権を持っていません。 | データ セキュリティ AI の管理者 |
+| ^\*^**データセキュリティAIコンテンツビューア** | AI 向けデータ セキュリティ態勢管理 (クラシック) およびデータ セキュリティ態勢管理のプレビュー版における AI インタラクションのプロンプトと応答への読み取り専用アクセスのためのロール。 | データ セキュリティ AI コンテンツ ビューアー |
+| ^\*^**データセキュリティAIビューア** | Data Security Posture Management for AI (クラシック) のすべてのページ、および Data Security Posture Management のプレビュー版における AI 関連データへの読み取り専用アクセス用ロール。 このロールは、AI 操作のプロンプトと応答を読み取るアクセス権を持っていません。 | データ セキュリティ AI ビューアー |
+| ^\*^**データセキュリティ調査管理者** | データ セキュリティ調査で調査、プロセス、設定を作成および管理するために使用されます。 | コンプライアンス管理者  データセキュリティ調査管理者  組織の管理 |
+| ^\*^**データセキュリティ調査アナリスト** | 自分が所有している、またはメンバーとなっている調査内のすべての機能。 コンテンツの消去などのデータ セキュリティ リスクを軽減または含める軽減アクションが含まれます。 | データセキュリティ調査管理者  データ セキュリティ調査調査官 |
+| **Data Security 調査共同作成者** | 調査を作成し、自身が所有している、またはメンバーとして参加している調査を一覧表示または取得します。 | データ セキュリティ管理  インサイダー リスクの管理  インサイダー リスク管理調査担当者。  組織の管理  セキュリティ管理者  セキュリティ オペレーター |
+| ^\*^**データセキュリティ調査調査官** | データ セキュリティ調査で割り当てられた調査、プロセス、設定を作成および管理するために使用されます。 | データセキュリティ調査管理者  データ セキュリティ調査調査官 |
+| ^\*^**データセキュリティ調査レビュアー** | データ セキュリティ調査で割り当てられた調査を確認するために使用されます。 | データセキュリティ調査管理者  データ セキュリティ調査調査官  データ セキュリティ調査レビュー担当者 |
+| ^\*^**データセキュリティビューア** | データ セキュリティ体制管理の分析情報および AI 向けセキュリティ ダッシュボード（AI リスク スコアカード、Microsoft Copilot、Copilot Studio、Microsoft Foundry、ならびにサードパーティ製モデルとエージェント向けの AI インベントリ）への閲覧アクセス。 ユーザーがSecurity Copilotを使用して詳細を表示し、プロンプトを実行できるようにします。 プロンプトと応答を表示するには、Data Security AI コンテンツ ビューアー ロールが必要です。 | データ セキュリティ管理  データ セキュリティ ビューアー |
 | **デバイス管理** | デバイス管理機能の設定とレポートを表示および編集します。 | コンプライアンス管理者  コンプライアンス データ管理者  組織の管理  セキュリティ管理者 |
-| ^\*^**廃棄管理** | Defender ポータルとコンプライアンス ポータルで手動処理にアクセスするためのアクセス許可を制御します。 | コンプライアンス管理者  コンプライアンス データ管理者  レコード管理 |
-| **DLP コンプライアンス管理** | データ損失防止 (DLP) ポリシーの設定とレポートを表示および編集します。 | コンプライアンス管理者  コンプライアンス データ管理者  組織の管理  セキュリティ管理者 |
-| ^\*^**正確なデータ一致アップロード 管理** | ユーザーが正確なデータ一致のデータをアップロードできるようにします。 | 完全一致データのアップロード管理者 |
+| ^\*^**処分管理** | Defender ポータルとコンプライアンス ポータルで手動処理にアクセスするためのアクセス許可を制御します。 | コンプライアンス管理者  コンプライアンス データ管理者  レコード管理 |
+| **DLPコンプライアンス管理** | データ損失防止 (DLP) ポリシーの設定とレポートを表示および編集します。 | コンプライアンス管理者  コンプライアンス データ管理者  組織の管理  セキュリティ管理者 |
+| ^\*^**データ完全一致 アップロード管理者** | ユーザーが正確なデータ一致のデータをアップロードできるようにします。 | 完全一致データのアップロード管理者 |
 | ^\*^**Exchange 管理者** | Exchange 管理者が選択した機能を許可します。 | メールフロー管理者 |
 | ^\*^**エクスポート** | 検索から返されるメールボックスとサイトのコンテンツをエクスポートします。 | データ調査員  eDiscovery マネージャー  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理の共同担当者  プライバシー管理調査員  プライバシー管理閲覧者  サブジェクト権限要求管理者  サブジェクト権利要求の承認者 |
-| **Hold** | メールボックス、サイト、パブリック フォルダーにコンテンツを保留にします。 保留中の間は、コンテンツのコピーが安全な場所に保存されます。 コンテンツ所有者は、元のコンテンツを変更または削除できます。 | コンプライアンス管理者  eDiscovery マネージャー  組織の管理 |
-| **IB コンプライアンス管理** | Information Barrier ポリシーの表示、作成、削除、変更、テストを行います。 | コンプライアンス管理者  コンプライアンス データ管理者  組織の管理  セキュリティ管理者 |
-| ^\*^**情報保護 ABAC 属性割り当て管理者**² | ユーザーやサービスプリンシパルなど、サポート対象のM365 Info Protect属性を割り当てたり削除したりします。 | Information Protection ABAC属性割り当て管理者 |
+| **ホールド** | メールボックス、サイト、パブリック フォルダーにコンテンツを保留にします。 保留中の間は、コンテンツのコピーが安全な場所に保存されます。 コンテンツ所有者は、元のコンテンツを変更または削除できます。 | コンプライアンス管理者  eDiscovery マネージャー  組織の管理 |
+| **IBコンプライアンス管理** | Information Barrier ポリシーの表示、作成、削除、変更、テストを行います。 | コンプライアンス管理者  コンプライアンス データ管理者  組織の管理  セキュリティ管理者 |
+| ^\*^**Information Protection ABAC 属性割り当て管理者**² | ユーザーやサービスプリンシパルなど、サポート対象のM365 Info Protect属性を割り当てたり削除したりします。 | Information Protection ABAC属性割り当て管理者 |
 | ^\*^**Information Protection ABAC 属性割り当てリーダー**² | サポートされているオブジェクトのM365 Info Protect属性を読んでください。 | Information Protection ABAC属性割り当てリーダー |
 | ^\*^**Information Protection ABAC 属性定義管理者**² | サポート対象オブジェクトに割り当てられる有効なM365 Info Protect属性セットを定義してください。 これらの属性を有効化・無効化します。 | 情報保護 ABAC 属性定義管理者 |
 | ^\*^**Information Protection ABAC 属性定義リーダー**² | M365 Info Protect 属性の定義を読んでください。 | Information Protection ABAC属性割り当て管理者 Information Protection ABAC属性定義リーダー 情報保護 ABAC ポリシー管理者 |
-| ^\*^**Information Protection ABAC ポリシー管理者**² | M365 ABAC必須アクセス制御の判定を制御するために、M365 Info Protect ABACポリシーおよびルールを定義します。 これらのポリシーやルールを作成、閲覧、編集、削除、有効化、無効化してください。 | 情報保護 ABAC ポリシー管理者 |
-| ^\*^**Information Protection ABAC ポリシーリーダー**² | M365 Info Protect ABACのポリシーとルールをご覧ください。 | 情報保護 ABAC ポリシー閲覧者 |
-| ^\*^**情報保護管理者** | DLP ポリシー、秘密度ラベルとそのポリシー、およびすべての分類子の種類を作成、編集、削除します。 自動ラベル付けポリシーのエンドポイント DLP 設定とシミュレーション モードを管理します。 | コンプライアンス管理者  コンプライアンス データ管理者  データ セキュリティ管理  情報保護  情報保護管理者 |
-| ^\*^**Information Protection アナリスト** | DLP アラートとアクティビティ エクスプローラーにアクセスして管理します。 DLP ポリシー、秘密度ラベルとそのポリシー、およびすべての種類の分類子への閲覧専用アクセス。 | コンプライアンス管理者  コンプライアンス データ管理者  データ セキュリティ DLP トリアージ エージェント  データ セキュリティ管理  情報保護  情報保護アナリスト  情報保護調査員 |
-| ^\*^**情報保護調査員** | DLP アラート、アクティビティ エクスプローラー、コンテンツ エクスプローラーにアクセスして管理します。 DLP ポリシー、秘密度ラベルとそのポリシー、およびすべての種類の分類子への閲覧専用アクセス。 | データ セキュリティ管理  情報保護  情報保護調査員 |
-| ^\*^**情報保護リーダー** | DLP ポリシーと秘密度ラベルとそのポリシーに関するレポートへの表示専用アクセス。 | コンプライアンス管理者  コンプライアンス データ管理者  データ セキュリティ管理  情報保護  情報保護リーダー |
-| **インサイダー リスク管理管理者** | Insider Risk Management 機能へのアクセスを作成、編集、削除、および制御します。 | コンプライアンス管理者  データ セキュリティ管理  インサイダー リスクの管理  Insider Risk Management 管理者  組織の管理 |
-| ^\*^**インサイダー リスク管理の分析** | すべてのインサイダー リスク管理アラート、ケース、通知テンプレートにアクセスします。 | データ セキュリティ IRM トリアージ エージェント  データ セキュリティ管理  インサイダー リスクの管理  インサイダー リスク管理アナリスト。 |
+| ^\*^**Information Protection ABAC Policy Administrator**² | M365 ABAC必須アクセス制御の判定を制御するために、M365 Info Protect ABACポリシーおよびルールを定義します。 これらのポリシーやルールを作成、閲覧、編集、削除、有効化、無効化してください。 | 情報保護 ABAC ポリシー管理者 |
+| ^\*^**Information Protection ABAC Policy Reader**² | M365 Info Protect ABACのポリシーとルールをご覧ください。 | 情報保護 ABAC ポリシー閲覧者 |
+| ^\*^**Information Protection Admin** | DLP ポリシー、秘密度ラベルとそのポリシー、およびすべての分類子の種類を作成、編集、削除します。 自動ラベル付けポリシーのエンドポイント DLP 設定とシミュレーション モードを管理します。 | コンプライアンス管理者  コンプライアンス データ管理者  データ セキュリティ管理  情報保護  情報保護管理者 |
+| ^\*^**Information Protection Analyst** | DLP アラートとアクティビティ エクスプローラーにアクセスして管理します。 DLP ポリシー、秘密度ラベルとそのポリシー、およびすべての種類の分類子への閲覧専用アクセス。 | コンプライアンス管理者  コンプライアンス データ管理者  データ セキュリティ DLP トリアージ エージェント  データ セキュリティ管理  情報保護  情報保護アナリスト  情報保護調査員 |
+| ^\*^**Information Protection Investigator** | DLP アラート、アクティビティ エクスプローラー、コンテンツ エクスプローラーにアクセスして管理します。 DLP ポリシー、秘密度ラベルとそのポリシー、およびすべての種類の分類子への閲覧専用アクセス。 | データ セキュリティ管理  情報保護  情報保護調査員 |
+| ^\*^**Information Protection Reader** | DLP ポリシーと秘密度ラベルとそのポリシーに関するレポートへの表示専用アクセス。 | コンプライアンス管理者  コンプライアンス データ管理者  データ セキュリティ管理  情報保護  情報保護リーダー |
+| **インサイダーリスク管理管理者** | Insider Risk Management 機能へのアクセスを作成、編集、削除、および制御します。 | コンプライアンス管理者  データ セキュリティ管理  インサイダー リスクの管理  Insider Risk Management 管理者  組織の管理 |
+| ^\*^**インサイダーリスクマネジメント分析** | すべてのインサイダー リスク管理アラート、ケース、通知テンプレートにアクセスします。 | データ セキュリティ IRM トリアージ エージェント  データ セキュリティ管理  インサイダー リスクの管理  インサイダー リスク管理アナリスト。 |
 | ^\*^**インサイダー リスク管理の承認** | プライバシー管理ソリューションで、調査、修復、およびメッセージ違反の確認を実行します。 メッセージ メタデータと完全なメッセージを表示できます。 | データ セキュリティ管理  インサイダー リスクの管理  インサイダー リスク管理の承認者 |
-| ^\*^**インサイダー リスク管理監査** | Insider Risk 監査証跡の表示を許可します。 | データ セキュリティ管理  インサイダー リスクの管理  インサイダーリスク管理監査人 |
-| ^\*^**Insider Risk Management Graph Reader** | アラートのデータ リスク グラフの表示を許可します。 | データ セキュリティ管理  インサイダー リスクの管理  インサイダー リスク管理アナリスト。  インサイダー リスク管理調査担当者。 |
-| ^\*^**インサイダー リスク管理の調査** | すべてのケースについて、すべてのインサイダー リスク管理アラート、ケース、通知テンプレート、およびコンテンツ エクスプローラーにアクセスします。 | データ セキュリティ IRM トリアージ エージェント  データ セキュリティ管理  インサイダー リスクの管理  インサイダー リスク管理調査担当者。 |
-| ^\*^**Insider Risk Management の永続的な貢献** | この役割グループは表示されますが、バックグラウンド サービスでのみ使用されます。 | IRM 協力者 |
-| ^\*^**インサイダー リスク管理レポート管理者** | インサイダー リスク管理のケースとイベントに関連するインサイダー リスク レポートを表示できます。 | データ セキュリティ管理  インサイダー リスクの管理 |
-| ^\*^**インサイダー リスク管理セッション** | 調査、アラート、ケース、機密性の高いコンテンツへのアクセスを許可することなく、Microsoft Purview インサイダー リスク管理内のユーザー セッション ベースのアクティビティの承認と監視を制御できます。 | データ セキュリティ管理  インサイダー リスクの管理  インサイダー リスク管理セッションの承認者 |
-| ^\*^**インサイダーリスク管理の一時的な貢献** | この役割グループは表示されますが、バックグラウンド サービスでのみ使用されます。 | IRM 協力者 |
-| ^\*^**分析情報閲覧者** | Data Estate Insights アプリ内のすべての Insights レポートへの読み取り専用アクセスを提供します。 Insights 閲覧者は、その特定のコレクションに関するレポートを表示するために、少なくともコレクションへのデータ閲覧者ロールのアクセス権を持っている必要があります。 | コンプライアンス管理者  Data Estate Insights 管理者  Data Estate Insights の読者  データ セキュリティ管理  情報保護  情報保護管理者  情報保護アナリスト  情報保護調査員  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理調査員  プライバシー管理閲覧者 |
-| ^\*^**インサイト ライター** | Data Estate Insights アプリのすべてのインサイト レポートへの管理者アクセス。 | Data Estate Insights 管理者 |
-| ^\*^**ナレッジ管理** | 知識の構成、学習、トレーニングの割り当て、その他のインテリジェントな機能。 | ナレッジ管理者 |
-| **ライセンス使用状況閲覧者** | コンプライアンス ソリューションのライセンス使用率レポート ダッシュボードを表示するためのアクセス。 | 組織の管理 |
+| ^\*^**インサイダーリスク管理監査** | Insider Risk 監査証跡の表示を許可します。 | データ セキュリティ管理  インサイダー リスクの管理  インサイダーリスク管理監査人 |
+| ^\*^**インサイダーリスク管理グラフリーダー** | アラートのデータ リスク グラフの表示を許可します。 | データ セキュリティ管理  インサイダー リスクの管理  インサイダー リスク管理アナリスト。  インサイダー リスク管理調査担当者。 |
+| ^\*^**インサイダーリスクマネジメント調査** | すべてのケースについて、すべてのインサイダー リスク管理アラート、ケース、通知テンプレート、およびコンテンツ エクスプローラーにアクセスします。 | データ セキュリティ IRM トリアージ エージェント  データ セキュリティ管理  インサイダー リスクの管理  インサイダー リスク管理調査担当者。 |
+| ^\*^**インサイダー リスク管理に関する恒久的な取り組み** | この役割グループは表示されますが、バックグラウンド サービスでのみ使用されます。 | IRM 協力者 |
+| ^\*^**インサイダーリスク管理レポート管理者** | インサイダー リスク管理のケースとイベントに関連するインサイダー リスク レポートを表示できます。 | データ セキュリティ管理  インサイダー リスクの管理 |
+| ^\*^**インサイダーリスクマネジメントセッション** | 調査、アラート、ケース、機密性の高いコンテンツへのアクセスを許可することなく、Microsoft Purview インサイダー リスク管理内のユーザー セッション ベースのアクティビティの承認と監視を制御できます。 | データ セキュリティ管理  インサイダー リスクの管理  インサイダー リスク管理セッションの承認者 |
+| ^\*^**インサイダー リスク管理の一時共同作成** | この役割グループは表示されますが、バックグラウンド サービスでのみ使用されます。 | IRM 協力者 |
+| ^\*^**Insights Reader** | Data Estate Insights アプリ内のすべての Insights レポートへの読み取り専用アクセスを提供します。 Insights 閲覧者は、その特定のコレクションに関するレポートを表示するために、少なくともコレクションへのデータ閲覧者ロールのアクセス権を持っている必要があります。 | コンプライアンス管理者  Data Estate Insights 管理者  Data Estate Insights の読者  データ セキュリティ管理  情報保護  情報保護管理者  情報保護アナリスト  情報保護調査員  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理調査員  プライバシー管理閲覧者 |
+| ^\*^**Insights Writer** | Data Estate Insights アプリのすべてのインサイト レポートへの管理者アクセス。 | Data Estate Insights 管理者 |
+| ^\*^**ナレッジ管理者** | 知識の構成、学習、トレーニングの割り当て、その他のインテリジェントな機能。 | ナレッジ管理者 |
+| **ライセンス使用リーダー** | コンプライアンス ソリューションのライセンス使用率レポート ダッシュボードを表示するためのアクセス。 | 組織の管理 |
 | **アラートの管理** | アラートの設定とレポートを表示および編集します。 | コンプライアンス管理者  コンプライアンス データ管理者  組織の管理  セキュリティ管理者  セキュリティ オペレーター |
 | ^\*^**レビューセットタグの管理** | このロールを使用すると、ユーザーがアクセスできるケースのレビュー セット タグを作成、編集、削除できます。 | eDiscovery マネージャー  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理の共同担当者  プライバシー管理調査員  サブジェクト権限要求管理者  サブジェクト権利要求の承認者 |
-| **組織の構成** | 監査レポートを実行、表示、エクスポートし、DLP、デバイス、および保持のコンプライアンス ポリシーを管理します。 | コンプライアンス管理者  コンプライアンス データ管理者  組織の管理 |
+| **組織の設定** | 監査レポートを実行、表示、エクスポートし、DLP、デバイス、および保持のコンプライアンス ポリシーを管理します。 | コンプライアンス管理者  コンプライアンス データ管理者  組織の管理 |
 | ^\*^**プレビュー** | コンテンツ検索から返された項目の一覧を表示し、リストから各項目を開いて内容を表示します。 | データ調査員  eDiscovery マネージャー  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理の共同担当者  プライバシー管理調査員  プライバシー管理閲覧者  サブジェクト権限要求管理者  サブジェクト権利要求の承認者 |
 | **優先クリーンアップ管理者** | [データ ライフサイクル管理] の [優先クリーンアップ] タブにアクセスして、ポリシーを作成、更新、削除し、テナントの優先度クリーンアップ設定を変更します | 組織の管理 |
-| **優先度クリーンアップ ビューアー** | データ ライフサイクル管理内の [優先クリーンアップ] タブにアクセスしてポリシーを表示する | 組織の管理 |
-| ^\*^**プライバシー管理の管理** | プライバシー管理でポリシーを管理し、ソリューションのすべての機能にアクセスできます。 | プライバシー管理  プライバシー管理管理者 |
-| ^\*^**プライバシー管理の分析** | プライバシー管理でメッセージ違反の調査と修復を実行します。 メッセージ メタデータのみを表示できます。 | プライバシー管理  プライバシー管理アナリスト |
-| ^\*^**プライバシー管理の調査** | プライバシー管理で、調査、修復、およびメッセージ違反の確認を実行します。 メッセージ メタデータと完全なメッセージを表示できます。 | プライバシー管理  プライバシー管理調査員 |
-| ^\*^**プライバシー管理 の永続的な貢献** | 永続的な共同作成者として、プライバシー管理ケースにアクセスします。 | プライバシー管理  プライバシー管理の投稿者 |
-| ^\*^**プライバシー管理一時的な貢献** | プライバシー管理ケースに一時的な共同作成者としてアクセスします。 | プライバシー管理  プライバシー管理の投稿者 |
-| ^\*^**プライバシー管理ビューアー** | プライバシー管理のダッシュボードとウィジェットにアクセスします。 | プライバシー管理  プライバシー管理閲覧者 |
+| **優先クリーンアップビューア** | データ ライフサイクル管理内の [優先クリーンアップ] タブにアクセスしてポリシーを表示する | 組織の管理 |
+| ^\*^**プライバシー管理管理者** | プライバシー管理でポリシーを管理し、ソリューションのすべての機能にアクセスできます。 | プライバシー管理  プライバシー管理管理者 |
+| ^\*^**プライバシー管理分析** | プライバシー管理でメッセージ違反の調査と修復を実行します。 メッセージ メタデータのみを表示できます。 | プライバシー管理  プライバシー管理アナリスト |
+| ^\*^**プライバシー管理調査** | プライバシー管理で、調査、修復、およびメッセージ違反の確認を実行します。 メッセージ メタデータと完全なメッセージを表示できます。 | プライバシー管理  プライバシー管理調査員 |
+| ^\*^**Privacy Management の永続的な共同作成** | 永続的な共同作成者として、プライバシー管理ケースにアクセスします。 | プライバシー管理  プライバシー管理の投稿者 |
+| ^\*^**Privacy Management の一時共同作成** | プライバシー管理ケースに一時的な共同作成者としてアクセスします。 | プライバシー管理  プライバシー管理の投稿者 |
+| ^\*^**プライバシー管理ビューア** | プライバシー管理のダッシュボードとウィジェットにアクセスします。 | プライバシー管理  プライバシー管理閲覧者 |
 | ^\*^**Purview エージェント分析** | Purview エージェントのデータと分析の構成、カスタマイズ、表示 | コンプライアンス管理者  データ セキュリティ管理  情報保護  情報保護アナリスト  情報保護調査員  インサイダー リスクの管理  インサイダー リスク管理アナリスト。  インサイダー リスク管理調査担当者。 |
-| ^\*^**Purview エージェントの展開** | Purview エージェントを展開する | コンプライアンス管理者  データ セキュリティ管理  情報保護  情報保護アナリスト  情報保護調査員  インサイダー リスクの管理  インサイダー リスク管理アナリスト。  インサイダー リスク管理調査担当者。  Purview エージェント管理 |
-| **Purview 使用量管理** | Purview 従量課金の透明性レポートにアクセスする | 組織の管理  Purview 使用量管理 |
-| ^\*^**Purview コンテンツ アナリスト** | Purview エージェントを有効にする | データ セキュリティ DLP トリアージ エージェント  データ セキュリティ DSPM 態勢エージェント  Purview エージェント管理 |
-| **Purview Copilot ワークスペース共同作成者** | Purview Copilot ワークスペースに共同作成者としてアクセスします。 | 通信コンプライアンス  コミュニケーション コンプライアンス アナリスト  コミュニケーション コンプライアンス調査担当者  コンプライアンス管理者  コンプライアンス データ管理者  データ セキュリティ DLP トリアージ エージェント  データ セキュリティ DSPM 態勢エージェント  データ セキュリティ IRM トリアージ エージェント  データ セキュリティ管理  情報保護  情報保護管理者  情報保護アナリスト  情報保護調査員  インサイダー リスクの管理  Insider Risk Management 管理者  インサイダー リスク管理アナリスト。  インサイダー リスク管理承認者  インサイダーリスク管理監査人  インサイダー リスク管理調査担当者。  組織の管理  セキュリティ管理者  セキュリティ オペレーター |
+| ^\*^**Purview エージェント展開** | Purview エージェントを展開する | コンプライアンス管理者  データ セキュリティ管理  情報保護  情報保護アナリスト  情報保護調査員  インサイダー リスクの管理  インサイダー リスク管理アナリスト。  インサイダー リスク管理調査担当者。  Purview エージェント管理 |
+| **Purview Consumption Admin** | Purview 従量課金の透明性レポートにアクセスする | 組織の管理  Purview 使用量管理 |
+| ^\*^**Purview Content Analyst** | Purview エージェントを有効にする | データ セキュリティ DLP トリアージ エージェント  データ セキュリティ DSPM 態勢エージェント  Purview エージェント管理 |
+| **Purview Copilot ワークスペースコントリビューター** | Purview Copilot ワークスペースに共同作成者としてアクセスします。 | 通信コンプライアンス  コミュニケーション コンプライアンス アナリスト  コミュニケーション コンプライアンス調査担当者  コンプライアンス管理者  コンプライアンス データ管理者  データ セキュリティ DLP トリアージ エージェント  データ セキュリティ DSPM 態勢エージェント  データ セキュリティ IRM トリアージ エージェント  データ セキュリティ管理  情報保護  情報保護管理者  情報保護アナリスト  情報保護調査員  インサイダー リスクの管理  Insider Risk Management 管理者  インサイダー リスク管理アナリスト。  インサイダー リスク管理承認者  インサイダーリスク管理監査人  インサイダー リスク管理調査担当者。  組織の管理  セキュリティ管理者  セキュリティ オペレーター |
 | ^\*^**Purview ドメインマネージャー** | ドメインを作成、編集、削除し、ロールの割り当てを実行します。 | Purview 管理者 |
 | ^\*^**Purview 評価管理者** | Microsoft 365 Purview Evaluation ラボを作成して管理します。 | データ セキュリティ管理  情報保護  情報保護管理者  情報保護アナリスト  情報保護調査員 |
-| **Quarantine** | 検疫済みメールの表示と解放を許可します。 | 組織の管理  検疫管理者  セキュリティ管理者 |
+| **検疫** | 検疫済みメールの表示と解放を許可します。 | 組織の管理  検疫管理者  セキュリティ管理者 |
 | **RecordManagement** | レコード管理機能の構成を表示および編集します。 | コンプライアンス管理者  コンプライアンス データ管理者  組織の管理  レコード管理 |
-| **保有管理** | 保持ポリシー、保持ラベル、保持ラベル ポリシーを管理します。 これらのポリシーからアダプティブ スコープを追加および削除したり、アダプティブ スコープを作成、削除、変更したりするためのアクセス許可が含まれています。 | コンプライアンス管理者  コンプライアンス データ管理者  組織の管理  レコード管理 |
+| **リテンション マネジメント** | 保持ポリシー、保持ラベル、保持ラベル ポリシーを管理します。 これらのポリシーからアダプティブ スコープを追加および削除したり、アダプティブ スコープを作成、削除、変更したりするためのアクセス許可が含まれています。 | コンプライアンス管理者  コンプライアンス データ管理者  組織の管理  レコード管理 |
 | ^\*^**レビュー** | このロールを使用すると、ユーザーは電子情報開示 (Premium) ケースのレビュー セットにアクセスできます。 このロールが割り当てられているユーザーは、自分がメンバーである Microsoft Purview ポータルの **[電子情報開示 &gt; 詳細** ] ページでケースの一覧を表示して開くことができます。 ユーザーが電子情報開示 (Premium) ケースにアクセスした後、[ **レビュー セット** ] を選択してケース データにアクセスできます。 このロールでは、ケースに関連付けられているコレクション検索の結果をプレビューしたり、他の検索タスクやケース管理タスクを実行したりすることはできません。 このロールを持つユーザーは、レビュー セット内のデータにのみアクセスできます。 | データ調査員  データ セキュリティ管理  eDiscovery マネージャー  インサイダー リスクの管理  インサイダー リスク管理調査担当者。  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理の共同担当者  プライバシー管理調査員  プライバシー管理閲覧者  レビュー担当者  サブジェクト権限要求管理者  サブジェクト権利要求の承認者 |
-| ^\*^**RMS 復号化** | 検索結果をエクスポートするときに、RMS で保護されたコンテンツの暗号化を解除します。 | データ調査員  eDiscovery マネージャー |
-| **ロール管理** | ロール グループ メンバーシップを管理し、カスタム ロール グループを作成または削除します。 | 組織の管理  Purview 管理者 |
-| ^\*^**スキャン リーダー** | テナントで作成されたさまざまなスキャンを読み取る。 | コンプライアンス管理者  データ セキュリティ管理  データ ソース管理者  情報保護  情報保護管理者  情報保護調査員 |
-| ^\*^**スキャン ライター** | テナントでスキャンを作成、更新、削除します。 | コンプライアンス管理者  データ ソース管理者 |
-| **スコープ マネージャー** | 管理者が、organizationのアダプティブ スコープなどのスコープ機能へのアクセスを作成、編集、削除、および制御できるようにします。 | 通信コンプライアンス  コミュニケーション コンプライアンス管理者  コンプライアンス管理者  コンプライアンス データ管理者  組織の管理  レコード管理 |
-| **検索と消去** | コンテンツ検索の条件に一致するデータを一括削除できます。 | データ調査員  組織の管理 |
+| ^\*^**RMS復号** | 検索結果をエクスポートするときに、RMS で保護されたコンテンツの暗号化を解除します。 | データ調査員  eDiscovery マネージャー |
+| **役割管理** | ロール グループ メンバーシップを管理し、カスタム ロール グループを作成または削除します。 | 組織の管理  Purview 管理者 |
+| ^\*^**スキャンリーダー** | テナントで作成されたさまざまなスキャンを読み取る。 | コンプライアンス管理者  データ セキュリティ管理  データ ソース管理者  情報保護  情報保護管理者  情報保護調査員 |
+| ^\*^**スキャンライター** | テナントでスキャンを作成、更新、削除します。 | コンプライアンス管理者  データ ソース管理者 |
+| **スコープマネージャー** | 管理者が、organizationのアダプティブ スコープなどのスコープ機能へのアクセスを作成、編集、削除、および制御できるようにします。 | 通信コンプライアンス  コミュニケーション コンプライアンス管理者  コンプライアンス管理者  コンプライアンス データ管理者  組織の管理  レコード管理 |
+| **Search And Purge** | コンテンツ検索の条件に一致するデータを一括削除できます。 | データ調査員  組織の管理 |
 | **セキュリティ管理者** | セキュリティ機能の構成とレポートを表示および編集します。 | 組織の管理  セキュリティ管理者 |
-| **セキュリティ リーダー** | セキュリティ機能の構成とレポートを表示します。 | グローバル リーダー  組織の管理  セキュリティ オペレーター  セキュリティ リーダー |
-| **秘密度ラベル管理者** | 機密ラベルを表示、作成、編集、削除できます。 | コンプライアンス データ管理者  組織の管理  セキュリティ管理者 |
+| **セキュリティ閲覧者** | セキュリティ機能の構成とレポートを表示します。 | グローバル リーダー  組織の管理  セキュリティ オペレーター  セキュリティ リーダー |
+| **感度ラベル管理者** | 機密ラベルを表示、作成、編集、削除できます。 | コンプライアンス データ管理者  組織の管理  セキュリティ管理者 |
 | **秘密度ラベル閲覧者** | 秘密度ラベルの構成と使用状況を表示します。 | グローバル リーダー  組織の管理  セキュリティ リーダー |
-| **サービス アシュアランス ビュー** | [サービス アシュアランス] セクションから使用可能なドキュメントをダウンロードします。 コンテンツには、独立した監査、コンプライアンス に関するドキュメント、および Microsoft 365 機能を使用して規制コンプライアンスとセキュリティ リスクを管理するための信頼関連のガイダンスが含まれています。 | グローバル リーダー  組織の管理  サービス アシュアランス ユーザー |
-| ^\*^**ソース リーダー** | テナントで作成されたさまざまなソースを読み取る。 | コンプライアンス管理者  データ セキュリティ管理  データ ソース管理者  情報保護  情報保護管理者  情報保護調査員  プライバシー管理  プライバシー管理管理者 |
-| ^\*^**ソース ライター** | テナント内のソースを作成、更新、削除します。 | コンプライアンス管理者  データ ソース管理者 |
-| ^\*^**サブジェクト権利要求の管理** | レビュー対象のコミュニケーションやレビューの担当者などを含む、監督レビュー ポリシーを管理します。 | プライバシー管理  データ主体の権利要求管理者 |
-| ^\*^**サブジェクト権利要求の承認者** | カストディアンを作成、編集、削除し、カストディアンへのアクセスを制御します。 | サブジェクト権利要求の承認者 |
-| ^\*^**監督レビュー管理者** | レビューする通信やレビューを行う必要があるユーザーなど、監督レビュー ポリシーを管理します。 | 監督レビュー |
-| **タグ共同作成者** | 既存のタグの表示と更新を有効にします。 | 組織の管理  セキュリティ管理者  セキュリティ オペレーター |
-| **タグ マネージャー** | ユーザー タグを表示、更新、作成、削除します。 | 組織の管理  セキュリティ管理者 |
-| **タグ リーダー** | 既存のユーザー タグへの読み取り専用アクセス。 | 組織の管理  セキュリティ管理者  セキュリティ オペレーター  セキュリティ リーダー |
-| ^\*^**テナント許可/ブロック リスト マネージャー** | テナントの許可/ブロックリスト設定を管理します。 | セキュリティ オペレーター |
-| **表示専用の監査ログ** | 監査レポートを表示およびエクスポートします。 これらのレポートには機密情報が含まれている可能性があるため、この情報を表示する必要がある明示的なユーザーにのみこのロールを割り当てる必要があります。 | 監査マネージャー  監査閲覧者  コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理  セキュリティ管理者  セキュリティ オペレーター |
-| **閲覧専用の事例** |  | 通信コンプライアンス  コミュニケーション コンプライアンス調査担当者  コンプライアンス管理者  データ セキュリティ管理  インサイダー リスクの管理  Insider Risk Management 管理者  インサイダー リスク管理アナリスト。  インサイダー リスク管理調査担当者。  組織の管理  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理調査員  データ主体の権利要求管理者 |
-| **閲覧専用デバイス管理** | デバイス管理機能の構成とレポートを表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理  セキュリティ管理者  セキュリティ オペレーター  セキュリティ リーダー |
-| **閲覧専用の DLP コンプライアンス管理** | データ損失防止 (DLP) ポリシーの設定とレポートを表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理  セキュリティ管理者  セキュリティ オペレーター  セキュリティ リーダー |
-| **閲覧専用IBコンプライアンス管理** | 情報バリア機能の構成とレポートを表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理  セキュリティ管理者  セキュリティ オペレーター  セキュリティ リーダー |
-| **閲覧専用のアラート管理** | アラートの管理機能の構成とレポートを表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理  セキュリティ管理者  セキュリティ オペレーター  セキュリティ リーダー |
-| **表示専用の受信者** | ユーザーとグループに関する情報を表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  メールフロー管理者  組織の管理 |
-| **閲覧専用レコード管理** | レコード管理機能の構成を表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理 |
-| **閲覧専用の保持管理** | 保持ポリシー、保持ラベル、および保持ラベル ポリシーの構成を表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理 |
+| **サービス保証ビュー** | [サービス アシュアランス] セクションから使用可能なドキュメントをダウンロードします。 コンテンツには、独立した監査、コンプライアンス に関するドキュメント、および Microsoft 365 機能を使用して規制コンプライアンスとセキュリティ リスクを管理するための信頼関連のガイダンスが含まれています。 | グローバル リーダー  組織の管理  サービス アシュアランス ユーザー |
+| ^\*^**ソースリーダー** | テナントで作成されたさまざまなソースを読み取る。 | コンプライアンス管理者  データ セキュリティ管理  データ ソース管理者  情報保護  情報保護管理者  情報保護調査員  プライバシー管理  プライバシー管理管理者 |
+| ^\*^**ソースライター** | テナント内のソースを作成、更新、削除します。 | コンプライアンス管理者  データ ソース管理者 |
+| ^\*^**データ主体の権利請求管理者** | レビュー対象のコミュニケーションやレビューの担当者などを含む、監督レビュー ポリシーを管理します。 | プライバシー管理  データ主体の権利要求管理者 |
+| ^\*^**データ主体権利要求の承認者** | カストディアンを作成、編集、削除し、カストディアンへのアクセスを制御します。 | サブジェクト権利要求の承認者 |
+| ^\*^**監督審査管理者** | レビューする通信やレビューを行う必要があるユーザーなど、監督レビュー ポリシーを管理します。 | 監督レビュー |
+| **タグ投稿者** | 既存のタグの表示と更新を有効にします。 | 組織の管理  セキュリティ管理者  セキュリティ オペレーター |
+| **タグマネージャー** | ユーザー タグを表示、更新、作成、削除します。 | 組織の管理  セキュリティ管理者 |
+| **タグリーダー** | 既存のユーザー タグへの読み取り専用アクセス。 | 組織の管理  セキュリティ管理者  セキュリティ オペレーター  セキュリティ リーダー |
+| ^\*^**テナント AllowBlockList マネージャー** | テナントの許可/ブロックリスト設定を管理します。 | セキュリティ オペレーター |
+| **閲覧専用の監査ログ** | 監査レポートを表示およびエクスポートします。 これらのレポートには機密情報が含まれている可能性があるため、この情報を表示する必要がある明示的なユーザーにのみこのロールを割り当てる必要があります。 | 監査マネージャー  監査閲覧者  コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理  セキュリティ管理者  セキュリティ オペレーター |
+| **View-Only Case** |  | 通信コンプライアンス  コミュニケーション コンプライアンス調査担当者  コンプライアンス管理者  データ セキュリティ管理  インサイダー リスクの管理  Insider Risk Management 管理者  インサイダー リスク管理アナリスト。  インサイダー リスク管理調査担当者。  組織の管理  プライバシー管理  プライバシー管理管理者  プライバシー管理アナリスト  プライバシー管理調査員  データ主体の権利要求管理者 |
+| **View-Only デバイス管理** | デバイス管理機能の構成とレポートを表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理  セキュリティ管理者  セキュリティ オペレーター  セキュリティ リーダー |
+| **View-Only DLPコンプライアンス管理** | データ損失防止 (DLP) ポリシーの設定とレポートを表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理  セキュリティ管理者  セキュリティ オペレーター  セキュリティ リーダー |
+| **View-Only IBコンプライアンス管理** | 情報バリア機能の構成とレポートを表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理  セキュリティ管理者  セキュリティ オペレーター  セキュリティ リーダー |
+| **View-Only アラートの管理** | アラートの管理機能の構成とレポートを表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理  セキュリティ管理者  セキュリティ オペレーター  セキュリティ リーダー |
+| **閲覧専用受信者** | ユーザーとグループに関する情報を表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  メールフロー管理者  組織の管理 |
+| **閲覧専用記録管理** | レコード管理機能の構成を表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理 |
+| **閲覧限定の保持の管理** | 保持ポリシー、保持ラベル、および保持ラベル ポリシーの構成を表示します。 | コンプライアンス管理者  コンプライアンス データ管理者  グローバル リーダー  組織の管理 |
 
 注:
 
@@ -7962,8 +7809,6 @@ Defender for Office 365または Microsoft Purview でアクセス許可を管�
 ## Office 365で既定でセキュリティで保護される - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/secure-by-default
-- Service: defender-office-365
-- Article date: 2026-02-13
 - Summary: クラウド メールボックスを持つすべての組織の既定でセキュリティで保護された構成の詳細を確認します。
 
 ヒント
@@ -8033,8 +7878,6 @@ Microsoft では、既定でお客様を保護するため、マルウェアや�
 ## メールエンティティのMicrosoft Security Copilotでメール脅威を要約 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/security-copilot-in-email-entity
-- Service: defender-office-365
-- Article date: 2026-09-15
 - Summary: メールエンティティページで利用可能なSecurity Copilot統合により、アナリストは大量のセキュリティシグナルやイベントを手動で確認することなく、なぜメールが配信されたのか、ブロックされたのか、隔離されたのか、または修復された理由を素早く理解できます。
 
 Microsoft Defender for Office 365は、[Security Copilot](https://learn.microsoft.com/ja-jp/security-copilot/microsoft-security-copilot)の機能を活用し、セキュリティオペレーションセンター(SOC)アナリストがメールベースの脅威をより効率的に調査できるようにします。 メールエンティティページで利用可能なSecurity Copilot統合により、アナリストは大量のセキュリティシグナルやイベントを手動で確認することなく、なぜメールが配信されたのか、ブロックされたのか、隔離されたのか、または修復された理由を素早く理解できます。 メール調査では、アナリストが脅威検出、メール配信行動、ユーザーとのやり取り、ポリシー決定、配信後の対応活動を関連付ける必要があります。 Security Copilotは、メールの経過、脅威の状況、セキュリティ判断の背景を説明する文脈的な要約を生成することで、このプロセスを効率化します。 この記事では、メールエンティティページで利用可能なSecurity Copilotの機能について説明し、メールサマリーやデトネーションサマリーの経験も含まれます。
@@ -8237,8 +8080,6 @@ Microsoftは生成された要約に対してユーザーにフィードバッ�
 ## SIEM と Office 365 のMicrosoft Defenderの統合 - Microsoft Defender for Office 365
 
 - Source: https://learn.microsoft.com/ja-jp/defender-office-365/siem-integration-with-office-365-ti
-- Service: defender-office-365
-- Article date: 2023-06-20
 - Summary: 組織の SIEM サーバーを、Microsoft Defender for Office 365 および Office 365 Activity Management API の関連する脅威イベントと統合します。
 
 ヒント
@@ -8280,4 +8121,79 @@ OFFICE 365の SIEM とMicrosoft Defenderの統合を設定するには、グロ�
 ^\*^Microsoft では、最小限の特権の原則を強くお勧めします。 アカウントにタスクを実行するために必要な最小限のアクセス許可のみを割り当てることは、セキュリティ リスクを軽減し、組織の全体的な保護を強化するのに役立ちます。 グローバル管理者は非常に特権的な役割であり、既存のロールを使用できない場合の緊急時に限定する必要があります。
 
 Microsoft 365 環境で監査ログを有効にする必要があります (既定ではオンになっています)。 監査ログが有効になっていることを確認するか、有効にするには、「 [監査のオンとオフを切り替える](https://learn.microsoft.com/ja-jp/purview/audit-log-enable-disable)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"defender-office-365/siem-server-integration"} -->
+## SIEM サーバーと Microsoft 365 サービスとアプリケーションの統合 - Microsoft Defender for Office 365
+
+- Source: https://learn.microsoft.com/ja-jp/defender-office-365/siem-server-integration
+- Summary: セキュリティ情報およびイベント管理 (SIEM) サーバーと Microsoft 365 クラウド サービスとアプリケーションの統合の概要について説明します。
+
+ヒント
+
+*Microsoft Defender for Office 365 プラン 2 の機能を無料で試すことができることをご存知でしたか?* Microsoft Defender ポータル試用版ハブで、90 日間の [Defender for Office 365 試用版を使用します](https://security.microsoft.com/trialHorizontalHub?sku=MDO&amp;ref=DocsRef)。 サインアップできるユーザーと試用版の条件については、「[Microsoft Defender for Office 365 を試す](https://learn.microsoft.com/ja-jp/defender-office-365/try-microsoft-defender-for-office-365)」を参照してください。
+
+この記事では、セキュリティ情報イベント管理 (SIEM) サーバーをMicrosoft 365サービスとアプリケーションと統合する方法について説明します。 使用可能な統合方法、監査ログの前提条件、およびMicrosoft SentinelをMicrosoft 365 Defenderデータに接続するための詳細な手順について説明します。
+
+### まとめ
+
+貴組織では、セキュリティ情報およびイベント管理（SIEM）サーバーを現在使用していますか、または導入を予定していますか? Microsoft 365 または Office 365と統合する方法を疑問に思うかもしれません。 この記事では、SIEM サーバーを Microsoft 365 のサービスとアプリケーションと統合するために使用できるリソースの一覧を提供します。
+
+ヒント
+
+まだSIEMサーバーを持っていない方は、[Microsoft Sentinel](https://learn.microsoft.com/ja-jp/azure/sentinel/overview)を検討してみてください。
+
+### SIEM サーバーは必要ですか?
+
+SIEM サーバーが必要かどうかは、organizationのセキュリティ要件やデータが存在する場所など、さまざまな要因によって異なります。 Microsoft 365 には、SIEM サーバーなどの追加サーバーを使用せずに、多くの組織のセキュリティ ニーズを満たすさまざまなセキュリティ機能が含まれています。 一部の組織では、SIEM サーバーの使用を必要とする特別な状況があります。 次に、いくつかの例を示します:
+
+- *Fabrikam* には、オンプレミスのコンテンツとアプリケーションと、クラウド内の一部 (ハイブリッド クラウドデプロイがある) があります。 すべてのコンテンツとアプリケーションのセキュリティ レポートを取得するために、Fabrikam は SIEM サーバーを実装しました。
+- *Contoso* は、厳しいセキュリティ要件を持つ金融サービス organizationです。 必要な追加のセキュリティ保護を利用するために、SIEM サーバーを環境に追加しました。
+
+### SIEM サーバーと Microsoft 365 の統合
+
+SIEM サーバーは、さまざまな Microsoft 365 サービスとアプリケーションからデータを受信できます。 次の表に、いくつかの Microsoft 365 サービスとアプリケーションと、SIEM サーバーの入力とリソースを示します。
+
+| Microsoft 365 サービスまたはアプリケーション | SIEM サーバーの入力/メソッド | 追加情報 |
+| --- | --- | --- |
+| [Microsoft Defender for Office 365](https://learn.microsoft.com/ja-jp/defender-office-365/mdo-about) | 監査ログ | [SIEM と Office 365 のMicrosoft Defenderの統合](https://learn.microsoft.com/ja-jp/defender-office-365/siem-integration-with-office-365-ti) |
+| [Microsoft Defender for Endpoint](https://learn.microsoft.com/ja-jp/windows/security/threat-protection/) | Azureでホストされる HTTPS エンドポイント <br> REST API | [SIEM ツールにアラートをプルする](https://learn.microsoft.com/ja-jp/defender-endpoint/configure-siem) |
+| [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/ja-jp/defender-cloud-apps/what-is-defender-for-cloud-apps) | ログ統合 | [SIEM とMicrosoft Defender for Cloud Appsの統合](https://learn.microsoft.com/ja-jp/defender-cloud-apps/siem) |
+
+ヒント
+
+[Microsoft Sentinel](https://learn.microsoft.com/ja-jp/azure/sentinel/overview)を見てみましょう。 Microsoft Sentinelには、Microsoft ソリューション用のコネクタが付属しています。 これらのコネクタは「すぐに使用できる」ものであり、リアルタイムの統合を提供します。 Office 365、Microsoft Entra ID、Microsoft Defender for Identityなど、Microsoft Defender XDR ソリューションと Microsoft 365 サービスでMicrosoft Sentinelを使用できます。Microsoft Defender for Cloud Appsなど。
+
+#### 監査ログを有効にする必要がある
+
+SIEM サーバー統合を構成する前に、監査ログがオンになっていることを確認します。
+
+- SharePoint、OneDrive、Microsoft Entra IDについては、「[監査のオンとオフを切り替える](https://learn.microsoft.com/ja-jp/purview/audit-log-enable-disable)」を参照してください。
+- Exchange Onlineについては、「[メールボックス監査の管理](https://learn.microsoft.com/ja-jp/purview/audit-mailboxes)」を参照してください。
+
+### SIEM がMicrosoft Sentinelされている場合の統合手順
+
+次の要件を確認します。
+
+- 現在の Microsoft 365 サブスクリプション (Office 365 プラン 2 のMicrosoft Defenderなど) を使用すると、Microsoft Sentinel統合が可能になります。
+- Microsoft Defender for Office 365 または Microsoft Defender におけるあなたのアカウントの役割は、*セキュリティ管理者*です。
+- *Microsoft Sentinelに書き込みアクセス許可*があることを確認します。
+
+#### Microsoft Sentinel を Microsoft Defender for Office 365 のデータに接続する
+
+以下の手順でMicrosoft Defender XDRコネクタをMicrosoft Sentinelに接続し、Microsoft Defender for Office 365のメールイベントデータをSIEMにストリーミングしてください。
+
+1. [Microsoft Sentinel] に移動します。
+2. 左側のナビゲーション ウィンドウで、[ **構成**&gt;**Data コネクタ**] を選択します。
+3. Microsoft Defender XDR**を検索**し、**Microsoft Defender XDR (プレビュー) コネクタ**を選択します。
+4. 画面の右側にある [ **コネクタ ページを開く**] を選択します。
+5. [**構成]** で&gt;**[インシデント & アラートの接続**] を選択します。
+
+    現在選択されている製品のすべての Microsoft インシデント作成ルールをオフにします。
+6. ページ**の [** **接続イベント**] セクションでOffice 365 Microsoft Defenderまでスクロールします。
+
+    また、「*変更を適用*」を選択する前に、他の役立つと感じる**Microsoft Defender製品の**テーブルを選択することもできます。
+7. **[EmailEvents**]、[**EmailUrlInfo]**、[**EmailAttachmentInfo]**、[**EmailPostDeliveryEvents**] の順に選択し&gt;**変更を適用します**。
 <!-- /MSL-PAGE -->

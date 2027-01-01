@@ -1,1129 +1,7 @@
 # Microsoft Learn — Microsoft Defender・Windows ネットワークセキュリティ / Windows Filtering Platform (概要・プログラミングガイド) (part 4)
 
 Source: https://learn.microsoft.com/ja-jp/
-Pages in this file: 106
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/nettcpipprov/msft-netbaseipprotocol"} -->
-## MSFT\_NetBaseIPProtocol クラス - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netbaseipprotocol
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
-- Summary: MICROSOFT TCP/IP WMI v. 2 プロバイダーの MSFT\_NetIPv4Protocol クラスと MSFT\_NetIPv6Protocol クラスの基本クラス。
-
-Microsoft TCP/IP WMI v. 2 プロバイダーの MSFT\_NetIPv4Protocol および <2>MSFT\_NetIPv6Protocol クラス。
-
-次の構文はマネージド オブジェクト フォーマット (MOF) のコードを単純化したもので、すべての継承されたプロパティを含みます。
-
-### 構文
-
-```syntax
-[UMLPackagePath("CIM::Core::Service"), ClassVersion("1.0.0"), dynamic, provider("nettcpip"), AMENDMENT]
-class MSFT_NetBaseIPProtocol : CIM_ProtocolEndpoint
-{
-  string   InstanceID;
-  string   Caption;
-  string   ElementName;
-  datetime InstallDate;
-  string   StatusDescriptions[];
-  string   Status;
-  uint16   HealthState;
-  uint16   CommunicationStatus;
-  uint16   DetailedStatus;
-  uint16   OperatingStatus;
-  uint16   PrimaryStatus;
-  string   OtherEnabledState;
-  uint16   RequestedState = 12;
-  uint16   EnabledDefault = 2;
-  uint16   TransitioningToState = 12;
-  uint16   AvailableRequestedStates[];
-  string   SystemCreationClassName;
-  string   SystemName;
-  string   CreationClassName;
-  string   Description;
-  string   Name;
-  uint16   OperationalStatus[];
-  uint16   EnabledState;
-  datetime TimeOfLastStateChange;
-  string   NameFormat;
-  uint16   ProtocolType;
-  uint16   ProtocolIFType;
-  string   OtherTypeDescription;
-  uint32   DefaultHopLimit;
-  uint32   NeighborCacheLimit;
-  uint32   RouteCacheLimit;
-  uint32   ReassemblyLimit;
-  uint8    IcmpRedirects;
-  uint32   SourceRoutingBehavior;
-  uint8    DhcpMediaSense;
-  uint8    MediaSenseEventLog;
-  uint32   MldLevel;
-  uint32   MldVersion;
-  uint8    MulticastForwarding;
-  uint8    GroupForwardedFragments;
-  uint8    RandomizeIdentifiers;
-  uint8    AddressMaskReply;
-};
-```
-
-### メンバー
-
-**MSFT\_NetBaseIPProtocol** クラスには、次の種類のメンバーがあります。
-
-- メソッド
-- プロパティ
-
-#### メソッド
-
-**MSFT\_NetBaseIPProtocol** クラスには、これらのメソッドがあります。
-
-| メソッド | 説明 |
-| --- | --- |
-| [**RequestStateChange**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netbaseipprotocol-requeststatechange) | 要素の状態を *RequestedState* パラメーターで指定された値に変更するように要求します。 要求された状態の変更が行われると、要素の有効な状態と要求された状態が同じになります。 **RequestChangeState** メソッドを複数回呼び出すと、以前の要求が上書きされたり失われたりする可能性があります。 0 が返された場合、タスクは正常に完了し、[**CIM\_ConcreteJob**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-concretejob) の使用は必要ありません。 4096 (0x1000) が返された場合、タスクの完了には時間がかかり、**CIM\_ConcreteJob** が作成され、その参照が出力パラメーター *ジョブ* で返されます。 その他のリターン コードは、エラー状態を示します。 このメソッドは、[**CIM\_EnabledLogicalElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-enabledlogicalelement) から継承されます。 |
-
-#### プロパティ
-
-**MSFT\_NetBaseIPProtocol** クラスには、これらのプロパティがあります。
-
-- **AddressMaskReply**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り/書き込み
-
-コンピュータが ICMP アドレス マスク パケットに応答するかどうか。
-
-| 値 | 意味 |
-| --- | --- |
-| - **無効**<br>- 0 | コンピュータは ICMP アドレス マスク パケットに応答しません。 |
-| - **有効**<br>- 1 | コンピュータは ICMP アドレス マスク パケットに応答しません。 |
-- AvailableRequestedStates **の**
-    - - データ型: **uint16** 配列
-- アクセスの種類: 読み取り専用
-- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_EnabledLogicalElement.RequestStateChange", "CIM\_EnabledLogicalElementCapabilities.RequestedStatesSupported")
-
-AvailableRequestedStates は、状態変更を開始するために使用される、RequestStateChange メソッドの RequestedState パラメーターに使用できる値を示します。 一覧表示される値は、選択した値が CIM\_EnabledLogicalElement の現在の状態の関数である CIM\_EnabledLogicalElementCapabilities の関連付けられたインスタンスの RequestedStatesSupported プロパティに含まれる値のサブセットである必要があります。 実装が現在の状態の関数として可能な値のセットを通知できる場合、このプロパティは null 以外になる可能性があります。 実装が現在の状態の関数として使用可能な値のセットを判断できない場合、このプロパティは null になります。
-
-このプロパティは [**CIM\_EnabledLogicalElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-enabledlogicalelement) から継承されます。
-
-- **Enabled‭** (2)
-- **無効** (3)
-- **シャットダウン** (4)
-- **オフライン** (6)
-- **テスト** (7)
-- **延期** (8)
-- **休止** (9)
-- **再起動** (10)
-- **リセット** (11)
-- **DMTF 予約済み** (12 65535)
-- **キャプション**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**MaxLen**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) (64)
-
-オブジェクトの簡単な説明テキストが含まれています。
-
-このプロパティは [**CIM\_ManagedElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedelement) から継承されます。
-- **CommunicationStatus**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-
-インストルメンテーションがこの要素と通信する機能を示します。 **NULL** 値は、インストルメンテーションがこのプロパティをサポートしないことを示します。
-
-このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement) から継承されます。
-
-| 値 | 意味 |
-| --- | --- |
-| - **不明**<br>- 0 | 現時点では、インストルメンテーションで **CommunicationStatus** プロパティをレポートできないことを示します。 |
-| - **利用不可**<br>- 1 | インストルメンテーションでこのプロパティを報告できるが、意図的にこの要素を報告しないことを示します。 |
-| - **通信 OK**<br>- 2 | 要素との通信が確立されていることを示します。 |
-| - **通信の切断**<br>- 3 | 要素が過去に接続されたが、現在到達不能であることを示します。 |
-| - **連絡先なし**<br>- 4 | インストルメンテーションにこの要素の接続情報が含まれているが、通信できなかったことを示します。 |
-| - **DMTF 予約済み**<br>- 5 32767 | 予約済み。 |
-| - **ベンダー予約済み**<br>- 32768 = *値* | 予約済み。 |
-- **CreationClassName**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**key**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/key-qualifier)、[**MaxLen**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) (256)
-
-インスタンスの作成で使用されるクラスまたはサブクラスの名前を示します。 このクラスの他のキー プロパティと一緒に使うと、このクラスとそのサブクラスのすべてのインスタンスを一意に識別できます。
-
-このプロパティは、[**CIM\_ServiceAccessPoint**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-serviceaccesspoint) から継承されます。
-- **DefaultHopLimit**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り/書き込み
-
-送信されるパケットの既定のホップ制限。
-- **説明**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-Description プロパティは、オブジェクトの説明テキストを提供します。
-
-このプロパティは、[**CIM\_ProtocolEndpoint**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-protocolendpoint) から継承されます。
-- DetailedStatus **の**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_EnabledLogicalElement.PrimaryStatus", "CIM\_ManagedSystemElement.HealthState")
-
-**PrimaryStatus** プロパティを補完する、追加の状態の詳細を示します。 **NULL** 値は、インストルメンテーションがこのプロパティをサポートしないことを示します。
-
-このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement) から継承されます。
-
-| 値 | 意味 |
-| --- | --- |
-| - **利用不可**<br>- 0 | インストルメンテーションでこのプロパティをレポートできるが、意図的にこの要素に対してレポートしないことを示します。 |
-| - **詳細情報なし**<br>- 1 | **PrimaryStatus** が **[OK]** に設定されている場合など、**PrimaryStatus** プロパティに詳細を追加する必要がないことを示します。 |
-| - **負荷**<br>- 2 | 要素が機能するが、注意が必要であることを示します。 **負荷** 状態にはたとえば、過負荷、過熱などがあります。 |
-| - **予測される障害**<br>- 3 | 要素は名目的には機能していますが、近い将来に障害が発生する恐れがあることを示します。 |
-| - **回復不可能なエラー**<br>- 4 | この要素が、人間の介入を必要とするエラー状態にあることを示します。 |
-| - **サポートするエンティティでエラー**<br>- 5 | この要素が依存する要素がエラーであることを示します。 この要素は **OK** である可能性がありますが、依存要素の状態のため機能できません。 たとえば、ネットワーク サービスまたはエンドポイントが、下位層のネットワーク問題のために機能できない場合などです。 |
-| - **DMTF 予約済み**<br>- 6 32767 | 予約済み。 |
-| - **ベンダー予約済み**<br>- 32768 = *値* | 予約済み。 |
-- **DhcpMediaSense**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り/書き込み
-
-TCP/IP スタックのメディア検出機能をオンにするかどうか。
-
-| 値 | 意味 |
-| --- | --- |
-| - **有効**<br>- 1 | TCP/IP スタックのメディア検出機能をオンにします。 |
-| - **無効**<br>- 0 | TCP/IP スタックのメディア検出機能をオフにします。 |
-- **ElementName**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-オブジェクトのユーザー フレンドリ名が含まれています。 このプロパティを使用すると、各インスタンスは、キー プロパティ、ID データ、および説明情報に加えて、わかりやすい名前を定義できます。
-
-このプロパティは [**CIM\_ManagedElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedelement) から継承されます。
-- EnabledDefault **の**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り/書き込み
-
-要素の有効な状態に対する管理者のデフォルト構成またはスタートアップ構成を示す列挙値。 既定では、要素は "有効" (値 = 2) です。
-
-このプロパティは [**CIM\_EnabledLogicalElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-enabledlogicalelement) から継承されます。
-
-- **Enabled‭** (2)
-- **無効** (3)
-- **該当なし** (5)
-- **有効だがオフライン** (6)
-- **デフォルトなし** (7)
-- **休止** (9)
-- **DMTF 予約済み** (10 32767)
-- **ベンダー予約済み** (32768 65535)
-- EnabledState **の**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_EnabledLogicalElement.EnabledState")
-
-EnabledState は、要素の有効状態と無効状態を示す整数列挙型です。 また、これらの要求された状態間の遷移を示すこともできます。 たとえば、シャットダウン (値 = 4) と開始 (値 = 10) は、有効と無効の間の一時的な状態です。
-
-このプロパティは、[**CIM\_ProtocolEndpoint**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-protocolendpoint) から継承されます。
-
-| 値 | 意味 |
-| --- | --- |
-| - **不明**<br>- 0 | 要素の状態が不明です。 |
-| - **その他**<br>- 1 | 要素は、ここに記載されているもの以外の状態です。 |
-| - **有効**<br>- 2 | 要素は、コマンドを実行しているか、または実行している可能性があり、キューに登録されたコマンドを処理し、新しい要求をキューに入れます。 |
-| - **無効**<br>- 3 | 要素はコマンドを実行せず、新しい要求を削除します。 |
-| - **シャットダウン**<br>- 4 | 要素は Disabled 状態に移行中です。 |
-| - **該当なし**<br>- 5 | この要素は有効化も無効化もできません。 |
-| - **有効だがオフライン**<br>- 6 | 要素はコマンドを完了している可能性があり、新しい要求は削除されます。 |
-| - **テスト中**<br>- 7 | 要素がテスト状態にあります。 |
-| - **遅延**<br>- 8 | 要素はコマンドを完了している可能性があり、新しい要求はキューに入ります。 |
-| - **休止**<br>- 9 | 要素は有効ですが、制限付きモードです。 |
-| - **開始中**<br>- 10 | 要素は Enabled 状態に移行中です。 新しい要求がキューに入ります。 |
-| - **DMTF 予約済み**<br>- 11 32767 |  |
-| - **ベンダー予約済み**<br>- 32768 65535 |  |
-- **GroupForwardedFragments**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り/書き込み
-
-フラグメントを転送する前にグループ化するかどうか。
-
-| 値 | 意味 |
-| --- | --- |
-| - **無効**<br>- 0 | フラグメントは転送前にグループ化されません。 |
-| - **有効**<br>- 1 | フラグメントは転送前にグループ化されます。 |
-- **HealthState**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-
-この要素の現在の正常性を示します。 この属性は、この要素の正常性を表しますが、必ずしもそのサブコンポーネントの正常性を表すわけではありません。
-
-このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement) から継承されます。
-
-| 値 | 意味 |
-| --- | --- |
-| - **不明**<br>- 0 | この実装では、現時点で **HealthState** を報告できません。 |
-| - **[OK]**<br>- 5 | 要素は完全に機能しており、通常の操作パラメーター内で動作し、エラーは発生しません。 |
-| - **低下/警告**<br>- 10 | 要素は作業指示書にあり、すべての機能が備わっています。 ただし、要素はその能力を最大限に発揮していません。 たとえば、要素が最適なパフォーマンスで動作していないか、回復可能なエラーを報告している可能性があります |
-| - **軽微な障害**<br>- 15 | すべての機能が利用可能ですが、一部が機能低下する可能性があります。 |
-| - **重大な障害**<br>- 20 | 要素が失敗しています。 このコンポーネントの機能の一部またはすべてが機能低下しているか、機能していない可能性があります。 |
-| - **重大なエラー**<br>- 二十五 | 要素は機能しておらず、回復できない可能性があります。 |
-| - **回復不可能なエラー**<br>- 30 | 要素が完全に失敗しており、復旧できません。 この要素によって提供されるすべての機能が失われました。 |
-| - **DMTF 予約済み**<br>- 31 = *値* | DMTF は、将来、**HealthStates** 値を追加するために連続体の未使用部分を予約しました。 |
-- **IcmpRedirects**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り/書き込み
-
-インターネット制御メッセージ プロトコル (ICMP) リダイレクト パケットに応答して、パス キャッシュが更新されるかどうか。
-
-| 値 | 意味 |
-| --- | --- |
-| - **無効**<br>- 0 | パス キャッシュは、ICMP リダイレクト パケットに応答して更新されません。 |
-| - **有効**<br>- 1 | パス キャッシュは、ICMP リダイレクト パケットに応答して更新されます。 |
-- **InstallDate**
-    - - データ型: **datetime**
-- アクセスの種類: 読み取り専用
-
-そのオブジェクトがインストールされたタイミングを示します。 値がないのは、そのオブジェクトがインストールされていないことを示すわけではありません。
-
-このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement) から継承されます。
-- **InstanceID**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-
-含有する名前空間の範囲内で、このクラスのインスタンスを不透明かつ一意に識別します。
-
->
-> [!重要]名前空間内で一意性を確保するには、**InstanceID** の値を次のパターンで構築する必要があります。
->
-> *OrgID*: LocalID*を* する
->
-> *OrgID* は、**InstanceID** を定義するビジネス エンティティが所有する著作権、商標、またはその他の一意の名前が含まれるか、認識されたグローバル機関によって割り当てられている登録済み ID である必要があります。 これは、スキーマ クラス名の構造に似ています。 さらに、一意性を確保するには、**InstanceID** の最初のコロンが *OrgID* と*LocalID* の間にある必要があります。 そのため、 *OrgID* にはコロン (':') を含めてはなりません。
->
-> *LocalID* はビジネス エンティティによって選択され、別の基盤となる、実際の要素を識別するために再利用することはできません。
->
-> 上記のパターンを使用しない場合、定義するエンティティは、定義した **InstanceID** が、この名前空間のプロバイダーまたは他のプロバイダーによって生成される **InstanceID** で再利用されないようにする必要があります。
->
-> 分散管理タスク フォース (DMTF)により定義されたインスタンスの場合、パターンは *OrgID* を CIM に設定して使用する必要があります。
-
-このプロパティは [**CIM\_ManagedElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedelement) から継承されます。
-- **MediaSenseEventLog**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り/書き込み
-
-メディア検出機能のログ記録をオンにするかどうか。
-
-| 値 | 意味 |
-| --- | --- |
-| - **有効**<br>- 1 | メディア検出機能のログ記録をオンにします。 |
-| - **無効**<br>- 0 | メディア検出機能のログ記録をオフにします。 |
-- **MldLevel**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り/書き込み
-
-マルチキャストサポートのレベル。
-
-| 値 | 意味 |
-| --- | --- |
-| - **なし**<br>- 0 | マルチキャスト パケットは送信も受信もできません。 |
-| - **SendOnly**<br>- 1 | マルチキャスト パケットは送信できますが、受信できません。 |
-| - **すべて**<br>- 2 | マルチキャスト パケットは送信も受信もできます。 |
-- **MldVersion**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り/書き込み
-
-ホストがサポートするインターネット グループ管理プロトコル (IGMP) とマルチキャスト リスナー検出 (MLD) の最大バージョン。
-
-- **バージョン 1** (2)
-- **バージョン 2** (3)
-- **バージョン 3** (4)
-- **MulticastForwarding**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り/書き込み
-
-マルチキャスト パケットを転送するかどうか。
-
-| 値 | 意味 |
-| --- | --- |
-| - **無効**<br>- 0 | マルチキャスト パケットは転送されません。 |
-| - **有効**<br>- 1 | マルチキャスト パケットは転送されます。 |
-- **名前**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**MaxLen**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) (256)、[**key**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/key-qualifier)
-
-デバイス上のポートまたはインターフェイスでこのプロトコル エンドポイントを識別する文字列。 一意性を確保するには、Name プロパティの先頭または末尾に Type プロパティまたは OtherTypeDescription プロパティの情報を付加する必要があります。 選択したメソッドは、このクラスの NameFormat プロパティで説明されています。
-
-このプロパティは、[**CIM\_ProtocolEndpoint**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-protocolendpoint) から継承されます。
-- **NameFormat**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**MaxLen**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) (256)
-
-NameFormat には、Name プロパティの値が一意であることを確認するために選択された名前付けヒューリスティックが含まれています。 たとえば、ポートまたはインターフェイスの名前の前に、このインスタンスの ProtocolEndpoint の種類 (IPv4 など)、その後にアンダースコアを付加することができます。
-
-このプロパティは、[**CIM\_ProtocolEndpoint**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-protocolendpoint) から継承されます。
-- **NeighborCacheLimit**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り/書き込み
-
-近隣キャッシュの最大エントリ数。
-- **OperatingStatus**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_EnabledLogicalElement.EnabledState")
-
-この要素の現在の操作状態を示します。 このプロパティを使用すると、要素の現在の状態について、詳細を提供することができます。 また、切り替えの状態を示すこともできます。 **NULL** 値は、インストルメンテーションがこのプロパティをサポートしないことを示します。
-
-このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement) から継承されます。
-
-| 値 | 意味 |
-| --- | --- |
-| - **不明**<br>- 0 | 現時点では、インストルメンテーションで **OperatingStatus** プロパティをレポートできないことを示します。 |
-| - **利用不可**<br>- 1 | インストルメンテーションでこのプロパティをレポートできるが、意図的にこの要素に対してレポートしないことを示します。 |
-| - **サービス**<br>- 2 | 要素が構成、保守、クリーニング、またはその他の方法で管理される処理中であることを示します。 |
-| - **開始中**<br>- 3 | 要素が初期化されていることを示します。 |
-| - **停車**<br>- 4 | 要素が順序立った停止をさせられていることを示します。 |
-| - **停止**<br>- 5 | 要素が意図的に停止されていることを示します。 |
-| - **中止**<br>- 6 | 要素が予期しない方法で停止したことを示します。 |
-| - **休眠**<br>- 7 | 要素が非アクティブまたは休止していることを示します。 |
-| - **完了**<br>- 8 | 要素がその操作を完了したことを示します。 操作の成功または失敗を示すには、**PrimaryStatus** プロパティ値として **OK**、**Error**、または **Degraded** を使用することをお勧めします。 |
-| - **移行**<br>- 9 | 要素がホスト要素間を移動していることを示します。 |
-| - **移住**<br>- 10 | 要素がホスト要素から移動していることを示します。 |
-| - **参入中**<br>- 11 | 要素が新しいホスト要素に移動していることを示します。 |
-| - **スナップショット**<br>- 12 | 要素のスナップショット コピーが作成されていることを示します。 |
-| - **シャットダウン**<br>- 13 | 要素が突然停止させられていることを示します。 |
-| - **テスト中**<br>- 14 | 要素がテスト機能を実行していることを示します。 |
-| - **移行**<br>- 15 | 要素が状態の間にあり、どちらの状態でも完全には使用できないことを示します。 使用可能な場合は、より具体的な移行を示す別の値を使用します。 |
-| - **サービス中**<br>- 16 | 要素がサービス中であり、動作していることを示します。 |
-| - **DMTF 予約済み**<br>- 17 32767 | 予約済み。 |
-| - **ベンダー予約済み**<br>- 32768 = *値* | 予約済み。 |
-- **OperationalStatus**
-    - - データ型: **uint16** 配列
-- アクセスの種類: 読み取り専用
-- 修飾子: [**ArrayType**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("Indexed")、[**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_ManagedSystemElement.StatusDescriptions")
-
-この要素の現在の状態のインジケーターが含まれています。 **OperationalStatus** の最初の値には、この要素のプライマリ状態が含まれている必要があります。
-
-注
-
-**OperationalStatus** プロパティは、非推奨の **Status** プロパティに代わるものです。 管理アプリケーションで既存の **Status** プロパティが広く使用されているため、Microsoftプロバイダーまたはインストルメンテーションでは、**Status** プロパティと **OperationalStatus** プロパティの両方を提供することを強くお勧めします。 インストルメント化されると、**Status** は (単一値であるため)、この要素のプライマリ状態も提供する必要があります。
-
-このプロパティは、[**CIM\_ProtocolEndpoint**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-protocolendpoint) から継承されます。
-
-| 値 | 意味 |
-| --- | --- |
-| - **不明**<br>- 0 | この時点では実装で ** OperationalStatus** を報告できないことを示します。 |
-| - **その他**<br>- 1 | 未定義の状態を示します。 |
-| - **[OK]**<br>- 2 | エラーのない完全な機能を示します。 |
-| - **劣化**<br>- 3 | 要素が動作していて、すべての機能が提供されていることを示します。 ただし、要素はその能力を最大限に発揮していません。 たとえば、要素が最適なパフォーマンスで動作していないか、回復可能なエラーを報告している可能性があります |
-| - **負荷**<br>- 4 | 要素は機能していますが、注意が必要であることを示します。 **負荷** 状態にはたとえば、過負荷、過熱などがあります。 |
-| - **予測される障害**<br>- 5 | 要素は名目的には機能していますが、近い将来に障害が発生する恐れがあることを示します。 |
-| - **エラー**<br>- 6 | エラーが発生したことを示します。 |
-| - **回復不可能なエラー**<br>- 7 | 回復不可能なエラーが発生しました。 |
-| - **開始中**<br>- 8 | ジョブが開始しています。 |
-| - **停車**<br>- 9 | ジョブが停止しています。 |
-| - **停止**<br>- 10 | 要素は意図的に停止されました。 |
-| - **サービス中**<br>- 11 | 要素が構成、保守、クリーニング、またはその他の方法で管理されていることを示します。 |
-| - **連絡先なし**<br>- 12 | 監視システムがこの要素を認識していながら、要素との通信を確立できずにいることを示します。 |
-| - **通信の切断**<br>- 13 | オブジェクトは存在しており、過去に正常に接続されましたが、現在は到達できないことを示します。 |
-| - **中止**<br>- 14 | 予期しない方法でジョブが停止したことを示します。 ジョブの状態と構成を更新する必要がある場合があります。 |
-| - **休眠**<br>- 15 | ジョブが非アクティブであることを示します。 |
-| - **サポートするエンティティでエラー**<br>- 16 | このジョブが依存する要素がエラーであることを示します。 この要素は **OK** である可能性がありますが、依存要素の状態のため機能できません。 たとえば、ネットワーク サービスまたはエンドポイントが、下位層のネットワーク問題のために機能できない場合などです。 |
-| - **完了**<br>- 十七 | ジョブが操作を完了したことを示します。 この値は、完了操作が **OK** で**完了済み**か (正常)、**Error**で完了済みか (失敗)、**Degraded** で完了済みか (操作は完了したが OK で完了しなかった、またはエラーが報告されなかった) をクライアントが判断できるように、**OK**、**Error**、または **Degraded** と組み合わせる必要があります。 |
-| - **電源モード**<br>- 18 | "POWER MODE" は、関連する PowerManagementService の関連付けに含まれる、他の電源モデル情報があることを示しています。 |
-| - **DMTF 予約済み**<br>- 19 32767 | DMTF は、将来、*OperationalStatus* 値を追加するためにこの部分の範囲を予約しています。 |
-| - **ベンダー予約済み**<br>- 32768 65535 | Microsoftは、将来、*OperationalStatus* 値の未使用部分を予約しました。 |
-- **OtherEnabledState**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_EnabledLogicalElement.EnabledState")
-
-**EnabledState** プロパティが 1 (「その他」) に設定されている場合、要素の有効または無効の状態を表す文字列。 **EnabledState** が 1 以外の値である場合、このプロパティを Null に設定する必要があります。
-
-このプロパティは [**CIM\_EnabledLogicalElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-enabledlogicalelement) から継承されます。
-- **OtherTypeDescription**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**MaxLen**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) (64)、[**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_ProtocolEndpoint.ProtocolType"、"CIM\_ProtocolEndpoint.ProtocolIFType")
-
-このクラス (またはそのサブクラスのいずれか) の Type プロパティが 1 (その他) に設定されている場合のプロトコル エンドポイントの種類について説明します。 Type プロパティが 1 以外の値である場合、このプロパティを Null に設定する必要があります。
-
-このプロパティは、[**CIM\_ProtocolEndpoint**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-protocolendpoint) から継承されます。
-- PrimaryStatus **を** する
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_ManagedSystemElement.DetailedStatus"、"CIM\_ManagedSystemElement.HealthState")
-
-大まかな状態値を示します。
-
-このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement) から継承されます。
-
-有効な値は以下です。
-
-- **不明な** (0)
-- **OK** (1)
-- **低下した** (2)
-- **エラー** (3)
-- **DMTF 予約済み** (4 32767)
-- **Vendor Reserved** (32768 = *値*)
-- **ProtocolIFType**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_ProtocolEndpoint.OtherTypeDescription")
-
-IANA ifType MIB と同期される列挙型。 ifType MIB は、URL http://www.iana.org/assignments/ianaiftype-mib で保持されます。 また、DMTF によって定義された追加の値も含まれます。 このプロパティは、ProtocolEndpoint クラスのインスタンスを分類するために使用されます。 ProtocolIFType が 1 (Other) に設定されている場合は、OtherTypeDescription 文字列プロパティで型情報を指定する必要があることに注意してください。
-
-このプロパティは、[**CIM\_ProtocolEndpoint**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-protocolendpoint) から継承されます。
-
-- **不明な** (0)
-- **その他** (1)
-- **通常 1822** (2)
-- **HDH 1822** (3)
-- **DDN X.25** (4)
-- **RFC877 X.25** (5)
-- **イーサネット CSMA/CD** (6)
-- **ISO 802.3 CSMA/CD** (7)
-- **ISO 802.4 Token Bus** (8)
-- **ISO 802.5 トークン リング** (9)
-- **ISO 802.6 MAN** (10)
-- **StarLAN** (11)
-- **Proteon 10Mbit** (12)
-- **Proteon 80Mbit** (13)
-- **HyperChannel** (14)
-- **FDDI** (15)
-- **LAP-B** (16)
-- **SDLC** (17)
-- **DS1** (18)
-- **E1** (19)
-- **Basic ISDN** (20)
-- **プライマリ ISDN** (21)
-- **独自のポイントツーポイント シリアル** (22)
-- **PPP** (23)
-- **ソフトウェア ループバック** (24)
-- **EON** (25)
-- **イーサネット 3Mbit** (26)
-- **NSIP** (27)
-- **SLIP** (28)
-- **Ultra** (29)
-- **DS3** (30)
-- **SIP** (31)
-- **フレーム リレー** (32)
-- **RS-232** (33)
-- **Parallel** (34)
-- **ARCNet** (35)
-- **ARCNet Plus** (36)
-- **ATM** (37)
-- **MIO X.25** (38)
-- **SONET** (39)
-- **X.25 PLE** (40)
-- **ISO 802.211c** (41)
-- **LocalTalk** (42)
-- **SMDS DXI** (43)
-- **フレーム リレー サービス** (44)
-- **V.35** (45)
-- **HSSI** (46)
-- **HIPPI** (47)
-- **モデム** (48)
-- **AAL5** (49)
-- **SONET パス** (50)
-- **SONET VT** (51)
-- **SMDS ICIP** (52)
-- **独自の仮想/内部** (53)
-- **専用マルチプレクサー** (54)
-- **IEEE 802.12** (55)
-- **Fibre Channel** (18)
-- **HIPPI インターフェイス** (57)
-- **フレーム リレー相互接続** (58)
-- **802.3 用 ATM エミュレート LAN** (59)
-- **802.5 用 ATM エミュレート LAN** (60)
-- **ATM エミュレート回線** (61)
-- **高速イーサネット (100BaseT)** (62)
-- **ISDN** (63)
-- **V.11** (64)
-- **V.36** (65)
-- **G703 at 64K** (66)
-- **G703 at 2Mb** (67)
-- **QLLC** (68)
-- **Fast Ethernet 100BaseFX** (69)
-- **チャンネル** (70)
-- **IEEE 802.11** (71)
-- **IBM 260/370 OEMI チャネル** (72)
-- **ESCON** (73)
-- **データ リンク切り替え** (74)
-- **ISDN S/T インターフェイス** (75)
-- **ISDN S/T Interface** (75)
-- **LAP-D** (77)
-- **IP スイッチ** (78)
-- **リモート ソース ルート ブリッジング** (79)
-- **ATM 論理** (80)
-- **DS0** (81)
-- **DS0 バンドル** (82)
-- **BSC** (83)
-- **Async** (84)
-- **コンバット ネット ラジオ** (85)
-- **ISO 802.5r DTR** (86)
-- **Ext Pos Loc レポート システム** (87)
-- **Appletalk リモート アクセス プロトコル** (88)
-- **独自のコネクションレス** (89)
-- **ITU X.29 Host PAD** (90)
-- **ITU X.3 ターミナル PAD** (91)
-- **フレーム リレー MPI** (92)
-- **ITU X.213** (93)
-- **ADSL** (94)
-- **RADSL** (95)
-- **SDSL** (96)
-- **VDSL** (97)
-- **ISO 802.5 CRFP** (98)
-- **Myrinet** (99)
-- **音声の送受信** (100)
-- **Voice Foreign Exchange Office** (101)
-- **Voice Foreign Exchange Service** (102)
-- **音声カプセル化** (103)
-- **ボイス オーバー IP** (104)
-- **ATM DXI** (105)
-- **ATM FUNI** (106)
-- **ATM IMA** (107)
-- **PPP マルチリンク バンドル** (108)
-- **CDLC 経由の IP** (109)
-- **CLAW 経由の IP** (110)
-- **Stack to Stack** (111)
-- **仮想 IP アドレス** (112)
-- **MPC** (113)
-- **ATM 経由の IP** (114)
-- **ISO 802.5j ファイバー トークン リング** (115)
-- **TDLC** (116)
-- **ギガビット イーサネット** (117)
-- **HDLC** (118)
-- **LAP-F** (119)
-- **V.37** (120)
-- **X.25 MLP** (121)
-- **X.25 ハント グループ** (122)
-- **HDLC のトランスプ** (123)
-- **インタリーブ チャンネル** (124)
-- **高速チャンネル** (125)
-- **IP (IP ネットワーク内の APPN HPR の場合)** (126)
-- **CATV MAC レイヤー** (127)
-- **CATV ダウンストリーム** (128)
-- **CATV アップストリーム** (129)
-- **Avalon 12MPP スイッチ** (130)
-- **Tunnel** (131)
-- **コーヒー** (132)
-- **回線エミュレーション サービス** (133)
-- **ATM サブインターフェイス** (134)
-- **802.1Q を使用したレイヤー 2 VLAN** (135)
-- **IP を使用したレイヤー 3 VLAN ** (136)
-- **IPX を使用したレイヤー 3 VLAN ** (137)
-- **デジタル電源ライン** (138)
-- **IP 経由のマルチメディア メール** (139)
-- **DTM** (140)
-- **DCN** (141)
-- **IP 転送** (142)
-- **MSDSL** (143)
-- **IEEE 1394** (144)
-- **IF-GSN/HIPPI-6400** (145)
-- **DVB-RCC MAC レイヤー** (146)
-- **DVB-RCC ダウンストリーム** (147)
-- **DVB-RCC アップストリーム** (148)
-- **ATM 仮想** (149)
-- **MPLS トンネル** (150)
-- **SRP** (151)
-- **ATM 経由の音声** (152)
-- **フレーム リレー経由の音声** (153)
-- **ISDL** (154)
-- **複合リンク** (155)
-- **SS7 シグナリング リンク** (156)
-- **独自の P2P ワイヤレス** (157)
-- **フレーム フォワード** (158)
-- **ATM 経由の RFC1483 マルチプロトコル** (159)
-- **USB** (160)
-- **IEEE 802.3ad リンク集約** (161)
-- **BGP ポリシー アカウンティング** (162)
-- **FRF .16 マルチリンク FR** (163)
-- **H.323 ゲートキーパー** (164)
-- **H.323 プロキシ** (165)
-- **MPLS** (166)
-- **マルチ周波数シグナリング リンク** (167)
-- **HDSL-2** (168)
-- **S-HDSL** (169)
-- **DS1 ファシリティ データ リンク** (170)
-- **SONET/SDH 経由のパケット** (171)
-- **DVB-ASI 入力** (172)
-- **DVB-ASI 出力** (173)
-- **電源ライン** (174)
-- **非施設関連シグナリング** (175)
-- **TR008** (176)
-- **GR303 RDT** (177)
-- **GR303 IDT** (178)
-- **ISUP** (179)
-- **独自のワイヤレス MAC レイヤ** (180)
-- **独自のワイヤレス ダウンストリーム** (181)
-- **独自のワイヤレス アップストリーム** (182)
-- **HIPERLAN Type 2** (183)
-- **独自のブロードバンド ワイヤレス アクセス ポイントからマルチポイント** (184)
-- **SONET オーバーヘッド チャンネル** (185)
-- **デジタル ラッパー オーバーヘッド チャンネル** (186)
-- **ATM 接続層 2** (187)
-- **無線 MAC** (188)
-- **ATM 無線** (189)
-- **マシン間トランク** (190)
-- **MVL DSL** (191)
-- **長い読み取り DSL** (192)
-- **フレーム リレー DLCI エンドポイント** (193)
-- **ATM VCI エンドポイント** (194)
-- **光チャンネル** (195)
-- **光トランスポート** (196)
-- **専用 ATM** (197)
-- **ボイス オーバー ケーブル** (198)
-- **インフィニバンド** (199)
-- **TE Link** (200)
-- **Q.2931** (201)
-- **仮想トランク グループ** (202)
-- **SIP トランク グループ** (203)
-- **SIP シグナリング** (204)
-- **CATV アップストリーム チャンネル** (205)
-- **エコネット** (206)
-- **FSAN 155Mb PON** (207)
-- **FSAN 622Mb PON** (208)
-- **透明橋** (209)
-- **路線グループ** (210)
-- **Voice E&M 機能グループ** (211)
-- **音声 FGD EANA** (212)
-- **Voice DID** (213)
-- **MPEG トランスポート** (214)
-- **6To4** (215)
-- **GTP** (216)
-- **Paradyne EtherLoop 1** (217)
-- **Paradyne EtherLoop 2** (218)
-- **光チャンネル グループ** (219)
-- **HomePNA** (220)
-- **GFP** (221)
-- **ciscoISLvlan** (222)
-- **actelisMetaLOOP** (223)
-- **Fcip** (224)
-- **IANA 予約済み** (225 4095)
-- **IPv4** (4096)
-- **IPv6** (4097)
-- **IPv4/v6** (4098)
-- **IPX** (4099)
-- **DECnet** (4100)
-- **SNA** (4101)
-- **CONP** (4102)
-- **CLNP** (4103)
-- **ブドウ (** 4104)
-- **XNS** (4105)
-- **ISDN B チャンネル エンドポイント** (4106)
-- **ISDN D チャンネル エンドポイント** (4107)
-- **BGP** (4108)
-- **OSPF** (4109)
-- **UDP** (4110)
-- **TCP** (4111)
-- **802.11a** (4112)
-- **802.11b** (4113)
-- **802.11g** (4114)
-- **802.11h** (4115)
-- **NFS** (4200)
-- **CIFS** (4201)
-- **DAFS** (4202)
-- **WebDAV** (4203)
-- **HTTP** (4204)
-- **FTP** (4205)
-- **NDMP** (4300)
-- **Telnet** (4400)
-- **SSH** (4401)
-- **SM CLP** (4402)
-- **SMTP** (4403)
-- **LDAP** (4404)
-- **RDP** (4405)
-- **HTTPS** (4406)
-- **DMTF 予約済み** (4407 32767)
-- **ベンダー予約済み** (32768 65535)
-- **ProtocolType**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**非推奨**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-wmi-qualifiers) ("CIM\_ProtocolEndpoint.ProtocolIFType")、[**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_ProtocolEndpoint.OtherTypeDescription")
-
-注: ProtocolIFType 列挙型の代わりとなり、このプロパティは非推奨となります。 この非推奨は、IETF の IF-MIB とこの CIM クラスの間の整合性を改善するために行われました。
-
-非推奨の説明: ProtocolType は、このクラスのさまざまなインスタンスを分類するための情報を提供する列挙体です。 ほとんどのインスタンスでは、この列挙型の情報とサブクラスの定義が重複しています。 ただし、ProtocolEndpoint の特定のサブクラスが必要ない場合がいくつかあります (たとえば、ProtocolEndpoint のファイバー チャンネル サブクラスはありません)。 そのため、エンドポイントの種類を定義するには、このプロパティが必要です。
-
-このプロパティは、[**CIM\_ProtocolEndpoint**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-protocolendpoint) から継承されます。
-
-- **不明な** (0)
-- **その他** (1)
-- **IPv4** (2)
-- **IPv6** (3)
-- **IPX** (4)
-- **AppleTalk** (5)
-- **DECnet** (6)
-- **SNA** (7)
-- **CONP** (8)
-- **CLNP** (9)
-- **ブドウ (** 10)
-- **XNS** (11)
-- **ATM** (12)
-- **フレーム リレー** (13)
-- **イーサネット** (14)
-- **TokenRing** (15)
-- **FDDI** (16)
-- **Infiniband** (17)
-- **ファイバー チャンネル** (18)
-- **ISDN BRI エンドポイント** (19)
-- **ISDN B チャンネル エンドポイント** (20)
-- **ISDN D チャンネル エンドポイント** (21)
-- **IPv4/v6** (22)
-- **BGP** (23)
-- **OSPF** (24)
-- **MPLS** (25)
-- **UDP** (26)
-- **TCP** (27)
-- **RandomizeIdentifiers**
-    - - データ型: **uint8**
-- アクセスの種類: 読み取り/書き込み
-
-インターフェイス識別子をランダム化するかどうか。
-
-| 値 | 意味 |
-| --- | --- |
-| - **無効**<br>- 0 | インターフェイス識別子はランダム化されません。 |
-| - **有効**<br>- 1 | インターフェイス識別子はランダム化されます。 |
-- **ReassemblyLimit**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り/書き込み
-
-再構築バッファーの最大サイズ (バイト単位)。
-- RequestedState **の**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_EnabledLogicalElement.EnabledState")
-
-**RequestedState** は、要素に対して最後に要求された状態または望ましい状態を示す整数列挙型です。 要素の実際の状態は **EnabledState** で表されます。 このプロパティは、最後に要求された状態と現在の有効または無効な状態を比較するために指定します。 **EnabledState** が 5 (「適用不可」) に設定されている場合、このプロパティは意味を持たないことに注意してください。 既定では、要素の **RequestedState** は 5 ("変更なし") です。 **RequestedState** 列挙の値の説明については、**EnabledState** プロパティの説明を参照してください。 **RequestedState** には、**EnabledState** の状態に基づいて構築される 2 つの新しい値があることに注意してください。 これらは "再起動" (10) と "リセット" (11) です。 再起動とは、"シャットダウン" を実行してから、"有効" 状態に移行することを意味します。 リセットは、要素が最初に "無効" になり、次に "有効" になることを示します。 "Shut Down" と "Disabled" の要求の区別にも注意する必要があります。 シャットダウンは、既存の状態を完全に消去するために、無効の状態への順序の切り替えを要求します。また、電源の取り外しが必要になる場合があります。 無効の状態は、コマンドや要求の処理を実行または受け入れないように、要素の即時無効化を要求します。 このプロパティは、メソッドの呼び出しの結果 ([**CIM\_Service**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/startservice-method-in-class-cim-service) の [**StartService**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/stopservice-method-in-class-cim-service) や [**StopService**](https://learn.microsoft.com/ja-jp/windows/win32/cimwin32prov/cim-service) など) として設定されるか、サブクラスで WRITEable としてオーバーライドおよび定義できます。 このメソッド アプローチは、操作の明示的な呼び出しと結果コードの戻り値を許可するため、WRITEable プロパティよりも優れていると見なされます。 [**CIM\_EnabledLogicalElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-enabledlogicalelement)の特定のインスタンスが [**RequestStateChange**](https://learn.microsoft.com/ja-jp/previous-versions//cc137002%28v=vs.85%29) をサポートしていない可能性があります。 この場合、値 12 ("Not Applicable") が使用されます。
-
-このプロパティは [**CIM\_EnabledLogicalElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-enabledlogicalelement) から継承されます。
-
-- **不明な** (0)
-- **Enabled‭** (2)
-- **無効** (3)
-- **シャットダウン** (4)
-- **変更なし** (5)
-- **オフライン** (6)
-- **テスト** (7)
-- 遅延 (8)
-- **休止** (9)
-- **再起動** (10)
-- **リセット** (11)
-- **適用不可** (12)
-- **DMTF 予約済み** (13 32767)
-- **ベンダー予約済み** (32768 65535)
-- **RouteCacheLimit**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り/書き込み
-
-ルート キャッシュの最大エントリ数。
-- **SourceRoutingBehavior**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り/書き込み
-
-送信元ルーティング パケットの動作。 RFC 5095 では、ソース ルーティング IPv6 パケットの転送のサポートが削除され、Forward** の**値は DontForward** と同じ効果**を持ちます。
-
-- **転送** (0)
-- **DontForward** (1)
-- **ドロップ** (2)
-- **地位**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**Deprecated**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-wmi-qualifiers) ("CIM\_ManagedSystemElement.OperationalStatus")、[**MaxLen**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) (10)
-
-オブジェクトのプライマリ 状態を示す文字列が含まれています。
-
-注
-
-このプロパティは非推奨となり、OperationalStatus** プロパティに**置き換えられます。 下位互換性のために **Status** プロパティの使用を選択する場合は、**OperationalStatus** プロパティのセカンダリである必要があります。
-
-このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement) から継承されます。
-
-有効な値は以下です。
-
-- ("OK")
-- ("Error")
-- ("Degraded")
-- ("不明")
-- ("Pred Fail")
-- ("Starting")
-- ("Stopping")
-- ("Service")
-- ("負荷")
-- ("NonRecover")
-- ("No Contact")
-- ("Lost Comm")
-- ("Stopped")
-- **StatusDescriptions**
-    - - データ型: **string** 配列
-- アクセスの種類: 読み取り専用
-- 修飾子: [**ArrayType**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("Indexed")、[**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_ManagedSystemElement.OperationalStatus")
-
-**OperationalStatus** 配列内の対応する値の説明を示します。 たとえば、**OperationalStatus** プロパティの要素に **Stopping** の値が含まれている場合、このプロパティ内の同じ配列インデックスにある要素に、オブジェクトが停止されている理由に関する説明が含まれている場合があります。
-
-このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement) から継承されます。
-- **SystemCreationClassName**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**key**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/key-qualifier), [**MaxLen**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) (256), [**Propagated**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_System.CreationClassName")
-
-スコーピング システムの CreationClassName。
-
-このプロパティは、[**CIM\_ServiceAccessPoint**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-serviceaccesspoint) から継承されます。
-- **SystemName**
-    - - データ型: **string**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**key**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/key-qualifier), [**MaxLen**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) (256), [**Propagated**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_System.Name")
-
-スコーピング システムの名前。
-
-このプロパティは、[**CIM\_ServiceAccessPoint**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-serviceaccesspoint) から継承されます。
-- **TimeOfLastStateChange**
-    - - データ型: **datetime**
-- アクセスの種類: 読み取り専用
-
-要素の EnabledState が最後に変更された日時。 要素の状態が変更されておらず、このプロパティが設定されている場合は、0 サイクル間隔の値に設定する必要があります。 状態変更が要求されたが、拒否された場合、またはまだ処理されていない場合は、このプロパティを更新しないでください。
-
-このプロパティは、[**CIM\_ProtocolEndpoint**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-protocolendpoint) から継承されます。
-- **TransitioningToState**
-    - - データ型: **uint16**
-- アクセスの種類: 読み取り専用
-- 修飾子: [**ModelCorrespondence**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) ("CIM\_EnabledLogicalElement.RequestStateChange","CIM\_EnabledLogicalElement.RequestedState", "CIM\_EnabledLogicalElement.EnabledState")
-
-TransitioningToState は、インスタンスが遷移するターゲットの状態を示します。
-
-値 5「変更なし」は、移行が進行中でないことを示します。値 12「適用不可」は、実装が進行中の移行の表示をサポートしていないことを示す必要があります。
-
-5 または 12 以外の値は、要素が遷移中の状態を識別します。
-
-このプロパティは [**CIM\_EnabledLogicalElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-enabledlogicalelement) から継承されます。
-
-- **不明な** (0)
-- **Enabled‭** (2)
-- **無効** (3)
-- **シャットダウン** (4)
-- **変更なし** (5)
-- **オフライン** (6)
-- **テスト** (7)
-- **延期** (8)
-- **休止** (9)
-- **再起動** (10)
-- **リセット** (11)
-- **適用不可** (12)
-- **DMTF 予約済み** (13 65535)
-
-### 要件
-
-| Requirement | 値 |
-| --- | --- |
-| サポートされている最小のクライアント | Windows 8 |
-| サポートされている最小のサーバー | Windows Server 2012 |
-| 名前空間 | Root\StandardCimv2 |
-| MOF | - NetTCPIP.mof |
-| DLL | - NetTCPIP.dll |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/nettcpipprov/msft-netbaseipprotocol-requeststatechange"} -->
-## MSFT\_NetBaseIPProtocol クラスの RequestStateChange メソッド - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netbaseipprotocol-requeststatechange
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
-- Summary: 要素の状態を RequestedState パラメーターで指定された値に変更することを要求します。
-
-*RequestedState* パラメーターで指定された値に要素の状態を変更することを要求します。 要求された状態の変更が行われると、要素の EnabledState と RequestedState は同じになります。 **RequestChangeState** メソッドを複数回呼び出すと、以前の要求が上書きされたり失われたりする可能性があります。 0 が返された場合、タスクは正常に完了し、ConcreteJob の使用は必要ありません。 4096 (0x1000) が返された場合、タスクの完了には時間がかかり、ConcreteJob が作成され、その参照が出力パラメーター Job で返されます。 その他のリターン コードは、エラー状態を示します。
-
-### 構文
-
-```mof
-uint32 RequestStateChange(
-  [in]  uint16          RequestedState,
-  [out] CIM_ConcreteJob Job,
-  [in]  datetime        TimeoutPeriod
-);
-```
-
-### パラメーター
-
-- *RequestedState* [in]
-    - 要素に対して要求された状態。 この情報は、RequestStateChange メソッドのリターン コードが 0 ('Completed with No Error')、3 ('Timeout')、または 4096 (0x1000) ('Job Started') の場合、インスタンスの RequestedState プロパティに配置されます。 *RequestedState* 値の詳細については、EnabledState プロパティと RequestedState プロパティの説明を参照してください。
-
-- **有効** (2)
-- **無効** (3)
-- **シャットダウン** (4)
-- オフライン**の ** (6)
-- **テスト** (7)
-- **遅延** (8)
-- **休止** (9)
-- **再起動** (10)
-- **リセット** (11)
-- **DMTF 予約** (12 32767)
-- **ベンダー予約** (32768 65535)
-- *ジョブ* [出力]
-    - ジョブへの参照を含む [**CIM\_ConcreteJob**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-concretejob) (タスクが完了した場合は null になる可能性があります)。
-- *TimeoutPeriod* [in]
-    - クライアントが新しい状態への移行にかかる最大時間を指定するタイムアウト期間。 間隔の形式は、この期間を指定するために使用する必要があります。 値 0 または null パラメーターは、クライアントに移行の時間要件がないことを示します。 このプロパティに 0 または null が含まれていない場合、実装がこのパラメーターをサポートしていない場合は、'Use Of Timeout Parameter Not Supported' のリターン コードを返す必要があります。
-
-### 戻り値
-
-- エラー **なしで完了した** (0)
-- **サポートされていない** (1)
-- **不明または未指定のエラー** (2)
-- **タイムアウト期間内に完了できません** (3)
-- **失敗した** (4)
-- **無効なパラメーター** (5)
-- 使用中の  (6)
-- **DMTF 予約** (7 4095)
-- **メソッド パラメーターのチェック - ジョブの開始** (4096)
-- **無効な状態遷移** (4097)
-- **タイムアウト パラメーターの使用はサポートされていません** (4098)
-- **ビジー** (4099)
-- **メソッド予約** (4100 32767)
-- **ベンダー固有の** (32768 65535)
-
-### 必要条件
-
-| Requirement | 価値 |
-| --- | --- |
-| サポートされる最小クライアント | Windows 8 |
-| サポートされている最小サーバー | Windows Server 2012 |
-| Namespace | Root\standardcimv2 |
-| MOF | - NetTCPIP.mof |
-| DLL | - NetTCPIP.dll |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/nettcpipprov/msft-netcompartment"} -->
-## MSFT\_NetCompartment クラス - Win32 apps
-
-- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netcompartment
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
-- Summary: TCP/IP (インターネット プロトコル スイート) プロバイダーのルーティング コンパートメントを表します。
-
-TCP/IP (インターネット プロトコル スイート) プロバイダーのルーティング コンパートメントを表します。
-
-次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
-
-### 構文
-
-```syntax
-[UMLPackagePath("CIM::Core::Settings"), ClassVersion("1.0.0"), dynamic, provider("nettcpip"), AMENDMENT]
-class MSFT_NetCompartment : MSFT_NetSettingData
-{
-  string Caption;
-  string Description;
-  string InstanceID;
-  string ElementName;
-  uint32 CompartmentId;
-  string CompartmentGuid;
-  string CompartmentDescription;
-  uint32 CompartmentType;
-};
-```
-
-### メンバーズ
-
-**MSFT\_NetCompartment** クラスには、次の種類のメンバーがあります。
-
-- の宿泊施設
-
-#### プロパティ
-
-**MSFT\_NetCompartment** クラスには、これらのプロパティがあります。
-
-- **キャプション**
-    - - データ型: 文字列
-- アクセスの種類: 読み取り専用
-- 修飾子: [**MaxLen**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers) (64)
-
-オブジェクトの短いテキスト説明が含まれています。
-
-このプロパティは、[**CIM\_ManagedElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedelement)から継承されます。
-- **CompartmentDescription**
-    - - データ型: 文字列
-- アクセスの種類: 読み取り専用
-
-ルーティング コンパートメントのわかりやすい説明を取得します。
-
-\*\*Windows 8.1、Windows Server 2012 R2、Windows 8、Windows Server 2012: \*\*
-
-このプロパティは、Windows 10およびWindows Server 2016前にはサポートされていません。
-- **CompartmentGuid**
-    - - データ型: 文字列
-- アクセスの種類: 読み取り専用
-
-ルーティング コンパートメントのグローバル一意識別子 (GUID) を取得します。
-
-\*\*Windows 8.1、Windows Server 2012 R2、Windows 8、Windows Server 2012: \*\*
-
-このプロパティは、Windows 10およびWindows Server 2016前にはサポートされていません。
-- **CompartmentId**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-ルーティング コンパートメントの識別子を取得します。
-- **CompartmentType**
-    - - データ型: **uint32**
-- アクセスの種類: 読み取り専用
-
-ルーティング コンパートメントの種類を取得します。
-
-\*\*Windows 8.1、Windows Server 2012 R2、Windows 8、Windows Server 2012: \*\*
-
-このプロパティは、Windows 10およびWindows Server 2016前にはサポートされていません。
-
-- **未指定の** (0)
-- **ネイティブ** (1)
-- **RoutingDomain** (2)
-- **説明**
-    - - データ型: 文字列
-- アクセスの種類: 読み取り専用
-
-オブジェクトのテキストの説明を提供します。
-
-このプロパティは、[**CIM\_ManagedElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedelement)から継承されます。
-- **ElementName**
-    - - データ型: 文字列
-- アクセスの種類: 読み取り専用
-- 修飾子: [**必須**](https://learn.microsoft.com/ja-jp/windows/win32/wmisdk/standard-qualifiers)
-
-このインスタンスのわかりやすい名前。 さらに、わかりやすい名前は、検索またはクエリのインデックス プロパティとして使用できます。 (注: 名前は名前空間内で一意である必要はありません)。
-
-このプロパティは、[**CIM\_SettingData**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-settingdata)から継承されます。
-- **InstanceID**
-    - - データ型: 文字列
-- アクセスの種類: 読み取り専用
-- 修飾子: キー
-
-含まれる名前空間のスコープ内で、このクラスのインスタンスを一意かつ不透明に識別します。
-
->
-> [!重要]名前空間内で一意性を確保するには、**InstanceID** の値を次のパターンで構築する必要があります。
->
-> *OrgID*: LocalID*を* する
->
-> *OrgID* には、**InstanceID**を定義するビジネス エンティティが所有する、著作権、商標、またはその他の一意の名前を含めるか、認識されたグローバル機関によって割り当てられた登録済み ID である必要があります。 これは、スキーマ クラス名の構造に似ています。 さらに、一意性を確保するには、**InstanceID** の最初のコロンが、*OrgID* と*LocalID*の間にある必要があります。 そのため、 *OrgID* にはコロン (':') を含めてはなりません。
->
-> *LocalID* はビジネス エンティティによって選択され、さまざまな基になる実際の要素を識別するために再利用しないでください。
->
-> 上記のパターンを使用しない場合、定義エンティティは、結果として得られる **InstanceID** がこの名前空間に対してこのプロバイダーまたは他のプロバイダーによって生成された **InstanceID**で再利用されないようにする必要があります。
->
-> 分散管理タスク フォース (DMTF) 定義インスタンスの場合、パターンは、*OrgID* CIM に設定して使用する必要があります。
-
-このプロパティは、[**CIM\_SettingData**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-settingdata)から継承されます。
-
-### 必要条件
-
-| Requirement | 価値 |
-| --- | --- |
-| サポートされる最小クライアント | Windows 8.1 |
-| サポートされている最小サーバー | Windows Server 2012 R2 |
-| Namespace | Root\standardcimv2 |
-| MOF | - NetTCPIP.Mof |
-| DLL | - NetTCPIP.dll |
-<!-- /MSL-PAGE -->
+Pages in this file: 120
 
 ---
 
@@ -1131,8 +9,6 @@ class MSFT_NetCompartment : MSFT_NetSettingData
 ## MSFT\_NetIPAddress クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netipaddress
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: IPv4 アドレスと IPv6 アドレスの表現。
 
 IPv4 アドレスと IPv6 アドレスの表現。
@@ -1551,7 +427,7 @@ NameFormat には、Name プロパティの値が一意であることを確認�
 
 | 値 | 意味 |
 | --- | --- |
-| - **Unknown**<br>- 0 | この時点では実装で ** OperationalStatus** を報告できないことを示します。 |
+| - **Unknown**<br>- 0 | この時点では実装で  **OperationalStatus** を報告できないことを示します。 |
 | - **Other**<br>- 1 | 未定義の状態を示します。 |
 | - **OK**<br>- 2 | エラーのない完全な機能を示します。 |
 | - **Degraded**<br>- 3 | 要素が動作していて、すべての機能が提供されていることを示します。 ただし、要素はその能力を最大限に発揮していません。 たとえば、要素が最適なパフォーマンスで動作していないか、回復可能なエラーを報告している可能性があります |
@@ -1720,7 +596,7 @@ ProtocolIFType の列挙型は、ProtocolEndpoint のこのサブクラスの IP
 
 注
 
-このプロパティは非推奨となり、OperationalStatus** プロパティに**置き換えられます。 下位互換性のために **Status** プロパティの使用を選択する場合は、**OperationalStatus** プロパティのセカンダリである必要があります。
+このプロパティは非推奨となり、OperationalStatus **プロパティに**置き換えられます。 下位互換性のために **Status** プロパティの使用を選択する場合は、**OperationalStatus** プロパティのセカンダリである必要があります。
 
 このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement) から継承されます。
 
@@ -1858,8 +734,6 @@ TransitioningToState は、インスタンスが遷移するターゲットの�
 ## MSFT\_NetIPAddress クラスの RequestStateChange メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netipaddress-requeststatechange
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 要素の状態を RequestedState パラメーターで指定された値に変更することを要求します。
 
 *RequestedState* パラメーターで指定された値に要素の状態を変更することを要求します。 要求された状態の変更が行われると、要素の EnabledState と RequestedState は同じになります。 **RequestChangeState** メソッドを複数回呼び出すと、以前の要求が上書きされたり失われたりする可能性があります。 0 が返された場合、タスクは正常に完了し、ConcreteJob の使用は必要ありません。 4096 (0x1000) が返された場合、タスクの完了には時間がかかり、ConcreteJob が作成され、その参照が出力パラメーター Job で返されます。 その他のリターン コードは、エラー状態を示します。
@@ -1882,7 +756,7 @@ uint32 RequestStateChange(
 - **有効** (2)
 - **無効** (3)
 - **シャットダウン** (4)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -1929,8 +803,6 @@ uint32 RequestStateChange(
 ## MSFT\_NetIPInterface クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netipinterface
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: TCP/IP (インターネット プロトコル スイート) ネットワーク インターフェイスを表します。
 
 TCP/IP (インターネット プロトコル スイート) ネットワーク インターフェイスを表します。
@@ -2514,7 +1386,7 @@ NameFormat には、Name プロパティの値が一意であることを確認�
 
 | 値 | 意味 |
 | --- | --- |
-| - **不明**<br>- 0 | この時点では実装で ** OperationalStatus** を報告できないことを示します。 |
+| - **不明**<br>- 0 | この時点では実装で  **OperationalStatus** を報告できないことを示します。 |
 | - **その他**<br>- 1 | 未定義の状態を示します。 |
 | - **[OK]**<br>- 2 | エラーのない完全な機能を示します。 |
 | - **劣化**<br>- 3 | 要素が動作していて、すべての機能が提供されていることを示します。 ただし、要素はその能力を最大限に発揮していません。 たとえば、要素が最適なパフォーマンスで動作していないか、回復可能なエラーを報告している可能性があります |
@@ -2731,8 +1603,8 @@ IANA ifType MIB と同期される列挙型。 ifType MIB は、URL http://www.i
 - **回線エミュレーション サービス** (133)
 - **ATM サブインターフェイス** (134)
 - **802.1Q を使用したレイヤー 2 VLAN** (135)
-- **IP を使用したレイヤー 3 VLAN ** (136)
-- **IPX を使用したレイヤー 3 VLAN ** (137)
+- **IP を使用したレイヤー 3 VLAN**  (136)
+- **IPX を使用したレイヤー 3 VLAN**  (137)
 - **デジタル電源ライン** (138)
 - **IP 経由のマルチメディア メール** (139)
 - **DTM** (140)
@@ -2948,7 +1820,7 @@ IANA ifType MIB と同期される列挙型。 ifType MIB は、URL http://www.i
 
 注
 
-このプロパティは非推奨となり、OperationalStatus** プロパティに**置き換えられます。 下位互換性のために **Status** プロパティの使用を選択する場合は、**OperationalStatus** プロパティのセカンダリである必要があります。
+このプロパティは非推奨となり、OperationalStatus **プロパティに**置き換えられます。 下位互換性のために **Status** プロパティの使用を選択する場合は、**OperationalStatus** プロパティのセカンダリである必要があります。
 
 このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement) から継承されます。
 
@@ -3072,8 +1944,6 @@ TransitioningToState は、インスタンスが遷移するターゲットの�
 ## MSFT\_NetIPInterface クラスの RequestStateChange メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netipinterface-requeststatechange
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 要素の状態を RequestedState パラメーターで指定された値に変更することを要求します。
 
 *RequestedState* パラメーターで指定された値に要素の状態を変更することを要求します。 要求された状態の変更が行われると、要素の EnabledState と RequestedState は同じになります。 **RequestChangeState** メソッドを複数回呼び出すと、以前の要求が上書きされたり失われたりする可能性があります。 0 が返された場合、タスクは正常に完了し、ConcreteJob の使用は必要ありません。 4096 (0x1000) が返された場合、タスクの完了には時間がかかり、ConcreteJob が作成され、その参照が出力パラメーター Job で返されます。 その他のリターン コードは、エラー状態を示します。
@@ -3096,7 +1966,7 @@ uint32 RequestStateChange(
 - **有効** (2)
 - **無効** (3)
 - **シャットダウン** (4)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -3143,8 +2013,6 @@ uint32 RequestStateChange(
 ## MSFT\_NetIPInterfaceAdapter クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netipinterfaceadapter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: TCP/IP ネットワーク インターフェイスとネットワーク ポートの間の関連付けを表します。
 
 TCP/IP ネットワーク インターフェイスとネットワーク ポートの間の関連付けを表します。
@@ -3202,8 +2070,6 @@ IP インターフェイスに関連付けられている [**CIM\_NetworkPort**]
 ## MSFT\_NetIPInterfaceIPAddress クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netipinterfaceipaddress
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: TCP/IP ネットワーク インターフェイスと IP アドレスの間の関連付けを表します。
 
 TCP/IP ネットワーク インターフェイスと IP アドレスの間の関連付けを表します。
@@ -3275,8 +2141,6 @@ IP インターフェイスに関連付けられている [**MSFT\_NetIPAddress*
 ## MSFT\_NetIPInterfaceNeighbor クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netipinterfaceneighbor
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: TCP/IP ネットワーク インターフェイスと TCP/IP ネイバーの間の関連付けを表します。
 
 TCP/IP ネットワーク インターフェイスと TCP/IP ネイバーの間の関連付けを表します。
@@ -3348,8 +2212,6 @@ IP インターフェイスに関連付けられている近隣ノードの [**M
 ## MSFT\_NetIPInterfaceRoute クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netipinterfaceroute
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: TCP/IP ネットワーク インターフェイスと IP ルートの間の関連付けを表します。
 
 TCP/IP ネットワーク インターフェイスと IP ルートの間の関連付けを表します。
@@ -3407,8 +2269,6 @@ class MSFT_NetIPInterfaceRoute : CIM_RouteUsesEndpoint
 ## MSFT\_NetIPv4Protocol クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netipv4protocol
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Microsoft TCP/IP WMI v2 プロバイダーの IPv4 プロトコルを表します。
 
 Microsoft TCP/IP WMI v2 プロバイダーの IPv4 プロトコルを表します。
@@ -3846,7 +2706,7 @@ NameFormat には、Name プロパティの値が一意であることを確認�
 
 | 値 | 意味 |
 | --- | --- |
-| - **不明**<br>- 0 | この時点では実装で ** OperationalStatus** を報告できないことを示します。 |
+| - **不明**<br>- 0 | この時点では実装で  **OperationalStatus** を報告できないことを示します。 |
 | - **その他**<br>- 1 | 未定義の状態を示します。 |
 | - **[OK]**<br>- 2 | エラーのない完全な機能を示します。 |
 | - **劣化**<br>- 3 | 要素が動作していて、すべての機能が提供されていることを示します。 ただし、要素はその能力を最大限に発揮していません。 たとえば、要素が最適なパフォーマンスで動作していないか、回復可能なエラーを報告している可能性があります |
@@ -4045,8 +2905,8 @@ IANA ifType MIB と同期される列挙型。 ifType MIB は、URL http://www.i
 - **回線エミュレーション サービス** (133)
 - **ATM サブインターフェイス** (134)
 - **802.1Q を使用したレイヤー 2 VLAN** (135)
-- **IP を使用したレイヤー 3 VLAN ** (136)
-- **IPX を使用したレイヤー 3 VLAN ** (137)
+- **IP を使用したレイヤー 3 VLAN**  (136)
+- **IPX を使用したレイヤー 3 VLAN**  (137)
 - **デジタル電源ライン** (138)
 - **IP 経由のマルチメディア メール** (139)
 - **DTM** (140)
@@ -4267,7 +3127,7 @@ IANA ifType MIB と同期される列挙型。 ifType MIB は、URL http://www.i
 - アクセスの種類: 読み取り/書き込み
 - 適合条件:
 
-送信元ルーティング パケットの動作。 RFC 5095 では、ソース ルーティング IPv6 パケットの転送のサポートが削除され、Forward** の**値は DontForward** と同じ効果**を持ちます。
+送信元ルーティング パケットの動作。 RFC 5095 では、ソース ルーティング IPv6 パケットの転送のサポートが削除され、Forward **の**値は DontForward **と同じ効果**を持ちます。
 
 このプロパティは、MSFT\_NetBaseIPProtocol[**から**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netbaseipprotocol)継承されます。
 
@@ -4283,7 +3143,7 @@ IANA ifType MIB と同期される列挙型。 ifType MIB は、URL http://www.i
 
 注
 
-このプロパティは非推奨となり、OperationalStatus** プロパティに**置き換えられます。 下位互換性のために **Status** プロパティの使用を選択する場合は、**OperationalStatus** プロパティのセカンダリである必要があります。
+このプロパティは非推奨となり、OperationalStatus **プロパティに**置き換えられます。 下位互換性のために **Status** プロパティの使用を選択する場合は、**OperationalStatus** プロパティのセカンダリである必要があります。
 
 このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement) から継承されます。
 
@@ -4377,8 +3237,6 @@ TransitioningToState は、インスタンスが遷移するターゲットの�
 ## MSFT\_NetIPv4Protocol クラスの RequestStateChange メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netipv4protocol-requeststatechange
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 要素の状態を RequestedState パラメーターで指定された値に変更することを要求します。
 
 *RequestedState* パラメーターで指定された値に要素の状態を変更することを要求します。 要求された状態の変更が行われると、要素の EnabledState と RequestedState は同じになります。 **RequestChangeState** メソッドを複数回呼び出すと、以前の要求が上書きされたり失われたりする可能性があります。 0 が返された場合、タスクは正常に完了し、ConcreteJob の使用は必要ありません。 4096 (0x1000) が返された場合、タスクの完了には時間がかかり、ConcreteJob が作成され、その参照が出力パラメーター Job で返されます。 その他のリターン コードは、エラー状態を示します。
@@ -4401,7 +3259,7 @@ uint32 RequestStateChange(
 - **有効** (2)
 - **無効** (3)
 - **シャットダウン** (4)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -4448,8 +3306,6 @@ uint32 RequestStateChange(
 ## MSFT\_NetIPv6Protocol クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netipv6protocol
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Microsoft TCP/IP WMI v2 プロバイダーの IPv6 プロトコルを表します。
 
 Microsoft TCP/IP WMI v2 プロバイダーの IPv6 プロトコルを表します。
@@ -4893,7 +3749,7 @@ NameFormat には、Name プロパティの値が一意であることを確認�
 
 | 値 | 意味 |
 | --- | --- |
-| - **不明**<br>- 0 | この時点では実装で ** OperationalStatus** を報告できないことを示します。 |
+| - **不明**<br>- 0 | この時点では実装で  **OperationalStatus** を報告できないことを示します。 |
 | - **その他**<br>- 1 | 未定義の状態を示します。 |
 | - **[OK]**<br>- 2 | エラーのない完全な機能を示します。 |
 | - **劣化**<br>- 3 | 要素が動作していて、すべての機能が提供されていることを示します。 ただし、要素はその能力を最大限に発揮していません。 たとえば、要素が最適なパフォーマンスで動作していないか、回復可能なエラーを報告している可能性があります |
@@ -5092,8 +3948,8 @@ IANA ifType MIB と同期される列挙型。 ifType MIB は、URL http://www.i
 - **回線エミュレーション サービス** (133)
 - **ATM サブインターフェイス** (134)
 - **802.1Q を使用したレイヤー 2 VLAN** (135)
-- **IP を使用したレイヤー 3 VLAN ** (136)
-- **IPX を使用したレイヤー 3 VLAN ** (137)
+- **IP を使用したレイヤー 3 VLAN**  (136)
+- **IPX を使用したレイヤー 3 VLAN**  (137)
 - **デジタル電源ライン** (138)
 - **IP 経由のマルチメディア メール** (139)
 - **DTM** (140)
@@ -5315,7 +4171,7 @@ IANA ifType MIB と同期される列挙型。 ifType MIB は、URL http://www.i
     - - データ型: **uint32**
 - アクセスの種類: 読み取り/書き込み
 
-送信元ルーティング パケットの動作。 RFC 5095 では、ソース ルーティング IPv6 パケットの転送のサポートが削除され、Forward** の**値は DontForward** と同じ効果**を持ちます。
+送信元ルーティング パケットの動作。 RFC 5095 では、ソース ルーティング IPv6 パケットの転送のサポートが削除され、Forward **の**値は DontForward **と同じ効果**を持ちます。
 
 このプロパティは、MSFT\_NetBaseIPProtocol[**から**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netbaseipprotocol)継承されます。
 
@@ -5331,7 +4187,7 @@ IANA ifType MIB と同期される列挙型。 ifType MIB は、URL http://www.i
 
 注
 
-このプロパティは非推奨となり、OperationalStatus** プロパティに**置き換えられます。 下位互換性のために **Status** プロパティの使用を選択する場合は、**OperationalStatus** プロパティのセカンダリである必要があります。
+このプロパティは非推奨となり、OperationalStatus **プロパティに**置き換えられます。 下位互換性のために **Status** プロパティの使用を選択する場合は、**OperationalStatus** プロパティのセカンダリである必要があります。
 
 このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement) から継承されます。
 
@@ -5437,8 +4293,6 @@ TransitioningToState は、インスタンスが遷移するターゲットの�
 ## MSFT\_NetIPv6Protocol クラスの RequestStateChange メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netipv6protocol-requeststatechange
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 要素の状態を RequestedState パラメーターで指定された値に変更することを要求します。
 
 *RequestedState* パラメーターで指定された値に要素の状態を変更することを要求します。 要求された状態の変更が行われると、要素の EnabledState と RequestedState は同じになります。 **RequestChangeState** メソッドを複数回呼び出すと、以前の要求が上書きされたり失われたりする可能性があります。 0 が返された場合、タスクは正常に完了し、ConcreteJob の使用は必要ありません。 4096 (0x1000) が返された場合、タスクの完了には時間がかかり、ConcreteJob が作成され、その参照が出力パラメーター Job で返されます。 その他のリターン コードは、エラー状態を示します。
@@ -5461,7 +4315,7 @@ uint32 RequestStateChange(
 - **有効** (2)
 - **無効** (3)
 - **シャットダウン** (4)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -5508,8 +4362,6 @@ uint32 RequestStateChange(
 ## MSFT\_NetNeighbor クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netneighbor
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: TCIP/IP (インターネット プロトコル スイート) 近隣を表します。
 
 TCIP/IP (インターネット プロトコル スイート) 近隣を表します。
@@ -5906,7 +4758,7 @@ AccessInfo プロパティの形式と解釈を記述する列挙整数。
 
 | 値 | 意味 |
 | --- | --- |
-| - **Unknown**<br>- 0 | この時点では実装で ** OperationalStatus** を報告できないことを示します。 |
+| - **Unknown**<br>- 0 | この時点では実装で  **OperationalStatus** を報告できないことを示します。 |
 | - **Other**<br>- 1 | 未定義の状態を示します。 |
 | - **OK**<br>- 2 | エラーのない完全な機能を示します。 |
 | - **Degraded**<br>- 3 | 要素が動作していて、すべての機能が提供されていることを示します。 ただし、要素はその能力を最大限に発揮していません。 たとえば、要素が最適なパフォーマンスで動作していないか、回復可能なエラーを報告している可能性があります |
@@ -6016,7 +4868,7 @@ AccessContext プロパティの値が 1 の "その他" の場合、これは�
 
 注
 
-このプロパティは非推奨となり、OperationalStatus** プロパティに**置き換えられます。 下位互換性のために **Status** プロパティの使用を選択する場合は、**OperationalStatus** プロパティのセカンダリである必要があります。
+このプロパティは非推奨となり、OperationalStatus **プロパティに**置き換えられます。 下位互換性のために **Status** プロパティの使用を選択する場合は、**OperationalStatus** プロパティのセカンダリである必要があります。
 
 このプロパティは [**CIM\_ManagedSystemElement**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-managedsystemelement) から継承されます。
 
@@ -6120,8 +4972,6 @@ TransitioningToState は、インスタンスが遷移するターゲットの�
 ## MSFT\_NetNeighbor クラスの RequestStateChange メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netneighbor-requeststatechange
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 要素の状態を RequestedState パラメーターで指定された値に変更することを要求します。
 
 *RequestedState* パラメーターで指定された値に要素の状態を変更することを要求します。 要求された状態の変更が行われると、要素の EnabledState と RequestedState は同じになります。 **RequestChangeState** メソッドを複数回呼び出すと、以前の要求が上書きされたり失われたりする可能性があります。 0 が返された場合、タスクは正常に完了し、ConcreteJob の使用は必要ありません。 4096 (0x1000) が返された場合、タスクの完了には時間がかかり、ConcreteJob が作成され、その参照が出力パラメーター Job で返されます。 その他のリターン コードは、エラー状態を示します。
@@ -6144,7 +4994,7 @@ uint32 RequestStateChange(
 - **有効** (2)
 - **無効** (3)
 - **シャットダウン** (4)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -6191,8 +5041,6 @@ uint32 RequestStateChange(
 ## MSFT\_NetOffloadGlobalSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netoffloadglobalsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MICROSOFT TCP/IP WMI v2 プロバイダーの機能をオフロードするための設定を表します。
 
 MICROSOFT TCP/IP WMI v2 プロバイダーの機能をオフロードするための設定を表します。
@@ -6362,8 +5210,6 @@ TCP/IP タスク オフロードを有効にするかどうか。 TCP/IP タス�
 ## MSFT\_NetPrefixPolicy クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netprefixpolicy
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Microsoft TCP/IP WMI v2 プロバイダーのプレフィックス ポリシーを表します。
 
 Microsoft TCP/IP WMI v2 プロバイダーのプレフィックス ポリシーを表します。
@@ -6493,8 +5339,6 @@ class MSFT_NetPrefixPolicy : CIM_ManagedElement
 ## MSFT\_NetRoute クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netroute
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: TCP/IP (インターネット プロトコル スイート) WMIv2 プロバイダーの IP ルートを表します。
 
 TCP/IP (インターネット プロトコル スイート) WMIv2 プロバイダーの IP ルートを表します。
@@ -6710,7 +5554,7 @@ class MSFT_NetRoute : CIM_NextHopRoute
 このプロパティは、[**CIM\_NextHopRoute**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/cim-nexthoproute)から継承されます。
 
 - **管理者定義のルート** (2)
-- 計算されたルート**の ** (3)
+- 計算されたルート**の**  (3)
 - **実績ルート** (4)
 - ValidLifetime **を** する
     - - データ型: datetime
@@ -6735,8 +5579,6 @@ class MSFT_NetRoute : CIM_NextHopRoute
 ## MSFT\_NetSettingData クラス (NetTCPIP) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netsettingdata-nettcpip
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_NetCompartment や MSFT\_NetOffloadGlobalSetting など、ネットワーク設定へのアクセスを提供するクラスの基底クラスとして機能します。
 
 [**MSFT\_NetCompartment**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netcompartment) や [**MSFT\_NetOffloadGlobalSetting**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netoffloadglobalsetting)など、ネットワーク設定へのアクセスを提供するクラスの基底クラスとして機能します。
@@ -6827,8 +5669,6 @@ class MSFT_NetSettingData : CIM_SettingData
 ## MSFT\_NetTCPConnection クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-nettcpconnection
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Microsoft TCP/IP WMI v2 プロバイダーの TCP 接続を表します。
 
 Microsoft TCP/IP WMI v2 プロバイダーの TCP 接続を表します。
@@ -6906,7 +5746,7 @@ class MSFT_NetTCPConnection : MSFT_NetTransportConnection
 - **不明な** (0)
 - **Lower-Level コンポジション** (2)
 - **並列結合** (3)
-- シーケンス**で結合された ** (4)
+- シーケンス**で結合された**  (4)
 - AppliedSetting **の**
     - - データ型: **uint8**
 - アクセスの種類: 読み取り専用
@@ -6930,7 +5770,7 @@ AvailableRequestedStates は、状態変更を開始するために使用され�
 - **Enabled‭** (2)
 - **無効** (3)
 - **シャットダウン** (4)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -7344,7 +6184,7 @@ TransitioningToState は、インスタンスが遷移しているターゲッ�
 - **無効** (3)
 - **シャットダウン** (4)
 - **変更なし** (5)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -7370,8 +6210,6 @@ TransitioningToState は、インスタンスが遷移しているターゲッ�
 ## MSFT\_NetTCPConnection クラスの RequestStateChange メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-nettcpconnection-requeststatechange
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 要素の状態を RequestedState パラメーターで指定された値に変更することを要求します。
 
 *RequestedState* パラメーターで指定された値に要素の状態を変更することを要求します。 要求された状態の変更が行われると、要素の EnabledState と RequestedState は同じになります。 **RequestChangeState** メソッドを複数回呼び出すと、以前の要求が上書きされたり失われたりする可能性があります。 0 が返された場合、タスクは正常に完了し、ConcreteJob の使用は必要ありません。 4096 (0x1000) が返された場合、タスクの完了には時間がかかり、ConcreteJob が作成され、その参照が出力パラメーター Job で返されます。 その他のリターン コードは、エラー状態を示します。
@@ -7394,7 +6232,7 @@ uint32 RequestStateChange(
 - **有効** (2)
 - **無効** (3)
 - **シャットダウン** (4)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -7441,8 +6279,6 @@ uint32 RequestStateChange(
 ## MSFT\_NetTCPSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-nettcpsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Microsoft TCP/IP (インターネット プロトコル スイート) WMIv2 プロバイダーの TCP パラメーター設定を表します。
 
 Microsoft TCP/IP (インターネット プロトコル スイート) WMIv2 プロバイダーの TCP パラメーター設定を表します。
@@ -7849,8 +6685,6 @@ RFC タイムスタンプ設定を取得および設定します。 このプロ
 ## MSFT\_NetTransportConnection クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-nettransportconnection
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MICROSOFT TCP/IP WMI v2 プロバイダーのトランスポート接続を表します。
 
 MICROSOFT TCP/IP WMI v2 プロバイダーのトランスポート接続を表します。
@@ -7921,7 +6755,7 @@ class MSFT_NetTransportConnection : CIM_NetworkPipe
 - **不明な** (0)
 - **Lower-Level コンポジション** (2)
 - **並列結合** (3)
-- シーケンス**で結合された ** (4)
+- シーケンス**で結合された**  (4)
 - AvailableRequestedStates **の**
     - - データ型: **uint16** 配列
 - アクセスの種類: 読み取り専用
@@ -7934,7 +6768,7 @@ AvailableRequestedStates は、状態変更を開始するために使用され�
 - **Enabled‭** (2)
 - **無効** (3)
 - **シャットダウン** (4)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -8294,7 +7128,7 @@ TransitioningToState は、インスタンスが遷移しているターゲッ�
 - **無効** (3)
 - **シャットダウン** (4)
 - **変更なし** (5)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -8320,8 +7154,6 @@ TransitioningToState は、インスタンスが遷移しているターゲッ�
 ## MSFT\_NetTransportConnection クラスの RequestStateChange メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-nettransportconnection-requeststatechange
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 要素の状態を RequestedState パラメーターで指定された値に変更することを要求します。
 
 *RequestedState* パラメーターで指定された値に要素の状態を変更することを要求します。 要求された状態の変更が行われると、要素の EnabledState と RequestedState は同じになります。 **RequestChangeState** メソッドを複数回呼び出すと、以前の要求が上書きされたり失われたりする可能性があります。 0 が返された場合、タスクは正常に完了し、ConcreteJob の使用は必要ありません。 4096 (0x1000) が返された場合、タスクの完了には時間がかかり、ConcreteJob が作成され、その参照が出力パラメーター Job で返されます。 その他のリターン コードは、エラー状態を示します。
@@ -8344,7 +7176,7 @@ uint32 RequestStateChange(
 - **有効** (2)
 - **無効** (3)
 - **シャットダウン** (4)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -8391,8 +7223,6 @@ uint32 RequestStateChange(
 ## MSFT\_NetTransportFilter クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-nettransportfilter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Microsoft TCP/IP WMI v2 プロバイダーのトランスポート プロトコル パラメーター設定のフィルターを表します。
 
 Microsoft TCP/IP WMI v2 プロバイダーのトランスポート プロトコル パラメーター設定のフィルターを表します。
@@ -8760,8 +7590,6 @@ OperationalStatus 、非推奨の **Status** プロパティが置き換えら�
 ## MSFT\_NetTransportFilterTCPSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-nettransportfiltertcpsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 間の関連付けを表します。
 
 トランスポート フィルターと TCP 設定の間の関連付けを表します。
@@ -8819,8 +7647,6 @@ TCP 設定に関連付けられたフィルターの [**MSFT\_NetTransportFilter
 ## MSFT\_NetUDPEndpoint クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netudpendpoint
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Microsoft TCP/IP WMI v2 プロバイダーの UDP 接続を表します。
 
 Microsoft TCP/IP WMI v2 プロバイダーの UDP 接続を表します。
@@ -8891,7 +7717,7 @@ class MSFT_NetUDPEndpoint : MSFT_NetTransportConnection
 - **不明な** (0)
 - **Lower-Level コンポジション** (2)
 - **並列結合** (3)
-- シーケンス**で結合された ** (4)
+- シーケンス**で結合された**  (4)
 - AvailableRequestedStates **の**
     - - データ型: **uint16** 配列
 - アクセスの種類: 読み取り専用
@@ -8904,7 +7730,7 @@ AvailableRequestedStates は、状態変更を開始するために使用され�
 - **Enabled‭** (2)
 - **無効** (3)
 - **シャットダウン** (4)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -9268,7 +8094,7 @@ TransitioningToState は、インスタンスが遷移しているターゲッ�
 - **無効** (3)
 - **シャットダウン** (4)
 - **変更なし** (5)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -9294,8 +8120,6 @@ TransitioningToState は、インスタンスが遷移しているターゲッ�
 ## MSFT\_NetUDPEndpoint クラスの RequestStateChange メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netudpendpoint-requeststatechange
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 要素の状態を RequestedState パラメーターで指定された値に変更することを要求します。
 
 *RequestedState* パラメーターで指定された値に要素の状態を変更することを要求します。 要求された状態の変更が行われると、要素の EnabledState と RequestedState は同じになります。 **RequestChangeState** メソッドを複数回呼び出すと、以前の要求が上書きされたり失われたりする可能性があります。 0 が返された場合、タスクは正常に完了し、ConcreteJob の使用は必要ありません。 4096 (0x1000) が返された場合、タスクの完了には時間がかかり、ConcreteJob が作成され、その参照が出力パラメーター Job で返されます。 その他のリターン コードは、エラー状態を示します。
@@ -9318,7 +8142,7 @@ uint32 RequestStateChange(
 - **有効** (2)
 - **無効** (3)
 - **シャットダウン** (4)
-- オフライン**の ** (6)
+- オフライン**の**  (6)
 - **テスト** (7)
 - **遅延** (8)
 - **休止** (9)
@@ -9365,8 +8189,6 @@ uint32 RequestStateChange(
 ## MSFT\_NetUDPSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/msft-netudpsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Microsoft TCP/IP WMI v2 プロバイダーの UDP パラメーター設定を表します。
 
 Microsoft TCP/IP WMI v2 プロバイダーの UDP パラメーター設定を表します。
@@ -9557,8 +8379,6 @@ DynamicPortRangeStartPort **の値から始まる、動的ポート範囲**ポ�
 ## NetTCPIP プロバイダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/nettcpipprov/net-tcpip-classes
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このセクションでは、NetTCPIP プロバイダー クラスのリファレンス情報を提供します。
 
 このセクションでは、NetTCPIP **プロバイダー クラス** 参照情報を提供します。
@@ -9570,8 +8390,6 @@ DynamicPortRangeStartPort **の値から始まる、動的ポート範囲**ポ�
 ## MSFT\_NetIPHttpsConfiguration クラスの AddCertBinding メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/addcertbinding-msft-netiphttpsconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: プロファイルに HTTP SSL 証明書を追加します。
 
 プロファイルに HTTP SSL 証明書を追加します。
@@ -9618,8 +8436,6 @@ uint32 AddCertBinding(
 ## MSFT\_NetDnsTransitionConfiguration クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/disable-msft-netdnstransitionconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: DNS 64 をオフにします。
 
 DNS 64 をオフにします。
@@ -9657,8 +8473,6 @@ uint32 Disable(
 ## MSFT\_NetNatTransitionConfiguration クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/disable-msft-netnattransitionconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: NAT64 をオフにします。
 
 NAT64 をオフにします。
@@ -9696,8 +8510,6 @@ uint32 Disable(
 ## MSFT\_NetIPHttpsConfiguration クラスの DisableProfile メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/disableprofile-msft-netiphttpsconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: IP-HTTPs プロファイルの手動アクティブ化をオフにします。
 
 IP-HTTPs プロファイルの手動アクティブ化をオフにします。
@@ -9730,8 +8542,6 @@ uint32 DisableProfile();
 ## MSFT\_NetDnsTransitionConfiguration クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/enable-msft-netdnstransitionconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: DNS64 をオンにします。
 
 DNS64 をオンにします。
@@ -9769,8 +8579,6 @@ uint32 Enable(
 ## MSFT\_NetNatTransitionConfiguration クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/enable-msft-netnattransitionconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: NAT64 をオンにします。
 
 NAT64 をオンにします。
@@ -9808,8 +8616,6 @@ uint32 Enable(
 ## MSFT\_NetIPHttpsConfiguration クラスの EnableProfile メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/enableprofile-msft-netiphttpsconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 指定した IP-HTTPs プロファイルを手動でアクティブにします。
 
 指定した IP-HTTPs プロファイルを手動でアクティブにします。
@@ -9845,8 +8651,6 @@ uint32 EnableProfile(
 ## MSFT\_Net6to4Configuration クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-net6to4configuration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: すべての 6to4 インターフェイスで共有されるグローバル 6to4 構成を表します。
 
 すべての 6to4 インターフェイスで共有されるグローバル 6to4 構成を表します。
@@ -9940,8 +8744,6 @@ class MSFT_Net6to4Configuration : MSFT_NetSettingData
 ## MSFT\_Net6to4State クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-net6to4state
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: インターフェイスごとの 6to4 構成設定を表します。
 
 インターフェイスごとの 6to4 構成設定を表します。
@@ -9997,8 +8799,6 @@ class MSFT_Net6to4State : CIM_ElementSettingData
 ## MSFT\_NetDnsTransitionConfiguration クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netdnstransitionconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: DNS64 の構成設定を提供します。
 
 DNS64 の構成設定を提供します。
@@ -10106,8 +8906,6 @@ DNS64 が有効になっているかどうかを示します。
 ## MSFT\_NetDnsTransitionInterfaceAssociation クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netdnstransitioninterfaceassociation
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: DNS64 設定と受け入れ/送信インターフェイスの間の関連付けを説明します。
 
 DNS64 設定と受け入れ/送信インターフェイスの間の関連付けを説明します。
@@ -10163,8 +8961,6 @@ DNS クエリを送受信するネットワーク インターフェイスを指
 ## MSFT\_NetDnsTransitionMonitoring クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netdnstransitionmonitoring
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: DNS64 クエリのカウンターを提供します。
 
 DNS64 クエリのカウンターを提供します。
@@ -10244,8 +9040,6 @@ class MSFT_NetDnsTransitionMonitoring : MSFT_NetSettingData
 ## MSFT\_NetIPHttpsConfiguration クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netiphttpsconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: IP over HTTPS (IP-HTTPs) トンネリング プロトコルの構成設定を提供します。
 
 IP over HTTPS (IP-HTTPs) トンネリング プロトコルの構成設定を提供します。
@@ -10373,8 +9167,6 @@ class MSFT_NetIPHttpsConfiguration : MSFT_NetSettingData
 ## MSFT\_NetIpHTTPsState クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netiphttpsstate
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: インターフェイスごとの IP-HTTPs 構成設定を表します。
 
 インターフェイスごとの IP-HTTPs 構成設定を表します。
@@ -10444,8 +9236,6 @@ IP-HTTPs インターフェイスで発生した最後のエラーのエラー �
 ## MSFT\_NetISATAPConfiguration クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netisatapconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: すべての ISATAP インターフェイス間で共有されるグローバル ISATAP 構成を表します。
 
 すべての ISATAP インターフェイス間で共有されるグローバル ISATAP 構成を表します。
@@ -10538,8 +9328,6 @@ ISATAP ルーターの名前を指定します。
 ## MSFT\_NetISATAPState クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netisatapstate
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: インターフェイスごとの ISATAP 構成設定を表します。
 
 インターフェイスごとの ISATAP 構成設定を表します。
@@ -10595,8 +9383,6 @@ ISATAP トンネル インターフェイスを指定します。
 ## MSFT\_NetNatTransitionConfiguration クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netnattransitionconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アドレス変換 (NAT) の構成設定を提供します。
 
 ネットワーク アドレス変換 (NAT) の構成設定を提供します。
@@ -10705,8 +9491,6 @@ NAT が有効になっているかどうかを示します。
 ## MSFT\_NetNatTransitionInterfaceAssociation クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netnattransitioninterfaceassociation
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: NAT64 設定と受信/送信インターフェイスの間の関連付けを説明します。
 
 NAT64 設定と受信/送信インターフェイスの間の関連付けを説明します。
@@ -10762,8 +9546,6 @@ DNS クエリの送受信に使用するネットワーク インターフェイ
 ## MSFT\_NetNatTransitionMonitoring クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netnattransitionmonitoring
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: NAT の現在のアクティブなセッションについて説明します。
 
 NAT の現在のアクティブなセッションについて説明します。
@@ -10831,8 +9613,6 @@ NAT 送信アドレスとポートを指定します。
 ## MSFT\_NetSettingData クラス (NetTtCim) - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netsettingdata-nettcim
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: MSFT\_Net6to4Configuration、MSFT\_NetDnsTransitionConfiguration、MSFT\_NetDnsTransitionMonitoring、MSFT\_NetIPHttpsConfiguration、MSFT\_NetISATAPConfiguration、MSFT\_NetNatTransitionConfiguration、MSFT\_NetNatTransitionMonitoring、MSFT\_NetTeredoConfiguration などのネットワーク設定データを含むクラスの基本クラスを定義します。
 
 [**MSFT\_Net6to4Configuration**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-net6to4configuration)、[**MSFT\_NetDnsTransitionConfiguration**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netdnstransitionconfiguration)、[**MSFT\_NetDnsTransitionMonitoring**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netdnstransitionmonitoring)、[**MSFT\_NetIPHttpsConfiguration**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netiphttpsconfiguration)、[**MSFT\_NetISATAPConfiguration**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netisatapconfiguration)、[**MSFT\_NetNatTransitionConfiguration**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netnattransitionconfiguration)、[**MSFT\_NetNatTransitionMonitoring**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netnattransitionmonitoring)、[**MSFT\_NetTeredoConfiguration**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netteredoconfiguration)などのネットワーク設定データを含むクラスの基底クラスを定義します。
@@ -10868,8 +9648,6 @@ class MSFT_NetSettingData : CIM_SettingData
 ## MSFT\_NetTeredoConfiguration クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netteredoconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: すべての Teredo インターフェイス間で共有されるグローバル Teredo 構成を表します。
 
 すべての Teredo インターフェイス間で共有されるグローバル Teredo 構成を表します。
@@ -10958,7 +9736,7 @@ Teredo サーバーの Teredo Relay 機能で高スループットのために�
 - **クライアント** (2)
 - **サーバー** (3)
 - **無効** (4)
-- 自動**の ** (5)
+- 自動**の**  (5)
 - **enterpriseclient** (6)
 
 ### 必要条件
@@ -10978,8 +9756,6 @@ Teredo サーバーの Teredo Relay 機能で高スループットのために�
 ## MSFT\_NetTeredoState クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/msft-netteredostate
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: インターフェイスごとの Teredo 構成設定を表します。
 
 インターフェイスごとの Teredo 構成設定を表します。
@@ -11047,8 +9823,6 @@ Teredo インターフェイスの状態を指定します。
 ## NetTtCim プロバイダー - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/network-transition-classes
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このセクションでは、NetTtCim.mof で定義され、NetTtCim.dllで実装される NetTtCim プロバイダー クラスのリファレンス情報を提供します。
 
 このセクションでは、NetTtCim.mof で定義され、NetTtCim.dllで実装 **NetTtCim** プロバイダー クラスのリファレンス情報を提供します。
@@ -11060,8 +9834,6 @@ Teredo インターフェイスの状態を指定します。
 ## MSFT\_NetIPHttpsConfiguration クラスの RemoveCertBinding メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/removecertbinding-msft-netiphttpsconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: プロファイルからすべての HTTP SSL 証明書を削除します。
 
 プロファイルからすべての HTTP SSL 証明書を削除します。
@@ -11093,8 +9865,6 @@ uint32 RemoveCertBinding();
 ## MSFT\_NetIPHttpsConfiguration クラスの名前変更メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/rename-msft-netiphttpsconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: IP-HTTPs プロファイルの名前を変更します。
 
 IP-HTTPs プロファイルの名前を変更します。
@@ -11135,8 +9905,6 @@ uint32 Rename(
 ## MSFT\_Net6to4Configuration クラスの Reset メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/reset-msft-net6to4configuration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 6to4 構成をリセットします。
 
 6to4 構成をリセットします。
@@ -11189,8 +9957,6 @@ uint32 Reset(
 ## MSFT\_NetDnsTransitionConfiguration クラスの Reset メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/reset-msft-netdnstransitionconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: DNS64 の構成をリセットします。
 
 DNS64 の構成をリセットします。
@@ -11249,8 +10015,6 @@ uint32 Reset(
 ## MSFT\_NetIPHttpsConfiguration クラスの Reset メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/reset-msft-netiphttpsconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: IP-HTTP の構成をリセットします。
 
 IP-HTTP の構成をリセットします。
@@ -11297,8 +10061,6 @@ uint32 Reset(
 ## MSFT\_NetISATAPConfiguration クラスの Reset メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/reset-msft-netisatapconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ISATAP 構成をリセットします。
 
 ISATAP 構成をリセットします。
@@ -11348,8 +10110,6 @@ uint32 Reset(
 ## MSFT\_NetTeredoConfiguration クラスの Reset メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/netttcimprov/reset-msft-netteredoconfiguration
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Teredo 構成をリセットします。
 
 Teredo 構成をリセットします。
@@ -11405,8 +10165,6 @@ uint32 Reset(
 ## MSFT\_NetConSecRule クラスの CloneObject メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/cloneobject-msft-netconsecrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このルールをコピーします。
 
 このルールをコピーします。
@@ -11447,8 +10205,6 @@ uint32 CloneObject(
 ## MSFT\_NetFirewallRule クラスの CloneObject メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/cloneobject-msft-netfirewallrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このルールをコピーします。
 
 このルールをコピーします。
@@ -11489,8 +10245,6 @@ uint32 CloneObject(
 ## MSFT\_NetIKEMMCryptoSet クラスの CloneObject メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/cloneobject-msft-netikemmcryptoset
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このセットをコピーします。
 
 このセットをコピーします。
@@ -11534,8 +10288,6 @@ uint32 CloneObject(
 ## MSFT\_NetIKEP1AuthSet クラスの CloneObject メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/cloneobject-msft-netikep1authset
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このセットをコピーします。
 
 このセットをコピーします。
@@ -11579,8 +10331,6 @@ uint32 CloneObject(
 ## MSFT\_NetIKEP2AuthSet クラスの CloneObject メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/cloneobject-msft-netikep2authset
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このセットをコピーします。
 
 このセットをコピーします。
@@ -11624,8 +10374,6 @@ uint32 CloneObject(
 ## MSFT\_NetIKEQMCryptoSet クラスの CloneObject メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/cloneobject-msft-netikeqmcryptoset
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このセットをコピーします。
 
 このセットをコピーします。
@@ -11669,8 +10417,6 @@ uint32 CloneObject(
 ## MSFT\_NetMainModeRule クラスの CloneObject メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/cloneobject-msft-netmainmoderule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このルールをコピーします。
 
 このルールをコピーします。
@@ -11711,8 +10457,6 @@ uint32 CloneObject(
 ## MSFT\_NetConSecRule クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/disable-msft-netconsecrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このルールを無効にします。
 
 このルールを無効にします。
@@ -11744,8 +10488,6 @@ uint32 Disable();
 ## MSFT_NetFirewallHyperVRule クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/disable-msft-netfirewallhypervrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2024-05-16
 - Summary: このルールを無効にします。
 
 このルールを無効にします。
@@ -11773,8 +10515,6 @@ uint32 Disable();
 ## MSFT\_NetFirewallRule クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/disable-msft-netfirewallrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このルールを無効にします。
 
 このルールを無効にします。
@@ -11806,8 +10546,6 @@ uint32 Disable();
 ## MSFT\_NetMainModeRule クラスの Disable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/disable-msft-netmainmoderule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このルールを無効にします。
 
 このルールを無効にします。
@@ -11839,8 +10577,6 @@ uint32 Disable();
 ## MSFT\_NetConSecRule クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/enable-msft-netconsecrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このルールを有効にします。
 
 このルールを有効にします。
@@ -11872,8 +10608,6 @@ uint32 Enable();
 ## MSFT_NetFirewallHyperVRule クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/enable-msft-netfirewallhypervrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2024-05-16
 - Summary: このルールを有効にします。
 
 このルールを有効にします。
@@ -11901,8 +10635,6 @@ uint32 Enable();
 ## MSFT\_NetFirewallRule クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/enable-msft-netfirewallrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このルールを有効にします。
 
 このルールを有効にします。
@@ -11934,8 +10666,6 @@ uint32 Enable();
 ## MSFT\_NetMainModeRule クラスの Enable メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/enable-msft-netmainmoderule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: このルールを有効にします。
 
 このルールを有効にします。
@@ -11967,8 +10697,6 @@ uint32 Enable();
 ## MSFT\_NetConSecRule クラスの EnumerateFull メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/enumeratefull-msft-netconsecrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: すべての接続セキュリティ規則の依存部分を列挙します。
 
 すべての接続セキュリティ規則の依存部分を列挙します。
@@ -12003,8 +10731,6 @@ uint32 EnumerateFull(
 ## MSFT_NetFirewallHyperVRule クラスの EnumerateFull メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/enumeratefull-msft-netfirewallhypervrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2024-05-16
 - Summary: すべてのルールのすべてのフィールドを列挙します。
 
 すべてのルールのすべてのフィールドを列挙します。
@@ -12041,8 +10767,6 @@ uint32 EnumerateFull
 ## MSFT\_NetFirewallRule クラスの EnumerateFull メソッド - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/enumeratefull-msft-netfirewallrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: すべてのWindowsファイアウォール規則の依存部分を列挙します。
 
 すべてのWindowsファイアウォール規則の依存部分を列挙します。
@@ -12077,8 +10801,6 @@ uint32 EnumerateFull(
 ## MSFT\_NetConSecRule クラスのメソッドを検索する - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/find-msft-netconsecrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 指定した接続セキュリティ規則を取得します。
 
 指定した接続セキュリティ規則を取得します。
@@ -12128,8 +10850,6 @@ uint32 Find(
 ## MSFT\_NetAddressFilter クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netaddressfilter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ネットワーク アドレス フィルターを表します。
 
 ネットワーク アドレス フィルターを表します。
@@ -12301,8 +11021,6 @@ WMI プロバイダーによる内部使用専用に予約されています。
 ## MSFT\_NetApplicationFilter クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netapplicationfilter
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: トラフィックを送受信しているローカル アプリケーションに基づいてトラフィックをフィルター処理します。
 
 トラフィックを送受信しているローカル アプリケーションに基づいてトラフィックをフィルター処理します。
@@ -12465,8 +11183,6 @@ WMI プロバイダーによる内部使用専用に予約されています。
 ## MSFT\_NetConSecRule クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netconsecrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 接続セキュリティ規則。
 
 接続セキュリティ規則。
@@ -12869,8 +11585,6 @@ SDDL 文字列として指定された、トランスポート モードの承�
 ## MSFT\_NetConSecRuleEMAuthSet クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netconsecruleemauthset
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 接続セキュリティ規則をフェーズ 2 認証セットに関連付けます。
 
 接続セキュリティ規則をフェーズ 2 認証セットに関連付けます。
@@ -12933,8 +11647,6 @@ class MSFT_NetConSecRuleEMAuthSet : MSFT_NetSARuleEMAuth
 ## MSFT\_NetConSecRuleFilterByAddress クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netconsecrulefilterbyaddress
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: アドレスで接続セキュリティ規則をフィルター処理します。
 
 アドレスで接続セキュリティ規則をフィルター処理します。
@@ -12991,8 +11703,6 @@ class MSFT_NetConSecRuleFilterByAddress : MSFT_NetConSecRuleFilters
 ## MSFT\_NetConSecRuleFilterByInterface クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netconsecrulefilterbyinterface
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: インターフェイスで接続セキュリティ規則をフィルター処理します。
 
 インターフェイスで接続セキュリティ規則をフィルター処理します。
@@ -13049,8 +11759,6 @@ class MSFT_NetConSecRuleFilterByInterface : MSFT_NetConSecRuleFilters
 ## MSFT\_NetConSecRuleFilterByInterfaceType クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netconsecrulefilterbyinterfacetype
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: インターフェイスの種類別に接続セキュリティ規則をフィルター処理します。
 
 インターフェイスの種類別に接続セキュリティ規則をフィルター処理します。
@@ -13107,8 +11815,6 @@ class MSFT_NetConSecRuleFilterByInterfaceType : MSFT_NetConSecRuleFilters
 ## MSFT\_NetConSecRuleFilterByProtocolPort クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netconsecrulefilterbyprotocolport
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: プロトコルまたはポートで接続セキュリティ規則をフィルター処理します。
 
 プロトコルまたはポートで接続セキュリティ規則をフィルター処理します。
@@ -13165,8 +11871,6 @@ class MSFT_NetConSecRuleFilterByProtocolPort : MSFT_NetConSecRuleFilters
 ## MSFT\_NetConSecRuleFilters クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netconsecrulefilters
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 接続セキュリティ規則をフィルターに関連付けます。 このクラスのインスタンスは走査でき、関連付けられたフィルターの値は変更できますが、このクラスのインスタンスは作成または削除できません。
 
 接続セキュリティ規則をフィルターに関連付けます。 このクラスのインスタンスは走査でき、関連付けられたフィルターの値は変更できますが、このクラスのインスタンスは作成または削除できません。
@@ -13216,8 +11920,6 @@ class MSFT_NetConSecRuleFilters : MSFT_NetPolicyRuleFilters
 ## MSFT\_NetConSecRuleInProfile クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netconsecruleinprofile
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: ルールが特定のファイアウォール プロファイルに適用されることを示します。
 
 ルールが特定のファイアウォール プロファイルに適用されることを示します。
@@ -13280,8 +11982,6 @@ class MSFT_NetConSecRuleInProfile : MSFT_NetRuleInProfile
 ## MSFT\_NetConSecRuleMMAuthSet クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netconsecrulemmauthset
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: IPsec 規則をフェーズ 1 認証セットに関連付けます。
 
 IPsec 規則をフェーズ 1 認証セットに関連付けます。
@@ -13344,8 +12044,6 @@ class MSFT_NetConSecRuleMMAuthSet : MSFT_NetSARuleMMAuth
 ## MSFT\_NetConSecRuleQMCryptoSet クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netconsecruleqmcryptoset
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 接続セキュリティ規則をクイック モード暗号化セットに関連付けます。
 
 接続セキュリティ規則をクイック モード暗号化セットに関連付けます。
@@ -13408,8 +12106,6 @@ class MSFT_NetConSecRuleQMCryptoSet : MSFT_NetSARuleQMCrypto
 ## MSFT_NetFirewallDynamicKeywordAddress クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewalldynamickeywordaddress
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2024-05-14
 - Summary: このクラスは、Windows Defender Firewall 動的キーワード アドレスを表します。
 
 このクラスは、Windows Defender Firewall 動的キーワード アドレスを表します。
@@ -13576,8 +12272,6 @@ WMI プロバイダーによる内部使用専用に予約されています。
 ## MSFT_NetFirewallHyperVPort クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallhypervport
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2024-05-16
 - Summary: 特定のWindows Defenderファイアウォール Hyper-V ポートを表します。
 
 特定のWindows Defenderファイアウォール Hyper-V ポートを表します。
@@ -13753,8 +12447,6 @@ WMI プロバイダーによる内部使用専用に予約されています。
 ## MSFT_NetFirewallHyperVProfile クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallhypervprofile
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2024-05-16
 - Summary: VM の作成者とプロファイルの種類Windows Defender適用できるファイアウォールHyper-V設定を表します。
 
 VM の作成者とプロファイルの種類Windows Defender適用できるファイアウォールHyper-V設定を表します。
@@ -13926,8 +12618,6 @@ WMI プロバイダーによる内部使用専用に予約されています。
 ## MSFT_NetFirewallHyperVRule クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallhypervrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2024-05-17
 - Summary: Windows DefenderファイアウォールのHyper-V規則を表します。
 
 Windows DefenderファイアウォールのHyper-V規則を表します。
@@ -14378,8 +13068,6 @@ Caption プロパティは、オブジェクトの短いテキスト説明 (1 �
 ## MSFT_NetFirewallHyperVRulePortStatus クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallhypervruleportstatus
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2024-05-16
 - Summary: 特定のポートのファイアウォール規則の状態を表します。
 
 特定のポートのファイアウォール規則の状態を表します。
@@ -14473,8 +13161,6 @@ InboundRuleOptimizedOut **の** (11)
 ## MSFT_NetFirewallHyperVVMCreator クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallhypervvmcreator
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2024-05-17
 - Summary: 特定の Windows Defender ファイアウォール Hyper-V VM Creator を表します。
 
 特定の Windows Defender ファイアウォール Hyper-V VM Creator を表します。
@@ -14599,8 +13285,6 @@ WMI プロバイダーによる内部使用専用に予約されています。
 ## MSFT_NetFirewallHyperVVMSetting クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallhypervvmsetting
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2024-05-17
 - Summary: VM の種類Windows DefenderファイアウォールのHyper-V設定を表します。
 
 VM の種類Windows DefenderファイアウォールのHyper-V設定を表します。
@@ -14772,8 +13456,6 @@ WMI プロバイダーによる内部使用専用に予約されています。
 ## MSFT\_NetFirewallProfile クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallprofile
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: 特定のファイアウォール プロファイルを表します。 任意のインターフェイスで、特定の時点で複数のプロファイルが有効になる場合があります。
 
 特定のファイアウォール プロファイルを表します。 任意のインターフェイスで、特定の時点で複数のプロファイルが有効になる場合があります。
@@ -14949,8 +13631,6 @@ true の場合、閉じているポートでアプリケーションがリッス
 ## MSFT\_NetFirewallRule クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallrule
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: Windowsファイアウォール規則を表します。
 
 Windowsファイアウォール規則を表します。
@@ -15085,7 +13765,7 @@ WMI プロバイダーによる内部使用専用に予約されています。
 
 - **ブロック** (0)
 - を許可する (1)
-- ユーザー**に延期する ** (2)
+- ユーザー**に延期する**  (2)
 - **App** に延期する (3)
 - **ElementName**
     - - データ型: 文字列
@@ -15275,8 +13955,6 @@ WMI プロバイダーによる内部使用専用に予約されています。
 ## MSFT\_NetFirewallRuleFilterByAddress クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallrulefilterbyaddress
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: FirewallRule を AddressFilter に関連付けます。
 
 FirewallRule を AddressFilter に関連付けます。
@@ -15333,8 +14011,6 @@ class MSFT_NetFirewallRuleFilterByAddress : MSFT_NetFirewallRuleFilters
 ## MSFT\_NetFirewallRuleFilterByApplication クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallrulefilterbyapplication
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: アプリケーション別にWindowsファイアウォール規則をフィルター処理します。
 
 アプリケーション別にWindowsファイアウォール規則をフィルター処理します。
@@ -15391,8 +14067,6 @@ class MSFT_NetFirewallRuleFilterByApplication : MSFT_NetFirewallRuleFilters
 ## MSFT\_NetFirewallRuleFilterByInterface クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallrulefilterbyinterface
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: インターフェイスによってWindowsファイアウォール規則をフィルター処理します。
 
 インターフェイスによってWindowsファイアウォール規則をフィルター処理します。
@@ -15449,8 +14123,6 @@ class MSFT_NetFirewallRuleFilterByInterface : MSFT_NetFirewallRuleFilters
 ## MSFT\_NetFirewallRuleFilterByInterfaceType クラス - Win32 apps
 
 - Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallrulefilterbyinterfacetype
-- Service: windows-api-desktop-tech / desktop-environment
-- Article date: 2018-05-31
 - Summary: インターフェイスの種類別にWindowsファイアウォール規則をフィルター処理します。
 
 インターフェイスの種類別にWindowsファイアウォール規則をフィルター処理します。
@@ -15489,6 +14161,2195 @@ class MSFT_NetFirewallRuleFilterByInterfaceType : MSFT_NetFirewallRuleFilters
 - 修飾子: キー 、**オーバーライド**
 
 ルールに適用されるインターフェイス型フィルター。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netfirewallrulefilterbyprotocolport"} -->
+## MSFT\_NetFirewallRuleFilterByProtocolPort クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallrulefilterbyprotocolport
+- Summary: プロトコルまたはポートでWindowsファイアウォール規則をフィルター処理します。
+
+プロトコルまたはポートでWindowsファイアウォール規則をフィルター処理します。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetFirewallRuleFilterByProtocolPort : MSFT_NetFirewallRuleFilters
+{
+  MSFT_NetFirewallRule       REF GroupComponent;
+  MSFT_NetProtocolPortFilter REF PartComponent;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetFirewallRuleFilterByProtocolPort** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetFirewallRuleFilterByProtocolPort** クラスには、これらのプロパティがあります。
+
+- **GroupComponent**
+    - - データ型: **MSFT\_NetFirewallRule**
+- アクセスの種類: 読み取り専用
+- 修飾子: キー 、**オーバーライド**
+
+ファイアウォール規則。
+- PartComponent **の**
+    - - データ型: **MSFT\_NetProtocolPortFilter**
+- アクセスの種類: 読み取り専用
+- 修飾子: キー 、**オーバーライド**
+
+規則に適用されるプロトコル/ポート フィルター。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netfirewallrulefilterbysecurity"} -->
+## MSFT\_NetFirewallRuleFilterBySecurity クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallrulefilterbysecurity
+- Summary: ネットワーク層のセキュリティによってWindowsファイアウォール規則をフィルター処理します。
+
+ネットワーク層のセキュリティによってWindowsファイアウォール規則をフィルター処理します。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetFirewallRuleFilterBySecurity : MSFT_NetFirewallRuleFilters
+{
+  MSFT_NetFirewallRule               REF GroupComponent;
+  MSFT_NetNetworkLayerSecurityFilter REF PartComponent;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetFirewallRuleFilterBySecurity** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetFirewallRuleFilterBySecurity** クラスには、次のプロパティがあります。
+
+- **GroupComponent**
+    - - データ型: **MSFT\_NetFirewallRule**
+- アクセスの種類: 読み取り専用
+- 修飾子: キー 、**オーバーライド**
+
+ファイアウォール規則。
+- PartComponent **の**
+    - - データ型: **MSFT\_NetNetworkLayerSecurityFilter**
+- アクセスの種類: 読み取り専用
+- 修飾子: キー 、**オーバーライド**
+
+規則に適用されるセキュリティ フィルター。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netfirewallrulefilterbyservice"} -->
+## MSFT\_NetFirewallRuleFilterByService クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallrulefilterbyservice
+- Summary: サービスによってWindowsファイアウォール規則Windowsフィルター処理します。
+
+サービスによってWindowsファイアウォール規則Windowsフィルター処理します。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetFirewallRuleFilterByService : MSFT_NetFirewallRuleFilters
+{
+  MSFT_NetFirewallRule  REF GroupComponent;
+  MSFT_NetServiceFilter REF PartComponent;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetFirewallRuleFilterByService** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetFirewallRuleFilterByService** クラスには、次のプロパティがあります。
+
+- **GroupComponent**
+    - - データ型: **MSFT\_NetFirewallRule**
+- アクセスの種類: 読み取り専用
+- 修飾子: キー 、**オーバーライド**
+
+ファイアウォール規則。
+- PartComponent **の**
+    - - データ型: **MSFT\_NetServiceFilter**
+- アクセスの種類: 読み取り専用
+- 修飾子: キー 、**オーバーライド**
+
+ルールに適用されるサービス フィルター。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netfirewallrulefilters"} -->
+## MSFT\_NetFirewallRuleFilters クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallrulefilters
+- Summary: ファイアウォール規則をフィルターに関連付けます。 このクラスのインスタンスは走査でき、関連付けられたフィルターの値は変更できますが、このクラスのインスタンスは作成または削除できません。
+
+ファイアウォール規則をフィルターに関連付けます。 このクラスのインスタンスは走査でき、関連付けられたフィルターの値は変更できますが、このクラスのインスタンスは作成または削除できません。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetFirewallRuleFilters : MSFT_NetPolicyRuleFilters
+{
+  MSFT_NetFirewallRule REF GroupComponent;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetFirewallRuleFilters** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetFirewallRuleFilters** クラスには、これらのプロパティがあります。
+
+- **GroupComponent**
+    - - データ型: **MSFT\_NetFirewallRule**
+- アクセスの種類: 読み取り専用
+- 修飾子: キー 、**オーバーライド**
+
+ファイアウォール規則。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netfirewallruleinprofile"} -->
+## MSFT\_NetFirewallRuleInProfile クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netfirewallruleinprofile
+- Summary: ファイアウォール規則を、そのプロファイルに関連付けます。
+
+ファイアウォール規則を、そのプロファイルに関連付けます。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetFirewallRuleInProfile : MSFT_NetRuleInProfile
+{
+  MSFT_NetFirewallRule    REF PartComponent;
+  MSFT_NetFirewallProfile REF GroupComponent;
+  uint16                      Priority;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetFirewallRuleInProfile** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetFirewallRuleInProfile** クラスには、これらのプロパティがあります。
+
+- **GroupComponent**
+    - - データ型: **MSFT\_NetFirewallProfile**
+- アクセスの種類: 読み取り専用
+- 修飾子: キー 、**オーバーライド**
+
+ファイアウォール プロファイル。
+- PartComponent **の**
+    - - データ型: **MSFT\_NetFirewallRule**
+- アクセスの種類: 読み取り専用
+- 修飾子: キー 、**オーバーライド**
+
+ファイアウォール プロファイル。
+- **優先度**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netgpo"} -->
+## MSFT\_NetGPO クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netgpo
+- Summary: このクラスにはインスタンスがありません。 ローカルにキャッシュされたグループ ポリシー オブジェクトを管理するために使用されます。
+
+このクラスにはインスタンスがありません。 ローカルにキャッシュされたグループ ポリシー オブジェクトを管理するために使用されます。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetGPO : CIM_SettingData
+{
+  string InstanceID;
+  string Caption;
+  string Description;
+  string ElementName;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetGPO** クラスには、次の種類のメンバーがあります。
+
+- メソッドの
+- の宿泊施設
+
+#### メソッド
+
+**MSFT\_NetGPO** クラスには、これらのメソッドがあります。
+
+| 方式 | 形容 |
+| --- | --- |
+| [**開く**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/open-msft-netgpo) | GPO を読み取り、結果をローカルにキャッシュする |
+| [**保存**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/save-msft-netgpo) | ローカルのキャッシュされた GPO 情報を AD に書き戻す |
+
+#### プロパティ
+
+**MSFT\_NetGPO** クラスには、これらのプロパティがあります。
+
+- **キャプション**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+CimInstance.ToString() で使用されます。 デバッグ時にこのインスタンスを記述するための短い文字列。
+- **説明**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **ElementName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **InstanceID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+PolicyStore 内でこのインスタンスを一意に識別する文字列。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netikeauthproposal"} -->
+## MSFT\_NetIKEAuthProposal クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netikeauthproposal
+- Summary: 認証提案を表します。
+
+認証提案を表します。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetIKEAuthProposal : CIM_IKEProposal
+{
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetIKEAuthProposal** クラスはメンバーを定義しません。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netikeauthset"} -->
+## MSFT\_NetIKEAuthSet クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netikeauthset
+- Summary: SA のネゴシエート時に使用する優先順の認証スイートの一覧。
+
+SA のネゴシエート時に使用する優先順の認証スイートの一覧。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetIKEAuthSet : CIM_IKEAction
+{
+  string RuleGroup;
+  string DisplayName;
+  string DisplayGroup;
+  string Proposals[];
+  uint16 PrimaryStatus;
+  uint32 StatusCode;
+  string Status;
+  uint16 EnforcementStatus[];
+  uint16 PolicyStoreSourceType;
+  string PolicyStoreSource;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetIKEAuthSet** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetIKEAuthSet** クラスには、これらのプロパティがあります。
+
+- **DisplayGroup**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットが属するグループ。 このフィールドは RuleGroup の値に基づいており、このフィールドへの変更は無視されます。
+- DisplayName **の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットのローカライズされた名前。 このフィールドの値は、ElementName の値に基づいています。 このフィールドの変更は無視されます。
+- **EnforcementStatus**
+    - - データ型: **uint16** 配列
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得された場合は、ルールの現在の適用状態を記述します。
+
+- **無効な** (0)
+- **フル** (1)
+- **FirewallOffInProfile** (2)
+- **CategoryOff** (3)
+- **DisabledObject** (4)
+- **InactiveProfile** (5)
+- **LocalAddressResolutionEmpty** (6)
+- **RemoteAddressResolutionEmpty** (7)
+- **LocalPortResolutionEmpty** (8)
+- **RemotePortResolutionEmpty** (9)
+- **InterfaceResolutionEmpty** (10)
+- **ApplicationResolutionEmpty** (11)
+- **RemoteMachineEmpty** (12)
+- **RemoteUserEmpty** (13)
+- **LocalGlobalOpenPortsDisallowed** (14)
+- **LocalAuthorizedApplicationsDisallowed** (15)
+- **LocalFirewallRulesDisallowed** (16)
+- **LocalConsecRulesDisallowed** (17)
+- **NotTargetPlatform** (18)
+- **OptimizedOut** (19)
+- **LocalUserEmpty** (20)
+- **TransportMachinesEmpty** (21)
+- **TunnelMachinesEmpty** (22)
+- **TupleResolutionEmpty** (23)
+- **PolicyStoreSource**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得され、TracePolicyStoreSource オプションが設定されている場合は、この規則の元の PolicyStore へのパスが含まれます。
+- **PolicyStoreSourceType**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得され、TracePolicyStoreSource オプションが設定されている場合、この規則の元の PolicyStore の種類が記述されます。
+- PrimaryStatus **を** する
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+PrimaryStatus は、Red-Yellow-Green 型の状態表現に合わせて、高レベルの状態値を提供します。 ManagedElement とそのサブコンポーネントの高レベルおよび詳細な正常性状態を提供するには、DetailedStatus と組み合わせて使用する必要があります。 PrimaryStatus は、Unknown、OK、Degraded、Error のいずれかの値で構成されます。 "Unknown" は、実装が一般的にこのプロパティを返すことが可能であることを示しますが、現時点ではこれを行うことができません。 "OK" は、ManagedElement が正常に機能していることを示します。 "低下" は、ManagedElement が通常より低く機能していることを示します。 "Error" は、ManagedElement がエラー状態であることを示します。
+
+- **不明な** (0)
+- **OK** (1)
+- **低下した** (2)
+- **エラー** (3)
+- **DMTF 予約済み** (...)
+- **ベンダー予約** (0x8000.. )
+- **提案**
+    - - データ型: 配列 **文字列**
+- アクセスの種類: 読み取り専用
+
+優先順に、このセット内の提案。
+- **RuleGroup**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットが属するグループのロケールに依存しない名前。
+- **状態の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+ルールの詳細な状態 (文字列)。
+- StatusCode **の**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+数値エラー コードとしてのルールの詳細な状態。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netikebasicauthproposal"} -->
+## MSFT\_NetIKEBasicAuthProposal クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netikebasicauthproposal
+- Summary: 認証提案を表します。 このクラスのインスタンスは、MSFT\_NetIKEP1AuthSet および MSFT\_NetIKEP2AuthSet 内の埋め込みインスタンスとしてのみ存在します。
+
+認証提案を表します。 このクラスのインスタンスは、MSFT\_NetIKEP1AuthSetおよびMSFT\_NetIKEP2AuthSet内の埋め込みインスタンスとしてのみ存在します。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetIKEBasicAuthProposal : MSFT_NetIKEAuthProposal
+{
+  uint16 AuthenticationMethod;
+  uint64 MaxLifetimeSeconds;
+  uint64 MaxLifetimeKilobytes;
+  uint16 CipherAlgorithm;
+  string OtherCipherAlgorithm;
+  uint16 HashAlgorithm;
+  string OtherHashAlgorithm;
+  string OtherAuthenticationMethod;
+  uint16 GroupId;
+  string VendorID;
+  string InstanceID;
+  string Caption;
+  string Description;
+  string ElementName;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetIKEBasicAuthProposal** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetIKEBasicAuthProposal** クラスには、次のプロパティがあります。
+
+- **AuthenticationMethod**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+提案された認証を指定します。 メソッドの一覧は、RFC2409の付録 A から生成されました。 列挙体は RFC リストとは異なり、IKESAEndpoint.AuthenticationMethod の値と一致します。
+
+- 事前共有キー**の**  (2)
+- **匿名** (65001)
+- **Kerberos (プリンシパルとしてのマシン)** (65002)
+- **NTLM (プリンシパルとしてのマシン)** (65003)
+- **Kerberos (プリンシパルとしてのユーザー)** (65004)
+- **NTLM (プリンシパルとしてのユーザー)** (65005)
+- **X.509 証明書 (プリンシパルとしてのマシン)** (65005)
+- **X.509 証明書 (プリンシパルとしてのユーザー)** (65007)
+- **X.509 証明書 (マシンの正常性)** (65008)
+- **キャプション**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **CipherAlgorithm**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **説明**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **ElementName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- GroupId **の**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- hashAlgorithm **を** する
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **InstanceID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- MaxLifetimeKilobytes **を** する
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **MaxLifetimeSeconds**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **OtherAuthenticationMethod**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- その他のCipherAlgorithm
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- OtherHashAlgorithm **の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **VendorID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netikecertauthproposal"} -->
+## MSFT\_NetIKECertAuthProposal クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netikecertauthproposal
+- Summary: 証明書を使用してリモート ピアを認証する認証提案を表します。 このクラスのインスタンスは、MSFT\_NetIKEP1AuthSet および MSFT\_NetIKEP2AuthSet 内の埋め込みインスタンスとしてのみ存在します。
+
+証明書を使用してリモート ピアを認証する認証提案を表します。 このクラスのインスタンスは、MSFT\_NetIKEP1AuthSetおよびMSFT\_NetIKEP2AuthSet内の埋め込みインスタンスとしてのみ存在します。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetIKECertAuthProposal : MSFT_NetIKEAuthProposal
+{
+  string  TrustedCA;
+  uint16  TrustedCAType;
+  boolean ExcludeCAName;
+  boolean MapToAccount;
+  uint16  SigningAlgorithm;
+  string  CertName;
+  uint16  CertNameType;
+  string  EKUs[];
+  string  Thumbprint;
+  boolean FollowRenewal;
+  boolean SelectionCriteria;
+  boolean ValidationCriteria;
+  uint16  AuthenticationMethod;
+  uint64  MaxLifetimeSeconds;
+  uint64  MaxLifetimeKilobytes;
+  uint16  CipherAlgorithm;
+  string  OtherCipherAlgorithm;
+  uint16  HashAlgorithm;
+  string  OtherHashAlgorithm;
+  string  OtherAuthenticationMethod;
+  uint16  GroupId;
+  string  VendorID;
+  string  InstanceID;
+  string  Caption;
+  string  Description;
+  string  ElementName;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetIKECertAuthProposal** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetIKECertAuthProposal** クラスには、これらのプロパティがあります。
+
+- **AuthenticationMethod**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+提案された認証を指定します。 メソッドの一覧は、RFC2409の付録 A から生成されました。 列挙体は RFC リストとは異なり、IKESAEndpoint.AuthenticationMethod の値と一致します。
+
+- 事前共有キー**の**  (2)
+- **匿名** (65001)
+- **Kerberos (プリンシパルとしてのマシン)** (65002)
+- **NTLM (プリンシパルとしてのマシン)** (65003)
+- **Kerberos (プリンシパルとしてのユーザー)** (65004)
+- **NTLM (プリンシパルとしてのユーザー)** (65005)
+- **X.509 証明書 (プリンシパルとしてのマシン)** (65005)
+- **X.509 証明書 (プリンシパルとしてのユーザー)** (65007)
+- **X.509 証明書 (マシンの正常性)** (65008)
+- **キャプション**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **CertName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+証明書に含める必要がある名前。
+- **CertNameType**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+CertName で使用される名前の種類。
+
+- **なし** (0)
+- **DNS** (1)
+- **UPN** (2)
+- **RFC822** (3)
+- **CN** (4)
+- **OU** (5)
+- **O** (6)
+- **DC** (7)
+- **CipherAlgorithm**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **説明**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **EKU**
+    - - データ型: 配列 **文字列**
+- アクセスの種類: 読み取り専用
+
+受け入れる EKU。
+- **ElementName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- ExcludeCAName **の**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+このフラグが設定されている場合、証明機関名は除外されます。 このフラグは、最初の認証でのみ設定する必要があります。
+- **FollowRenewal**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+証明書の更新に従うかどうか。
+- GroupId **の**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- hashAlgorithm **を** する
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **InstanceID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- MapToAccount **を** する
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+このフラグが設定されている場合、Windowsは証明書をドメイン アカウントにマップしようとします。
+- MaxLifetimeKilobytes **を** する
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **MaxLifetimeSeconds**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **OtherAuthenticationMethod**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- その他のCipherAlgorithm
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- OtherHashAlgorithm **の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **SelectionCriteria**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+提供する証明書を選択するときに、証明書の条件 (CertName、EKU、拇印) を使用する必要があるかどうか。
+- **SigningAlgorithm**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+使用する証明書署名アルゴリズムを指定します。
+
+- **RSA** (1)
+- **256 ビット Elliptic-Curve DSA** (2)
+- **384 ビット Elliptic-Curve DSA** (3)
+- **拇印**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+受け入れる拇印。
+- TrustedCA **を** する
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+この CA によって発行された証明書のみを許可する必要があります。
+- TrustedCAType **を** する
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+ルート TrustedCA からの証明書のみを受け入れるか、TrustedCA の子である中間 CA からの証明書を受け入れるかを示します。
+
+- **ルート CA** (1)
+- **Intermediate CA** (2)
+- **ValidationCriteria**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+提示された証明書の検証に証明書の条件 (CertName、EKU、拇印) を使用する必要があるかどうか。
+- **VendorID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netikecryptoproposal"} -->
+## MSFT\_NetIKECryptoProposal クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netikecryptoproposal
+- Summary: 提案する暗号アルゴリズムのスイートを表します。
+
+提案する暗号アルゴリズムのスイートを表します。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetIKECryptoProposal : CIM_IKEProposal
+{
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetIKECryptoProposal** クラスはメンバーを定義しません。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netikecryptoset"} -->
+## MSFT\_NetIKECryptoSet クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netikecryptoset
+- Summary: SA のネゴシエート時に使用する優先順の暗号スイートの一覧。
+
+SA のネゴシエート時に使用する優先順の暗号スイートの一覧。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetIKECryptoSet : CIM_IKEAction
+{
+  string RuleGroup;
+  string DisplayName;
+  string DisplayGroup;
+  string Proposals[];
+  uint16 PrimaryStatus;
+  uint32 StatusCode;
+  string Status;
+  uint16 EnforcementStatus[];
+  uint16 PolicyStoreSourceType;
+  string PolicyStoreSource;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetIKECryptoSet** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetIKECryptoSet** クラスには、これらのプロパティがあります。
+
+- **DisplayGroup**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットが属するグループ。 このフィールドは RuleGroup の値に基づいており、このフィールドへの変更は無視されます。
+- DisplayName **の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットのローカライズされた名前。 このフィールドの値は、ElementName の値に基づいています。 このフィールドの変更は無視されます。
+- **EnforcementStatus**
+    - - データ型: **uint16** 配列
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得された場合は、ルールの現在の適用状態を記述します。
+
+- **無効な** (0)
+- **フル** (1)
+- **FirewallOffInProfile** (2)
+- **CategoryOff** (3)
+- **DisabledObject** (4)
+- **InactiveProfile** (5)
+- **LocalAddressResolutionEmpty** (6)
+- **RemoteAddressResolutionEmpty** (7)
+- **LocalPortResolutionEmpty** (8)
+- **RemotePortResolutionEmpty** (9)
+- **InterfaceResolutionEmpty** (10)
+- **ApplicationResolutionEmpty** (11)
+- **RemoteMachineEmpty** (12)
+- **RemoteUserEmpty** (13)
+- **LocalGlobalOpenPortsDisallowed** (14)
+- **LocalAuthorizedApplicationsDisallowed** (15)
+- **LocalFirewallRulesDisallowed** (16)
+- **LocalConsecRulesDisallowed** (17)
+- **NotTargetPlatform** (18)
+- **OptimizedOut** (19)
+- **LocalUserEmpty** (20)
+- **TransportMachinesEmpty** (21)
+- **TunnelMachinesEmpty** (22)
+- **TupleResolutionEmpty** (23)
+- **PolicyStoreSource**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得され、TracePolicyStoreSource オプションが設定されている場合は、この規則の元の PolicyStore へのパスが含まれます。
+- **PolicyStoreSourceType**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得され、TracePolicyStoreSource オプションが設定されている場合、この規則の元の PolicyStore の種類が記述されます。
+- PrimaryStatus **を** する
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+PrimaryStatus は、Red-Yellow-Green 型の状態表現に合わせて、高レベルの状態値を提供します。 ManagedElement とそのサブコンポーネントの高レベルおよび詳細な正常性状態を提供するには、DetailedStatus と組み合わせて使用する必要があります。 PrimaryStatus は、Unknown、OK、Degraded、Error のいずれかの値で構成されます。 "Unknown" は、実装が一般的にこのプロパティを返すことが可能であることを示しますが、現時点ではこれを行うことができません。 "OK" は、ManagedElement が正常に機能していることを示します。 "低下" は、ManagedElement が通常より低く機能していることを示します。 "Error" は、ManagedElement がエラー状態であることを示します。
+
+- **不明な** (0)
+- **OK** (1)
+- **低下した** (2)
+- **エラー** (3)
+- **DMTF 予約済み** (...)
+- **ベンダー予約** (0x8000.. )
+- **提案**
+    - - データ型: 配列 **文字列**
+- アクセスの種類: 読み取り専用
+
+優先順に、このセット内の提案。
+- **RuleGroup**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットが属するグループのロケールに依存しない名前。
+- **状態の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+ルールの詳細な状態 (文字列)。
+- StatusCode **の**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+数値エラー コードとしてのルールの詳細な状態。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netikekerbauthproposal"} -->
+## MSFT\_NetIKEKerbAuthProposal クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netikekerbauthproposal
+- Summary: Kerberos の認証提案を表します。
+
+Kerberos の認証提案を表します。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetIKEKerbAuthProposal : MSFT_NetIKEAuthProposal
+{
+  string KerbProxy;
+  uint16 AuthenticationMethod;
+  uint64 MaxLifetimeSeconds;
+  uint64 MaxLifetimeKilobytes;
+  uint16 CipherAlgorithm;
+  string OtherCipherAlgorithm;
+  uint16 HashAlgorithm;
+  string OtherHashAlgorithm;
+  string OtherAuthenticationMethod;
+  uint16 GroupId;
+  string VendorID;
+  string InstanceID;
+  string Caption;
+  string Description;
+  string ElementName;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetIKEKerbAuthProposal** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetIKEKerbAuthProposal** クラスには、これらのプロパティがあります。
+
+- **AuthenticationMethod**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+提案された認証を指定します。 メソッドの一覧は、RFC2409の付録 A から生成されました。 列挙体は RFC リストとは異なり、IKESAEndpoint.AuthenticationMethod の値と一致します。
+
+- 事前共有キー**の**  (2)
+- **匿名** (65001)
+- **Kerberos (プリンシパルとしてのマシン)** (65002)
+- **NTLM (プリンシパルとしてのマシン)** (65003)
+- **Kerberos (プリンシパルとしてのユーザー)** (65004)
+- **NTLM (プリンシパルとしてのユーザー)** (65005)
+- **X.509 証明書 (プリンシパルとしてのマシン)** (65005)
+- **X.509 証明書 (プリンシパルとしてのユーザー)** (65007)
+- **X.509 証明書 (マシンの正常性)** (65008)
+- **キャプション**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **CipherAlgorithm**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **説明**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **ElementName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- GroupId **の**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- hashAlgorithm **を** する
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **InstanceID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- KerbProxy **の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+リモート認証時に使用する Kerberos プロキシ サーバー。
+- MaxLifetimeKilobytes **を** する
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **MaxLifetimeSeconds**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **OtherAuthenticationMethod**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- その他のCipherAlgorithm
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- OtherHashAlgorithm **の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **VendorID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netikemmcryptoproposal"} -->
+## MSFT\_NetIKEMMCryptoProposal クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netikemmcryptoproposal
+- Summary: メイン モードで提案する暗号スイートを表します。
+
+メイン モードで提案する暗号スイートを表します。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetIKEMMCryptoProposal : MSFT_NetIKECryptoProposal
+{
+  uint16 AuthenticationMethod;
+  uint16 CipherAlgorithm;
+  uint16 HashAlgorithm;
+  uint16 GroupID;
+  uint64 MaxLifetimeSeconds;
+  uint64 MaxLifetimeKilobytes;
+  string OtherCipherAlgorithm;
+  string OtherHashAlgorithm;
+  string OtherAuthenticationMethod;
+  string VendorID;
+  string InstanceID;
+  string Caption;
+  string Description;
+  string ElementName;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetIKEMMCryptoProposal** クラスには、次の種類のメンバーがあります。
+
+- の宿泊施設
+
+#### プロパティ
+
+**MSFT\_NetIKEMMCryptoProposal** クラスには、これらのプロパティがあります。
+
+- **AuthenticationMethod**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+提案された認証を指定します。 メソッドの一覧は、RFC2409の付録 A から生成されました。 列挙体は RFC リストとは異なり、IKESAEndpoint.AuthenticationMethod の値と一致します。
+
+- 事前共有キー**の**  (2)
+- **匿名** (65001)
+- **Kerberos (プリンシパルとしてのマシン)** (65002)
+- **NTLM (プリンシパルとしてのマシン)** (65003)
+- **Kerberos (プリンシパルとしてのユーザー)** (65004)
+- **NTLM (プリンシパルとしてのユーザー)** (65005)
+- **X.509 証明書 (プリンシパルとしてのマシン)** (65005)
+- **X.509 証明書 (プリンシパルとしてのユーザー)** (65007)
+- **X.509 証明書 (マシンの正常性)** (65008)
+- **キャプション**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **CipherAlgorithm**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+提案された暗号化アルゴリズムを指定します。
+
+- **なし** (0)
+- **DES** (2)
+- **3DES** (6)
+- **AES-128** (65001)
+- **AES-192** (65002)
+- **AES-256** (65003)
+- **AES-GCM-128** (65004)
+- **AES-GCM-192** (65005)
+- **AES-GCM-256** (65006)
+- **説明**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **ElementName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- GroupID **を** する
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+プロパティ GroupId は、提案されたフェーズ 1 のセキュリティ アソシエーション キー交換グループを指定します。 RFC2412からの既知のグループ識別子、付録 E は、グループ 1='768 ビット 素数'、グループ 2='1024 ビット 素数'、グループ 3 ='155 ビット フィールド要素を持つ楕円曲線グループ'、グループ 4= '185 ビット フィールド要素を持つ大きな楕円曲線グループ'、およびグループ 5='1536 ビット 素数' です。 Windows 8では、グループ 1、2、14、19、20、および 24 のみを使用できます。
+
+- **なし** (0)
+- **DH グループ 1** (1)
+- **DH グループ 2** (2)
+- **DH グループ 14** (14)
+- **DH グループ 19** (19)
+- **DH グループ 20** (20)
+- **DH グループ 24** (24)
+- hashAlgorithm **を** する
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+提案されたハッシュ アルゴリズムを指定します。
+
+- **なし** (0)
+- **MD5** (2)
+- **SHA-1** (3)
+- **SHA-256** (65001)
+- **SHA-384** (65002)
+- **AES-GMAC-128** (65003)
+- **AES-GMAC-192** (65004)
+- **AES-GMAC-256** (65005)
+- **InstanceID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- MaxLifetimeKilobytes **を** する
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **MaxLifetimeSeconds**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **OtherAuthenticationMethod**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- その他のCipherAlgorithm
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- OtherHashAlgorithm **の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **VendorID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netikemmcryptoset"} -->
+## MSFT\_NetIKEMMCryptoSet クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netikemmcryptoset
+- Summary: メイン モードまたは接続セキュリティ規則の場合は、メイン モード ネゴシエーションのパラメーターを設定し、ネゴシエートする必要がある暗号提案を記述します。
+
+メイン モードまたは接続セキュリティ規則の場合は、メイン モード ネゴシエーションのパラメーターを設定し、ネゴシエートする必要がある暗号提案を記述します。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetIKEMMCryptoSet : MSFT_NetIKECryptoSet
+{
+  boolean ForceDiffieHellman;
+  uint32  MaxLifetimeSessions;
+  uint32  MaxLifetimeMinutes;
+  string  RuleGroup;
+  string  DisplayGroup;
+  string  Proposals[];
+  uint16  PrimaryStatus;
+  uint32  StatusCode;
+  string  Status;
+  uint16  EnforcementStatus[];
+  uint16  PolicyStoreSourceType;
+  string  PolicyStoreSource;
+  uint16  ExchangeMode;
+  uint16  UseIKEIdentityType;
+  string  VendorID;
+  uint16  AggressiveModeGroupID;
+  uint64  MinLifetimeSeconds;
+  uint64  IdleDurationSeconds;
+  uint64  MinLifetimeKilobytes;
+  boolean DoPacketLogging;
+  string  SystemCreationClassName;
+  string  SystemName;
+  string  PolicyRuleCreationClassName;
+  string  PolicyRuleName;
+  string  CreationClassName;
+  string  PolicyActionName;
+  boolean DoActionLogging;
+  string  CommonName;
+  string  PolicyKeywords[];
+  string  InstanceID;
+  string  Caption;
+  string  DisplayName;
+  string  Description;
+  string  ElementName;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetIKEMMCryptoSet** クラスには、次の種類のメンバーがあります。
+
+- メソッドの
+- の宿泊施設
+
+#### メソッド
+
+**MSFT\_NetIKEMMCryptoSet** クラスには、これらのメソッドがあります。
+
+| 方式 | 形容 |
+| --- | --- |
+| CloneObject[**の**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/cloneobject-msft-netikemmcryptoset) | このセットをコピーします。 |
+| [**名前の変更**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/rename-msft-netikemmcryptoset) | このセットの名前を変更します。 |
+
+#### プロパティ
+
+**MSFT\_NetIKEMMCryptoSet** クラスには、これらのプロパティがあります。
+
+- **AggressiveModeGroupID**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **キャプション**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+- 修飾子: **オーバーライド**、 **MaxLen** ( 64 )
+
+Caption プロパティは、オブジェクトの短いテキスト説明 (1 行文字列) です。
+- **CommonName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **CreationClassName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- **説明**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+セットの簡単な説明。 間接文字列を指定できます。 間接文字列の場合、上書きされない可能性があります。
+- **DisplayGroup**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットが属するグループ。 このフィールドは RuleGroup の値に基づいており、このフィールドへの変更は無視されます。
+- DisplayName **の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットのローカライズされた名前。 このフィールドの値は、ElementName の値に基づいています。 このフィールドの変更は無視されます。
+- DoActionLogging **の**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- doPacketLogging **の**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **ElementName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+セットのロケールに依存しない名前。 間接文字列を指定できます。
+- **EnforcementStatus**
+    - - データ型: **uint16** 配列
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得された場合は、ルールの現在の適用状態を記述します。
+
+- **無効な** (0)
+- **フル** (1)
+- **FirewallOffInProfile** (2)
+- **CategoryOff** (3)
+- **DisabledObject** (4)
+- **InactiveProfile** (5)
+- **LocalAddressResolutionEmpty** (6)
+- **RemoteAddressResolutionEmpty** (7)
+- **LocalPortResolutionEmpty** (8)
+- **RemotePortResolutionEmpty** (9)
+- **InterfaceResolutionEmpty** (10)
+- **ApplicationResolutionEmpty** (11)
+- **RemoteMachineEmpty** (12)
+- **RemoteUserEmpty** (13)
+- **LocalGlobalOpenPortsDisallowed** (14)
+- **LocalAuthorizedApplicationsDisallowed** (15)
+- **LocalFirewallRulesDisallowed** (16)
+- **LocalConsecRulesDisallowed** (17)
+- **NotTargetPlatform** (18)
+- **OptimizedOut** (19)
+- **LocalUserEmpty** (20)
+- **TransportMachinesEmpty** (21)
+- **TunnelMachinesEmpty** (22)
+- **TupleResolutionEmpty** (23)
+- **ExchangeMode**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **ForceDiffieHellman**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+セキュリティ強化のために Diffie-Hellman を使用する必要があります。
+- **IdleDurationSeconds**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **InstanceID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+PolicyStore 内でこのインスタンスを一意に識別する文字列。
+- MaxLifetimeMinutes **の**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+この MMSA が再確立されるまでの最大時間。
+- MaxLifetimeSessions **の**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+再確立する前に、この MMSA を使用して確立できる QM SA の最大数。
+- **MinLifetimeKilobytes**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **MinLifetimeSeconds**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **PolicyActionName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- PolicyKeywords **の**
+    - - データ型: 配列 **文字列**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **PolicyRuleCreationClassName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- **PolicyRuleName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- **PolicyStoreSource**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得され、TracePolicyStoreSource オプションが設定されている場合は、この規則の元の PolicyStore へのパスが含まれます。
+- **PolicyStoreSourceType**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得され、TracePolicyStoreSource オプションが設定されている場合、この規則の元の PolicyStore の種類が記述されます。
+- PrimaryStatus **を** する
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+PrimaryStatus は、Red-Yellow-Green 型の状態表現に合わせて、高レベルの状態値を提供します。 ManagedElement とそのサブコンポーネントの高レベルおよび詳細な正常性状態を提供するには、DetailedStatus と組み合わせて使用する必要があります。 PrimaryStatus は、Unknown、OK、Degraded、Error のいずれかの値で構成されます。 "Unknown" は、実装が一般的にこのプロパティを返すことが可能であることを示しますが、現時点ではこれを行うことができません。 "OK" は、ManagedElement が正常に機能していることを示します。 "低下" は、ManagedElement が通常より低く機能していることを示します。 "Error" は、ManagedElement がエラー状態であることを示します。
+
+- **不明な** (0)
+- **OK** (1)
+- **低下した** (2)
+- **エラー** (3)
+- **DMTF 予約済み** (...)
+- **ベンダー予約** (0x8000.. )
+- **提案**
+    - - データ型: 配列 **文字列**
+- アクセスの種類: 読み取り専用
+
+優先順に、このセット内の提案。
+- **RuleGroup**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットが属するグループのロケールに依存しない名前。
+- **状態の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+ルールの詳細な状態 (文字列)。
+- StatusCode **の**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+数値エラー コードとしてのルールの詳細な状態。
+- **SystemCreationClassName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- **SystemName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- UseIKEIdentityType **の**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **VendorID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netikep1authset"} -->
+## MSFT\_NetIKEP1AuthSet クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netikep1authset
+- Summary: 認証のフェーズ 1 で使用される認証提案のセット。
+
+認証のフェーズ 1 で使用される認証提案のセット。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetIKEP1AuthSet : MSFT_NetIKEAuthSet
+{
+  string  RuleGroup;
+  string  DisplayGroup;
+  string  Proposals[];
+  uint16  PrimaryStatus;
+  uint32  StatusCode;
+  string  Status;
+  uint16  EnforcementStatus[];
+  uint16  PolicyStoreSourceType;
+  string  PolicyStoreSource;
+  uint16  ExchangeMode;
+  uint16  UseIKEIdentityType;
+  string  VendorID;
+  uint16  AggressiveModeGroupID;
+  uint64  MinLifetimeSeconds;
+  uint64  IdleDurationSeconds;
+  uint64  MinLifetimeKilobytes;
+  boolean DoPacketLogging;
+  string  SystemCreationClassName;
+  string  SystemName;
+  string  PolicyRuleCreationClassName;
+  string  PolicyRuleName;
+  string  CreationClassName;
+  string  PolicyActionName;
+  boolean DoActionLogging;
+  string  CommonName;
+  string  PolicyKeywords[];
+  string  InstanceID;
+  string  Caption;
+  string  DisplayName;
+  string  Description;
+  string  ElementName;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetIKEP1AuthSet** クラスには、次の種類のメンバーがあります。
+
+- メソッドの
+- の宿泊施設
+
+#### メソッド
+
+**MSFT\_NetIKEP1AuthSet** クラスには、これらのメソッドがあります。
+
+| 方式 | 形容 |
+| --- | --- |
+| CloneObject[**の**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/cloneobject-msft-netikep1authset) | このセットをコピーします。 |
+| [**名前の変更**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/rename-msft-netikep1authset) | このセットの名前を変更します。 |
+
+#### プロパティ
+
+**MSFT\_NetIKEP1AuthSet** クラスには、これらのプロパティがあります。
+
+- **AggressiveModeGroupID**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **キャプション**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+- 修飾子: **オーバーライド**、 **MaxLen** ( 64 )
+
+Caption プロパティは、オブジェクトの短いテキスト説明 (1 行文字列) です。
+- **CommonName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **CreationClassName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- **説明**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+セットの簡単な説明。 間接文字列を指定できます。 間接文字列の場合、上書きされない可能性があります。
+- **DisplayGroup**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットが属するグループ。 このフィールドは RuleGroup の値に基づいており、このフィールドへの変更は無視されます。
+- DisplayName **の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットのローカライズされた名前。 このフィールドの値は、ElementName の値に基づいています。 このフィールドの変更は無視されます。
+- DoActionLogging **の**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- doPacketLogging **の**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **ElementName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+セットのロケールに依存しない名前。 間接文字列を指定できます。
+- **EnforcementStatus**
+    - - データ型: **uint16** 配列
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得された場合は、ルールの現在の適用状態を記述します。
+
+- **無効な** (0)
+- **フル** (1)
+- **FirewallOffInProfile** (2)
+- **CategoryOff** (3)
+- **DisabledObject** (4)
+- **InactiveProfile** (5)
+- **LocalAddressResolutionEmpty** (6)
+- **RemoteAddressResolutionEmpty** (7)
+- **LocalPortResolutionEmpty** (8)
+- **RemotePortResolutionEmpty** (9)
+- **InterfaceResolutionEmpty** (10)
+- **ApplicationResolutionEmpty** (11)
+- **RemoteMachineEmpty** (12)
+- **RemoteUserEmpty** (13)
+- **LocalGlobalOpenPortsDisallowed** (14)
+- **LocalAuthorizedApplicationsDisallowed** (15)
+- **LocalFirewallRulesDisallowed** (16)
+- **LocalConsecRulesDisallowed** (17)
+- **NotTargetPlatform** (18)
+- **OptimizedOut** (19)
+- **LocalUserEmpty** (20)
+- **TransportMachinesEmpty** (21)
+- **TunnelMachinesEmpty** (22)
+- **TupleResolutionEmpty** (23)
+- **ExchangeMode**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **IdleDurationSeconds**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **InstanceID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+PolicyStore 内でこのインスタンスを一意に識別する文字列。
+- **MinLifetimeKilobytes**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **MinLifetimeSeconds**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **PolicyActionName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- PolicyKeywords **の**
+    - - データ型: 配列 **文字列**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **PolicyRuleCreationClassName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- **PolicyRuleName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- **PolicyStoreSource**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得され、TracePolicyStoreSource オプションが設定されている場合は、この規則の元の PolicyStore へのパスが含まれます。
+- **PolicyStoreSourceType**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得され、TracePolicyStoreSource オプションが設定されている場合、この規則の元の PolicyStore の種類が記述されます。
+- PrimaryStatus **を** する
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+PrimaryStatus は、Red-Yellow-Green 型の状態表現に合わせて、高レベルの状態値を提供します。 ManagedElement とそのサブコンポーネントの高レベルおよび詳細な正常性状態を提供するには、DetailedStatus と組み合わせて使用する必要があります。 PrimaryStatus は、Unknown、OK、Degraded、Error のいずれかの値で構成されます。 "Unknown" は、実装が一般的にこのプロパティを返すことが可能であることを示しますが、現時点ではこれを行うことができません。 "OK" は、ManagedElement が正常に機能していることを示します。 "低下" は、ManagedElement が通常より低く機能していることを示します。 "Error" は、ManagedElement がエラー状態であることを示します。
+
+- **不明な** (0)
+- **OK** (1)
+- **低下した** (2)
+- **エラー** (3)
+- **DMTF 予約済み** (...)
+- **ベンダー予約** (0x8000.. )
+- **提案**
+    - - データ型: 配列 **文字列**
+- アクセスの種類: 読み取り専用
+
+優先順に、このセット内の提案。
+- **RuleGroup**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットが属するグループのロケールに依存しない名前。
+- **状態の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+ルールの詳細な状態 (文字列)。
+- StatusCode **の**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+数値エラー コードとしてのルールの詳細な状態。
+- **SystemCreationClassName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- **SystemName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- UseIKEIdentityType **の**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **VendorID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+
+### 必要条件
+
+| Requirement | 価値 |
+| --- | --- |
+| サポートされる最小クライアント | Windows 8 |
+| サポートされている最小サーバー | Windows Server 2012 |
+| Namespace | Root\StandardCimv2 |
+| MOF | - WFasCim.mof |
+| DLL | - WFasCim.dll |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"windows/win32/fwp/wmi/wfascimprov/msft-netikep2authset"} -->
+## MSFT\_NetIKEP2AuthSet クラス - Win32 apps
+
+- Source: https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/msft-netikep2authset
+- Summary: 認証のフェーズ 2 で使用できる一連の認証提案。
+
+認証のフェーズ 2 で使用できる一連の認証提案。
+
+次の構文は、マネージド オブジェクト形式 (MOF) コードから簡略化され、継承されたすべてのプロパティが含まれています。
+
+### 構文
+
+```syntax
+class MSFT_NetIKEP2AuthSet : MSFT_NetIKEAuthSet
+{
+  string  RuleGroup;
+  string  DisplayGroup;
+  string  Proposals[];
+  uint16  PrimaryStatus;
+  uint32  StatusCode;
+  string  Status;
+  uint16  EnforcementStatus[];
+  uint16  PolicyStoreSourceType;
+  string  PolicyStoreSource;
+  uint16  ExchangeMode;
+  uint16  UseIKEIdentityType;
+  string  VendorID;
+  uint16  AggressiveModeGroupID;
+  uint64  MinLifetimeSeconds;
+  uint64  IdleDurationSeconds;
+  uint64  MinLifetimeKilobytes;
+  boolean DoPacketLogging;
+  string  SystemCreationClassName;
+  string  SystemName;
+  string  PolicyRuleCreationClassName;
+  string  PolicyRuleName;
+  string  CreationClassName;
+  string  PolicyActionName;
+  boolean DoActionLogging;
+  string  CommonName;
+  string  PolicyKeywords[];
+  string  InstanceID;
+  string  Caption;
+  string  DisplayName;
+  string  Description;
+  string  ElementName;
+};
+```
+
+### メンバーズ
+
+**MSFT\_NetIKEP2AuthSet** クラスには、次の種類のメンバーがあります。
+
+- メソッドの
+- の宿泊施設
+
+#### メソッド
+
+**MSFT\_NetIKEP2AuthSet** クラスには、これらのメソッドがあります。
+
+| 方式 | 形容 |
+| --- | --- |
+| CloneObject[**の**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/cloneobject-msft-netikep2authset) | このセットをコピーします。 |
+| [**名前の変更**](https://learn.microsoft.com/ja-jp/windows/win32/fwp/wmi/wfascimprov/rename-msft-netikep2authset) | このセットの名前を変更します。 |
+
+#### プロパティ
+
+**MSFT\_NetIKEP2AuthSet** クラスには、これらのプロパティがあります。
+
+- **AggressiveModeGroupID**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **キャプション**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+- 修飾子: **オーバーライド**、 **MaxLen** ( 64 )
+
+Caption プロパティは、オブジェクトの短いテキスト説明 (1 行文字列) です。
+- **CommonName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **CreationClassName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- **説明**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+セットの簡単な説明。 間接文字列を指定できます。 間接文字列の場合、上書きされない可能性があります。
+- **DisplayGroup**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットが属するグループ。 このフィールドは RuleGroup の値に基づいており、このフィールドへの変更は無視されます。
+- DisplayName **の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットのローカライズされた名前。 このフィールドの値は、ElementName の値に基づいています。 このフィールドの変更は無視されます。
+- DoActionLogging **の**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- doPacketLogging **の**
+    - - データ型: ブール型
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **ElementName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+セットのロケールに依存しない名前。 間接文字列を指定できます。
+- **EnforcementStatus**
+    - - データ型: **uint16** 配列
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得された場合は、ルールの現在の適用状態を記述します。
+
+- **無効な** (0)
+- **フル** (1)
+- **FirewallOffInProfile** (2)
+- **CategoryOff** (3)
+- **DisabledObject** (4)
+- **InactiveProfile** (5)
+- **LocalAddressResolutionEmpty** (6)
+- **RemoteAddressResolutionEmpty** (7)
+- **LocalPortResolutionEmpty** (8)
+- **RemotePortResolutionEmpty** (9)
+- **InterfaceResolutionEmpty** (10)
+- **ApplicationResolutionEmpty** (11)
+- **RemoteMachineEmpty** (12)
+- **RemoteUserEmpty** (13)
+- **LocalGlobalOpenPortsDisallowed** (14)
+- **LocalAuthorizedApplicationsDisallowed** (15)
+- **LocalFirewallRulesDisallowed** (16)
+- **LocalConsecRulesDisallowed** (17)
+- **NotTargetPlatform** (18)
+- **OptimizedOut** (19)
+- **LocalUserEmpty** (20)
+- **TransportMachinesEmpty** (21)
+- **TunnelMachinesEmpty** (22)
+- **TupleResolutionEmpty** (23)
+- **ExchangeMode**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **IdleDurationSeconds**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **InstanceID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+PolicyStore 内でこのインスタンスを一意に識別する文字列。
+- **MinLifetimeKilobytes**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **MinLifetimeSeconds**
+    - - データ型: **uint64**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **PolicyActionName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- PolicyKeywords **の**
+    - - データ型: 配列 **文字列**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **PolicyRuleCreationClassName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- **PolicyRuleName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- **PolicyStoreSource**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得され、TracePolicyStoreSource オプションが設定されている場合は、この規則の元の PolicyStore へのパスが含まれます。
+- **PolicyStoreSourceType**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このオブジェクトが ActiveStore から取得され、TracePolicyStoreSource オプションが設定されている場合、この規則の元の PolicyStore の種類が記述されます。
+- PrimaryStatus **を** する
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+PrimaryStatus は、Red-Yellow-Green 型の状態表現に合わせて、高レベルの状態値を提供します。 ManagedElement とそのサブコンポーネントの高レベルおよび詳細な正常性状態を提供するには、DetailedStatus と組み合わせて使用する必要があります。 PrimaryStatus は、Unknown、OK、Degraded、Error のいずれかの値で構成されます。 "Unknown" は、実装が一般的にこのプロパティを返すことが可能であることを示しますが、現時点ではこれを行うことができません。 "OK" は、ManagedElement が正常に機能していることを示します。 "低下" は、ManagedElement が通常より低く機能していることを示します。 "Error" は、ManagedElement がエラー状態であることを示します。
+
+- **不明な** (0)
+- **OK** (1)
+- **低下した** (2)
+- **エラー** (3)
+- **DMTF 予約済み** (...)
+- **ベンダー予約** (0x8000.. )
+- **提案**
+    - - データ型: 配列 **文字列**
+- アクセスの種類: 読み取り専用
+
+優先順に、このセット内の提案。
+- **RuleGroup**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このセットが属するグループのロケールに依存しない名前。
+- **状態の**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+ルールの詳細な状態 (文字列)。
+- StatusCode **の**
+    - - データ型: **uint32**
+- アクセスの種類: 読み取り専用
+
+数値エラー コードとしてのルールの詳細な状態。
+- **SystemCreationClassName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- **SystemName**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+WMI プロバイダーによる内部使用専用に予約されています。
+- UseIKEIdentityType **の**
+    - - データ型: **uint16**
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
+- **VendorID**
+    - - データ型: 文字列
+- アクセスの種類: 読み取り専用
+
+このフィールドは無視されます。
 
 ### 必要条件
 
